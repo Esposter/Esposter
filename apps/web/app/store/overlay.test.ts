@@ -69,37 +69,21 @@ describe(useOverlayStore, () => {
     vi.useRealTimers();
   });
 
-  test("an older arrival after a newer one leaves the newer row held", () => {
+  test.each([
+    ["an older arrival after a newer one leaves the newer row held", 2, 1, name, 2],
+    ["an equal arrival changes no column the held row has", 1, 1, name, 1],
+    ["a newer arrival replaces the row held", 1, 2, otherName, 2],
+  ])("%s", (_title, heldVersion, arrivingVersion, expectedName, expectedVersion) => {
     expect.hasAssertions();
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 2 });
-    arrive(table, { deletedAt: null, id: "a", name: otherName, version: 1 });
+    arrive(table, { deletedAt: null, id: "a", name, version: heldVersion });
+    arrive(table, { deletedAt: null, id: "a", name: otherName, version: arrivingVersion });
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 2 }]);
-  });
-
-  test("an equal arrival changes no column the held row has", () => {
-    expect.hasAssertions();
-
-    const overlayStore = useOverlayStore();
-    const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arrive(table, { deletedAt: null, id: "a", name: otherName, version: 1 });
-
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
-  });
-
-  test("a newer arrival replaces the row held", () => {
-    expect.hasAssertions();
-
-    const overlayStore = useOverlayStore();
-    const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arrive(table, { deletedAt: null, id: "a", name: otherName, version: 2 });
-
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: otherName, version: 2 }]);
+    expect(readView(table).value).toStrictEqual([
+      { deletedAt: null, id: "a", name: expectedName, version: expectedVersion },
+    ]);
   });
 
   test("a newer projected arrival keeps the columns it does not carry", () => {
@@ -153,50 +137,49 @@ describe(useOverlayStore, () => {
     expect(readView(membershipTable).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 0 }]);
   });
 
-  test("a tombstone removes its row from the view", () => {
+  test.each([
+    [
+      "a tombstone removes its row from the view",
+      { deletedAt: null, id: "a", name, version: 1 },
+      { deletedAt: new Date(0), id: "a", name, version: 2 },
+    ],
+    [
+      "an older live arrival cannot revive a tombstone",
+      { deletedAt: new Date(0), id: "a", name, version: 2 },
+      { deletedAt: null, id: "a", name, version: 1 },
+    ],
+  ])("%s", (_title, firstRow, secondRow) => {
     expect.hasAssertions();
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arrive(table, { deletedAt: new Date(0), id: "a", name, version: 2 });
+    arrive(table, firstRow);
+    arrive(table, secondRow);
 
     expect(readView(table).value).toStrictEqual([]);
   });
 
-  test("an older live arrival cannot revive a tombstone", () => {
-    expect.hasAssertions();
-
-    const overlayStore = useOverlayStore();
-    const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: new Date(0), id: "a", name, version: 2 });
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-
-    expect(readView(table).value).toStrictEqual([]);
-  });
-
-  test("a revived row at version zero arrives as new once the tombstone held for its key is past the retention", () => {
+  test.each([
+    [
+      "a revived row at version zero arrives as new once the tombstone held for its key is past the retention",
+      expiredDeletedAt,
+      [{ deletedAt: null, id: "a", name: serverName, version: 0 }],
+    ],
+    [
+      "a revived row at version zero is still rejected while the tombstone held for its key is inside the retention",
+      freshDeletedAt,
+      [],
+    ],
+  ])("%s", (_title, heldDeletedAt, expectedRows) => {
     expect.hasAssertions();
 
     vi.setSystemTime(clockNow);
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: expiredDeletedAt, id: "a", name, version: 5 });
+    arrive(table, { deletedAt: heldDeletedAt, id: "a", name, version: 5 });
     arrive(table, { deletedAt: null, id: "a", name: serverName, version: 0 });
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 0 }]);
-  });
-
-  test("a revived row at version zero is still rejected while the tombstone held for its key is inside the retention", () => {
-    expect.hasAssertions();
-
-    vi.setSystemTime(clockNow);
-    const overlayStore = useOverlayStore();
-    const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: freshDeletedAt, id: "a", name, version: 5 });
-    arrive(table, { deletedAt: null, id: "a", name: serverName, version: 0 });
-
-    expect(readView(table).value).toStrictEqual([]);
+    expect(readView(table).value).toStrictEqual(expectedRows);
   });
 
   test("a revived row's write stays pending until the row arrives, though its answer names version zero", async () => {
@@ -336,7 +319,10 @@ describe(useOverlayStore, () => {
     expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
   });
 
-  test("a write to one row waits for the earlier write to that row, whichever caller issues it", async () => {
+  test.each([
+    ["a write to one row waits for the earlier write to that row", writeFirstRow],
+    ["a read of a row a queued write changes waits behind that write", readFirstRow],
+  ])("%s", async (_title, secondEntry) => {
     expect.hasAssertions();
 
     const overlayStore = useOverlayStore();
@@ -345,7 +331,7 @@ describe(useOverlayStore, () => {
     const firstMutate = vi.fn<() => Promise<WriteResponse>>(() => firstWritten);
     const secondMutate = vi.fn<() => Promise<WriteResponse>>(() => Promise.resolve(noChange));
     writeOptimistic(firstMutate, { entry: writeFirstRow, onError: noop });
-    writeOptimistic(secondMutate, { entry: writeFirstRow, onError: noop });
+    writeOptimistic(secondMutate, { entry: secondEntry, onError: noop });
     await flushPromises();
 
     expect(secondMutate).not.toHaveBeenCalled();
@@ -369,20 +355,6 @@ describe(useOverlayStore, () => {
 
     expect(firstMutate).toHaveBeenCalledExactlyOnceWith();
     expect(secondMutate).toHaveBeenCalledExactlyOnceWith();
-  });
-
-  test("a read of a row a queued write changes waits behind that write", async () => {
-    expect.hasAssertions();
-
-    const overlayStore = useOverlayStore();
-    const { writeOptimistic } = overlayStore;
-    const firstMutate = vi.fn<() => Promise<WriteResponse>>(() => heldWrite.promise);
-    const readMutate = vi.fn<() => Promise<WriteResponse>>(() => Promise.resolve(noChange));
-    writeOptimistic(firstMutate, { entry: writeFirstRow, onError: noop });
-    writeOptimistic(readMutate, { entry: readFirstRow, onError: noop });
-    await flushPromises();
-
-    expect(readMutate).not.toHaveBeenCalled();
   });
 
   test("a rejected write releases the writes queued behind it", async () => {
@@ -422,98 +394,61 @@ describe(useOverlayStore, () => {
     expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 1 }]);
   });
 
-  test("a failed write drops its entry, leaving the view as held state was", async () => {
+  // A refused write drops its entry and its predictions as one, leaving the view and the derived value as held state
+  test("a failed write drops its entry and its prediction, leaving the view and the derived value as held state was", async () => {
     expect.hasAssertions();
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView, writeOptimistic } = overlayStore;
+    const derivedStore = useDerivedStore();
+    const { arriveDerived, getDerived } = derivedStore;
     const onError = vi.fn<(error: Error) => void>();
     arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arriveDerived("post_posts", "a", 1, { likeCount: 1 });
     writeOptimistic(() => Promise.reject(new Error(" ")), {
       entry: (view) => {
         setRowName(view, otherName);
       },
       onError,
+      predictions: [{ change: { by: 1 }, field: "likeCount", id: "a", table: "post_posts" }],
     });
 
     expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: otherName, version: 1 }]);
+    expect(getDerived("post_posts", "a")?.likeCount).toBe(2);
 
     await flushPromises();
 
     expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
+    expect(getDerived("post_posts", "a")?.likeCount).toBe(1);
     expect(onError).toHaveBeenCalledExactlyOnceWith(new Error(" "));
   });
 
-  // A write's predictions go with its entry: a refused write drops them, so the derived value is the one held
-  test("a refused write drops its prediction, leaving the derived value as held state was", async () => {
-    expect.hasAssertions();
-
-    const overlayStore = useOverlayStore();
-    const { arrive, writeOptimistic } = overlayStore;
-    const derivedStore = useDerivedStore();
-    const { arriveDerived, getDerived } = derivedStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arriveDerived("post_posts", "a", 1, { likeCount: 1 });
-    writeOptimistic(() => Promise.reject(new Error(" ")), {
-      entry: (view) => {
-        setRowName(view, otherName);
-      },
-      onError: noop,
-      predictions: [{ change: { by: 1 }, field: "likeCount", id: "a", table: "post_posts" }],
-    });
-
-    expect(getDerived("post_posts", "a")?.likeCount).toBe(2);
-
-    await flushPromises();
-
-    expect(getDerived("post_posts", "a")?.likeCount).toBe(1);
-  });
-
-  // A confirmed write's predictions stay until its row arrives at the version its answer named, and drop with the entry
-  test("a confirmed write's prediction stays until its row arrives at the version the response named", async () => {
-    expect.hasAssertions();
-
-    const overlayStore = useOverlayStore();
-    const { arrive, writeOptimistic } = overlayStore;
-    const derivedStore = useDerivedStore();
-    const { arriveDerived, getDerived } = derivedStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arriveDerived("post_posts", "a", 1, { likeCount: 1 });
-    writeOptimistic(() => Promise.resolve({ arrivals: [], confirmed: [createConfirmation(table, ["a"], 2)] }), {
-      entry: (view) => {
-        setRowName(view, otherName);
-      },
-      onError: noop,
-      predictions: [{ change: { by: 1 }, field: "likeCount", id: "a", table: "post_posts" }],
-    });
-    await flushPromises();
-
-    expect(getDerived("post_posts", "a")?.likeCount).toBe(2);
-
-    arrive(table, { deletedAt: null, id: "a", name: serverName, version: 2 });
-
-    expect(getDerived("post_posts", "a")?.likeCount).toBe(1);
-  });
-
-  test("a confirmed entry stays until the row arrives at the version the response named", async () => {
+  // A confirmed write's entry and its prediction both stay until its row arrives at the version its answer named
+  test("a confirmed write's entry and prediction stay until its row arrives at the version the response named", async () => {
     expect.hasAssertions();
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView, writeOptimistic } = overlayStore;
+    const derivedStore = useDerivedStore();
+    const { arriveDerived, getDerived } = derivedStore;
     arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arriveDerived("post_posts", "a", 1, { likeCount: 1 });
     writeOptimistic(() => Promise.resolve({ arrivals: [], confirmed: [createConfirmation(table, ["a"], 2)] }), {
       entry: (view) => {
         setRowName(view, otherName);
       },
       onError: noop,
+      predictions: [{ change: { by: 1 }, field: "likeCount", id: "a", table: "post_posts" }],
     });
     await flushPromises();
 
     expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: otherName, version: 1 }]);
+    expect(getDerived("post_posts", "a")?.likeCount).toBe(2);
 
     arrive(table, { deletedAt: null, id: "a", name: serverName, version: 2 });
 
     expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 2 }]);
+    expect(getDerived("post_posts", "a")?.likeCount).toBe(1);
   });
 
   // A write whose header named no row, as one past the header's budget does, confirms nothing: its entry drops with its
