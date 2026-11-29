@@ -1,9 +1,4 @@
-import { checkIsComponentPath } from "#src/services/format/checkIsComponentPath";
-import { checkIsRewritten } from "#src/services/format/checkIsRewritten";
-import { chunkPaths } from "#src/services/format/chunkPaths";
-import { listDifferent } from "#src/services/format/listDifferent";
-import { readFormattableText } from "#src/services/format/readFormattableText";
-import { readFormattedSource } from "#src/services/format/readFormattedSource";
+import { walkRewriteRuns } from "#src/services/format/walkRewriteRuns";
 import { writeFormatted } from "#src/services/format/writeFormatted";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,27 +9,15 @@ import { join } from "node:path";
 // Named, and the files before it are rewritten as they were before runs. A component is vize's, which oxfmt ignores,
 // So it is formatted one file at a time too
 export const formatFiles = (repositoryPaths: string[], repositoryRoot: string, mainCheckoutRoot: string): number => {
-  const writeEachFormatted = (paths: string[]): number => {
-    let count = 0;
-    for (const repositoryPath of paths) {
-      const source = readFormattedSource(repositoryPath, repositoryRoot, mainCheckoutRoot);
-      if (checkIsRewritten(source)) {
-        writeFileSync(join(repositoryRoot, repositoryPath), source.formatted);
-        count += 1;
+  let rewrittenCount = 0;
+  for (const run of walkRewriteRuns(repositoryPaths, repositoryRoot, mainCheckoutRoot))
+    if ("paths" in run) {
+      if (run.paths.length > 0) writeFormatted(run.paths, repositoryRoot, mainCheckoutRoot);
+      rewrittenCount += run.paths.length;
+    } else
+      for (const { formatted, path } of run.files) {
+        writeFileSync(join(repositoryRoot, path), formatted);
+        rewrittenCount += 1;
       }
-    }
-    return count;
-  };
-  const formattablePaths = repositoryPaths.filter((path) => readFormattableText(path, repositoryRoot) !== undefined);
-  let rewrittenCount = writeEachFormatted(formattablePaths.filter((path) => checkIsComponentPath(path)));
-  for (const chunk of chunkPaths(formattablePaths.filter((path) => !checkIsComponentPath(path)))) {
-    const unformattedPaths = listDifferent(chunk, repositoryRoot, mainCheckoutRoot);
-    if (unformattedPaths === undefined) {
-      rewrittenCount += writeEachFormatted(chunk);
-      continue;
-    }
-    if (unformattedPaths.length > 0) writeFormatted(unformattedPaths, repositoryRoot, mainCheckoutRoot);
-    rewrittenCount += unformattedPaths.length;
-  }
   return rewrittenCount;
 };
