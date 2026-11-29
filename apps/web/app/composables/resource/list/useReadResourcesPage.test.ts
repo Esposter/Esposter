@@ -23,6 +23,8 @@ describe(useReadResourcesPage, () => {
   const FOURTH_CURSOR = "b";
   const TOTAL = 4;
   const [first, second, third, fourth] = [createPageRow(), createPageRow(), createPageRow(), createPageRow()];
+  // A list's reads without a filter, so every page reads under the one filter key
+  const unfilteredOptions = { getFilterInput: () => undefined, getFilterKey: () => "" };
   // Four pages, each naming the cursor of the next, and the first answering the total
   const pages = new Map<string, ResourceListPage>([
     ["", { count: TOTAL, items: [first], nextCursor: SECOND_CURSOR }],
@@ -42,8 +44,7 @@ describe(useReadResourcesPage, () => {
     let resolveSlowFirstPage: ((page: ResourceListPage) => void) | undefined;
     let isSlow = true;
     const { isPending, items, read } = useReadResourcesPage({
-      getFilterInput: () => undefined,
-      getFilterKey: () => "",
+      ...unfilteredOptions,
       readPage: (cursor, _filterInput, options) => {
         if (options.page === 1 && isSlow) {
           isSlow = false;
@@ -69,7 +70,7 @@ describe(useReadResourcesPage, () => {
     expect.hasAssertions();
 
     const readPage = vi.fn<typeof readFromPages>(readFromPages);
-    const { count, read } = useReadResourcesPage({ getFilterInput: () => undefined, getFilterKey: () => "", readPage });
+    const { count, read } = useReadResourcesPage({ ...unfilteredOptions, readPage });
     await read(createOptions(1));
     await read(createOptions(2));
 
@@ -82,7 +83,7 @@ describe(useReadResourcesPage, () => {
     expect.hasAssertions();
 
     const readPage = vi.fn<typeof readFromPages>(readFromPages);
-    const { items, read } = useReadResourcesPage({ getFilterInput: () => undefined, getFilterKey: () => "", readPage });
+    const { items, read } = useReadResourcesPage({ ...unfilteredOptions, readPage });
     await read(createOptions(3));
 
     expect(items.value).toStrictEqual([third]);
@@ -93,11 +94,7 @@ describe(useReadResourcesPage, () => {
   test("shows the requested page when overlapping reads walk the same cursor", async () => {
     expect.hasAssertions();
 
-    const { items, read } = useReadResourcesPage({
-      getFilterInput: () => undefined,
-      getFilterKey: () => "",
-      readPage: readFromPages,
-    });
+    const { items, read } = useReadResourcesPage({ ...unfilteredOptions, readPage: readFromPages });
     await Promise.all([read(createOptions(3)), read(createOptions(4))]);
 
     expect(items.value).toStrictEqual([fourth]);
@@ -108,7 +105,7 @@ describe(useReadResourcesPage, () => {
     expect.hasAssertions();
 
     const readPage = vi.fn<typeof readFromPages>(readFromPages);
-    const { read } = useReadResourcesPage({ getFilterInput: () => undefined, getFilterKey: () => "", readPage });
+    const { read } = useReadResourcesPage({ ...unfilteredOptions, readPage });
     await read(createOptions(2));
     readPage.mockClear();
     await read(createOptions(2, [{ key: "name", order: SortOrder.Asc }]));
@@ -120,8 +117,7 @@ describe(useReadResourcesPage, () => {
     expect.hasAssertions();
 
     const { count, items, read } = useReadResourcesPage({
-      getFilterInput: () => undefined,
-      getFilterKey: () => "",
+      ...unfilteredOptions,
       readPage: vi.fn<typeof readFromPages>(readFromPages),
     });
     await read(createOptions(TOTAL + 1));
@@ -150,11 +146,7 @@ describe(useReadResourcesPage, () => {
     expect.hasAssertions();
 
     const readPage = vi.fn<typeof readFromPages>(readFromPages);
-    const { read, refresh } = useReadResourcesPage({
-      getFilterInput: () => undefined,
-      getFilterKey: () => "",
-      readPage,
-    });
+    const { read, refresh } = useReadResourcesPage({ ...unfilteredOptions, readPage });
     await read(createOptions(1));
     readPage.mockClear();
     await refresh();
@@ -186,8 +178,7 @@ describe(useReadResourcesPage, () => {
     const message = " ";
     let isFailing = true;
     const { count, error, items, read } = useReadResourcesPage({
-      getFilterInput: () => undefined,
-      getFilterKey: () => "",
+      ...unfilteredOptions,
       readPage: (cursor) => (isFailing ? Promise.reject(new Error(message)) : readFromPages(cursor)),
     });
     await read(createOptions(1));

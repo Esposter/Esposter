@@ -15,10 +15,10 @@ interface ReadResourcesPageOptions<TFilterInput> {
   readPage: (cursor: string, filterInput: TFilterInput, options: ReadResourcesOptions) => Promise<ResourceListPage>;
 }
 // The one reader behind every server-paged resource table (the workbench list and the Recycle bin). A table pages by
-// Number But a cursor cannot be read by number, so each page number maps to the cursor that starts it: a page change
-// Reads only the Cursors it has not walked to yet. A cursor orders by the sort and the page size it was read under, so
-// The map starts over When either changes, and when the filter does. The first page answers the total, read again
-// Whenever a new filter or a Refresh asks for it, so a total never goes stale behind the rows
+// Number but a cursor cannot be read by number, so each page number maps to the cursor that starts it: a page change
+// Reads only the cursors it has not walked to yet. A cursor orders by the sort and the page size it was read under, so
+// The map starts over when either changes, and when the filter does. The first page answers the total, read again
+// Whenever a new filter or a refresh asks for it, so a total never goes stale behind the rows
 export const useReadResourcesPage = <TFilterInput>({
   getFilterInput,
   getFilterKey,

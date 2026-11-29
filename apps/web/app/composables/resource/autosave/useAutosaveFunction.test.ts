@@ -40,6 +40,21 @@ describe(useAutosaveFunction, () => {
     vi.useFakeTimers();
   };
 
+  // The host is mounted on its route, so a navigation away leaves it and a change of id stays on the same route
+  const mountRoutedHost = async () => {
+    router.addRoute({ component: autosaveHost, path: hostRoute });
+    await mountSuspended(defineComponent({ render: () => h(RouterView) }), { route: hostPath });
+  };
+  // Each write records the route it lands on, and the getter returns the one the last write saw
+  const recordPathAtSave = () => {
+    let pathAtSave: string | undefined;
+    save.mockImplementation(() => {
+      pathAtSave = router.currentRoute.value.path;
+      return Promise.resolve();
+    });
+    return () => pathAtSave;
+  };
+
   beforeAll(() => {
     router = useRouter();
   });
@@ -103,19 +118,14 @@ describe(useAutosaveFunction, () => {
     expect.hasAssertions();
 
     const elsewherePath = "/autosave-elsewhere";
-    let pathAtSave: string | undefined;
-    save.mockImplementation(() => {
-      pathAtSave = router.currentRoute.value.path;
-      return Promise.resolve();
-    });
-    router.addRoute({ component: autosaveHost, path: hostRoute });
+    const getPathAtSave = recordPathAtSave();
     router.addRoute({ component: defineComponent({ render: () => h("div") }), path: elsewherePath });
-    await mountSuspended(defineComponent({ render: () => h(RouterView) }), { route: hostPath });
+    await mountRoutedHost();
     autosave();
     await navigateTo(elsewherePath, { replace: true });
 
     expect(save).toHaveBeenCalledExactlyOnceWith();
-    expect(pathAtSave).toBe(hostPath);
+    expect(getPathAtSave()).toBe(hostPath);
     expect(router.currentRoute.value.path).toBe(elsewherePath);
   });
 
@@ -124,18 +134,13 @@ describe(useAutosaveFunction, () => {
   test("writes the held edit before changing the resource id within the same route", async () => {
     expect.hasAssertions();
 
-    let pathAtSave: string | undefined;
-    save.mockImplementation(() => {
-      pathAtSave = router.currentRoute.value.path;
-      return Promise.resolve();
-    });
-    router.addRoute({ component: autosaveHost, path: hostRoute });
-    await mountSuspended(defineComponent({ render: () => h(RouterView) }), { route: hostPath });
+    const getPathAtSave = recordPathAtSave();
+    await mountRoutedHost();
     autosave();
     await navigateTo(otherHostPath, { replace: true });
 
     expect(save).toHaveBeenCalledExactlyOnceWith();
-    expect(pathAtSave).toBe(hostPath);
+    expect(getPathAtSave()).toBe(hostPath);
   });
 
   // The owner keeps typing while the leaving write is in flight, so the edit made meanwhile is still held for the route
@@ -151,8 +156,7 @@ describe(useAutosaveFunction, () => {
       }
       return Promise.resolve();
     });
-    router.addRoute({ component: autosaveHost, path: hostRoute });
-    await mountSuspended(defineComponent({ render: () => h(RouterView) }), { route: hostPath });
+    await mountRoutedHost();
     autosave();
     await navigateTo(otherHostPath, { replace: true });
 

@@ -150,7 +150,6 @@ export const useProgramStatus = () => {
       },
     );
   };
-
   // A participant's link is issued by the server once, and a new one replaces it: the replacement is held here until
   // Its dialog closes, since the server does not answer it again
   const issuedLink = ref("");

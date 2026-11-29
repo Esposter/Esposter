@@ -4,6 +4,7 @@ import type { Router } from "vue-router";
 
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useDeleteResources } from "#src/composables/resource/list/useDeleteResources";
+import { createRefresh } from "#src/services/resource/list/createRefresh.test";
 import { resourceTable } from "#src/services/resource/overlay/constants";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -11,16 +12,6 @@ import { useOverlayStore } from "#src/store/overlay";
 import { MAX_READ_LIMIT, RoutePath } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
-
-// The refresh a write runs once it settles, announcing its call so a test awaits that rather than polling for it
-const createRefresh = () => {
-  const { promise: isCalled, resolve: onCalled } = Promise.withResolvers<void>();
-  const refresh = vi.fn<() => Promise<void>>(() => {
-    onCalled();
-    return Promise.resolve();
-  });
-  return { isCalled, refresh };
-};
 
 // The row a removal answers with: the resource as the server holds it once deleted, at the version the removal raised
 // It to

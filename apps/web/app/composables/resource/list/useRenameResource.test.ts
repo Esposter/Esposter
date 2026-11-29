@@ -5,23 +5,14 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { createResourceListItemWithFavorite } from "#shared/services/resource/list/createResourceListItemWithFavorite.test";
 import { useRenameResource } from "#src/composables/resource/list/useRenameResource";
 import { useReadFavorites } from "#src/composables/resource/useReadFavorites";
+import { createRefresh } from "#src/services/resource/list/createRefresh.test";
 import { resourceTable } from "#src/services/resource/overlay/constants";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useOverlayStore } from "#src/store/overlay";
 import { useFavoriteStore } from "#src/store/resource/favorite";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
-import { describe, expect, test, vi } from "vitest";
-
-// The refresh a write runs once it settles, announcing its call so a test awaits that rather than polling for it
-const createRefresh = () => {
-  const { promise: isCalled, resolve: onCalled } = Promise.withResolvers<void>();
-  const refresh = vi.fn<() => Promise<void>>(() => {
-    onCalled();
-    return Promise.resolve();
-  });
-  return { isCalled, refresh };
-};
+import { describe, expect, test } from "vitest";
 
 // The row the overlay holds for a resource, which is the one the list renders and the rename applies to
 const getHeldRow = (id: string) => {
@@ -35,14 +26,19 @@ describe(useRenameResource, () => {
   const name = "name";
   const newName = "newName";
   const createResource = () => ref<ResourceInResource>(createResourceListItem({ name }));
-
-  test("shows the new name as the rename is sent, and holds the server's answer once it lands", async () => {
-    expect.hasAssertions();
-
+  // The resource the overlay holds before the rename, as the list reads it
+  const arriveResource = () => {
     const resource = createResource();
     const overlayStore = useOverlayStore();
     const { arrive } = overlayStore;
     arrive(resourceTable, resource.value);
+    return resource;
+  };
+
+  test("shows the new name as the rename is sent, and holds the server's answer once it lands", async () => {
+    expect.hasAssertions();
+
+    const resource = arriveResource();
     const { isCalled, refresh } = createRefresh();
     trpcMsw.sheet.updateResource.mutation(() => ({ ...resource.value, name: newName, version: 1 }));
     useRenameResource(resource, refresh)(newName);
@@ -63,10 +59,7 @@ describe(useRenameResource, () => {
   test("keeps the name the server holds when a rename is refused", async () => {
     expect.hasAssertions();
 
-    const resource = createResource();
-    const overlayStore = useOverlayStore();
-    const { arrive } = overlayStore;
-    arrive(resourceTable, resource.value);
+    const resource = arriveResource();
     const { isCalled, refresh } = createRefresh();
     trpcMsw.sheet.updateResource.mutation(() => {
       throw new TRPCError({ code: "BAD_REQUEST", message: " " });
