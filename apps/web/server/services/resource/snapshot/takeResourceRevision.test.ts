@@ -12,7 +12,7 @@ import { setupMockStorageBucket } from "#server/services/storage/setupMockStorag
 import { createMockContext, getMockSession } from "#server/trpc/context.test";
 import { SnapshotChannelDefinitionMap } from "#shared/services/resource/SnapshotChannelDefinitionMap";
 import { deleteDirectory, getContentBlobName, writeJsonBlob } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   QueueJob,
   resourcesInResource,
@@ -77,7 +77,7 @@ describe(takeResourceRevision, () => {
   afterEach(async () => {
     vi.useRealTimers();
     await deleteDirectory(getMockBucket());
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockContext.db.delete(resourcesInResource);
     await mockContext.db.delete(storageLedgerInStorage);
     await mockContext.db.update(usersInAuth).set({ storageBytesUsed: 0 });
@@ -193,7 +193,7 @@ describe(takeResourceRevision, () => {
     const snapshotVersions = await readSnapshotHistory(mockContext.db, resource.id, SnapshotChannel.Revisions);
 
     expect(snapshotVersions.map(({ version }) => version)).toStrictEqual([maxRetained, maxRetained + 1]);
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion);
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 
     expect(takeOne(blobDeletionEvents, blobDeletionEvents.length - 1) as BlobDeletionQueueMessage).toStrictEqual({
@@ -232,7 +232,7 @@ describe(takeResourceRevision, () => {
     await seedContentBlob(resource.id, serializedContent);
     await takeResourceRevision(ctx, resource, SnapshotReason.Automatic);
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   // The triggers that take one before overwriting a draft reach a resource created and never saved exactly

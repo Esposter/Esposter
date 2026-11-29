@@ -33,7 +33,7 @@ import { DEVICE_ID_HEADER } from "#shared/services/realtime/constants";
 import { threadFollowTable } from "#src/services/message/threadFollow/constants";
 import { getThreadFollowEntry } from "#src/services/message/threadFollow/getThreadFollowEntry";
 import { getBlobName, getThumbnailBlobName } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   DatabaseEntityType,
   encodePageCursor,
@@ -180,7 +180,7 @@ describe("messageRouter", () => {
 
   afterEach(() => {
     for (const method of [...Object.values(roomObject), ...Object.values(userObject)]) method.mockReset();
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     vi.restoreAllMocks();
   });
 
@@ -456,7 +456,7 @@ describe("messageRouter", () => {
     await messageCaller.deleteMessage({ id: messageId, roomId });
 
     expect(roomObject.deleteMessage).toHaveBeenCalledExactlyOnceWith(messageId, { userId });
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion)).toStrictEqual([
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)).toStrictEqual([
       {
         blobNames: [getBlobName(`${roomId}/${file.id}`, filename), getThumbnailBlobName(roomId, file.id)],
         storageBucket: StorageBucket.MessageAssets,
@@ -473,7 +473,7 @@ describe("messageRouter", () => {
     await expect(messageCaller.deleteMessage({ id: messageId, roomId })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new NotFoundError(DatabaseEntityType.Message, JSON.stringify(deleteMessageInputSchema.parse({ id: messageId, roomId }))).message}]`,
     );
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion)).toBeUndefined();
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)).toBeUndefined();
   });
 
   test("pins the message and writes a pin line that points at it", async () => {

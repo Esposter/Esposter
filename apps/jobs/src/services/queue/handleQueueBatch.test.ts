@@ -2,7 +2,7 @@ import { createQueueMessage } from "#src/services/queue/createQueueMessage.test"
 import { handleQueueBatch } from "#src/services/queue/handleQueueBatch";
 import { QueueJobHandlerMap } from "#src/services/queue/QueueJobHandlerMap";
 import { getBucket } from "#src/services/storage/getBucket";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import { clearMockBuckets, disposeMockBuckets, MockJobQueue, openMockBuckets } from "@esposter/db-mock/workers";
 import {
   CloudflareAssetType,
@@ -46,7 +46,7 @@ describe(handleQueueBatch, () => {
 
   afterEach(async () => {
     await clearMockBuckets();
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     vi.restoreAllMocks();
   });
 
@@ -107,7 +107,7 @@ describe(handleQueueBatch, () => {
     );
 
     expect(handlerSpy).not.toHaveBeenCalled();
-    expect(MockJobQueueDatabase.get(QueueJob.DeleteAccount)).toStrictEqual([{ attempt: 1, userId }]);
+    expect(QueueJobMessagesMap.get(QueueJob.DeleteAccount)).toStrictEqual([{ attempt: 1, userId }]);
     const quarantined = await getBucket(StorageBucket.UserAssets).get(
       `quarantine/${deleteAccountQueueName}/${poisonMessage.id}.json`,
     );
@@ -137,7 +137,7 @@ describe(handleQueueBatch, () => {
     expect(failedMessage.retry).toHaveBeenCalledExactlyOnceWith();
     expect(failedMessage.ack).not.toHaveBeenCalled();
     expect(resolvedMessage.ack).toHaveBeenCalledExactlyOnceWith();
-    expect(MockJobQueueDatabase.get(QueueJob.DeleteAccount)).toStrictEqual([{ attempt: 1, userId }]);
+    expect(QueueJobMessagesMap.get(QueueJob.DeleteAccount)).toStrictEqual([{ attempt: 1, userId }]);
   });
 
   // A queue this environment does not name is not one this Worker consumes, so no handler runs for its messages

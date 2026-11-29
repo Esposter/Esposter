@@ -10,7 +10,7 @@ import { createMockContext, getMockSession } from "#server/trpc/context.test";
 import { ASSET_DECISION_CLOCK_MARGIN_MS, ASSET_GRACE_MS } from "#shared/services/resource/constants";
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { deleteDirectory } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   getResourceFileBlobName,
   QueueJob,
@@ -96,7 +96,7 @@ describe(releaseResourceAssets, () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     await deleteDirectory(getMockBucket());
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockContext.db.delete(resourcesInResource);
     await mockContext.db.delete(storageLedgerInStorage);
     await mockContext.db.update(usersInAuth).set({ storageBytesUsed: 0 });
@@ -111,7 +111,7 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, [assetHash]);
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
     await expect(readAssetHashes()).resolves.toStrictEqual([{ assetHash }]);
   });
 
@@ -126,7 +126,7 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, assetHashes);
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   // A whiteboard image stores the hash of its file as a bare id, so the url scan that once counted it never saw it
@@ -139,7 +139,7 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, [assetHash]);
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   test("an asset only an older retained version names is kept", async () => {
@@ -152,7 +152,7 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, [assetHash]);
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   test("an asset no retained version names is deleted", async () => {
@@ -164,7 +164,7 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, [assetHash]);
 
-    expect(takeOne(MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
+    expect(takeOne(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
       blobNames: [getResourceFileBlobName(resource.id, assetHash)],
       decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),
       storageBucket: StorageBucket.ResourceAssets,
@@ -180,7 +180,7 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, [assetHash]);
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   // The deletion is published to the handler that deletes the blob and releases its ledger entry, which is where the
@@ -195,7 +195,7 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, assetHashes);
 
-    expect(takeOne(MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
+    expect(takeOne(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
       blobNames: [getResourceFileBlobName(resource.id, assetHash)],
       decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),
       storageBucket: StorageBucket.ResourceAssets,
@@ -210,6 +210,6 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, [assetHash]);
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 });

@@ -6,7 +6,6 @@ interface SchemaRow {
   name: string;
   sql: null | string;
 }
-
 // Every table a reset empties: the user tables and the FTS5 virtual tables, but not SQLite's own bookkeeping, the
 // Migrator's ledger, or the shadow tables a virtual table keeps for itself
 export const getEmptiableTableNames = async (database: MockD1Database): Promise<string[]> => {

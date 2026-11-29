@@ -35,7 +35,7 @@ import { roomTable } from "#src/services/message/room/constants";
 import { getRoomPatchEntry } from "#src/services/message/room/getRoomPatchEntry";
 import { readAllResourcePages } from "#src/services/resource/readAllResourcePages";
 import { deleteDirectory } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   appUsersInMessage,
   bansInMessage,
@@ -137,7 +137,7 @@ describe("roomRouter", () => {
     roomObjectReplies.clear();
     await deleteDirectory(getMessageAssets());
     await deleteDirectory(getPublicUserAssets());
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockContext.db.delete(friendsInSocial);
     await mockContext.db.delete(roomsInMessage);
   });
@@ -344,7 +344,7 @@ describe("roomRouter", () => {
       Temporal.Instant.fromEpochMilliseconds(seededBlob.uploaded.getTime() + WRITE_PRESIGNED_URL_DURATION_MS + 1),
     );
     const data = await roomCaller.updateRoom({ id: newRoom.id, image: "" });
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion);
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 
     expect(data.image).toBe("");
@@ -374,7 +374,7 @@ describe("roomRouter", () => {
     });
     await roomCaller.updateRoom({ id: newRoom.id, image: replacementPublicUrl });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
     await expect(getPublicUserAssets().head(blobName)).resolves.not.toBeNull();
   });
 
@@ -396,10 +396,10 @@ describe("roomRouter", () => {
     await uploadPublicUserAssetBlob(freshBlobName);
     // The other admin's save landed first, so the row already points at the fresh avatar
     await roomCaller.updateRoom({ id: newRoom.id, image: freshUrl });
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await roomCaller.updateRoom({ id: newRoom.id, image: staleUrl, name: updatedName });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
     await expect(getPublicUserAssets().head(freshBlobName)).resolves.not.toBeNull();
   });
 
@@ -427,7 +427,7 @@ describe("roomRouter", () => {
       Temporal.Instant.fromEpochMilliseconds(inFlightBlob.uploaded.getTime() + WRITE_PRESIGNED_URL_DURATION_MS),
     );
     await roomCaller.updateRoom({ id: newRoom.id, image: "" });
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion);
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 
     expect(takeOne(blobDeletionEvents) as BlobDeletionQueueMessage).toStrictEqual({
@@ -448,7 +448,7 @@ describe("roomRouter", () => {
     await roomCaller.updateRoom({ id: newRoom.id, image: craftedImage });
     await roomCaller.updateRoom({ id: newRoom.id, image: "" });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   // A save that carries back the url it loaded with replaced nothing, so it must sweep nothing — otherwise a
@@ -461,10 +461,10 @@ describe("roomRouter", () => {
     const blobName = getBlobName(publicUrl);
     await uploadPublicUserAssetBlob(blobName);
     await roomCaller.updateRoom({ id: newRoom.id, image: publicUrl });
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await roomCaller.updateRoom({ id: newRoom.id, image: publicUrl, name });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   test("updates", async () => {
@@ -634,7 +634,7 @@ describe("roomRouter", () => {
     for (const blobNameChunk of chunk(blobNames, 50))
       await Promise.all(blobNameChunk.map((blobName) => putBlob(blobName)));
     await roomCaller.deleteRoom(newRoom.id);
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion);
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 
     expect(blobDeletionEvents).toHaveLength(1);
@@ -651,7 +651,7 @@ describe("roomRouter", () => {
     const blobName = `rooms/${newRoom.id}/ProfileImage/${v7()}`;
     await getPublicUserAssets().put(blobName, Buffer.alloc(0));
     await roomCaller.deleteRoom(newRoom.id);
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion);
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 
     // Profile images stay a resolved list, since they are a handful. The room's attachments go out as the prefix event

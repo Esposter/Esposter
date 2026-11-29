@@ -1,6 +1,6 @@
 import type { QueueJob, QueueProducer } from "@esposter/db-schema";
 
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import { getOrCreate } from "@esposter/shared";
 import { describe } from "vitest";
 
@@ -15,7 +15,7 @@ export class MockJobQueue implements QueueProducer<unknown> {
   }
 
   send(body: unknown): Promise<unknown> {
-    getOrCreate(MockJobQueueDatabase, this.job, () => []).push(body);
+    getOrCreate(QueueJobMessagesMap, this.job, () => []).push(body);
     return Promise.resolve();
   }
 }

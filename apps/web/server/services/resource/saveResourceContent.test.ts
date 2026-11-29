@@ -27,7 +27,7 @@ import {
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
 import { deleteDirectory, getContentBlobName, reconcileStorageLedgerEntry } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   getResourceFileBlobName,
   QueueJob,
@@ -198,7 +198,7 @@ describe(saveResourceContent, () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     await deleteDirectory(getMockBucket());
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     userObjectCalls.length = 0;
     await mockContext.db.delete(resourcesInResource);
     // The ledger is keyed by user, not by resource, so it outlives the rows above — and every test here saves
@@ -524,7 +524,7 @@ describe(saveResourceContent, () => {
     await saveResourceContent(ctx, { content: createWebpageContent(webpage.id, [assetHash]), resource: webpage });
 
     await expect(readWorkingAssetHashes(webpage.id)).resolves.toStrictEqual([assetHash]);
-    expect(takeOne(MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
+    expect(takeOne(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
       blobNames: [getResourceFileBlobName(webpage.id, otherAssetHash)],
       decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),
       storageBucket: StorageBucket.ResourceAssets,

@@ -14,11 +14,10 @@ import { join } from "node:path";
 // An exit event, so this is what keeps those folders from piling up in the temporary folder
 // A template is removed once no run has read it for its age. A worktree on another lockfile may still read a template
 // That this checkout's runs no longer use, so the age is the template's last use, which a read renews, and not its key
-const isUnusedTemplate = (path: string) => {
+const checkIsUnusedTemplate = (path: string) => {
   const modifiedMilliseconds = statSync(path, { throwIfNoEntry: false })?.mtimeMs;
   return modifiedMilliseconds !== undefined && Date.now() - modifiedMilliseconds > TEMPLATE_UNUSED_MILLISECONDS;
 };
-
 // On Windows a database's files stay locked while the Miniflare process that opened them runs, which can outlive the
 // Test process that started it. A locked entry is left for a later run to remove once it unlocks, rather than failing
 // The file that happened to make the next copy
@@ -26,7 +25,7 @@ const removeEntry = (path: string) => {
   getResult(() => {
     rmSync(path, { force: true, recursive: true });
   }).match(noop, (error) => {
-    console.warn(`Kept ${path}, which a later run removes once nothing holds it open`, error);
+    console.error(`Kept ${path}, which a later run removes once nothing holds it open`, error);
   });
 };
 
@@ -36,6 +35,6 @@ export const removeAbandonedEntries = (): void => {
     const processId = Number(PROCESS_ENTRY_REGEX.exec(entry)?.groups?.processId);
     if (processId) {
       if (!checkIsProcessRunning(processId)) removeEntry(path);
-    } else if (TEMPLATE_KEY_REGEX.test(entry) && isUnusedTemplate(path)) removeEntry(path);
+    } else if (TEMPLATE_KEY_REGEX.test(entry) && checkIsUnusedTemplate(path)) removeEntry(path);
   }
 };

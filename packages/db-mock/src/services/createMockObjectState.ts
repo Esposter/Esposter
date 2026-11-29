@@ -1,15 +1,9 @@
-import type { MockObjectCursor } from "#src/models/MockObjectCursor";
 import type { MockObjectSocket } from "#src/models/MockObjectSocket";
 import type { MockObjectState } from "#src/models/MockObjectState";
 
+import { createCursor } from "#src/services/createCursor";
 import { getResult } from "@esposter/shared";
 import { DatabaseSync } from "node:sqlite";
-
-// The rows of a statement as the driver reads them: one at a time, whole, or as arrays of column values
-const createCursor = (rows: unknown[]): MockObjectCursor => {
-  const iterator = rows[Symbol.iterator]();
-  return { next: () => iterator.next(), toArray: () => rows };
-};
 
 // The state a Durable Object runs on, for a test in any suite. The SQLite is a real in-memory database, behind the
 // SqlStorage shape the runtime gives an object. The socket registry answers getWebSockets and getTags as the

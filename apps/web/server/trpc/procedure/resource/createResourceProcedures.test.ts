@@ -54,7 +54,7 @@ import { createEmptySurvey } from "#shared/services/resource/survey/createEmptyS
 import { createEmptyTodoList } from "#shared/services/resource/todoList/createEmptyTodoList";
 import { createEmptyWhiteboard } from "#shared/services/resource/whiteboard/createEmptyWhiteboard";
 import { deleteDirectory, getContentBlobName, readJsonBlob } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   DatabaseEntityType,
   getResourceFilesDirectoryName,
@@ -308,7 +308,7 @@ describe(createResourceProcedures, () => {
   afterEach(async () => {
     vi.useRealTimers();
     await deleteDirectory(getMockBucket());
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     // Cascade removes any resourcePublications, activity and view rows too
     await mockContext.db.delete(resourcesInResource);
     await mockContext.db.delete(storageLedgerInStorage);
@@ -650,7 +650,7 @@ describe(createResourceProcedures, () => {
       orderBy: { channel: "desc" },
       where: { resourceId: { eq: newResource.id } },
     });
-    const publishedEventCount = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion)?.length ?? 0;
+    const publishedEventCount = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)?.length ?? 0;
 
     // The premise: the published version deduplicated against the revision's object
     expect(publishedVersion).toStrictEqual(revisionVersion);
@@ -666,7 +666,7 @@ describe(createResourceProcedures, () => {
     );
     await expect(resourceCaller.readSnapshotHistory({ id: newResource.id })).resolves.toHaveLength(1);
     // The revision still names the object, so the unpublish publishes no deletion for it
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion)?.slice(publishedEventCount) ?? [];
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)?.slice(publishedEventCount) ?? [];
 
     expect(blobDeletionEvents).toStrictEqual([]);
   });
@@ -717,11 +717,11 @@ describe(createResourceProcedures, () => {
     expect.hasAssertions();
 
     const newResource = await dashboardCaller.createResource({ name });
-    const publishedEventCount = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion)?.length ?? 0;
+    const publishedEventCount = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)?.length ?? 0;
 
     await dashboardCaller.unpublishResource({ id: newResource.id });
 
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion)?.length ?? 0).toBe(publishedEventCount);
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)?.length ?? 0).toBe(publishedEventCount);
   });
 
   // The published version's objects are swept out from under its row, which the read answers as an absent version
@@ -1051,7 +1051,7 @@ describe(createResourceProcedures, () => {
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(upload.uploaded.getTime() + ASSET_GRACE_MS));
 
     await webpageCaller.deleteFile({ blobPath: hash, id: newResource.id });
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion) ?? [];
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion) ?? [];
 
     expect(blobDeletionEvents).toStrictEqual([
       {
@@ -1272,7 +1272,7 @@ describe(createResourceProcedures, () => {
 
         await caller.deleteFile({ blobPath: hash, id: newResource.id });
 
-        expect(MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion)).toStrictEqual([
+        expect(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)).toStrictEqual([
           {
             blobNames: [blobName],
             decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),

@@ -7,7 +7,7 @@ import type {
 } from "@cloudflare/workers-types";
 import type { QueueJob } from "@esposter/db-schema";
 
-import { MockJobQueueDatabase } from "#src/services/MockJobQueueDatabase";
+import { QueueJobMessagesMap } from "#src/services/QueueJobMessagesMap";
 import { getOrCreate } from "@esposter/shared";
 
 // The producer binding's own `Queue` interface, so the double is what `getJobQueue` returns.
@@ -35,6 +35,6 @@ export class MockJobQueue implements Queue {
   }
 
   #record(body: unknown) {
-    getOrCreate(MockJobQueueDatabase, this.job, () => []).push(body);
+    getOrCreate(QueueJobMessagesMap, this.job, () => []).push(body);
   }
 }

@@ -7,7 +7,7 @@ describe(createMockObjectState, () => {
   test("transactionSync rolls back the writes of a closure that throws", () => {
     expect.hasAssertions();
 
-    const state = createMockObjectState("room");
+    const state = createMockObjectState("");
     state.database.exec("create table counter (value integer)");
 
     expect(() =>

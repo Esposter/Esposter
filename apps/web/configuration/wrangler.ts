@@ -1,4 +1,5 @@
 import { Environment } from "#shared/models/environment/Environment";
+import { CORE_BINDING } from "@esposter/configuration/constants";
 
 import { CloudflareAssetType } from "../../../packages/db-schema/src/models/cloudflare/CloudflareAssetType.ts";
 import { CloudflareDatabaseRole } from "../../../packages/db-schema/src/models/cloudflare/CloudflareDatabaseRole.ts";
@@ -55,7 +56,7 @@ export const getEnvironmentWrangler = (environment: CloudflareEnvironment) => {
     account_id: CLOUDFLARE_ACCOUNT_ID,
     d1_databases: [
       {
-        binding: "CORE",
+        binding: CORE_BINDING,
         database_id: CloudflareCoreDatabaseIdMap[environment],
         database_name: getCloudflareResourceName(
           environment,

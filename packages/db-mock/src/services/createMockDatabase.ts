@@ -1,17 +1,15 @@
 import type { MockDatabase } from "#src/models/MockDatabase";
 
 import { env } from "#src/cloudflareWorkers";
-import { CORE_BINDING } from "#src/services/constants";
+import { MOCK_WORKER_MANIFEST } from "#src/services/constants";
 import { emptyD1Database } from "#src/services/emptyD1Database";
 import { emptyR2Bucket } from "#src/services/emptyR2Bucket";
 import { getMockBindings } from "#src/services/getMockBindings";
+import { CORE_BINDING } from "@esposter/configuration/constants";
 import { relations, StorageBucket } from "@esposter/db-schema";
 import { drizzle } from "drizzle-orm/d1";
 import { migrate } from "drizzle-orm/d1/migrator";
 import { Miniflare } from "miniflare";
-
-// The Worker has no code of its own here, so its entry module only has to exist; the bindings are what a test uses
-const MOCK_WORKER_MODULE = "export default {};";
 
 // One Miniflare instance per call. The migrations are applied from their folder, the same SQL production runs. A
 // Persisted root keeps the database on disk under its `d1` folder, so the dev seed writes the file a dev server opens
@@ -29,7 +27,7 @@ export const createMockDatabase = async (
           // Own fallback uses, is the one every clock accepts
           compatibilityDate: "2000-01-01",
           env: getMockBindings(),
-          manifest: { mainModule: "index.js", modules: { "index.js": { contents: MOCK_WORKER_MODULE, type: "esm" } } },
+          manifest: MOCK_WORKER_MANIFEST,
           name: "db-mock",
         },
       },

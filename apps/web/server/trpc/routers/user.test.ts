@@ -33,7 +33,7 @@ import { TEST_ORIGIN } from "#shared/services/pageBuilder/constants.test";
 import { userSettingsTable } from "#src/services/message/user/settings/constants";
 import { getUpdateUserSettingsEntry } from "#src/services/message/user/settings/getUpdateUserSettingsEntry";
 import { deleteDirectory } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   DatabaseEntityType,
   dataExportsInUser,
@@ -94,7 +94,7 @@ describe("userRouter", () => {
   // An accepted delete has ended the caller's sessions, marked the account and published the sweep once
   const expectAccountDeleted = async () => {
     const user = await mockContext.db.query.usersInAuth.findFirst({ where: { id: { eq: userId } } });
-    const deleteAccountEvents = MockJobQueueDatabase.get(QueueJob.DeleteAccount);
+    const deleteAccountEvents = QueueJobMessagesMap.get(QueueJob.DeleteAccount);
     assert.exists(deleteAccountEvents);
 
     await expect(
@@ -135,7 +135,7 @@ describe("userRouter", () => {
     getMockRevokeSession().mockReset();
     await deleteDirectory(getMockBucket());
     await deleteDirectory(getPublicUserAssets());
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockContext.db.delete(dataExportsInUser);
     await mockContext.db.delete(userStatusesInMessage);
     userObjectCalls.length = 0;
@@ -182,7 +182,7 @@ describe("userRouter", () => {
 
     const sessions = await mockContext.db.query.sessionsInAuth.findMany({ where: { userId: { eq: userId } } });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
     expect(sessions.map(({ id }) => id)).toStrictEqual([otherSession.id]);
   });
 
@@ -486,7 +486,7 @@ describe("userRouter", () => {
     // Never listed, and never reclaimed on a guess either — nothing is published for a name this router did
     // Not mint
     expect(callBackgrounds).toStrictEqual([]);
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   test("readCallBackgrounds drops a slot over the size cap and reclaims it", async () => {
@@ -494,7 +494,7 @@ describe("userRouter", () => {
 
     await seedSlots(userId, [0], MAX_CALL_BACKGROUND_SIZE_BYTES + 1);
     const callBackgrounds = await caller.readCallBackgrounds();
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion);
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 
     expect(callBackgrounds).toStrictEqual([]);
@@ -568,7 +568,7 @@ describe("userRouter", () => {
 
     await seedSlots(userId, [0], size);
     await caller.deleteCallBackground({ slot: 0 });
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion);
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 
     // The bound is what stops a redelivered delete taking the image that replaced the one it named
@@ -583,7 +583,7 @@ describe("userRouter", () => {
     expect.hasAssertions();
 
     const dataExport = await caller.requestDataExport();
-    const dataExportEvents = MockJobQueueDatabase.get(QueueJob.ExportUserData);
+    const dataExportEvents = QueueJobMessagesMap.get(QueueJob.ExportUserData);
     assert.exists(dataExportEvents);
 
     expect(dataExport.status).toBe(DataExportStatus.Queued);
@@ -599,7 +599,7 @@ describe("userRouter", () => {
     const secondDataExport = await caller.requestDataExport();
 
     expect(secondDataExport).toStrictEqual(firstDataExport);
-    expect(MockJobQueueDatabase.get(QueueJob.ExportUserData)).toHaveLength(1);
+    expect(QueueJobMessagesMap.get(QueueJob.ExportUserData)).toHaveLength(1);
   });
 
   // The row is deleted when its event is refused, so a retry queues a new export rather than returning one that
@@ -617,7 +617,7 @@ describe("userRouter", () => {
     const dataExport = await caller.requestDataExport();
 
     expect(dataExport.status).toBe(DataExportStatus.Queued);
-    expect(MockJobQueueDatabase.get(QueueJob.ExportUserData)).toHaveLength(1);
+    expect(QueueJobMessagesMap.get(QueueJob.ExportUserData)).toHaveLength(1);
   });
 
   test("readDataExport returns the export being built", async () => {

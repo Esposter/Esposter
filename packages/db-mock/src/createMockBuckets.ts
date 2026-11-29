@@ -1,5 +1,7 @@
 import type { R2Bucket } from "@cloudflare/workers-types";
 
+import { MOCK_WORKER_MANIFEST } from "#src/services/constants";
+import { createR2Bindings } from "#src/services/createR2Bindings";
 import { Miniflare } from "miniflare";
 
 // In-memory R2 buckets, one per name, the bindings a Worker gets, all served by one Miniflare instance under each
@@ -12,14 +14,8 @@ export const createMockBuckets = async <BucketName extends string>(
       {
         config: {
           compatibilityDate: "2026-01-01",
-          env: Object.fromEntries(
-            bucketNames.map((bucketName) => [bucketName, { name: bucketName, type: "r2" as const }]),
-          ),
-          manifest: {
-            mainModule: "index.js",
-            modules: { "index.js": { contents: "export default {}", type: "esm" } },
-            modulesRoot: "/",
-          },
+          env: createR2Bindings(bucketNames),
+          manifest: { ...MOCK_WORKER_MANIFEST, modulesRoot: "/" },
           name: "mock-buckets",
         },
       },

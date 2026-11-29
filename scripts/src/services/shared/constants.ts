@@ -2,7 +2,7 @@
    would otherwise infer; the escape is the sequence's opener; `isolatedDeclarations` demands the annotation */
 import type { Vector } from "#src/models/shared/Vector";
 
-import { KIBIBYTE } from "@esposter/configuration/constants";
+import { KIBIBYTE, LOCKFILE } from "@esposter/configuration/constants";
 import { findRepositoryRoot } from "@esposter/shared-node/find-repository-root";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -68,10 +68,6 @@ export const FETCH_TIMEOUT_MS: number = Temporal.Duration.from({ seconds: 10 }).
 export const FETCH_JSON_MAX_BYTES: number = 128 * 1024 * 1024;
 export const SECONDS_PER_MINUTE: number = Temporal.Duration.from({ minutes: 1 }).total("seconds");
 export const MILLISECONDS_PER_MINUTE: number = SECONDS_PER_MINUTE * 1000;
-// `pnpm`'s lockfile, at the repository root. Named here because three unrelated scripts address it — the lockfile
-// Conflict resolver, the outdated report parses it, its benchmark reads it — and a literal repeated per consumer is one
-// Rename away from a script that reads a file that no longer exists.
-const LOCKFILE = "pnpm-lock.yaml";
 // The empty tree, the same in every repository: a commit pointing at it carries its message alone, and as an attribute
 // Source it reads no `.gitattributes`, so git writes and reads bytes as they are
 export const EMPTY_TREE_SHA = "4b825dc642cb6eb9a060e54bf8d69288fbee4904";

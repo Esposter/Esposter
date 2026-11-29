@@ -16,7 +16,7 @@ import { DEVICE_ID_HEADER } from "#shared/services/realtime/constants";
 import { roomEmojiTable } from "#src/services/message/room/overlay/constants";
 import { getRoomEmojiPatchEntry } from "#src/services/message/room/overlay/getRoomEmojiPatchEntry";
 import { getRowsPerStatement } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   DatabaseEntityType,
   getRoomEmojiBlobName,
@@ -263,7 +263,7 @@ describe("emojiRouter", () => {
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
     const roomEmoji = await createRoomEmoji();
     const deletedRoomEmoji = await roomEmojiCaller.deleteRoomEmoji({ id: roomEmoji.id, roomId });
-    const blobDeletionEvents = MockJobQueueDatabase.get(QueueJob.ProcessBlobDeletion);
+    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 
     const roomEmojis = await roomEmojiCaller.readRoomEmojis({ roomId });

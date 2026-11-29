@@ -63,13 +63,13 @@ describe(createMockDb, () => {
       ).version;
     const initialVersion = await readVersion();
 
-    await mockDatabase.db.update(usersInAuth).set({ name: "renamed" }).where(eq(usersInAuth.id, userId));
+    await mockDatabase.db.update(usersInAuth).set({ name: "a" }).where(eq(usersInAuth.id, userId));
     const updatedVersion = await readVersion();
 
     await mockDatabase.db
       .insert(usersInAuth)
-      .values({ email: `${userId}@example.com`, emailVerified: false, id: userId, name: "upserted" })
-      .onConflictDoUpdate({ set: { name: "upserted" }, target: usersInAuth.id });
+      .values({ email: `${userId}@example.com`, emailVerified: false, id: userId, name: "b" })
+      .onConflictDoUpdate({ set: { name: "b" }, target: usersInAuth.id });
 
     expect([initialVersion, updatedVersion, await readVersion()]).toStrictEqual([0, 1, 2]);
   });
@@ -81,9 +81,9 @@ describe(createMockDb, () => {
 
     await insertUser(v7());
     await mockDatabase.coreDatabase.exec("CREATE VIRTUAL TABLE IF NOT EXISTS resetSearch USING fts5(body)");
-    await mockDatabase.coreDatabase.prepare("INSERT INTO resetSearch (body) VALUES ('before')").run();
+    await mockDatabase.coreDatabase.prepare("INSERT INTO resetSearch (body) VALUES ('')").run();
     const bucket = await mockDatabase.getBucket(StorageBucket.ClickerAssets);
-    await bucket.put("object", "value");
+    await bucket.put(" ", " ");
 
     await mockDatabase.reset();
 

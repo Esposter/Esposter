@@ -13,6 +13,8 @@ vi.mock(import("node:fs"), async (importOriginal) => {
 describe(removeAbandonedEntries, () => {
   // A process id no process holds, which the process check reads as gone
   const DEAD_PROCESS_ID = 2 ** 30;
+  // The clock the suite pins, sixty days past the epoch, so a stamp at the epoch is past the template's age
+  const PINNED_NOW = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1440 });
   let createdNames: string[];
 
   const createEntry = (name: string, modified: Date) => {
@@ -24,11 +26,13 @@ describe(removeAbandonedEntries, () => {
 
   beforeEach(() => {
     createdNames = [];
+    vi.useFakeTimers({ now: PINNED_NOW, toFake: ["Date"] });
   });
 
   afterEach(() => {
     vi.mocked(rmSync).mockReset();
     vi.restoreAllMocks();
+    vi.useRealTimers();
     for (const name of createdNames) rmSync(join(TEMPLATE_ROOT, name), { force: true, recursive: true });
   });
 
@@ -37,12 +41,12 @@ describe(removeAbandonedEntries, () => {
   test("removes a copy or build of an exited process and a template unused past its age, and keeps the rest", () => {
     expect.hasAssertions();
 
-    const now = new Date();
+    const recent = new Date(PINNED_NOW.subtract({ hours: 24 }).epochMilliseconds);
     const staleTemplate = createHash("sha256").update("").digest("hex");
     const recentTemplate = createHash("sha256").update(" ").digest("hex");
     const removed = [`${COPY_PREFIX}-${DEAD_PROCESS_ID}-a`, `${BUILD_PREFIX}-${DEAD_PROCESS_ID}-a`, staleTemplate];
     const kept = [`${BUILD_PREFIX}-${process.pid}-a`, recentTemplate];
-    for (const name of [...removed, ...kept]) createEntry(name, name === staleTemplate ? new Date(0) : now);
+    for (const name of [...removed, ...kept]) createEntry(name, name === staleTemplate ? new Date(0) : recent);
 
     removeAbandonedEntries();
 
@@ -55,13 +59,13 @@ describe(removeAbandonedEntries, () => {
 
     const name = `${COPY_PREFIX}-${DEAD_PROCESS_ID}-a`;
     const path = join(TEMPLATE_ROOT, name);
-    createEntry(name, new Date());
+    createEntry(name, new Date(0));
     const removeEntry = vi.mocked(rmSync).getMockImplementation();
     vi.mocked(rmSync).mockImplementation((target, options) => {
       if (target === path) throw new Error(" ");
       removeEntry?.(target, options);
     });
-    vi.spyOn(console, "warn").mockReturnValue(undefined);
+    vi.spyOn(console, "error").mockReturnValue(undefined);
 
     expect(() => {
       removeAbandonedEntries();

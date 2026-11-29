@@ -7,7 +7,7 @@ import { setupMockStorageBucket } from "#server/services/storage/setupMockStorag
 import { createMockContext, getMockSession } from "#server/trpc/context.test";
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { deleteDirectory, listBlobNames } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   getResourceFileBlobName,
   resourcesInResource,
@@ -48,7 +48,7 @@ describe(writeSnapshotVersion, () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     await deleteDirectory(getMockBucket());
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockContext.db.delete(resourcesInResource);
     await mockContext.db.delete(storageLedgerInStorage);
     await mockContext.db.update(usersInAuth).set({ storageBytesUsed: 0 });

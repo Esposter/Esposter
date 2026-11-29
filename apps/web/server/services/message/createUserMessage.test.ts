@@ -9,7 +9,7 @@ import { readThreadFollows } from "#server/services/message/thread/readThreadFol
 import { upsertThreadUnfollow } from "#server/services/message/thread/upsertThreadUnfollow";
 import { createMockAuthSession, createMockContext, getMockSession } from "#server/trpc/context.test";
 import { createThreadFollow } from "@esposter/db";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   MessageType,
   RoomPermission,
@@ -58,7 +58,7 @@ describe(createUserMessage, () => {
     vi.restoreAllMocks();
     roomObject.createMessage.mockReset();
     roomObject.readMessagesByIds.mockReset();
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockContext.db.delete(roomsInMessage);
   });
 

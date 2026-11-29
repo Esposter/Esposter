@@ -33,7 +33,7 @@ The Workers test doubles are the `@esposter/db-mock/workers` entry, not the main
 | -------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `openMockBuckets`                | function | Opens the R2 buckets a suite touches in one Miniflare instance. `clearMockBuckets` empties them between tests and `disposeMockBuckets` disposes them |
 | `getBucket`                      | function | The R2 bucket a suite opened for a storage bucket, as the Worker binding would read it. Throws when the suite never opened it                        |
-| `getJobQueue`                    | function | A job queue double that records each message sent to it in `MockJobQueueDatabase`, which the main entry exports                                      |
+| `getJobQueue`                    | function | A job queue double that records each message sent to it in `QueueJobMessagesMap`, which the main entry exports                                       |
 | `getRoomObject`, `getUserObject` | function | A room or person object stub that records each RPC in `roomObjectCalls` or `userObjectCalls` and answers from the scripted replies                   |
 | `createUser`                     | function | A user row for a suite that seeds one                                                                                                                |
 | `readWranglerConfiguration`      | function | A Worker's `wrangler.jsonc` as an object, read through the trailing commas the formatter keeps                                                       |

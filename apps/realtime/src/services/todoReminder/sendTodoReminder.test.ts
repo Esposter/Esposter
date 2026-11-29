@@ -3,7 +3,7 @@ import type { Database } from "@esposter/db-schema";
 import { getBucket } from "#src/services/storage/getBucket";
 import { sendTodoReminder } from "#src/services/todoReminder/sendTodoReminder";
 import { getContentBlobName, writeJsonBlob } from "@esposter/db";
-import { createMockDb, MockJobQueueDatabase } from "@esposter/db-mock";
+import { createMockDb, QueueJobMessagesMap } from "@esposter/db-mock";
 import { clearMockBuckets, createUser, disposeMockBuckets, openMockBuckets } from "@esposter/db-mock/workers";
 import {
   AppNotificationType,
@@ -52,7 +52,7 @@ describe(sendTodoReminder, () => {
 
   afterEach(async () => {
     await clearMockBuckets();
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockDb.delete(resourcesInResource);
   });
 
@@ -69,7 +69,7 @@ describe(sendTodoReminder, () => {
     await seedContent(resource.id, [{ dueAt: dueAt.toISOString(), id: itemId, name }]);
     await sendTodoReminder({ dueAt, itemId, resourceId: resource.id });
 
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessNotification)).toStrictEqual([
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
       { itemName: name, resourceId: resource.id, type: AppNotificationType.TodoReminder, userId },
     ]);
   });
@@ -79,7 +79,7 @@ describe(sendTodoReminder, () => {
 
     await sendTodoReminder({ dueAt, itemId: v7(), resourceId: v7() });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   test("skips when the item was deleted", async () => {
@@ -89,7 +89,7 @@ describe(sendTodoReminder, () => {
     await seedContent(resource.id, []);
     await sendTodoReminder({ dueAt, itemId: v7(), resourceId: resource.id });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   test("skips when the item was re-dated", async () => {
@@ -101,7 +101,7 @@ describe(sendTodoReminder, () => {
     await seedContent(resource.id, [{ dueAt: reDatedAt.toISOString(), id: itemId, name }]);
     await sendTodoReminder({ dueAt, itemId, resourceId: resource.id });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   // Completing a todo cancels nothing already scheduled, so the reminder has to find out when it fires
@@ -115,6 +115,6 @@ describe(sendTodoReminder, () => {
     ]);
     await sendTodoReminder({ dueAt, itemId, resourceId: resource.id });
 
-    expect(MockJobQueueDatabase.size).toBe(0);
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 });

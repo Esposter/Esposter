@@ -20,7 +20,7 @@ import { observeWakes, verifyWakes } from "#src/services/durableObject/wakeCheck
 import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
 import { sendTodoReminder } from "#src/services/todoReminder/sendTodoReminder";
 import { toPage } from "@esposter/db";
-import { createMockDb, createMockObjectState, MockJobQueueDatabase } from "@esposter/db-mock";
+import { createMockDb, createMockObjectState, QueueJobMessagesMap } from "@esposter/db-mock";
 import { createUser } from "@esposter/db-mock/workers";
 import {
   AppNotificationType,
@@ -214,7 +214,7 @@ describe(UserObject, () => {
     vi.useRealTimers();
     roomStubs.clear();
     topicStubs.clear();
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockDatabase.reset();
   });
 
@@ -348,7 +348,7 @@ describe(UserObject, () => {
     await object.alarm();
     await object.alarm();
 
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessNotification)).toStrictEqual([
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
       { roomId, text: "due", type: AppNotificationType.Reminder, userId },
     ]);
     await expect(object.readReminders(firstPage)).resolves.toHaveLength(1);
@@ -357,7 +357,7 @@ describe(UserObject, () => {
     vi.setSystemTime(laterRunAt);
     await object.alarm();
 
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessNotification)).toStrictEqual([
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
       { roomId, text: "due", type: AppNotificationType.Reminder, userId },
       { roomId, text: "later", type: AppNotificationType.Reminder, userId },
     ]);
@@ -425,7 +425,7 @@ describe(UserObject, () => {
     vi.setSystemTime(dueAt);
     await object.alarm();
 
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessNotification) ?? []).toStrictEqual([]);
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification) ?? []).toStrictEqual([]);
     await expect(object.readReminders(firstPage)).resolves.toStrictEqual([]);
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(TOMBSTONE_RETENTION_MS);
   });
@@ -518,7 +518,7 @@ describe(UserObject, () => {
     vi.setSystemTime(laterRunAt);
     await object.alarm();
 
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessNotification)).toStrictEqual([
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
       { roomId, text: "kept", type: AppNotificationType.Reminder, userId },
     ]);
   });

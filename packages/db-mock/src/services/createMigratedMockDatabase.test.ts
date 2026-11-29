@@ -2,7 +2,7 @@ import type { MockDatabase } from "#src/models/MockDatabase";
 
 import { createMigratedMockDatabase } from "#src/services/createMigratedMockDatabase";
 import { getMigrationsDirectory } from "#src/services/getMigrationsDirectory";
-import { usersInAuth } from "@esposter/db-schema";
+import { CloudflareDatabaseRole, usersInAuth } from "@esposter/db-schema";
 import { v7 } from "uuid";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -12,7 +12,7 @@ describe(createMigratedMockDatabase, () => {
 
   // Building the template is the first copy's cost, which a test's own timeout would count
   beforeAll(async () => {
-    const coreMigrationsDirectory = getMigrationsDirectory("core");
+    const coreMigrationsDirectory = getMigrationsDirectory(CloudflareDatabaseRole.Core);
     firstDatabase = await createMigratedMockDatabase(coreMigrationsDirectory);
     secondDatabase = await createMigratedMockDatabase(coreMigrationsDirectory);
   });

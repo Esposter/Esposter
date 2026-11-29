@@ -2,7 +2,7 @@ import { MAX_DEAD_LETTER_ATTEMPTS } from "#src/services/queue/constants";
 import { createQueueMessage } from "#src/services/queue/createQueueMessage.test";
 import { handleDeadLetterMessage } from "#src/services/queue/handleDeadLetterMessage";
 import { getBucket } from "#src/services/storage/getBucket";
-import { MockJobQueueDatabase } from "@esposter/db-mock";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import { clearMockBuckets, disposeMockBuckets, openMockBuckets } from "@esposter/db-mock/workers";
 import {
   CloudflareAssetType,
@@ -40,7 +40,7 @@ describe(handleDeadLetterMessage, () => {
 
   afterEach(async () => {
     await clearMockBuckets();
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     vi.restoreAllMocks();
   });
 
@@ -57,7 +57,7 @@ describe(handleDeadLetterMessage, () => {
       sourceQueueName,
     );
 
-    expect(MockJobQueueDatabase.get(QueueJob.DeleteAccount)).toStrictEqual([
+    expect(QueueJobMessagesMap.get(QueueJob.DeleteAccount)).toStrictEqual([
       { attempt: MAX_DEAD_LETTER_ATTEMPTS, userId },
     ]);
     await expect(readQuarantine()).resolves.toBeUndefined();
@@ -69,7 +69,7 @@ describe(handleDeadLetterMessage, () => {
     const body = { attempt: MAX_DEAD_LETTER_ATTEMPTS, userId };
     await handleDeadLetterMessage(createQueueMessage(messageId, body), QueueJob.DeleteAccount, sourceQueueName);
 
-    expect(MockJobQueueDatabase.get(QueueJob.DeleteAccount)).toBeUndefined();
+    expect(QueueJobMessagesMap.get(QueueJob.DeleteAccount)).toBeUndefined();
     await expect(readQuarantine()).resolves.toBe(JSON.stringify(body));
   });
 
@@ -82,7 +82,7 @@ describe(handleDeadLetterMessage, () => {
     const finalDelivery = { ...createQueueMessage(messageId, body), attempts: DEAD_LETTER_CONSUMER_MAX_RETRIES };
     await handleDeadLetterMessage(finalDelivery, QueueJob.DeleteAccount, sourceQueueName);
 
-    expect(MockJobQueueDatabase.get(QueueJob.DeleteAccount)).toBeUndefined();
+    expect(QueueJobMessagesMap.get(QueueJob.DeleteAccount)).toBeUndefined();
     await expect(readQuarantine()).resolves.toBe(JSON.stringify(body));
   });
 
@@ -92,7 +92,7 @@ describe(handleDeadLetterMessage, () => {
     const body = { userId: 0 };
     await handleDeadLetterMessage(createQueueMessage(messageId, body), QueueJob.DeleteAccount, sourceQueueName);
 
-    expect(MockJobQueueDatabase.get(QueueJob.DeleteAccount)).toBeUndefined();
+    expect(QueueJobMessagesMap.get(QueueJob.DeleteAccount)).toBeUndefined();
     await expect(readQuarantine()).resolves.toBe(JSON.stringify(body));
   });
 

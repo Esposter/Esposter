@@ -67,6 +67,11 @@ export const BROWSER_TEST_GLOB = "**/*.browser.test.ts";
 // `pnpm` parses it at the start of every command, so a resolver handed a checkout where it still holds conflict
 // Markers is told to resolve it before anything else (`git` skill)
 export const WORKSPACE_FILE = "pnpm-workspace.yaml";
+// `pnpm`'s lockfile at the repository root. The scripts that resolve or read it and the mock database's template key
+// name it here, so a rename is one edit rather than a literal per consumer
+export const LOCKFILE = "pnpm-lock.yaml";
+// The binding name the Worker gives its D1 database, which the generated `wrangler.json` names and the mock binds too
+export const CORE_BINDING = "CORE";
 // The barrel every package with a source tree writes at the top of `src`, and the folder of Vue components it reads
 // From
 export const BARREL_FILE = "index.ts";

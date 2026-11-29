@@ -8,7 +8,7 @@ import { createSocket, readFrames } from "#src/services/durableObject/createMock
 import { observeWakes, verifyWakes } from "#src/services/durableObject/wakeCheck.test";
 import { ROOM_ACTIVITY_DELAY_MS, ROOM_MEMBER_REMOVED_CODE, WRITE_RETRY_DELAY_MS } from "#src/services/room/constants";
 import { getWokenTopics, toMergedPage } from "@esposter/db";
-import { createMockDb, createMockObjectState, MockJobQueueDatabase } from "@esposter/db-mock";
+import { createMockDb, createMockObjectState, QueueJobMessagesMap } from "@esposter/db-mock";
 import { createUser } from "@esposter/db-mock/workers";
 import {
   AppNotificationType,
@@ -228,7 +228,7 @@ describe(RoomObject, () => {
     vi.useRealTimers();
     userStubs.clear();
     topicPublishes.length = 0;
-    MockJobQueueDatabase.clear();
+    QueueJobMessagesMap.clear();
     await mockDatabase.reset();
   });
 
@@ -352,7 +352,7 @@ describe(RoomObject, () => {
     const message = await object.createWebhookMessage(input);
     await object.createWebhookMessage(input);
 
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessNotification)).toStrictEqual([
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
       {
         appUserId,
         message: { id: message.id, message: "from a hook", roomId, userId: null },
@@ -842,7 +842,7 @@ describe(RoomObject, () => {
     await object.alarm();
 
     const sentReply = takeOne(await object.readMessages({ cursor: START_PAGE_CURSOR, limit: 1 }));
-    expect(MockJobQueueDatabase.get(QueueJob.ProcessNotification)).toStrictEqual([
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
       {
         appUserId: undefined,
         message: { id: sentReply.id, message: "reply", roomId, userId },
