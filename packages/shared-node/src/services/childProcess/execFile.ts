@@ -4,7 +4,6 @@ import { withHiddenWindowFunction } from "#src/services/childProcess/withHiddenW
 import { execFile as execFileNode } from "node:child_process";
 import { promisify } from "node:util";
 
-// Typed as node's own function, so every overload still holds: the wrapper only adds an option.
 export const execFile: typeof execFileNode = withHiddenWindowFunction(execFileNode);
 // Node's own promisified form resolves `{ stdout, stderr }` through `promisify.custom`, which a plain wrapper would
 // Lose, leaving `promisify(execFile)` resolving stdout alone; the wrapper carries it over, the window hidden there too

@@ -2,15 +2,9 @@ import type { BenchmarkTestCase } from "#src/models/BenchmarkTestCase";
 
 import { buildBenchmarkFileReport } from "#src/services/buildBenchmarkFileReport";
 import { formatBenchmarkMarkdown } from "#src/services/formatBenchmarkMarkdown";
-import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
-import { writeFile } from "node:fs/promises";
+import { writeFileOrThrow } from "#src/services/writeBenchmarkReport/writeFileOrThrow";
 
 const TS_EXTENSION_REGEX = /\.ts$/u;
-
-const writeFileOrThrow = (path: string, contents: string): Promise<void> =>
-  getResultAsync(() => writeFile(path, contents)).match(noop, (error) => {
-    throw new InvalidOperationError(Operation.Create, path, error.message);
-  });
 // Writes a bench file's results as two artifacts colocated beside the source (Foo.bench.ts →
 // Foo.bench.json + Foo.bench.md), so each bench is scoped to its file the way its test is, rather than one
 // Merged report per package. No-op for a file Vitest ran that recorded no benchmarks (e.g. a shared bench

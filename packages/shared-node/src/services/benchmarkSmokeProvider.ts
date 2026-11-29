@@ -7,7 +7,6 @@ import { Bench } from "tinybench";
 // These options are spread last, over whatever a bench file passed.
 // So a heavier group's own counts cannot bring the minutes back.
 const SMOKE_RUN_OPTIONS = { iterations: 1, time: 0, warmup: false, warmupIterations: 0, warmupTime: 0 };
-
 // Vitest's benchmark provider for a run whose numbers nobody reads, which is every CI run.
 // Each registered bench runs once, so the run still proves every bench file loads and builds its fixtures.
 // Its tasks run too.

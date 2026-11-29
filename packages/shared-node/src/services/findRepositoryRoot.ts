@@ -5,7 +5,6 @@ import { dirname, join } from "node:path";
 // The workspace manifest's name, the same as @esposter/configuration's WORKSPACE_FILE. It is kept here as a literal
 // Because this package is published with no runtime dependency on the configuration package that owns the constant
 const WORKSPACE_MANIFEST_NAME = "pnpm-workspace.yaml";
-
 // The workspace manifest only ever sits at the repository root, so walking up to it is an answer that survives a file
 // Moving directory
 export const findRepositoryRoot = (directory: string): string => {

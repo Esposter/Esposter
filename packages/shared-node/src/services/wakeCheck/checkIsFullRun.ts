@@ -1,7 +1,4 @@
-// The flags that run a subset of the suites: a changed or related set, a name filter, a project and a shard
-const SUBSET_FLAGS = ["--changed", "--related", "-t", "--testNamePattern", "--project", "--shard"];
-
-const checkIsSubsetFlag = (arg: string) => SUBSET_FLAGS.some((flag) => arg === flag || arg.startsWith(`${flag}=`));
+import { checkIsSubsetFlag } from "#src/services/wakeCheck/checkIsSubsetFlag";
 
 // A run covers every file only when it names no file and no subset flag: a filtered or sharded run sees only some of
 // The suites that call the app's procedures, so a procedure no suite of that run calls is not yet a gap. Its arguments

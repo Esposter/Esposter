@@ -1,6 +1,7 @@
 import type { execFile as baseExecFile } from "node:child_process";
 
 import { execFile } from "#src/services/childProcess/execFile";
+import { setupHiddenWindowSuite } from "#src/services/childProcess/setupHiddenWindowSuite.test";
 import { promisify } from "node:util";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -19,28 +20,13 @@ vi.mock(import("node:child_process"), async () => {
 });
 
 describe(execFile, () => {
-  const file = "file";
-  const args = ["argument"];
+  const file = "";
+  const args: string[] = [];
+
+  setupHiddenWindowSuite(execFile as (...parameters: unknown[]) => void, nodeFunction, [file, args]);
 
   beforeEach(() => {
-    nodeFunction.mockReset();
     nodePromisified.mockReset();
-  });
-
-  test("hides the window when the caller passes no options", () => {
-    expect.hasAssertions();
-
-    execFile(file, args);
-
-    expect(nodeFunction).toHaveBeenCalledExactlyOnceWith(file, args, { windowsHide: true });
-  });
-
-  test("keeps the caller's options and hides the window last", () => {
-    expect.hasAssertions();
-
-    execFile(file, args, { cwd: file });
-
-    expect(nodeFunction).toHaveBeenCalledExactlyOnceWith(file, args, { cwd: file, windowsHide: true });
   });
 
   test("hides the window ahead of a trailing callback when the caller passes no options", () => {
@@ -51,14 +37,6 @@ describe(execFile, () => {
     execFile(file, args, callback);
 
     expect(nodeFunction).toHaveBeenCalledExactlyOnceWith(file, args, { windowsHide: true }, callback);
-  });
-
-  test("a caller cannot re-show the window by passing windowsHide false", () => {
-    expect.hasAssertions();
-
-    execFile(file, args, { windowsHide: false });
-
-    expect(nodeFunction).toHaveBeenCalledExactlyOnceWith(file, args, { windowsHide: true });
   });
 
   test("promisified, resolves node's stdout and stderr with the window hidden", async () => {

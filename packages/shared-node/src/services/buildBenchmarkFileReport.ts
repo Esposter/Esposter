@@ -3,15 +3,13 @@ import type { BenchmarkReport } from "#src/models/BenchmarkReport";
 import type { BenchmarkResult } from "#src/models/BenchmarkResult";
 import type { BenchmarkTestCase } from "#src/models/BenchmarkTestCase";
 
+import { getGroupName } from "#src/services/buildBenchmarkFileReport/getGroupName";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // Projects one bench file's reported tests into the BenchmarkReport the formatter renders. A benchmark lives
 // Inside a test, so the group is the test — its full name is already "<describe> > <test>", which is the
 // Heading the markdown carries. A test that ran more than one comparison names each one, since a single
 // Heading for both would render two tables under the same title.
-const getGroupName = (testCase: BenchmarkTestCase, benchmarkName: string, benchmarkCount: number): string =>
-  benchmarkCount > 1 ? `${testCase.fullName} > ${benchmarkName}` : testCase.fullName;
-
 export const buildBenchmarkFileReport = (filepath: string, testCases: Iterable<BenchmarkTestCase>): BenchmarkReport => {
   const groups: BenchmarkGroup[] = [];
   for (const testCase of testCases) {

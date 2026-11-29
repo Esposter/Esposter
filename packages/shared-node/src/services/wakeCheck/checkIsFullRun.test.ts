@@ -2,7 +2,7 @@ import { checkIsFullRun } from "#src/services/wakeCheck/checkIsFullRun";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsFullRun, () => {
-  test.each([[["run"]], [["run", "--coverage"]], [["run", "--reporter=default", "--reporter=blob"]]])(
+  test.each([[["run"]], [["run", "--coverage"]], [["run", "--reporter=", "--reporter="]]])(
     "%j is a full run",
     (args) => {
       expect.hasAssertions();
@@ -13,14 +13,14 @@ describe(checkIsFullRun, () => {
 
   test.each([
     [["run", "--changed"]],
-    [["run", "--related", "src/a.ts"]],
-    [["run", "-t", "a name"]],
-    [["run", "--testNamePattern=a name"]],
-    [["run", "--project=web"]],
-    [["run", "--project", "web"]],
-    [["run", "--shard=1/8"]],
-    [["run", "--shard", "1/8"]],
-    [["run", "src/a.test.ts"]],
+    [["run", "--related", ""]],
+    [["run", "-t", ""]],
+    [["run", "--testNamePattern="]],
+    [["run", "--project="]],
+    [["run", "--project", ""]],
+    [["run", "--shard="]],
+    [["run", "--shard", ""]],
+    [["run", ""]],
   ])("%j is a subset run", (args) => {
     expect.hasAssertions();
 

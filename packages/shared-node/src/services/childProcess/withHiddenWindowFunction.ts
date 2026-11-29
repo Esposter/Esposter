@@ -10,7 +10,6 @@ export const withHiddenWindowFunction = <TFunction extends (...nodeParameters: n
     const [file, ...parameters] = nodeParameters;
     return Reflect.apply(nodeFunction, undefined, [file, ...withHiddenWindow(parameters)]);
   };
-  // Node's overloads cannot take the forwarded list as a spread, so the forwarder is cast to its overloaded type.
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- no overload takes the forwarded list as a spread
   return forwarder as TFunction;
 };
