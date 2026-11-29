@@ -5,10 +5,7 @@ import type { HostedAssetLock } from "hosted-assets";
 
 import { getHostedAssetUrl } from "hosted-assets";
 
-// The lock keys the converter names the model's files by: each graph is `<graph>.onnx`, the weight files it reads by
-// Path start with that name and `_data`, and the tokenizer is `tokenizer.json`
 const TOKENIZER_KEY = "tokenizer.json";
-
 // The files the three sessions and the tokenizer are created from, or nothing while the lock does not name them all
 export const readImageStudioSessionFiles = (
   origin: string,
@@ -18,6 +15,8 @@ export const readImageStudioSessionFiles = (
     const object = lock.objects[key];
     return object && { path: key, url: getHostedAssetUrl(origin, object) };
   };
+  // The lock keys the converter names the model's files by: each graph is `<graph>.onnx`, and the weight files it reads
+  // By path start with that name and `_data`
   const toGraph = (name: string): ImageStudioGraphFiles | undefined => {
     const graphKey = `${name}.onnx`;
     const graph = toFile(graphKey);

@@ -1,6 +1,6 @@
 import type { HostedAssetLock } from "hosted-assets";
 
-// The lock the image-studio scope is published under. Until the first publish writes it, the lock is the empty one,
+// The lock the image-studio scope is published under. Without the generated lock file, the lock is the empty one,
 // Which names no file, so the page offers no download
 const imageStudioLockModules = import.meta.glob<HostedAssetLock>(
   "#shared/generated/hostedAssets/imageStudioLock.json",

@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageStudioGenerateSettings";
+import type { UiRule } from "#src/models/ui/UiRule";
 
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiTextFieldType } from "#src/models/ui/UiTextFieldType";
+import { UiRules } from "#src/services/ui/UiRules";
 import { checkIsBlankText } from "@esposter/shared";
 
 interface Props {
   // Held where the model is not yet on the device or a generation is running, so no prompt can be sent
-  isDisabled?: boolean | undefined;
+  isDisabled?: true | undefined;
 }
 
 defineProps<Props>();
@@ -16,16 +18,13 @@ const prompt = ref("");
 const seed = ref("0");
 const size = ref("512");
 const steps = ref("8");
-// A size or step count that is not a positive whole number cannot be made, so it holds the button rather than
+const isValid = ref(true);
+// A size or step count that is not a positive whole number cannot be made, so the form refuses it rather than
 // Reaching the GPU
-const checkPositiveWhole = (value: string) => Number.isInteger(Number(value)) && Number(value) > 0;
-const isReadyToGenerate = computed(
-  () =>
-    !checkIsBlankText(prompt.value) &&
-    checkPositiveWhole(size.value) &&
-    checkPositiveWhole(steps.value) &&
-    Number.isInteger(Number(seed.value)),
-);
+const wholeRule: UiRule = (value) => Number.isInteger(Number(value)) || "You must enter a whole number";
+const promptRules = [UiRules.required()];
+const seedRules = [wholeRule];
+const positiveRules = [UiRules.required(), wholeRule, UiRules.minValue(1)];
 const generate = () => {
   emit("generate", {
     prompt: prompt.value,
@@ -37,15 +36,19 @@ const generate = () => {
 </script>
 
 <template>
-  <div p-3 flex flex-col gap-3 ui-card>
-    <UiTextField v-model="prompt" label="Prompt" />
+  <UiForm v-model:is-valid="isValid" p-3 flex flex-col gap-3 ui-card @submit="generate()">
+    <UiTextField v-model="prompt" :rules="promptRules" label="Prompt" />
     <div flex gap-2>
-      <UiTextField v-model="seed" :type="UiTextFieldType.Number" label="Seed" />
-      <UiTextField v-model="size" :type="UiTextFieldType.Number" label="Size in pixels" />
-      <UiTextField v-model="steps" :type="UiTextFieldType.Number" label="Steps" />
+      <UiTextField v-model="seed" :rules="seedRules" :type="UiTextFieldType.Number" label="Seed" />
+      <UiTextField v-model="size" :rules="positiveRules" :type="UiTextFieldType.Number" label="Size in pixels" />
+      <UiTextField v-model="steps" :rules="positiveRules" :type="UiTextFieldType.Number" label="Steps" />
     </div>
-    <UiButton :disabled="isDisabled || !isReadyToGenerate" :variant="UiButtonVariant.Accent" @click="generate">
+    <UiButton
+      type="submit"
+      :disabled="isDisabled || !isValid || checkIsBlankText(prompt)"
+      :variant="UiButtonVariant.Accent"
+    >
       Generate
     </UiButton>
-  </div>
+  </UiForm>
 </template>

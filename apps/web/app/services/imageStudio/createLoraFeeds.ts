@@ -1,15 +1,8 @@
 import type { LoraSlot, LoraSlotFill } from "image-diffusion";
 
+import { getLoraFeedNames } from "#src/services/imageStudio/getLoraFeedNames";
 import { LORA_SLOT_RANK } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";
-
-// The denoiser inputs one slot's LoRA is fed under, named by the slot. The converter names the graph's inputs the
-// Same way, so a slot's matrices and scale reach the graph under its own names
-const getLoraFeedNames = (slotName: string) => ({
-  down: `lora.${slotName}.down`,
-  scale: `lora.${slotName}.scale`,
-  up: `lora.${slotName}.up`,
-});
 
 // Every slot's fill as the denoiser's feeds, each matrix at the slot's dimensions and the rank every slot is exported
 // At

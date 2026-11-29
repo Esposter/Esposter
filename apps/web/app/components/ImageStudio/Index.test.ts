@@ -10,18 +10,22 @@ import { flushPromises } from "@vue/test-utils";
 import { getHostedAssetUrl } from "hosted-assets";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 
-const { imageStudioLock, load } = vi.hoisted(() => ({
-  imageStudioLock: {
-    indexes: {},
-    objects: {
-      "decoder.onnx": { bytes: 500_000, extension: ".onnx", scope: "image-studio", sha256: "1".repeat(64) },
-      "denoiser.onnx": { bytes: 500_000, extension: ".onnx", scope: "image-studio", sha256: "2".repeat(64) },
-      "textEncoder.onnx": { bytes: 500_000, extension: ".onnx", scope: "image-studio", sha256: "3".repeat(64) },
-      "tokenizer.json": { bytes: 500_000, extension: ".json", scope: "image-studio", sha256: "4".repeat(64) },
+const { fileBytes, imageStudioLock, load } = vi.hoisted(() => {
+  const size = 500_000;
+  return {
+    fileBytes: size,
+    imageStudioLock: {
+      indexes: {},
+      objects: {
+        "decoder.onnx": { bytes: size, extension: ".onnx", scope: "image-studio", sha256: "1".repeat(64) },
+        "denoiser.onnx": { bytes: size, extension: ".onnx", scope: "image-studio", sha256: "2".repeat(64) },
+        "textEncoder.onnx": { bytes: size, extension: ".onnx", scope: "image-studio", sha256: "3".repeat(64) },
+        "tokenizer.json": { bytes: size, extension: ".json", scope: "image-studio", sha256: "4".repeat(64) },
+      },
     },
-  },
-  load: vi.fn<(files: ImageStudioSessionFiles) => Promise<void>>(() => Promise.resolve()),
-}));
+    load: vi.fn<(files: ImageStudioSessionFiles) => Promise<void>>(() => Promise.resolve()),
+  };
+});
 
 vi.mock(import("#src/services/imageStudio/imageStudioLock"), () => ({ imageStudioLock }));
 vi.mock(import("#src/services/imageStudio/getImageStudioClient"), () => ({
@@ -40,7 +44,7 @@ const urlOf = (key: keyof typeof imageStudioLock.objects) =>
 // The fetch answers the urls it is given, and holds every other request until that request is aborted
 const stubFetch = (answeredUrls: readonly string[]): FetchSpy => {
   const fetchSpy = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>((url, init) => {
-    if (answeredUrls.includes(url)) return Promise.resolve(new Response("x".repeat(500_000)));
+    if (answeredUrls.includes(url)) return Promise.resolve(new Response("x".repeat(fileBytes)));
     return new Promise<Response>((_resolve, reject) => {
       init?.signal?.addEventListener("abort", () => {
         reject(new Error(" "));
@@ -185,6 +189,7 @@ describe("imageStudio", () => {
     await startDownload(component);
 
     expect(component.text()).toContain("50%");
+    expect(component.text()).toContain("Image model");
 
     // Cancelled once its progress is seen, so the two files it still waits on are not left in flight for later tests
     await findButton(component, "Cancel download").trigger("click");
@@ -228,6 +233,15 @@ describe("imageStudio", () => {
 
     expect(component.text()).toContain("style.safetensors");
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  test("a file that is not safetensors is refused with the reason it was read", async () => {
+    expect.hasAssertions();
+
+    const component = await mountImageStudio();
+    await addLoraFiles(component, [new File(["not safetensors"], "notes.safetensors")]);
+
+    expect(component.text()).toContain("its header runs past the end of the file");
   });
 
   test("the LoRA panel says a combination over the slot's rank was truncated", async () => {

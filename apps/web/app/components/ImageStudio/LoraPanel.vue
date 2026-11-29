@@ -16,13 +16,13 @@ defineProps<Props>();
 const emit = defineEmits<{
   add: [files: File[]];
   remove: [index: number];
-  strength: [index: number, strength: number];
+  setStrength: [index: number, strength: number];
 }>();
 </script>
 
 <template>
   <div p-3 flex flex-col gap-3 ui-card>
-    <p text-lg>LoRAs</p>
+    <p ui-title>LoRAs</p>
     <UiFileField
       :model-value="[]"
       accept=".safetensors"
@@ -34,7 +34,7 @@ const emit = defineEmits<{
     <UiAlert v-if="isTruncated" status="warning">
       A combination over the slot's rank was truncated, so each slot keeps only its largest components.
     </UiAlert>
-    <div v-for="(lora, index) in loras" :key="index" flex flex-col gap-2>
+    <div v-for="(lora, index) in loras" :key="lora.id" flex flex-col gap-2>
       <div flex items-center justify-between gap-2>
         <span truncate>{{ lora.name }}</span>
         <UiButton :variant="UiButtonVariant.Quiet" @click="emit('remove', index)">Remove</UiButton>
@@ -46,9 +46,9 @@ const emit = defineEmits<{
         :min="0"
         :step="0.05"
         :value-text="`${Math.round(lora.strength * 100)}%`"
-        @update:model-value="(strength) => emit('strength', index, strength)"
+        @update:model-value="(strength) => emit('setStrength', index, strength)"
       />
-      <p v-if="lora.skipped.length > 0" text-sm text-muted>
+      <p v-if="lora.skipped.length > 0" ui-lede text-muted>
         Not applied, since the model has no slot for {{ lora.skipped.join(", ") }}
       </p>
     </div>

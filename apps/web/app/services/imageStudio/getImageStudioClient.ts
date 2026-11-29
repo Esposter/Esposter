@@ -11,7 +11,6 @@ const ImageStudioWorker = takeOne(
   ),
 );
 let client: ReturnType<typeof createImageStudioClient> | undefined;
-
 // The worker is made on first use, since a server render loads this module with no Worker to make
 export const getImageStudioClient = (): ReturnType<typeof createImageStudioClient> => {
   client ??= createImageStudioClient(new ImageStudioWorker());

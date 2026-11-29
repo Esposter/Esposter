@@ -8,9 +8,6 @@ import { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
-type GenerateRequest = Extract<ImageStudioRequest, { method: typeof ImageStudioMethod.Generate }>;
-type GenerateSettings = Except<GenerateRequest, "id" | "method">;
-
 // The page side of the image studio worker. Each request takes an id, and the responses carrying that id reach its
 // Caller: progress reports while it runs, then the one response that settles it
 export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" | "postMessage">) => {
@@ -46,17 +43,15 @@ export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" 
     postRequest(message(id));
     return promise;
   };
-
   // Settles once the worker holds the model's sessions, or fails with the message it could not load them with
   const load = async (files: ImageStudioSessionFiles): Promise<void> => {
     const response = await send((id) => ({ files, id, method: ImageStudioMethod.Load }));
     if (response.type === ImageStudioResponseType.Error)
       throw new InvalidOperationError(Operation.Create, load.name, response.errorMessage);
   };
-
   // The image a generation makes, or undefined where the reader cancelled it before its image was made
   const generate = async (
-    settings: GenerateSettings,
+    settings: Except<Extract<ImageStudioRequest, { method: typeof ImageStudioMethod.Generate }>, "id" | "method">,
     onProgress: (step: number, steps: number) => void,
   ): Promise<GeneratedImage | undefined> => {
     const response = await send((id) => ({ ...settings, id, method: ImageStudioMethod.Generate }), onProgress);
@@ -64,7 +59,6 @@ export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" 
       throw new InvalidOperationError(Operation.Create, generate.name, response.errorMessage);
     return response.type === ImageStudioResponseType.Image ? response.image : undefined;
   };
-
   // Stops the generation the last request named. The worker answers it with a cancelled response, which settles it
   const cancel = (): void => {
     if (lastRequestId !== undefined) postRequest({ id: lastRequestId, method: ImageStudioMethod.Cancel });

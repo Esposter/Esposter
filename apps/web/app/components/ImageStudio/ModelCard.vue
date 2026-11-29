@@ -3,8 +3,10 @@ import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { formatBytes } from "#src/services/imageStudio/formatBytes";
 
 interface Props {
-  // Whether the lock names the model's files at all, which a build before the first publish does not
-  isUnavailable?: boolean | undefined;
+  // Whether a download is running, which holds the download button until it ends
+  isDownloading?: true | undefined;
+  // Whether the lock names the model's files at all, which an empty lock does not
+  isUnavailable?: true | undefined;
   // The bytes the cache lacks, which is the whole model before any of it is held
   pendingBytes: number;
 }
@@ -15,13 +17,15 @@ const emit = defineEmits<{ download: [] }>();
 
 <template>
   <div p-3 flex flex-col gap-2 ui-card>
-    <h2 text-lg>Image model</h2>
+    <h2 ui-heading>Image model</h2>
     <UiAlert v-if="isUnavailable" status="warning"
     >The model is not published yet, so there is nothing to download.</UiAlert>
     <p v-else-if="pendingBytes === 0">Kept on this device, so a visit loads it without downloading it again.</p>
     <template v-else>
       <p>{{ formatBytes(pendingBytes) }} to download, kept on this device once it is downloaded.</p>
-      <UiButton :variant="UiButtonVariant.Accent" @click="emit('download')">Download</UiButton>
+      <UiButton :disabled="isDownloading" :variant="UiButtonVariant.Accent" @click="emit('download')">
+        Download
+      </UiButton>
     </template>
   </div>
 </template>

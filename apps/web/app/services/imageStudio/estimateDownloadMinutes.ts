@@ -1,14 +1,10 @@
-// The connection a browser reports, which the DOM types do not declare, and which only Chromium reports
-interface NavigatorWithConnection {
-  connection?: { downlink?: number };
-}
+import type { NavigatorWithConnection } from "#src/models/imageStudio/NavigatorWithConnection";
 
 // The speed a browser that reports no connection is assumed to have, a typical home line in megabits a second
 const ASSUMED_DOWNLINK_MBPS = 10;
 const BITS_PER_BYTE = 8;
 const BITS_PER_MEGABIT = 1_000_000;
 const SECONDS_PER_MINUTE = 60;
-
 // The whole minutes a download of these bytes takes at the reader's connection speed, at least one
 export const estimateDownloadMinutes = (bytes: number): number => {
   const { connection } = window.navigator as Navigator & NavigatorWithConnection;

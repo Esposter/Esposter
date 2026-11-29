@@ -11,7 +11,6 @@ export const encodeImageStudioPng = async (
   const canvas = new OffscreenCanvas(image.width, image.height);
   const context = canvas.getContext("2d");
   if (!context) throw new InvalidOperationError(Operation.Create, encodeImageStudioPng.name, "no 2D canvas context");
-
   // The pixels are copied onto a buffer of their own, which the canvas takes and a shared one it does not
   context.putImageData(new ImageData(new Uint8ClampedArray(image.pixels), image.width, image.height), 0, 0);
   const png = new Uint8Array(await (await canvas.convertToBlob({ type: "image/png" })).arrayBuffer());
