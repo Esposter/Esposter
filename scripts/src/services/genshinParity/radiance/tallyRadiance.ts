@@ -1,6 +1,5 @@
 import type { RadianceFrames } from "#src/models/genshinParity/radiance/RadianceFrames";
 import type { RadianceTally } from "#src/models/genshinParity/radiance/RadianceTally";
-import type { RadianceTriple } from "#src/models/genshinParity/radiance/RadianceTriple";
 
 import { RadianceLight } from "#src/models/genshinParity/radiance/RadianceLight";
 import { addRadianceTriples } from "#src/services/genshinParity/radiance/addRadianceTriples";
@@ -18,14 +17,14 @@ const getFamilyName = (families: readonly string[], index: number): string =>
   index < 0 ? OUTSIDE_PARTS : (families[Math.round(index)] ?? OUTSIDE_PARTS);
 
 // A frame's three channel bytes at a pixel
-const readBytes = (frame: Buffer, pixel: number): RadianceTriple => [
+const readBytes = (frame: Buffer, pixel: number): [number, number, number] => [
   frame[pixel * 3] ?? 0,
   frame[pixel * 3 + 1] ?? 0,
   frame[pixel * 3 + 2] ?? 0,
 ];
 
 // The scene radiance of a pixel's three channel bytes
-const toRadianceTriple = ([red, green, blue]: RadianceTriple): RadianceTriple => [
+const toRadianceTriple = ([red, green, blue]: [number, number, number]): [number, number, number] => [
   toRadianceByte(red),
   toRadianceByte(green),
   toRadianceByte(blue),

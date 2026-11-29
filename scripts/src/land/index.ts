@@ -20,8 +20,7 @@ await runCommand(
       },
     },
     meta: {
-      description:
-        "Pull this checkout's commits onto ai/queue, run the precheck on the pulled tree, then push; exits 0 landed, 1 precheck, 2 conflict, 3 no built configuration",
+      description: "Pull this checkout's commits onto ai/queue, run the precheck on the pulled tree, then push",
       name: "ai:land",
     },
     run: async ({ args }) => {
