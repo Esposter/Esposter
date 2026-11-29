@@ -48,7 +48,7 @@ export const closeSessionSockets = async (db: Database, userId: string, sessionI
     ),
     ...callSessionIds.map((id) =>
       getResultAsync(() => useCallObject(id).closeSession(sessionId)).match(
-        (leave) => (leave ? writeCallSummary(db, id, leave) : undefined),
+        (callLeave) => (callLeave ? writeCallSummary(db, id, callLeave) : undefined),
         (error) => {
           console.error("Session sockets failed to close on a call", { callSessionId: id, error, sessionId });
         },

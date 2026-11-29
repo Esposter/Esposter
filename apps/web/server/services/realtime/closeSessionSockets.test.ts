@@ -1,15 +1,14 @@
 import type { useCallObject } from "#server/composables/realtime/useCallObject";
 import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import type { useUserObject } from "#server/composables/realtime/useUserObject";
-import type { MockDatabase } from "@esposter/db-mock";
-import type { CallObjectRpc, Database, RoomObjectRpc, UserObjectRpc } from "@esposter/db-schema";
+import type { CallObjectRpc, RoomObjectRpc, UserObjectRpc } from "@esposter/db-schema";
 
 import { closeSessionSockets } from "#server/services/realtime/closeSessionSockets";
-import { createMockDb } from "@esposter/db-mock";
+import { setupMockDatabase } from "#server/services/realtime/setupMockDatabase.test";
 import { roomsInMessage, usersInAuth, usersToRoomsInMessage } from "@esposter/db-schema";
 import { noop, takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // Each object a revoked session reaches is faked, so a test reads which of them were asked to close the session
 const { callObject, roomObject, userObject } = vi.hoisted(() => ({
@@ -35,14 +34,7 @@ describe(closeSessionSockets, () => {
   const sessionId = v7();
   const ownerId = v7();
   const userId = v7();
-
-  let db: Database;
-  let mockDatabase: MockDatabase;
-
-  beforeAll(async () => {
-    mockDatabase = await createMockDb();
-    db = mockDatabase.db;
-  });
+  const { getMockDatabase } = setupMockDatabase();
 
   beforeEach(() => {
     userObject.readJoinedCallIds.mockResolvedValue([]);
@@ -50,21 +42,17 @@ describe(closeSessionSockets, () => {
     roomObject.closeSession.mockResolvedValue(undefined);
   });
 
-  afterEach(async () => {
+  afterEach(() => {
     vi.restoreAllMocks();
-    await mockDatabase.reset();
-  });
-
-  afterAll(async () => {
-    await mockDatabase.dispose();
   });
 
   test("a failed read of the person's joined calls still closes the session on their object and on each room they are in", async () => {
     expect.hasAssertions();
 
+    const { db } = getMockDatabase();
     await db.insert(usersInAuth).values([
-      { email: "a", emailVerified: false, id: ownerId, name },
-      { email: "b", emailVerified: false, id: userId, name },
+      { email: "email", emailVerified: false, id: ownerId, name },
+      { email: " ", emailVerified: false, id: userId, name },
     ]);
     const room = takeOne(await db.insert(roomsInMessage).values({ name, userId: ownerId }).returning());
     await db.insert(usersToRoomsInMessage).values({ roomId: room.id, userId });
