@@ -5,7 +5,7 @@ import type { Versioned } from "#src/models/shared/overlay/Versioned";
 import { checkIsKeyValue } from "#src/services/shared/overlay/checkIsKeyValue";
 import { checkIsRowField } from "#src/services/shared/overlay/checkIsRowField";
 import { createKeyOfScope } from "#src/services/shared/overlay/createKeyOfScope";
-import { listKeyFieldNames, readDerivedDeclarations } from "@esposter/db-schema";
+import { getDerivedDeclarations, listKeyFieldNames } from "@esposter/db-schema";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { getTableName } from "drizzle-orm";
 
@@ -22,7 +22,7 @@ export const createTable = <
 ): Table<TRow, TSource> => {
   const keyFieldNames = listKeyFieldNames(source);
   return {
-    derivedNames: readDerivedDeclarations(source).map(({ name }) => name),
+    derivedNames: getDerivedDeclarations(source).map(({ name }) => name),
     // A primary key's value is a string or a number, and every row holds each of its key fields, so a row holding
     // Neither a string nor a number under one is a broken row rather than a key to skip
     keyOf: (row) =>

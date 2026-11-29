@@ -3,7 +3,7 @@ import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { DerivedRelation } from "#src/models/derived/DerivedRelation";
 import { derived } from "#src/services/derived/derived";
-import { readDerivedDeclarations } from "#src/services/derived/readDerivedDeclarations";
+import { getDerivedDeclarations } from "#src/services/derived/getDerivedDeclarations";
 import { sqliteTable } from "#src/sqliteTable";
 import { integer } from "drizzle-orm/sqlite-core";
 import { describe, expect, test } from "vitest";
@@ -27,7 +27,7 @@ describe(derived, () => {
     });
 
     expect(
-      readDerivedDeclarations(posts).map(({ inputs, kind, name, prediction }) => ({ inputs, kind, name, prediction })),
+      getDerivedDeclarations(posts).map(({ inputs, kind, name, prediction }) => ({ inputs, kind, name, prediction })),
     ).toStrictEqual([{ inputs: ["postId", "value"], kind: "Aggregate", name: "likeCount", prediction: "Predicted" }]);
   });
 

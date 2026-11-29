@@ -7,9 +7,9 @@ import { createUser } from "#src/workers/services/createUser";
 import {
   CloudflareDatabaseRole,
   createDerivedTriggerSql,
+  getDerivedDeclarations,
   likesInPost,
   postsInPost,
-  readDerivedDeclarations,
   usersInAuth,
 } from "@esposter/db-schema";
 import {
@@ -86,7 +86,7 @@ describe(createDerivedTriggerSql, () => {
         sql`, `,
       )})`,
     );
-    const writtenTriggers = readDerivedDeclarations(postsInPost).flatMap((declaration) =>
+    const writtenTriggers = getDerivedDeclarations(postsInPost).flatMap((declaration) =>
       createDerivedTriggerSql(getTableName(postsInPost), declaration),
     );
 

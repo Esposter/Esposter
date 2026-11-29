@@ -86,9 +86,9 @@ packages/db-schema/src/services/derived/
   checkIsDerivedBuilder.ts    whether a column builder carries a declaration
   constants.ts                the symbols a declaration and a table's collected list ride on, and the brand key
   derived.ts                  the declaration helper, wrapping a column's builder
+  getDerivedDeclarations.ts   reads a table's collected declarations
   getDerivedInputs.ts         the columns a declaration reads
   listDerivedColumns.ts       collects a table's declarations and checks each row's own inputs
-  readDerivedDeclarations.ts  reads a table's collected declarations
   createDerivedTriggerSql.ts  the trigger template one aggregate relation is written from
 packages/db-schema/src/models/derived/
   AggregateDerivedDeclaration.ts      an aggregate: a count, a sum or a max, over its contributor

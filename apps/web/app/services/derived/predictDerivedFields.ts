@@ -8,9 +8,9 @@ import { getDifferences } from "#src/services/derived/getDifferences";
 import { getPredictedAggregates } from "#src/services/derived/getPredictedAggregates";
 import { getRemovedSubtree } from "#src/services/derived/getRemovedSubtree";
 import { getStartValues } from "#src/services/derived/getStartValues";
-import { postsInPost, readDerivedDeclarations } from "@esposter/db-schema";
+import { getDerivedDeclarations, postsInPost } from "@esposter/db-schema";
 
-const aggregates = getPredictedAggregates(POST_DERIVED_TABLE, readDerivedDeclarations(postsInPost));
+const aggregates = getPredictedAggregates(POST_DERIVED_TABLE, getDerivedDeclarations(postsInPost));
 
 // The predictions the writes give: each row a write creates starts its own aggregates at zero, and each target a
 // Contributing row names moves by the difference the write makes to that row. The predictions a write states for its
