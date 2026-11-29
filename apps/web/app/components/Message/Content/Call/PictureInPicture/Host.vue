@@ -22,6 +22,7 @@ watch(isPoppedOut, async (newIsPoppedOut) => {
     else if (!isPoppedOut.value) close();
   } else close();
 });
+
 // Window closed (native "Back to tab", expand button, or leaveCall clearing isPoppedOut): sync
 // Intent and, if still in the call, surface it on the main tab so a docked call is never invisible.
 watch(pictureInPictureWindow, async (newPictureInPictureWindow) => {

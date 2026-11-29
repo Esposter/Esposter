@@ -48,7 +48,7 @@ onMounted(async () => {
           :aria-label="title"
           :aria-pressed="selectedVirtualBackground === id"
           :style="{ backgroundImage: url ? `url(${url})` : undefined }"
-          class="aria-pressed:shadow-[0_0_0_var(--ui-indicator-width)_var(--ui-accent)]"
+          class="aria-pressed:ui-selected"
           type="button"
           flex
           aspect-square
@@ -57,7 +57,7 @@ onMounted(async () => {
           justify-center
           bg-cover
           bg-center
-          ui-field
+          ui-button
           @click="emit('select', id)"
         >
           <UiIcon v-if="!url" :meaning="UiIconMeaning.None" />

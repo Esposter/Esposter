@@ -8,11 +8,7 @@ const callStore = useCallStore();
 const { toggleScreenShare } = callStore;
 const mediaStore = useMediaStore();
 const { isScreenSharing } = storeToRefs(mediaStore);
-const isScreenShareSupported = ref(false);
-
-onMounted(() => {
-  isScreenShareSupported.value = Boolean(window.navigator.mediaDevices?.getDisplayMedia);
-});
+const isScreenShareSupported = useSupported(() => Boolean(window.navigator.mediaDevices?.getDisplayMedia));
 </script>
 
 <template>

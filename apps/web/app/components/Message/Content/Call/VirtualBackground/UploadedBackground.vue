@@ -24,14 +24,14 @@ const selection = computed(() => getCallBackgroundSelection(callBackground));
         aria-label="Uploaded background"
         :aria-pressed="selectedVirtualBackground === selection"
         :style="{ backgroundImage: `url(${callBackground.presignedUrl})` }"
-        class="aria-pressed:shadow-[0_0_0_var(--ui-indicator-width)_var(--ui-accent)]"
+        class="aria-pressed:ui-selected"
         type="button"
         size-full
         aspect-square
         cursor-pointer
         bg-cover
         bg-center
-        ui-field
+        ui-button
         @click="emit('select', selection)"
       />
     </UiTooltip>
