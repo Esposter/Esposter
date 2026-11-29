@@ -92,9 +92,7 @@ jobs:
         uses: ./.github/actions/install-projects
 
       - name: 🆔 Identify the releaser
-        run: |
-          git config user.name "Q16solver"
-          git config user.email "Q16solver@users.noreply.github.com"
+        uses: ./.github/actions/set-git-identity
 
       # `scripts` too: the root's oxlint config loads its plugins, so the gates need the `scripts` project's dependencies
       - name: 🚧 Gate the tree

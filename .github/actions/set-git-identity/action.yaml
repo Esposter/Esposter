@@ -1,0 +1,10 @@
+name: Set Git Identity
+description: Commit as the Q16solver bot account
+runs:
+  using: composite
+  steps:
+    - name: 🆔 Set the git identity
+      shell: bash
+      run: |
+        git config user.name "Q16solver"
+        git config user.email "Q16solver@users.noreply.github.com"
