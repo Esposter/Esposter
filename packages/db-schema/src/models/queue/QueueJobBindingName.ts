@@ -9,6 +9,7 @@ export const QueueJobBindingNameMap = {
   [QueueJob.ProcessBlobDeletion]: "PROCESS_BLOB_DELETION_QUEUE",
   [QueueJob.ProcessNotification]: "PROCESS_NOTIFICATION_QUEUE",
   [QueueJob.ProcessWebhook]: "PROCESS_WEBHOOK_QUEUE",
+  [QueueJob.ReconcileDerivedCount]: "RECONCILE_DERIVED_COUNT_QUEUE",
   [QueueJob.ReconcileStorageLedgerEntry]: "RECONCILE_STORAGE_LEDGER_ENTRY_QUEUE",
 } as const satisfies Record<QueueJob, string>;
 

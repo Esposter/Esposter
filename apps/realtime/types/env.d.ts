@@ -12,6 +12,7 @@ declare global {
       CALL: DurableObjectNamespace<CallObject>;
       CORE: D1Database;
       PROCESS_NOTIFICATION_QUEUE: Queue;
+      RECONCILE_DERIVED_COUNT_QUEUE: Queue;
       RESOURCE_ASSETS: R2Bucket;
       ROOM: DurableObjectNamespace<RoomObject>;
       TOPIC: DurableObjectNamespace<TopicObject>;

@@ -9,6 +9,7 @@ export const QueueJob = {
   ProcessBlobDeletion: "process-blob-deletion",
   ProcessNotification: "process-notification",
   ProcessWebhook: "process-webhook",
+  ReconcileDerivedCount: "reconcile-derived-count",
   ReconcileStorageLedgerEntry: "reconcile-storage-ledger-entry",
 } as const;
 export type QueueJob = (typeof QueueJob)[keyof typeof QueueJob];

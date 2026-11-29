@@ -8,7 +8,10 @@
     "prod": {
       "name": "prod-wkr-esposter-realtime",
       "queues": {
-        "producers": [{ "binding": "PROCESS_NOTIFICATION_QUEUE", "queue": "prod-q-esposter-process-notification" }],
+        "producers": [
+          { "binding": "PROCESS_NOTIFICATION_QUEUE", "queue": "prod-q-esposter-process-notification" },
+          { "binding": "RECONCILE_DERIVED_COUNT_QUEUE", "queue": "prod-q-esposter-reconcile-derived-count" },
+        ],
       },
       "d1_databases": [
         {
@@ -31,7 +34,10 @@
     "dev": {
       "name": "dev-wkr-esposter-realtime",
       "queues": {
-        "producers": [{ "binding": "PROCESS_NOTIFICATION_QUEUE", "queue": "dev-q-esposter-process-notification" }],
+        "producers": [
+          { "binding": "PROCESS_NOTIFICATION_QUEUE", "queue": "dev-q-esposter-process-notification" },
+          { "binding": "RECONCILE_DERIVED_COUNT_QUEUE", "queue": "dev-q-esposter-reconcile-derived-count" },
+        ],
       },
       "d1_databases": [
         {

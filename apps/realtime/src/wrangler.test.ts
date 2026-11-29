@@ -36,16 +36,16 @@ describe.each([{ environment: CloudflareEnvironment.Development }, { environment
       );
     });
 
-    // The notification producer is the one queue this Worker sends to, the notification a due todo reminder is sent as
-    test("produces to the notification job's queue alone", () => {
+    // The queues this Worker sends to: the notification a due todo reminder is sent as, and a room's recount
+    test("produces to the notification job's queue and the derived-count job's queue alone", () => {
       expect.hasAssertions();
 
-      expect(wrangler.queues.producers).toStrictEqual([
-        {
-          binding: QueueJobBindingNameMap[QueueJob.ProcessNotification],
-          queue: getCloudflareResourceName(environment, CloudflareAssetType.Queue, QueueJob.ProcessNotification),
-        },
-      ]);
+      expect(wrangler.queues.producers).toStrictEqual(
+        [QueueJob.ProcessNotification, QueueJob.ReconcileDerivedCount].map((job) => ({
+          binding: QueueJobBindingNameMap[job],
+          queue: getCloudflareResourceName(environment, CloudflareAssetType.Queue, job),
+        })),
+      );
     });
 
     // The one bucket its code reads, a todo list's content, which a reminder checks before it sends

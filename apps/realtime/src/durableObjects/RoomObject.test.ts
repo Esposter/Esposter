@@ -8,7 +8,7 @@ import { createSocket, readFrames } from "#src/services/durableObject/createMock
 import { observeWakes, verifyWakes } from "#src/services/durableObject/wakeCheck.test";
 import { ROOM_ACTIVITY_DELAY_MS, ROOM_MEMBER_REMOVED_CODE, WRITE_RETRY_DELAY_MS } from "#src/services/room/constants";
 import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
-import { getWokenTopics, toMergedPage } from "@esposter/db";
+import { getWokenTopics, incrementMentionCounts, toMergedPage } from "@esposter/db";
 import { createMockDb, createMockObjectState, QueueJobMessagesMap } from "@esposter/db-mock";
 import { createUser } from "@esposter/db-mock/workers";
 import {
@@ -37,6 +37,15 @@ import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/queue/getJobQueue"), () => import("@esposter/db-mock/workers"));
+
+// The mention write is the one a test fails, once or in a burst. Each call without a queued failure runs as it does
+vi.mock(import("@esposter/db"), async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    incrementMentionCounts: vi.fn<typeof actual.incrementMentionCounts>(actual.incrementMentionCounts),
+  };
+});
 
 // The Response the object builds for an upgrade. The test reads no part of it, so the stub builds nothing
 const ResponseStub = function () {};
@@ -767,6 +776,69 @@ describe(RoomObject, () => {
 
     await expect(readMentionCount(otherUserId)).resolves.toBe(1);
     await expect(readMentionCount(userId)).resolves.toBe(0);
+  });
+
+  test("a failed mention write enqueues a reconcile for its room", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(incrementMentionCounts).mockRejectedValueOnce(new Error(" "));
+    const { object } = createRoomObject();
+    await sendMessage(object, mentioning(otherUserId));
+
+    expect(QueueJobMessagesMap.get(QueueJob.ReconcileDerivedCount)).toStrictEqual([{ roomId }]);
+  });
+
+  // A burst of failures is one recount, which reads every message the burst wrote, so one run repairs them all
+  test("a burst of failed mention writes queues one reconcile for the room", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(incrementMentionCounts)
+      .mockRejectedValueOnce(new Error(" "))
+      .mockRejectedValueOnce(new Error(" "))
+      .mockRejectedValueOnce(new Error(" "));
+    const { object } = createRoomObject();
+    await sendMessage(object, mentioning(otherUserId));
+    await sendMessage(object, mentioning(otherUserId));
+    await sendMessage(object, mentioning(otherUserId));
+
+    expect(QueueJobMessagesMap.get(QueueJob.ReconcileDerivedCount)).toStrictEqual([{ roomId }]);
+  });
+
+  // The recount clears the pending mark it runs under, so a failure after it is repaired by a recount of its own
+  test("a failed mention write after a recount queues a reconcile of its own", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(incrementMentionCounts).mockRejectedValueOnce(new Error(" ")).mockRejectedValueOnce(new Error(" "));
+    const { object } = createRoomObject();
+    await sendMessage(object, mentioning(otherUserId));
+    await object.reconcileDerivedCounts();
+    await sendMessage(object, mentioning(otherUserId));
+
+    expect(QueueJobMessagesMap.get(QueueJob.ReconcileDerivedCount)).toStrictEqual([{ roomId }, { roomId }]);
+  });
+
+  // The counts a failed write left behind are recounted from the room's live messages.
+  // The last message time is the newest message's.
+  test("a reconcile recounts each member's mention count and the last message time from the room's messages", async () => {
+    expect.hasAssertions();
+
+    const { object } = createRoomObject();
+    await sendMessage(object, mentioning(otherUserId));
+    vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS));
+    await sendMessage(object, mentioning(otherUserId));
+    await mockDatabase.db
+      .update(usersToRoomsInMessage)
+      .set({ mentionCount: 7 })
+      .where(and(eq(usersToRoomsInMessage.roomId, roomId), eq(usersToRoomsInMessage.userId, otherUserId)));
+
+    await object.reconcileDerivedCounts();
+
+    await expect(readMentionCount(otherUserId)).resolves.toBe(2);
+    const [room] = await mockDatabase.db
+      .select({ lastMessageAt: roomsInMessage.lastMessageAt })
+      .from(roomsInMessage)
+      .where(eq(roomsInMessage.id, roomId));
+    expect(room?.lastMessageAt).toStrictEqual(new Date(ROOM_ACTIVITY_DELAY_MS));
   });
 
   test("a scheduled reply follows its thread for its sender and for the root's author", async () => {

@@ -8,6 +8,7 @@ import {
   notificationQueueMessageSchema,
   QueueJob,
   r2ObjectCreatedQueueMessageSchema,
+  reconcileDerivedCountQueueMessageSchema,
   webhookQueueMessageSchema,
 } from "@esposter/db-schema";
 
@@ -20,5 +21,6 @@ export const QueueJobMessageSchemaMap = {
   [QueueJob.ProcessBlobDeletion]: blobDeletionQueueMessageSchema,
   [QueueJob.ProcessNotification]: notificationQueueMessageSchema,
   [QueueJob.ProcessWebhook]: webhookQueueMessageSchema,
+  [QueueJob.ReconcileDerivedCount]: reconcileDerivedCountQueueMessageSchema,
   [QueueJob.ReconcileStorageLedgerEntry]: r2ObjectCreatedQueueMessageSchema,
 } satisfies Record<QueueJob, z.ZodType<QueueMessageEnvelope>>;

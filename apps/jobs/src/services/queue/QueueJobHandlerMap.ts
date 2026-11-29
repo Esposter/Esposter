@@ -4,6 +4,7 @@ import { exportUserDataHandler } from "#src/handlers/exportUserDataHandler";
 import { processBlobDeletionHandler } from "#src/handlers/processBlobDeletionHandler";
 import { processNotificationHandler } from "#src/handlers/processNotificationHandler";
 import { processWebhookHandler } from "#src/handlers/processWebhookHandler";
+import { reconcileDerivedCountHandler } from "#src/handlers/reconcileDerivedCountHandler";
 import { reconcileStorageLedgerEntryHandler } from "#src/handlers/reconcileStorageLedgerEntryHandler";
 import { QueueJob } from "@esposter/db-schema";
 
@@ -16,5 +17,6 @@ export const QueueJobHandlerMap = {
   [QueueJob.ProcessBlobDeletion]: processBlobDeletionHandler,
   [QueueJob.ProcessNotification]: processNotificationHandler,
   [QueueJob.ProcessWebhook]: processWebhookHandler,
+  [QueueJob.ReconcileDerivedCount]: reconcileDerivedCountHandler,
   [QueueJob.ReconcileStorageLedgerEntry]: reconcileStorageLedgerEntryHandler,
 } satisfies Record<QueueJob, (body: unknown) => Promise<void>>;

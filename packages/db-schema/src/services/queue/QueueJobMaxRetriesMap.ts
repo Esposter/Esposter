@@ -21,6 +21,9 @@ export const QueueJobMaxRetriesMap = {
   // The room writes the message under the push's delivery id, which is unique, so a rerun finds the message an earlier
   // Attempt wrote and writes nothing new.
   [QueueJob.ProcessWebhook]: MAX_IDEMPOTENT_QUEUE_JOB_RETRIES,
+  // Assigns each member's mention count its recount and the room's last message time its newest message, so a rerun
+  // Writes the same values again.
+  [QueueJob.ReconcileDerivedCount]: MAX_IDEMPOTENT_QUEUE_JOB_RETRIES,
   // Sets the ledger row's counted bytes to what storage reports and moves the counter by the difference it observed, so
   // A redelivery computes a zero delta rather than double-counting.
   [QueueJob.ReconcileStorageLedgerEntry]: MAX_IDEMPOTENT_QUEUE_JOB_RETRIES,

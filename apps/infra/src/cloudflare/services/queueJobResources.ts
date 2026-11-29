@@ -6,6 +6,7 @@ import { devDlqEsposterExportUserData } from "#src/cloudflare/resources/queues/d
 import { devDlqEsposterProcessBlobDeletion } from "#src/cloudflare/resources/queues/devDlqEsposterProcessBlobDeletion";
 import { devDlqEsposterProcessNotification } from "#src/cloudflare/resources/queues/devDlqEsposterProcessNotification";
 import { devDlqEsposterProcessWebhook } from "#src/cloudflare/resources/queues/devDlqEsposterProcessWebhook";
+import { devDlqEsposterReconcileDerivedCount } from "#src/cloudflare/resources/queues/devDlqEsposterReconcileDerivedCount";
 import { devDlqEsposterReconcileStorageLedgerEntry } from "#src/cloudflare/resources/queues/devDlqEsposterReconcileStorageLedgerEntry";
 import { devQEsposterDeleteAccount } from "#src/cloudflare/resources/queues/devQEsposterDeleteAccount";
 import { devQEsposterDeleteOrphanedProfileImage } from "#src/cloudflare/resources/queues/devQEsposterDeleteOrphanedProfileImage";
@@ -13,6 +14,7 @@ import { devQEsposterExportUserData } from "#src/cloudflare/resources/queues/dev
 import { devQEsposterProcessBlobDeletion } from "#src/cloudflare/resources/queues/devQEsposterProcessBlobDeletion";
 import { devQEsposterProcessNotification } from "#src/cloudflare/resources/queues/devQEsposterProcessNotification";
 import { devQEsposterProcessWebhook } from "#src/cloudflare/resources/queues/devQEsposterProcessWebhook";
+import { devQEsposterReconcileDerivedCount } from "#src/cloudflare/resources/queues/devQEsposterReconcileDerivedCount";
 import { devQEsposterReconcileStorageLedgerEntry } from "#src/cloudflare/resources/queues/devQEsposterReconcileStorageLedgerEntry";
 import { prodDlqEsposterDeleteAccount } from "#src/cloudflare/resources/queues/prodDlqEsposterDeleteAccount";
 import { prodDlqEsposterDeleteOrphanedProfileImage } from "#src/cloudflare/resources/queues/prodDlqEsposterDeleteOrphanedProfileImage";
@@ -20,6 +22,7 @@ import { prodDlqEsposterExportUserData } from "#src/cloudflare/resources/queues/
 import { prodDlqEsposterProcessBlobDeletion } from "#src/cloudflare/resources/queues/prodDlqEsposterProcessBlobDeletion";
 import { prodDlqEsposterProcessNotification } from "#src/cloudflare/resources/queues/prodDlqEsposterProcessNotification";
 import { prodDlqEsposterProcessWebhook } from "#src/cloudflare/resources/queues/prodDlqEsposterProcessWebhook";
+import { prodDlqEsposterReconcileDerivedCount } from "#src/cloudflare/resources/queues/prodDlqEsposterReconcileDerivedCount";
 import { prodDlqEsposterReconcileStorageLedgerEntry } from "#src/cloudflare/resources/queues/prodDlqEsposterReconcileStorageLedgerEntry";
 import { prodQEsposterDeleteAccount } from "#src/cloudflare/resources/queues/prodQEsposterDeleteAccount";
 import { prodQEsposterDeleteOrphanedProfileImage } from "#src/cloudflare/resources/queues/prodQEsposterDeleteOrphanedProfileImage";
@@ -27,6 +30,7 @@ import { prodQEsposterExportUserData } from "#src/cloudflare/resources/queues/pr
 import { prodQEsposterProcessBlobDeletion } from "#src/cloudflare/resources/queues/prodQEsposterProcessBlobDeletion";
 import { prodQEsposterProcessNotification } from "#src/cloudflare/resources/queues/prodQEsposterProcessNotification";
 import { prodQEsposterProcessWebhook } from "#src/cloudflare/resources/queues/prodQEsposterProcessWebhook";
+import { prodQEsposterReconcileDerivedCount } from "#src/cloudflare/resources/queues/prodQEsposterReconcileDerivedCount";
 import { prodQEsposterReconcileStorageLedgerEntry } from "#src/cloudflare/resources/queues/prodQEsposterReconcileStorageLedgerEntry";
 import { CloudflareEnvironment, QueueJob } from "@esposter/db-schema";
 
@@ -54,6 +58,10 @@ export const queueJobResources: Record<
       queue: devQEsposterProcessNotification,
     },
     [QueueJob.ProcessWebhook]: { deadLetterQueue: devDlqEsposterProcessWebhook, queue: devQEsposterProcessWebhook },
+    [QueueJob.ReconcileDerivedCount]: {
+      deadLetterQueue: devDlqEsposterReconcileDerivedCount,
+      queue: devQEsposterReconcileDerivedCount,
+    },
     [QueueJob.ReconcileStorageLedgerEntry]: {
       deadLetterQueue: devDlqEsposterReconcileStorageLedgerEntry,
       queue: devQEsposterReconcileStorageLedgerEntry,
@@ -75,6 +83,10 @@ export const queueJobResources: Record<
       queue: prodQEsposterProcessNotification,
     },
     [QueueJob.ProcessWebhook]: { deadLetterQueue: prodDlqEsposterProcessWebhook, queue: prodQEsposterProcessWebhook },
+    [QueueJob.ReconcileDerivedCount]: {
+      deadLetterQueue: prodDlqEsposterReconcileDerivedCount,
+      queue: prodQEsposterReconcileDerivedCount,
+    },
     [QueueJob.ReconcileStorageLedgerEntry]: {
       deadLetterQueue: prodDlqEsposterReconcileStorageLedgerEntry,
       queue: prodQEsposterReconcileStorageLedgerEntry,

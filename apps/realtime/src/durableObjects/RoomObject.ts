@@ -51,6 +51,7 @@ import {
   getPageOrderBy,
   getPageWhere,
   incrementMentionCounts,
+  recountMentionCounts,
 } from "@esposter/db";
 import {
   AppNotificationType,
@@ -112,6 +113,8 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   protected readonly topicKind = TopicKind.Room;
   readonly #core = createObjectHandle(drizzle(this.env.CORE, { relations }));
   readonly #roomId = getObjectName(this.ctx, "RoomObject");
+  // Whether a recount of the room's counts is queued and has not run yet. A recount clears it before it reads
+  #isReconcilePending = false;
 
   addReaction({ emojiTag, messageId }: { emojiTag: string; messageId: number }, actor: RoomActor): null | RoomReaction {
     if (!this.#readLiveMessage(messageId)) return null;
@@ -481,6 +484,23 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     });
   }
 
+  // Recounts each member's mention count and the room's last message time from the messages the room holds. The mark a
+  // Queued reconcile leaves is cleared before the read, so a mention write that fails after it queues a recount of its
+  // Own rather than leaving its count behind
+  async reconcileDerivedCounts(): Promise<void> {
+    this.#isReconcilePending = false;
+    const now = new Date();
+    const messages = this.db.select().from(messagesInRoom).where(getLiveRowWhere(messagesInRoom)).all();
+    const writtenRows = await recountMentionCounts(this.#core, { messages, roomId: this.#roomId });
+    await Promise.all(
+      writtenRows.map((writtenRow) => this.#notifyUser(writtenRow.userId, (user) => user.updateUserToRoom(writtenRow))),
+    );
+    // The last message time is written by the room-activity wave, which also tells the online members of it
+    this.#setBumpDueAt(now);
+    await this.#sendDueActivity(now);
+    await this.#armAlarm();
+  }
+
   // A member who is no longer in the room is no longer online in it, their sockets here are dropped, and what they
   // Scheduled here is removed. Their object drops what it holds for the room too, best-effort and not thrown: every
   // Caller has deleted the membership before it calls, so a throw would fail a leave that landed and nothing could
@@ -509,6 +529,22 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     if (!reaction?.userIds.includes(actor.userId)) return null;
 
     return this.#removeReactor(reaction, actor.userId, getSendOptions(actor)) ?? null;
+  }
+
+  // A mention write that failed after its message landed leaves the counts behind the messages, so the room queues a
+  // Recount. One is pending at a time, so a burst of failures queues one, and that recount reads every message the
+  // Burst wrote
+  async requestDerivedCountReconcile(): Promise<void> {
+    if (this.#isReconcilePending) return;
+
+    this.#isReconcilePending = true;
+    await getResultAsync(() => getJobQueue(QueueJob.ReconcileDerivedCount).send({ roomId: this.#roomId })).match(
+      noop,
+      (error) => {
+        this.#isReconcilePending = false;
+        console.error(error);
+      },
+    );
   }
 
   // With text, the matches are ranked within this room by bm25, with the message weighted 3, the file names 1 and the
@@ -738,9 +774,9 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   }
 
   // The mention counts a message owes its members, written after the message is and sent to each member they reach
-  // Through that member's own object, so the count shows with no new subscription. A failed count loses badges, never
-  // The message. Only a text message counts, as only a text message names members (getMessageMentions): a poll's body
-  // Is its JSON
+  // Through that member's own object, so the count shows with no new subscription. A failed count never loses the
+  // Message: the room queues a recount that repairs the counts it left behind. Only a text message counts, as only a
+  // Text message names members (getMessageMentions): a poll's body is its JSON
   async #countMentions(message: RoomMessage, userId: string): Promise<void> {
     if (message.type !== MessageType.Message) return;
 
@@ -748,8 +784,9 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       incrementMentionCounts(this.#core, { message: message.message, roomId: this.#roomId, userId }),
     ).match(
       (rows) => rows,
-      (error) => {
+      async (error) => {
         console.error(error);
+        await this.requestDerivedCountReconcile();
         return [];
       },
     );

@@ -23,6 +23,7 @@ declare global {
       PROCESS_WEBHOOK_QUEUE: Queue;
       PUBLIC_APP_ASSETS: R2Bucket;
       PUBLIC_USER_ASSETS: R2Bucket;
+      RECONCILE_DERIVED_COUNT_QUEUE: Queue;
       RECONCILE_STORAGE_LEDGER_ENTRY_QUEUE: Queue;
       RESOURCE_ASSETS: R2Bucket;
       ROOM: DurableObjectNamespace<RoomObjectRpc & Rpc.DurableObjectBranded>;

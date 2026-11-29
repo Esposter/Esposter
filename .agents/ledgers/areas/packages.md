@@ -6,7 +6,8 @@
 - `packages/db-mock/src/models`, `packages/db-mock/src/vitest`
 - `packages/db-mock` — `tsconfig.json`, `tsdown.config.ts`, `vitest.config.ts`
 - `packages/db/src/models`
-- `packages/db/src/services/message`, `packages/db/src/services/notification`
+- `packages/db/src/services/message`
+- `packages/db/src/services/notification`
 - `packages/db/src/services/realtime` — `batchStatements.ts`, `checkIsSecretColumn.ts`, `checkIsStatement.ts`, `computeReadSet.ts`, `computeReadTopics.test.ts`, `computeReadTopics.ts`, `computeStatementReadSet.test.ts`
 - `packages/db/src/services/realtime` — `computeStatementReadSet.ts`, `computeStatementReadTopics.ts`, `computeStatementWriteTopics.ts`, `computeWriteTopics.test.ts`, `computeWriteTopics.ts`, `createObjectStub.test.ts`, `createObjectStub.ts`, `getBeforeReads.ts`, `getBeforeRows.ts`, `getBlobListTopic.ts`, `getBlobWriteTopics.ts`, `getJoinScopeValues.ts`, `getObjectStub.test.ts`, `getObjectStub.ts`, `getOccurrenceKey.ts`
 - `packages/db/src/services/realtime` — `getReferencedColumns.ts`
@@ -344,7 +345,8 @@
 - `apps/infra/src/cloudflare/constants` — `AssetsDevEsposterComHostname.ts`, `AssetsEsposterComHostname.ts`, `CloudflareLocationHint.ts`, `DevJobsWorkerScriptName.ts`, `DevWebWorkerScriptName.ts`, `EsposterComDomain.ts`, `ProdJobsWorkerScriptName.ts`, `ProdWebWorkerScriptName.ts`, `QueueConsumerRetryDelay.ts`, `R2BucketEventNotificationActions.ts`, `WwwEsposterComHostname.ts`
 - `apps/infra/src/cloudflare/constants` — `JobsWorkerScriptNameMap.ts`
 - `apps/infra/src/cloudflare/resources` — `botManagements`, `d1Databases`, `dnsRecords`, `queueConsumers`
-- `apps/infra/src/cloudflare/resources` — `queues`, `r2BucketCors`
+- `apps/infra/src/cloudflare/resources` — `queues`
+- `apps/infra/src/cloudflare/resources` — `r2BucketCors`
 - `apps/infra/src/cloudflare/resources` — `r2BucketEventNotifications`, `r2BucketLifecycles`, `r2Buckets`, `rulesets`, `workersCustomDomains`, `zoneDnssecs`, `zones`
 - `apps/infra/src/cloudflare/resources` — `r2CustomDomains`
 - `apps/infra/src/cloudflare/services` — `getR2BucketCorsRules.ts`

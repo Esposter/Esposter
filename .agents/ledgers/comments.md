@@ -2,7 +2,7 @@
 
 | Unit                                                                                                                                        | Notes                                                                                               |
 | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `packages/db/src/services/message`, `packages/db/src/services/notification`                                                                 | moderation, threads, mentions                                                                       |
+| `packages/db/src/services/message`                                                                                                          | moderation, threads, mentions                                                                       |
 | `apps/jobs/src/handlers`, `apps/jobs/src/models`                                                                                            | the densest prose in the package                                                                    |
 | `apps/realtime/src/services` — `durableObject`, `queue`, `realtime`, `realtimeKit`, `reminder`, `room`, `shared`, `storage`, `todoReminder` | plus `models`                                                                                       |
 | `apps/realtime/src/services` — `topic`, `user`                                                                                              | plus `models`                                                                                       |

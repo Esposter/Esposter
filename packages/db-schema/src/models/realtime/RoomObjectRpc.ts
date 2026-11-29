@@ -108,12 +108,18 @@ export interface RoomObjectRpc {
   readThread: (threadRootId: number) => RoomMessage[];
   // The live roots among the named ids, in the order named, each with its live replies counted
   readThreads: (threadRootIds: number[]) => RoomThread[];
+  // Recounts each member's mention count and the room's last message time from the messages the room holds, for a
+  // Reconcile the room queued after a failed mention write. Clears the room's pending mark before it reads
+  reconcileDerivedCounts: () => Promise<void>;
   // A member who is no longer in the room is dropped from its online set and sockets, and their scheduled messages in
   // It are removed, with their object told to drop what it holds for the room
   removeMember: (userId: string) => Promise<void>;
   // Takes the actor off the emoji's reactors and answers the reaction as it now stands, with no reactor when the actor
   // Was its only one. Null when the actor was not a reactor
   removeReaction: (input: { emojiTag: string; messageId: number }, actor: RoomActor) => null | RoomReaction;
+  // Queues one recount of the room's counts, unless one is already pending. A caller whose mention write failed after
+  // Its message landed names the room here, so a burst of failures queues a single recount
+  requestDerivedCountReconcile: () => Promise<void>;
   // The matches after a page cursor, in the order getRoomSearchPageSort gives the query
   searchMessages: (input: RoomSearchInput) => RoomSearchResult;
   // A status the person set, which every room they are in shows

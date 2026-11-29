@@ -20,6 +20,7 @@
           { "binding": "PROCESS_BLOB_DELETION_QUEUE", "queue": "prod-q-esposter-process-blob-deletion" },
           { "binding": "PROCESS_NOTIFICATION_QUEUE", "queue": "prod-q-esposter-process-notification" },
           { "binding": "PROCESS_WEBHOOK_QUEUE", "queue": "prod-q-esposter-process-webhook" },
+          { "binding": "RECONCILE_DERIVED_COUNT_QUEUE", "queue": "prod-q-esposter-reconcile-derived-count" },
           {
             "binding": "RECONCILE_STORAGE_LEDGER_ENTRY_QUEUE",
             "queue": "prod-q-esposter-reconcile-storage-ledger-entry",
@@ -64,6 +65,7 @@
           { "binding": "PROCESS_BLOB_DELETION_QUEUE", "queue": "dev-q-esposter-process-blob-deletion" },
           { "binding": "PROCESS_NOTIFICATION_QUEUE", "queue": "dev-q-esposter-process-notification" },
           { "binding": "PROCESS_WEBHOOK_QUEUE", "queue": "dev-q-esposter-process-webhook" },
+          { "binding": "RECONCILE_DERIVED_COUNT_QUEUE", "queue": "dev-q-esposter-reconcile-derived-count" },
           {
             "binding": "RECONCILE_STORAGE_LEDGER_ENTRY_QUEUE",
             "queue": "dev-q-esposter-reconcile-storage-ledger-entry",
