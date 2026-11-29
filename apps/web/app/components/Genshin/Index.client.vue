@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { GENSHIN_SCENE_EXPORT_BASE_URL, LOADING_STALL_WARNING_SECONDS } from "#shared/services/genshin/constants";
+import { GENSHIN_SCENE_EXPORT_BASE_URL } from "#shared/services/genshin/constants";
 import { IS_NUXT_DEVELOPMENT } from "#shared/util/environment/constants";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
@@ -20,39 +20,16 @@ const isDoorOpened = ref(false);
 // Whether every character pack the opening downloads is held, which the world waits on.
 // It draws each model from them.
 const isPacksHeld = ref(false);
-// The stall warning's wait, and the warning each stall timer logs for a step still unfinished when the wait is up
-const stallWarningMs = Temporal.Duration.from({ seconds: LOADING_STALL_WARNING_SECONDS }).total("milliseconds");
-const warnStall = (step: string): void => {
-  console.warn(`The loading screen has waited ${LOADING_STALL_WARNING_SECONDS} seconds on ${step}`);
-};
-// A diagnostic only: while the opening shows, each step still unfinished when the warning time is up is logged by name,
-// So a stall says what it waits on. Started at the door, the request that releases the world's held session, so the
-// Title's wait is never named and a step still unfinished then is timed from it. The save and the world's two steps are
-// Named; the character packs have their own timer, started at their request. Nothing is skipped or fallen back to, so
-// The world's absence stays as it was. The save's flag is only returned once those awaits settle, so until then the
-// Warning reads the save as not loaded
+// The save's flag is read through a getter, since the save is only returned once its awaits settle, so until then the
+// Stall warning reads it as not loaded
 let isSaveLoadedRef: Ref<boolean> | undefined;
-const { start: startStallWarning } = useTimeoutFn(
-  () => {
-    if (!isOpeningShown.value) return;
-    const steps: [string, boolean][] = [["save", isSaveLoadedRef?.value ?? false]];
-    if (isPacksHeld.value && isSaveLoadedRef?.value)
-      steps.push(["world chunk", isLoaded.value], ["world ready", isReady.value]);
-    for (const [step, isStepDone] of steps) if (!isStepDone) warnStall(step);
-  },
-  stallWarningMs,
-  { immediate: false },
-);
-watch(isDoorOpened, () => startStallWarning(), { once: true });
-// The character packs are timed from the request the opening makes at the title's click, so a player still at the title
-// Is never told that they stall
-const { start: startPacksStallWarning } = useTimeoutFn(
-  () => {
-    if (isOpeningShown.value && !isPacksHeld.value) warnStall("character packs");
-  },
-  stallWarningMs,
-  { immediate: false },
-);
+const { startPacksStallWarning } = useLoadingStallWarning(isDoorOpened, () => ({
+  isLoaded: isLoaded.value,
+  isOpeningShown: isOpeningShown.value,
+  isPacksHeld: isPacksHeld.value,
+  isReady: isReady.value,
+  isSaveLoaded: isSaveLoadedRef?.value ?? false,
+}));
 const gameText = await useGameText();
 // The origin the page reads its hosted game data from: the opening reads its title logo and its login screen from it
 const gameDataBaseUrl = useRuntimeConfig().public.hostedAssets.baseUrl;
