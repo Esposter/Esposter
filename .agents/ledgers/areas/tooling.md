@@ -30,7 +30,7 @@
 - `scripts/src/services/dependencyGraph`
 - `scripts/src/services/updateNode`
 - `scripts/src/models/benchTypes`, `scripts/src/models/bundleSizes`, `scripts/src/models/ci`, `scripts/src/models/citations`, `scripts/src/models/cloudflare`
-- `scripts/src/models/dependencies`, `scripts/src/models/dependencyAdmission`, `scripts/src/models/dependencyGraph`, `scripts/src/models/derived`, `scripts/src/models/devSeed`
+- `scripts/src/models/dependencies`, `scripts/src/models/dependencyAdmission`, `scripts/src/models/dependencyGraph`, `scripts/src/models/devSeed`
 - `scripts/src/models/fleet`, `scripts/src/models/format`
 - `scripts/src/models/hostedAssets`
 - `scripts/src/models/gameData`, `scripts/src/models/gameVersion`, `scripts/src/models/genshinAssets/achievements`, `scripts/src/models/genshinAssets/adventureRank`, `scripts/src/models/genshinAssets/archive`
@@ -201,10 +201,13 @@
 - `oxlint/models`
 - `oxlint/services`
 - `scripts` — the rest
-- `scripts/src/animeStudio`, `scripts/src/benchTypes`, `scripts/src/bundleSizes`, `scripts/src/ci`, `scripts/src/citations`, `scripts/src/crossOS`, `scripts/src/dependencies`, `scripts/src/dependencyGraph`, `scripts/src/derived`, `scripts/src/devSeed`, `scripts/src/fleet`, `scripts/src/format`, `scripts/src/gameData`, `scripts/src/gameVersion`, `scripts/src/genshin`
+- `scripts/src/animeStudio`, `scripts/src/benchTypes`, `scripts/src/bundleSizes`, `scripts/src/ci`, `scripts/src/citations`, `scripts/src/crossOS`, `scripts/src/dependencies`, `scripts/src/dependencyGraph`, `scripts/src/devSeed`, `scripts/src/fleet`, `scripts/src/format`, `scripts/src/gameData`, `scripts/src/gameVersion`, `scripts/src/genshin`
 - `scripts/src/globeLandMask`, `scripts/src/identifiers`, `scripts/src/land`, `scripts/src/machine`, `scripts/src/models/genshinAssets/kits/gcsim/GcsimGravityRipple.ts`, `scripts/src/models/genshinParity/radiance`, `scripts/src/package`, `scripts/src/precheck`, `scripts/src/proposals`, `scripts/src/realtimeKit`, `scripts/src/recreation`, `scripts/src/refreshLockfile`, `scripts/src/resume`
 - `scripts/src` — the rest
-- `scripts/src/services` — `benchTypes`, `bundleSizes`, `ci`, `derived`
+- `scripts/src/services` — `benchTypes`, `bundleSizes`, `ci`
+- `scripts/src/derived`
+- `scripts/src/models/derived`
+- `scripts/src/services/derived`
 - `scripts/src/services/oxlint/pinia`
 - `scripts/src/services/oxlint/selectorBan` — the rest
 - `scripts/src/services/oxlint/selectorBan/syntaxes` — `restrictedComponentApiSyntaxes.test.ts`, `restrictedComponentApiSyntaxes.ts`, `restrictedConstantSyntaxes.test.ts`, `restrictedConstantSyntaxes.ts`, `restrictedDateSyntaxes.test.ts`, `restrictedDateSyntaxes.ts`, `restrictedDeleteSyntaxes.test.ts`, `restrictedDeleteSyntaxes.ts`, `restrictedFocusSyntaxes.test.ts`, `restrictedFocusSyntaxes.ts`, `restrictedImageSyntaxes.test.ts`, `restrictedImageSyntaxes.ts`, `restrictedImportSyntaxes.test.ts`, `restrictedImportSyntaxes.ts`, `restrictedModuleSyntaxes.test.ts`, `restrictedModuleSyntaxes.ts`, `restrictedOverlaySyntaxes.test.ts`, `restrictedOverlaySyntaxes.ts`, `restrictedOverloadSyntaxes.test.ts`, `restrictedOverloadSyntaxes.ts`
