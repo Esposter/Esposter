@@ -1,6 +1,7 @@
 import type { QueueFile } from "#src/models/fleet/QueueFile";
 import type { ProposalChange } from "#src/models/proposals/ProposalChange";
 
+import { getProposalWaiting } from "#src/services/fleet/getProposalWaiting";
 import { parseProposalMetadata } from "#src/services/fleet/parseProposalMetadata";
 import { parseProposalTasks } from "#src/services/fleet/parseProposalTasks";
 import { compareProposalSummaries } from "#src/services/proposals/compareProposalSummaries";
@@ -19,7 +20,8 @@ import { getProposalId } from "#src/services/proposals/getProposalId";
 // Folder sits directly under the changes root, and a unit to build when it has a design; a program is the umbrella over
 // The changes sharing its prefix, so it is an id a change may wait on but never a unit itself. Its metadata is parsed
 // Here, once, and its tasks are read against that metadata's phase, so the phase it is picked at is the lowest among
-// Its open tasks that carry no waits marker
+// Its open tasks that carry no waits marker. The blocker it waits on is read by `getProposalWaiting`, the one predicate
+// The fleet's pick reads too, and it rides on the summary the report groups by
 export const readProposalChanges = (files: readonly QueueFile[]): ProposalChange[] => {
   const openFiles = files.filter(({ path }) => getProposalId(path) !== ARCHIVE_FOLDER);
   const openIds = new Set(openFiles.map(({ path }) => getProposalId(path)));
@@ -37,7 +39,11 @@ export const readProposalChanges = (files: readonly QueueFile[]): ProposalChange
       return {
         design: text,
         metadata,
-        summary: { ...computeProposalSummary(id, text, openIds), phase: pickPhase },
+        summary: {
+          ...computeProposalSummary(id, text, openIds),
+          phase: pickPhase,
+          waiting: getProposalWaiting(metadata.waiting, tasks),
+        },
         tasks,
       };
     })

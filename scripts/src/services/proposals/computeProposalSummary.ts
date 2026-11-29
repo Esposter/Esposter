@@ -1,4 +1,5 @@
 import type { ProposalSummary } from "#src/models/proposals/ProposalSummary";
+import type { Except } from "type-fest";
 
 import { ProposalSignal, ProposalSignals } from "#src/models/proposals/ProposalSignal";
 import { checkIsProgramOf } from "#src/services/proposals/checkIsProgramOf";
@@ -17,7 +18,11 @@ const PROPOSAL_SIGNAL_PATH_PREFIX_MAP = {
 // Everything is read off what the design already states, so nothing here is a field anyone keeps: the lead — the prose
 // Before the first section — is where a proposal links the proposals it waits on, a Key files row is a table line
 // Opening on a backticked path, and a package a proposal adds is the manifest it names there (`openspec` skill)
-export const computeProposalSummary = (id: string, text: string, openIds: ReadonlySet<string>): ProposalSummary => {
+export const computeProposalSummary = (
+  id: string,
+  text: string,
+  openIds: ReadonlySet<string>,
+): Except<ProposalSummary, "phase" | "waiting"> => {
   const [lead = "", ...sections] = text.split(SECTION_HEADING_REGEX);
   const keyFilesSection = sections.find((section) => KEY_FILES_HEADING_REGEX.test(section.split("\n")[0] ?? ""));
   const keyFileRows = keyFilesSection?.match(KEY_FILE_ROW_REGEX) ?? [];

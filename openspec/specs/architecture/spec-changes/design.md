@@ -19,22 +19,22 @@ stateDiagram-v2
   Built --> Open: a later change carries a new delta
 ```
 
-The proposals report (`pnpm ai:proposals:report`) groups the open changes by the phase each is picked at, and ranks each group cheapest first. A change's id gives its area, and its `.openspec.yaml` carries the fields the fleet schedules by beside the CLI's own: the model that wrote it, the changes it needs first, the files it touches, what it waits on and the phase it holds. How a task names another phase or waits on another change's task, and why a change is picked at the lowest phase among its open tasks that wait on nothing, is the [change metadata](../../../../.agents/skills/openspec/references/change-metadata.md) reference's.
+The proposals report (`pnpm ai:proposals:report`) groups the open changes by the phase each is picked at, puts each change the fleet reads as waiting under a heading of its own, and ranks each group cheapest first. A change's id gives its area, and its `.openspec.yaml` carries the fields the fleet schedules by beside the CLI's own: the model that wrote it, the changes it needs first, the files it touches, what it waits on and the phase it holds. How a task names another phase or waits on another change's task, and why a change is picked at the lowest phase among its open tasks that wait on nothing, is the [change metadata](../../../../.agents/skills/openspec/references/change-metadata.md) reference's.
 
 ## Key files
 
-| File                                                      | Role                                                                                                |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `openspec/config.yaml`                                    | The spec-driven schema and the rules each artifact is written to                                    |
-| `openspec/specs/`                                         | The spec of record: each capability's `spec.md`, merged by the archive that ships its change        |
-| `scripts/src/workspace/docs/openspecValidate.test.ts`     | The CLI's strict validation over every open change and every capability                             |
-| `scripts/src/services/openspec/readSpecFindings.ts`       | The scenario check: each scenario's steps in GIVEN, WHEN, THEN order with nothing else between them |
-| `scripts/src/workspace/docs/openspecLinks.test.ts`        | Every relative link in the tree resolves                                                            |
-| `scripts/src/workspace/docs/openspecIndexes.test.ts`      | Every capability is linked from the area README, or the capability's design, above it               |
-| `scripts/src/services/workspace/readHandWrittenPages.ts`  | The pages every prose check reads: the tree short of its archive, the agent tree and the READMEs    |
-| `scripts/src/services/openspec/getOpenSpecOwners.ts`      | The capability or change a page belongs to, so the pages of one owner may share text                |
-| `scripts/src/services/proposals/readProposalChanges.ts`   | Reads each open change once, its metadata parsed and its phase picked, cheapest first               |
-| `scripts/src/services/proposals/readProposalSummaries.ts` | The open proposals' summaries the proposals report reads, each taken from its change                |
+| File                                                      | Role                                                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `openspec/config.yaml`                                    | The spec-driven schema and the rules each artifact is written to                                        |
+| `openspec/specs/`                                         | The spec of record: each capability's `spec.md`, merged by the archive that ships its change            |
+| `scripts/src/workspace/docs/openspecValidate.test.ts`     | The CLI's strict validation over every open change and every capability                                 |
+| `scripts/src/services/openspec/readSpecFindings.ts`       | The scenario check: each scenario's steps in GIVEN, WHEN, THEN order with nothing else between them     |
+| `scripts/src/workspace/docs/openspecLinks.test.ts`        | Every relative link in the tree resolves                                                                |
+| `scripts/src/workspace/docs/openspecIndexes.test.ts`      | Every capability is linked from the area README, or the capability's design, above it                   |
+| `scripts/src/services/workspace/readHandWrittenPages.ts`  | The pages every prose check reads: the tree short of its archive, the agent tree and the READMEs        |
+| `scripts/src/services/openspec/getOpenSpecOwners.ts`      | The capability or change a page belongs to, so the pages of one owner may share text                    |
+| `scripts/src/services/proposals/readProposalChanges.ts`   | Reads each open change once, its metadata parsed, its phase picked and its waiting read, cheapest first |
+| `scripts/src/services/proposals/readProposalSummaries.ts` | The open proposals' summaries the proposals report reads, each taken from its change                    |
 
 ## Notes
 

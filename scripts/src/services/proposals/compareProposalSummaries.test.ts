@@ -5,7 +5,14 @@ import { compareProposalSummaries } from "#src/services/proposals/compareProposa
 import { describe, expect, test } from "vitest";
 
 describe(compareProposalSummaries, () => {
-  const summary: ProposalSummary = { blockerIds: [], hasKeyFiles: true, id: "a", keyFileCount: 0, signals: [] };
+  const summary: ProposalSummary = {
+    blockerIds: [],
+    hasKeyFiles: true,
+    id: "a",
+    keyFileCount: 0,
+    signals: [],
+    waiting: "",
+  };
 
   test("orders sized before unsized, unblocked before blocked, then fewer signals, then fewer files", () => {
     expect.hasAssertions();

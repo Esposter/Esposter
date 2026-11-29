@@ -4,11 +4,12 @@ Read when asked what to build next or for the low-hanging fruit, when reading `p
 
 ## The report
 
-`pnpm ai:proposals:report` reads every open proposal and prints one line each, under a heading per phase (phase 0 first, then the proposals holding none) and cheapest first within each heading:
+`pnpm ai:proposals:report` reads every open proposal and prints one line each, under a heading per phase (phase 0 first, then the proposals holding none, then a Waiting heading for every proposal the fleet's pick reads as waiting, whatever phase it holds) and cheapest first within each heading:
 
 - **Files** — the rows of its Key files table, which lists the existing files the work touches (the `openspec` skill, `references/page-shapes.md`). A proposal with no table prints **unsized** and sorts last: nothing can be read off it, and a product-review pass owes it the table (the `product-review` skill, `references/verifying-proposals.md`).
 - **Signals** — the costs past the files themselves, each read off a Key files path; the set and what each one reads is `scripts/src/models/proposals/ProposalSignal.ts`.
 - **after** — the open proposals its lead paragraph links, which have to ship first. A folder's own index is its umbrella, never a blocker.
+- **waits on** — the blocker a waiting proposal names: its whole-change `x-waiting`, or the markers on its open tasks (the `openspec` skill, `references/change-metadata.md`).
 
 Then one line per area owed a product-review pass (`references/shipping.md`).
 

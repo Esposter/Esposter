@@ -21,11 +21,12 @@ await runCommand(
     run: () => {
       for (const { heading, summaries } of groupProposalsByPhase(readProposalSummaries())) {
         console.info(`\n${heading}`);
-        for (const { blockerIds, hasKeyFiles, id, keyFileCount, signals } of summaries) {
+        for (const { blockerIds, hasKeyFiles, id, keyFileCount, signals, waiting } of summaries) {
           const size = hasKeyFiles ? `${keyFileCount} files` : "unsized";
           const costs = signals.length > 0 ? ` · ${signals.join(" · ")}` : "";
           const blockers = blockerIds.length > 0 ? ` · after ${blockerIds.join(", ")}` : "";
-          console.info(`${id}: ${size}${costs}${blockers}`);
+          const waits = waiting ? ` · waits on ${waiting}` : "";
+          console.info(`${id}: ${size}${costs}${blockers}${waits}`);
         }
       }
 
