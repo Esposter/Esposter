@@ -12,7 +12,7 @@ import {
   sendRealtimeFrame,
 } from "#src/services/realtime/openRealtimeSocket.test";
 import { useConnectionStore } from "#src/store/realtime/connection";
-import { getMockPublishedTopics, MockPublishedTopics, mockTopicNamespace } from "@esposter/db-mock";
+import { bindMockTopicNamespace, getMockPublishedTopics, MockPublishedTopics } from "@esposter/db-mock";
 import {
   CALL_ID_LENGTH,
   friendsInSocial,
@@ -213,7 +213,7 @@ describe(useConnectionStore, () => {
     onTestFinished(() => {
       Object.assign(env, { TOPIC: previousTopic });
     });
-    Object.assign(env, { TOPIC: mockTopicNamespace });
+    bindMockTopicNamespace(env);
     const context = await createMockContext();
     const reader = await createMockAuthSession(context.db);
     const writer = await createMockAuthSession(context.db);
