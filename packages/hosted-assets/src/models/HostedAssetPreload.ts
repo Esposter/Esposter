@@ -6,6 +6,6 @@ import type { ComputedRef, Ref } from "vue";
 export interface HostedAssetPreload {
   downloadProgress: ComputedRef<number>;
   isDownloading: ComputedRef<boolean>;
-  preload: () => Promise<void>;
+  preload: (signal?: AbortSignal) => Promise<void>;
   status: Ref<HostedAssetPreloadStatus>;
 }

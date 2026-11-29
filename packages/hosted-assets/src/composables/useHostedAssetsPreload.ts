@@ -10,6 +10,8 @@ import { computed, ref } from "vue";
 // Its `downloadProgress` is the share of the bytes held, whole once every file is held, and `isDownloading` says
 // Whether any file is still being fetched. Nothing starts until `preload` is called.
 // `onHeld` is called once every file is held. Each call plans again, so the files already held are not fetched twice.
+// An aborted signal stops the fetching and leaves the set Idle. The files it finished stay held, and nothing reads as
+// Failed
 export const useHostedAssetsPreload = (
   readPreloadSet: () => Promise<HostedAssetPreloadSet>,
   onHeld: () => void,
@@ -23,7 +25,7 @@ export const useHostedAssetsPreload = (
   });
   // Whether the planned files are still being fetched, which a set with nothing pending never is
   const isDownloading = computed(() => status.value === HostedAssetPreloadStatus.Downloading && pendingBytes.value > 0);
-  const preload = async (): Promise<void> => {
+  const preload = async (signal?: AbortSignal): Promise<void> => {
     status.value = HostedAssetPreloadStatus.Downloading;
     loadedBytes.value = 0;
     pendingBytes.value = 0;
@@ -39,9 +41,15 @@ export const useHostedAssetsPreload = (
             status.value = HostedAssetPreloadStatus.Ready;
             onHeld();
           },
+          signal,
         ),
       )
       .match(noop, (error) => {
+        if (signal?.aborted) {
+          status.value = HostedAssetPreloadStatus.Idle;
+          return;
+        }
+
         console.error(error);
         status.value = HostedAssetPreloadStatus.Failed;
       });

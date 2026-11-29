@@ -13,6 +13,7 @@ export const storeHostedAssetFile = async (
   cache: Pick<Cache, "match" | "put">,
   url: string,
   onChunk: (byteLength: number) => void,
+  signal?: AbortSignal,
 ): Promise<Blob> => {
   const inFlight = storesInFlight.get(url);
   if (inFlight) {
@@ -28,7 +29,7 @@ export const storeHostedAssetFile = async (
         onChunk(blob.size);
         return blob;
       }
-      const response = await readFileResponse(url, HOSTED_ASSETS_FETCH_TIMEOUT_MS);
+      const response = await readFileResponse(url, HOSTED_ASSETS_FETCH_TIMEOUT_MS, signal);
       const blob = await readStreamedBlob(response, onChunk);
       await cache.put(url, new Response(blob));
       return blob;

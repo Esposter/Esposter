@@ -11,22 +11,30 @@ import { getResultAsync, noop } from "@esposter/shared";
 // Reported as progress. Once every file is held, `onHeld` is called, and then the entries under the set's scope
 // Prefixes that it does not name are evicted. A file that fails stops the preload before `onHeld` and any eviction, so
 // The cache keeps every entry it held. An eviction that fails leaves a stale entry for a later preload to remove, so it
-// Is logged and does not fail a set that is held
+// Is logged and does not fail a set that is held. An aborted signal stops the preload before `onHeld` and any eviction,
+// So the files it finished stay held and nothing is evicted
 export const preloadHostedAssets = (
   { files, scopePrefixes }: HostedAssetPreloadSet,
   onProgress: (progress: { loadedBytes: number; pendingBytes: number }) => void,
   onHeld: () => void,
+  signal?: AbortSignal,
 ): ReturnType<typeof getResultAsync<void>> =>
   getResultAsync(async () => {
     const cache = await caches.open(HOSTED_ASSETS_CACHE_NAME);
     const heldUrls = await listHeldHostedAssetUrls(cache);
     const plan = planHostedAssetDownload(files, heldUrls);
     onProgress({ loadedBytes: 0, pendingBytes: plan.pendingBytes });
-    await downloadHostedAssetFiles(cache, plan.files, (loadedBytes) => {
-      onProgress({ loadedBytes, pendingBytes: plan.pendingBytes });
-    }).match(noop, (error) => {
+    await downloadHostedAssetFiles(
+      cache,
+      plan.files,
+      (loadedBytes) => {
+        onProgress({ loadedBytes, pendingBytes: plan.pendingBytes });
+      },
+      signal,
+    ).match(noop, (error) => {
       throw error;
     });
+    signal?.throwIfAborted();
     onHeld();
     await getResultAsync(() =>
       evictStaleHostedAssets(cache, heldUrls, scopePrefixes, new Set(files.map(({ url }) => url))),

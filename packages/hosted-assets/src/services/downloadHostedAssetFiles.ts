@@ -7,11 +7,12 @@ import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposte
 // The planned files are fetched a few at a time into the cache.
 // The bytes loaded across all of them are reported as each chunk lands.
 // A file that fails its attempts is listed by its path in the error, while the rest are still fetched.
-// A retry therefore plans only what is missing.
+// A retry therefore plans only what is missing. A signal aborted stops the files not yet started and the ones in flight
 export const downloadHostedAssetFiles = (
   cache: Pick<Cache, "match" | "put">,
   files: readonly HostedAssetDownloadFile[],
   onProgress: (loadedBytes: number) => void,
+  signal?: AbortSignal,
 ): ReturnType<typeof getResultAsync<void>> =>
   getResultAsync(async () => {
     const fileIterator = files.values();
@@ -25,7 +26,7 @@ export const downloadHostedAssetFiles = (
       for (const file of fileIterator)
         // The workers share one iterator, and each fetches one file at a time.
         // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: HOSTED_ASSETS_DOWNLOAD_CONCURRENCY workers
-        await downloadHostedAssetFile(cache, file, reportDeltaBytes).match(noop, () => {
+        await downloadHostedAssetFile(cache, file, reportDeltaBytes, signal).match(noop, () => {
           failedPaths.push(file.path);
         });
     };
