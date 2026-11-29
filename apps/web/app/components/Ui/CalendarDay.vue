@@ -14,7 +14,7 @@ interface Props {
   isInSpan: boolean;
   // Whether the day holds something, marked with a dot under its number
   isMarked: boolean;
-  // Whether the day is in a month other than the one shown beside it, which fades it
+  // Whether the day is in a month other than the one shown beside it, which mutes it
   isOutside: boolean;
   // Whether a range still waiting for its end is drawn out to the day, under the pointer or focus
   isPreviewed: boolean;
@@ -30,6 +30,7 @@ const emit = defineEmits<{ press: []; preview: [date: Temporal.PlainDate] }>();
     :aria-current="isCurrent ? 'date' : undefined"
     :aria-disabled="isDisabled || undefined"
     class="day aria-disabled:line-through aria-disabled:cursor-default aria-disabled:op-disabled"
+    :class="isOutside ? 'text-muted' : undefined"
     :data-date="date.toString()"
     :data-end="isEnd || undefined"
     :data-in-span="isInSpan || undefined"
@@ -52,11 +53,6 @@ const emit = defineEmits<{ press: []; preview: [date: Temporal.PlainDate] }>();
 </template>
 
 <style scoped>
-/* Another month's days fill the grid's edges, fainter, so the six weeks keep their shape */
-.day[data-outside] {
-  opacity: 0.5;
-}
-
 /* Today is ringed in the accent */
 .day[aria-current="date"] {
   box-shadow: inset 0 0 0 var(--ui-border-width) var(--ui-accent);
