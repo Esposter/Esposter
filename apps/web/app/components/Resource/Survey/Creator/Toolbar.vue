@@ -45,7 +45,6 @@ const mode = computed<string>({
     isPreview.value = value === SURVEY_PREVIEW_MODE;
   },
 });
-const exportSurvey = () => exportJsonFile(resource.value?.name ?? "", surveyDocument.value);
 // The file is parsed without reviving dates, since a text that looks like an ISO date is still text to the document
 // Schema, then checked against that schema and the survey check, and only a file passing both replaces the survey. A
 // Refusal is an alert, since the bar has no room for a line of text
@@ -75,7 +74,6 @@ const importSurvey = () =>
       },
     );
   });
-const clearSurvey = () => applyEdit(getReplaceOperations(createSurveyDocument()), "Clear survey");
 // The name a problem's row gives its node, which is the survey as a whole for a problem that no node holds
 const getNodeTitle = (nodeId: string) => {
   const nodePointer = getSurveyNodePointerById(surveyDocument.value, nodeId);
@@ -146,7 +144,7 @@ const groups = computed<EditorToolbarGroup[]>(() => [
       {
         isInOverflow: true,
         meaning: UiIconMeaning.Download,
-        onClick: () => exportSurvey(),
+        onClick: () => exportJsonFile(resource.value?.name ?? "", surveyDocument.value),
         title: "Export",
         value: "export",
       },
@@ -177,7 +175,12 @@ const groups = computed<EditorToolbarGroup[]>(() => [
         if (nodePointer) select(nodePointer);
       }"
     />
-    <UiConfirmDialog v-model="isClearOpen" confirm-label="Clear" :confirm="() => clearSurvey()" title="Clear survey">
+    <UiConfirmDialog
+      v-model="isClearOpen"
+      confirm-label="Clear"
+      :confirm="() => applyEdit(getReplaceOperations(createSurveyDocument()), 'Clear survey')"
+      title="Clear survey"
+    >
       <p>Replace every page of this survey with an empty one? Undo brings it back.</p>
     </UiConfirmDialog>
   </div>

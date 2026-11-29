@@ -2,6 +2,7 @@
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
+import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { SurveyProgressBarPlacement } from "vue-survey-engine-headless";
@@ -10,13 +11,23 @@ const surveyCreatorStore = useSurveyCreatorStore();
 const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 const { updateRootProps } = useSurveyCreatorCommands();
 const { uploadPicked } = useSurveyFiles();
+// Each picture's upload is a write of its own, so each field draws the pending state of its own upload
+const { executeMutation: executeLogoUpload, isPending: isLogoPending } = useMutation();
+const { executeMutation: executeBackgroundUpload, isPending: isBackgroundPending } = useMutation();
 const rootProps = computed(() => surveyDocument.value.root.props);
 const themeStyle = useSurveyTheme(rootProps);
 // The logo is uploaded as it is picked, and its url written to the survey's root once the upload lands
-const onPickLogo = (files: File[]) => uploadPicked(files, (logo) => updateRootProps({ logo }));
+const onPickLogo = (files: File[]) =>
+  executeLogoUpload(() => uploadPicked(files, (logo) => updateRootProps({ logo })), {
+    awaitedBecause: AwaitedReason.ServerDecidedOutcome,
+    key: "logo",
+  });
 // The background picture is uploaded and written the same way, so the survey draws it behind the respondent page
 const onPickBackground = (files: File[]) =>
-  uploadPicked(files, (backgroundImage) => updateRootProps({ backgroundImage }));
+  executeBackgroundUpload(() => uploadPicked(files, (backgroundImage) => updateRootProps({ backgroundImage })), {
+    awaitedBecause: AwaitedReason.ServerDecidedOutcome,
+    key: "backgroundImage",
+  });
 // The places the progress bar can be drawn, each named as the owner reads it
 const progressBarItems: UiMenuItem<SurveyProgressBarPlacement>[] = [
   { title: "No progress bar", value: SurveyProgressBarPlacement.Off },
@@ -31,6 +42,7 @@ const progressBarItems: UiMenuItem<SurveyProgressBarPlacement>[] = [
       <UiFileField
         :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
         label="Logo"
+        :is-pending="isLogoPending"
         :model-value="[]"
         @update:model-value="(files) => onPickLogo(files)"
       />
@@ -39,6 +51,7 @@ const progressBarItems: UiMenuItem<SurveyProgressBarPlacement>[] = [
       <UiFileField
         :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
         label="Background picture"
+        :is-pending="isBackgroundPending"
         :model-value="[]"
         @update:model-value="(files) => onPickBackground(files)"
       />

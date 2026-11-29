@@ -8,21 +8,23 @@ interface Props {
   // The file types it takes, as the native input's accept: MIME types, wildcards such as image/*, or extensions
   accept?: string | undefined;
   isMultiple?: true | undefined;
+  // The upload the picked files go to is still out: the field draws it pending and takes no pick until it settles
+  isPending?: boolean | undefined;
   label: string;
 }
 // Files picked through the browser's own picker or dropped onto the field. The field is a button that opens the picker,
 // Named by its label and described by the files it holds, each with its size. A drop honours accept as the picker
 // Does, which the browser leaves to the page
 const modelValue = defineModel<File[]>({ required: true });
-const { accept, isMultiple } = defineProps<Props>();
+const { accept, isMultiple, isPending } = defineProps<Props>();
 const id = useId();
 const dropZone = useTemplateRef("dropZone");
 const input = useTemplateRef("input");
-// A pick or a drop replaces what the field holds only when some of it is accepted, so a choice with none of it leaves
-// The field as it was
+// A pick or a drop replaces what the field holds only when some of it is accepted and no upload is out, so a choice
+// Refused on either count leaves the field as it was
 const takeAccepted = (files: File[]) => {
   const acceptedFiles = files.filter((file) => checkIsFileAccepted(file, accept));
-  if (acceptedFiles.length > 0) modelValue.value = acceptedFiles;
+  if (!isPending && acceptedFiles.length > 0) modelValue.value = acceptedFiles;
 };
 const { isOverDropZone } = useDropZone(dropZone, {
   multiple: isMultiple,
@@ -38,7 +40,8 @@ const { isOverDropZone } = useDropZone(dropZone, {
         class="control"
         :aria-describedby="modelValue.length > 0 ? `${id}-files` : undefined"
         :aria-labelledby="`${id}-label`"
-        :data-over="isOverDropZone || undefined"
+        :data-over="(isOverDropZone && !isPending) || undefined"
+        :is-pending
         :variant="UiButtonVariant.Field"
         type="button"
         pr-10

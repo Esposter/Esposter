@@ -23,9 +23,9 @@ const { deleteFile, uploadFile } = vi.hoisted(() => ({
 vi.mock(import("#src/composables/resource/useUploadResourceFile"), () => ({ useUploadResourceFile: () => uploadFile }));
 vi.mock(import("#src/composables/resource/useDeleteResourceFile"), () => ({ useDeleteResourceFile: () => deleteFile }));
 
-// The background picture's field is the second file field the Theme tab draws, after the logo's
-const findBackgroundField = (component: VueWrapper) =>
-  component.findAllComponents(UiFileField).find((field) => field.props("label") === "Background picture");
+// The file fields the Theme tab draws, each found by the label it is drawn with
+const findFileField = (component: VueWrapper, label: string) =>
+  component.findAllComponents(UiFileField).find((field) => field.props("label") === label);
 
 describe("resourceSurveyCreatorTheme", () => {
   const accentColor = "#00ff00";
@@ -147,7 +147,7 @@ describe("resourceSurveyCreatorTheme", () => {
       uploadFile.mockResolvedValue(url);
 
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
-      const field = findBackgroundField(component);
+      const field = findFileField(component, "Background picture");
       assert.exists(field);
       field.vm.$emit("update:modelValue", [new File(["a"], "a")]);
       await flushPromises();
@@ -182,7 +182,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const { alerts } = storeToRefs(alertStore);
 
       const component = await mountSuspended(ResourceSurveyCreatorTheme);
-      const field = findBackgroundField(component);
+      const field = findFileField(component, "Background picture");
       assert.exists(field);
       field.vm.$emit("update:modelValue", [new File([], "empty.png", { type: "image/png" })]);
       await flushPromises();
@@ -190,6 +190,28 @@ describe("resourceSurveyCreatorTheme", () => {
       expect(uploadFile).not.toHaveBeenCalled();
       expect(alerts.value.map(({ text }) => text)).toStrictEqual([`empty.png: ${EMPTY_FILE_MESSAGE}`]);
       expect(surveyDocument.value.root.props.backgroundImage).toBe("");
+    });
+
+    test.each(["Logo", "Background picture"])("the %s field is pending while its upload is out", async (label) => {
+      expect.hasAssertions();
+      const surveyCreatorStore = useSurveyCreatorStore();
+      const { load } = surveyCreatorStore;
+      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+      const { promise, resolve } = Promise.withResolvers<string>();
+      uploadFile.mockReturnValueOnce(promise);
+
+      const component = await mountSuspended(ResourceSurveyCreatorTheme);
+      const field = findFileField(component, label);
+      assert.exists(field);
+      field.vm.$emit("update:modelValue", [new File(["a"], "a")]);
+      await flushPromises();
+
+      expect(field.get("button").attributes("aria-busy")).toBe("true");
+
+      resolve("b");
+      await flushPromises();
+
+      expect(field.get("button").attributes("aria-busy")).toBeUndefined();
     });
 
     test("the theme tab preview draws the picture as the respondent page does", async () => {
