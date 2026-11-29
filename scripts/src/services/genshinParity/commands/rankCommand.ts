@@ -1,12 +1,10 @@
 import type { SubCommandsDef } from "citty";
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
-import { COMPARISONS_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { rankReferenceGains } from "#src/services/genshinParity/witness/rankReferenceGains";
 import { readStandInGains } from "#src/services/genshinParity/witness/readStandInGains";
+import { writeLightRatioMap } from "#src/services/genshinParity/witness/writeLightRatioMap";
 import { defineCommand } from "citty";
-import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 
 export const rankCommand: SubCommandsDef[string] = defineCommand({
   args: {
@@ -53,9 +51,7 @@ export const rankCommand: SubCommandsDef[string] = defineCommand({
           )
           .join(", ")}`,
       );
-    await mkdir(COMPARISONS_DIRECTORY, { recursive: true });
-    const ratioMapPath = join(COMPARISONS_DIRECTORY, `${args.reference}-light.png`);
-    await writeFile(ratioMapPath, lightCeilings.ratioMap);
+    const ratioMapPath = await writeLightRatioMap(args.reference, lightCeilings.ratioMap);
     console.log(
       `the exports' light over the reference's, smooth over a few pixels, red brighter and blue darker: ${ratioMapPath}`,
     );

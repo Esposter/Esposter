@@ -1,13 +1,15 @@
 import type { SubCommandsDef } from "citty";
 
+import { screenArgs } from "#src/services/genshinParity/commands/screenArgs";
 import { measureStalls } from "#src/services/genshinParity/shared/measureStalls";
+import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { defineCommand } from "citty";
 
 const SIZE_SEPARATOR = "x";
 
 export const stallsCommand: SubCommandsDef[string] = defineCommand({
   args: {
-    screen: { description: "A screen with a fixture on the parity page", required: true, type: "positional" },
+    screen: screenArgs.screen,
     scale: { default: "1", description: "The device's pixel ratio the page is drawn at", type: "string" },
     size: {
       default: `1600${SIZE_SEPARATOR}900`,
@@ -26,7 +28,7 @@ export const stallsCommand: SubCommandsDef[string] = defineCommand({
     name: "stalls",
   },
   run: async ({ args }) => {
-    const [width = 0, height = 0] = args.size.split(SIZE_SEPARATOR).map(Number);
+    const [width = 0, height = 0] = parseNumbers(args.size.replace(SIZE_SEPARATOR, ","), "size", 2);
     console.log(
       await measureStalls({ height, scale: Number(args.scale), screen: args.screen, trace: args.trace, width }),
     );

@@ -1,15 +1,12 @@
 import type { SubCommandsDef } from "citty";
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
-import { PARITY_REFERENCE_MAP_PATH } from "#src/services/genshinParity/commands/constants";
 import { CAMERA_POSE_AXES } from "#src/services/genshinParity/shared/constants";
-import { getPoseBar } from "#src/services/genshinParity/witness/getPoseBar";
-import { replaceReferenceCameraPose } from "#src/services/genshinParity/witness/replaceReferenceCameraPose";
 import { solveReferencePose } from "#src/services/genshinParity/witness/solveReferencePose";
+import { writeHeldCameraPose } from "#src/services/genshinParity/witness/writeHeldCameraPose";
 import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
-import { readFile, writeFile } from "node:fs/promises";
 
 // Widened to plain strings, as an axis name read from the command line is a string before it is looked up
 const POSE_AXIS_NAMES: readonly string[] = CAMERA_POSE_AXES;
@@ -79,15 +76,6 @@ export const poseCommand: SubCommandsDef[string] = defineCommand({
     console.log(`pose ${CAMERA_POSE_AXES.map((axis, index) => `${axis} ${(pose[index] ?? 0).toFixed(3)}`).join(", ")}`);
     console.log(`given | snapped | projected: ${imagePath}`);
     if (!args.write) return;
-    const bar = getPoseBar(args.reference);
-    // Only a pose its bar holds is written, so a miss leaves the map as it was
-    if (refinement) console.log("not written: a refinement moved the pose off its landmarks");
-    else if (rms === undefined) console.log("not written: no landmark held to solve from");
-    else if (rms > bar) console.log(`not written: ${rms.toFixed(2)} px over ${args.reference}'s bar of ${bar}`);
-    else {
-      const source = await readFile(PARITY_REFERENCE_MAP_PATH, "utf8");
-      await writeFile(PARITY_REFERENCE_MAP_PATH, replaceReferenceCameraPose(source, args.reference, pose));
-      console.log(`written as ${args.reference}'s held camera: ${PARITY_REFERENCE_MAP_PATH}`);
-    }
+    console.log(await writeHeldCameraPose({ pose, reference: args.reference, refined: refinement !== undefined, rms }));
   },
 });

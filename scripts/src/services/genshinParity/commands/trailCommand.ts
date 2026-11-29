@@ -3,10 +3,9 @@ import type { SubCommandsDef } from "citty";
 import { readRegionArgs } from "#src/services/genshinParity/commands/readRegionArgs";
 import { regionArgs } from "#src/services/genshinParity/commands/regionArgs";
 import { measureClipTrail } from "#src/services/genshinParity/trail/measureClipTrail";
+import { writeTrailMeasure } from "#src/services/genshinParity/trail/writeTrailMeasure";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
-import { writeFileSync } from "node:fs";
-import { basename, dirname, extname, join } from "node:path";
 
 export const trailCommand: SubCommandsDef[string] = defineCommand({
   args: {
@@ -22,11 +21,7 @@ export const trailCommand: SubCommandsDef[string] = defineCommand({
     const rect = readRegionArgs(args);
     const measure = await measureClipTrail(args.clip, rect);
     if (!measure) throw new InvalidOperationError(Operation.Read, args.clip, "draws no trail in its region");
-    const measurementPath = join(dirname(args.clip), `${basename(args.clip, extname(args.clip))}.trail.json`);
-    writeFileSync(
-      measurementPath,
-      `${JSON.stringify({ clip: basename(args.clip), region: rect, ...measure }, null, 2)}\n`,
-    );
+    const measurementPath = await writeTrailMeasure(args.clip, rect, measure);
     console.log(
       `width ${measure.width} px, colour ${measure.colour.join(", ")}, frames ${measure.frames.join("-")}, fade ${measure.fadeSeconds ?? "none"} s, written to ${measurementPath}`,
     );

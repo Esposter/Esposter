@@ -1,9 +1,9 @@
 import type { ParityRecordingManifestRow } from "#src/models/genshinParity/reference/ParityRecordingManifestRow";
 import type { ParityReferenceManifest } from "#src/models/genshinParity/reference/ParityReferenceManifest";
 
-import { referencesRestoreCommand } from "#src/services/genshinParity/commands/referencesRestoreCommand";
+import { genshinParityCommand } from "#src/services/genshinParity/commands/genshinParityCommand";
 import { readManifestFile } from "#src/services/genshinParity/reference/readManifestFile";
-import { defineCommand, runCommand } from "citty";
+import { runCommand } from "citty";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinParity/reference/readManifestFile"), () => ({
@@ -37,7 +37,7 @@ describe("referencesRestoreCommand", () => {
     vi.mocked(readManifestFile).mockResolvedValue({ recordings: [recording], records: [], references: [] });
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
 
-    await runCommand(defineCommand({ subCommands: { restore: referencesRestoreCommand } }), { rawArgs: ["restore"] });
+    await runCommand(genshinParityCommand, { rawArgs: ["references", "restore"] });
 
     expect(log).toHaveBeenLastCalledWith(
       `next  pnpm -C scripts genshin:parity recordings clip "https://www.youtube.com/watch?v=abcdefghijk" --from 0 --to 60 --name expedition-screen`,

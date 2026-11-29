@@ -1,12 +1,13 @@
 import type { SubCommandsDef } from "citty";
 
 import { ParityMotion } from "#src/models/genshinParity/shared/ParityMotion";
+import { screenArgs } from "#src/services/genshinParity/commands/screenArgs";
 import { shootScreen } from "#src/services/genshinParity/shared/shootScreen";
 import { defineCommand } from "citty";
 
 export const shootCommand: SubCommandsDef[string] = defineCommand({
   args: {
-    screen: { description: "A screen with a fixture on the parity page", required: true, type: "positional" },
+    screen: screenArgs.screen,
     width: { description: "Width to draw it at, in pixels", required: true, type: "positional" },
     height: { description: "Height to draw it at, in pixels", required: true, type: "positional" },
     motion: {
