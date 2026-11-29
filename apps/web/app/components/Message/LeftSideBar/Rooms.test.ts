@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import MessageLeftSideBarRooms from "#src/components/Message/LeftSideBar/Rooms.vue";
 import { useSession } from "#src/services/auth/authClient.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { createEmptyPage } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -20,7 +20,7 @@ describe("messageLeftSideBarRooms", () => {
     // The sidebar reads the session through `useFetch`, which the mock answers as a `{ data }` pair
     useSession.mockReturnValue({ data: ref({ user: { id: userId } }) });
     trpcMsw.room.readRooms.query(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.room.category.readRoomCategories.query(() => []);
     const component = await mountSuspended(MessageLeftSideBarRooms, { attachTo: document.body });
@@ -39,7 +39,7 @@ describe("messageLeftSideBarRooms", () => {
     useSession.mockReturnValue({ data: ref({ user: { id: userId } }) });
     trpcMsw.room.readRooms.query(() => createEmptyPage());
     trpcMsw.room.category.readRoomCategories.query(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const component = await mountSuspended(MessageLeftSideBarRooms, { attachTo: document.body });
     await flushPromises();

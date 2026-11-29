@@ -6,13 +6,13 @@ import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetU
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { WhiteboardExportFormat } from "#src/models/whiteboard/WhiteboardExportFormat";
 import { rasterizeSvg } from "#src/services/capture/rasterizeSvg";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { exportWhiteboard } from "#src/services/whiteboard/export/exportWhiteboard";
 import { useAlertStore } from "#src/store/alert";
 import { useResourceStore } from "#src/store/resource/index";
 import { getResourceFileBlobName, ResourceType } from "@esposter/db-schema";
 import { downloadFile } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 import {
@@ -97,7 +97,7 @@ describe(exportWhiteboard, () => {
     expect.hasAssertions();
 
     trpcMsw.whiteboard.readResourceContent.query(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
 
     await exportWhiteboard(WhiteboardExportFormat.Svg);

@@ -13,12 +13,12 @@ import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createParticipantLinksCsv } from "#src/services/resource/program/createParticipantLinksCsv";
 import { createProgramInviteHtml } from "#src/services/resource/program/createProgramInviteHtml";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { ResourceType, SurveyResponseMode } from "@esposter/db-schema";
 import { downloadFile, generateSecretToken, RoutePath, takeOne } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { strToU8, unzipSync } from "fflate";
 import { v7 } from "uuid";
@@ -114,7 +114,7 @@ describe("resourceProgramStatus", () => {
 
     let isFailing = true;
     trpcMsw.program.readProgramStatus.query(() => {
-      if (isFailing) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (isFailing) throw TEST_TRPC_ERROR;
       return { isRespondedPartial: false, rows: [statusRow] };
     });
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });

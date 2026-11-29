@@ -2,11 +2,11 @@
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { useMessageEvents } from "#src/composables/message/events/useMessageEvents";
 import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -94,7 +94,7 @@ describe(useMessageEvents, () => {
     const roomId = v7();
     const messageId = 1;
     trpcMsw.room.readUsersByIds.query(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const scope = effectScope();
     scope.run(() => {

@@ -2,10 +2,10 @@
 import type { CallParticipant, CallParticipantRow } from "@esposter/db-schema";
 
 import { createId } from "#shared/util/math/random/createId";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useKnockerStore } from "#src/store/message/room/call/knocker";
 import { CALL_ID_LENGTH } from "@esposter/db-schema";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -45,7 +45,7 @@ describe(useKnockerStore, () => {
     expect.hasAssertions();
 
     trpcMsw.callSession.knocker.knockCall.mutation(({ input }) => {
-      if (input.id === rejectedCallId) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (input.id === rejectedCallId) throw TEST_TRPC_ERROR;
     });
     const knockerStore = useKnockerStore();
     const { knockingCallSessionId } = storeToRefs(knockerStore);
@@ -82,7 +82,7 @@ describe(useKnockerStore, () => {
     expect.hasAssertions();
 
     trpcMsw.callSession.knocker.admitKnocker.mutation(({ input: { knockerId } }) => {
-      if (knockerId === first.id) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (knockerId === first.id) throw TEST_TRPC_ERROR;
       return { ...createRow(second, 1), deletedAt: new Date(0), version: 2 };
     });
     const knockerStore = useKnockerStore();
@@ -135,7 +135,7 @@ describe(useKnockerStore, () => {
     expect.hasAssertions();
 
     trpcMsw.callSession.knocker.dismissKnocker.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const knockerStore = useKnockerStore();
     const { createKnocker, dismissKnocker } = knockerStore;

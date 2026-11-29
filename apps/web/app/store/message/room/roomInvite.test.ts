@@ -4,11 +4,11 @@ import type { InviteInMessageWithCreator } from "@esposter/db-schema";
 import { inviteCreateHooks } from "#src/services/message/room/invite/inviteCreateHooks";
 import { inviteTable } from "#src/services/message/room/overlay/constants";
 import { createUser } from "#src/services/message/user/createUser.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomInviteStore } from "#src/store/message/room/roomInvite";
 import { useOverlayStore } from "#src/store/overlay";
 import { SECRET_TOKEN_LENGTH } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -19,7 +19,6 @@ describe(useRoomInviteStore, () => {
   const unreadRoomId = v7();
   const user = createUser({ id: v7() });
   const otherUser = createUser({ id: v7() });
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   const createRoomInvite = (id: string, creator = user): InviteInMessageWithCreator => ({
     createdAt: new Date(0),
     deletedAt: null,
@@ -95,7 +94,7 @@ describe(useRoomInviteStore, () => {
     expect.hasAssertions();
 
     trpcMsw.invite.revokeInvite.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const roomInviteStore = useRoomInviteStore();
     const { getInviteItems, getSliceOperationData, readInvitePage, revokeInvite } = roomInviteStore;

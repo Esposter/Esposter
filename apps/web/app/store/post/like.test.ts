@@ -3,12 +3,12 @@ import type { LikeInPost } from "@esposter/db-schema";
 
 import { useSession } from "#src/services/auth/authClient.test";
 import { createPost } from "#src/services/post/createPost.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCommentStore } from "#src/store/post/comment/index";
 import { usePostStore } from "#src/store/post/index";
 import { useLikeStore } from "#src/store/post/like";
 import { takeOne } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
 
@@ -64,7 +64,7 @@ describe(useLikeStore, () => {
     expect.hasAssertions();
 
     trpcMsw.like.createLike.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.post.readPostCounts.query(() => [{ commentCount: 0, id: postId, likeCount: 3, version: 1 }]);
     const postStore = usePostStore();

@@ -4,9 +4,9 @@ import type { PointsLeaderboard } from "#shared/models/achievement/PointsLeaderb
 import AchievementLeaderboardCard from "#src/components/Achievement/Leaderboard/Card.vue";
 import AchievementLeaderboard from "#src/components/Achievement/Leaderboard/Index.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
@@ -37,7 +37,7 @@ describe("achievementLeaderboard", () => {
     const readPointsLeaderboard = vi
       .fn<() => PointsLeaderboard>()
       .mockImplementationOnce(() => {
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+        throw TEST_TRPC_ERROR;
       })
       .mockReturnValue(leaderboard);
     trpcMsw.achievement.readPointsLeaderboard.query(readPointsLeaderboard);

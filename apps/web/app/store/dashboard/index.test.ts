@@ -2,11 +2,11 @@
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { ResourceType } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
 import { CollisionMode, CompactType } from "vue-grid-layout-headless";
@@ -42,7 +42,7 @@ describe(useDashboardStore, () => {
       saveCount++;
       if (saveCount === 1) {
         await saveGate;
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+        throw TEST_TRPC_ERROR;
       }
       return createResource(saveCount);
     });

@@ -7,6 +7,7 @@ import { createId } from "#shared/util/math/random/createId";
 import { useCallParticipantActions } from "#src/composables/message/room/call/useCallParticipantActions";
 import { useSession } from "#src/services/auth/authClient.test";
 import { AdminActionHookMap } from "#src/services/message/moderation/AdminActionHookMap";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useCallStore } from "#src/store/message/room/call/index";
@@ -17,7 +18,6 @@ import { useRealtimeStore } from "#src/store/message/room/realtime";
 import { useRoleStore } from "#src/store/message/room/role";
 import { AdminActionType, CALL_ID_LENGTH } from "@esposter/db-schema";
 import { RoutePath, takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -68,7 +68,7 @@ describe(useCallStore, () => {
     expect.hasAssertions();
 
     trpcMsw.callSession.setCameraEnabled.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const mediaStore = useMediaStore();
     const { isCameraEnabled, selectedVirtualBackground } = storeToRefs(mediaStore);
@@ -110,7 +110,7 @@ describe(useCallStore, () => {
 
     const participantId = v7();
     trpcMsw.callSession.setMuted.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const participantStore = useParticipantStore();
     const { setParticipantId, storeCallParticipant, storeCallParticipants } = participantStore;
@@ -157,7 +157,7 @@ describe(useCallStore, () => {
     expect.hasAssertions();
 
     trpcMsw.callSession.joinCallByRoomId.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
@@ -209,7 +209,7 @@ describe(useCallStore, () => {
       },
       registerJoin: () => {
         trpcMsw.callSession.joinCall.mutation(() => {
-          throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+          throw TEST_TRPC_ERROR;
         });
       },
       title: "an id",
@@ -220,7 +220,7 @@ describe(useCallStore, () => {
       },
       registerJoin: () => {
         trpcMsw.callSession.joinCallByRoomId.mutation(() => {
-          throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+          throw TEST_TRPC_ERROR;
         });
       },
       title: "a room id",
@@ -417,7 +417,7 @@ describe(useCallStore, () => {
     const joinSent = vi.fn<() => void>();
     trpcMsw.callSession.joinCallByRoomId.mutation(() => {
       joinSent();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const callStore = useCallStore();
     const { isLeaving } = storeToRefs(callStore);
@@ -475,7 +475,7 @@ describe(useCallStore, () => {
 
     const participantId = v7();
     trpcMsw.message.moderation.executeAdminAction.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const participantStore = useParticipantStore();
     const { callSessionParticipantsMap } = storeToRefs(participantStore);

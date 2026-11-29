@@ -5,12 +5,12 @@ import { createUser } from "#src/services/message/user/createUser.test";
 import { blockTable, friendTable } from "#src/services/message/user/pair/constants";
 import { seedFriends } from "#src/services/message/user/seedFriends.test";
 import { appendRowVersions } from "#src/services/trpc/appendRowVersions.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useBlockStore } from "#src/store/message/user/block";
 import { useFriendStore } from "#src/store/message/user/friend";
 import { getFriendshipId } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -20,7 +20,6 @@ describe(useFriendStore, () => {
   const first = createUser({ name: "first" });
   const second = createUser({ name: "second" });
   const firstFriend = createFriend(appUser, first);
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   setupSession(appUser.id);
   // The row an unfriend answers with: the friendship between the app user and the friend, tombstoned at the version its
   // Removal left
@@ -49,7 +48,7 @@ describe(useFriendStore, () => {
     expect.hasAssertions();
 
     trpcMsw.friend.deleteFriend.mutation(({ input: friendId }) => {
-      if (friendId === failedFriend.id) throw trpcError;
+      if (friendId === failedFriend.id) throw TEST_TRPC_ERROR;
 
       return createRemovedFriendship(friendId);
     });
@@ -76,7 +75,7 @@ describe(useFriendStore, () => {
     const { promise: unfriendReleased, resolve: releaseUnfriend } = Promise.withResolvers<void>();
     trpcMsw.friend.deleteFriend.mutation(async () => {
       await unfriendReleased;
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.block.createBlock.mutation(({ ctx, path }) => {
       appendRowVersions(ctx.responseHeaders, path, [

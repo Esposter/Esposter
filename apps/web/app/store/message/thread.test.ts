@@ -9,6 +9,7 @@ import { goOnline } from "#src/composables/shared/network.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
 import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useLayoutStore } from "#src/store/layout";
 import { useFileStore } from "#src/store/message/file/index";
@@ -17,7 +18,6 @@ import { useConnectionStore } from "#src/store/realtime/connection";
 import { getTopic, MessageType, TopicKind } from "@esposter/db-schema";
 import { Operation, waitForSynchronizedFunctions } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -166,7 +166,7 @@ describe(useThreadStore, () => {
     expect.hasAssertions();
 
     trpcMsw.message.readThread.query(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     await mountThreadDrawer();
     const threadStore = useThreadStore();

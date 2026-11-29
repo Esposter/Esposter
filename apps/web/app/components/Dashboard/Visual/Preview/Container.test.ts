@@ -8,10 +8,10 @@ import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import DashboardVisualPreviewContainer from "#src/components/Dashboard/Visual/Preview/Container.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { downloadFile } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 import { CollisionMode, CompactType } from "vue-grid-layout-headless";
@@ -79,7 +79,7 @@ describe("dashboardVisualPreviewContainer", () => {
     const { promise: readAnswered, resolve: onReadAnswered } = Promise.withResolvers<void>();
     trpcMsw.dataset.readDataset.query(() => {
       onReadAnswered();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const wrapper = await mountSuspended(DashboardVisualPreviewContainer, {
       props: { ...gridProps, visual: createBoundVisual() },

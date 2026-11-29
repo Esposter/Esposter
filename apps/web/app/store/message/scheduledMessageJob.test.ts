@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import { createScheduledMessageJob } from "#src/services/message/draftsAndSent/createScheduledMessageJob.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useScheduledMessageJobStore } from "#src/store/message/scheduledMessageJob";
 import { ScheduledMessageJobType } from "@esposter/db-schema";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -20,7 +20,7 @@ const createTombstone = (jobId: string, version: number) => ({
   version,
 });
 const refuse = () => {
-  throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+  throw TEST_TRPC_ERROR;
 };
 
 describe(useScheduledMessageJobStore, () => {

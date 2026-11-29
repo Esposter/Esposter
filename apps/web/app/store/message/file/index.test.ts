@@ -2,6 +2,7 @@
 import { MimeType } from "#shared/models/file/MimeType";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useFileStore } from "#src/store/message/file/index";
@@ -9,7 +10,6 @@ import { useThreadStore } from "#src/store/message/thread";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { MessageType, READ_PRESIGNED_URL_REFRESH_INTERVAL_MS } from "@esposter/db-schema";
 import { MAX_READ_LIMIT, Operation, takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -212,7 +212,7 @@ describe(useFileStore, () => {
     expect.hasAssertions();
 
     trpcMsw.message.generateDownloadFilePresignedUrls.query(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     useFileStore();
 

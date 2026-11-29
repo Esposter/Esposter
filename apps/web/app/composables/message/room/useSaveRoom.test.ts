@@ -4,10 +4,10 @@ import type { RoomInMessage } from "@esposter/db-schema";
 import { useSaveRoom } from "#src/composables/message/room/useSaveRoom";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomStore } from "#src/store/message/room/index";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -49,7 +49,7 @@ describe(useSaveRoom, () => {
     trpcMsw.room.updateRoom.mutation(() => {
       // The handler runs while the save is in flight, which is the only window in which another write can land first
       arriveRooms([{ ...room, topic, version: 1 }]);
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     saveRoom?.({ name: savedName });
     await flushPromises();

@@ -7,13 +7,13 @@ import { createUserToRoom } from "#src/services/message/room/createUserToRoom.te
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
 import { UNFLIP_FACE } from "#src/services/message/slashCommands/constants";
 import { executeSlashCommand } from "#src/services/message/slashCommands/executeSlashCommand";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useRoomStore } from "#src/store/message/room/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { MessageType } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { marked } from "marked";
 import { v7 } from "uuid";
@@ -41,7 +41,7 @@ describe(executeSlashCommand, () => {
       if (input.topic !== rejectedTopic) return { ...room, topic: input.topic ?? "", version: 1 };
 
       signalRejected();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const roomStore = useRoomStore();
     const { currentRoom } = storeToRefs(roomStore);
@@ -78,7 +78,7 @@ describe(executeSlashCommand, () => {
     trpcMsw.room.updateRoom.mutation(async () => {
       await updateGate;
       signalRejected();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const roomStore = useRoomStore();
     const { rooms } = storeToRefs(roomStore);

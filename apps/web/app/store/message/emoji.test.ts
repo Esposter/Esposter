@@ -5,10 +5,10 @@ import { getMockSession } from "#server/trpc/context.test";
 import { useReadEmojis } from "#src/composables/message/emoji/useReadEmojis";
 import { useSession } from "#src/services/auth/authClient.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useEmojiStore } from "#src/store/message/emoji";
 import { Operation } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -128,7 +128,7 @@ describe(useEmojiStore, () => {
 
     expect(getEmojis(roomId, messageId)).toStrictEqual([createReaction([otherUserId], 1)]);
 
-    refuseAdd(new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " }));
+    refuseAdd(TEST_TRPC_ERROR);
     await pendingToggle;
 
     expect(getEmojis(roomId, messageId)).toStrictEqual([createReaction([otherUserId], 1)]);

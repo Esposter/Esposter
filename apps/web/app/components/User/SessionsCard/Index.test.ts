@@ -7,9 +7,9 @@ import UserSessionsCard from "#src/components/User/SessionsCard/Index.vue";
 import UserSessionsCardRow from "#src/components/User/SessionsCard/Row.vue";
 import UserSettingsListSkeleton from "#src/components/User/Settings/ListSkeleton.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -43,7 +43,7 @@ describe("userSessionsCard", () => {
     const readSessions = vi
       .fn<() => SessionSummary[]>()
       .mockImplementationOnce(() => {
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+        throw TEST_TRPC_ERROR;
       })
       .mockReturnValue([session]);
     trpcMsw.session.readSessions.query(readSessions);
@@ -80,7 +80,7 @@ describe("userSessionsCard", () => {
 
     expect(component.findAllComponents(UserSessionsCardRow)).toHaveLength(1);
 
-    refuseRevoke(new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " }));
+    refuseRevoke(TEST_TRPC_ERROR);
     await revoking;
     await flushPromises();
 

@@ -12,6 +12,7 @@ import { createUserToRoom } from "#src/services/message/room/createUserToRoom.te
 import { createUser } from "#src/services/message/user/createUser.test";
 import { readActiveTopicReads } from "#src/services/realtime/collectTopics";
 import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { useUserStore } from "#src/store/message/user/index";
@@ -20,7 +21,6 @@ import { useConnectionStore } from "#src/store/realtime/connection";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { getScopeTopic, usersToRoomsInMessage } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { getTableName } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -140,7 +140,7 @@ describe(useMemberStore, () => {
     trpcMsw.room.readMemberCountsByTopRole.query(() => {
       if (isGroupReadFailed) return [{ count: 1, roleId: role.id }];
       isGroupReadFailed = true;
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     // The retry waits out the backoff, so the clock is the test's: it lands the retry by running the timers, not by
     // Waiting for the backoff to pass

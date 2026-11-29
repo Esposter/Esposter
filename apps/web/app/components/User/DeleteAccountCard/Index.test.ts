@@ -4,10 +4,10 @@ import UserDeleteAccountCard from "#src/components/User/DeleteAccountCard/Index.
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { useSession } from "#src/services/auth/authClient.test";
 import { signOutOfBrowser } from "#src/services/auth/signOutOfBrowser";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { RoutePath } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
@@ -96,7 +96,7 @@ describe("userDeleteAccountCard", () => {
     expect.hasAssertions();
 
     trpcMsw.user.deleteAccount.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const component = await mountCard();
     await component.get("button").trigger("click");

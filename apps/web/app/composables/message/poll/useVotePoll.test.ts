@@ -4,11 +4,11 @@ import type { PollMessageContent } from "@esposter/db-schema";
 import { useVotePoll } from "#src/composables/message/poll/useVotePoll";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { MessageType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -111,7 +111,7 @@ describe(useVotePoll, () => {
     const { promise: refusalReleased, resolve: releaseRefusal } = Promise.withResolvers<void>();
     trpcMsw.message.votePoll.mutation(async () => {
       await refusalReleased;
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const dataStore = useDataStore();
     const { getSlice, storeUpdateMessage } = dataStore;

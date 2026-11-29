@@ -3,10 +3,10 @@ import type { ResourceListPage } from "#shared/models/resource/ResourceListPage"
 
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { CacheTag } from "#src/models/cache/CacheTag";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCacheStore } from "#src/store/cache";
 import { useRecentStore } from "#src/store/resource/recent";
-import { TRPCError } from "@trpc/server";
 import { describe, expect, test, vi } from "vitest";
 
 describe(useRecentStore, () => {
@@ -68,7 +68,7 @@ describe(useRecentStore, () => {
     trpcMsw.resource.readResources.query(() => {
       if (isFailing) {
         isFailing = false;
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+        throw TEST_TRPC_ERROR;
       }
 
       return handler();

@@ -5,10 +5,10 @@ import type { Router } from "vue-router";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useDeleteResources } from "#src/composables/resource/list/useDeleteResources";
 import { resourceTable } from "#src/services/resource/overlay/constants";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useOverlayStore } from "#src/store/overlay";
 import { MAX_READ_LIMIT, RoutePath } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -106,7 +106,7 @@ describe(useDeleteResources, () => {
     arrive(resourceTable, resource);
     arrive(resourceTable, otherResource);
     trpcMsw.resource.deleteResources.mutation(({ input }) => {
-      if (input.ids.includes(resource.id)) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (input.ids.includes(resource.id)) throw TEST_TRPC_ERROR;
 
       return [createRemovedRow(otherResource)];
     });
@@ -139,7 +139,7 @@ describe(useDeleteResources, () => {
     const refusedResource = createResourceListItem();
     for (const selectedResource of [...acceptedResources, refusedResource]) arrive(resourceTable, selectedResource);
     trpcMsw.resource.deleteResources.mutation(({ input }) => {
-      if (input.ids.includes(refusedResource.id)) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (input.ids.includes(refusedResource.id)) throw TEST_TRPC_ERROR;
 
       return acceptedResources.map((acceptedResource) => createRemovedRow(acceptedResource));
     });

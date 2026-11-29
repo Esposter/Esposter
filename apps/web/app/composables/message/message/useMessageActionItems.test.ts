@@ -7,6 +7,7 @@ import { getMockSession } from "#server/trpc/context.test";
 import { setupSession } from "#src/services/auth/setupSession.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
@@ -97,8 +98,7 @@ describe(useMessageActionItems, () => {
     // The accepted click marks the earlier message unread, so the later one's marker is the write refused
     let acceptedLastReadAt: Date | undefined;
     trpcMsw.userToRoom.updateUserToRoom.mutation(({ input }) => {
-      if (!input.lastReadAt || input.lastReadAt >= nextDay)
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (!input.lastReadAt || input.lastReadAt >= nextDay) throw TEST_TRPC_ERROR;
       acceptedLastReadAt = input.lastReadAt;
       return { ...userToRoom, lastReadAt: input.lastReadAt, version: 1 };
     });

@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
 import ResourceRelatedResources from "#src/components/Resource/RelatedResources.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -37,7 +37,7 @@ describe("resourceRelatedResources", () => {
     const readResourceReferences = vi
       .fn<() => typeof references>()
       .mockImplementationOnce(() => {
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+        throw TEST_TRPC_ERROR;
       })
       .mockReturnValue(references);
     trpcMsw.resource.readResourceReferences.query(readResourceReferences);

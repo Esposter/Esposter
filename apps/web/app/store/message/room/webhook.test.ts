@@ -4,10 +4,10 @@ import type { PublicWebhookInMessage } from "@esposter/db-schema";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createWebhook } from "#src/services/message/room/createWebhook.test";
 import { createUser } from "#src/services/message/user/createUser.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useWebhookStore } from "#src/store/message/room/webhook";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
@@ -18,7 +18,6 @@ describe(useWebhookStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const first = createWebhook({ roomId });
   const second = createWebhook({ roomId });
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   const deletedFirst: PublicWebhookInMessage = { ...first, deletedAt: new Date(0), version: first.version + 1 };
   // The read hands back each row with the room and the webhook's creator attached, the way the server answers it
   const room = createRoom("name");
@@ -100,7 +99,7 @@ describe(useWebhookStore, () => {
       [first, second].map((webhook) => toWebhookInMessageWithRelations(webhook)),
     );
     trpcMsw.webhook.deleteWebhook.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const webhookStore = useWebhookStore();
     const { items } = storeToRefs(webhookStore);
@@ -121,7 +120,7 @@ describe(useWebhookStore, () => {
 
     let isReadFailing = true;
     trpcMsw.webhook.readWebhooks.query(() => {
-      if (isReadFailing) throw trpcError;
+      if (isReadFailing) throw TEST_TRPC_ERROR;
 
       return [toWebhookInMessageWithRelations(first)];
     });

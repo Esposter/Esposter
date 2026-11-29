@@ -6,11 +6,11 @@ import MessageModelRoomSettingsTypeOverviewSlowmodeField from "#src/components/M
 import MessageModelRoomSettingsTypeOverviewTopicField from "#src/components/Message/Model/Room/Settings/Type/Overview/TopicField.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomStore } from "#src/store/message/room/index";
 import { omitUndefined } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test } from "vitest";
 
@@ -38,7 +38,7 @@ describe("messageModelRoomSettingsTypeOverviewIndex", () => {
     expect.hasAssertions();
 
     trpcMsw.room.category.readRoomCategories.query(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const component = await mountSuspended(MessageModelRoomSettingsTypeOverviewIndex, { props: { room } });
     await flushPromises();

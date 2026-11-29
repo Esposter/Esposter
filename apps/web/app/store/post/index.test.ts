@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import { createPost } from "#src/services/post/createPost.test";
 import { createRemovedPost } from "#src/services/post/createRemovedPost.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePostStore } from "#src/store/post/index";
 import { takeOne } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 
@@ -33,7 +33,7 @@ describe(usePostStore, () => {
     expect.hasAssertions();
 
     trpcMsw.post.createPost.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const postStore = usePostStore();
     const { createPost: storeCreatePost } = postStore;
@@ -65,7 +65,7 @@ describe(usePostStore, () => {
     expect.hasAssertions();
 
     trpcMsw.post.updatePost.mutation(({ input }) => {
-      if (input.title === failingTitle) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (input.title === failingTitle) throw TEST_TRPC_ERROR;
 
       return createPost({ ...input, id: post.id, version: 1 });
     });
@@ -91,7 +91,7 @@ describe(usePostStore, () => {
     trpcMsw.post.deletePost.mutation(({ input }) => {
       if (input === post.id) {
         isRefusedDeleteReceived.resolve();
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+        throw TEST_TRPC_ERROR;
       }
 
       return [createRemovedPost(otherPost)];

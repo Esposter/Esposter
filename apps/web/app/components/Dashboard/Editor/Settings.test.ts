@@ -12,13 +12,13 @@ import DashboardEditorSettings from "#src/components/Dashboard/Editor/Settings.v
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { stubElementAtPoint } from "#src/services/dashboard/grid/stubElementAtPoint.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeAll, describe, expect, test, vi } from "vitest";
@@ -127,7 +127,7 @@ describe("dashboardEditorSettings", () => {
 
     await loadDashboard();
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const wrapper = await mountSuspended(DashboardEditorSettings);
     await chooseRadio(wrapper, "Swap places");

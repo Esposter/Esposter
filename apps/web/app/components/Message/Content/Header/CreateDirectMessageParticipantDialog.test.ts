@@ -5,11 +5,11 @@ import MessageContentHeaderCreateDirectMessageParticipantDialog from "#src/compo
 import { useSession } from "#src/services/auth/authClient.test";
 import { createFriend } from "#src/services/message/user/createFriend.test";
 import { createUser } from "#src/services/message/user/createUser.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { takeOne } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
@@ -62,7 +62,7 @@ describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
     const { promise: requested, resolve: onRequested } = Promise.withResolvers<void>();
     trpcMsw.room.directMessage.createDirectMessageParticipants.mutation(() => {
       onRequested();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const component = await mountSuspended(MessageContentHeaderCreateDirectMessageParticipantDialog, {
       attachTo: document.body,

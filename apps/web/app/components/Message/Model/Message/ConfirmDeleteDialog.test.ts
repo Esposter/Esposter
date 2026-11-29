@@ -3,6 +3,7 @@ import MessageModelMessageConfirmDeleteDialog from "#src/components/Message/Mode
 import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUser } from "#src/services/message/user/createUser.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useMessageDialogStore } from "#src/store/message/dialog";
@@ -10,7 +11,6 @@ import { useUserStore } from "#src/store/message/user/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { MessageType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -30,7 +30,7 @@ describe("messageModelMessageConfirmDeleteDialog", () => {
     trpcMsw.message.deleteMessage.mutation(async () => {
       signalDeleteRequested();
       await deleteReleased;
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const component = await mountSuspended(MessageModelMessageConfirmDeleteDialog, { shallow: true });
     setRouteId(roomId);

@@ -4,12 +4,12 @@ import { PostSortType } from "#shared/models/post/PostSortType";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createPost } from "#src/services/post/createPost.test";
 import { createRemovedPost } from "#src/services/post/createRemovedPost.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCommentStore } from "#src/store/post/comment/index";
 import { usePostCountStore } from "#src/store/post/count";
 import { usePostStore } from "#src/store/post/index";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -36,8 +36,7 @@ describe(useCommentStore, () => {
     expect.hasAssertions();
 
     trpcMsw.post.updateComment.mutation(({ input }) => {
-      if (input.description === failingDescription)
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (input.description === failingDescription) throw TEST_TRPC_ERROR;
 
       return createPost({ ...input, depth: 1, parentId: postId, version: 1 });
     });
@@ -58,8 +57,7 @@ describe(useCommentStore, () => {
     expect.hasAssertions();
 
     trpcMsw.post.updateComment.mutation(({ input }) => {
-      if (input.description === failingDescription)
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (input.description === failingDescription) throw TEST_TRPC_ERROR;
 
       return createPost({ ...input, depth: 1, parentId: postId, version: 1 });
     });
@@ -84,7 +82,7 @@ describe(useCommentStore, () => {
     trpcMsw.post.deleteComment.mutation(({ input }) => {
       if (input === comment.id) {
         isRefusedDeleteReceived.resolve();
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+        throw TEST_TRPC_ERROR;
       }
 
       return { ancestorIds: [postId], removedPosts: [createRemovedPost(otherComment)] };
@@ -141,7 +139,7 @@ describe(useCommentStore, () => {
 
     const reply = createPost({ depth: 2, parentId: comment.id });
     trpcMsw.post.deleteComment.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const commentStore = useCommentStore();
     const { deleteComment, getBranchItems, getSlice, openPost } = commentStore;

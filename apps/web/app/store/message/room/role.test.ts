@@ -4,11 +4,11 @@ import { createRoomRole } from "#src/services/message/member/createRoomRole.test
 import { serveMemberRoles } from "#src/services/message/member/serveMemberRoles.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { appendRowVersions } from "#src/services/trpc/appendRowVersions.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { useUserStore } from "#src/store/message/user/index";
 import { usersToRoomRolesInMessage } from "@esposter/db-schema";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { getTableName } from "drizzle-orm";
 import { v7 } from "uuid";
@@ -26,7 +26,6 @@ describe(useRoleStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const first = createRoomRole({ name: "name", position: 1, roomId });
   const second = createRoomRole({ name: "name", position: 2, roomId });
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
 
   // Every role is its own target, so a settings panel's writes overlap and a rejected edit leaves only its own role as
   // It was
@@ -34,7 +33,7 @@ describe(useRoleStore, () => {
     expect.hasAssertions();
 
     trpcMsw.role.updateRole.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.role.deleteRole.mutation(() => removed(second));
     const roleStore = useRoleStore();
@@ -52,7 +51,7 @@ describe(useRoleStore, () => {
     expect.hasAssertions();
 
     trpcMsw.role.deleteRole.mutation(({ input: { id } }) => {
-      if (id === first.id) throw trpcError;
+      if (id === first.id) throw TEST_TRPC_ERROR;
 
       return removed(second);
     });
@@ -72,10 +71,10 @@ describe(useRoleStore, () => {
     expect.hasAssertions();
 
     trpcMsw.role.updateRole.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.role.deleteRole.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const roleStore = useRoleStore();
     const { arriveRoomRoles, deleteRole, getRoles, updateRole } = roleStore;
@@ -94,7 +93,7 @@ describe(useRoleStore, () => {
 
     const userId = v7();
     trpcMsw.role.revokeRole.mutation(({ ctx, input: { roleId }, path }) => {
-      if (roleId === first.id) throw trpcError;
+      if (roleId === first.id) throw TEST_TRPC_ERROR;
 
       appendRowVersions(ctx.responseHeaders, path, [
         { key: { roleId, roomId, userId }, table: getTableName(usersToRoomRolesInMessage), version: 1 },
@@ -121,10 +120,10 @@ describe(useRoleStore, () => {
 
     const userId = v7();
     trpcMsw.role.assignRole.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.role.revokeRole.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const roleStore = useRoleStore();
     const { arriveRoomRoles, assignRole, getMemberRoles, revokeRole } = roleStore;

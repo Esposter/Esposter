@@ -3,9 +3,9 @@ import type { RoomCategoryInMessage } from "@esposter/db-schema";
 
 import { useReadRoomCategories } from "#src/composables/message/room/useReadRoomCategories";
 import { createRoomCategory } from "#src/services/message/roomCategory/createRoomCategory.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomCategoryStore } from "#src/store/message/roomCategory";
-import { TRPCError } from "@trpc/server";
 import { describe, expect, test, vi } from "vitest";
 
 describe(useReadRoomCategories, () => {
@@ -20,7 +20,7 @@ describe(useReadRoomCategories, () => {
     const queryRoomCategories = vi
       .fn<() => RoomCategoryInMessage[]>()
       .mockImplementationOnce(() => {
-        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+        throw TEST_TRPC_ERROR;
       })
       .mockReturnValue([roomCategory]);
     trpcMsw.room.category.readRoomCategories.query(queryRoomCategories);

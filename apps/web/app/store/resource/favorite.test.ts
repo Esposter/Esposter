@@ -3,10 +3,10 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { createResourceListItemWithFavorite } from "#shared/services/resource/list/createResourceListItemWithFavorite.test";
 import { useReadFavorites } from "#src/composables/resource/useReadFavorites";
 import { setupSession } from "#src/services/auth/setupSession.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useFavoriteStore } from "#src/store/resource/favorite";
 import { useRecentStore } from "#src/store/resource/recent";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -24,7 +24,6 @@ describe(useFavoriteStore, () => {
   afterEach(() => {
     vi.useRealTimers();
   });
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   // The row the server answers a set or removed star with, at the version it was written at
   const createStarRow = (starred: typeof resource, deletedAt: Date | null) => ({
     createdAt: new Date(0),
@@ -79,7 +78,7 @@ describe(useFavoriteStore, () => {
 
     let isFirstToggle = true;
     trpcMsw.resource.toggleFavorite.mutation(() => {
-      if (!isFirstToggle) throw trpcError;
+      if (!isFirstToggle) throw TEST_TRPC_ERROR;
 
       isFirstToggle = false;
       return createStarRow(resource, null);

@@ -3,10 +3,10 @@ import type { BanInRoom } from "#shared/models/db/room/BanInRoom";
 import type { MemberInRoom } from "#shared/models/db/room/MemberInRoom";
 
 import { createUser } from "#src/services/message/user/createUser.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBanStore } from "#src/store/message/user/ban";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -65,7 +65,7 @@ describe(useBanStore, () => {
     expect.hasAssertions();
 
     trpcMsw.message.moderation.deleteBan.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const banStore = useBanStore();
     const { items } = storeToRefs(banStore);

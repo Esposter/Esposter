@@ -2,10 +2,10 @@
 import { getMockSession } from "#server/trpc/context.test";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createRoomCategory } from "#src/services/message/roomCategory/createRoomCategory.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useRoomCategoryStore } from "#src/store/message/roomCategory";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -16,7 +16,6 @@ describe(useRoomCategoryStore, () => {
   const otherId = v7();
   const name = "name";
   const serverPosition = 1;
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
 
   // A category is drawn under the id the client gave it, before the server answers, and the row the server answers
   // With takes its place
@@ -75,7 +74,7 @@ describe(useRoomCategoryStore, () => {
 
     useSession.mockReturnValue(ref({ data: { user: { id: getMockSession().user.id } } }));
     trpcMsw.room.category.createRoomCategory.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
@@ -115,7 +114,7 @@ describe(useRoomCategoryStore, () => {
     expect.hasAssertions();
 
     trpcMsw.room.category.deleteRoomCategory.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
@@ -135,7 +134,7 @@ describe(useRoomCategoryStore, () => {
     expect.hasAssertions();
 
     trpcMsw.room.category.deleteRoomCategory.mutation(({ input }) => {
-      if (input === id) throw trpcError;
+      if (input === id) throw TEST_TRPC_ERROR;
 
       return createRoomCategory({ deletedAt: new Date(), id: input, version: 1 });
     });
@@ -183,7 +182,7 @@ describe(useRoomCategoryStore, () => {
     expect.hasAssertions();
 
     trpcMsw.room.category.reorderRoomCategories.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const roomCategoryStore = useRoomCategoryStore();
     const { roomCategories } = storeToRefs(roomCategoryStore);

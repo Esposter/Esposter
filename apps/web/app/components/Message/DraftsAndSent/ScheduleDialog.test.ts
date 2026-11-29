@@ -1,12 +1,12 @@
 // @vitest-environment nuxt
 import MessageDraftsAndSentScheduleDialog from "#src/components/Message/DraftsAndSent/ScheduleDialog.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDraftsAndSentScheduleDialogStore } from "#src/store/message/draftsAndSent/scheduleDialog";
 import { useInputStore } from "#src/store/message/input/index";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test } from "vitest";
 
@@ -24,7 +24,7 @@ describe("messageDraftsAndSentScheduleDialog", () => {
     expect.hasAssertions();
 
     trpcMsw.message.scheduledMessage.createScheduledMessage.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const inputStore = useInputStore();
     const { getComposerInput, setDraft } = inputStore;

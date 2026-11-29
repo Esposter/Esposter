@@ -23,6 +23,7 @@ import { ResourceSaveState } from "#src/models/resource/ResourceSaveState";
 import { resourceTable } from "#src/services/resource/overlay/constants";
 import { ResourceContentHookMap } from "#src/services/resource/ResourceContentHookMap";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { useOverlayStore } from "#src/store/overlay";
@@ -589,7 +590,7 @@ describe(useResourceStore, () => {
     expect.hasAssertions();
 
     trpcMsw.sheet.updateResource.mutation(({ input }) => {
-      if (input.name === failingName) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (input.name === failingName) throw TEST_TRPC_ERROR;
 
       // A server write bumps the row's version, so the answer lands over the row it was issued against
       return { ...createResource(resourceId), name: input.name ?? "", version: 1 };
@@ -699,7 +700,7 @@ describe(useResourceStore, () => {
       publication,
     }));
     trpcMsw.note.unpublishResource.mutation(() => {
-      if (isFailing) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (isFailing) throw TEST_TRPC_ERROR;
 
       isFailing = true;
       return { ...publication, deletedAt: new Date(0), version: 1 };
@@ -731,7 +732,7 @@ describe(useResourceStore, () => {
     // Whichever response the network happened to deliver first
     trpcMsw.note.unpublishResource.mutation(async () => {
       await publishHandled;
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     await readResource();
     publishResource();

@@ -7,12 +7,12 @@ import { RecurrenceUnit } from "#shared/models/resource/todoList/RecurrenceUnit"
 import { TodoListItem } from "#shared/models/resource/todoList/TodoListItem";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
 import { useTodoListStore } from "#src/store/resource/todoList/index";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne, toRawDeep, waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
@@ -111,7 +111,7 @@ describe(useTodoListStore, () => {
     expect.hasAssertions();
 
     trpcMsw.todoList.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const todoListStore = await setupStore();
     const { saveItem } = todoListStore;
@@ -129,7 +129,7 @@ describe(useTodoListStore, () => {
 
     content = { items: [new TodoListItem({ name: itemName }), new TodoListItem({ name: newItemName })] };
     trpcMsw.todoList.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const todoListStore = await setupStore();
     const { editItem, removeItem } = todoListStore;
@@ -178,7 +178,7 @@ describe(useTodoListStore, () => {
       const resourceStore = useResourceStore();
       const { reloadResourceContent } = resourceStore;
       await reloadResourceContent();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     editedItem.value = new TodoListItem({ name: newItemName });
     saveItem();
@@ -202,7 +202,7 @@ describe(useTodoListStore, () => {
       const resourceStore = useResourceStore();
       const { reloadResourceContent } = resourceStore;
       await reloadResourceContent();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     toggleCompleted(id);
     await flushPromises();
@@ -223,7 +223,7 @@ describe(useTodoListStore, () => {
       const resourceStore = useResourceStore();
       const { reloadResourceContent } = resourceStore;
       await reloadResourceContent();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     reorderItems(reloadedItems.map(({ id }) => id));
     await flushPromises();
@@ -239,7 +239,7 @@ describe(useTodoListStore, () => {
 
     const onRefused = vi.fn<() => void>();
     trpcMsw.todoList.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const todoListStore = await setupStore();
     const { addItem } = todoListStore;
@@ -262,7 +262,7 @@ describe(useTodoListStore, () => {
 
     content = { items: [new TodoListItem({ name: itemName }), new TodoListItem({ name: newItemName })] };
     trpcMsw.todoList.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const todoListStore = await setupStore();
     const { reorderItems } = todoListStore;
@@ -278,7 +278,7 @@ describe(useTodoListStore, () => {
     expect.hasAssertions();
 
     trpcMsw.todoList.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const todoListStore = await setupStore();
     const { toggleCompleted } = todoListStore;
@@ -328,7 +328,7 @@ describe(useTodoListStore, () => {
       ],
     };
     trpcMsw.todoList.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const todoListStore = await setupStore();
     const { deleteItems } = todoListStore;

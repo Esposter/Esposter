@@ -11,6 +11,7 @@ import { createUserToRoom } from "#src/services/message/room/createUserToRoom.te
 import { createUser } from "#src/services/message/user/createUser.test";
 import { readActiveTopicReads } from "#src/services/realtime/collectTopics";
 import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useDirectMessageStore } from "#src/store/message/room/directMessage";
@@ -21,7 +22,6 @@ import { getRouteParam } from "#src/util/router/getRouteParam";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { getScopeTopic, MessageType, RealtimeEventType, RoomType, usersToRoomsInMessage } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { getTableName } from "drizzle-orm";
 import { v7 } from "uuid";
@@ -56,7 +56,6 @@ describe(useDirectMessageStore, () => {
   const first = createUser({ name: "a" });
   const second = createUser({ name: "b" });
   const third = createUser({ name: "c" });
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   beforeEach(() => {
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
     // A join or a removal re-reads the room's member totals too, which no test here judges
@@ -97,7 +96,7 @@ describe(useDirectMessageStore, () => {
     expect.hasAssertions();
 
     trpcMsw.room.directMessage.deleteDirectMessageParticipant.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
@@ -173,7 +172,7 @@ describe(useDirectMessageStore, () => {
     const session = mockReaderSession();
     const directMessage = createRoom("", RoomType.DirectMessage);
     trpcMsw.room.directMessage.hideDirectMessage.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const directMessageStore = useDirectMessageStore();
     const { directMessages } = storeToRefs(directMessageStore);
@@ -204,7 +203,7 @@ describe(useDirectMessageStore, () => {
 
       onFirstCalled(true);
       await secondHidden;
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const directMessageStore = useDirectMessageStore();
     const { directMessages } = storeToRefs(directMessageStore);

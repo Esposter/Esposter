@@ -8,12 +8,12 @@ import { createUser } from "#src/services/message/user/createUser.test";
 import { blockTable, friendRequestTable, friendTable } from "#src/services/message/user/pair/constants";
 import { seedFriends } from "#src/services/message/user/seedFriends.test";
 import { appendRowVersions } from "#src/services/trpc/appendRowVersions.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBlockStore } from "#src/store/message/user/block";
 import { useFriendStore } from "#src/store/message/user/friend";
 import { useFriendRequestStore } from "#src/store/message/user/friendRequest";
 import { getFriendshipId } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -24,7 +24,6 @@ describe(useBlockStore, () => {
   const second = createUser({ name: "second" });
   const added = createUser({ name: "added" });
   setupSession(appUser.id);
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   // The block rows the read answers with: each one a block the app user made, the blocked user included
   const createBlockRow = (blocked: typeof first, deletedAt: Date | null = null) => ({
     blocked,
@@ -58,7 +57,7 @@ describe(useBlockStore, () => {
     expect.hasAssertions();
 
     trpcMsw.block.createBlock.mutation(({ ctx, input: targetUserId, path }) => {
-      if (targetUserId === first.id) throw trpcError;
+      if (targetUserId === first.id) throw TEST_TRPC_ERROR;
 
       appendRowVersions(ctx.responseHeaders, path, [
         { key: { id: getFriendshipId(appUser.id, second.id) }, table: friendTable.name, version: 1 },
@@ -83,7 +82,7 @@ describe(useBlockStore, () => {
     expect.hasAssertions();
 
     trpcMsw.block.deleteBlock.mutation(({ ctx, input: blockedUserId, path }) => {
-      if (blockedUserId === first.id) throw trpcError;
+      if (blockedUserId === first.id) throw TEST_TRPC_ERROR;
 
       appendRowVersions(ctx.responseHeaders, path, [secondBlockRowVersion]);
       return blockedUserId;
@@ -108,7 +107,7 @@ describe(useBlockStore, () => {
     const { promise: unblockReleased, resolve: releaseUnblock } = Promise.withResolvers<void>();
     trpcMsw.block.deleteBlock.mutation(async () => {
       await unblockReleased;
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.block.createBlock.mutation(({ ctx, path }) => {
       appendRowVersions(ctx.responseHeaders, path, [
@@ -138,7 +137,7 @@ describe(useBlockStore, () => {
     const { promise: blockReleased, resolve: releaseBlock } = Promise.withResolvers<void>();
     trpcMsw.block.createBlock.mutation(async () => {
       await blockReleased;
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.friendRequest.declineFriendRequest.mutation(({ ctx, path }) => {
       appendRowVersions(ctx.responseHeaders, path, [

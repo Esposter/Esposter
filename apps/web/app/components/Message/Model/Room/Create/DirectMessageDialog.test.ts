@@ -3,10 +3,10 @@ import MessageModelRoomCreateDirectMessageDialog from "#src/components/Message/M
 import { useSession } from "#src/services/auth/authClient.test";
 import { createFriend } from "#src/services/message/user/createFriend.test";
 import { createUser } from "#src/services/message/user/createUser.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { takeOne } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { beforeEach, describe, expect, test } from "vitest";
 
@@ -31,7 +31,7 @@ describe("messageModelRoomCreateDirectMessageDialog", () => {
     const { promise: requestedUserIds, resolve: onCreateRequested } = Promise.withResolvers<unknown>();
     trpcMsw.room.directMessage.createDirectMessage.mutation(({ input }) => {
       onCreateRequested(input);
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const component = await mountSuspended(MessageModelRoomCreateDirectMessageDialog, {
       attachTo: document.body,

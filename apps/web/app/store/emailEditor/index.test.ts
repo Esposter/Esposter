@@ -7,12 +7,12 @@ import { TEST_ID, TEST_LABEL, TEST_OTHER_ID, TEST_THIRD_ID } from "#shared/servi
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useEmailEditorStore } from "#src/store/emailEditor/index";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { ResourceType } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
@@ -135,7 +135,7 @@ describe(useEmailEditorStore, () => {
       root: { props: { lang: "", title: "" } },
     });
     trpcMsw.email.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const emailEditorStore = useEmailEditorStore();
     const { datasetReference } = storeToRefs(emailEditorStore);

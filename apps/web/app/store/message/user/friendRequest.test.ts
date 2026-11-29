@@ -6,12 +6,12 @@ import { createFriendRequest } from "#src/services/message/user/createFriendRequ
 import { createUser } from "#src/services/message/user/createUser.test";
 import { friendRequestTable } from "#src/services/message/user/pair/constants";
 import { appendRowVersions } from "#src/services/trpc/appendRowVersions.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useFriendStore } from "#src/store/message/user/friend";
 import { useFriendRequestStore } from "#src/store/message/user/friendRequest";
 import { getFriendshipId } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -24,7 +24,6 @@ describe(useFriendRequestStore, () => {
   const firstFriendRequest = createFriendRequest(first, appUser);
   const secondFriendRequest = createFriendRequest(second, appUser);
   const sentFriendRequest = createFriendRequest(appUser, second);
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   const firstFriendRequestRowVersion = {
     key: { id: getFriendshipId(first.id, appUser.id) },
     table: friendRequestTable.name,
@@ -143,7 +142,7 @@ describe(useFriendRequestStore, () => {
     expect.hasAssertions();
 
     trpcMsw.friendRequest.declineFriendRequest.mutation(({ ctx, input: senderId, path }) => {
-      if (senderId === failedSender.id) throw trpcError;
+      if (senderId === failedSender.id) throw TEST_TRPC_ERROR;
 
       appendRowVersions(ctx.responseHeaders, path, [
         { key: { id: getFriendshipId(senderId, appUser.id) }, table: friendRequestTable.name, version: 1 },
@@ -168,7 +167,7 @@ describe(useFriendRequestStore, () => {
     expect.hasAssertions();
 
     trpcMsw.friendRequest.acceptFriendRequest.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.friendRequest.declineFriendRequest.mutation(({ ctx, path }) => {
       appendRowVersions(ctx.responseHeaders, path, [
@@ -195,7 +194,7 @@ describe(useFriendRequestStore, () => {
     expect.hasAssertions();
 
     trpcMsw.friendRequest.acceptFriendRequest.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.friendRequest.declineFriendRequest.mutation(({ ctx, path }) => {
       appendRowVersions(ctx.responseHeaders, path, [firstFriendRequestRowVersion]);

@@ -3,13 +3,13 @@ import { useReadRooms } from "#src/composables/message/room/useReadRooms";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomDialogStore } from "#src/store/message/room/dialog";
 import { useRoomStore } from "#src/store/message/room/index";
 import { mockReaderSession } from "#src/store/message/room/mockReaderSession.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -17,7 +17,6 @@ describe(useRoomStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const first = createRoom("name");
   const second = createRoom("name");
-  const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   beforeEach(() => {
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
   });
@@ -56,7 +55,7 @@ describe(useRoomStore, () => {
     expect.hasAssertions();
 
     trpcMsw.room.deleteRoom.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const roomStore = useRoomStore();
     const { deleteRoom } = roomStore;
@@ -90,7 +89,7 @@ describe(useRoomStore, () => {
     expect.hasAssertions();
 
     trpcMsw.room.leaveRoom.mutation(() => {
-      throw trpcError;
+      throw TEST_TRPC_ERROR;
     });
     const roomStore = useRoomStore();
     const { leaveRoom } = roomStore;

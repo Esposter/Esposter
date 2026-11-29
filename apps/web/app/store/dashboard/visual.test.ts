@@ -9,12 +9,12 @@ import { createGroupChain } from "#shared/services/dashboard/createGroupChain.te
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne, toRawDeep } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, test } from "vitest";
@@ -149,7 +149,7 @@ describe(useVisualStore, () => {
     const { id } = takeOne(visuals.value);
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
       createVisual();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     deleteVisual({ id });
     await flushPromises();
@@ -168,7 +168,7 @@ describe(useVisualStore, () => {
     const { id } = takeOne(visuals.value);
     selectedVisualId.value = id;
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     deleteVisual({ id });
     await flushPromises();
@@ -211,7 +211,7 @@ describe(useVisualStore, () => {
     trpcMsw.dashboard.saveResourceContent.mutation(async () => {
       onSaveReached();
       await saveGate;
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const visualStore = await setupStore();
     const { deleteVisual } = visualStore;
@@ -274,7 +274,7 @@ describe(useVisualStore, () => {
     const { visuals } = storeToRefs(visualStore);
     const { id } = takeOne(visuals.value);
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     setAutoHeight({ id }, true);
     await flushPromises();
@@ -297,7 +297,7 @@ describe(useVisualStore, () => {
     selectedVisualId.value = selected.id;
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
       selectedVisualId.value = reselected.id;
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     deleteVisual({ id: removed.id });
     await flushPromises();
@@ -324,7 +324,7 @@ describe(useVisualStore, () => {
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
       selectedVisualId.value = reselected.id;
       clearSelection();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     deleteVisual({ id: selected.id });
     await flushPromises();
@@ -348,7 +348,7 @@ describe(useVisualStore, () => {
     selectedVisualId.value = selected.id;
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
       clearSelection();
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     deleteVisual({ id: selected.id });
     await flushPromises();

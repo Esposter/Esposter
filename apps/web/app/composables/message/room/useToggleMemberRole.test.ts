@@ -6,10 +6,10 @@ import { createRoomRole } from "#src/services/message/member/createRoomRole.test
 import { userToRoomRoleTable } from "#src/services/message/role/constants";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { useOverlayStore } from "#src/store/overlay";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
@@ -29,7 +29,7 @@ const seedMemberRoles = (memberRoles: UserToRoomRoleInMessageWithRelations[]) =>
 // The server refuses the write, so a mock that throws stands in for its answer
 const createRefusingMock = () =>
   vi.fn<() => never>(() => {
-    throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+    throw TEST_TRPC_ERROR;
   });
 
 describe(useToggleMemberRole, () => {

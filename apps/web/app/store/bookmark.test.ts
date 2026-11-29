@@ -4,10 +4,10 @@ import type { BookmarkInApp } from "@esposter/db-schema";
 
 import { PageMarkType } from "#shared/models/app/PageMarkType";
 import { setupSession } from "#src/services/auth/setupSession.test";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBookmarkStore } from "#src/store/bookmark";
 import { ResourceType } from "@esposter/db-schema";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -66,7 +66,7 @@ describe(useBookmarkStore, () => {
 
     let isFailing = false;
     trpcMsw.bookmark.toggleBookmark.mutation(() => {
-      if (isFailing) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      if (isFailing) throw TEST_TRPC_ERROR;
 
       isFailing = true;
       return createBookmarkRow(0);

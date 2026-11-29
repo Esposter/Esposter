@@ -4,11 +4,11 @@ import type { BlueprintResource } from "#shared/models/resource/blueprint/Bluepr
 import { createEmptyBlueprint } from "#shared/services/resource/blueprint/createEmptyBlueprint";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBlueprintStore } from "#src/store/resource/blueprint/index";
 import { ResourceType } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
@@ -52,7 +52,7 @@ describe(useBlueprintStore, () => {
     trpcMsw.blueprint.saveResourceContent.mutation(async () => {
       onSaveReached();
       await saveGate;
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     const blueprintStore = await setupStore();
     const { saveBlueprint } = blueprintStore;

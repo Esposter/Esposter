@@ -6,10 +6,10 @@ import { ProgramInviteScope } from "#shared/models/resource/program/ProgramInvit
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useProgramStatus } from "#src/composables/resource/program/useProgramStatus";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useProgramStore } from "#src/store/resource/program/index";
 import { ResourceType } from "@esposter/db-schema";
-import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -35,10 +35,10 @@ describe(useProgramStatus, () => {
     }));
     trpcMsw.program.readProgramStatus.query(() => ({ isRespondedPartial: false, rows: [statusRow] }));
     trpcMsw.program.issueProgramInvites.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.program.regenerateProgramParticipantToken.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     Object.assign(useRouter().currentRoute.value.params, { id: resource.id });
     const { readResource } = useReadOpenResource();

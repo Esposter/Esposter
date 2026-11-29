@@ -2,10 +2,10 @@
 import { useCancelScheduledMessageJobToDraft } from "#src/composables/message/draftsAndSent/useCancelScheduledMessageJobToDraft";
 import { createScheduledMessageJob } from "#src/services/message/draftsAndSent/createScheduledMessageJob.test";
 import { getScheduledMessageJobText } from "#src/services/message/draftsAndSent/getScheduledMessageJobText";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useInputStore } from "#src/store/message/input/index";
 import { ScheduledMessageJobType } from "@esposter/db-schema";
-import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -48,7 +48,7 @@ describe(useCancelScheduledMessageJobToDraft, () => {
 
     const scheduledMessageJob = createScheduledMessageJob();
     trpcMsw.message.scheduledMessageJob.cancelScheduledMessageJob.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+      throw TEST_TRPC_ERROR;
     });
     trpcMsw.message.scheduledMessageJob.readMyScheduledMessageJobsCount.query(() => 0);
     const inputStore = useInputStore();
