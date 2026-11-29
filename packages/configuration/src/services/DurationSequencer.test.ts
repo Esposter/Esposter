@@ -5,7 +5,7 @@ import { DurationSequencer } from "#src/services/DurationSequencer";
 import { TEST_FILENAME } from "#src/services/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { afterAll, describe, expect, test } from "vitest";
 
 describe(DurationSequencer, () => {
@@ -22,7 +22,7 @@ describe(DurationSequencer, () => {
     return shardFiles.map(({ moduleId }) => moduleId);
   };
 
-  mkdirSync(join(root, ".vitest"));
+  mkdirSync(join(root, dirname(TEST_TIMINGS_PATH)));
   writeFileSync(
     join(root, TEST_TIMINGS_PATH),
     JSON.stringify({
