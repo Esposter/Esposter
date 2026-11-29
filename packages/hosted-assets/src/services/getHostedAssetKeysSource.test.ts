@@ -2,12 +2,14 @@ import { getHostedAssetKeysSource } from "#src/services/getHostedAssetKeysSource
 import { describe, expect, test } from "vitest";
 
 describe(getHostedAssetKeysSource, () => {
+  const fixtureName = "Fixture";
+  const lockFileName = "fixtureLock.json";
   test("nests a name by its segments, keeping a name that prefixes others under self and quoting a numeric segment", () => {
     expect.hasAssertions();
 
     const source = getHostedAssetKeysSource(
-      "Fixture",
-      "fixtureLock.json",
+      fixtureName,
+      lockFileName,
       [
         ["domains", "domains"],
         ["domains/weeklyBosses", "domains/weeklyBosses"],
@@ -51,8 +53,8 @@ describe(getHostedAssetKeysSource, () => {
     expect.hasAssertions();
 
     const source = getHostedAssetKeysSource(
-      "Fixture",
-      "fixtureLock.json",
+      fixtureName,
+      lockFileName,
       [
         [
           "SceneBattleForestBackgroundWithAVeryLongDerivedNameThatNeedsWrapping",
@@ -88,8 +90,8 @@ describe(getHostedAssetKeysSource, () => {
     expect.hasAssertions();
 
     const source = getHostedAssetKeysSource(
-      "Fixture",
-      "fixtureLock.json",
+      fixtureName,
+      lockFileName,
       [["SceneBattleForestBackground", "dungeons/Scene/Battle/ForestBackground.png"]],
       [],
     );
@@ -103,8 +105,8 @@ describe(getHostedAssetKeysSource, () => {
     expect.hasAssertions();
 
     const source = getHostedAssetKeysSource(
-      "Fixture",
-      "fixtureLock.json",
+      fixtureName,
+      lockFileName,
       [
         ["__proto__", "__proto__"],
         ["a/constructor", "a/constructor"],
@@ -143,8 +145,8 @@ describe(getHostedAssetKeysSource, () => {
 
     expect(() =>
       getHostedAssetKeysSource(
-        "Fixture",
-        "fixtureLock.json",
+        fixtureName,
+        lockFileName,
         [
           ["ForestBackground", "dungeons/forestBackground.png"],
           ["ForestBackground", "dungeons/ForestBackground.png"],
@@ -161,8 +163,8 @@ describe(getHostedAssetKeysSource, () => {
 
     expect(() =>
       getHostedAssetKeysSource(
-        "Fixture",
-        "fixtureLock.json",
+        fixtureName,
+        lockFileName,
         [
           ["a/self", "a/self"],
           ["a", "a"],
@@ -172,8 +174,8 @@ describe(getHostedAssetKeysSource, () => {
     ).toThrowErrorMatchingInlineSnapshot(`[Error: a shares its self slot with a segment named self in the lock]`);
     expect(() =>
       getHostedAssetKeysSource(
-        "Fixture",
-        "fixtureLock.json",
+        fixtureName,
+        lockFileName,
         [
           ["a", "a"],
           ["a/self", "a/self"],
@@ -188,8 +190,8 @@ describe(getHostedAssetKeysSource, () => {
 
     expect(() =>
       getHostedAssetKeysSource(
-        "Fixture",
-        "fixtureLock.json",
+        fixtureName,
+        lockFileName,
         [
           ["a/self/x", "a/self/x"],
           ["a", "a"],
@@ -204,8 +206,8 @@ describe(getHostedAssetKeysSource, () => {
 
     expect(() =>
       getHostedAssetKeysSource(
-        "Fixture",
-        "fixtureLock.json",
+        fixtureName,
+        lockFileName,
         [
           ["a", "a"],
           ["a/self/x", "a/self/x"],

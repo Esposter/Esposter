@@ -8,14 +8,12 @@ interface StoreInFlight {
   controller: AbortController;
   store: Promise<Blob>;
 }
-
 // The stores still running, by url, so a store asked for a url already in flight joins it rather than fetching again
 const storesInFlight = new Map<string, StoreInFlight>();
 
 const forgetStore = (url: string, controller: AbortController): void => {
   if (storesInFlight.get(url)?.controller === controller) storesInFlight.delete(url);
 };
-
 // A caller's wait on the store: it ends with the store, or at once when the caller's own signal aborts. The store is
 // Aborted only once every caller waiting on it has aborted, so one caller's cancel never reaches another caller's read
 const awaitStore = (url: string, inFlight: StoreInFlight, signal?: AbortSignal): Promise<Blob> => {
@@ -68,12 +66,11 @@ const startStore = (
   storesInFlight.set(url, inFlight);
   return inFlight;
 };
-
 // A file kept in the cache under its url: a url the cache already holds is answered from it, and any other is fetched,
 // Each chunk of its body reported as it arrives. A file is kept only once its whole body is in, so a file cut short is
 // Never kept. A store of a url already in flight joins that store and reports the file's bytes once they are in, so a
 // Read the preload overlaps is held, not fetched a second time. A joined read is cancelled by its own signal only
-export const storeHostedAssetFile = async (
+export const holdHostedAssetFile = async (
   cache: Pick<Cache, "match" | "put">,
   url: string,
   onChunk: (byteLength: number) => void,

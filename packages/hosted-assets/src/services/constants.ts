@@ -27,3 +27,8 @@ export const HOSTED_ASSET_CONTENT_TYPES: Readonly<Record<string, string>> = {
 };
 // The extension every record is stored under, which names its content type through HOSTED_ASSET_CONTENT_TYPES
 export const HOSTED_RECORD_EXTENSION = ".json";
+// The width a rendered line is held to: the formatter's print width (`packages/configuration/oxfmt`).
+// The install writes its keys without running the formatter, so the renderer breaks a line as the formatter does
+export const RENDERED_LINE_WIDTH = 120;
+// The line that closes each constant `renderConstant` writes, after its body
+export const RENDERED_CONSTANT_CLOSING = "} as const;";

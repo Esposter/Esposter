@@ -5,12 +5,13 @@ import {
   HOSTED_ASSETS_RETRY_BASE_MS,
   HOSTED_ASSETS_RETRY_MAX_MS,
 } from "#src/services/constants";
-import { storeHostedAssetFile } from "#src/services/storeHostedAssetFile";
+import { holdHostedAssetFile } from "#src/services/holdHostedAssetFile";
 import { createExponentialBackoff, getResultAsync } from "@esposter/shared";
 
 // A file kept in the cache within its attempts: each attempt counts the bytes it reads and gives them back when it
 // Fails, and each attempt after the first waits longer than the one before. The result is the last attempt's, so a file
-// That fails every attempt is the error the loading reports. An aborted signal ends the file at once, without a retry
+// That fails every attempt is the error the loading reports. An aborted signal ends the file without another attempt, so
+// An abort during a retry wait lands once that wait ends
 export const downloadHostedAssetFile = (
   cache: Pick<Cache, "match" | "put">,
   { url }: HostedAssetDownloadFile,
@@ -23,7 +24,7 @@ export const downloadHostedAssetFile = (
     return getResultAsync(() => {
       signal?.throwIfAborted();
       return waitBeforeAttempt(() =>
-        storeHostedAssetFile(
+        holdHostedAssetFile(
           cache,
           url,
           (byteLength) => {

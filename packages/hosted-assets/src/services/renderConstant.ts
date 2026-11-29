@@ -1,7 +1,7 @@
 import { createKeyTreeNode } from "#src/internal/services/createKeyTreeNode";
 import { insertKey } from "#src/internal/services/insertKey";
 import { renderTree } from "#src/internal/services/renderTree";
-import { RENDERED_CONSTANT_CLOSING } from "#src/services/renderConstantClosing";
+import { RENDERED_CONSTANT_CLOSING } from "#src/services/constants";
 import { renderConstantOpening } from "#src/services/renderConstantOpening";
 
 export const renderConstant = (name: string, pairs: [name: string, lockKey: string][]): string => {

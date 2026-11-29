@@ -1,6 +1,7 @@
 import type { HostedAssetDownloadFile } from "#src/models/HostedAssetDownloadFile";
 import type { MockInstance } from "vitest";
 
+import { HOSTED_ASSETS_DOWNLOAD_ATTEMPTS } from "#src/services/constants";
 import { TEST_MODEL_URL, TEST_TERMS_URL } from "#src/services/constants.test";
 import { downloadHostedAssetFiles } from "#src/services/downloadHostedAssetFiles";
 import { listHeldHostedAssetUrls } from "#src/services/listHeldHostedAssetUrls";
@@ -24,7 +25,7 @@ describe(downloadHostedAssetFiles, () => {
   let isTermsServed: boolean;
 
   beforeEach(() => {
-    vi.useFakeTimers({ now: 0 });
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
     isTermsServed = false;
     fetchSpy = vi.spyOn(globalThis, "fetch");
     fetchSpy.mockImplementation((url) => {
@@ -72,7 +73,7 @@ describe(downloadHostedAssetFiles, () => {
     const error = await run.match(noop, (runError) => runError);
 
     expect(error?.message).toBe(failedMessage);
-    expect(fetchSpy.mock.calls.filter(([url]) => url === termsUrl)).toHaveLength(3);
+    expect(fetchSpy.mock.calls.filter(([url]) => url === termsUrl)).toHaveLength(HOSTED_ASSETS_DOWNLOAD_ATTEMPTS);
     await expect(cache.match(termsUrl)).resolves.toBeUndefined();
   });
 });

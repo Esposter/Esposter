@@ -29,7 +29,7 @@ describe(readHostedAssetFile, () => {
     await readHostedAssetFile(TEST_MODEL_URL);
     await preloadHostedAssets(set, noop, onHeld);
 
-    expect(onHeld).toHaveBeenCalledTimes(1);
+    expect(onHeld).toHaveBeenCalledExactlyOnceWith();
     expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 });

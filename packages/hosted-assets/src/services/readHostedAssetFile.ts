@@ -1,5 +1,5 @@
 import { HOSTED_ASSETS_CACHE_NAME } from "#src/services/constants";
-import { storeHostedAssetFile } from "#src/services/storeHostedAssetFile";
+import { holdHostedAssetFile } from "#src/services/holdHostedAssetFile";
 import { noop } from "@esposter/shared";
 
 // The read a product makes of one of its hosted objects, through the cache the preloader fills: the store answers a
@@ -7,5 +7,5 @@ import { noop } from "@esposter/shared";
 // Reads before its preload is held when the preload plans, and the preload does not fetch it again
 export const readHostedAssetFile = async (url: string): Promise<Blob> => {
   const cache = await caches.open(HOSTED_ASSETS_CACHE_NAME);
-  return storeHostedAssetFile(cache, url, noop);
+  return holdHostedAssetFile(cache, url, noop);
 };

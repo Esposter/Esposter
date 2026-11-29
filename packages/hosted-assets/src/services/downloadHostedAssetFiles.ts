@@ -22,7 +22,7 @@ export const downloadHostedAssetFiles = (
       loadedBytes += deltaBytes;
       onProgress(loadedBytes);
     };
-    const fetchFiles = async (): Promise<void> => {
+    const readFiles = async (): Promise<void> => {
       for (const file of fileIterator)
         // The workers share one iterator, and each fetches one file at a time.
         // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: HOSTED_ASSETS_DOWNLOAD_CONCURRENCY workers
@@ -30,7 +30,7 @@ export const downloadHostedAssetFiles = (
           failedPaths.push(file.path);
         });
     };
-    await Promise.all(Array.from({ length: HOSTED_ASSETS_DOWNLOAD_CONCURRENCY }, () => fetchFiles()));
+    await Promise.all(Array.from({ length: HOSTED_ASSETS_DOWNLOAD_CONCURRENCY }, () => readFiles()));
     if (failedPaths.length > 0)
       throw new InvalidOperationError(Operation.Read, failedPaths.join(", "), "failed after its attempts");
   });

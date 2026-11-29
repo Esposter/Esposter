@@ -1,7 +1,7 @@
 import type { KeyTree } from "#src/internal/models/KeyTree";
 
 import { renderName } from "#src/internal/services/renderName";
-import { RENDERED_LINE_WIDTH } from "#src/services/renderedLineWidth";
+import { RENDERED_LINE_WIDTH } from "#src/services/constants";
 
 // The order the lint sorts names by, the same as scripts' compareNaturally.
 // The install cannot import that before a build.

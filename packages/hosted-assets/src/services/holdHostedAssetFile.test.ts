@@ -1,10 +1,10 @@
 import { TEST_MODEL_URL } from "#src/services/constants.test";
-import { storeHostedAssetFile } from "#src/services/storeHostedAssetFile";
+import { holdHostedAssetFile } from "#src/services/holdHostedAssetFile";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { noop } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-describe(storeHostedAssetFile, () => {
+describe(holdHostedAssetFile, () => {
   const modelText = "model";
 
   afterEach(() => {
@@ -18,8 +18,8 @@ describe(storeHostedAssetFile, () => {
     const response = Promise.withResolvers<Response>();
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockReturnValue(response.promise);
     const onChunk = vi.fn<(byteLength: number) => void>();
-    const first = storeHostedAssetFile(cache, TEST_MODEL_URL, noop);
-    const joined = storeHostedAssetFile(cache, TEST_MODEL_URL, onChunk);
+    const first = holdHostedAssetFile(cache, TEST_MODEL_URL, noop);
+    const joined = holdHostedAssetFile(cache, TEST_MODEL_URL, onChunk);
     response.resolve(new Response(modelText));
     const [firstBlob, joinedBlob] = await Promise.all([first, joined]);
 
@@ -46,8 +46,8 @@ describe(storeHostedAssetFile, () => {
       ]);
     });
     const firstAbort = new AbortController();
-    const first = storeHostedAssetFile(cache, TEST_MODEL_URL, noop, firstAbort.signal);
-    const joined = storeHostedAssetFile(cache, TEST_MODEL_URL, noop);
+    const first = holdHostedAssetFile(cache, TEST_MODEL_URL, noop, firstAbort.signal);
+    const joined = holdHostedAssetFile(cache, TEST_MODEL_URL, noop);
     await requested.promise;
     firstAbort.abort();
     response.resolve(new Response(modelText));
@@ -64,7 +64,7 @@ describe(storeHostedAssetFile, () => {
     await cache.put(TEST_MODEL_URL, new Response(modelText));
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error(" "));
     const onChunk = vi.fn<(byteLength: number) => void>();
-    await storeHostedAssetFile(cache, TEST_MODEL_URL, onChunk);
+    await holdHostedAssetFile(cache, TEST_MODEL_URL, onChunk);
 
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(onChunk).toHaveBeenCalledExactlyOnceWith(modelText.length);
