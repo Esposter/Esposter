@@ -2349,9 +2349,6 @@ importers:
       module-replacements:
         specifier: 'catalog:'
         version: 3.4.0
-      onnxruntime-common:
-        specifier: 'catalog:'
-        version: 1.31.1
       onnxruntime-node:
         specifier: 'catalog:'
         version: 1.31.1

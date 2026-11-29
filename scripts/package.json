@@ -124,7 +124,6 @@
     "jscpd": "catalog:",
     "jsonc-parser": "catalog:",
     "module-replacements": "catalog:",
-    "onnxruntime-common": "catalog:",
     "onnxruntime-node": "catalog:",
     "oxc-parser": "catalog:",
     "pitch-transcription": "workspace:*",
