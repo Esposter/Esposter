@@ -166,7 +166,7 @@ describe("programRouter", () => {
 
     // Re-running never rotates a token, since a rotated token would dead-link a link already sent out.
     // A stored credential is a hash, so the repeat has no credential to answer with.
-    expect(participants.map((participant) => participant.keyValue)).toStrictEqual([" ", "a"]);
+    expect(participants.map((participant) => participant.keyValue)).toStrictEqual(["a", "b"]);
     expect(reissuedParticipants).toStrictEqual([]);
   });
 
@@ -190,11 +190,11 @@ describe("programRouter", () => {
   test("generates only the missing tokens for a grown audience", async () => {
     expect.hasAssertions();
 
-    const { program } = await setupIdentifiedProgram([" "]);
+    const { program } = await setupIdentifiedProgram(["a"]);
     const { participants } = await caller.generateProgramParticipants({ id: program.id });
     const content = await caller.readResourceContent({ id: program.id });
     assert.exists(content?.audience);
-    const grownSheet = await createAudienceSheet(sheetCaller, name, [" ", "a"]);
+    const grownSheet = await createAudienceSheet(sheetCaller, name, ["a", "b"]);
     await caller.saveResourceContent({
       content: { ...content, audience: { id: grownSheet.id, type: DatasetProviderType.Sheet } },
       contentVersion: program.contentVersion + 1,
@@ -204,8 +204,8 @@ describe("programRouter", () => {
 
     // Only the participant the audience grew by is issued a credential, and the one already issued is not answered
     // Again
-    expect(grownParticipants.map((participant) => participant.keyValue)).toStrictEqual(["a"]);
-    expect(takeOne(participants).keyValue).toBe(" ");
+    expect(grownParticipants.map((participant) => participant.keyValue)).toStrictEqual(["b"]);
+    expect(takeOne(participants).keyValue).toBe("a");
   });
 
   test("fails generate with dangling audience binding", async () => {
@@ -297,7 +297,7 @@ describe("programRouter", () => {
   test("reads status with an anonymous-era responder", async () => {
     expect.hasAssertions();
 
-    const { program, survey } = await setupIdentifiedProgram([" "], settings);
+    const { program, survey } = await setupIdentifiedProgram(["a"], settings);
     await caller.generateProgramParticipants({ id: program.id });
     // A response carrying no token carries nobody, so it is simply not a participant row
     await createSurveyResponse(surveyCaller, survey.id, { a: 1 });
@@ -338,7 +338,7 @@ describe("programRouter", () => {
   test("reads status with a deleted survey binding", async () => {
     expect.hasAssertions();
 
-    const { program, survey } = await setupIdentifiedProgram([" "]);
+    const { program, survey } = await setupIdentifiedProgram(["a"]);
     const { participants } = await caller.generateProgramParticipants({ id: program.id });
     await mockContext.db
       .insert(surveyResponsesInResource)
@@ -376,7 +376,7 @@ describe("programRouter", () => {
   test("purges program participants with the program", async () => {
     expect.hasAssertions();
 
-    const { program } = await setupIdentifiedProgram([" "]);
+    const { program } = await setupIdentifiedProgram(["a"]);
     await caller.generateProgramParticipants({ id: program.id });
     // Delete is soft, so the partition survives the Recycle bin window — purge is what sweeps it
     await caller.deleteResource({ id: program.id });
@@ -499,7 +499,7 @@ describe("programRouter", () => {
   test("regenerating a link retires the one it replaces and keeps the answer given under it", async () => {
     expect.hasAssertions();
 
-    const { program, survey } = await setupIdentifiedProgram([" "]);
+    const { program, survey } = await setupIdentifiedProgram(["a"]);
     const { participants } = await caller.generateProgramParticipants({ id: program.id });
     const participant = takeOne(participants);
     await createSurveyResponse(surveyCaller, survey.id, { a: 1 }, participant.token);
