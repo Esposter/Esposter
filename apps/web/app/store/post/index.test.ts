@@ -6,7 +6,7 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePostStore } from "#src/store/post/index";
 import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(usePostStore, () => {
   const { trpcMsw } = setupMswTrpc();
@@ -14,6 +14,15 @@ describe(usePostStore, () => {
   const otherPost = createPost();
   const newTitle = "newTitle";
   const failingTitle = "failingTitle";
+
+  // The clock starts at the epoch, so a removal dated the epoch is still inside the tombstone retention
+  beforeEach(() => {
+    vi.useFakeTimers({ now: 0, toFake: ["Date"] });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   // The create page navigates to what was just written, which is the only place the server-generated id
   // Reaches it — and a rejected create has no post to open, so it must hand back nothing rather than a row
@@ -112,9 +121,9 @@ describe(usePostStore, () => {
   test("does not relist a removed post when a read answered before the removal arrives after it", async () => {
     expect.hasAssertions();
 
-    // The tombstone is dated now, as the server dates a removal: one dated past the retention counts as nothing held,
-    // And A read that arrives late would then bring the post back
-    trpcMsw.post.deletePost.mutation(() => [{ ...createRemovedPost(post), deletedAt: new Date() }]);
+    // The tombstone is dated at the clock's now, as the server dates a removal: one dated past the retention counts as
+    // Nothing held, and a read that arrives late would then bring the post back
+    trpcMsw.post.deletePost.mutation(() => [{ ...createRemovedPost(post), deletedAt: new Date(0) }]);
     const postStore = usePostStore();
     const { items } = storeToRefs(postStore);
     const { deletePost, readItems, readPostPage } = postStore;

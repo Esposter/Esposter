@@ -1,7 +1,10 @@
 // @vitest-environment nuxt
+import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
+
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { PostSortType } from "#shared/models/post/PostSortType";
 import { useSession } from "#src/services/auth/authClient.test";
+import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { createPost } from "#src/services/post/createPost.test";
 import { createRemovedPost } from "#src/services/post/createRemovedPost.test";
 import { postTable } from "#src/services/post/overlay/constants";
@@ -33,16 +36,30 @@ describe(useCommentStore, () => {
   // A count read answers at the version after the post's own row, which is how a count the server moved is told apart
   // From the row the store already holds
   const countVersion = 1;
-
-  // An edit is answered with whether the server kept it, and a refused one alerts and leaves the stored text as it was
-  test("answers an edit with whether the server kept it", async () => {
-    expect.hasAssertions();
-
+  // An edit is answered with the comment as the server kept it, and a refused one throws
+  const answerUpdateComment = () => {
     trpcMsw.post.updateComment.mutation(({ input }) => {
       if (input.description === failingDescription) throw TEST_TRPC_ERROR;
 
       return createPost({ ...input, depth: 1, parentId: postId, version: 1 });
     });
+  };
+  // A reply's answer is held until the test releases it, then answers with the reply and the counts the server writes
+  const holdCreateComment = (reply: ReturnType<typeof createPost>, postCounts: PostCountsRow[]) => {
+    const isAnswered = Promise.withResolvers<void>();
+    useSession.mockReturnValue(ref({ data: { user: getMockSession().user } }));
+    trpcMsw.post.createComment.mutation(async ({ input }) => {
+      await isAnswered.promise;
+      return { ancestorIds: [postId], comment: { ...reply, id: input.id }, postCounts };
+    });
+    return isAnswered;
+  };
+
+  // An edit is answered with whether the server kept it, and a refused one alerts and leaves the stored text as it was
+  test("answers an edit with whether the server kept it", async () => {
+    expect.hasAssertions();
+
+    answerUpdateComment();
     const commentStore = useCommentStore();
     const { getBranchItems, updateComment } = commentStore;
     seedBranch(postId, [comment]);
@@ -59,11 +76,7 @@ describe(useCommentStore, () => {
   test("leaves the branch on the edit the server kept when a later edit is refused", async () => {
     expect.hasAssertions();
 
-    trpcMsw.post.updateComment.mutation(({ input }) => {
-      if (input.description === failingDescription) throw TEST_TRPC_ERROR;
-
-      return createPost({ ...input, depth: 1, parentId: postId, version: 1 });
-    });
+    answerUpdateComment();
     const commentStore = useCommentStore();
     const { getBranchItems, updateComment } = commentStore;
     seedBranch(postId, [comment]);
@@ -242,7 +255,7 @@ describe(useCommentStore, () => {
     );
     const derivedStore = useDerivedStore();
     const { arriveDerived } = derivedStore;
-    arriveDerived("post_posts", editedComment.id, 2, { commentCount: 1, likeCount: 0 });
+    arriveDerived(POST_DERIVED_TABLE, editedComment.id, 2, { commentCount: 1, likeCount: 0 });
     const commentStore = useCommentStore();
     const { getBranchItems, updateComment } = commentStore;
     seedBranch(postId, [editedComment]);
@@ -306,16 +319,7 @@ describe(useCommentStore, () => {
     expect.hasAssertions();
 
     const reply = createPost({ depth: 1, parentId: postId });
-    const isAnswered = Promise.withResolvers<void>();
-    useSession.mockReturnValue(ref({ data: { user: getMockSession().user } }));
-    trpcMsw.post.createComment.mutation(async ({ input }) => {
-      await isAnswered.promise;
-      return {
-        ancestorIds: [postId],
-        comment: { ...reply, id: input.id },
-        postCounts: [{ commentCount: 2, id: postId, likeCount: 0, version: countVersion }],
-      };
-    });
+    const isAnswered = holdCreateComment(reply, [{ commentCount: 2, id: postId, likeCount: 0, version: countVersion }]);
     trpcMsw.derived.readFields.query(() => [{ commentCount: 2, id: postId, likeCount: 0, version: countVersion }]);
     const commentStore = useCommentStore();
     const { currentPost } = storeToRefs(commentStore);
@@ -336,12 +340,7 @@ describe(useCommentStore, () => {
     expect.hasAssertions();
 
     const reply = createPost({ depth: 1, parentId: postId });
-    const isAnswered = Promise.withResolvers<void>();
-    useSession.mockReturnValue(ref({ data: { user: getMockSession().user } }));
-    trpcMsw.post.createComment.mutation(async ({ input }) => {
-      await isAnswered.promise;
-      return { ancestorIds: [postId], comment: { ...reply, id: input.id }, postCounts: [] };
-    });
+    const isAnswered = holdCreateComment(reply, []);
     const commentStore = useCommentStore();
     const { createComment, getBranchItems, openPost } = commentStore;
     openPost(createPost({ id: postId }));
@@ -434,16 +433,7 @@ describe(useCommentStore, () => {
     expect.hasAssertions();
 
     const reply = createPost({ depth: 1, parentId: postId });
-    const isAnswered = Promise.withResolvers<void>();
-    useSession.mockReturnValue(ref({ data: { user: getMockSession().user } }));
-    trpcMsw.post.createComment.mutation(async ({ input }) => {
-      await isAnswered.promise;
-      return {
-        ancestorIds: [postId],
-        comment: { ...reply, id: input.id },
-        postCounts: [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }],
-      };
-    });
+    const isAnswered = holdCreateComment(reply, [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }]);
     trpcMsw.derived.readFields.query(() => [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }]);
     const commentStore = useCommentStore();
     const { createComment, getBranchItems } = commentStore;

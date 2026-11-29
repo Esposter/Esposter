@@ -27,6 +27,22 @@ describe(useLikeStore, () => {
     version: 0,
   };
 
+  // The server answers a vote with its row and the count the vote moved its post to
+  const answerCreateLike = () => {
+    trpcMsw.like.createLike.mutation(() => ({
+      like,
+      postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }],
+    }));
+  };
+  // The feed holds the post as a read of it answers, and the items the feed reads
+  const readFeed = async (post = createPost({ id: postId })) => {
+    const postStore = usePostStore();
+    const { items } = storeToRefs(postStore);
+    const { readItems, readPostPage } = postStore;
+    await readItems(() => Promise.resolve(readPostPage({ items: [post], nextCursor: "" })));
+    return items;
+  };
+
   // A vote is the signed-in viewer's, so every test signs the viewer in as the one the server's vote names
   beforeEach(() => {
     useSession.mockReturnValue({ value: { data: { user: { id: userId } } } });
@@ -37,18 +53,12 @@ describe(useLikeStore, () => {
   test("lands a vote on the feed's copy and the post page's copy of one post", async () => {
     expect.hasAssertions();
 
-    trpcMsw.like.createLike.mutation(() => ({
-      like,
-      postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }],
-    }));
+    answerCreateLike();
     trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }]);
-    const postStore = usePostStore();
-    const { items } = storeToRefs(postStore);
-    const { readItems, readPostPage } = postStore;
     const commentStore = useCommentStore();
     const { openPost } = commentStore;
     const { currentPost } = storeToRefs(commentStore);
-    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
+    const items = await readFeed();
     openPost(createPost({ id: postId }));
     const likeStore = useLikeStore();
     const { createLike } = likeStore;
@@ -72,12 +82,7 @@ describe(useLikeStore, () => {
       throw TEST_TRPC_ERROR;
     });
     trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 3, version: 1 }]);
-    const postStore = usePostStore();
-    const { items } = storeToRefs(postStore);
-    const { readItems, readPostPage } = postStore;
-    await readItems(() =>
-      Promise.resolve(readPostPage({ items: [createPost({ id: postId, likeCount: 3 })], nextCursor: "" })),
-    );
+    const items = await readFeed(createPost({ id: postId, likeCount: 3 }));
     const commentStore = useCommentStore();
     const { openPost } = commentStore;
     const { currentPost } = storeToRefs(commentStore);
@@ -102,15 +107,9 @@ describe(useLikeStore, () => {
   test("a settled write reads back the values it touched", async () => {
     expect.hasAssertions();
 
-    trpcMsw.like.createLike.mutation(() => ({
-      like,
-      postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }],
-    }));
+    answerCreateLike();
     trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 2, version: 2 }]);
-    const postStore = usePostStore();
-    const { items } = storeToRefs(postStore);
-    const { readItems, readPostPage } = postStore;
-    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
+    const items = await readFeed();
     const likeStore = useLikeStore();
     const { createLike } = likeStore;
 
@@ -130,12 +129,7 @@ describe(useLikeStore, () => {
       throw TEST_TRPC_ERROR;
     });
     trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 5, version: 2 }]);
-    const postStore = usePostStore();
-    const { items } = storeToRefs(postStore);
-    const { readItems, readPostPage } = postStore;
-    await readItems(() =>
-      Promise.resolve(readPostPage({ items: [createPost({ id: postId, likeCount: 3 })], nextCursor: "" })),
-    );
+    const items = await readFeed(createPost({ id: postId, likeCount: 3 }));
     const likeStore = useLikeStore();
     const { createLike } = likeStore;
 
@@ -151,10 +145,7 @@ describe(useLikeStore, () => {
     expect.hasAssertions();
 
     // Each answer carries the count its write left, so the count shows with the answer that moved it
-    trpcMsw.like.createLike.mutation(() => ({
-      like,
-      postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }],
-    }));
+    answerCreateLike();
     trpcMsw.like.deleteLike.mutation(() => ({
       like: { ...like, deletedAt: new Date(0), version: 1 },
       postCounts: [{ commentCount: 0, id: postId, likeCount: 0, version: 2 }],
@@ -166,10 +157,7 @@ describe(useLikeStore, () => {
       .mockReturnValueOnce([{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }])
       .mockReturnValue([{ commentCount: 0, id: postId, likeCount: 0, version: 2 }]);
     trpcMsw.derived.readFields.query(readCounts);
-    const postStore = usePostStore();
-    const { items } = storeToRefs(postStore);
-    const { readItems, readPostPage } = postStore;
-    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
+    const items = await readFeed();
     const likeStore = useLikeStore();
     const { createLike, deleteLike } = likeStore;
 
@@ -192,10 +180,7 @@ describe(useLikeStore, () => {
       return { like, postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }] };
     });
     trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }]);
-    const postStore = usePostStore();
-    const { items } = storeToRefs(postStore);
-    const { readItems, readPostPage } = postStore;
-    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
+    const items = await readFeed();
     const likeStore = useLikeStore();
     const { createLike } = likeStore;
 
@@ -222,14 +207,7 @@ describe(useLikeStore, () => {
       };
     });
     trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: changedLike.value, version: 1 }]);
-    const postStore = usePostStore();
-    const { items } = storeToRefs(postStore);
-    const { readItems, readPostPage } = postStore;
-    await readItems(() =>
-      Promise.resolve(
-        readPostPage({ items: [createPost({ id: postId, likeCount: like.value, viewerLike: like })], nextCursor: "" }),
-      ),
-    );
+    const items = await readFeed(createPost({ id: postId, likeCount: like.value, viewerLike: like }));
     const likeStore = useLikeStore();
     const { updateLike } = likeStore;
 
