@@ -13,7 +13,7 @@ This program's work is its four changes, in order. Each change's own tasks name 
 
 ## 3. Counters
 
-- [ ] 3.1 Build the counters: [architecture-derived-fields-counters](../architecture-derived-fields-counters/tasks.md). Built last, on the helpers the relations changes add.
+- [x] 3.1 Build the counters: [architecture-derived-fields-counters](../archive/2026-11-30-architecture-derived-fields-counters/tasks.md). Built last, on the helpers the relations changes add.
 
 ## 4. Closing
 

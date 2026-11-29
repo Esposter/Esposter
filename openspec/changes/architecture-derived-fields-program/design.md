@@ -22,7 +22,7 @@ It is delivered in four changes, built in this order, each shippable on its own 
 | [tags](../archive/2026-11-29-architecture-derived-fields-tags/design.md)                         | the declaration, its kinds, the generated set, the types, and the classification of every column        |
 | [relations-server](../archive/2026-11-29-architecture-derived-fields-relations-server/design.md) | triggers, the ranking as a stored generated value, the write answer, the batched read and the recompute |
 | [relations-client](../archive/2026-11-29-architecture-derived-fields-relations-client/design.md) | the one store, the predictor, the vote and comment predictions, and the retirement of the count lint    |
-| [counters](../architecture-derived-fields-counters/design.md)                                    | the counter, assigned and answer-only values, and the repair of values that cross a store boundary      |
+| [counters](../archive/2026-11-30-architecture-derived-fields-counters/design.md)                 | the counter, assigned and answer-only values, and the repair of values that cross a store boundary      |
 
 ## Settled — do not re-propose
 
@@ -163,13 +163,20 @@ The key columns of a relation are immutable after insert. A trigger refuses an u
 
 ## Where the value lives
 
-Each table belongs to the D1 core or to one object's storage, as [Cloudflare services](../../specs/architecture/cloudflare-services/design.md) sets out. A trigger reaches only its own database, so a relation that crosses the boundary is written by the write path that changes its contributing row, through the same helper the database uses. Such a write is not atomic with its source. When the write fails after its source row is written, the write path enqueues one reconcile that recounts the value from its source. The [counters](../architecture-derived-fields-counters/design.md) change owns that repair.
+Each table belongs to the D1 core or to one object's storage, as [Cloudflare services](../../specs/architecture/cloudflare-services/design.md) sets out. A trigger reaches only its own database, so a relation that crosses the boundary is written by the write path that changes its contributing row, through the same helper the database uses. Such a write is not atomic with its source. When the write fails after its source row is written, the write path enqueues one reconcile that recounts the value from its source. The [counters](../archive/2026-11-30-architecture-derived-fields-counters/design.md) change owns that repair.
 
 ## Answers and reads
 
 Each write answers with the row it changed and a list of the derived values of every row its batch changed in a table that declares derived values. Each entry names the table, the row, the version the batch left the row at, and its values. One helper builds the list from the declarations, so a write declares nothing about its answer. A refused write answers with its error and no list.
 
 A batched read, `derived.readFields`, takes a table and its row keys, and answers the same entries. It is chunked at one cap per request, and each chunk is awaited before the next, as the count read is today.
+
+The read is public and rate-limited, so its answer is a public answer, and it is held to a read guard:
+
+- It answers only the tables `DERIVED_FIELDS_TABLE_NAMES` lists, and its input refuses any other name.
+- It answers a row only while the row is live. A public read of a post answers no removed post, so the read answers none either. A write asks for a removed row with `includeRemoved` when its batch reads a row it touched, since its answer carries the counts the batch left, and a removal is such a write.
+- A table joins that list only when its derived values are as public as the rows its public read returns. Post counts join, because `readPost` and `readPosts` are public and carry the counts of each live post they answer.
+- A table whose rows are scoped to a caller never joins. A room's mention counts and a user's storage are read by their own guarded procedures, `userToRoom.readMyUsersToRooms` and `storage.readUsage`, which answer only the caller's rows. They reach a client in those reads, on the owner's socket where the server pushes them, or in the answer of a write that changes them.
 
 ## The client
 
@@ -265,7 +272,6 @@ Each item below is a question the build answers. The outcome named under it is t
 | `apps/web/server/services/resource/incrementResourceViewCount.ts`            | the counter step for a view                                                                 |
 | `apps/web/server/services/storage/reserveStorageBytes.ts`                    | the counter step for stored bytes                                                           |
 | `apps/web/server/trpc/routers/invite.ts`                                     | the counter step for an invite's uses                                                       |
-| "apps/web/app/store/post/count.ts"                                           | removed; its one store is replaced by the derived field store                               |
 | `apps/web/app/composables/post/usePostRows.ts`                               | reads derived fields through the one store, replacing its version check                     |
 | `apps/web/app/services/shared/overlay/createTable.ts`                        | reports each table's derived names, so the overlay refuses a patch to one                   |
 | `apps/web/app/store/overlay.ts`                                              | runs the predictor inside each write and settles or drops its predictions                   |
