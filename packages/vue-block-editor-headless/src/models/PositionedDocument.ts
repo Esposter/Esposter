@@ -8,7 +8,6 @@ import { z } from "zod";
 export interface PositionedDocument {
   elements: PositionedElement[];
 }
-
 // The elements parse by their own schemas, then the document's refinement runs over the parsed list
 // The refinement runs only on a parse that raised no issue, so the elements it walks are typed
 export const positionedDocumentSchema: z.ZodType<PositionedDocument> = z
