@@ -7,7 +7,7 @@ import {
 import { runConvertStep } from "#src/services/imageStudio/runConvertStep";
 import { join } from "node:path";
 
-// The denoiser and the text encoder are quantized to the width, and the decoder, which stays fp32, is sharded beside them
+// The denoiser and the text encoder are quantized to the width. The decoder, which stays fp32, is sharded beside them
 export const quantizeConvertBuild = async (buildDirectory: string, bits: number): Promise<void> => {
   const outputArguments = ["--out-dir", buildDirectory, "--cap-bytes", String(CONVERT_CAP_BYTES)];
   await runConvertStep("quantize.py", [

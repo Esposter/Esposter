@@ -3,7 +3,7 @@ import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { CACHE_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
-// Where the converter keeps what a machine can fetch again: the model's snapshot, the work of one conversion and its builds
+// Where the converter keeps what a machine can fetch again: the model's snapshot, one conversion's work and its builds
 export const IMAGE_STUDIO_CACHE_DIRECTORY: string = join(CACHE_ROOT, "image-studio");
 export const Z_IMAGE_TURBO_SNAPSHOT_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "z-image-turbo");
 export const BUILDS_DIRECTORY: string = join(IMAGE_STUDIO_CACHE_DIRECTORY, "builds");
@@ -25,8 +25,8 @@ export const MAX_RELATIVE_DIFFERENCE = 0.03;
 // The licences a converted component may carry, as the snapshot's README front matter names them in lower case
 export const PERMITTED_LICENCES: ReadonlySet<string> = new Set(["apache-2.0", "mit"]);
 // The README front matter between its fences, and the licence line inside it, which the licence check reads
-export const FRONT_MATTER_REGEX: RegExp = /^---\r?\n([\s\S]*?)\r?\n---/u;
-export const LICENCE_REGEX: RegExp = /^license:\s*(\S+)\s*$/mu;
+export const FRONT_MATTER_REGEX = /^---\r?\n(?<frontMatter>[\s\S]*?)\r?\n---/u;
+export const LICENCE_REGEX = /^license:\s*(?<licence>\S+)\s*$/mu;
 // Each component's own folder in the snapshot, which must hold its config for the conversion to read it
 export const SNAPSHOT_COMPONENT_DIRECTORIES: readonly string[] = ["text_encoder", "transformer", "vae"];
 // The object cap every converted file must fit, the same one the hosted-assets publish refuses files over
