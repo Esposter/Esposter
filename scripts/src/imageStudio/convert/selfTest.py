@@ -51,7 +51,6 @@ from quantize import quantize_file
 from shardOnnxData import shard_file
 from transformers import Qwen3Config, Qwen3Model
 
-# Small enough that the tiny models' matrices need splitting into several objects, as the real ones do at the cap
 # Small enough that the tiny weights split as the real ones do; the tiny graph structure is larger than any tiny weight, so
 # it takes its own cap, far above the real graph's size as the hosted object cap is far above the real graph
 CAP_BYTES = 8192
