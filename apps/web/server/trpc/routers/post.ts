@@ -133,7 +133,7 @@ export const postRouter = router({
         throw getInvalidOperationError(Operation.Delete, DerivedDatabaseEntityType.Comment, JSON.stringify(input));
       // The live subtree is the comment and every live reply beneath it, read inside the batch rather than before it.
       // Each removed row moves its own ancestors through its trigger, so the subtree needs no count of its own here
-      const subtreeWhere = and(getPostSubtreeWhere(input, threadRootId), getLiveRowWhere(postsInPost));
+      const subtreeWhere = getPostSubtreeWhere(input, threadRootId);
       const [removedRows, postCounts] = await ctx.db.batch([
         tombstonePostSubtree(ctx.db, subtreeWhere, ownedComment),
         readDerivedFields(ctx.db, "post_posts", ancestorIds),
@@ -149,11 +149,7 @@ export const postRouter = router({
     );
     // The live thread under the post is tombstoned in the one statement, and it is the owner's post that gates it, so a
     // Reply landing meanwhile is either named in the answer or never written
-    const removedRows = await tombstonePostSubtree(
-      ctx.db,
-      and(getPostSubtreeWhere(input, input), getLiveRowWhere(postsInPost)),
-      ownedPost,
-    );
+    const removedRows = await tombstonePostSubtree(ctx.db, getPostSubtreeWhere(input, input), ownedPost);
     requireMutation(removedRows[0], Operation.Delete, DatabaseEntityType.Post, input);
     return removedRows;
   }),

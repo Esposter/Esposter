@@ -2,10 +2,11 @@ import { buildPointsLeaderboard } from "#server/services/achievement/buildPoints
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
+const createUser = (userId: string) => ({ id: userId, image: "", name: "" });
 const createUserTotal = (userId: string, points: number, unlockCount = 1) => ({
   points,
   unlockCount,
-  user: { id: userId, image: "", name: "" },
+  user: createUser(userId),
 });
 
 describe(buildPointsLeaderboard, () => {
@@ -23,8 +24,8 @@ describe(buildPointsLeaderboard, () => {
     ]);
 
     expect(entries).toStrictEqual([
-      { points: highPoints, rank: 1, unlockCount: 1, user: { id: highUserId, image: "", name: "" } },
-      { points: lowPoints, rank: 2, unlockCount: 2, user: { id: lowUserId, image: "", name: "" } },
+      { points: highPoints, rank: 1, unlockCount: 1, user: createUser(highUserId) },
+      { points: lowPoints, rank: 2, unlockCount: 2, user: createUser(lowUserId) },
     ]);
   });
 
@@ -48,12 +49,7 @@ describe(buildPointsLeaderboard, () => {
       lowUserId,
     );
 
-    expect(myEntry).toStrictEqual({
-      points: lowPoints,
-      rank: 2,
-      unlockCount: 1,
-      user: { id: lowUserId, image: "", name: "" },
-    });
+    expect(myEntry).toStrictEqual({ points: lowPoints, rank: 2, unlockCount: 1, user: createUser(lowUserId) });
   });
 
   test("myEntry is undefined when the caller has unlocked nothing", () => {

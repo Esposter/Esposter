@@ -2,6 +2,7 @@ import type { AuthedContext } from "#server/models/auth/AuthedContext";
 import type { GeneratedProgramParticipants } from "#shared/models/resource/program/GeneratedProgramParticipants";
 import type { ResourceInResource } from "@esposter/db-schema";
 
+import { PROGRAM_PARTICIPANT_WRITE_CONCURRENCY } from "#server/services/program/constants";
 import { getDanglingProgramBindingError } from "#server/services/program/getDanglingProgramBindingError";
 import { readProgramAudienceDataset } from "#server/services/program/readProgramAudienceDataset";
 import { readProgramBinding } from "#server/services/program/readProgramBinding";
@@ -14,7 +15,7 @@ import {
   programParticipantsInResource,
   ResourceType,
 } from "@esposter/db-schema";
-import { chunk, generateSecretToken, hashSecretToken } from "@esposter/shared";
+import { checkIsBlankText, chunk, generateSecretToken, hashSecretToken, settleAll } from "@esposter/shared";
 import { v7 } from "uuid";
 
 // Idempotent by the audience key value: re-running after the audience grows issues only the missing participants and
@@ -25,10 +26,8 @@ export const generateProgramParticipants = async (
   programId: ResourceInResource["id"],
 ): Promise<GeneratedProgramParticipants> => {
   const { audience, keyColumn, surveyId } = await readProgramBinding(programId);
-  // An audience whose source is gone reads as NOT_FOUND — surfaced as the program's own dangling-binding error,
-  // Whose fix is the same rebind. Every other failure is a real fault and propagates, so a transient storage or
-  // Parse error is never mistaken for a permanently broken binding. Every link issued opens the survey, so one
-  // That is gone would hand the owner links to nowhere; the two reads are independent, so they overlap
+  // Every link issued opens the survey, so a survey that is gone would hand the owner links to nowhere. The two reads
+  // Are independent, so they overlap
   const [audienceDataset, survey] = await Promise.all([
     readProgramAudienceDataset(ctx, audience),
     readOwnedResource(ctx, surveyId, ResourceType.Survey),
@@ -47,7 +46,7 @@ export const generateProgramParticipants = async (
     // Request could name
     if (
       typeof keyValue === "string" &&
-      keyValue &&
+      !checkIsBlankText(keyValue) &&
       keyValue.length <= PROGRAM_PARTICIPANT_KEY_VALUE_MAX_LENGTH &&
       !existingKeyValues.has(keyValue)
     )
@@ -60,10 +59,10 @@ export const generateProgramParticipants = async (
       return { keyValue, token, tokenHash: await hashSecretToken(token) };
     }),
   );
-  // The batches are independent, so they overlap. A participant another run claimed first conflicts and is left out of
-  // This answer: that run issued its credential, and its owner was answered with it
-  const insertedKeyValueSets = await Promise.all(
-    chunk(issuedParticipants, getRowsPerStatement(programParticipantsInResource)).map(async (batch) => {
+  // The batches are independent, so they run a bounded number at a time. A participant another run claimed first
+  // Conflicts and is left out of this answer: that run issued its credential, and its owner was answered with it
+  const insertedKeyValueBatches = await settleAll(
+    chunk(issuedParticipants, getRowsPerStatement(programParticipantsInResource)).map((batch) => async () => {
       const insertedParticipants = await ctx.db
         .insert(programParticipantsInResource)
         .values(
@@ -73,8 +72,9 @@ export const generateProgramParticipants = async (
         .returning({ keyValue: programParticipantsInResource.keyValue });
       return insertedParticipants.map(({ keyValue }) => keyValue);
     }),
+    PROGRAM_PARTICIPANT_WRITE_CONCURRENCY,
   );
-  const insertedKeyValues = new Set(insertedKeyValueSets.flat());
+  const insertedKeyValues = new Set(insertedKeyValueBatches.flat());
   const audienceTruncation = getDatasetTruncation(audienceDataset);
   return {
     ...(audienceTruncation && { audienceTruncation }),

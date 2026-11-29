@@ -5,6 +5,7 @@ import type { ProgramStatus } from "#shared/models/resource/program/ProgramStatu
 
 import { generateProgramParticipants } from "#server/services/program/generateProgramParticipants";
 import { issueProgramInvites } from "#server/services/program/issueProgramInvites";
+import { readProgramStatusInputs } from "#server/services/program/readProgramStatusInputs";
 import { readProgramStatusRows } from "#server/services/program/readProgramStatusRows";
 import { regenerateProgramParticipantTokens } from "#server/services/program/regenerateProgramParticipantTokens";
 import { requireEntity } from "#server/trpc/guards/requireEntity";
@@ -52,7 +53,13 @@ export const programRouter = router({
       },
     })
     .query<ProgramStatus>(async ({ ctx }) => {
-      const { isRespondedPartial, rows } = await readProgramStatusRows(ctx.db, ctx.resource);
+      const [participants, content] = await readProgramStatusInputs(ctx.db, ctx.resource.id);
+      const { isRespondedPartial, rows } = await readProgramStatusRows(
+        ctx.db,
+        ctx.resource,
+        participants,
+        content?.surveyId,
+      );
       return {
         isRespondedPartial,
         rows: rows.map(({ addedAt, isResponded, keyValue }) => ({ addedAt, isResponded, keyValue })),

@@ -2,6 +2,7 @@ import type { DatasetProvider } from "#server/models/dataset/DatasetProvider";
 
 import { ProgramStatusDatasetColumnName } from "#server/models/dataset/programStatus/ProgramStatusDatasetColumnName";
 import { readProgramParticipantEntitiesCount } from "#server/services/program/readProgramParticipantEntitiesCount";
+import { readProgramStatusInputs } from "#server/services/program/readProgramStatusInputs";
 import { readProgramStatusRows } from "#server/services/program/readProgramStatusRows";
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { getUtcDateString } from "#shared/util/date/getUtcDateString";
@@ -13,7 +14,13 @@ import { MAX_READ_LIMIT } from "@esposter/shared";
 // Response-rate charting needs counts and dates, not identities
 export const readProgramStatusDataset: DatasetProvider["read"] = async (db, program) => {
   const { id } = program;
-  const { isRespondedPartial, rows: statusRows } = await readProgramStatusRows(db, program);
+  const [participants, content] = await readProgramStatusInputs(db, id);
+  const { isRespondedPartial, rows: statusRows } = await readProgramStatusRows(
+    db,
+    program,
+    participants,
+    content?.surveyId,
+  );
   // A read that fit under the cap answers for itself; only a read that filled it pays for the count
   const { count: totalRows, isCapped: isCountCapped } =
     statusRows.length < MAX_READ_LIMIT

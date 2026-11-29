@@ -17,7 +17,7 @@ import { getInvalidOperationError } from "#server/trpc/guards/getInvalidOperatio
 import { emailEditorSchema } from "#shared/models/emailEditor/data/EmailEditor";
 import { ProgramInviteScope } from "#shared/models/resource/program/ProgramInviteScope";
 import { DatabaseEntityType, ResourceType } from "@esposter/db-schema";
-import { Operation, RoutePath } from "@esposter/shared";
+import { checkIsBlankText, Operation, RoutePath } from "@esposter/shared";
 
 // The invite export: the bound email as compiled, and one invite per participant the scope selects, each issued a new
 // Link. A link cannot be read back once issued, so the export issues the links it carries, and the links already sent
@@ -49,35 +49,36 @@ export const issueProgramInvites = async (
   const surveyPath = RoutePath.View(ResourceType.Survey, surveyId);
   if (!emailHtml.includes(surveyPath))
     throw getInvalidOperationError(Operation.Read, DatabaseEntityType.Resource, "the email has no link to the survey");
-  const [audienceDataset, participants, statusRows] = await Promise.all([
+  const [audienceDataset, participants] = await Promise.all([
     readProgramAudienceDataset(ctx, audience),
     readProgramParticipantEntities(ctx.db, program.id),
-    readProgramStatusRows(ctx.db, program),
   ]);
+  const { rows: statusRows } = await readProgramStatusRows(ctx.db, program, participants, surveyId);
   const respondedKeyValues = new Set(
-    statusRows.rows.filter(({ isResponded }) => isResponded).map(({ keyValue }) => keyValue),
+    statusRows.filter(({ isResponded }) => isResponded).map(({ keyValue }) => keyValue),
   );
-  const rowKeyValueMap = new Map<string, Record<string, ColumnValue>>();
+  const keyValueRowMap = new Map<string, Record<string, ColumnValue>>();
   for (const row of audienceDataset.rows) {
     const keyValue = row[keyColumn];
     // The first row a key names is the one its invite carries, so a later row with the same key is left out
-    if (typeof keyValue === "string" && keyValue && !rowKeyValueMap.has(keyValue)) rowKeyValueMap.set(keyValue, row);
+    if (typeof keyValue === "string" && !checkIsBlankText(keyValue) && !keyValueRowMap.has(keyValue))
+      keyValueRowMap.set(keyValue, row);
   }
   const scopedParticipants = participants.filter(
     ({ keyValue }) => scope !== ProgramInviteScope.Awaiting || !respondedKeyValues.has(keyValue),
   );
-  const issuedTokenMap = new Map(
+  const idTokenMap = new Map(
     (
       await regenerateProgramParticipantTokens(
         ctx.db,
-        scopedParticipants.filter(({ keyValue }) => rowKeyValueMap.has(keyValue)),
+        scopedParticipants.filter(({ keyValue }) => keyValueRowMap.has(keyValue)),
       )
     ).map(({ id, token }) => [id, token]),
   );
   const invites: ProgramInvite[] = [];
   for (const { id, keyValue } of scopedParticipants) {
-    const row = rowKeyValueMap.get(keyValue);
-    const token = issuedTokenMap.get(id);
+    const row = keyValueRowMap.get(keyValue);
+    const token = idTokenMap.get(id);
     if (row && token) invites.push({ keyValue, row, token });
   }
   return { emailHtml, invites, unmatchedCount: scopedParticipants.length - invites.length };
