@@ -3,7 +3,7 @@ import type { GenerateImageOptions } from "#src/models/GenerateImageOptions";
 
 import { FLOW_MATCHING_SHIFT, LATENT_CHANNELS, LATENT_DOWNSCALE } from "#src/constants";
 import { SessionTensor } from "#src/models/SessionTensor";
-import { readFloat32Tensor } from "#src/pipeline/readFloat32Tensor";
+import { getFloat32Tensor } from "#src/pipeline/getFloat32Tensor";
 import { toRgbaPixels } from "#src/pipeline/toRgbaPixels";
 import { createSeededNoise } from "#src/sampler/createSeededNoise";
 import { getFlowMatchingSigmas } from "#src/sampler/getFlowMatchingSigmas";
@@ -40,16 +40,15 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
       [SessionTensor.PromptEmbeds]: promptEmbeds,
       [SessionTensor.Timestep]: new Tensor("float32", Float32Array.of(1 - sigma), [1]),
     });
-    const velocity = readFloat32Tensor(takeOne(denoised, SessionTensor.Velocity), SessionTensor.Velocity);
+    const velocity = getFloat32Tensor(takeOne(denoised, SessionTensor.Velocity), SessionTensor.Velocity);
     latent = latent.map((value, index) => value + (nextSigma - sigma) * (velocity[index] ?? 0));
     onProgress?.(step + 1, steps);
   }
-
   // A generation cancelled during its last step produces no image, as one cancelled before any later step does
   signal?.throwIfAborted();
   const decoded = await sessions.decoder.run({
     [SessionTensor.Latent]: new Tensor("float32", latent, latentDimensions),
   });
-  const image = readFloat32Tensor(takeOne(decoded, SessionTensor.Image), SessionTensor.Image);
+  const image = getFloat32Tensor(takeOne(decoded, SessionTensor.Image), SessionTensor.Image);
   return { height, pixels: toRgbaPixels(image, width, height), width };
 };
