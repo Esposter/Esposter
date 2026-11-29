@@ -1,8 +1,8 @@
-import { BUILD_PREFIX, COPY_PREFIX, TEMPLATE_ROOT } from "#src/services/constants";
+import { BUILD_PREFIX, COPY_PREFIX, REMOVE_PREFIX, TEMPLATE_ROOT } from "#src/services/constants";
 import { removeAbandonedEntries } from "#src/services/removeAbandonedEntries";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, rmSync, utimesSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, rmSync, utimesSync } from "node:fs";
+import { basename, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("node:fs"), async (importOriginal) => {
@@ -13,6 +13,8 @@ vi.mock(import("node:fs"), async (importOriginal) => {
 describe(removeAbandonedEntries, () => {
   // A process id no process holds, which the process check reads as gone
   const DEAD_PROCESS_ID = 2 ** 30;
+  // The name the reaper gives an entry it renames aside in this process, which no other process's removal shares
+  const removingPrefix = `${REMOVE_PREFIX}-${process.pid}-`;
   // The clock the suite pins, sixty days past the epoch, so a stamp at the epoch is past the template's age
   const PINNED_NOW = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1440 });
   let createdNames: string[];
@@ -53,6 +55,26 @@ describe(removeAbandonedEntries, () => {
     expect([...removed, ...kept].filter((name) => existsSync(join(TEMPLATE_ROOT, name)))).toStrictEqual(kept);
   });
 
+  // A template is renamed aside before its recursive removal, so a read finds it whole or not at all: the removal runs
+  // On the aside, while the template's own name is already gone
+  test("renames a template aside before its removal begins, so the removal never runs on its own name", () => {
+    expect.hasAssertions();
+
+    const name = createHash("sha256").update("").digest("hex");
+    const path = join(TEMPLATE_ROOT, name);
+    createEntry(name, new Date(0));
+    const removeEntry = vi.mocked(rmSync).getMockImplementation();
+    const templateExistsDuringRemoval: boolean[] = [];
+    vi.mocked(rmSync).mockImplementation((target, options) => {
+      if (basename(target).startsWith(removingPrefix)) templateExistsDuringRemoval.push(existsSync(path));
+      removeEntry?.(target, options);
+    });
+
+    removeAbandonedEntries();
+
+    expect(templateExistsDuringRemoval).toStrictEqual([false]);
+  });
+
   // On Windows a copy stays locked while the Miniflare process that opened it runs, which can outlive its test process
   test("keeps an entry it cannot remove, rather than failing the file that made the next copy", () => {
     expect.hasAssertions();
@@ -62,7 +84,7 @@ describe(removeAbandonedEntries, () => {
     createEntry(name, new Date(0));
     const removeEntry = vi.mocked(rmSync).getMockImplementation();
     vi.mocked(rmSync).mockImplementation((target, options) => {
-      if (target === path) throw new Error(" ");
+      if (basename(target).startsWith(removingPrefix)) throw new Error(" ");
       removeEntry?.(target, options);
     });
     vi.spyOn(console, "error").mockReturnValue(undefined);
@@ -70,6 +92,9 @@ describe(removeAbandonedEntries, () => {
     expect(() => {
       removeAbandonedEntries();
     }).not.toThrow();
-    expect(existsSync(path)).toBe(true);
+    // The entry left its name when it was renamed aside, and the aside is what a later run removes
+    const asides = readdirSync(TEMPLATE_ROOT).filter((entry) => entry.startsWith(removingPrefix));
+    createdNames.push(...asides);
+    expect([existsSync(path), asides.length]).toStrictEqual([false, 1]);
   });
 });

@@ -17,11 +17,16 @@ export const FTS5_SHADOW_TABLE_SUFFIXES: string[] = ["config", "content", "data"
 // Builds it once into a folder named by its key, and every file copies that folder into a persistence root of its own,
 // Where the migrator finds every migration already applied. A copy is the file's own, so no file's writes reach another
 export const TEMPLATE_ROOT: string = join(tmpdir(), "db-mock-templates");
-// A copy and a build are named by the process that made them, `<prefix>-<process id>-<random>`, so the reaper reads the
-// Process id back from the name and asks whether it still runs. A template is named by its key and no process
+// A copy, a build and a removal are named by the process that made them, `<prefix>-<process id>-<random>`, so the
+// Reaper reads the process id back from the name and asks whether it still runs. A template is named by its key, and
+// No process owns one
 export const BUILD_PREFIX = "build";
 export const COPY_PREFIX = "copy";
-export const PROCESS_ENTRY_REGEX: RegExp = new RegExp(`^(?:${BUILD_PREFIX}|${COPY_PREFIX})-(?<processId>\\d+)-`, "u");
+export const REMOVE_PREFIX = "remove";
+export const PROCESS_ENTRY_REGEX: RegExp = new RegExp(
+  `^(?:${BUILD_PREFIX}|${COPY_PREFIX}|${REMOVE_PREFIX})-(?<processId>\\d+)-`,
+  "u",
+);
 // A template is named by its key, the hex SHA-256 that getTemplateKey computes
 export const TEMPLATE_KEY_REGEX: RegExp = /^[\da-f]{64}$/u;
 // A template no run has read for this long is reaped. A worktree on another lockfile may still read its template, so
