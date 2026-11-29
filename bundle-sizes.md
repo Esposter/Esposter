@@ -45,9 +45,9 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-survey-engine-headless | index.d.ts                    |   25061 |   24.5 |
 | vue-grid-layout-headless   | **/*.js                       |   23626 |   23.1 |
 | @esposter/shared           | index.js                      |   23015 |   22.5 |
+| @esposter/db-mock          | **/*.js                       |   21480 |   21.0 |
 | math-expression-compiler   | index.d.ts                    |   21212 |   20.7 |
 | vue-survey-engine-headless | index.js                      |   19851 |   19.4 |
-| @esposter/db-mock          | **/*.js                       |   19411 |   19.0 |
 | math-expression-compiler   | index.js                      |   19163 |   18.7 |
 | genshin-interface          | index.d.ts                    |   18481 |   18.0 |
 | pitch-transcription        | **/*.js                       |   17267 |   16.9 |
@@ -99,11 +99,11 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | tresjs-nuxt                | index.js                      |    2855 |    2.8 |
 | vue-editor-layout-headless | index.js                      |    2743 |    2.7 |
 | trpc-nuxt-module           | index.js                      |    2633 |    2.6 |
+| @esposter/db-mock          | index.js                      |    2545 |    2.5 |
 | keyframe-store             | **/*.d.ts                     |    2496 |    2.4 |
 | @esposter/shared-node      | **/*.d.ts                     |    2471 |    2.4 |
 | unplugin-pwa-nuxt          | index.js                      |    2328 |    2.3 |
 | vue-pdfjs-headless         | index.js                      |    2284 |    2.2 |
-| @esposter/db-mock          | index.js                      |    2072 |    2.0 |
 | @esposter/configuration    | constants.js                  |    1993 |    1.9 |
 | parse-tmx                  | index.d.ts                    |    1993 |    1.9 |
 | @esposter/db-mock          | workers.js                    |    1770 |    1.7 |
@@ -180,4 +180,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 175 files, 13156000 bytes, 12847.7 KiB, 12.55 MiB
+**Total:** 175 files, 13158542 bytes, 12850.1 KiB, 12.55 MiB
