@@ -13,7 +13,7 @@ import { join } from "node:path";
 // Whole template or none of it, never the half a removal in progress has taken apart. The aside is
 // Named by this process, as a copy or a build is, so a removal a locked file stops is one a later run removes
 // Once this process has exited
-export const removeEntry = (path: string, checkIsAbandoned: () => boolean) => {
+export const removeEntry = (path: string, checkIsAbandoned: () => boolean): void => {
   if (!checkIsAbandoned()) return;
   const removingPath = join(TEMPLATE_ROOT, `${REMOVE_PREFIX}-${process.pid}-${randomBytes(8).toString("hex")}`);
   // The entry is kept where it was until the rename moves it aside, so the warning names whichever path holds it

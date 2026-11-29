@@ -140,8 +140,8 @@ describe(RoomObject, () => {
         roomActivity: vi.fn<UserObjectRpc["roomActivity"]>(),
         updateUserToRoom: vi.fn<UserObjectRpc["updateUserToRoom"]>(),
       };
-      // The person's object answers each RPC through its invoke, so a call reaches the method's mock through it, with no
-      // Write Set or read set of its own, since the mocks keep no rows
+      // The person's object answers each RPC through its invoke, so a call reaches the method's mock through it, with
+      // No Write Set or read set of its own, since the mocks keep no rows
       return {
         ...methods,
         invoke: vi.fn<ObjectInvoker["invoke"]>((method, args) => {
