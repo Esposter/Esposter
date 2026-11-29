@@ -96,5 +96,5 @@ export const useInviteStore = defineStore("message/room/invite", () => {
     );
   };
 
-  return { checkIsCreateInvitePending, createInvite, inviteMap, readUsableInviteLink, readStoredInvite };
+  return { checkIsCreateInvitePending, createInvite, inviteMap, readStoredInvite, readUsableInviteLink };
 });
