@@ -5,7 +5,11 @@ import type { SurveyResource } from "#shared/models/resource/survey/SurveyResour
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 import type { SurveyDocument } from "vue-survey-engine-headless";
 
-import { CLOSED_SURVEY_ERROR_REASON, INVALID_PARTICIPANT_TOKEN_ERROR_REASON } from "#server/services/survey/constants";
+import {
+  CLOSED_SURVEY_ERROR_REASON,
+  INVALID_PARTICIPANT_TOKEN_ERROR_REASON,
+  OLD_MODEL_VERSION_ERROR_REASON,
+} from "#server/services/survey/constants";
 import { createMockAuthSession, createMockCaller } from "#server/trpc/context.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
@@ -87,13 +91,14 @@ describe("surveyRouter", () => {
     surveyResponse: Awaited<ReturnType<typeof createSurveyResponse>>,
     answer: number,
     participantToken = "",
+    { isDraft = false, pageNo = 0 }: { isDraft?: boolean; pageNo?: number } = {},
   ) =>
     caller.updateSurveyResponse({
       id: surveyResponse.id,
-      isDraft: false,
+      isDraft,
       model: { a: answer },
       modelVersion: surveyResponse.modelVersion,
-      pageNo: 0,
+      pageNo,
       participantToken,
       resourceId: surveyResponse.resourceId,
     });
@@ -104,18 +109,19 @@ describe("surveyRouter", () => {
   // A response is checked against the document the survey published, so a survey takes responses once it is published
   const createResponseSurvey = (surveySettings = settings, surveyDocument = numberDocument) =>
     createPublishedSurvey(caller, name, { document: surveyDocument, settings: surveySettings });
-  // An Identified survey plus a program bound to it, returning the survey and its one valid token
-  const setupIdentifiedSurvey = async () => {
+  // An Identified survey plus a program bound to it over the key values given, returning the survey, its participants
+  // and the first participant's token
+  const setupIdentifiedSurvey = async (keyValues = [keyValue]) => {
     const survey = await createResponseSurvey(identifiedSettings);
-    const program = await createBoundProgram({
-      keyValues: [keyValue],
-      name,
-      programCaller,
-      sheetCaller,
-      surveyId: survey.id,
-    });
+    const program = await createBoundProgram({ keyValues, name, programCaller, sheetCaller, surveyId: survey.id });
     const { participants } = await programCaller.generateProgramParticipants({ id: program.id });
-    return { program, survey, token: takeOne(participants).token };
+    return { participants, program, survey, token: takeOne(participants).token };
+  };
+  // Saves a program over the content given, at the version the row holds, which is how its survey binding changes
+  const saveProgramContent = async (programId: string, content: ProgramResource) => {
+    const program = await mockContext.db.query.resourcesInResource.findFirst({ where: { id: { eq: programId } } });
+    assert.exists(program);
+    await programCaller.saveResourceContent({ content, contentVersion: program.contentVersion, id: programId });
   };
 
   beforeAll(() => {
@@ -250,17 +256,7 @@ describe("surveyRouter", () => {
     const newResource = await createResponseSurvey();
     const newSurveyResponse = await createSurveyResponse(caller, newResource.id, { a: 0 });
 
-    await expect(
-      caller.updateSurveyResponse({
-        id: newSurveyResponse.id,
-        isDraft: false,
-        model: newSurveyResponse.model,
-        modelVersion: newSurveyResponse.modelVersion,
-        pageNo: 0,
-        participantToken: "",
-        resourceId: newResource.id,
-      }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(
+    await expect(updateSurveyResponse(newSurveyResponse, 0)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new InvalidOperationError(Operation.Update, DatabaseEntityType.SurveyResponse, "duplicate model").message}]`,
     );
   });
@@ -271,15 +267,7 @@ describe("surveyRouter", () => {
     const newResource = await createResponseSurvey();
     const newSurveyResponse = await createSurveyResponse(caller, newResource.id, { a: 0 });
     // Same answers, later page — a real progress write, so it is not a duplicate and the resume position advances
-    const updatedSurveyResponse = await caller.updateSurveyResponse({
-      id: newSurveyResponse.id,
-      isDraft: false,
-      model: { a: 0 },
-      modelVersion: newSurveyResponse.modelVersion,
-      pageNo: 1,
-      participantToken: "",
-      resourceId: newSurveyResponse.resourceId,
-    });
+    const updatedSurveyResponse = await updateSurveyResponse(newSurveyResponse, 0, "", { pageNo: 1 });
 
     expect(updatedSurveyResponse.pageNo).toBe(1);
   });
@@ -299,15 +287,7 @@ describe("surveyRouter", () => {
 
     // Navigating back and re-saving unchanged answers must not regress the stored resume page
     await expect(
-      caller.updateSurveyResponse({
-        id: newSurveyResponse.id,
-        isDraft: false,
-        model: { a: 0 },
-        modelVersion: newSurveyResponse.modelVersion,
-        pageNo: 1,
-        participantToken: "",
-        resourceId: newSurveyResponse.resourceId,
-      }),
+      updateSurveyResponse(newSurveyResponse, 0, "", { pageNo: 1 }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new InvalidOperationError(Operation.Update, DatabaseEntityType.SurveyResponse, "duplicate model").message}]`,
     );
@@ -344,11 +324,8 @@ describe("surveyRouter", () => {
 
     await expect(updateSurveyResponse(newSurveyResponse, 2)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${
-        new InvalidOperationError(
-          Operation.Update,
-          DatabaseEntityType.SurveyResponse,
-          "cannot update survey response model with old model version",
-        ).message
+        new InvalidOperationError(Operation.Update, DatabaseEntityType.SurveyResponse, OLD_MODEL_VERSION_ERROR_REASON)
+          .message
       }]`,
     );
   });
@@ -389,15 +366,7 @@ describe("surveyRouter", () => {
 
     const { program, survey, token } = await setupIdentifiedSurvey();
     // The save inside `createBoundProgram` already bumped the version, so the row is the version of record
-    const unboundProgram = await mockContext.db.query.resourcesInResource.findFirst({
-      where: { id: { eq: program.id } },
-    });
-    assert.exists(unboundProgram);
-    await programCaller.saveResourceContent({
-      content: { emailId: "", keyColumn: "", surveyId: "" } satisfies ProgramResource,
-      contentVersion: unboundProgram.contentVersion,
-      id: program.id,
-    });
+    await saveProgramContent(program.id, { emailId: "", keyColumn: "", surveyId: "" });
 
     await expect(createSurveyResponse(caller, survey.id, { a: 0 }, token)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${invalidParticipantTokenErrorMessage}]`,
@@ -410,19 +379,11 @@ describe("surveyRouter", () => {
     expect.hasAssertions();
 
     const { program, survey, token } = await setupIdentifiedSurvey();
-    const unboundProgram = await mockContext.db.query.resourcesInResource.findFirst({
-      where: { id: { eq: program.id } },
-    });
-    assert.exists(unboundProgram);
-    await programCaller.saveResourceContent({
-      content: {
-        audience: { id: survey.id, type: DatasetProviderType.SurveyResponses },
-        emailId: "",
-        keyColumn: "",
-        surveyId: "",
-      } satisfies ProgramResource,
-      contentVersion: unboundProgram.contentVersion,
-      id: program.id,
+    await saveProgramContent(program.id, {
+      audience: { id: survey.id, type: DatasetProviderType.SurveyResponses },
+      emailId: "",
+      keyColumn: "",
+      surveyId: "",
     });
 
     await expect(createSurveyResponse(caller, survey.id, { a: 0 }, token)).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -466,16 +427,8 @@ describe("surveyRouter", () => {
   test(`fails update with swapped token in ${SurveyResponseMode.Identified} mode`, async () => {
     expect.hasAssertions();
 
-    const survey = await createResponseSurvey(identifiedSettings);
     // Two recipients of the same program: both tokens are valid, but a response belongs to exactly one
-    const program = await createBoundProgram({
-      keyValues: [keyValue, `${keyValue} `],
-      name,
-      programCaller,
-      sheetCaller,
-      surveyId: survey.id,
-    });
-    const { participants } = await programCaller.generateProgramParticipants({ id: program.id });
+    const { participants, survey } = await setupIdentifiedSurvey([keyValue, `${keyValue} `]);
     const [firstParticipant, secondParticipant] = participants;
     assert.exists(firstParticipant);
     assert.exists(secondParticipant);
@@ -704,15 +657,7 @@ describe("surveyRouter", () => {
 
     expect(draftCount).toStrictEqual({ count: 0, isCapped: false });
 
-    await caller.updateSurveyResponse({
-      id: draftSurveyResponse.id,
-      isDraft: false,
-      model: draftSurveyResponse.model,
-      modelVersion: draftSurveyResponse.modelVersion,
-      pageNo: 0,
-      participantToken: "",
-      resourceId: draftSurveyResponse.resourceId,
-    });
+    await updateSurveyResponse(draftSurveyResponse, 0);
     const { rows } = await caller.readSurveyResponseRecords({ id: newResource.id });
 
     expect(rows.map(({ responseId }) => responseId)).toStrictEqual([draftSurveyResponse.id]);
@@ -723,15 +668,7 @@ describe("surveyRouter", () => {
 
     const newResource = await createResponseSurvey();
     const newSurveyResponse = await createSurveyResponse(caller, newResource.id, { a: 0 });
-    await caller.updateSurveyResponse({
-      id: newSurveyResponse.id,
-      isDraft: true,
-      model: { a: 1 },
-      modelVersion: newSurveyResponse.modelVersion,
-      pageNo: 0,
-      participantToken: "",
-      resourceId: newSurveyResponse.resourceId,
-    });
+    await updateSurveyResponse(newSurveyResponse, 1, "", { isDraft: true });
     const responseCount = await caller.readSurveyResponsesCount({ id: newResource.id });
 
     expect(responseCount).toStrictEqual({ count: 1, isCapped: false });

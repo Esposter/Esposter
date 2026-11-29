@@ -104,7 +104,7 @@ describe("surveyFunnel", () => {
     assert.exists(secondParticipant);
     assert.exists(silentParticipant);
 
-    // 5. The respondents — one answers, one token is reused for a resume, one forgery is rejected
+    // 5. The respondents — two answer with their own tokens, and one forged token is rejected
     const firstResponse = await createSurveyResponse(surveyCaller, survey.id, { a: 1 }, firstParticipant.token);
     const secondResponse = await createSurveyResponse(surveyCaller, survey.id, { a: 1 }, secondParticipant.token);
 

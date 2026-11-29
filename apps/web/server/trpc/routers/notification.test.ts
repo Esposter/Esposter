@@ -29,6 +29,15 @@ describe("notificationRouter", () => {
     mockContext = await createMockContext();
   });
 
+  // A signed-in user's caller over the notification rows given, each one read as its flag says
+  const createUserCaller = async (rows: { id: string; isRead?: boolean }[]) => {
+    const authSession = await createMockAuthSession(mockContext.db);
+    await mockContext.db
+      .insert(notificationsInNotification)
+      .values(rows.map(({ id, isRead }) => createNotificationRow(id, authSession.user.id, isRead)));
+    return createMockCaller(notificationRouter, authSession);
+  };
+
   afterEach(async () => {
     await mockContext.db.delete(notificationsInNotification);
   });
@@ -55,15 +64,7 @@ describe("notificationRouter", () => {
   test("reads the list to its end newest first, with the unread total on the first page only", async () => {
     expect.hasAssertions();
 
-    const authSession = await createMockAuthSession(mockContext.db);
-    const caller = await createMockCaller(notificationRouter, authSession);
-    await mockContext.db
-      .insert(notificationsInNotification)
-      .values([
-        createNotificationRow(firstId, authSession.user.id),
-        createNotificationRow(secondId, authSession.user.id, true),
-        createNotificationRow(thirdId, authSession.user.id),
-      ]);
+    const caller = await createUserCaller([{ id: firstId }, { id: secondId, isRead: true }, { id: thirdId }]);
     const firstPage = await caller.readNotifications({ limit: 2 });
     const secondPage = await caller.readNotifications({ cursor: firstPage.nextCursor, limit: 2 });
 
@@ -79,14 +80,7 @@ describe("notificationRouter", () => {
   test("keeps a dismissed notification as a tombstone the read returns, and answers the row with the unread count", async () => {
     expect.hasAssertions();
 
-    const authSession = await createMockAuthSession(mockContext.db);
-    const caller = await createMockCaller(notificationRouter, authSession);
-    await mockContext.db
-      .insert(notificationsInNotification)
-      .values([
-        createNotificationRow(firstId, authSession.user.id),
-        createNotificationRow(secondId, authSession.user.id),
-      ]);
+    const caller = await createUserCaller([{ id: firstId }, { id: secondId }]);
     const { notification, unreadCount } = await caller.deleteNotification(firstId);
     const { items } = await caller.readNotifications({});
 
@@ -101,14 +95,7 @@ describe("notificationRouter", () => {
   test("dismisses every notification as a tombstone the read returns, and answers a count of zero", async () => {
     expect.hasAssertions();
 
-    const authSession = await createMockAuthSession(mockContext.db);
-    const caller = await createMockCaller(notificationRouter, authSession);
-    await mockContext.db
-      .insert(notificationsInNotification)
-      .values([
-        createNotificationRow(firstId, authSession.user.id),
-        createNotificationRow(secondId, authSession.user.id, true),
-      ]);
+    const caller = await createUserCaller([{ id: firstId }, { id: secondId, isRead: true }]);
 
     await expect(caller.deleteNotifications()).resolves.toBe(0);
     const { items } = await caller.readNotifications({});
@@ -119,14 +106,7 @@ describe("notificationRouter", () => {
   test("marks every unread notification read and answers the unread count the update leaves", async () => {
     expect.hasAssertions();
 
-    const authSession = await createMockAuthSession(mockContext.db);
-    const caller = await createMockCaller(notificationRouter, authSession);
-    await mockContext.db
-      .insert(notificationsInNotification)
-      .values([
-        createNotificationRow(firstId, authSession.user.id),
-        createNotificationRow(secondId, authSession.user.id),
-      ]);
+    const caller = await createUserCaller([{ id: firstId }, { id: secondId }]);
 
     await expect(caller.updateNotificationsReadStatus()).resolves.toBe(0);
     expect((await caller.readNotifications({})).unreadCount).toBe(0);

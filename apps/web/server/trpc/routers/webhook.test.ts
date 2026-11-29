@@ -40,6 +40,15 @@ describe("webhookRouter", () => {
     await mockContext.db.delete(appUsersInMessage);
   });
 
+  // A room member without the webhook permission, and the caller they reach the room's webhooks through
+  const createMemberWebhookCaller = async () => {
+    const memberAuthSession = await createMockAuthSession(mockContext.db, await createMember());
+    return createMockCaller(webhookRouter, memberAuthSession);
+  };
+  // Fills the room to its webhook cap, answering the webhooks it created
+  const createMaxWebhooks = (input: CreateWebhookInput) =>
+    Promise.all(Array.from({ length: WEBHOOK_MAX_LENGTH }).map(() => webhookCaller.createWebhook(input)));
+
   test("creates, answering the credential once and storing only its hash", async () => {
     expect.hasAssertions();
 
@@ -62,7 +71,7 @@ describe("webhookRouter", () => {
     expect.hasAssertions();
 
     const input: CreateWebhookInput = { name, roomId };
-    await Promise.all(Array.from({ length: WEBHOOK_MAX_LENGTH }).map(() => webhookCaller.createWebhook(input)));
+    await createMaxWebhooks(input);
 
     await expect(webhookCaller.createWebhook(input)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new InvalidOperationError(Operation.Create, DatabaseEntityType.Webhook, JSON.stringify(input)).message}]`,
@@ -81,8 +90,7 @@ describe("webhookRouter", () => {
   test(`fails create for a member without ${RoomPermission.ManageWebhooks} permission`, async () => {
     expect.hasAssertions();
 
-    const memberAuthSession = await createMockAuthSession(mockContext.db, await createMember());
-    const memberWebhookCaller = await createMockCaller(webhookRouter, memberAuthSession);
+    const memberWebhookCaller = await createMemberWebhookCaller();
 
     await expect(memberWebhookCaller.createWebhook({ name, roomId })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: FORBIDDEN]`,
@@ -132,8 +140,7 @@ describe("webhookRouter", () => {
     expect.hasAssertions();
 
     const { webhook: newWebhook } = await webhookCaller.createWebhook({ name, roomId });
-    const memberAuthSession = await createMockAuthSession(mockContext.db, await createMember());
-    const memberWebhookCaller = await createMockCaller(webhookRouter, memberAuthSession);
+    const memberWebhookCaller = await createMemberWebhookCaller();
 
     await expect(
       memberWebhookCaller.updateWebhook({ id: newWebhook.id, name: updatedName, roomId }),
@@ -157,8 +164,7 @@ describe("webhookRouter", () => {
     expect.hasAssertions();
 
     const { webhook: newWebhook } = await webhookCaller.createWebhook({ name, roomId });
-    const memberAuthSession = await createMockAuthSession(mockContext.db, await createMember());
-    const memberWebhookCaller = await createMockCaller(webhookRouter, memberAuthSession);
+    const memberWebhookCaller = await createMemberWebhookCaller();
 
     await expect(
       memberWebhookCaller.regenerateToken({ id: newWebhook.id, roomId }),
@@ -186,9 +192,7 @@ describe("webhookRouter", () => {
     expect.hasAssertions();
 
     const input: CreateWebhookInput = { name, roomId };
-    const createdWebhooks = await Promise.all(
-      Array.from({ length: WEBHOOK_MAX_LENGTH }).map(() => webhookCaller.createWebhook(input)),
-    );
+    const createdWebhooks = await createMaxWebhooks(input);
     await webhookCaller.deleteWebhook({ id: takeOne(createdWebhooks).webhook.id, roomId });
     const { webhook } = await webhookCaller.createWebhook(input);
 
@@ -212,8 +216,7 @@ describe("webhookRouter", () => {
     expect.hasAssertions();
 
     const { webhook: newWebhook } = await webhookCaller.createWebhook({ name, roomId });
-    const memberAuthSession = await createMockAuthSession(mockContext.db, await createMember());
-    const memberWebhookCaller = await createMockCaller(webhookRouter, memberAuthSession);
+    const memberWebhookCaller = await createMemberWebhookCaller();
 
     await expect(
       memberWebhookCaller.deleteWebhook({ id: newWebhook.id, roomId }),

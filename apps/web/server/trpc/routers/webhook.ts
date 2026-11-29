@@ -52,7 +52,7 @@ export const webhookRouter = router({
     // Only the hash is stored. The credential leaves in this response alone, and no later read can return it again
     const token = generateSecretToken();
     const tokenHash = await hashSecretToken(token);
-    const isUnderWebhookCap = and(
+    const underWebhookCapWhere = and(
       eq(roomsInMessage.id, roomId),
       sql`(select count(*) from ${webhooksInMessage} where ${and(eq(webhooksInMessage.roomId, roomId), getLiveRowWhere(webhooksInMessage))}) < ${WEBHOOK_MAX_LENGTH}`,
     );
@@ -61,7 +61,7 @@ export const webhookRouter = router({
         ctx.db
           .select({ ...getInsertSelectMetadata(appUsersInMessage), id: sql`${appUserId}`.as("id") })
           .from(roomsInMessage)
-          .where(isUnderWebhookCap),
+          .where(underWebhookCapWhere),
       ),
       ctx.db
         .insert(webhooksInMessage)
@@ -78,7 +78,7 @@ export const webhookRouter = router({
               userId: sql`${appUserId}`.as("userId"),
             })
             .from(roomsInMessage)
-            .where(isUnderWebhookCap),
+            .where(underWebhookCapWhere),
         )
         .returning(publicWebhookColumns),
     ]);

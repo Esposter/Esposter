@@ -5,9 +5,9 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 
 import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
 import { createMockAuthSession, createMockCaller, createMockUser, getMockSession } from "#server/trpc/context.test";
+import { createSavedWebpage } from "#server/trpc/routers/createSavedWebpage.test";
 import { trpcRouter } from "#server/trpc/routers/index";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";
-import { WebpageEditor } from "#shared/models/webpageEditor/data/WebpageEditor";
 import { AchievementDefinitionMap } from "#shared/services/achievement/AchievementDefinitionMap";
 import { EMOJI_LOVER_EMOJI_COUNT, HIDDEN_ACHIEVEMENT_DESCRIPTION } from "#shared/services/achievement/constants";
 import {
@@ -59,17 +59,6 @@ describe("achievementRouter", () => {
     await mockContext.db.delete(achievementsInAchievement);
     userObjectCalls.length = 0;
   });
-
-  // The unlocks below are earned by saving an empty webpage, so each test that needs one starts from this
-  const createSavedWebpage = async () => {
-    const newResource = await caller.webpage.createResource({ name });
-    await caller.webpage.saveResourceContent({
-      content: new WebpageEditor(),
-      contentVersion: newResource.contentVersion,
-      id: newResource.id,
-    });
-    return newResource;
-  };
 
   // Masking is what the map endpoint adds over the definitions, so that is what is asserted — restating every
   // Definition instead would fail on any edit to the catalogue and on none to the masking
@@ -139,7 +128,7 @@ describe("achievementRouter", () => {
     expect(emptyLeaderboard.entries).toStrictEqual([]);
     expect(emptyLeaderboard.myEntry).toBeUndefined();
 
-    await createSavedWebpage();
+    await createSavedWebpage(caller, name);
     const leaderboard = await caller.achievement.readPointsLeaderboard();
     const leaderboardEntry = takeOne(leaderboard.entries);
 
@@ -152,7 +141,7 @@ describe("achievementRouter", () => {
   test("an earned achievement survives the cutover", async () => {
     expect.hasAssertions();
 
-    const newResource = await createSavedWebpage();
+    const newResource = await createSavedWebpage(caller, name);
     const readUnlockedAchievementIds = async () =>
       (await caller.achievement.readUserAchievements())
         .filter(({ unlockedAt }) => unlockedAt)
@@ -168,7 +157,7 @@ describe("achievementRouter", () => {
   test("readAchievementRarities reports the share of users who have unlocked each achievement", async () => {
     expect.hasAssertions();
 
-    await createSavedWebpage();
+    await createSavedWebpage(caller, name);
     await createMockUser(mockContext.db);
     const { totalUsers } = takeOne(await mockContext.db.select({ totalUsers: count() }).from(usersInAuth));
     const achievementRarities = await caller.achievement.readAchievementRarities();
@@ -180,7 +169,7 @@ describe("achievementRouter", () => {
   test("updateAchievement sends every achievement the save moved to the saver's object", async () => {
     expect.hasAssertions();
 
-    await createSavedWebpage();
+    await createSavedWebpage(caller, name);
 
     const updateAchievementCalls = userObjectCalls.filter(({ method }) => method === "updateAchievement");
     expect(updateAchievementCalls).toHaveLength(1);

@@ -2,6 +2,7 @@ import type { ReadSurveyResponsesCountResult } from "#shared/models/resource/sur
 import type { SurveyResponseRecords } from "#shared/models/resource/survey/SurveyResponseRecords";
 import type { SurveyResponseInResource } from "@esposter/db-schema";
 
+import { OLD_MODEL_VERSION_ERROR_REASON } from "#server/services/survey/constants";
 import { getInvalidParticipantTokenError } from "#server/services/survey/getInvalidParticipantTokenError";
 import { readSurveyResponseRecords } from "#server/services/survey/readSurveyResponseRecords";
 import { readSurveyResponsesCount } from "#server/services/survey/readSurveyResponsesCount";
@@ -107,8 +108,8 @@ export const surveyRouter = router({
       if (participantTokenHash && participantTokenHash !== surveyResponse.participantTokenHash)
         throw getInvalidParticipantTokenError();
       // Response models are plain records, so duplicates are detected structurally rather than by reference.
-      // A page-only write persists only when it advances the resume position — identical answers on the same
-      // Or an earlier page are a no-op (and must not regress a stored later page) unless they submit the draft
+      // A page-only write persists only when it advances the resume position: identical answers on the same or an
+      // Earlier page are refused as a duplicate model, which leaves the stored resume page as it was, unless they submit the draft
       else if (
         JSON.stringify(input.model) === JSON.stringify(surveyResponse.model) &&
         input.pageNo <= surveyResponse.pageNo &&
@@ -119,7 +120,7 @@ export const surveyRouter = router({
         throw getInvalidOperationError(
           Operation.Update,
           DatabaseEntityType.SurveyResponse,
-          "cannot update survey response model with old model version",
+          OLD_MODEL_VERSION_ERROR_REASON,
         );
       // The write is conditional on the version it read, so a save a concurrent one overtook matches no row and is
       // Refused here rather than written back over it. The resolved token is written, never the caller's — a stale
@@ -145,7 +146,7 @@ export const surveyRouter = router({
         updatedSurveyResponse,
         Operation.Update,
         DatabaseEntityType.SurveyResponse,
-        "cannot update survey response model with old model version",
+        OLD_MODEL_VERSION_ERROR_REASON,
       );
     }),
 });

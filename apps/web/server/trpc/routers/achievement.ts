@@ -74,13 +74,13 @@ export const achievementRouter = router({
           .groupBy(achievementsInAchievement.name),
       ]);
       const { totalUsers } = takeOne(totalUserRows);
-      const unlockCountMap = new Map(
+      const achievementUnlockCountMap = new Map(
         unlockCounts.map(({ achievementName, unlockCount }) => [achievementName, unlockCount]),
       );
       return Object.fromEntries(
         achievementDefinitions.map(({ name }) => [
           name,
-          ((unlockCountMap.get(name) ?? 0) / Math.max(totalUsers, 1)) * 100,
+          ((achievementUnlockCountMap.get(name) ?? 0) / Math.max(totalUsers, 1)) * 100,
         ]),
       );
     }),

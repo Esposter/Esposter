@@ -3,9 +3,9 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 
 import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
 import { getMockSession } from "#server/trpc/context.test";
+import { createSavedWebpage } from "#server/trpc/routers/createSavedWebpage.test";
 import { trpcRouter } from "#server/trpc/routers/index";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";
-import { WebpageEditor } from "#shared/models/webpageEditor/data/WebpageEditor";
 import { StorageTier } from "@esposter/db-schema";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 
@@ -34,12 +34,7 @@ describe("storageRouter", () => {
   test("sends the updated storage usage to the owner's object when resource content is saved", async () => {
     expect.hasAssertions();
 
-    const newResource = await caller.webpage.createResource({ name });
-    await caller.webpage.saveResourceContent({
-      content: new WebpageEditor(),
-      contentVersion: newResource.contentVersion,
-      id: newResource.id,
-    });
+    await createSavedWebpage(caller, name);
     const user = await caller.storage.readUsage();
 
     // The exact figure is the serialized size of an empty editor, which moves with that model rather than with
