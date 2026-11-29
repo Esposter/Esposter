@@ -8,9 +8,9 @@ import {
 import { getResult, noop } from "@esposter/shared";
 import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { checkIsProcessRunning } from "@esposter/shared-node/check-is-process-running";
+import { randomBytes } from "node:crypto";
 import { readdirSync, renameSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { v7 } from "uuid";
 
 // A build, a copy or a removal is named by the process that made it, and a process that has exited is one nothing
 // Reads, so the next process to make a copy or a build removes it. A file rarely disposes its database, and a worker
@@ -31,7 +31,7 @@ const checkIsUnusedTemplate = (path: string) => {
 // Once this process has exited
 const removeEntry = (path: string, checkIsAbandoned: () => boolean) => {
   if (!checkIsAbandoned()) return;
-  const removingPath = join(TEMPLATE_ROOT, `${REMOVE_PREFIX}-${process.pid}-${v7()}`);
+  const removingPath = join(TEMPLATE_ROOT, `${REMOVE_PREFIX}-${process.pid}-${randomBytes(8).toString("hex")}`);
   getResult(() => {
     renameSync(path, removingPath);
     rmSync(removingPath, { force: true, recursive: true });
