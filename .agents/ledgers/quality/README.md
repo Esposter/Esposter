@@ -4,7 +4,7 @@ The question is the code-review skill's quality lane: reuse, simplification, eff
 
 ## Areas
 
-The areas and their units are the shared [area list](../areas/), and `pnpm ai:sweep:status quality` says where each unit stands. It keeps an area file only for the units it holds a note on: [app-shell](app-shell.md), [dungeons](dungeons.md), [packages](packages.md), [products](products.md), [resource](resource.md), [shared](shared.md) and [tooling](tooling.md).md), [dungeons](dungeons.md), [packages](packages.md), [products](products.md), [resource](resource.md), [shared](shared.md) and [tooling](tooling.md). A pass loads this file, the area's file in the list and this ledger's file for the area where it has one.
+The areas and their units are the shared [area list](../areas/), and `pnpm ai:sweep:status quality` says where each unit stands. It keeps an area file only for the units it holds a note on: [app-shell](app-shell.md), [dungeons](dungeons.md), [packages](packages.md), [products](products.md), [resource](resource.md), [shared](shared.md) and [tooling](tooling.md). A pass loads this file, the area's file in the list and this ledger's file for the area where it has one.
 
 [duplicate-code](duplicate-code.md) is this ledger's own area: every run of code two files share, found by `pnpm ai:sweep:duplicate-code` over the code scopes. Its rules are in the section below.
 
@@ -18,8 +18,8 @@ jscpd every value it needs, so the repository holds no `.jscpd.json`.
 
 Where a finding's home looked missing, it is settled:
 
-- **Across packages:** isomorphic code goes to `@esposter/shared`, and server-only code to `@esposter/shared-node`. Otherwise it goes to the lowest package both sides already depend on. A gap there is filled, not worked around.
-- **Parallel Drizzle tables:** they share column builders, as the metadata columns already do. Where two tables name one concept differently, a `db:gen` migration renames the columns to the shared builder's names.
+- **Across packages:** isomorphic code goes to `@esposter/shared`, and server-only code to `@esposter/shared-node`. Otherwise the lowest package both sides already depend on takes it (`.agents/skills/file-organization/references/cross-package-placement.md`). A gap there is filled, not worked around.
+- **Parallel Drizzle tables:** they share their column group as `.agents/skills/drizzle/references/table-definition.md` sets out, and a column two of them name differently is renamed by a `db:gen` migration.
 - **The standalone plugins** (`follow-ups`, `genshin-persona`): they carry no `@esposter/shared`, so a helper one needs is written in its own package.
 - **Claude mods:** a pure helper is shared through a relative import inside the plugin (the register exception is below).
 - **Styles:** they are shared through a shared component or stylesheet, and the visual suites stay unchanged. A style edit is never landed through a `-u`.
