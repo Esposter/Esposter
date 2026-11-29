@@ -8,7 +8,7 @@ Each `QueueJob` has a queue (`cloudflare.Queue`, `prod-q-esposter-<job>`) and a 
 
 A consumer takes its queue and dead-letter queue from one entry of `queueJobResources` (`apps/infra/src/cloudflare/services/queueJobResources.ts`), keyed by environment and job, so the pair is written once and a consumer cannot pair a queue with another job's dead letters.
 
-Its retries are two settings. `maxRetries` is the job's entry in `QueueJobMaxRetriesMap`, the number of redeliveries before the message goes to the dead-letter queue, and `retryDelay` is `QueueConsumerRetryDelay`, the wait before each one. A job whose entry is `0` (`ProcessWebhook`) goes to its dead-letter queue on its first failure.
+Its retries are two settings. `maxRetries` is the job's entry in `QueueJobMaxRetriesMap`, the number of redeliveries before the message goes to the dead-letter queue, and `retryDelay` is `QUEUE_CONSUMER_RETRY_DELAY_SECONDS` from `@esposter/db-schema`, the wait before each one. A job whose entry is `0` (`ProcessWebhook`) goes to its dead-letter queue on its first failure.
 
 The consumer waits for the jobs Worker's first deploy, which `references/operations.md` holds back with `--exclude`.
 
@@ -22,7 +22,7 @@ The failure is logged once with `console.error` in the same batch handler (`.age
 
 ## Dead letters are replayed, then quarantined
 
-Each job's dead-letter queue has its own consumer, `cloudflare.QueueConsumer` with logical name `<dead-letter-queue>-consumer` under `queueConsumers/`, `queueId` the dead-letter queue, `scriptName` the jobs Worker and no `deadLetterQueue`. Its `maxRetries` is `DEAD_LETTER_CONSUMER_MAX_RETRIES` from `@esposter/db-schema`, which the replay reads too, and its `retryDelay` is `QueueConsumerRetryDelay`. A dead-letter queue has no dead-letter queue of its own, which is why the replay never leaves the last delivery to the queue.
+Each job's dead-letter queue has its own consumer, `cloudflare.QueueConsumer` with logical name `<dead-letter-queue>-consumer` under `queueConsumers/`, `queueId` the dead-letter queue, `scriptName` the jobs Worker and no `deadLetterQueue`. Its `maxRetries` is `DEAD_LETTER_CONSUMER_MAX_RETRIES` from `@esposter/db-schema`, which the replay reads too, and its `retryDelay` is `QUEUE_CONSUMER_RETRY_DELAY_SECONDS`. A dead-letter queue has no dead-letter queue of its own, which is why the replay never leaves the last delivery to the queue.
 
 The replay's rules are `openspec/specs/architecture/cloudflare-services/design.md`'s, read against `apps/jobs/src/services/queue/handleDeadLetterMessage.ts`; the one detail that page does not hold is that a quarantine is written create-only.
 

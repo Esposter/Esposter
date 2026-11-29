@@ -31,6 +31,7 @@ import { getJobQueue } from "#src/services/queue/getJobQueue";
 import { applyPollVote } from "#src/services/room/applyPollVote";
 import {
   MESSAGE_REPLAY_LIMIT,
+  RECONCILE_PENDING_WINDOW_MS,
   ROOM_ACTIVITY_DELAY_MS,
   ROOM_MEMBER_REMOVED_CODE,
   ROOM_STATE_ID,
@@ -113,8 +114,9 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   protected readonly topicKind = TopicKind.Room;
   readonly #core = createObjectHandle(drizzle(this.env.CORE, { relations }));
   readonly #roomId = getObjectName(this.ctx, "RoomObject");
-  // Whether a recount of the room's counts is queued and has not run yet. A recount clears it before it reads
-  #isReconcilePending = false;
+  // When the room last queued a recount that has not run yet, or null. A recount clears it before it reads, and a mark
+  // Past the queue's retry window is one the queue gave up on
+  #reconcileQueuedAt: null | number = null;
 
   addReaction({ emojiTag, messageId }: { emojiTag: string; messageId: number }, actor: RoomActor): null | RoomReaction {
     if (!this.#readLiveMessage(messageId)) return null;
@@ -488,7 +490,7 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   // Queued reconcile leaves is cleared before the read, so a mention write that fails after it queues a recount of its
   // Own rather than leaving its count behind
   async reconcileDerivedCounts(): Promise<void> {
-    this.#isReconcilePending = false;
+    this.#reconcileQueuedAt = null;
     const now = new Date();
     const messages = this.db.select().from(messagesInRoom).where(getLiveRowWhere(messagesInRoom)).all();
     const writtenRows = await recountMentionCounts(this.#core, { messages, roomId: this.#roomId });
@@ -533,15 +535,17 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
 
   // A mention write that failed after its message landed leaves the counts behind the messages, so the room queues a
   // Recount. One is pending at a time, so a burst of failures queues one, and that recount reads every message the
-  // Burst wrote
+  // Burst wrote. A pending mark the queue never delivered expires with the queue's retry window, so a later failure
+  // Queues its own
   async requestDerivedCountReconcile(): Promise<void> {
-    if (this.#isReconcilePending) return;
+    const now = Date.now();
+    if (this.#reconcileQueuedAt !== null && now - this.#reconcileQueuedAt < RECONCILE_PENDING_WINDOW_MS) return;
 
-    this.#isReconcilePending = true;
+    this.#reconcileQueuedAt = now;
     await getResultAsync(() => getJobQueue(QueueJob.ReconcileDerivedCount).send({ roomId: this.#roomId })).match(
       noop,
       (error) => {
-        this.#isReconcilePending = false;
+        this.#reconcileQueuedAt = null;
         console.error(error);
       },
     );

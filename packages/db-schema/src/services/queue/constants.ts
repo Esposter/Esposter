@@ -25,6 +25,10 @@ export const MAX_CONCURRENT_BLOB_DELETIONS = 100;
 // Rather than republishing, so the last delivery always lands somewhere durable. Both read it here, so they
 // Cannot disagree.
 export const DEAD_LETTER_CONSUMER_MAX_RETRIES = 5;
+// How long a failed batch waits before its queue redelivers it, in seconds. Pulumi sets each consumer's retryDelay to
+// It, and a job's redeliveries (QueueJobMaxRetriesMap) each wait this long, so the two multiplied bound how long a job
+// Can still be delivered
+export const QUEUE_CONSUMER_RETRY_DELAY_SECONDS = 30;
 // How long a quarantined dead letter's raw body is kept. The nightly purge removes it past this age. A body can carry
 // Message text and names no owner, so an account erasure cannot find it: this retention is what bounds it instead.
 // Design: openspec/specs/architecture/cloudflare-services/design.md

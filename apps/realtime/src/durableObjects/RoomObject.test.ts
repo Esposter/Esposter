@@ -6,7 +6,12 @@ import type { Mock } from "vitest";
 import { RoomObject } from "#src/durableObjects/RoomObject";
 import { createSocket, readFrames } from "#src/services/durableObject/createMockSocket.test";
 import { observeWakes, verifyWakes } from "#src/services/durableObject/wakeCheck.test";
-import { ROOM_ACTIVITY_DELAY_MS, ROOM_MEMBER_REMOVED_CODE, WRITE_RETRY_DELAY_MS } from "#src/services/room/constants";
+import {
+  RECONCILE_PENDING_WINDOW_MS,
+  ROOM_ACTIVITY_DELAY_MS,
+  ROOM_MEMBER_REMOVED_CODE,
+  WRITE_RETRY_DELAY_MS,
+} from "#src/services/room/constants";
 import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
 import { getWokenTopics, incrementMentionCounts, toMergedPage } from "@esposter/db";
 import { createMockDb, createMockObjectState, QueueJobMessagesMap } from "@esposter/db-mock";
@@ -802,6 +807,20 @@ describe(RoomObject, () => {
     await sendMessage(object, mentioning(otherUserId));
 
     expect(QueueJobMessagesMap.get(QueueJob.ReconcileDerivedCount)).toStrictEqual([{ roomId }]);
+  });
+
+  // A queued recount the queue gives up on never runs to clear its mark, so once the queue's retry window has passed a
+  // Failure queues its own recount rather than waiting on that mark for the life of the room
+  test("a failed mention write after the queue's retry window queues a reconcile of its own", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(incrementMentionCounts).mockRejectedValueOnce(new Error(" ")).mockRejectedValueOnce(new Error(" "));
+    const { object } = createRoomObject();
+    await sendMessage(object, mentioning(otherUserId));
+    vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(RECONCILE_PENDING_WINDOW_MS));
+    await sendMessage(object, mentioning(otherUserId));
+
+    expect(QueueJobMessagesMap.get(QueueJob.ReconcileDerivedCount)).toStrictEqual([{ roomId }, { roomId }]);
   });
 
   // The recount clears the pending mark it runs under, so a failure after it is repaired by a recount of its own

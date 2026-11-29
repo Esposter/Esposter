@@ -52,5 +52,5 @@ apps/jobs/src/handlers/
 
 ## Notes
 
-- The reconcile recounts a whole room's mention counts, so it is bounded by the room's members. A room's reconcile is queued at most once while one is pending, so a burst of failed writes costs one recount.
+- The reconcile recounts a whole room's mention counts, so it is bounded by the room's members. A room's reconcile is queued at most once while one is pending, so a burst of failed writes costs one recount. A pending mark outlives the queue's retry window only when the queue never delivered its job, so the mark expires with that window and a later failed write queues its own reconcile. A flag without expiry would hold a room with no recount at all for the life of its object.
 - The mention badge behaviour the mention-badges spec states holds unchanged, since its counts are the same values, now moved through the helper.

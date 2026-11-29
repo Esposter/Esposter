@@ -58,6 +58,12 @@ A value whose contributing rows are in another store SHALL be repaired by a reco
 - **WHEN** the updates fail
 - **THEN** only one reconcile for the room is pending
 
+#### Scenario: A pending reconcile the queue never delivers stops blocking the room
+
+- **GIVEN** a reconcile for the room is pending and its job is dead-lettered without running
+- **WHEN** a mention count update fails once the queue's retry window has passed
+- **THEN** a second reconcile for the room is queued
+
 ### Requirement: A value the client cannot predict exactly is answer-only
 
 A derived value whose change the client cannot state exactly SHALL be shown only once the server's answer sets it, so that no value is shown as fact before it is known.

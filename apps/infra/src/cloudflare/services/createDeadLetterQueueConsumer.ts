@@ -1,7 +1,6 @@
 import type { CloudflareEnvironment, QueueJob } from "@esposter/db-schema";
 
 import JobsWorkerScriptNameMap from "#src/cloudflare/constants/JobsWorkerScriptNameMap";
-import QueueConsumerRetryDelay from "#src/cloudflare/constants/QueueConsumerRetryDelay";
 import { cloudflareProvider } from "#src/cloudflare/providers/cloudflareProvider";
 import { queueJobResources } from "#src/cloudflare/services/queueJobResources";
 import {
@@ -9,6 +8,7 @@ import {
   CloudflareAssetType,
   DEAD_LETTER_CONSUMER_MAX_RETRIES,
   getCloudflareResourceName,
+  QUEUE_CONSUMER_RETRY_DELAY_SECONDS,
 } from "@esposter/db-schema";
 import * as cloudflare from "@pulumi/cloudflare";
 
@@ -26,7 +26,7 @@ export const createDeadLetterQueueConsumer = (
       accountId: CLOUDFLARE_ACCOUNT_ID,
       queueId: deadLetterQueue.queueId,
       scriptName: JobsWorkerScriptNameMap[environment],
-      settings: { maxRetries: DEAD_LETTER_CONSUMER_MAX_RETRIES, retryDelay: QueueConsumerRetryDelay },
+      settings: { maxRetries: DEAD_LETTER_CONSUMER_MAX_RETRIES, retryDelay: QUEUE_CONSUMER_RETRY_DELAY_SECONDS },
       type: "worker",
     },
     { parent: deadLetterQueue, protect: true, provider: cloudflareProvider },
