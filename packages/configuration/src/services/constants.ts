@@ -1,5 +1,7 @@
 /* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this template
-   literal would otherwise infer; `isolatedDeclarations` demands the annotation */
+   literal would otherwise infer */
+import type { Options } from "unplugin-auto-import/types";
+
 // The agent tree is stored once here. `.claude` is a symlink alias pointing at it, so Claude Code resolves its skills
 // And settings while every tool reads the real path — globbers follow directory symlinks, so a repo-wide walk that did
 // Not ignore the alias would enumerate the whole tree twice under two names.
@@ -8,8 +10,8 @@ export const AGENT_DIRECTORY = ".agents";
 // TypeScript program and by oxlint, but not by oxfmt or VS Code's search.
 export const AGENT_ALIAS_DIRECTORY = ".claude";
 // Agent tools run `git worktree add` into `<agent tree>/worktrees/<name>/`, so a live worktree is a full second copy of
-// This monorepo nested inside it. Every repo-wide walk — the root tsconfig program, the oxlint ignore list,
-// Oxfmt and git itself — has to exclude it, or each one traverses the whole repo once
+// This monorepo nested inside it. Every repo-wide walk — the root tsconfig program, the oxlint ignore list, and
+// Each of oxfmt and git itself — has to exclude it, or each one traverses the whole repo once
 // More per live worktree: diagnostics reported at paths belonging to another branch, another branch's files rewritten
 // By a format run, and a checkout listed as untracked. The agent harness only ever hides these from git through the
 // Machine-local `.git/info/exclude`, which no clone, CI runner or non-git tool sees, so the exclusion is stated in
@@ -21,7 +23,6 @@ export const AGENT_WORKTREES_DIRECTORY: string = `${AGENT_DIRECTORY}/worktrees`;
 // Design pages' Key Files tables write them, so the citations suite resolves them and the citation sync rewrites them.
 export const APP_RELATIVE_PREFIXES = ["app/", "configuration/", "public/", "scripts/", "server/", "shared/"] as const;
 export const DISTRIBUTION_DIRECTORY = "dist";
-
 // Where the coverage shards find the durations the last run recorded, merged over every shard by CI
 export const TEST_TIMINGS_PATH = ".vitest/timings.json";
 // Where each shard's own record goes, under its shard number, before CI merges them into `TEST_TIMINGS_PATH`
@@ -33,6 +34,12 @@ export const KIBIBYTE: number = 2 ** 10;
 export const VUE_AUTO_IMPORTS = ["pinia", "vue"] as const;
 // Pinia's deprecated alias of `mapState`, used nowhere, so neither the transform injects it nor a declaration types it
 export const IGNORED_VUE_AUTO_IMPORTS = ["mapGetters"] as const;
+// `dts` is off because `autoImportDeclarationsPlugin` writes the declarations from these same presets
+export const VUE_AUTO_IMPORT_OPTIONS: Options = {
+  dts: false,
+  ignore: [...IGNORED_VUE_AUTO_IMPORTS],
+  imports: [...VUE_AUTO_IMPORTS],
+};
 // A request for a stylesheet: a `.css` file, or a component's style block, whose request ends in `lang.css`
 export const STYLESHEET_REQUEST_REGEX: RegExp = /\.css(?:\?|$)/u;
 // The export condition under which a package resolves to its own TypeScript source rather than its build.
@@ -87,8 +94,8 @@ export const COMPONENTS_DIRECTORY = "components";
 export const DATABASE_MIGRATIONS_DIRECTORY = "apps/web/server/db/migrations";
 // A leading dot on a folder name in an output path, such as the `.pnpm` folder pnpm keeps its packages in
 export const HIDDEN_FOLDER_REGEX: RegExp = /(?<![^/])\.(?=\w)/gu;
-// The peer suffix of a vendored package's folder, such as `_vue@3.5.45_typescript@6.0.3` after `vize@0.715.0`, which
-// Pnpm keeps whole on Linux and shortens to a hash on Windows
+// The peer suffix of a vendored package's folder, such as `_vue@3.5.45_typescript@6.0.3` after `vize@0.715.0`,
+// Which pnpm keeps whole on Linux and shortens to a hash on Windows
 export const PNPM_PEER_SUFFIX_REGEX: RegExp = /(?<folder>vendor\/pnpm\/@?[^/@]+@[^/_]+)_[^/]*/gu;
 // A package in pnpm's global virtual store, which every checkout links from: the store keeps it at
 // `links/<scope>/<name>/<version>/<hash>/node_modules/<name>` under the machine's own pnpm store, outside the

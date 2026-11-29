@@ -2,15 +2,13 @@
    configuration reads */
 import { getBenchmarkTestConfiguration } from "#src/services/getBenchmarkTestConfiguration";
 import { getVitestConfiguration } from "#src/services/getVitestConfiguration";
-import { afterEach, describe, expect, test } from "vitest";
+import { setupProcessArgv } from "#src/services/setupProcessArgv.test";
+import { describe, expect, test } from "vitest";
 
 describe(getVitestConfiguration, () => {
-  const ORIGINAL_ARGV = process.argv;
-  const testTimeout = 1;
+  setupProcessArgv();
 
-  afterEach(() => {
-    process.argv = ORIGINAL_ARGV;
-  });
+  const testTimeout = 1;
 
   test("keeps a member's own timeout outside a bench run", () => {
     expect.hasAssertions();

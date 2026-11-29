@@ -4,6 +4,7 @@ import { NON_SOURCE_SUFFIXES, SOURCE_CONDITION } from "#src/services/constants";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
+import { z } from "zod";
 
 /**
  * A tsconfig is JSON with no import mechanism, so it repeats the literal and this test is the only thing
@@ -16,9 +17,8 @@ describe("sourceCondition", () => {
     expect.hasAssertions();
 
     const tsconfigPath = resolve(import.meta.dirname, "../../tsconfig.base.json");
-    const { compilerOptions } = JSON.parse(readFileSync(tsconfigPath, "utf8")) as {
-      compilerOptions: { customConditions: string[] };
-    };
+    const tsconfigSchema = z.object({ compilerOptions: z.object({ customConditions: z.array(z.string()) }) });
+    const { compilerOptions } = tsconfigSchema.parse(JSON.parse(readFileSync(tsconfigPath, "utf8")));
 
     expect(compilerOptions.customConditions).toStrictEqual([SOURCE_CONDITION]);
   });
@@ -38,9 +38,10 @@ describe("nonSourceSuffixes", () => {
   test("are the suffixes the build program excludes", () => {
     expect.hasAssertions();
 
-    const { exclude } = JSON.parse(
-      readFileSync(resolve(import.meta.dirname, "../../tsconfig.build.base.json"), "utf8"),
-    ) as { exclude: string[] };
+    const tsconfigSchema = z.object({ exclude: z.array(z.string()) });
+    const { exclude } = tsconfigSchema.parse(
+      JSON.parse(readFileSync(resolve(import.meta.dirname, "../../tsconfig.build.base.json"), "utf8")),
+    );
 
     expect(
       exclude

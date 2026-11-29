@@ -1,18 +1,12 @@
-/* oxlint-disable no-restricted-properties -- Vitest parses its own command line; this reads its update flag */
 import type { ViteUserConfig } from "vitest/config";
 
+import { checkVisualUpdate } from "#src/services/checkVisualUpdate";
+import { COMPONENTS_DIRECTORY, SOURCE_DIRECTORY_NAME } from "#src/services/constants";
 import { readApprovedImageNames } from "#src/services/readApprovedImageNames";
 import { playwright } from "@vitest/browser-playwright";
 import { join } from "node:path";
 
 type BrowserConfiguration = NonNullable<NonNullable<ViteUserConfig["test"]>["browser"]>;
-
-// Whether this run writes images: `-u`, `--update`, or the environment variable a suite names as its update variable
-const checkVisualUpdate = (updateEnvironmentVariable?: string): boolean =>
-  (updateEnvironmentVariable !== undefined && Boolean(process.env[updateEnvironmentVariable])) ||
-  process.argv.includes("-u") ||
-  process.argv.includes("--update");
-
 // Edge rasterizes a page on the GPU by default, and there an anti-aliased edge or a gradient's dither differs by a
 // Level between captures of one frame, which a pixel-exact update refuses. The CPU rasterizer gives the same pixels
 // Every capture, and this flag leaves the compositor on the GPU
@@ -34,7 +28,7 @@ export const getVitestBrowserConfiguration = (
     expect: {
       toMatchScreenshot: {
         resolveScreenshotPath: ({ arg, ext, root }) => {
-          const screenshotPath = join(root, "src", "components", `${arg}${ext}`);
+          const screenshotPath = join(root, SOURCE_DIRECTORY_NAME, COMPONENTS_DIRECTORY, `${arg}${ext}`);
           const approvedImageNames = readApprovedImageNames(screenshotPath);
           // A screen has one approved image, so a second one, such as an earlier platform's, fails the run and names
           // The screen

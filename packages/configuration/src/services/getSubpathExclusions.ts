@@ -11,7 +11,7 @@ export const getSubpathExclusions = (manifest: PackageManifest): string[] => {
   const indexPath = `/${BARREL_FILE}`;
   return Object.entries(manifest.exports ?? {}).flatMap(([arm, target]) => {
     const source = typeof target === "string" ? target : target.source;
-    if (arm === "." || arm === "./package.json" || !source?.startsWith(sourcePrefix)) return [];
+    if ([".", "./package.json"].includes(arm) || !source?.startsWith(sourcePrefix)) return [];
 
     const path = source.slice(sourcePrefix.length);
     return [path.endsWith(indexPath) ? path.slice(0, -indexPath.length) : path];

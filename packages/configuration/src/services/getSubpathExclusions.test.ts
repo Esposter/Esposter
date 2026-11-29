@@ -5,11 +5,9 @@ describe(getSubpathExclusions, () => {
   test("leaves out the folder an arm names by its index", () => {
     expect.hasAssertions();
 
-    expect(
-      getSubpathExclusions({
-        exports: { "./workers": { default: "./dist/workers.js", source: "./src/workers/index.ts" } },
-      }),
-    ).toStrictEqual(["workers"]);
+    expect(getSubpathExclusions({ exports: { "./workers": { source: "./src/workers/index.ts" } } })).toStrictEqual([
+      "workers",
+    ]);
   });
 
   test("leaves out the module an arm names by its file, nested or not", () => {
@@ -17,10 +15,7 @@ describe(getSubpathExclusions, () => {
 
     expect(
       getSubpathExclusions({
-        exports: {
-          "./constants": { default: "./dist/constants.js", source: "./src/services/constants.ts" },
-          "./save": { default: "./dist/save.js", source: "./src/save.ts" },
-        },
+        exports: { "./constants": { source: "./src/services/constants.ts" }, "./save": { source: "./src/save.ts" } },
       }),
     ).toStrictEqual(["services/constants.ts", "save.ts"]);
   });
@@ -31,7 +26,7 @@ describe(getSubpathExclusions, () => {
     expect(
       getSubpathExclusions({
         exports: {
-          ".": { default: "./dist/index.js", source: "./src/index.ts" },
+          ".": { source: "./src/index.ts" },
           "./package.json": "./package.json",
           "./style.css": "./dist/style.css",
         },

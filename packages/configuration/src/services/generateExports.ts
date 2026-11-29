@@ -11,7 +11,7 @@ const COMPONENT_BARREL_PATH = join(COMPONENTS_DIRECTORY, BARREL_FILE);
 // Build output, so one on disk that the answer does not write is an earlier build's, left when
 // The package changed its answer. It is removed: the package's own typecheck would still read it, naming modules the
 // Package may have since deleted, and nothing else would ever clear it.
-const BarrelsMap: Record<
+const ExportsGenerationBarrelsMap: Record<
   ExportsGeneration,
   { barrelPaths: string[]; generators: ((sourceDirectory: string, excludedPaths: string[]) => void)[] }
 > = {
@@ -22,7 +22,7 @@ const BarrelsMap: Record<
     generators: [generateComponentBarrel, generateSourceBarrel],
   },
 };
-const ALL_BARREL_PATHS = new Set(Object.values(BarrelsMap).flatMap(({ barrelPaths }) => barrelPaths));
+const ALL_BARREL_PATHS = new Set(Object.values(ExportsGenerationBarrelsMap).flatMap(({ barrelPaths }) => barrelPaths));
 // Writes the barrels into `src` under the package directory tsdown resolved, from the build's `build:prepare` hook.
 // `excludedPaths` are the `src`-relative folders and modules both barrels leave out: a directory the package loads on
 // Demand, and a subpath entry's module or folder, which `getSubpathExclusions` derives from the package's entries. The
@@ -33,7 +33,7 @@ export const generateExports = (
   excludedPaths: string[] = [],
 ): void => {
   const sourceDirectory = join(packageDirectory, SOURCE_DIRECTORY_NAME);
-  const { barrelPaths, generators } = BarrelsMap[exportsGeneration];
+  const { barrelPaths, generators } = ExportsGenerationBarrelsMap[exportsGeneration];
   const keptPaths = new Set(barrelPaths);
   for (const barrelPath of ALL_BARREL_PATHS)
     if (!keptPaths.has(barrelPath)) rmSync(join(sourceDirectory, barrelPath), { force: true });

@@ -1,14 +1,10 @@
-// oxlint-disable no-restricted-properties -- suite sets the argv Vitest was started with, which is what it reads
+/* oxlint-disable no-restricted-properties -- suite sets the argv Vitest was started with, which is what it reads */
 import { getBenchmarkReporters } from "#src/services/getBenchmarkReporters";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { setupProcessArgv } from "#src/services/setupProcessArgv.test";
+import { describe, expect, test, vi } from "vitest";
 
 describe(getBenchmarkReporters, () => {
-  const ORIGINAL_ARGV = process.argv;
-
-  afterEach(() => {
-    process.argv = ORIGINAL_ARGV;
-    vi.unstubAllEnvs();
-  });
+  setupProcessArgv();
 
   test("reports through the colocated reporter on a bench run", () => {
     expect.hasAssertions();
