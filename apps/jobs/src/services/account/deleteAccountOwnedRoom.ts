@@ -5,7 +5,13 @@ import { getRoomObject } from "#src/services/room/getRoomObject";
 import { getDb } from "#src/services/shared/getDb";
 import { deleteStoragePrefix } from "#src/services/storage/deleteStoragePrefix";
 import { getRoomMemberIds } from "@esposter/db";
-import { getLiveRowWhere, roomsInMessage, StorageBucket, usersToRoomsInMessage } from "@esposter/db-schema";
+import {
+  getLiveRowWhere,
+  getRoomBlobPrefix,
+  roomsInMessage,
+  StorageBucket,
+  usersToRoomsInMessage,
+} from "@esposter/db-schema";
 import { and, eq } from "drizzle-orm";
 
 // An owner's departure deletes the room for everyone, and account deletion does the same to each room its account owns.
@@ -26,7 +32,7 @@ export const deleteAccountOwnedRoom = async (roomId: RoomInMessage["id"]): Promi
   const db = getDb();
   await Promise.all([
     deleteStoragePrefix(StorageBucket.MessageAssets, `${roomId}/`),
-    deleteStoragePrefix(StorageBucket.PublicUserAssets, `rooms/${roomId}/`),
+    deleteStoragePrefix(StorageBucket.PublicUserAssets, getRoomBlobPrefix(roomId)),
   ]);
   await getRoomObject(roomId).deleteAll(await getRoomMemberIds(db, roomId));
   const removedMemberships = await db

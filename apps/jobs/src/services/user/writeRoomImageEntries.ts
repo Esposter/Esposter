@@ -3,7 +3,7 @@ import type { RoomInMessage } from "@esposter/db-schema";
 
 import { getBucket } from "#src/services/storage/getBucket";
 import { writeBlobEntriesUnderPrefix } from "#src/services/user/writeBlobEntriesUnderPrefix";
-import { StorageBucket } from "@esposter/db-schema";
+import { getRoomBlobPrefix, StorageBucket } from "@esposter/db-schema";
 
 // The images a room holds, which the room's own teardown sweeps under its prefix.
 // Each is written under the room's images directory, keeping the name the room gave it
@@ -11,6 +11,6 @@ export const writeRoomImageEntries = async (archive: UserDataArchive, roomId: Ro
   writeBlobEntriesUnderPrefix(
     archive,
     getBucket(StorageBucket.PublicUserAssets),
-    `rooms/${roomId}/`,
+    getRoomBlobPrefix(roomId),
     `rooms/${roomId}/images`,
   );
