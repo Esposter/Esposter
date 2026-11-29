@@ -1,19 +1,191 @@
-// @vitest-environment happy-dom
+// @vitest-environment nuxt
+import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
+import type { VueWrapper } from "@vue/test-utils";
+import type { Mock } from "vitest";
+
 import ImageStudio from "#src/components/ImageStudio/Index.vue";
-import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { createMockCache } from "@esposter/db-mock/cache";
+import { mountSuspended } from "@nuxt/test-utils/runtime";
+import { flushPromises } from "@vue/test-utils";
+import { getHostedAssetUrl } from "hosted-assets";
+import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
+
+const { imageStudioLock, load } = vi.hoisted(() => ({
+  imageStudioLock: {
+    indexes: {},
+    objects: {
+      "decoder.onnx": { bytes: 500_000, extension: ".onnx", scope: "image-studio", sha256: "1".repeat(64) },
+      "denoiser.onnx": { bytes: 500_000, extension: ".onnx", scope: "image-studio", sha256: "2".repeat(64) },
+      "textEncoder.onnx": { bytes: 500_000, extension: ".onnx", scope: "image-studio", sha256: "3".repeat(64) },
+      "tokenizer.json": { bytes: 500_000, extension: ".json", scope: "image-studio", sha256: "4".repeat(64) },
+    },
+  },
+  load: vi.fn<(files: ImageStudioSessionFiles) => Promise<void>>(() => Promise.resolve()),
+}));
+
+vi.mock(import("#src/services/imageStudio/imageStudioLock"), () => ({ imageStudioLock }));
+vi.mock(import("#src/services/imageStudio/getImageStudioClient"), () => ({ getImageStudioClient: () => ({ load }) }));
+
+type FetchSpy = Mock<(url: string, init?: RequestInit) => Promise<Response>>;
+
+// The origin is the one the app reads from its runtime config, so the test urls are the ones the page requests
+const urlOf = (key: keyof typeof imageStudioLock.objects) =>
+  getHostedAssetUrl(useRuntimeConfig().public.hostedAssets.baseUrl, imageStudioLock.objects[key]);
+
+// The fetch answers the urls it is given, and holds every other request until that request is aborted
+const stubFetch = (answeredUrls: readonly string[]): FetchSpy => {
+  const fetchSpy = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>((url, init) => {
+    if (answeredUrls.includes(url)) return Promise.resolve(new Response("x".repeat(500_000)));
+    return new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener("abort", () => {
+        reject(new Error(" "));
+      });
+    });
+  });
+  vi.stubGlobal("fetch", fetchSpy);
+  return fetchSpy;
+};
+const stubWebGpu = () =>
+  Object.defineProperty(window.navigator, "gpu", {
+    configurable: true,
+    value: { requestAdapter: () => Promise.resolve({ features: new Set(["shader-f16"]) }) },
+  });
+const stubStorageEstimate = (quota: number, usage: number) =>
+  Object.defineProperty(window.navigator, "storage", {
+    configurable: true,
+    value: { estimate: () => Promise.resolve({ quota, usage }) },
+  });
+const findButton = (scope: Pick<VueWrapper, "findAll">, label: string) => {
+  const button = scope.findAll("button").find((candidate) => candidate.text() === label);
+  assert.exists(button);
+  return button;
+};
+// Mounts the page on a browser with WebGPU, which is the only kind the download is offered on
+const mountImageStudio = async () => {
+  stubWebGpu();
+  const component = await mountSuspended(ImageStudio);
+  await flushPromises();
+  return component;
+};
+const startDownload = async (component: VueWrapper) => {
+  await findButton(component, "Download").trigger("click");
+  await findButton(component.get("dialog"), "Download").trigger("click");
+  await flushPromises();
+};
 
 describe("imageStudio", () => {
+  const MODEL_SIZE = "2.0 MB";
+  const FREE_BYTES = 1_000_000;
+  let cache: ReturnType<typeof createMockCache>;
+  let fetchSpy: FetchSpy;
+
+  beforeEach(() => {
+    cache = createMockCache();
+    vi.stubGlobal("caches", { open: () => Promise.resolve(cache) });
+    stubStorageEstimate(1_000_000_000, 0);
+    fetchSpy = stubFetch([]);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    load.mockClear();
+    Reflect.deleteProperty(window.navigator, "gpu");
+    Reflect.deleteProperty(window.navigator, "storage");
+  });
+
   test("a browser without WebGPU sees the unsupported notice", async () => {
     expect.hasAssertions();
 
     // The test browser has no navigator.gpu, as a browser without WebGPU has none
-    const component = mount(ImageStudio);
+    const component = await mountSuspended(ImageStudio);
     await flushPromises();
 
     expect(component.text()).toContain("WebGPU");
     expect(component.text()).toContain("Chrome");
     expect(component.text()).toContain("Edge");
     expect(component.text()).not.toContain("Download");
+  });
+
+  test("opening the page downloads no model", async () => {
+    expect.hasAssertions();
+
+    const component = await mountImageStudio();
+
+    expect(component.text()).toContain(MODEL_SIZE);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  test("the confirmation dialog states the download's cost", async () => {
+    expect.hasAssertions();
+
+    const component = await mountImageStudio();
+    await findButton(component, "Download").trigger("click");
+
+    expect(component.get("dialog").text()).toContain(MODEL_SIZE);
+    expect(component.get("dialog").text()).toContain("minute");
+  });
+
+  test("dismissing the confirmation downloads nothing", async () => {
+    expect.hasAssertions();
+
+    const component = await mountImageStudio();
+    await findButton(component, "Download").trigger("click");
+    await findButton(component.get("dialog"), "Cancel").trigger("click");
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  test("a device without room for the model cannot confirm", async () => {
+    expect.hasAssertions();
+
+    stubStorageEstimate(FREE_BYTES, 0);
+    const component = await mountImageStudio();
+    await findButton(component, "Download").trigger("click");
+
+    expect(findButton(component.get("dialog"), "Download").attributes("disabled")).toBeDefined();
+  });
+
+  test("a download shows its progress", async () => {
+    expect.hasAssertions();
+
+    // Two of the four files arrive, so half the model is held
+    fetchSpy = stubFetch([urlOf("decoder.onnx"), urlOf("denoiser.onnx")]);
+    const component = await mountImageStudio();
+    await startDownload(component);
+
+    expect(component.text()).toContain("50%");
+
+    // Cancelled once its progress is seen, so the two files it still waits on are not left in flight for later tests
+    await findButton(component, "Cancel download").trigger("click");
+  });
+
+  test("cancelling a download stops it", async () => {
+    expect.hasAssertions();
+
+    const component = await mountImageStudio();
+    await startDownload(component);
+    await findButton(component, "Cancel download").trigger("click");
+
+    // Every file was requested once and none again, since a cancelled file is not retried
+    expect(fetchSpy).toHaveBeenCalledTimes(4);
+    expect(fetchSpy.mock.calls.every(([, init]) => init?.signal?.aborted)).toBe(true);
+  });
+
+  test("an interrupted download fetches only the files it is missing", async () => {
+    expect.hasAssertions();
+
+    fetchSpy = stubFetch([
+      urlOf("decoder.onnx"),
+      urlOf("denoiser.onnx"),
+      urlOf("textEncoder.onnx"),
+      urlOf("tokenizer.json"),
+    ]);
+    await Promise.all(
+      [urlOf("decoder.onnx"), urlOf("denoiser.onnx")].map((url) => cache.put(url, new Response("held"))),
+    );
+    const component = await mountImageStudio();
+    await startDownload(component);
+
+    expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([urlOf("textEncoder.onnx"), urlOf("tokenizer.json")]);
   });
 });
