@@ -52,24 +52,39 @@ describe(generateImage, () => {
     });
   });
 
-  test.each([CANCEL_AT_CALL, STEPS])(
-    "cancelling during denoiser call %s produces no image and decodes nothing",
-    async (cancelAt) => {
-      expect.hasAssertions();
+  // Cancelling during a denoiser call stops the generation before the next call, and nothing is decoded. Each call
+  // builds its own sessions, since the shared ones above keep the calls of the test before it
+  const expectCancelledDuringCall = async (cancelAt: number) => {
+    const controller = new AbortController();
+    let calls = 0;
+    const cancelTextEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
+    const cancelDecoder = createSession(() => Promise.resolve({ image: createImage(IMAGE_SIZE) }));
+    const denoiser = createSession(() => {
+      calls += 1;
+      if (calls === cancelAt) controller.abort();
+      return Promise.resolve({ velocity: createVelocity() });
+    });
 
-      const controller = new AbortController();
-      let calls = 0;
-      const denoiser = createSession(() => {
-        calls += 1;
-        if (calls === cancelAt) controller.abort();
-        return Promise.resolve({ velocity: createVelocity() });
-      });
+    await expect(
+      generateImage({
+        ...options,
+        sessions: { decoder: cancelDecoder, denoiser, textEncoder: cancelTextEncoder },
+        signal: controller.signal,
+      }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
+    expect(denoiser.run).toHaveBeenCalledTimes(cancelAt);
+    expect(cancelDecoder.run).not.toHaveBeenCalled();
+  };
 
-      await expect(
-        generateImage({ ...options, sessions: { decoder, denoiser, textEncoder }, signal: controller.signal }),
-      ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
-      expect(denoiser.run).toHaveBeenCalledTimes(cancelAt);
-      expect(decoder.run).not.toHaveBeenCalled();
-    },
-  );
+  test("cancelling stops the generation before its next step", async () => {
+    expect.hasAssertions();
+
+    await expectCancelledDuringCall(CANCEL_AT_CALL);
+  });
+
+  test("cancelling during the last step produces no image and decodes nothing", async () => {
+    expect.hasAssertions();
+
+    await expectCancelledDuringCall(STEPS);
+  });
 });
