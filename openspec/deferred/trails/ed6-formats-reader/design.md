@@ -30,7 +30,7 @@ A command in `scripts` dumps an install through the package, which is how the pa
 
 ## Scope
 
-Nothing in the repository reads these games today. This change adds the package, `ed6-formats`, and a `scripts` command that runs it over an install. It reads the PC releases of FC, SC and the 3rd, which share one engine and one archive scheme. Models, maps, battle and animation scripts, writing archives back and the 3D remake are outside it (the proposal's "Not in this change").
+Nothing in the repository reads these games today. This change adds the package, `ed6-formats`, and a `scripts` command that runs it over an install. It reads the PC releases of FC, SC and the 3rd, which share one engine and one archive scheme. Models, maps, battle and animation scripts, writing archives back and the 3D remake are outside it (the "Not in it" section above).
 
 The package never opens a file itself. Each reader takes a `Uint8Array` and returns plain data, so the same code runs in Node, in a worker, or in a browser that was handed a folder through the File System Access API. The caller owns the I/O and the package owns the bytes.
 
