@@ -6,7 +6,7 @@ This page owns the **rule** for what a third-party package must earn, and the **
 
 ## What actually costs us
 
-The instinct is that dependencies cost bytes. They mostly do not — the bundler drops what nothing imports, and the packages that dominate installed size are the engines we would never write: the game engine, the PDF renderer, the diagram renderer, the survey builder. Weight is a symptom worth reading, not the charge. The client bundle report finds the exception to read for: a library that keeps a whole namespace alive. `drizzle-orm`'s zod integration uses the zod namespace as a value, so a client that reaches drizzle through the schema barrel ships all of zod's locale modules as well, about as many bytes again as drizzle itself.
+The instinct is that dependencies cost bytes. They mostly do not — the bundler drops what nothing imports, and the packages that dominate installed size are the engines we would never write: the game engine, the PDF renderer, the diagram renderer, the survey builder. Weight is a symptom worth reading, not the charge. The client bundle report finds the exception to read for: a library that keeps a whole namespace alive. `drizzle-orm`'s zod integration uses the zod namespace as a value, so a client that reaches drizzle through the schema barrel ships all of zod's locale modules as well. On the production client build zod's gzipped share of the entry chunk is a few times drizzle-orm's, and the two together are about a third of that chunk.
 
 Three costs are real:
 
@@ -15,6 +15,10 @@ Three costs are real:
 - **A second way to do something we already do.** When two packages each do half of one job, a reader has to learn which one answers a question, and each brings its own dependencies to do its half. The PDF thumbnail and viewer are one renderer's components for that reason, with no wrapper between them and it.
 
 Bytes, imports and call sites are the evidence; those three are the charge. A package that is large, old and imported once but costs us none of the three stays.
+
+**The schema's share of the entry chunk stays, and so does the shape that puts it there.** A client that needs an entity's input model reaches its table's definition, and with it the zod locales. Removing that share would take a second client definition of each drizzle-bound entity, kept equal to its table by a test. That copy restates a description the schema already carries, so it is the declared copy the [write-once](../write-once/design.md) compass refuses: it grows with every entity, and the test that keeps it equal enforces its cost without removing it. The bundler already drops what an import does not reach, so no client schema entry or subpath is added either. The entry chunk keeps `drizzle-orm`'s schema core and the zod locales it reaches.
+
+**A lazy import is kept only where the entry chunk shrinks.** `re2js` and `emojilib` were each measured as a lazy `import()` at their use sites, and neither is kept: both load in split chunks outside the entry, so a dynamic import moves no byte out of it. Each is a few tens of kilobytes gzipped, the same order as drizzle-orm's share, and converting either would make a synchronous compile or search asynchronous, a cost with nothing to show for it at startup.
 
 ## The admission test
 
