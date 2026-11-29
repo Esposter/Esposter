@@ -1,11 +1,12 @@
 import type { Database } from "@esposter/db-schema";
 
 import { deleteAccountOwnedResources } from "#src/services/account/deleteAccountOwnedResources";
+import { setupBlobBucketsSuite } from "#src/services/account/setupBlobBucketsSuite.test";
 import { readBlobNames } from "#src/services/storage/readBlobNames.test";
 import { seedBlob } from "#src/services/storage/seedBlob.test";
 import { getContentBlobName } from "@esposter/db";
 import { createMockDb } from "@esposter/db-mock";
-import { clearMockBuckets, createUser, disposeMockBuckets, openMockBuckets } from "@esposter/db-mock/workers";
+import { createUser } from "@esposter/db-mock/workers";
 import {
   resourceActivitiesInResource,
   ResourceActivityType,
@@ -16,7 +17,7 @@ import {
 } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
 let mockDb: Database;
 
@@ -30,19 +31,14 @@ vi.mock(import("#src/services/storage/getBucket"), () => import("@esposter/db-mo
 describe(deleteAccountOwnedResources, () => {
   const name = "name";
 
+  setupBlobBucketsSuite([StorageBucket.ResourceAssets]);
+
   beforeAll(async () => {
     mockDb = (await createMockDb()).db;
-    await openMockBuckets([StorageBucket.ResourceAssets]);
   });
 
   afterEach(async () => {
-    vi.restoreAllMocks();
-    await clearMockBuckets();
     await mockDb.delete(usersInAuth);
-  });
-
-  afterAll(async () => {
-    await disposeMockBuckets();
   });
 
   test("purges an owned resource's directory, activity trail and row, and no other owner's resource", async () => {

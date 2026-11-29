@@ -1,6 +1,7 @@
 import type { Database, RoomReaction } from "@esposter/db-schema";
 
 import { deleteAccountMemberRoomReactions } from "#src/services/account/deleteAccountMemberRoomReactions";
+import { seedMemberRoom } from "#src/services/account/seedMemberRoom.test";
 import { OBJECT_READ_PAGE_LIMIT } from "#src/services/shared/constants";
 import { createMockDb } from "@esposter/db-mock";
 import { clearRoomObjectCalls, createUser, roomObjectCalls, roomObjectReplies } from "@esposter/db-mock/workers";
@@ -43,13 +44,7 @@ describe(deleteAccountMemberRoomReactions, () => {
     const userId = v7();
     const otherUserId = v7();
     await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
-    const memberRoom = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    // A room the account is not in, with another person in it
-    await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId });
-    await mockDb.insert(usersToRoomsInMessage).values([
-      { roomId: memberRoom.id, userId },
-      { roomId: memberRoom.id, userId: otherUserId },
-    ]);
+    const memberRoom = await seedMemberRoom(mockDb, { name, otherUserId, userId });
 
     await deleteAccountMemberRoomReactions(userId);
 
@@ -89,7 +84,7 @@ describe(deleteAccountMemberRoomReactions, () => {
 
     await deleteAccountMemberRoomReactions(userId);
 
-    const lastReaction = reactions[OBJECT_READ_PAGE_LIMIT - 1];
+    const lastReaction = takeOne(reactions, OBJECT_READ_PAGE_LIMIT - 1);
     expect(roomObjectCalls).toStrictEqual([
       {
         args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],
@@ -99,7 +94,7 @@ describe(deleteAccountMemberRoomReactions, () => {
       {
         args: [
           {
-            after: { emojiTag: lastReaction?.emojiTag, messageId: lastReaction?.messageId },
+            after: { emojiTag: lastReaction.emojiTag, messageId: lastReaction.messageId },
             limit: OBJECT_READ_PAGE_LIMIT,
             userId,
           },

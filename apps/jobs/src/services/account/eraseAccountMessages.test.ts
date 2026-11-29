@@ -1,6 +1,7 @@
 import type { Database, ScheduledMessageInUser } from "@esposter/db-schema";
 
 import { eraseAccountMessages } from "#src/services/account/eraseAccountMessages";
+import { seedMemberRoom } from "#src/services/account/seedMemberRoom.test";
 import { OBJECT_READ_PAGE_LIMIT } from "#src/services/shared/constants";
 import { createRoomMessage } from "#src/services/shared/createRoomMessage.test";
 import { readBlobNames } from "#src/services/storage/readBlobNames.test";
@@ -99,11 +100,13 @@ describe(eraseAccountMessages, () => {
 
     await eraseAccountMessages(userId);
 
-    const [mentionedUserToRoom] = await mockDb
-      .select({ mentionCount: usersToRoomsInMessage.mentionCount })
-      .from(usersToRoomsInMessage)
-      .where(eq(usersToRoomsInMessage.userId, mentionedUserId));
-    expect(mentionedUserToRoom?.mentionCount).toBe(0);
+    const mentionedUserToRoom = takeOne(
+      await mockDb
+        .select({ mentionCount: usersToRoomsInMessage.mentionCount })
+        .from(usersToRoomsInMessage)
+        .where(eq(usersToRoomsInMessage.userId, mentionedUserId)),
+    );
+    expect(mentionedUserToRoom.mentionCount).toBe(0);
   });
 
   test("erases the account's messages in each room it is a member of, and deletes only the blobs of the files it erased", async () => {
@@ -112,13 +115,7 @@ describe(eraseAccountMessages, () => {
     const userId = v7();
     const otherUserId = v7();
     await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
-    const memberRoom = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    // A room the account is not in, with another person in it
-    await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId });
-    await mockDb.insert(usersToRoomsInMessage).values([
-      { roomId: memberRoom.id, userId },
-      { roomId: memberRoom.id, userId: otherUserId },
-    ]);
+    const memberRoom = await seedMemberRoom(mockDb, { name, otherUserId, userId });
 
     // The erased message's file goes with it. The other person's file is in no message the account erased.
     // Its blob is never named by the erase, so it stays

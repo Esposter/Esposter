@@ -4,7 +4,7 @@ import type { UserInAuth } from "@esposter/db-schema";
 import { getRoomObject } from "#src/services/room/getRoomObject";
 import { getDb } from "#src/services/shared/getDb";
 import { getMemberRoomIds } from "@esposter/db";
-import { getLiveRowWhere, usersToRoomsInMessage } from "@esposter/db-schema";
+import { getLiveRowWhere, RealtimeEventType, usersToRoomsInMessage } from "@esposter/db-schema";
 import { getResultAsync, noop } from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
 
@@ -44,7 +44,7 @@ export const removeAccountFromMemberRooms = async (userId: UserInAuth["id"]): Pr
             userId,
             version: removedMembership.version,
           },
-          type: "leaveRoom",
+          type: RealtimeEventType.LeaveRoom,
         }),
       ).match(noop, (error) => {
         console.error("An erased account's departure failed to reach a room's online members", {

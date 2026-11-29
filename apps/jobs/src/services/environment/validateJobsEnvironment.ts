@@ -4,7 +4,6 @@ import { jobsEnvironmentVariablesSchema } from "#src/models/environment/JobsEnvi
 import { validateEnvironmentVariables } from "@esposter/shared";
 
 let environment: JobsEnvironmentVariables | undefined;
-
 // A Worker has no process start, so the environment is checked on the first invocation of each isolate instead.
 // An invocation that finds it incomplete throws before any handler runs.
 // This is what stops the first message that needs a missing variable from failing mid-handler.

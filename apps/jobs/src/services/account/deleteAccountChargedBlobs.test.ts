@@ -1,14 +1,15 @@
 import type { Database } from "@esposter/db-schema";
 
 import { deleteAccountChargedBlobs } from "#src/services/account/deleteAccountChargedBlobs";
+import { setupBlobBucketsSuite } from "#src/services/account/setupBlobBucketsSuite.test";
 import { readBlobNames } from "#src/services/storage/readBlobNames.test";
 import { seedBlob } from "#src/services/storage/seedBlob.test";
 import { createMockDb } from "@esposter/db-mock";
-import { clearMockBuckets, createUser, disposeMockBuckets, openMockBuckets } from "@esposter/db-mock/workers";
-import { StorageBucket, storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
+import { createUser } from "@esposter/db-mock/workers";
+import { getCallBackgroundPrefix, StorageBucket, storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
 let mockDb: Database;
 
@@ -22,19 +23,14 @@ vi.mock(import("#src/services/storage/getBucket"), () => import("@esposter/db-mo
 describe(deleteAccountChargedBlobs, () => {
   const countedBytes = 1;
 
+  setupBlobBucketsSuite([StorageBucket.MessageAssets, StorageBucket.UserAssets]);
+
   beforeAll(async () => {
     mockDb = (await createMockDb()).db;
-    await openMockBuckets([StorageBucket.MessageAssets, StorageBucket.UserAssets]);
   });
 
   afterEach(async () => {
-    vi.restoreAllMocks();
-    await clearMockBuckets();
     await mockDb.delete(usersInAuth);
-  });
-
-  afterAll(async () => {
-    await disposeMockBuckets();
   });
 
   const seedChargedBlob = async (userId: string, storageBucket: StorageBucket, blobName: string) => {
@@ -57,7 +53,7 @@ describe(deleteAccountChargedBlobs, () => {
       .set({ storageBytesUsed: countedBytes * 2 })
       .where(eq(usersInAuth.id, userId));
     const chargedMessageBlobName = `${roomId}/${v7()}`;
-    const chargedBackgroundBlobName = `${userId}/CallBackground/0`;
+    const chargedBackgroundBlobName = `${getCallBackgroundPrefix(userId)}0`;
     const otherMessageBlobName = `${roomId}/${v7()}`;
     await seedChargedBlob(userId, StorageBucket.MessageAssets, chargedMessageBlobName);
     await seedChargedBlob(userId, StorageBucket.UserAssets, chargedBackgroundBlobName);

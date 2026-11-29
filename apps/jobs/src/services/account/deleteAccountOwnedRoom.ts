@@ -1,12 +1,11 @@
 import type { RoomInMessage } from "@esposter/db-schema";
 
+import { sendUserToRoomUpdates } from "#src/services/account/sendUserToRoomUpdates";
 import { getRoomObject } from "#src/services/room/getRoomObject";
 import { getDb } from "#src/services/shared/getDb";
 import { deleteStoragePrefix } from "#src/services/storage/deleteStoragePrefix";
-import { getUserObject } from "#src/services/user/getUserObject";
 import { getRoomMemberIds } from "@esposter/db";
 import { getLiveRowWhere, roomsInMessage, StorageBucket, usersToRoomsInMessage } from "@esposter/db-schema";
-import { getResultAsync, noop } from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
 
 // An owner's departure deletes the room for everyone, and account deletion does the same to each room its account owns.
@@ -25,24 +24,16 @@ import { and, eq } from "drizzle-orm";
 // The room's moderation log and notes are rows that cascade with the room row, so they need no sweep of their own.
 export const deleteAccountOwnedRoom = async (roomId: RoomInMessage["id"]): Promise<void> => {
   const db = getDb();
-  await deleteStoragePrefix(StorageBucket.MessageAssets, `${roomId}/`);
-  await deleteStoragePrefix(StorageBucket.PublicUserAssets, `rooms/${roomId}/`);
+  await Promise.all([
+    deleteStoragePrefix(StorageBucket.MessageAssets, `${roomId}/`),
+    deleteStoragePrefix(StorageBucket.PublicUserAssets, `rooms/${roomId}/`),
+  ]);
   await getRoomObject(roomId).deleteAll(await getRoomMemberIds(db, roomId));
   const removedMemberships = await db
     .update(usersToRoomsInMessage)
     .set({ deletedAt: new Date() })
     .where(and(eq(usersToRoomsInMessage.roomId, roomId), getLiveRowWhere(usersToRoomsInMessage)))
     .returning();
-  await Promise.all(
-    removedMemberships.map((membership) =>
-      getResultAsync(() => getUserObject(membership.userId).updateUserToRoom(membership)).match(noop, (error) => {
-        console.error("A room's removal failed to reach a member's object", {
-          error,
-          roomId,
-          userId: membership.userId,
-        });
-      }),
-    ),
-  );
+  await sendUserToRoomUpdates(removedMemberships, roomId, "A room's removal failed to reach a member's object");
   await db.delete(roomsInMessage).where(eq(roomsInMessage.id, roomId));
 };

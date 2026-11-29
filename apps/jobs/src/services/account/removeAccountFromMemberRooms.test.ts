@@ -1,9 +1,10 @@
 import type { Database } from "@esposter/db-schema";
 
 import { removeAccountFromMemberRooms } from "#src/services/account/removeAccountFromMemberRooms";
+import { seedMemberRoom } from "#src/services/account/seedMemberRoom.test";
 import { createMockDb } from "@esposter/db-mock";
 import { clearRoomObjectCalls, createUser, roomObjectCalls, roomObjectReplies } from "@esposter/db-mock/workers";
-import { roomsInMessage, usersInAuth, usersToRoomsInMessage } from "@esposter/db-schema";
+import { RealtimeEventType, roomsInMessage, usersInAuth, usersToRoomsInMessage } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
 import { afterEach, assert, beforeAll, describe, expect, test, vi } from "vitest";
@@ -25,6 +26,7 @@ describe(removeAccountFromMemberRooms, () => {
   });
 
   afterEach(async () => {
+    vi.restoreAllMocks();
     clearRoomObjectCalls();
     await mockDb.delete(usersInAuth);
   });
@@ -35,11 +37,7 @@ describe(removeAccountFromMemberRooms, () => {
     const userId = v7();
     const otherUserId = v7();
     await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
-    const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    await mockDb.insert(usersToRoomsInMessage).values([
-      { roomId: room.id, userId },
-      { roomId: room.id, userId: otherUserId },
-    ]);
+    const room = await seedMemberRoom(mockDb, { name, otherUserId, userId });
 
     await removeAccountFromMemberRooms(userId);
     const removedMembership = await mockDb.query.usersToRoomsInMessage.findFirst({
@@ -60,7 +58,7 @@ describe(removeAccountFromMemberRooms, () => {
               userId,
               version: removedMembership.version,
             },
-            type: "leaveRoom",
+            type: RealtimeEventType.LeaveRoom,
           },
         ],
         method: "notifyOnlineMembers",
