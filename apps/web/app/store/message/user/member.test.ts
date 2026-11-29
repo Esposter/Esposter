@@ -77,7 +77,7 @@ describe(useMemberStore, () => {
     serveCounts(0, []);
   });
 
-  // Registered after setupMswTrpc, so it runs before the harness waits a turn on setTimeout
+  // The retry's test fakes the clock, so the next test starts on the real one
   afterEach(() => {
     vi.useRealTimers();
   });
