@@ -1,3 +1,4 @@
+import { QUARANTINE_PREFIX } from "#src/services/queue/constants";
 import { createQueueMessage } from "#src/services/queue/createQueueMessage.test";
 import { handleQueueBatch } from "#src/services/queue/handleQueueBatch";
 import { QueueJobHandlerMap } from "#src/services/queue/QueueJobHandlerMap";
@@ -109,7 +110,7 @@ describe(handleQueueBatch, () => {
     expect(handlerSpy).not.toHaveBeenCalled();
     expect(QueueJobMessagesMap.get(QueueJob.DeleteAccount)).toStrictEqual([{ attempt: 1, userId }]);
     const quarantined = await getBucket(StorageBucket.UserAssets).get(
-      `quarantine/${deleteAccountQueueName}/${poisonMessage.id}.json`,
+      `${QUARANTINE_PREFIX}${deleteAccountQueueName}/${poisonMessage.id}.json`,
     );
     await expect(quarantined?.text()).resolves.toBe(JSON.stringify(poisonBody));
     expect(poisonMessage.ack).toHaveBeenCalledExactlyOnceWith();

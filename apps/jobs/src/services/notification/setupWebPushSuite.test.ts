@@ -6,8 +6,8 @@ import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterAll, afterEach, describe } from "vitest";
 
-// The shared teardown behind every web-push suite: per-test subscription cleanup + mock reset, and user cleanup at
-// Suite end. The db is accessed through a getter because each suite's module-level mockDb is assigned in beforeAll.
+// The shared teardown behind every web-push suite: per-test subscription cleanup, and user cleanup at suite end.
+// The db is accessed through a getter because each suite's module-level mockDb is assigned in beforeAll.
 // A subscription names the session that created it, so `seedSession` writes that row — called from the suite's own
 // `beforeAll` rather than one registered here, because the db it needs does not exist until that hook runs.
 export const setupWebPushSuite = (

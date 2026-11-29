@@ -2,7 +2,6 @@ import { getResult, normalizeString, SPOILER_SELECTOR } from "@esposter/shared";
 import { parse } from "node-html-parser";
 
 const SPOILER_MASK = "▇▇▇▇";
-
 // A message is stored as the editor's HTML, and a notification body is plain text — the first paragraph, or the
 // Whole document when there is no paragraph to pick. Undefined for a message that renders to nothing at all (an
 // Attachment-only send, an unparseable document), which is the one case where there is no notification to deliver.

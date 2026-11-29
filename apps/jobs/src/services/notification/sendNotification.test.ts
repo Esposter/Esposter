@@ -85,6 +85,7 @@ describe(sendNotification, () => {
     await mockDb.delete(notificationsInNotification);
     MockPublishedTopics.length = 0;
     vi.useRealTimers();
+    vi.clearAllMocks();
     vi.restoreAllMocks();
   });
 

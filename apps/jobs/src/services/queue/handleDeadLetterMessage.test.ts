@@ -1,4 +1,4 @@
-import { MAX_DEAD_LETTER_ATTEMPTS } from "#src/services/queue/constants";
+import { MAX_DEAD_LETTER_ATTEMPTS, QUARANTINE_PREFIX } from "#src/services/queue/constants";
 import { createQueueMessage } from "#src/services/queue/createQueueMessage.test";
 import { handleDeadLetterMessage } from "#src/services/queue/handleDeadLetterMessage";
 import { getBucket } from "#src/services/storage/getBucket";
@@ -26,7 +26,7 @@ describe(handleDeadLetterMessage, () => {
   );
   const userId = v7();
   const messageId = v7();
-  const quarantineKey = `quarantine/${sourceQueueName}/${messageId}.json`;
+  const quarantineKey = `${QUARANTINE_PREFIX}${sourceQueueName}/${messageId}.json`;
 
   // The quarantined body, or undefined when nothing was quarantined under this message's key
   const readQuarantine = async () => {

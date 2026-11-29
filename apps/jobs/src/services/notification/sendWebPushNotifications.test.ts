@@ -10,10 +10,12 @@ import { pushSubscriptionsInNotification, usersInAuth } from "@esposter/db-schem
 import { takeOne } from "@esposter/shared";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { beforeAll, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 import { WebPushError } from "web-push";
 
 let mockDb: Database;
+const readRemainingSubscriptions = (id: string) =>
+  mockDb.select().from(pushSubscriptionsInNotification).where(eq(pushSubscriptionsInNotification.id, id));
 
 vi.mock(import("#src/services/shared/getDb"), () => ({
   getDb() {
@@ -36,6 +38,10 @@ describe(sendWebPushNotifications, () => {
     await seedSession();
   });
 
+  afterEach(() => {
+    vi.mocked(webpush.sendNotification).mockReset();
+  });
+
   test("sends payload to subscription", async () => {
     expect.hasAssertions();
 
@@ -54,10 +60,7 @@ describe(sendWebPushNotifications, () => {
     const { auth, endpoint, expirationTime, id, p256dh } = await seedSubscription();
     vi.mocked(webpush.sendNotification).mockRejectedValueOnce(new WebPushError("", statusCode, {}, "", ""));
     await sendWebPushNotifications([{ auth, endpoint, expirationTime, id, p256dh }], payload);
-    const remainingPushSubscriptions = await mockDb
-      .select()
-      .from(pushSubscriptionsInNotification)
-      .where(eq(pushSubscriptionsInNotification.id, id));
+    const remainingPushSubscriptions = await readRemainingSubscriptions(id);
 
     expect(remainingPushSubscriptions).toHaveLength(0);
   });
@@ -82,7 +85,6 @@ describe(sendWebPushNotifications, () => {
       id: v7(),
     }));
     await sendWebPushNotifications(subscriptions, payload);
-    sendNotification.mockReset();
 
     expect(peakInFlight).toBe(MAX_CONCURRENT_PUSH_SENDS);
   });
@@ -106,10 +108,7 @@ describe(sendWebPushNotifications, () => {
     const { auth, endpoint, expirationTime, id, p256dh } = await seedSubscription();
     vi.mocked(webpush.sendNotification).mockRejectedValueOnce(new WebPushError("", 500, {}, "", ""));
     await sendWebPushNotifications([{ auth, endpoint, expirationTime, id, p256dh }], payload);
-    const remainingPushSubscriptions = await mockDb
-      .select()
-      .from(pushSubscriptionsInNotification)
-      .where(eq(pushSubscriptionsInNotification.id, id));
+    const remainingPushSubscriptions = await readRemainingSubscriptions(id);
 
     expect(remainingPushSubscriptions).toHaveLength(1);
   });
