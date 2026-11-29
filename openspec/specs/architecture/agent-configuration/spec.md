@@ -76,6 +76,17 @@ A third-party skill the repository depends on SHALL be committed in the agent tr
 - **WHEN** the skill documentation checks run
 - **THEN** the vendored skills are not checked against the repository's rules
 
+#### Scenario: A hand-edited vendored copy fails the vendored-skills test
+
+- **GIVEN** a vendored skill whose lock entry records the hash of its copy
+- **WHEN** one of the copy's files is edited by hand and the vendored-skills test runs
+- **THEN** the test fails for that copy, since its hash no longer matches the lock's `computedHash`
+
+#### Scenario: A format pass never rewrites a vendored folder
+
+- **WHEN** a format pass runs over the repository
+- **THEN** each folder the lock names is left out of it, so its bytes are unchanged
+
 ### Requirement: Engineering skills are pointed at the agent tree
 
 An engineering skill that looks for its configuration under a root docs folder SHALL be pointed at the agent tree, and no root docs folder SHALL be created.
