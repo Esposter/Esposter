@@ -3,7 +3,7 @@ import { KIBIBYTE as configurationKibibyte } from "@esposter/configuration/const
 import { KIBIBYTE as sharedKibibyte } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
-describe("kibibyte", () => {
+describe("kibibyte copies", () => {
   // The copies in apps/web and configuration are kept on purpose, since nuxt.config and the build tooling cannot load
   // The shared barrel, so this test holds each of them equal to the shared value
   test("every copy holds the shared value", () => {
