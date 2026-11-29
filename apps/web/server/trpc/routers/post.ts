@@ -1,5 +1,6 @@
 import type { CreatedComment } from "#shared/models/db/post/CreatedComment";
 import type { DeletedComment } from "#shared/models/db/post/DeletedComment";
+import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
 import type { Page, PostInPost, PostInPostWithRelations, relations } from "@esposter/db-schema";
 import type { RelationsFilter } from "drizzle-orm";
 
@@ -11,6 +12,7 @@ import { getPostSubtreeWhere } from "#server/services/post/getPostSubtreeWhere";
 import { getPostWithViewerLike } from "#server/services/post/getPostWithViewerLike";
 import { getViewerPostRelations } from "#server/services/post/getViewerPostRelations";
 import { readPostWithRelations } from "#server/services/post/readPostWithRelations";
+import { selectPostCounts } from "#server/services/post/selectPostCounts";
 import { tombstonePostSubtree } from "#server/services/post/tombstonePostSubtree";
 import { getInvalidOperationError } from "#server/trpc/guards/getInvalidOperationError";
 import { getNotFoundError } from "#server/trpc/guards/getNotFoundError";
@@ -29,7 +31,7 @@ import { readPostInputSchema } from "#shared/models/db/post/ReadPostInput";
 import { readPostsInputSchema } from "#shared/models/db/post/ReadPostsInput";
 import { updateCommentInputSchema } from "#shared/models/db/post/UpdateCommentInput";
 import { updatePostInputSchema } from "#shared/models/db/post/UpdatePostInput";
-import { getPageOrderBy, getPageWhere, inJsonArray, toPage } from "@esposter/db";
+import { getPageOrderBy, getPageWhere, toPage } from "@esposter/db";
 import {
   DatabaseEntityType,
   DerivedDatabaseEntityType,
@@ -37,7 +39,7 @@ import {
   PostInPostRelations,
   postsInPost,
 } from "@esposter/db-schema";
-import { getPostRanking, Operation } from "@esposter/shared";
+import { Operation } from "@esposter/shared";
 import { and, eq, isNotNull, isNull, sql } from "drizzle-orm";
 
 export const postRouter = router({
@@ -53,12 +55,11 @@ export const postRouter = router({
       );
       // The parent's chain plus the parent itself: what this reply inherits, and the posts whose counters move
       const ancestorIds = [...parentPost.ancestorIds, parentPost.id];
-      const createdAt = new Date();
       // The parent is live in the write as well as the read above, since a removal can land between them. The reply
       // And its counters take the parent's liveness as their guard: a reply to a removed post is never written
       const isParentLive = and(eq(postsInPost.id, input.parentId), getLiveRowWhere(postsInPost));
       // The reply and the counter of every ancestor commit in one batch, so no counter counts a reply that did not land
-      const [newCommentRows] = await ctx.db.batch([
+      const [newCommentRows, postCounts] = await ctx.db.batch([
         ctx.db
           .insert(postsInPost)
           .select(
@@ -70,24 +71,15 @@ export const postRouter = router({
                 description: sql<string>`${input.description}`.as("description"),
                 id: sql<string>`${input.id}`.as("id"),
                 parentId: sql<string>`${input.parentId}`.as("parentId"),
-                ranking: sql<number>`${getPostRanking(0, createdAt)}`.as("ranking"),
                 userId: sql<string>`${ctx.user.id}`.as("userId"),
               })
               .from(postsInPost)
               .where(isParentLive),
           )
           .returning(),
-        // Every ancestor, not just the parent: a counter that stops at direct children makes a feed card
-        // Under-report its own thread
-        ctx.db
-          .update(postsInPost)
-          .set({ commentCount: sql`${postsInPost.commentCount} + 1` })
-          .where(
-            and(
-              inJsonArray(postsInPost.id, ancestorIds),
-              sql`exists (select 1 from ${postsInPost} where ${isParentLive})`,
-            ),
-          ),
+        // Every ancestor's count is moved by the reply's own trigger, and the batch ends by reading them, so the answer
+        // Holds the counts the reply left at the version it left them
+        selectPostCounts(ctx.db, ancestorIds),
       ]);
       // No row back means the guard lost, so the parent was removed after the read, and the reply is refused as a
       // Missing post, the same refusal the read makes
@@ -97,6 +89,7 @@ export const postRouter = router({
       return {
         ancestorIds,
         comment: await readPostWithRelations(ctx.db, newComment.id, DerivedDatabaseEntityType.Comment, ctx.user.id),
+        postCounts,
       };
     },
   ),
@@ -109,7 +102,7 @@ export const postRouter = router({
       (
         await ctx.db
           .insert(postsInPost)
-          .values({ ...input, createdAt, ranking: getPostRanking(0, createdAt), userId: ctx.user.id })
+          .values({ ...input, createdAt, userId: ctx.user.id })
           .returning()
       )[0],
       Operation.Create,
@@ -128,7 +121,7 @@ export const postRouter = router({
         isNotNull(postsInPost.parentId),
         getLiveRowWhere(postsInPost),
       );
-      // The ancestors are what the counters move, and they never change, so they are read ahead of the batch
+      // The ancestors are the posts the answer reads back, and they never change, so they are read ahead of the batch
       const { ancestorIds } = requireMutation(
         (await ctx.db.select({ ancestorIds: postsInPost.ancestorIds }).from(postsInPost).where(ownedComment))[0],
         Operation.Delete,
@@ -140,26 +133,14 @@ export const postRouter = router({
       if (!threadRootId)
         throw getInvalidOperationError(Operation.Delete, DerivedDatabaseEntityType.Comment, JSON.stringify(input));
       // The live subtree is the comment and every live reply beneath it, read inside the batch rather than before it.
-      // A reply landing between a read and the removal would otherwise be subtracted from the ancestors without being
-      // Named. The counter's own subquery and the removal see the same rows, since nothing else writes between them
+      // Each removed row moves its own ancestors through its trigger, so the subtree needs no count of its own here
       const subtreeWhere = and(getPostSubtreeWhere(input, threadRootId), getLiveRowWhere(postsInPost));
-      const [, removedRows] = await ctx.db.batch([
-        // Every ancestor loses the live subtree, unless the owner's removal below does not land
-        ctx.db
-          .update(postsInPost)
-          .set({
-            commentCount: sql`${postsInPost.commentCount} - (select count(*) from ${postsInPost} where ${subtreeWhere})`,
-          })
-          .where(
-            and(
-              inJsonArray(postsInPost.id, ancestorIds),
-              sql`exists (select 1 from ${postsInPost} where ${ownedComment})`,
-            ),
-          ),
+      const [removedRows, postCounts] = await ctx.db.batch([
         tombstonePostSubtree(ctx.db, subtreeWhere, ownedComment),
+        selectPostCounts(ctx.db, ancestorIds),
       ]);
       requireMutation(removedRows[0], Operation.Delete, DerivedDatabaseEntityType.Comment, input);
-      return { ancestorIds, removedPosts: removedRows };
+      return { ancestorIds, postCounts, removedPosts: removedRows };
     }),
   deletePost: standardAuthedProcedure.input(deletePostInputSchema).mutation<PostInPost[]>(async ({ ctx, input }) => {
     const ownedPost = and(
@@ -188,17 +169,7 @@ export const postRouter = router({
   // Count names the post's version, since a count moves with the row that holds it, so a client orders the two by it
   readPostCounts: standardRateLimitedProcedure
     .input(readPostCountsInputSchema)
-    .query<Pick<PostInPost, "commentCount" | "id" | "likeCount" | "version">[]>(({ ctx, input }) =>
-      ctx.db
-        .select({
-          commentCount: postsInPost.commentCount,
-          id: postsInPost.id,
-          likeCount: postsInPost.likeCount,
-          version: postsInPost.version,
-        })
-        .from(postsInPost)
-        .where(inJsonArray(postsInPost.id, input)),
-    ),
+    .query<PostCountsRow[]>(({ ctx, input }) => selectPostCounts(ctx.db, input)),
   readPosts: standardRateLimitedProcedure
     .input(readPostsInputSchema)
     .query<Page<PostInPostWithRelations>>(

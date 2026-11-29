@@ -35,8 +35,18 @@ describe("likeRouter", () => {
     const newLike = await likeCaller.createLike({ postId: newPost.id, value });
     const post = await postCaller.readPost(newPost.id);
 
-    expect(newLike.value).toBe(value);
+    expect(newLike.like.value).toBe(value);
     expect(post.likeCount).toBe(value);
+  });
+
+  // A vote answers with the counts its trigger left on the post, at the version the vote moved the post to
+  test("a vote answers with the counts of its post at the version the vote moved them to", async () => {
+    expect.hasAssertions();
+
+    const newPost = await postCaller.createPost({ title });
+    const { postCounts } = await likeCaller.createLike({ postId: newPost.id, value });
+
+    expect(postCounts).toStrictEqual([{ commentCount: 0, id: newPost.id, likeCount: value, version: 1 }]);
   });
 
   // The vote's entry is the one the store issues. The post it moves is named twice, for its count and then its ranking,
@@ -61,11 +71,12 @@ describe("likeRouter", () => {
       tables: [likeTable, postTable],
     });
 
-    expect(named).toHaveLength(3);
+    expect(named).toHaveLength(1);
     expect(uncovered).toStrictEqual([]);
   });
 
-  test("fails create with existing like", async () => {
+  // A refused vote is answered with its error alone, so no derived value is read back for it
+  test("a refused vote answers with its error and no derived values", async () => {
     expect.hasAssertions();
 
     const newPost = await postCaller.createPost({ title });
@@ -78,6 +89,20 @@ describe("likeRouter", () => {
     );
   });
 
+  test("a refused vote moves no count", async () => {
+    expect.hasAssertions();
+
+    const newPost = await postCaller.createPost({ title });
+    await likeCaller.createLike({ postId: newPost.id, value });
+    await expect(
+      likeCaller.createLike({ postId: newPost.id, value: updatedValue }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[TRPCError: ${new InvalidOperationError(Operation.Create, DatabaseEntityType.Like, JSON.stringify({ postId: newPost.id, value: updatedValue })).message}]`,
+    );
+
+    expect((await postCaller.readPost(newPost.id)).likeCount).toBe(value);
+  });
+
   test("updates", async () => {
     expect.hasAssertions();
 
@@ -86,7 +111,7 @@ describe("likeRouter", () => {
     const updatedLike = await likeCaller.updateLike({ postId: newPost.id, value: updatedValue });
     const post = await postCaller.readPost(newPost.id);
 
-    expect(updatedLike.value).toBe(updatedValue);
+    expect(updatedLike.like.value).toBe(updatedValue);
     expect(post.likeCount).toBe(updatedValue);
   });
 
@@ -104,7 +129,7 @@ describe("likeRouter", () => {
       tables: [likeTable, postTable],
     });
 
-    expect(named).toHaveLength(3);
+    expect(named).toHaveLength(1);
     expect(uncovered).toStrictEqual([]);
   });
 
@@ -129,9 +154,9 @@ describe("likeRouter", () => {
     const deletedLike = await likeCaller.deleteLike(newPost.id);
     const userId = getMockSession().user.id;
 
-    expect(deletedLike.value).toBe(value);
-    expect(deletedLike.userId).toBe(userId);
-    expect(deletedLike.postId).toBe(newPost.id);
+    expect(deletedLike.like.value).toBe(value);
+    expect(deletedLike.like.userId).toBe(userId);
+    expect(deletedLike.like.postId).toBe(newPost.id);
   });
 
   test("the delete entry covers every row the removal names", async () => {
@@ -147,7 +172,7 @@ describe("likeRouter", () => {
       tables: [likeTable, postTable],
     });
 
-    expect(named).toHaveLength(3);
+    expect(named).toHaveLength(1);
     expect(uncovered).toStrictEqual([]);
   });
 
@@ -160,8 +185,8 @@ describe("likeRouter", () => {
     await likeCaller.createLike({ postId: newPost.id, value });
     const tombstone = await likeCaller.deleteLike(newPost.id);
 
-    expect(tombstone.deletedAt).not.toBeNull();
-    expect(tombstone.version).toBe(1);
+    expect(tombstone.like.deletedAt).not.toBeNull();
+    expect(tombstone.like.version).toBe(1);
   });
 
   // A vote made again revives the tombstone, so the version keeps climbing and the count is moved by the new vote alone
@@ -174,8 +199,8 @@ describe("likeRouter", () => {
     const revivedLike = await likeCaller.createLike({ postId: newPost.id, value });
     const post = await postCaller.readPost(newPost.id);
 
-    expect(revivedLike.deletedAt).toBeNull();
-    expect(revivedLike.version).toBe(tombstone.version + 1);
+    expect(revivedLike.like.deletedAt).toBeNull();
+    expect(revivedLike.like.version).toBe(tombstone.like.version + 1);
     expect(post.likeCount).toBe(value);
   });
 
@@ -208,7 +233,7 @@ describe("likeRouter", () => {
     await postCaller.deletePost(newPost.id);
     const removedLike = await likeCaller.deleteLike(newPost.id);
 
-    expect(removedLike.deletedAt).not.toBeNull();
+    expect(removedLike.like.deletedAt).not.toBeNull();
   });
 
   test("fails delete with a user who has no like on the post", async () => {

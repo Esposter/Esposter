@@ -25,13 +25,25 @@ import {
   postsInPost,
   PublicUserColumns,
 } from "@esposter/db-schema";
-import { InvalidOperationError, NotFoundError, Operation, takeOne } from "@esposter/shared";
+import {
+  getPostRanking,
+  InvalidOperationError,
+  NotFoundError,
+  Operation,
+  POST_RANKING_AGE_PER_ORDER_OF_MAGNITUDE_MS,
+  POST_RANKING_EPOCH_MS,
+  takeOne,
+} from "@esposter/shared";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
 // The id is the last key every sort ends on, so the order of two rows that tie on the sort's own key is the ids' order
 const compareById = (first: Pick<PostInPost, "id">, second: Pick<PostInPost, "id">) => (second.id < first.id ? -1 : 1);
+
+// A ranking is its likes and its age, so an age in ranking orders of magnitude is the date that many steps
+// After the epoch
+const getAgedDate = (age: number) => new Date(POST_RANKING_EPOCH_MS + age * POST_RANKING_AGE_PER_ORDER_OF_MAGNITUDE_MS);
 
 describe("postRouter", () => {
   let mockContext: Context;
@@ -331,9 +343,9 @@ describe("postRouter", () => {
   });
 
   // The reply's entry is the one the store issues.
-  // The counters it moves sit on the posts above it, which the entry reaches through its parent's chain.
-  // So a write to any of them queues behind the reply.
-  test("the reply entry covers every post above it that its create counts", async () => {
+  // The counters it moves on the posts above it are written by its trigger, which the router names to no row, so the
+  // Entry names the reply alone. The counts it moves are read back once the reply lands
+  test("the reply entry covers the reply it creates", async () => {
     expect.hasAssertions();
 
     const newPost = await postCaller.createPost({ title });
@@ -348,7 +360,7 @@ describe("postRouter", () => {
       tables: [postTable],
     });
 
-    expect(named).toHaveLength(3);
+    expect(named).toHaveLength(1);
     expect(uncovered).toStrictEqual([]);
   });
 
@@ -426,7 +438,7 @@ describe("postRouter", () => {
     expect.hasAssertions();
 
     const newPost = await postCaller.createPost({ title });
-    const newLike = await likeCaller.createLike({ postId: newPost.id, value });
+    const { like: newLike } = await likeCaller.createLike({ postId: newPost.id, value });
     const post = await postCaller.readPost(newPost.id);
     const { items } = await postCaller.readPosts();
 
@@ -550,7 +562,7 @@ describe("postRouter", () => {
     );
     return [takeOne(replyIds, 0), takeOne(replyIds, 1), takeOne(replyIds, 2)] as const;
   };
-  const setReplyColumns = (id: string, columns: Partial<Pick<PostInPost, "createdAt" | "likeCount" | "ranking">>) =>
+  const setReplyColumns = (id: string, columns: Partial<Pick<PostInPost, "createdAt" | "likeCount">>) =>
     mockContext.db.update(postsInPost).set(columns).where(eq(postsInPost.id, id));
 
   test("hot keeps the ranked reply order", async () => {
@@ -558,9 +570,10 @@ describe("postRouter", () => {
 
     const newPost = await postCaller.createPost({ title });
     const [firstId, secondId, thirdId] = await createReplies(newPost.id);
-    await setReplyColumns(firstId, { ranking: 0.1 });
-    await setReplyColumns(secondId, { ranking: -1 });
-    await setReplyColumns(thirdId, { ranking: 0 });
+    // With no likes a reply's ranking is its age, so the older a reply is the lower it ranks
+    await setReplyColumns(firstId, { createdAt: getAgedDate(3) });
+    await setReplyColumns(secondId, { createdAt: getAgedDate(1) });
+    await setReplyColumns(thirdId, { createdAt: getAgedDate(2) });
     const { items } = await postCaller.readPosts({ parentId: newPost.id, sortName: PostSortType.Hot });
 
     expect(items.map(({ id }) => id)).toStrictEqual([firstId, thirdId, secondId]);
@@ -624,14 +637,15 @@ describe("postRouter", () => {
   });
 
   // Six root posts with ties on the ranking and on the likes, so every page boundary below falls inside a tie. Each
-  // Sort Ends on the id, as PostSortTypePageSortMap names it, so the order is total
+  // Sort Ends on the id, as PostSortTypePageSortMap names it, so the order is total. A post is seeded by the likes and
+  // The age its ranking is computed from, so the ranking is the stored one
   const feedColumns = [
-    { likeCount: 2, ranking: 1 },
-    { likeCount: 1, ranking: 3 },
-    { likeCount: 2, ranking: 3 },
-    { likeCount: 2, ranking: 2 },
-    { likeCount: 0, ranking: 3 },
-    { likeCount: 1, ranking: 1 },
+    { age: 1, likeCount: 2 },
+    { age: 2, likeCount: 1 },
+    { age: 2, likeCount: 2 },
+    { age: 1, likeCount: 2 },
+    { age: 2, likeCount: 0 },
+    { age: 1, likeCount: 1 },
   ];
   const feedOrders = {
     [PostSortType.Hot]: (first: Pick<PostInPost, "id" | "ranking">, second: Pick<PostInPost, "id" | "ranking">) =>
@@ -649,8 +663,16 @@ describe("postRouter", () => {
       const feedPosts = await Promise.all(
         Array.from({ length: feedColumns.length }, () => postCaller.createPost({ title })),
       );
-      await Promise.all(feedPosts.map(({ id }, index) => setReplyColumns(id, takeOne(feedColumns, index))));
-      const seededPosts = feedPosts.map(({ id }, index) => ({ id, ...takeOne(feedColumns, index) }));
+      await Promise.all(
+        feedPosts.map(({ id }, index) => {
+          const { age, likeCount } = takeOne(feedColumns, index);
+          return setReplyColumns(id, { createdAt: getAgedDate(age), likeCount });
+        }),
+      );
+      const seededPosts = feedPosts.map(({ id }, index) => {
+        const { age, likeCount } = takeOne(feedColumns, index);
+        return { id, likeCount, ranking: getPostRanking(likeCount, getAgedDate(age)) };
+      });
       const firstPage = await postCaller.readPosts({ limit: 2, sortName });
       const secondPage = await postCaller.readPosts({ cursor: firstPage.nextCursor, limit: 2, sortName });
       const thirdPage = await postCaller.readPosts({ cursor: secondPage.nextCursor, limit: 2, sortName });

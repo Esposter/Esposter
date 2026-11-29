@@ -19,7 +19,7 @@ describe(createDerivedTriggerSql, () => {
 
   const insertPost = async (userId: string, values: { ancestorIds?: string[]; parentId?: string } = {}) => {
     const id = v7();
-    await mockDatabase.db.insert(postsInPost).values({ id, ranking: 0, userId, ...values });
+    await mockDatabase.db.insert(postsInPost).values({ id, userId, ...values });
     return id;
   };
   const readCounts = async (postId: string) =>
@@ -46,11 +46,6 @@ describe(createDerivedTriggerSql, () => {
 
   beforeAll(async () => {
     mockDatabase = await createMockDb();
-    // The statements the generator writes, applied to the migrated database the way a migration applies them
-    const statements = readDerivedDeclarations(postsInPost).flatMap((declaration) =>
-      createDerivedTriggerSql(getTableName(postsInPost), declaration),
-    );
-    await Promise.all(statements.map((statement) => mockDatabase.db.run(sql.raw(statement))));
   });
 
   afterEach(async () => {
@@ -59,6 +54,27 @@ describe(createDerivedTriggerSql, () => {
 
   afterAll(async () => {
     await mockDatabase.dispose();
+  });
+
+  // A migration that rebuilds a table drops the triggers on it, so the migrated database must hold exactly the triggers
+  // The template writes, and a rebuild that leaves one out fails here
+  test("the migrated database holds exactly the triggers the template writes", async () => {
+    expect.hasAssertions();
+
+    const tableNames = [getTableName(postsInPost), getTableName(likesInPost)];
+    const migratedTriggers = await mockDatabase.db.all<{ sql: string }>(
+      sql`select sql from sqlite_master where type = 'trigger' and tbl_name in (${sql.join(
+        tableNames.map((tableName) => sql`${tableName}`),
+        sql`, `,
+      )})`,
+    );
+    const writtenTriggers = readDerivedDeclarations(postsInPost).flatMap((declaration) =>
+      createDerivedTriggerSql(getTableName(postsInPost), declaration),
+    );
+
+    expect(migratedTriggers.map(({ sql: statement }) => statement).toSorted()).toStrictEqual(
+      writtenTriggers.map((statement) => statement.replace(/;$/u, "")).toSorted(),
+    );
   });
 
   test("a revived vote moves the count of its post by its value", async () => {

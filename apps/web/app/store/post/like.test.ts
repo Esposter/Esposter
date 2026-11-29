@@ -36,8 +36,10 @@ describe(useLikeStore, () => {
   test("lands a vote on the feed's copy and the post page's copy of one post", async () => {
     expect.hasAssertions();
 
-    trpcMsw.like.createLike.mutation(() => like);
-    trpcMsw.post.readPostCounts.query(() => [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }]);
+    trpcMsw.like.createLike.mutation(() => ({
+      like,
+      postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }],
+    }));
     const postStore = usePostStore();
     const { items } = storeToRefs(postStore);
     const { readItems, readPostPage } = postStore;
@@ -51,26 +53,27 @@ describe(useLikeStore, () => {
 
     createLike({ postId, value: 1 });
 
-    // The count is read once the vote is kept, so the count showing the vote means the vote's row has arrived too
+    // The count comes with the vote's answer, so the count showing the vote means the vote's row has arrived too
     await until(() => takeOne(items.value).likeCount).toBe(like.value);
     expect(takeOne(items.value).viewerLike?.value).toBe(like.value);
     expect(currentPost.value?.viewerLike?.value).toBe(like.value);
     expect(currentPost.value?.likeCount).toBe(like.value);
   });
 
-  // A vote the server refuses is taken back by its entry dropping, so the post shows no vote once the refusal lands.
-  // The count is read back all the same, since another viewer's vote may have moved it
-  test("draws no vote on a post whose vote the server refuses, and reads its count back", async () => {
+  // A vote the server refuses is taken back by its entry dropping, so the post shows no vote once the refusal lands. A
+  // Refused vote moves no count, so the count the post held stands
+  test("draws no vote on a post whose vote the server refuses, and moves no count", async () => {
     expect.hasAssertions();
 
     trpcMsw.like.createLike.mutation(() => {
       throw TEST_TRPC_ERROR;
     });
-    trpcMsw.post.readPostCounts.query(() => [{ commentCount: 0, id: postId, likeCount: 3, version: 1 }]);
     const postStore = usePostStore();
     const { items } = storeToRefs(postStore);
     const { readItems, readPostPage } = postStore;
-    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
+    await readItems(() =>
+      Promise.resolve(readPostPage({ items: [createPost({ id: postId, likeCount: 3 })], nextCursor: "" })),
+    );
     const likeStore = useLikeStore();
     const { createLike } = likeStore;
 
@@ -79,7 +82,7 @@ describe(useLikeStore, () => {
     expect(takeOne(items.value).viewerLike?.value).toBe(1);
     await until(() => takeOne(items.value).viewerLike).toBeUndefined();
     expect(takeOne(items.value).viewerLike).toBeUndefined();
-    await until(() => takeOne(items.value).likeCount).toBe(3);
+    expect(takeOne(items.value).likeCount).toBe(3);
   });
 
   // A removed vote is the server's tombstone, which the view leaves out, so the post reads as having no vote of the
@@ -87,17 +90,15 @@ describe(useLikeStore, () => {
   test("draws a removed vote as no vote, at the tombstone's version", async () => {
     expect.hasAssertions();
 
-    // The count the server holds follows the vote, so the count shows when each answer has landed
-    let likeCount = 0;
-    trpcMsw.like.createLike.mutation(() => {
-      likeCount = like.value;
-      return like;
-    });
-    trpcMsw.like.deleteLike.mutation(() => {
-      likeCount = 0;
-      return { ...like, deletedAt: new Date(0), version: 1 };
-    });
-    trpcMsw.post.readPostCounts.query(() => [{ commentCount: 0, id: postId, likeCount, version: 2 }]);
+    // Each answer carries the count its write left, so the count shows with the answer that moved it
+    trpcMsw.like.createLike.mutation(() => ({
+      like,
+      postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }],
+    }));
+    trpcMsw.like.deleteLike.mutation(() => ({
+      like: { ...like, deletedAt: new Date(0), version: 1 },
+      postCounts: [{ commentCount: 0, id: postId, likeCount: 0, version: 2 }],
+    }));
     const postStore = usePostStore();
     const { items } = storeToRefs(postStore);
     const { readItems, readPostPage } = postStore;

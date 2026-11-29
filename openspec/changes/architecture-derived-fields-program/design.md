@@ -256,11 +256,11 @@ Each item below is a question the build answers. The outcome named under it is t
 | `packages/db-schema/src/schema/message/callSessionsInMessage.ts`             | records `threadRootId` as an input                                                          |
 | `packages/db-schema/src/schema/achievement/userAchievementsInAchievement.ts` | declares `amount`                                                                           |
 | `packages/shared/src/services/post/getPostRanking.ts`                        | the definition the ranking expression must equal, kept as the parity test's oracle          |
-| `apps/web/server/services/post/updateLikeRanking.ts`                         | removed; the ranking is stored from its inputs                                              |
+| the vote's separate ranking statement, in `apps/web/server/services/post/`   | removed; the ranking is stored from its inputs                                              |
 | `apps/web/server/trpc/routers/like.ts`                                       | the vote writes, which lose their count arithmetic and answer with the derived values       |
 | `apps/web/server/trpc/routers/post.ts`                                       | the comment writes, which lose their ancestor arithmetic and answer with the derived values |
 | `apps/web/server/services/post/tombstonePostSubtree.ts`                      | removes the subtree; the triggers move the ancestors per removed row                        |
-| `apps/jobs/src/services/account/computePostRankingUpdates.ts`                | removed; the ranking follows its inputs without a job                                       |
+| the account job's ranking recompute, in `apps/jobs/src/services/account/`    | removed; the ranking follows its inputs without a job                                       |
 | `apps/web/server/services/message/createUserMessage.ts`                      | the write path that moves a mention count across the store boundary                         |
 | `apps/web/server/services/resource/incrementResourceViewCount.ts`            | the counter step for a view                                                                 |
 | `apps/web/server/services/storage/reserveStorageBytes.ts`                    | the counter step for stored bytes                                                           |

@@ -124,7 +124,7 @@ The writers that confirm them:
 - `posts.commentCount` steps `+1` over the reply's ancestors and `-` the removed subtree (`apps/web/server/trpc/routers/post.ts`).
 - `posts.likeCount` steps by the vote's value and by the difference of a changed vote (`apps/web/server/trpc/routers/like.ts`).
 - `rooms.lastMessageAt` is the maximum of the room object's message clock, written to D1 by the room object (`apps/realtime/src/durableObjects/RoomObject.ts`).
-- `posts.ranking` is `getPostRanking` of the like count and the post's creation time, written at insert and by `updateLikeRanking`.
+- `posts.ranking` is `getPostRanking` of the like count and the post's creation time. The table stores it as a generated column, so no write names it.
 - `posts.depth` is the parent's depth plus one, and `posts.ancestorIds` is the parent's ancestors plus the parent, both written at insert.
 - `apiKeys.requestCount` and `apiKeys.remaining` are written by the api-key library's guarded rate-limit update, which steps them and resets them from the refill. That writer is a library outside this repository's write path, so the counters are read against its step.
 - `resourceActivities.publishVersion` is copied from the publication's version by the publish batch.

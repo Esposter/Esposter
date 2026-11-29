@@ -143,18 +143,27 @@ describe(deleteAccountHandler, () => {
     );
   });
 
-  // A post's like count is the sum of its likes, so the erased person's like leaves it with the row that holds it, and
-  // The ranking the count is stored under follows it
-  test("recounts a post's likes and ranking without the erased person's like", async () => {
+  // A post's counts are its likes and the replies beneath it, and the ranking is stored from its like count. The erase
+  // Moves each count by what the row takes with it, through the triggers the cascade fires. Each count then
+  // Holds the value a recount of the rows left would give
+  test("an account erase leaves every aggregate at its recomputation", async () => {
     expect.hasAssertions();
 
     const userId = v7();
     const otherUserId = v7();
     const friendUserId = v7();
     await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId), createUser(friendUserId)]);
-    const post = takeOne(
-      await mockDb.insert(postsInPost).values({ likeCount: 2, ranking: 0, userId: otherUserId }).returning(),
+    const post = takeOne(await mockDb.insert(postsInPost).values({ userId: otherUserId }).returning());
+    const comment = takeOne(
+      await mockDb
+        .insert(postsInPost)
+        .values({ ancestorIds: [post.id], depth: 1, parentId: post.id, userId })
+        .returning(),
     );
+    await mockDb.insert(postsInPost).values([
+      { ancestorIds: [post.id, comment.id], depth: 2, parentId: comment.id, userId: otherUserId },
+      { ancestorIds: [post.id], depth: 1, parentId: post.id, userId: otherUserId },
+    ]);
     await mockDb.insert(likesInPost).values([
       { postId: post.id, userId, value: 1 },
       { postId: post.id, userId: friendUserId, value: 1 },
@@ -164,39 +173,14 @@ describe(deleteAccountHandler, () => {
 
     await expect(
       mockDb
-        .select({ likeCount: postsInPost.likeCount, ranking: postsInPost.ranking })
+        .select({
+          commentCount: postsInPost.commentCount,
+          likeCount: postsInPost.likeCount,
+          ranking: postsInPost.ranking,
+        })
         .from(postsInPost)
         .where(eq(postsInPost.id, post.id)),
-    ).resolves.toStrictEqual([{ likeCount: 1, ranking: getPostRanking(1, post.createdAt) }]);
-  });
-
-  // A post's comment count is the replies beneath it: the erased comment and every reply beneath it leave the count,
-  // And The reply that stays beneath the post stays in it
-  test("recounts a post's comments without the erased person's comment or the replies beneath it", async () => {
-    expect.hasAssertions();
-
-    const userId = v7();
-    const otherUserId = v7();
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
-    const post = takeOne(
-      await mockDb.insert(postsInPost).values({ commentCount: 3, ranking: 0, userId: otherUserId }).returning(),
-    );
-    const comment = takeOne(
-      await mockDb
-        .insert(postsInPost)
-        .values({ ancestorIds: [post.id], depth: 1, parentId: post.id, ranking: 0, userId })
-        .returning(),
-    );
-    await mockDb.insert(postsInPost).values([
-      { ancestorIds: [post.id, comment.id], depth: 2, parentId: comment.id, ranking: 0, userId: otherUserId },
-      { ancestorIds: [post.id], depth: 1, parentId: post.id, ranking: 0, userId: otherUserId },
-    ]);
-
-    await sweep(userId);
-
-    await expect(
-      mockDb.select({ commentCount: postsInPost.commentCount }).from(postsInPost).where(eq(postsInPost.id, post.id)),
-    ).resolves.toStrictEqual([{ commentCount: 1 }]);
+    ).resolves.toStrictEqual([{ commentCount: 1, likeCount: 1, ranking: getPostRanking(1, post.createdAt) }]);
   });
 
   test("a second run over a finished sweep finds nothing and succeeds", async () => {

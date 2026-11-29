@@ -15,11 +15,19 @@ import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSq
 import { createNameSchema } from "#src/services/shared/createNameSchema";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
+import { POST_RANKING_AGE_PER_ORDER_OF_MAGNITUDE_MS, POST_RANKING_EPOCH_MS } from "@esposter/shared";
 import { sql } from "drizzle-orm";
 import { check, index, integer, real, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
+
+// The ranking the server stores, written in SQL over the row's own count and creation time. It is the expression
+// `getPostRanking` computes, and the parity test holds the two to each other on a grid. SQLite's one-argument `log` is
+// The base-10 logarithm, which D1 accepts where `log10` it refuses
+const RANKING_SQL = sql.raw(
+  `sign("likeCount") * log(max(abs("likeCount"), 1)) + max(0, "createdAt" - ${POST_RANKING_EPOCH_MS}) / ${POST_RANKING_AGE_PER_ORDER_OF_MAGNITUDE_MS}.0`,
+);
 
 export const postsInPost = sqliteTable(
   "posts",
@@ -63,7 +71,7 @@ export const postsInPost = sqliteTable(
     parentId: text().references((): AnySQLiteColumn => postsInPost.id, { onDelete: "cascade" }),
     ranking: derived(
       { inputs: ["createdAt", "likeCount"], kind: DerivedKind.Function, prediction: DerivedPrediction.AnswerOnly },
-      real().notNull(),
+      real().notNull().generatedAlwaysAs(RANKING_SQL, { mode: "stored" }),
     ),
     title: text().notNull().default(""),
     userId: text()
