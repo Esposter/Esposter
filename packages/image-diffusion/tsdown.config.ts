@@ -1,7 +1,35 @@
 import type { UserConfig } from "tsdown";
 
+import { FLOW_MATCHING_SHIFT, LATENT_CHANNELS, LORA_SLOT_RANK } from "#src/constants";
+import { SessionTensor } from "#src/models/SessionTensor";
 import { getTsdownConfiguration } from "@esposter/configuration";
+import { generateBarrels } from "@esposter/configuration/generate-barrels";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { mergeConfig } from "tsdown";
 
-const tsdownConfiguration: UserConfig = getTsdownConfiguration();
+// The values the converter reads beside the TypeScript constants, written by each build into the committed file the
+// Converter's constants read, so the two sides read the same numbers and tensor names
+const writeContract = (packageDirectory: string): void => {
+  const directory = join(packageDirectory, "src", "generated", "contract");
+  mkdirSync(directory, { recursive: true });
+  const contract = {
+    flowMatchingShift: FLOW_MATCHING_SHIFT,
+    latentChannels: LATENT_CHANNELS,
+    loraSlotRank: LORA_SLOT_RANK,
+    tensorNames: SessionTensor,
+  };
+  writeFileSync(join(directory, "contract.json"), `${JSON.stringify(contract, null, 2)}\n`);
+};
+
+const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfiguration(), {
+  hooks: {
+    // The hook replaces the base's, so it writes the contract first and then the barrels the base would have written
+    "build:prepare": ({ options: { cwd } }) => {
+      writeContract(cwd);
+      generateBarrels(cwd);
+    },
+  },
+});
 
 export default tsdownConfiguration;

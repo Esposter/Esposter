@@ -1,0 +1,14 @@
+{
+  "flowMatchingShift": 3,
+  "latentChannels": 16,
+  "loraSlotRank": 48,
+  "tensorNames": {
+    "AttentionMask": "attention_mask",
+    "Image": "image",
+    "InputIds": "input_ids",
+    "Latent": "latent",
+    "PromptEmbeds": "prompt_embeds",
+    "Timestep": "timestep",
+    "Velocity": "velocity"
+  }
+}
