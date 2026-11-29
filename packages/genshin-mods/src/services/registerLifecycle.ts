@@ -102,8 +102,10 @@ export const registerLifecycle = (on: On, typeSafeKey: string): void => {
     if (isVeilEnabled) sections.push({ id: VEIL_SECTION_ID, scope: "session", text: VEIL_SYSTEM_SECTION });
     return { sections };
   });
+  // The flag tracks the main conversation alone: a subagent's turn neither sets it
+  // Nor clears it, since its end returns before the clear in turn.complete
   on("turn.start", (_$, e, next) => {
-    turnState.isTurnRunning = true;
+    if (e.agentId === undefined) turnState.isTurnRunning = true;
     return next(e);
   });
   // The cache's lifetime runs from the request that read or wrote it, so each of the main conversation's requests
