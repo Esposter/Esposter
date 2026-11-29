@@ -46,7 +46,6 @@ Each is a copy the code could be read instead of. Each needs a call, or belongs 
 - `genshinExitGates.test.ts` — the progress report carries copies of the phase gate clauses from the `genshin-phases` design. Reading the design at run time binds the report to a folder that archives. Owner call.
 - `packageInventories.test.ts` — the member tables in `AGENTS.md` and `README.md` hold each path by hand. Generated tables would drop the copy. Owner call.
 - `openspecIndexes.test.ts`, `skillDocs.test.ts` — hand-written indexes held equal to their folders by a test. A generated index, or the prose kept as it is. Owner call.
-- `aiScripts.test.ts` — the `package-scripts` catalogue rows are held equal to the root `ai:` scripts. Owner call, as above.
 - `apps/infra/docs/cloudflare/naming-conventions.md` — the Environment and Asset type tables restate the `CloudflareEnvironment` and `CloudflareAssetType` tokens by hand, beside the meanings the code does not hold. Keeping the convention readable in the doc or pointing at the models is the owner's call.
 - `childProcessImport.test.ts` — the child-process ban is spelled twice in `oxlint/importRestrictions.ts`. One pattern if the rule accepts it (the `oxlint` skill).
 - `nuxtModuleNames.test.ts` — `MODULE_NAME` is kept equal to the manifest name, because a runtime file cannot import the manifest. A build-time define could carry the value instead (the `build` skill).
