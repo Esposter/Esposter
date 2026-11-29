@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 describe(getHostedAssetKeysSource, () => {
   const fixtureName = "Fixture";
   const lockFileName = "fixtureLock.json";
+
   test("nests a name by its segments, keeping a name that prefixes others under self and quoting a numeric segment", () => {
     expect.hasAssertions();
 

@@ -170,7 +170,7 @@ describe("datasetRouter", () => {
       { name: SurveyResponseDatasetColumnName.SubmittedAt, type: ColumnType.String },
     ]);
     expect(dataset.rows).toStrictEqual([
-      { [SurveyResponseDatasetColumnName.SubmittedAt]: "answer", submittedAt_: submittedAt },
+      { submittedAt_: submittedAt, [SurveyResponseDatasetColumnName.SubmittedAt]: "answer" },
     ]);
   });
 
