@@ -32,13 +32,13 @@ describe(checkScreenIdsUnderBars, () => {
 
     const means = new Map([
       ["quest-screen-details", 0.7],
-      ["quest-screen-list", 2.11],
+      ["quest-screen-list", 1.1],
       ["quest-screen", 0.5],
     ]);
 
     expect(checkScreenIdsUnderBars("quest", parityIds, means, approvals)).toStrictEqual({
       name: "screen quest: every parity id under its bar",
-      notes: ["quest-screen-list scores 2.11%, not under its 1% bar"],
+      notes: ["quest-screen-list scores 1.1%, not under its 1% bar"],
       state: GenshinExitCheckState.NotMet,
     });
   });

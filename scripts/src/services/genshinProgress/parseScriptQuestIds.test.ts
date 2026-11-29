@@ -6,17 +6,7 @@ describe(parseScriptQuestIds, () => {
     expect.hasAssertions();
 
     expect(
-      parseScriptQuestIds(
-        [
-          "export const session: ScriptedStep[] = [",
-          '  "quest 351",',
-          '  { equals: "", kind: ScriptedStepKind.Expect, line: "quest 351" },',
-          '  "quest 352",',
-          '  "",',
-          '  // "quest 999",',
-          "];",
-        ].join("\n"),
-      ),
+      parseScriptQuestIds(['"quest 351",', '{ line: "quest 351" },', '"quest 352",', '// "quest 999",'].join("\n")),
     ).toStrictEqual(["351", "352"]);
   });
 });

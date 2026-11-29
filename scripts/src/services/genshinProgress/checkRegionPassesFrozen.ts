@@ -10,7 +10,6 @@ const PASS_ROW_REGEX = new RegExp(
   String.raw`^\| (?<pass>[A-Za-z]+) \| .* \| (?<held>${HELD_YES}|${HELD_NO}) \|$`,
   "gmu",
 );
-
 // A region's passes are frozen when every pass in the run's order holds on every reading. A pass with a reading that
 // Does not hold fails, as does one with no row unless its scene may not owe it. A missing optional pass leaves the
 // Check not measurable, since the report does not say whether it was owed. A region with no passes component

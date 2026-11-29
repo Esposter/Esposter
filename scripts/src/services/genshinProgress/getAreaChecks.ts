@@ -18,9 +18,9 @@ export const getAreaChecks = (area: GenshinArea, exit: GenshinExitReadings): Gen
     case ComputeKind.Scene:
       return [];
     case ComputeKind.Region:
-      return [checkRegionPassesFrozen(area.folder, exit.passReports.get(area.folder))];
+      return [checkRegionPassesFrozen(area.folder, exit.folderPassReportMap.get(area.folder))];
     case ComputeKind.Screen:
-      return [checkScreenIdsUnderBars(area.folder, area.parityIds, exit.means, exit.approvals)];
+      return [checkScreenIdsUnderBars(area.folder, area.parityIds, exit.parityIdMeanMap, exit.parityIdApprovalMap)];
     default:
       return exhaustiveGuard(area.kind);
   }

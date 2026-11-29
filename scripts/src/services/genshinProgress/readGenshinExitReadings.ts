@@ -10,11 +10,8 @@ import { getParityPassesPath } from "#src/services/genshinParity/passes/getParit
 import { DEFAULT_APPROVAL, PARITY_SCORES_PATH } from "#src/services/genshinParity/reference/constants";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { parseGameDataKeyList } from "#src/services/genshinProgress/parseGameDataKeyList";
-import { existsSync } from "node:fs";
+import { readReport } from "#src/services/genshinProgress/readReport";
 import { readFile } from "node:fs/promises";
-
-// A report's text, empty while the report has not been written
-const readReport = (path: string): Promise<string> => (existsSync(path) ? readFile(path, "utf8") : Promise.resolve(""));
 
 // Every reading the exit checks take, each read once off the working tree: the committed scores, every reference's bar,
 // The passes report of each region whose folder names a component, and the lock beside the key list the world reads
@@ -32,12 +29,12 @@ export const readGenshinExitReadings = async (areas: readonly GenshinArea[]): Pr
     regionComponents.map(async (component) => [component, await readReport(getParityPassesPath(component))] as const),
   );
   return {
-    approvals: new Map(
+    folderPassReportMap: new Map(passReports),
+    lockKeys: { indexes: Object.keys(lock.indexes), objects: Object.keys(lock.objects) },
+    parityIdApprovalMap: new Map(
       Object.entries(ParityReferenceMap).map(([id, { approval }]) => [id, approval ?? DEFAULT_APPROVAL] as const),
     ),
-    lockKeys: { indexes: Object.keys(lock.indexes), objects: Object.keys(lock.objects) },
-    means: getReportMeans(scoresReport),
-    passReports: new Map(passReports),
+    parityIdMeanMap: getReportMeans(scoresReport),
     requiredKeys: parseGameDataKeyList(keyList),
   };
 };

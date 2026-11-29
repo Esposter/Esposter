@@ -9,7 +9,7 @@ describe(checkRegionPassesFrozen, () => {
     expect.hasAssertions();
 
     const report = PARITY_PASS_ORDER.filter((pass) => !GENSHIN_OPTIONAL_PASSES.includes(pass))
-      .map((pass) => `| ${pass} |  | 0 | 0 |  | ${HELD_YES} |`)
+      .map((pass) => `| ${pass} |  | ${HELD_YES} |`)
       .join("\n");
 
     expect(checkRegionPassesFrozen("mondstadt", report)).toStrictEqual({

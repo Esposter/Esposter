@@ -8,7 +8,6 @@ import { readRoadmapPhaseHeading } from "#src/services/genshinProgress/readRoadm
 const ITEM_REGEX = /^- \[(?<mark>[ x])\] /u;
 // The quest an item names, as a whole word
 const QUEST_REGEX = new RegExp(String.raw`\b${QUEST_ID_PATTERN}\b`, "u");
-
 // The roadmap's items, each with the phase its heading names, whether it is ticked and the quest it names, and the name
 // Of every phase
 export const parseRoadmapItems = (text: string): GenshinRoadmapReading => {
@@ -18,6 +17,7 @@ export const parseRoadmapItems = (text: string): GenshinRoadmapReading => {
   for (const line of text.split("\n")) {
     const heading = readRoadmapPhaseHeading(line);
     const mark = ITEM_REGEX.exec(line)?.groups?.mark;
+    // Any other level-two heading ends the phase, so a checkbox under no phase heading is an item of no phase
     if (heading !== undefined) {
       phase = heading.phase;
       names.set(phase, heading.name);

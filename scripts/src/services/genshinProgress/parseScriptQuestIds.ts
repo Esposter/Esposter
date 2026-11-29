@@ -5,7 +5,6 @@ import { QUEST_ID_PATTERN } from "#src/services/genshinProgress/constants";
 // Template holds
 const QUEST_LINE_REGEX = new RegExp(String.raw`(?<quote>["'\x60])${QUEST_ID_PATTERN}\k<quote>`, "gu");
 const COMMENT_LINE_REGEX = /^\s*\/\//u;
-
 // The quest ids a script's text names, each once, in the order the script names them
 export const parseScriptQuestIds = (text: string): string[] => {
   const code = text

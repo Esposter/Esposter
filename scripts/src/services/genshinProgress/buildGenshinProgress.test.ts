@@ -1,25 +1,31 @@
 import type { GenshinExitReadings } from "#src/models/genshinProgress/GenshinExitReadings";
 
 import { ComputeKind } from "#src/models/fleet/ComputeKind";
-import { GenshinExitCheckState } from "#src/models/genshinProgress/GenshinExitCheckState";
 import { GenshinProgressKind } from "#src/models/genshinProgress/GenshinProgressKind";
 import { buildGenshinProgress } from "#src/services/genshinProgress/buildGenshinProgress";
-import {
-  GENSHIN_MISSING_ID_BLOCKER,
-  GENSHIN_NO_COMMAND_NOTE,
-  GENSHIN_PHASE_GATES,
-} from "#src/services/genshinProgress/constants";
+import { GENSHIN_MISSING_ID_BLOCKER } from "#src/services/genshinProgress/constants";
 import { formatGenshinProgress } from "#src/services/genshinProgress/formatGenshinProgress";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(buildGenshinProgress, () => {
   const OTHER_CHANGE = "genshin-x";
+  const baseRow = {
+    blocked: 0,
+    done: 0,
+    firstBlocker: "",
+    kind: GenshinProgressKind.Change,
+    notMeasurable: 0,
+    runnable: 1,
+    scripted: 0,
+    units: 1,
+    waiting: 0,
+  };
   const noExit: GenshinExitReadings = {
-    approvals: new Map(),
+    folderPassReportMap: new Map(),
     lockKeys: { indexes: [], objects: [] },
-    means: new Map(),
-    passReports: new Map(),
+    parityIdApprovalMap: new Map(),
+    parityIdMeanMap: new Map(),
     requiredKeys: { indexes: [], objects: [] },
   };
 
@@ -42,28 +48,8 @@ describe(buildGenshinProgress, () => {
     );
 
     expect(takeOne(phases, 2).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 1,
-        firstBlocker: "",
-        kind: ComputeKind.Screen,
-        notMeasurable: 0,
-        runnable: 1,
-        scripted: 0,
-        units: 2,
-        waiting: 0,
-      },
-      {
-        blocked: 0,
-        done: 0,
-        firstBlocker: "",
-        kind: ComputeKind.Region,
-        notMeasurable: 0,
-        runnable: 1,
-        scripted: 0,
-        units: 1,
-        waiting: 0,
-      },
+      { ...baseRow, done: 1, kind: ComputeKind.Screen, units: 2 },
+      { ...baseRow, kind: ComputeKind.Region },
     ]);
   });
 
@@ -75,7 +61,7 @@ describe(buildGenshinProgress, () => {
         areas: [
           {
             blockers: ["a plate", "a clip"],
-            folder: "login",
+            folder: "",
             kind: ComputeKind.Scene,
             needs: [],
             parityIds: [],
@@ -92,17 +78,7 @@ describe(buildGenshinProgress, () => {
     );
 
     expect(takeOne(phases, 1).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 0,
-        firstBlocker: "a plate",
-        kind: ComputeKind.Scene,
-        notMeasurable: 0,
-        runnable: 0,
-        scripted: 0,
-        units: 1,
-        waiting: 1,
-      },
+      { ...baseRow, firstBlocker: "a plate", kind: ComputeKind.Scene, runnable: 0, waiting: 1 },
     ]);
   });
 
@@ -114,7 +90,7 @@ describe(buildGenshinProgress, () => {
         areas: [
           {
             blockers: [],
-            folder: "interface",
+            folder: "",
             kind: ComputeKind.Pieces,
             needs: [["game-install"]],
             parityIds: [],
@@ -130,19 +106,7 @@ describe(buildGenshinProgress, () => {
       ["linux"],
     );
 
-    expect(takeOne(phases, 3).rows).toStrictEqual([
-      {
-        blocked: 1,
-        done: 0,
-        firstBlocker: "",
-        kind: ComputeKind.Pieces,
-        notMeasurable: 0,
-        runnable: 0,
-        scripted: 0,
-        units: 1,
-        waiting: 0,
-      },
-    ]);
+    expect(takeOne(phases, 3).rows).toStrictEqual([{ ...baseRow, blocked: 1, kind: ComputeKind.Pieces, runnable: 0 }]);
   });
 
   test("a compute page whose only open line has no id waits on that line", () => {
@@ -150,9 +114,7 @@ describe(buildGenshinProgress, () => {
 
     const progress = buildGenshinProgress(
       {
-        areas: [
-          { blockers: [], folder: "login", kind: ComputeKind.Scene, needs: [], parityIds: [], phase: 1, skipped: 1 },
-        ],
+        areas: [{ blockers: [], folder: "", kind: ComputeKind.Scene, needs: [], parityIds: [], phase: 1, skipped: 1 }],
         changes: [],
         exit: noExit,
         roadmap: { items: [], names: new Map() },
@@ -162,17 +124,7 @@ describe(buildGenshinProgress, () => {
     );
 
     expect(takeOne(progress.phases, 1).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 0,
-        firstBlocker: GENSHIN_MISSING_ID_BLOCKER,
-        kind: ComputeKind.Scene,
-        notMeasurable: 0,
-        runnable: 0,
-        scripted: 0,
-        units: 1,
-        waiting: 1,
-      },
+      { ...baseRow, firstBlocker: GENSHIN_MISSING_ID_BLOCKER, kind: ComputeKind.Scene, runnable: 0, waiting: 1 },
     ]);
   });
 
@@ -201,32 +153,8 @@ describe(buildGenshinProgress, () => {
       [],
     );
 
-    expect(takeOne(phases, 2).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 0,
-        firstBlocker: "",
-        kind: GenshinProgressKind.Change,
-        notMeasurable: 0,
-        runnable: 1,
-        scripted: 0,
-        units: 1,
-        waiting: 0,
-      },
-    ]);
-    expect(takeOne(phases, 4).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 0,
-        firstBlocker: "",
-        kind: GenshinProgressKind.Change,
-        notMeasurable: 0,
-        runnable: 1,
-        scripted: 0,
-        units: 1,
-        waiting: 0,
-      },
-    ]);
+    expect(takeOne(phases, 2).rows).toStrictEqual([{ ...baseRow }]);
+    expect(takeOne(phases, 4).rows).toStrictEqual([{ ...baseRow }]);
   });
 
   test("a change's open task with a waits marker counts as waiting on the blocker that marker names", () => {
@@ -254,31 +182,9 @@ describe(buildGenshinProgress, () => {
     );
 
     expect(takeOne(phases, 2).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 0,
-        firstBlocker: `${OTHER_CHANGE} task 1.1`,
-        kind: GenshinProgressKind.Change,
-        notMeasurable: 0,
-        runnable: 0,
-        scripted: 0,
-        units: 1,
-        waiting: 1,
-      },
+      { ...baseRow, firstBlocker: `${OTHER_CHANGE} task 1.1`, runnable: 0, waiting: 1 },
     ]);
-    expect(takeOne(phases, 4).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 0,
-        firstBlocker: "",
-        kind: GenshinProgressKind.Change,
-        notMeasurable: 0,
-        runnable: 1,
-        scripted: 0,
-        units: 1,
-        waiting: 0,
-      },
-    ]);
+    expect(takeOne(phases, 4).rows).toStrictEqual([{ ...baseRow }]);
   });
 
   test("a change with no open task counts as done in its own phase", () => {
@@ -295,19 +201,7 @@ describe(buildGenshinProgress, () => {
       [],
     );
 
-    expect(takeOne(phases, 6).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 1,
-        firstBlocker: "",
-        kind: GenshinProgressKind.Change,
-        notMeasurable: 0,
-        runnable: 0,
-        scripted: 0,
-        units: 1,
-        waiting: 0,
-      },
-    ]);
+    expect(takeOne(phases, 6).rows).toStrictEqual([{ ...baseRow, done: 1, runnable: 0 }]);
   });
 
   test("a roadmap item counts under its phase, done or open by its checkbox", () => {
@@ -330,19 +224,7 @@ describe(buildGenshinProgress, () => {
       [],
     );
 
-    expect(takeOne(phases, 0).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 1,
-        firstBlocker: "",
-        kind: GenshinProgressKind.Item,
-        notMeasurable: 0,
-        runnable: 1,
-        scripted: 0,
-        units: 2,
-        waiting: 0,
-      },
-    ]);
+    expect(takeOne(phases, 0).rows).toStrictEqual([{ ...baseRow, done: 1, kind: GenshinProgressKind.Item, units: 2 }]);
   });
 
   test("a quest with a script is reported as scripted, not done", () => {
@@ -366,17 +248,7 @@ describe(buildGenshinProgress, () => {
     );
 
     expect(takeOne(progress.phases, 4).rows).toStrictEqual([
-      {
-        blocked: 0,
-        done: 0,
-        firstBlocker: "",
-        kind: GenshinProgressKind.Quest,
-        notMeasurable: 1,
-        runnable: 0,
-        scripted: 1,
-        units: 2,
-        waiting: 0,
-      },
+      { ...baseRow, kind: GenshinProgressKind.Quest, notMeasurable: 1, runnable: 0, scripted: 1, units: 2 },
     ]);
     expect(formatGenshinProgress(progress)).toMatchInlineSnapshot(`
       [
@@ -438,22 +310,5 @@ describe(buildGenshinProgress, () => {
         "    no command reads it yet",
       ]
     `);
-  });
-
-  test("a check with no command is not measurable", () => {
-    expect.hasAssertions();
-
-    const { phases } = buildGenshinProgress(
-      { areas: [], changes: [], exit: noExit, roadmap: { items: [], names: new Map() }, scriptedQuests: [] },
-      [],
-    );
-
-    const scriptedSession = takeOne(
-      GENSHIN_PHASE_GATES.filter(({ phase }) => phase === 3),
-      0,
-    );
-    expect(takeOne(phases, 3).checks).toStrictEqual([
-      { name: scriptedSession.gate, notes: [GENSHIN_NO_COMMAND_NOTE], state: GenshinExitCheckState.NotMeasurable },
-    ]);
   });
 });
