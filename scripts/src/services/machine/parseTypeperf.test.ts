@@ -22,4 +22,13 @@ The command completed successfully.
 
     expect(parseTypeperf(output)).toBeUndefined();
   });
+
+  test("reads none when the data row's counters are blank", () => {
+    expect.hasAssertions();
+
+    const output = String.raw`"(PDH-CSV 4.0) (Pacific Daylight Time)(420)","\\DESKTOP-ABC\GPU Engine(engtype_3D)\Utilization Percentage"
+"10/09/2026 14:05:03.123",""`;
+
+    expect(parseTypeperf(output)).toBeUndefined();
+  });
 });

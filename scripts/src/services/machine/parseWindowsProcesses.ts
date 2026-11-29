@@ -6,7 +6,7 @@ import { normalizeProcessName } from "#src/services/machine/normalizeProcessName
 // One process per row, as the PowerShell listing prints it: `pid|parent|name|CPU ticks|executable|command line`. The
 // Command line comes last so a `|` inside it stays part of it. A row that is not a process is skipped
 const ROW_REGEX =
-  /^(?<processId>\d+)\|(?<parentProcessId>\d+)\|(?<name>[^|]+)\|(?<cpuTicks>\d+)\|(?<memory>[^|]*)\|(?<commandLine>.*)$/u;
+  /^(?<processId>\d+)\|(?<parentProcessId>\d+)\|(?<name>[^|]+)\|(?<cpuTicks>\d+)\|(?<executablePath>[^|]*)\|(?<commandLine>.*)$/u;
 
 export const parseWindowsProcesses = (output: string): WindowsProcess[] =>
   output.split("\n").flatMap((line) => {

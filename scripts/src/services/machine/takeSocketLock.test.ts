@@ -1,17 +1,15 @@
+import { createSocketPath } from "#src/services/machine/createSocketPath.test";
+import { createWaitingAnnouncer } from "#src/services/machine/createWaitingAnnouncer.test";
+import { removeSocketFiles } from "#src/services/machine/removeSocketFiles.test";
 import { takeSocketLock } from "#src/services/machine/takeSocketLock";
-import { noop, SITE_NAME } from "@esposter/shared";
+import { noop } from "@esposter/shared";
 import { spawn } from "@esposter/shared-node/child-process";
 import { once } from "node:events";
-import { existsSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterEach, assert, describe, expect, test, vi } from "vitest";
+import { existsSync } from "node:fs";
+import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(takeSocketLock, () => {
-  const SOCKET_PATH =
-    process.platform === "win32"
-      ? `\\\\.\\pipe\\${SITE_NAME.toLowerCase()}-take-socket-lock-${process.pid}`
-      : join(tmpdir(), `take-socket-lock-${process.pid}.sock`);
+  const SOCKET_PATH = createSocketPath("take-socket-lock");
   const TAKEOVER_PATH = `${SOCKET_PATH}.takeover`;
 
   // A child process listening at the path, returned once it is listening
@@ -26,12 +24,12 @@ describe(takeSocketLock, () => {
     return holder;
   };
 
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+  });
+
   afterEach(() => {
-    // A socket a killed holder left is a file on POSIX, which no release of this test's own removes
-    if (process.platform !== "win32") {
-      rmSync(SOCKET_PATH, { force: true });
-      rmSync(TAKEOVER_PATH, { force: true });
-    }
+    removeSocketFiles(SOCKET_PATH, TAKEOVER_PATH);
     vi.useRealTimers();
   });
 
@@ -39,10 +37,7 @@ describe(takeSocketLock, () => {
     expect.hasAssertions();
 
     const release = await takeSocketLock(SOCKET_PATH, TAKEOVER_PATH, noop);
-    const { promise: announced, resolve: announce } = Promise.withResolvers<void>();
-    const onWaiting = vi.fn<() => void>(() => {
-      announce();
-    });
+    const { announced, onWaiting } = createWaitingAnnouncer();
     const taking = takeSocketLock(SOCKET_PATH, TAKEOVER_PATH, onWaiting);
     await announced;
 
@@ -74,12 +69,8 @@ describe(takeSocketLock, () => {
   test("wakes at once when its holder is killed while it waits, and takes the path over", async () => {
     expect.hasAssertions();
 
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] });
     const holder = await startHolder();
-    const { promise: announced, resolve: announce } = Promise.withResolvers<void>();
-    const onWaiting = vi.fn<() => void>(() => {
-      announce();
-    });
+    const { announced, onWaiting } = createWaitingAnnouncer();
     const taking = takeSocketLock(SOCKET_PATH, TAKEOVER_PATH, onWaiting);
     await announced;
 

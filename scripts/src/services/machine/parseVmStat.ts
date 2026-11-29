@@ -9,7 +9,6 @@ const RECLAIMABLE_PAGE_LABELS: ReadonlySet<string> = new Set([
   "Pages purgeable",
   "Pages speculative",
 ]);
-
 // The bytes `vm_stat` reports available, as its page counts times the page size it names in its header
 export const parseVmStat = (output: string): number => {
   const pageSize = PAGE_SIZE_REGEX.exec(output)?.groups?.pageSize;

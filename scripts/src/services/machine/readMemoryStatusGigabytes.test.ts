@@ -1,6 +1,7 @@
 import { GIBIBYTE } from "#src/services/machine/constants";
 import { readMemoryStatusGigabytes } from "#src/services/machine/readMemoryStatusGigabytes";
 import { runMachineCommand } from "#src/services/machine/runMachineCommand";
+import { SYSCTL_PATH } from "#src/services/shared/constants";
 import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/machine/runMachineCommand"), () => ({
@@ -17,6 +18,6 @@ describe(readMemoryStatusGigabytes, () => {
 
     // A 50 percent share of 16 GiB
     await expect(readMemoryStatusGigabytes()).resolves.toBe(8);
-    expect(runMachineCommand).toHaveBeenCalledExactlyOnceWith("/usr/sbin/sysctl", ["-n", "kern.memorystatus_level"]);
+    expect(runMachineCommand).toHaveBeenCalledExactlyOnceWith(SYSCTL_PATH, ["-n", "kern.memorystatus_level"]);
   });
 });

@@ -49,9 +49,11 @@ export const watchMachine = async (): Promise<void> => {
     previousTotals = totals;
     if (cpuAverages.length > WINDOW_MINUTES) cpuAverages.shift();
     const cpuAveragePercentage = cpuAverages.reduce((total, average) => total + average, 0) / cpuAverages.length;
-    const freeGigabytes = await readAvailableGigabytes();
-    const gpuPercentage = await readGpuPercentage();
-    const processes = await readProcesses();
+    const [freeGigabytes, gpuPercentage, processes] = await Promise.all([
+      readAvailableGigabytes(),
+      readGpuPercentage(),
+      readProcesses(),
+    ]);
     const adopterProcessId = process.platform === "darwin" ? LAUNCHD_PROCESS_ID : undefined;
     sweepOrphans(selectOrphans(processes, adopterProcessId));
     // A sample with no memory reading has no state to classify, so the watcher waits for the next one

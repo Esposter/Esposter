@@ -1,16 +1,14 @@
 import { INSTALL_LOCK_PATH, INSTALL_LOCK_TAKEOVER_PATH } from "#src/services/machine/constants";
+import { createWaitingAnnouncer } from "#src/services/machine/createWaitingAnnouncer.test";
+import { removeSocketFiles } from "#src/services/machine/removeSocketFiles.test";
 import { takeSocketLock } from "#src/services/machine/takeSocketLock";
 import { withInstallLock } from "#src/services/machine/withInstallLock";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/machine/constants"), async (importOriginal) => {
-  const { join } = await import("node:path");
+  const { createSocketPath } = await import("#src/services/machine/createSocketPath.test");
   const { tmpdir } = await import("node:os");
-  const { SITE_NAME } = await import("@esposter/shared");
-  const socketPath =
-    process.platform === "win32"
-      ? `\\\\.\\pipe\\${SITE_NAME.toLowerCase()}-with-install-lock-${process.pid}`
-      : join(tmpdir(), `with-install-lock-${process.pid}.sock`);
+  const socketPath = createSocketPath("with-install-lock");
   return {
     ...(await importOriginal<typeof import("#src/services/machine/constants")>()),
     INSTALL_LOCK_PATH: socketPath,
@@ -20,12 +18,8 @@ vi.mock(import("#src/services/machine/constants"), async (importOriginal) => {
 });
 
 describe(withInstallLock, () => {
-  afterEach(async () => {
-    const { rmSync } = await import("node:fs");
-    if (process.platform !== "win32") {
-      rmSync(INSTALL_LOCK_PATH, { force: true });
-      rmSync(INSTALL_LOCK_TAKEOVER_PATH, { force: true });
-    }
+  afterEach(() => {
+    removeSocketFiles(INSTALL_LOCK_PATH, INSTALL_LOCK_TAKEOVER_PATH);
   });
 
   test("holds the lock until its run resolves, so another taker waits for it", async () => {
@@ -38,12 +32,9 @@ describe(withInstallLock, () => {
       return runEnds;
     });
     await acquired;
-    const { promise: waiting, resolve: announce } = Promise.withResolvers<void>();
-    const onWaiting = vi.fn<() => void>(() => {
-      announce();
-    });
+    const { announced, onWaiting } = createWaitingAnnouncer();
     const taking = takeSocketLock(INSTALL_LOCK_PATH, INSTALL_LOCK_TAKEOVER_PATH, onWaiting);
-    await waiting;
+    await announced;
 
     endRun();
     await running;

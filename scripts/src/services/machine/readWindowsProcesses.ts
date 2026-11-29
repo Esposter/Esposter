@@ -10,7 +10,6 @@ import { getResultAsync } from "@esposter/shared";
 // Full one, as `ps` prints the args of a process on macOS, and its executable says whether the process is an MSYS one
 const WINDOWS_PROCESS_SCRIPT =
   "Get-CimInstance Win32_Process | ForEach-Object { '{0}|{1}|{2}|{3}|{4}|{5}' -f $_.ProcessId, $_.ParentProcessId, $_.Name, ($_.KernelModeTime + $_.UserModeTime), $_.ExecutablePath, $_.CommandLine }";
-
 // A Windows process list where each MSYS process carries its MSYS identity. An MSYS process whose identity cannot be
 // Read is left out, and when Git's ps itself cannot be read the list is empty, so a tick sweeps nothing rather than a
 // Live run
