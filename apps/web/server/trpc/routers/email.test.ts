@@ -143,7 +143,7 @@ describe("emailRouter", () => {
 
     const newResource = await caller.createResource({ name });
     const datasetReference = { id: v7(), type: DatasetProviderType.SurveyResponses };
-    const preview = " ";
+    const preview = "a";
     const savedResource = await caller.saveResourceContent({
       content: new EmailEditor({ datasetReference, root: { props: { lang: "", preview: name, title: "" } } }),
       contentVersion: newResource.contentVersion,
@@ -175,7 +175,7 @@ describe("emailRouter", () => {
     await caller.publishResource({ id: newResource.id });
     const beforeEdit = await caller.readPublishedResourceContent(newResource.id);
     await caller.saveResourceContent({
-      content: new EmailEditor({ html, root: { props: { lang: "", preview: " ", title: "" } } }),
+      content: new EmailEditor({ html, root: { props: { lang: "", preview: "a", title: "" } } }),
       contentVersion: savedResource.contentVersion,
       id: newResource.id,
     });
