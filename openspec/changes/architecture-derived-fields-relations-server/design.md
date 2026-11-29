@@ -1,6 +1,6 @@
 # Server maintenance of derived fields
 
-Built on the [declarations](../architecture-derived-fields-tags/design.md), and second of the four changes in the [derived fields program](../architecture-derived-fields-program/design.md). This change moves the server's counts and the ranking onto the database, answers each vote and comment with the values it changed, and replaces the count read with the generic read. The program sets the kinds and the rules; this page states what the server builds from them.
+Built on the [declarations](../archive/2026-11-29-architecture-derived-fields-tags/design.md), and second of the four changes in the [derived fields program](../architecture-derived-fields-program/design.md). This change moves the server's counts and the ranking onto the database, answers each vote and comment with the values it changed, and replaces the count read with the generic read. The program sets the kinds and the rules; this page states what the server builds from them.
 
 ## How it works
 
