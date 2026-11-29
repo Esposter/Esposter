@@ -7,8 +7,11 @@ import { apiKeysInAuth } from "#src/schema/auth/apiKeysInAuth";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
+import { API_KEY_NAME_MAX_LENGTH } from "#src/services/auth/constants";
 import { derived } from "#src/services/derived/derived";
+import { RESOURCE_NAME_MAX_LENGTH } from "#src/services/resource/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createNameSchema } from "#src/services/shared/createNameSchema";
 import { sqliteTable } from "#src/sqliteTable";
 import { index, integer, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
@@ -57,6 +60,9 @@ export const resourceActivitiesInResource = sqliteTable(
 export type ResourceActivityInResource = DerivedRow<typeof resourceActivitiesInResource.$inferSelect>;
 
 export const selectResourceActivityInResourceSchema = createSelectSchema(resourceActivitiesInResource, {
+  apiKeyName: (schema) => schema.max(API_KEY_NAME_MAX_LENGTH),
   id: () => z.uuidv7(),
+  newName: (schema) => createNameSchema(RESOURCE_NAME_MAX_LENGTH, schema),
+  oldName: (schema) => createNameSchema(RESOURCE_NAME_MAX_LENGTH, schema),
   resourceId: () => z.uuidv7(),
 });

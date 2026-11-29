@@ -9,6 +9,7 @@ import { sqliteTable } from "#src/sqliteTable";
 import { check, integer, text, unique } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
+import { z } from "zod";
 
 // The public view counter: one row per resource per UTC day, incremented in place so every view counts exactly once
 export const resourceViewsInResource = sqliteTable(
@@ -37,4 +38,8 @@ export const resourceViewsInResource = sqliteTable(
 
 export type ResourceViewInResource = DerivedRow<typeof resourceViewsInResource.$inferSelect>;
 
-export const selectResourceViewInResourceSchema = createSelectSchema(resourceViewsInResource);
+export const selectResourceViewInResourceSchema = createSelectSchema(resourceViewsInResource, {
+  id: () => z.uuidv7(),
+  resourceId: () => z.uuidv7(),
+  utcDate: () => z.iso.date(),
+});
