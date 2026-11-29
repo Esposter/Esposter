@@ -19,6 +19,8 @@ export const claimMachineWatch = (): boolean => {
   // Under the takeover lock, so only one starter at a time judges the claim. The takeover is given back on every path
   return withFinalizer(
     () => checkIsStaleLockReplaced(MACHINE_LOCK_PATH),
-    () => rmSync(MACHINE_LOCK_TAKEOVER_PATH, { force: true }),
+    () => {
+      rmSync(MACHINE_LOCK_TAKEOVER_PATH, { force: true });
+    },
   );
 };

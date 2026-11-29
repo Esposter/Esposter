@@ -24,10 +24,9 @@ export const errorLink: TRPCLink<TRPCRouter> =
           if (ALERTED_ERROR_CODES.has(error.data.code)) createAlert(error.message, "error");
           // UNAUTHORIZED is a caller with no session, so it goes to login. A background operation is no caller's own
           // Navigation, so it alerts instead of moving the user
-          else if (error.data.code === "UNAUTHORIZED") {
+          else if (error.data.code === "UNAUTHORIZED")
             if (op.context.isBackground) createAlert(error.message, "error");
             else await navigateTo(RoutePath.Login);
-          }
         }),
         next: (value) => {
           observer.next(value);

@@ -43,7 +43,7 @@ export const useMediaRecorder = ({ constraints = {}, onError, onStart, onStop }:
   // Is dropped by the exclusive write. Once the recorder is made, a start reads its own state, not the lifecycle mirror
   const start = () => {
     if (mediaRecorder.value && mediaRecorder.value.state !== "inactive") return;
-    else if (isSupported.value) {
+    else if (isSupported.value)
       executeBackgroundMutation(
         async () => {
           data.value = [];
@@ -65,7 +65,7 @@ export const useMediaRecorder = ({ constraints = {}, onError, onStart, onStop }:
         },
         { isExclusive: true, key: "recording", onError: console.error },
       );
-    } else createAlert("Media devices API is not supported in this environment.", "error");
+    else createAlert("Media devices API is not supported in this environment.", "error");
   };
 
   const stop = () => {
