@@ -23,11 +23,8 @@
       "source": "./src/index.ts",
       "default": "./dist/index.js"
     },
-    "./constants": {
-      "default": "./dist/constants.js",
-      "source": "./src/services/constants.ts"
-    },
     "./package.json": "./package.json",
+    "./constants": "./src/services/constants.ts",
     "./generate-barrels": "./src/services/generateBarrels.ts",
     "./generate-exports": "./src/services/generateExports.ts",
     "./oxfmt": "./oxfmt/oxfmtConfiguration.ts",
@@ -38,11 +35,8 @@
   "publishConfig": {
     "exports": {
       ".": "./dist/index.js",
-      "./constants": {
-        "default": "./dist/constants.js",
-        "source": "./src/services/constants.ts"
-      },
       "./package.json": "./package.json",
+      "./constants": "./src/services/constants.ts",
       "./generate-barrels": "./src/services/generateBarrels.ts",
       "./generate-exports": "./src/services/generateExports.ts",
       "./oxfmt": "./oxfmt/oxfmtConfiguration.ts",
