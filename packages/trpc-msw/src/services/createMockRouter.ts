@@ -9,7 +9,6 @@ import { TRPCError } from "@trpc/server";
 
 // A tRPC input parser as the procedure builder's own `.input()` takes it, a Standard Schema or a plain function
 type InputParser<TContext extends object> = Parameters<TRPCMswRoot<TContext>["procedure"]["input"]>[0];
-
 // Each procedure reads its resolver when it is called rather than when the router is built, so a resolver a test
 // Replaces answers the next call even on a WebSocket connection whose router was built before it. tRPC joins
 // A router record's keys into procedure paths, so a dotted key is the nested path it spells

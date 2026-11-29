@@ -1,4 +1,5 @@
-/* oxlint-disable require-await -- A subscription is an AsyncIterable, which only an async generator yields */
+/* oxlint-disable typescript/require-await -- A subscription is an AsyncIterable, which only an async generator
+   yields */
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { createTRPCMsw } from "#src/createTRPCMsw";
@@ -195,9 +196,9 @@ describe(createTRPCMsw, () => {
 
     const read = vi.fn<(options: { input: { id: string } }) => string>(() => "");
     trpc.transformed.query(read);
-    await client.transformed.query({ id: " 1 " });
+    await client.transformed.query({ id: " a " });
 
-    expect(takeOne(read.mock.calls)[0].input).toStrictEqual({ id: "1" });
+    expect(takeOne(read.mock.calls)[0].input).toStrictEqual({ id: "a" });
   });
 
   test("runs chained parsers in order, each after the one before it resolves", async () => {
@@ -301,9 +302,9 @@ describe(createTRPCMsw, () => {
       `[TRPCClientError: formatted No procedure found on path "registeredLater"]`,
     );
 
-    trpc.registeredLater.query(() => "later");
+    trpc.registeredLater.query(() => "");
 
-    await expect(client.registeredLater.query()).resolves.toBe("later");
+    await expect(client.registeredLater.query()).resolves.toBe("");
   });
 
   test("#49 hands the resolver the context built from the request", async () => {
