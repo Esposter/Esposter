@@ -5,8 +5,8 @@ import type { LoraSlot } from "#src/models/LoraSlot";
 import type { SafetensorsTensor } from "#src/models/SafetensorsTensor";
 
 import { DIFFUSION_MODEL_LORA_PREFIX, KOHYA_LORA_PREFIX } from "#src/constants";
-import { readLoraKey } from "#src/lora/readLoraKey";
-import { readLoraLayer } from "#src/lora/readLoraLayer";
+import { getLoraKey } from "#src/lora/getLoraKey";
+import { getLoraLayer } from "#src/lora/getLoraLayer";
 import { LoraKeyRole } from "#src/models/LoraKeyRole";
 import { exhaustiveGuard, getOrCreate, InvalidOperationError, Operation } from "@esposter/shared";
 
@@ -23,7 +23,7 @@ export const mapLoraKeys = (file: Map<string, SafetensorsTensor>, slots: readonl
 
   const slotNameKeyGroupMap = new Map<string, LoraKeyGroup>();
   for (const key of file.keys()) {
-    const loraKey = readLoraKey(key);
+    const loraKey = getLoraKey(key);
     const slot = loraKey && baseSlotMap.get(loraKey.base);
     if (!loraKey || !slot) continue;
 
@@ -46,7 +46,7 @@ export const mapLoraKeys = (file: Map<string, SafetensorsTensor>, slots: readonl
   const layers: LoraLayer[] = [];
   const mappedKeys = new Set<string>();
   for (const group of slotNameKeyGroupMap.values()) {
-    const layer = readLoraLayer(file, group);
+    const layer = getLoraLayer(file, group);
     if (layer === undefined) continue;
 
     layers.push(layer);

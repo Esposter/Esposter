@@ -28,6 +28,6 @@ export const fillLoraSlots = (loras: readonly AppliedLora[]): LoraSlotFill[] => 
     const change = takeOne(changes, 0);
     if (changes.length === 1 && change.rank <= LORA_SLOT_RANK)
       return { ...padLoraToSlotRank(change), scale: change.scale, slotName };
-    return { ...combineLoras(changes, LORA_SLOT_RANK), scale: 1, slotName };
+    else return { ...combineLoras(changes, LORA_SLOT_RANK), scale: 1, slotName };
   });
 };

@@ -2,8 +2,8 @@ import { LORA_SLOT_RANK } from "#src/constants";
 import { DENOISER_DOWN, DENOISER_UP, KOHYA_FILE, SLOTS } from "#src/lora/constants.test";
 import { createTensor } from "#src/lora/createTensor.test";
 import { fillLoraSlots } from "#src/lora/fillLoraSlots";
+import { getSlotChange } from "#src/lora/getSlotChange.test";
 import { mapLoraKeys } from "#src/lora/mapLoraKeys";
-import { readSlotChange } from "#src/lora/readSlotChange.test";
 import { describe, expect, test } from "vitest";
 
 describe(fillLoraSlots, () => {
@@ -38,6 +38,6 @@ describe(fillLoraSlots, () => {
       { layers: second, strength: 0.5 },
     ]);
 
-    expect(fills.map((fill) => readSlotChange(fill, LORA_SLOT_RANK))).toStrictEqual([[1, 0, 0, 0.5]]);
+    expect(fills.map((fill) => getSlotChange(fill, LORA_SLOT_RANK))).toStrictEqual([[1, 0, 0, 0.5]]);
   });
 });

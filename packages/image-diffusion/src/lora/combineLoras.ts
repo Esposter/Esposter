@@ -30,7 +30,6 @@ export const combineLoras = (changes: readonly LoraChange[], slotRank: number): 
         ),
       );
     }
-
   // The change is up basis times core times down basis transposed, where the core is the product of the two triangles
   const up = orthonormalizeColumns(upColumns);
   const down = orthonormalizeColumns(downColumns);

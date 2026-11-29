@@ -7,7 +7,7 @@ import { takeOne } from "@esposter/shared";
 
 // The layer a group's tensors make for its slot, or undefined when a tensor is missing, its shape is not the slot's,
 // Or its rank is over LORA_MAX_RANK. Without an alpha the layer scales by one, its alpha being its rank
-export const readLoraLayer = (file: Map<string, SafetensorsTensor>, group: LoraKeyGroup): LoraLayer | undefined => {
+export const getLoraLayer = (file: Map<string, SafetensorsTensor>, group: LoraKeyGroup): LoraLayer | undefined => {
   const { alphaKey, downKey, slot, upKey } = group;
   const down = downKey === undefined ? undefined : file.get(downKey);
   const up = upKey === undefined ? undefined : file.get(upKey);

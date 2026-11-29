@@ -2,7 +2,7 @@ import { describe } from "vitest";
 
 // A slot's change to its two-by-two layer, its up matrix times its down matrix over the slot's rank at its scale.
 // Rounded, since the slots are float32 and a comparison reads only the digits both sides keep
-export const readSlotChange = (
+export const getSlotChange = (
   { down, scale, up }: { down: Float32Array; scale: number; up: Float32Array },
   rank: number,
 ): number[] =>
@@ -15,4 +15,4 @@ export const readSlotChange = (
     return Number((scale * sum).toFixed(5));
   });
 
-describe.todo("readSlotChange");
+describe.todo("getSlotChange");

@@ -1,7 +1,7 @@
 import { LoraKeyRole } from "#src/models/LoraKeyRole";
 
 // The suffix a LoRA key ends with, in the forms kohya and PEFT publish their layers
-export const LoraKeySuffixes: Record<string, LoraKeyRole> = {
+export const LoraKeySuffixRoleMap: Record<string, LoraKeyRole> = {
   ".alpha": LoraKeyRole.Alpha,
   ".lora_A.weight": LoraKeyRole.Down,
   ".lora_B.weight": LoraKeyRole.Up,
