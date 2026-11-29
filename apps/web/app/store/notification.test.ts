@@ -6,6 +6,7 @@ import type { NotificationInNotification } from "@esposter/db-schema";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { AppNotificationType, NotificationSeverity } from "@esposter/db-schema";
+import { TRPCClientError } from "@trpc/client";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -63,6 +64,17 @@ describe(useNotificationStore, () => {
     expect(unreadCount.value).toBe(2);
     // The snackbar queue is FIFO, so the first created notification toasts first
     expect(snackbarNotification.value?.title).toBe(title);
+  });
+
+  test("leaves an error the tRPC error link already alerted to the link", () => {
+    expect.hasAssertions();
+
+    const { createErrorNotification } = notificationStore;
+    createErrorNotification(
+      TRPCClientError.from<never>({ error: { code: -32_603, data: { code: "FORBIDDEN" }, message: title } }),
+    );
+
+    expect(displayNotifications.value).toHaveLength(0);
   });
 
   test("deletes a notification and its queued snackbar", () => {

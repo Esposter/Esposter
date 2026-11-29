@@ -10,7 +10,7 @@ Read when wiring the error path of a tRPC call — deciding whether the caller a
 createErrorAlert(error);
 ```
 
-Where a surface reports through the notification store instead — the resource areas do — `createErrorNotification(error)` is the same constructor wearing that store's shape, and a caller spelling out `createNotification({ severity: NotificationSeverity.Error, title: error.message })` is restating it.
+Where a surface reports through the notification store instead — the resource areas do — `createErrorNotification(error)` is the same constructor wearing that store's shape, asking the same check before it notifies, and a caller spelling out `createNotification({ severity: NotificationSeverity.Error, title: error.message })` is restating it.
 
 - **That ownership is unconditional, and must stay that way.** The predicate is read off the error code alone, so any operation the link quietly declines to alert is an operation _nobody_ alerts — silence on both sides. `op.context.isBackground` therefore suppresses only the **login redirect**, never the alert: a background read failing is still a failure the user's own action caused, while a background `UNAUTHORIZED` (a background operation whose session has lapsed) must never move them. A `FORBIDDEN` moves nobody and is alerted like the other codes: it refuses a caller on the procedure's own terms, a survey respondent's link token among them, and signing in would not change the answer.
 - **The redirect follows the code alone.** `UNAUTHORIZED` is a caller with no session, by the rule in `references/server-guards.md`, so the link navigates without probing the session. A permission refusal shares no code with it: a signed-in caller refused is `FORBIDDEN`.

@@ -11,6 +11,7 @@ import { notificationTable } from "#src/services/notification/overlay/constants"
 import { getDismissNotificationEntry } from "#src/services/notification/overlay/getDismissNotificationEntry";
 import { AsyncDataKey } from "#src/services/shared/AsyncDataKey";
 import { createArrival } from "#src/services/shared/overlay/createArrival";
+import { checkIsAnsweredByErrorLink } from "#src/services/trpc/checkIsAnsweredByErrorLink";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useOverlayStore } from "#src/store/overlay";
 import { createEmptyPage, NotificationSeverity } from "@esposter/db-schema";
@@ -132,7 +133,9 @@ export const useNotificationStore = defineStore("notification", () => {
     return notification.id;
   };
   // The one shape every mutation error surfaces as, so call sites don't restate it
+  // An error the tRPC error link already alerted or redirected is reported once, by the link
   const createErrorNotification = (error: Error) => {
+    if (checkIsAnsweredByErrorLink(error)) return;
     createNotification({ severity: NotificationSeverity.Error, title: error.message });
   };
   // The one shape a warning surfaces as, so a warning's call sites don't restate it
