@@ -173,6 +173,8 @@ flowchart TD
   real{"A real defect or<br/>missing feature?"}
   whose{"Does the behaviour live<br/>in the adapter's code?"}
   kind{"Defect or feature?"}
+  fixed{"Fixed by a later<br/>release?"}
+  job{"Which job does<br/>the verdict serve?"}
   falsePositive["False positive"]
   outOfScope["Out of scope"]
   defect["In scope — defect"]
@@ -182,8 +184,12 @@ flowchart TD
   real -->|yes| whose
   whose -->|"no — a dependency on either side"| outOfScope
   whose -->|yes| kind
-  kind -->|defect| defect
+  kind -->|defect| fixed
   kind -->|feature| feature
+  fixed -->|no| defect
+  fixed -->|yes| job
+  job -->|"admission or bump"| falsePositive
+  job -->|absorption| defect
 ```
 
 - **In scope — defect.** Reproduced against the upstream package first, so the regression test is known to fail on the code it replaces, then fixed. The test names the issue.
