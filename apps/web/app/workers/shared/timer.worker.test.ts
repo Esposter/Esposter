@@ -1,17 +1,11 @@
 import type { TimerRequest } from "#src/models/shared/TimerRequest";
 
 import { TimerMethod } from "#src/models/shared/TimerMethod";
+import { loadWorkerScope } from "#src/workers/loadWorkerScope.test";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-// The worker module attaches its listener as it loads, so each test loads a fresh copy against a fake worker scope
 const loadWorker = async () => {
-  const scope = {
-    addEventListener: vi.fn<(type: string, listener: (event: MessageEvent<TimerRequest>) => void) => void>(),
-    postMessage: vi.fn<(response: unknown) => void>(),
-  };
-  vi.stubGlobal("self", scope);
-  await import("#src/workers/shared/timer.worker");
-  const [, listener] = scope.addEventListener.mock.calls[0] ?? [];
+  const { listener, scope } = await loadWorkerScope(() => import("#src/workers/shared/timer.worker"));
   return {
     post: (request: TimerRequest) => {
       listener?.(new MessageEvent("message", { data: request }));
@@ -21,11 +15,11 @@ const loadWorker = async () => {
 };
 
 describe("timer.worker", () => {
-  const delayMs = 10;
+  const delayMs = 1;
 
   beforeEach(() => {
     vi.resetModules();
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout"] });
   });
 
   afterEach(() => {
@@ -41,11 +35,13 @@ describe("timer.worker", () => {
 
     vi.advanceTimersByTime(delayMs);
     vi.advanceTimersByTime(delayMs);
+
     expect(scope.postMessage).toHaveBeenCalledTimes(2);
     expect(scope.postMessage).toHaveBeenLastCalledWith({ id });
 
     post({ id, method: TimerMethod.ClearInterval });
     vi.advanceTimersByTime(delayMs);
+
     expect(scope.postMessage).toHaveBeenCalledTimes(2);
   });
 
@@ -57,6 +53,7 @@ describe("timer.worker", () => {
 
     vi.advanceTimersByTime(delayMs);
     vi.advanceTimersByTime(delayMs);
+
     expect(scope.postMessage).toHaveBeenCalledExactlyOnceWith({ id });
   });
 
@@ -68,6 +65,7 @@ describe("timer.worker", () => {
 
     post({ id, method: TimerMethod.ClearTimeout });
     vi.advanceTimersByTime(delayMs);
+
     expect(scope.postMessage).not.toHaveBeenCalled();
   });
 

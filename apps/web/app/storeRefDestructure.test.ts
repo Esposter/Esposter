@@ -40,9 +40,9 @@ describe("storeRefDestructure", () => {
   const VUE_SCAN_SUFFIX = ".scan.ts";
   const FIXTURE_PATH = join(APP_ROOT, "storeRefDestructure.fixture.ts");
   const FIXTURE_VUE_PATH = join(APP_ROOT, "storeRefDestructure.fixture.vue");
-  const REF_TYPE_PATTERN = /^(?:Shallow|Removable|Writable)?(?:Computed)?Ref</u;
+  const REF_TYPE_REGEX = /^(?:Shallow|Removable|Writable)?(?:Computed)?Ref</u;
   // A destructure of a store is in a file that imports or calls a `use*Store`, so only those files are scanned
-  const STORE_USE_PATTERN = /\buse\w+Store\b/u;
+  const STORE_USE_REGEX = /\buse\w+Store\b/u;
   // The fixtures are written as virtual files in the project, so the checker types them against the real stores
   const FIXTURE_TEXT = `import { useEmojiPickerStore } from "#src/store/message/emojiPicker";
 import { useMonsterPartySceneStore } from "#src/store/dungeons/monsterParty/scene";
@@ -101,7 +101,7 @@ const { customEmojis } = useRoomEmojiStore();
         return [sourcePath, sourcePath.endsWith(".vue") ? toVueScanText(text) : text];
       }),
     );
-    const selected = sources.filter(([, scanText]) => STORE_USE_PATTERN.test(scanText));
+    const selected = sources.filter(([, scanText]) => STORE_USE_REGEX.test(scanText));
     return {
       scriptPaths: selected.map(([sourcePath]) => sourcePath).filter((sourcePath) => sourcePath.endsWith(".ts")),
       vueScanEntries: selected
@@ -131,7 +131,7 @@ const { customEmojis } = useRoomEmojiStore();
     const hits: StoreHit[] = [];
     const isStoreType = (type: Type) =>
       checker.getPropertyOfType(type, "$id") !== undefined && checker.getPropertyOfType(type, "$state") !== undefined;
-    const isRefLike = (type: Type) => REF_TYPE_PATTERN.test(checker.typeToString(type));
+    const isRefLike = (type: Type) => REF_TYPE_REGEX.test(checker.typeToString(type));
     const report = (sourceFile: SourceFile, node: Node, kind: string, prop: string) => {
       hits.push({
         file: relative(WEB_ROOT, toSourcePath(sourceFile.fileName)),

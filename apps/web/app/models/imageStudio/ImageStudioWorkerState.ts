@@ -1,0 +1,10 @@
+import type { ImageStudioLoadedModel } from "#src/models/imageStudio/ImageStudioLoadedModel";
+import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
+
+export interface ImageStudioWorkerState {
+  // The generations running, by their request id, so a cancel reaches the one it names
+  generations: Map<number, AbortController>;
+  // The files the last load named, which a generation creates its sessions from again once a device has lost them
+  loadedFiles?: ImageStudioSessionFiles | undefined;
+  loadedModel?: ImageStudioLoadedModel | undefined;
+}

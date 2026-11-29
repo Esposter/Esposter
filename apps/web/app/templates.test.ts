@@ -43,6 +43,16 @@ const getStaticBind = (prop: AttributeNode | DirectiveNode) =>
   prop.arg.isStatic
     ? { expression: prop.exp?.type === NodeTypes.SIMPLE_EXPRESSION ? prop.exp.content : "", name: prop.arg.content }
     : undefined;
+// Every static bind of every template element, with the template it is written in
+const readStaticBinds = () =>
+  sourceFiles.flatMap(({ elements, sourcePath: templatePath }) =>
+    elements.flatMap(({ props }) =>
+      props.flatMap((prop) => {
+        const bind = getStaticBind(prop);
+        return bind ? [{ bind, templatePath }] : [];
+      }),
+    ),
+  );
 // The `path:line` of every line a check matches, over the sources another check keeps
 const getMatchingLines = (checkIsMatch: (line: string) => boolean, checkIsKept: (sourcePath: string) => boolean) => {
   const matchingLines: string[] = [];
@@ -56,11 +66,10 @@ const getMatchingLines = (checkIsMatch: (line: string) => boolean, checkIsKept: 
 
 // An attributify attribute that matches no rule is silent: nothing is generated, nothing warns, and the page
 // Renders without the style it was meant to carry. The generator itself answers whether a token is a utility —
-// The token has to be looked for in `matched` rather than counted there, because the set's size says nothing about this
-// Token: the generator emits nothing for a non-utility and the token's own rule for a utility. Only a native element is
-// Asked, because on a
-// Component an attribute is as likely to be a prop as a utility, and only a valueless one, because a valued
-// Attribute on a native element is HTML's own
+// The token has to be looked for in `matched` rather than counted there, because the set's size says nothing about
+// This token: the generator emits nothing for a non-utility and the token's own rule for a utility. Only a native
+// Element is asked, because on a component an attribute is as likely to be a prop as a utility, and only a valueless
+// One, because a valued attribute on a native element is HTML's own
 describe("attributify", () => {
   // Built-in elements that are spelt like a native tag but resolve to a component, so an attribute on one is
   // That component's prop — vue's own, plus TresJS's `primitive`, whose `dispose` is a prop
@@ -137,13 +146,9 @@ describe("attributify", () => {
     expect.hasAssertions();
 
     const findingBoundNameMap = new Map<string, string>();
-    for (const { elements, sourcePath: templatePath } of sourceFiles)
-      for (const { props } of elements)
-        for (const prop of props) {
-          const bind = getStaticBind(prop);
-          if (bind && EMPTY_BRANCH_REGEX.test(bind.expression))
-            findingBoundNameMap.set(`${templatePath}: :${bind.name}`, bind.name);
-        }
+    for (const { bind, templatePath } of readStaticBinds())
+      if (EMPTY_BRANCH_REGEX.test(bind.expression))
+        findingBoundNameMap.set(`${templatePath}: :${bind.name}`, bind.name);
     const { matched } = await uno.generate(new Set(findingBoundNameMap.values()), { preflights: false });
     const emptyUtilities = [...findingBoundNameMap].flatMap(([finding, boundName]) =>
       matched.has(boundName) ? [finding] : [],
@@ -162,16 +167,12 @@ describe("attributify", () => {
 
     const STRING_LITERAL_REGEX = /(?<quote>["'`])(?<content>.*?)\k<quote>/gu;
     const refusedTokens: string[] = [];
-    for (const { elements, sourcePath: templatePath } of sourceFiles)
-      for (const { props } of elements)
-        for (const prop of props) {
-          const bind = getStaticBind(prop);
-          if (bind?.name !== "class") continue;
-          for (const { groups } of bind.expression.matchAll(STRING_LITERAL_REGEX))
-            for (const token of groups?.content?.split(/\s+/u) ?? [])
-              if (token && uno.isBlocked(token.split(":").at(-1) ?? ""))
-                refusedTokens.push(`${templatePath}: ${token}`);
-        }
+    for (const { bind, templatePath } of readStaticBinds()) {
+      if (bind.name !== "class") continue;
+      for (const { groups } of bind.expression.matchAll(STRING_LITERAL_REGEX))
+        for (const token of groups?.content?.split(/\s+/u) ?? [])
+          if (token && uno.isBlocked(token.split(":").at(-1) ?? "")) refusedTokens.push(`${templatePath}: ${token}`);
+    }
 
     expect(refusedTokens).toStrictEqual([]);
   });

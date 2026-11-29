@@ -1,11 +1,10 @@
-// @vitest-environment node
-import type { ImageStudioResponse } from "#src/models/imageStudio/ImageStudioResponse";
 import type { ImageStudioSession } from "#src/models/imageStudio/ImageStudioSession";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
 import type { Mock } from "vitest";
 
 import { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
+import { loadWorkerScope } from "#src/workers/loadWorkerScope.test";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { Tensor } from "onnxruntime-web/webgpu";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -27,17 +26,10 @@ const holdFiles = async () => {
   vi.stubGlobal("caches", { open: () => Promise.resolve(cache) });
 };
 
-// The worker attaches its listener as it loads, so each test loads a fresh copy against a fake worker scope
 const loadWorker = async () => {
-  const scope = {
-    addEventListener: vi.fn<(type: string, listener: (event: MessageEvent) => void) => void>(),
-    postMessage: vi.fn<(response: ImageStudioResponse) => void>(),
-  };
-  vi.stubGlobal("self", scope);
-  await import("#src/workers/imageStudio");
+  const { listener, scope } = await loadWorkerScope(() => import("#src/workers/imageStudio"));
   // Read after the worker loads, from the same module registry it registered its synchronized functions in
   const { waitForSynchronizedFunctions } = await import("@esposter/shared");
-  const [, listener] = scope.addEventListener.mock.calls[0] ?? [];
   return {
     post: async (request: unknown) => {
       listener?.(new MessageEvent("message", { data: request }));
@@ -51,7 +43,8 @@ describe("imageStudio", () => {
   const SIZE = 8;
   const STEPS = 2;
   const PROMPT = "a";
-  const LATENT_DIMENSIONS = [1, 16, 1, 1];
+  const LATENT_CHANNELS = 16;
+  const LATENT_DIMENSIONS = [1, LATENT_CHANNELS, 1, 1];
   const files: ImageStudioSessionFiles = {
     decoder: { externalData: [], graph: { path: "decoder.onnx", url: "https://a/decoder" } },
     denoiser: { externalData: [], graph: { path: "denoiser.onnx", url: "https://a/denoiser" } },
@@ -68,7 +61,7 @@ describe("imageStudio", () => {
     steps: STEPS,
     width: SIZE,
   });
-  const createVelocity = () => new Tensor("float32", new Float32Array(16), LATENT_DIMENSIONS);
+  const createVelocity = () => new Tensor("float32", new Float32Array(LATENT_CHANNELS), LATENT_DIMENSIONS);
   let denoiserRun: ImageStudioSession["run"];
   let fetchSpy: Mock<typeof fetch>;
 
@@ -88,7 +81,7 @@ describe("imageStudio", () => {
       };
       return Promise.resolve({ release: () => Promise.resolve(), run });
     });
-    fetchSpy = vi.fn<typeof fetch>(() => Promise.reject(new Error("the test made a request")));
+    fetchSpy = vi.fn<typeof fetch>(() => Promise.reject(new Error("request")));
     vi.stubGlobal("fetch", fetchSpy);
   });
 
@@ -131,11 +124,12 @@ describe("imageStudio", () => {
     await holdFiles();
     const { post, scope } = await loadWorker();
     await post({ files, id: 1, method: ImageStudioMethod.Load });
-    denoiserRun = () => Promise.reject(new Error("GPU device lost"));
+    denoiserRun = () => Promise.reject(new Error("device lost"));
     await post(generateRequest(2));
 
     expect(scope.postMessage).toHaveBeenLastCalledWith({
-      errorMessage: expect.stringContaining("smaller size"),
+      errorMessage:
+        "Invalid operation: Create, name: generate, the GPU stopped the generation, so try a smaller size and generate again",
       id: 2,
       type: ImageStudioResponseType.Error,
     });
@@ -149,6 +143,26 @@ describe("imageStudio", () => {
       id: 3,
       image: expect.anything(),
       type: ImageStudioResponseType.Image,
+    });
+  });
+
+  test("a session that will not release leaves the load's own failure reported", async () => {
+    expect.hasAssertions();
+
+    await holdFiles();
+    const { post, scope } = await loadWorker();
+    create
+      .mockResolvedValueOnce({
+        release: () => Promise.reject(new Error("release refused")),
+        run: () => Promise.resolve({}),
+      })
+      .mockRejectedValueOnce(new Error("out of memory"));
+    await post({ files, id: 1, method: ImageStudioMethod.Load });
+
+    expect(scope.postMessage).toHaveBeenCalledExactlyOnceWith({
+      errorMessage: "out of memory",
+      id: 1,
+      type: ImageStudioResponseType.Error,
     });
   });
 
@@ -166,7 +180,7 @@ describe("imageStudio", () => {
 
     expect(release).toHaveBeenCalledExactlyOnceWith();
     expect(scope.postMessage).toHaveBeenCalledExactlyOnceWith({
-      errorMessage: expect.stringContaining("out of memory"),
+      errorMessage: "out of memory",
       id: 1,
       type: ImageStudioResponseType.Error,
     });
