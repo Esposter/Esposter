@@ -1,10 +1,10 @@
 import { GENERATED_PATH, OUTSIDE_PATH, UNFORMATTED_SOURCE } from "#src/services/format/constants.test";
 import { linkFormatterDependencies } from "#src/services/format/linkFormatterDependencies.test";
+import { setupTemporaryRoot } from "#src/services/format/setupTemporaryRoot.test";
 import { OXFMT_CONFIGURATION_FILE, REPOSITORY_ROOT, VITE_CONFIGURATION_FILE } from "#src/services/shared/constants";
-import { copyFileSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { afterEach, beforeEach, describe } from "vitest";
+import { beforeEach, describe } from "vitest";
 
 // A temporary checkout holding the two files, each unformatted, and an empty vite configuration for vize to read.
 // Its oxfmt configuration is a copy of the repository's, so the patterns the test runs under are the repository's own.
@@ -12,10 +12,10 @@ import { afterEach, beforeEach, describe } from "vitest";
 // Through a symlinked temporary folder, that resolved path is not the one the patterns name.
 // Returns a getter for the checkout, since each test gets its own
 export const setupFormatterTree = (): (() => string) => {
-  let root: string;
+  const getRoot = setupTemporaryRoot();
 
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), "formatter-tree-")));
+    const root = getRoot();
     copyFileSync(join(REPOSITORY_ROOT, OXFMT_CONFIGURATION_FILE), join(root, OXFMT_CONFIGURATION_FILE));
     linkFormatterDependencies(root);
     writeFileSync(join(root, VITE_CONFIGURATION_FILE), "export default {};\n");
@@ -25,11 +25,7 @@ export const setupFormatterTree = (): (() => string) => {
     }
   });
 
-  afterEach(() => {
-    rmSync(root, { force: true, recursive: true });
-  });
-
-  return () => root;
+  return getRoot;
 };
 
 // Fixtures only: a suite here would run again in every file that imports them

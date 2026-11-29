@@ -3,7 +3,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 import { isAbsolute, relative, resolve } from "node:path";
 
 const OUTSIDE_CHECKOUT_REGEX = /^\.\.(?:\/|$)/u;
-
 // A path given on a command line names a file read against the directory the command was typed in, which `pnpm -C`
 // Moves to `scripts`. The file must lie in the main checkout or one of its worktrees, and it is returned with the
 // Checkout it lies in and its own path within that checkout, with `/` separators
