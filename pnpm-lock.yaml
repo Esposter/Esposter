@@ -681,7 +681,7 @@ overrides:
   vite-plus>tsrs: ^7.1.0-beta.tsrs6
   vite-plus>vitest: ^5.1.2
 
-packageExtensionsChecksum: sha256-p+xn1z3fqXK8XbFj6eXayCpzJnMb57ULw9lUSHlp9l4=
+packageExtensionsChecksum: sha256-UmGml4kneNNKc/BwAORVOR6lIEUtbegsk51xaXV5VO0=
 
 importers:
 
@@ -896,7 +896,7 @@ importers:
         version: link:../../packages/shared
       '@huggingface/transformers':
         specifier: 'catalog:'
-        version: 4.3.2(@types/node@26.6.11)
+        version: 4.3.2(@types/node@26.6.11)(onnxruntime-common@1.31.1)
       '@jsonforms/core':
         specifier: 'catalog:'
         version: 3.8.0
@@ -1038,6 +1038,9 @@ importers:
       node-html-parser:
         specifier: 'catalog:'
         version: 9.0.7
+      onnxruntime-common:
+        specifier: 'catalog:'
+        version: 1.31.1
       onnxruntime-web:
         specifier: 'catalog:'
         version: 1.31.1
@@ -2306,7 +2309,7 @@ importers:
         version: 1.30.0
       '@huggingface/transformers':
         specifier: 'catalog:'
-        version: 4.3.2(@types/node@26.6.11)
+        version: 4.3.2(@types/node@26.6.11)(onnxruntime-common@1.31.1)
       '@oxlint/plugins':
         specifier: 'catalog:'
         version: 1.95.0
@@ -2959,6 +2962,8 @@ packages:
 
   '@huggingface/transformers@4.3.2':
     resolution: {integrity: sha512-V3+dqf3iWlRYJ9I9GreM3zGQd0lAXnnoPeddmkOQYWAEE4l/+Fi6p7tx/qVUJlKQgLXGim2W76rTOzz+eC0i7g==}
+    peerDependencies:
+      onnxruntime-common: '*'
 
   '@iconify-json/lucide@1.2.161':
     resolution: {integrity: sha512-vqnIm6PfUnSnfD1boZSS74iJbYOL+ckFczHNIGFKUQTIynz7E4RH8szrehBPjGIUe1SioCaXsRNgnamDeSAmDg==}
@@ -11765,10 +11770,11 @@ snapshots:
 
   '@huggingface/tokenizers@0.2.0': {}
 
-  '@huggingface/transformers@4.3.2(@types/node@26.6.11)':
+  '@huggingface/transformers@4.3.2(@types/node@26.6.11)(onnxruntime-common@1.31.1)':
     dependencies:
       '@huggingface/jinja': 0.5.13
       '@huggingface/tokenizers': 0.2.0
+      onnxruntime-common: 1.31.1
       onnxruntime-node: 1.30.0
       onnxruntime-web: 1.31.0-dev.20260914-8d85527a0
       sharp: 0.35.6(@types/node@26.6.11)

@@ -316,6 +316,11 @@ packageExtensions:
   "three-stdlib":
     peerDependencies:
       "@types/three": "*"
+  # Transformers' bundle imports onnxruntime-common and declares only onnxruntime-web, so the global virtual store links
+  # no onnxruntime-common beside it. The app that bundles transformers provides it as the peer
+  "@huggingface/transformers":
+    peerDependencies:
+      onnxruntime-common: "*"
 
 permissions:
   "@nuxtjs/seo":
