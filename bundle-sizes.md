@@ -6,7 +6,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | :------------------------- | :---------------------------- | ------: | -----: |
 | genshin-world              | **/*.js                       | 4213563 | 4114.8 |
 | genshin-world              | **/*.d.ts                     | 2797266 | 2731.7 |
-| @esposter/db               | **/*.js                       |  826869 |  807.5 |
+| @esposter/db               | **/*.js                       |  827528 |  808.1 |
 | genshin-text               | **/*.js                       |  625628 |  611.0 |
 | genshin-engine             | **/*.js                       |  358763 |  350.4 |
 | genshin-interface          | **/*.d.ts                     |  336501 |  328.6 |
@@ -44,8 +44,8 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-phaserjs               | index.d.ts                    |   27273 |   26.6 |
 | vue-survey-engine-headless | index.d.ts                    |   25061 |   24.5 |
 | vue-grid-layout-headless   | **/*.js                       |   23626 |   23.1 |
+| image-diffusion            | **/*.js                       |   23182 |   22.6 |
 | @esposter/shared           | index.js                      |   23015 |   22.5 |
-| image-diffusion            | **/*.js                       |   23010 |   22.5 |
 | @esposter/db-mock          | **/*.js                       |   21596 |   21.1 |
 | math-expression-compiler   | index.d.ts                    |   21212 |   20.7 |
 | vue-survey-engine-headless | index.js                      |   19851 |   19.4 |
@@ -55,7 +55,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | pitch-transcription        | **/*.js                       |   17267 |   16.9 |
 | vue-block-editor-headless  | index.d.ts                    |   17146 |   16.7 |
 | trpc-nuxt-module           | **/*.js                       |   16965 |   16.6 |
-| @esposter/db               | index.js                      |   15588 |   15.2 |
+| @esposter/db               | index.js                      |   15783 |   15.4 |
 | survey-expression          | index.d.ts                    |   15558 |   15.2 |
 | vue-block-editor-headless  | index.js                      |   15047 |   14.7 |
 | trpc-nuxt-module           | **/*.d.ts                     |   14835 |   14.5 |
@@ -82,7 +82,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | trpc-msw                   | **/*.d.ts                     |    5223 |    5.1 |
 | genshin-interface          | **/*.css                      |    5200 |    5.1 |
 | pitch-transcription        | **/*.d.ts                     |    5174 |    5.1 |
-| image-diffusion            | index.d.ts                    |    4439 |    4.3 |
+| image-diffusion            | index.d.ts                    |    4469 |    4.4 |
 | nuxt-security-module       | index.js                      |    4292 |    4.2 |
 | keyframe-store             | createKeyframeStore.js        |    4212 |    4.1 |
 | pitch-transcription        | index.d.ts                    |    4159 |    4.1 |
@@ -94,7 +94,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-pdfjs-headless         | index.d.ts                    |    3577 |    3.5 |
 | trpc-msw                   | createTRPCMsw.js              |    3575 |    3.5 |
 | vue-editor-layout-headless | index.d.ts                    |    3477 |    3.4 |
-| image-diffusion            | index.js                      |    3325 |    3.2 |
+| image-diffusion            | index.js                      |    3355 |    3.3 |
 | hosted-assets              | index.js                      |    3285 |    3.2 |
 | trpc-msw                   | **/*.js                       |    3181 |    3.1 |
 | tresjs-nuxt                | **/*.js                       |    3107 |    3.0 |
@@ -129,15 +129,15 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | keyframe-store             | index.js                      |    1060 |    1.0 |
 | grid-engine-headless       | index.d.ts                    |     888 |    0.9 |
 | parse-tmx                  | parseTmx.js                   |     877 |    0.9 |
+| image-diffusion            | constants.js                  |     855 |    0.8 |
 | @esposter/db-schema        | sqliteTable.js                |     846 |    0.8 |
-| image-diffusion            | constants.js                  |     813 |    0.8 |
 | trpc-msw                   | index.js                      |     805 |    0.8 |
 | vue-canvas-frame-headless  | **/*.d.ts                     |     753 |    0.7 |
 | @esposter/shared-node      | cache.js                      |     727 |    0.7 |
+| image-diffusion            | constants.d.ts                |     727 |    0.7 |
 | @esposter/shared-node      | cache.d.ts                    |     726 |    0.7 |
 | @esposter/db-schema        | createMetadataSchema.js       |     717 |    0.7 |
 | @esposter/db-mock          | createMockBuckets.js          |     696 |    0.7 |
-| image-diffusion            | constants.d.ts                |     685 |    0.7 |
 | genshin-world              | sceneExport.js                |     606 |    0.6 |
 | @esposter/db-mock          | vitest.js                     |     595 |    0.6 |
 | vue-grid-layout-headless   | index.js                      |     563 |    0.5 |
@@ -187,4 +187,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 182 files, 13214137 bytes, 12904.4 KiB, 12.60 MiB
+**Total:** 182 files, 13215307 bytes, 12905.6 KiB, 12.60 MiB
