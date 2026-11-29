@@ -41,7 +41,7 @@ const editorExtensions = computed(() => [...extensions, ...extraExtensions]);
     <template #append-footer="{ editor }">
       <RichTextEditorCustomAudioRecorderButton @upload-file="(files) => uploadFiles(files)" />
       <MessageModelMessageInputSendMessageButton
-        :disabled="!checkIsInputValid(target, editor)"
+        :disabled="!checkIsInputValid(target, editor) || undefined"
         @click="() => {
           if (!editor) return;
           sendComposerMessage(editor, target);

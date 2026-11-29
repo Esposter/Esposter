@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { slashCommandParameterValueSchema } from "#src/models/message/slashCommands/slashCommandParameterValueSchema";
-import { REQUIRED_ERROR_MESSAGE } from "#src/services/message/slashCommands/constants";
+import { getRequiredParameterErrors } from "#src/services/message/slashCommands/getRequiredParameterErrors";
 import { useSlashCommandStore } from "#src/store/message/input/slashCommand";
 import { checkIsCaretAtEnd } from "#src/util/dom/checkIsCaretAtEnd";
 import { checkIsCaretAtStart } from "#src/util/dom/checkIsCaretAtStart";
 
 interface Props {
-  isFocused?: boolean | undefined;
+  isFocused?: true | undefined;
   isRequired: boolean;
   name: string;
 }
@@ -49,12 +48,7 @@ useFocusWhenActive(input, () => Boolean(isFocused));
       field-sizing-content
       @focus="emit('focus')"
       @blur="emit('blur')"
-      @update:model-value="
-        setErrors(
-          name,
-          isRequired && !slashCommandParameterValueSchema.safeParse($event).success ? [REQUIRED_ERROR_MESSAGE] : [],
-        )
-      "
+      @update:model-value="setErrors(name, isRequired ? getRequiredParameterErrors($event) : [])"
       @keydown.enter.prevent="emit('submit')"
       @keydown.delete="!modelValue && emit('delete')"
       @keydown.left.exact="(event) => {

@@ -1,9 +1,8 @@
 import type { SlashCommandParameters } from "#src/models/message/slashCommands/SlashCommandParameters";
 import type { SlashCommandType } from "#src/models/message/slashCommands/SlashCommandType";
 
-import { slashCommandParameterValueSchema } from "#src/models/message/slashCommands/slashCommandParameterValueSchema";
-import { REQUIRED_ERROR_MESSAGE } from "#src/services/message/slashCommands/constants";
 import { executeSlashCommand } from "#src/services/message/slashCommands/executeSlashCommand";
+import { getRequiredParameterErrors } from "#src/services/message/slashCommands/getRequiredParameterErrors";
 import { useSlashCommandStore } from "#src/store/message/input/slashCommand";
 import { useRoomStore } from "#src/store/message/room/index";
 
@@ -19,9 +18,9 @@ export const useSubmitSlashCommand = () => {
     const missingRequiredParameters = pendingSlashCommand.value.parameters.filter(({ isRequired, name }) => {
       if (!isRequired) return false;
 
-      const isMissing = !slashCommandParameterValueSchema.safeParse(parameterValues.value[name]).success;
-      setErrors(name, isMissing ? [REQUIRED_ERROR_MESSAGE] : []);
-      return isMissing;
+      const errors = getRequiredParameterErrors(parameterValues.value[name]);
+      setErrors(name, errors);
+      return errors.length > 0;
     });
 
     if (missingRequiredParameters.length > 0) {

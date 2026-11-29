@@ -5,7 +5,7 @@ import { checkHasChordModifier } from "#src/util/dom/checkHasChordModifier";
 import { checkIsCaretAtStart } from "#src/util/dom/checkIsCaretAtStart";
 
 interface Props {
-  isFocused?: boolean | undefined;
+  isFocused?: true | undefined;
 }
 
 const { isFocused } = defineProps<Props>();

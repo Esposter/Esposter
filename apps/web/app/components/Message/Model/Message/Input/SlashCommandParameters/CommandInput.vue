@@ -2,13 +2,16 @@
 import { checkIsCaretAtEnd } from "#src/util/dom/checkIsCaretAtEnd";
 
 interface Props {
-  isFocused?: boolean | undefined;
+  commandType: string;
+  isFocused?: true | undefined;
 }
 
-const modelValue = defineModel<string>({ required: true });
-const { isFocused } = defineProps<Props>();
-const emit = defineEmits<{ blur: []; delete: []; focus: []; "navigate:next": [] }>();
+// The name is edited from the pending command's type, so a new command remounts this input through its `:key`
+const { commandType, isFocused } = defineProps<Props>();
+const emit = defineEmits<{ blur: []; delete: []; focus: []; "navigate:next": [commandType: string] }>();
+const editedCommandType = ref(commandType);
 const input = useTemplateRef("input");
+const navigateNext = () => emit("navigate:next", editedCommandType.value);
 
 useFocusWhenActive(input, () => isFocused);
 </script>
@@ -18,21 +21,21 @@ useFocusWhenActive(input, () => isFocused);
     <span>/</span>
     <input
       ref="input"
-      v-model="modelValue"
+      v-model="editedCommandType"
       aria-label="Command"
       text-inherit
       bg-transparent
       field-sizing-content
       @focus="emit('focus')"
       @blur="emit('blur')"
-      @keydown.enter.prevent="emit('navigate:next')"
-      @keydown.space.prevent="emit('navigate:next')"
-      @keydown.tab.prevent="emit('navigate:next')"
-      @keydown.delete="!modelValue && emit('delete')"
+      @keydown.enter.prevent="navigateNext"
+      @keydown.space.prevent="navigateNext"
+      @keydown.tab.prevent="navigateNext"
+      @keydown.delete="!editedCommandType && emit('delete')"
       @keydown.right.exact="(event) => {
         if (checkIsCaretAtEnd(event.target)) {
           event.preventDefault();
-          emit('navigate:next');
+          navigateNext();
         }
       }"
     />

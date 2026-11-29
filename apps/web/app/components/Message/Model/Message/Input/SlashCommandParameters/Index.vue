@@ -14,12 +14,6 @@ const {
   setPendingSlashCommand,
 } = slashCommandStore;
 const submit = useSubmitSlashCommand();
-const editedCommandType = ref(pendingSlashCommand.value?.type ?? "");
-
-watch(pendingSlashCommand, (newPendingSlashCommand) => {
-  if (newPendingSlashCommand) editedCommandType.value = newPendingSlashCommand.type;
-});
-
 const deleteParameter = (index: number) => {
   const name = activeParameters.value[index]?.name;
   if (!name) return;
@@ -27,10 +21,8 @@ const deleteParameter = (index: number) => {
   baseDeleteParameter(name);
   focus(index - 1);
 };
-const commandNavigateNext = async () => {
-  const newSlashCommand = SlashCommandDefinitions.find(
-    ({ type }) => type.toLowerCase() === editedCommandType.value.toLowerCase(),
-  );
+const commandNavigateNext = async (commandType: string) => {
+  const newSlashCommand = SlashCommandDefinitions.find(({ type }) => type.toLowerCase() === commandType.toLowerCase());
   if (newSlashCommand && newSlashCommand.type !== pendingSlashCommand.value?.type) await selectCommand(newSlashCommand);
   else if (activeParameters.value.length > 0) focus(0);
 };
@@ -61,9 +53,10 @@ const deleteLastParameter = () => {
   <div v-if="pendingSlashCommand" flex flex-col gap-1 w-full @keydown.esc="collapseToText()">
     <div py-1 pl-3 pr-1 flex gap-2 items-center ui-frame>
       <MessageModelMessageInputSlashCommandParametersCommandInput
-        v-model="editedCommandType"
-        :is-focused="focusedIndex === COMMAND_INPUT_INDEX"
-        @navigate:next="commandNavigateNext()"
+        :key="pendingSlashCommand.type"
+        :command-type="pendingSlashCommand.type"
+        :is-focused="focusedIndex === COMMAND_INPUT_INDEX || undefined"
+        @navigate:next="commandNavigateNext"
         @delete="collapseToText()"
         @focus="focus(COMMAND_INPUT_INDEX)"
         @blur="blur(COMMAND_INPUT_INDEX)"
@@ -73,7 +66,7 @@ const deleteLastParameter = () => {
         <MessageModelMessageInputSlashCommandParametersChip
           :is-required
           :name
-          :is-focused="focusedIndex === index"
+          :is-focused="focusedIndex === index || undefined"
           :model-value="parameterValues[name] ?? ''"
           @update:model-value="updateParameterValue(name, $event)"
           @delete="deleteParameter(index)"
@@ -87,7 +80,7 @@ const deleteLastParameter = () => {
       </template>
       <!-- oxlint-disable vue/no-restricted-syntax -- removes a parameter from the unsent command draft -->
       <MessageModelMessageInputSlashCommandParametersTrailingInput
-        :is-focused="focusedIndex === activeParameters.length"
+        :is-focused="focusedIndex === activeParameters.length || undefined"
         @create-parameter="(name) => createParameter(name)"
         @update-parameter-value="(name, value) => updateParameterValue(name, value)"
         @submit="submit()"

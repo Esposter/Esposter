@@ -19,6 +19,7 @@ describe("messageModelMessageLinkPreviewContainer", () => {
   const otherRoomId = v7();
   const url = "url";
   const linkPreviewResponse = { favicons: [], mediaType: "", url };
+  const hiddenClass = "op-0";
 
   // The thread pane renders messages of a room other than the one on screen, so the removal reads the message out
   // Of its own room's slice — the room on screen holds nothing for it to take the embeds off
@@ -68,10 +69,10 @@ describe("messageModelMessageLinkPreviewContainer", () => {
     });
     const removeButton = component.get('[aria-label="Remove embeds"]');
 
-    expect(removeButton.classes()).toContain("op-0");
+    expect(removeButton.classes()).toContain(hiddenClass);
     await component.trigger("mouseenter");
-    expect(removeButton.classes()).not.toContain("op-0");
+    expect(removeButton.classes()).not.toContain(hiddenClass);
     await component.trigger("mouseleave");
-    expect(removeButton.classes()).toContain("op-0");
+    expect(removeButton.classes()).toContain(hiddenClass);
   });
 });

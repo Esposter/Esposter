@@ -61,9 +61,10 @@ describe("messageModelMessageInputSlashCommandParameters", () => {
     const { pendingSlashCommand } = storeToRefs(slashCommandStore);
     await component.get(`input[aria-label="${parameterName}"]`).trigger("keydown", { key: "Escape" });
     await flushPromises();
-    expect(pendingSlashCommand.value).toBeUndefined();
     const inputStore = useInputStore();
     const { input } = storeToRefs(inputStore);
+
+    expect(pendingSlashCommand.value).toBeUndefined();
     expect(input.value).toBe(`/${SlashCommandType.Me}`);
   });
 });
