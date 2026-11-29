@@ -1,4 +1,4 @@
-import { createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
+import { BENCH_DOCUMENT_BYTE_COUNTS, createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
 import { compressContentDelta } from "#src/services/resource/compressContentDelta";
 import { instantiateZstdEncoder } from "#src/services/resource/instantiateZstdEncoder";
 import { DEFAULT_COMPRESSION_LEVEL, getWindowLog } from "@esposter/shared";
@@ -7,7 +7,6 @@ import { readFile } from "node:fs/promises";
 import { constants, zstdCompressSync } from "node:zlib";
 import { describe, test } from "vitest";
 
-const BENCH_DOCUMENT_BYTE_COUNTS = [1_000_000, 10_000_000];
 // Rows of a Sheet-like document, the one resource type that reaches these sizes
 const createDocument = (byteCount: number, editedIndex = -1) =>
   new TextEncoder().encode(createSheetDocument(byteCount, editedIndex));

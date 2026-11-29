@@ -4,7 +4,7 @@ import { readStagedResourceContent } from "#server/services/resource/readStagedR
 import { getBucket } from "#server/services/storage/getBucket";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { MAX_RESOURCE_CONTENT_SIZE } from "#shared/services/resource/constants";
-import { createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
+import { BENCH_DOCUMENT_BYTE_COUNTS, createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { getContentBlobName, writeJsonBlob } from "@esposter/db";
 import { StorageBucket } from "@esposter/db-schema";
@@ -21,8 +21,6 @@ import { describe, test } from "vitest";
 describe(readStagedResourceContent, () => {
   // The bench reads its bucket through getBucket, which the fixture's record serves, so no getter is taken here
   setupMockStorageBucket(StorageBucket.ResourceAssets);
-
-  const BENCH_DOCUMENT_BYTE_COUNTS = [1_000_000, 10_000_000];
 
   test.for(BENCH_DOCUMENT_BYTE_COUNTS)("%i bytes", async (byteCount, { bench }) => {
     const id = v7();
