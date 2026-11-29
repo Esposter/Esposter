@@ -8,7 +8,7 @@ vi.mock(import("#src/services/dependencyGraph/readGraph"), () => ({
   readGraph: () =>
     Promise.resolve({ svg: " ", workspaceEdges: { development: [], runtime: [] }, workspacePackages: [] }),
 }));
-// The precheck of a linked worktree, where a manifest change used to skip the graph check without a finding
+// The precheck of a linked worktree, where a manifest change runs the graph check
 vi.mock(import("#src/services/queue/checkIsLinkedWorktree"), () => ({ checkIsLinkedWorktree: () => true }));
 vi.mock(import("#src/services/queue/readChangedFiles"), () => ({
   readChangedFiles: () => [{ path: "packages/shared/package.json", status: ChangeStatus.Modified }],

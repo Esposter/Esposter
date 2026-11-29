@@ -3,10 +3,10 @@ import type { GeneratedFileCheck } from "#src/models/precheck/GeneratedFileCheck
 import { checkLedgerRows } from "#src/services/precheck/checkLedgerRows";
 import { getAreaUnitFindings } from "#src/services/precheck/getAreaUnitFindings";
 import { getAreaUnitSizeFindings } from "#src/services/precheck/getAreaUnitSizeFindings";
+import { getLedgerPath } from "#src/services/precheck/getLedgerPath";
 import { getUnlistedFileFindings } from "#src/services/precheck/getUnlistedFileFindings";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { formatText } from "#src/services/shared/formatText";
-import { LEDGER_DIRECTORY } from "#src/services/sweeps/constants";
 import { getUnitFiles } from "#src/services/sweeps/ledgerCoverage/getUnitFiles";
 import { LedgerUnitsMap } from "#src/services/sweeps/ledgerCoverage/LedgerUnitsMap";
 import { readFileSize } from "#src/services/sweeps/ledgerCoverage/readFileSize";
@@ -41,13 +41,13 @@ export const checkLedgerUnits = (fix: boolean): GeneratedFileCheck => {
   );
   const rowsCheck = checkLedgerRows(
     (ledger) => {
-      const path = join(REPOSITORY_ROOT, LEDGER_DIRECTORY, `${ledger}.md`);
+      const path = join(REPOSITORY_ROOT, getLedgerPath(ledger));
       return existsSync(path) ? readFileSync(path, "utf8") : "";
     },
     { ...questionUnitsByFile, ...LedgerUnitsMap },
     fix
       ? (ledger, text) => {
-          const relativePath = `${LEDGER_DIRECTORY}/${ledger}.md`;
+          const relativePath = getLedgerPath(ledger);
           writeFileSync(join(REPOSITORY_ROOT, relativePath), formatText(relativePath, text));
         }
       : undefined,

@@ -1,8 +1,8 @@
 import type { BarrelLines } from "#src/models/precheck/BarrelLines";
 import type { ExportsGeneration } from "@esposter/configuration";
 
-import { readBarrelLines } from "#src/services/precheck/readBarrelLines";
-import { BARREL_FILE, COMPONENTS_DIRECTORY, SOURCE_DIRECTORY_NAME } from "@esposter/configuration/constants";
+import { readSourceBarrels } from "#src/services/precheck/readSourceBarrels";
+import { SOURCE_DIRECTORY_NAME } from "@esposter/configuration/constants";
 import { generateExports } from "@esposter/configuration/generate-exports";
 import { withFinalizer } from "@esposter/shared";
 import { cpSync, mkdtempSync, rmSync, statSync } from "node:fs";
@@ -10,7 +10,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const SOURCE_FILE_REGEX = /\.(?:ts|vue)$/u;
-
 // The barrels the generator writes for a package, computed over a copy of its source so the committed barrels are never
 // Written. The copy keeps the modules and their exports, which is all the generator reads, and is removed either way.
 // The generator is read from this checkout's source rather than the built package, so a configuration change is checked
@@ -28,11 +27,7 @@ export const generateBarrelLines = (
         recursive: true,
       });
       generateExports(copyDirectory, exportsGeneration, excludedPaths);
-      const copySourceDirectory = join(copyDirectory, SOURCE_DIRECTORY_NAME);
-      return {
-        components: readBarrelLines(join(copySourceDirectory, COMPONENTS_DIRECTORY, BARREL_FILE)),
-        source: readBarrelLines(join(copySourceDirectory, BARREL_FILE)),
-      };
+      return readSourceBarrels(join(copyDirectory, SOURCE_DIRECTORY_NAME));
     },
     () => {
       rmSync(copyDirectory, { force: true, recursive: true });

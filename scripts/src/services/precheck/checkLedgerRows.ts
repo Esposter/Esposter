@@ -1,9 +1,9 @@
 import type { GeneratedFileCheck } from "#src/models/precheck/GeneratedFileCheck";
 
 import { PRECHECK_FIX_FINDING } from "#src/services/precheck/constants";
+import { getLedgerPath } from "#src/services/precheck/getLedgerPath";
 import { getStaleRowSuccessors } from "#src/services/precheck/getStaleRowSuccessors";
 import { rewriteLedgerRows } from "#src/services/precheck/rewriteLedgerRows";
-import { LEDGER_DIRECTORY } from "#src/services/sweeps/constants";
 import { readLedgerUnits } from "#src/services/sweeps/ledgerCoverage/readLedgerUnits";
 
 // Each row a derived ledger's file holds for a unit its listing no longer derives. Such a file keeps only the units it
@@ -25,7 +25,7 @@ export const checkLedgerRows = (
     const rowUnits = readLedgerUnits(text);
     if (rowUnits.length === 0) continue;
 
-    const label = `${LEDGER_DIRECTORY}/${ledger}.md`;
+    const label = getLedgerPath(ledger);
     const successors = new Map<string, string>();
     for (const [unit, successor] of getStaleRowSuccessors(rowUnits, getUnits()))
       if (successor === undefined)

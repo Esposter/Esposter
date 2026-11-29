@@ -1,8 +1,5 @@
-import { getBacktickedTokens } from "#src/services/citations/getBacktickedTokens";
+import { getUnitHead } from "#src/services/precheck/getUnitHead";
 import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normalizeLedgerUnit";
-
-// The path a unit starts at, its directory or its first path, which a rewording of the unit keeps
-const getUnitHead = (unit: string): string => getBacktickedTokens(unit)[0] ?? normalizeLedgerUnit(unit);
 
 // Each row unit the tree no longer derives, beside the unit it became: the one derived unit no row holds that starts at
 // The same path, where the row is the one stale row starting there. Several of either leave it undefined, a row only a

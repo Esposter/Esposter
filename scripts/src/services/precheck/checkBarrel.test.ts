@@ -1,15 +1,14 @@
 import { checkBarrel } from "#src/services/precheck/checkBarrel";
 import { PRECHECK_FIX_FINDING } from "#src/services/precheck/constants";
+import { ExportsGeneration } from "@esposter/configuration";
 import { generateExports } from "@esposter/configuration/generate-exports";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 const { repositoryRoot } = await vi.hoisted(async () => {
-  const { mkdtempSync } = await import("node:fs");
-  const { tmpdir } = await import("node:os");
-  const { join: joinPath } = await import("node:path");
-  return { repositoryRoot: mkdtempSync(joinPath(tmpdir(), "check-barrel-")) };
+  const { setupRepositoryRoot } = await import("#src/services/precheck/setupRepositoryRoot.test");
+  return { repositoryRoot: setupRepositoryRoot("check-barrel-") };
 });
 
 vi.mock(import("#src/services/shared/constants"), async (importOriginal) => ({
@@ -19,10 +18,6 @@ vi.mock(import("#src/services/shared/constants"), async (importOriginal) => ({
 
 describe(checkBarrel, () => {
   const PACKAGE_DIRECTORY = "packages/barrel-package";
-
-  afterAll(() => {
-    rmSync(repositoryRoot, { force: true, recursive: true });
-  });
 
   // The source barrel lists the component barrel as one line, so a component added or removed shows only in the
   // Component barrel, which has to be checked on its own
@@ -37,7 +32,7 @@ describe(checkBarrel, () => {
     writeFileSync(join(packageRoot, "package.json"), "{}");
     writeFileSync(join(sourceDirectory, "util.ts"), "export const util = 0;");
     writeFileSync(join(componentsDirectory, "Foo.vue"), "<template />");
-    generateExports(packageRoot, "vue");
+    generateExports(packageRoot, ExportsGeneration.Vue);
     writeFileSync(join(componentsDirectory, "Bar.vue"), "<template />");
     rmSync(join(componentsDirectory, "Foo.vue"));
 
@@ -61,7 +56,7 @@ describe(checkBarrel, () => {
     writeFileSync(join(packageRoot, "package.json"), "{}");
     writeFileSync(join(componentsDirectory, "Kept", "Index.vue"), "<template />");
     writeFileSync(join(componentsDirectory, "Lazy", "Index.vue"), "<template />");
-    generateExports(packageRoot, "vue", ["components/Lazy"]);
+    generateExports(packageRoot, ExportsGeneration.Vue, ["components/Lazy"]);
 
     expect(checkBarrel(PACKAGE_WITH_LAZY_COMPONENTS, false).findings).toStrictEqual([]);
   });

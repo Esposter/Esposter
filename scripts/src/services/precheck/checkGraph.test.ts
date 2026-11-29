@@ -1,15 +1,13 @@
 import { GRAPH_FILENAME } from "#src/services/dependencyGraph/constants";
 import { checkGraph } from "#src/services/precheck/checkGraph";
 import { PRECHECK_FIX_FINDING } from "#src/services/precheck/constants";
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 const { generatedSvg, repositoryRoot } = await vi.hoisted(async () => {
-  const { mkdtempSync } = await import("node:fs");
-  const { tmpdir } = await import("node:os");
-  const { join: joinPath } = await import("node:path");
-  return { generatedSvg: " ", repositoryRoot: mkdtempSync(joinPath(tmpdir(), "check-graph-")) };
+  const { setupRepositoryRoot } = await import("#src/services/precheck/setupRepositoryRoot.test");
+  return { generatedSvg: " ", repositoryRoot: setupRepositoryRoot("check-graph-") };
 });
 
 vi.mock(import("#src/services/shared/constants"), async (importOriginal) => ({
@@ -25,10 +23,6 @@ vi.mock(import("#src/services/dependencyGraph/readGraph"), () => ({
 describe(checkGraph, () => {
   const graphPath = join(repositoryRoot, GRAPH_FILENAME);
   const staleSvg = "";
-
-  afterAll(() => {
-    rmSync(repositoryRoot, { force: true, recursive: true });
-  });
 
   test("finds nothing when the committed graph is what the generator draws", async () => {
     expect.hasAssertions();

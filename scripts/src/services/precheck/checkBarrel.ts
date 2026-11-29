@@ -1,4 +1,3 @@
-import type { BarrelLines } from "#src/models/precheck/BarrelLines";
 import type { GeneratedFileCheck } from "#src/models/precheck/GeneratedFileCheck";
 
 import { PRECHECK_FIX_FINDING } from "#src/services/precheck/constants";
@@ -6,7 +5,7 @@ import { generateBarrelLines } from "#src/services/precheck/generateBarrelLines"
 import { getBarrelFindings } from "#src/services/precheck/getBarrelFindings";
 import { getExpectedLines } from "#src/services/precheck/getExpectedLines";
 import { getLazyDirectories } from "#src/services/precheck/getLazyDirectories";
-import { readBarrelLines } from "#src/services/precheck/readBarrelLines";
+import { readSourceBarrels } from "#src/services/precheck/readSourceBarrels";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { ExportsGeneration, getSubpathExclusions, readPackageManifest } from "@esposter/configuration";
 import { BARREL_FILE, COMPONENTS_DIRECTORY, SOURCE_DIRECTORY_NAME } from "@esposter/configuration/constants";
@@ -24,10 +23,7 @@ export const checkBarrel = (packageDirectory: string, fix: boolean): GeneratedFi
   const exportsGeneration = readExportsGeneration(packageRoot);
   // A package that generates no barrel has none to compare
   if (exportsGeneration === ExportsGeneration.None) return { findings: [], regenerated: [] };
-  const committedLines: BarrelLines = {
-    components: readBarrelLines(join(sourceDirectory, COMPONENTS_DIRECTORY, BARREL_FILE)),
-    source: readBarrelLines(join(sourceDirectory, BARREL_FILE)),
-  };
+  const committedLines = readSourceBarrels(sourceDirectory);
   // The barrels are compared without the modules the package's subpath arms name, which its build leaves out of them
   const excludedPaths = getSubpathExclusions(readPackageManifest(packageRoot));
   const fullLines = generateBarrelLines(sourceDirectory, exportsGeneration, excludedPaths);
@@ -50,7 +46,10 @@ export const checkBarrel = (packageDirectory: string, fix: boolean): GeneratedFi
       ...lazyDirectories,
       ...lazyComponentDirectories.map((directory) => join(COMPONENTS_DIRECTORY, directory)),
     ]);
-    return { findings: [], regenerated: exportsGeneration === "vue" ? [barrelLabel, componentsLabel] : [barrelLabel] };
+    return {
+      findings: [],
+      regenerated: exportsGeneration === ExportsGeneration.Vue ? [barrelLabel, componentsLabel] : [barrelLabel],
+    };
   }
   return { findings: [...findings, PRECHECK_FIX_FINDING], regenerated: [] };
 };
