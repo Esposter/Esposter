@@ -23,22 +23,22 @@ describe(computeReadSet, () => {
         filters: [
           {
             column: "deletedAt",
+            filterSite: "leftJoinOn",
             level: 0,
             occurrence: "message_usersToRooms",
-            site: "leftJoinOn",
             table: "message_usersToRooms",
           },
           {
             column: "deletedAt",
+            filterSite: "where",
             level: 1,
             occurrence: "resource_resourcePublications",
-            site: "where",
             table: "resource_resourcePublications",
           },
         ],
         joins: [
           {
-            kind: "inner",
+            joinKind: "inner",
             left: {
               column: "resourceId",
               level: 1,
@@ -54,7 +54,7 @@ describe(computeReadSet, () => {
             },
           },
           {
-            kind: "left",
+            joinKind: "left",
             left: {
               column: "resourceId",
               level: 0,
@@ -66,7 +66,7 @@ describe(computeReadSet, () => {
             right: { column: "id", level: 0, occurrence: "resource_resources", table: "resource_resources" },
           },
           {
-            kind: "left",
+            joinKind: "left",
             left: {
               column: "roomId",
               level: 0,
@@ -111,18 +111,18 @@ describe(computeReadSet, () => {
     {
       expected: (userId: string) => ({
         filters: [
-          { column: "parentId", level: 0, occurrence: "d0", site: "where", table: "post_posts" },
-          { column: "userId", level: 0, occurrence: "d0", site: "where", table: "post_posts" },
-          { column: "deletedAt", level: 3, occurrence: "social_blocks", site: "where", table: "social_blocks" },
+          { column: "parentId", filterSite: "where", level: 0, occurrence: "d0", table: "post_posts" },
+          { column: "userId", filterSite: "where", level: 0, occurrence: "d0", table: "post_posts" },
+          { column: "deletedAt", filterSite: "where", level: 3, occurrence: "social_blocks", table: "social_blocks" },
         ],
         joins: [
           {
-            kind: "inner",
+            joinKind: "inner",
             left: { column: "id", level: 0, occurrence: "d1", table: "auth_users" },
             right: { column: "userId", level: 0, occurrence: "d0", selectedAs: "userId", table: "post_posts" },
           },
           {
-            kind: "inner",
+            joinKind: "inner",
             left: { column: "postId", level: 0, occurrence: "d1", table: "post_likes" },
             right: { column: "id", level: 0, occurrence: "d0", selectedAs: "id", table: "post_posts" },
           },
@@ -151,68 +151,68 @@ describe(computeReadSet, () => {
     {
       expected: (userId: string) => ({
         filters: [
-          { column: "type", level: 0, occurrence: "message_rooms", site: "where", table: "message_rooms" },
+          { column: "type", filterSite: "where", level: 0, occurrence: "message_rooms", table: "message_rooms" },
           {
             column: "deletedAt",
+            filterSite: "joinOn",
             level: 0,
             occurrence: "message_usersToRooms",
-            site: "joinOn",
             table: "message_usersToRooms",
           },
           {
             column: "deletedAt",
+            filterSite: "leftJoinOn",
             level: 1,
             occurrence: "participantMembership",
-            site: "leftJoinOn",
             table: "message_usersToRooms",
           },
           {
             column: "userId",
+            filterSite: "leftJoinOn",
             level: 1,
             occurrence: "participantMembership",
-            site: "leftJoinOn",
             table: "message_usersToRooms",
           },
-          { column: "type", level: 2, occurrence: "message_rooms", site: "where", table: "message_rooms" },
+          { column: "type", filterSite: "where", level: 2, occurrence: "message_rooms", table: "message_rooms" },
           {
             column: "deletedAt",
+            filterSite: "where",
             level: 2,
             occurrence: "message_usersToRooms",
-            site: "where",
             table: "message_usersToRooms",
           },
         ],
         joins: [
           {
-            kind: "inner",
+            joinKind: "inner",
             left: { column: "id", level: 0, occurrence: "message_rooms", selectedAs: "id", table: "message_rooms" },
             right: { column: "roomId", level: 0, occurrence: "message_usersToRooms", table: "message_usersToRooms" },
           },
           {
-            kind: "inner",
+            joinKind: "inner",
             left: { column: "id", level: 2, occurrence: "message_rooms", selectedAs: "id", table: "message_rooms" },
             right: { column: "roomId", level: 2, occurrence: "message_usersToRooms", table: "message_usersToRooms" },
           },
           {
-            kind: "left",
+            joinKind: "left",
             left: { column: "id", level: 0, occurrence: "message_rooms", selectedAs: "id", table: "message_rooms" },
             nullFilled: "left",
             right: { column: "id", level: 0, occurrence: "message_rooms", selectedAs: "id", table: "message_rooms" },
           },
           {
-            kind: "left",
+            joinKind: "left",
             left: { column: "id", level: 1, occurrence: "participantUser", table: "auth_users" },
             nullFilled: "left",
             right: { column: "userId", level: 1, occurrence: "participantMembership", table: "message_usersToRooms" },
           },
           {
-            kind: "left",
+            joinKind: "left",
             left: { column: "id", level: 1, occurrence: "message_rooms", selectedAs: "id", table: "message_rooms" },
             nullFilled: "right",
             right: { column: "roomId", level: 1, occurrence: "participantMembership", table: "message_usersToRooms" },
           },
           {
-            kind: "subquery",
+            joinKind: "subquery",
             left: { column: "id", level: 1, occurrence: "message_rooms", selectedAs: "id", table: "message_rooms" },
             right: { column: "roomId", level: -1, occurrence: "message_usersToRooms", table: "message_usersToRooms" },
           },
@@ -242,14 +242,14 @@ describe(computeReadSet, () => {
       // Scope equality is, and that equality already covers every block the join would name
       expected: (userId: string) => ({
         filters: [
-          { column: "id", level: 0, occurrence: "auth_users", site: "where", table: "auth_users" },
-          { column: "name", level: 0, occurrence: "auth_users", site: "where", table: "auth_users" },
-          { column: "blockedId", level: 0, occurrence: "social_blocks", site: "where", table: "social_blocks" },
-          { column: "deletedAt", level: 1, occurrence: "social_blocks", site: "where", table: "social_blocks" },
+          { column: "id", filterSite: "where", level: 0, occurrence: "auth_users", table: "auth_users" },
+          { column: "name", filterSite: "where", level: 0, occurrence: "auth_users", table: "auth_users" },
+          { column: "blockedId", filterSite: "where", level: 0, occurrence: "social_blocks", table: "social_blocks" },
+          { column: "deletedAt", filterSite: "where", level: 1, occurrence: "social_blocks", table: "social_blocks" },
         ],
         joins: [
           {
-            kind: "left",
+            joinKind: "left",
             left: { column: "id", level: 0, occurrence: "auth_users", selectedAs: "id", table: "auth_users" },
             nullFilled: "right",
             right: { column: "blockedId", level: 0, occurrence: "social_blocks", table: "social_blocks" },
@@ -305,21 +305,27 @@ describe(computeReadSet, () => {
 
     expect(computeReadSet(statements)).toStrictEqual({
       filters: [
-        { column: "deletedAt", level: 0, occurrence: "message_invites", site: "where", table: "message_invites" },
-        { column: "isInvitePaused", level: 1, occurrence: "message_rooms", site: "where", table: "message_rooms" },
-        { column: "deletedAt", level: 2, occurrence: "message_bans", site: "where", table: "message_bans" },
-        { column: "deletedAt", level: 5, occurrence: "d0", site: "where", table: "message_usersToRooms" },
+        { column: "deletedAt", filterSite: "where", level: 0, occurrence: "message_invites", table: "message_invites" },
+        {
+          column: "isInvitePaused",
+          filterSite: "where",
+          level: 1,
+          occurrence: "message_rooms",
+          table: "message_rooms",
+        },
+        { column: "deletedAt", filterSite: "where", level: 2, occurrence: "message_bans", table: "message_bans" },
+        { column: "deletedAt", filterSite: "where", level: 5, occurrence: "d0", table: "message_usersToRooms" },
         {
           column: "deletedAt",
+          filterSite: "where",
           level: 6,
           occurrence: "message_usersToRooms",
-          site: "where",
           table: "message_usersToRooms",
         },
       ],
       joins: [
         {
-          kind: "inner",
+          joinKind: "inner",
           left: {
             column: "roomId",
             level: 1,
@@ -330,7 +336,7 @@ describe(computeReadSet, () => {
           right: { column: "id", level: 1, occurrence: "message_rooms", table: "message_rooms" },
         },
         {
-          kind: "inner",
+          joinKind: "inner",
           left: { column: "roomId", level: 2, occurrence: "message_bans", table: "message_bans" },
           right: {
             column: "roomId",
