@@ -4,7 +4,7 @@ import { getInvalidValueError } from "#src/services/message/filter/getInvalidVal
 import { useRoomStore } from "#src/store/message/room/index";
 import { useUserStore } from "#src/store/message/user/index";
 import { FilterType, filterTypeAuthorTypeSchema } from "@esposter/db-schema";
-import { exhaustiveGuard, uncapitalize } from "@esposter/shared";
+import { checkIsBlankText, exhaustiveGuard, uncapitalize } from "@esposter/shared";
 
 // `functionName` is the public function the value was read for, so a refused value names the caller's function
 export const getDisplayValue = (type: FilterType, value: SerializableValue, functionName: string) => {
@@ -28,9 +28,11 @@ export const getDisplayValue = (type: FilterType, value: SerializableValue, func
       if (typeof value !== "string") throw getInvalidValueError(functionName, value);
 
       const userStore = useUserStore();
-      const { userMap } = storeToRefs(userStore);
-      const user = userMap.value.get(value);
-      return user?.name ?? value;
+      const { getRoomMemberName } = userStore;
+      const roomStore = useRoomStore();
+      const { currentRoomId } = storeToRefs(roomStore);
+      const name = getRoomMemberName(currentRoomId.value, value);
+      return checkIsBlankText(name) ? value : name;
     }
     case FilterType.Has:
       if (typeof value !== "string") throw getInvalidValueError(functionName, value);
