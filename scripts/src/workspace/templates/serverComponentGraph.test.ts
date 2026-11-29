@@ -72,15 +72,15 @@ const resolveRelativeSpecifier = (specifier: string, { file, owner }: SourceModu
 
 const resolveSpecifier = (
   specifier: string,
-  module: SourceModule,
+  sourceModule: SourceModule,
   packages: PackageSource[],
 ): SourceModule | undefined => {
-  if (specifier.startsWith(".")) return resolveRelativeSpecifier(specifier, module);
-  else if (specifier.startsWith("#")) return resolveImportSpecifier(specifier, module.owner);
+  if (specifier.startsWith(".")) return resolveRelativeSpecifier(specifier, sourceModule);
+  else if (specifier.startsWith("#")) return resolveImportSpecifier(specifier, sourceModule.owner);
   else return resolveWorkspaceSpecifier(specifier, packages);
 };
 
-const readChain = (file: string, parents: Map<string, string>): string => {
+const getChain = (file: string, parents: Map<string, string>): string => {
   const chain = [file];
   for (let parent = parents.get(file); parent !== undefined; parent = parents.get(parent)) chain.unshift(parent);
   return chain.map((path) => relative(REPOSITORY_ROOT, path).replaceAll("\\", "/")).join(" -> ");
@@ -107,14 +107,14 @@ const readComponentChains = (): string[] => {
   // One entry per module that imports a component, since a barrel reaches every component it re-exports through that
   // One chain
   const chains = new Set<string>();
-  for (const module of queue)
-    if (module.file.endsWith(".vue"))
-      chains.add(`${readChain(parents.get(module.file) ?? module.file, parents)} -> a component`);
-    else if (module.file.endsWith(".ts"))
-      for (const specifier of readSpecifiers(module.file)) {
-        const next = resolveSpecifier(specifier, module, packages);
+  for (const sourceModule of queue)
+    if (sourceModule.file.endsWith(".vue"))
+      chains.add(`${getChain(parents.get(sourceModule.file) ?? sourceModule.file, parents)} -> a component`);
+    else if (sourceModule.file.endsWith(".ts"))
+      for (const specifier of readSpecifiers(sourceModule.file)) {
+        const next = resolveSpecifier(specifier, sourceModule, packages);
         if (next && !parents.has(next.file)) {
-          parents.set(next.file, module.file);
+          parents.set(next.file, sourceModule.file);
           queue.push(next);
         }
       }

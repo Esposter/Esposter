@@ -3,9 +3,9 @@ import { getNonEmptyLines } from "#src/services/shared/getNonEmptyLines";
 import { runGit } from "#src/services/shared/runGit";
 import { describe, expect, test } from "vitest";
 
-// The template half of oxlint's `comments/require-directive-reason`: oxlint reads only a component's script, and vize's
-// Tree carries no comment, so a disable comment in a template is checked here, against the reason pattern oxlint's half
-// Reads. An HTML comment opening with the directive is one, wherever it sits; prose naming a directive is not
+// The template half of oxlint's `comments/require-directive-reason`, which reads no template (the `formatting` skill),
+// So a disable comment in a template is checked here against the reason pattern oxlint's half reads. An HTML comment
+// Opening with the directive is one, wherever it sits; prose naming a directive is not
 describe("templateDirectiveReasons", () => {
   const DIRECTIVE_COMMENT_REGEX = /<!--\s*oxlint-disable(?:-next-line|-line)?(?:\s(?<body>.*?))?-->/u;
 

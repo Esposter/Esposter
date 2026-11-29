@@ -5,9 +5,8 @@ import { describe, expect, test } from "vitest";
 
 /**
  * The interface library's hover rule — a pointer's `:hover` look sits under `@media (hover: hover)`, so a touch
- * screen leaves nothing lit after a tap — held over every stylesheet of the two Genshin packages. A review had written
- * the same finding about twenty rules in one round, and nothing else sees it: the unguarded rule draws exactly as the
- * guarded one on a mouse, so no screenshot, type or unit test differs.
+ * screen leaves nothing lit after a tap — held over every stylesheet of the two Genshin packages. An unguarded rule
+ * draws exactly as the guarded one on a mouse, so no screenshot, type or unit test catches it.
  */
 describe("hoverGuard", () => {
   test(

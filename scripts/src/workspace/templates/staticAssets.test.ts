@@ -19,7 +19,6 @@ describe("staticAssets", () => {
   // Out of its list (`apps/web/configuration/pwa.ts`). The bundle holds a file only up to the same figure, so one limit
   // Is the budget
   const SIZE_LIMIT_BYTES = 2 * MEBIBYTE;
-
   const ENGINE_LOADER_PATHSPECS = ["apps/web/app/services/dungeons/loader"];
   // A loader names a file in a static import, a dynamic import or an import.meta.glob.
   // A glob names its files in one string or in an array of them, so every string in its argument is read

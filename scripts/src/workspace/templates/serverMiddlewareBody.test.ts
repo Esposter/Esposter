@@ -1,7 +1,5 @@
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
 import { describe, expect, test } from "vitest";
 
 /**
@@ -17,7 +15,7 @@ describe("serverMiddlewareBody", () => {
     expect.hasAssertions();
 
     const readingFiles = readSweepFilePaths("apps/web/server/middleware").filter((path) =>
-      BODY_READ_REGEX.test(readFileSync(resolve(REPOSITORY_ROOT, path), "utf8")),
+      BODY_READ_REGEX.test(readRepositoryFile(path)),
     );
 
     expect(readingFiles).toStrictEqual([]);

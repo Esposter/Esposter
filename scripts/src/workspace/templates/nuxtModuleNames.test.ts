@@ -1,4 +1,4 @@
-import { NUXT_MODULE_ENTRY_PATH } from "#src/services/package/new/constants";
+import { NUXT_MODULE_CONSTANTS_PATH, NUXT_MODULE_ENTRY_PATH } from "#src/services/package/new/constants";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readNuxtModulePackagePaths } from "#src/services/shared/readNuxtModulePackagePaths";
 import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackages";
@@ -15,7 +15,6 @@ import { describe, expect, test } from "vitest";
  * manifest's `name`, so a rename changes one line and the next run names every module still on the old one.
  */
 describe("nuxtModuleNames", () => {
-  const MODULE_NAME_CONSTANT_PATH = "src/runtime/constants.ts";
   const MODULE_NAME_DECLARATION_REGEX = /export const MODULE_NAME = "(?<name>[^"]+)";/u;
   const MODULE_META_NAME_REGEX = /^\s*meta: \{.*\bname: MODULE_NAME\b/mu;
   const workspacePackages = readWorkspacePackages(REPOSITORY_ROOT);
@@ -26,7 +25,7 @@ describe("nuxtModuleNames", () => {
 
     const mismatches = modulePackagePaths.flatMap((packagePath) => {
       const packageName = workspacePackages.find(({ directory }) => packagePath.endsWith(directory))?.manifest.name;
-      const constantsSource = readFileSync(resolve(REPOSITORY_ROOT, packagePath, MODULE_NAME_CONSTANT_PATH), "utf8");
+      const constantsSource = readFileSync(resolve(REPOSITORY_ROOT, packagePath, NUXT_MODULE_CONSTANTS_PATH), "utf8");
       const moduleSource = readFileSync(resolve(REPOSITORY_ROOT, packagePath, NUXT_MODULE_ENTRY_PATH), "utf8");
       const declaredName = MODULE_NAME_DECLARATION_REGEX.exec(constantsSource)?.groups?.name;
       return [
