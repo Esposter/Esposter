@@ -470,10 +470,8 @@ export const resourceRouter = router({
   // Re-publish, mirroring the recycle bin's restore-returns-a-Draft rule.
   // The channel rides with the version because the two number independently: `v1` names one snapshot per
   // Channel, so a version alone restores whichever of them the caller did not mean.
-  // An immutable snapshot's assets are cloned back into the working copy's own files directory rather than
-  // Referenced where they sit, exactly as the duplicate path does: a published url lives under {id}/published,
-  // Which unpublish wipes wholesale, so a verbatim copy would hand the draft urls a later unpublish deletes —
-  // And re-publishing that draft would ship the same dead urls, with re-uploading every asset the only recovery
+  // An immutable snapshot's assets are referenced where they sit, not cloned into the working copy's own files
+  // Directory: the save below reserves the objects the restored content names, so they stay alive
   restoreSnapshotVersion: getOwnerProcedure(undefined, restoreSnapshotVersionInputSchema, "id")
     .meta({
       mcp: {

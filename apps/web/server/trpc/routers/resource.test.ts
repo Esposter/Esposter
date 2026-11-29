@@ -134,8 +134,8 @@ describe("resourceRouter", () => {
   const webpageEditor = new WebpageEditor({ description: "a" });
   const updatedWebpageEditor = new WebpageEditor({ description: "b" });
   const tags = { a: "" };
-  // The clock is pinned at the epoch, so the smallest future instant is all a reminder needs to be scheduled
-  const dueAt = new Date(Temporal.Duration.from({ days: 1 }).total("milliseconds"));
+  // The clock is pinned at 1 ms, so the smallest instant after it is all a reminder needs to be scheduled
+  const dueAt = new Date(2);
 
   const readStorageBytesUsed = async (userId: ResourceInResource["userId"]) =>
     (
@@ -157,6 +157,17 @@ describe("resourceRouter", () => {
       contentVersion: webpageResource.contentVersion + contentVersionOffset,
       id: webpageResource.id,
     });
+
+  const createPublishedDashboard = async () => {
+    const dashboardResource = await dashboardCaller.createResource({ name });
+    await dashboardCaller.saveResourceContent({
+      content: new Dashboard(),
+      contentVersion: dashboardResource.contentVersion,
+      id: dashboardResource.id,
+    });
+    await dashboardCaller.publishResource({ id: dashboardResource.id });
+    return dashboardResource;
+  };
 
   beforeAll(() => {
     mockContext = getMockContext();
@@ -1566,7 +1577,7 @@ describe("resourceRouter", () => {
       id,
       operations: [{ op: JsonPatchOperationType.Replace, path: "/items/0/name", value: updatedName }],
     });
-    const updatedName0 = await caller.readResourceContent({ id, pointer: "/items/0/name" });
+    const updatedNameRead = await caller.readResourceContent({ id, pointer: "/items/0/name" });
     await caller.updateResourceContent({
       contentVersion: updatedContent.contentVersion,
       id,
@@ -1577,7 +1588,7 @@ describe("resourceRouter", () => {
       contentVersion: readContent.contentVersion + 1,
       inverseOperations: [{ op: JsonPatchOperationType.Replace, path: "/items/0/name", value: name }],
     });
-    expect(updatedName0.content).toBe(updatedName);
+    expect(updatedNameRead.content).toBe(updatedName);
     await expect(caller.readResourceContent({ id })).resolves.toStrictEqual({
       ...readContent,
       contentVersion: readContent.contentVersion + 2,
@@ -1760,13 +1771,7 @@ describe("resourceRouter", () => {
   test("the batch delete entry covers every row the delete names", async () => {
     expect.hasAssertions();
 
-    const dashboardResource = await dashboardCaller.createResource({ name });
-    await dashboardCaller.saveResourceContent({
-      content: new Dashboard(),
-      contentVersion: dashboardResource.contentVersion,
-      id: dashboardResource.id,
-    });
-    await dashboardCaller.publishResource({ id: dashboardResource.id });
+    const dashboardResource = await createPublishedDashboard();
     const { named, uncovered } = await getUncoveredWrites({
       call: (context) => createCallerFactory(resourceRouter)(context).deleteResources({ ids: [dashboardResource.id] }),
       context: mockContext,
@@ -1815,13 +1820,7 @@ describe("resourceRouter", () => {
   test("the unpublish entry covers every row the unpublish names", async () => {
     expect.hasAssertions();
 
-    const dashboardResource = await dashboardCaller.createResource({ name });
-    await dashboardCaller.saveResourceContent({
-      content: new Dashboard(),
-      contentVersion: dashboardResource.contentVersion,
-      id: dashboardResource.id,
-    });
-    await dashboardCaller.publishResource({ id: dashboardResource.id });
+    const dashboardResource = await createPublishedDashboard();
     const { named, uncovered } = await getUncoveredWrites({
       call: (context) => createCallerFactory(dashboardRouter)(context).unpublishResource({ id: dashboardResource.id }),
       context: mockContext,
