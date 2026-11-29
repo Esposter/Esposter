@@ -1,7 +1,7 @@
 import type { PostCountFields } from "#src/models/post/PostCountFields";
 import type { Except } from "type-fest";
 
-import { MAX_POST_COUNTS_PER_READ } from "#shared/models/db/post/ReadPostCountsInput";
+import { MAX_DERIVED_FIELDS_KEYS_PER_READ } from "#shared/models/db/derived/ReadDerivedFieldsInput";
 import { createBatchedRefresh } from "#src/services/shared/createBatchedRefresh";
 import { chunk, getSynchronizedFunction, settleAll } from "@esposter/shared";
 
@@ -21,8 +21,8 @@ export const usePostCountStore = defineStore("post/count", () => {
     // The read caps its list, so a larger set is read a chunk at a time: one at a time, since chunks issued together
     // Would join one batch and one request again
     const postCountReads = await settleAll(
-      chunk(postIds, MAX_POST_COUNTS_PER_READ).map(
-        (postIdsChunk) => () => $trpc.post.readPostCounts.query(postIdsChunk),
+      chunk(postIds, MAX_DERIVED_FIELDS_KEYS_PER_READ).map(
+        (postIdsChunk) => () => $trpc.derived.readFields.query({ keys: postIdsChunk, table: "post_posts" }),
       ),
       1,
     );

@@ -89,7 +89,7 @@ describe(useCommentStore, () => {
     });
     // The accepted delete reads the counts it moved, and the test waits for that read so it does not end before it
     const isCountRead = Promise.withResolvers<void>();
-    trpcMsw.post.readPostCounts.query(() => {
+    trpcMsw.derived.readFields.query(() => {
       isCountRead.resolve();
       return [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion }];
     });
@@ -116,7 +116,7 @@ describe(useCommentStore, () => {
       ancestorIds: [postId],
       removedPosts: [createRemovedPost(comment), createRemovedPost(reply)],
     }));
-    trpcMsw.post.readPostCounts.query(() => [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion }]);
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion }]);
     const commentStore = useCommentStore();
     const { currentPost } = storeToRefs(commentStore);
     const { deleteComment, getBranchItems, getSlice, openPost } = commentStore;
@@ -171,7 +171,7 @@ describe(useCommentStore, () => {
       ancestorIds: [postId, repliedToComment.id],
       comment: { ...reply, id: input.id },
     }));
-    trpcMsw.post.readPostCounts.query(() => [
+    trpcMsw.derived.readFields.query(() => [
       { commentCount: 2, id: postId, likeCount: 0, version: countVersion },
       { commentCount: 1, id: repliedToComment.id, likeCount: 0, version: countVersion },
     ]);
@@ -199,7 +199,7 @@ describe(useCommentStore, () => {
       ancestorIds: [postId],
       comment: { ...reply, id: input.id },
     }));
-    trpcMsw.post.readPostCounts.query(() => [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }]);
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }]);
     const postStore = usePostStore();
     const { items } = storeToRefs(postStore);
     const { readItems, readPostPage } = postStore;

@@ -1,9 +1,9 @@
 import type { LikeWriteAnswer } from "#shared/models/db/post/LikeWriteAnswer";
 
+import { readDerivedFields } from "#server/services/derived/readDerivedFields";
 import { getLikeWhere } from "#server/services/post/getLikeWhere";
 import { readLike } from "#server/services/post/readLike";
 import { readLikedPost } from "#server/services/post/readLikedPost";
-import { selectPostCounts } from "#server/services/post/selectPostCounts";
 import { getInvalidOperationError } from "#server/trpc/guards/getInvalidOperationError";
 import { getNotFoundError } from "#server/trpc/guards/getNotFoundError";
 import { requireEntity } from "#server/trpc/guards/requireEntity";
@@ -36,7 +36,7 @@ export const likeRouter = router({
           target: [likesInPost.userId, likesInPost.postId],
         })
         .returning(),
-      selectPostCounts(ctx.db, [input.postId]),
+      readDerivedFields(ctx.db, "post_posts", [input.postId]),
     ]);
     const like = requireMutation(newLikeRows[0], Operation.Create, DatabaseEntityType.Like, JSON.stringify(input));
     requireMutation(postCounts[0], Operation.Update, DatabaseEntityType.Post, input.postId);
@@ -59,7 +59,7 @@ export const likeRouter = router({
         .set({ deletedAt: new Date() })
         .where(getLikeWhere(input, userId, existingLike.value))
         .returning(),
-      selectPostCounts(ctx.db, [input]),
+      readDerivedFields(ctx.db, "post_posts", [input]),
     ]);
     const removedLike = requireMutation(removedLikeRows[0], Operation.Delete, DatabaseEntityType.Like, input);
     requireMutation(postCounts[0], Operation.Update, DatabaseEntityType.Post, input);
@@ -86,7 +86,7 @@ export const likeRouter = router({
           .set({ value })
           .where(getLikeWhere(postId, userId, existingLike.value))
           .returning(),
-        selectPostCounts(ctx.db, [postId]),
+        readDerivedFields(ctx.db, "post_posts", [postId]),
       ]);
       const updatedLike = requireMutation(
         updatedLikeRows[0],

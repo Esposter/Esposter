@@ -49,8 +49,8 @@ describe("likeRouter", () => {
     expect(postCounts).toStrictEqual([{ commentCount: 0, id: newPost.id, likeCount: value, version: 1 }]);
   });
 
-  // The vote's entry is the one the store issues. The post it moves is named twice, for its count and then its ranking,
-  // So the entry reads the post by its key, and a write to that post queues behind the vote
+  // The vote's entry is the one the store issues. The write names only the vote: its trigger moves the count, which
+  // The answer reads back, so the entry reads the like by its key, and a write to that like queues behind the vote
   test("the create entry covers every row the vote names", async () => {
     expect.hasAssertions();
 

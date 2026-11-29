@@ -7,6 +7,7 @@ import { callRouter } from "#server/trpc/routers/call/index";
 import { clickerRouter } from "#server/trpc/routers/clicker";
 import { dashboardRouter } from "#server/trpc/routers/dashboard";
 import { datasetRouter } from "#server/trpc/routers/dataset";
+import { derivedRouter } from "#server/trpc/routers/derived";
 import { dungeonsRouter } from "#server/trpc/routers/dungeons";
 import { emailRouter } from "#server/trpc/routers/email";
 import { friendRouter } from "#server/trpc/routers/friend";
@@ -46,6 +47,7 @@ export const trpcRouter = router({
   clicker: clickerRouter,
   dashboard: dashboardRouter,
   dataset: datasetRouter,
+  derived: derivedRouter,
   dungeons: dungeonsRouter,
   email: emailRouter,
   friend: friendRouter,

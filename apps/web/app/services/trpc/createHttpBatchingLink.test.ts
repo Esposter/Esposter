@@ -23,11 +23,11 @@ describe(createHttpBatchingLink, () => {
     server.events.on("request:start", ({ request }) => {
       requestUrls.push(request.url);
     });
-    trpcMsw.post.readPostCounts.query(({ input }) => serveCounts(input));
+    trpcMsw.derived.readFields.query(({ input }) => serveCounts(input.keys));
     const client = createTRPCClient<TRPCRouter>({ links: [createHttpBatchingLink(false)] });
     const [firstCounts, secondCounts] = await Promise.all([
-      client.post.readPostCounts.query([firstPostId]),
-      client.post.readPostCounts.query([secondPostId]),
+      client.derived.readFields.query({ keys: [firstPostId], table: "post_posts" }),
+      client.derived.readFields.query({ keys: [secondPostId], table: "post_posts" }),
     ]);
 
     expect(requestUrls).toHaveLength(1);
@@ -41,14 +41,14 @@ describe(createHttpBatchingLink, () => {
     expect.hasAssertions();
 
     const heldRead = Promise.withResolvers<void>();
-    trpcMsw.post.readPostCounts.query(async ({ input }) => {
-      if (input.includes(firstPostId)) await heldRead.promise;
+    trpcMsw.derived.readFields.query(async ({ input }) => {
+      if (input.keys.includes(firstPostId)) await heldRead.promise;
 
-      return serveCounts(input);
+      return serveCounts(input.keys);
     });
     const { $trpc } = useNuxtApp();
-    const firstRead = $trpc.post.readPostCounts.query([firstPostId]);
-    const secondRead = await $trpc.post.readPostCounts.query([secondPostId]);
+    const firstRead = $trpc.derived.readFields.query({ keys: [firstPostId], table: "post_posts" });
+    const secondRead = await $trpc.derived.readFields.query({ keys: [secondPostId], table: "post_posts" });
 
     expect(secondRead).toStrictEqual(serveCounts([secondPostId]));
     heldRead.resolve();
@@ -64,10 +64,10 @@ describe(createHttpBatchingLink, () => {
     server.events.on("request:start", ({ request }) => {
       deviceIds.push(request.headers.get(DEVICE_ID_HEADER));
     });
-    trpcMsw.post.readPostCounts.query(({ input }) => serveCounts(input));
+    trpcMsw.derived.readFields.query(({ input }) => serveCounts(input.keys));
     const client = createTRPCClient<TRPCRouter>({ links: [createHttpBatchingLink(false)] });
 
-    await client.post.readPostCounts.query([firstPostId]);
+    await client.derived.readFields.query({ keys: [firstPostId], table: "post_posts" });
 
     expect(deviceIds).toStrictEqual([getDeviceId()]);
   });

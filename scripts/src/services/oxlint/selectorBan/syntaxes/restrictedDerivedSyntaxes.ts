@@ -24,15 +24,15 @@ const GUARDED_KEYS = [
 ];
 const GUARDED_KEY_PATTERN = `/^(${GUARDED_KEYS.join("|")})$/`;
 
-// A derived key set in an object literal passed to `.set(...)` is a write that bypasses the trigger, so it is refused
-// Wherever it is written. Nothing in the server needs the write: the helpers that maintain these keys are the triggers
-// The migration writes, which are SQL and are not scanned here
+// A derived key set in the object a drizzle `.set(...)` takes is a write that bypasses the trigger, so it is refused
+// Wherever it is written. A Map's two-argument `set` is not matched. Nothing in the server needs the write, since the
+// Helpers that maintain these keys are the triggers the migration writes, which are SQL and are not scanned here
 export const RESTRICTED_DERIVED_SYNTAXES: SelectorBanList = {
   bans: [
     {
       message:
         "A derived count is moved by the trigger on the row that changes it, never set by hand — write the row and let the database move the count (see openspec/specs/architecture/derived-fields/design.md).",
-      selector: `CallExpression[callee.property.name='set'] > ObjectExpression > Property[key.name=${GUARDED_KEY_PATTERN}]`,
+      selector: `CallExpression[callee.property.name='set'][arguments.length=1] > ObjectExpression > Property[key.name=${GUARDED_KEY_PATTERN}]`,
     },
   ],
   files: SCRIPT_FILES,

@@ -1,18 +1,17 @@
 import type { CreatedComment } from "#shared/models/db/post/CreatedComment";
 import type { DeletedComment } from "#shared/models/db/post/DeletedComment";
-import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
 import type { Page, PostInPost, PostInPostWithRelations, relations } from "@esposter/db-schema";
 import type { RelationsFilter } from "drizzle-orm";
 
 import { getInsertSelectMetadata } from "#server/services/db/getInsertSelectMetadata";
 import { ownedBy } from "#server/services/db/ownedBy";
+import { readDerivedFields } from "#server/services/derived/readDerivedFields";
 import { bindPostSort } from "#server/services/post/bindPostSort";
 import { getNotBlockedWhere } from "#server/services/post/getNotBlockedWhere";
 import { getPostSubtreeWhere } from "#server/services/post/getPostSubtreeWhere";
 import { getPostWithViewerLike } from "#server/services/post/getPostWithViewerLike";
 import { getViewerPostRelations } from "#server/services/post/getViewerPostRelations";
 import { readPostWithRelations } from "#server/services/post/readPostWithRelations";
-import { selectPostCounts } from "#server/services/post/selectPostCounts";
 import { tombstonePostSubtree } from "#server/services/post/tombstonePostSubtree";
 import { getInvalidOperationError } from "#server/trpc/guards/getInvalidOperationError";
 import { getNotFoundError } from "#server/trpc/guards/getNotFoundError";
@@ -26,7 +25,6 @@ import { createCommentInputSchema } from "#shared/models/db/post/CreateCommentIn
 import { createPostInputSchema } from "#shared/models/db/post/CreatePostInput";
 import { deleteCommentInputSchema } from "#shared/models/db/post/DeleteCommentInput";
 import { deletePostInputSchema } from "#shared/models/db/post/DeletePostInput";
-import { readPostCountsInputSchema } from "#shared/models/db/post/ReadPostCountsInput";
 import { readPostInputSchema } from "#shared/models/db/post/ReadPostInput";
 import { readPostsInputSchema } from "#shared/models/db/post/ReadPostsInput";
 import { updateCommentInputSchema } from "#shared/models/db/post/UpdateCommentInput";
@@ -79,7 +77,7 @@ export const postRouter = router({
           .returning(),
         // Every ancestor's count is moved by the reply's own trigger, and the batch ends by reading them, so the answer
         // Holds the counts the reply left at the version it left them
-        selectPostCounts(ctx.db, ancestorIds),
+        readDerivedFields(ctx.db, "post_posts", ancestorIds),
       ]);
       // No row back means the guard lost, so the parent was removed after the read, and the reply is refused as a
       // Missing post, the same refusal the read makes
@@ -137,7 +135,7 @@ export const postRouter = router({
       const subtreeWhere = and(getPostSubtreeWhere(input, threadRootId), getLiveRowWhere(postsInPost));
       const [removedRows, postCounts] = await ctx.db.batch([
         tombstonePostSubtree(ctx.db, subtreeWhere, ownedComment),
-        selectPostCounts(ctx.db, ancestorIds),
+        readDerivedFields(ctx.db, "post_posts", ancestorIds),
       ]);
       requireMutation(removedRows[0], Operation.Delete, DerivedDatabaseEntityType.Comment, input);
       return { ancestorIds, postCounts, removedPosts: removedRows };
@@ -167,9 +165,6 @@ export const postRouter = router({
   // The counts the server keeps on each post, read in one statement for the posts a client has marked as changed. The
   // Server adjusts a count in the same batch as the write that changes it, so only this read says what it is now. Each
   // Count names the post's version, since a count moves with the row that holds it, so a client orders the two by it
-  readPostCounts: standardRateLimitedProcedure
-    .input(readPostCountsInputSchema)
-    .query<PostCountsRow[]>(({ ctx, input }) => selectPostCounts(ctx.db, input)),
   readPosts: standardRateLimitedProcedure
     .input(readPostsInputSchema)
     .query<Page<PostInPostWithRelations>>(
