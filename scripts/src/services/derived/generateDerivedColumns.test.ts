@@ -11,19 +11,20 @@ import { integer, text } from "drizzle-orm/sqlite-core";
 import { describe, expect, test } from "vitest";
 
 describe(generateDerivedColumns, () => {
+  const comments = sqliteTable("comments", { postId: text().notNull() });
+  const commentsAggregate = {
+    contributor: "comments",
+    kind: DerivedKind.Aggregate,
+    prediction: DerivedPrediction.Predicted,
+    relation: { column: "postId", kind: DerivedRelation.Foreign },
+  };
+
   test("a new declaration appears in the generated set on regeneration", () => {
     expect.hasAssertions();
 
-    const comments = sqliteTable("comments", { postId: text().notNull() });
     const posts = sqliteTable("posts", {
       commentCount: derived(
-        {
-          contributor: "comments",
-          kind: DerivedKind.Aggregate,
-          prediction: DerivedPrediction.Predicted,
-          reduction: AggregateReduction.Count,
-          relation: { column: "postId", kind: DerivedRelation.Foreign },
-        },
+        { ...commentsAggregate, reduction: AggregateReduction.Count },
         integer().notNull().default(0),
       ),
     });
@@ -45,17 +46,9 @@ describe(generateDerivedColumns, () => {
   test("an aggregate reading a column its contributor lacks fails the generation", () => {
     expect.hasAssertions();
 
-    const comments = sqliteTable("comments", { postId: text().notNull() });
     const posts = sqliteTable("posts", {
       likeCount: derived(
-        {
-          contributor: "comments",
-          kind: DerivedKind.Aggregate,
-          prediction: DerivedPrediction.Predicted,
-          reduction: AggregateReduction.Sum,
-          relation: { column: "postId", kind: DerivedRelation.Foreign },
-          value: "score",
-        },
+        { ...commentsAggregate, reduction: AggregateReduction.Sum, value: "score" },
         integer().notNull().default(0),
       ),
     });

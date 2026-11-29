@@ -11,9 +11,9 @@ export const generateDerivedColumns = (tables: SQLiteTable[]): DerivedColumnEntr
   return tables
     .flatMap((table) =>
       getDerivedDeclarations(table).map((declaration) => {
-        const entry: DerivedColumnEntry = { ...declaration, table: getTableName(table) };
-        checkDerivedContributor(entry, tableMap);
-        return entry;
+        const derivedColumnEntry: DerivedColumnEntry = { ...declaration, table: getTableName(table) };
+        checkDerivedContributor(derivedColumnEntry, tableMap);
+        return derivedColumnEntry;
       }),
     )
     .toSorted((firstEntry, secondEntry) =>
