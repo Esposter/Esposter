@@ -19,8 +19,8 @@ const emit = defineEmits<{ close: [] }>();
 
 <template>
   <!-- A volume the Archive's Books section opens: its title across the top and its text on one page, as the game's
-    reader sets it. Provisional: its size, place and colours wait on the parity pass against a recording of the
-    English client's reader, the search for one having found none -->
+    reader sets it. Provisional: its size, place and colours are an estimate, read from no still or clip, as the search
+    found none of the English client's reader -->
   <GameScreen class="book-reader-screen">
     <ScreenHeader :game-text :title @close="emit('close')" />
     <p class="body">{{ body }}</p>
