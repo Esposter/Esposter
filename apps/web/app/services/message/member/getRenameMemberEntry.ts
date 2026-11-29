@@ -1,8 +1,8 @@
 import type { Entry } from "#src/models/shared/overlay/Entry";
 
 import { getResolvedDisplayName } from "#shared/services/room/getResolvedDisplayName";
-import { getMemberRowKey } from "#src/services/message/member/getMemberRowKey";
 import { memberTable } from "#src/services/message/member/memberTable";
+import { getMemberRowKey } from "#src/services/message/shared/getMemberRowKey";
 import { getHeldRowEntry } from "#src/services/shared/overlay/getHeldRowEntry";
 
 // The name a saved display name shows the moment it is saved: the typed name, or the account's own name for a

@@ -1,8 +1,8 @@
 // @vitest-environment nuxt
 import type { Editor } from "@tiptap/core";
 
-import { createRoomRole } from "#src/services/message/member/createRoomRole.test";
 import { MentionSuggestion } from "#src/services/message/MentionSuggestion";
+import { createRoomRole } from "#src/services/message/room/createRoomRole.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { setRouteId } from "#src/util/router/setRouteId.test";

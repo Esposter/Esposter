@@ -3,10 +3,10 @@ import type { MemberDialogType } from "#src/models/message/user/MemberDialogType
 import type { Item } from "#src/models/shared/Item";
 
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
-import { MEMBER_PROFILE_POSITION_AREA } from "#src/services/message/member/constants";
 import { getMemberGroups } from "#src/services/message/member/getMemberGroups";
 import { getMemberListItems } from "#src/services/message/member/getMemberListItems";
 import { getTopRole } from "#src/services/message/member/getTopRole";
+import { LEFT_SPAN_BOTTOM_POSITION_AREA } from "#src/services/shared/constants";
 import { useRoomStore } from "#src/store/message/room/index";
 import { useRoleStore } from "#src/store/message/room/role";
 import { useMemberStore } from "#src/store/message/user/member";
@@ -131,7 +131,7 @@ const getContextMenuItems = (userId: string): Item[] => {
         v-model:is-open="isProfileOpen"
         :anchor="profileAnchor"
         :label="profileMember?.displayName ?? ''"
-        :position-area="MEMBER_PROFILE_POSITION_AREA"
+        :position-area="LEFT_SPAN_BOTTOM_POSITION_AREA"
       >
         <MessageModelUserProfileCard v-if="profileMember" :user="profileMember" @open:dialog="openDialog($event)" />
       </UiPopover>

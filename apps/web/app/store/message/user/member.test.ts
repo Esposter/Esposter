@@ -6,8 +6,8 @@ import type { UserInRoom } from "#shared/models/db/room/UserInRoom";
 import type { PublicUser, RoomRoleInMessage } from "@esposter/db-schema";
 
 import { useUserToRoomSubscribables } from "#src/composables/message/subscribables/useUserToRoomSubscribables";
-import { createRoomRole } from "#src/services/message/member/createRoomRole.test";
 import { serveMemberRoles } from "#src/services/message/member/serveMemberRoles.test";
+import { createRoomRole } from "#src/services/message/room/createRoomRole.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { readActiveTopicReads } from "#src/services/realtime/collectTopics";

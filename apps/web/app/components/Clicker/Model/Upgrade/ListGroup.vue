@@ -3,8 +3,9 @@ import type { Upgrade } from "#shared/models/clicker/data/upgrade/Upgrade";
 import type { ClickerUpgradeListItem } from "#src/models/clicker/ClickerUpgradeListItem";
 
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
-import { INVENTORY_ITEM_POSITION_AREA, STORE_ITEM_POSITION_AREA } from "#src/services/clicker/constants";
+import { STORE_ITEM_POSITION_AREA } from "#src/services/clicker/constants";
 import { UpgradeIconMap } from "#src/services/clicker/icon/UpgradeIconMap";
+import { LEFT_SPAN_BOTTOM_POSITION_AREA } from "#src/services/shared/constants";
 import { usePointStore } from "#src/store/clicker/point";
 
 interface Props {
@@ -37,7 +38,7 @@ const items = computed(() =>
     <ClickerModelItemList
       :items
       label="Upgrades"
-      :position-area="isBought ? INVENTORY_ITEM_POSITION_AREA : STORE_ITEM_POSITION_AREA"
+      :position-area="isBought ? LEFT_SPAN_BOTTOM_POSITION_AREA : STORE_ITEM_POSITION_AREA"
     >
       <template #detail="{ item }">
         <ClickerModelUpgradeDetail :upgrade="item.upgrade" :is-bought />

@@ -1,8 +1,6 @@
 export const BUY_QUANTITIES = [1, 10, 100] as const;
 export const FPS = 60;
 export const GAME_TICK_INTERVAL_MS = Temporal.Duration.from({ seconds: 1 }).total("milliseconds") / FPS;
-// An item's details open away from the drawer it is listed in: the inventory is on the right, the store on the left
-export const INVENTORY_ITEM_POSITION_AREA = "left span-bottom";
 // Offline progress: production while away is capped and awarded at a reduced rate
 // So active play stays strictly better than idling offline.
 export const MIN_OFFLINE_DIALOG_ELAPSED_MS = Temporal.Duration.from({ minutes: 1 }).total("milliseconds");

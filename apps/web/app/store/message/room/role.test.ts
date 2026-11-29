@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { useReadMemberRoles } from "#src/composables/message/room/useReadMemberRoles";
-import { createRoomRole } from "#src/services/message/member/createRoomRole.test";
 import { serveMemberRoles } from "#src/services/message/member/serveMemberRoles.test";
+import { createRoomRole } from "#src/services/message/room/createRoomRole.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { appendRowVersions } from "#src/services/trpc/appendRowVersions.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";

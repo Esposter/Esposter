@@ -1,7 +1,7 @@
 import type { MemberInRoom } from "#shared/models/db/room/MemberInRoom";
 
-import { createRoomRole } from "#src/services/message/member/createRoomRole.test";
 import { getMemberListItems } from "#src/services/message/member/getMemberListItems";
+import { createRoomRole } from "#src/services/message/room/createRoomRole.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { describe, expect, test } from "vitest";
 
