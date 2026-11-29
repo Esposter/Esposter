@@ -1,4 +1,4 @@
-import { UnitState } from "#src/models/sweeps/ledgerCoverage/UnitState";
+import { UnitStates } from "#src/models/sweeps/ledgerCoverage/UnitState";
 import { formatUnitCoverage } from "#src/services/sweeps/ledgerCoverage/formatUnitCoverage";
 import { getUnmatchedLedgerEvents } from "#src/services/sweeps/ledgerCoverage/getUnmatchedLedgerEvents";
 import { readLedgerEvents } from "#src/services/sweeps/ledgerCoverage/readLedgerEvents";
@@ -44,7 +44,7 @@ await runCommand(
       }
 
       for (const { ledger, units } of status) {
-        const counts = Object.values(UnitState).map(
+        const counts = UnitStates.map(
           (state) => `${state.toLowerCase()} ${units.filter((unit) => unit.state === state).length}`,
         );
         console.info(`${ledger}: ${counts.join(", ")}`);

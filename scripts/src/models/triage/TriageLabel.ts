@@ -9,3 +9,5 @@ export const TriageLabel = {
   WontFix: "wontfix",
 } as const;
 export type TriageLabel = (typeof TriageLabel)[keyof typeof TriageLabel];
+
+export const TriageLabels: readonly TriageLabel[] = Object.values(TriageLabel);

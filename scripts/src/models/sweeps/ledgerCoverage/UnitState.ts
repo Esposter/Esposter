@@ -8,3 +8,5 @@ export const UnitState = {
   Swept: "Swept",
 } as const;
 export type UnitState = (typeof UnitState)[keyof typeof UnitState];
+
+export const UnitStates: readonly UnitState[] = Object.values(UnitState);

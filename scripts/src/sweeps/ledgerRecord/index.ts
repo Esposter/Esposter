@@ -1,6 +1,5 @@
 import { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { ledgerJudgementSchema } from "#src/models/sweeps/ledgerCoverage/LedgerJudgement";
-import { getBatches } from "#src/services/shared/getBatches";
 import { parseWholeCount } from "#src/services/shared/parseWholeCount";
 import { readJsonlRecords } from "#src/services/shared/readJsonlRecords";
 import { resolveInvocationPath } from "#src/services/shared/resolveInvocationPath";
@@ -14,7 +13,7 @@ import {
   TRAILER_VALUE_SEPARATOR,
 } from "#src/services/sweeps/ledgerCoverage/constants";
 import { formatBatchFileName } from "#src/services/sweeps/ledgerCoverage/formatBatchFileName";
-import { getLedgerFixerUnits } from "#src/services/sweeps/ledgerCoverage/getLedgerFixerUnits";
+import { getLedgerFixerBatches } from "#src/services/sweeps/ledgerCoverage/getLedgerFixerBatches";
 import { getLedgerJudgedCells } from "#src/services/sweeps/ledgerCoverage/getLedgerJudgedCells";
 import { readLedgerSampleDirectory } from "#src/services/sweeps/ledgerCoverage/readLedgerSampleDirectory";
 import { readLedgerUnitAreas } from "#src/services/sweeps/ledgerCoverage/readLedgerUnitAreas";
@@ -68,14 +67,9 @@ await runCommand(
 
       if (args.fixer === undefined) return;
       const fixerDirectory = resolveInvocationPath(args.fixer);
-      const units = getLedgerFixerUnits(
-        cells.filter((cell) => !checkIsLedgerCellClean(cell)),
+      const batches = getLedgerFixerBatches(
+        cells,
         readLedgerUnitAreas(),
-      );
-      const batches = getBatches(
-        units,
-        // A unit with no finding still costs one, so a file of silent units is bounded too
-        (unit) => Math.max(1, unit.judgements.flatMap(({ findings }) => findings).length),
         parseWholeCount(args.findings, "findings", 1),
       );
       for (const [index, batch] of batches.entries())

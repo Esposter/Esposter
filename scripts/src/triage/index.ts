@@ -1,4 +1,4 @@
-import { TriageLabel } from "#src/models/triage/TriageLabel";
+import { TriageLabels } from "#src/models/triage/TriageLabel";
 import { runGh } from "#src/services/shared/runGh";
 import { runCommand } from "#src/services/timing/runCommand";
 import { checkIsGitHubNumber } from "#src/services/triage/checkIsGitHubNumber";
@@ -24,7 +24,7 @@ await runCommand(
         throw new InvalidOperationError(Operation.Read, "triage", "the issue argument is not a number");
 
       const { body, labels, title } = readIssue(issue);
-      const triaged = labels.find(({ name }) => Object.values(TriageLabel).some((label) => label === name));
+      const triaged = labels.find(({ name }) => TriageLabels.some((label) => label === name));
       if (triaged) console.info(`#${issue} already carries ${triaged.name} — nothing to decide`);
       else {
         const label = await readTriageLabel({ body, title });
