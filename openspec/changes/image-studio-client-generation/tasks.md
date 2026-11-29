@@ -17,7 +17,7 @@ The pipeline's tests run under Node with fake ONNX Runtime sessions and syntheti
 
 - [ ] 3.1 Add the conversion command in `scripts`, building LoRA slots into Z-Image Turbo's denoiser after anima-webgpu's MIT export, quantizing the denoiser and the text encoder to int4 and int8, and measuring each denoiser call against the PyTorch reference on fixed prompts and seeds. Verify: the command's report lists both builds' sizes and per-call relative differences, and selects the smaller build under 3%.
 
-  Handoff. The command is built, `pnpm -C scripts image-studio:convert`, with `uv` on PATH. Its Python is under `scripts/src/imageStudio/convert`, and it writes `~/.cache/workspace-data/image-studio/builds/int4` and `int8`. It has not yet run in full. The denoiser export needs about 28 GB of free memory, so it waits for a machine with that much free. The report it prints is the verification.
+  Handoff. The command is built, `pnpm -C scripts image-studio:convert`, with `uv` on PATH. Its Python is under `scripts/src/imageStudio/convert`, and it writes `{cache-root}/image-studio/builds/int4` and `int8`. It has not yet run in full. The denoiser export needs about 28 GB of free memory, so it waits for a machine with that much free. The report it prints is the verification.
 
 - [ ] 3.2 Publish the selected Z-Image Turbo build, with its Apache-2.0 licence and notice, under the `image-studio` hosted-assets scope. Verify: the committed lock names every graph and weight file, and hosted assets' read-back check passes for each one.
 
