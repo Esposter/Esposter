@@ -1,6 +1,7 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { ENEMY_CAPACITY } from "#src/services/enemy/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -11,8 +12,7 @@ import { describe, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(selectDrawnEnemies, () => {
-  // The draw's capacity, and the loaded world at a tenth of its enemy population and the whole of it
-  const BENCH_CAPACITY = 64;
+  // The loaded world at a tenth of its enemy population and the whole of it
   const BENCH_ENEMY_COUNTS = [345, 3450];
   const BENCH_ROW_LENGTH = 100;
   const CHARACTER_POINT = { x: 0, z: 0 };
@@ -34,7 +34,7 @@ describe(selectDrawnEnemies, () => {
   test.for(BENCH_ENEMY_COUNTS)("%i enemies", async (count, { bench }) => {
     const enemies = createEnemyPopulation(count);
     await bench("draw", () => {
-      selectDrawnEnemies(enemies, CHARACTER_POINT, BENCH_CAPACITY);
+      selectDrawnEnemies(enemies, CHARACTER_POINT, ENEMY_CAPACITY);
     }).run(BENCHMARK_RUN_OPTIONS);
   });
 });
