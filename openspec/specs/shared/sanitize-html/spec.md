@@ -150,7 +150,7 @@ The sanitiser SHALL return the result of a style value holding a long run of spa
 
 ### Requirement: The suite fails when a sanitiser advisory is published after the recorded day
 
-The test run SHALL fail when a security advisory for the upstream sanitiser or for the sibling sanitiser the audit also reads is published after the day the sanitiser recorded, and SHALL fail when the advisory feed cannot be read.
+The test run SHALL fail when a security advisory for the upstream sanitiser or for the sibling sanitiser the audit also reads is published after the day the sanitiser recorded, and SHALL skip the advisory check, with its reason, when the advisory feed cannot be read, so an outage never fails a run.
 
 #### Scenario: A new advisory fails the next run
 
@@ -158,8 +158,8 @@ The test run SHALL fail when a security advisory for the upstream sanitiser or f
 - **WHEN** the test run reads the advisory feed
 - **THEN** the run fails until the fix is pinned by a regression case that names the advisory
 
-#### Scenario: An unreadable feed fails the run
+#### Scenario: An unreadable feed skips the check
 
 - **GIVEN** an advisory feed that cannot be read
 - **WHEN** the test run reads the advisory feed
-- **THEN** the run fails rather than passing
+- **THEN** the advisory check is skipped with its reason, and the run does not fail on it
