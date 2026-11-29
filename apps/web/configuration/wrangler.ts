@@ -1,6 +1,6 @@
 import { Environment } from "#shared/models/environment/Environment";
-import { CORE_BINDING } from "@esposter/configuration/constants";
 
+import { CORE_BINDING } from "../../../packages/configuration/src/services/constants.ts";
 import { CloudflareAssetType } from "../../../packages/db-schema/src/models/cloudflare/CloudflareAssetType.ts";
 import { CloudflareDatabaseRole } from "../../../packages/db-schema/src/models/cloudflare/CloudflareDatabaseRole.ts";
 import { CloudflareEnvironment } from "../../../packages/db-schema/src/models/cloudflare/CloudflareEnvironment.ts";
