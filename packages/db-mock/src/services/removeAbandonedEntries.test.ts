@@ -67,7 +67,7 @@ describe(removeAbandonedEntries, () => {
     const removeEntry = vi.mocked(rmSync).getMockImplementation();
     const templateExistsDuringRemoval: boolean[] = [];
     vi.mocked(rmSync).mockImplementation((target, options) => {
-      if (basename(target).startsWith(removingPrefix)) templateExistsDuringRemoval.push(existsSync(path));
+      if (basename(String(target)).startsWith(removingPrefix)) templateExistsDuringRemoval.push(existsSync(path));
       removeEntry?.(target, options);
     });
 
@@ -85,7 +85,7 @@ describe(removeAbandonedEntries, () => {
     createEntry(name, new Date(0));
     const removeEntry = vi.mocked(rmSync).getMockImplementation();
     vi.mocked(rmSync).mockImplementation((target, options) => {
-      if (basename(target).startsWith(removingPrefix)) throw new Error(" ");
+      if (basename(String(target)).startsWith(removingPrefix)) throw new Error(" ");
       removeEntry?.(target, options);
     });
     const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined);
