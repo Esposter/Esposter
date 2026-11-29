@@ -25,6 +25,47 @@
     - `readLoraLayer` accepts any rank, so a hostile LoRA file can hold the page for minutes.
   - **The seeded sample** is `sitting/sample.txt`, with `sitting/sample.clean.txt` its clean form, in `sitting/sample-batches/`. None of its 50 batches is read yet. It runs the same readers and fixers, then `pnpm ai:sweep:sampled sitting/sample.clean.txt <fixers dir>` writes the `Sampled:` trailers.
 
+  Handoff, 2026-11-30 (Mac session). Both sittings are read and recorded: the clean cells landed as `d3f1d37bdd` (touched) and `b7771bf717` (sample). The fixer files are in `sitting/touched-fixers/` and `sitting/sample-fixers/`, each settled one beside its `<n>.result.jsonl`. Settled: touched 01, 04, 08, 13, 14, 24, 25 and sample 06, 08, 09, 10, 11. In flight when this was written (check each `.result.jsonl` covers every finding before treating it as done): touched 02, 03, 05, 11, 15, 17, 19, 22, 23, 26, 27. Not started: touched 06, 07, 09, 10, 12, 16, 18, 20, 21 and sample 01, 02, 03, 04, 05, 07, one haiku fixer per two or three files under `sample-fixer.md`. Then `pnpm ai:sweep:sampled sitting/sample.clean.txt sitting/sample-fixers` writes the Sampled trailers for a record commit, and the sitting folder and `sitting.tar.gz` are deleted in it. The fixers' open outcomes, each to be fixed or decided rather than left:
+
+  ## From touched fixer 13+14 (results in sitting/touched-fixers/13,14.result.jsonl)
+  - pagination: readBookmarks (bookmark.ts:29) whole list; readDataset (dataset.ts:10) capped rows; readSurveyResponseRecords (survey.ts:76); readPointsLeaderboard (achievement.ts:87). Decide paging vs named exemption in pagination design.
+  - colocated useRoomObject / useUserObject test doubles shared by scheduledMessage.test.ts:29, scheduledMessageJob.test.ts:44, index.test.ts:128/91.
+  - message/index.ts:90 router split into sub-routers (changes trpc.message.* client paths).
+  - message/index.ts:186 createThreadFollow bare `true` -> named options (4 call sites in packages/db).
+  - genshin-world tsdown.config.ts:26 directory exclusion roster -> derive from import graph (configuration barrel generator).
+  - hosted-assets getHostedAssetPreloadSet.ts:21 scope prefix -> derive from url builder (shared helper home).
+  - scripts getPerformanceCoreCount.test.ts:5 child-process double -> beside @esposter/shared-node's module.
+  - ledger-refresh tasks.md names storeHostedAssetFile.ts, renamed holdHostedAssetFile.ts.
+
+  ## From touched fixer 24+25
+  - `.agents/ledgers` area unit ~945 KB: split into reader-sized units (area list, lead).
+  - scripts/src/oxlint/sequentialLoops.test.ts:4,50 and testing.test.ts:30 suite-title convention.
+  - .agents/ledgers/pagination.md:10 needs a tested sweep script (find recipe).
+  - image-diffusion SessionTensor.ts names vs Python converter constants: cross-check test or generator.
+  - Release.yaml:50 shared probe composite; Deploy.yaml:29 branch resolved once (verify only by release/deploy run).
+
+  ## Lead-owned closing steps
+  - counters 3.1: reword to existing paths (storage arrive/updateUsage push tests at storage.test.ts:63,81; useQuery refresh), tick with that evidence.
+  - archive counters; tick program 3.1/4.1, archive program; verify count lint selectors gone; delete roadmap bullet, close roadmap.
+  - fix archived relations-client design link to program design.
+  - ledger-refresh: delete sitting.tar.gz in the commit recording the last fixer; Sampled trailers via `pnpm ai:sweep:sampled sitting/sample.clean.txt <fixers dir>`; then 2.2 / 2.3.
+  - hosted-assets bundle size 21,167 vs recorded 16,525 — check CI bundle job.
+
+  ## From sample fixer 09+08
+  - Popover width expression copied across units (Message/Content/Call/Audio/SettingsButton.vue:91 and others): one UnoCSS shortcut or UiPopover prop.
+  - dungeons PixelArtTextureKeys.ts:10 spreads and loadTilemaps.ts:20 DungeonsKeys values array (hosted-assets generator output).
+  - apps/web Canvas folder has ten flat components: component-naming fold.
+
+  ## From touched fixer 01+04+08
+  - apps/jobs writeRoomImageEntries.ts room blob root: export a helper from packages/db-schema beside getRoomEmojiBlobName and use it.
+  - (settled) imageStudio conversion loop stays sequential with its bounded-concurrency directive: each export needs ~28 GB.
+
+  ## From sample fixer 06+10+11
+  - useRestoreResources.ts:19 row-keyed pending in the overlay write registry.
+  - packages/configuration/package.json:55 dxup plugins to the root (lockfile re-resolve).
+  - genshin-world computeInteractionPrompts.ts:17 per-frame buffer (bench at two scales).
+  - lint red: scripts/src/services/genshinAssets/shared/getPathHash.ts:5 lowercase comment start (from d671f0f303).
+
 - [ ] 2.2 For each question whose sample found a defect, write the find recipe or lint rule for it and sample again; read the question unit by unit only where the defect has no mechanical shape. Verified by `pnpm ai:sweep:status` listing no open unit.
 - [ ] 2.3 Archive this change once `pnpm ai:sweep:status` lists no open unit. Verified by `pnpm exec openspec archive architecture-ledger-refresh --yes` succeeding.
 
