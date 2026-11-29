@@ -1,6 +1,6 @@
+import type { PreparedSnapshotVersion } from "#server/models/resource/PreparedSnapshotVersion";
 import type { Context } from "#server/trpc/context";
 import type { ResourceInResource } from "@esposter/db-schema";
-import type { WrittenVersion } from "keyframe-store";
 
 import { createSnapshotKeyframeStore } from "#server/services/resource/snapshot/createSnapshotKeyframeStore";
 import { getSnapshotAssetHashes } from "#server/services/resource/snapshot/getSnapshotAssetHashes";
@@ -11,12 +11,6 @@ import { readSnapshotAnchor } from "#server/services/resource/snapshot/readSnaps
 import { touchSnapshotAssets } from "#server/services/resource/snapshot/touchSnapshotAssets";
 import { DatabaseEntityType, SnapshotChannel } from "@esposter/db-schema";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
-
-export interface PreparedSnapshotVersion {
-  assetHashes: Set<string>;
-  summary: string;
-  writtenVersion: WrittenVersion;
-}
 
 // The blob side of a version write: the content goes into the store against the channel's current anchor, and the
 // Assets it names are touched, refused or kept. Nothing here writes a row. The caller writes the row in one batch after
@@ -37,7 +31,10 @@ export const prepareSnapshotVersion = async (
   const summary = getSnapshotSummary(resource.type, serializedContent);
   const assetHashes = getSnapshotAssetHashes(serializedContent);
   const urlAssetHashes = getSnapshotUrlAssetHashes(id, jsonDateParse(serializedContent));
-  const referencedAssetHashes = await readReferencedAssetHashes(db, id);
+  const [referencedAssetHashes, anchor] = await Promise.all([
+    readReferencedAssetHashes(db, id),
+    readSnapshotAnchor(db, id, channel),
+  ]);
   // A url of the resource's own file is asked of the store whatever names it, because the refusal needs its answer
   const touchedAssetHashes = new Set([
     ...urlAssetHashes,
@@ -51,7 +48,6 @@ export const prepareSnapshotVersion = async (
       DatabaseEntityType.Resource,
       "cannot store content naming a missing asset",
     );
-  const anchor = await readSnapshotAnchor(db, id, channel);
   const writtenVersion = await keyframeStore.write(Buffer.from(serializedContent), anchor).match(
     (value) => value,
     (error) => {

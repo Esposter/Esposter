@@ -1,4 +1,4 @@
-import type { PreparedSnapshotVersion } from "#server/services/resource/snapshot/prepareSnapshotVersion";
+import type { PreparedSnapshotVersion } from "#server/models/resource/PreparedSnapshotVersion";
 import type { Context } from "#server/trpc/context";
 import type { ResourceInResource, ResourceVersionInResource, SnapshotChannel } from "@esposter/db-schema";
 import type { SQL } from "drizzle-orm";

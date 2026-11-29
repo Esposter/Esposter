@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, test } from "vitest";
 
 describe(createSnapshotObjectStore, () => {
   const resourceId: ResourceInResource["id"] = v7();
-  const hash = "hash";
+  const hash = "a";
   const bytes = new Uint8Array(1);
   const { getMockBucket } = setupMockStorageBucket(StorageBucket.ResourceAssets);
 
@@ -31,7 +31,7 @@ describe(createSnapshotObjectStore, () => {
   test("rethrows an upload failure", async () => {
     expect.hasAssertions();
 
-    const uploadError = new Error("upload failed");
+    const uploadError = new Error(" ");
     mockBuckets[StorageBucket.ResourceAssets] = { put: () => Promise.reject(uploadError) } as unknown as R2Bucket;
     const objectStore = await createSnapshotObjectStore(resourceId);
 

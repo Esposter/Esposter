@@ -27,7 +27,7 @@ import {
 } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
-import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 const getFileIdContent = (...fileIds: string[]) => JSON.stringify({ elements: fileIds.map((fileId) => ({ fileId })) });
 
@@ -42,8 +42,8 @@ describe(releaseResourceAssets, () => {
   let ctx: AuthedContext;
   let resource: ResourceInResource;
   const { getMockBucket } = setupMockStorageBucket(StorageBucket.ResourceAssets);
-  const assetHash = "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08";
-  const otherAssetHash = "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae";
+  const assetHash = "a".repeat(64);
+  const otherAssetHash = "b".repeat(64);
   const assetBytes = new Uint8Array(1);
   const getAssetUrl = (hash: string) => getResourceAssetUrl(getResourceFileBlobName(resource.id, hash));
   const getAssetContent = (...hashes: string[]) =>
@@ -129,7 +129,7 @@ describe(releaseResourceAssets, () => {
     expect(QueueJobMessagesMap.size).toBe(0);
   });
 
-  // A whiteboard image stores the hash of its file as a bare id, so the url scan that once counted it never saw it
+  // A whiteboard image stores the hash of its file as a bare id, which a scan of urls never sees
   test("an asset an element names by its bare file id is kept while the version lives", async () => {
     expect.hasAssertions();
 
@@ -164,7 +164,9 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, [assetHash]);
 
-    expect(takeOne(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
+    const blobDeletions = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
+    assert.exists(blobDeletions);
+    expect(takeOne(blobDeletions)).toStrictEqual({
       blobNames: [getResourceFileBlobName(resource.id, assetHash)],
       decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),
       storageBucket: StorageBucket.ResourceAssets,
@@ -195,7 +197,9 @@ describe(releaseResourceAssets, () => {
 
     await releaseResourceAssets(mockContext.db, resource.id, assetHashes);
 
-    expect(takeOne(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
+    const blobDeletions = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
+    assert.exists(blobDeletions);
+    expect(takeOne(blobDeletions)).toStrictEqual({
       blobNames: [getResourceFileBlobName(resource.id, assetHash)],
       decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),
       storageBucket: StorageBucket.ResourceAssets,

@@ -8,7 +8,7 @@ import { withResourceObjectLock } from "#server/services/resource/snapshot/withR
 
 // The one way a version is taken, whichever channel it lands in: the content goes into the store against the channel's
 // Current anchor, and the row that makes it visible follows in one batch. The object is durable before the row exists,
-// So A failure between the two leaves no version rather than a row naming nothing — the correct outcome for a version
+// So a failure between the two leaves no version rather than a row naming nothing — the correct outcome for a version
 // That was never stored (openspec/specs/resource/resource-version-store/design.md). What the write cost is handed back
 // Rather than charged here, because a publish claims its version inside its own batch and the charge locks the ledger
 // Row and then the user's, which must not run across that batch (openspec/specs/resource/storage-quotas/design.md).

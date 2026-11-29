@@ -2,6 +2,7 @@ import type { AuthedContext } from "#server/models/auth/AuthedContext";
 import type { Context } from "#server/trpc/context";
 import type { BlobDeletionQueueMessage, ResourceInResource } from "@esposter/db-schema";
 
+import { readStorageBytesUsed } from "#server/services/resource/readStorageBytesUsed.test";
 import { getSnapshotObjectBlobName } from "#server/services/resource/snapshot/getSnapshotObjectBlobName";
 import { getSnapshotSummary } from "#server/services/resource/snapshot/getSnapshotSummary";
 import { readSnapshotHistory } from "#server/services/resource/snapshot/readSnapshotHistory";
@@ -48,13 +49,6 @@ describe(takeResourceRevision, () => {
     items: Array.from({ length: 20 }, (_value, index) => ({ id: v7(), name: `${name} ${index}` })),
   });
   const { maxAgeMs, maxRetained } = SnapshotChannelDefinitionMap[SnapshotChannel.Revisions];
-  const readStorageBytesUsed = async () =>
-    (
-      await mockContext.db.query.usersInAuth.findFirst({
-        columns: { storageBytesUsed: true },
-        where: { id: { eq: ctx.user.id } },
-      })
-    )?.storageBytesUsed;
   const readResourceVersion = (version: number) =>
     mockContext.db.query.resourceVersionsInResource.findFirst({
       where: { channel: { eq: SnapshotChannel.Revisions }, resourceId: { eq: resource.id }, version: { eq: version } },
@@ -114,7 +108,7 @@ describe(takeResourceRevision, () => {
     expect(resourceVersion.storedBytes).toBe(
       (await getMockBucket().head(getSnapshotObjectBlobName(resource.id, resourceVersion.hash)))?.size,
     );
-    await expect(readStorageBytesUsed()).resolves.toBe(resourceVersion.storedBytes);
+    await expect(readStorageBytesUsed(mockContext.db, ctx.user.id)).resolves.toBe(resourceVersion.storedBytes);
   });
 
   // The case that makes the meter honest about a save that changed nothing: the content is already held, so
@@ -124,10 +118,10 @@ describe(takeResourceRevision, () => {
 
     await seedContentBlob(resource.id, serializedContent);
     await takeResourceRevision(ctx, resource, SnapshotReason.BeforeImport);
-    const storageBytesUsed = await readStorageBytesUsed();
+    const storageBytesUsed = await readStorageBytesUsed(mockContext.db, ctx.user.id);
     await takeResourceRevision(ctx, resource, SnapshotReason.BeforeImport);
 
-    await expect(readStorageBytesUsed()).resolves.toBe(storageBytesUsed);
+    await expect(readStorageBytesUsed(mockContext.db, ctx.user.id)).resolves.toBe(storageBytesUsed);
     await expect(readSnapshotHistory(mockContext.db, resource.id, SnapshotChannel.Revisions)).resolves.toHaveLength(2);
     expect((await readResourceVersion(2))?.storedBytes).toBe(0);
   });

@@ -24,7 +24,7 @@ describe(scheduleTodoReminders, () => {
   });
 
   beforeEach(() => {
-    vi.useFakeTimers({ now: 0 });
+    vi.useFakeTimers({ now: 0, toFake: ["Date"] });
   });
 
   afterEach(() => {
@@ -41,28 +41,14 @@ describe(scheduleTodoReminders, () => {
     expect(userObjectCalls).toStrictEqual([createReconcileCall([{ dueAt: futureDueAt, itemId: item.id }])]);
   });
 
-  test("skips a past due date", async () => {
+  test.each([
+    ["a past due date", { dueAt: pastDueAt }],
+    ["a completed item", { completedAt: pastDueAt, dueAt: futureDueAt }],
+    ["an item without a due date", {}],
+  ])("skips %s", async (_description, dates) => {
     expect.hasAssertions();
 
-    const item = new TodoListItem({ dueAt: pastDueAt, name });
-    await scheduleTodoReminders(resource, { items: [item] }, undefined);
-
-    expect(userObjectCalls).toHaveLength(0);
-  });
-
-  test("skips a completed item", async () => {
-    expect.hasAssertions();
-
-    const item = new TodoListItem({ completedAt: pastDueAt, dueAt: futureDueAt, name });
-    await scheduleTodoReminders(resource, { items: [item] }, undefined);
-
-    expect(userObjectCalls).toHaveLength(0);
-  });
-
-  test("skips an item without a due date", async () => {
-    expect.hasAssertions();
-
-    const item = new TodoListItem({ name });
+    const item = new TodoListItem({ name, ...dates });
     await scheduleTodoReminders(resource, { items: [item] }, undefined);
 
     expect(userObjectCalls).toHaveLength(0);

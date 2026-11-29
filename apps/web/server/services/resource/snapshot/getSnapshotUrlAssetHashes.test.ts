@@ -5,8 +5,9 @@ import { describe, expect, test, vi } from "vitest";
 
 describe(getSnapshotUrlAssetHashes, () => {
   const resourceId = v7();
-  const assetHash = "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08";
+  const assetHash = "a".repeat(64);
   const assetUrl = getResourceAssetUrl(`${resourceId}/files/${assetHash}`);
+  const origin = "https://esposter.test";
 
   // The scan reads every string whatever the schema, so each content shape that can embed an image is its own case:
   // A block-editor image, a choice's picture, an html string carrying the url, and a list nested inside objects
@@ -59,11 +60,9 @@ describe(getSnapshotUrlAssetHashes, () => {
   test("reads an own-origin absolute url as the asset it addresses", () => {
     expect.hasAssertions();
 
-    vi.stubEnv("BASE_URL", "https://esposter.test");
+    vi.stubEnv("BASE_URL", origin);
 
-    expect(getSnapshotUrlAssetHashes(resourceId, { src: `https://esposter.test${assetUrl}` })).toStrictEqual(
-      new Set([assetHash]),
-    );
+    expect(getSnapshotUrlAssetHashes(resourceId, { src: `${origin}${assetUrl}` })).toStrictEqual(new Set([assetHash]));
   });
 
   test("answers an empty set for content that embeds no asset", () => {

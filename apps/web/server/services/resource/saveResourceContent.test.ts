@@ -5,6 +5,7 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
 import { readResourceContent } from "#server/services/resource/readResourceContent";
+import { readStorageBytesUsed } from "#server/services/resource/readStorageBytesUsed.test";
 import { saveResourceContent } from "#server/services/resource/saveResourceContent";
 import { readSnapshotHistory } from "#server/services/resource/snapshot/readSnapshotHistory";
 import { readSnapshotVersionContent } from "#server/services/resource/snapshot/readSnapshotVersionContent";
@@ -105,13 +106,6 @@ describe(saveResourceContent, () => {
       .values({ sourceId: program.id, targetId: surveyId, type: ResourceLinkType.Survey });
     return program;
   };
-  const readStorageBytesUsed = async () =>
-    (
-      await mockContext.db.query.usersInAuth.findFirst({
-        columns: { storageBytesUsed: true },
-        where: { id: { eq: ctx.user.id } },
-      })
-    )?.storageBytesUsed;
   const getStoredContentBytes = async () => (await getMockBucket().head(getContentBlobName(resource.id)))?.size;
   const readStoredVersionBytes = async () =>
     (
@@ -305,7 +299,7 @@ describe(saveResourceContent, () => {
     assert.exists(storedContent);
 
     expect(storedContent.size).toBeGreaterThan(firstStoredContent.size);
-    await expect(readStorageBytesUsed()).resolves.toBe(storedContent.size);
+    await expect(readStorageBytesUsed(mockContext.db, ctx.user.id)).resolves.toBe(storedContent.size);
   });
 
   // A revision is charged for what its object cost to store rather than for a copy of the content — so the
@@ -316,7 +310,7 @@ describe(saveResourceContent, () => {
 
     await saveLatestResourceContent(content);
 
-    await expect(readStorageBytesUsed()).resolves.toBe(await getStoredContentBytes());
+    await expect(readStorageBytesUsed(mockContext.db, ctx.user.id)).resolves.toBe(await getStoredContentBytes());
 
     await saveLatestResourceContent({ items: [] });
     const firstRevisionBytes = await readStoredVersionBytes();
@@ -325,7 +319,9 @@ describe(saveResourceContent, () => {
     // Metering under test — so what is asserted is that it moved off zero, without which the sum below passes
     // Vacuously
     expect(firstRevisionBytes).toBeGreaterThan(0);
-    await expect(readStorageBytesUsed()).resolves.toBe(((await getStoredContentBytes()) ?? 0) + firstRevisionBytes);
+    await expect(readStorageBytesUsed(mockContext.db, ctx.user.id)).resolves.toBe(
+      ((await getStoredContentBytes()) ?? 0) + firstRevisionBytes,
+    );
 
     // A second interval, so the growth is shown to be per interval rather than a one-off first revision
     vi.advanceTimersByTime(SNAPSHOT_INTERVAL_MS);
@@ -333,7 +329,9 @@ describe(saveResourceContent, () => {
     const secondRevisionBytes = await readStoredVersionBytes();
 
     expect(secondRevisionBytes).toBeGreaterThan(firstRevisionBytes);
-    await expect(readStorageBytesUsed()).resolves.toBe(((await getStoredContentBytes()) ?? 0) + secondRevisionBytes);
+    await expect(readStorageBytesUsed(mockContext.db, ctx.user.id)).resolves.toBe(
+      ((await getStoredContentBytes()) ?? 0) + secondRevisionBytes,
+    );
   });
 
   // The prior content is read before the write overwrites it, so a hook that diffs sees what it replaced —

@@ -2,13 +2,12 @@ import type { Context } from "#server/trpc/context";
 import type { ResourceInResource, ResourceVersionInResource } from "@esposter/db-schema";
 
 import { createSnapshotKeyframeStore } from "#server/services/resource/snapshot/createSnapshotKeyframeStore";
+import { getNamedHashes } from "#server/services/resource/snapshot/getNamedHashes";
 import { withResourceObjectLock } from "#server/services/resource/snapshot/withResourceObjectLock";
 import { resourceVersionsInResource } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";
 import { eq } from "drizzle-orm";
 
-const getNamedHashes = (versions: Pick<ResourceVersionInResource, "baseHash" | "hash">[]) =>
-  versions.flatMap(({ baseHash, hash }) => (baseHash ? [hash, baseHash] : [hash]));
 // An object survives while any row of the resource names it, as its own hash or as its base — so a keyframe
 // Outlives its own row for as long as a delta still decodes against it, and a ring buffer sheds its oldest
 // Segment whole. The released rows are the ones an eviction or an unpublish just deleted; what they named is

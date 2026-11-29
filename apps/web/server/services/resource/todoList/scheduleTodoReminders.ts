@@ -6,7 +6,7 @@ import { useUserObject } from "#server/composables/realtime/useUserObject";
 import { getTodoItemDueAtMap } from "#server/services/resource/todoList/getTodoItemDueAtMap";
 import { getResultAsync, noop } from "@esposter/shared";
 
-// Gives the reminder of each item whose due date is new or changed since the last Save, and still in the future, to the
+// Gives the reminder of each item whose due date is new or changed since the last save, and still in the future, to the
 // Resource owner's User object, which replaces the item's row rather than adding one. Diffing keeps repeated saves from
 // Rewriting the reminder for an unchanged due date. A reminder that no longer stands — its due date moved to the past,
 // Was cleared, completed or removed — is cancelled. A completed item needs no reminder, so reopening it gives one for

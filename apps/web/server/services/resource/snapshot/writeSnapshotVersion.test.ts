@@ -27,7 +27,7 @@ describe(writeSnapshotVersion, () => {
   let ctx: AuthedContext;
   let resource: ResourceInResource;
   const { getMockBucket } = setupMockStorageBucket(StorageBucket.ResourceAssets);
-  const missingAssetHash = "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08";
+  const missingAssetHash = "a".repeat(64);
 
   beforeAll(async () => {
     mockContext = await createMockContext();
@@ -90,7 +90,7 @@ describe(writeSnapshotVersion, () => {
     const digests = Array.from({ length: 5 }, (_value, index) => `${index}`.repeat(64));
     const blobNames = digests.map((digest) => getResourceFileBlobName(resource.id, digest));
     const serializedContent = JSON.stringify({ text: digests.join(" ") });
-    await Promise.all(blobNames.map((blobName) => bucket.put(blobName, "value")));
+    await Promise.all(blobNames.map((blobName) => bucket.put(blobName, "a")));
     const readTouchedAts = () =>
       Promise.all(blobNames.map(async (blobName) => (await bucket.head(blobName))?.customMetadata?.touchedAt));
 

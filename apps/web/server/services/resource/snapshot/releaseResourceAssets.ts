@@ -1,21 +1,15 @@
 import type { Context } from "#server/trpc/context";
-import type { R2Bucket } from "@cloudflare/workers-types";
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { publishBlobDeletion } from "#server/services/queue/publishBlobDeletion";
+import { checkIsWithinGrace } from "#server/services/resource/snapshot/checkIsWithinGrace";
 import { readReferencedAssetHashes } from "#server/services/resource/snapshot/readReferencedAssetHashes";
 import { withResourceObjectLock } from "#server/services/resource/snapshot/withResourceObjectLock";
 import { getBucket } from "#server/services/storage/getBucket";
-import { ASSET_DECISION_CLOCK_MARGIN_MS, ASSET_GRACE_MS } from "#shared/services/resource/constants";
+import { ASSET_DECISION_CLOCK_MARGIN_MS } from "#shared/services/resource/constants";
 import { getResourceFileBlobName, MAX_CONCURRENT_BLOB_COPIES, StorageBucket } from "@esposter/db-schema";
 import { noop, settleAll } from "@esposter/shared";
 
-// A candidate written inside the grace window is kept, since an upload that dedupes onto it has just touched it and the
-// Save naming it may not be stored yet. A blob already gone has no window to keep
-const checkIsWithinGrace = async (bucket: R2Bucket, blobName: string) => {
-  const object = await bucket.head(blobName);
-  return object !== null && Date.now() - object.uploaded.getTime() < ASSET_GRACE_MS;
-};
 // The one release every path takes: an eviction, an unpublish, a file delete and a content write each name the asset
 // Hashes they may have just left unreferenced. A candidate is deleted only when no version row and no working-copy row
 // Of the resource names it, and it is outside the grace window. Under the resource's object lease, so a write reserving
@@ -31,8 +25,8 @@ export const releaseResourceAssets = async (
     // Taken before the rows are read, so a reference written after the read is dated after this decision and its blob
     // Is kept
     const decidedAt = new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS);
-    const survivors = await readReferencedAssetHashes(db, resourceId);
-    const unclaimedHashes = [...new Set(candidateHashes)].filter((hash) => !survivors.has(hash));
+    const referencedAssetHashes = await readReferencedAssetHashes(db, resourceId);
+    const unclaimedHashes = [...new Set(candidateHashes)].filter((hash) => !referencedAssetHashes.has(hash));
 
     const bucket = getBucket(StorageBucket.ResourceAssets);
     const graceChecks = await settleAll(
