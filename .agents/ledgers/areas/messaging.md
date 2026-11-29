@@ -40,7 +40,7 @@
 - `apps/web/app/composables/message` — `useSidebarSectionOpen.ts`
 - `apps/web/app/services/message/composer`, `apps/web/app/services/message/draft`, `apps/web/app/services/message/draftsAndSent`, `apps/web/app/services/message/editor`, `apps/web/app/services/message/emoji`
 - `apps/web/app/services/message` — `file`, `filter`, `input`
-- `apps/web/app/services/message` — `createInFlightChanges.ts`, `getDistinctIds.ts`
+- `apps/web/app/services/message` — `createInFlightChanges.ts`, `getDistinctIds.ts`, `getVotingPollKey.ts`
 - `apps/web/app/services/message` — `member`
 - `apps/web/app/services/message/message`
 - `apps/web/app/services/message/moderation`, `apps/web/app/services/message/poll`, `apps/web/app/services/message/room/call`, `apps/web/app/services/message/room/invite`, `apps/web/app/services/message/room/list`
