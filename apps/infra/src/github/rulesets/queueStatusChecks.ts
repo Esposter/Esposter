@@ -1,6 +1,6 @@
-import CoverageShardCount from "#src/github/constants/CoverageShardCount";
 import GitHubAdminRepositoryRoleBypassActor from "#src/github/constants/GitHubAdminRepositoryRoleBypassActor";
 import { repository } from "#src/github/repository";
+import { readCoverageShards } from "#src/github/services/readCoverageShards";
 import * as github from "@pulumi/github";
 
 // Required status checks live in their own ruleset so that Renovate is not a bypass actor for them.
@@ -29,9 +29,7 @@ export const queueStatusChecks: github.RepositoryRuleset = new github.Repository
         requiredChecks: [
           { context: "build-packages / Build Packages" },
           { context: "Build App" },
-          ...Array.from({ length: CoverageShardCount }, (_value, shardIndex) => ({
-            context: `Coverage (${shardIndex + 1})`,
-          })),
+          ...readCoverageShards().map((shard) => ({ context: `Coverage (${shard})` })),
           { context: "Merge Coverage" },
           { context: "Lint" },
           { context: "Format" },

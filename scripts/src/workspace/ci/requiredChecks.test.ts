@@ -5,25 +5,11 @@ import { assert, describe, expect, test } from "vitest";
 describe("requiredChecks", () => {
   const CI_WORKFLOW_PATH = `.github/workflows/${CI_WORKFLOW_FILE}`;
   // The branch ruleset requires each check by the name a CI job reports, and nothing else ties the two files: a
-  // Context no job reports is never satisfied and blocks every merge, and a shard CI adds past the count is a check
-  // The ruleset never asks for
+  // Context no job reports is never satisfied and blocks every merge
   const rulesetSource = readRepositoryFile("apps/infra/src/github/rulesets/queueStatusChecks.ts");
   const workflowSource = [CI_WORKFLOW_PATH, ".github/workflows/build-packages.yaml"]
     .map((path) => readRepositoryFile(path))
     .join("\n");
-
-  test("the ruleset requires one coverage context per CI shard", () => {
-    expect.hasAssertions();
-
-    const shards = /^\s+shard: \[(?<shards>[\d, ]+)\]$/mu.exec(readRepositoryFile(CI_WORKFLOW_PATH))?.groups?.shards;
-    const shardCount = /^const CoverageShardCount = (?<count>\d+);$/mu.exec(
-      readRepositoryFile("apps/infra/src/github/constants/CoverageShardCount.ts"),
-    )?.groups?.count;
-
-    assert.exists(shards);
-    assert.exists(shardCount);
-    expect(shards.split(",")).toHaveLength(Number(shardCount));
-  });
 
   test("every required context names a job the workflows define", () => {
     expect.hasAssertions();
