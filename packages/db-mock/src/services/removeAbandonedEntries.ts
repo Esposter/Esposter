@@ -23,8 +23,8 @@ const checkIsUnusedTemplate = (path: string) => {
 };
 // On Windows a database's files stay locked while the Miniflare process that opened them runs, which can outlive the
 // Test process that started it. A locked entry is left for a later run to remove once it unlocks, rather than failing
-// The file that happened to make the next copy. The judgement is taken again here, since a read can renew a template
-// After the loop has judged it stale
+// The file that happened to make the next copy. The judgement is taken here, immediately before the rename, so a read
+// That renewed the template before this point keeps it
 // The entry is renamed aside before its recursive removal starts, so a read that looks the template up finds the
 // Whole template or none of it, never the half a removal in progress has taken apart. The aside is
 // Named by this process, as a copy or a build is, so a removal a locked file stops is one a later run removes
@@ -46,12 +46,7 @@ export const removeAbandonedEntries = (): void => {
   for (const entry of readdirSync(TEMPLATE_ROOT)) {
     const path = join(TEMPLATE_ROOT, entry);
     const processId = Number(PROCESS_ENTRY_REGEX.exec(entry)?.groups?.processId);
-    if (processId) {
-      const checkIsAbandoned = () => !checkIsProcessRunning(processId);
-      if (checkIsAbandoned()) removeEntry(path, checkIsAbandoned);
-    } else if (TEMPLATE_KEY_REGEX.test(entry)) {
-      const checkIsAbandoned = () => checkIsUnusedTemplate(path);
-      if (checkIsAbandoned()) removeEntry(path, checkIsAbandoned);
-    }
+    if (processId) removeEntry(path, () => !checkIsProcessRunning(processId));
+    else if (TEMPLATE_KEY_REGEX.test(entry)) removeEntry(path, () => checkIsUnusedTemplate(path));
   }
 };

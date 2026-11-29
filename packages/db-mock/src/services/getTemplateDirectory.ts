@@ -10,19 +10,17 @@ import { join } from "node:path";
 export const getTemplateDirectory = async (coreMigrationsDirectory: string): Promise<string> => {
   const templateDirectory = join(TEMPLATE_ROOT, getTemplateKey(coreMigrationsDirectory));
   // A read renews the template's age, so the reaper takes only a template no run has read for its age. The reaper takes
-  // No lock, so a template it removes after the check below is found gone by the renewal, and is built again
-  if (existsSync(templateDirectory)) {
-    const now = new Date();
-    const renewal = getResultAsync(async () => utimes(templateDirectory, now, now));
-    const isRenewed = await renewal.match(
-      () => true,
-      (error) => {
-        if (!checkIsNotFound(error)) throw error;
-        return false;
-      },
-    );
-    if (isRenewed) return templateDirectory;
-  }
+  // No lock, so a template it removes before this renewal is found gone by it, and the renewal's ENOENT is what builds it
+  const now = new Date();
+  const renewal = getResultAsync(async () => utimes(templateDirectory, now, now));
+  const isRenewed = await renewal.match(
+    () => true,
+    (error) => {
+      if (!checkIsNotFound(error)) throw error;
+      return false;
+    },
+  );
+  if (isRenewed) return templateDirectory;
 
   // Built in the temporary folder under the building process's own name, then renamed into its final name, so no file
   // Reads a template half written. A file that builds the same template at the same time loses the rename, and keeps
