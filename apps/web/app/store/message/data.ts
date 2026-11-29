@@ -273,10 +273,11 @@ export const useDataStore = defineStore("message/data", () => {
           ),
         )
       ).flat();
+      const liveIds = new Set(liveMessages.map(({ id }) => id));
       await Promise.all([
         ...liveMessages.map((liveMessage) => storeUpdateMessage({ ...liveMessage, roomId })),
-        ...Array.from(heldIds)
-          .filter((messageId) => !liveMessages.some(({ id }) => id === messageId))
+        ...[...heldIds]
+          .filter((messageId) => !liveIds.has(messageId))
           .map((messageId) => storeDeleteMessage({ id: messageId, roomId })),
       ]);
     }).match(noop, console.error),
