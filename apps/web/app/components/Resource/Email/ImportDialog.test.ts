@@ -2,7 +2,6 @@
 import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import ResourceEmailImportDialog from "#src/components/Resource/Email/ImportDialog.vue";
-import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
 import { useEmailImportDialogStore } from "#src/store/emailEditor/importDialog";
 import { ResourceType } from "@esposter/db-schema";

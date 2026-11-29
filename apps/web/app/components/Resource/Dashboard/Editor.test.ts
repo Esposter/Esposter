@@ -14,7 +14,6 @@ import EditorShell from "#src/components/Editor/Shell.vue";
 import ResourceDashboardEditor from "#src/components/Resource/Dashboard/Editor.vue";
 import UiRadioGroup from "#src/components/Ui/RadioGroup.vue";
 import UiTextField from "#src/components/Ui/TextField.vue";
-import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { DashboardEditorRegion } from "#src/models/dashboard/DashboardEditorRegion";
 import { DashboardSelectionKind } from "#src/models/dashboard/DashboardSelectionKind";
 import { useSession } from "#src/services/auth/authClient.test";
@@ -68,8 +67,8 @@ describe("resourceDashboardEditor", () => {
   const gridWidth = 970;
   const createResource = (contentVersion = 0) =>
     createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Dashboard });
+  const barVisual = new Visual({ type: VisualType.Bar });
 
-  // Stubbed once for the file: an `unstubAllGlobals` after each test would also unstub the fetch `setupMswTrpc` stubs
   beforeAll(() => {
     stubGridWidth(gridWidth);
   });
@@ -90,7 +89,7 @@ describe("resourceDashboardEditor", () => {
     vi.restoreAllMocks();
   });
 
-  // The editor mounts over the content its page has read, as the page reads the row before any blade mounts
+  // The editor mounts over the content its page has read
   const mountEditor = async (visuals: Visual[]) => {
     trpcMsw.dashboard.readResourceContent.query(() => new Dashboard({ visuals }));
     const { readResource } = useReadOpenResource();
@@ -133,7 +132,6 @@ describe("resourceDashboardEditor", () => {
   test("selecting a visual shows its edit form in the inspector", async () => {
     expect.hasAssertions();
 
-    const barVisual = new Visual({ type: VisualType.Bar });
     const wrapper = await mountEditor([barVisual]);
     await pressVisual(wrapper, barVisual.id);
 
@@ -149,7 +147,6 @@ describe("resourceDashboardEditor", () => {
   test("a visual type picked in the form is written onto the visual", async () => {
     expect.hasAssertions();
 
-    const barVisual = new Visual({ type: VisualType.Bar });
     const wrapper = await mountEditor([barVisual]);
     await pressVisual(wrapper, barVisual.id);
     const typeSelect = wrapper
@@ -179,11 +176,11 @@ describe("resourceDashboardEditor", () => {
     });
   });
 
-  // With nothing selected the inspector shows how visuals pack and what a drop does, which the bar's popover held
+  // With nothing selected the inspector shows how visuals pack and what a drop does
   test("nothing selected shows the dashboard's layout settings", async () => {
     expect.hasAssertions();
 
-    const wrapper = await mountEditor([new Visual({ type: VisualType.Bar })]);
+    const wrapper = await mountEditor([barVisual]);
 
     expect({
       labels: wrapper
@@ -194,13 +191,13 @@ describe("resourceDashboardEditor", () => {
   });
 
   // A compact window draws the palette as a sheet that stays shut until the reader opens it. The shell's button for it
-  // Is not yet drawn, so the test opens the region through the shell's own function, the one the button will call
+  // Calls toggleSheet, which toggles the region through toggleRegion, so the test toggles the region directly
   test("the palette is a region the reader opens", async () => {
     expect.hasAssertions();
 
     display.isCompact = true;
     display.isMobile = true;
-    const wrapper = await mountEditor([new Visual({ type: VisualType.Bar })]);
+    const wrapper = await mountEditor([barVisual]);
     wrapper.findComponent(EditorShell).vm.toggleRegion(DashboardEditorRegion.Visuals);
     await flushPromises();
     const palette = wrapper.findComponent(DashboardEditorPalette);
@@ -212,7 +209,7 @@ describe("resourceDashboardEditor", () => {
   test("an editor's layout passes the layout check", () => {
     expect.hasAssertions();
 
-    const selectionKinds = ["", DashboardSelectionKind.Group, DashboardSelectionKind.Visual];
+    const selectionKinds = ["", ...Object.values(DashboardSelectionKind)];
 
     expect(checkLayout(DashboardLayout, selectionKinds, Object.keys(DashboardEditorRegistry))).toStrictEqual([]);
   });

@@ -7,7 +7,7 @@ import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useResourceStore } from "#src/store/resource/index";
 import { useWebpageEditorStore } from "#src/store/webpageEditor/index";
 import { ResourceType } from "@esposter/db-schema";
-import { getResultAsync, noop } from "@esposter/shared";
+import { getResultAsync } from "@esposter/shared";
 
 const webpageEditorStore = useWebpageEditorStore();
 const { loadContent, saveWebpage } = webpageEditorStore;
@@ -27,13 +27,13 @@ watch(shareImageFiles, async (files) => {
   // The picture is written to the webpage that was open when it was picked.
   // One that lands after another webpage opened is deleted from the webpage it was written to.
   // The page open now never shows it.
-  const isStillOpen = captureOpeningCheck();
+  const checkIsStillOpen = captureOpeningCheck();
   const resourceId = currentResourceId.value;
   const uploadResult = await getResultAsync(() => uploadFile(file));
-  if (!isStillOpen()) {
+  if (!checkIsStillOpen()) {
     uploadResult.match((imageUrl) => {
       deleteFile(resourceId, imageUrl);
-    }, noop);
+    }, console.error);
     return;
   }
 

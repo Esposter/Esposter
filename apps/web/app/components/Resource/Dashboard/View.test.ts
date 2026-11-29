@@ -16,14 +16,14 @@ import { CompactType } from "vue-grid-layout-headless";
 describe("resourceDashboardView", () => {
   const { trpcMsw } = setupMswTrpc();
   const id = v7();
-  const name = "a";
+  const name = "";
   // A desktop-width page takes the six columns of its breakpoint, which leaves room for a visual to pack sideways
   const gridWidth = 970;
   const mockPublishedDashboard = (content: Dashboard) => {
     trpcMsw.dashboard.readPublishedResourceContent.query(() => ({ content, name }));
   };
+  const cardVisual = new Visual({ h: 2, type: VisualType.Card, w: 2, x: 0, y: 0 });
 
-  // Stubbed once for the file: an `unstubAllGlobals` after each test would also unstub the fetch `setupMswTrpc` stubs
   beforeAll(() => {
     stubGridWidth(gridWidth);
   });
@@ -50,7 +50,7 @@ describe("resourceDashboardView", () => {
   test("a viewer of a published dashboard gets its tiles and Export PNG, but no visual menu", async () => {
     expect.hasAssertions();
 
-    mockPublishedDashboard(new Dashboard({ visuals: [new Visual({ h: 2, type: VisualType.Card, w: 2, x: 0, y: 0 })] }));
+    mockPublishedDashboard(new Dashboard({ visuals: [cardVisual] }));
     const component = await mountSuspended(ResourceDashboardView, { props: { id } });
     await flushPromises();
 
@@ -65,7 +65,7 @@ describe("resourceDashboardView", () => {
   test("the published page draws no editor regions", async () => {
     expect.hasAssertions();
 
-    mockPublishedDashboard(new Dashboard({ visuals: [new Visual({ h: 2, type: VisualType.Card, w: 2, x: 0, y: 0 })] }));
+    mockPublishedDashboard(new Dashboard({ visuals: [cardVisual] }));
     const component = await mountSuspended(ResourceDashboardView, { props: { id } });
     await flushPromises();
     const buttonTexts = new Set(component.findAll("button").map((button) => button.text()));

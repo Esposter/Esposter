@@ -7,16 +7,16 @@ import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, describe, expect, test } from "vitest";
 
-// The head entries the page sets are read by the robots meta each one carries.
+// The head entries the page sets are read by the name of the meta each one carries.
 // They are not read by the order unhead keeps them in.
-const readRobotsMetas = () => {
+const readMetasNamed = (metaName: string) => {
   const head = injectHead();
   assert.exists(head);
   return Array.from(head.entries.values(), ({ input }) => input)
     .flatMap((input) =>
       input && typeof input === "object" && "meta" in input && Array.isArray(input.meta) ? input.meta : [],
     )
-    .filter((meta) => typeof meta === "object" && meta !== null && "name" in meta && meta.name === "robots");
+    .filter((meta) => typeof meta === "object" && meta !== null && "name" in meta && meta.name === metaName);
 };
 
 describe("resourceWebpageView", () => {
@@ -34,7 +34,7 @@ describe("resourceWebpageView", () => {
     await mountSuspended(ResourceWebpageView, { props: { id } });
     await flushPromises();
 
-    expect(readRobotsMetas()).toStrictEqual([{ content: "noindex", name: "robots" }]);
+    expect(readMetasNamed("robots")).toStrictEqual([{ content: "noindex", name: "robots" }]);
   });
 
   test("a page that is listed carries no robots directive", async () => {
@@ -44,6 +44,16 @@ describe("resourceWebpageView", () => {
     await mountSuspended(ResourceWebpageView, { props: { id } });
     await flushPromises();
 
-    expect(readRobotsMetas()).toStrictEqual([]);
+    expect(readMetasNamed("robots")).toStrictEqual([]);
+  });
+
+  test("a blank share description sets no description meta", async () => {
+    expect.hasAssertions();
+
+    mockPublishedWebpage(new WebpageEditor({ description: " " }));
+    await mountSuspended(ResourceWebpageView, { props: { id } });
+    await flushPromises();
+
+    expect(readMetasNamed("description")).toStrictEqual([]);
   });
 });

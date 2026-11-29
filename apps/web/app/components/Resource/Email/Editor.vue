@@ -41,8 +41,6 @@ const { currentResourceId } = storeToRefs(resourceStore);
 const resourceId = currentResourceId.value;
 const emailDocument = computed(() => getEmailDocument(resourceId));
 await loadContent();
-// The page builder's edits are saved through the content store's own autosave cadence, which the document's deep watch
-// Drives
 watchAutosave(emailDocument, () => saveEmail(resourceId));
 const { dataset, error } = useDataset(() => datasetReference.value);
 const columnNames = computed(() => dataset.value?.columns.map(({ name }) => name) ?? []);
