@@ -191,7 +191,7 @@ catalogs:
       specifier: ^0.18.5
       version: 0.18.5
     '@better-auth/api-key':
-      specifier: ^1.7.28
+      specifier: ^1.7.29
       version: 1.7.29
     '@better-auth/drizzle-adapter':
       specifier: ^1.7.29
