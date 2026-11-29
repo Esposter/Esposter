@@ -69,8 +69,8 @@ describe("programRouter", () => {
   const document = createSurveyDocumentWith([{ name: "a", type: SurveyNodeType.Rating }]);
   const settings = surveySettingsSchema.parse({});
   const identifiedSettings: typeof settings = { ...settings, responseMode: SurveyResponseMode.Identified };
-  // Three participants is the smallest set exhibiting responded / not-responded / duplicate-key
-  const keyValues = ["", " ", "a"];
+  // Two blank key values, which are skipped, and two distinct keys, one answered and one not, for the status to tell apart
+  const keyValues = ["", " ", "a", "b"];
   const keyValue = "keyValue";
   const danglingProgramBindingErrorMessage = new InvalidOperationError(
     Operation.Create,
@@ -129,11 +129,11 @@ describe("programRouter", () => {
   test("generates one token per distinct audience key value", async () => {
     expect.hasAssertions();
 
-    // The empty key value is skipped and the duplicate collapses — one token per distinct participant
+    // The blank key values are skipped and the duplicate collapses — one token per distinct participant
     const { program } = await setupIdentifiedProgram([...keyValues, "a"]);
     const { participants } = await caller.generateProgramParticipants({ id: program.id });
 
-    expect(participants.map(({ keyValue: participantKeyValue }) => participantKeyValue)).toStrictEqual([" ", "a"]);
+    expect(participants.map(({ keyValue: participantKeyValue }) => participantKeyValue)).toStrictEqual(["a", "b"]);
 
     // Tokens are 256-bit secrets, never derived from the key — a derivable token could be minted by anyone
     for (const { keyValue: participantKeyValue, token } of participants) {
@@ -173,7 +173,7 @@ describe("programRouter", () => {
 
     const { program } = await setupIdentifiedProgram();
     // Neither run sees the other's rows, so both try to issue every credential — the storage key is what makes one of
-    // Them Lose, and each participant is answered by the one run that won it
+    // Them lose, and each participant is answered by the one run that won it
     const [{ participants }, { participants: concurrentParticipants }] = await Promise.all([
       caller.generateProgramParticipants({ id: program.id }),
       caller.generateProgramParticipants({ id: program.id }),

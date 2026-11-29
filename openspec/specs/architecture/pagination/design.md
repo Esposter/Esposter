@@ -16,9 +16,11 @@ Every list the app shows — messages, rooms, members, direct messages, invites,
 
 Every list pages by keyset: the next page is the rows after the last row answered, in the list's order. **Rejected — offset pages for the numbered tables and the search:** an offset re-reads and discards every row before the page, has no depth ceiling of its own, and skips or repeats a row whenever the list changes above the page, which a live app's lists always do. A table pages forward and back with its cursors, as Stripe's and GitHub's API-backed tables do, and a total, where a surface shows one, is answered with the first page rather than derived from page numbers.
 
-**The one list read whole.** `readMutualRooms` answers at most `MAX_READ_LIMIT` rooms in one read with no cursor, and the
-profile card shows every room it answers. That is an exemption from keyset paging: a viewer sharing more rooms with a user
-than the cap sees the first `MAX_READ_LIMIT` of them, and no other list is read this way.
+**The lists read whole.** `readMutualRooms` answers at most `MAX_READ_LIMIT` rooms in one read with no cursor, and the
+profile card shows every room it answers. `readProgramStatus` reads a program's participants the same way, and its status
+says so with `isParticipantsPartial`. Both are exemptions from keyset paging: a viewer sharing more rooms with a user than
+the cap sees the first `MAX_READ_LIMIT` of them, and a program past the cap shows only its first participants. No other
+list is read this way.
 
 ### The wire
 

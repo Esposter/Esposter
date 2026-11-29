@@ -54,13 +54,14 @@ export const programRouter = router({
     })
     .query<ProgramStatus>(async ({ ctx }) => {
       const [participants, content] = await readProgramStatusInputs(ctx.db, ctx.resource.id);
-      const { isRespondedPartial, rows } = await readProgramStatusRows(
+      const { isParticipantsPartial, isRespondedPartial, rows } = await readProgramStatusRows(
         ctx.db,
         ctx.resource,
         participants,
         content?.surveyId,
       );
       return {
+        isParticipantsPartial,
         isRespondedPartial,
         rows: rows.map(({ addedAt, isResponded, keyValue }) => ({ addedAt, isResponded, keyValue })),
       };

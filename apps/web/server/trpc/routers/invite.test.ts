@@ -43,6 +43,8 @@ describe("inviteRouter", () => {
   const expireAfterMinutes = InviteExpireAfterMinutesMap["30 minutes"];
   const maxUses = takeOne([...INVITE_MAX_USES_OPTIONS]);
   const epoch = new Date(0);
+  const expiredAt = Temporal.Instant.fromEpochMilliseconds(0).add({ minutes: expireAfterMinutes + 1 });
+  const aInviteId = "a".repeat(SECRET_TOKEN_LENGTH);
   const oneSecondIn = new Date(Temporal.Duration.from({ seconds: 1 }).total("milliseconds"));
   const twoSecondsIn = new Date(Temporal.Duration.from({ seconds: 2 }).total("milliseconds"));
   // A link that never lapses, which is what every test not about expiry or exhaustion reads through. It creates as the
@@ -204,7 +206,6 @@ describe("inviteRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     await inviteCaller.createInvite({ expireAfterMinutes, maxUses: 0, roomId: newRoom.id });
-    const expiredAt = Temporal.Instant.fromEpochMilliseconds(0).add({ minutes: expireAfterMinutes + 1 });
     vi.setSystemTime(expiredAt);
     const myInvite = await inviteCaller.readMyInvite({ roomId: newRoom.id });
 
@@ -221,7 +222,6 @@ describe("inviteRouter", () => {
     const listedBefore = await inviteCaller.readRoomInvites({ roomId: newRoom.id });
     expect(listedBefore.items).toHaveLength(1);
 
-    const expiredAt = Temporal.Instant.fromEpochMilliseconds(0).add({ minutes: expireAfterMinutes + 1 });
     vi.setSystemTime(expiredAt);
     await inviteCaller.readMyInvite({ roomId: newRoom.id });
 
@@ -237,7 +237,7 @@ describe("inviteRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const { id: userId } = getMockSession().user;
-    const usableInviteId = "a".repeat(SECRET_TOKEN_LENGTH);
+    const usableInviteId = aInviteId;
     // Paging sorts newest first, and these rows are created in the order their codes descend, so the two lapsed links
     // Fill a two-row page and the usable one sits behind them
     await mockContext.db.insert(invitesInMessage).values([
@@ -267,7 +267,7 @@ describe("inviteRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const { id: userId } = getMockSession().user;
-    const newestInviteId = "a".repeat(SECRET_TOKEN_LENGTH);
+    const newestInviteId = aInviteId;
     const tiedNewerInviteIds = ["d", "c"].map((character) => character.repeat(SECRET_TOKEN_LENGTH));
     const tiedOlderInviteIds = ["f", "b"].map((character) => character.repeat(SECRET_TOKEN_LENGTH));
     await mockContext.db
@@ -324,7 +324,7 @@ describe("inviteRouter", () => {
     assert(replacedInvite);
     expect(replacedInvites).toHaveLength(1);
     expect(replacedInvite.id).toBe(firstInvite.id);
-    expect(replacedInvite.deletedAt).toStrictEqual(new Date(0));
+    expect(replacedInvite.deletedAt).toStrictEqual(epoch);
     expect(replacedInvite.version).toBe(firstInvite.version + 1);
   });
 
@@ -394,7 +394,7 @@ describe("inviteRouter", () => {
     const myInvite = await inviteCaller.readMyInvite({ roomId: newRoom.id });
 
     expect(revokedInvite.version).toBe(newInvite.version + 1);
-    expect(revokedInvite.deletedAt).toStrictEqual(new Date(0));
+    expect(revokedInvite.deletedAt).toStrictEqual(epoch);
     expect(myInvite).toStrictEqual(revokedInvite);
   });
 

@@ -57,12 +57,12 @@ export const inviteRouter = router({
       );
       // A paused room keeps its links and mints none, and the statements check the pause themselves, so a pause
       // Committed after the request began refuses them the same way: the old link stays and no new one is minted
-      const roomIsOpenWhere = and(eq(roomsInMessage.id, roomId), eq(roomsInMessage.isInvitePaused, false));
-      const roomIsOpen = exists(
+      const roomOpenWhere = and(eq(roomsInMessage.id, roomId), eq(roomsInMessage.isInvitePaused, false));
+      const roomOpenExists = exists(
         ctx.db
           .select({ _: sql`1` })
           .from(roomsInMessage)
-          .where(roomIsOpenWhere),
+          .where(roomOpenWhere),
       );
 
       for (let attempt = 0; attempt < MAX_INVITE_ID_RETRIES; attempt++) {
@@ -84,7 +84,7 @@ export const inviteRouter = router({
                   eq(invitesInMessage.roomId, roomId),
                   eq(invitesInMessage.userId, userId),
                   getLiveRowWhere(invitesInMessage),
-                  roomIsOpen,
+                  roomOpenExists,
                 ),
               )
               .returning(),
@@ -101,7 +101,7 @@ export const inviteRouter = router({
                     userId: sql`${userId}`.as("userId"),
                   })
                   .from(roomsInMessage)
-                  .where(roomIsOpenWhere),
+                  .where(roomOpenWhere),
               )
               .returning(),
           ]),
@@ -131,7 +131,7 @@ export const inviteRouter = router({
       if (!invite) return undefined;
 
       // The landing page shows the room's name and how many are in it, never who: the room is read by its name alone,
-      // And The count is taken here, since the memberships are never read
+      // And the count is taken here, since the memberships are never read
       const [room, user, membership, memberCount] = await Promise.all([
         requireEntity(
           ctx.db.query.roomsInMessage.findFirst({ columns: { name: true }, where: { id: { eq: invite.roomId } } }),

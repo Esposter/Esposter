@@ -4,6 +4,7 @@ import type { programParticipantsInResource, ResourceInResource } from "@esposte
 
 import { getLiveSurveyWhere } from "#server/services/survey/getLiveSurveyWhere";
 import { readSurveyResponseEntities } from "#server/services/survey/readSurveyResponseEntities";
+import { MAX_READ_LIMIT } from "@esposter/shared";
 
 // The canonical participants × responses join, purpose-built rather than routed through a generic join engine.
 // A response with no matching participant (an anonymous-era row) carries nobody, so it never appears here. The caller
@@ -13,7 +14,10 @@ export const readProgramStatusRows = async (
   { userId }: Pick<ResourceInResource, "userId">,
   participants: (typeof programParticipantsInResource.$inferSelect)[],
   surveyId: string | undefined,
-): Promise<{ isRespondedPartial: boolean; rows: ProgramStatusParticipantRow[] }> => {
+): Promise<{ isParticipantsPartial: boolean; isRespondedPartial: boolean; rows: ProgramStatusParticipantRow[] }> => {
+  // The participant read is capped and has no cursor, so a read that filled the cap may be cut short, and the caller is
+  // told the same way it is told about a capped response scan
+  const isParticipantsPartial = participants.length >= MAX_READ_LIMIT;
   const respondedTokenHashes = new Set<string>();
   // The response read is capped, and a token past that cap is indistinguishable from one that never responded —
   // So a truncated read under-reports `isResponded` rather than failing. The caller is told, because "3 of 900
@@ -39,6 +43,7 @@ export const readProgramStatusRows = async (
   // The token's hash is what the join matches on, never something it carries out — no consumer of this row has any
   // Use for the credential or its hash
   return {
+    isParticipantsPartial,
     isRespondedPartial,
     rows: participants.map(({ createdAt, keyValue, publicId, tokenHash }) => ({
       addedAt: createdAt,

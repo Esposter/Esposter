@@ -19,6 +19,7 @@ const {
   exportInvites,
   generateParticipants,
   isGeneratePending,
+  isParticipantsPartial,
   isReadStatusError,
   isRespondedPartial,
   issuedLink,
@@ -94,6 +95,9 @@ await Promise.all([readStatus(), programResource.value.surveyId ? refreshSurveyC
     <UiAlert v-if="isRespondedPartial" status="warning">
       This survey holds more responses than one read returns, so some participants shown as awaiting may have already
       responded.
+    </UiAlert>
+    <UiAlert v-if="isParticipantsPartial" status="warning">
+      This program has more participants than one read returns, so the participants past it are not shown or counted.
     </UiAlert>
     <UiErrorState v-if="isReadStatusError" error="The participants could not be loaded." @retry="readStatus()" />
     <UiDataTable

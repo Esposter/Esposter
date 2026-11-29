@@ -37,6 +37,8 @@ export const useProgramStatus = () => {
   const statusRows = ref<ProgramStatusRow[]>([]);
   // Set when the response scan hit its cap, which makes every count on this blade a floor rather than a total
   const isRespondedPartial = ref(false);
+  // Set when the participant read hit its cap, so the rows left out are not on this blade at all
+  const isParticipantsPartial = ref(false);
   // A failed read leaves the rows of the last one that landed, so the blade shows its error rather than reading as
   // Empty
   const isReadStatusError = ref(false);
@@ -49,6 +51,7 @@ export const useProgramStatus = () => {
       key: programId,
       onError: createErrorNotification,
       onSuccess: (programStatus) => {
+        isParticipantsPartial.value = programStatus.isParticipantsPartial;
         isRespondedPartial.value = programStatus.isRespondedPartial;
         statusRows.value = programStatus.rows;
       },
@@ -179,6 +182,7 @@ export const useProgramStatus = () => {
     exportInvites,
     generateParticipants,
     isGeneratePending,
+    isParticipantsPartial,
     isReadStatusError,
     isRespondedPartial,
     issuedLink,

@@ -33,7 +33,11 @@ describe(useProgramStatus, () => {
       keyColumn,
       surveyId,
     }));
-    trpcMsw.program.readProgramStatus.query(() => ({ isRespondedPartial: false, rows: [statusRow] }));
+    trpcMsw.program.readProgramStatus.query(() => ({
+      isParticipantsPartial: false,
+      isRespondedPartial: false,
+      rows: [statusRow],
+    }));
     trpcMsw.program.issueProgramInvites.mutation(() => {
       throw TEST_TRPC_ERROR;
     });
