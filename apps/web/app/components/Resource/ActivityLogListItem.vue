@@ -27,7 +27,7 @@ const detail = computed(() =>
       :title="ResourceActivityDefinitionMap[activity.activityType].title"
     >
       <template #append>
-        <NuxtTime :datetime="activity.createdAt" text-muted shrink-0 relative />
+        <NuxtTime text-muted shrink-0 :datetime="activity.createdAt" relative />
       </template>
     </UiItemContent>
   </li>

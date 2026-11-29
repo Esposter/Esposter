@@ -39,7 +39,7 @@ const prompt = computed(() => getAssistantPrompt(resource, line.value));
 <!-- Ask Claude composes the line for whichever agent the person already runs, which edits the resource with the
      person's own key, so the one step shown first is that key, and the prompt is offered once there is a line -->
 <template>
-  <UiDialog v-model="isOpen" :placement="UiDialogPlacement.Middle" title="Ask Claude" :size="UiDialogSize.Medium">
+  <UiDialog v-model="isOpen" :placement="UiDialogPlacement.Middle" :size="UiDialogSize.Medium" title="Ask Claude">
     <UiAsyncBody :error :is-pending="isPending ? true : undefined" @retry="refresh()">
       <template #loading>
         <UiSkeleton h-8 />
@@ -55,7 +55,9 @@ const prompt = computed(() => getAssistantPrompt(resource, line.value));
         </li>
       </ol>
       <template v-else>
-        <UiTextField v-model="line" is-autofocus label="Ask Claude" :rules="lineRules" />
+        <UiForm>
+          <UiTextField v-model="line" label="Ask Claude" :rules="lineRules" is-autofocus />
+        </UiForm>
         <div v-if="line" py-1 pl-3 pr-1 flex gap-2 items-center ui-field>
           <code flex-1 break-all>{{ prompt }}</code>
           <UiCopyButton label="Copy prompt" :source="prompt" />

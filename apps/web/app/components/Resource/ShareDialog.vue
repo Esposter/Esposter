@@ -43,39 +43,23 @@ const noteRules = computed(() => [
     shareMessage.value.length <= MESSAGE_MAX_LENGTH ||
     "The note and link together exceed the message limit, so the note needs to be shorter",
 ]);
-// The message is the room's to accept, so the notice shows once the server has accepted it.
-// A refused share shows its error.
-const share = () => {
-  const room = roomItems.value.find(({ value }) => value === roomId.value);
-  if (!room) return;
-  // The caller's own message in their own room — RBAC, rate limits and the message pipeline apply unchanged
-  return getResultAsync(() =>
-    $trpc.message.createMessage.mutate({
-      message: shareMessage.value,
-      roomId: roomId.value,
-      timeZone: Temporal.Now.timeZoneId(),
-    }),
-  ).match(() => {
-    createNotification({
-      action: { title: "Open room", to: RoutePath.Messages(room.value) },
-      severity: NotificationSeverity.Success,
-      title: `Shared to ${room.title}`,
-    });
-  }, createErrorNotification);
-};
 </script>
 
 <template>
   <UiDialog
     v-model="isOpen"
     :placement="UiDialogPlacement.Middle"
-    :title="`Share “${resource.name}”`"
     :size="UiDialogSize.Medium"
+    :title="`Share “${resource.name}”`"
   >
     <template #default="{ formId }">
+      <!--
+        The message is the room's to accept, so the notice shows once the server has accepted it. A refused share shows its
+        error. The caller's own message goes into their own room: RBAC, rate limits and the message pipeline apply unchanged
+      -->
       <div v-if="isLoadingRooms" flex flex-col gap-2>
-        <UiSkeleton h-8 />
-        <UiSkeleton h-20 />
+        <UiSkeleton h-8 shrink-0 />
+        <UiSkeleton h-20 shrink-0 />
       </div>
       <UiErrorState v-else-if="roomsError" :error="roomsError" @retry="refreshRooms()" />
       <!-- Nothing to pick from is a reason to go make a room, not a disabled button with no explanation -->
@@ -87,7 +71,34 @@ const share = () => {
       >
         <UiButtonLink :to="RoutePath.MessagesIndex">Go to esbabbler</UiButtonLink>
       </UiEmptyState>
-      <UiForm v-else :id="formId" v-model:is-valid="isValid" flex flex-col gap-3 @submit="answer(share)">
+      <UiForm
+        v-else
+        :id="formId"
+        v-model:is-valid="isValid"
+        flex
+        flex-col
+        gap-3
+        @submit="
+          answer(() => {
+            const room = roomItems.find(({ value }) => value === roomId);
+            if (!room) return;
+
+            return getResultAsync(() =>
+              $trpc.message.createMessage.mutate({
+                message: shareMessage,
+                roomId,
+                timeZone: Temporal.Now.timeZoneId(),
+              }),
+            ).match(() => {
+              createNotification({
+                action: { title: 'Open room', to: RoutePath.Messages(room.value) },
+                severity: NotificationSeverity.Success,
+                title: `Shared to ${room.title}`,
+              });
+            }, createErrorNotification);
+          })
+        "
+      >
         <div flex flex-col gap-1>
           <span text-muted>Room</span>
           <UiSelect v-model="roomId" :items="roomItems" label="Room" />

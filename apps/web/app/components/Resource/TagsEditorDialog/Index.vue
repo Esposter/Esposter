@@ -28,9 +28,9 @@ const rows = ref(Object.keys(tags).length > 0 ? getTagRows(tags).map((row) => cr
   <StyledFormDialog
     v-model="isOpen"
     confirm-label="Save"
+    :size="UiDialogSize.Large"
     :submit="() => updateTags(getResourceTags(rows))"
     title="Edit tags"
-    :size="UiDialogSize.Large"
   >
     <ResourceTagsEditorDialogRow
       v-for="(row, index) of rows"

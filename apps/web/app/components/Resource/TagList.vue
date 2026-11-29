@@ -32,13 +32,13 @@ const emptyState = {
     >
       <template #loading>
         <div flex flex-col gap-2>
-          <UiSkeleton v-for="index of 8" :key="index" h-8 />
+          <UiSkeleton v-for="index of 8" :key="index" h-8 shrink-0 />
         </div>
       </template>
       <nav aria-label="Tags">
         <ul flex flex-col>
           <li v-for="{ count, name, to } of tagItems" :key="name">
-            <NuxtLink :to ui-item no-underline>
+            <NuxtLink ui-item no-underline :to>
               <UiItemContent :meaning="UiIconMeaning.Tag" :title="name">
                 <template #append>
                   <span text-muted>{{ count }}</span>

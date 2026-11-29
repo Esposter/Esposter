@@ -18,6 +18,6 @@ const nameRules = [UiRules.required(), UiRules.maxLength(RESOURCE_NAME_MAX_LENGT
 
 <template>
   <StyledFormDialog v-model="isOpen" confirm-label="Save" :submit="() => rename(editedName)" title="Rename resource">
-    <UiTextField v-model="editedName" is-autofocus label="Name" :rules="nameRules" />
+    <UiTextField v-model="editedName" label="Name" :rules="nameRules" is-autofocus />
   </StyledFormDialog>
 </template>

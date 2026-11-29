@@ -13,8 +13,8 @@ const valueRules = [UiRules.maxLength(MAX_TAG_VALUE_LENGTH)];
 
 <template>
   <div flex gap-2 items-start>
-    <UiTextField v-model="name" label="Name" :rules="nameRules" flex-1 />
-    <UiTextField v-model="value" label="Value" :rules="valueRules" flex-1>
+    <UiTextField v-model="name" flex-1 label="Name" :rules="nameRules" />
+    <UiTextField v-model="value" flex-1 label="Value" :rules="valueRules">
       <template #trailing>
         <UiIconButton
           label="Remove tag"

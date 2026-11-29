@@ -10,7 +10,7 @@ const { closeTo } = storeToRefs(navigationTrailStore);
 <!-- The ✕ every resource-area page closes by, peeling back to the page the visitor came through -->
 <template>
   <UiTooltip #default="{ activatorProps }" label="Close">
-    <UiButtonLink :="activatorProps" :to="closeTo" aria-label="Close" :variant="UiButtonVariant.Quiet" px-0>
+    <UiButtonLink :="activatorProps" px-0 aria-label="Close" :to="closeTo" :variant="UiButtonVariant.Quiet">
       <UiIcon :meaning="UiIconMeaning.Close" />
     </UiButtonLink>
   </UiTooltip>

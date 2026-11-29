@@ -35,13 +35,14 @@ const saveStateDefinition = computed<ResourceSaveStateDefinition>(
       />
     </template>
     <template #default="{ activatorProps }">
-      <div :="activatorProps" role="status" text-muted flex gap-1 items-center tabindex="0">
+      <div :="activatorProps" text-muted flex gap-1 items-center role="status" tabindex="0">
         <UiIcon :class="saveStateDefinition.colorClass" :meaning="saveStateDefinition.meaning" />
         <!-- Still read out where it is not drawn, since the status announces each change -->
         <span sr-only md:not-sr-only>{{ saveStateDefinition.title }}</span>
         <NuxtTime
           v-if="saveState === ResourceSaveState.Saved"
-          class="hidden md:inline"
+          hidden
+          md:inline
           :datetime="resource.updatedAt"
           relative
         />

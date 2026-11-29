@@ -25,12 +25,12 @@ const {
     <UiAsyncBody :error :is-pending="references ? undefined : true" @retry="refresh()">
       <!-- Each column's heading and a row of its own while the read is out -->
       <template #loading>
-        <div aria-busy="true" gap-4 grid md:cols-2>
+        <div gap-4 grid md:cols-2 aria-busy="true">
           <div v-for="index of 2" :key="index" flex flex-col gap-2>
-            <UiSkeleton h-4 w="1/4" />
+            <UiSkeleton h-4 shrink-0 w="1/4" />
             <div ui-row>
               <UiSkeleton shrink-0 size-6 />
-              <UiSkeleton h-4 w="1/2" />
+              <UiSkeleton h-4 shrink-0 w="1/2" />
             </div>
           </div>
         </div>

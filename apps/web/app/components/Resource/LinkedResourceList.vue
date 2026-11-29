@@ -15,7 +15,7 @@ defineProps<Props>();
 <template>
   <ul flex flex-col>
     <li v-for="{ id, name, type } of resources" :key="id">
-      <NuxtLink :to="RoutePath.Resource(id)" ui-item>
+      <NuxtLink ui-item :to="RoutePath.Resource(id)">
         <UiItemContent
           :description="ResourceDefinitionMap[type].title"
           :icon="ResourceDefinitionMap[type].icon"
