@@ -55,7 +55,6 @@
   },
   "devDependencies": {
     "@esposter/configuration": "workspace:*",
-    "onnxruntime-common": "catalog:",
     "tsdown": "catalog:"
   },
   "peerDependencies": {
