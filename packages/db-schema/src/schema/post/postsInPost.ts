@@ -1,3 +1,4 @@
+import type { DerivedRow } from "#src/models/derived/DerivedRow";
 import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core";
 
 import { AggregateReduction } from "#src/models/derived/AggregateReduction";
@@ -98,7 +99,7 @@ export const postsInPost = sqliteTable(
   },
 );
 
-export type PostInPost = typeof postsInPost.$inferSelect;
+export type PostInPost = DerivedRow<typeof postsInPost.$inferSelect>;
 
 export const selectPostInPostSchema = createSelectSchema(postsInPost, {
   ancestorIds: () => z.array(z.uuidv7()),

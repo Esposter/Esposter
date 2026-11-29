@@ -1,3 +1,5 @@
+import type { DerivedRow } from "#src/models/derived/DerivedRow";
+
 import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { messageSchema } from "#src/schema/message/messageSchema";
@@ -46,7 +48,7 @@ export const invitesInMessage = sqliteTable(
   },
 );
 
-export type InviteInMessage = typeof invitesInMessage.$inferSelect;
+export type InviteInMessage = DerivedRow<typeof invitesInMessage.$inferSelect>;
 
 export const selectInviteInMessageSchema = createSelectSchema(invitesInMessage, {
   id: () => secretTokenSchema,

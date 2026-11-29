@@ -1,3 +1,5 @@
+import type { DerivedRow } from "#src/models/derived/DerivedRow";
+
 import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { NotificationType, notificationTypeSchema } from "#src/models/message/NotificationType";
@@ -64,7 +66,7 @@ export const usersToRoomsInMessage = sqliteTable(
   },
 );
 
-export type UserToRoomInMessage = typeof usersToRoomsInMessage.$inferSelect;
+export type UserToRoomInMessage = DerivedRow<typeof usersToRoomsInMessage.$inferSelect>;
 
 export const selectUserToRoomInMessageSchema = createSelectSchema(usersToRoomsInMessage, {
   categoryId: () => z.uuidv7(),

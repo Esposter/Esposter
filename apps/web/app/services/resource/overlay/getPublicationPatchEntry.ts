@@ -1,3 +1,4 @@
+import type { Draft } from "#src/models/shared/overlay/Draft";
 import type { Entry } from "#src/models/shared/overlay/Entry";
 import type { ResourcePublicationInResource } from "@esposter/db-schema";
 
@@ -8,5 +9,5 @@ import { getHeldRowEntry } from "#src/services/shared/overlay/getHeldRowEntry";
 // Left as it is, so the write it belongs to changes nothing on screen
 export const getPublicationPatchEntry = (
   resourceId: ResourcePublicationInResource["resourceId"],
-  patch: Partial<ResourcePublicationInResource>,
+  patch: Partial<Draft<ResourcePublicationInResource>>,
 ): Entry => getHeldRowEntry(publicationTable, [resourceId], (row) => ({ ...row, ...patch }));

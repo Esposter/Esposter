@@ -1,3 +1,5 @@
+import type { DerivedRow } from "#src/models/derived/DerivedRow";
+
 import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
@@ -37,6 +39,6 @@ export const resourceViewsInResource = sqliteTable(
   },
 );
 
-export type ResourceViewInResource = typeof resourceViewsInResource.$inferSelect;
+export type ResourceViewInResource = DerivedRow<typeof resourceViewsInResource.$inferSelect>;
 
 export const selectResourceViewInResourceSchema = createSelectSchema(resourceViewsInResource);

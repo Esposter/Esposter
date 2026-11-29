@@ -1,3 +1,4 @@
+import type { DerivedRow } from "#src/models/derived/DerivedRow";
 import type { MimeCategory } from "#src/models/file/MimeCategory";
 
 import { AggregateReduction } from "#src/models/derived/AggregateReduction";
@@ -86,7 +87,7 @@ export const roomsInMessage = sqliteTable(
   },
 );
 
-export type RoomInMessage = typeof roomsInMessage.$inferSelect;
+export type RoomInMessage = DerivedRow<typeof roomsInMessage.$inferSelect>;
 
 export const selectRoomInMessageSchema = createSelectSchema(roomsInMessage, {
   // Unique over an enum, so the enum's size is the most it can hold

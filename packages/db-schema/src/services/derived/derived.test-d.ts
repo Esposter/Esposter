@@ -1,20 +1,17 @@
 import type { DerivedDraft } from "#src/models/derived/DerivedDraft";
 import type { DerivedKeys } from "#src/models/derived/DerivedKeys";
-import type { DerivedRow } from "#src/models/derived/DerivedRow";
-import type { postsInPost } from "#src/schema/post/postsInPost";
+import type { PostInPost } from "#src/schema/post/postsInPost";
 
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-type PostRow = typeof postsInPost.$inferSelect;
-
-declare const row: DerivedRow<PostRow>;
-declare function writeDraft(draft: DerivedDraft<PostRow>): void;
+declare const row: PostInPost;
+declare function writeDraft(draft: DerivedDraft<PostInPost>): void;
 
 describe("derived type", () => {
   test("a client write to a derived key is a type error", () => {
     expect.hasAssertions();
 
-    expectTypeOf<DerivedKeys<PostRow>>().toEqualTypeOf<
+    expectTypeOf<DerivedKeys<PostInPost>>().toEqualTypeOf<
       "ancestorIds" | "commentCount" | "depth" | "likeCount" | "ranking"
     >();
     // @ts-expect-error A derived key is readonly in a row, so a client write to it is refused
@@ -25,7 +22,7 @@ describe("derived type", () => {
   test("a draft of a new row omits its derived keys", () => {
     expect.hasAssertions();
 
-    expectTypeOf<DerivedDraft<PostRow>>().not.toHaveProperty("likeCount");
+    expectTypeOf<DerivedDraft<PostInPost>>().not.toHaveProperty("likeCount");
     // @ts-expect-error A derived key is no field of a draft, so one set on it is an error
     writeDraft({ description: "", likeCount: 0 });
   });
@@ -33,7 +30,7 @@ describe("derived type", () => {
   test("a plain number stays assignable where the server writes the derived value", () => {
     expect.hasAssertions();
 
-    expectTypeOf<number>().toExtend<PostRow["likeCount"]>();
+    expectTypeOf<number>().toExtend<PostInPost["likeCount"]>();
   });
 
   test("a column typed any is no derived column", () => {

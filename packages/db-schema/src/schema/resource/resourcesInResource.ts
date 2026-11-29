@@ -1,3 +1,4 @@
+import type { DerivedRow } from "#src/models/derived/DerivedRow";
 import type { ResourceTags } from "#src/models/resource/ResourceTags";
 
 import { DerivedKind } from "#src/models/derived/DerivedKind";
@@ -78,7 +79,7 @@ export const resourcesInResource = sqliteTable(
   },
 );
 
-export type ResourceInResource = typeof resourcesInResource.$inferSelect;
+export type ResourceInResource = DerivedRow<typeof resourcesInResource.$inferSelect>;
 
 export const selectResourceInResourceSchema = createSelectSchema(resourcesInResource, {
   id: () => z.uuidv7(),

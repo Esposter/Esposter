@@ -1,3 +1,5 @@
+import type { DerivedRow } from "#src/models/derived/DerivedRow";
+
 import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { achievementSchema } from "#src/schema/achievement/achievementSchema";
@@ -33,6 +35,6 @@ export const userAchievementsInAchievement = sqliteTable(
   },
 );
 
-export type UserAchievementInAchievement = typeof userAchievementsInAchievement.$inferSelect;
+export type UserAchievementInAchievement = DerivedRow<typeof userAchievementsInAchievement.$inferSelect>;
 
 export const selectUserAchievementInAchievementSchema = createSelectSchema(userAchievementsInAchievement);

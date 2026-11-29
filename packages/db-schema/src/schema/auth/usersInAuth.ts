@@ -1,3 +1,5 @@
+import type { DerivedRow } from "#src/models/derived/DerivedRow";
+
 import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { StorageTier } from "#src/models/user/StorageTier";
@@ -47,7 +49,7 @@ export const usersInAuth = sqliteTable(
   },
 );
 
-export type UserInAuth = typeof usersInAuth.$inferSelect;
+export type UserInAuth = DerivedRow<typeof usersInAuth.$inferSelect>;
 
 export const selectUserInAuthSchema = createSelectSchema(usersInAuth, {
   biography: (schema) => createNormalizedStringSchema(USER_BIOGRAPHY_MAX_LENGTH, schema),
