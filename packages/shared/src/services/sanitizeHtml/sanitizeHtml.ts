@@ -1,4 +1,3 @@
-import type { AttributesTransformer } from "#src/models/sanitizeHtml/AttributesTransformer";
 import type { SanitizeHtmlOptions } from "#src/models/sanitizeHtml/SanitizeHtmlOptions";
 
 import {
@@ -8,26 +7,9 @@ import {
   DEFAULT_LINK_ATTRIBUTES,
 } from "#src/services/sanitizeHtml/constants";
 import { filterHtml } from "#src/services/sanitizeHtml/filterHtml";
-
-const appendStyle = (style: string | undefined, declarations: string): string =>
-  style ? `${style}; ${declarations}` : declarations;
-
-// A cell's `align` attribute is dropped in favour of the equivalent style, so the one allowed attribute carries it
-const transformCellAlign: AttributesTransformer = ({ align, ...attributes }) =>
-  align ? { ...attributes, style: appendStyle(attributes.style, `text-align:${align}`) } : attributes;
-
-// Every link rendered from HTML opens in a tab of its own, never the page it was read on, and whatever the markup asked
-// For, the page it opens gets no handle back to ours: an author's rel="opener" would hand it one to navigate this tab
-const transformLink: AttributesTransformer = (attributes) => ({
-  ...attributes,
-  rel: "noopener noreferrer nofollow",
-  target: "_blank",
-});
-
-const transformTable: AttributesTransformer = (attributes) => ({
-  ...attributes,
-  style: appendStyle(attributes.style, "width:100%; border-collapse: collapse;"),
-});
+import { transformCellAlign } from "#src/services/sanitizeHtml/transformCellAlign";
+import { transformLink } from "#src/services/sanitizeHtml/transformLink";
+import { transformTable } from "#src/services/sanitizeHtml/transformTable";
 
 const TEXT_ALIGN_REGEXES = [/^(?:left|right|center|justify)$/u];
 // A table keeps only the layout this sanitiser writes onto it. Its style attribute is allowed so that layout survives,

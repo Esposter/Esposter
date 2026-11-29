@@ -15,20 +15,19 @@ export const renderNode = (node: DefaultTreeAdapterTypes.ChildNode, policy: Sani
   if (defaultTreeAdapter.isTextNode(node)) return escapeText(node.value);
   if (!("tagName" in node) || depth > MAX_NESTING_DEPTH) return "";
 
-  const element = node;
-  const children = getChildNodes(element)
+  const children = getChildNodes(node)
     .map((child) => renderNode(child, policy, depth + 1))
     .join("");
   const isAllowed =
-    element.namespaceURI === HTML_NAMESPACE &&
-    !NON_TEXT_TAGS.includes(element.tagName) &&
-    policy.allowedTags.includes(element.tagName) &&
-    checkIsSourceAllowed(element, policy.allowedSources);
-  if (!isAllowed) return NON_TEXT_TAGS.includes(element.tagName) ? "" : children;
+    node.namespaceURI === HTML_NAMESPACE &&
+    !NON_TEXT_TAGS.includes(node.tagName) &&
+    policy.allowedTags.includes(node.tagName) &&
+    checkIsSourceAllowed(node, policy.allowedSources);
+  if (!isAllowed) return NON_TEXT_TAGS.includes(node.tagName) ? "" : children;
 
-  const attributes = Object.entries(filterAttributes(element, policy))
+  const attributes = Object.entries(filterAttributes(node, policy))
     .map(([name, value]) => ` ${name}="${escapeAttribute(value)}"`)
     .join("");
-  const opening = `<${element.tagName}${attributes}>`;
-  return VOID_TAGS.includes(element.tagName) ? opening : `${opening}${children}</${element.tagName}>`;
+  const opening = `<${node.tagName}${attributes}>`;
+  return VOID_TAGS.includes(node.tagName) ? opening : `${opening}${children}</${node.tagName}>`;
 };

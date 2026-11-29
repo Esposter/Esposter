@@ -1,4 +1,5 @@
 import type { SanitizePolicy } from "#src/models/sanitizeHtml/SanitizePolicy";
+import type { DefaultTreeAdapterTypes } from "parse5";
 
 import { collectText } from "#src/services/sanitizeHtml/collectText";
 import { HTML_NAMESPACE } from "#src/services/sanitizeHtml/constants";
@@ -11,10 +12,12 @@ import { defaultTreeAdapter, parseFragment } from "parse5";
 // Not come back unchanged is one a second parse could read as a different tree, so it is replaced by its text
 export const filterHtml = (html: string, policy: SanitizePolicy): string => {
   const context = defaultTreeAdapter.createElement("body", HTML_NAMESPACE, []);
-  const childNodes = parseFragment(context, html, {}).childNodes;
-  const output = childNodes.map((node) => renderNode(node, policy, 0)).join("");
+  const renderNodes = (nodes: DefaultTreeAdapterTypes.ChildNode[]): string =>
+    nodes.map((node) => renderNode(node, policy, 0)).join("");
 
-  const reparsedNodes = parseFragment(context, output, {}).childNodes;
-  const reparsedOutput = reparsedNodes.map((node) => renderNode(node, policy, 0)).join("");
+  const childNodes = parseFragment(context, html, {}).childNodes;
+  const output = renderNodes(childNodes);
+
+  const reparsedOutput = renderNodes(parseFragment(context, output, {}).childNodes);
   return reparsedOutput === output ? output : escapeText(collectText(childNodes, 0));
 };

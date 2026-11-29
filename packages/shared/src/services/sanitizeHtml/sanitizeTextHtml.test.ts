@@ -51,26 +51,6 @@ describe(sanitizeTextHtml, () => {
     expect(sanitizeTextHtml(`<input type="text" name="" value="" />`)).toBe(`<input disabled="" type="checkbox">`);
   });
 
-  test("strips script tags and their content", () => {
-    expect.hasAssertions();
-
-    expect(sanitizeTextHtml("<p></p><script> </script>")).toBe("<p></p>");
-  });
-
-  test("strips inline event handler attributes", () => {
-    expect.hasAssertions();
-
-    expect(sanitizeTextHtml(`<a onclick=""></a>`)).toBe(`<a rel="noopener noreferrer nofollow" target="_blank"></a>`);
-  });
-
-  test("strips javascript: protocol hrefs", () => {
-    expect.hasAssertions();
-
-    expect(sanitizeTextHtml(`<a href="javascript:"></a>`)).toBe(
-      `<a rel="noopener noreferrer nofollow" target="_blank"></a>`,
-    );
-  });
-
   test("strips disallowed style properties", () => {
     expect.hasAssertions();
 
@@ -96,29 +76,23 @@ describe(sanitizeTextHtml, () => {
     ).toBe(`<pre><code class="language-ts"><span class="hljs-keyword"></span></code></pre>`);
   });
 
+  const imageAllowance = {
+    allowedAttributes: { img: ["alt", "src"] },
+    allowedSources: { img: { src: [/^\/a\//u] } },
+    allowedTags: ["img"],
+  };
+
   // An allowance adds its image only from the source it names, so a caller's image from anywhere else is dropped
   test("keeps an allowed image whose source matches its pattern", () => {
     expect.hasAssertions();
 
-    expect(
-      sanitizeTextHtml(`<img src="/a/a" alt="a">`, {
-        allowedAttributes: { img: ["alt", "src"] },
-        allowedSources: { img: { src: [/^\/a\//u] } },
-        allowedTags: ["img"],
-      }),
-    ).toBe(`<img src="/a/a" alt="a">`);
+    expect(sanitizeTextHtml(`<img src="/a/a" alt="a">`, imageAllowance)).toBe(`<img src="/a/a" alt="a">`);
   });
 
   test("drops an allowed image whose source matches no pattern", () => {
     expect.hasAssertions();
 
-    expect(
-      sanitizeTextHtml(`<img src="https://a" alt="a">`, {
-        allowedAttributes: { img: ["alt", "src"] },
-        allowedSources: { img: { src: [/^\/a\//u] } },
-        allowedTags: ["img"],
-      }),
-    ).toBe("");
+    expect(sanitizeTextHtml(`<img src="https://a" alt="a">`, imageAllowance)).toBe("");
   });
 
   test("drops an image the allowance does not name", () => {

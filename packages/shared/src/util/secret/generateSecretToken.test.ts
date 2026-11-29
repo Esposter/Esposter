@@ -1,4 +1,4 @@
-import { secretTokenSchema } from "#src/services/secret/secretTokenSchema";
+import { secretTokenSchema } from "#src/models/secret/secretTokenSchema";
 import { generateSecretToken } from "#src/util/secret/generateSecretToken";
 import { describe, expect, test } from "vitest";
 

@@ -6,9 +6,7 @@ import { englishProfaneWords } from "#src/services/profanity/englishProfaneWords
 // Underscore, a hyphen, a space, punctuation and an emoji all end a word, which is why `butt_face` and `butt-head`
 // Count
 const WORD_CHARACTER_CLASS = String.raw`\p{L}\p{N}\p{M}`;
-const PROFANE_WORD_ALTERNATION = englishProfaneWords
-  .map((word) => word.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`))
-  .join("|");
+const PROFANE_WORD_ALTERNATION = englishProfaneWords.map((word) => RegExp.escape(word)).join("|");
 const WHOLE_WORD_PROFANITY_REGEX = new RegExp(
   `(?<![${WORD_CHARACTER_CLASS}])(?:${PROFANE_WORD_ALTERNATION})(?![${WORD_CHARACTER_CLASS}])`,
   "iu",

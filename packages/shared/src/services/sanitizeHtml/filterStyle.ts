@@ -11,7 +11,7 @@ const IMPORTANT_SUFFIX = "!important";
 export const filterStyle = (value: string, rules: Record<string, RegExp[]> | undefined): string | undefined => {
   if (!rules) return undefined;
 
-  const declarations = new Map<string, { important: boolean; propertyValue: string }>();
+  const declarations = new Map<string, { isImportant: boolean; propertyValue: string }>();
   for (const declaration of value.split(DECLARATION_SEPARATOR)) {
     const separatorIndex = declaration.indexOf(PROPERTY_SEPARATOR);
     if (separatorIndex === -1) continue;
@@ -20,18 +20,18 @@ export const filterStyle = (value: string, rules: Record<string, RegExp[]> | und
     if (!Object.hasOwn(rules, property)) continue;
 
     const rawValue = declaration.slice(separatorIndex + 1).trim();
-    const important = IMPORTANT_REGEX.test(rawValue);
+    const isImportant = IMPORTANT_REGEX.test(rawValue);
     const propertyValue = rawValue.replace(IMPORTANT_REGEX, "").trim();
     if (!(rules[property] ?? []).some((rule) => rule.test(propertyValue))) continue;
 
-    if (declarations.get(property)?.important && !important) continue;
-    declarations.set(property, { important, propertyValue });
+    if (declarations.get(property)?.isImportant && !isImportant) continue;
+    declarations.set(property, { isImportant, propertyValue });
   }
   if (declarations.size === 0) return undefined;
 
   return Array.from(
     declarations,
-    ([property, { important, propertyValue }]) =>
-      `${property}${PROPERTY_SEPARATOR}${propertyValue}${important ? IMPORTANT_SUFFIX : ""}`,
+    ([property, { isImportant, propertyValue }]) =>
+      `${property}${PROPERTY_SEPARATOR}${propertyValue}${isImportant ? IMPORTANT_SUFFIX : ""}`,
   ).join(DECLARATION_SEPARATOR);
 };

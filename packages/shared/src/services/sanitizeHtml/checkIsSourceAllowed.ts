@@ -13,7 +13,7 @@ export const checkIsSourceAllowed = (
   if (!sourceRules) return true;
 
   return Object.entries(sourceRules).every(([name, patterns]) => {
-    const attribute = element.attrs.find((attr) => attr.name === name);
+    const attribute = element.attrs.find((elementAttribute) => elementAttribute.name === name);
     return attribute !== undefined && patterns.some((pattern) => pattern.test(attribute.value));
   });
 };

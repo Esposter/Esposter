@@ -1,6 +1,6 @@
 import type { DefaultTreeAdapterTypes } from "parse5";
 
-import { DEFAULT_ALLOWED_TAGS, HTML_NAMESPACE } from "#src/services/sanitizeHtml/constants";
+import { DEFAULT_ALLOWED_TAGS, DEFAULT_LINK_ATTRIBUTES, HTML_NAMESPACE } from "#src/services/sanitizeHtml/constants";
 import { sanitizeHtml } from "#src/services/sanitizeHtml/sanitizeHtml";
 import { jsonDateParse } from "#src/util/object/jsonDateParse";
 import { readFileSync } from "node:fs";
@@ -28,7 +28,7 @@ describe(sanitizeHtml, () => {
   const DOMPURIFY_VECTORS = jsonDateParse<{ payload: string; title: string }[]>(
     readFileSync(resolve(import.meta.dirname, "../../test/domPurifyVectors.json"), "utf8"),
   );
-  const ALLOWED_ATTRIBUTE_NAMES = new Set(["href", "name", "rel", "style", "target"]);
+  const ALLOWED_ATTRIBUTE_NAMES = new Set([...DEFAULT_LINK_ATTRIBUTES, "rel", "style"]);
 
   // Every vector is one attack. The property holds for any of them, so the test asserts the policy's invariants on the
   // Output rather than an exact string, and the output is then sanitised again to show it is already stable

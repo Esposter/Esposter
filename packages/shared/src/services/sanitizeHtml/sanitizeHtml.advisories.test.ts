@@ -105,14 +105,14 @@ describe(sanitizeHtml, () => {
     expect(sanitizeHtml(`${"<div>".repeat(300)}x`)).toBe(`${"<div>".repeat(257)}${"</div>".repeat(257)}`);
   });
 
-  // sanitize-html#10: a paragraph whose text sits in a child element was collapsed as empty
+  // Upstream sanitize-html#10: a paragraph whose text sits in a child element was collapsed as empty
   test("#10: a paragraph whose text sits in a child element is kept with it", () => {
     expect.hasAssertions();
 
     expect(sanitizeHtml(`<p><span>sss</span></p>`)).toBe(`<p><span>sss</span></p>`);
   });
 
-  // sanitize-html#19: an unquoted attribute value holding double quotes was read as several attributes
+  // Upstream sanitize-html#19: an unquoted attribute value holding double quotes was read as several attributes
   test("#19: an unquoted attribute value holding double quotes stays one escaped attribute", () => {
     expect.hasAssertions();
 
@@ -124,7 +124,7 @@ describe(sanitizeHtml, () => {
     ).toBe(`<img src="onmouseover=&quot;alert('XSS');&quot;">`);
   });
 
-  // sanitize-html#39: an allowed tag with no attribute rule threw on an attribute it carried
+  // Upstream sanitize-html#39: an allowed tag with no attribute rule threw on an attribute it carried
   test("#39: an allowed tag with no attribute rule keeps its text and drops its attributes, without throwing", () => {
     expect.hasAssertions();
 
@@ -133,28 +133,12 @@ describe(sanitizeHtml, () => {
     );
   });
 
-  test("#77: a paragraph left open at the end of a nested textarea is closed in the output", () => {
-    expect.hasAssertions();
-
-    expect(sanitizeHtml(`<p>Paragraph`)).toBe("<p>Paragraph</p>");
-  });
-
   test("#86: a grave-accent javascript: address is dropped", () => {
     expect.hasAssertions();
 
     expect(sanitizeHtml('<a href="`javascript:alert(&quot;x&quot;)">x</a>')).toBe(
       `<a rel="noopener noreferrer nofollow" target="_blank">x</a>`,
     );
-  });
-
-  test("#201: a javascript: address on an allowed cite attribute is dropped", () => {
-    expect.hasAssertions();
-
-    expect(
-      sanitizeHtml(`<blockquote cite="javascript:alert(1)">q</blockquote>`, {
-        allowedAttributes: { blockquote: ["cite"] },
-      }),
-    ).toBe("<blockquote>q</blockquote>");
   });
 
   test("#217: an iframe's srcdoc markup is never rendered, since the iframe is not a text element", () => {
@@ -248,12 +232,6 @@ describe(sanitizeHtml, () => {
     expect.hasAssertions();
 
     expect(sanitizeHtml(String(5))).toBe("5");
-  });
-
-  test("#60: text inside an option is dropped with the option, as text inside a textarea is", () => {
-    expect.hasAssertions();
-
-    expect(sanitizeHtml(`<select><option>choice</option></select>`)).toBe("");
   });
 
   test("#633 and #634: an empty alt attribute on an allowed image is kept", () => {

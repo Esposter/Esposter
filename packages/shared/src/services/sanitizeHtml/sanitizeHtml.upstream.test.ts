@@ -147,13 +147,13 @@ describe(sanitizeHtml, () => {
       '<a rel="noopener noreferrer nofollow" target="_blank">Hax</a>',
     ],
     [
-      "should dump character codes 1-32 even when escaped with padding rather than trailing ;",
+      "should dump character codes 1-32 even when escaped with padding ending in a digit rather than trailing ;",
       "<a href=\"java&#0000001script:alert('foo')\">Hax</a>",
       undefined,
       '<a rel="noopener noreferrer nofollow" target="_blank">Hax</a>',
     ],
     [
-      "should dump character codes 1-32 even when escaped with padding rather than trailing ;",
+      "should dump character codes 1-32 even when escaped with padding of zeros rather than trailing ;",
       "<a href=\"java&#0000000script:alert('foo')\">Hax</a>",
       undefined,
       '<a rel="noopener noreferrer nofollow" target="_blank">Hax</a>',
