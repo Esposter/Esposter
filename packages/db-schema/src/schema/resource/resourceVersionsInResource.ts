@@ -1,7 +1,10 @@
+import { DerivedKind } from "#src/models/derived/DerivedKind";
+import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { SnapshotChannel } from "#src/models/resource/SnapshotChannel";
 import { SnapshotReason } from "#src/models/resource/SnapshotReason";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
+import { derived } from "#src/services/derived/derived";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { sqliteTable } from "#src/sqliteTable";
@@ -22,7 +25,10 @@ export const resourceVersionsInResource = sqliteTable(
     channel: createEnumColumn(SnapshotChannel).notNull(),
     hash: text().notNull(),
     // The size of the owner's document, which is what the history shows them
-    plaintextBytes: integer().notNull(),
+    plaintextBytes: derived(
+      { inputs: [], kind: DerivedKind.Assigned, prediction: DerivedPrediction.AnswerOnly },
+      integer().notNull(),
+    ),
     // Absent on a published version, whose channel already says why it was taken
     reason: createEnumColumn(SnapshotReason),
     resourceId: text()
@@ -31,7 +37,10 @@ export const resourceVersionsInResource = sqliteTable(
     // The bytes the object cost to store, which is what the ledger charged — zero for a version whose content
     // The store already held. Never derivable from the plaintext size — conflating the two makes the storage
     // Meter say something an owner cannot account for
-    storedBytes: integer().notNull(),
+    storedBytes: derived(
+      { inputs: [], kind: DerivedKind.Assigned, prediction: DerivedPrediction.AnswerOnly },
+      integer().notNull(),
+    ),
     summary: text().notNull().default(""),
     version: integer().notNull(),
   },

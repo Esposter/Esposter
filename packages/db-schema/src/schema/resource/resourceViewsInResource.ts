@@ -1,5 +1,8 @@
+import { DerivedKind } from "#src/models/derived/DerivedKind";
+import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
+import { derived } from "#src/services/derived/derived";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { sqliteTable } from "#src/sqliteTable";
 import { check, integer, text, unique } from "drizzle-orm/sqlite-core";
@@ -10,7 +13,10 @@ import { v7 } from "uuid";
 export const resourceViewsInResource = sqliteTable(
   "resourceViews",
   {
-    count: integer().notNull().default(0),
+    count: derived(
+      { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
+      integer().notNull().default(0),
+    ),
     id: text()
       .primaryKey()
       .$defaultFn(() => v7()),

@@ -1,9 +1,13 @@
 import type { MimeCategory } from "#src/models/file/MimeCategory";
 
+import { AggregateReduction } from "#src/models/derived/AggregateReduction";
+import { DerivedKind } from "#src/models/derived/DerivedKind";
+import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { MimeCategories, mimeCategorySchema } from "#src/models/file/MimeCategory";
 import { RoomType, roomTypeSchema } from "#src/models/message/RoomType";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { messageSchema } from "#src/schema/message/messageSchema";
+import { derived } from "#src/services/derived/derived";
 import { ROOM_NAME_MAX_LENGTH, ROOM_TOPIC_MAX_LENGTH } from "#src/services/room/constants";
 import { URL_MAX_LENGTH } from "#src/services/shared/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
@@ -38,9 +42,18 @@ export const roomsInMessage = sqliteTable(
     // The time of the room's last message, which places it in the list and is the clock its unread state reads.
     // Changing the room's settings moves updatedAt alone, so an edit never makes it unread for its members.
     // A new room starts at the time it was created.
-    lastMessageAt: integer({ mode: "timestamp_ms" })
-      .notNull()
-      .$defaultFn(() => new Date()),
+    lastMessageAt: derived(
+      {
+        contributor: "messages",
+        kind: DerivedKind.Aggregate,
+        prediction: DerivedPrediction.AnswerOnly,
+        reduction: AggregateReduction.Max,
+        value: "createdAt",
+      },
+      integer({ mode: "timestamp_ms" })
+        .notNull()
+        .$defaultFn(() => new Date()),
+    ),
     // Per-room attachment size cap in bytes — 0 falls back to the global MAX_FILE_REQUEST_SIZE.
     maxFileSizeBytes: integer().notNull().default(0),
     name: text().notNull().default(""),

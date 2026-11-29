@@ -2,8 +2,8 @@
 
 ## 1. Declaration
 
-- [ ] 1.1 Add the declaration helper, the kind and prediction value sets, the declaration shape, and the collecting of each column's declaration onto its table. Write the test beside the helper first, holding "A column declared derived reports its kind and inputs" and "A declaration naming a missing input fails the schema build", and see both fail before the helper exists. Verified by the package's tests passing under `pnpm -C packages/db-schema exec vitest run`.
-- [ ] 1.2 Classify every candidate column in the program's inventory against its writer, and declare its kind, inputs and prediction, or leave it an input with its reason recorded in the program's inventory. Verified by a read of each declaration against the writer it names, and by the change's record listing every column it reclassified.
+- [x] 1.1 Add the declaration helper, the kind and prediction value sets, the declaration shape, and the collecting of each column's declaration onto its table. Write the test beside the helper first, holding "A column declared derived reports its kind and inputs" and "A declaration naming a missing input fails the schema build", and see both fail before the helper exists. Verified by the package's tests passing under `pnpm -C packages/db-schema exec vitest run`.
+- [x] 1.2 Classify every candidate column in the program's inventory against its writer, and declare its kind, inputs and prediction, or leave it an input with its reason recorded in the program's inventory. Verified by a read of each declaration against the writer it names, and by the change's record listing every column it reclassified.
 
 ## 2. Generated set
 

@@ -1,8 +1,11 @@
+import { DerivedKind } from "#src/models/derived/DerivedKind";
+import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { ResourceActivityType } from "#src/models/resource/ResourceActivityType";
 import { apiKeysInAuth } from "#src/schema/auth/apiKeysInAuth";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
+import { derived } from "#src/services/derived/derived";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
 import { sqliteTable } from "#src/sqliteTable";
 import { index, integer, text } from "drizzle-orm/sqlite-core";
@@ -25,7 +28,10 @@ export const resourceActivitiesInResource = sqliteTable(
     // Per-activityType payload, so every field is optional beside the ones its type never sets
     newName: text(),
     oldName: text(),
-    publishVersion: integer(),
+    publishVersion: derived(
+      { inputs: ["resourceId"], kind: DerivedKind.Inherited, prediction: DerivedPrediction.AnswerOnly },
+      integer(),
+    ),
     resourceId: text()
       .notNull()
       .references(() => resourcesInResource.id, { onDelete: "cascade" }),

@@ -16,8 +16,8 @@ A column whose value the server derives SHALL carry one declaration on its own l
 
 #### Scenario: A declaration naming a missing input fails the schema build
 
-- **GIVEN** a declaration whose input column is on neither its own table nor the contributing table its relation names
-- **WHEN** the schema is built
+- **GIVEN** a declaration whose input column is not a column of its own table, or, for an aggregate, not a column of the contributing table its relation names
+- **WHEN** the schema is built, or the derived set is generated
 - **THEN** the build fails and names the missing input
 
 ### Requirement: The derived set is generated from the declarations and never kept by hand

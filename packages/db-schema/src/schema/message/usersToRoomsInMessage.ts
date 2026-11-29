@@ -1,8 +1,11 @@
+import { DerivedKind } from "#src/models/derived/DerivedKind";
+import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { NotificationType, notificationTypeSchema } from "#src/models/message/NotificationType";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { messageSchema } from "#src/schema/message/messageSchema";
 import { roomCategoriesInMessage } from "#src/schema/message/roomCategoriesInMessage";
 import { roomsInMessage } from "#src/schema/message/roomsInMessage";
+import { derived } from "#src/services/derived/derived";
 import { DISPLAY_NAME_MAX_LENGTH } from "#src/services/room/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
 import { createMaxLengthCheckSql } from "#src/services/shared/createMaxLengthCheckSql";
@@ -26,7 +29,10 @@ export const usersToRoomsInMessage = sqliteTable(
     isHidden: integer({ mode: "boolean" }).notNull().default(false),
     lastMessageAt: integer({ mode: "timestamp_ms" }),
     lastReadAt: integer({ mode: "timestamp_ms" }),
-    mentionCount: integer().notNull().default(0),
+    mentionCount: derived(
+      { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
+      integer().notNull().default(0),
+    ),
     notificationType: createEnumColumn(NotificationType).notNull().default(NotificationType.DirectMessage),
     roomId: text()
       .notNull()

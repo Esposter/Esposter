@@ -1,7 +1,12 @@
 import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core";
 
+import { AggregateReduction } from "#src/models/derived/AggregateReduction";
+import { DerivedKind } from "#src/models/derived/DerivedKind";
+import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
+import { DerivedRelation } from "#src/models/derived/DerivedRelation";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { postSchema } from "#src/schema/post/postSchema";
+import { derived } from "#src/services/derived/derived";
 import { POST_DESCRIPTION_MAX_LENGTH, POST_TITLE_MAX_LENGTH } from "#src/services/post/constants";
 import { createPostDescriptionSchema } from "#src/services/post/createPostDescriptionSchema";
 import { createMaxLengthCheckSql } from "#src/services/shared/createMaxLengthCheckSql";
@@ -21,16 +26,44 @@ export const postsInPost = sqliteTable(
     // Every post above this one, root first. Both writes a reply forces are questions about that chain — which
     // Counters move, and how many rows a delete takes with it — and holding it on the row answers both with an
     // Ordinary predicate rather than a walk down a level at a time. Held as a JSON array, as SQLite has no array type
-    ancestorIds: text({ mode: "json" }).$type<string[]>().notNull().default([]),
-    commentCount: integer().notNull().default(0),
-    depth: integer().notNull().default(0),
+    ancestorIds: derived(
+      { inputs: ["parentId"], kind: DerivedKind.Inherited, prediction: DerivedPrediction.Predicted },
+      text({ mode: "json" }).$type<string[]>().notNull().default([]),
+    ),
+    commentCount: derived(
+      {
+        contributor: "post_posts",
+        kind: DerivedKind.Aggregate,
+        prediction: DerivedPrediction.Predicted,
+        reduction: AggregateReduction.Count,
+        relation: { column: "ancestorIds", kind: DerivedRelation.Ancestors },
+      },
+      integer().notNull().default(0),
+    ),
+    depth: derived(
+      { inputs: ["parentId"], kind: DerivedKind.Inherited, prediction: DerivedPrediction.Predicted },
+      integer().notNull().default(0),
+    ),
     description: text().notNull().default(""),
     id: text()
       .primaryKey()
       .$defaultFn(() => v7()),
-    likeCount: integer().notNull().default(0),
+    likeCount: derived(
+      {
+        contributor: "post_likes",
+        kind: DerivedKind.Aggregate,
+        prediction: DerivedPrediction.Predicted,
+        reduction: AggregateReduction.Sum,
+        relation: { column: "postId", kind: DerivedRelation.Foreign },
+        value: "value",
+      },
+      integer().notNull().default(0),
+    ),
     parentId: text().references((): AnySQLiteColumn => postsInPost.id, { onDelete: "cascade" }),
-    ranking: real().notNull(),
+    ranking: derived(
+      { inputs: ["createdAt", "likeCount"], kind: DerivedKind.Function, prediction: DerivedPrediction.AnswerOnly },
+      real().notNull(),
+    ),
     title: text().notNull().default(""),
     userId: text()
       .notNull()

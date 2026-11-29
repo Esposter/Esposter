@@ -1,6 +1,9 @@
+import { DerivedKind } from "#src/models/derived/DerivedKind";
+import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { achievementSchema } from "#src/schema/achievement/achievementSchema";
 import { achievementsInAchievement } from "#src/schema/achievement/achievementsInAchievement";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
+import { derived } from "#src/services/derived/derived";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { sqliteTable } from "#src/sqliteTable";
 import { check, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
@@ -12,7 +15,10 @@ export const userAchievementsInAchievement = sqliteTable(
     achievementId: text()
       .notNull()
       .references(() => achievementsInAchievement.id, { onDelete: "cascade" }),
-    amount: integer().notNull(),
+    amount: derived(
+      { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
+      integer().notNull(),
+    ),
     unlockedAt: integer({ mode: "timestamp_ms" }),
     userId: text()
       .notNull()
