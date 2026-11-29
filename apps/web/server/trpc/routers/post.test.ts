@@ -311,7 +311,7 @@ describe("postRouter", () => {
   });
 
   // A reply is a comment on a comment, so a counter that stopped at direct children would leave a feed card
-  // Reporting three where the thread holds thirty
+  // Reporting fewer replies than the thread holds
   test("counts a reply on every post above it", async () => {
     expect.hasAssertions();
 

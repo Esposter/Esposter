@@ -14,13 +14,14 @@ import { createFriendship } from "#server/trpc/routers/createFriendship.test";
 import { friendRouter } from "#server/trpc/routers/friend";
 import { friendRequestRouter } from "#server/trpc/routers/friendRequest";
 import { postRouter } from "#server/trpc/routers/post";
+import { setupSocialSuite } from "#server/trpc/routers/setupSocialSuite.test";
 import { pairTables } from "#src/services/message/user/pair/constants";
 import { getBlockEntry } from "#src/services/message/user/pair/getBlockEntry";
 import { getUnblockEntry } from "#src/services/message/user/pair/getUnblockEntry";
-import { blocksInSocial, DatabaseEntityType, friendRequestsInSocial, friendsInSocial } from "@esposter/db-schema";
+import { DatabaseEntityType } from "@esposter/db-schema";
 import { getFriendshipId, InvalidOperationError, NotFoundError, Operation, takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
-import { afterEach, assert, beforeAll, describe, expect, test } from "vitest";
+import { assert, beforeAll, describe, expect, test } from "vitest";
 
 describe("blockRouter", () => {
   let mockContext: Context;
@@ -33,11 +34,7 @@ describe("blockRouter", () => {
     friendCaller = createCallerFactory(friendRouter)(mockContext);
   });
 
-  afterEach(async () => {
-    await mockContext.db.delete(blocksInSocial);
-    await mockContext.db.delete(friendsInSocial);
-    await mockContext.db.delete(friendRequestsInSocial);
-  });
+  setupSocialSuite(() => mockContext);
 
   test("blocks user", async () => {
     expect.hasAssertions();
@@ -241,7 +238,7 @@ describe("blockRouter", () => {
     await (await createMockCaller(postRouter, authorAuthSession)).createPost({ title: "title" });
     const feedCaller = createCallerFactory(postRouter)(mockContext);
     const feedBefore = await feedCaller.readPosts();
-    expect(feedBefore.items.map(({ userId }) => userId)).toContain(authorAuthSession.user.id);
+    expect(feedBefore.items.map(({ userId }) => userId)).toStrictEqual([authorAuthSession.user.id]);
 
     await blockCaller.createBlock(authorAuthSession.user.id);
 

@@ -159,9 +159,7 @@ export const postRouter = router({
     .query<PostInPostWithRelations>(({ ctx, input }) =>
       readPostWithRelations(ctx.db, input, DatabaseEntityType.Post, ctx.user?.id),
     ),
-  // The counts the server keeps on each post, read in one statement for the posts a client has marked as changed. The
-  // Server adjusts a count in the same batch as the write that changes it, so only this read says what it is now. Each
-  // Count names the post's version, since a count moves with the row that holds it, so a client orders the two by it
+  // A page of posts by sort from a cursor, under a parent or at the top level, and by an author when one is given
   readPosts: standardRateLimitedProcedure
     .input(readPostsInputSchema)
     .query<Page<PostInPostWithRelations>>(

@@ -44,13 +44,11 @@ export const likeRouter = router({
   }),
   deleteLike: standardAuthedProcedure.input(deleteLikeInputSchema).mutation<LikeWriteAnswer>(async ({ ctx, input }) => {
     const userId = ctx.user.id;
-    await requireEntity(readLikedPost(ctx.db, input, { includeRemoved: true }), DatabaseEntityType.Post, input);
-    const existingLike = requireMutation(
-      await readLike(ctx.db, input, userId),
-      Operation.Delete,
-      DatabaseEntityType.Like,
-      input,
-    );
+    const [, likeRead] = await Promise.all([
+      requireEntity(readLikedPost(ctx.db, input, { includeRemoved: true }), DatabaseEntityType.Post, input),
+      readLike(ctx.db, input, userId),
+    ]);
+    const existingLike = requireMutation(likeRead, Operation.Delete, DatabaseEntityType.Like, input);
     // The like is removed only while it still holds the value it was read with, so a change landing between the read
     // Above and this batch refuses the removal. The removal is a tombstone at the version it leaves
     const [removedLikeRows, postCounts] = await ctx.db.batch([

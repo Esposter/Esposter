@@ -14,20 +14,15 @@ import { blockRouter } from "#server/trpc/routers/block";
 import { createFriendship } from "#server/trpc/routers/createFriendship.test";
 import { friendRouter } from "#server/trpc/routers/friend";
 import { friendRequestRouter } from "#server/trpc/routers/friendRequest";
+import { setupSocialSuite } from "#server/trpc/routers/setupSocialSuite.test";
 import { pairTables } from "#src/services/message/user/pair/constants";
 import { getAcceptFriendRequestEntry } from "#src/services/message/user/pair/getAcceptFriendRequestEntry";
 import { getDeclineFriendRequestEntry } from "#src/services/message/user/pair/getDeclineFriendRequestEntry";
-import {
-  blocksInSocial,
-  DatabaseEntityType,
-  friendRequestsInSocial,
-  friendsInSocial,
-  usersInAuth,
-} from "@esposter/db-schema";
+import { DatabaseEntityType, usersInAuth } from "@esposter/db-schema";
 import { getFriendshipId, InvalidOperationError, NotFoundError, Operation } from "@esposter/shared";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { afterEach, beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 
 describe("friendRequestRouter", () => {
   let mockContext: Context;
@@ -38,11 +33,7 @@ describe("friendRequestRouter", () => {
     friendRequestCaller = createCallerFactory(friendRequestRouter)(mockContext);
   });
 
-  afterEach(async () => {
-    await mockContext.db.delete(blocksInSocial);
-    await mockContext.db.delete(friendsInSocial);
-    await mockContext.db.delete(friendRequestsInSocial);
-  });
+  setupSocialSuite(() => mockContext);
 
   test("sends friend request", async () => {
     expect.hasAssertions();
