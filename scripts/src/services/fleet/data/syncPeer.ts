@@ -90,13 +90,13 @@ export const syncPeer = async (
   // Tar unpacks only into a directory that exists, and a pull may be the first to fill this one
   if (isPull) await mkdir(localDirectory, { recursive: true });
   const [sourceCommand, targetCommand] = getTransferCommands(direction, peer, localDirectory, remoteDirectory);
-  const source = spawn(sourceCommand.file, sourceCommand.args, { stdio: ["pipe", "pipe", "inherit"] });
-  const target = spawn(targetCommand.file, targetCommand.args, { stdio: ["pipe", "inherit", "inherit"] });
-  const sourceExitCode = waitForExit(source);
-  const targetExitCode = waitForExit(target);
+  const sourceProcess = spawn(sourceCommand.file, sourceCommand.args, { stdio: ["pipe", "pipe", "inherit"] });
+  const targetProcess = spawn(targetCommand.file, targetCommand.args, { stdio: ["pipe", "inherit", "inherit"] });
+  const sourceExitCode = waitForExit(sourceProcess);
+  const targetExitCode = waitForExit(targetProcess);
   const startedAt = performance.now();
-  source.stdin.end(`${vouched.join("\n")}\n`);
-  await pipeline(source.stdout, target.stdin);
+  sourceProcess.stdin.end(`${vouched.join("\n")}\n`);
+  await pipeline(sourceProcess.stdout, targetProcess.stdin);
   const [sourceCode, targetCode] = await Promise.all([sourceExitCode, targetExitCode]);
   if (sourceCode !== SUCCESS_EXIT_CODE || targetCode !== SUCCESS_EXIT_CODE)
     throw new InvalidOperationError(Operation.Update, peer.host, `the transfer exited ${sourceCode} and ${targetCode}`);

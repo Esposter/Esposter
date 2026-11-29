@@ -1,18 +1,7 @@
 import type { StampEntry } from "#src/models/fleet/data/StampEntry";
 
+import { checkIsRefusedBy } from "#src/services/fleet/data/checkIsRefusedBy";
 import { checkIsVouchedBy } from "#src/services/provenance/checkIsVouchedBy";
-import { PROVENANCE_NAME, PROVENANCE_SIDECAR_SUFFIX } from "#src/services/provenance/constants";
-import { posix } from "node:path";
-
-// Whether the stamp at a path refuses a path: a folder's stamp refuses every path under its folder, and a file's
-// Sidecar refuses the file it sits beside and the sidecar itself
-const checkIsRefusedBy = (path: string, stampPath: string): boolean => {
-  if (posix.basename(stampPath) === PROVENANCE_NAME) {
-    const directory = posix.dirname(stampPath);
-    return path.startsWith(directory === "." ? "" : `${directory}/`);
-  }
-  return path === stampPath || path === stampPath.slice(0, -PROVENANCE_SIDECAR_SUFFIX.length);
-};
 
 // The paths a copy may move and the ones it refuses, given the stamps that name another game version than the
 // Install's. With no install there is no version to disagree with, so nothing is refused
