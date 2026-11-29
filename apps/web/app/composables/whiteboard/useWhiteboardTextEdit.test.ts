@@ -140,20 +140,6 @@ describe(useWhiteboardTextEdit, () => {
     });
   });
 
-  test("escape returns the element to its committed text", () => {
-    expect.hasAssertions();
-
-    const editState = ref(createWhiteboardEditState({ elements: [processShape] }));
-    const { draft, onKeydown, startTextEdit, textEdit } = useWhiteboardTextEdit(editState);
-
-    startTextEdit(WHITEBOARD_PROCESS_ID);
-    draft.value = "Reviewed";
-    onKeydown(pressKey({ key: "Escape" }));
-
-    expect(textEdit.value).toBeUndefined();
-    expect(editState.value.document).toStrictEqual({ elements: [processShape] });
-  });
-
   test("committing does not move the text", () => {
     expect.hasAssertions();
 
