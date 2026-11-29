@@ -17,7 +17,7 @@ describe(forwardSocket, () => {
   const createEvent = (headers: Record<string, string>) =>
     ({
       req: new Request(url, { headers: { ...headers, Upgrade: "websocket" } }),
-      res: { headers: new Headers({ "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY" }) },
+      res: { headers: new Headers({ a: "" }) },
     }) as unknown as RequestEvent;
 
   test("replaces an identity header the client sent with the identity the Worker verified", async () => {

@@ -3,7 +3,7 @@ import { db } from "#server/db/index";
 import { checkIsCallConnectionAdmitted } from "#server/services/message/call/checkIsCallConnectionAdmitted";
 import { writeCallSummary } from "#server/services/message/call/writeCallSummary";
 import { consumeRequestAddressRateLimit } from "#server/services/rateLimiter/consumeRequestAddressRateLimit";
-import { verifyRealtimeKitWebhook } from "#server/services/realtimeKit/verifyRealtimeKitWebhook";
+import { checkIsRealtimeKitWebhookVerified } from "#server/services/realtimeKit/checkIsRealtimeKitWebhookVerified";
 import { getResultAsync, jsonDateParse, RealtimeKitWebhookEvent } from "@esposter/shared";
 import { defineEventHandler } from "nuxt/server";
 import { z } from "zod";
@@ -25,7 +25,9 @@ export default defineEventHandler(async (event) => {
   // The route answers before it knows its caller, so the address is spent first, as every such route spends it
   if (!(await consumeRequestAddressRateLimit(event))) return getInvalidWebhookResponse(429);
   // Verified over the bytes as they arrived: a body re-serialised after parsing would not match what was signed
-  return getResultAsync(() => verifyRealtimeKitWebhook(body, event.req.headers.get("rtk-signature") ?? "")).match(
+  return getResultAsync(() =>
+    checkIsRealtimeKitWebhookVerified(body, event.req.headers.get("rtk-signature") ?? ""),
+  ).match(
     async (isVerified) => {
       if (!isVerified) return getInvalidWebhookResponse(401);
       const { data: webhookEvent, success } = realtimeKitWebhookSchema.safeParse(

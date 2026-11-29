@@ -52,7 +52,7 @@ sequenceDiagram
     Note over A,B: audio/video/screenshare tracks flow through RealtimeKit
 ```
 
-The RealtimeKit webhook (`server/api/webhooks/realtimekit.post.ts`, validated by `verifyRealtimeKitWebhook`) is the **backup** for clients that disconnect without calling `leaveCall` (tab crash, network drop) — never the primary path for in-app route changes. It is also the door a token cannot get around: a room call's `meeting.participantJoined` is checked against the room's membership and any timeout (`checkIsCallConnectionAdmitted`), and a connection the room no longer admits is disconnected rather than added, since a token already issued is not withdrawn by a removal.
+The RealtimeKit webhook (`server/api/webhooks/realtimekit.post.ts`, validated by `checkIsRealtimeKitWebhookVerified`) is the **backup** for clients that disconnect without calling `leaveCall` (tab crash, network drop) — never the primary path for in-app route changes. It is also the door a token cannot get around: a room call's `meeting.participantJoined` is checked against the room's membership and any timeout (`checkIsCallConnectionAdmitted`), and a connection the room no longer admits is disconnected rather than added, since a token already issued is not withdrawn by a removal.
 
 ### Standalone knock lobby
 

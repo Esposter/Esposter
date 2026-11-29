@@ -4,7 +4,7 @@ import { z } from "zod";
 
 // RealtimeKit signs each delivery's raw body with its RSA key. The key is read per delivery rather than kept, so
 // A rotated key is picked up without a restart, and a delivery is judged on the bytes it arrived as
-export const verifyRealtimeKitWebhook = async (body: ArrayBuffer, signature: string): Promise<boolean> => {
+export const checkIsRealtimeKitWebhookVerified = async (body: ArrayBuffer, signature: string): Promise<boolean> => {
   // A signature that is not base64 is unverified, not a fault, and it costs no fetch of the key
   const signatureBytes = getResult(() => Uint8Array.fromBase64(signature)).unwrapOr(undefined);
   if (!signature || !signatureBytes) return false;

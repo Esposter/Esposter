@@ -1,9 +1,9 @@
+import { checkIsRealtimeKitWebhookVerified } from "#server/services/realtimeKit/checkIsRealtimeKitWebhookVerified";
 import { REALTIMEKIT_WEBHOOK_KEY_URL } from "#server/services/realtimeKit/constants";
 import { createRealtimeKitWebhookSigner } from "#server/services/realtimeKit/createRealtimeKitWebhookSigner.test";
-import { verifyRealtimeKitWebhook } from "#server/services/realtimeKit/verifyRealtimeKitWebhook";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
-describe(verifyRealtimeKitWebhook, () => {
+describe(checkIsRealtimeKitWebhookVerified, () => {
   const body = new TextEncoder().encode("").buffer;
   let signer: Awaited<ReturnType<typeof createRealtimeKitWebhookSigner>>;
 
@@ -28,7 +28,7 @@ describe(verifyRealtimeKitWebhook, () => {
     stubPublishedKey();
     const signature = await signer.sign(body);
 
-    await expect(verifyRealtimeKitWebhook(body, signature)).resolves.toBe(true);
+    await expect(checkIsRealtimeKitWebhookVerified(body, signature)).resolves.toBe(true);
     expect(fetch).toHaveBeenCalledExactlyOnceWith(REALTIMEKIT_WEBHOOK_KEY_URL);
   });
 
@@ -39,6 +39,6 @@ describe(verifyRealtimeKitWebhook, () => {
     const signature = await signer.sign(body);
     const tamperedBody = new TextEncoder().encode(" ").buffer;
 
-    await expect(verifyRealtimeKitWebhook(tamperedBody, signature)).resolves.toBe(false);
+    await expect(checkIsRealtimeKitWebhookVerified(tamperedBody, signature)).resolves.toBe(false);
   });
 });
