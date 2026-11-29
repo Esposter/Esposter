@@ -22,5 +22,6 @@ export * from "#src/workers/services/openMockBuckets";
 export * from "#src/workers/services/readWranglerConfiguration";
 export * from "#src/workers/services/roomObjectCalls";
 export * from "#src/workers/services/roomObjectReplies";
+export * from "#src/workers/services/setupWranglerSuite";
 export * from "#src/workers/services/userObjectCalls";
 export * from "#src/workers/services/userObjectReplies";

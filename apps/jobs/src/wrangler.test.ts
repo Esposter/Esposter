@@ -1,9 +1,6 @@
-import { readWranglerConfiguration } from "@esposter/db-mock/workers";
+import { setupWranglerSuite } from "@esposter/db-mock/workers";
 import {
-  CLOUDFLARE_ACCOUNT_ID,
   CloudflareAssetType,
-  CloudflareCoreDatabaseIdMap,
-  CloudflareDatabaseRole,
   CloudflareEnvironment,
   CloudflareWorkerPurpose,
   getCloudflareResourceName,
@@ -27,21 +24,10 @@ interface WranglerEnvironment {
 describe.each([{ environment: CloudflareEnvironment.Development }, { environment: CloudflareEnvironment.Production }])(
   "the $environment environment of the jobs Worker",
   ({ environment }) => {
-    // The names this file shares with Pulumi and the app.
-    // A wrangler config that names a queue, bucket or database Pulumi does not create binds to nothing.
-    // Each expected name is built by the same function Pulumi calls, so the two cannot disagree.
-    // Read from this package's own file so the suite runs from the repo root too.
-    const configuration = readWranglerConfiguration<{
-      account_id: string;
-      env: Record<CloudflareEnvironment, WranglerEnvironment>;
-    }>(resolve(import.meta.dirname, "..", "wrangler.jsonc"));
-    const wrangler = configuration.env[environment];
-
-    test("deploys into the committed account, which each environment inherits", () => {
-      expect.hasAssertions();
-
-      expect(configuration.account_id).toBe(CLOUDFLARE_ACCOUNT_ID);
-    });
+    const wrangler = setupWranglerSuite<WranglerEnvironment>(
+      resolve(import.meta.dirname, "..", "wrangler.jsonc"),
+      environment,
+    );
 
     // Every job's queue is produced to, since a dead letter is republished to the queue it failed in
     test("produces to every job's queue under its environment's queue name", () => {
@@ -55,7 +41,7 @@ describe.each([{ environment: CloudflareEnvironment.Development }, { environment
       );
     });
 
-    test("binds every storage bucket, and the core database by its environment's name and id", () => {
+    test("binds every storage bucket", () => {
       expect.hasAssertions();
 
       expect(wrangler.r2_buckets.map(({ bucket_name }) => bucket_name).toSorted()).toStrictEqual(
@@ -63,17 +49,6 @@ describe.each([{ environment: CloudflareEnvironment.Development }, { environment
           .map((bucket) => getCloudflareResourceName(environment, CloudflareAssetType.R2Bucket, bucket))
           .toSorted(),
       );
-      expect(wrangler.d1_databases).toStrictEqual([
-        {
-          binding: "CORE",
-          database_id: CloudflareCoreDatabaseIdMap[environment],
-          database_name: getCloudflareResourceName(
-            environment,
-            CloudflareAssetType.D1Database,
-            CloudflareDatabaseRole.Core,
-          ),
-        },
-      ]);
     });
 
     test("runs as its environment's Worker, reads its queue names by that environment, and purges on the nightly cron", () => {

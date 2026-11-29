@@ -46,6 +46,7 @@ The Workers test doubles are the `@esposter/db-mock/workers` entry, not the main
 | `getRoomObject`, `getUserObject` | function | A room or person object stub that records each RPC in `roomObjectCalls` or `userObjectCalls` and answers from the scripted replies                   |
 | `createUser`                     | function | A user row for a suite that seeds one                                                                                                                |
 | `readWranglerConfiguration`      | function | A Worker's `wrangler.jsonc` as an object, read through the trailing commas the formatter keeps                                                       |
+| `setupWranglerSuite`             | function | Registers the account and core-database expectations every Worker's `wrangler.jsonc` shares, and returns the environment a suite reads               |
 
 `MockDatabase` has `db` (the core database as a Drizzle handle), `coreDatabase` (its D1 binding), `getBucket(bucket)`, `getQueue(job)`, `reset()` and `dispose()`.
 
