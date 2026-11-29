@@ -78,37 +78,9 @@ const editRow = (prop: SurveyConditionProp, index: number, change: Partial<Surve
   const rows = parsedRows.rows.map((row, rowIndex) => (rowIndex === index ? { ...row, ...change } : row));
   writeCondition(prop, buildSurveyCondition(rows, parsedRows.join));
 };
-const editValue = (prop: SurveyConditionProp, index: number, text: string): void => {
-  editRow(prop, index, { value: toSurveyConditionInputValue(text) });
-};
-const addRow = (prop: SurveyConditionProp): void => {
-  const parsedRows = getRows(prop);
-  if (parsedRows === undefined) return;
-
-  const questionName = answers.value[0]?.name ?? "";
-  const rows = [...parsedRows.rows, { operator: SurveyConditionOperator.Equals, questionName, value: "" }];
-  writeCondition(prop, buildSurveyCondition(rows, parsedRows.join));
-};
-const removeRow = (prop: SurveyConditionProp, index: number): void => {
-  const parsedRows = getRows(prop);
-  if (parsedRows === undefined) return;
-
-  const rows = parsedRows.rows.filter((_row, rowIndex) => rowIndex !== index);
-  writeCondition(prop, buildSurveyCondition(rows, parsedRows.join));
-};
-const editJoin = (prop: SurveyConditionProp, join: SurveyConditionJoin): void => {
-  const parsedRows = getRows(prop);
-  if (parsedRows === undefined) return;
-
-  writeCondition(prop, buildSurveyCondition(parsedRows.rows, join));
-};
 // A removal is asked for first: the condition it asks about is held until its confirm answers
 const removingRow = ref<{ index: number; prop: SurveyConditionProp }>();
 const isRemoveOpen = ref(false);
-const askRemoveRow = (prop: SurveyConditionProp, index: number): void => {
-  removingRow.value = { index, prop };
-  isRemoveOpen.value = true;
-};
 const getAnswerType = (questionName: string): SurveyNodeType | undefined =>
   answers.value.find(({ name }) => name === questionName)?.type;
 const checkIsBooleanAnswer = (questionName: string): boolean => getAnswerType(questionName) === SurveyNodeType.Boolean;
@@ -150,36 +122,65 @@ const getOperatorItems = (questionName: string) =>
             />
             <UiTextField
               v-else
-              :model-value="String(row.value)"
               label="Value"
-              @update:model-value="(newValue) => editValue(prop, index, newValue)"
+              :model-value="String(row.value)"
+              @update:model-value="(newValue) => editRow(prop, index, { value: toSurveyConditionInputValue(newValue) })"
             />
           </template>
-          <UiIconButton label="Remove condition" :meaning="UiIconMeaning.Remove" @click="askRemoveRow(prop, index)" />
+          <UiIconButton
+            label="Remove condition"
+            :meaning="UiIconMeaning.Remove"
+            @click="() => {
+              removingRow = { index, prop };
+              isRemoveOpen = true;
+            }"
+          />
         </div>
         <UiToggleGroup
           v-if="(propRowsMap.get(prop)?.rows.length ?? 0) > 1"
           :items="SURVEY_CONDITION_JOIN_ITEMS"
           label="Join"
           :model-value="propRowsMap.get(prop)?.join ?? SurveyConditionJoin.And"
-          @update:model-value="(newJoin) => editJoin(prop, newJoin)"
+          @update:model-value="(newJoin) => {
+            const parsedRows = getRows(prop);
+            if (parsedRows === undefined) return;
+
+            writeCondition(prop, buildSurveyCondition(parsedRows.rows, newJoin));
+          }"
         />
-        <UiButton :disabled="answers.length === 0" @click="addRow(prop)">Add a condition</UiButton>
+        <UiButton
+          :disabled="answers.length === 0"
+          @click="() => {
+            const parsedRows = getRows(prop);
+            if (parsedRows === undefined) return;
+
+            const questionName = answers[0]?.name ?? '';
+            const rows = [...parsedRows.rows, { operator: SurveyConditionOperator.Equals, questionName, value: '' }];
+            writeCondition(prop, buildSurveyCondition(rows, parsedRows.join));
+          }"
+        >Add a condition</UiButton>
       </div>
       <p v-else text-muted>{{ SURVEY_CONDITION_ADVANCED_MESSAGE }}</p>
       <UiTextField
-        :model-value="getText(prop)"
-        label="Expression"
         :error="getFault(prop)"
+        label="Expression"
+        :model-value="getText(prop)"
         @update:model-value="(newText) => writeCondition(prop, newText)"
       />
     </section>
     <UiConfirmDialog
       v-model="isRemoveOpen"
-      confirm-label="Remove"
       :confirm="() => {
-        if (removingRow !== undefined) removeRow(removingRow.prop, removingRow.index);
+        if (removingRow === undefined) return;
+
+        const { index, prop } = removingRow;
+        const parsedRows = getRows(prop);
+        if (parsedRows === undefined) return;
+
+        const rows = parsedRows.rows.filter((_row, rowIndex) => rowIndex !== index);
+        writeCondition(prop, buildSurveyCondition(rows, parsedRows.join));
       }"
+      confirm-label="Remove"
       title="Remove condition"
     >
       <p>Remove this condition from the expression?</p>

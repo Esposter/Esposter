@@ -41,18 +41,18 @@ const isRemoveOpen = computed({
     <div
       v-for="(row, index) of rows"
       :key="row.id"
-      :aria-label="`${capitalize(noun)} ${index + 1}`"
-      role="group"
       flex
       flex-col
       gap-2
+      :aria-label="`${capitalize(noun)} ${index + 1}`"
+      role="group"
       @keydown="(event) => editor.onRowKeydown(event, row.id)"
     >
       <div flex gap-2 items-start>
         <slot :error="errors[index]" :index :row />
         <ResourceSurveyCreatorRowActions
-          :index
           :count="rows.length"
+          :index
           :noun
           @move="(toIndex) => editor.moveItem(row.id, toIndex)"
           @remove="removingId = row.id"
@@ -60,13 +60,13 @@ const isRemoveOpen = computed({
       </div>
       <slot name="below" :index :row />
     </div>
-    <div aria-live="polite" sr-only>{{ announcement }}</div>
+    <div sr-only aria-live="polite">{{ announcement }}</div>
     <slot name="add" />
     <UiConfirmDialog
       v-if="isRemoveOpen"
       v-model="isRemoveOpen"
-      confirm-label="Remove"
       :confirm="() => editor.removeItem(removingId)"
+      confirm-label="Remove"
       :title="`Remove ${noun} ${removingIndex + 1}?`"
     >
       <p>Remove this {{ noun }} from the survey?</p>

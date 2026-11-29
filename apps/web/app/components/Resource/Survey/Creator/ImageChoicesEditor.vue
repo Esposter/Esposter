@@ -25,16 +25,6 @@ const editor = useSurveyListEditor(
   getSurveyChoiceListEditorOptions(surveyImageChoiceSchema),
 );
 const { addItems, updateItem } = editor;
-// A picked image adds a choice, since a choice cannot be saved without its picture. Its value is a fresh id, which
-// Keeps it unique among the choices, since a respondent's answer holds the value
-const addChoice = (files: File[]) =>
-  uploadPicked(files, (imageLink) => addItems([{ imageLink, text: "", value: v7() }]));
-// A picture lands on the row it was picked for. An edit that removed that row while the upload ran leaves nothing to
-// Write it to, so the picture is reported rather than dropped
-const replaceImage = (id: string, files: File[]) =>
-  uploadPicked(files, (imageLink) => {
-    if (!updateItem(id, { imageLink })) createAlert("The image could not be applied.", "error");
-  });
 </script>
 
 <template>
@@ -53,19 +43,32 @@ const replaceImage = (id: string, files: File[]) =>
       />
     </template>
     <template #below="{ index, row }">
+      <!--
+        A picture lands on the row it was picked for. An edit that removed that row while the upload ran leaves nothing
+        to write it to, so the picture is reported rather than dropped
+      -->
       <UiFileField
         :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
         :label="`Replace image of choice ${index + 1}`"
         :model-value="[]"
-        @update:model-value="(files) => replaceImage(row.id, files)"
+        @update:model-value="(files) =>
+          uploadPicked(files, (imageLink) => {
+            if (!updateItem(row.id, { imageLink })) createAlert('The image could not be applied.', 'error');
+          })"
       />
     </template>
     <template #add>
+      <!--
+        A picked image adds a choice, since a choice cannot be saved without its picture. Its value is a fresh id, which
+        keeps it unique among the choices, since a respondent's answer holds the value
+      -->
       <UiFileField
         :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
         label="Add a choice from an image"
         :model-value="[]"
-        @update:model-value="(files) => addChoice(files)"
+        @update:model-value="
+          (files) => uploadPicked(files, (imageLink) => addItems([{ imageLink, text: '', value: v7() }]))
+        "
       />
     </template>
   </ResourceSurveyCreatorListEditor>

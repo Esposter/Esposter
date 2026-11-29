@@ -23,10 +23,6 @@ const viewItems: UiTabItem<SurveyPreviewResultView>[] = Object.values(SurveyPrev
 const columns = computed(() => getSurveyDocumentDatasetColumns(document));
 const row = computed(() => results.value && toSurveyResponseDatasetRow(columns.value, results.value));
 const json = computed(() => JSON.stringify(results.value, undefined, 2));
-const restart = () => {
-  results.value = undefined;
-  view.value = SurveyPreviewResultView.Table;
-};
 </script>
 
 <template>
@@ -38,7 +34,7 @@ const restart = () => {
           <table>
             <thead>
               <tr>
-                <th v-for="{ name } of columns" :key="name" scope="col" fw-normal pr-4 text-start>{{ name }}</th>
+                <th v-for="{ name } of columns" :key="name" fw-normal pr-4 text-start scope="col">{{ name }}</th>
               </tr>
             </thead>
             <tbody>
@@ -51,6 +47,12 @@ const restart = () => {
         <pre v-else of-x-auto>{{ json }}</pre>
       </template>
     </UiTabs>
-    <UiButton :variant="UiButtonVariant.Accent" @click="restart()">Preview Survey Again</UiButton>
+    <UiButton
+      :variant="UiButtonVariant.Accent"
+      @click="() => {
+        results = undefined;
+        view = SurveyPreviewResultView.Table;
+      }"
+    >Preview Survey Again</UiButton>
   </div>
 </template>

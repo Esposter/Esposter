@@ -16,9 +16,9 @@ const emit = defineEmits<{ add: []; paste: [event: ClipboardEvent] }>();
   <UiForm flex gap-2 items-start @submit="emit('add')">
     <UiTextField
       v-model="addText"
-      is-label-hidden
       :label
       :placeholder
+      is-label-hidden
       @paste="(event: ClipboardEvent) => emit('paste', event)"
     />
     <UiButton :disabled="checkIsBlankText(addText)" type="submit" :variant="UiButtonVariant.Quiet">Add</UiButton>

@@ -15,14 +15,6 @@ const modelValue = defineModel<SurveyChoice[]>({ required: true });
 defineProps<Props>();
 const editor = useSurveyListEditor(modelValue, getSurveyChoiceListEditorOptions(surveyChoiceSchema));
 const { addFromText, addItems, addText, updateItem } = editor;
-// A paste of several lines becomes a row each, which a single-line field would otherwise join into one
-const pasteLines = (event: ClipboardEvent) => {
-  const text = event.clipboardData?.getData("text") ?? "";
-  if (!text.includes("\n")) return;
-
-  event.preventDefault();
-  addItems(parseChoiceLines(text));
-};
 </script>
 
 <template>
@@ -30,27 +22,34 @@ const pasteLines = (event: ClipboardEvent) => {
     <template #default="{ error, row }">
       <UiTextField
         :error
-        is-label-hidden
         label="Value"
         :model-value="String(row.item.value)"
         placeholder="Value"
+        is-label-hidden
         @update:model-value="(value) => updateItem(row.id, { value })"
       />
       <UiTextField
-        is-label-hidden
         label="Text"
         :model-value="row.item.text"
         placeholder="Text"
+        is-label-hidden
         @update:model-value="(text) => updateItem(row.id, { text })"
       />
     </template>
     <template #add>
+      <!-- A paste of several lines becomes a row each, which a single-line field would otherwise join into one -->
       <ResourceSurveyCreatorAddRowForm
         v-model="addText"
         label="Add a choice"
         placeholder="Value or value|text"
         @add="addFromText(parseChoiceLines)"
-        @paste="(event) => pasteLines(event)"
+        @paste="(event) => {
+          const text = event.clipboardData?.getData('text') ?? '';
+          if (!text.includes('\n')) return;
+
+          event.preventDefault();
+          addItems(parseChoiceLines(text));
+        }"
       />
     </template>
   </ResourceSurveyCreatorListEditor>

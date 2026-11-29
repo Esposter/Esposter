@@ -51,77 +51,76 @@ const holdOrWrite = (
 
   drafts.set(index, { base: savedText, fault: fault ?? SURVEY_REFUSED_MESSAGE, text });
 };
-const setName = (index: number, newName: string): void => {
-  const savedName = calculatedValues.value[index]?.name ?? "";
-  const values = withValue(index, { name: newName });
-  const fault = checkIsBlankText(newName)
-    ? SURVEY_CALCULATED_VALUE_NAME_REQUIRED_MESSAGE
-    : getSurveyCalculatedValueIssue(surveyDocument.value, values, index);
-  holdOrWrite(nameDrafts, index, savedName, newName, fault, values);
-};
-const setExpression = (index: number, newExpression: string): void => {
-  const savedExpression = calculatedValues.value[index]?.expression ?? "";
-  const values = withValue(index, { expression: newExpression });
-  holdOrWrite(expressionDrafts, index, savedExpression, newExpression, getSurveyExpressionFault(newExpression), values);
-};
-const setIncludeIntoResult = (index: number, newIncludeIntoResult: boolean): void => {
-  updateRootProps({ calculatedValues: withValue(index, { includeIntoResult: newIncludeIntoResult }) });
-};
-const addValue = (): void => {
-  const newName = getNewCalculatedValueName(getSurveyConditionAnswers(surveyDocument.value).map(({ name }) => name));
-  updateRootProps({
-    calculatedValues: [
-      ...getValues(),
-      { expression: SURVEY_CALCULATED_VALUE_EXPRESSION, includeIntoResult: false, name: newName },
-    ],
-  });
-};
-const removeValue = (index: number): void => {
-  updateRootProps({ calculatedValues: getValues().toSpliced(index, 1) });
-  nameDrafts.clear();
-  expressionDrafts.clear();
-};
 // A removal is asked for first: the index it asks about is held until its confirm answers
 const removingIndex = ref<number>();
 const isRemoveOpen = ref(false);
-const askRemove = (index: number): void => {
-  removingIndex.value = index;
-  isRemoveOpen.value = true;
-};
 </script>
 
 <template>
   <div flex flex-col gap-6>
     <section v-for="(calculatedValue, index) of calculatedValues" :key="index" flex flex-col gap-3>
       <UiTextField
-        :model-value="getText(nameDrafts, index, calculatedValue.name)"
-        label="Name"
         :error="getFault(nameDrafts, index, calculatedValue.name)"
-        @update:model-value="(newName) => setName(index, newName)"
+        label="Name"
+        :model-value="getText(nameDrafts, index, calculatedValue.name)"
+        @update:model-value="(newName) => {
+          const savedName = calculatedValues[index]?.name ?? '';
+          const values = withValue(index, { name: newName });
+          const fault = checkIsBlankText(newName)
+            ? SURVEY_CALCULATED_VALUE_NAME_REQUIRED_MESSAGE
+            : getSurveyCalculatedValueIssue(surveyDocument, values, index);
+          holdOrWrite(nameDrafts, index, savedName, newName, fault, values);
+        }"
       />
       <UiTextField
-        :model-value="getText(expressionDrafts, index, calculatedValue.expression)"
-        label="Expression"
         :error="getFault(expressionDrafts, index, calculatedValue.expression)"
-        @update:model-value="(newExpression) => setExpression(index, newExpression)"
+        label="Expression"
+        :model-value="getText(expressionDrafts, index, calculatedValue.expression)"
+        @update:model-value="(newExpression) => {
+          const savedExpression = calculatedValues[index]?.expression ?? '';
+          const values = withValue(index, { expression: newExpression });
+          holdOrWrite(expressionDrafts, index, savedExpression, newExpression, getSurveyExpressionFault(newExpression), values);
+        }"
       />
       <div flex flex-wrap gap-2 items-center>
         <UiSwitch
-          :model-value="calculatedValue.includeIntoResult"
           label="Include into result"
+          :model-value="calculatedValue.includeIntoResult"
           is-label-visible
-          @update:model-value="(newIncludeIntoResult) => setIncludeIntoResult(index, newIncludeIntoResult)"
+          @update:model-value="(newIncludeIntoResult) =>
+            updateRootProps({ calculatedValues: withValue(index, { includeIntoResult: newIncludeIntoResult }) })"
         />
-        <UiIconButton label="Remove calculated value" :meaning="UiIconMeaning.Remove" @click="askRemove(index)" />
+        <UiIconButton
+          label="Remove calculated value"
+          :meaning="UiIconMeaning.Remove"
+          @click="() => {
+            removingIndex = index;
+            isRemoveOpen = true;
+          }"
+        />
       </div>
     </section>
-    <UiButton @click="addValue()">Add a calculated value</UiButton>
+    <UiButton
+      @click="() => {
+        const newName = getNewCalculatedValueName(getSurveyConditionAnswers(surveyDocument).map(({ name }) => name));
+        updateRootProps({
+          calculatedValues: [
+            ...getValues(),
+            { expression: SURVEY_CALCULATED_VALUE_EXPRESSION, includeIntoResult: false, name: newName },
+          ],
+        });
+      }"
+    >Add a calculated value</UiButton>
     <UiConfirmDialog
       v-model="isRemoveOpen"
-      confirm-label="Remove"
       :confirm="() => {
-        if (removingIndex !== undefined) removeValue(removingIndex);
+        if (removingIndex !== undefined) {
+          updateRootProps({ calculatedValues: getValues().toSpliced(removingIndex, 1) });
+          nameDrafts.clear();
+          expressionDrafts.clear();
+        }
       }"
+      confirm-label="Remove"
       title="Remove calculated value"
     >
       <p>Remove this calculated value from the survey?</p>

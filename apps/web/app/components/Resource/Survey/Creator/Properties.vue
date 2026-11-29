@@ -51,33 +51,27 @@ const getChangedProps = <T extends object>(value: T, saved: T): Partial<T> => {
 
   return changed;
 };
-// An edit writes the props it changed as one edit, and nothing while the value it leaves is refused by the schema: the
-// Form keeps showing that value until it is valid
-const setNodeProps = (props: Record<string, unknown>) => {
-  const changed = getChangedProps(props, nodeProps.value);
-  if (Object.keys(changed).length === 0) return;
-  if (!nodeFormSchema.value?.safeParse(props).success) return;
-
-  updateNodeProps(selectedPointer.value, changed);
-};
-const setRootProps = (props: SurveyRootProps) => {
-  const changed = getChangedProps(props, surveyDocument.value.root.props);
-  if (Object.keys(changed).length === 0) return;
-  if (!rootFormSchema.safeParse(props).success) return;
-
-  updateRootProps(changed);
-};
 </script>
 
 <template>
   <div flex flex-col gap-2>
     <span text-sm text-muted>{{ selectedNode ? nodeDefinition?.label : "Survey" }}</span>
     <template v-if="selectedNode">
+      <!--
+        An edit writes the props it changed as one edit, and nothing while the value it leaves is refused by the schema:
+        the form keeps showing that value until it is valid
+      -->
       <UiSchemaForm
         v-if="nodeFormSchema && nodeDefinition"
         :model-value="nodeProps"
         :schema="nodeFormSchema"
-        @update:model-value="(props) => setNodeProps(props)"
+        @update:model-value="(props: Record<string, unknown>) => {
+          const changed = getChangedProps(props, nodeProps);
+          if (Object.keys(changed).length === 0) return;
+          if (!nodeFormSchema?.safeParse(props).success) return;
+
+          updateNodeProps(selectedPointer, changed);
+        }"
       />
       <component
         :is="editor.component"
@@ -98,7 +92,13 @@ const setRootProps = (props: SurveyRootProps) => {
       v-else
       :model-value="surveyDocument.root.props"
       :schema="rootFormSchema"
-      @update:model-value="(props) => setRootProps(props)"
+      @update:model-value="(props: SurveyRootProps) => {
+        const changed = getChangedProps(props, surveyDocument.root.props);
+        if (Object.keys(changed).length === 0) return;
+        if (!rootFormSchema.safeParse(props).success) return;
+
+        updateRootProps(changed);
+      }"
     />
   </div>
 </template>

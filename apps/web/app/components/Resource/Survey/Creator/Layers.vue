@@ -63,24 +63,9 @@ const moveItems = computed<UiListItem<string>[]>(() =>
     (slotPointer) => ({ meaning: UiIconMeaning.ArrowRight, title: getSlotPath(slotPointer), value: slotPointer }),
   ),
 );
-const openMoveTo = (pointer: string) => {
-  movingPointer.value = pointer;
-  isMoveOpen.value = true;
-};
-// A node taken out of the slot it is in leaves that slot one shorter, so the end of that slot is one index less
-const moveTo = (slotPointer: string) => {
-  const sameSlotOffset = getSlotPointer(movingPointer.value) === slotPointer ? 1 : 0;
-  const index = getSurveySlotLength(surveyDocument.value, slotPointer) - sameSlotOffset;
-  moveNodeTo(movingPointer.value, slotPointer, index);
-  isMoveOpen.value = false;
-};
 // Removing a node takes what it holds with it, so it is asked for first
 const removingPointer = ref("");
 const isRemoveOpen = ref(false);
-const askRemove = (pointer: string) => {
-  removingPointer.value = pointer;
-  isRemoveOpen.value = true;
-};
 // A move a row's menu offers is disabled where the selection cannot take it, with the refusal as its description.
 const getMoveAction = (pointer: string, moveType: SurveyNodeMoveType) => {
   const { refusal } = getSurveyNodeMove(surveyDocument.value, pointer, moveType);
@@ -130,7 +115,8 @@ const getActionItems = (pointer: string): Item[] => [
   {
     meaning: UiIconMeaning.Forward,
     onClick: () => {
-      openMoveTo(pointer);
+      movingPointer.value = pointer;
+      isMoveOpen.value = true;
     },
     title: "Move to…",
   },
@@ -139,7 +125,8 @@ const getActionItems = (pointer: string): Item[] => [
     isGroupStart: true,
     meaning: UiIconMeaning.Delete,
     onClick: () => {
-      askRemove(pointer);
+      removingPointer.value = pointer;
+      isRemoveOpen.value = true;
     },
     title: "Remove",
   },
@@ -200,25 +187,33 @@ watch(selectedPointer, async (pointer) => {
   <div ref="layers" flex flex-col gap-2>
     <UiList :get-row-props :items="layerItems" label="Layers" @select="(value) => select(value)">
       <template #leading="{ item }">
-        <span aria-hidden="true" shrink-0 :style="{ width: `calc(var(--ui-step) * ${item.depth * 2})` }" />
+        <span shrink-0 aria-hidden="true" :style="{ width: `calc(var(--ui-step) * ${item.depth * 2})` }" />
       </template>
       <template #actions="{ item }">
         <UiOverflowMenu :items="actionItemsMap.get(item.value) ?? []" :label="`${item.title} actions`" />
       </template>
     </UiList>
     <UiDialog v-model="isMoveOpen" title="Move to">
+      <!--
+        A node taken out of the slot it is in leaves that slot one shorter, so the end of that slot is one index less
+      -->
       <UiList
         v-if="moveItems.length > 0"
         :items="moveItems"
         label="Places it can move to"
-        @select="(value) => moveTo(value)"
+        @select="(value) => {
+          const sameSlotOffset = getSlotPointer(movingPointer) === value ? 1 : 0;
+          const index = getSurveySlotLength(surveyDocument, value) - sameSlotOffset;
+          moveNodeTo(movingPointer, value, index);
+          isMoveOpen = false;
+        }"
       />
       <p v-else text-muted>Nothing else in the survey takes it</p>
     </UiDialog>
     <UiConfirmDialog
       v-model="isRemoveOpen"
-      confirm-label="Remove"
       :confirm="() => removeNode(removingPointer)"
+      confirm-label="Remove"
       title="Remove"
     >
       <p>Remove this and everything in it from the survey?</p>

@@ -35,9 +35,9 @@ const inputTypeItems = Object.values(SurveyMultipleTextItemInputType).map((input
         @update:model-value="(inputType) => updateItem(row.id, { inputType })"
       />
       <UiCheckbox
-        is-label-visible
         :label="`Required, item ${index + 1}`"
         :model-value="row.item.isRequired"
+        is-label-visible
         @update:model-value="(isRequired) => updateItem(row.id, { isRequired })"
       />
     </template>
