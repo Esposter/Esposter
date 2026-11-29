@@ -29,7 +29,7 @@ Every resource whose containing resource is declared sets the `parent` Pulumi op
 - **Named constants only for cross-file reuse** — create a constant file only when the value is referenced in ≥2
   resource files. A value the runtime reads too is the pattern in reverse: `QUEUE_CONSUMER_RETRY_DELAY_SECONDS` lives in `@esposter/db-schema` beside `DEAD_LETTER_CONSUMER_MAX_RETRIES`, and every resource file that needs it imports it from there.
 - **Per-stack files, shared environment-independent values** — dev and prod each keep their own resource file (names,
-  parents and protection are per-environment), but any value identical across stacks is imported from one shared constant rather than duplicated per stack: the account id from `@esposter/db-schema`, the location hint and a queue consumer's retry delay from `src/cloudflare/constants/`.
+  parents and protection are per-environment), but any value identical across stacks is imported from one shared constant rather than duplicated per stack: the account id and a queue consumer's retry delay from `@esposter/db-schema`, the location hint from `src/cloudflare/constants/`.
 - **A value the infra shares with app code interpolates the same constant that code uses.** A queue's name is built by `getCloudflareResourceName`, the same function the jobs Worker's batch handler uses to name the queue it consumes, so renaming one cannot leave the infra and the code it feeds silently disagreeing.
 - **Mixing resource outputs and enum literals in one file is fine** — use a resource output (`.name`, `.id`) when
   Pulumi declares the referenced resource, and the plain enum/constant when it does not. The two forms sitting side
