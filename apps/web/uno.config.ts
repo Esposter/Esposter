@@ -2,6 +2,8 @@ import type { ExtractorContext, Preset, StaticRule } from "unocss";
 
 import { BLOCKED_SPELLINGS } from "#configuration/blockedSpellings";
 import { UNOCSS_BREAKPOINTS } from "#configuration/breakpoints";
+import { getUiTypeTokens } from "#configuration/getUiTypeTokens";
+import { getUiTypeUtility } from "#configuration/getUiTypeUtility";
 import { UiStyleMap } from "#configuration/UiStyleMap";
 import { UiTokens } from "#src/models/ui/UiToken";
 import { readdirSync, readFileSync } from "node:fs";
@@ -145,27 +147,6 @@ const uiShapeUtilities = { "ui-pill": { "border-radius": "var(--ui-pill-radius)"
   string,
   Record<string, string>
 >;
-// The library's type: five utilities, four sizes and the lede, each read from the style tier with its face and weight.
-// Each reads a face token, so the readable-text setting swaps the tokens and no component knows about it; every size
-// Above the body is a heading, in the heading face, weight and colour. The lede is the heading's size set as body text,
-// And sets no colour, so it reads the text colour it sits in and `text-muted` can quiet it: the line under a heading or
-// A card's title, larger than the body
-const getUiTypeTokens = (
-  size: string,
-  fontFamily = "var(--ui-font-heading)",
-  fontWeight = "var(--ui-weight-heading)",
-) => ({
-  "font-family": fontFamily,
-  "font-size": `var(--ui-text-${size})`,
-  "font-weight": fontWeight,
-  "line-height": "1.2",
-});
-const getUiTypeUtility = (
-  size: string,
-  fontFamily = "var(--ui-font-heading)",
-  color = "var(--ui-heading-color)",
-  fontWeight = "var(--ui-weight-heading)",
-) => ({ color, ...getUiTypeTokens(size, fontFamily, fontWeight) });
 const uiTypeUtilities = {
   "ui-body": getUiTypeUtility("body", "var(--ui-font-body)", "var(--ui-text)", "normal"),
   "ui-display": getUiTypeUtility("display"),
@@ -176,6 +157,9 @@ const uiTypeUtilities = {
 // The focus ring's paint and its inset, declared on each design style's scope beside the style's tokens
 const FOCUS_RING_DECLARATIONS =
   "--ui-focus-ring:var(--ui-focus-width) solid var(--ui-accent);--ui-focus-inset:calc(var(--ui-focus-width) * -1);";
+// The accent washed over a control under the pointer, and the stronger wash a selected or current row takes
+const UI_TINT_WASH = "color-mix(in_srgb,var(--ui-tint)_10%,transparent)";
+const UI_TINT_STRONG = "color-mix(in_srgb,var(--ui-tint)_20%,transparent)";
 
 export default defineConfig({
   blocklist: BLOCKED_SPELLINGS.map(([matcher, canonical]) => [matcher, { message: `write ${canonical}` }]),
@@ -271,7 +255,7 @@ export default defineConfig({
       // Toolbar's bold does
       "data-[variant=Quiet]:bg-transparent data-[variant=Quiet]:shadow-none data-[variant=Quiet]:text-muted",
       // Its hover is the tint alone, so the style's hover overlay and filter are cleared, as a rating step's are
-      "data-[variant=Quiet]:hover:bg-[color-mix(in_srgb,var(--ui-tint)_10%,transparent)] data-[variant=Quiet]:hover:text-text data-[variant=Quiet]:hover:[background-image:none] data-[variant=Quiet]:hover:[filter:none]",
+      `data-[variant=Quiet]:hover:bg-[${UI_TINT_WASH}] data-[variant=Quiet]:hover:text-text data-[variant=Quiet]:hover:[background-image:none] data-[variant=Quiet]:hover:[filter:none]`,
       // A pressed one keeps its fill under the pointer, where the tint would otherwise replace it
       "data-[variant=Quiet]:aria-pressed:hover:bg-accent data-[variant=Quiet]:aria-pressed:hover:text-background data-[variant=Quiet]:aria-checked:hover:bg-accent data-[variant=Quiet]:aria-checked:hover:text-background",
       "data-[variant=Quiet]:aria-pressed:bg-accent data-[variant=Quiet]:aria-pressed:text-background data-[variant=Quiet]:aria-checked:bg-accent data-[variant=Quiet]:aria-checked:text-background",
@@ -291,8 +275,7 @@ export default defineConfig({
       "data-[variant=Header]:aria-[expanded=true]:text-text data-[variant=Header]:aria-[expanded=true]:shadow-[inset_0_calc(var(--ui-indicator-width)*-2)_0_0_var(--ui-accent)]",
     // One row of a list, pressed: a row, tinted while it is hovered, and more while it is the highlighted, selected,
     // Current or focused one. A focused row rings as `ui-row` does. Under a finger, eleven steps tall, as a button is
-    "ui-item":
-      "ui-row [@media(pointer:coarse)]:min-h-11 cursor-pointer hover:bg-[color-mix(in_srgb,var(--ui-tint)_10%,transparent)] aria-selected:bg-[color-mix(in_srgb,var(--ui-tint)_20%,transparent)] aria-[current=page]:bg-[color-mix(in_srgb,var(--ui-tint)_20%,transparent)] aria-[current=true]:bg-[color-mix(in_srgb,var(--ui-tint)_20%,transparent)] data-[highlighted]:bg-[color-mix(in_srgb,var(--ui-tint)_20%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--ui-tint)_20%,transparent)]",
+    "ui-item": `ui-row [@media(pointer:coarse)]:min-h-11 cursor-pointer hover:bg-[${UI_TINT_WASH}] aria-selected:bg-[${UI_TINT_STRONG}] aria-[current=page]:bg-[${UI_TINT_STRONG}] aria-[current=true]:bg-[${UI_TINT_STRONG}] data-[highlighted]:bg-[${UI_TINT_STRONG}] focus-visible:bg-[${UI_TINT_STRONG}]`,
     // The scrolling list of a popover's items, lifted off the popover and held to the upper part of the screen at most
     "ui-popover-list": "max-h-[40dvh] py-1 flex flex-col overflow-y-auto ui-lifted",
     // The body of a dialog or a popover's panel: a column of its content, and the one region that scrolls once it
@@ -316,8 +299,7 @@ export default defineConfig({
     // A row of tabs on a divider, and one tab in it, which draws the active indicator over its own stretch of the line
     // In the accent while it is the selected tab or the current page's link, and is eleven steps tall under a finger. A
     // Header tab is also the chosen radio of a toggle group drawn as one
-    "ui-tab":
-      "px-3 py-1 [@media(pointer:coarse)]:min-h-11 flex items-center text-muted text-nowrap cursor-pointer no-underline hover:bg-[color-mix(in_srgb,var(--ui-tint)_10%,transparent)] aria-[current=page]:text-accent aria-[current=page]:shadow-[inset_0_calc(var(--ui-indicator-width)*-1)_0_0_var(--ui-accent)] data-[selected]:text-accent data-[selected]:shadow-[inset_0_calc(var(--ui-indicator-width)*-1)_0_0_var(--ui-accent)] data-[variant=Header]:data-[selected]:text-text data-[variant=Header]:data-[selected]:shadow-[inset_0_calc(var(--ui-indicator-width)*-2)_0_0_var(--ui-accent)] data-[variant=Header]:aria-[checked=true]:text-text data-[variant=Header]:aria-[checked=true]:shadow-[inset_0_calc(var(--ui-indicator-width)*-2)_0_0_var(--ui-accent)]",
+    "ui-tab": `px-3 py-1 [@media(pointer:coarse)]:min-h-11 flex items-center text-muted text-nowrap cursor-pointer no-underline hover:bg-[${UI_TINT_WASH}] aria-[current=page]:text-accent aria-[current=page]:shadow-[inset_0_calc(var(--ui-indicator-width)*-1)_0_0_var(--ui-accent)] data-[selected]:text-accent data-[selected]:shadow-[inset_0_calc(var(--ui-indicator-width)*-1)_0_0_var(--ui-accent)] data-[variant=Header]:data-[selected]:text-text data-[variant=Header]:data-[selected]:shadow-[inset_0_calc(var(--ui-indicator-width)*-2)_0_0_var(--ui-accent)] data-[variant=Header]:aria-[checked=true]:text-text data-[variant=Header]:aria-[checked=true]:shadow-[inset_0_calc(var(--ui-indicator-width)*-2)_0_0_var(--ui-accent)]`,
     "ui-tab-list": "flex of-x-auto ui-bar",
   },
   theme: {
