@@ -29,5 +29,7 @@ is in the future tense is a defect, not a trade.
 
 Most stale passages are not dead weight — they are a live rule stated as the history of what it replaced ("X used
 to be per-call-site; it is now a flag", "the explorer replaced DocumentPicker", "v1 was mesh WebRTC"). Deleting the
-sentence takes the reasoning with it, which is why these survive pass after pass and get re-added. A "Deleted routes:" list or a bare "Y was removed — do not reintroduce" has no reasoning to save and
+sentence takes the reasoning with it, which is why these survive pass after pass and get re-added. Keep the
+reasoning, drop the past tense and the dead identifier: state the rule in the present, with the why the history
+was carrying. A "Deleted routes:" list or a bare "Y was removed — do not reintroduce" has no reasoning to save and
 is simply deleted.
