@@ -100,8 +100,8 @@ describe("messageModelFileRendererPdf", () => {
   test("a re-minted link keeps the loaded document", async () => {
     expect.hasAssertions();
 
-    // The first page does not arrive while the test runs, so the thumbnail draws nothing from the document it is
-    // Handed. It is refused once the test is done, so the draw waiting on it settles before the shared setup's drain
+    // The first page never arrives while the test runs, so the thumbnail draws nothing from the document it is handed.
+    // It is refused once the test is done, so the draw waiting on it settles before the shared setup's drain
     const { promise: firstPage, reject: refuseFirstPage } = Promise.withResolvers<PDFPageProxy>();
     const pdfDocument = { getPage: (_pageNumber: number) => firstPage } as PDFDocumentProxy;
     const task = {
