@@ -16,8 +16,8 @@ export const dataExportsInUser = sqliteTable(
   "dataExports",
   {
     blobName: text(),
-    // Seven days after readyAt. The container's lifecycle rule deletes the blob on the same period, but a link is
-    // Refused once this has passed even while the blob still exists
+    // DATA_EXPORT_RETENTION_MS after readyAt. The container's lifecycle rule deletes the blob on the same period.
+    // A link is refused once this has passed, even while the blob still exists
     expiresAt: integer({ mode: "timestamp_ms" }),
     failureReason: text(),
     id: text()
@@ -40,7 +40,7 @@ export const dataExportsInUser = sqliteTable(
       // One rather than inserting another row
       uniqueIndex("dataExports_userId_status_unique")
         .on(userId)
-        .where(sql`${status} IN ('queued', 'building')`),
+        .where(sql`${status} IN ('${sql.raw(DataExportStatus.Queued)}', '${sql.raw(DataExportStatus.Building)}')`),
       // The cascade from a user's deletion reads every export of that user, whatever its status, which the partial
       // Index above cannot serve
       index("dataExports_userId_index").on(userId),

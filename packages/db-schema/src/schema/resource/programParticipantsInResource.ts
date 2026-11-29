@@ -3,6 +3,7 @@ import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
 import { PROGRAM_PARTICIPANT_KEY_VALUE_MAX_LENGTH } from "#src/services/program/constants";
 import { SECRET_TOKEN_HASH_LENGTH } from "#src/services/shared/constants";
 import { sqliteTable } from "#src/sqliteTable";
+import { createNormalizedStringSchema } from "@esposter/shared";
 import { text, unique } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
@@ -45,7 +46,7 @@ export type ProgramParticipantInResource = typeof programParticipantsInResource.
 
 export const selectProgramParticipantInResourceSchema = createSelectSchema(programParticipantsInResource, {
   id: () => z.uuidv7(),
-  keyValue: (schema) => schema.max(PROGRAM_PARTICIPANT_KEY_VALUE_MAX_LENGTH),
+  keyValue: (schema) => createNormalizedStringSchema(PROGRAM_PARTICIPANT_KEY_VALUE_MAX_LENGTH, schema),
   publicId: () => z.uuidv7(),
   resourceId: () => z.uuidv7(),
   tokenHash: () => z.hex().length(SECRET_TOKEN_HASH_LENGTH),
