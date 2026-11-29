@@ -3,6 +3,7 @@ import type { PackageManifest } from "@esposter/configuration";
 
 import { PACKAGE_JSON_FILENAME } from "#src/services/shared/constants";
 import { getPackageJsonPaths } from "#src/services/shared/getPackageJsonPaths";
+import { getWorkspacePackagePath } from "#src/services/shared/getWorkspacePackagePath";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readFileSync } from "node:fs";
 import { basename, dirname, relative, resolve } from "node:path";
@@ -28,7 +29,7 @@ export const readWorkspacePackages = (root: string): WorkspacePackage[] => {
       return {
         directory,
         manifest: parseMachineJson<PackageManifest>(readFileSync(packageJsonPath, "utf8")),
-        path: workspaceDirectory ? `${workspaceDirectory}/${directory}` : directory,
+        path: getWorkspacePackagePath(workspaceDirectory, directory),
         workspaceDirectory,
       };
     });

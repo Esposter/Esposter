@@ -1,6 +1,7 @@
 import type { WorkspacePackage } from "#src/models/shared/WorkspacePackage";
 import type { PackageManifest } from "@esposter/configuration";
 
+import { getWorkspacePackagePath } from "#src/services/shared/getWorkspacePackagePath";
 import { getBuildDirectories } from "#src/services/worktree/create/getBuildDirectories";
 import { describe, expect, test } from "vitest";
 
@@ -11,7 +12,7 @@ const createWorkspacePackage = (
 ): WorkspacePackage => ({
   directory,
   manifest,
-  path: workspaceDirectory ? `${workspaceDirectory}/${directory}` : directory,
+  path: getWorkspacePackagePath(workspaceDirectory, directory),
   workspaceDirectory,
 });
 
