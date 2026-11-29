@@ -3,7 +3,6 @@ import { promisify } from "node:util";
 import { brotliCompress } from "node:zlib";
 
 const compress = promisify(brotliCompress);
-
 // An object's stored bytes and the Content-Encoding they are stored with. The hash is taken over the bytes given here,
 // So a reader that decodes the encoding gets the bytes the name hashes
 export const encodeHostedAssetObject = async (

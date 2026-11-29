@@ -1,12 +1,13 @@
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
 
+import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { filesProductBase } from "#src/services/hostedAssets/constants.test";
 import { publishHostedAssetFiles } from "#src/services/hostedAssets/publishHostedAssetFiles";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test } from "vitest";
 
 describe(publishHostedAssetFiles, () => {
-  const product: HostedAssetProduct = { ...filesProductBase, source: { kind: "records" } };
+  const product: HostedAssetProduct = { ...filesProductBase, source: { kind: HostedAssetSourceKind.Records } };
 
   test("a records product is refused, since its own command publishes it", async () => {
     expect.hasAssertions();
@@ -23,7 +24,7 @@ describe(publishHostedAssetFiles, () => {
     const twoScopes: HostedAssetProduct = {
       ...filesProductBase,
       scopes: [TEST_FILENAME, `${TEST_FILENAME}/${TEST_FILENAME}`],
-      source: { folder: TEST_FILENAME, kind: "files", unhostedExtensions: [] },
+      source: { folder: TEST_FILENAME, kind: HostedAssetSourceKind.Files, unhostedExtensions: [] },
     };
 
     await expect(publishHostedAssetFiles(twoScopes, true)).rejects.toThrowErrorMatchingInlineSnapshot(

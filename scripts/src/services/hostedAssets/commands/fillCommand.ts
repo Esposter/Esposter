@@ -1,6 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
 import { fillHostedAssetMirror } from "#src/services/hostedAssets/fillHostedAssetMirror";
+import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { getHostedAssetProducts } from "#src/services/hostedAssets/getHostedAssetProducts";
 import { readHostedAssetLock } from "#src/services/hostedAssets/readHostedAssetLock";
 import { CloudflareEnvironment, HostedAssetOriginMap } from "@esposter/db-schema";
@@ -18,7 +19,7 @@ export const fillCommand: SubCommandsDef[string] = defineCommand({
     /* oxlint-disable no-await-in-loop -- Bounded concurrency: one product's fill holds a wave of
        MAX_CONCURRENT_MIRROR_DOWNLOADS downloads, so the products fill one after another, never two waves at once */
     for (const product of getHostedAssetProducts()) {
-      const lock = await readHostedAssetLock(product.lockPath);
+      const lock = await readHostedAssetLock(getHostedAssetLockFilePath(product));
       const count = await fillHostedAssetMirror(HostedAssetOriginMap[CloudflareEnvironment.Development], lock);
       console.log(`${product.lockRepositoryPath}: ${count} objects in the mirror, 0 failures`);
     }

@@ -4,6 +4,7 @@ import type { HostedAssetPublishResult } from "#src/models/hostedAssets/HostedAs
 import type { HostedAssetLock } from "hosted-assets";
 
 import { HostedAssetPublishOutcome } from "#src/models/hostedAssets/HostedAssetPublishOutcome";
+import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { createMemoryR2BucketClientMap } from "#src/services/cloudflare/createMemoryR2BucketClientMap.test";
 import { DAY_MS } from "#src/services/hostedAssets/constants";
 import { filesProductBase } from "#src/services/hostedAssets/constants.test";
@@ -46,11 +47,10 @@ describe(publishHostedAssets, () => {
   const scopes = [GameDataset.Profile, GameDataset.Stats];
   const product: HostedAssetProduct = {
     bucket: StorageBucket.PublicHostedAssets,
-    lockPath: TEST_FILENAME,
     lockRepositoryPath: TEST_FILENAME,
     name: TEST_FILENAME,
     scopes,
-    source: { kind: "records" },
+    source: { kind: HostedAssetSourceKind.Records },
   };
   // The options every case publishes with, which a case overrides only where it differs
   const basePublishOptions = { currentLock: emptyLock, otherLocks: [], product, scopes };
@@ -68,7 +68,7 @@ describe(publishHostedAssets, () => {
   const filesScope = TEST_FILENAME;
   const filesProduct: HostedAssetProduct = {
     ...filesProductBase,
-    source: { folder: TEST_FILENAME, kind: "files", unhostedExtensions: [] },
+    source: { folder: TEST_FILENAME, kind: HostedAssetSourceKind.Files, unhostedExtensions: [] },
   };
 
   beforeEach(() => {

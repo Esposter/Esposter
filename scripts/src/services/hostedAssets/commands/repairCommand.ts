@@ -1,6 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
 import { createHostedAssetBucketClientMap } from "#src/services/hostedAssets/createHostedAssetBucketClientMap";
+import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { readHostedAssetProduct } from "#src/services/hostedAssets/readHostedAssetProduct";
 import { readPublishedHostedAssetLock } from "#src/services/hostedAssets/readPublishedHostedAssetLock";
 import { repairHostedAssets } from "#src/services/hostedAssets/repairHostedAssets";
@@ -22,9 +23,9 @@ export const repairCommand: SubCommandsDef[string] = defineCommand({
     console.log(
       await repairHostedAssets(
         product,
-        await readPublishedHostedAssetLock(product.lockPath),
+        await readPublishedHostedAssetLock(getHostedAssetLockFilePath(product)),
         createHostedAssetBucketClientMap(product.bucket),
-        args["dry-run"],
+        { isDryRun: args["dry-run"] },
       ),
     );
   },

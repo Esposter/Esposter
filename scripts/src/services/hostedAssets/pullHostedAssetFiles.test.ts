@@ -1,6 +1,7 @@
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
 import type { HostedAssetRecord } from "#src/models/hostedAssets/HostedAssetRecord";
 
+import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { filesPair, filesProductBase } from "#src/services/hostedAssets/constants.test";
 import { planHostedAssetFiles } from "#src/services/hostedAssets/planHostedAssetFiles";
 import { pullHostedAssetFiles } from "#src/services/hostedAssets/pullHostedAssetFiles";
@@ -18,7 +19,7 @@ describe(pullHostedAssetFiles, () => {
   const folder = TEST_FILENAME;
   const product: HostedAssetProduct = {
     ...filesProductBase,
-    source: { folder, kind: "files", unhostedExtensions: [] },
+    source: { folder, kind: HostedAssetSourceKind.Files, unhostedExtensions: [] },
   };
   const fileA = takeOne(filesPair, 0);
   const fileB = takeOne(filesPair, 1);

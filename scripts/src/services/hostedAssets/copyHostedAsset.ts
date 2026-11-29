@@ -18,11 +18,9 @@ export const copyHostedAsset = async (
   const object = { ...name, bytes };
   const verifiedBytes = await readHostedAssetBytes(bucketClientMap[source], object);
   const destinationClient = bucketClientMap[destination];
-  await putHostedAsset(
-    destinationClient,
-    name,
-    await encodeStoredHostedAsset(product, { bytes: verifiedBytes, extension: name.extension }),
-    true,
-  );
+  await putHostedAsset(destinationClient, name, {
+    ...(await encodeStoredHostedAsset(product, { bytes: verifiedBytes, extension: name.extension })),
+    isCreateOnly: true,
+  });
   await readHostedAssetBytes(destinationClient, object);
 };

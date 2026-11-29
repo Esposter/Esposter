@@ -44,9 +44,9 @@ describe(getLockRefs, () => {
 
     const lock: HostedAssetLock = {
       indexes: {
-        [ENGLISH_INDEX_KEY]: createIndex("profile", sha256),
-        "profile/Japanese": createIndex("profile", entrySha256),
-        "profile/Korean": createIndex("profile", "c".repeat(64)),
+        a: createIndex("profile", sha256),
+        b: createIndex("profile", entrySha256),
+        c: createIndex("profile", "c".repeat(64)),
       },
       objects: {},
     };

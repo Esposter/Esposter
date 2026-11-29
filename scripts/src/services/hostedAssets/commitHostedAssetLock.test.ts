@@ -1,5 +1,6 @@
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
 
+import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { commitHostedAssetLock } from "#src/services/hostedAssets/commitHostedAssetLock";
 import { createHostedAssetLockObject } from "#src/services/hostedAssets/createHostedAssetLockObject.test";
 import { readHostedAssetLock } from "#src/services/hostedAssets/readHostedAssetLock";
@@ -26,11 +27,10 @@ describe(commitHostedAssetLock, () => {
     lockPath = join(await mkdtemp(join(tmpdir(), "game-data-lock-")), "gameDataLock.json");
     product = {
       bucket: StorageBucket.PublicHostedAssets,
-      lockPath,
       lockRepositoryPath: TEST_FILENAME,
       name: TEST_FILENAME,
       scopes: [GameDataset.BookBody, GameDataset.Login, GameDataset.Profile, GameDataset.Stats],
-      source: { kind: "records" },
+      source: { kind: HostedAssetSourceKind.Records },
     };
   });
 
@@ -50,10 +50,15 @@ describe(commitHostedAssetLock, () => {
       lockPath,
     );
 
-    await commitHostedAssetLock(product, [GameDataset.BookBody], {
-      indexes: { [BOOK_BODY_ENGLISH_KEY]: createHostedAssetLockObject(BOOK_BODY_ENGLISH_KEY, createHash("c")) },
-      objects: {},
-    });
+    await commitHostedAssetLock(
+      product,
+      [GameDataset.BookBody],
+      {
+        indexes: { [BOOK_BODY_ENGLISH_KEY]: createHostedAssetLockObject(BOOK_BODY_ENGLISH_KEY, createHash("c")) },
+        objects: {},
+      },
+      lockPath,
+    );
 
     await expect(readHostedAssetLock(lockPath)).resolves.toStrictEqual({
       indexes: {
@@ -75,10 +80,15 @@ describe(commitHostedAssetLock, () => {
       lockPath,
     );
 
-    await commitHostedAssetLock(product, [GameDataset.Profile], {
-      indexes: { [PROFILE_ENGLISH_KEY]: createHostedAssetLockObject(PROFILE_ENGLISH_KEY, createHash("c")) },
-      objects: {},
-    });
+    await commitHostedAssetLock(
+      product,
+      [GameDataset.Profile],
+      {
+        indexes: { [PROFILE_ENGLISH_KEY]: createHostedAssetLockObject(PROFILE_ENGLISH_KEY, createHash("c")) },
+        objects: {},
+      },
+      lockPath,
+    );
 
     await expect(readHostedAssetLock(lockPath)).resolves.toStrictEqual({
       indexes: { [PROFILE_ENGLISH_KEY]: createHostedAssetLockObject(PROFILE_ENGLISH_KEY, createHash("c")) },
@@ -103,10 +113,12 @@ describe(commitHostedAssetLock, () => {
       lockPath,
     );
 
-    await commitHostedAssetLock(product, [musicKey], {
-      indexes: {},
-      objects: { [musicKey]: createHostedAssetLockObject(musicKey, createHash("c")) },
-    });
+    await commitHostedAssetLock(
+      product,
+      [musicKey],
+      { indexes: {}, objects: { [musicKey]: createHostedAssetLockObject(musicKey, createHash("c")) } },
+      lockPath,
+    );
 
     await expect(readHostedAssetLock(lockPath)).resolves.toStrictEqual({
       indexes: {},

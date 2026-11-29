@@ -17,7 +17,7 @@ export const repairHostedAssets = async (
   product: HostedAssetProduct,
   lock: HostedAssetLock,
   bucketClientMap: Record<CloudflareEnvironment, R2BucketClient>,
-  isDryRun: boolean,
+  { isDryRun }: { isDryRun: boolean },
 ): Promise<string> => {
   const copies = await planHostedAssetRepair(lock, bucketClientMap);
   if (copies.length === 0) return `${product.name}: nothing to copy`;

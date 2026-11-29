@@ -1,5 +1,6 @@
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
 
+import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { CloudflareEnvironment, HostedAssetOriginMap, StorageBucket } from "@esposter/db-schema";
 import { DATA_ROOT } from "@esposter/shared-node/cache";
@@ -25,11 +26,10 @@ export const GAME_DATA_PRODUCT_NAME = "GameData";
 // Genshin's game data as one product: its objects in the shared hosted bucket, each dataset a scope, named by its lock
 export const GAME_DATA_PRODUCT: HostedAssetProduct = {
   bucket: StorageBucket.PublicHostedAssets,
-  lockPath: GAME_DATA_LOCK_PATH,
   lockRepositoryPath: GAME_DATA_LOCK_REPOSITORY_PATH,
   name: GAME_DATA_PRODUCT_NAME,
   scopes: Object.values(GameDataset),
-  source: { kind: "records" },
+  source: { kind: HostedAssetSourceKind.Records },
 };
 // The nested keys a publish writes beside the lock, which code imports in place of the lock's own key strings
 export const GAME_DATA_KEYS_FILE_NAME = "gameDataKeys.ts";

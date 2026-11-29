@@ -1,5 +1,6 @@
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
 
+import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { encodeHostedAssetObject } from "#src/services/hostedAssets/encodeHostedAssetObject";
 import { encodeHostedAssetRecord } from "#src/services/hostedAssets/encodeHostedAssetRecord";
 import { HOSTED_RECORD_EXTENSION } from "hosted-assets";
@@ -11,6 +12,6 @@ export const encodeStoredHostedAsset = (
   product: HostedAssetProduct,
   { bytes, extension }: { bytes: Buffer; extension: string },
 ): Promise<{ body: Uint8Array; contentEncoding?: string | undefined }> =>
-  product.source.kind === "records" && extension === HOSTED_RECORD_EXTENSION
+  product.source.kind === HostedAssetSourceKind.Records && extension === HOSTED_RECORD_EXTENSION
     ? encodeHostedAssetRecord(bytes)
     : encodeHostedAssetObject(extension, bytes);

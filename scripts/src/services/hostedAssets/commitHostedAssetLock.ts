@@ -1,6 +1,7 @@
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
 import type { HostedAssetLock } from "hosted-assets";
 
+import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { mergeHostedAssetLock } from "#src/services/hostedAssets/mergeHostedAssetLock";
 import { readPublishedHostedAssetLock } from "#src/services/hostedAssets/readPublishedHostedAssetLock";
 import { writeHostedAssetLock } from "#src/services/hostedAssets/writeHostedAssetLock";
@@ -12,8 +13,9 @@ export const commitHostedAssetLock = async (
   product: HostedAssetProduct,
   scopes: string[],
   plannedLock: HostedAssetLock,
+  lockFilePath: string = getHostedAssetLockFilePath(product),
 ): Promise<HostedAssetLock> => {
-  const lock = mergeHostedAssetLock(product, await readPublishedHostedAssetLock(product.lockPath), scopes, plannedLock);
-  await writeHostedAssetLock(lock, product.lockPath);
+  const lock = mergeHostedAssetLock(product, await readPublishedHostedAssetLock(lockFilePath), scopes, plannedLock);
+  await writeHostedAssetLock(lock, lockFilePath);
   return lock;
 };

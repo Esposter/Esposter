@@ -7,6 +7,7 @@ import { formatHostedAssetFilesDryRun } from "#src/services/hostedAssets/formatH
 import { formatIdleHostedAssetPublish } from "#src/services/hostedAssets/formatIdleHostedAssetPublish";
 import { getHostedAssetFilesScope } from "#src/services/hostedAssets/getHostedAssetFilesScope";
 import { getHostedAssetFilesSource } from "#src/services/hostedAssets/getHostedAssetFilesSource";
+import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { planHostedAssetFiles } from "#src/services/hostedAssets/planHostedAssetFiles";
 import { publishHostedAssets } from "#src/services/hostedAssets/publishHostedAssets";
 import { readHostedAssetSourceFolder } from "#src/services/hostedAssets/readHostedAssetSourceFolder";
@@ -24,7 +25,7 @@ export const publishHostedAssetFiles = async (product: HostedAssetProduct, isDry
   // Before the folder is read
   const scope = getHostedAssetFilesScope(product);
   const files = await readHostedAssetSourceFolder(REPOSITORY_ROOT, folder, unhostedExtensions);
-  const currentLock = await readPublishedHostedAssetLock(product.lockPath);
+  const currentLock = await readPublishedHostedAssetLock(getHostedAssetLockFilePath(product));
   const result = await publishHostedAssets({
     createBucketClientMap: isDryRun ? undefined : () => createHostedAssetBucketClientMap(product.bucket),
     currentLock,

@@ -1,6 +1,7 @@
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
 import type { HostedAssetPublication } from "#src/models/hostedAssets/HostedAssetPublication";
 
+import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { createMemoryR2BucketClientMap } from "#src/services/cloudflare/createMemoryR2BucketClientMap.test";
 import { filesProductBase } from "#src/services/hostedAssets/constants.test";
 import { planHostedAssetPublication } from "#src/services/hostedAssets/planHostedAssetPublication";
@@ -15,7 +16,7 @@ import { getHostedAssetPath } from "hosted-assets";
 import { describe, expect, test } from "vitest";
 
 describe(repairHostedAssets, () => {
-  const product: HostedAssetProduct = { ...filesProductBase, source: { kind: "records" } };
+  const product: HostedAssetProduct = { ...filesProductBase, source: { kind: HostedAssetSourceKind.Records } };
   // One object and an index holding one entry, so a repair reads an index to reach the entry it names
   const publication: HostedAssetPublication = {
     indexes: { [TEST_FILENAME]: { [ZERO_UUID]: { name: TEST_FILENAME } } },
@@ -53,7 +54,9 @@ describe(repairHostedAssets, () => {
     await buckets[CloudflareEnvironment.Production].delete(getHostedAssetPath(object));
     await buckets[CloudflareEnvironment.Production].delete(getHostedAssetPath(index));
 
-    await expect(repairHostedAssets(product, lock, buckets, false)).resolves.toBe(`${TEST_FILENAME}: copied 2`);
+    await expect(repairHostedAssets(product, lock, buckets, { isDryRun: false })).resolves.toBe(
+      `${TEST_FILENAME}: copied 2`,
+    );
     expect(getContentAddress(await readHostedAssetBytes(buckets[CloudflareEnvironment.Production], object))).toBe(
       object.sha256,
     );
@@ -69,7 +72,9 @@ describe(repairHostedAssets, () => {
     await buckets[CloudflareEnvironment.Production].delete(getHostedAssetPath(object));
     await buckets[CloudflareEnvironment.Development].put(getHostedAssetPath(object), alteredBytes);
 
-    await expect(repairHostedAssets(product, lock, buckets, false)).rejects.toThrowErrorMatchingInlineSnapshot(
+    await expect(
+      repairHostedAssets(product, lock, buckets, { isDryRun: false }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: a/d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97.json, does not hash to its name]`,
     );
     expect(buckets[CloudflareEnvironment.Production].store.has(getHostedAssetPath(object))).toBe(false);
@@ -82,7 +87,9 @@ describe(repairHostedAssets, () => {
     await buckets[CloudflareEnvironment.Development].delete(getHostedAssetPath(object));
     await buckets[CloudflareEnvironment.Production].delete(getHostedAssetPath(object));
 
-    await expect(repairHostedAssets(product, lock, buckets, false)).rejects.toThrowErrorMatchingInlineSnapshot(
+    await expect(
+      repairHostedAssets(product, lock, buckets, { isDryRun: false }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: a/d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97.json, is named by a lock but missing from both buckets: republish the product from its source to restore it]`,
     );
   });
@@ -93,7 +100,7 @@ describe(repairHostedAssets, () => {
     const { buckets, lock, object } = await publish();
     await buckets[CloudflareEnvironment.Production].delete(getHostedAssetPath(object));
 
-    await expect(repairHostedAssets(product, lock, buckets, true)).resolves.toBe(
+    await expect(repairHostedAssets(product, lock, buckets, { isDryRun: true })).resolves.toBe(
       `${TEST_FILENAME}: dry run, nothing written\n  ${getHostedAssetPath(object)}: ${CloudflareEnvironment.Development} to ${CloudflareEnvironment.Production}`,
     );
     expect(buckets[CloudflareEnvironment.Production].store.has(getHostedAssetPath(object))).toBe(false);

@@ -1,4 +1,5 @@
 import type { HostedAssetFilesSource } from "#src/models/hostedAssets/HostedAssetFilesSource";
+import type { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import type { StorageBucket } from "@esposter/db-schema";
 
 // A product whose objects one bucket holds: the bucket they are stored in, the committed lock that names them, and the
@@ -7,11 +8,10 @@ import type { StorageBucket } from "@esposter/db-schema";
 // Folder
 export interface HostedAssetProduct {
   bucket: StorageBucket;
-  lockPath: string;
   // The lock's path from the repository root, as git names it
   lockRepositoryPath: string;
   // The name the tools address the product by, on the command line and in the keys a lock renders under
   name: string;
   scopes: readonly string[];
-  source: { kind: "records" } | HostedAssetFilesSource;
+  source: { kind: typeof HostedAssetSourceKind.Records } | HostedAssetFilesSource;
 }

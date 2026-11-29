@@ -39,7 +39,7 @@ export const publishHostedAssetsToBucket = async (
     })
     .map(({ key, record }) => ({ isCreateOnly: !lastModifiedMap.has(key), key, record }));
   const writeRecord = async ({ isCreateOnly, record }: (typeof writes)[number]) =>
-    putHostedAsset(bucketClient, record, await getEncoded(record), isCreateOnly);
+    putHostedAsset(bucketClient, record, { ...(await getEncoded(record)), isCreateOnly });
   const leafWrites = writes.filter(({ record }) => !record.isIndex);
   const indexWrites = writes.filter(({ record }) => record.isIndex);
   const leafResults = await settleAll(

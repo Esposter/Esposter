@@ -1,5 +1,6 @@
 import type { SubCommandsDef } from "citty";
 
+import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { readHostedAssetLock } from "#src/services/hostedAssets/readHostedAssetLock";
 import { readHostedAssetProduct } from "#src/services/hostedAssets/readHostedAssetProduct";
 import { verifyHostedAssetProduct } from "#src/services/hostedAssets/verifyHostedAssetProduct";
@@ -14,6 +15,6 @@ export const verifyCommand: SubCommandsDef[string] = defineCommand({
   },
   run: async ({ args }) => {
     const product = readHostedAssetProduct(args.product);
-    await verifyHostedAssetProduct(product, await readHostedAssetLock(product.lockPath));
+    await verifyHostedAssetProduct(product, await readHostedAssetLock(getHostedAssetLockFilePath(product)));
   },
 });
