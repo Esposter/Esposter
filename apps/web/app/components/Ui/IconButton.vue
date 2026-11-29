@@ -17,9 +17,6 @@ interface Props {
   variant?: UiButtonVariant | undefined;
 }
 // The tooltip renders no element of its own, so what a call site passes goes to the button
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14056 — `strictComponentAttrs` reads `$attrs` as forwarded when
-// It is bound or spread, not when `mergeProps` takes it, so the trigger's leading `...$attrs` types the call site's
-// Attributes as the button's. `mergeProps` writes every key it holds anyway
 defineOptions({ inheritAttrs: false });
 defineProps<Props>();
 </script>
@@ -35,7 +32,7 @@ defineProps<Props>();
     </template>
     <template #default="{ activatorProps }">
       <UiButton
-        :="{ ...$attrs, ...mergeProps(activatorProps, $attrs, disabledReason ? { 'aria-disabled': true } : {}) }"
+        :="mergeProps(activatorProps, $attrs, disabledReason ? { 'aria-disabled': true } : {})"
         :aria-label="label"
         class="aria-disabled:op-disabled"
         :is-pending
