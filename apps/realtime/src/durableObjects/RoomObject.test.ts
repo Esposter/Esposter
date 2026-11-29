@@ -31,7 +31,7 @@ import {
   usersInAuth,
   usersToRoomsInMessage,
 } from "@esposter/db-schema";
-import { takeOne } from "@esposter/shared";
+import { getOrCreate, takeOne } from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
@@ -44,6 +44,17 @@ const ResponseStub = function () {};
 // A message whose text mentions one member, as the editor writes a mention
 const mentioning = (mentionedUserId: string) =>
   `<p><span data-type="mention" data-id="${mentionedUserId}">@member</span></p>`;
+
+// A poll's message body as it is stored, with its second option labelled `a`
+const createPollBody = (optionId: string, otherOptionId: string, label: string, votes: Record<string, string>) =>
+  JSON.stringify({
+    options: [
+      { id: optionId, label },
+      { id: otherOptionId, label: "a" },
+    ],
+    question: "question",
+    votes,
+  });
 
 // A reaction's key, which is how a reaction is paged
 const toReactionKey = ({ emojiTag, messageId }: RoomReaction) => ({ emojiTag, messageId });
@@ -94,6 +105,7 @@ const readSearchIds = async (
 };
 
 describe(RoomObject, () => {
+  const HOOK_MESSAGE = "from a hook";
   const USER_METHODS = [
     "addScheduledMessage",
     "addSentMessage",
@@ -108,38 +120,36 @@ describe(RoomObject, () => {
   type UserMethod = (typeof USER_METHODS)[number];
   const checkIsUserMethod = (method: string): method is UserMethod => USER_METHODS.some((name) => name === method);
   // A person's object as the room reaches it: each method a mock a test reads, and the invoke every call goes through
-  type UserStub = { invoke: Mock<ObjectInvoker["invoke"]> } & Record<UserMethod, Mock>;
+  interface UserStub extends Record<UserMethod, Mock> {
+    invoke: Mock<ObjectInvoker["invoke"]>;
+  }
 
   let mockDatabase: Awaited<ReturnType<typeof createMockDb>>;
   // Each person's user object as the room reaches it, so a test reads what the room asked each one to do
   const userStubs = new Map<string, UserStub>();
-  const getUserStub = (userId: string): UserStub => {
-    const existingStub = userStubs.get(userId);
-    if (existingStub) return existingStub;
-
-    const methods: Record<UserMethod, Mock> = {
-      addScheduledMessage: vi.fn<UserObjectRpc["addScheduledMessage"]>(),
-      addSentMessage: vi.fn<UserObjectRpc["addSentMessage"]>(),
-      broadcastEvent: vi.fn<UserObjectRpc["broadcastEvent"]>(),
-      removeRoomScheduledItems: vi.fn<UserObjectRpc["removeRoomScheduledItems"]>(),
-      removeScheduledMessage: vi.fn<UserObjectRpc["removeScheduledMessage"]>(),
-      removeSentMessages: vi.fn<UserObjectRpc["removeSentMessages"]>(),
-      removeSentMessagesInRoom: vi.fn<UserObjectRpc["removeSentMessagesInRoom"]>(),
-      roomActivity: vi.fn<UserObjectRpc["roomActivity"]>(),
-      updateUserToRoom: vi.fn<UserObjectRpc["updateUserToRoom"]>(),
-    };
-    // The person's object answers each RPC through its invoke, so a call reaches the method's mock through it, with no
-    // Write Set or read set of its own, since the mocks keep no rows
-    const stub: UserStub = {
-      ...methods,
-      invoke: vi.fn<ObjectInvoker["invoke"]>((method, args) => {
-        if (!checkIsUserMethod(method)) throw new Error(`The person's object has no method ${method}`);
-        return Promise.resolve({ readSet: [], result: methods[method](...args), writeSet: [] });
-      }),
-    };
-    userStubs.set(userId, stub);
-    return stub;
-  };
+  const getUserStub = (userId: string): UserStub =>
+    getOrCreate(userStubs, userId, () => {
+      const methods: Record<UserMethod, Mock> = {
+        addScheduledMessage: vi.fn<UserObjectRpc["addScheduledMessage"]>(),
+        addSentMessage: vi.fn<UserObjectRpc["addSentMessage"]>(),
+        broadcastEvent: vi.fn<UserObjectRpc["broadcastEvent"]>(),
+        removeRoomScheduledItems: vi.fn<UserObjectRpc["removeRoomScheduledItems"]>(),
+        removeScheduledMessage: vi.fn<UserObjectRpc["removeScheduledMessage"]>(),
+        removeSentMessages: vi.fn<UserObjectRpc["removeSentMessages"]>(),
+        removeSentMessagesInRoom: vi.fn<UserObjectRpc["removeSentMessagesInRoom"]>(),
+        roomActivity: vi.fn<UserObjectRpc["roomActivity"]>(),
+        updateUserToRoom: vi.fn<UserObjectRpc["updateUserToRoom"]>(),
+      };
+      // The person's object answers each RPC through its invoke, so a call reaches the method's mock through it, with no
+      // Write Set or read set of its own, since the mocks keep no rows
+      return {
+        ...methods,
+        invoke: vi.fn<ObjectInvoker["invoke"]>((method, args) => {
+          if (!checkIsUserMethod(method)) throw new Error(`The person's object has no method ${method}`);
+          return Promise.resolve({ readSet: [], result: methods[method](...args), writeSet: [] });
+        }),
+      };
+    });
   const userNamespace = { get: getUserStub, idFromName: (userId: string) => userId };
   // Every topic a write published, with the columns it changed, read as the topic objects receive them
   const topicPublishes: ColumnTopic[] = [];
@@ -236,7 +246,7 @@ describe(RoomObject, () => {
   });
 
   // A write's topics are published from the entry, once the write has run. An insert changes which rows the table
-  // Holds, so It publishes no columns, and every watch of the topic hears it. Its tables are also published under the
+  // Holds, so it publishes no columns, and every watch of the topic hears it. Its tables are also published under the
   // Kind, for every room
   test("invoke publishes the topics its insert names, with no columns, since it changes which rows exist", async () => {
     expect.hasAssertions();
@@ -277,7 +287,7 @@ describe(RoomObject, () => {
     expect.hasAssertions();
 
     const failingNamespace = {
-      get: () => ({ publish: () => Promise.reject(new Error("The topic is unavailable")) }),
+      get: () => ({ publish: () => Promise.reject(new Error(" ")) }),
       idFromName: (topic: string) => topic,
     };
     environment = { ...environment, TOPIC: failingNamespace } as unknown as Cloudflare.Env;
@@ -321,7 +331,7 @@ describe(RoomObject, () => {
       appUserId,
       appUserImage,
       deliveryId: v7(),
-      message: "from a hook",
+      message: HOOK_MESSAGE,
       senderName: "hook",
     });
 
@@ -335,14 +345,14 @@ describe(RoomObject, () => {
     const appUserId = v7();
     await mockDatabase.db.insert(appUsersInMessage).values({ id: appUserId, image: "" });
     const { object } = createRoomObject();
-    const input = { appUserId, appUserImage: "", deliveryId: v7(), message: "from a hook", senderName: "hook" };
+    const input = { appUserId, appUserImage: "", deliveryId: v7(), message: HOOK_MESSAGE, senderName: "hook" };
     const message = await object.createWebhookMessage(input);
     await object.createWebhookMessage(input);
 
     expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
       {
         appUserId,
-        message: { id: message.id, message: "from a hook", roomId, userId: null },
+        message: { id: message.id, message: HOOK_MESSAGE, roomId, userId: null },
         threadRootId: null,
         type: AppNotificationType.Message,
       },
@@ -486,40 +496,16 @@ describe(RoomObject, () => {
     // A label is free text, so one shaped like a timestamp is written back as it was typed rather than as a Date
     const label = "1970-01-01T00:00:00Z";
     const poll = await object.createMessage(
-      {
-        message: JSON.stringify({
-          options: [
-            { id: optionId, label },
-            { id: otherOptionId, label: "a" },
-          ],
-          question: "question",
-          votes: {},
-        }),
-        type: MessageType.Poll,
-      },
+      { message: createPollBody(optionId, otherOptionId, label, {}), type: MessageType.Poll },
       actor,
     );
 
     expect((await object.votePoll({ id: poll.id, optionId }, otherActor))?.message).toBe(
-      JSON.stringify({
-        options: [
-          { id: optionId, label },
-          { id: otherOptionId, label: "a" },
-        ],
-        question: "question",
-        votes: { [otherUserId]: optionId },
-      }),
+      createPollBody(optionId, otherOptionId, label, { [otherUserId]: optionId }),
     );
 
     expect((await object.votePoll({ id: poll.id }, otherActor))?.message).toBe(
-      JSON.stringify({
-        options: [
-          { id: optionId, label },
-          { id: otherOptionId, label: "a" },
-        ],
-        question: "question",
-        votes: {},
-      }),
+      createPollBody(optionId, otherOptionId, label, {}),
     );
   });
 
@@ -530,17 +516,7 @@ describe(RoomObject, () => {
     const optionId = v7();
     const otherOptionId = v7();
     const poll = await object.createMessage(
-      {
-        message: JSON.stringify({
-          options: [
-            { id: optionId, label: "label" },
-            { id: otherOptionId, label: "a" },
-          ],
-          question: "question",
-          votes: {},
-        }),
-        type: MessageType.Poll,
-      },
+      { message: createPollBody(optionId, otherOptionId, "label", {}), type: MessageType.Poll },
       actor,
     );
 
@@ -599,7 +575,7 @@ describe(RoomObject, () => {
       appUserId: v7(),
       appUserImage: "",
       deliveryId: v7(),
-      message: "from a hook",
+      message: HOOK_MESSAGE,
     });
 
     await object.updateMessage({ id: message.id, message: mentioning(otherUserId) }, actor);
@@ -633,7 +609,7 @@ describe(RoomObject, () => {
   });
 
   // The send deletes the due row and writes its message in one transaction. The delete runs on the transaction's own
-  // Handle, So it is recorded there, and the scheduled messages it removed wake the reads that watch them
+  // Handle, so it is recorded there, and the scheduled messages it removed wake the reads that watch them
   test("sending a due scheduled message wakes a read of the scheduled messages it removed", async () => {
     expect.hasAssertions();
 
@@ -652,8 +628,8 @@ describe(RoomObject, () => {
   });
 
   // A cancel leaves its row as a tombstone that no read returns. A reschedule names a live row, so it cannot bring back
-  // A Cancelled one, since a sent message leaves the same tombstone and a revival would send it again. Putting the row
-  // Back Under its id, as a failed send does, revives it at a higher version, so a client holding the tombstone takes
+  // A cancelled one, since a sent message leaves the same tombstone and a revival would send it again. Putting the row
+  // Back under its id, as a failed send does, revives it at a higher version, so a client holding the tombstone takes
   // It as newer
   test("a cancelled scheduled message is a tombstone that a reschedule cannot revive, and putting it back revives it", async () => {
     expect.hasAssertions();
@@ -684,7 +660,7 @@ describe(RoomObject, () => {
   });
 
   // The due-send reads only live rows, so a cancelled scheduled message is never sent when it comes due, and its
-  // Sender's Index is told of the cancel once, not again by the alarm
+  // Sender's index is told of the cancel once, not again by the alarm
   test("the due-send skips a cancelled scheduled message", async () => {
     expect.hasAssertions();
 
@@ -703,7 +679,7 @@ describe(RoomObject, () => {
   });
 
   // The alarm removes a tombstone once the tombstone retention has passed, the age a client forgets its copy at. A
-  // Newer Tombstone is kept, so a reschedule of it still revives the row, and the alarm is armed for its expiry
+  // Newer tombstone is kept, so a reschedule of it still revives the row, and the alarm is armed for its expiry
   test("the alarm purges a scheduled message's tombstone past the tombstone retention, and keeps a newer one", async () => {
     expect.hasAssertions();
 
@@ -739,7 +715,7 @@ describe(RoomObject, () => {
   });
 
   // A member who leaves takes what they scheduled in the room with them, and their object drops its items for the room,
-  // So Nothing of theirs is sent there after they have left. The other members' scheduled messages are left as they
+  // So nothing of theirs is sent there after they have left. The other members' scheduled messages are left as they
   // Were
   test("a member who leaves the room takes their scheduled messages in it, and another member's stay", async () => {
     expect.hasAssertions();
@@ -961,7 +937,7 @@ describe(RoomObject, () => {
       }),
     };
     // The wave and the send are held in flight on purpose, and the check reads each write back before the write
-    // Returns, which a Held write cannot allow, so this test's room is not observed
+    // Returns, which a held write cannot allow, so this test's room is not observed
     const object = new RoomObject(createMockObjectState(roomId).ctx as unknown as DurableObjectState, environment);
     object.attachMember(userId, createOnlineStatus(userId));
     const first = await sendMessage(object, "first");
@@ -1241,9 +1217,7 @@ describe(RoomObject, () => {
 
     const { object, state } = createRoomObject();
     // The index refuses the first write and the first retry, so the second retry is the one it takes
-    getUserStub(userId)
-      .addSentMessage.mockRejectedValueOnce(new Error("The index is unreachable"))
-      .mockRejectedValueOnce(new Error("The index is unreachable"));
+    getUserStub(userId).addSentMessage.mockRejectedValueOnce(new Error(" ")).mockRejectedValueOnce(new Error(" "));
     const message = await sendMessage(object, "hello");
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS));
@@ -1289,7 +1263,7 @@ describe(RoomObject, () => {
     const { object } = createRoomObject();
     await object.attachMember(otherUserId, createOnlineStatus(otherUserId));
     await sendMessage(object, "hello");
-    getUserStub(userId).removeSentMessagesInRoom.mockRejectedValueOnce(new Error("The index is unreachable"));
+    getUserStub(userId).removeSentMessagesInRoom.mockRejectedValueOnce(new Error(" "));
 
     await expect(object.deleteAll([userId, otherUserId])).rejects.toThrowErrorMatchingInlineSnapshot(
       `[AggregateError: The room is kept, since 1 index or person removal(s) failed]`,
