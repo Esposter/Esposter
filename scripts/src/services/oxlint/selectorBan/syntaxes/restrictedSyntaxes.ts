@@ -2,9 +2,10 @@ import type { SelectorBanList } from "#src/models/oxlint/selectorBan/SelectorBan
 
 import { SCRIPT_FILES } from "#src/services/oxlint/selectorBan/constants";
 
-// The fields the server derives as counts. A role's count sits one level down, as `countsByTopRole[i].count`, and is
-// Named by the list it is an item of
-const SERVER_COUNT_FIELDS = ["commentCount", "likeCount", "memberCount"];
+// The read-time totals the server answers and no derived declaration holds, so the client never predicts them. The
+// Derived counts (`commentCount`, `likeCount`) are readonly on the view row, which the types refuse to write. A role's
+// Count sits one level down, as `countsByTopRole[i].count`, and is named by the list it is an item of
+const SERVER_COUNT_FIELDS = ["memberCount"];
 const SERVER_COUNT_ROLE_LIST = "countsByTopRole";
 const SERVER_COUNT_ROLE_FIELD = "count";
 

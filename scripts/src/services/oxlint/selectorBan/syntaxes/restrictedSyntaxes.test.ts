@@ -42,11 +42,11 @@ describe("restrictedSyntaxes", () => {
         source: "const escapeRegExp = (value: string) => RegExp(value);",
         violations: 1,
       },
-      { filePath: "serverCountStep.ts", name: "serverCountStep", source: "post.likeCount++;", violations: 1 },
+      { filePath: "serverCountStep.ts", name: "serverCountStep", source: "room.memberCount++;", violations: 1 },
       {
         filePath: "serverCountSetFromSum.ts",
         name: "serverCountSetFromSum",
-        source: "post.likeCount = post.likeCount + 1;",
+        source: "room.memberCount = room.memberCount + 1;",
         violations: 1,
       },
       {
@@ -58,7 +58,7 @@ describe("restrictedSyntaxes", () => {
       {
         filePath: "serverCountSetFromRead.ts",
         name: "serverCountSetFromRead",
-        source: "post.likeCount = count;",
+        source: "room.memberCount = count;",
         violations: 0,
       },
       {
