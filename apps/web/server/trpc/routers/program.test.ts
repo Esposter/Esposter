@@ -9,7 +9,8 @@ import { DANGLING_PROGRAM_BINDING_REASON } from "#server/services/program/consta
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createCallerFactory } from "#server/trpc/index";
-import { AUDIENCE_KEY_COLUMN, createAudienceSheet } from "#server/trpc/routers/createAudienceSheet.test";
+import { AUDIENCE_KEY_COLUMN } from "#server/trpc/routers/constants.test";
+import { createAudienceSheet } from "#server/trpc/routers/createAudienceSheet.test";
 import { createBoundProgram } from "#server/trpc/routers/createBoundProgram.test";
 import { createPublishedSurvey } from "#server/trpc/routers/createPublishedSurvey.test";
 import { createSurvey } from "#server/trpc/routers/createSurvey.test";

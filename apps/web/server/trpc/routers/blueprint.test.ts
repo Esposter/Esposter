@@ -23,12 +23,13 @@ describe("blueprintRouter", () => {
   let programCaller: DecorateRouterRecord<TRPCRouter["program"]>;
   let webpageCaller: DecorateRouterRecord<TRPCRouter["webpage"]>;
   const name = "name";
-  // GrapesJS project data, the content a Blueprint captured before the cutover still holds for a webpage entry
+  // GrapesJS project data, the content a captured Blueprint holds for a webpage entry
   const editorContent = { pages: [] };
+  const emptyProgramContent = { emailId: "", keyColumn: "", surveyId: "" };
   // Two program entries: the funnel binds the audience's created id through the audience entry's alias
   const wiredManifest: BlueprintResource = {
     entries: [
-      { content: { emailId: "", keyColumn: "", surveyId: "" }, key: "a", name: "a", type: ResourceType.Program },
+      { content: emptyProgramContent, key: "a", name: "a", type: ResourceType.Program },
       {
         content: { emailId: buildBlueprintEntryToken("a"), keyColumn: "", surveyId: "" },
         key: "b",
@@ -165,12 +166,7 @@ describe("blueprintRouter", () => {
 
     const childManifest: BlueprintResource = {
       entries: [
-        {
-          content: { emailId: "", keyColumn: "", surveyId: "" },
-          key: "a",
-          name: "{{parameter:a}}",
-          type: ResourceType.Program,
-        },
+        { content: emptyProgramContent, key: "a", name: "{{parameter:a}}", type: ResourceType.Program },
         {
           content: { emailId: buildBlueprintEntryToken("a"), keyColumn: "", surveyId: "" },
           key: "b",

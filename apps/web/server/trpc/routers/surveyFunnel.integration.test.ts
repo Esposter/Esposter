@@ -9,7 +9,8 @@ import { setupMockStorageBucket } from "#server/services/storage/setupMockStorag
 import { CLOSED_SURVEY_ERROR_REASON, INVALID_PARTICIPANT_TOKEN_ERROR_REASON } from "#server/services/survey/constants";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createCallerFactory } from "#server/trpc/index";
-import { AUDIENCE_KEY_COLUMN, createAudienceSheet } from "#server/trpc/routers/createAudienceSheet.test";
+import { AUDIENCE_KEY_COLUMN } from "#server/trpc/routers/constants.test";
+import { createAudienceSheet } from "#server/trpc/routers/createAudienceSheet.test";
 import { createPublishedSurvey } from "#server/trpc/routers/createPublishedSurvey.test";
 import { createSurveyDocumentWith } from "#server/trpc/routers/createSurveyDocumentWith.test";
 import { createSurveyResponse } from "#server/trpc/routers/createSurveyResponse.test";

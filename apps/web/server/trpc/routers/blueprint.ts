@@ -3,15 +3,12 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { captureBlueprint } from "#server/services/blueprint/captureBlueprint";
 import { deployBlueprint } from "#server/services/blueprint/deployBlueprint";
-import { getInvalidBlueprintError } from "#server/services/blueprint/getInvalidBlueprintError";
-import { readResourceContent } from "#server/services/resource/readResourceContent";
 import { router } from "#server/trpc/index";
 import { createResourceProcedures } from "#server/trpc/procedure/resource/createResourceProcedures";
 import { getOwnerProcedure } from "#server/trpc/procedure/resource/getOwnerProcedure";
 import { standardAuthedProcedure } from "#server/trpc/procedure/standardAuthedProcedure";
 import { captureBlueprintInputSchema } from "#shared/models/db/blueprint/CaptureBlueprintInput";
 import { deployBlueprintInputSchema } from "#shared/models/db/blueprint/DeployBlueprintInput";
-import { blueprintResourceSchema } from "#shared/models/resource/blueprint/BlueprintResource";
 import { McpScope, ResourceType } from "@esposter/db-schema";
 
 export const blueprintRouter = router({
@@ -35,10 +32,7 @@ export const blueprintRouter = router({
         scope: McpScope.Resources,
       },
     })
-    .mutation<BlueprintDeployment[]>(async ({ ctx, input: { parameterValues } }) => {
-      const content = await readResourceContent(blueprintResourceSchema, ctx.resource.id);
-      if (content === undefined) throw getInvalidBlueprintError("cannot deploy blueprint without content");
-
-      return deployBlueprint(ctx, content, parameterValues);
-    }),
+    .mutation<BlueprintDeployment[]>(({ ctx, input: { parameterValues } }) =>
+      deployBlueprint(ctx, ctx.resource.id, parameterValues),
+    ),
 });

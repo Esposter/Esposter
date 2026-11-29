@@ -101,7 +101,7 @@ describe(useBookmarkStore, () => {
     expect.hasAssertions();
 
     const { promise: readResponse, resolve: completeRead } = Promise.withResolvers<ReadBookmark[]>();
-    trpcMsw.bookmark.readBookmarks.query(() => readResponse);
+    trpcMsw.bookmark.readBookmarks.query(async () => ({ items: await readResponse, nextCursor: "" }));
     let toggleCount = 0;
     trpcMsw.bookmark.toggleBookmark.mutation(() => {
       toggleCount += 1;
@@ -125,7 +125,7 @@ describe(useBookmarkStore, () => {
   test("does not list a bookmark a read answers as removed", async () => {
     expect.hasAssertions();
 
-    trpcMsw.bookmark.readBookmarks.query(() => [createReadBookmark(1, epoch)]);
+    trpcMsw.bookmark.readBookmarks.query(() => ({ items: [createReadBookmark(1, epoch)], nextCursor: "" }));
     const bookmarkStore = useBookmarkStore();
     const { displayBookmarks } = storeToRefs(bookmarkStore);
     const { readBookmarks } = bookmarkStore;
@@ -139,7 +139,10 @@ describe(useBookmarkStore, () => {
   test("draws a bookmark a read answers unavailable with the link fields the read joined in", async () => {
     expect.hasAssertions();
 
-    trpcMsw.bookmark.readBookmarks.query(() => [{ ...createReadBookmark(0), isAvailable: false }]);
+    trpcMsw.bookmark.readBookmarks.query(() => ({
+      items: [{ ...createReadBookmark(0), isAvailable: false }],
+      nextCursor: "",
+    }));
     const bookmarkStore = useBookmarkStore();
     const { displayBookmarks } = storeToRefs(bookmarkStore);
     const { readBookmarks } = bookmarkStore;

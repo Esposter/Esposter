@@ -48,7 +48,7 @@ describe("bookmarkRouter", () => {
 
   // A read's live rows as the dock draws them
   const readLinks = async (bookmarkCaller: DecorateRouterRecord<TRPCRouter["bookmark"]> = caller) =>
-    (await bookmarkCaller.readBookmarks())
+    (await bookmarkCaller.readBookmarks({})).items
       .filter(({ deletedAt }) => deletedAt === null)
       .map((bookmark) => toLink(bookmark));
 
@@ -144,7 +144,7 @@ describe("bookmarkRouter", () => {
 
     await caller.toggleBookmark({ path, title });
     const removedBookmark = await caller.toggleBookmark({ path, title });
-    const tombstones = await caller.readBookmarks();
+    const { items: tombstones } = await caller.readBookmarks({});
     const revivedBookmark = await caller.toggleBookmark({ path, title });
 
     expect(removedBookmark.deletedAt).not.toBeNull();

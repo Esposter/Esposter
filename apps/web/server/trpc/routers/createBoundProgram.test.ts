@@ -3,7 +3,8 @@ import type { ProgramResource } from "#shared/models/resource/program/ProgramRes
 import type { ResourceInResource } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { AUDIENCE_KEY_COLUMN, createAudienceSheet } from "#server/trpc/routers/createAudienceSheet.test";
+import { AUDIENCE_KEY_COLUMN } from "#server/trpc/routers/constants.test";
+import { createAudienceSheet } from "#server/trpc/routers/createAudienceSheet.test";
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { describe } from "vitest";
 

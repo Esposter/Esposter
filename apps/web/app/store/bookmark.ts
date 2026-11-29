@@ -6,6 +6,7 @@ import type { BookmarkInApp } from "@esposter/db-schema";
 import { compareCreatedAt } from "#shared/util/date/compareCreatedAt";
 import { bookmarkTable } from "#src/services/bookmark/overlay/constants";
 import { getToggleBookmarkEntry } from "#src/services/bookmark/overlay/getToggleBookmarkEntry";
+import { readAllResourcePages } from "#src/services/resource/readAllResourcePages";
 import { createArrival } from "#src/services/shared/overlay/createArrival";
 import { useNotificationStore } from "#src/store/notification";
 import { useOverlayStore } from "#src/store/overlay";
@@ -32,15 +33,18 @@ export const useBookmarkStore = defineStore("bookmark", () => {
       }),
   );
   const bookmarkPaths = computed(() => new Set(displayBookmarks.value.map(({ path }) => path)));
-  const { read: readBookmarks } = useCachedRead(() => $trpc.bookmark.readBookmarks.query(), {
-    onError: createErrorNotification,
-    onSuccess: (readBookmarkRows) => {
-      for (const { isAvailable, mark, ...bookmarkRow } of readBookmarkRows) {
-        pathBookmarkLinkMap.value.set(bookmarkRow.path, { isAvailable, mark });
-        arrive(bookmarkTable, bookmarkRow);
-      }
+  const { read: readBookmarks } = useCachedRead(
+    () => readAllResourcePages((cursor) => $trpc.bookmark.readBookmarks.query({ cursor })),
+    {
+      onError: createErrorNotification,
+      onSuccess: (readBookmarkRows) => {
+        for (const { isAvailable, mark, ...bookmarkRow } of readBookmarkRows) {
+          pathBookmarkLinkMap.value.set(bookmarkRow.path, { isAvailable, mark });
+          arrive(bookmarkTable, bookmarkRow);
+        }
+      },
     },
-  });
+  );
   const toggleBookmark = (input: ToggleBookmarkInput) => {
     // A bookmark made here names the page the reader is on, which they reach, so it is drawn available with its mark
     // Until a read says otherwise

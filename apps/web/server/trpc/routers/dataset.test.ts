@@ -8,6 +8,7 @@ import { insertSurveyResponses } from "#server/services/survey/insertSurveyRespo
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createCallerFactory } from "#server/trpc/index";
+import { CSV_SHEET_SETTINGS } from "#server/trpc/routers/constants.test";
 import { createPageDocument } from "#server/trpc/routers/createPageDocument.test";
 import { createPublishedSurvey } from "#server/trpc/routers/createPublishedSurvey.test";
 import { createSurveyDocumentWith } from "#server/trpc/routers/createSurveyDocumentWith.test";
@@ -19,7 +20,6 @@ import { surveyRouter } from "#server/trpc/routers/survey";
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { StringColumn } from "#shared/models/resource/sheet/column/StringColumn";
-import { CsvDelimiter } from "#shared/models/resource/sheet/csv/CsvDelimiter";
 import { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSourceType";
 import { Row } from "#shared/models/resource/sheet/datasource/Row";
 import { DatabaseEntityType } from "@esposter/db-schema";
@@ -64,7 +64,7 @@ describe("datasetRouter", () => {
         metadata: { dataSourceType: DataSourceType.Csv, importedAt: new Date(0), name, size: 0 },
         rows,
       },
-      settings: { configuration: { delimiter: CsvDelimiter.Comma }, type: DataSourceType.Csv },
+      settings: CSV_SHEET_SETTINGS,
     };
     await sheetCaller.saveResourceContent({ content, contentVersion: 0, id: newResource.id });
     return newResource;
@@ -166,7 +166,7 @@ describe("datasetRouter", () => {
     const dataset = await caller.readDataset({ id: newSurvey.id, type: DatasetProviderType.SurveyResponses });
 
     expect(dataset.columns).toStrictEqual([
-      { name: "submittedAt_", title: "Submitted", type: ColumnType.Date },
+      { ...submittedAtColumn, name: "submittedAt_" },
       { name: SurveyResponseDatasetColumnName.SubmittedAt, type: ColumnType.String },
     ]);
     expect(dataset.rows).toStrictEqual([

@@ -2,15 +2,18 @@
    entry's content names an earlier entry's id */
 import type { AuthedContext } from "#server/models/auth/AuthedContext";
 import type { BlueprintDeployment } from "#shared/models/resource/blueprint/BlueprintDeployment";
-import type { BlueprintResource } from "#shared/models/resource/blueprint/BlueprintResource";
+import type { ResourceInResource } from "@esposter/db-schema";
 
+import { getInvalidBlueprintError } from "#server/services/blueprint/getInvalidBlueprintError";
 import { sortBlueprintEntriesTopologically } from "#server/services/blueprint/sortBlueprintEntriesTopologically";
 import { substituteBlueprintEntryAliasTokens } from "#server/services/blueprint/substituteBlueprintEntryAliasTokens";
 import { validateBlueprintEntries } from "#server/services/blueprint/validateBlueprintEntries";
 import { validateBlueprintParameterValues } from "#server/services/blueprint/validateBlueprintParameterValues";
 import { createResourceRow } from "#server/services/resource/createResourceRow";
+import { readResourceContent } from "#server/services/resource/readResourceContent";
 import { saveResourceContent } from "#server/services/resource/saveResourceContent";
 import { withResourceRollback } from "#server/services/resource/withResourceRollback";
+import { blueprintResourceSchema } from "#shared/models/resource/blueprint/BlueprintResource";
 import { mapBlueprintEntryContentStrings } from "#shared/services/resource/blueprint/mapBlueprintEntryContentStrings";
 import { substituteBlueprintParameterTokens } from "#shared/services/resource/blueprint/substituteBlueprintParameterTokens";
 
@@ -19,9 +22,12 @@ import { substituteBlueprintParameterTokens } from "#shared/services/resource/bl
 // The rows and blobs it already created — a best-effort rollback rather than a transaction
 export const deployBlueprint = async (
   ctx: AuthedContext,
-  blueprint: BlueprintResource,
+  id: ResourceInResource["id"],
   parameterValues: Record<string, string>,
 ): Promise<BlueprintDeployment[]> => {
+  const blueprint = await readResourceContent(blueprintResourceSchema, id);
+  if (blueprint === undefined) throw getInvalidBlueprintError("cannot deploy blueprint without content");
+
   // Deploy-time values override the manifest defaults, so an omitted parameter still resolves to its default
   const resolvedParameters = new Map([
     ...blueprint.parameters.map(({ defaultValue, key }) => [key, defaultValue] as const),
