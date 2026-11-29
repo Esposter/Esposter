@@ -63,7 +63,7 @@ A system is reached through a screen when the screen kind it opens by has one wa
 
 ## Classifying
 
-Every open roadmap item sits under its phase's heading in the Genshin roadmap, every Genshin change names its phase in its metadata, and a compute item takes the phase of the area it measures. The classification question is one: which phase's gate fails without this unit. A unit that spans two gates is split along the gate: the tasks of a change that hold another phase than the change's say so with the `[phase <n>]` marker, and an arguable unit takes the lower of its two candidates.
+Every open roadmap item sits under its phase's heading in the Genshin roadmap, every Genshin change names its phase in its metadata, and a compute item takes the phase of the area it measures. A unit that spans two gates is split along the gate: the tasks of a change that hold another phase than the change's say so with the `[phase <n>]` marker, and an arguable unit takes the lower of its two candidates.
 
 ## The progress report
 
