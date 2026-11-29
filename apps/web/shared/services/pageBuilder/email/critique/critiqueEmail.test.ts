@@ -23,6 +23,7 @@ import {
   TEST_LIGHT_VALUE,
   TEST_VALUE_COLOR_MAP,
 } from "#shared/services/pageBuilder/critique/constants.test";
+import { EMAIL_HEADING_NODE_TYPE } from "#shared/services/pageBuilder/email/critique/constants";
 import { critiqueEmail } from "#shared/services/pageBuilder/email/critique/critiqueEmail";
 import { MjmlNodeType } from "mjml-blocks";
 import { describe, expect, test } from "vitest";
@@ -43,14 +44,14 @@ const createHeadingText = (id: string, headings: MjmlRichText[]): MjmlTextNode =
 const createHeading = (level: number, text: string): MjmlRichText => ({
   attrs: { level },
   content: text ? [{ text, type: "text" }] : [],
-  type: "heading",
+  type: EMAIL_HEADING_NODE_TYPE,
 });
 const createColumn = (children: ColumnChild[], backgroundColor?: string): MjmlColumnNode => ({
   props: { children, id: TEST_OTHER_ID, ...(backgroundColor && { "background-color": backgroundColor }) },
   type: MjmlNodeType.Column,
 });
-const createSection = (children: ColumnChild[]): MjmlSectionNode => ({
-  props: { children: [createColumn(children)], id: TEST_THIRD_ID },
+const createSection = (children: ColumnChild[], backgroundColor?: string): MjmlSectionNode => ({
+  props: { children: [createColumn(children, backgroundColor)], id: TEST_THIRD_ID },
   type: MjmlNodeType.Section,
 });
 const createDocument = (content: MjmlSectionNode[]): EmailDocumentInput => ({
@@ -145,6 +146,35 @@ describe(critiqueEmail, () => {
     ]);
   });
 
+  test("a heading of spaces is reported as empty", () => {
+    expect.hasAssertions();
+
+    const document = createDocument([
+      createSection([createHeadingText(TEST_ID, [createHeading(TEST_HEADING_LEVEL_ONE, " ")])]),
+    ]);
+
+    expect(critiqueEmail(document, { readColor })).toStrictEqual<CritiqueFinding[]>([
+      { kind: CritiqueFindingKind.EmptyHeading, nodeId: TEST_ID },
+    ]);
+  });
+
+  test("a background attribute of spaces is no background, so its text is checked against the one it inherits", () => {
+    expect.hasAssertions();
+
+    const document = createDocument([
+      {
+        props: {
+          "background-color": TEST_DARK_VALUE,
+          children: [createColumn([createText(TEST_ID, TEST_LIGHT_VALUE)], " ")],
+          id: TEST_THIRD_ID,
+        },
+        type: MjmlNodeType.Section,
+      },
+    ]);
+
+    expect(critiqueEmail(document, { readColor })).toStrictEqual([]);
+  });
+
   test("low-contrast text is reported with its node", () => {
     expect.hasAssertions();
 
@@ -158,15 +188,7 @@ describe(critiqueEmail, () => {
   test("text at exactly 4.5 to 1 is not reported", () => {
     expect.hasAssertions();
 
-    const document = createDocument([
-      {
-        props: {
-          children: [createColumn([createText(TEST_ID, TEST_EXACT_RATIO_VALUE)], TEST_BLACK_VALUE)],
-          id: TEST_THIRD_ID,
-        },
-        type: MjmlNodeType.Section,
-      },
-    ]);
+    const document = createDocument([createSection([createText(TEST_ID, TEST_EXACT_RATIO_VALUE)], TEST_BLACK_VALUE)]);
 
     expect(critiqueEmail(document, { readColor })).toStrictEqual([]);
   });
@@ -174,15 +196,7 @@ describe(critiqueEmail, () => {
   test("text is checked against its column background", () => {
     expect.hasAssertions();
 
-    const document = createDocument([
-      {
-        props: {
-          children: [createColumn([createText(TEST_ID, TEST_LIGHT_VALUE)], TEST_DARK_VALUE)],
-          id: TEST_THIRD_ID,
-        },
-        type: MjmlNodeType.Section,
-      },
-    ]);
+    const document = createDocument([createSection([createText(TEST_ID, TEST_LIGHT_VALUE)], TEST_DARK_VALUE)]);
 
     expect(critiqueEmail(document, { readColor })).toStrictEqual([]);
   });

@@ -2,7 +2,7 @@
 import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
 import { TEST_ID, TEST_LABEL } from "#shared/services/pageBuilder/constants.test";
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailNodeSchema";
+import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";

@@ -4,7 +4,7 @@ import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { DEVICE_WIDTH_MAP } from "#shared/services/pageBuilder/constants";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT } from "#shared/services/pageBuilder/constants.test";
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailNodeSchema";
+import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import PageBuilderCanvas from "#src/components/PageBuilder/Canvas/Index.vue";

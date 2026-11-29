@@ -6,7 +6,7 @@ import type { MjmlNode, MjmlRootProps } from "mjml-blocks";
 import { checkEmailLink } from "#shared/services/pageBuilder/email/critique/checkEmailLink";
 import { checkEmailTextContrast } from "#shared/services/pageBuilder/email/critique/checkEmailTextContrast";
 import { getEmailBackground } from "#shared/services/pageBuilder/email/critique/getEmailBackground";
-import { emailNodeChildren } from "#shared/services/pageBuilder/email/emailNodeChildren";
+import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
 import { getBlockSlots } from "vue-block-editor-headless";
 
 // Each node's own findings before those of its children, so the list reads in document order. The background passed
@@ -23,7 +23,7 @@ export const critiqueEmailNodes = (
     return [
       ...checkEmailLink(node),
       ...checkEmailTextContrast(node, background, attributes, readColor),
-      ...Object.values(getBlockSlots(emailNodeChildren, node)).flatMap((slotNodes) =>
+      ...Object.values(getBlockSlots(emailRegistry.children, node)).flatMap((slotNodes) =>
         critiqueEmailNodes(slotNodes, background, attributes, readColor),
       ),
     ];

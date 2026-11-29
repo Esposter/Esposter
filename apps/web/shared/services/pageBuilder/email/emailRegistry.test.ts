@@ -1,4 +1,5 @@
-import { emailBodyChildrenSchema, emailNodeSchema } from "#shared/services/pageBuilder/email/emailNodeSchema";
+import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
+import { emailNodeSchema } from "#shared/services/pageBuilder/email/emailNodeSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";

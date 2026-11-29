@@ -13,14 +13,16 @@ import { emailSurveyInviteType } from "#shared/services/pageBuilder/email/emailS
 import { getSurveyInviteUrl } from "#shared/services/pageBuilder/getSurveyInviteUrl";
 import { describe, expect, test } from "vitest";
 
+const createSurveyInvite = (label: string): EmailSurveyInviteNode => ({
+  props: { id: TEST_ID, label, surveyId: TEST_SURVEY_ID },
+  type: EmailNodeType.SurveyInvite,
+});
+
 describe("emailSurveyInviteType", () => {
   test("recipient clicks an invite in a sent email", () => {
     expect.hasAssertions();
 
-    const surveyInvite: EmailSurveyInviteNode = {
-      props: { id: TEST_ID, label: TEST_LABEL, surveyId: TEST_SURVEY_ID },
-      type: EmailNodeType.SurveyInvite,
-    };
+    const surveyInvite = createSurveyInvite(TEST_LABEL);
 
     expect(emailSurveyInviteType.render(surveyInvite, {}, TEST_CONTEXT)).toStrictEqual({
       attributes: {
@@ -35,10 +37,7 @@ describe("emailSurveyInviteType", () => {
   test("label with markup characters in an email", () => {
     expect.hasAssertions();
 
-    const surveyInvite: EmailSurveyInviteNode = {
-      props: { id: TEST_ID, label: "<b>&", surveyId: TEST_SURVEY_ID },
-      type: EmailNodeType.SurveyInvite,
-    };
+    const surveyInvite = createSurveyInvite("<b>&");
 
     expect(emailSurveyInviteType.render(surveyInvite, {}, TEST_CONTEXT).content).toBe("&lt;b&gt;&amp;");
   });

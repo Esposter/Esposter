@@ -1,7 +1,7 @@
 import type { MjmlNode, MjmlRootProps } from "mjml-blocks";
 
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { ALL_ATTRIBUTES_KEY } from "mjml-blocks";
+import { getRootAttributeValue } from "#shared/services/pageBuilder/email/getRootAttributeValue";
 import { getBlockPropValue, getBlockTypeDefinition } from "vue-block-editor-headless";
 
 // The value an email node's attribute resolves to, in MJML's order: the node's own prop, then the root's mj-attributes
@@ -15,8 +15,7 @@ export const getEmailAttributeValue = (
   if (typeof own === "string") return own;
 
   return (
-    rootAttributes?.[node.type]?.[attribute] ??
-    rootAttributes?.[ALL_ATTRIBUTES_KEY]?.[attribute] ??
+    getRootAttributeValue(rootAttributes, node.type, attribute) ??
     getBlockTypeDefinition(emailRegistry, node.type)?.defaultAttributes[attribute]
   );
 };

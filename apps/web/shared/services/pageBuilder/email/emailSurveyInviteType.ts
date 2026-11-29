@@ -4,10 +4,8 @@ import type { MjmlBlockTypeDefinition } from "mjml-blocks";
 
 import { EmailNodeType } from "#shared/models/pageBuilder/EmailNodeType";
 import { SURVEY_INVITE_BUTTON_COLOR } from "#shared/services/pageBuilder/constants";
-import {
-  emailSurveyInviteFormSchema,
-  emailSurveyInvitePropsSchema,
-} from "#shared/services/pageBuilder/email/emailSurveyInviteSchemas";
+import { emailSurveyInviteFormSchema } from "#shared/services/pageBuilder/email/emailSurveyInviteFormSchema";
+import { emailSurveyInvitePropsSchema } from "#shared/services/pageBuilder/email/emailSurveyInvitePropsSchema";
 import { getSurveyInviteUrl } from "#shared/services/pageBuilder/getSurveyInviteUrl";
 import { escapeAttribute, escapeText } from "@esposter/shared";
 

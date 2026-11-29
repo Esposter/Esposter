@@ -1,7 +1,7 @@
 import type { EmailSurveyInviteNode } from "#shared/models/pageBuilder/EmailSurveyInviteNode";
 
 import { EmailNodeType } from "#shared/models/pageBuilder/EmailNodeType";
-import { emailSurveyInvitePropsSchema } from "#shared/services/pageBuilder/email/emailSurveyInviteSchemas";
+import { emailSurveyInvitePropsSchema } from "#shared/services/pageBuilder/email/emailSurveyInvitePropsSchema";
 import { createMjmlNodeBranch } from "mjml-blocks";
 import { z } from "zod";
 
