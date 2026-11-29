@@ -64,7 +64,8 @@ export const regenerateProgramParticipantTokens = async (
             ),
           ),
       ]);
-      const landedIds = new Set(participantRows.map(({ id }) => id));
+      const landedIds = new Set<ProgramParticipantInResource["id"]>();
+      for (const { id } of participantRows) landedIds.add(id);
       return regenerated.filter(({ id }) => landedIds.has(id)).map(({ id, token }) => ({ id, token }));
     }),
     PROGRAM_PARTICIPANT_WRITE_CONCURRENCY,
