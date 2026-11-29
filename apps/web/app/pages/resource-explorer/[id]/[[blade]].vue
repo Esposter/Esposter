@@ -3,8 +3,10 @@ import { PageMarkType } from "#shared/models/app/PageMarkType";
 import { ResourceBladeType } from "#src/models/resource/ResourceBladeType";
 import { parseResourceBlade } from "#src/services/resource/parseResourceBlade";
 import { checkIsUuidRouteId } from "#src/services/router/checkIsUuidRouteId";
+import { createEntityNotFoundError } from "#src/services/shared/error/createEntityNotFoundError";
 import { useResourceStore } from "#src/store/resource/index";
 import { getRouteParam } from "#src/util/router/getRouteParam";
+import { DatabaseEntityType } from "@esposter/db-schema";
 import { checkIsBlankText } from "@esposter/shared";
 
 // Key by id only so switching blades reuses this page (the left resource list stays mounted instead of refetching);
@@ -26,7 +28,7 @@ const { clearResource, reloadResource } = resourceStore;
 const { isPending: isReadPending, readResource } = useReadOpenResource();
 const isPending = computed(() => isReadPending.value || isReloadPending.value);
 await readResource();
-if (!resource.value) throw createError({ status: 404, statusText: "Resource not found" });
+if (!resource.value) throw createEntityNotFoundError(DatabaseEntityType.Resource, id);
 const routeBlade = computed(() => {
   const blade = getRouteParam(route.params, "blade");
   return checkIsBlankText(blade) ? ResourceBladeType.Overview : blade;
