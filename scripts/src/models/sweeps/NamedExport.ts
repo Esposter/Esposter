@@ -1,4 +1,6 @@
+import type { NamedExportKind } from "#src/models/sweeps/NamedExportKind";
+
 export interface NamedExport {
-  kind: string;
+  kind: NamedExportKind;
   name: string;
 }
