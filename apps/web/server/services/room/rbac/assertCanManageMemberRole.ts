@@ -18,5 +18,5 @@ export const assertCanManageMemberRole = async (
   assertCanManageRole(actor, rolePosition);
 
   const targetAuthority = await getRoomMemberAuthority(db, userId, roomId);
-  if (!checkIsMemberManageable(actor, targetAuthority)) throw new TRPCError({ code: "UNAUTHORIZED" });
+  if (!checkIsMemberManageable(actor, targetAuthority)) throw new TRPCError({ code: "FORBIDDEN" });
 };

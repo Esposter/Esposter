@@ -208,7 +208,7 @@ describe("roomRouter", () => {
     const strangerRoomCaller = await createStrangerRoomCaller();
 
     await expect(strangerRoomCaller.readRooms({ roomId: newRoom.id })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -293,7 +293,7 @@ describe("roomRouter", () => {
 
     await expect(
       memberRoomCaller.generateProfileImageUploadUrl({ ...imageUpload, roomId: newRoom.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   // The rename line is drawn in the room's own voice, so the server writes it with the rename rather than trusting a
@@ -491,7 +491,7 @@ describe("roomRouter", () => {
     const id = v7();
 
     await expect(roomCaller.updateRoom({ id, name })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -503,7 +503,7 @@ describe("roomRouter", () => {
     const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
 
     await expect(memberRoomCaller.updateRoom({ id: newRoom.id, name })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -1355,7 +1355,7 @@ describe("roomRouter", () => {
 
     await expect(
       strangerRoomCaller.readUsersByIds({ roomId: newRoom.id, userIds: [userId] }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   // A room with no one to read still answers its refresh: an empty list reads no user, and the membership check ahead

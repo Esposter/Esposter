@@ -441,7 +441,7 @@ describe("messageRouter", () => {
 
     await expect(
       memberCaller.updateMessage({ id: messageId, message: updatedText, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
     expect(roomObject.updateMessage).not.toHaveBeenCalled();
   });
 
@@ -762,7 +762,7 @@ describe("messageRouter", () => {
 
     await expect(
       messageCaller.forwardMessage({ id: messageId, message: text, roomId, roomIds: [otherRoom.id] }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
     expect(roomObject.createMessage).not.toHaveBeenCalled();
   });
 

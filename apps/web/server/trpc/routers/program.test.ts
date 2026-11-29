@@ -242,7 +242,7 @@ describe("programRouter", () => {
       createCallerFactory(programRouter)(await createMockContext(otherUserAuthSession)).generateProgramParticipants({
         id: program.id,
       }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("fails read status with wrong user", async () => {
@@ -255,7 +255,7 @@ describe("programRouter", () => {
       createCallerFactory(programRouter)(await createMockContext(otherUserAuthSession)).readProgramStatus({
         id: program.id,
       }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("reads status joining participants against responses", async () => {

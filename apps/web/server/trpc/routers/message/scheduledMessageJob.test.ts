@@ -251,7 +251,7 @@ describe("scheduledMessageJobRouter", () => {
 
     await expect(
       nonMemberScheduledMessageJobCaller.scheduleReminder({ roomId, runAt, text }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
     expect(userObject.addReminder).not.toHaveBeenCalled();
   });
 });

@@ -172,7 +172,7 @@ const baseMessageRouter = router({
     .meta({ staticReason: "It removes blobs no message names, so no reader shows what it deletes" })
     .mutation<void>(async ({ ctx, input: { files, roomId } }) => {
       for (const { id, token } of files)
-        if (!checkIsUploadFileTokenValid(ctx.user.id, roomId, id, token)) throw new TRPCError({ code: "UNAUTHORIZED" });
+        if (!checkIsUploadFileTokenValid(ctx.user.id, roomId, id, token)) throw new TRPCError({ code: "FORBIDDEN" });
 
       await publishBlobDeletion(StorageBucket.MessageAssets, getFilesBlobNames(roomId, files)).match(
         noop,

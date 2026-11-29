@@ -22,6 +22,6 @@ describe(assertIsMember, () => {
 
     await expect(
       assertIsMember({ db: getMockContext().db, user: getMockSession().user }, [getRoomId(), v7()]),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 });

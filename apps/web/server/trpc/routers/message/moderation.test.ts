@@ -129,7 +129,7 @@ describe("moderationRouter", () => {
   );
 
   // A ban that only deletes the membership row is undone by the link the member still holds. The rejection
-  // Names the condition rather than being a bare UNAUTHORIZED, because it is one the caller can act on —
+  // Names the condition rather than being a bare FORBIDDEN, because it is one the caller can act on —
   // Retrying the link is the one thing that will never work
   test(`executeAdminAction ${AdminActionType.CreateBan} answers the member's join through an invite like an unknown link`, async () => {
     expect.hasAssertions();
@@ -156,7 +156,7 @@ describe("moderationRouter", () => {
 
     await expect(
       memberCaller.executeAdminAction({ roomId, targetUserId: ownerId, type: AdminActionType.CreateBan }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test(`executeAdminAction ${AdminActionType.KickFromRoom} leaves the membership as a tombstone at a higher version`, async () => {
@@ -572,7 +572,7 @@ describe("moderationRouter", () => {
     ],
     [RoomPermission.KickMembers, "createModerationNote", writeNote],
     [RoomPermission.KickMembers, "readModerationNotes", readNotes],
-  ])("member without %s permission cannot %s — throws UNAUTHORIZED", async (_permission, _procedureName, moderate) => {
+  ])("member without %s permission cannot %s — throws FORBIDDEN", async (_permission, _procedureName, moderate) => {
     expect.hasAssertions();
 
     // A separate target, because moderating yourself is rejected before any permission is read
@@ -581,7 +581,7 @@ describe("moderationRouter", () => {
     const memberCaller = await createMockOtherUserCaller(moderationRouter, mockContext.db, member);
 
     await expect(moderate(memberCaller, target.id)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -592,7 +592,7 @@ describe("moderationRouter", () => {
     [RoomPermission.KickMembers, "createModerationNote", writeNote],
     [RoomPermission.KickMembers, "readModerationNotes", readNotes],
   ])(
-    "isManageable: %s cannot %s against a member at equal position — throws UNAUTHORIZED",
+    "isManageable: %s cannot %s against a member at equal position — throws FORBIDDEN",
     async (permission, _procedureName, moderate) => {
       expect.hasAssertions();
 
@@ -601,7 +601,7 @@ describe("moderationRouter", () => {
       const actorCaller = await createMockOtherUserCaller(moderationRouter, mockContext.db, actor);
 
       await expect(moderate(actorCaller, target.id)).rejects.toThrowErrorMatchingInlineSnapshot(
-        `[TRPCError: UNAUTHORIZED]`,
+        `[TRPCError: FORBIDDEN]`,
       );
     },
   );

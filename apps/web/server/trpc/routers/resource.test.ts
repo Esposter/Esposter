@@ -621,9 +621,9 @@ describe("resourceRouter", () => {
 
     await expect(
       callAgentTool("resource_readCritique", { id: otherUserResource.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: FORBIDDEN]`);
     await expect(callAgentTool("resource_readCritique", { id: v7() })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[Error: UNAUTHORIZED]`,
+      `[Error: FORBIDDEN]`,
     );
   });
 
@@ -1055,7 +1055,7 @@ describe("resourceRouter", () => {
     await caller.deleteResources({ ids: [dashboardResource.id] });
 
     await expect(caller.readResource({ id: dashboardResource.id })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -1324,7 +1324,7 @@ describe("resourceRouter", () => {
     const otherUserResource = await otherUserCaller.createResource({ name });
 
     await expect(caller.readSnapshotHistory({ id: otherUserResource.id })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -1336,7 +1336,7 @@ describe("resourceRouter", () => {
 
     await expect(
       caller.restoreSnapshotVersion({ channel: SnapshotChannel.Published, id: otherUserResource.id, version: 1 }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("purges a binned resource for good", async () => {
@@ -1705,14 +1705,14 @@ describe("resourceRouter", () => {
     const otherUserResource = await otherUserCaller.createResource({ name });
 
     await expect(caller.readResourceContent({ id: otherUserResource.id })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
     await expect(
       caller.updateResourceContent({
         id: otherUserResource.id,
         operations: [{ op: JsonPatchOperationType.Add, path: "", value: { items: [] } }],
       }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   // The write's entry is the one the store issues, and the cross-check reads the rows the write names against the keys

@@ -13,6 +13,6 @@ export const requireOwnedResource = async (
   isDeletedOnly = false,
 ): Promise<ResourceInResource> => {
   const resource = await readOwnedResource(ctx, id, type, isDeletedOnly);
-  if (!resource) throw new TRPCError({ code: "UNAUTHORIZED" });
+  if (!resource) throw new TRPCError({ code: "FORBIDDEN" });
   return resource;
 };

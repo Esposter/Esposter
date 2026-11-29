@@ -69,12 +69,12 @@ describe("webhookRouter", () => {
     );
   });
 
-  // Unauthorized rather than not-found, so a caller cannot probe which room ids exist by the code it gets back
+  // Forbidden rather than not-found, so a caller cannot probe which room ids exist by the code it gets back
   test("fails create with an unknown room id", async () => {
     expect.hasAssertions();
 
     await expect(webhookCaller.createWebhook({ name, roomId: v7() })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -85,7 +85,7 @@ describe("webhookRouter", () => {
     const memberWebhookCaller = await createMockCaller(webhookRouter, memberAuthSession);
 
     await expect(memberWebhookCaller.createWebhook({ name, roomId })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -137,7 +137,7 @@ describe("webhookRouter", () => {
 
     await expect(
       memberWebhookCaller.updateWebhook({ id: newWebhook.id, name: updatedName, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("regenerates the credential, answering the new one and storing only its hash", async () => {
@@ -162,7 +162,7 @@ describe("webhookRouter", () => {
 
     await expect(
       memberWebhookCaller.regenerateToken({ id: newWebhook.id, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   // The webhook and the app user it posts as are kept as tombstones, so a read that answers before the delete cannot
@@ -217,7 +217,7 @@ describe("webhookRouter", () => {
 
     await expect(
       memberWebhookCaller.deleteWebhook({ id: newWebhook.id, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("reads app users by ids", async () => {
@@ -249,7 +249,7 @@ describe("webhookRouter", () => {
 
     await expect(
       nonMemberWebhookCaller.readAppUsers({ ids: [newWebhook.userId], roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   // Each webhook write's optimistic entry shows every row its answer names, checked against the seeded state

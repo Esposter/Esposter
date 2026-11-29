@@ -19,5 +19,5 @@ export const assertIsMember = async ({ db, user }: Pick<AuthedContext, "db" | "u
         getLiveRowWhere(usersToRoomsInMessage),
       ),
     );
-  if (foundUsersToRooms.length !== roomIdArray.length) throw new TRPCError({ code: "UNAUTHORIZED" });
+  if (foundUsersToRooms.length !== roomIdArray.length) throw new TRPCError({ code: "FORBIDDEN" });
 };

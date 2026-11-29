@@ -100,7 +100,7 @@ describe("searchHistoryRouter", () => {
     const nonMemberCaller = await createMockCaller(searchHistoryRouter, nonMemberAuthSession);
 
     await expect(nonMemberCaller.readSearchHistories({ roomId })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 

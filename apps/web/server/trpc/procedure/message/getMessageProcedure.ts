@@ -17,7 +17,7 @@ import { TRPCError } from "@trpc/server";
 
 // Each procedure names the operation it guards, and MessageTypeOperationPermissionMap answers both halves of the
 // Guard from one declaration: whether the message's type supports that operation at all (a bad request for every
-// Caller, including one holding RoomPermission.ManageMessages), and who may perform it (unauthorized otherwise).
+// Caller, including one holding RoomPermission.ManageMessages), and who may perform it (forbidden otherwise).
 // The message is read from its room's object, where a live message is held, so a deleted one is not found here.
 // The procedure provides the message as the object held it when it was read
 export const getMessageProcedure = <T extends z.ZodType<{ roomId: string } & Pick<RoomMessage, "id">>>(
@@ -47,6 +47,6 @@ export const getMessageProcedure = <T extends z.ZodType<{ roomId: string } & Pic
         isAuthor: checkIsMessageAuthor(message, ctx.user.id),
       })
     )
-      throw new TRPCError({ code: "UNAUTHORIZED" });
+      throw new TRPCError({ code: "FORBIDDEN" });
     return next({ ctx: { message } });
   });

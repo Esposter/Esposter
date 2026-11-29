@@ -31,9 +31,9 @@ export const captureBlueprint = async (
     .from(resourcesInResource)
     .where(and(inJsonArray(resourcesInResource.id, ids), eq(resourcesInResource.userId, ctx.user.id)));
   // Every id must be the caller's own resource — otherwise capture would read content across accounts
-  if (ownedResources.length !== ids.length) throw new TRPCError({ code: "UNAUTHORIZED" });
+  if (ownedResources.length !== ids.length) throw new TRPCError({ code: "FORBIDDEN" });
   // A binned resource is still the caller's own, so it is bad input rather than an authorization failure:
-  // The fix is restoring it, which a blanket UNAUTHORIZED would never tell them
+  // The fix is restoring it, which a blanket FORBIDDEN would never tell them
   const deletedResource = ownedResources.find(({ deletedAt }) => deletedAt !== null);
   if (deletedResource) throw getInvalidBlueprintError(`cannot capture deleted resource ${deletedResource.name}`);
   // The caller's selection order drives key derivation, so a given selection always captures identically

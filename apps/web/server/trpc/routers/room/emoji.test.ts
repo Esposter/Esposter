@@ -204,7 +204,7 @@ describe("emojiRouter", () => {
 
     await expect(
       memberRoomEmojiCaller.generateUploadRoomEmojiPresignedUrlEntity({ mimetype, roomId, size }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test(`createRoomEmoji succeeds for a member with ${RoomPermission.ManageEmojis}`, async () => {
@@ -313,7 +313,7 @@ describe("emojiRouter", () => {
 
     await expect(
       memberRoomEmojiCaller.deleteRoomEmoji({ id: roomEmoji.id, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("readRoomEmojis returns the room's set with a url per entry", async () => {

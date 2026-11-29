@@ -55,7 +55,7 @@ describe("roleRouter", () => {
     const nonMemberCaller = await createMockOtherUserCaller(roleRouter, mockContext.db);
 
     await expect(nonMemberCaller.readRoles({ roomIds: [roomId] })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -134,7 +134,7 @@ describe("roleRouter", () => {
     const memberCaller = await createMockOtherUserCaller(roleRouter, mockContext.db, member);
 
     await expect(memberCaller.createRole({ id: v7(), name, roomId })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -199,7 +199,7 @@ describe("roleRouter", () => {
 
     await expect(
       actorCaller.assignRole({ roleId: peerRole.id, roomId, userId: targetMember.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("fails assignRole with a target whose top position is equal or higher", async () => {
@@ -212,7 +212,7 @@ describe("roleRouter", () => {
 
     await expect(
       actorCaller.assignRole({ roleId: lowRole.id, roomId, userId: targetMember.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("revokes a role from a member", async () => {
@@ -248,7 +248,7 @@ describe("roleRouter", () => {
 
     await expect(
       actorCaller.revokeRole({ roleId: peerRole.id, roomId, userId: targetMember.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("fails updateRole with a position at or above the actor top", async () => {
@@ -260,7 +260,7 @@ describe("roleRouter", () => {
 
     await expect(
       actorCaller.updateRole({ id: lowRole.id, position, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("fails createRole with a position at or above the actor top", async () => {
@@ -271,7 +271,7 @@ describe("roleRouter", () => {
 
     await expect(
       actorCaller.createRole({ id: v7(), name, position, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("fails deleteRole with a role at or above the actor top", async () => {
@@ -282,7 +282,7 @@ describe("roleRouter", () => {
     const actorCaller = await createMockOtherUserCaller(roleRouter, mockContext.db, actor);
 
     await expect(actorCaller.deleteRole({ id: peerRole.id, roomId })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -297,7 +297,7 @@ describe("roleRouter", () => {
 
     await expect(
       actorCaller.createRole({ id: v7(), name, permissions: RoomPermission.ManageRoom, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("fails updateRole with permissions the actor does not hold", async () => {
@@ -312,7 +312,7 @@ describe("roleRouter", () => {
 
     await expect(
       actorCaller.updateRole({ id: lowRole.id, permissions: RoomPermission.ManageRoom, roomId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("the owner updates a role to any position and permissions", async () => {
@@ -469,7 +469,7 @@ describe("roleRouter", () => {
         roomId,
         userId: targetMember.id,
       }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("deletes an override and the member's roles decide again", async () => {

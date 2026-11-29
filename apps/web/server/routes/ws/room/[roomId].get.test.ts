@@ -25,7 +25,7 @@ describe("ws/room/[roomId]", () => {
     expect.hasAssertions();
 
     vi.mocked(readSession).mockResolvedValueOnce(createSessionPayload());
-    vi.mocked(assertIsMember).mockRejectedValueOnce(new TRPCError({ code: "UNAUTHORIZED" }));
+    vi.mocked(assertIsMember).mockRejectedValueOnce(new TRPCError({ code: "FORBIDDEN" }));
     await expect(roomSocket(createEvent())).rejects.toThrowErrorMatchingInlineSnapshot(`[HTTPError: Forbidden]`);
   });
 

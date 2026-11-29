@@ -22,5 +22,5 @@ export const assertIsManageable = async (
     { isOwner: checkIsRoomOwner(room, actorUserId), topPosition: actorTopPosition },
     { isOwner: checkIsRoomOwner(room, targetUserId), topPosition: targetTopPosition },
   );
-  if (!isManageable) throw new TRPCError({ code: "UNAUTHORIZED" });
+  if (!isManageable) throw new TRPCError({ code: "FORBIDDEN" });
 };

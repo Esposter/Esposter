@@ -362,7 +362,7 @@ describe(createResourceProcedures, () => {
 
     await expect(
       otherUserCaller.updateResource({ id: newResource.id, name: updatedName }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("reads undefined content for new resource", async () => {
@@ -556,7 +556,7 @@ describe(createResourceProcedures, () => {
 
     await expect(
       otherUserCaller.saveResourceContent({ content: new Dashboard(), contentVersion: 0, id: newResource.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("publishes and reads published content", async () => {
@@ -599,7 +599,7 @@ describe(createResourceProcedures, () => {
 
     await expect(
       otherUserCaller.readPublishedVersionContent({ id: newResource.id, version: 1 }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("bumps publish version on republish", async () => {
@@ -1008,7 +1008,7 @@ describe(createResourceProcedures, () => {
 
     await expect(
       otherUserCaller.generateUploadFilePresignedUrlEntities({ files: [{ hash, mimetype, size }], id: newResource.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("reads the files a resource holds, each with the type it was uploaded as", async () => {
@@ -1032,7 +1032,7 @@ describe(createResourceProcedures, () => {
     const otherUserCaller = await createMockOtherUserCaller(webpageRouter, mockContext.db);
 
     await expect(otherUserCaller.readResourceFiles({ id: newResource.id })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 

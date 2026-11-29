@@ -656,7 +656,7 @@ describe("surveyRouter", () => {
         id: newResource.id,
         responseId: newSurveyResponse.id,
       }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("fails delete survey response across surveys", async () => {

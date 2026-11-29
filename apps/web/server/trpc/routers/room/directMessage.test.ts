@@ -225,7 +225,7 @@ describe("directMessageRouter", () => {
 
     await expect(
       nonMemberDirectMessageCaller.hideDirectMessage(directMessage.id),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("unhides direct message on re-open", async () => {
@@ -366,7 +366,7 @@ describe("directMessageRouter", () => {
 
     await expect(
       userDirectMessageCaller.deleteDirectMessageParticipant({ roomId: directMessage.id, userId: addedUser.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("deletes self as direct message participant", async () => {
@@ -400,7 +400,7 @@ describe("directMessageRouter", () => {
     });
     await expect(
       roomCaller.updateRoom({ id: directMessage.id, isReadOnly: true }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
   });
 
   test("fails create direct message participant with non-friend", async () => {
@@ -618,14 +618,14 @@ describe("directMessageRouter", () => {
     );
   });
 
-  test("fails hide non-member non-DM room with UNAUTHORIZED before room type check", async () => {
+  test("fails hide non-member non-DM room with FORBIDDEN before room type check", async () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
     const nonMemberDirectMessageCaller = createCallerFactory(directMessageRouter)(await createUserContext());
 
     await expect(nonMemberDirectMessageCaller.hideDirectMessage(newRoom.id)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 

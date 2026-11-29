@@ -17,5 +17,5 @@ export const assertCanGrantPermissions = async (
   const actorPermissions = await getPermissions(db, actorUserId, roomId);
   const hasAdministratorPermission = Boolean(actorPermissions & RoomPermission.Administrator);
   if (!hasAdministratorPermission && (permissions & ~actorPermissions) !== 0n)
-    throw new TRPCError({ code: "UNAUTHORIZED" });
+    throw new TRPCError({ code: "FORBIDDEN" });
 };

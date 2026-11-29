@@ -232,7 +232,7 @@ describe("blueprintRouter", () => {
     expect.hasAssertions();
 
     await expect(caller.deployBlueprint({ id: v7(), parameterValues: {} })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -255,7 +255,7 @@ describe("blueprintRouter", () => {
     expect.hasAssertions();
 
     await expect(caller.captureBlueprint({ ids: [v7()], name })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 

@@ -95,7 +95,7 @@ describe("filterRouter", () => {
     );
 
     await expect(memberRoomFilterCaller.readRoomFilter({ roomId })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 
@@ -109,7 +109,7 @@ describe("filterRouter", () => {
     );
 
     await expect(memberRoomFilterCaller.upsertRoomFilter({ roomId, words })).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: UNAUTHORIZED]`,
+      `[TRPCError: FORBIDDEN]`,
     );
   });
 

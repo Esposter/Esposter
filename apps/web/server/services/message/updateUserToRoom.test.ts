@@ -38,7 +38,7 @@ describe(updateUserToRoom, () => {
 
     await expect(
       updateUserToRoom(getMockContext().db, actor.id, { displayName, roomId, targetUserId: target.id }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
 
     const membershipRows = await readRoomMembershipRows(getMockContext().db, roomId, target.id);
 
@@ -55,7 +55,7 @@ describe(updateUserToRoom, () => {
 
     await expect(
       updateUserToRoom(getMockContext().db, actor.id, { displayName, roomId, targetUserId: ownerId }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: UNAUTHORIZED]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
 
     const membershipRows = await readRoomMembershipRows(getMockContext().db, roomId, ownerId);
 

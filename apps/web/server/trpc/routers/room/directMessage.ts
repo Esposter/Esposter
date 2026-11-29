@@ -187,7 +187,7 @@ export const directMessageRouter = router({
       roomId,
     );
     // Discord's group direct message: anyone may leave it, and only its owner removes somebody else
-    if (userId !== actorUser.id && !checkIsRoomOwner(room, actorUser.id)) throw new TRPCError({ code: "UNAUTHORIZED" });
+    if (userId !== actorUser.id && !checkIsRoomOwner(room, actorUser.id)) throw new TRPCError({ code: "FORBIDDEN" });
     const participantIds = await readDirectMessageParticipantIds(ctx.db, roomId);
     if (!participantIds.includes(userId))
       throw getInvalidOperationError(Operation.Delete, DatabaseEntityType.UserToRoom, userId);

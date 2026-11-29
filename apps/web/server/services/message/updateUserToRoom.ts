@@ -39,7 +39,7 @@ export const updateUserToRoom = async (
       checkHasPermission(db, userId, roomId, RoomPermission.ManageDisplayNames),
       assertIsManageable(db, userId, targetUserId, roomId),
     ]);
-    if (!isPermitted) throw new TRPCError({ code: "UNAUTHORIZED" });
+    if (!isPermitted) throw new TRPCError({ code: "FORBIDDEN" });
   }
   // The foreign key proves only that the category exists, so the one named must be the caller's own, or a member could
   // File the room under another member's category
