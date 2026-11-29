@@ -11,7 +11,7 @@ import { LoraKeyRole } from "#src/models/LoraKeyRole";
 import { exhaustiveGuard, getOrCreate, InvalidOperationError, Operation } from "@esposter/shared";
 
 // The layers of a LoRA file that fit the model's slots, and the keys left over.
-// A file none of whose layers fit was made for another model, so it is refused
+// A file none of whose layers fit is refused: as made for another model when no key names a slot, else as not fitting
 export const mapLoraKeys = (file: Map<string, SafetensorsTensor>, slots: readonly LoraSlot[]): LoraKeyMapping => {
   // A slot's base key is its module path with the diffusion_model prefix, or its underscored module name with kohya's
   const baseSlotMap = new Map(
@@ -56,7 +56,9 @@ export const mapLoraKeys = (file: Map<string, SafetensorsTensor>, slots: readonl
     throw new InvalidOperationError(
       Operation.Read,
       mapLoraKeys.name,
-      "made for another model: none of its keys maps to a slot",
+      slotNameKeyGroupMap.size === 0
+        ? "made for another model: none of its keys maps to a slot"
+        : "no layer fits a slot: each is incomplete, over the rank bound, or the wrong shape for its slot",
     );
 
   return { layers, skipped: [...file.keys()].filter((key) => !mappedKeys.has(key)) };

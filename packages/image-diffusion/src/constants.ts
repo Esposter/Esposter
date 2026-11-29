@@ -5,6 +5,9 @@ export const LATENT_CHANNELS = 16;
 export const LATENT_DOWNSCALE = 8;
 // The rank every denoiser LoRA slot is exported with, the rank anima-webgpu settled on for its slots
 export const LORA_SLOT_RANK = 48;
+// The largest rank one LoRA layer may carry. Combining a layer costs the cube of its rank, so a layer over it
+// Is refused rather than combined
+export const LORA_MAX_RANK = 128;
 // The unsigned little-endian length, in bytes, of a safetensors file's JSON header, which precedes the tensors
 export const SAFETENSORS_HEADER_LENGTH_BYTES = 8;
 // A PNG's signature is eight bytes and its IHDR chunk is twenty-five, so the chunk after it starts at byte thirty-three

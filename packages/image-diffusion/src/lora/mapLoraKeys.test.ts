@@ -1,3 +1,4 @@
+import { LORA_MAX_RANK } from "#src/constants";
 import { DENOISER_DOWN, DENOISER_UP, SLOTS } from "#src/lora/constants.test";
 import { createTensor } from "#src/lora/createTensor.test";
 import { mapLoraKeys } from "#src/lora/mapLoraKeys";
@@ -43,6 +44,20 @@ describe(mapLoraKeys, () => {
 
     expect(() => mapLoraKeys(file, SLOTS)).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: mapLoraKeys, made for another model: none of its keys maps to a slot]`,
+    );
+  });
+
+  test("a LoRA whose layers are all over the rank bound is refused as not fitting", () => {
+    expect.hasAssertions();
+
+    const rank = LORA_MAX_RANK + 1;
+    const file = new Map([
+      [DENOISER_DOWN, { data: new Float32Array(rank * 2), shape: [rank, 2] }],
+      [DENOISER_UP, { data: new Float32Array(2 * rank), shape: [2, rank] }],
+    ]);
+
+    expect(() => mapLoraKeys(file, SLOTS)).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: mapLoraKeys, no layer fits a slot: each is incomplete, over the rank bound, or the wrong shape for its slot]`,
     );
   });
 });

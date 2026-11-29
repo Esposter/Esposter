@@ -18,7 +18,14 @@ The page SHALL apply a LoRA file the user adds to the next image at its chosen s
 
 ### Requirement: Keys a model cannot take are reported
 
-The page SHALL list every key of a LoRA file that maps to no slot of the model, and refuse a file none of whose keys map.
+The page SHALL list every key of a LoRA file that maps to no slot of the model or whose layer is over the rank bound, and refuse a file none of whose layers fit.
+
+#### Scenario: A LoRA layer over the rank bound is refused
+
+- **GIVEN** a LoRA layer whose rank is over 128
+- **WHEN** the file is added
+- **THEN** that layer's keys are listed as skipped rather than combined
+- **AND** a file whose only layers are over the bound is refused as not fitting the model's slots
 
 #### Scenario: A text-encoder LoRA's keys are reported as skipped
 
