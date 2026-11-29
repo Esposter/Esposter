@@ -1,24 +1,16 @@
-import { TEST_FILENAME } from "#src/services/fixtureConstants.test";
 import { readPackageManifest } from "#src/services/readPackageManifest";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { setupTemporaryDirectory } from "#src/services/setupTemporaryDirectory.test";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(readPackageManifest, () => {
-  let packageDirectory: string;
-
-  beforeEach(() => {
-    packageDirectory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
-  });
-
-  afterEach(() => {
-    rmSync(packageDirectory, { force: true, recursive: true });
-  });
+  const getPackageDirectory = setupTemporaryDirectory();
 
   test("fails the read of a manifest whose field is not the type the build reads", () => {
     expect.hasAssertions();
 
+    const packageDirectory = getPackageDirectory();
     writeFileSync(join(packageDirectory, "package.json"), JSON.stringify({ name: 0 }));
 
     expect(() => readPackageManifest(packageDirectory)).toThrowErrorMatchingInlineSnapshot(`
