@@ -160,49 +160,13 @@ const pickerCharacters = computed<ExpeditionCharacter[]>(() =>
   })),
 );
 const nations = computed<ExpeditionNation[]>(() => [{ hasAlert: false, name: gameText[GameTextKey.Mondstadt] }]);
-// A send takes the character picked on the place's duration, a recall takes the expedition away, and a claim takes its
-// Reward into the bag and the wallet when the bag takes every item whole
-const send = (placeId: number, characterId: number, sentHours: number) => {
-  const target = openPlaces.value.find(({ id }) => id === placeId);
-  if (!target) return;
-  const sent = sendExpedition(expeditions.value, characterId, target, sentHours, {
-    ...context.value,
-    isCharacterDown: downCharacterIds.has(characterId),
-  });
-  if (sent) expeditions.value = sent;
-};
-const recall = (placeId: number) => {
-  const expedition = getExpeditionAt(placeId);
-  if (expedition) expeditions.value = recallExpedition(expeditions.value, expedition.characterId);
-};
-const claim = (placeId: number) => {
-  const target = openPlaces.value.find(({ id }) => id === placeId);
-  const expedition = getExpeditionAt(placeId);
-  if (!target || !expedition) return;
-  const claimed = claimExpedition(
-    expeditions.value,
-    expedition.characterId,
-    target,
-    inventory.value,
-    wallet.value,
-    nameText,
-    materialDataMap,
-    now,
-    random,
-    itemRooms,
-    characterExpeditionPassives.get(expedition.characterId) ?? [],
-  );
-  if (!claimed) return;
-  expeditions.value = claimed.expeditions;
-  inventory.value = claimed.inventory;
-  wallet.value = claimed.wallet;
-};
 </script>
 
 <template>
   <!-- The expedition screen opened over the world by Katheryne's talk: the places open to Mondstadt's map as pins with
        the expedition away from each, the picked place's panel and its action, and the character picker a send opens -->
   <GameScreen role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.ExpeditionTitle]">
+    <!-- A send takes the character picked on the place's duration, a recall takes the expedition away, and a claim takes its Reward into the bag and the wallet when the bag takes every item whole -->
     <ExpeditionScreen
       v-model:nation="nation"
       v-model:is-picking="isPicking"
@@ -219,11 +183,43 @@ const claim = (placeId: number) => {
       :pins
       :rewards-label="gameText[GameTextKey.ExpeditionRewards]"
       :title="gameText[GameTextKey.ExpeditionTitle]"
-      @claim="(placeId) => claim(placeId)"
+      @claim="(placeId) => {
+        const target = openPlaces.find(({ id }) => id === placeId);
+        const expedition = getExpeditionAt(placeId);
+        if (!target || !expedition) return;
+        const claimed = claimExpedition(
+          expeditions,
+          expedition.characterId,
+          target,
+          inventory,
+          wallet,
+          nameText,
+          materialDataMap,
+          now,
+          random,
+          itemRooms,
+          characterExpeditionPassives.get(expedition.characterId) ?? [],
+        );
+        if (!claimed) return;
+        expeditions = claimed.expeditions;
+        inventory = claimed.inventory;
+        wallet = claimed.wallet;
+      }"
       @update:hours="(durationHours) => (hours = durationHours)"
       @close="emit('close')"
-      @recall="(placeId) => recall(placeId)"
-      @send="(placeId, characterId, hours) => send(placeId, characterId, hours)"
+      @recall="(placeId) => {
+        const expedition = getExpeditionAt(placeId);
+        if (expedition) expeditions = recallExpedition(expeditions, expedition.characterId);
+      }"
+      @send="(placeId, characterId, sentHours) => {
+        const target = openPlaces.find(({ id }) => id === placeId);
+        if (!target) return;
+        const sent = sendExpedition(expeditions, characterId, target, sentHours, {
+          ...context,
+          isCharacterDown: downCharacterIds.has(characterId),
+        });
+        if (sent) expeditions = sent;
+      }"
     />
   </GameScreen>
 </template>

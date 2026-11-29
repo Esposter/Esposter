@@ -26,7 +26,7 @@ const emit = defineEmits<{ revive: [] }>();
 </template>
 
 <style scoped>
-/* Provisional: the screen's look follows the wiki's description of it, and waits on a recording to measure against */
+/* Provisional: the screen's look follows the wiki's description of it, and waits on the game-over still in the roadmap's References sought list */
 .game-over {
   position: absolute;
   inset: 0;

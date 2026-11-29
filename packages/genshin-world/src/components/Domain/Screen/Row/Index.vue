@@ -15,7 +15,8 @@ interface Props {
 
 const { gameText, level } = defineProps<Props>();
 const emit = defineEmits<{ enter: [dungeonId: number] }>();
-// The line a level's state shows in place of its entry button: the rank it asks for, or that it is closed today
+// The line a level's state shows beside its entry button, which stays drawn and disabled while the level is not open:
+// the rank it asks for, or that it is closed today
 const stateText = computed(() => {
   if (level.state === DomainLevelState.RankRequired)
     return fillGameTextValues(gameText[GameTextKey.AvailableAtAdventureRank], level.requiredRank);

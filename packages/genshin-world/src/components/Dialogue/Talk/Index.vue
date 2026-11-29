@@ -68,7 +68,7 @@ const revealedLength = computed(() =>
 );
 // The opening line offers the quest talks ahead of the talk's own replies and a duel after them, and choosing either
 // Leaves the talk, for the quest's talk or the duel. Provisional: the offers' place ahead of the talk's own replies
-// Waits on a recording of a resident offering a quest beside their chat
+// Waits on the dialogue offer order in the roadmap's References sought list
 const choices = computed(() => {
   if (!progress.value.isRevealed) return [];
   const talkChoices = getTalkChoices(talk, progress.value.lineId).map(({ icon, id, textId }) => ({
@@ -133,8 +133,7 @@ useEventListener("keydown", (event) => {
   <!-- A talk run over the world: the line written out a character at a time, a click, F or Space going on, the replies
        Chosen by a click or by F on the one lit, the opening line's quest talks and duel among them, and auto-play
        Holding each whole line before going on until replies are on offer. Only the Auto control is drawn, at the
-       Screen's top left: `dialogue-auto-skip.mkv` shows an ordinary talk's with no Skip beside it, which only a
-       Hangout event's talk has -->
+       Screen's top left, its no-Skip form waiting on the `dialogue-auto-skip.mkv` entry of the roadmap's References sought -->
   <GameScreen class="dialogue-talk">
     <DialogueScreen
       :choices

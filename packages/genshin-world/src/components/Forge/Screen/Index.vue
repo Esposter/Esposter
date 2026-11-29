@@ -181,69 +181,6 @@ const pickRecipe = (id: number) => {
   recipeId.value = id;
   amount.value = Math.min(amount.value, getAmountMaximum(findRecipe(id)));
 };
-// Starts the picked order in a free queue, its materials, Mora and talents taken, and leaves the forge as it was where
-// The forge refuses it
-const start = () => {
-  const recipe = pickedRecipe.value;
-  if (!recipe) return;
-  const started = startForge(recipe, amount.value, {
-    adventureRank,
-    dailyPointCap,
-    definitions,
-    forgeQueuePlayerLevels,
-    inventory: inventory.value,
-    isInRealm,
-    itemRooms,
-    now,
-    partyCharacterIds,
-    progress: progress.value,
-    resinParam,
-    wallet: wallet.value,
-  });
-  if (!started) return;
-  inventory.value = started.inventory;
-  progress.value = started.progress;
-  wallet.value = started.wallet;
-};
-// Obtains a finished queue: the units done are taken into the bag, the Adventure EXP gained, and the queue freed unless
-// Units are still left in it
-const obtain = (queueId: number) => {
-  const order = progress.value.orders.find((queueOrder) => queueOrder.queueId === queueId);
-  const recipe = recipes.find(({ id }) => id === order?.recipeId);
-  if (!order || !recipe) return;
-  const obtained = obtainForgeOrder(recipe, order, {
-    adventureExp: adventureExp.value,
-    adventureRankTables,
-    completedMainQuestIds,
-    definitions,
-    inventory: inventory.value,
-    itemRooms,
-    now,
-    random,
-    talents: computeForgeTalents(partyCharacterIds),
-    wallet: wallet.value,
-    weapons,
-  });
-  // The weapons the order took in are the bag's entries past its next id that are weapons, each one a forged weapon
-  // Counted at its rarity
-  const forgedWeapons = obtained.inventory.items.filter(
-    ({ definition, id }) => id >= inventory.value.nextId && definition.category === ItemCategory.Weapon,
-  );
-  if (forgedWeapons.length > 0)
-    emit(
-      "achievementEvents",
-      forgedWeapons.map(({ definition }) => ({
-        kind: AchievementEventKind.WeaponForged,
-        quantity: 1,
-        targetId: String(definition.rarity),
-      })),
-    );
-  inventory.value = obtained.inventory;
-  adventureExp.value = obtained.adventureExp;
-  wallet.value = obtained.wallet;
-  const otherOrders = progress.value.orders.filter((queueOrder) => queueOrder.queueId !== queueId);
-  progress.value = { ...progress.value, orders: obtained.order ? [...otherOrders, obtained.order] : otherOrders };
-};
 </script>
 
 <template>
@@ -251,6 +188,7 @@ const obtain = (queueId: number) => {
        recipes on the left with the chosen one's amount and cost beside them, or the queues each holding an order that
        forges over real time and is obtained when it is done -->
   <GameScreen class="forge-screen" role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.ForgeTitle]">
+    <!-- Starts the picked order in a free queue, its materials, Mora and talents taken, and leaves the forge as it was where The forge refuses it Obtains a finished queue: the units done are taken into the bag, the Adventure EXP gained, and the queue freed unless Units are still left in it -->
     <ForgeScreen
       v-model:amount="amount"
       v-model:tab="tab"
@@ -281,8 +219,63 @@ const obtain = (queueId: number) => {
         )
       "
       @close="emit('close')"
-      @obtain="(queueId) => obtain(queueId)"
-      @start="start()"
+      @obtain="(queueId) => {
+        const order = progress.orders.find((queueOrder) => queueOrder.queueId === queueId);
+        const recipe = recipes.find(({ id }) => id === order?.recipeId);
+        if (!order || !recipe) return;
+        const obtained = obtainForgeOrder(recipe, order, {
+          adventureExp,
+          adventureRankTables,
+          completedMainQuestIds,
+          definitions,
+          inventory,
+          itemRooms,
+          now,
+          random,
+          talents: computeForgeTalents(partyCharacterIds),
+          wallet,
+          weapons,
+        });
+        const forgedWeapons = obtained.inventory.items.filter(
+          ({ definition, id }) => id >= inventory.nextId && definition.category === ItemCategory.Weapon,
+        );
+        if (forgedWeapons.length > 0)
+          emit(
+            'achievementEvents',
+            forgedWeapons.map(({ definition }) => ({
+              kind: AchievementEventKind.WeaponForged,
+              quantity: 1,
+              targetId: String(definition.rarity),
+            })),
+          );
+        inventory = obtained.inventory;
+        adventureExp = obtained.adventureExp;
+        wallet = obtained.wallet;
+        const otherOrders = progress.orders.filter((queueOrder) => queueOrder.queueId !== queueId);
+        progress = { ...progress, orders: obtained.order ? [...otherOrders, obtained.order] : otherOrders };
+      }"
+      @start="() => {
+        const recipe = pickedRecipe;
+        if (!recipe) return;
+        const started = startForge(recipe, amount, {
+          adventureRank,
+          dailyPointCap,
+          definitions,
+          forgeQueuePlayerLevels,
+          inventory,
+          isInRealm,
+          itemRooms,
+          now,
+          partyCharacterIds,
+          progress,
+          resinParam,
+          wallet,
+        });
+        if (!started) return;
+        inventory = started.inventory;
+        progress = started.progress;
+        wallet = started.wallet;
+      }"
       @update:recipe-id="(recipeId) => pickRecipe(recipeId)"
     />
   </GameScreen>
