@@ -93,8 +93,6 @@ Oxfmt formats every file but a component, and `vize fmt` formats the components:
 
 Each names the root `vite.config.ts` as its configuration. Otherwise `format()` finds its config from the component's directory, by design the one `vize fmt` run there would find, so the API and the command line never disagree: in a monorepo the nearest Vite or Vitest config is the boundary for both, and in an app that is its `vitest.config.ts`, which holds no formatter options.
 
-A blank line inside a multi-line handler attribute keeps the handler's indentation, where every other blank line is written empty, and `vize fmt --check` fails the trimmed form ([Vize issue 13714](https://github.com/ubugeeei-prod/vize/issues/13714)). It is invisible at runtime, and the next format after the fix rewrites those lines.
-
 ## Key files
 
 | File                                                | Role                                                                                  |
