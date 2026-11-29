@@ -67,7 +67,8 @@ export const captureBlueprint = async (
   const newBlueprint = await createResourceRow(ctx, { name, type: ResourceType.Blueprint });
   // The capture is a content write like any other, so it goes through the one path that emits the save event,
   // Records the activity and runs the type's after-save hook. Blueprint registers no hook today; routing it here
-  // Is what stops that from mattering the day it does. No activityType: createResourceRow already opened the trail
+  // Is what stops that from mattering the day it does. No activityType: createResourceRow already opened the trail with
+  // Its Created entry
   // The manifest is the blueprint's entire content, so never leave a row pointing at a manifest that
   // Does not exist — nor, when the upload failed after committing, a manifest blob no row can reach
   await withResourceRollback(ctx, [newBlueprint.id], async () => {

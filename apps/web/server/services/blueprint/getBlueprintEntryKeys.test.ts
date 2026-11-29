@@ -24,8 +24,12 @@ describe(getBlueprintEntryKeys, () => {
     const name = "Ab".repeat(RESOURCE_NAME_MAX_LENGTH / 2);
     const [key, suffixedKey] = getBlueprintEntryKeys([name, name]);
 
-    expect(key).toHaveLength(MAX_BLUEPRINT_KEY_LENGTH);
-    expect(suffixedKey).toHaveLength(MAX_BLUEPRINT_KEY_LENGTH);
+    expect(key).toStrictEqual(
+      "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-a",
+    );
+    expect(suffixedKey).toStrictEqual(
+      "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-2",
+    );
   });
 
   test("bumps a natural key claimed by an earlier suffixed key", () => {

@@ -1,18 +1,15 @@
-import type { BlueprintEntry } from "#shared/models/resource/blueprint/BlueprintEntry";
-
+import { createBlueprintEntry } from "#server/services/blueprint/createBlueprintEntry.test";
 import { sortBlueprintEntriesTopologically } from "#server/services/blueprint/sortBlueprintEntriesTopologically";
-import { DatabaseEntityType, ResourceType } from "@esposter/db-schema";
+import { DatabaseEntityType } from "@esposter/db-schema";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
-
-const createEntry = (key: string): BlueprintEntry => ({ content: {}, key, name: key, type: ResourceType.Program });
 
 describe(sortBlueprintEntriesTopologically, () => {
   test("orders dependencies before dependents", () => {
     expect.hasAssertions();
 
     const sortedEntries = sortBlueprintEntriesTopologically(
-      [createEntry("b"), createEntry("a")],
+      [createBlueprintEntry("b"), createBlueprintEntry("a")],
       new Map([
         ["a", []],
         ["b", ["a"]],
@@ -31,7 +28,7 @@ describe(sortBlueprintEntriesTopologically, () => {
     ]);
 
     expect(() =>
-      sortBlueprintEntriesTopologically([createEntry("a"), createEntry("b")], references),
+      sortBlueprintEntriesTopologically([createBlueprintEntry("a"), createBlueprintEntry("b")], references),
     ).toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new InvalidOperationError(Operation.Create, DatabaseEntityType.Resource, "cyclic entry reference a").message}]`,
     );
@@ -41,7 +38,7 @@ describe(sortBlueprintEntriesTopologically, () => {
     expect.hasAssertions();
 
     expect(() =>
-      sortBlueprintEntriesTopologically([createEntry("a")], new Map([["a", ["-1"]]])),
+      sortBlueprintEntriesTopologically([createBlueprintEntry("a")], new Map([["a", ["-1"]]])),
     ).toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new InvalidOperationError(Operation.Create, DatabaseEntityType.Resource, "unknown entry reference -1").message}]`,
     );
