@@ -73,6 +73,7 @@ The triggers and the stored ranking are migrations under `apps/web/server/db/mig
 | `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedDerivedSyntaxes.ts` | refuses a `.set` that names a key the triggers and the generated column maintain         |
 | `apps/web/app/store/derived/index.ts`                                           | the client's held derived values by table, row and field, with their pending predictions |
 | `apps/web/app/services/derived/predictDerivedFields.ts`                         | the client predictor: the difference each recorded write gives each target               |
+| `apps/web/app/services/derived/predictRemoval.ts`                               | the removal's predictor: a comment's own count is its subtree, read from its held count  |
 | `apps/web/server/services/derived/readDerivedFields.ts`                         | the batched read by table and keys, answered with each row's version                     |
 | `apps/web/server/trpc/routers/derived.ts`                                       | the read procedure the client store calls                                                |
 | `apps/web/server/db/migrations/core/20261129062655_derived_triggers`            | the one recompute of each count                                                          |
