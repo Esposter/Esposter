@@ -12,6 +12,7 @@ import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { predictRemoval } from "#src/services/derived/predictDerivedFields";
 import { postTable } from "#src/services/post/overlay/constants";
+import { getParentChain } from "#src/services/post/overlay/getParentChain";
 import { getReplyPredictions } from "#src/services/post/overlay/getReplyPredictions";
 import { getSetPostEntry } from "#src/services/post/overlay/getSetPostEntry";
 import { createArrival } from "#src/services/shared/overlay/createArrival";
@@ -147,7 +148,7 @@ export const useCommentStore = defineStore("post/comment", () => {
     // Which the branch draws as nothing
     const branch = getSlice(input.parentId);
     branch.items.value = [...branch.items.value, { id }];
-    const parentChain = parent ? [...parent.ancestorIds, parent.id] : [];
+    const parentChain = parent ? getParentChain(parent) : [];
     writeOptimistic(
       async () => {
         const { comment, postCounts } = await $trpc.post.createComment.mutate({ ...input, id });
