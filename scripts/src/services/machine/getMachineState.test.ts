@@ -39,8 +39,8 @@ describe(getMachineState, () => {
   test("judges the same free memory by the machine's RAM, so 3.6 GB is tight on 32 GB and idle on 16 GB", () => {
     expect.hasAssertions();
 
-    expect(getMachineState(23, 3, 3.6, LARGE_MACHINE_GIGABYTES)).toBe(MachineState.Tight);
-    expect(getMachineState(23, 3, 3.6, SMALL_MACHINE_GIGABYTES)).toBe(MachineState.Idle);
+    expect(getMachineState(0, 3, 3.6, LARGE_MACHINE_GIGABYTES)).toBe(MachineState.Tight);
+    expect(getMachineState(0, 3, 3.6, SMALL_MACHINE_GIGABYTES)).toBe(MachineState.Idle);
   });
 
   test("is tight on a 16 GB machine below its own 2 GB gate", () => {

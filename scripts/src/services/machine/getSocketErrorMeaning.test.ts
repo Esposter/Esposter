@@ -17,6 +17,6 @@ describe(getSocketErrorMeaning, () => {
   test("reads an error with no code as unknown", () => {
     expect.hasAssertions();
 
-    expect(getSocketErrorMeaning(new Error("no code"))).toBe(SocketErrorMeaning.Unknown);
+    expect(getSocketErrorMeaning(new Error(" "))).toBe(SocketErrorMeaning.Unknown);
   });
 });

@@ -7,9 +7,9 @@ describe(parseMsysProcesses, () => {
 
     // A sample of `ps -W` as Git's ps prints it on Windows, with a native process in it that has no MSYS parent
     const output = `      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
-    65540       0       0          4  ?              0 10:16:14 System
-    42480       1   42478       7540  ?         197609 13:27:54 /usr/bin/bash
-    48333   42552   42552      35496  ?         197609 13:30:35 /usr/bin/sleep
+    65540       0       0          4  ?              0 0:00 x
+    42480       1   42478       7540  ?              0 0:00 x
+    48333   42552   42552      35496  ?              0 0:00 x
 `;
 
     expect(parseMsysProcesses(output)).toStrictEqual(

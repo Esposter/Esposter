@@ -4,8 +4,7 @@ import type { Dirent } from "node:fs";
 import { checkIsDirectory } from "#src/services/fleet/data/checkIsDirectory";
 import { STAT_CONCURRENCY } from "#src/services/fleet/data/constants";
 import { toFileEntry } from "#src/services/fleet/data/toFileEntry";
-import { getResultAsync } from "@esposter/shared";
-import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
+import { matchNotFoundAsync } from "#src/services/shared/matchNotFoundAsync";
 import { opendir } from "node:fs/promises";
 
 // A directory's direct files with size and mtime, and its child directories' names. Entries stream in and their stats
@@ -14,13 +13,10 @@ import { opendir } from "node:fs/promises";
 export const readDirectory = async (absoluteDirectory: string): Promise<DirectoryContents> => {
   const contents: DirectoryContents = { directories: [], files: [] };
   if (!checkIsDirectory(absoluteDirectory)) return contents;
-  const opened = await getResultAsync(() => opendir(absoluteDirectory));
-  const directory = opened.match(
+  const directory = await matchNotFoundAsync(
+    () => opendir(absoluteDirectory),
     (handle) => handle,
-    (error) => {
-      if (!checkIsNotFound(error)) throw error;
-      return undefined;
-    },
+    () => undefined,
   );
   if (directory === undefined) return contents;
   let batch: Dirent[] = [];

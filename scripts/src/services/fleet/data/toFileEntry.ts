@@ -1,8 +1,7 @@
 import type { FileEntry } from "#src/models/fleet/data/FileEntry";
 import type { Dirent } from "node:fs";
 
-import { getResultAsync, MILLISECONDS_PER_SECOND } from "@esposter/shared";
-import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
+import { matchNotFoundAsync } from "#src/services/shared/matchNotFoundAsync";
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -11,10 +10,10 @@ import { join } from "node:path";
 // File's copy reads the same mtime as its source
 export const toFileEntry = async (absoluteDirectory: string, entry: Dirent): Promise<FileEntry | undefined> => {
   const absolutePath = join(absoluteDirectory, entry.name);
-  return (await getResultAsync(() => stat(absolutePath))).match(
+  return matchNotFoundAsync(
+    () => stat(absolutePath),
     ({ mtimeMs, size }) => ({ mtime: Math.floor(mtimeMs / MILLISECONDS_PER_SECOND), name: entry.name, size }),
-    (error) => {
-      if (!checkIsNotFound(error)) throw error;
+    () => {
       console.info(`skipped ${absolutePath}: it was removed while it was listed`);
       return undefined;
     },
