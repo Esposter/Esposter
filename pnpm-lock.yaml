@@ -846,6 +846,9 @@ importers:
       '@esposter/db-mock':
         specifier: workspace:*
         version: link:../../packages/db-mock
+      '@esposter/shared-node':
+        specifier: workspace:*
+        version: link:../../packages/shared-node
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11

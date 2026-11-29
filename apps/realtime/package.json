@@ -18,6 +18,7 @@
     "#src/*": "./src/*.ts"
   },
   "scripts": {
+    "bench": "vitest bench --run",
     "build": "wrangler deploy --dry-run --outdir dist --env prod",
     "dev": "wrangler dev --env dev --env-file .env",
     "deploy:worker": "wrangler deploy",
@@ -37,6 +38,7 @@
     "@cloudflare/workers-types": "catalog:",
     "@esposter/configuration": "workspace:*",
     "@esposter/db-mock": "workspace:*",
+    "@esposter/shared-node": "workspace:*",
     "@types/node": "catalog:",
     "wrangler": "catalog:"
   }

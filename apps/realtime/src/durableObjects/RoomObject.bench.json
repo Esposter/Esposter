@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "filepath": "src/durableObjects/RoomObject.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 1.8892520000000512,
+              "name": "removeMember",
+              "p99": 13.390050999999724,
+              "rme": 21.21454607336567,
+              "sampleCount": 100
+            }
+          ],
+          "fullName": "RoomObject > a member with two devices leaves a room of fifty online"
+        }
+      ]
+    }
+  ]
+}
