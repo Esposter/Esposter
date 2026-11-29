@@ -1,16 +1,15 @@
 // @vitest-environment nuxt
 import { useNavigateFromRemovedRoom } from "#src/composables/message/room/useNavigateFromRemovedRoom";
 import { useReadRooms } from "#src/composables/message/room/useReadRooms";
-import { useSession } from "#src/services/auth/authClient.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
+import { mockReaderSession } from "#src/store/message/room/mockReaderSession.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { RoutePath } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
-import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
 
 // A navigation lands after the page resolves, which takes more turns than a flush, so the watch resolves once the
 // Messages index has landed and the test waits on that rather than on a fixed number of flushes
@@ -28,11 +27,14 @@ describe(useNavigateFromRemovedRoom, () => {
   const { trpcMsw } = setupMswTrpc();
   const room = createRoom("name");
   const otherRoom = createRoom("otherName");
-  const session = { user: { id: v7() } };
+  let session: ReturnType<typeof mockReaderSession>;
+
+  beforeEach(() => {
+    session = mockReaderSession();
+  });
 
   // The list shows a room while the reader's membership of it is live, so the list is read the way the page reads it
   const readListedRoom = async () => {
-    useSession.mockImplementation((fetcher) => (fetcher ? { data: ref(session) } : ref({ data: session })));
     trpcMsw.room.readRooms.query(() => ({ items: [{ ...room, displayName: room.name }], nextCursor: "" }));
     trpcMsw.userToRoom.readMyUsersToRooms.query(() => [createUserToRoom({ roomId: room.id, userId: session.user.id })]);
     trpcMsw.role.readMyPermissions.query(() => []);

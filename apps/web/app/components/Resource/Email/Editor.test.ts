@@ -61,10 +61,7 @@ describe("resourceEmailEditor", () => {
       .find((emptyState) => emptyState.props("title") === "Nothing selected");
     assert(prompt);
 
-    expect({ description: prompt.props("description"), title: prompt.props("title") }).toStrictEqual({
-      description: "Select a block on the canvas to edit its content and style.",
-      title: "Nothing selected",
-    });
+    expect(prompt.props("description")).toBe("Select a block on the canvas to edit its content and style.");
   });
 
   test("a link finding on a button is counted as one problem", async () => {

@@ -2,8 +2,7 @@ import { NUXT_MODULE_CONSTANTS_PATH, NUXT_MODULE_ENTRY_PATH } from "#src/service
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readNuxtModulePackagePaths } from "#src/services/shared/readNuxtModulePackagePaths";
 import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackages";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
 import { describe, expect, test } from "vitest";
 
 /**
@@ -25,8 +24,8 @@ describe("nuxtModuleNames", () => {
 
     const mismatches = modulePackagePaths.flatMap((packagePath) => {
       const packageName = workspacePackages.find(({ directory }) => packagePath.endsWith(directory))?.manifest.name;
-      const constantsSource = readFileSync(resolve(REPOSITORY_ROOT, packagePath, NUXT_MODULE_CONSTANTS_PATH), "utf8");
-      const moduleSource = readFileSync(resolve(REPOSITORY_ROOT, packagePath, NUXT_MODULE_ENTRY_PATH), "utf8");
+      const constantsSource = readRepositoryFile(`${packagePath}/${NUXT_MODULE_CONSTANTS_PATH}`);
+      const moduleSource = readRepositoryFile(`${packagePath}/${NUXT_MODULE_ENTRY_PATH}`);
       const declaredName = MODULE_NAME_DECLARATION_REGEX.exec(constantsSource)?.groups?.name;
       return [
         ...(declaredName === packageName ? [] : [`${packagePath}: MODULE_NAME is ${declaredName}, not ${packageName}`]),

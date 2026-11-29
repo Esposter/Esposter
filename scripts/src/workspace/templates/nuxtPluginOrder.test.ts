@@ -1,5 +1,6 @@
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { readdirSync, readFileSync } from "node:fs";
+import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
@@ -7,9 +8,9 @@ import { describe, expect, test } from "vitest";
 // Place. The tRPC plugin provides `$trpc`, and a store reads it once in its setup, so a plugin that runs first and
 // Creates a store leaves that store holding no client for the rest of the session
 describe("nuxtPluginOrder", () => {
-  const PLUGIN_DIRECTORY = join(REPOSITORY_ROOT, "apps/web/app/plugins");
+  const PLUGIN_DIRECTORY = "apps/web/app/plugins";
   const TRPC_PLUGIN_FILENAME = "02.trpc.ts";
-  const pluginFilenames = readdirSync(PLUGIN_DIRECTORY)
+  const pluginFilenames = readdirSync(join(REPOSITORY_ROOT, PLUGIN_DIRECTORY))
     .filter((filename) => !filename.endsWith(".test.ts"))
     .toSorted();
 
@@ -30,7 +31,7 @@ describe("nuxtPluginOrder", () => {
 
     const earlierPluginFilenames = pluginFilenames.slice(0, pluginFilenames.indexOf(TRPC_PLUGIN_FILENAME));
     const offenders = earlierPluginFilenames.filter((filename) =>
-      /\buse[A-Z]\w*Store\(/u.test(readFileSync(join(PLUGIN_DIRECTORY, filename), "utf8")),
+      /\buse[A-Z]\w*Store\(/u.test(readRepositoryFile(join(PLUGIN_DIRECTORY, filename))),
     );
 
     expect({ hasTrpcPlugin: pluginFilenames.includes(TRPC_PLUGIN_FILENAME), offenders }).toStrictEqual({

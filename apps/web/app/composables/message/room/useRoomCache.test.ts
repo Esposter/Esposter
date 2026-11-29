@@ -1,7 +1,6 @@
 // @vitest-environment nuxt
 import { flushCache } from "#src/composables/cache/indexedDb/flushCache.test";
 import { goOffline } from "#src/composables/shared/network.test";
-import { useSession } from "#src/services/auth/authClient.test";
 import { RoomIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/RoomIndexedDbStoreConfiguration";
 import { UserToRoomIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/UserToRoomIndexedDbStoreConfiguration";
 import { resetIndexedDb } from "#src/services/cache/indexedDb/openIndexedDb";
@@ -9,18 +8,15 @@ import { writeIndexedDb } from "#src/services/cache/indexedDb/writeIndexedDb";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { useRoomStore } from "#src/store/message/room/index";
+import { mockReaderSession } from "#src/store/message/room/mockReaderSession.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useRoomCache, () => {
-  const session = { user: { id: v7() } };
   const room = createRoom("");
-  const userToRoom = createUserToRoom({ roomId: room.id, userId: session.user.id });
 
   beforeEach(() => {
     goOffline();
-    useSession.mockImplementation((fetcher) => (fetcher ? { data: ref(session) } : ref({ data: session })));
   });
 
   afterEach(async () => {
@@ -34,6 +30,8 @@ describe(useRoomCache, () => {
   test("an offline reload shows the rooms its cache restored, with their memberships", async () => {
     expect.hasAssertions();
 
+    const session = mockReaderSession();
+    const userToRoom = createUserToRoom({ roomId: room.id, userId: session.user.id });
     await writeIndexedDb(RoomIndexedDbStoreConfiguration, [room], session.user.id);
     await writeIndexedDb(UserToRoomIndexedDbStoreConfiguration, [userToRoom], session.user.id);
     await mountSuspended(
