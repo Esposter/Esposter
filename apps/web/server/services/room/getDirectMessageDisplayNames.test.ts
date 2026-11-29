@@ -4,7 +4,7 @@ import { createMockUser } from "#server/trpc/createMockUser.test";
 import { D1_MAX_BOUND_PARAMETERS, getRowsPerStatement } from "@esposter/db";
 import { roomsInMessage, RoomType, usersToRoomsInMessage } from "@esposter/db-schema";
 import { chunk } from "@esposter/shared";
-import { sql } from "drizzle-orm";
+import { getTableName, sql } from "drizzle-orm";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -31,11 +31,9 @@ describe(getDirectMessageDisplayNames, () => {
       .from(directMessageDisplayNames);
     const plan = await context.db.all(sql`EXPLAIN QUERY PLAN ${query.getSQL()}`);
     const details = plan.map((row) => (row as { detail: string }).detail);
-    console.log(`PLAN ${JSON.stringify(details)}`);
 
-    expect(details.filter((detail) => /^SCAN (?:message_rooms|participantMembership)\b/u.test(detail))).toStrictEqual(
-      [],
-    );
+    const scanRegex = new RegExp(`^SCAN (?:${getTableName(roomsInMessage)}|participantMembership)\\b`, "u");
+    expect(details.filter((detail) => scanRegex.test(detail))).toStrictEqual([]);
   });
 
   // A direct message the viewer is alone in has no other participant to name, so its name is empty, but it keeps a row
