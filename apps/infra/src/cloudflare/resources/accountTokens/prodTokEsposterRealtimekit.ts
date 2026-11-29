@@ -1,3 +1,4 @@
+import RealtimeAdminPermissionGroup from "#src/cloudflare/constants/RealtimeAdminPermissionGroup";
 import { tokenAdminProvider } from "#src/cloudflare/providers/tokenAdminProvider";
 import { getAccountTokenPermissionGroupId } from "#src/cloudflare/services/getAccountTokenPermissionGroupId";
 import { getAccountWideResources } from "#src/cloudflare/services/getAccountWideResources";
@@ -20,7 +21,7 @@ export const prodTokEsposterRealtimekit: cloudflare.AccountToken = new cloudflar
     policies: [
       {
         effect: "allow",
-        permissionGroups: [{ id: getAccountTokenPermissionGroupId("Realtime Admin") }],
+        permissionGroups: [{ id: getAccountTokenPermissionGroupId(RealtimeAdminPermissionGroup) }],
         resources: JSON.stringify(getAccountWideResources()),
       },
     ],

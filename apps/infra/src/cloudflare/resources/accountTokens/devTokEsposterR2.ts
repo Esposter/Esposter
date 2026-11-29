@@ -1,3 +1,4 @@
+import WorkersR2ItemWritePermissionGroup from "#src/cloudflare/constants/WorkersR2ItemWritePermissionGroup";
 import { tokenAdminProvider } from "#src/cloudflare/providers/tokenAdminProvider";
 import { getAccountTokenPermissionGroupId } from "#src/cloudflare/services/getAccountTokenPermissionGroupId";
 import { getR2BucketResources } from "#src/cloudflare/services/getR2BucketResources";
@@ -19,7 +20,7 @@ export const devTokEsposterR2: cloudflare.AccountToken = new cloudflare.AccountT
     policies: [
       {
         effect: "allow",
-        permissionGroups: [{ id: getAccountTokenPermissionGroupId("Workers R2 Storage Bucket Item Write") }],
+        permissionGroups: [{ id: getAccountTokenPermissionGroupId(WorkersR2ItemWritePermissionGroup) }],
         resources: JSON.stringify(getR2BucketResources(CloudflareEnvironment.Development)),
       },
     ],
