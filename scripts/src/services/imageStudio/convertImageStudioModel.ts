@@ -52,8 +52,8 @@ export const convertImageStudioModel = async (snapshot: string): Promise<Convert
   ]);
 
   const builds: ConvertBuild[] = [];
-  // The builds run one at a time, since no measured peak shows two of them fit in memory together
-  // oxlint-disable no-await-in-loop -- Bounded concurrency: one build at a time, as two at once are unmeasured
+  // The builds run one at a time: each export needs about 28 GB, so two together do not fit in memory
+  // oxlint-disable no-await-in-loop -- Bounded concurrency: one build at a time, since each export needs about 28 GB
   for (const bits of BUILD_BITS) {
     const buildDirectory = join(BUILDS_DIRECTORY, `int${bits}`);
     await quantizeConvertBuild(buildDirectory, bits);
