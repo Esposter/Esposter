@@ -35,9 +35,23 @@ describe(useThreadFollowStore, () => {
     version: 0,
   };
 
+  // The follows read is held until the test resolves it, and its start is signalled so a test can act while it is
+  // In flight
+  const holdFollowsRead = () => {
+    const read = Promise.withResolvers<ReadFollowedThreadsResult>();
+    const readStarted = Promise.withResolvers<void>();
+    trpcMsw.message.readFollowedThreads.query(() => {
+      readStarted.resolve();
+      return read.promise;
+    });
+    return { read, readStarted };
+  };
+
   beforeEach(() => {
     useSession.mockReturnValue(ref({ data: { user: { id: userId } } }));
     setRouteId(roomId);
+    trpcMsw.message.readFollowedThreads.query(() => ({ follows: [follow], threads: [root] }));
+    trpcMsw.room.readUsersByIds.query(() => []);
   });
 
   // A followed root is a copy of the room's message, so the followed list takes the room's edits and deletions
@@ -45,8 +59,6 @@ describe(useThreadFollowStore, () => {
   test("drops a deleted followed root from the list and keeps the follow", async () => {
     expect.hasAssertions();
 
-    trpcMsw.message.readFollowedThreads.query(() => ({ follows: [follow], threads: [root] }));
-    trpcMsw.room.readUsersByIds.query(() => []);
     const threadFollowStore = useThreadFollowStore();
     const { checkIsFollowing, readFollowedThreads } = threadFollowStore;
     const { followedThreads } = storeToRefs(threadFollowStore);
@@ -60,8 +72,6 @@ describe(useThreadFollowStore, () => {
   test("takes an edit to a followed root", async () => {
     expect.hasAssertions();
 
-    trpcMsw.message.readFollowedThreads.query(() => ({ follows: [follow], threads: [root] }));
-    trpcMsw.room.readUsersByIds.query(() => []);
     const threadFollowStore = useThreadFollowStore();
     const { readFollowedThreads } = threadFollowStore;
     const { followedThreads } = storeToRefs(threadFollowStore);
@@ -73,8 +83,8 @@ describe(useThreadFollowStore, () => {
     ]);
   });
 
-  // Every follow button in the room asks on mount, so the read is issued once — and the buttons that joined it
-  // Have to see the follow state, or they render an unfollowed star for a thread the user follows
+  // The pane's open and the threads list each ask for the follows, so the read is issued once — and the callers that
+  // Joined it have to see the follow state, or they render an unfollowed star for a thread the user follows
   test("hands every concurrent caller the follow state from one read", async () => {
     expect.hasAssertions();
 
@@ -114,20 +124,14 @@ describe(useThreadFollowStore, () => {
   test("keeps a root followed while a follows read was in flight", async () => {
     expect.hasAssertions();
 
-    const read = Promise.withResolvers<ReadFollowedThreadsResult>();
-    const readStarted = Promise.withResolvers<void>();
-    trpcMsw.message.readFollowedThreads.query(() => {
-      readStarted.resolve();
-      return read.promise;
-    });
-    trpcMsw.room.readUsersByIds.query(() => []);
+    const { read, readStarted } = holdFollowsRead();
     trpcMsw.message.followThread.mutation(() => follow);
     const threadFollowStore = useThreadFollowStore();
     const { followThread, readFollowedThreads } = threadFollowStore;
     const { followedThreads } = storeToRefs(threadFollowStore);
     const readPromise = readFollowedThreads(roomId);
     await readStarted.promise;
-    followThread(roomId, threadRootId, root);
+    followThread({ roomId, threadRootId }, root);
     read.resolve({ follows: [], threads: [] });
     await readPromise;
 
@@ -137,13 +141,7 @@ describe(useThreadFollowStore, () => {
   test("drops a followed root the room deleted while the follows read was in flight", async () => {
     expect.hasAssertions();
 
-    const read = Promise.withResolvers<ReadFollowedThreadsResult>();
-    const readStarted = Promise.withResolvers<void>();
-    trpcMsw.message.readFollowedThreads.query(() => {
-      readStarted.resolve();
-      return read.promise;
-    });
-    trpcMsw.room.readUsersByIds.query(() => []);
+    const { read, readStarted } = holdFollowsRead();
     const threadFollowStore = useThreadFollowStore();
     const { readFollowedThreads } = threadFollowStore;
     const { followedThreads } = storeToRefs(threadFollowStore);
@@ -162,12 +160,10 @@ describe(useThreadFollowStore, () => {
     expect.hasAssertions();
 
     trpcMsw.message.followThread.mutation(() => follow);
-    trpcMsw.message.readFollowedThreads.query(() => ({ follows: [follow], threads: [root] }));
-    trpcMsw.room.readUsersByIds.query(() => []);
     const threadFollowStore = useThreadFollowStore();
     const { checkIsFollowing, followThread } = threadFollowStore;
     const { followedThreads } = storeToRefs(threadFollowStore);
-    followThread(roomId, threadRootId);
+    followThread({ roomId, threadRootId });
     await waitForSynchronizedFunctions();
 
     expect(checkIsFollowing(roomId, threadRootId)).toBe(true);

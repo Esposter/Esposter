@@ -45,8 +45,8 @@ describe(usePinStore, () => {
     const pinStore = usePinStore();
     const { getSlice: getPinSlice } = pinStore;
     const { items } = storeToRefs(pinStore);
-    const olderPin = { ...createMessage(), id: 3 };
-    const newerMessage = { ...createMessage(), id: 5 };
+    const olderPin = { ...createMessage(), id: 1 };
+    const newerMessage = { ...createMessage(), id: 2 };
     getPinSlice(roomId).items.value = [olderPin];
     getDataSlice(roomId).items.value = [newerMessage];
     await MessageHookMap[Operation.Update].run({ id: newerMessage.id, isPinned: true, roomId });
@@ -62,8 +62,8 @@ describe(usePinStore, () => {
     const pinStore = usePinStore();
     const { getSlice } = pinStore;
     const { items } = storeToRefs(pinStore);
-    const newerPin = { ...createMessage(), id: 5 };
-    const editedPin = { ...createMessage(), id: 3 };
+    const newerPin = { ...createMessage(), id: 2 };
+    const editedPin = { ...createMessage(), id: 1 };
     getSlice(roomId).items.value = [newerPin, editedPin];
     await MessageHookMap[Operation.Update].run({ id: editedPin.id, message: "edited", roomId });
 
@@ -96,7 +96,7 @@ describe(usePinStore, () => {
     const pinStore = usePinStore();
     const { getSlice } = pinStore;
     const { items } = storeToRefs(pinStore);
-    const pinnedMessage = { ...createMessage(), id: 3 };
+    const pinnedMessage = { ...createMessage(), id: 1 };
     getSlice(roomId).items.value = [pinnedMessage];
     await MessageHookMap[Operation.Delete].run({ id: pinnedMessage.id, roomId });
 

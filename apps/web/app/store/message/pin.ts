@@ -25,6 +25,8 @@ export const usePinStore = defineStore("message/pin", () => {
 
     roomItems.value = getInsertedItems(roomItems.value, message, ({ id }) => id < message.id);
   };
+  const getMessageOperations = (roomId: ClientMessage["roomId"]) =>
+    createOperationData(getSlice(roomId).items, ["id"], DatabaseEntityType.Message);
   // The pinned list holds its own rows, since a pin read from the server reaches past the messages the room has loaded.
   // Each row takes the changes the room's messages take, so an edit or a deletion reaches the pane as it reaches the
   // Room
@@ -33,7 +35,7 @@ export const usePinStore = defineStore("message/pin", () => {
   });
   // An answer older than the copy it would change is a late echo of a change already past, so it changes nothing here
   MessageHookMap[Operation.Update].register((input) => {
-    const { deleteMessage } = createOperationData(getSlice(input.roomId).items, ["id"], DatabaseEntityType.Message);
+    const { deleteMessage } = getMessageOperations(input.roomId);
     const pinnedMessage = getSlice(input.roomId).items.value.find(({ id }) => id === input.id);
     if ("isPinned" in input && !input.isPinned) {
       if (checkIsNewerThanCopy(pinnedMessage, input)) deleteMessage(input);
@@ -44,7 +46,7 @@ export const usePinStore = defineStore("message/pin", () => {
     if (!input.isPinned) return;
 
     // The source message is read from its own room's slice: `dataStore.items` is the room on screen, so a pin toggled
-    // From A search result or a thread in another room would find nothing there. The window takes this update after the
+    // From a search result or a thread in another room would find nothing there. The window takes this update after the
     // Hooks, so the copy is the message with the pin applied to it, and a pin older than that copy places nothing
     const message = getDataSlice(input.roomId).items.value.find(
       getEntityIdEqualComparator<ClientMessage>(["id"], input),
@@ -52,7 +54,7 @@ export const usePinStore = defineStore("message/pin", () => {
     if (message && checkIsNewerThanCopy(message, input)) placePin(input.roomId, { ...message, ...input });
   });
   MessageHookMap[Operation.Delete].register(({ id, roomId }) => {
-    createOperationData(getSlice(roomId).items, ["id"], DatabaseEntityType.Message).deleteMessage({ id });
+    getMessageOperations(roomId).deleteMessage({ id });
   });
   return { getSlice, items, ...restData };
 });

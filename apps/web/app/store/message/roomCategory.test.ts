@@ -6,9 +6,10 @@ import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useRoomCategoryStore } from "#src/store/message/roomCategory";
+import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
 
 describe(useRoomCategoryStore, () => {
   const { trpcMsw } = setupMswTrpc();
@@ -17,13 +18,16 @@ describe(useRoomCategoryStore, () => {
   const name = "name";
   const serverPosition = 1;
 
+  beforeEach(() => {
+    useSession.mockReturnValue(ref({ data: { user: { id: getMockSession().user.id } } }));
+  });
+
   // A category is drawn under the id the client gave it, before the server answers, and the row the server answers
   // With takes its place
   test("draws a new category under the id the client gave it, and holds the server's row once it lands", async () => {
     expect.hasAssertions();
 
     const { promise, resolve } = Promise.withResolvers<string>();
-    useSession.mockReturnValue(ref({ data: { user: { id: getMockSession().user.id } } }));
     trpcMsw.room.category.createRoomCategory.mutation(({ input }) => {
       resolve(input.id);
       return createRoomCategory({ ...input, position: serverPosition, version: 1 });
@@ -47,12 +51,11 @@ describe(useRoomCategoryStore, () => {
   test("lists a category the server has not answered for after the rows it holds", async () => {
     expect.hasAssertions();
 
-    const { promise: isCreateSent, resolve: sendCreate } = Promise.withResolvers<void>();
-    useSession.mockReturnValue(ref({ data: { user: { id: getMockSession().user.id } } }));
-    const { promise: isCreateAnswered, resolve: answerCreate } = Promise.withResolvers<void>();
+    const { promise: createSent, resolve: sendCreate } = Promise.withResolvers<void>();
+    const { promise: createAnswered, resolve: answerCreate } = Promise.withResolvers<void>();
     trpcMsw.room.category.createRoomCategory.mutation(async ({ input }) => {
       sendCreate();
-      await isCreateAnswered;
+      await createAnswered;
       return createRoomCategory(input);
     });
     const roomCategoryStore = useRoomCategoryStore();
@@ -60,10 +63,10 @@ describe(useRoomCategoryStore, () => {
     const { arriveRoomCategories, createRoomCategory: storeCreateRoomCategory } = roomCategoryStore;
     arriveRoomCategories([createRoomCategory({ id, position: serverPosition })]);
     storeCreateRoomCategory({ name });
-    await isCreateSent;
+    await createSent;
 
     expect(roomCategories.value.map(({ id: roomCategoryId }) => roomCategoryId)).toHaveLength(2);
-    expect(roomCategories.value[0]?.id).toBe(id);
+    expect(takeOne(roomCategories.value, 0).id).toBe(id);
 
     answerCreate();
     await flushPromises();
@@ -72,7 +75,6 @@ describe(useRoomCategoryStore, () => {
   test("drops a rejected create's placeholder and shows an error", async () => {
     expect.hasAssertions();
 
-    useSession.mockReturnValue(ref({ data: { user: { id: getMockSession().user.id } } }));
     trpcMsw.room.category.createRoomCategory.mutation(() => {
       throw TEST_TRPC_ERROR;
     });
@@ -94,7 +96,7 @@ describe(useRoomCategoryStore, () => {
     expect.hasAssertions();
 
     trpcMsw.room.category.deleteRoomCategory.mutation(({ input }) =>
-      createRoomCategory({ deletedAt: new Date(), id: input, version: 1 }),
+      createRoomCategory({ deletedAt: new Date(0), id: input, version: 1 }),
     );
     const roomCategoryStore = useRoomCategoryStore();
     const { roomCategories } = storeToRefs(roomCategoryStore);
@@ -136,7 +138,7 @@ describe(useRoomCategoryStore, () => {
     trpcMsw.room.category.deleteRoomCategory.mutation(({ input }) => {
       if (input === id) throw TEST_TRPC_ERROR;
 
-      return createRoomCategory({ deletedAt: new Date(), id: input, version: 1 });
+      return createRoomCategory({ deletedAt: new Date(0), id: input, version: 1 });
     });
     const roomCategoryStore = useRoomCategoryStore();
     const { roomCategories } = storeToRefs(roomCategoryStore);
@@ -152,7 +154,7 @@ describe(useRoomCategoryStore, () => {
   test("shows a reorder's positions at once, and holds the rows the server answers with", async () => {
     expect.hasAssertions();
 
-    const { promise: isReorderSent, resolve: sendReorder } = Promise.withResolvers<void>();
+    const { promise: reorderSent, resolve: sendReorder } = Promise.withResolvers<void>();
     trpcMsw.room.category.reorderRoomCategories.mutation(({ input }) => {
       sendReorder();
       return input.map(({ id: roomCategoryId, position }) =>
@@ -169,7 +171,7 @@ describe(useRoomCategoryStore, () => {
 
     expect(roomCategories.value.map(({ id: roomCategoryId }) => roomCategoryId)).toStrictEqual([otherId, id]);
 
-    await isReorderSent;
+    await reorderSent;
     await flushPromises();
 
     expect(roomCategories.value.map(({ position, version }) => ({ position, version }))).toStrictEqual([

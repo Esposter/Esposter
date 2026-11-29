@@ -2,7 +2,6 @@ import type { ClientMessage } from "#src/models/message/ClientMessage";
 import type { ClientThread } from "#src/models/message/ClientThread";
 
 import { RightDrawer } from "#src/models/message/RightDrawer";
-import { MutationStatus } from "#src/models/shared/MutationStatus";
 import { createInFlightChanges } from "#src/services/message/createInFlightChanges";
 import { messageHolderRegistry } from "#src/services/message/messageHolderRegistry";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
@@ -17,10 +16,12 @@ export const useThreadStore = defineStore("message/thread", () => {
   // Before it still waits on, and only the newest read's messages land, so a slower earlier response never lands on
   // The thread the user asked for next
   const readThreadScope = useRunScope();
-  const { executeQuery } = useMutation();
+  const { checkIsPending, executeQuery } = useMutation();
   // One key for the drawer, which reads one thread at a time, so a newer open's topic watch replaces the one before it
   const readThreadKey = Symbol("readThread");
-  const isReadThreadPending = ref(false);
+  // Pending while the newest open's read is in flight: a read a newer open superseded settles dropped, and the newer
+  // Read holds the key until it settles
+  const isReadThreadPending = computed(() => checkIsPending(readThreadKey));
   // A failed read is held as its message and drawn by the pane in place of its empty state, so no failure reads as a
   // Thread with no replies
   const threadReadError = ref("");
@@ -64,31 +65,24 @@ export const useThreadStore = defineStore("message/thread", () => {
       messageLayoutStore.previousRightDrawer = messageLayoutStore.rightDrawer;
     messageLayoutStore.rightDrawer = RightDrawer.Thread;
     layoutStore.isRightDrawerOpen = true;
-    // The flag belongs to the newest read: a read a newer open superseded settles dropped, and that newer read clears
-    // It
-    isReadThreadPending.value = true;
     threadReadError.value = "";
     const readThread = async () => {
-      const { status } = await executeQuery(
-        () => inFlightChanges.read(roomId, readThreadMessages, (answer) => answer),
-        {
-          key: readThreadKey,
-          onError: (error) => {
-            threadReadError.value = error.message;
-          },
-          onSuccess: ({ messages }) => {
-            // The read spans the whole open, so the user can close the drawer while it is still in flight — a
-            // Response applied afterwards reopens a thread they just dismissed
-            if (!activeThreadRootId.value) return;
-            // A reply can land while the read is in flight, and the create hook has already pushed it here. The
-            // Response is a snapshot from before it, so assigning it wholesale drops the reply until a reopen
-            const readMessageIds = new Set(messages.map(({ id }) => id));
-            threadMessages.value = [...messages, ...threadMessages.value.filter(({ id }) => !readMessageIds.has(id))];
-          },
-          runScope: readThreadScope,
+      await executeQuery(() => inFlightChanges.read(roomId, readThreadMessages, (answer) => answer), {
+        key: readThreadKey,
+        onError: (error) => {
+          threadReadError.value = error.message;
         },
-      );
-      if (status !== MutationStatus.Dropped) isReadThreadPending.value = false;
+        onSuccess: ({ messages }) => {
+          // The read spans the whole open, so the user can close the drawer while it is still in flight — a
+          // Response applied afterwards reopens a thread they just dismissed
+          if (!activeThreadRootId.value) return;
+          // A reply can land while the read is in flight, and the create hook has already pushed it here. The
+          // Response is a snapshot from before it, so assigning it wholesale drops the reply until a reopen
+          const readMessageIds = new Set(messages.map(({ id }) => id));
+          threadMessages.value = [...messages, ...threadMessages.value.filter(({ id }) => !readMessageIds.has(id))];
+        },
+        runScope: readThreadScope,
+      });
     };
     await Promise.all([
       readThread(),

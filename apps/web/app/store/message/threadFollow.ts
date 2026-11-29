@@ -70,9 +70,9 @@ export const useThreadFollowStore = defineStore("message/threadFollow", () => {
       });
   });
   // Cached per room rather than per session — the key is the roomId, and one response holds the room's follows
-  // And roots. Every follow button in the room joins that one read rather than each issuing its own, so a caller handed
-  // Nothing renders an unfollowed star for a thread the user follows. Untagged: nothing a resource write does changes
-  // Who follows
+  // And roots. The pane's open and the threads list each join that one read rather than issuing their own, so a caller
+  // Handed nothing renders an unfollowed star for a thread the user follows. Untagged: nothing a resource write does
+  // Changes who follows
   const { read: readFollowedThreads, refetch: refetchFollowedThreads } = useCachedRead(
     async (roomId) => {
       const { answer, messages } = await inFlightChanges.read(
@@ -110,7 +110,10 @@ export const useThreadFollowStore = defineStore("message/threadFollow", () => {
   // The drawer lists each followed root as a copy of its message. A caller holding that message has the follow draw it
   // In the drawer at once; one whose thread has not read its root yet has the drawer read again once the follow lands,
   // Since only the server can hand back the root then
-  const followThread = (roomId: string, threadRootId: ClientMessage["id"], threadRoot?: ClientThread) => {
+  const followThread = (
+    { roomId, threadRootId }: { roomId: ClientMessage["roomId"]; threadRootId: ClientMessage["id"] },
+    threadRoot?: ClientThread,
+  ) => {
     const roots = getFollowedRoots(roomId) ?? [];
     if (threadRoot && !roots.some(({ id }) => id === threadRootId))
       setFollowedRoots(roomId, [...roots, { ...threadRoot }]);
@@ -123,7 +126,13 @@ export const useThreadFollowStore = defineStore("message/threadFollow", () => {
       { entry: getThreadFollowEntry(roomId, threadRootId, userId.value, false, new Date()), onError: createErrorAlert },
     );
   };
-  const unfollowThread = (roomId: string, threadRootId: ClientMessage["id"]) => {
+  const unfollowThread = ({
+    roomId,
+    threadRootId,
+  }: {
+    roomId: ClientMessage["roomId"];
+    threadRootId: ClientMessage["id"];
+  }) => {
     writeOptimistic(
       async () => {
         const follow = await $trpc.message.unfollowThread.mutate({ roomId, threadRootId });

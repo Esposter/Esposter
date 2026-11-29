@@ -25,7 +25,7 @@ const isFollowing = computed(() => checkIsFollowing(activeRoomId.value, threadRo
     :meaning="isFollowing ? UiIconMeaning.Notifications : UiIconMeaning.NotificationsOff"
     :variant="UiButtonVariant.Quiet"
     @click="isFollowing
-      ? unfollowThread(activeRoomId, threadRootId)
-      : followThread(activeRoomId, threadRootId, activeThread)"
+      ? unfollowThread({ roomId: activeRoomId, threadRootId })
+      : followThread({ roomId: activeRoomId, threadRootId }, activeThread)"
   />
 </template>

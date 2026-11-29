@@ -29,6 +29,7 @@ describe(useScheduledMessageJobStore, () => {
   const otherId = v7();
   const room = createRoom("name");
   const createJob = (jobId: string, version = 0) => createScheduledMessageJob({ id: jobId, room, version });
+  const readJobsPage = () => Promise.resolve({ items: [createJob(id), createJob(otherId)], nextCursor: "" });
 
   // The badge counts every job the user has, and this page holds only some of them, so a cancel is answered with the
   // Count the server now holds rather than the page's own count less the row the cancel removed
@@ -43,7 +44,7 @@ describe(useScheduledMessageJobStore, () => {
     const scheduledMessageJobStore = useScheduledMessageJobStore();
     const { items, scheduledMessageJobCount } = storeToRefs(scheduledMessageJobStore);
     const { cancelScheduledMessageJob, readItems } = scheduledMessageJobStore;
-    await readItems(() => Promise.resolve({ items: [createJob(id), createJob(otherId)], nextCursor: "" }));
+    await readItems(readJobsPage);
     scheduledMessageJobCount.value = 2;
     cancelScheduledMessageJob(createJob(id));
     await flushPromises();
@@ -62,7 +63,7 @@ describe(useScheduledMessageJobStore, () => {
     const scheduledMessageJobStore = useScheduledMessageJobStore();
     const { items } = storeToRefs(scheduledMessageJobStore);
     const { cancelScheduledMessageJob, readItems } = scheduledMessageJobStore;
-    await readItems(() => Promise.resolve({ items: [createJob(id), createJob(otherId)], nextCursor: "" }));
+    await readItems(readJobsPage);
     cancelScheduledMessageJob(createJob(id));
     await flushPromises();
 
@@ -82,7 +83,7 @@ describe(useScheduledMessageJobStore, () => {
     const scheduledMessageJobStore = useScheduledMessageJobStore();
     const { items } = storeToRefs(scheduledMessageJobStore);
     const { cancelScheduledMessageJob, readItems } = scheduledMessageJobStore;
-    await readItems(() => Promise.resolve({ items: [createJob(id), createJob(otherId)], nextCursor: "" }));
+    await readItems(readJobsPage);
     cancelScheduledMessageJob(createJob(id));
     await flushPromises();
     await readItems(() => Promise.resolve({ items: [createJob(id, 0), createJob(otherId)], nextCursor: "" }));
@@ -101,7 +102,7 @@ describe(useScheduledMessageJobStore, () => {
     const scheduledMessageJobStore = useScheduledMessageJobStore();
     const { items, scheduledMessageJobCount } = storeToRefs(scheduledMessageJobStore);
     const { cancelScheduledMessageJob, readItems, sendScheduledMessageNow } = scheduledMessageJobStore;
-    await readItems(() => Promise.resolve({ items: [createJob(id), createJob(otherId)], nextCursor: "" }));
+    await readItems(readJobsPage);
     scheduledMessageJobCount.value = 2;
     cancelScheduledMessageJob(createJob(id));
     sendScheduledMessageNow(createJob(id));

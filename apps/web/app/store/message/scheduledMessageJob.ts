@@ -1,4 +1,5 @@
 import type { ScheduledMessageJobWithRoom } from "#shared/models/db/message/scheduledMessageJob/ScheduledMessageJobWithRoom";
+import type { WriteResponse } from "#src/models/shared/overlay/WriteResponse";
 import type { Page } from "@esposter/db-schema";
 
 import { reminderTable, scheduledMessageTable } from "#src/services/message/scheduledMessageJob/constants";
@@ -39,7 +40,7 @@ export const useScheduledMessageJobStore = defineStore("message/scheduledMessage
         });
   };
   // A job is listed while its row is live in the overlay. The page is the membership, and the view holds only live
-  // Rows, so A cancel or a send that tombstones a job's row takes it off the list the moment that write is sent
+  // Rows, so a cancel or a send that tombstones a job's row takes it off the list the moment that write is sent
   const items = computed(() => {
     const liveIds = new Set([...reminders.value, ...scheduledMessages.value].map(({ id }) => id));
     return pageItems.value.filter(({ id }) => liveIds.has(id));
@@ -63,38 +64,35 @@ export const useScheduledMessageJobStore = defineStore("message/scheduledMessage
       arriveJobs(page);
       return page;
     }, onComplete);
+  // Both writes draw the job's row gone as they are sent, and the tombstone their answer names confirms that entry
+  const writeJobTombstone = (job: ScheduledMessageJobWithRoom, mutate: () => Promise<WriteResponse>) => {
+    const deletedAt = new Date();
+    writeOptimistic(mutate, { entry: getTombstoneEntry(job, userId.value, deletedAt), onError: createErrorAlert });
+  };
   // A cancel is drawn at once. The tombstone its answer names confirms the entry, and a refused cancel drops the entry,
   // So the job is listed again with nothing restored. `onCancelled` runs once the server has answered, so a caller's
   // Own follow-up never runs for a cancel that was refused
   const cancelScheduledMessageJob = (job: ScheduledMessageJobWithRoom, onCancelled?: () => void) => {
-    const deletedAt = new Date();
-    writeOptimistic(
-      async () => {
-        const cancelled = await withFinalizerAsync(
-          () => $trpc.message.scheduledMessageJob.cancelScheduledMessageJob.mutate({ id: job.id, roomId: job.roomId }),
-          readScheduledMessageJobCount,
-        );
-        onCancelled?.();
-        return cancelled.kind === ScheduledMessageJobType.Reminder
-          ? createRowResponse(reminderTable, cancelled.row)
-          : createRowResponse(scheduledMessageTable, cancelled.row);
-      },
-      { entry: getTombstoneEntry(job, userId.value, deletedAt), onError: createErrorAlert },
-    );
+    writeJobTombstone(job, async () => {
+      const cancelled = await withFinalizerAsync(
+        () => $trpc.message.scheduledMessageJob.cancelScheduledMessageJob.mutate({ id: job.id, roomId: job.roomId }),
+        readScheduledMessageJobCount,
+      );
+      onCancelled?.();
+      return cancelled.kind === ScheduledMessageJobType.Reminder
+        ? createRowResponse(reminderTable, cancelled.row)
+        : createRowResponse(scheduledMessageTable, cancelled.row);
+    });
   };
   // A reminder posts nothing, so only a scheduled message is sent now, through the room it is held by
   const sendScheduledMessageNow = (job: ScheduledMessageJobWithRoom) => {
-    const deletedAt = new Date();
-    writeOptimistic(
-      async () => {
-        const sentScheduledMessage = await withFinalizerAsync(
-          () => $trpc.message.scheduledMessage.sendScheduledMessageNow.mutate({ id: job.id, roomId: job.roomId }),
-          readScheduledMessageJobCount,
-        );
-        return createRowResponse(scheduledMessageTable, sentScheduledMessage);
-      },
-      { entry: getTombstoneEntry(job, userId.value, deletedAt), onError: createErrorAlert },
-    );
+    writeJobTombstone(job, async () => {
+      const sentScheduledMessage = await withFinalizerAsync(
+        () => $trpc.message.scheduledMessage.sendScheduledMessageNow.mutate({ id: job.id, roomId: job.roomId }),
+        readScheduledMessageJobCount,
+      );
+      return createRowResponse(scheduledMessageTable, sentScheduledMessage);
+    });
   };
   return {
     cancelScheduledMessageJob,

@@ -52,7 +52,7 @@ const { unfollowThread } = threadFollowStore;
       label="Unfollow thread"
       :meaning="UiIconMeaning.NotificationsOff"
       :variant="UiButtonVariant.Quiet"
-      @click="unfollowThread(thread.roomId, thread.id)"
+      @click="unfollowThread({ roomId: thread.roomId, threadRootId: thread.id })"
     />
   </div>
 </template>

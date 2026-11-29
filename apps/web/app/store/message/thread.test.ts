@@ -346,6 +346,6 @@ describe(useThreadStore, () => {
     onFrame?.(JSON.stringify({ data: { topic }, type: "invalidate" }));
     await waitForSynchronizedFunctions();
 
-    expect(threadMessages.value.map(({ id }) => id)).toContain(laterReply.id);
+    expect(threadMessages.value.map(({ id }) => id)).toStrictEqual([roomReplyId, laterReply.id]);
   });
 });
