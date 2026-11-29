@@ -50,11 +50,16 @@ const getAppProcedures = async () => {
   }));
 };
 
+// Takes the failures found since the last take, which a self-test reads before the after-each check does
+export const takeWakeFailures = (): string[] => {
+  const taken = wakeCheck.failures;
+  wakeCheck.failures = [];
+  return taken;
+};
+
 // Asserts after each test that no write changed a read it did not wake, then forgets the test's reads
 const verifyWakes = () => {
-  const failures = wakeCheck.failures;
-  wakeCheck.failures = [];
-  expect(failures).toStrictEqual([]);
+  expect(takeWakeFailures()).toStrictEqual([]);
   wakeCheck.reads = new Map();
 };
 
