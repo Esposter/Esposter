@@ -101,6 +101,13 @@
 - `packages/hosted-assets/src/internal` — the rest
 - `packages/hosted-assets/src/internal/models`
 - `packages/hosted-assets/src/internal/services`
+- `packages/image-diffusion/src/models`
+- `packages/image-diffusion/src/pipeline`
+- `packages/image-diffusion/src/png`
+- `packages/image-diffusion/src/safetensors`
+- `packages/image-diffusion/src/sampler`
+- `packages/image-diffusion/src` — the rest
+- `packages/image-diffusion` — the rest
 - `packages/keyframe-store`
 - `packages/genshin-persona/.claude-plugin`, `packages/genshin-persona/hooks`, `packages/genshin-persona/mod`, `packages/genshin-persona/output-styles`, `packages/genshin-persona/runtime`, `packages/genshin-persona/scripts`, `packages/genshin-persona/skills`, `packages/genshin-persona/src/generated/characterLines`
 - `packages/genshin-persona/src/generated/genshinText`
