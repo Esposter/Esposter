@@ -9,7 +9,7 @@ import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import { webhookRouter } from "#server/trpc/routers/webhook";
-import { WEBHOOK_MAX_LENGTH } from "#shared/services/message/constants";
+import { MAX_ROOM_WEBHOOKS } from "#shared/services/message/constants";
 import { webhookTable } from "#src/services/message/room/overlay/constants";
 import { getWebhookPatchEntry } from "#src/services/message/room/overlay/getWebhookPatchEntry";
 import { appUsersInMessage, DatabaseEntityType, RoomPermission, webhooksInMessage } from "@esposter/db-schema";
@@ -48,7 +48,7 @@ describe("webhookRouter", () => {
   };
   // Fills the room to its webhook cap, answering the webhooks it created
   const createMaxWebhooks = (input: CreateWebhookInput) =>
-    Promise.all(Array.from({ length: WEBHOOK_MAX_LENGTH }).map(() => webhookCaller.createWebhook(input)));
+    Promise.all(Array.from({ length: MAX_ROOM_WEBHOOKS }).map(() => webhookCaller.createWebhook(input)));
 
   test("creates, answering the credential once and storing only its hash", async () => {
     expect.hasAssertions();

@@ -1,8 +1,7 @@
 import type { ColumnValue } from "#shared/models/resource/sheet/column/ColumnValue";
 
+import { checkHasRecord } from "#shared/services/dataset/surveyResponses/checkHasRecord";
 import { CHECKBOX_ANSWER_SEPARATOR } from "#shared/services/resource/survey/constants";
-
-const checkHasRecord = (list: unknown[]): boolean => list.some((item) => typeof item === "object" && item !== null);
 
 export const toDatasetColumnValue = (value: unknown): ColumnValue => {
   if (value === null || value === undefined) return null;

@@ -6,7 +6,7 @@ describe(toDatasetColumnValue, () => {
   test("joins a checkbox's answers into one cell", () => {
     expect.hasAssertions();
 
-    expect(toDatasetColumnValue(["Email", "Phone"])).toBe(`Email${CHECKBOX_ANSWER_SEPARATOR}Phone`);
+    expect(toDatasetColumnValue(["a", "b"])).toBe(`a${CHECKBOX_ANSWER_SEPARATOR}b`);
   });
 
   test("writes a Date as its ISO string", () => {

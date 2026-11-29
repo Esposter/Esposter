@@ -19,7 +19,7 @@ import { deleteWebhookInputSchema } from "#shared/models/db/webhook/DeleteWebhoo
 import { readAppUsersInputSchema } from "#shared/models/db/webhook/ReadAppUsersInput";
 import { regenerateTokenInputSchema } from "#shared/models/db/webhook/RegenerateTokenInput";
 import { updateWebhookInputSchema } from "#shared/models/db/webhook/UpdateWebhookInput";
-import { WEBHOOK_MAX_LENGTH } from "#shared/services/message/constants";
+import { MAX_ROOM_WEBHOOKS } from "#shared/services/message/constants";
 import { inJsonArray } from "@esposter/db";
 import {
   appUsersInMessage,
@@ -54,7 +54,7 @@ export const webhookRouter = router({
     const tokenHash = await hashSecretToken(token);
     const underWebhookCapWhere = and(
       eq(roomsInMessage.id, roomId),
-      sql`(select count(*) from ${webhooksInMessage} where ${and(eq(webhooksInMessage.roomId, roomId), getLiveRowWhere(webhooksInMessage))}) < ${WEBHOOK_MAX_LENGTH}`,
+      sql`(select count(*) from ${webhooksInMessage} where ${and(eq(webhooksInMessage.roomId, roomId), getLiveRowWhere(webhooksInMessage))}) < ${MAX_ROOM_WEBHOOKS}`,
     );
     const [, webhookRows] = await ctx.db.batch([
       ctx.db.insert(appUsersInMessage).select(

@@ -172,6 +172,20 @@ describe(getSurveyDocumentDatasetColumns, () => {
     ).toStrictEqual([{ name, type: ColumnType.String }]);
   });
 
+  // A title of spaces is no title, so the column carries none and the export names it by its question
+  test("leaves the title out of a question titled only with spaces", () => {
+    expect.hasAssertions();
+
+    expect(
+      getSurveyDocumentDatasetColumns(
+        createDocument({
+          props: { ...surveyTextNodeType.createDefaultProps(), id, name, title: " " },
+          type: SurveyNodeType.Text,
+        }),
+      ),
+    ).toStrictEqual([{ name, type: ColumnType.String }]);
+  });
+
   // A panel's questions are read where the panel sits, and a question is titled only when its owner titled it
   test("reads the questions of its pages and panels in order, with a title only where one is set", () => {
     expect.hasAssertions();

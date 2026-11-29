@@ -1,40 +1,10 @@
 import type { DatasetColumn } from "#shared/models/dataset/DatasetColumn";
-import type { DatasetColumnType } from "#shared/models/dataset/DatasetColumnType";
-import type { SurveyDocument, SurveyQuestionNode } from "vue-survey-engine-headless";
+import type { SurveyDocument } from "vue-survey-engine-headless";
 
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
-import {
-  checkIsSurveyAnsweringNode,
-  flattenSurveyQuestions,
-  SurveyExpressionDisplayFormat,
-  SurveyNodeType,
-  SurveyTextInputType,
-} from "vue-survey-engine-headless";
-
-const DATE_INPUT_TYPES: ReadonlySet<SurveyTextInputType> = new Set([
-  SurveyTextInputType.Date,
-  SurveyTextInputType.DatetimeLocal,
-]);
-
-const getColumnType = (question: SurveyQuestionNode): DatasetColumnType => {
-  switch (question.type) {
-    case SurveyNodeType.Boolean:
-      return ColumnType.Boolean;
-    case SurveyNodeType.Expression:
-      return question.props.displayFormat === SurveyExpressionDisplayFormat.None
-        ? ColumnType.String
-        : ColumnType.Number;
-    case SurveyNodeType.Rating:
-    case SurveyNodeType.Slider:
-      return ColumnType.Number;
-    case SurveyNodeType.Text:
-      if (question.props.inputType === SurveyTextInputType.Number) return ColumnType.Number;
-      else if (DATE_INPUT_TYPES.has(question.props.inputType)) return ColumnType.Date;
-      else return ColumnType.String;
-    default:
-      return ColumnType.String;
-  }
-};
+import { getColumnType } from "#shared/services/dataset/surveyResponses/getColumnType";
+import { checkIsBlankText, normalizeString } from "@esposter/shared";
+import { checkIsSurveyAnsweringNode, flattenSurveyQuestions } from "vue-survey-engine-headless";
 
 // A dynamic panel is one question, so its one column is the answer of the whole panel rather than one per
 // Template question. A calculated value flagged for the result is written into each completed response, so it has a
@@ -44,7 +14,11 @@ export const getSurveyDocumentDatasetColumns = (document: SurveyDocument): Datas
     .filter((question) => checkIsSurveyAnsweringNode(question))
     .map((question) => {
       const { name, title } = question.props;
-      return { name, type: getColumnType(question), ...(title && { title }) };
+      return {
+        name,
+        type: getColumnType(question),
+        ...(!checkIsBlankText(title) && { title: normalizeString(title) }),
+      };
     }),
   ...document.root.props.calculatedValues
     .filter(({ includeIntoResult }) => includeIntoResult)

@@ -19,7 +19,7 @@ describe(decompileVariables, () => {
 
   test("leaves strings without variables unchanged", () => {
     expect.hasAssertions();
-    expect(decompileVariables("", {})).toBe("");
+    expect(decompileVariables(" ", {})).toBe(" ");
   });
 
   test("substitutes a repeated variable consistently", () => {
