@@ -10,6 +10,8 @@ import { getRemovedSubtree } from "#src/services/derived/getRemovedSubtree";
 import { getStartValues } from "#src/services/derived/getStartValues";
 import { postsInPost, readDerivedDeclarations } from "@esposter/db-schema";
 
+const aggregates = getPredictedAggregates(POST_DERIVED_TABLE, readDerivedDeclarations(postsInPost));
+
 // The predictions the writes give: each row a write creates starts its own aggregates at zero, and each target a
 // Contributing row names moves by the difference the write makes to that row. The predictions a write states for its
 // Own row are kept as they are, and a removal predicts only what its held subtree lets it
@@ -18,7 +20,6 @@ export const predictDerivedFields = (
   declaredPredictions: DerivedFieldPrediction[],
   readHeld: ReadHeldDerived,
 ): DerivedFieldPrediction[] => {
-  const aggregates = getPredictedAggregates(POST_DERIVED_TABLE, readDerivedDeclarations(postsInPost));
   const predictions = [...declaredPredictions];
   for (const write of writes) {
     const [id] = write.key;
