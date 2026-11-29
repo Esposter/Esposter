@@ -16,9 +16,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The autosave runs on the timer worker, which the test environment has no equivalent for, so its stand-in runs the
 // Same intervals on window's timers
-vi.mock(import("#src/services/shared/getWorkerTimers"), async () => ({
-  getWorkerTimers: (await import("#src/services/shared/getWorkerTimersStandIn.test")).getWorkerTimersStandIn,
-}));
+vi.mock(
+  import("#src/services/shared/getWorkerTimers"),
+  () => import("#src/services/shared/getWorkerTimersStandIn.test"),
+);
 
 describe(useGenshinSave, () => {
   const { trpcMsw } = setupMswTrpc();

@@ -2,7 +2,7 @@ import { describe } from "vitest";
 
 // The timer worker needs a Web Worker, which the test environment has no equivalent for. The stand-in runs the same
 // Intervals and timeouts on window's timers, so vitest's fake timers drive the composables' own scheduling
-export const getWorkerTimersStandIn = () => ({
+export const getWorkerTimers = () => ({
   clearInterval: (intervalId: number) => {
     window.clearInterval(intervalId);
   },
