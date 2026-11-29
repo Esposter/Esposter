@@ -35,19 +35,6 @@ describe(getWaitsMarkerMismatches, () => {
     ).toStrictEqual(markers.map((marker) => `${FIRST}: "${marker}" does not read as a waits marker on a task`));
   });
 
-  test("reports a line holding two markers, since the parser reads only the first", () => {
-    expect.hasAssertions();
-
-    const line = `- [ ] 1.1 [waits: ${SECOND} task 2.1] [waits: ${SECOND} task 2.1] text`;
-
-    expect(
-      getWaitsMarkerMismatches([
-        { id: FIRST, tasksText: line },
-        { id: SECOND, tasksText: SECOND_TASKS },
-      ]),
-    ).toStrictEqual([`${FIRST}: "${line}" holds 2 waits markers, and only one is read`]);
-  });
-
   test("reports a waits marker written before its phase marker, since the parser drops the phase after it", () => {
     expect.hasAssertions();
 

@@ -187,9 +187,9 @@ describe(buildGenshinProgress, () => {
             needs: [],
             phase: 2,
             tasks: [
-              { blockerChange: "", blockerTask: "", isDone: false, number: "", phase: 2 },
-              { blockerChange: "", blockerTask: "", isDone: false, number: "", phase: 4 },
-              { blockerChange: "", blockerTask: "", isDone: true, number: "", phase: 2 },
+              { blockers: [], isDone: false, number: "", phase: 2 },
+              { blockers: [], isDone: false, number: "", phase: 4 },
+              { blockers: [], isDone: true, number: "", phase: 2 },
             ],
             waiting: "",
           },
@@ -240,8 +240,8 @@ describe(buildGenshinProgress, () => {
             needs: [],
             phase: 2,
             tasks: [
-              { blockerChange: OTHER_CHANGE, blockerTask: "1.1", isDone: false, number: "", phase: 2 },
-              { blockerChange: "", blockerTask: "", isDone: false, number: "", phase: 4 },
+              { blockers: [{ change: OTHER_CHANGE, task: "1.1" }], isDone: false, number: "", phase: 2 },
+              { blockers: [], isDone: false, number: "", phase: 4 },
             ],
             waiting: "",
           },
@@ -287,14 +287,7 @@ describe(buildGenshinProgress, () => {
     const { phases } = buildGenshinProgress(
       {
         areas: [],
-        changes: [
-          {
-            needs: [],
-            phase: 6,
-            tasks: [{ blockerChange: "", blockerTask: "", isDone: true, number: "", phase: 6 }],
-            waiting: "",
-          },
-        ],
+        changes: [{ needs: [], phase: 6, tasks: [{ blockers: [], isDone: true, number: "", phase: 6 }], waiting: "" }],
         exit: noExit,
         roadmap: { items: [], names: new Map() },
         scriptedQuests: [],

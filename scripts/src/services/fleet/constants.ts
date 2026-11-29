@@ -58,3 +58,5 @@ export const COMPUTE_UNNAMED_BLOCKER = "none named on its line";
 // The last Genshin phase. A change whose x-phase is past it fails its read, and a compute row past it leaves its design
 // Without a row, which fails the read naming the design; a task marker past it reads as no marker
 export const MAX_GENSHIN_PHASE = 7;
+// The separator between the blockers a waiting change or unit names, as the report and the genshin progress print them
+export const BLOCKER_SEPARATOR = "; ";

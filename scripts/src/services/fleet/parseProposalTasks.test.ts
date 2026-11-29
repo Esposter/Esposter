@@ -10,23 +10,31 @@ describe(parseProposalTasks, () => {
     expect(
       parseProposalTasks("- [ ] 1.1 [phase 6] text\n- [ ] 1.2 text\n- [ ] 1.3 [phase 8] text\n", 4).tasks,
     ).toStrictEqual([
-      { blockerChange: "", blockerTask: "", isDone: false, number: "1.1", phase: 6 },
-      { blockerChange: "", blockerTask: "", isDone: false, number: "1.2", phase: 4 },
-      { blockerChange: "", blockerTask: "", isDone: false, number: "1.3", phase: 4 },
+      { blockers: [], isDone: false, number: "1.1", phase: 6 },
+      { blockers: [], isDone: false, number: "1.2", phase: 4 },
+      { blockers: [], isDone: false, number: "1.3", phase: 4 },
     ]);
   });
 
-  test("a task's waits marker names the change and task it waits on, after its phase marker", () => {
+  test("a task's waits markers name the tasks it waits on, one after another after its phase marker", () => {
     expect.hasAssertions();
 
     expect(
       parseProposalTasks(
-        "- [ ] 1.1 [phase 0] [waits: genshin-assets-interface-art task 1.1] text\n- [ ] 1.2 [waits: genshin-x task 2.10] text\n",
+        "- [ ] 1.1 [phase 0] [waits: genshin-assets-interface-art task 1.1] [waits: genshin-x task 2.10] text\n- [ ] 1.2 [waits: genshin-x task 2.10] text\n",
         4,
       ).tasks,
     ).toStrictEqual([
-      { blockerChange: "genshin-assets-interface-art", blockerTask: "1.1", isDone: false, number: "1.1", phase: 0 },
-      { blockerChange: OTHER_CHANGE, blockerTask: "2.10", isDone: false, number: "1.2", phase: 4 },
+      {
+        blockers: [
+          { change: "genshin-assets-interface-art", task: "1.1" },
+          { change: OTHER_CHANGE, task: "2.10" },
+        ],
+        isDone: false,
+        number: "1.1",
+        phase: 0,
+      },
+      { blockers: [{ change: OTHER_CHANGE, task: "2.10" }], isDone: false, number: "1.2", phase: 4 },
     ]);
   });
 
@@ -36,8 +44,8 @@ describe(parseProposalTasks, () => {
     expect(parseProposalTasks("- [x] 1.1 text\n- [ ] 1.2 [phase 6] text\n", 4)).toStrictEqual({
       pickPhase: 6,
       tasks: [
-        { blockerChange: "", blockerTask: "", isDone: true, number: "1.1", phase: 4 },
-        { blockerChange: "", blockerTask: "", isDone: false, number: "1.2", phase: 6 },
+        { blockers: [], isDone: true, number: "1.1", phase: 4 },
+        { blockers: [], isDone: false, number: "1.2", phase: 6 },
       ],
     });
   });
@@ -68,10 +76,10 @@ describe(parseProposalTasks, () => {
     ).toStrictEqual({
       pickPhase: 4,
       tasks: [
-        { blockerChange: "", blockerTask: "", isDone: false, number: "1.1", phase: 6 },
-        { blockerChange: "", blockerTask: "", isDone: false, number: "1.2", phase: 4 },
-        { blockerChange: "", blockerTask: "", isDone: true, number: "1.3", phase: 2 },
-        { blockerChange: OTHER_CHANGE, blockerTask: "2.1", isDone: true, number: "1.4", phase: 4 },
+        { blockers: [], isDone: false, number: "1.1", phase: 6 },
+        { blockers: [], isDone: false, number: "1.2", phase: 4 },
+        { blockers: [], isDone: true, number: "1.3", phase: 2 },
+        { blockers: [{ change: OTHER_CHANGE, task: "2.1" }], isDone: true, number: "1.4", phase: 4 },
       ],
     });
   });

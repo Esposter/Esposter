@@ -13,6 +13,11 @@ import { describe, expect, test } from "vitest";
 describe(readProposalEntries, () => {
   const CHANGE = `${PROPOSALS_DIRECTORY}/genshin-first`;
   const OTHER_CHANGE = "genshin-other";
+  const readEntries = (tasksText: string) =>
+    readProposalEntries([
+      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: "## Key files\n\n| `scripts/src/first.ts` | a file |\n" },
+      { path: `${CHANGE}/${PROPOSAL_TASKS_FILE}`, text: tasksText },
+    ]).map(({ phase, waiting }) => ({ phase, waiting }));
 
   test("a unit's entry carries its change's pick phase and its metadata's needs, touches and waiting", () => {
     expect.hasAssertions();
@@ -72,6 +77,18 @@ describe(readProposalEntries, () => {
     expect(readProposalEntries(files).map(({ phase, waiting }) => ({ phase, waiting }))).toStrictEqual([
       { phase: undefined, waiting: `${OTHER_CHANGE} task 2.1` },
     ]);
+  });
+
+  test("a unit whose only open task names two blockers stays out of the pick until both markers are gone", () => {
+    expect.hasAssertions();
+
+    expect(
+      readEntries(`- [ ] 1.1 [phase 1] [waits: ${OTHER_CHANGE} task 2.1] [waits: ${OTHER_CHANGE} task 2.2] text\n`),
+    ).toStrictEqual([{ phase: undefined, waiting: `${OTHER_CHANGE} task 2.1; ${OTHER_CHANGE} task 2.2` }]);
+    expect(readEntries(`- [ ] 1.1 [phase 1] [waits: ${OTHER_CHANGE} task 2.2] text\n`)).toStrictEqual([
+      { phase: undefined, waiting: `${OTHER_CHANGE} task 2.2` },
+    ]);
+    expect(readEntries("- [ ] 1.1 [phase 1] text\n")).toStrictEqual([{ phase: 1, waiting: "" }]);
   });
 
   test("a unit's whole-change x-waiting names it, ahead of the blockers its open tasks carry", () => {
