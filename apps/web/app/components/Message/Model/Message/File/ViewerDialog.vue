@@ -40,7 +40,7 @@ const mediaHeightClass = computed(() => (isExpanded.value ? "max-h-[88dvh]" : "m
         cursor-default
         :src="url"
       />
-      <div v-else ref="image">
+      <div v-else>
         <NuxtImg :class="mediaHeightClass" max-w-full :src="url" :alt="file.filename" />
       </div>
     </div>

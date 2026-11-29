@@ -23,19 +23,6 @@ const { currentRoomId } = storeToRefs(roomStore);
 const navigateToDestination = getSynchronizedFunction(async (roomId: string) => {
   await navigateTo(RoutePath.Messages(roomId));
 });
-// The panel keeps the forward while the server has it. An answered forward empties the panel of the room it was
-// Composed in, then opens the single destination; a refused one leaves the draft where it was, under the alert
-const send = async () => {
-  const destinationRoomId = roomIds.value.length === 1 ? takeOne(roomIds.value) : "";
-  const isSent = await sendForward(currentRoomId.value, forward, {
-    message: messageInput.value,
-    roomIds: [...roomIds.value],
-  });
-  if (!isSent || !destinationRoomId) return;
-
-  createAlert("Message forwarded!", UiToken.Success, { icon: "i-mdi:share" });
-  navigateToDestination(destinationRoomId);
-};
 </script>
 
 <!-- The panel empties and a single destination opens once the server has the forward, so a refused forward keeps
@@ -45,7 +32,14 @@ const send = async () => {
     :disabled="roomIds.length === 0"
     :is-pending="isForwardPending"
     :variant="UiButtonVariant.Accent"
-    @click="send()"
+    @click="async () => {
+      const destinationRoomId = roomIds.length === 1 ? takeOne(roomIds) : '';
+      const isSent = await sendForward(currentRoomId, forward, { message: messageInput, roomIds: [...roomIds] });
+      if (!isSent || !destinationRoomId) return;
+
+      createAlert('Message forwarded!', UiToken.Success, { icon: 'i-mdi:share' });
+      navigateToDestination(destinationRoomId);
+    }"
   >
     Send{{ roomIds.length > 1 ? ` (${roomIds.length})` : "" }}
   </UiButton>
