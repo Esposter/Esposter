@@ -12,19 +12,18 @@ const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 const { updateRootProps } = useSurveyCreatorCommands();
 const { uploadPicked } = useSurveyFiles();
 // Each picture's upload is a write of its own, so each field draws the pending state of its own upload
-const { executeMutation: executeLogoUpload, isPending: isLogoPending } = useMutation();
-const { executeMutation: executeBackgroundUpload, isPending: isBackgroundPending } = useMutation();
+const { checkIsPending, executeMutation } = useMutation();
 const rootProps = computed(() => surveyDocument.value.root.props);
 const themeStyle = useSurveyTheme(rootProps);
 // The logo is uploaded as it is picked, and its url written to the survey's root once the upload lands
 const onPickLogo = (files: File[]) =>
-  executeLogoUpload(() => uploadPicked(files, (logo) => updateRootProps({ logo })), {
+  executeMutation(() => uploadPicked(files, (logo) => updateRootProps({ logo })), {
     awaitedBecause: AwaitedReason.ServerDecidedOutcome,
     key: "logo",
   });
 // The background picture is uploaded and written the same way, so the survey draws it behind the respondent page
 const onPickBackground = (files: File[]) =>
-  executeBackgroundUpload(() => uploadPicked(files, (backgroundImage) => updateRootProps({ backgroundImage })), {
+  executeMutation(() => uploadPicked(files, (backgroundImage) => updateRootProps({ backgroundImage })), {
     awaitedBecause: AwaitedReason.ServerDecidedOutcome,
     key: "backgroundImage",
   });
@@ -42,7 +41,7 @@ const progressBarItems: UiMenuItem<SurveyProgressBarPlacement>[] = [
       <UiFileField
         :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
         label="Logo"
-        :is-pending="isLogoPending"
+        :is-pending="checkIsPending('logo')"
         :model-value="[]"
         @update:model-value="(files) => onPickLogo(files)"
       />
@@ -51,7 +50,7 @@ const progressBarItems: UiMenuItem<SurveyProgressBarPlacement>[] = [
       <UiFileField
         :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
         label="Background picture"
-        :is-pending="isBackgroundPending"
+        :is-pending="checkIsPending('backgroundImage')"
         :model-value="[]"
         @update:model-value="(files) => onPickBackground(files)"
       />
