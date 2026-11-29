@@ -59,22 +59,37 @@ The declaration helper, the kinds, the collector and the generated set are new, 
 
 ```text
 packages/db-schema/src/services/derived/
+  checkIsDerivedBuilder.ts    whether a column builder carries a declaration
   constants.ts                the symbols a declaration and a table's collected list ride on
   derived.ts                  the declaration helper, wrapping a column's builder
-  checkIsDerivedBuilder.ts    whether a column builder carries a declaration
+  getDerivedInputs.ts         the columns a declaration reads
   listDerivedColumns.ts       collects a table's declarations and checks each row's own inputs
   readDerivedDeclarations.ts  reads a table's collected declarations
 packages/db-schema/src/models/derived/
-  AggregateReduction.ts       Count, Sum or Max
-  DerivedColumnDeclaration.ts a declaration with its column's name and its inputs
-  DerivedDeclaration.ts       the declaration, a union by kind
-  DerivedKind.ts             the five kinds
-  DerivedPrediction.ts        Predicted or AnswerOnly
-  DerivedRelation.ts          Foreign or Ancestors
+  AggregateDerivedDeclaration.ts   an aggregate: a count, a sum or a max, over its contributor
+  AggregateReduction.ts            Count, Sum or Max
+  BaseAggregateDerivedDeclaration.ts the fields every aggregate shares
+  DerivedColumnDeclaration.ts      a declaration with its column's name and its inputs
+  DerivedDeclaration.ts            the declaration, a union by kind
+  DerivedKind.ts                   the five kinds
+  DerivedPrediction.ts             Predicted or AnswerOnly
+  DerivedRelation.ts               Foreign or Ancestors
+  DerivedRelationDeclaration.ts    the column a contributing row names its targets by
+  RowDerivedDeclaration.ts         a row kind: its own inputs and its prediction
 packages/db-schema/generated/derived/
   derivedColumns.json         the generated set
+scripts/src/derived/
+  index.ts                    the command that writes the set, `pnpm -C scripts derived:gen`
+scripts/src/models/derived/
+  DerivedColumnEntry.ts       a declaration with the database name of its table
 scripts/src/services/derived/
-  generateDerivedColumns.ts   writes the generated set from the declarations
+  checkDerivedColumns.ts      names each difference between the committed set and a fresh generation
+  checkDerivedContributor.ts  resolves an aggregate's contributor and its inputs by name, across the stores
+  constants.ts                the committed set's path
+  generateDerivedColumns.ts   writes the set from every table's declarations, sorted
+  getDerivedColumnKey.ts      a declared column's identity in the set
+  readDerivedTables.ts        every table of every store
+  writeDerivedColumns.ts      regenerates the committed set
 ```
 
 The generated set sits outside `src/generated`, which the registry generator clears on every run, so the two generators cannot delete each other's output.
@@ -129,4 +144,5 @@ The rest are plain inputs, and each group's reason is one of these:
 
 - The generated set is read by the lint selector the relations-server change adds, and by the read procedure's table list. A set that lacks a declaration lets a write to that key pass the selector until the set is regenerated, and the generation check fails in CI until it is, so that check is what keeps the set whole. A set that holds a removed column refuses a valid write until it is regenerated.
 - A declaration names its kind, and a kind's required attributes are checked when the declaration is built. A declaration missing one of them fails the schema build, not a later write.
+- The set holds each declaration with its table's database name. `pnpm -C scripts derived:gen` regenerates it, and the check in the `scripts` suite holds the committed file to a fresh generation over every store, so a set edited by hand, or a declaration never regenerated, fails the suite.
 - A row's inputs are checked when its table is built, against the table's own columns. An aggregate's contributor is a table name, so its inputs are checked by the generation step, which resolves every contributor across the stores. The generation fails and names the missing input there.

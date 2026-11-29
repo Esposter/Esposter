@@ -7,7 +7,7 @@
 
 ## 2. Generated set
 
-- [ ] 2.1 Write the generator that writes the derived set from the declarations, and the check that the set matches a fresh generation. Write the tests first, holding "A new declaration appears in the generated set on regeneration" and "A generated set that differs from the declarations fails the check", and see both fail before the generator exists. Verified by the check failing on an edited set and passing after regeneration.
+- [x] 2.1 Write the generator that writes the derived set from the declarations, and the check that the set matches a fresh generation. Write the tests first, holding "A new declaration appears in the generated set on regeneration" and "A generated set that differs from the declarations fails the check", and see both fail before the generator exists. Verified by the check failing on an edited set and passing after regeneration.
 
 ## 3. Types
 

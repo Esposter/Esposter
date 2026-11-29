@@ -71,6 +71,7 @@
     "bench": "vitest bench --run",
     "bench:types": "node src/benchTypes/index.ts",
     "crossOS": "node src/crossOS/index.ts",
+    "derived:gen": "node src/derived/index.ts",
     "dev:seed": "node src/devSeed/index.ts",
     "genshin:animestudio:build": "node src/animeStudio/index.ts",
     "genshin:assets": "node src/genshinAssets/index.ts",

@@ -1,0 +1,181 @@
+[
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "amount",
+    "table": "achievement_userAchievements"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "remaining",
+    "table": "auth_apiKeys"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "requestCount",
+    "table": "auth_apiKeys"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "storageBytesUsed",
+    "table": "auth_users"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "uses",
+    "table": "message_invites"
+  },
+  {
+    "contributor": "messages",
+    "kind": "Aggregate",
+    "prediction": "AnswerOnly",
+    "reduction": "Max",
+    "value": "createdAt",
+    "inputs": [
+      "createdAt"
+    ],
+    "name": "lastMessageAt",
+    "table": "message_rooms"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "mentionCount",
+    "table": "message_usersToRooms"
+  },
+  {
+    "inputs": [
+      "parentId"
+    ],
+    "kind": "Inherited",
+    "prediction": "Predicted",
+    "name": "ancestorIds",
+    "table": "post_posts"
+  },
+  {
+    "contributor": "post_posts",
+    "kind": "Aggregate",
+    "prediction": "Predicted",
+    "reduction": "Count",
+    "relation": {
+      "column": "ancestorIds",
+      "kind": "Ancestors"
+    },
+    "inputs": [
+      "ancestorIds"
+    ],
+    "name": "commentCount",
+    "table": "post_posts"
+  },
+  {
+    "inputs": [
+      "parentId"
+    ],
+    "kind": "Inherited",
+    "prediction": "Predicted",
+    "name": "depth",
+    "table": "post_posts"
+  },
+  {
+    "contributor": "post_likes",
+    "kind": "Aggregate",
+    "prediction": "Predicted",
+    "reduction": "Sum",
+    "relation": {
+      "column": "postId",
+      "kind": "Foreign"
+    },
+    "value": "value",
+    "inputs": [
+      "postId",
+      "value"
+    ],
+    "name": "likeCount",
+    "table": "post_posts"
+  },
+  {
+    "inputs": [
+      "createdAt",
+      "likeCount"
+    ],
+    "kind": "Function",
+    "prediction": "AnswerOnly",
+    "name": "ranking",
+    "table": "post_posts"
+  },
+  {
+    "inputs": [
+      "resourceId"
+    ],
+    "kind": "Inherited",
+    "prediction": "AnswerOnly",
+    "name": "publishVersion",
+    "table": "resource_resourceActivities"
+  },
+  {
+    "inputs": [],
+    "kind": "Assigned",
+    "prediction": "AnswerOnly",
+    "name": "publishedContentVersion",
+    "table": "resource_resourcePublications"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "publishVersion",
+    "table": "resource_resourcePublications"
+  },
+  {
+    "inputs": [],
+    "kind": "Assigned",
+    "prediction": "AnswerOnly",
+    "name": "contentSize",
+    "table": "resource_resources"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "contentVersion",
+    "table": "resource_resources"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "revisionVersion",
+    "table": "resource_resources"
+  },
+  {
+    "inputs": [],
+    "kind": "Assigned",
+    "prediction": "AnswerOnly",
+    "name": "plaintextBytes",
+    "table": "resource_resourceVersions"
+  },
+  {
+    "inputs": [],
+    "kind": "Assigned",
+    "prediction": "AnswerOnly",
+    "name": "storedBytes",
+    "table": "resource_resourceVersions"
+  },
+  {
+    "inputs": [],
+    "kind": "Counter",
+    "prediction": "AnswerOnly",
+    "name": "count",
+    "table": "resource_resourceViews"
+  }
+]
