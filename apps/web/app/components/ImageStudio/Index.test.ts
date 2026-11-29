@@ -24,7 +24,12 @@ const { imageStudioLock, load } = vi.hoisted(() => ({
 }));
 
 vi.mock(import("#src/services/imageStudio/imageStudioLock"), () => ({ imageStudioLock }));
-vi.mock(import("#src/services/imageStudio/getImageStudioClient"), () => ({ getImageStudioClient: () => ({ load }) }));
+vi.mock(import("#src/services/imageStudio/getImageStudioClient"), () => ({
+  getImageStudioClient: () => ({ cancel: vi.fn<() => void>(), generate: vi.fn<() => Promise<undefined>>(), load }),
+}));
+vi.mock(import("#src/services/imageStudio/imageStudioLoraSlots"), () => ({
+  imageStudioLoraSlots: [{ inputDimension: 2, outputDimension: 2, slotName: "blocks.0.attn" }],
+}));
 
 type FetchSpy = Mock<(url: string, init?: RequestInit) => Promise<Response>>;
 
@@ -70,6 +75,32 @@ const mountImageStudio = async () => {
 const startDownload = async (component: VueWrapper) => {
   await findButton(component, "Download").trigger("click");
   await findButton(component.get("dialog"), "Download").trigger("click");
+  await flushPromises();
+};
+
+// A LoRA file of one slot at a rank: float32 matrices under kohya's key names, behind the safetensors header
+const createLoraFile = (name: string, rank: number) => {
+  const tensors: [string, number[], Float32Array<ArrayBuffer>][] = [
+    ["lora_unet_blocks_0_attn.lora_down.weight", [rank, 2], new Float32Array(rank * 2)],
+    ["lora_unet_blocks_0_attn.lora_up.weight", [2, rank], new Float32Array(2 * rank)],
+    ["lora_unet_blocks_0_attn.alpha", [], new Float32Array([rank])],
+  ];
+  const header: Record<string, unknown> = {};
+  let offset = 0;
+  for (const [key, shape, data] of tensors) {
+    header[key] = { data_offsets: [offset, offset + data.byteLength], dtype: "F32", shape };
+    offset += data.byteLength;
+  }
+  const headerBytes = new TextEncoder().encode(JSON.stringify(header));
+  const headerLength = new Uint8Array(8);
+  new DataView(headerLength.buffer).setBigUint64(0, BigInt(headerBytes.byteLength), true);
+  return new File([headerLength, headerBytes, ...tensors.map((tensor) => tensor[2])], name);
+};
+// Hands files to the LoRA field's picker, as the reader does by choosing them
+const addLoraFiles = async (component: VueWrapper, files: File[]) => {
+  const input = component.get('input[type="file"]');
+  Object.defineProperty(input.element, "files", { configurable: true, value: files });
+  await input.trigger("change");
   await flushPromises();
 };
 
@@ -187,5 +218,26 @@ describe("imageStudio", () => {
     await startDownload(component);
 
     expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([urlOf("textEncoder.onnx"), urlOf("tokenizer.json")]);
+  });
+
+  test("adding a LoRA sends no request", async () => {
+    expect.hasAssertions();
+
+    const component = await mountImageStudio();
+    await addLoraFiles(component, [createLoraFile("style.safetensors", 4)]);
+
+    expect(component.text()).toContain("style.safetensors");
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  test("the LoRA panel says a combination over the slot's rank was truncated", async () => {
+    expect.hasAssertions();
+
+    // Two LoRAs of rank forty on one slot sum to eighty, over the slot's rank of forty-eight
+    const component = await mountImageStudio();
+    await addLoraFiles(component, [createLoraFile("first.safetensors", 40)]);
+    await addLoraFiles(component, [createLoraFile("second.safetensors", 40)]);
+
+    expect(component.text()).toContain("truncated");
   });
 });

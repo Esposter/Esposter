@@ -8,10 +8,12 @@ import type { ImageDiffusionSessions } from "image-diffusion";
 import { ImageStudioMethod } from "#src/models/imageStudio/ImageStudioMethod";
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
 import { createImageStudioSession } from "#src/services/imageStudio/createImageStudioSession";
+import { createLoraFeeds } from "#src/services/imageStudio/createLoraFeeds";
 import { createPromptTokenizer } from "#src/services/imageStudio/createPromptTokenizer";
+import { imageStudioLoraSlots } from "#src/services/imageStudio/imageStudioLoraSlots";
 import { getResultAsync, getSynchronizedFunction, InvalidOperationError, Operation } from "@esposter/shared";
 import { HOSTED_ASSETS_CACHE_NAME } from "hosted-assets";
-import { generateImage } from "image-diffusion";
+import { fillLoraSlots, generateImage } from "image-diffusion";
 
 type GenerateRequest = Extract<ImageStudioRequest, { method: typeof ImageStudioMethod.Generate }>;
 
@@ -23,10 +25,13 @@ interface LoadedModel {
 }
 
 type LoadRequest = Extract<ImageStudioRequest, { method: typeof ImageStudioMethod.Load }>;
+type QueuedRequest = Exclude<ImageStudioRequest, { method: typeof ImageStudioMethod.Cancel }>;
 
 // The files the last load named, which a generation creates its sessions from again once a device has lost them
 let loadedFiles: ImageStudioSessionFiles | undefined;
 let loadedModel: LoadedModel | undefined;
+// The generations running, by their request id, so a cancel reaches the one it names
+const generations = new Map<number, AbortController>();
 
 // A file the cache holds, read from it. A file it does not hold is an error, since nothing here may download one
 const readHeldBlob = async (url: string): Promise<Blob> => {
@@ -112,12 +117,14 @@ const load = async ({ files, id }: LoadRequest): Promise<void> => {
   );
 };
 
-const generate = async ({ height, id, prompt, seed, steps, width }: GenerateRequest): Promise<void> => {
+const generate = async ({ height, id, loras, prompt, seed, steps, width }: GenerateRequest): Promise<void> => {
+  const controller = new AbortController();
+  generations.set(id, controller);
   await getResultAsync(async () => {
     const model = await getLoadedModel();
     return getResultAsync(() =>
       generateImage({
-        denoiserFeeds: {},
+        denoiserFeeds: createLoraFeeds(fillLoraSlots(loras), imageStudioLoraSlots),
         height,
         onProgress: (step, totalSteps) => {
           respond({ id, step, steps: totalSteps, type: ImageStudioResponseType.Progress });
@@ -125,13 +132,16 @@ const generate = async ({ height, id, prompt, seed, steps, width }: GenerateRequ
         prompt,
         seed,
         sessions: model.sessions,
+        signal: controller.signal,
         steps,
         tokenize: model.tokenize,
         width,
       }),
     ).match(
       (image) => image,
-      async () => {
+      async (error) => {
+        // A cancelled generation keeps the model, since the reader stopped it and the device did nothing wrong
+        if (controller.signal.aborted) throw error;
         // A generation the GPU failed is the one a lost device or an allocation it refused leaves behind, so the
         // Sessions are dropped and the next generation creates them again
         await releaseLoadedModel();
@@ -147,16 +157,21 @@ const generate = async ({ height, id, prompt, seed, steps, width }: GenerateRequ
       respond({ id, image, type: ImageStudioResponseType.Image });
     },
     ({ message }) => {
-      respond({ errorMessage: message, id, type: ImageStudioResponseType.Error });
+      if (controller.signal.aborted) respond({ id, type: ImageStudioResponseType.Cancelled });
+      else respond({ errorMessage: message, id, type: ImageStudioResponseType.Error });
     },
   );
+  generations.delete(id);
 };
 
-self.addEventListener(
-  "message",
-  getSynchronizedFunction(async (event: MessageEvent<ImageStudioRequest>) => {
-    const request = event.data;
-    if (request.method === ImageStudioMethod.Load) await load(request);
-    else await generate(request);
-  }),
-);
+const handleRequest = getSynchronizedFunction(async (request: QueuedRequest) => {
+  if (request.method === ImageStudioMethod.Load) await load(request);
+  else await generate(request);
+});
+
+// A cancel is answered at once, not queued behind the generation it stops, so it stays out of the queue
+self.addEventListener("message", (event: MessageEvent<ImageStudioRequest>) => {
+  const request = event.data;
+  if (request.method === ImageStudioMethod.Cancel) generations.get(request.id)?.abort();
+  else handleRequest(request);
+});

@@ -1,5 +1,5 @@
-// The messages the image studio worker posts back: a failure, a finished image, a loaded model and a step's progress
 export const ImageStudioResponseType = {
+  Cancelled: "cancelled",
   Error: "error",
   Image: "image",
   Loaded: "loaded",
