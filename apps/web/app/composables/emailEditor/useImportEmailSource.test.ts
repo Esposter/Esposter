@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
+import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import { useImportEmailSource } from "#src/composables/emailEditor/useImportEmailSource";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
@@ -31,7 +31,7 @@ describe(useImportEmailSource, () => {
     const result = parseMjmlDocument(
       TEST_EXISTING_SOURCE,
       emailRegistry,
-      emailBodyChildrenSchema,
+      emailSchemas.bodyChildrenSchema,
       noteRichText,
       MAX_EMAIL_NODES,
     );

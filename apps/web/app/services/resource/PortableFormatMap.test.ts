@@ -2,8 +2,8 @@
 import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
 import { TEST_ID, TEST_LABEL } from "#shared/services/pageBuilder/constants.test";
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
+import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
@@ -26,7 +26,13 @@ vi.mock(import("@esposter/shared"), async (importOriginal) => ({
 }));
 
 const parseEmail = (source: string) => {
-  const result = parseMjmlDocument(source, emailRegistry, emailBodyChildrenSchema, noteRichText, MAX_EMAIL_NODES);
+  const result = parseMjmlDocument(
+    source,
+    emailRegistry,
+    emailSchemas.bodyChildrenSchema,
+    noteRichText,
+    MAX_EMAIL_NODES,
+  );
   if (!result.success) throw new Error("the test email should parse");
 
   return result.data;

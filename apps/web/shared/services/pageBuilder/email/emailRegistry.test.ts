@@ -1,6 +1,5 @@
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
-import { emailNodeSchema } from "#shared/services/pageBuilder/email/emailNodeSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
+import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -14,7 +13,7 @@ describe("emailRegistry", () => {
       const slots: Readonly<Record<string, readonly string[]>> = definition.slots;
       for (const [slot, types] of Object.entries(slots)) {
         const id = v7();
-        const result = emailNodeSchema.safeParse({
+        const result = emailSchemas.nodeSchema.safeParse({
           props: { id, [slot]: [{ props: { id: v7() }, type: UNREGISTERED_TYPE }] },
           type: definition.type,
         });
@@ -25,8 +24,8 @@ describe("emailRegistry", () => {
       }
     }
 
-    expect(emailBodyChildrenSchema.safeParse({ props: {}, type: UNREGISTERED_TYPE }).error?.issues[0]?.message).toBe(
-      `type must be one of ${[...emailRegistry.root.content].toSorted().join(", ")}`,
-    );
+    expect(
+      emailSchemas.bodyChildrenSchema.safeParse({ props: {}, type: UNREGISTERED_TYPE }).error?.issues[0]?.message,
+    ).toBe(`type must be one of ${[...emailRegistry.root.content].toSorted().join(", ")}`);
   });
 });

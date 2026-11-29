@@ -8,8 +8,8 @@ import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
 import { createButton } from "#shared/services/pageBuilder/createButton.test";
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
+import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { webpageNodeChildren } from "#shared/services/pageBuilder/webpageNodeChildren";
@@ -446,7 +446,7 @@ describe(usePageBuilderHistoryStore, () => {
     const result = parseMjmlDocument(
       `<mjml><mj-body><mj-section><mj-column><mj-text></mj-text></mj-column></mj-section></mj-body></mjml>`,
       emailRegistry,
-      emailBodyChildrenSchema,
+      emailSchemas.bodyChildrenSchema,
       noteRichText,
       MAX_EMAIL_NODES,
     );

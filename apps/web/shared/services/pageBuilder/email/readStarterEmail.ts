@@ -1,6 +1,6 @@
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
+import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import { STARTER_EMAIL_SOURCE } from "#shared/services/pageBuilder/email/starterEmailSource";
 import { InvalidOperationError, Operation } from "@esposter/shared";
@@ -12,7 +12,7 @@ export const readStarterEmail = () => {
   const result = parseMjmlDocument(
     STARTER_EMAIL_SOURCE,
     emailRegistry,
-    emailBodyChildrenSchema,
+    emailSchemas.bodyChildrenSchema,
     noteRichText,
     MAX_EMAIL_NODES,
   );

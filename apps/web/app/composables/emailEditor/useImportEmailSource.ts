@@ -1,8 +1,8 @@
 import type { z } from "zod";
 
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
+import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useAlertStore } from "#src/store/alert";
@@ -12,7 +12,9 @@ import { parseMjmlDocument } from "mjml-blocks";
 
 // The one reading of a source by the email's types, so the field's check and the import take the same source
 const readEmailSource = (source: string) =>
-  getResult(() => parseMjmlDocument(source, emailRegistry, emailBodyChildrenSchema, noteRichText, MAX_EMAIL_NODES));
+  getResult(() =>
+    parseMjmlDocument(source, emailRegistry, emailSchemas.bodyChildrenSchema, noteRichText, MAX_EMAIL_NODES),
+  );
 
 // A refusal names the tag, attribute or value it is about, and one repeated across nodes is named once
 const getRefusalMessage = (error: z.ZodError) =>

@@ -1,6 +1,6 @@
 import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailBodyChildrenSchema } from "#shared/services/pageBuilder/email/emailBodyChildrenSchema";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
+import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
 import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
 import { STARTER_EMAIL_SOURCE } from "#shared/services/pageBuilder/email/starterEmailSource";
 import { renderEmailCanvasVNodes } from "#src/services/pageBuilder/email/renderEmailCanvasVNodes";
@@ -12,7 +12,13 @@ import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
 
 const parseEmail = (source: string) => {
-  const result = parseMjmlDocument(source, emailRegistry, emailBodyChildrenSchema, noteRichText, MAX_EMAIL_NODES);
+  const result = parseMjmlDocument(
+    source,
+    emailRegistry,
+    emailSchemas.bodyChildrenSchema,
+    noteRichText,
+    MAX_EMAIL_NODES,
+  );
   if (!result.success) throw new Error("the test email should parse");
 
   return result.data;
