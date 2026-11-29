@@ -7,7 +7,7 @@ import type { TaskStatus } from "./TaskStatus";
 
 // The contract file imports nothing, because the engine validates the module's state keys against that one file, so it
 // Repeats the mod's value sets; these tests are what keeps each repeat equal to the enum it copies
-describe("state contract", () => {
+describe("stateContract type", () => {
   test("sinStatus holds exactly the values of SinStatusKind", () => {
     expect.hasAssertions();
 
