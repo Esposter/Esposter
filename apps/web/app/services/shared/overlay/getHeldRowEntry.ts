@@ -5,6 +5,7 @@ import type { Table } from "#src/models/shared/overlay/Table";
 import type { TableSource } from "#src/models/shared/overlay/TableSource";
 import type { Versioned } from "#src/models/shared/overlay/Versioned";
 
+import { checkIsSameValue } from "#src/services/shared/overlay/checkIsSameValue";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // An entry that changes a row the overlay holds, and leaves a row it does not hold as it is, so the write it belongs to
@@ -22,10 +23,9 @@ export const getHeldRowEntry =
 
     const changedRow = change(row);
     // A patch spreads the held row, so a derived key it copies keeps its value, and only one it moves is refused
-    const heldValues = new Map(Object.entries(row));
-    const changedValues = new Map(Object.entries(changedRow));
     const movedName = table.derivedNames.find(
-      (name) => changedValues.has(name) && changedValues.get(name) !== heldValues.get(name),
+      (name) =>
+        Object.hasOwn(changedRow, name) && !checkIsSameValue(Reflect.get(changedRow, name), Reflect.get(row, name)),
     );
     if (movedName !== undefined)
       throw new InvalidOperationError(

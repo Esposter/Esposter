@@ -19,6 +19,37 @@ describe(getHeldRowEntry, () => {
     }),
   );
 
+  const clockTable = createTable(
+    sqliteTable("clock", {
+      id: text().primaryKey(),
+      lastAt: derived(
+        { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
+        integer({ mode: "timestamp_ms" }).notNull(),
+      ),
+    }),
+  );
+
+  test("a patch that copies a derived date at the same time is not refused", () => {
+    expect.hasAssertions();
+
+    const slotFor = createSlotFor(shallowRef<HeldTables>({}));
+    const heldRow = {
+      createdAt: new Date(0),
+      deletedAt: null,
+      id: "a",
+      lastAt: new Date(1000),
+      updatedAt: new Date(0),
+      version: 0,
+    };
+    slotFor(clockTable).arrive(heldRow);
+    const patch = { lastAt: new Date(1000) };
+    const entry = getHeldRowEntry(clockTable, ["a"], (row) => ({ ...row, ...patch }));
+
+    entry(createKeyedView(slotFor, { handles: new Set(), touches: [] }));
+
+    expect(slotFor(clockTable).list()).toStrictEqual([heldRow]);
+  });
+
   test("a patch naming a derived key is refused", () => {
     expect.hasAssertions();
 
