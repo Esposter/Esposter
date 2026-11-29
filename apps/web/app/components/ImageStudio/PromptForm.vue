@@ -25,18 +25,18 @@ const wholeRule: UiRule = (value) => Number.isInteger(Number(value)) || "You mus
 const promptRules = [UiRules.required()];
 const seedRules = [wholeRule];
 const positiveRules = [UiRules.required(), wholeRule, UiRules.minValue(1)];
-const generate = () => {
-  emit("generate", {
-    prompt: prompt.value,
-    seed: Number(seed.value),
-    size: Number(size.value),
-    steps: Number(steps.value),
-  });
-};
 </script>
 
 <template>
-  <UiForm v-model:is-valid="isValid" p-3 flex flex-col gap-3 ui-card @submit="generate()">
+  <UiForm
+    v-model:is-valid="isValid"
+    p-3
+    flex
+    flex-col
+    gap-3
+    ui-card
+    @submit="emit('generate', { prompt, seed: Number(seed), size: Number(size), steps: Number(steps) })"
+  >
     <UiTextField v-model="prompt" :rules="promptRules" label="Prompt" />
     <div flex gap-2>
       <UiTextField v-model="seed" :rules="seedRules" :type="UiTextFieldType.Number" label="Seed" />

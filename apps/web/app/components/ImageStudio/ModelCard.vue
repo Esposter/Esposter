@@ -16,16 +16,17 @@ const emit = defineEmits<{ download: [] }>();
 </script>
 
 <template>
-  <div p-3 flex flex-col gap-2 ui-card>
-    <h2 ui-heading>Image model</h2>
-    <UiAlert v-if="isUnavailable" status="warning"
-    >The model is not published yet, so there is nothing to download.</UiAlert>
-    <p v-else-if="pendingBytes === 0">Kept on this device, so a visit loads it without downloading it again.</p>
-    <template v-else>
-      <p>{{ formatBytes(pendingBytes) }} to download, kept on this device once it is downloaded.</p>
-      <UiButton :disabled="isDownloading" :variant="UiButtonVariant.Accent" @click="emit('download')">
-        Download
-      </UiButton>
-    </template>
-  </div>
+  <UiFrame title="Image model">
+    <div flex flex-col gap-2>
+      <UiAlert v-if="isUnavailable" status="warning"
+      >The model is not published yet, so there is nothing to download.</UiAlert>
+      <p v-else-if="pendingBytes === 0">Kept on this device, so a visit loads it without downloading it again.</p>
+      <template v-else>
+        <p>{{ formatBytes(pendingBytes) }} to download, kept on this device once it is downloaded.</p>
+        <UiButton :disabled="isDownloading" :variant="UiButtonVariant.Accent" @click="emit('download')">
+          Download
+        </UiButton>
+      </template>
+    </div>
+  </UiFrame>
 </template>
