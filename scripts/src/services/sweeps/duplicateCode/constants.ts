@@ -27,10 +27,12 @@ export const MIN_DUPLICATE_LINES = 5;
 // Another tool, so no copy in any of them is one a reader could fix. An asset is drawn content, an SVG's paths rather
 // Than logic, and each cloud resource declaration is its provider's own exported shape, which the `pulumi-infra`
 // Skill's Settled list keeps one per file rather than behind a factory that would copy the SDK's argument type
+// The test, type-test and bench files are the duplicate-test-code ledger's, not the gate's, until its ledger has read them
+// And moved the setup they repeat into shared helpers (`.agents/ledgers/duplicate-test-code.md`). The sweep reads them
+// With `--tests`, which drops these globs from the list it ignores and reads the test files.
+export const DUPLICATE_CODE_TEST_GLOBS: string[] = ["**/*.test.ts", "**/*.test-d.ts", "**/*.bench.ts"];
 export const DUPLICATE_CODE_IGNORED_GLOBS: string[] = [
-  "**/*.test.ts",
-  "**/*.test-d.ts",
-  "**/*.bench.ts",
+  ...DUPLICATE_CODE_TEST_GLOBS,
   "**/generated/**",
   "**/node_modules/**",
   "**/dist/**",

@@ -104,7 +104,7 @@ Every literal, id, date, path and fixture a test writes is that skill's: the can
 
 ## What to Test
 
-**Every test earns its line or it is deleted** — the keep test in `references/what-earns-a-test.md` decides it.
+**Every test earns its line or it is deleted** — the keep test in `references/what-earns-a-test.md` decides it. A test is the enforcement ladder's fifth rung (`openspec/specs/architecture/enforcement-ladder/design.md`), so a defect a type, schema, lint rule or shared constructor can hold gets that construction and no test.
 
 - **A regression test is proven to fail before it is kept** — the end-of-work run that shows it is `references/regression-proof.md`.
 

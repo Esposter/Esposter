@@ -26,7 +26,10 @@ import { join, resolve, sep } from "node:path";
 const JSCPD_LAUNCHER = createRequire(import.meta.url).resolve("jscpd/run-jscpd.js");
 
 // The JSON report goes into a temporary directory that is removed once it is read, so the scan leaves nothing behind.
-export const readDuplicateCodeFindings = (): DuplicateCodeFinding[] => {
+// The gate reads with the ignore list its constants hold, and the duplicate-test-code ledger reads the test files too.
+export const readDuplicateCodeFindings = (
+  ignoredGlobs: string[] = DUPLICATE_CODE_IGNORED_GLOBS,
+): DuplicateCodeFinding[] => {
   const outputDirectory = mkdtempSync(join(tmpdir(), "duplicate-code-"));
   const scopes = DUPLICATE_CODE_SCOPES.map((scope) => resolve(REPOSITORY_ROOT, scope).split(sep).join("/"));
   const result = spawnSync(
@@ -38,7 +41,7 @@ export const readDuplicateCodeFindings = (): DuplicateCodeFinding[] => {
       "--format",
       DUPLICATE_CODE_FORMATS.join(","),
       "--ignore",
-      DUPLICATE_CODE_IGNORED_GLOBS.join(","),
+      ignoredGlobs.join(","),
       "--min-lines",
       String(MIN_DUPLICATE_LINES),
       "--min-tokens",
