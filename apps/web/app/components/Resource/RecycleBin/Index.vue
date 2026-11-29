@@ -104,7 +104,7 @@ watchImmediate([page, itemsPerPage, sortBy], async () => {
           :="RESOURCE_DATE_TIME_ATTRIBUTES"
           :datetime="item.deletedAt"
         />
-        <RetentionCell
+        <ResourceRecycleBinRetentionCell
           v-else-if="column.key === DeletedResourceColumnKey.Retention"
           :deleted-at="item.deletedAt"
           :name="item.name"
