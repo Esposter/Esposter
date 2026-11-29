@@ -52,8 +52,6 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "catalog:",
-    "@dxup/nuxt": "catalog:",
-    "@dxup/unimport": "catalog:",
     "@types/node": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "@vizejs/unplugin": "catalog:",

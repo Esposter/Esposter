@@ -121,6 +121,8 @@
     "update:node": "pnpm -C scripts update:node"
   },
   "devDependencies": {
+    "@dxup/nuxt": "catalog:",
+    "@dxup/unimport": "catalog:",
     "@esposter/configuration": "workspace:*",
     "@esposter/shared-node": "workspace:*",
     "@fission-ai/openspec": "catalog:",
