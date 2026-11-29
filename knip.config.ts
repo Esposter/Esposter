@@ -61,8 +61,8 @@ const knipConfiguration: KnipConfig = {
         // @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — knip reads an `#app` import as the package it
         // Resolves to, which is the `nuxt-nightly` alias until the catalog's `nuxt` is a range again
         "nuxt-nightly",
-        // The same alias one package down: `nuxt/schema` resolves to `@nuxt/schema-nightly`, which nuxt depends on and the
-        // App does not list, and the module tests import the `Nuxt` type from it
+        // The same alias one package down: `nuxt/schema` resolves to `@nuxt/schema-nightly`, which nuxt depends on
+        // And the app does not list, and the module tests import the `Nuxt` type from it
         "@nuxt/schema-nightly",
         // Nuxt loads it by name when `nuxt analyze` turns `build.analyze` on, for the dependency score's bundle column,
         // So nothing in the app imports it
