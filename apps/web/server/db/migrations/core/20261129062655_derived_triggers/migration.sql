@@ -1,19 +1,3 @@
-CREATE TRIGGER "post_posts_commentCount_insert" AFTER INSERT ON "post_posts" WHEN CASE WHEN NEW."deletedAt" IS NULL THEN 1 ELSE 0 END <> 0 BEGIN UPDATE "post_posts" SET "commentCount" = "commentCount" + (CASE WHEN NEW."deletedAt" IS NULL THEN 1 ELSE 0 END), "version" = "version" + 1 WHERE "id" IN (SELECT value FROM json_each(NEW."ancestorIds")); END;
---> statement-breakpoint
-CREATE TRIGGER "post_posts_commentCount_delete" AFTER DELETE ON "post_posts" WHEN CASE WHEN OLD."deletedAt" IS NULL THEN 1 ELSE 0 END <> 0 BEGIN UPDATE "post_posts" SET "commentCount" = "commentCount" + (-(CASE WHEN OLD."deletedAt" IS NULL THEN 1 ELSE 0 END)), "version" = "version" + 1 WHERE "id" IN (SELECT value FROM json_each(OLD."ancestorIds")); END;
---> statement-breakpoint
-CREATE TRIGGER "post_posts_commentCount_update" AFTER UPDATE OF "deletedAt" ON "post_posts" WHEN CASE WHEN OLD."deletedAt" IS NULL THEN 1 ELSE 0 END <> CASE WHEN NEW."deletedAt" IS NULL THEN 1 ELSE 0 END BEGIN UPDATE "post_posts" SET "commentCount" = "commentCount" + (CASE WHEN NEW."deletedAt" IS NULL THEN 1 ELSE 0 END - CASE WHEN OLD."deletedAt" IS NULL THEN 1 ELSE 0 END), "version" = "version" + 1 WHERE "id" IN (SELECT value FROM json_each(NEW."ancestorIds")); END;
---> statement-breakpoint
-CREATE TRIGGER "post_posts_ancestorIds_key" BEFORE UPDATE OF "ancestorIds" ON "post_posts" WHEN OLD."ancestorIds" IS NOT NEW."ancestorIds" BEGIN SELECT RAISE(ABORT, 'post_posts.ancestorIds is a relation key and cannot change'); END;
---> statement-breakpoint
-CREATE TRIGGER "post_likes_likeCount_insert" AFTER INSERT ON "post_likes" WHEN CASE WHEN NEW."deletedAt" IS NULL THEN NEW."value" ELSE 0 END <> 0 BEGIN UPDATE "post_posts" SET "likeCount" = "likeCount" + (CASE WHEN NEW."deletedAt" IS NULL THEN NEW."value" ELSE 0 END), "version" = "version" + 1 WHERE "id" = NEW."postId"; END;
---> statement-breakpoint
-CREATE TRIGGER "post_likes_likeCount_delete" AFTER DELETE ON "post_likes" WHEN CASE WHEN OLD."deletedAt" IS NULL THEN OLD."value" ELSE 0 END <> 0 BEGIN UPDATE "post_posts" SET "likeCount" = "likeCount" + (-(CASE WHEN OLD."deletedAt" IS NULL THEN OLD."value" ELSE 0 END)), "version" = "version" + 1 WHERE "id" = OLD."postId"; END;
---> statement-breakpoint
-CREATE TRIGGER "post_likes_likeCount_update" AFTER UPDATE OF "deletedAt", "value" ON "post_likes" WHEN CASE WHEN OLD."deletedAt" IS NULL THEN OLD."value" ELSE 0 END <> CASE WHEN NEW."deletedAt" IS NULL THEN NEW."value" ELSE 0 END BEGIN UPDATE "post_posts" SET "likeCount" = "likeCount" + (CASE WHEN NEW."deletedAt" IS NULL THEN NEW."value" ELSE 0 END - CASE WHEN OLD."deletedAt" IS NULL THEN OLD."value" ELSE 0 END), "version" = "version" + 1 WHERE "id" = NEW."postId"; END;
---> statement-breakpoint
-CREATE TRIGGER "post_likes_postId_key" BEFORE UPDATE OF "postId" ON "post_likes" WHEN OLD."postId" IS NOT NEW."postId" BEGIN SELECT RAISE(ABORT, 'post_likes.postId is a relation key and cannot change'); END;
---> statement-breakpoint
 UPDATE "post_posts" SET "likeCount" = (SELECT coalesce(sum("post_likes"."value"), 0) FROM "post_likes" WHERE "post_likes"."postId" = "post_posts"."id" AND "post_likes"."deletedAt" IS NULL), "version" = "version" + 1 WHERE "likeCount" IS NOT (SELECT coalesce(sum("post_likes"."value"), 0) FROM "post_likes" WHERE "post_likes"."postId" = "post_posts"."id" AND "post_likes"."deletedAt" IS NULL);
 --> statement-breakpoint
 UPDATE "post_posts" SET "commentCount" = (SELECT count(*) FROM "post_posts" AS "reply", json_each("reply"."ancestorIds") AS "ancestor" WHERE "reply"."deletedAt" IS NULL AND "ancestor"."value" = "post_posts"."id"), "version" = "version" + 1 WHERE "commentCount" IS NOT (SELECT count(*) FROM "post_posts" AS "reply", json_each("reply"."ancestorIds") AS "ancestor" WHERE "reply"."deletedAt" IS NULL AND "ancestor"."value" = "post_posts"."id");

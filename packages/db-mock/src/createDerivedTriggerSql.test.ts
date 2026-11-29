@@ -1,8 +1,11 @@
 import type { MockDatabase } from "#src/models/MockDatabase";
 
 import { createMockDb } from "#src/createMockDb";
+import { createMigratedMockDatabase } from "#src/services/createMigratedMockDatabase";
+import { getMigrationsDirectory } from "#src/services/getMigrationsDirectory";
 import { createUser } from "#src/workers/services/createUser";
 import {
+  CloudflareDatabaseRole,
   createDerivedTriggerSql,
   likesInPost,
   postsInPost,
@@ -16,6 +19,10 @@ import {
   takeOne,
 } from "@esposter/shared";
 import { eq, getTableName, inArray, sql } from "drizzle-orm";
+import { migrate } from "drizzle-orm/d1/migrator";
+import { cp, mkdtemp, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, describe, expect, test } from "vitest";
 
@@ -123,13 +130,35 @@ describe(createDerivedTriggerSql, () => {
     const otherPostId = await insertPost(userId);
     await mockDatabase.db.insert(likesInPost).values({ postId, userId, value: 1 });
 
+    // The driver's error carries the trigger's refusal, where the query wrapper's message would carry the statement
     await expect(
-      mockDatabase.db.update(likesInPost).set({ postId: otherPostId }).where(eq(likesInPost.postId, postId)),
+      mockDatabase.coreDatabase
+        .prepare(`UPDATE "post_likes" SET "postId" = ? WHERE "postId" = ?`)
+        .bind(otherPostId, postId)
+        .run(),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[DrizzleQueryError: Failed query: update "post_likes" set "updatedAt" = ?, "version" = "version" + 1, "postId" = ? where "post_likes"."postId" = ?]`,
+      `[Error: D1_ERROR: post_likes.postId is a relation key and cannot change: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)]`,
     );
     await expect(readCounts(postId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 1 });
     await expect(readCounts(otherPostId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 0 });
+  });
+
+  test("a change to the ancestor list of a post is refused", async () => {
+    expect.hasAssertions();
+
+    const userId = v7();
+    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
+    const postId = await insertPost(userId);
+    const otherPostId = await insertPost(userId);
+
+    await expect(
+      mockDatabase.coreDatabase
+        .prepare(`UPDATE "post_posts" SET "ancestorIds" = ? WHERE "id" = ?`)
+        .bind(JSON.stringify([otherPostId]), postId)
+        .run(),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[Error: D1_ERROR: post_posts.ancestorIds is a relation key and cannot change: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)]`,
+    );
   });
 
   test("a moved count raises the version of its post", async () => {
@@ -201,7 +230,11 @@ describe(createDerivedTriggerSql, () => {
 
     const userId = await insertUser();
     const grid = [-20, 0, 20].flatMap((likeCount) =>
-      [POST_RANKING_EPOCH_MS, createdAt.getTime()].map((time) => ({ createdAt: new Date(time), likeCount })),
+      [
+        POST_RANKING_EPOCH_MS - POST_RANKING_AGE_PER_ORDER_OF_MAGNITUDE_MS,
+        POST_RANKING_EPOCH_MS,
+        createdAt.getTime(),
+      ].map((time) => ({ createdAt: new Date(time), likeCount })),
     );
     await mockDatabase.db.insert(postsInPost).values(grid.map((post) => ({ ...post, id: v7(), userId })));
 
@@ -210,5 +243,48 @@ describe(createDerivedTriggerSql, () => {
       .from(postsInPost);
     expect(stored).toHaveLength(grid.length);
     for (const row of stored) expect(row.ranking).toBeCloseTo(getPostRanking(row.likeCount, row.createdAt), 9);
+  });
+
+  const DERIVED_TRIGGERS_MIGRATION_NAME = "20261129062655_derived_triggers";
+  const coreMigrationsDirectory = getMigrationsDirectory(CloudflareDatabaseRole.Core);
+
+  // A database migrated to just before the derived-triggers migration holds the drifted counts a deployed one holds.
+  // That migration recomputes them, and the ranking migration after it must not abort on a post whose count it moved
+  test("the recompute corrects a drifted count, and the ranking migration after it does not abort", async () => {
+    expect.hasAssertions();
+
+    const beforeMigrationsDirectory = await mkdtemp(join(tmpdir(), "derived-triggers-"));
+    const beforeMigrationNames = (await readdir(coreMigrationsDirectory)).filter(
+      (name) => name < DERIVED_TRIGGERS_MIGRATION_NAME,
+    );
+    await Promise.all(
+      beforeMigrationNames.map((name) =>
+        cp(join(coreMigrationsDirectory, name), join(beforeMigrationsDirectory, name), { recursive: true }),
+      ),
+    );
+    const database = await createMigratedMockDatabase(beforeMigrationsDirectory);
+    const userId = v7();
+    const postId = v7();
+    await database.db.insert(usersInAuth).values(createUser(userId));
+    // The stored ranking is the one the stored count gave, so the correction moves the count off the ranking's formula
+    await database.coreDatabase
+      .prepare(
+        `INSERT INTO "post_posts" ("createdAt", "id", "likeCount", "ranking", "updatedAt", "userId") VALUES (?, ?, ?, ?, ?, ?)`,
+      )
+      .bind(createdAt.getTime(), postId, 2, getPostRanking(2, createdAt), createdAt.getTime(), userId)
+      .run();
+    await database.db.insert(likesInPost).values({ postId, userId, value: 1 });
+
+    await migrate(database.db, { migrationsFolder: coreMigrationsDirectory });
+
+    const { likeCount } = takeOne(
+      await database.db
+        .select({ likeCount: postsInPost.likeCount })
+        .from(postsInPost)
+        .where(eq(postsInPost.id, postId)),
+    );
+    expect(likeCount).toBe(1);
+    await database.dispose();
+    await rm(beforeMigrationsDirectory, { force: true, recursive: true });
   });
 });

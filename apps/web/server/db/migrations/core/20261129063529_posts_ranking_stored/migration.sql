@@ -1,32 +1,10 @@
 PRAGMA foreign_keys=OFF;
 --> statement-breakpoint
-CREATE TABLE `__ranking_parity` (`ok` integer NOT NULL CHECK(`ok` = 1));
---> statement-breakpoint
-INSERT INTO `__ranking_parity` (`ok`) SELECT count(*) = 0 FROM `post_posts` WHERE abs(`ranking` - (sign("likeCount") * log(max(abs("likeCount"), 1)) + max(0, "createdAt" - 1500000000000) / 45000000.0)) > 1e-9;
---> statement-breakpoint
-DROP TABLE `__ranking_parity`;
---> statement-breakpoint
 CREATE TABLE `__keep_post_posts` AS SELECT * FROM `post_posts`;
 --> statement-breakpoint
 ALTER TABLE `__keep_post_posts` DROP COLUMN `ranking`;
 --> statement-breakpoint
 CREATE TABLE `__keep_post_likes` AS SELECT * FROM `post_likes`;
---> statement-breakpoint
-DROP TRIGGER `post_posts_commentCount_insert`;
---> statement-breakpoint
-DROP TRIGGER `post_posts_commentCount_delete`;
---> statement-breakpoint
-DROP TRIGGER `post_posts_commentCount_update`;
---> statement-breakpoint
-DROP TRIGGER `post_posts_ancestorIds_key`;
---> statement-breakpoint
-DROP TRIGGER `post_likes_likeCount_insert`;
---> statement-breakpoint
-DROP TRIGGER `post_likes_likeCount_delete`;
---> statement-breakpoint
-DROP TRIGGER `post_likes_likeCount_update`;
---> statement-breakpoint
-DROP TRIGGER `post_likes_postId_key`;
 --> statement-breakpoint
 DROP TABLE `post_likes`;
 --> statement-breakpoint
