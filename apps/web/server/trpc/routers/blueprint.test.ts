@@ -124,15 +124,17 @@ describe("blueprintRouter", () => {
     ]);
   });
 
-  test("fails deploy with invalid entry content", async () => {
+  test.each([
+    {
+      content: { emailId: " ", keyColumn: "", surveyId: "" },
+      readEntries: () => programCaller.readResources(),
+      type: ResourceType.Program,
+    },
+    { content: editorContent, readEntries: () => webpageCaller.readResources(), type: ResourceType.Webpage },
+  ])("refuses a $type entry whose content is invalid, creating nothing", async ({ content, readEntries, type }) => {
     expect.hasAssertions();
 
-    const blueprint = await createBlueprint({
-      entries: [
-        { content: { emailId: " ", keyColumn: "", surveyId: "" }, key: "a", name: "a", type: ResourceType.Program },
-      ],
-      parameters: [],
-    });
+    const blueprint = await createBlueprint({ entries: [{ content, key: "a", name: "a", type }], parameters: [] });
 
     await expect(
       caller.deployBlueprint({ id: blueprint.id, parameterValues: {} }),
@@ -140,10 +142,8 @@ describe("blueprintRouter", () => {
       `[TRPCError: ${new InvalidOperationError(Operation.Create, DatabaseEntityType.Resource, "invalid content for entry a").message}]`,
     );
 
-    const programs = await programCaller.readResources();
-
-    // Pre-validation runs before any insert, so a rejected deploy creates nothing
-    expect(programs.items).toStrictEqual([]);
+    // Validation runs before any insert, so a refused deploy creates nothing
+    expect((await readEntries()).items).toStrictEqual([]);
   });
 
   test("a Blueprint's webpage entry deploys as a fresh document", async () => {
@@ -158,26 +158,6 @@ describe("blueprintRouter", () => {
 
     expect(deployment.resource.type).toBe(ResourceType.Webpage);
     await expect(webpageCaller.readResourceContent({ id: deployment.resource.id })).resolves.toBeUndefined();
-  });
-
-  test("a Blueprint revision whose entry still holds editor content is refused", async () => {
-    expect.hasAssertions();
-
-    const blueprint = await createBlueprint({
-      entries: [{ content: editorContent, key: "a", name: "a", type: ResourceType.Webpage }],
-      parameters: [],
-    });
-
-    await expect(
-      caller.deployBlueprint({ id: blueprint.id, parameterValues: {} }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: ${new InvalidOperationError(Operation.Create, DatabaseEntityType.Resource, "invalid content for entry a").message}]`,
-    );
-
-    const webpages = await webpageCaller.readResources();
-
-    // Validation runs before any insert, so a refused deploy creates no webpage
-    expect(webpages.items).toStrictEqual([]);
   });
 
   test("deploys a nested blueprint entry without resolving its manifest's own tokens", async () => {

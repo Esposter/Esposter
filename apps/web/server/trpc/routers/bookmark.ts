@@ -69,20 +69,22 @@ export const bookmarkRouter = router({
       },
     );
   }),
-  // Answers the row as it now stands: a live one when the page is bookmarked, its tombstone when the removal just left
-  // It
+  // Answers the row as it now stands: a live one when the page is bookmarked, its tombstone when the removal just left it.
   toggleBookmark: standardAuthedProcedure
     .input(toggleBookmarkInputSchema)
     .mutation<BookmarkInApp>(async ({ ctx, input }) => {
       const userId = ctx.user.id;
+      const livePageBookmarkWhere = and(
+        eq(bookmarksInApp.userId, userId),
+        eq(bookmarksInApp.path, input.path),
+        isNull(bookmarksInApp.deletedAt),
+      );
       // A removal leaves the row as a tombstone, so its version rises and a read that lands later loses to it. Only a
       // Page That is not bookmarked live falls through to the insert
       const [removedBookmark] = await ctx.db
         .update(bookmarksInApp)
         .set({ deletedAt: new Date() })
-        .where(
-          and(eq(bookmarksInApp.userId, userId), eq(bookmarksInApp.path, input.path), isNull(bookmarksInApp.deletedAt)),
-        )
+        .where(livePageBookmarkWhere)
         .returning();
       if (removedBookmark) return removedBookmark;
 
@@ -117,16 +119,7 @@ export const bookmarkRouter = router({
             setWhere: isNotNull(bookmarksInApp.deletedAt),
             target: [bookmarksInApp.userId, bookmarksInApp.path],
           }),
-        ctx.db
-          .select()
-          .from(bookmarksInApp)
-          .where(
-            and(
-              eq(bookmarksInApp.userId, userId),
-              eq(bookmarksInApp.path, input.path),
-              isNull(bookmarksInApp.deletedAt),
-            ),
-          ),
+        ctx.db.select().from(bookmarksInApp).where(livePageBookmarkWhere),
       ]);
       return requireMutation(bookmarkRows[0], Operation.Create, DatabaseEntityType.Bookmark, input.path);
     }),

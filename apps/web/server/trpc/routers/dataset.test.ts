@@ -3,6 +3,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { SheetResource } from "#shared/models/resource/sheet/SheetResource";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
+import { SurveyResponseDatasetColumnName } from "#server/models/dataset/surveyResponses/SurveyResponseDatasetColumnName";
 import { insertSurveyResponses } from "#server/services/survey/insertSurveyResponses.test";
 import { createMockAuthSession, createMockContext } from "#server/trpc/context.test";
 import { createCallerFactory } from "#server/trpc/index";
@@ -70,7 +71,11 @@ describe("datasetRouter", () => {
   // A survey response's submission time is its save time, so the clock is pinned to the epoch once the survey is
   // Published — a version published at the epoch is not newer than the epoch its snapshot is read back against
   const submittedAt = new Date(0).toISOString();
-  const submittedAtColumn = { name: "submittedAt", title: "Submitted", type: ColumnType.Date };
+  const submittedAtColumn = {
+    name: SurveyResponseDatasetColumnName.SubmittedAt,
+    title: "Submitted",
+    type: ColumnType.Date,
+  };
 
   test("reads survey responses dataset", async () => {
     expect.hasAssertions();
@@ -151,17 +156,21 @@ describe("datasetRouter", () => {
   test("reserves the submission column name a question takes", async () => {
     expect.hasAssertions();
 
-    const questionDocument = createSurveyDocumentWith([{ name: "submittedAt", type: SurveyNodeType.Text }]);
+    const questionDocument = createSurveyDocumentWith([
+      { name: SurveyResponseDatasetColumnName.SubmittedAt, type: SurveyNodeType.Text },
+    ]);
     const newSurvey = await createPublishedSurvey(surveyCaller, name, { document: questionDocument, settings: {} });
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
-    await createSurveyResponse(surveyCaller, newSurvey.id, { submittedAt: "answer" });
+    await createSurveyResponse(surveyCaller, newSurvey.id, { [SurveyResponseDatasetColumnName.SubmittedAt]: "answer" });
     const dataset = await caller.readDataset({ id: newSurvey.id, type: DatasetProviderType.SurveyResponses });
 
     expect(dataset.columns).toStrictEqual([
       { name: "submittedAt_", title: "Submitted", type: ColumnType.Date },
-      { name: "submittedAt", type: ColumnType.String },
+      { name: SurveyResponseDatasetColumnName.SubmittedAt, type: ColumnType.String },
     ]);
-    expect(dataset.rows).toStrictEqual([{ submittedAt: "answer", submittedAt_: submittedAt }]);
+    expect(dataset.rows).toStrictEqual([
+      { [SurveyResponseDatasetColumnName.SubmittedAt]: "answer", submittedAt_: submittedAt },
+    ]);
   });
 
   test("fails read survey responses with wrong user", async () => {

@@ -24,6 +24,8 @@ describe("dashboardRouter", () => {
   let caller: DecorateRouterRecord<TRPCRouter["dashboard"]>;
   let surveyCaller: DecorateRouterRecord<TRPCRouter["survey"]>;
   const name = "name";
+  const boundQuery = { series: [{ aggregation: DatasetAggregationType.Count, column: name }], xColumn: name };
+  const expectedSnapshot = { columns: [{ name, type: ColumnType.Number }], rows: [{ [name]: 1 }], totalRows: 1 };
 
   beforeAll(() => {
     caller = getCaller();
@@ -48,10 +50,7 @@ describe("dashboardRouter", () => {
     const dashboard = new Dashboard({
       visuals: [
         new Visual({
-          dataset: {
-            query: { series: [{ aggregation: DatasetAggregationType.Count, column: name }], xColumn: name },
-            reference: { id: newSurvey.id, type: DatasetProviderType.SurveyResponses },
-          },
+          dataset: { query: boundQuery, reference: { id: newSurvey.id, type: DatasetProviderType.SurveyResponses } },
         }),
       ],
     });
@@ -59,11 +58,7 @@ describe("dashboardRouter", () => {
     await caller.publishResource({ id: newResource.id });
     const publishedContent = await caller.readPublishedResourceContent(newResource.id);
 
-    expect(takeOne(publishedContent.content.visuals).dataset?.snapshot).toStrictEqual({
-      columns: [{ name, type: ColumnType.Number }],
-      rows: [{ [name]: 1 }],
-      totalRows: 1,
-    });
+    expect(takeOne(publishedContent.content.visuals).dataset?.snapshot).toStrictEqual(expectedSnapshot);
   });
 
   // A group's visuals are published as the dashboard's own are, so a binding held inside a group is baked too
@@ -83,7 +78,7 @@ describe("dashboardRouter", () => {
           visuals: [
             new Visual({
               dataset: {
-                query: { series: [{ aggregation: DatasetAggregationType.Count, column: name }], xColumn: name },
+                query: boundQuery,
                 reference: { id: newSurvey.id, type: DatasetProviderType.SurveyResponses },
               },
             }),
@@ -98,10 +93,6 @@ describe("dashboardRouter", () => {
     const group = takeOne(publishedContent.content.visuals);
     assert.exists(group.visuals);
 
-    expect(takeOne(group.visuals).dataset?.snapshot).toStrictEqual({
-      columns: [{ name, type: ColumnType.Number }],
-      rows: [{ [name]: 1 }],
-      totalRows: 1,
-    });
+    expect(takeOne(group.visuals).dataset?.snapshot).toStrictEqual(expectedSnapshot);
   });
 });

@@ -8,7 +8,7 @@ import { dungeonsRouter } from "#server/trpc/routers/dungeons";
 import { Dungeons } from "#shared/models/dungeons/data/Dungeons";
 import { deleteDirectory } from "@esposter/db";
 import { StorageBucket } from "@esposter/db-schema";
-import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, test } from "vitest";
 
 // The save's behaviour matrix lives in blobState.test.ts; here only the wiring to the user's bucket
 describe("dungeonsRouter", () => {
@@ -22,7 +22,6 @@ describe("dungeonsRouter", () => {
 
   afterEach(async () => {
     await deleteDirectory(getMockBucket());
-    vi.restoreAllMocks();
   });
 
   test("saves and reads", async () => {

@@ -8,7 +8,7 @@ import { clickerRouter } from "#server/trpc/routers/clicker";
 import { ClickerSave } from "#shared/models/clicker/data/ClickerSave";
 import { deleteDirectory } from "@esposter/db";
 import { StorageBucket } from "@esposter/db-schema";
-import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, test } from "vitest";
 
 // The save's behaviour matrix lives in blobState.test.ts; here only the wiring to the player's bucket
 describe("clickerRouter", () => {
@@ -22,7 +22,6 @@ describe("clickerRouter", () => {
 
   afterEach(async () => {
     await deleteDirectory(getMockBucket());
-    vi.restoreAllMocks();
   });
 
   test("saves and reads", async () => {
