@@ -36,7 +36,7 @@ Once, after all the edits going out together: the tests of what the change touch
 
 ## Key Rules
 
-- **A `--filter` that matches nothing exits 0** — prefer `pnpm -C <dir>`, and treat a filtered check's empty output as "it did not run" until a real compiler banner or test count proves otherwise.
+- **A `--filter` that matches nothing exits 0** — prefer `pnpm -C <dir>` (`references/pnpm-traps.md`).
 - **Never `pnpm <script> -- <args>`** — pnpm forwards the literal `--` and the flags are dropped; pass them as direct args (`pnpm test -u`).
 - **A caller runs the script, not the binary under it** — `pnpm exec <binary>` in a workflow is a second definition that drifts; where no script has the shape, add one (`bench:ci`).
 - **A command stays a script unless caching earns it a `vp run` task** in the root `vite.config.ts` — the three conditions, and what each rules out, are `openspec/specs/architecture/vite-plus/design.md`, "The task cache".
