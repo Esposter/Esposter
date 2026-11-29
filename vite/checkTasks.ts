@@ -1,6 +1,6 @@
 import type { RunTasks } from "#vite/models/RunTasks";
 
-import { ROOT_TSBUILDINFO_PATH } from "#vite/services/constants";
+import { OXLINT_COMMAND, ROOT_TSBUILDINFO_PATH } from "#vite/services/constants";
 import { createTask } from "#vite/services/createTask";
 
 // The checks are cached leaves, each traced like a build: a tree no leaf's reads changed in replays its verdict.
@@ -27,13 +27,13 @@ export const CHECK_TASKS: RunTasks = {
   // The fixers write the same files, so they run in order: `&&` rather than `dependsOn`, which runs in parallel
   "lint:fix": { cache: false, command: "vp run lint:fix:oxlint && vp run lint:fix:vue" },
   "lint:fix:packages": { cache: false, command: "vp run lint:fix:packages:oxlint && vp run lint:fix:packages:vue" },
-  "lint:oxlint": createTask("vp lint --debug=timings --format=default --disable-nested-config"),
+  "lint:oxlint": createTask(OXLINT_COMMAND),
   "lint:packages": {
     cache: false,
     command: 'echo "every packages lint check ran"',
     dependsOn: ["lint:packages:oxlint", "lint:packages:vue"],
   },
-  "lint:packages:oxlint": createTask("vp lint --debug=timings --format=default --disable-nested-config packages"),
+  "lint:packages:oxlint": createTask(`${OXLINT_COMMAND} packages`),
   "lint:packages:vue": createTask('vize lint "packages/**/*.vue"'),
   "lint:unused": createTask("knip"),
   // The template pass: oxlint reads only a component's script, so vize lints each component's template

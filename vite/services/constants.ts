@@ -8,6 +8,9 @@ export const ROOT_URL: URL = new URL("../../", import.meta.url);
 
 export const PACKAGES_DIRECTORY = "packages";
 
+// The oxlint pass the lint checks run, the packages check appending the path it lints
+export const OXLINT_COMMAND = "vp lint --debug=timings --format=default --disable-nested-config";
+
 // The state pnpm writes on every install and every run, which no build's result depends on.
 // The dependencies themselves are traced file by file.
 // Each run writes a `_tmp_<pid>_<hash>` temporary into the workspace root, beside the package it runs in.
@@ -17,6 +20,9 @@ export const PNPM_STATE_PATTERNS: CachePattern[] = [
   "!node_modules/.pnpm-workspace-state-v1.json",
   { base: CacheBase.Workspace, pattern: "!_tmp_*" },
 ];
+
+// The files every task tracks: its reads traced automatically, less the pnpm state no result depends on
+export const AUTO_TRACKED_PATTERNS: CachePattern[] = [{ auto: true }, ...PNPM_STATE_PATTERNS];
 
 // The root project's incremental build state.
 // `tsrs` would write it beside the root tsconfig, where every package build's listing of the workspace root names it.
