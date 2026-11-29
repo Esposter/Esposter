@@ -1,14 +1,9 @@
-import type { DungeonsKey } from "#shared/generated/hostedAssetKeys/dungeonsKeys";
+import type { TilesetConfiguration } from "#src/models/dungeons/tilemap/TilesetConfiguration";
 import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { DungeonsKeys } from "#shared/generated/hostedAssetKeys/dungeonsKeys";
 import { TilesetKey } from "#src/models/dungeons/keys/TilesetKey";
 import { getDungeonsUrl } from "#src/services/dungeons/loader/getDungeonsUrl";
-
-interface TilesetConfiguration {
-  fileKey: DungeonsKey;
-  frame?: { frameHeight: number; frameWidth: number };
-}
 
 // Each tileset's image under the tileset's own key, which a Tiled map names it by. The dungeon and interior sheets are
 // Cut into frames, so they load as spritesheets of that frame size
