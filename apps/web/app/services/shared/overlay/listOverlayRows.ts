@@ -1,8 +1,8 @@
-import type { Draft } from "#src/models/shared/overlay/Draft";
 import type { PendingEntry } from "#src/models/shared/overlay/PendingEntry";
 import type { SlotFor } from "#src/models/shared/overlay/SlotFor";
 import type { Table } from "#src/models/shared/overlay/Table";
 import type { Versioned } from "#src/models/shared/overlay/Versioned";
+import type { ViewRow } from "#src/models/shared/overlay/ViewRow";
 
 import { clearDraft } from "#src/services/shared/overlay/clearDraft";
 import { createDraft } from "#src/services/shared/overlay/createDraft";
@@ -16,7 +16,7 @@ export const listOverlayRows = <TRow extends Versioned>(
   slotFor: SlotFor,
   table: Table<TRow>,
   pendingEntries: PendingEntry[],
-): readonly Readonly<Draft<TRow>>[] => {
+): readonly ViewRow<TRow>[] => {
   const draft = createDraft();
   const view = createKeyedView(slotFor, draft);
   let applying: PendingEntry | undefined;

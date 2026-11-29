@@ -1,3 +1,5 @@
+/* oxlint-disable typescript/no-unsafe-type-assertion -- the held trie is typed as the table's rows, and a written row
+   is read with its derived keys present */
 import type { Draft } from "#src/models/shared/overlay/Draft";
 import type { DraftHandle } from "#src/models/shared/overlay/DraftHandle";
 import type { HeldTables } from "#src/models/shared/overlay/HeldTables";
@@ -6,6 +8,7 @@ import type { RowKey } from "#src/models/shared/overlay/RowKey";
 import type { Slot } from "#src/models/shared/overlay/Slot";
 import type { Table } from "#src/models/shared/overlay/Table";
 import type { Versioned } from "#src/models/shared/overlay/Versioned";
+import type { ViewRow } from "#src/models/shared/overlay/ViewRow";
 
 import { checkIsForgotten } from "#src/services/shared/overlay/checkIsForgotten";
 import { checkIsNewerArrival } from "#src/services/shared/overlay/checkIsNewerArrival";
@@ -24,7 +27,6 @@ export const createSlot = <TRow extends Versioned>(
 ): Slot<TRow> => {
   // The trie of this table's rows, typed by the row: the table's name is the one table whose rows the trie holds
   // The held tables are keyed by table name, which relates the trie to its rows at runtime only.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- so the trie is typed as the table's rows here
   const readHeldTrie = () => (heldTables.value[table.name] ?? createKeyTrieNode<Versioned>()) as KeyTrieNode<TRow>;
   const writeHeldRow = (key: RowKey, row: TRow) => {
     const heldTrie = readHeldTrie();
@@ -38,6 +40,9 @@ export const createSlot = <TRow extends Versioned>(
     const heldRow = readKeyTrie(readHeldTrie(), key);
     return checkIsForgotten(heldRow) ? undefined : heldRow;
   };
+  // A row an entry wrote is read as a view row, which types each derived key present. A row the client created holds no
+  // Derived value until its answer names one, and the read types it present all the same, as the held rows are typed
+  const asViewRow = (row: Draft<TRow> | TRow) => row as ViewRow<TRow>;
   // Rows an entry wrote in the current draft, over held state until the draft ends
   let overrides = createKeyTrieNode<Draft<TRow>>();
   const handle: DraftHandle = {
@@ -71,11 +76,12 @@ export const createSlot = <TRow extends Versioned>(
       const createdRows = listKeyTrie(overrides)
         .filter(([key]) => readKeyTrie(heldTrie, key) === undefined)
         .map(([, row]) => row);
-      return [...heldRows, ...createdRows].filter((row) => !row.deletedAt);
+      return [...heldRows, ...createdRows].filter((row) => !row.deletedAt).map((row) => asViewRow(row));
     },
     read: (draft, key) => {
       draft.touches.push({ key, table: table.name });
-      return readKeyTrie(overrides, key) ?? readHeldRow(key);
+      const row = readKeyTrie(overrides, key) ?? readHeldRow(key);
+      return row ? asViewRow(row) : undefined;
     },
     table,
     versionOf: (key) => readHeldRow(key)?.version,

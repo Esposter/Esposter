@@ -1,4 +1,4 @@
-import type { Draft } from "#src/models/shared/overlay/Draft";
+import type { ViewRow } from "#src/models/shared/overlay/ViewRow";
 import type { LikeInPost, PostInPost, PostInPostWithRelations } from "@esposter/db-schema";
 
 import { useSessionUserId } from "#src/composables/auth/useSessionUserId";
@@ -24,9 +24,7 @@ export const usePostRows = () => {
   const postRows = view(postTable);
   const likeRows = view(likeTable);
   // A row an entry drew without a version is below every version, as a placeholder is
-  const postMap = computed(
-    () => new Map(postRows.value.map((post): [string, Readonly<Draft<PostInPost>>] => [post.id, post])),
-  );
+  const postMap = computed(() => new Map(postRows.value.map((post): [string, ViewRow<PostInPost>] => [post.id, post])));
   // A guest's pending vote is drawn under the empty id, so the viewer's own vote is read only for a signed-in viewer
   const viewerLikeMap = computed(
     () =>
@@ -36,7 +34,7 @@ export const usePostRows = () => {
           .map((like): [string, LikeInPost] => [like.postId, { ...like, version: like.version ?? NO_ROW_VERSION }]),
       ),
   );
-  const toPostWithRelations = (post: Readonly<Draft<PostInPost>>): PostInPostWithRelations | undefined => {
+  const toPostWithRelations = (post: ViewRow<PostInPost>): PostInPostWithRelations | undefined => {
     const user = userMap.value.get(post.userId);
     if (!user) return undefined;
 

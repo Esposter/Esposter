@@ -1,10 +1,10 @@
 import type { Arrival } from "#src/models/shared/overlay/Arrival";
 import type { AwaitedWriteOptions } from "#src/models/shared/overlay/AwaitedWriteOptions";
-import type { Draft } from "#src/models/shared/overlay/Draft";
 import type { Entry } from "#src/models/shared/overlay/Entry";
 import type { OptimisticWriteOptions } from "#src/models/shared/overlay/OptimisticWriteOptions";
 import type { Table } from "#src/models/shared/overlay/Table";
 import type { Versioned } from "#src/models/shared/overlay/Versioned";
+import type { ViewRow } from "#src/models/shared/overlay/ViewRow";
 import type { listOverlayRows } from "#src/services/shared/overlay/listOverlayRows";
 import type { useOverlayStore } from "#src/store/overlay";
 
@@ -53,7 +53,7 @@ describe("overlayStore type", () => {
   test("the view is a readonly list of rows", () => {
     expect.hasAssertions();
 
-    expectTypeOf<ReturnType<typeof listOverlayRows<TestRow>>>().toEqualTypeOf<readonly Readonly<Draft<TestRow>>[]>();
+    expectTypeOf<ReturnType<typeof listOverlayRows<TestRow>>>().toEqualTypeOf<readonly ViewRow<TestRow>[]>();
   });
 
   test("an awaited write's response is the list of its arrivals", () => {
