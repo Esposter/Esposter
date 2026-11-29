@@ -1,6 +1,7 @@
+import { lintDirectory } from "#src/services/oxlint/shared/lintDirectory.test";
+import { writeOxlintConfig } from "#src/services/oxlint/shared/writeOxlintConfig.test";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
-import { spawnSync } from "@esposter/shared-node/child-process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
@@ -28,9 +29,6 @@ interface SetupOxlintPluginSuiteOptions {
   wrapSource?: (source: string) => string;
 }
 
-// A JSON config rather than a `.ts` one: the body is serialized, and the config sits in the linted directory
-const CONFIG_FILENAME = ".oxlintrc.json";
-const OXLINT_BIN = join(REPOSITORY_ROOT, "node_modules", "oxlint", "bin", "oxlint");
 // The plugin entrypoints stay where `oxlint.config.ts` loads them from, and the suite drives the same file the
 // Config does rather than the rule modules under `services/`
 const PLUGINS_DIRECTORY = join(REPOSITORY_ROOT, "scripts", "src", "oxlint");
@@ -59,24 +57,12 @@ export const setupPluginSuite = ({
 
   beforeAll(() => {
     directory = mkdtempSync(join(tmpdir(), TEMPORARY_DIRECTORY_PREFIX));
-    writeFileSync(
-      join(directory, CONFIG_FILENAME),
-      JSON.stringify({
-        categories: {},
-        jsPlugins: [join(PLUGINS_DIRECTORY, `${plugin}.ts`).replaceAll("\\", "/")],
-        plugins: [],
-        rules: Object.fromEntries(rules.map((rule) => [rule, "error"])),
-      }),
-    );
+    writeOxlintConfig(directory, [join(PLUGINS_DIRECTORY, `${plugin}.ts`)], rules);
 
     for (const { name, source } of fixtures)
       writeFileSync(join(directory, `${name}${extension}`), `${wrapSource(source)}\n`);
 
-    const { status, stderr, stdout } = spawnSync(
-      process.execPath,
-      [OXLINT_BIN, "--config", join(directory, CONFIG_FILENAME), "--format=json", "--disable-nested-config", directory],
-      { encoding: "utf8" },
-    );
+    const { status, stderr, stdout } = lintDirectory(directory, ["--format=json"]);
     if (!stdout)
       throw new InvalidOperationError(
         Operation.Read,
@@ -94,11 +80,7 @@ export const setupPluginSuite = ({
     }
 
     if (fixedFixtures.length === 0) return;
-    spawnSync(
-      process.execPath,
-      [OXLINT_BIN, "--config", join(directory, CONFIG_FILENAME), "--fix", "--disable-nested-config", directory],
-      { encoding: "utf8" },
-    );
+    lintDirectory(directory, ["--fix"]);
     for (const { name } of fixedFixtures)
       fixedSourcesMap.set(name, readFileSync(join(directory, `${name}${extension}`), "utf8"));
   });

@@ -51,6 +51,10 @@ export const OXFMT_BINARY_RELATIVE_PATH: string = join(NODE_MODULES_FOLDER, "oxf
 export const OXFMT_CONFIGURATION_FILE = "oxfmt.config.ts";
 export const OXFMT_BINARY_PATH: string = join(REPOSITORY_ROOT, OXFMT_BINARY_RELATIVE_PATH);
 export const OXFMT_CONFIGURATION_PATH: string = join(REPOSITORY_ROOT, OXFMT_CONFIGURATION_FILE);
+// The oxlint and vize binaries the lint suites run, and the JSON config a suite writes for oxlint beside its fixtures
+export const OXLINT_BINARY_PATH: string = join(REPOSITORY_ROOT, NODE_MODULES_FOLDER, "oxlint", "bin", "oxlint");
+export const OXLINT_CONFIG_FILENAME = ".oxlintrc.json";
+export const VIZE_BINARY_PATH: string = join(REPOSITORY_ROOT, NODE_MODULES_FOLDER, "vize", "bin", "vize");
 // The formatter's answer for a file type it has no parser for. The pre-commit hook passes such a file by path, and the
 // Formatter skips it there, so the scripts skip it too rather than keep a list of the extensions it formats
 export const OXFMT_UNSUPPORTED_FILE_TYPE_MESSAGE = "Unsupported file type for stdin-filepath";

@@ -1,4 +1,4 @@
-import { REPOSITORY_ROOT, VITE_CONFIGURATION_FILE } from "#src/services/shared/constants";
+import { REPOSITORY_ROOT, VITE_CONFIGURATION_FILE, VIZE_BINARY_PATH } from "#src/services/shared/constants";
 import { jsonDateParse } from "@esposter/shared";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
@@ -29,7 +29,6 @@ interface VizeLintReport {
 // The vize lint matches its entries by the path under its root, so each fixture is linted inside a copy of the
 // Entry's directory, under a root whose config is the repository's own. One vize run lints every fixture of the suite
 export const setupVizeEntrySuite = ({ directory, fixtures, messageStart }: SetupVizeEntrySuiteOptions): void => {
-  const VIZE_BINARY_PATH = join(REPOSITORY_ROOT, "node_modules", "vize", "bin", "vize");
   let root = "";
   let violationsMap = new Map<string, number>();
 

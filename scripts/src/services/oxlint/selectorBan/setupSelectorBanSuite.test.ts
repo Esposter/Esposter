@@ -1,6 +1,8 @@
 import type { SelectorBan } from "#src/models/oxlint/selectorBan/SelectorBan";
 
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { lintDirectory } from "#src/services/oxlint/shared/lintDirectory.test";
+import { writeOxlintConfig } from "#src/services/oxlint/shared/writeOxlintConfig.test";
+import { APP_DIRECTORY, REPOSITORY_ROOT, VIZE_BINARY_PATH } from "#src/services/shared/constants";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
@@ -28,13 +30,8 @@ interface VizeLintReport {
   messages: { message: string }[];
 }
 
-// A JSON config rather than a `.ts` one: the body is serialized, and the config sits in the linted directory
-// A fixture is the app's own file, which every list can reach, as it was when the app's lint config read the fixtures
-const APP_DIRECTORY = join("apps", "web");
-const CONFIG_FILENAME = ".oxlintrc.json";
-const OXLINT_BIN = join(REPOSITORY_ROOT, "node_modules", "oxlint", "bin", "oxlint");
+// A fixture is the app's own file, which a list scoped to `app/` or `composables/` reaches.
 const SELECTOR_BAN_PLUGIN = join(REPOSITORY_ROOT, "scripts", "src", "oxlint", "selectorBan.ts").replaceAll("\\", "/");
-const VIZE_BIN = join(REPOSITORY_ROOT, "node_modules", "vize", "bin", "vize");
 
 // Every ban sits in a list that states the paths it runs over, so a fixture is linted through the plugin, which reads
 // Every list, rather than the entry alone: that proves the selector runs and that its list's scope reaches the file
@@ -50,15 +47,7 @@ export const setupSelectorBanSuite = ({ entries, fixtures }: SetupSelectorBanSui
 
   beforeAll(() => {
     root = realpathSync(mkdtempSync(join(tmpdir(), "selector-ban-")));
-    writeFileSync(
-      join(root, CONFIG_FILENAME),
-      JSON.stringify({
-        categories: {},
-        jsPlugins: [SELECTOR_BAN_PLUGIN],
-        plugins: [],
-        rules: { "selector-ban/no-restricted-syntax": "error" },
-      }),
-    );
+    writeOxlintConfig(root, [SELECTOR_BAN_PLUGIN], ["selector-ban/no-restricted-syntax"]);
     const fixtureNamesMap = new Map(
       fixtures.map(({ filePath, name, source }) => {
         const fixturePath = join(root, APP_DIRECTORY, name, filePath);
@@ -73,11 +62,7 @@ export const setupSelectorBanSuite = ({ entries, fixtures }: SetupSelectorBanSui
       if (name !== undefined) fixtureViolationsMap.set(name, (fixtureViolationsMap.get(name) ?? 0) + count);
     };
 
-    const { status, stderr, stdout } = spawnSync(
-      process.execPath,
-      [OXLINT_BIN, "--config", join(root, CONFIG_FILENAME), "--format=json", "--disable-nested-config", root],
-      { cwd: root, encoding: "utf8" },
-    );
+    const { status, stderr, stdout } = lintDirectory(root, ["--format=json"]);
     if (!stdout)
       throw new InvalidOperationError(Operation.Read, root, `oxlint produced no output (status ${status}): ${stderr}`);
     for (const { filename, message } of jsonDateParse<{ diagnostics: { filename: string; message: string }[] }>(stdout)
@@ -90,7 +75,7 @@ export const setupSelectorBanSuite = ({ entries, fixtures }: SetupSelectorBanSui
     if (componentPaths.length === 0) return;
     const { stdout: vizeStdout } = spawnSync(
       process.execPath,
-      [VIZE_BIN, "lint", "--format", "json", ...componentPaths],
+      [VIZE_BINARY_PATH, "lint", "--format", "json", ...componentPaths],
       { cwd: REPOSITORY_ROOT, encoding: "utf8" },
     );
     for (const { file, messages: reportedMessages } of jsonDateParse<VizeLintReport[]>(vizeStdout))
