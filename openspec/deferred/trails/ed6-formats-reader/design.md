@@ -30,7 +30,7 @@ A command in `scripts` dumps an install through the package, which is how the pa
 
 ## Scope
 
-Nothing in the repository reads these games today. This change adds the package, `ed6-formats`, and a `scripts` command that runs it over an install. It reads the PC releases of FC, SC and the 3rd, which share one engine and one archive scheme. Models, maps, battle and animation scripts, writing archives back and the 3D remake are outside it (the "Not in it" section above).
+Nothing in the repository reads these games today. This change adds the package, `ed6-formats`, and a `scripts` command that runs it over an install. It reads the PC releases of FC, SC and the 3rd, which share one engine and one archive scheme. What it leaves out is under "Not in it" above.
 
 The package never opens a file itself. Each reader takes a `Uint8Array` and returns plain data, so the same code runs in Node, in a worker, or in a browser that was handed a folder through the File System Access API. The caller owns the I/O and the package owns the bytes.
 
@@ -84,7 +84,7 @@ The three readers stand alone. `ed6-formats/archives` knows nothing of images or
 - **The platform's Shift JIS decoder.** `TextDecoder("shift_jis")` is the WHATWG decoder, which maps code page 932's extensions, and it ships in Node and every browser. A decoder of our own built from Falcom's tables (as falcom-sjis does) was rejected until a byte proves the platform wrong. The dump command counts every `U+FFFD` a script decodes to, and Falcom's few reused code points are swapped after decoding in one small table, not in the decoder.
 - **A `._CH` format table, not a guess.** Kiseki-Texture-Tool guesses a sheet's pixel format by filters and is right about 95% of the time, which means about one sheet in twenty comes out garbled with no error. A table keyed by file name and byte length, seeded from the uyjulian script's MIT table and completed from the dump's failures, is exact for the sheets it lists and errors on the rest.
 - **Bytes in, data out.** A package that opened paths itself would bind it to Node. Taking `Uint8Array` keeps it usable from a browser handed a folder, which is the one place a viewer of the owner's own install could run without the data leaving the machine.
-- **No recreation of the games.** The package is a reader. A playable runtime would rebuild the games out of their own art, text and music, which is outside what this repository builds, and the first game already runs natively from the owner's copy through the static recompilation (Sources).
+- **No recreation of the games.** The package is a reader; "Not in it" gives the reasons.
 
 ## Open question
 
