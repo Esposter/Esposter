@@ -7,6 +7,5 @@ import { getVitestConfiguration } from "@esposter/configuration";
 const vitestConfiguration: ViteUserConfig = getVitestConfiguration(import.meta.dirname, {
   setupFiles: ["./scripts/gameData/mirror/setupGameDataFetch.ts"],
 });
-
 // The parity page's screen names, which its test reads as the page does
 export default { ...vitestConfiguration, plugins: [screenNamesPlugin] };

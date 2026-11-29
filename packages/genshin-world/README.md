@@ -20,7 +20,7 @@ Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/
 ## <a name="getting-started">🚀 Getting Started</a>
 
 ```bash
-pnpm i genshin-world genshin-engine genshin-interface genshin-text @esposter/shared @tresjs/core @vueuse/core three vue zod
+pnpm i genshin-world genshin-engine genshin-interface genshin-text hosted-assets pinia @esposter/shared @tresjs/core @vueuse/core three vue zod
 ```
 
 1. Mount `WorldScreen`. It brings its own canvas.
@@ -43,6 +43,7 @@ const qualityTier = QualityTier.High;
 <template>
   <WorldScreen
     account-avatar-url="https://your-host.example/avatar.png"
+    account-name="Traveler"
     :create-terrain-worker="() => new TerrainTileWorker()"
     :game-text="ENGLISH_GAME_TEXT"
     :is-paused="false"
