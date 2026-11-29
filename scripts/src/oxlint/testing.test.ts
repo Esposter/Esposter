@@ -6,7 +6,7 @@ describe("testing", () => {
   const SET_TIMEOUT = "setTimeout";
   const TO_FAKE = "toFake";
   const DB_MOCK_IMPORT = `import { createMockDb } from "@esposter/db-mock";\nawait createMockDb();`;
-  const CONTEXT_IMPORT = `import { createMockContext } from "#server/trpc/context.test";\nawait createMockContext();`;
+  const CONTEXT_IMPORT = `import { createMockContext } from "#server/trpc/createMockContext.test";\nawait createMockContext();`;
   // Each fixture is read by the rule, and the ones its imports do not trigger report nothing
   const FIXTURES = [
     { name: "miniflareDefaultSet", source: `${DB_MOCK_IMPORT}\n${FAKE_TIMERS}();`, violations: 1 },
