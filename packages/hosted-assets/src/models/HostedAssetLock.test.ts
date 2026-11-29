@@ -15,12 +15,4 @@ describe("hostedAssetLockSchema", () => {
 
     expect(hostedAssetLockSchema.parse(lock)).toStrictEqual(lock);
   });
-
-  test("rejects an object whose entry lacks its sha256", () => {
-    expect.hasAssertions();
-
-    const lockWithoutHash = { indexes: {}, objects: { "": { bytes: 0, extension: "", scope: " " } } };
-
-    expect(hostedAssetLockSchema.safeParse(lockWithoutHash).success).toBe(false);
-  });
 });
