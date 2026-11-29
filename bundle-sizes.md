@@ -45,7 +45,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-survey-engine-headless | index.d.ts                    |   25061 |   24.5 |
 | vue-grid-layout-headless   | **/*.js                       |   23626 |   23.1 |
 | @esposter/shared           | index.js                      |   23015 |   22.5 |
-| image-diffusion            | **/*.js                       |   23011 |   22.5 |
+| image-diffusion            | **/*.js                       |   23010 |   22.5 |
 | @esposter/db-mock          | **/*.js                       |   21596 |   21.1 |
 | math-expression-compiler   | index.d.ts                    |   21212 |   20.7 |
 | vue-survey-engine-headless | index.js                      |   19851 |   19.4 |
@@ -75,14 +75,14 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-interface          | constants.js                  |    9200 |    9.0 |
 | mjml-blocks                | index.js                      |    8935 |    8.7 |
 | genshin-interface          | constants.d.ts                |    7804 |    7.6 |
-| image-diffusion            | **/*.d.ts                     |    7032 |    6.9 |
+| image-diffusion            | **/*.d.ts                     |    7157 |    7.0 |
 | hosted-assets              | **/*.d.ts                     |    6562 |    6.4 |
 | parse-tmx                  | **/*.d.ts                     |    6065 |    5.9 |
 | vue-grid-layout-headless   | **/*.d.ts                     |    5571 |    5.4 |
 | trpc-msw                   | **/*.d.ts                     |    5223 |    5.1 |
 | genshin-interface          | **/*.css                      |    5200 |    5.1 |
 | pitch-transcription        | **/*.d.ts                     |    5174 |    5.1 |
-| image-diffusion            | index.d.ts                    |    4368 |    4.3 |
+| image-diffusion            | index.d.ts                    |    4439 |    4.3 |
 | nuxt-security-module       | index.js                      |    4292 |    4.2 |
 | keyframe-store             | createKeyframeStore.js        |    4212 |    4.1 |
 | pitch-transcription        | index.d.ts                    |    4159 |    4.1 |
@@ -187,4 +187,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 182 files, 13213913 bytes, 12904.2 KiB, 12.60 MiB
+**Total:** 182 files, 13214108 bytes, 12904.4 KiB, 12.60 MiB
