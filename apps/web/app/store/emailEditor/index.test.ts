@@ -27,6 +27,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 describe(useEmailEditorStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
+  const emptyRoot = { props: { lang: "", title: "" } };
   const createResource = (contentVersion = 0) =>
     createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Email });
   let content: EmailEditor;
@@ -35,7 +36,7 @@ describe(useEmailEditorStore, () => {
 
   beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
-    content = new EmailEditor({ content: [], root: { props: { lang: "", title: "" } } });
+    content = new EmailEditor({ content: [], root: emptyRoot });
     savedContents = [];
     saveResourceContent = vi.fn<() => ResourceInResource>(() => createResource(1));
     trpcMsw.resource.readResource.query(() => ({ ...createResource(), favorite: null, publication: null }));
@@ -92,7 +93,7 @@ describe(useEmailEditorStore, () => {
           type: MjmlNodeType.Section,
         },
       ],
-      root: { props: { lang: "", title: "" } },
+      root: emptyRoot,
     };
     setEmailDocument(resourceId, emailKind, document);
     saveEmail(resourceId);
@@ -105,14 +106,14 @@ describe(useEmailEditorStore, () => {
     expect.hasAssertions();
 
     const datasetReference = { id: v7(), type: DatasetProviderType.Sheet };
-    content = new EmailEditor({ content: [], datasetReference, root: { props: { lang: "", title: "" } } });
+    content = new EmailEditor({ content: [], datasetReference, root: emptyRoot });
     const emailEditorStore = useEmailEditorStore();
     const { loadContent, saveEmail } = emailEditorStore;
     const { datasetReference: storedDatasetReference } = storeToRefs(emailEditorStore);
     await loadContent();
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setEmailDocument } = pageBuilderDocumentStore;
-    setEmailDocument(resourceId, emailKind, { content: [], root: { props: { lang: "", title: "" } } });
+    setEmailDocument(resourceId, emailKind, { content: [], root: emptyRoot });
     saveEmail(resourceId);
     await flushPromises();
 
@@ -138,7 +139,7 @@ describe(useEmailEditorStore, () => {
     content = new EmailEditor({
       content: [],
       datasetReference: { id: v7(), type: DatasetProviderType.Sheet },
-      root: { props: { lang: "", title: "" } },
+      root: emptyRoot,
     });
     trpcMsw.email.saveResourceContent.mutation(() => {
       throw TEST_TRPC_ERROR;
