@@ -59,19 +59,21 @@ const editor = useEditor({
     ).match(noop, console.error);
   },
 });
-// Escape ends the edit; the stop keeps the canvas from acting on the same key
-const onKeydown = (event: KeyboardEvent) => {
-  if (event.key !== "Escape") return;
-
-  event.stopPropagation();
-  setEditingNodeId(resourceId, "");
-};
 // The canvas's text toolbar formats the text this editor holds, and sits outside the frame the editor is mounted in
 defineExpose({ editor });
 </script>
 
+<!-- Escape ends the edit; the stop keeps the canvas from acting on the same key -->
 <template>
-  <div data-text-editor="true" @keydown="onKeydown($event)">
+  <div
+    data-text-editor="true"
+    @keydown="(event) => {
+      if (event.key !== 'Escape') return;
+
+      event.stopPropagation();
+      setEditingNodeId(resourceId, '');
+    }"
+  >
     <EditorContent :="omitUndefined({ editor })" />
     <RichTextEditorSuggestions :editor />
   </div>

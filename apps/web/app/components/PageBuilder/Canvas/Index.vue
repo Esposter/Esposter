@@ -127,21 +127,23 @@ useCommands((): UiCommand[] => [
     title: "Select the parent block",
   },
 ]);
-const onFrameKeydown = (event: KeyboardEvent) => {
-  if (checkIsEditableTarget(event.target)) return;
-
-  const frameKeyAction = frameKeyActions[event.key];
-  if (!frameKeyAction || checkHasChordModifier(event)) {
-    emit("canvasKeydown", event);
-    return;
-  }
-
-  event.preventDefault();
-  frameKeyAction();
-};
 // The frame's document is the one the keys are pressed in, so its listener follows the content root drawn in it
-useEventListener(() => contentRoot.value?.ownerDocument, "keydown", onFrameKeydown);
-defineExpose({ getFrameGeometry });
+useEventListener(
+  () => contentRoot.value?.ownerDocument,
+  "keydown",
+  (event) => {
+    if (checkIsEditableTarget(event.target)) return;
+
+    const frameKeyAction = frameKeyActions[event.key];
+    if (!frameKeyAction || checkHasChordModifier(event)) {
+      emit("canvasKeydown", event);
+      return;
+    }
+
+    event.preventDefault();
+    frameKeyAction();
+  },
+);
 // While a text node is edited, its rendered content is hidden in the frame.
 // The editor is mounted beside it inside the node.
 // The style a drag is previewing is drawn over the document's, so the page follows the drag before it is recorded.
@@ -177,13 +179,15 @@ const CanvasNodes = (props: { open: OpenPageBuilderDocument; origin: string }) =
 
   return renderCanvasVNodes(props.open.kind, props.open.document, { origin: props.origin });
 };
+
+defineExpose({ getFrameGeometry });
 </script>
 
 <template>
-  <PageBuilderCanvasFrame v-if="pageDocument" :css :device tabindex="0" aria-label="Canvas of the page" title="Page">
+  <PageBuilderCanvasFrame v-if="pageDocument" aria-label="Canvas of the page" :css :device tabindex="0" title="Page">
     <div
       ref="contentRoot"
-      :style="{ position: 'relative' }"
+      relative
       @click="setSelectedNodeId(resourceId, getNodeIdFromElement($event.target) ?? '')"
       @pointerleave="hoveredNodeId = ''"
       @pointerover="hoveredNodeId = getNodeIdFromElement($event.target) ?? ''"
@@ -191,8 +195,8 @@ const CanvasNodes = (props: { open: OpenPageBuilderDocument; origin: string }) =
       <CanvasNodes v-if="renderedOpen" :open="renderedOpen" :origin />
       <Teleport v-if="editingElement && editingNodeId" :to="editingElement">
         <PageBuilderCanvasTextEditor
-          ref="textEditor"
           :key="editingNodeId"
+          ref="textEditor"
           :kind
           :node-id="editingNodeId"
           :resource-id
@@ -202,8 +206,8 @@ const CanvasNodes = (props: { open: OpenPageBuilderDocument; origin: string }) =
         v-model:selection-box="selectionBox"
         :check-is-horizontal-owner
         :dragged-node-id
-        :get-element
         :drop-target
+        :get-element
         :hovered-node-id
         :resource-id
         :selected-node-id

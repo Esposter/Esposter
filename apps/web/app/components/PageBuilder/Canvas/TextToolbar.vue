@@ -42,8 +42,8 @@ watchImmediate(
 
 <!-- The link control is the note's own, and it trails the items after a divider -->
 <template>
-  <div p-1 b-border bg-background flex gap-1 fixed :style="{ left: `${position.left}px`, top: `${position.top}px` }">
+  <PageBuilderCanvasFloatingToolbar :position>
     <RichTextEditorMenuBarButtons :editor :items />
     <ResourceNoteLinkMenuButton :editor />
-  </div>
+  </PageBuilderCanvasFloatingToolbar>
 </template>

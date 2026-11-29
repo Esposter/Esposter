@@ -41,26 +41,26 @@ onBeforeUnmount(() => {
 
 <!-- Placed by the canvas above the selected node, or below it when the frame has no room above -->
 <template>
-  <div p-1 b-border bg-background flex gap-1 fixed :style="{ left: `${position.left}px`, top: `${position.top}px` }">
+  <PageBuilderCanvasFloatingToolbar :position>
     <UiIconButton label="Select parent" :meaning="UiIconMeaning.Collapse" @click="selectParent()" />
     <UiIconButton label="Drag to move" :meaning="UiIconMeaning.Drag" @pointerdown="(event) => emit('drag', event)" />
     <UiIconButton
-      label="Move up"
       :disabled-reason="getMoveUpRefusal()"
+      label="Move up"
       :meaning="UiIconMeaning.ArrowUp"
       @click="moveUp()"
     />
     <UiIconButton
-      label="Move down"
       :disabled-reason="getMoveDownRefusal()"
+      label="Move down"
       :meaning="UiIconMeaning.ArrowDown"
       @click="moveDown()"
     />
     <UiIconButton label="Move to…" :meaning="UiIconMeaning.Forward" @click="openCommandPalette()" />
     <UiIconButton label="Duplicate" :meaning="UiIconMeaning.Copy" @click="duplicateSelected()" />
     <UiIconButton label="Delete" :meaning="UiIconMeaning.Delete" @click="isDeleteOpen = true" />
-  </div>
-  <UiConfirmDialog v-model="isDeleteOpen" confirm-label="Delete" title="Delete node" :confirm="() => deleteSelected()">
+  </PageBuilderCanvasFloatingToolbar>
+  <UiConfirmDialog v-model="isDeleteOpen" :confirm="() => deleteSelected()" confirm-label="Delete" title="Delete node">
     <p>Delete this node and everything in it from the page?</p>
   </UiConfirmDialog>
 </template>
