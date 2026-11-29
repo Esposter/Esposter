@@ -57,7 +57,7 @@ Each `scriptcoded/sql-highlight` issue, open and closed, was read through its co
 | :------------------------------------------------- | :--------------------------------------------------- |
 | `apps/web/server/services/db/highlightSql.ts`      | The tokenizer and `highlightSql`                     |
 | `apps/web/server/services/db/constants.ts`         | the keyword list and the colour map                  |
-| `apps/web/server/db/logger.ts`                     | The Drizzle logger that passes each query through it |
+| `apps/web/server/models/db/DrizzleLogger.ts`       | The Drizzle logger that passes each query through it |
 | `apps/web/server/services/db/highlightSql.test.ts` | The suite, with the regression tests named by issue  |
 
 ## Sources
