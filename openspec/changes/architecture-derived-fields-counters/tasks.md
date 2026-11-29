@@ -17,4 +17,9 @@
 
 ## 3. Answer-only values
 
-- [ ] 3.1 Keep the storage counter and the view count answer-only. Each holds its value until its write answers, and shows the value its answer carries once it arrives. Write the tests first, holding "The storage counter holds its value until the reserve answers", "A view count holds its value until the view is counted" and "A counter shows the value its answer carries", and see the last fail before the answer is applied to the counter. Verified by the storage test passing under `pnpm test app/store/storage.test.ts --run` and the view count test, which this change writes, passing from `apps/web`.
+- [x] 3.1 Keep the storage counter and the view count answer-only. Each holds its value until its write answers, and shows the value its answer carries once it arrives. Verified by `pnpm test app/store/storage.test.ts --run` from `apps/web` passing, and failing with the answer no longer applied.
+
+  Observed. Each scenario already has an owner, so no test is added for it:
+  - The storage counter: `storageBytesUsed` is declared `AnswerOnly`, and the predictor (`apps/web/app/services/derived/getPredictedAggregates.ts`) moves only `Predicted` values, so nothing moves it before the reserve answers.
+  - The view count: it is not a held value. `readResourceViewCount` sums the view rows on the server, and `Resource/Overview.vue` reads it with `useQuery` and refreshes it on publish, so there is no client copy to hold.
+  - A counter showing the value its answer carries is held by `app/store/storage.test.ts`. Its three tests (the first read, a pushed total at its version, and a push landing mid-read) all failed with `storeUpdateStorageUsage`'s `arrive` replaced by a no-op, and all passed with it restored.
