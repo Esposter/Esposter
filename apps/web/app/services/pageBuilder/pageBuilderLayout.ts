@@ -41,6 +41,15 @@ export const PAGE_BUILDER_REGION_NAME_MAP = {
 } as const;
 // The bar holds one row of controls, so it is held at that one size and its handle has nothing to move
 const PAGE_BAR_SIZE = 48;
+// The settings region at the end of the page, which the email layout shares rather than restating
+export const PAGE_BUILDER_INSPECTOR_REGION: Region = {
+  ...SIDE_REGION_SIZE,
+  edge: RegionEdge.End,
+  id: PAGE_BUILDER_REGION_ID_MAP.Inspector,
+  opening: RegionOpening.WithContent,
+  sizeClassEdgeMap: {},
+  sizeClassPresentationMap: SIDE_REGION_PRESENTATION_MAP,
+};
 // The bar over the page, the blocks at its start and the settings at its end
 export const PAGE_BUILDER_REGIONS: Region[] = [
   {
@@ -61,14 +70,7 @@ export const PAGE_BUILDER_REGIONS: Region[] = [
     sizeClassEdgeMap: {},
     sizeClassPresentationMap: SIDE_REGION_PRESENTATION_MAP,
   },
-  {
-    ...SIDE_REGION_SIZE,
-    edge: RegionEdge.End,
-    id: PAGE_BUILDER_REGION_ID_MAP.Inspector,
-    opening: RegionOpening.WithContent,
-    sizeClassEdgeMap: {},
-    sizeClassPresentationMap: SIDE_REGION_PRESENTATION_MAP,
-  },
+  PAGE_BUILDER_INSPECTOR_REGION,
 ];
 // The panels every page builder layout holds: the bar, the palette and the layers tree, each shown whatever the
 // Selection

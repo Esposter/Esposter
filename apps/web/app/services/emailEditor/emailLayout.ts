@@ -8,6 +8,7 @@ import {
   SIDE_REGION_SIZE,
 } from "#src/services/editor/constants";
 import {
+  PAGE_BUILDER_INSPECTOR_REGION,
   PAGE_BUILDER_PANEL_ID_MAP,
   PAGE_BUILDER_PANEL_NAME_MAP,
   PAGE_BUILDER_REGION_ID_MAP,
@@ -96,14 +97,7 @@ export const emailLayout: Layout = {
       sizeClassEdgeMap: {},
       sizeClassPresentationMap: SIDE_REGION_PRESENTATION_MAP,
     },
-    {
-      ...SIDE_REGION_SIZE,
-      edge: RegionEdge.End,
-      id: PAGE_BUILDER_REGION_ID_MAP.Inspector,
-      opening: RegionOpening.WithContent,
-      sizeClassEdgeMap: {},
-      sizeClassPresentationMap: SIDE_REGION_PRESENTATION_MAP,
-    },
+    PAGE_BUILDER_INSPECTOR_REGION,
   ],
 };
 // The name each region is announced by, and each panel's tab is labelled by. A panel with no tab of its own is named
