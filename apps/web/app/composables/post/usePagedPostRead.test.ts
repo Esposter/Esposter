@@ -43,7 +43,7 @@ describe(usePagedPostRead, () => {
   test("reads each later page on the cursor the page before it left", async () => {
     expect.hasAssertions();
 
-    const pageCursor = { isBackward: false, values: [1, v7()] };
+    const pageCursor = { isBackward: false, values: [0, v7()] };
     const sentCursors: unknown[] = [];
     trpcMsw.post.readPosts.query(({ input }) => {
       sentCursors.push(input?.cursor);

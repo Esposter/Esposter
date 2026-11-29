@@ -24,7 +24,7 @@ export const usePostStore = defineStore("post", () => {
   const { $trpc } = useNuxtApp();
   const overlayStore = useOverlayStore();
   const { arrive, writeAwaited, writeOptimistic } = overlayStore;
-  const { getPostWithRelations, storePostRelations } = usePostRows();
+  const { getPostWithRelations, unpackPostRelations } = usePostRows();
   const sortType = ref<PostSortType>(PostSortType.Hot);
   const {
     hasMore,
@@ -46,7 +46,7 @@ export const usePostStore = defineStore("post", () => {
   const isUpdatePostPending = computed(() => updatePendingCount.value > 0);
   // A page of the feed arrives row by row, and the feed keeps the ids the page named, in the order the server gave them
   const readPostPage = ({ items: pagePosts, ...page }: Page<PostInPostWithRelations>): Page<PostKey> => {
-    for (const post of pagePosts) arrive(postTable, storePostRelations(post));
+    for (const post of pagePosts) arrive(postTable, unpackPostRelations(post));
     return { ...page, items: pagePosts.map(({ id }) => ({ id })) };
   };
   // The post goes before the first held row the feed's sort places after it, and at the end when none is. A key whose
@@ -71,7 +71,7 @@ export const usePostStore = defineStore("post", () => {
           const post = await $trpc.post.createPost.mutate(input);
           outcome.post = post;
           insertPostKey(post);
-          return [createArrival(postTable, storePostRelations(post))];
+          return [createArrival(postTable, unpackPostRelations(post))];
         },
         { awaitedBecause: AwaitedReason.ServerIssuedValue, onError: createErrorAlert },
       ),
@@ -86,7 +86,7 @@ export const usePostStore = defineStore("post", () => {
       async () =>
         createRowResponse(
           postTable,
-          storePostRelations(
+          unpackPostRelations(
             await withFinalizerAsync(
               () => $trpc.post.updatePost.mutate(input),
               () => {

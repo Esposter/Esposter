@@ -34,7 +34,7 @@ export const useCommentStore = defineStore("post/comment", () => {
   const { getDerived, getHeldDerived, refreshDerivedInBackground, takeCounts } = derivedStore;
   const userStore = useUserStore();
   const { storeUser } = userStore;
-  const { getPostWithRelations, postMap, storePostRelations } = usePostRows();
+  const { getPostWithRelations, postMap, unpackPostRelations } = usePostRows();
   const currentPostId = ref("");
   const currentPost = computed(() => (currentPostId.value ? getPostWithRelations(currentPostId.value) : undefined));
   const commentSortType = ref<PostSortType>(PostSortType.Hot);
@@ -54,7 +54,7 @@ export const useCommentStore = defineStore("post/comment", () => {
   const getBranchComment = (parentId: string, commentId: string) =>
     getSlice(parentId).items.value.some(({ id }) => id === commentId) ? getPostWithRelations(commentId) : undefined;
   const readCommentPage = ({ items: pageComments, ...page }: Page<PostInPostWithRelations>): Page<PostKey> => {
-    for (const comment of pageComments) arrive(postTable, storePostRelations(comment));
+    for (const comment of pageComments) arrive(postTable, unpackPostRelations(comment));
     return { ...page, items: pageComments.map(({ id }) => ({ id })) };
   };
   // Drops the ids a removal names from every partition that lists them, so the removed replies leave every branch
@@ -93,14 +93,14 @@ export const useCommentStore = defineStore("post/comment", () => {
   };
   // A visit starts at Hot with nothing open, whatever the last post was read under
   const openPost = (post: PostInPostWithRelations) => {
-    arrive(postTable, storePostRelations(post));
+    arrive(postTable, unpackPostRelations(post));
     currentPostId.value = post.id;
     expandedCommentIds.value.clear();
     setCommentSortType(PostSortType.Hot);
   };
   // A read of the open post refreshes its row without reopening it, so the reader's expanded replies and sort survive
   const arrivePost = (post: PostInPostWithRelations) => {
-    arrive(postTable, storePostRelations(post));
+    arrive(postTable, unpackPostRelations(post));
   };
 
   // The reply is drawn as it is sent. A reply under a held parent takes its inherited values from the parent, and its
@@ -153,7 +153,7 @@ export const useCommentStore = defineStore("post/comment", () => {
       async () => {
         const { comment, postCounts } = await $trpc.post.createComment.mutate({ ...input, id });
         takeCounts(postCounts);
-        return createRowResponse(postTable, storePostRelations(comment));
+        return createRowResponse(postTable, unpackPostRelations(comment));
       },
       {
         entry: parent ? getSetPostEntry(reply, parentChain) : noop,
@@ -172,7 +172,7 @@ export const useCommentStore = defineStore("post/comment", () => {
   const updateComment = (input: UpdateCommentInput) =>
     getResultAsync(() => $trpc.post.updateComment.mutate(input)).match(
       (comment) => {
-        arrive(postTable, storePostRelations(comment));
+        arrive(postTable, unpackPostRelations(comment));
         return true;
       },
       (error) => {

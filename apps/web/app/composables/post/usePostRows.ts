@@ -1,7 +1,6 @@
 import type { ViewRow } from "#src/models/shared/overlay/ViewRow";
 import type { LikeInPost, PostInPost, PostInPostWithRelations } from "@esposter/db-schema";
 
-import { useSessionUserId } from "#src/composables/auth/useSessionUserId";
 import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { likeTable, postTable } from "#src/services/post/overlay/constants";
 import { useDerivedStore } from "#src/store/derived/index";
@@ -37,7 +36,6 @@ export const usePostRows = () => {
   const toPostWithRelations = (post: ViewRow<PostInPost>): PostInPostWithRelations | undefined => {
     const user = userMap.value.get(post.userId);
     if (!user) return undefined;
-
     // The derived store holds each derived value at its post's version, with the predictions still pending
     const version = post.version ?? NO_ROW_VERSION;
     const derived = getDerived(POST_DERIVED_TABLE, post.id);
@@ -55,7 +53,7 @@ export const usePostRows = () => {
   };
   // Stores what a read or a write returned beside its post: the author, the counts, and the viewer's vote. It returns
   // The post row the overlay holds, which the caller arrives
-  const storePostRelations = ({ user, viewerLike, ...post }: PostInPostWithRelations): PostInPost => {
+  const unpackPostRelations = ({ user, viewerLike, ...post }: PostInPostWithRelations): PostInPost => {
     storeUser(user);
     arriveDerived(POST_DERIVED_TABLE, post.id, post.version, {
       ancestorIds: post.ancestorIds,
@@ -71,5 +69,5 @@ export const usePostRows = () => {
     const post = postMap.value.get(id);
     return post && toPostWithRelations(post);
   };
-  return { getPostWithRelations, postMap, storePostRelations };
+  return { getPostWithRelations, postMap, unpackPostRelations };
 };
