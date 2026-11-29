@@ -2,7 +2,8 @@ import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 import type { GameObjects } from "phaser";
 
 import { createVirtualJoystick } from "#src/services/input/createVirtualJoystick";
-import { getTestGame, removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame, removeTestScene } from "#src/test/fixtures/headlessGame.test";
+import { setupSceneSuite } from "#src/test/fixtures/setupSceneSuite.test";
 import { Input } from "phaser";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -14,7 +15,7 @@ const movePointer = (pointer: Input.Pointer, x: number, y: number, isDown = true
 };
 
 describe(createVirtualJoystick, () => {
-  const sceneKey = "sceneKey";
+  const { sceneKey, startScene } = setupSceneSuite();
   const radius = 10;
   const deadZone = 2;
   // The base sits away from the origin, so an offset read from the screen rather than the world misses it
@@ -34,13 +35,14 @@ describe(createVirtualJoystick, () => {
   const createJoystick = () => createVirtualJoystick(scene, { base, deadZone, radius, thumb });
 
   beforeEach(() => {
-    scene = startTestScene(sceneKey);
+    scene = startScene();
     base = scene.add.rectangle(center, center, radius * 2, radius * 2);
     thumb = scene.add.rectangle(0, 0, radius, radius);
+    vi.useFakeTimers({ toFake: ["performance"] });
   });
 
   afterEach(() => {
-    removeTestScene(sceneKey);
+    vi.useRealTimers();
   });
 
   test("starts with the thumb on its base and no key down", () => {
@@ -193,7 +195,6 @@ describe(createVirtualJoystick, () => {
   test("#160 a released key holds how long it was down", () => {
     expect.hasAssertions();
 
-    vi.useFakeTimers({ toFake: ["performance"] });
     const heldMilliseconds = 100;
     const { cursorKeys } = createJoystick();
     const pointer = createPointer(1);
@@ -201,7 +202,6 @@ describe(createVirtualJoystick, () => {
     vi.advanceTimersByTime(heldMilliseconds);
     movePointer(pointer, center + deadZone * 2, center, false);
     scene.input.emit(Input.Events.POINTER_UP, pointer);
-    vi.useRealTimers();
 
     expect(cursorKeys.right.duration).toBe(heldMilliseconds);
   });

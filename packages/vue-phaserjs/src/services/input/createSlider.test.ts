@@ -2,12 +2,13 @@ import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 import type { GameObjects } from "phaser";
 
 import { createSlider } from "#src/services/input/createSlider";
-import { getTestGame, removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame } from "#src/test/fixtures/headlessGame.test";
+import { setupSceneSuite } from "#src/test/fixtures/setupSceneSuite.test";
 import { Input } from "phaser";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(createSlider, () => {
-  const sceneKey = "sceneKey";
+  const { startScene } = setupSceneSuite();
   const length = 100;
   const start = { x: 0, y: 0 };
   const end = { x: length, y: 0 };
@@ -19,12 +20,8 @@ describe(createSlider, () => {
   };
 
   beforeEach(() => {
-    scene = startTestScene(sceneKey);
+    scene = startScene();
     thumb = scene.add.rectangle(0, 0, 1, 1);
-  });
-
-  afterEach(() => {
-    removeTestScene(sceneKey);
   });
 
   test("places the thumb at its value along the segment", () => {

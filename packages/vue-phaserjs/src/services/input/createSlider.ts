@@ -1,18 +1,12 @@
 import type { Slider } from "#src/models/input/Slider";
-import type { GameObjects, Input as PhaserInput, Types } from "phaser";
+import type { SliderOptions } from "#src/models/input/SliderOptions";
+import type { GameObjects, Input as PhaserInput } from "phaser";
 
+import { clampValue } from "#src/services/input/clampValue";
 import { Input } from "phaser";
 
-interface SliderOptions {
-  end: Types.Math.Vector2Like;
-  // Called with the new value only when a drag changes it, never for a value set through the slider
-  onValueChange: (value: number) => void;
-  start: Types.Math.Vector2Like;
-  value: number;
-}
-const clampValue = (newValue: number) => Math.min(Math.max(newValue, 0), 1);
-// A thumb dragged along the segment from start to end: the drag is projected onto the segment, so the slider runs in
-// Any direction, start to end, whichever way the segment points
+// A thumb dragged along the segment from start to end: the drag is projected onto the segment.
+// So the slider runs in any direction, start to end, whichever way the segment points
 export const createSlider = (
   thumb: GameObjects.Components.Transform & GameObjects.GameObject,
   { end, onValueChange, start, value }: SliderOptions,

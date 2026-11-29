@@ -1,16 +1,10 @@
 import type { VirtualJoystick } from "#src/models/input/VirtualJoystick";
-import type { GameObjects, Scene } from "phaser";
+import type { VirtualJoystickOptions } from "#src/models/input/VirtualJoystickOptions";
+import type { Scene } from "phaser";
 
 import { NotInitializedError } from "@esposter/shared";
 import { Input, Math as PhaserMath } from "phaser";
 
-interface VirtualJoystickOptions {
-  base: GameObjects.Components.Transform;
-  // How far the thumb moves from the centre before a direction is pressed, so a resting finger presses nothing
-  deadZone: number;
-  radius: number;
-  thumb: GameObjects.Components.Transform;
-}
 // A thumb held within the radius of its base is read as one of four arrow keys, as a directional pad would be.
 // The axis the thumb is further along wins, so a diagonal never presses two.
 // One pointer holds it at a time, and every other pointer stays free for the buttons.
@@ -33,7 +27,6 @@ export const createVirtualJoystick = (
   };
   const keys = Object.values(cursorKeys);
   let heldPointer: Input.Pointer | undefined;
-
   // One vector the camera writes each pointer's world point into, read once per event
   const worldPoint = new PhaserMath.Vector2();
   const getOffset = (pointer: Input.Pointer) => {
@@ -70,7 +63,6 @@ export const createVirtualJoystick = (
     thumb.setPosition(base.x, base.y);
     pressKey(undefined);
   };
-
   // A finger pressed elsewhere and slid onto the joystick takes it as a press on it would
   const onPointerMove = (pointer: Input.Pointer) => {
     if (pointer === heldPointer) update(getOffset(pointer));
