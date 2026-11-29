@@ -27,7 +27,7 @@ flowchart TD
 
 **Model** — `likes(userId, postId, value)` with a composite primary key (one row per user per post) and a DB check constraining `value` to ±1. The post's `likeCount` is the denormalized net sum. A retracted vote is not deleted: its row keeps the key with `deletedAt` set and its version raised, so a client holding the vote learns of the retraction from a read. A vote made again revives that row. A partial index over the tombstones serves the nightly purge, which removes a tombstone once it is older than `TOMBSTONE_RETENTION_MS`.
 
-**Mutations** — three procedures, each one batch that writes the like row and adjusts `likeCount`. The stored [ranking](../feed-and-ranking/design.md) follows in its own write, guarded on the count it was computed from, so the last vote to land writes the final ranking:
+**Mutations** — three procedures, each one batch that writes the like row and adjusts `likeCount`. The stored [ranking](../feed-and-ranking/design.md) is a generated column over that count and the post's creation time, so the same batch moves it: no write names it, and a vote's count and ranking both change or neither does.
 
 The server is the only writer of `likeCount`. The client moves it only by the prediction a vote's entry makes, until the answer replaces that prediction, per [client data](../../architecture/client-data/design.md).
 
