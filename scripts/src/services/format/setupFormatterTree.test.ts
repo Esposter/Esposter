@@ -8,8 +8,6 @@ import { beforeEach, describe } from "vitest";
 
 // A temporary checkout holding the two files, each unformatted, and an empty vite configuration for vize to read.
 // Its oxfmt configuration is a copy of the repository's, so the patterns the test runs under are the repository's own.
-// The path is the physical one: the formatter matches its ignore patterns against the path it resolves.
-// Through a symlinked temporary folder, that resolved path is not the one the patterns name.
 // Returns a getter for the checkout, since each test gets its own
 export const setupFormatterTree = (): (() => string) => {
   const getRoot = setupTemporaryRoot();
