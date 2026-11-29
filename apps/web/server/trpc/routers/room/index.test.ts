@@ -21,6 +21,7 @@ import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test"
 import { bookmarkRouter } from "#server/trpc/routers/bookmark";
 import { createRoomMember } from "#server/trpc/routers/createRoomMember.test";
 import { inviteRouter } from "#server/trpc/routers/invite";
+import { readRoomMembership } from "#server/trpc/routers/readRoomMembership.test";
 import { roleRouter } from "#server/trpc/routers/role";
 import { createDirectMessageWithFriend } from "#server/trpc/routers/room/createDirectMessageWithFriend.test";
 import { roomRouter } from "#server/trpc/routers/room/index";
@@ -113,9 +114,7 @@ describe("roomRouter", () => {
   // A caller signed in as a user who holds no membership of the room under test
   const createStrangerRoomCaller = async () =>
     createMockCaller(roomRouter, await createMockAuthSession(mockContext.db));
-  // The membership row as stored, a removed one included, which the live readers leave out
-  const readMembership = (roomId: string, userId: string) =>
-    mockContext.db.query.usersToRoomsInMessage.findFirst({ where: { roomId: { eq: roomId }, userId: { eq: userId } } });
+  const readMembership = (roomId: string, userId: string) => readRoomMembership(mockContext.db, roomId, userId);
 
   beforeAll(async () => {
     mockContext = await createMockContext();
