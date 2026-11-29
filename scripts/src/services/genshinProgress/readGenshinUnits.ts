@@ -19,12 +19,12 @@ import { resolve } from "node:path";
 // Lock
 export const readGenshinUnits = async (): Promise<GenshinUnits> => {
   const areas = readComputeAreas(readComputeFiles()).map(
-    ({ folder, kind, phase, queue, skipped, waiting }): GenshinArea => ({
+    ({ entries, folder, kind, phase, skipped, waiting }): GenshinArea => ({
       blockers: waiting.map(({ waiting: blocker }) => blocker),
       folder,
       kind,
-      needs: queue.map(({ needs }) => needs),
-      parityIds: [...new Set([...queue, ...waiting].flatMap(({ line }) => getCompareIds(line)))],
+      needs: entries.map(({ needs }) => needs),
+      parityIds: [...new Set([...entries, ...waiting].flatMap(({ line }) => getCompareIds(line)))],
       phase,
       skipped,
     }),

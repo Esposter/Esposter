@@ -26,11 +26,11 @@ export const readComputeAreas = (files: readonly QueueFile[]): ComputeArea[] => 
         );
       const reading = parseComputeQueue(text);
       return {
+        ...reading,
+        entries: reading.entries.map((entry) => ({ ...entry, phase: page.phase })),
         folder,
         kind: page.kind,
         phase: page.phase,
-        queue: reading.entries.map((entry) => ({ ...entry, phase: page.phase })),
-        skipped: reading.skipped,
         waiting: reading.waiting.map((entry) => ({ ...entry, phase: page.phase })),
       };
     });

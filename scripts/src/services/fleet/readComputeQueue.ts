@@ -9,7 +9,7 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Under one would take each other's claim
 export const readComputeQueue = (files: readonly QueueFile[]): FleetEntryReading => {
   const areas = readComputeAreas(files);
-  const entries = areas.flatMap(({ queue }) => queue);
+  const entries = areas.flatMap((area) => area.entries);
   const ids = entries.map(({ id }) => id);
   const duplicateId = ids.find((id, index) => ids.indexOf(id) !== index);
   if (duplicateId !== undefined)
