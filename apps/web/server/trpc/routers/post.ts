@@ -29,6 +29,7 @@ import { readPostInputSchema } from "#shared/models/db/post/ReadPostInput";
 import { readPostsInputSchema } from "#shared/models/db/post/ReadPostsInput";
 import { updateCommentInputSchema } from "#shared/models/db/post/UpdateCommentInput";
 import { updatePostInputSchema } from "#shared/models/db/post/UpdatePostInput";
+import { getParentChain } from "#shared/services/post/getParentChain";
 import { getPageOrderBy, getPageWhere, toPage } from "@esposter/db";
 import {
   DatabaseEntityType,
@@ -52,7 +53,7 @@ export const postRouter = router({
         input.parentId,
       );
       // The parent's chain plus the parent itself: what this reply inherits, and the posts whose counters move
-      const ancestorIds = [...parentPost.ancestorIds, parentPost.id];
+      const ancestorIds = getParentChain(parentPost);
       // The parent is live in the write as well as the read above, since a removal can land between them. The reply
       // And its counters take the parent's liveness as their guard: a reply to a removed post is never written
       const isParentLive = and(eq(postsInPost.id, input.parentId), getLiveRowWhere(postsInPost));

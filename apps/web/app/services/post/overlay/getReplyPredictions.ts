@@ -2,8 +2,8 @@ import type { DerivedFieldPrediction } from "#src/models/derived/DerivedFieldPre
 import type { PostDerivedFields } from "#src/models/derived/PostDerivedFields";
 import type { PostInPost } from "@esposter/db-schema";
 
+import { getParentChain } from "#shared/services/post/getParentChain";
 import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
-import { getParentChain } from "#src/services/post/overlay/getParentChain";
 
 // The values a reply inherits from its parent: its depth is the parent's plus one, and its chain is the parent's chain
 // With the parent on the end. The reply's write states them, since the reply is not held until its answer names it

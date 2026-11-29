@@ -7,12 +7,12 @@ import type { Page, PostInPost, PostInPostWithRelations, PublicUser } from "@esp
 import type { Except } from "type-fest";
 
 import { PostSortType } from "#shared/models/post/PostSortType";
+import { getParentChain } from "#shared/services/post/getParentChain";
 import { usePostRows } from "#src/composables/post/usePostRows";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { predictRemoval } from "#src/services/derived/predictRemoval";
 import { postTable } from "#src/services/post/overlay/constants";
-import { getParentChain } from "#src/services/post/overlay/getParentChain";
 import { getReplyPredictions } from "#src/services/post/overlay/getReplyPredictions";
 import { getSetPostEntry } from "#src/services/post/overlay/getSetPostEntry";
 import { createArrival } from "#src/services/shared/overlay/createArrival";
