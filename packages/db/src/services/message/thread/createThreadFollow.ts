@@ -12,9 +12,13 @@ import { threadFollowsInMessage } from "@esposter/db-schema";
 // A follow that finds its row already held returns none.
 export const createThreadFollow = (
   db: Database,
-  { roomId, threadRootId, userId }: Pick<ThreadFollowInMessage, "roomId" | "threadRootId" | "userId">,
-  isSelfInitiated: boolean,
+  {
+    isSelfInitiated,
+    roomId,
+    threadRootId,
+    userId,
+  }: { isSelfInitiated: boolean } & Pick<ThreadFollowInMessage, "roomId" | "threadRootId" | "userId">,
 ): PromiseLike<ThreadFollowInMessage[]> =>
   isSelfInitiated
-    ? upsertThreadFollow(db, { roomId, threadRootId, userId }, false)
+    ? upsertThreadFollow(db, { isUnfollowed: false, roomId, threadRootId, userId })
     : db.insert(threadFollowsInMessage).values({ roomId, threadRootId, userId }).onConflictDoNothing().returning();

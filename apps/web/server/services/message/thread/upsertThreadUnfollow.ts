@@ -11,4 +11,4 @@ import { upsertThreadFollow } from "@esposter/db";
 export const upsertThreadUnfollow = (
   db: Context["db"],
   { roomId, threadRootId, userId }: Pick<ThreadFollowInMessage, "roomId" | "threadRootId" | "userId">,
-) => upsertThreadFollow(db, { roomId, threadRootId, userId }, true);
+) => upsertThreadFollow(db, { isUnfollowed: true, roomId, threadRootId, userId });

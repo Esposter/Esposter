@@ -18,7 +18,7 @@ export const threadFollowRouter = router({
   // Version
   followThread: getMemberProcedure(followThreadInputSchema, "roomId").mutation<ThreadFollowInMessage>(
     async ({ ctx, input: { roomId, threadRootId } }) =>
-      takeOne(await createThreadFollow(ctx.db, { roomId, threadRootId, userId: ctx.user.id }, true)),
+      takeOne(await createThreadFollow(ctx.db, { isSelfInitiated: true, roomId, threadRootId, userId: ctx.user.id })),
   ),
   // One read for both shapes the client needs: `follows` is the follow state, every row the member holds in the room,
   // With the Unfollowed ones kept as rows so a read cannot list a thread the member has since left. `threads` is the

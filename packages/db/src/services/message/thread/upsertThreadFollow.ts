@@ -9,8 +9,12 @@ import { threadFollowsInMessage } from "@esposter/db-schema";
 // Left inferred, the declaration fails with TS2883 (microsoft/TypeScript#64599).
 export const upsertThreadFollow = (
   db: Database,
-  { roomId, threadRootId, userId }: Pick<ThreadFollowInMessage, "roomId" | "threadRootId" | "userId">,
-  isUnfollowed: boolean,
+  {
+    isUnfollowed,
+    roomId,
+    threadRootId,
+    userId,
+  }: { isUnfollowed: boolean } & Pick<ThreadFollowInMessage, "roomId" | "threadRootId" | "userId">,
 ): PromiseLike<ThreadFollowInMessage[]> =>
   db
     .insert(threadFollowsInMessage)

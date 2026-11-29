@@ -149,11 +149,12 @@ describe(createUserMessage, () => {
 
     expect(rootAuthorFollows).toStrictEqual([]);
     // The bell still turns it back on: that IS the author's own decision, so it clears what they recorded
-    await createThreadFollow(
-      mockContext.db,
-      { roomId: room.id, threadRootId: root.id, userId: rootAuthor.user.id },
-      true,
-    );
+    await createThreadFollow(mockContext.db, {
+      isSelfInitiated: true,
+      roomId: room.id,
+      threadRootId: root.id,
+      userId: rootAuthor.user.id,
+    });
 
     await expect(readFollowedThreadRootIds(room.id, rootAuthor.user.id)).resolves.toStrictEqual([root.id]);
   });
