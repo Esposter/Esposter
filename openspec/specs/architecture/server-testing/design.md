@@ -26,6 +26,10 @@ flowchart LR
 3. Copies the instance's bindings into `env`, the `cloudflare:workers` stand-in that app code reads.
 4. Returns `db` (the core database as `Database`), `getBucket`, `getQueue`, `reset` and `dispose`. `dispose` removes the file's copy. Each process that makes a copy first removes the copies and template builds of processes that have exited, and any template no run has read for thirty days. The removal is best-effort: on Windows a copy stays locked while the Miniflare process that opened it runs, which can outlive the test process that started it, so a locked entry is kept with a warning and removed by a later run rather than failing the file that made the next copy; a read renews a template's age, so a template a worktree on another lockfile still reads is kept.
 
+**A reaper and a read at once.** The reaper takes no lock against a read, and a read tolerates a template that vanishes under it: a renewal that finds the template gone builds it again, and a copy that finds its source gone rebuilds the template and tries the copy once more, so a second loss throws. The reaper judges a template again immediately before removing it, so a read that renews it in between keeps it.
+
+**Why no lock file between the reaper and the reads?** A lock a killed process holds outlives it. A reader that finds its template gone needs no coordination at all, since the template is rebuilt from its key.
+
 The Workers test doubles (the object stubs, the bucket and queue doubles, `createUser` and the wrangler reader) are the `@esposter/db-mock/workers` entry, which only `apps/jobs` and `apps/realtime` import. Their types are the Workers globals, which `apps/web`'s browser and shared programs never load, so they live on their own entry.
 
 **Why Miniflare instead of an in-process database?** It is the runtime's own D1, R2 and Queues, so a test exercises the SQL and bindings production runs. No file's state reaches another, since each opens its own copy of the template; only the template outlives the run, and it is keyed by everything it is built from, so a change to the migrations, the lockfile or the opener builds a new one.
@@ -91,13 +95,13 @@ All cleanup — the database and its buckets — lives in `afterEach`, never `be
 
 ## Key files
 
-| File                                                              | Role                                                                                                                                                       |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/db-mock/src/createMockDb.ts`                            | Miniflare setup, migrations and bindings                                                                                                                   |
-| `packages/db-mock/src/services/createMigratedMockDatabase.ts`     | The migrated template and each file's copy of it; its helpers are `getTemplateDirectory.ts`, `getTemplateKey.ts` and `removeAbandonedEntries.ts` beside it |
-| `packages/db-mock/src/setupMockBucket.ts`                         | A suite's bucket, made before its hooks and disposed after them                                                                                            |
-| `apps/web/server/services/storage/setupMockStorageBucket.test.ts` | The same, recorded where `getBucket` reads it                                                                                                              |
-| `apps/web/server/trpc/context.test.ts`                            | `createMockContext` and the identity helpers                                                                                                               |
+| File                                                              | Role                                                                                                                                                                             |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/db-mock/src/createMockDb.ts`                            | Miniflare setup, migrations and bindings                                                                                                                                         |
+| `packages/db-mock/src/services/createMigratedMockDatabase.ts`     | The migrated template and each file's copy of it; its helpers are `getTemplateDirectory.ts`, `getTemplateKey.ts`, `removeAbandonedEntries.ts` and `checkIsNotFound.ts` beside it |
+| `packages/db-mock/src/setupMockBucket.ts`                         | A suite's bucket, made before its hooks and disposed after them                                                                                                                  |
+| `apps/web/server/services/storage/setupMockStorageBucket.test.ts` | The same, recorded where `getBucket` reads it                                                                                                                                    |
+| `apps/web/server/trpc/context.test.ts`                            | `createMockContext` and the identity helpers                                                                                                                                     |
 
 ## Adding a new router test
 

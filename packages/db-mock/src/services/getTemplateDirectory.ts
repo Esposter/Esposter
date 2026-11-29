@@ -1,3 +1,4 @@
+import { checkIsNotFound } from "#src/services/checkIsNotFound";
 import { BUILD_PREFIX, TEMPLATE_ROOT } from "#src/services/constants";
 import { createMockDatabase } from "#src/services/createMockDatabase";
 import { getTemplateKey } from "#src/services/getTemplateKey";
@@ -8,11 +9,19 @@ import { join } from "node:path";
 
 export const getTemplateDirectory = async (coreMigrationsDirectory: string): Promise<string> => {
   const templateDirectory = join(TEMPLATE_ROOT, getTemplateKey(coreMigrationsDirectory));
-  // A read renews the template's age, so the reaper takes only a template no run has read for its age
+  // A read renews the template's age, so the reaper takes only a template no run has read for its age. The reaper takes
+  // No lock, so a template it removes after the check below is found gone by the renewal, and is built again
   if (existsSync(templateDirectory)) {
     const now = new Date();
-    await utimes(templateDirectory, now, now);
-    return templateDirectory;
+    const renewal = getResultAsync(async () => utimes(templateDirectory, now, now));
+    const isRenewed = await renewal.match(
+      () => true,
+      (error) => {
+        if (!checkIsNotFound(error)) throw error;
+        return false;
+      },
+    );
+    if (isRenewed) return templateDirectory;
   }
 
   // Built in the temporary folder under the building process's own name, then renamed into its final name, so no file
