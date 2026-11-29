@@ -1,4 +1,5 @@
 import type { PanzoomContain } from "#src/models/panzoom/PanzoomContain";
+import type { PanzoomElement } from "#src/models/panzoom/PanzoomElement";
 import type { PanzoomEventDetail } from "#src/models/panzoom/PanzoomEventDetail";
 import type { PanzoomStartScale } from "#src/models/panzoom/PanzoomStartScale";
 
@@ -28,10 +29,7 @@ export interface PanzoomOptions {
   pinchAndPan?: boolean;
   relative?: boolean;
   roundPixels?: boolean;
-  setTransform?: (
-    element: HTMLElement | SVGElement,
-    detail: Pick<PanzoomEventDetail, "isSVG" | "scale" | "x" | "y">,
-  ) => void;
+  setTransform?: (element: PanzoomElement, detail: Pick<PanzoomEventDetail, "isSVG" | "scale" | "x" | "y">) => void;
   silent?: boolean;
   startScale?: PanzoomStartScale;
   startX?: number;

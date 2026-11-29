@@ -31,7 +31,7 @@ const KIT_ALLOWED_ATTRIBUTES: Record<string, string[]> = {
 };
 
 // The allowance is a caller's own additions: the message composer passes none, and a note passes the one image shape
-// Its published view may show. It can add tags and attributes but cannot change the writing kit's own list
+// Its published view may show. It can add tags, attributes and sources, and widen a kit tag's attributes, never a URL scheme
 export const sanitizeTextHtml = (html: string, allowance: TextHtmlAllowance = {}): string => {
   // A caller's attributes for a tag the kit already names are added to that tag's list, never in place of it
   const allowedAttributes = { ...KIT_ALLOWED_ATTRIBUTES };
