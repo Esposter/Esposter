@@ -28,7 +28,7 @@ useRafFn(() => {
 </script>
 
 <template>
-  <UiFrame left-0 top-0 fixed title="Stats">
+  <UiFrame left="[var(--dock-inset-inline-start)]" top-0 fixed title="Stats">
     <p v-if="frameStats" ui-body>
       Frame {{ frameStats.frameMilliseconds.toFixed(1) }} ms, {{ frameStats.drawCalls }} draw calls,
       {{ frameStats.triangles }} triangles
