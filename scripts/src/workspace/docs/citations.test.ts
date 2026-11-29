@@ -43,6 +43,7 @@ describe("citations", () => {
   const HEADING_REGEX = /^#+ (?<text>.+)$|\*\*(?<bold>.+?)\*\*/gmu;
   const appDirectory = join(REPOSITORY_ROOT, "apps", "web");
   const skillsDirectory = join(REPOSITORY_ROOT, SKILLS_DIRECTORY);
+  const SKILL_INDEX_PATH_SUFFIX = "/SKILL.md";
   // A token is a path when its first segment names something git tracks at the repo root or it carries an
   // App-relative prefix — which keeps the identifier tokens in the same prose (`useQuery`, `--no-cache`) and the
   // Install-time paths (`node_modules/.vite`) out of the check.
@@ -154,7 +155,7 @@ describe("citations", () => {
 
     const skillIndexHeadingsMap = new Map(
       pages
-        .filter(({ path }) => path.endsWith("/SKILL.md"))
+        .filter(({ path }) => path.endsWith(SKILL_INDEX_PATH_SUFFIX))
         .map(({ path, text }) => [
           getSkillName(path),
           Array.from(text.matchAll(HEADING_REGEX), ({ groups }) =>
@@ -165,7 +166,7 @@ describe("citations", () => {
 
     expect(
       pages
-        .filter(({ path }) => getSkillName(path) && !path.endsWith("/SKILL.md"))
+        .filter(({ path }) => getSkillName(path) && !path.endsWith(SKILL_INDEX_PATH_SUFFIX))
         .flatMap(({ path, text }) =>
           Array.from(text.matchAll(SKILL_INDEX_HEADING_CITATION_REGEX), ({ groups }) => ({
             heading: normalizeHeading(groups?.heading ?? ""),

@@ -2,17 +2,18 @@ import type { HandWrittenPage } from "#src/models/workspace/HandWrittenPage";
 
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { getLineMatches } from "#src/services/workspace/getLineMatches";
+import { setupLineScanSuite } from "#src/workspace/docs/setupLineScanSuite.test";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-describe("getPreciseCounts", () => {
+describe("preciseCounts", () => {
   // A precise count of something the repo can count, written into `SCORE.md`. Every sentence on that page is a
-  // Repo-wide measurement, so a number in one is always today's reading of a tree that routine work moves — and
-  // Nothing fails when it drifts, which is how the page came to claim a package count and a workflow count that
-  // Were each wrong by two. Magnitudes ("dozens of", "several hundred") carry the same decision value and cannot
-  // Go stale, and an enumeration is its own count. The nouns are listed rather than matched as any plural,
-  // Because a subset claim elsewhere ("shared by at least two packages") is a threshold, not a measurement.
+  // Repo-wide measurement, so a number in one is always today's reading of a tree that routine work moves. Nothing
+  // Fails when such a count drifts from its tree, so this check reads the page for them. Magnitudes such as dozens or
+  // Several hundred carry the same decision value and cannot go stale, and an enumeration is its own count. The nouns
+  // Are listed rather than matched as any plural, because a subset claim elsewhere ("shared by at least two packages")
+  // Is a threshold, not a measurement.
   const COUNTABLE_NOUNS = [
     "components",
     "dependencies",
@@ -60,9 +61,8 @@ describe("getPreciseCounts", () => {
     "eighty",
     "ninety",
   ];
-  // The adjectives between the number and its noun are what the page reached for the last time it drifted — it
-  // Claimed "three pre-release packages" over a table naming two — so a count is read through them rather than
-  // Only where the two sit adjacent. `of` and `the` never count as adjectives: `one of the skills` is a pronoun.
+  // The adjectives between the number and its noun belong to the count, so it is read through them rather than only
+  // Where the two sit adjacent. `of` and `the` never count as adjectives: `one of the skills` is a pronoun.
   const PRECISE_COUNT_REGEX = new RegExp(
     String.raw`(?<count>\b(?:\d+|${NUMBER_WORDS.join("|")})(?: (?!(?:of|the)\b)[a-z][\w-]*){0,2} (?:${COUNTABLE_NOUNS.join("|")})\b)`,
     "giu",
@@ -70,37 +70,23 @@ describe("getPreciseCounts", () => {
   // Every `<path>:<line> → <text>` where the page measures instead of stating a magnitude.
   const getPreciseCounts = (files: HandWrittenPage[]): string[] => getLineMatches(files, PRECISE_COUNT_REGEX, "count");
 
-  test.each([
-    ["a digit count", "The repo has 17 packages.", "17 packages"],
-    ["a word count", "Ten workflows run on every push.", "Ten workflows"],
-    ["a count mid-sentence", "Split across three routers today.", "three routers"],
-    ["a count reached through its adjectives", "Three pre-release packages left.", "Three pre-release packages"],
-    ["a count above twelve", "Thirteen packages ship from the workspace.", "Thirteen packages"],
-    ["a count in tens", "Forty tables in the schema today.", "Forty tables"],
-  ])("flags %s", (_label, markdown, count) => {
-    expect.hasAssertions();
-
-    expect(getPreciseCounts([{ markdown, path: "a.md" }])).toStrictEqual([`a.md:1 → ${count}`]);
-  });
-
-  test.each([
-    ["a magnitude", "Dozens of tRPC routers and well over a hundred store files."],
-    ["an enumeration standing in for its count", "The workflows are CI, Bench and Release."],
-    ["a score", "Architecture 20 / 20."],
-    ["a count of something the repo cannot count", "Retries three times before quarantining."],
-    ["a pronoun standing for a noun", "Each one of the skills is reviewed."],
-  ])("leaves %s alone", (_label, markdown) => {
-    expect.hasAssertions();
-
-    expect(getPreciseCounts([{ markdown, path: "a.md" }])).toStrictEqual([]);
-  });
-
-  test("reports the line the count is on", () => {
-    expect.hasAssertions();
-
-    expect(getPreciseCounts([{ markdown: "intro\n\n17 packages", path: "a.md" }])).toStrictEqual([
-      "a.md:3 → 17 packages",
-    ]);
+  setupLineScanSuite({
+    flagged: [
+      ["a digit count", "The repo has 17 packages.", "17 packages"],
+      ["a word count", "Ten workflows run on every push.", "Ten workflows"],
+      ["a count mid-sentence", "Split across three routers today.", "three routers"],
+      ["a count reached through its adjectives", "Three pre-release packages left.", "Three pre-release packages"],
+      ["a count above twelve", "Thirteen packages ship from the workspace.", "Thirteen packages"],
+      ["a count in tens", "Forty tables in the schema today.", "Forty tables"],
+    ],
+    scan: getPreciseCounts,
+    unflagged: [
+      ["a magnitude", "Dozens of tRPC routers and well over a hundred store files."],
+      ["an enumeration standing in for its count", "The workflows are CI, Bench and Release."],
+      ["a score", "Architecture 20 / 20."],
+      ["a count of something the repo cannot count", "Retries three times before quarantining."],
+      ["a pronoun standing for a noun", "Each one of the skills is reviewed."],
+    ],
   });
 
   // Why the check exists: nothing else fails when the score page's measurements drift from the tree they measure
