@@ -11,7 +11,7 @@
 
 ## 3. Types
 
-- [ ] 3.1 Add the type-level marker for a derived value, and the row, draft and patch types built from it. Write the type tests first, holding "A client write to a derived key is a type error" and "A draft of a new row omits its derived keys", and see their expected errors reported only after the marker exists. Verified by the package's typecheck reporting exactly the expected errors.
+- [x] 3.1 Add the type-level marker for a derived value, and the row, draft and patch types built from it. Write the type tests first, holding "A client write to a derived key is a type error" and "A draft of a new row omits its derived keys", and see their expected errors reported only after the marker exists. Verified by the package's typecheck reporting exactly the expected errors.
 
 ## 4. Runtime
 

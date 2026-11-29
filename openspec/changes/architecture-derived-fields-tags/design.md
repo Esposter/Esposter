@@ -28,7 +28,8 @@ The classification completes the program's inventory: each candidate column is r
 - **The declaration sits on the column, not in a map on the table's options.** A map keyed by column name would be a second line to change on a rename, and a stale key would read as a derived value that no longer exists.
 - **No registry of derived columns.** A registry is a list kept by hand beside the declarations, and it drifts the first time a declaration lands without its entry. The generated set is derived from the declarations, so it cannot.
 - **A type-level marker, and a runtime declaration.** A type alone cannot tell the predictor which relation a value moves along, and a runtime property alone cannot make a row type readonly. Both are needed, and each is one declaration.
-- **The marker's shape is the one a type test proves.** A plain number must stay assignable where the server writes the value through a SQL expression, and must become readonly where a client reads it. The brand is chosen so the type test for both holds, and the choice is recorded with the test.
+- **The marker's shape is the one a type test proves.** A plain number must stay assignable where the server writes the value through a SQL expression, and must become readonly where a client reads it. The brand is an optional string-keyed property, `DERIVED_VALUE_KEY`, which `DerivedKeys` reads off a row. A unique-symbol brand failed declaration emit (TS4023) in every schema module that infers a table's type, since the symbol cannot be named from them. The optional brand keeps a plain number assignable, and `derived.test-d.ts` holds both sides of the choice.
+- **A patch is a draft.** The overlay has no patch type of its own: its patches are written through `Draft`, so the draft type is the one a patch omits its derived keys through, and no separate patch type is declared.
 - **A write's step or assigned value is an entry's declaration, never a patch.** The runtime refusal applies to a patch's fields. A counter step or an assigned value reaches the overlay as the entry's own declaration, which only the counter or assigned helper applies, so the refusal does not meet it.
 - **A contributor is named by its table's database name, not imported.** The posts table's `likeCount` counts the likes table, whose foreign key imports the posts table, so an imported contributor is a module cycle the lint refuses. Scope columns are named the same way and checked against the schema by a test, which is the pattern the schema already uses. A contributor's name is resolved by the generation step, which reads every store's tables.
 - **A max across stores names no relation.** The room object's messages are another store's rows, and the store holds one room, so every contributing row moves the same row. Its only input is the value column.
@@ -53,6 +54,7 @@ The classification completes the program's inventory: each candidate column is r
 | `packages/db-schema/src/schema/resource/resourceActivitiesInResource.ts`     | declares the publish version as inherited                                  |
 | `packages/db-schema/src/schema/resource/surveyResponsesInResource.ts`        | records the model version as an input, declared by no kind                 |
 | `packages/db-schema/src/schema/achievement/userAchievementsInAchievement.ts` | declares the achievement amount                                            |
+| `apps/web/app/models/shared/overlay/Draft.ts`                                | the overlay's draft omits each derived key, typed from `DerivedDraft`      |
 | `apps/web/app/services/shared/overlay/createTable.ts`                        | reports each table's derived names, and the overlay refuses a patch to one |
 
 The declaration helper, the kinds, the collector and the generated set are new, and sit in the folders the layout below names, beside the code that reads them.
@@ -60,7 +62,7 @@ The declaration helper, the kinds, the collector and the generated set are new, 
 ```text
 packages/db-schema/src/services/derived/
   checkIsDerivedBuilder.ts    whether a column builder carries a declaration
-  constants.ts                the symbols a declaration and a table's collected list ride on
+  constants.ts                the symbols a declaration and a table's collected list ride on, and the brand key
   derived.ts                  the declaration helper, wrapping a column's builder
   getDerivedInputs.ts         the columns a declaration reads
   listDerivedColumns.ts       collects a table's declarations and checks each row's own inputs
@@ -76,6 +78,10 @@ packages/db-schema/src/models/derived/
   DerivedRelation.ts               Foreign or Ancestors
   DerivedRelationDeclaration.ts    the column a contributing row names its targets by
   RowDerivedDeclaration.ts         a row kind: its own inputs and its prediction
+  DerivedDraft.ts                  a draft: a row without its derived keys
+  DerivedKeys.ts                   the keys of a row whose value is branded as derived
+  DerivedRow.ts                    a row with each derived key readonly
+  DerivedValue.ts                  a derived column's value, branded so DerivedKeys finds it
 packages/db-schema/generated/derived/
   derivedColumns.json         the generated set
 scripts/src/derived/
