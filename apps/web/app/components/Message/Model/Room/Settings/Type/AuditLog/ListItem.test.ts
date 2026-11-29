@@ -17,12 +17,16 @@ describe("messageModelRoomSettingsTypeAuditLogListItem", () => {
     const item: ModerationLogInRoom = {
       actorDisplayName: "",
       actorUserId: null,
+      createdAt: new Date(0),
+      deletedAt: null,
       durationMs: null,
       id: v7(),
       roomId: v7(),
       targetDisplayName: "",
       targetUserId: null,
       type: AdminActionType.Warn,
+      updatedAt: new Date(0),
+      version: 0,
     };
     const component = await mountSuspended(MessageModelRoomSettingsTypeAuditLogListItem, { props: { item } });
 
