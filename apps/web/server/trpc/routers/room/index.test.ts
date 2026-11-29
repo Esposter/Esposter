@@ -1,5 +1,3 @@
-/* oxlint-disable no-await-in-loop -- Bounded concurrency: each chunk waits for the last, so the proxy never holds
-   them all */
 import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { BlobDeletionQueueMessage } from "@esposter/db-schema";
@@ -90,6 +88,14 @@ const createBookmarkedJoinableRoom = async (context: Context) => {
   return { bookmark, invite, path, room, title };
 };
 
+// The blob deletions the queue holds, read as the messages they are: the jobs this suite runs enqueue nothing else
+const readBlobDeletionEvents = () => {
+  const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
+  assert.exists(blobDeletionEvents);
+
+  return blobDeletionEvents as BlobDeletionQueueMessage[];
+};
+
 describe("roomRouter", () => {
   let mockContext: Context;
   let roomCaller: DecorateRouterRecord<TRPCRouter["room"]>;
@@ -108,13 +114,29 @@ describe("roomRouter", () => {
   const imageUpload = { mimetype: MimeType.Png, size: 1 };
   const publicUserAssetsUrlPrefix = `${TEST_ORIGIN}/${StorageBucket.PublicUserAssets}/`;
   const getBlobName = (publicUrl: string) => publicUrl.slice(publicUserAssetsUrlPrefix.length);
+  // A link with a fixed number of uses that never lapses, for the tests about how the uses run out
+  const createInviteWithUses = async (inviteRoomId: string, uses: number) =>
+    (await inviteCaller.createInvite({ expireAfterMinutes: 0, maxUses: uses, roomId: inviteRoomId })).invite;
   // A link that never lapses, which is what every test not about expiry or exhaustion joins through
-  const createUnlimitedInvite = async (inviteRoomId: string) =>
-    (await inviteCaller.createInvite({ expireAfterMinutes: 0, maxUses: 0, roomId: inviteRoomId })).invite;
+  const createUnlimitedInvite = async (inviteRoomId: string) => createInviteWithUses(inviteRoomId, 0);
   // A caller signed in as a user who holds no membership of the room under test
   const createStrangerRoomCaller = async () =>
     createMockCaller(roomRouter, await createMockAuthSession(mockContext.db));
+  // A caller signed in as a member the test has already made, for the tests that act as that member
+  const createMemberRoomCaller = async (member: Awaited<ReturnType<typeof createRoomMember>>) =>
+    createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
   const readMembership = (roomId: string, userId: string) => readRoomMembership(mockContext.db, roomId, userId);
+
+  // Sets the display name of a room's members, or only of the member a user id names
+  const updateMemberDisplayName = (roomId: string, displayName: string, userId?: string) =>
+    mockContext.db
+      .update(usersToRoomsInMessage)
+      .set({ displayName })
+      .where(
+        userId === undefined
+          ? eq(usersToRoomsInMessage.roomId, roomId)
+          : and(eq(usersToRoomsInMessage.roomId, roomId), eq(usersToRoomsInMessage.userId, userId)),
+      );
 
   beforeAll(async () => {
     mockContext = await createMockContext();
@@ -288,7 +310,7 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
-    const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
+    const memberRoomCaller = await createMemberRoomCaller(member);
 
     await expect(
       memberRoomCaller.generateProfileImageUploadUrl({ ...imageUpload, roomId: newRoom.id }),
@@ -301,11 +323,10 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const newName = "newName";
-    await roomCaller.updateRoom({ id: newRoom.id, name: newName });
+    await roomCaller.updateRoom({ id: newRoom.id, name: updatedName });
 
     expect(roomObjectCalls).toContainEqual({
-      args: [{ message: newName, type: MessageType.EditRoom }, { userId: getMockSession().user.id }],
+      args: [{ message: updatedName, type: MessageType.EditRoom }, { userId: getMockSession().user.id }],
       method: "createMessage",
       roomId: newRoom.id,
     });
@@ -316,7 +337,7 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const blobName = `rooms/${newRoom.id}/ProfileImage/${v7()}`;
+    const blobName = `${getRoomProfileImageBlobPrefix(newRoom.id)}/${v7()}`;
     await getPublicUserAssets().put(blobName, Buffer.alloc(MAX_FILE_REQUEST_SIZE + 1));
 
     await expect(
@@ -331,7 +352,7 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const blobName = `rooms/${newRoom.id}/ProfileImage/${v7()}`;
+    const blobName = `${getRoomProfileImageBlobPrefix(newRoom.id)}/${v7()}`;
     const publicUrl = `${publicUserAssetsUrlPrefix}${blobName}`;
     await getPublicUserAssets().put(blobName, Buffer.alloc(0));
     await roomCaller.updateRoom({ id: newRoom.id, image: publicUrl });
@@ -343,12 +364,11 @@ describe("roomRouter", () => {
       Temporal.Instant.fromEpochMilliseconds(seededBlob.uploaded.getTime() + WRITE_PRESIGNED_URL_DURATION_MS + 1),
     );
     const data = await roomCaller.updateRoom({ id: newRoom.id, image: "" });
-    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
-    assert.exists(blobDeletionEvents);
+    const blobDeletionEvents = readBlobDeletionEvents();
 
     expect(data.image).toBe("");
     expect(blobDeletionEvents).toHaveLength(1);
-    expect(takeOne(blobDeletionEvents) as BlobDeletionQueueMessage).toStrictEqual({
+    expect(takeOne(blobDeletionEvents)).toStrictEqual({
       blobNames: [blobName],
       storageBucket: StorageBucket.PublicUserAssets,
     });
@@ -406,7 +426,7 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const blobName = `rooms/${newRoom.id}/ProfileImage/${v7()}`;
+    const blobName = `${getRoomProfileImageBlobPrefix(newRoom.id)}/${v7()}`;
     const publicUrl = `${publicUserAssetsUrlPrefix}${blobName}`;
     // Seeded rather than uploaded, so it is stamped before the in-flight upload and the sweep collects it
     await getPublicUserAssets().put(blobName, Buffer.alloc(0));
@@ -426,10 +446,9 @@ describe("roomRouter", () => {
       Temporal.Instant.fromEpochMilliseconds(inFlightBlob.uploaded.getTime() + WRITE_PRESIGNED_URL_DURATION_MS),
     );
     await roomCaller.updateRoom({ id: newRoom.id, image: "" });
-    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
-    assert.exists(blobDeletionEvents);
+    const blobDeletionEvents = readBlobDeletionEvents();
 
-    expect(takeOne(blobDeletionEvents) as BlobDeletionQueueMessage).toStrictEqual({
+    expect(takeOne(blobDeletionEvents)).toStrictEqual({
       blobNames: [blobName],
       storageBucket: StorageBucket.PublicUserAssets,
     });
@@ -499,7 +518,7 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
-    const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
+    const memberRoomCaller = await createMemberRoomCaller(member);
 
     await expect(memberRoomCaller.updateRoom({ id: newRoom.id, name })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: FORBIDDEN]`,
@@ -631,13 +650,13 @@ describe("roomRouter", () => {
     );
     // Fifty at a time: Miniflare's local proxy resets its connections when hundreds of writes open at once
     for (const blobNameChunk of chunk(blobNames, 50))
+      // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: each chunk waits for the last
       await Promise.all(blobNameChunk.map((blobName) => putBlob(blobName)));
     await roomCaller.deleteRoom(newRoom.id);
-    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
-    assert.exists(blobDeletionEvents);
+    const blobDeletionEvents = readBlobDeletionEvents();
 
     expect(blobDeletionEvents).toHaveLength(1);
-    expect(takeOne(blobDeletionEvents) as BlobDeletionQueueMessage).toStrictEqual({
+    expect(takeOne(blobDeletionEvents)).toStrictEqual({
       prefix: newRoom.id,
       storageBucket: StorageBucket.MessageAssets,
     });
@@ -647,19 +666,18 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const blobName = `rooms/${newRoom.id}/ProfileImage/${v7()}`;
+    const blobName = `${getRoomProfileImageBlobPrefix(newRoom.id)}/${v7()}`;
     await getPublicUserAssets().put(blobName, Buffer.alloc(0));
     await roomCaller.deleteRoom(newRoom.id);
-    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
-    assert.exists(blobDeletionEvents);
+    const blobDeletionEvents = readBlobDeletionEvents();
 
     // Profile images stay a resolved list, since they are a handful. The room's attachments go out as the prefix event
     const profileImageDeletionEvents = blobDeletionEvents.filter(
-      (blobDeletion) => (blobDeletion as BlobDeletionQueueMessage).storageBucket === StorageBucket.PublicUserAssets,
+      (blobDeletion) => blobDeletion.storageBucket === StorageBucket.PublicUserAssets,
     );
 
     expect(profileImageDeletionEvents).toHaveLength(1);
-    expect(takeOne(profileImageDeletionEvents) as BlobDeletionQueueMessage).toStrictEqual({
+    expect(takeOne(profileImageDeletionEvents)).toStrictEqual({
       blobNames: [blobName],
       storageBucket: StorageBucket.PublicUserAssets,
     });
@@ -720,11 +738,7 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const { invite: newInvite } = await inviteCaller.createInvite({
-      expireAfterMinutes: 0,
-      maxUses,
-      roomId: newRoom.id,
-    });
+    const newInvite = await createInviteWithUses(newRoom.id, maxUses);
     const strangerRoomCaller = await createStrangerRoomCaller();
     await strangerRoomCaller.joinRoom(newInvite.id);
     // `maxUses` is 1, so the invite is now exhausted — read the row directly instead of readMyInvite
@@ -743,11 +757,7 @@ describe("roomRouter", () => {
     const memberRoomCaller = await createMockCaller(roomRouter, memberSession);
     await memberRoomCaller.joinRoom((await createUnlimitedInvite(newRoom.id)).id);
     await memberRoomCaller.leaveRoom(newRoom.id);
-    const { invite: newInvite } = await inviteCaller.createInvite({
-      expireAfterMinutes: 0,
-      maxUses,
-      roomId: newRoom.id,
-    });
+    const newInvite = await createInviteWithUses(newRoom.id, maxUses);
 
     await expect(
       Promise.all([memberRoomCaller.joinRoom(newInvite.id), memberRoomCaller.joinRoom(newInvite.id)]),
@@ -764,11 +774,7 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const { invite: newInvite } = await inviteCaller.createInvite({
-      expireAfterMinutes: 0,
-      maxUses,
-      roomId: newRoom.id,
-    });
+    const newInvite = await createInviteWithUses(newRoom.id, maxUses);
     const memberSession = await createMockAuthSession(mockContext.db);
     const memberRoomCaller = await createMockCaller(roomRouter, memberSession);
     await memberRoomCaller.joinRoom(newInvite.id);
@@ -784,11 +790,7 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const { invite: newInvite } = await inviteCaller.createInvite({
-      expireAfterMinutes: 0,
-      maxUses: spareMaxUses,
-      roomId: newRoom.id,
-    });
+    const newInvite = await createInviteWithUses(newRoom.id, spareMaxUses);
     const joinerSession = await createMockAuthSession(mockContext.db);
     const joinerRoomCaller = await createMockCaller(roomRouter, joinerSession);
 
@@ -812,11 +814,7 @@ describe("roomRouter", () => {
     const memberRoomCaller = await createMockCaller(roomRouter, memberSession);
     await memberRoomCaller.joinRoom((await createUnlimitedInvite(newRoom.id)).id);
     await memberRoomCaller.leaveRoom(newRoom.id);
-    const { invite: newInvite } = await inviteCaller.createInvite({
-      expireAfterMinutes: 0,
-      maxUses,
-      roomId: newRoom.id,
-    });
+    const newInvite = await createInviteWithUses(newRoom.id, maxUses);
     await (await createStrangerRoomCaller()).joinRoom(newInvite.id);
 
     await expect(memberRoomCaller.joinRoom(newInvite.id)).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -832,11 +830,7 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const { invite: newInvite } = await inviteCaller.createInvite({
-      expireAfterMinutes: 0,
-      maxUses,
-      roomId: newRoom.id,
-    });
+    const newInvite = await createInviteWithUses(newRoom.id, maxUses);
     const firstRoomCaller = await createStrangerRoomCaller();
     await firstRoomCaller.joinRoom(newInvite.id);
     const lateRoomCaller = await createStrangerRoomCaller();
@@ -872,11 +866,7 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     // One use, so the join that resumes proves the paused one rolled its own increment back
-    const { invite: newInvite } = await inviteCaller.createInvite({
-      expireAfterMinutes: 0,
-      maxUses: 1,
-      roomId: newRoom.id,
-    });
+    const newInvite = await createInviteWithUses(newRoom.id, 1);
     await roomCaller.updateRoom({ id: newRoom.id, isInvitePaused: true });
 
     await expect(createUnlimitedInvite(newRoom.id)).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -956,10 +946,7 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name: "Ally" });
     const { directMessage, user } = await createDirectMessageWithFriend(mockContext);
-    await mockContext.db
-      .update(usersToRoomsInMessage)
-      .set({ displayName: "Ally" })
-      .where(and(eq(usersToRoomsInMessage.roomId, directMessage.id), eq(usersToRoomsInMessage.userId, user.id)));
+    await updateMemberDisplayName(directMessage.id, "Ally", user.id);
     const sortName = "displayName";
     const matches = await roomCaller.readRooms({ filter: { name: "Ally" }, includeDirectMessages: true, sortName });
     const firstPage = await roomCaller.readRooms({ includeDirectMessages: true, limit: 1, sortName });
@@ -1071,7 +1058,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
+    const memberRoomCaller = await createMemberRoomCaller(member);
     const leftMembership = await memberRoomCaller.leaveRoom(newRoom.id);
 
     expect(leftMembership).toStrictEqual(await readMembership(newRoom.id, member.id));
@@ -1095,7 +1082,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
+    const memberRoomCaller = await createMemberRoomCaller(member);
     const removedMembership = await memberRoomCaller.leaveRoom(newRoom.id);
 
     const leaveEvent = {
@@ -1129,7 +1116,7 @@ describe("roomRouter", () => {
     const member = await createRoomMember(mockContext, newRoom.id);
     const joinedMembership = await readMembership(newRoom.id, member.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
+    const memberRoomCaller = await createMemberRoomCaller(member);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const removedMembership = await readMembership(newRoom.id, member.id);
 
@@ -1146,7 +1133,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
+    const memberRoomCaller = await createMemberRoomCaller(member);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const removedMembership = await readMembership(newRoom.id, member.id);
     const { items } = await roomCaller.readMembers({ roomId: newRoom.id });
@@ -1166,12 +1153,7 @@ describe("roomRouter", () => {
     const memberSession = await createMockAuthSession(mockContext.db);
     const memberRoomCaller = await createMockCaller(roomRouter, memberSession);
     await memberRoomCaller.joinRoom(newInvite.id);
-    await mockContext.db
-      .update(usersToRoomsInMessage)
-      .set({ displayName: name })
-      .where(
-        and(eq(usersToRoomsInMessage.roomId, newRoom.id), eq(usersToRoomsInMessage.userId, memberSession.user.id)),
-      );
+    await updateMemberDisplayName(newRoom.id, name, memberSession.user.id);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const removedMembership = await readMembership(newRoom.id, memberSession.user.id);
     await memberRoomCaller.joinRoom(newInvite.id);
@@ -1219,7 +1201,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
+    const memberRoomCaller = await createMemberRoomCaller(member);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const newCount = await roomCaller.readMembersCount({ roomId: newRoom.id });
 
@@ -1257,10 +1239,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const { user } = getMockSession();
     const displayName = "Ally";
-    await mockContext.db
-      .update(usersToRoomsInMessage)
-      .set({ displayName })
-      .where(and(eq(usersToRoomsInMessage.roomId, newRoom.id), eq(usersToRoomsInMessage.userId, user.id)));
+    await updateMemberDisplayName(newRoom.id, displayName, user.id);
     const members = await roomCaller.readMembers({ filter: { name: displayName }, roomId: newRoom.id });
     const globalNameMembers = await roomCaller.readMembers({ filter: { name: user.name }, roomId: newRoom.id });
 
@@ -1274,10 +1253,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const firstMember = await createRoomMember(mockContext, newRoom.id);
     const secondMember = await createRoomMember(mockContext, newRoom.id);
-    await mockContext.db
-      .update(usersToRoomsInMessage)
-      .set({ displayName: "Tied" })
-      .where(eq(usersToRoomsInMessage.roomId, newRoom.id));
+    await updateMemberDisplayName(newRoom.id, "Tied");
     const listedIds = (
       await readAllResourcePages((cursor) => roomCaller.readMembers({ cursor, limit: 1, roomId: newRoom.id }))
     ).map(({ id }) => id);
@@ -1295,16 +1271,8 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
-    await mockContext.db
-      .update(usersToRoomsInMessage)
-      .set({ displayName: "Carl" })
-      .where(
-        and(eq(usersToRoomsInMessage.roomId, newRoom.id), eq(usersToRoomsInMessage.userId, getMockSession().user.id)),
-      );
-    await mockContext.db
-      .update(usersToRoomsInMessage)
-      .set({ displayName: "bob" })
-      .where(and(eq(usersToRoomsInMessage.roomId, newRoom.id), eq(usersToRoomsInMessage.userId, member.id)));
+    await updateMemberDisplayName(newRoom.id, "Carl", getMockSession().user.id);
+    await updateMemberDisplayName(newRoom.id, "bob", member.id);
     const firstPage = await roomCaller.readMembers({ limit: 1, roomId: newRoom.id });
     const secondPage = await roomCaller.readMembers({ cursor: firstPage.nextCursor, limit: 1, roomId: newRoom.id });
 
@@ -1318,10 +1286,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const { user } = getMockSession();
     const displayName = "Ally";
-    await mockContext.db
-      .update(usersToRoomsInMessage)
-      .set({ displayName })
-      .where(and(eq(usersToRoomsInMessage.roomId, newRoom.id), eq(usersToRoomsInMessage.userId, user.id)));
+    await updateMemberDisplayName(newRoom.id, displayName, user.id);
     const users = await roomCaller.readUsersByIds({ roomId: newRoom.id, userIds: [user.id] });
 
     expect(takeOne(users).id).toBe(user.id);
@@ -1336,7 +1301,7 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
-    const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
+    const memberRoomCaller = await createMemberRoomCaller(member);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const users = await roomCaller.readUsersByIds({ roomId: newRoom.id, userIds: [member.id] });
 
@@ -1392,11 +1357,10 @@ describe("roomRouter", () => {
     expect.hasAssertions();
 
     const newRoom = await roomCaller.createRoom({ name });
-    const newName = "newName";
     const { named, uncovered } = await getUncoveredWrites({
-      call: (context) => createCallerFactory(roomRouter)(context).updateRoom({ id: newRoom.id, name: newName }),
+      call: (context) => createCallerFactory(roomRouter)(context).updateRoom({ id: newRoom.id, name: updatedName }),
       context: mockContext,
-      entry: getRoomPatchEntry(newRoom.id, { name: newName }),
+      entry: getRoomPatchEntry(newRoom.id, { name: updatedName }),
       path: "updateRoom",
       tables: [roomTable],
     });
