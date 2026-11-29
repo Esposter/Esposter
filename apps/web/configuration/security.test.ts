@@ -1,10 +1,11 @@
 import { CLOUDFLARE_INSIGHTS_URL, NUXT_IMAGE_ERROR_HANDLER } from "#configuration/constants";
 import { getDependencyDirectory } from "#configuration/getDependencyDirectory";
+import { readSecurityHeader } from "#configuration/readSecurityHeader.test";
 import { R2_ENDPOINT } from "#configuration/security";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { CloudflareEnvironment } from "../../../packages/db-schema/src/models/cloudflare/CloudflareEnvironment.ts";
 import { HostedAssetOriginMap } from "../../../packages/db-schema/src/services/storage/HostedAssetOriginMap.ts";
@@ -15,19 +16,12 @@ const readSecurity = async () => {
   const { security } = await import("#configuration/security");
   return security;
 };
-const readContentSecurityPolicy = async () => {
-  const security = await readSecurity();
-  return security?.headers ? security.headers.contentSecurityPolicy || undefined : undefined;
-};
+const readContentSecurityPolicy = async () => readSecurityHeader(await readSecurity(), "contentSecurityPolicy");
 
 describe("security", () => {
   const hostedOrigin = HostedAssetOriginMap[CloudflareEnvironment.Production];
   const hostedDevOrigin = HostedAssetOriginMap[CloudflareEnvironment.Development];
   const publicAssetsBaseUrl = "https://assets.esposter.com";
-
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
 
   // The app frames no page of its own by address: the page builder's canvas and the previews are `srcdoc` frames, which
   // Carry no response for either header to refuse
@@ -36,8 +30,7 @@ describe("security", () => {
 
     expect((await readContentSecurityPolicy())?.["frame-ancestors"]).toStrictEqual(["'none'"]);
 
-    const security = await readSecurity();
-    expect(security?.headers ? security.headers.xFrameOptions : undefined).toBe("DENY");
+    expect(readSecurityHeader(await readSecurity(), "xFrameOptions")).toBe("DENY");
   });
 
   test("holds the hosts the app's fetches and media need", async () => {

@@ -1,14 +1,10 @@
 import { getCloudflareEnvironment } from "#configuration/getCloudflareEnvironment";
 import { Environment } from "#shared/models/environment/Environment";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { CloudflareEnvironment } from "../../../packages/db-schema/src/models/cloudflare/CloudflareEnvironment.ts";
 
 describe(getCloudflareEnvironment, () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
   test("builds prod when no environment is named", () => {
     expect.hasAssertions();
 

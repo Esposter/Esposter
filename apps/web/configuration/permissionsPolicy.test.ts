@@ -1,3 +1,4 @@
+import { readSecurityHeader } from "#configuration/readSecurityHeader.test";
 import { security } from "#configuration/security";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -38,7 +39,7 @@ describe("permissionsPolicy", () => {
     expect.hasAssertions();
 
     const isCalled = sources.some((source) => callRegex.test(source));
-    const permissionsPolicy = security?.headers ? security.headers.permissionsPolicy || undefined : undefined;
+    const permissionsPolicy = readSecurityHeader(security, "permissionsPolicy");
     // A feature's value is its origin list, or `false` to deny it outright
     const origins = permissionsPolicy?.[feature];
 

@@ -43,6 +43,7 @@ describe("vite", () => {
 
 describe("viteHooks", () => {
   const filename = "_nuxt/Cursor.DfOkTuEE.png";
+  const baseContext = { hostId: "", hostType: "js", ssr: false, type: "asset" } as const;
   // The URL Nuxt's own resolver gives, so a test sees whether the hook answered or handed the asset back to Nuxt
   const nuxtUrl = { relative: true };
   const extendConfig = async () => {
@@ -59,15 +60,15 @@ describe("viteHooks", () => {
   test("resolves a client chunk's imported asset through the build assets helper, as the server does", async () => {
     expect.hasAssertions();
 
-    expect((await extendConfig())(filename, { hostId: "", hostType: "js", ssr: false, type: "asset" })).toStrictEqual({
+    expect((await extendConfig())(filename, baseContext)).toStrictEqual({
       runtime: 'globalThis.__buildAssetsURL("Cursor.DfOkTuEE.png")',
     });
   });
 
   test.each([
-    ["the server's asset", { hostId: "", hostType: "js", ssr: true, type: "asset" }],
-    ["a stylesheet's asset", { hostId: "", hostType: "css", ssr: false, type: "asset" }],
-    ["a public file", { hostId: "", hostType: "js", ssr: false, type: "public" }],
+    ["the server's asset", { ...baseContext, ssr: true }],
+    ["a stylesheet's asset", { ...baseContext, hostType: "css" }],
+    ["a public file", { ...baseContext, type: "public" }],
   ] as const)("leaves %s to Nuxt", async (_name, context) => {
     expect.hasAssertions();
 
