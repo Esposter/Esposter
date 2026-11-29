@@ -53,7 +53,7 @@ object. Its rows are the same numbers the table holds, rounded to fp16.
 import os
 
 import torch
-from constants import ATTENTION_MASK, INPUT_IDS, TEXT_ENCODER_FILE_NAME, TRACE_TEXT_LENGTH
+from constants import ATTENTION_MASK, INPUT_IDS, PROMPT_EMBEDS, TEXT_ENCODER_FILE_NAME, TRACE_TEXT_LENGTH
 from exportOnnx import export_onnx
 from torch import nn
 from torch.export import Dim
@@ -105,7 +105,7 @@ def export_text_encoder(model: nn.Module, out_dir: str, cap_bytes: int) -> str:
         graph,
         (input_ids, attention_mask),
         [INPUT_IDS, ATTENTION_MASK],
-        ["prompt_embeds"],
+        [PROMPT_EMBEDS],
         (sequence, sequence),
         path,
     )

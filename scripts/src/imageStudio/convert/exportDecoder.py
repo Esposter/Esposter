@@ -51,7 +51,7 @@ VAE and does not apply to this two-dimensional autoencoder, so it is not carried
 import os
 
 import torch
-from constants import DECODER_FILE_NAME, IMAGE
+from constants import DECODER_FILE_NAME, IMAGE, LATENT
 from exportOnnx import export_onnx
 from torch import nn
 from torch.export import Dim
@@ -80,7 +80,7 @@ def export_decoder(vae: nn.Module, out_dir: str) -> str:
     export_onnx(
         graph,
         (latent,),
-        ["latent"],
+        [LATENT],
         [IMAGE],
         ({2: Dim.DYNAMIC, 3: Dim.DYNAMIC},),
         path,
