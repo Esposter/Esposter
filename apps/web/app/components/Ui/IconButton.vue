@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import type { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
-import type { VNodeProps } from "vue";
 
 import { mergeProps } from "vue";
 
@@ -18,6 +17,9 @@ interface Props {
   variant?: UiButtonVariant | undefined;
 }
 // The tooltip renders no element of its own, so what a call site passes goes to the button
+// @TODO: no upstream issue — ubugeeei-prod/vize: `strictComponentAttrs` reads `$attrs` as forwarded when it is bound
+// Or spread, not when `mergeProps` takes it, so the trigger's leading `...$attrs` types the call site's attributes as
+// The button's. `mergeProps` writes every key it holds anyway
 defineOptions({ inheritAttrs: false });
 defineProps<Props>();
 </script>
@@ -33,7 +35,7 @@ defineProps<Props>();
     </template>
     <template #default="{ activatorProps }">
       <UiButton
-        :="mergeProps(activatorProps, $attrs as VNodeProps, disabledReason ? { 'aria-disabled': true } : {})"
+        :="{ ...$attrs, ...mergeProps(activatorProps, $attrs, disabledReason ? { 'aria-disabled': true } : {}) }"
         :aria-label="label"
         class="aria-disabled:op-disabled"
         :is-pending

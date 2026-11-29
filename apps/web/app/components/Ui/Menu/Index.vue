@@ -1,7 +1,6 @@
 <script setup lang="ts" generic="T extends string">
 import type { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
-import type { VNodeProps } from "vue";
 
 import { POPOVER_POSITION_AREA, POPOVER_POSITION_TRY } from "#src/services/ui/constants";
 import { usePopover } from "@vuetify/v0";
@@ -19,6 +18,9 @@ interface Props {
 // A trigger and the menu it opens are two elements, so what a call site passes goes to the trigger. The trigger opens
 // The menu natively through its popover target, so a click on it while the menu is open closes it rather than
 // Light-dismissing it and opening it again
+// @TODO: no upstream issue — ubugeeei-prod/vize: `strictComponentAttrs` reads `$attrs` as forwarded when it is bound
+// Or spread, not when `mergeProps` takes it, so the trigger's leading `...$attrs` types the call site's attributes as
+// The button's. `mergeProps` writes every key it holds anyway
 defineOptions({ inheritAttrs: false });
 defineSlots<{ default: () => VNode }>();
 // Written from outside too, and read by whatever must hold still while the menu is open, such as a hover bar
@@ -45,7 +47,7 @@ attach(content);
   <UiTooltip #default="{ activatorProps }" :is-disabled="isOpen || isLabelVisible" :label>
     <UiButton
       ref="trigger"
-      :="mergeProps(activatorProps, $attrs as VNodeProps)"
+      :="{ ...$attrs, ...mergeProps(activatorProps, $attrs) }"
       :aria-controls="id"
       :aria-expanded="isOpen"
       aria-haspopup="menu"
