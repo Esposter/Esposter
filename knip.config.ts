@@ -64,9 +64,6 @@ const knipConfiguration: KnipConfig = {
         // The same alias one package down: `nuxt/schema` resolves to `@nuxt/schema-nightly`, which nuxt depends on
         // And the app does not list, and the module tests import the `Nuxt` type from it
         "@nuxt/schema-nightly",
-        // Transformers' bundle imports it, and the app provides it as the peer that `packageExtensions` names for
-        // Transformers, so the app declares it and nothing in the app imports it
-        "onnxruntime-common",
         // Nuxt loads it by name when `nuxt analyze` turns `build.analyze` on, for the dependency score's bundle column,
         // So nothing in the app imports it
         "rollup-plugin-visualizer",
