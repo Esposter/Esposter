@@ -29,9 +29,9 @@ Each task here records its outcome in the design's Verification section. No task
 
 ## 4. Read
 
-- [ ] 4.1 Replace the post count read with the generic read by table and keys, chunked at the cap, and move the post count store to it. Write the test first, holding "A read of more keys than the cap is answered in chunks" and "A key that matches no row is answered with nothing". Verified by those tests passing under `pnpm test app/store/post/count.test.ts --run` from `apps/web`.
+- [x] 4.1 Replace the post count read with the generic read by table and keys, chunked at the cap, and move the post count store to it. Write the test first, holding "A read of more keys than the cap is answered in chunks" and "A key that matches no row is answered with nothing". Verified by those tests passing under `pnpm test app/store/post/count.test.ts --run` from `apps/web`.
 
 ## 5. Checks
 
-- [ ] 5.1 Add the random-sequence test over the routers, holding "A random sequence of votes and comments leaves every aggregate at its recomputation", seen failing against the arithmetic it replaces. Verified by the test passing on the sequence the generator draws.
+- [x] 5.1 Add the random-sequence test over the routers, holding "A random sequence of votes and comments leaves every aggregate at its recomputation". Verified by the test passing on the sequence the generator draws. Its failing-first run is not recorded, since the arithmetic it replaces was removed by 2.1 before the test existed (the design's Verification).
 - [x] 5.2 Merged into 3.1, which builds the ranking migration with its parity guard and keep-aside rebuild. Verified by the design's Verification section recording the guard's stop on a drifted ranking and the rebuild's output on a seeded database.

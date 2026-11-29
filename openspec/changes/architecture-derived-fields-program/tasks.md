@@ -8,7 +8,7 @@ This program's work is its four changes, in order. Each change's own tasks name 
 
 ## 2. Relations
 
-- [ ] 2.1 Build the server half of the relations: [architecture-derived-fields-relations-server](../architecture-derived-fields-relations-server/tasks.md). Built on the declarations, and before any client change, since the client reads the answers it gives.
+- [ ] 2.1 Build the server half of the relations: [architecture-derived-fields-relations-server](../archive/2026-11-29-architecture-derived-fields-relations-server/tasks.md). Built on the declarations, and before any client change, since the client reads the answers it gives.
 - [ ] 2.2 Build the client half of the relations: [architecture-derived-fields-relations-client](../architecture-derived-fields-relations-client/tasks.md). Built on the answers, and retires the count lint selectors in the same change.
 
 ## 3. Counters

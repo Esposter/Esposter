@@ -1,6 +1,6 @@
 # Server maintenance of derived fields
 
-Built on the [declarations](../archive/2026-11-29-architecture-derived-fields-tags/design.md), and second of the four changes in the [derived fields program](../architecture-derived-fields-program/design.md). This change moves the server's counts and the ranking onto the database, answers each vote and comment with the values it changed, and replaces the count read with the generic read. The program sets the kinds and the rules; this page states what the server builds from them.
+Built on the [declarations](../2026-11-29-architecture-derived-fields-tags/design.md), and second of the four changes in the [derived fields program](../../architecture-derived-fields-program/design.md). This change moves the server's counts and the ranking onto the database, answers each vote and comment with the values it changed, and replaces the count read with the generic read. The program sets the kinds and the rules; this page states what the server builds from them.
 
 ## How it works
 
@@ -23,7 +23,7 @@ The database raises the target's version inside the trigger. The version column'
 
 A trigger also refuses any update that changes a relation's key column, so a row cannot move between targets without its contribution moving with it.
 
-Each vote and comment write keeps its guards, since those are the write's precondition, and drops its arithmetic. The answer is one more statement at the end of the same batch: `selectPostCounts` reads the counts of the posts the batch changed, at the versions they now hold. Since a batch runs its statements in order, the answer reads the values the triggers left, and no later write can change them before it is read.
+Each vote and comment write keeps its guards, since those are the write's precondition, and drops its arithmetic. The answer is one more statement at the end of the same batch: `readDerivedFields` reads the counts of the posts the batch changed, at the versions they now hold. Since a batch runs its statements in order, the answer reads the values the triggers left, and no later write can change them before it is read.
 
 The ranking becomes a value computed from the count and the creation time. The database computes the same value as the definition on the parity grid (Verification, ranking), so the ranking is a stored generated column: the separate ranking statement and the account job that recomputes rankings are removed, and the row that moves a count moves the ranking it is computed from.
 
@@ -50,13 +50,15 @@ The D1 probes ran in the Miniflare D1 that `packages/db-mock` runs, from a scrat
 - **Recompute (2.0).** Outcome: the derived-triggers migration's recompute, run on a database whose counts were drifted before the triggers existed, corrects the drifted counts and leaves the settled post alone. Before: the reply's like count 0, the root's like count 5 and comment count 0, the settled post 0 and 0 at version 0. After: the reply's like count 1 at version 1, the root's like count 0 and comment count 1 at version 2, the settled post 0 and 0 at version 0.
 - **Generation check (2.0).** Outcome: with the template writing a trigger's version increment as `+ 2`, `the migrated database holds exactly the triggers the template writes` fails and the other six pass. A `+ 2` edit to the migration SQL alone was not reflected in the local template, so the stored triggers kept `+ 1` in that run; the proof recorded is the template side, and the local template's rebuild from a migration edit is not explained here.
 
+- **Random sequence (5.1).** Outcome: the sequence in `derived.test.ts` runs 40 steps of creations, votes, vote changes, removals and comments, each valid where it lands, and then holds each post's stored counts and ranking to the rows that remain. It passes. It was not seen failing first: the arithmetic it replaces was removed by the landing of 2.1, before the test was written. A trigger mutation was not used as a substitute, since in this environment an edit to the derived-triggers migration did not reach the database the mock builds, even with the template cache moved aside (the generation check's bullet above).
+
 ## Notes
 
 - The trigger migration lands in the landing that removes the count arithmetic, and not before. A trigger beside the arithmetic counts each move twice, and the arithmetic removed before a trigger exists moves nothing, so the two land together. The triggers of section 1 are applied by the test fixture alone, which keeps the production database as it was until then. The ranking is stored by a migration of its own, since it rebuilds the posts table, and that migration lands with the removal of the ranking writes.
 - A migration that stores the ranking as a generated column rebuilds the posts table, since an existing table cannot take a stored generated column. The rebuild copies every row, so the parity query runs before it, and the deploy stops if any stored ranking differs from the expression by more than the parity tolerance. The rebuild follows the drizzle skill's keep-aside form: the replies and the likes are kept aside before the posts table is dropped, since a drop cascades into them, and the triggers are dropped first and recreated after the copy back. The kept copy of the posts drops the old ranking column, since a generated column takes no value on the copy back.
 - Removed with the arithmetic: the ranking update that followed every vote, the account job that recomputed rankings, and the subtree count subquery in the comment delete. The subtree itself is still removed by the existing tombstone statement, and each removed row moves its ancestors through its own trigger.
 - A create path that wrote the ranking itself stops doing so, since a generated column cannot be written.
-- The lint selector refuses a `.set` that names a key the triggers and the generated column maintain: the Count and Sum aggregates and the ranking, read from the generated set. It has no path exception. No TypeScript writes those keys, since the triggers are SQL that no lint scans, so the one rule that holds everywhere needs no roster of helper modules.
+- The lint selector refuses a `.set` that names a key the triggers and the generated column maintain: the Count and Sum aggregates and the ranking, read from the generated set. It has no path exception. It matches only the one object a drizzle `.set` takes, so a `Map` two-argument `set` is not matched. No TypeScript writes those keys, since the triggers are SQL that no lint scans, so the one rule that holds everywhere needs no roster of helper modules.
 - Sections 2 and 3 land together. Task 2.1 removes the ranking writes, which the stored ranking of 3.1 replaces, so no landing holds the removal without the storage. The account erase of 2.3 reads that stored ranking too.
 - The erase's recount helpers and their suite are removed with the recount: the erase is one delete of the user row, and its ranking is the stored column the migration adds.
 
@@ -69,13 +71,15 @@ The D1 probes ran in the Miniflare D1 that `packages/db-mock` runs, from a scrat
 | `apps/web/server/trpc/routers/like.ts`                                          | the vote writes lose their count and ranking arithmetic and answer with the derived values                      |
 | `apps/web/server/trpc/routers/post.ts`                                          | the comment writes lose their ancestor arithmetic, answer with the derived values, and move to the generic read |
 | `apps/web/server/services/post/tombstonePostSubtree.ts`                         | removes the subtree; the triggers move each ancestor per removed row                                            |
-| `apps/web/shared/models/db/post/ReadPostCountsInput.ts`                         | replaced by the generic read's input                                                                            |
+| `apps/web/shared/models/db/derived/ReadDerivedFieldsInput.ts`                   | the generic read's input, which replaces the post counts' input                                                 |
 | `apps/web/app/store/post/count.ts`                                              | its one read moves to the generic read, so the store compiles at every commit                                   |
 | `packages/db-mock/src/createDerivedTriggerSql.test.ts`                          | asserts the trigger behaviour the template writes, against the migrated database                                |
+| `packages/db-schema/src/services/derived/constants.ts`                          | the answer-only counter declaration the six counters share                                                      |
 | `apps/web/server/trpc/routers/like.test.ts`                                     | asserts the answers and the trigger-moved counts                                                                |
 | `apps/web/server/trpc/routers/post.test.ts`                                     | asserts the comment counts through the triggers, and the generic read                                           |
 | `apps/jobs/src/handlers/deleteAccountHandler.test.ts`                           | asserts the account erase leaves counts and rankings right without the job                                      |
-| `apps/web/server/services/post/selectPostCounts.ts`                             | the counts a write's batch leaves, read as its last statement, at their versions                                |
+| `apps/web/server/services/derived/readDerivedFields.ts`                         | the batched read by table and keys: each write's answer and the count store's read                              |
+| `apps/web/server/trpc/routers/derived.test.ts`                                  | asserts an unknown key is answered with nothing, and the random sequence over the routers                       |
 | `apps/web/shared/models/db/post/LikeWriteAnswer.ts`                             | the vote's answer: the like and the post counts it moved                                                        |
 | `apps/web/app/store/post/like.ts`                                               | takes the counts from the vote's answer, and no longer reads them back                                          |
 | `apps/jobs/src/services/account/eraseAccountUserRow.ts`                         | one delete of the user row; its cascade moves each count through the trigger it fires                           |
@@ -83,9 +87,8 @@ The D1 probes ran in the Miniflare D1 that `packages/db-mock` runs, from a scrat
 | `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedDerivedSyntaxes.ts` | refuses a `.set` that names a key the triggers maintain                                                         |
 | `apps/web/server/db/migrations/core/20261129062655_derived_triggers`            | the triggers, and the recompute of each count once                                                              |
 | `apps/web/server/db/migrations/core/20261129063529_posts_ranking_stored`        | the stored ranking, behind the parity guard, with the keep-aside rebuild                                        |
-| `packages/db-mock/src/storedPostRanking.test.ts`                                | a ranking follows its vote in the same write, and the stored ranking equals the definition on the grid          |
 
-The trigger template and the read procedure are new, and sit beside the code that uses them. The answer is `selectPostCounts`, a post read beside the post services.
+The trigger template and the read procedure are new, and sit beside the code that uses them.
 
 ```text
 packages/db-schema/src/services/derived/

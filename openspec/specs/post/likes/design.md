@@ -20,7 +20,7 @@ flowchart TD
   batch -->|"refused"| drop["entry dropped, the stored vote shows"]
   answer --> confirm["entry confirmed at that version"]
   answer --> settle["the write settles, kept or refused"]
-  settle --> read["usePostCountStore reads the counts back"]
+  answer --> counts["usePostCountStore sets the counts the answer carries"]
   row -->|"getViewerPostRelations — the caller's own like row, never the list"| viewer["post read with viewerLike"]
   viewer --> arrows
 ```
@@ -29,7 +29,7 @@ flowchart TD
 
 **Mutations** — three procedures, each one batch that writes the like row and adjusts `likeCount`. The stored [ranking](../feed-and-ranking/design.md) follows in its own write, guarded on the count it was computed from, so the last vote to land writes the final ranking:
 
-The server is the only writer of `likeCount`. The client reads it back with `post.readPostCounts` (a batch read over the ids it changed) and never adds a vote to it, per [client data](../../architecture/client-data/design.md).
+The server is the only writer of `likeCount`. The client takes each count from the answer of the vote that moved it, and never adds a vote to it, per [client data](../../architecture/client-data/design.md).
 
 - `createLike` — first vote (`likeCount += value`). It also revives a retracted vote of the same member.
 - `updateLike` — flip an existing vote (`likeCount += 2 × value`, rejecting no-op flips).
@@ -39,7 +39,7 @@ The server is the only writer of `likeCount`. The client reads it back with `pos
 
 **Client** — the vote pill (`PostLikeSection`) holds two toggles, each pressed while it is the viewer's vote; `PostVoteButton` reads that from `viewerLike` and maps a press to the right mutation (up with no vote held = create, up over a down vote = flip, up over an up vote = retract, …). A withdrawal is a press like any other and is not asked first, so the button's template carries the `vue/no-restricted-syntax` disable for its `deleteLike` call. One like store, `useLikeStore`, is the only write path, and the viewer's vote is a row of the overlay's like table rather than a field patched on each held copy of a post. A create, a flip and a retraction are overlay entries that draw the vote at once: a first vote as a row with no version until the server names one, a retraction as the row's `deletedAt` until the server's tombstone confirms it. The server's answer confirms each entry at the version it names. Every copy of the post reads `viewerLike` from that one row, so a vote cast on a post's page is already on its feed card, and no component says which list a post came from. A refused write drops its entry, and the vote shows as it was. A guest sees both toggles too: its press is refused, and the error link sends it to login. A guest has no vote of its own, so the pending row its press draws under the empty id is not read as its `viewerLike`.
 
-The entries touch only the vote's row, so the store never moves a count. After every vote write settles, whatever its answer, `usePostCountStore` reads the post's counts back with `post.readPostCounts`, and it holds each count at the version of its post's row, taking a newer count over an older one only. The counts are read back because another viewer's vote changes them too, and the server's adjustment is the only exact value.
+The entries touch only the vote's row, so the store never moves a count. Each vote write's answer carries the post's counts as its batch left them, and `usePostCountStore` holds each count at the version of its post's row, taking a newer count over an older one only. A refused vote answers with no counts, so the store holds nothing for it. The answer is the server's exact value at the version its write left, so the client never adjusts a count.
 
 ## Procedures
 
@@ -53,18 +53,18 @@ The entries touch only the vote's row, so the store never moves a count. After e
 
 Paths are `apps/web`-relative; a `packages/` path is repo-relative.
 
-| File                                                            | Role                                                                    |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `packages/db-schema/src/schema/post/likesInPost.ts`             | table, ±1 check and the tombstone index                                 |
-| `packages/db-schema/src/models/post/PostInPostWithRelations.ts` | `PostInPostWithRelations` + `viewerLike`                                |
-| `server/trpc/routers/like.ts`                                   | batched mutations                                                       |
-| `server/services/post/getViewerPostRelations.ts`                | viewer-filtered likes fetch strategy                                    |
-| `server/services/post/getPostWithViewerLike.ts`                 | maps the fetched row to `viewerLike`                                    |
-| `app/components/Post/VoteButton.vue`                            | one arrow: its toggle and its write                                     |
-| `app/services/post/overlay/getSetLikeEntry.ts`                  | the entry that draws a vote as the one it would make                    |
-| `app/services/post/overlay/getLikePatchEntry.ts`                | the entry that changes a held vote's value, or retracts it              |
-| `app/store/post/like.ts`                                        | the one like store over every list, reading the counts back after each  |
-| `app/store/post/count.ts`                                       | the one owner of the post counts, by post id, and their batched re-read |
+| File                                                            | Role                                                                                                 |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `packages/db-schema/src/schema/post/likesInPost.ts`             | table, ±1 check and the tombstone index                                                              |
+| `packages/db-schema/src/models/post/PostInPostWithRelations.ts` | `PostInPostWithRelations` + `viewerLike`                                                             |
+| `server/trpc/routers/like.ts`                                   | batched mutations                                                                                    |
+| `server/services/post/getViewerPostRelations.ts`                | viewer-filtered likes fetch strategy                                                                 |
+| `server/services/post/getPostWithViewerLike.ts`                 | maps the fetched row to `viewerLike`                                                                 |
+| `app/components/Post/VoteButton.vue`                            | one arrow: its toggle and its write                                                                  |
+| `app/services/post/overlay/getSetLikeEntry.ts`                  | the entry that draws a vote as the one it would make                                                 |
+| `app/services/post/overlay/getLikePatchEntry.ts`                | the entry that changes a held vote's value, or retracts it                                           |
+| `app/store/post/like.ts`                                        | the one like store over every list, setting the counts each vote's answer carries                    |
+| `app/store/post/count.ts`                                       | the one owner of the post counts, by post id, and their batched re-read through `derived.readFields` |
 
 ## Notes
 

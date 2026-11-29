@@ -17,12 +17,12 @@ This program adds:
 
 It is delivered in four changes, built in this order, each shippable on its own with the tree whole:
 
-| Change                                                                        | Delivers                                                                                                |
-| :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
-| [tags](../archive/2026-11-29-architecture-derived-fields-tags/design.md)      | the declaration, its kinds, the generated set, the types, and the classification of every column        |
-| [relations-server](../architecture-derived-fields-relations-server/design.md) | triggers, the ranking as a stored generated value, the write answer, the batched read and the recompute |
-| [relations-client](../architecture-derived-fields-relations-client/design.md) | the one store, the predictor, the vote and comment predictions, and the retirement of the count lint    |
-| [counters](../architecture-derived-fields-counters/design.md)                 | the counter, assigned and answer-only values, and the repair of values that cross a store boundary      |
+| Change                                                                                           | Delivers                                                                                                |
+| :----------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
+| [tags](../archive/2026-11-29-architecture-derived-fields-tags/design.md)                         | the declaration, its kinds, the generated set, the types, and the classification of every column        |
+| [relations-server](../archive/2026-11-29-architecture-derived-fields-relations-server/design.md) | triggers, the ranking as a stored generated value, the write answer, the batched read and the recompute |
+| [relations-client](../architecture-derived-fields-relations-client/design.md)                    | the one store, the predictor, the vote and comment predictions, and the retirement of the count lint    |
+| [counters](../architecture-derived-fields-counters/design.md)                                    | the counter, assigned and answer-only values, and the repair of values that cross a store boundary      |
 
 ## Settled — do not re-propose
 

@@ -172,7 +172,7 @@ The rule is the same shape as the server-side effects rule above (re-read what o
 
 The primitive's contract, its retry and its owners are specified in [batched refresh](../batched-refresh/design.md), which the stores use through `services/shared/createBatchedRefresh.ts`.
 
-Post counts have one owner, `usePostCountStore`: a write that changes a count asks it to re-read, and the one read is held once, by post id and version-gated, and every copy of a post reads its counts from it. Copies in different stores therefore never order their own reads against each other. Every other owner calls the primitive per instance, and writes only the copies it holds.
+Post counts have one owner, `usePostCountStore`: a write that changes a count asks it to re-read, or takes the counts its answer carries, and the one read is held once, by post id and version-gated, and every copy of a post reads its counts from it. Copies in different stores therefore never order their own reads against each other. Every other owner calls the primitive per instance, and writes only the copies it holds.
 
 ## Anti-patterns
 
@@ -182,7 +182,7 @@ Each entry names a shape to avoid and the shape that takes its place. The check 
 - **A delta from an event payload.** A live event echo read as a number to add to the count. An echo says the inputs changed; the count is read again.
 - **Guessing an unknown prior state.** Treating a member with no read roles as roleless (`?? ""`), or a read-tracking set that says whether the roles were read. An unknown prior state is not a value. The owner re-reads the aggregate instead of computing a change it cannot prove. The review lane checks it, since no mechanism does yet.
 - **Ordering reads one at a time.** `createBatchedRefresh` runs one read at a time per owner: reads never overlap, the newest is always last, and a change marked during a read is read by the run after it. An older read can therefore never finish last and overwrite the newer one.
-- **One read per element.** A loop of `readPost` over the ancestors of a reply. Use a batch read keyed by the ids, one statement per set (`post.readPostCounts`, capped at `MAX_POST_COUNTS_PER_READ`, so a larger set is read a chunk at a time, each awaited before the next).
+- **One read per element.** A loop of `readPost` over the ancestors of a reply. Use a batch read keyed by the ids, one statement per set (`derived.readFields`, capped at `MAX_DERIVED_FIELDS_KEYS_PER_READ`, so a larger set is read a chunk at a time, each awaited before the next).
 - **A count moved before its vote is kept.** The viewer's own vote shows at once, but its count waits for the read-back, so a refused vote has no count to take back. Every delta on a count is refused by the `no-restricted-syntax` selectors.
 - **A refresh fired from inside `onSuccess` and not awaited.** The mutation settles before the count does, so a caller that reads the count next sees the old value. `onSuccess` is awaited by `useMutation`; the re-read is awaited inside it.
 - **A read with no index on its filter.** A room-wide count or a feed by author on a table whose only index leads with another column. Every re-read of it becomes a scan, and the cost grows with the table, not the answer. The index follows the read, per the drizzle skill's constraint reference (`references/table-constraints.md`).

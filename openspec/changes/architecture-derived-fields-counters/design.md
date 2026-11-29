@@ -1,6 +1,6 @@
 # Event counters and values across stores
 
-Built on the [declarations](../archive/2026-11-29-architecture-derived-fields-tags/design.md) and the [server maintenance](../architecture-derived-fields-relations-server/design.md), and last of the four changes in the [derived fields program](../architecture-derived-fields-program/design.md). The aggregates are maintained by the database. This change covers the values the database cannot maintain: counters that a write steps by a declared amount, assigned values a write determines, values answered only by the server, and the one place a value crosses a store boundary and needs repair.
+Built on the [declarations](../archive/2026-11-29-architecture-derived-fields-tags/design.md) and the [server maintenance](../archive/2026-11-29-architecture-derived-fields-relations-server/design.md), and last of the four changes in the [derived fields program](../architecture-derived-fields-program/design.md). The aggregates are maintained by the database. This change covers the values the database cannot maintain: counters that a write steps by a declared amount, assigned values a write determines, values answered only by the server, and the one place a value crosses a store boundary and needs repair.
 
 ## How it works
 

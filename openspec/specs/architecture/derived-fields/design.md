@@ -36,29 +36,44 @@ Every candidate column of the program's inventory is read against its writer. A 
 - **A max across stores names no relation.** The room object's messages are another store's rows, and the store holds one room, so every contributing row moves the same row. Its only input is the value column.
 - **An event time is an input, and a time reduced from stored rows is derived.** A stamp the write takes from its own clock, such as a send, an unlock or a read, records when something happened. Only a time reduced over other rows, such as the room's last message, is an aggregate.
 
+## Server maintenance
+
+The database keeps the aggregates and the ranking, and the routers keep only their guards. Each aggregate relation is one trigger per contributing table and per change, an insert, an update and a removal, written from the declaration by `createDerivedTriggerSql`. A trigger moves each target by the difference its row's change makes, raises the target's version, and leaves its update time alone, since a count is not an edit. A trigger also refuses an update that changes a relation's key column, so a row cannot leave one target for another without its contribution moving with it. The ranking is a generated column computed from the like count and the creation time, so no write names it.
+
+A vote or comment write keeps its guards and ends its batch with one more statement: `readDerivedFields` reads the counts of the posts it changed at their new versions. The answer therefore holds what the triggers left, and no later write can change it before it is read. The generic read takes a table and keys, and its input takes at most `MAX_DERIVED_FIELDS_KEYS_PER_READ` of them; a key that matches no row is answered with nothing.
+
+The triggers and the stored ranking are migrations under `apps/web/server/db/migrations/core`. The ranking's migration rebuilds the posts table in the keep-aside form, behind a parity guard that stops it if any stored ranking differs from its definition.
+
 ## Key files
 
-| File                                                                         | Role                                                                     |
-| :--------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
-| `packages/db-schema/src/sqliteTable.ts`                                      | collects each column's declaration onto its table                        |
-| `packages/db-schema/src/schema/post/postsInPost.ts`                          | declares the post counts, the ranking and the inherited columns          |
-| `packages/db-schema/src/schema/message/usersToRoomsInMessage.ts`             | declares the mention count                                               |
-| `packages/db-schema/src/schema/message/roomsInMessage.ts`                    | declares the last message time, reduced over the room object's messages  |
-| `packages/db-schema/src/schema/message/invitesInMessage.ts`                  | declares the invite's uses                                               |
-| `packages/db-schema/src/schema/message/callSessionsInMessage.ts`             | records the thread root as an input, declared by no kind                 |
-| `packages/db-schema/src/schema/auth/usersInAuth.ts`                          | declares the storage bytes counter                                       |
-| `packages/db-schema/src/schema/auth/apiKeysInAuth.ts`                        | declares the request count and the remaining budget                      |
-| `packages/db-schema/src/schema/resource/resourcesInResource.ts`              | declares the content size and the two content versions                   |
-| `packages/db-schema/src/schema/resource/resourceViewsInResource.ts`          | declares the view count                                                  |
-| `packages/db-schema/src/schema/resource/resourcePublicationsInResource.ts`   | declares the published content version and the publish version           |
-| `packages/db-schema/src/schema/resource/resourceVersionsInResource.ts`       | declares the plaintext and stored bytes                                  |
-| `packages/db-schema/src/schema/resource/resourceActivitiesInResource.ts`     | declares the publish version as inherited                                |
-| `packages/db-schema/src/schema/resource/surveyResponsesInResource.ts`        | records the model version as an input, declared by no kind               |
-| `packages/db-schema/src/schema/achievement/userAchievementsInAchievement.ts` | declares the achievement amount                                          |
-| `apps/web/app/models/shared/overlay/Draft.ts`                                | the overlay's draft omits each derived key                               |
-| `apps/web/app/models/shared/overlay/ViewRow.ts`                              | the overlay's read type: a draft that carries each derived key readonly  |
-| `apps/web/app/services/shared/overlay/createTable.ts`                        | reports each table's derived names                                       |
-| `apps/web/app/services/shared/overlay/getHeldRowEntry.ts`                    | refuses a patch that gives a derived key a value other than the held one |
+| File                                                                            | Role                                                                             |
+| :------------------------------------------------------------------------------ | :------------------------------------------------------------------------------- |
+| `packages/db-schema/src/sqliteTable.ts`                                         | collects each column's declaration onto its table                                |
+| `packages/db-schema/src/schema/post/postsInPost.ts`                             | declares the post counts, the ranking and the inherited columns                  |
+| `packages/db-schema/src/schema/message/usersToRoomsInMessage.ts`                | declares the mention count                                                       |
+| `packages/db-schema/src/schema/message/roomsInMessage.ts`                       | declares the last message time, reduced over the room object's messages          |
+| `packages/db-schema/src/schema/message/invitesInMessage.ts`                     | declares the invite's uses                                                       |
+| `packages/db-schema/src/schema/message/callSessionsInMessage.ts`                | records the thread root as an input, declared by no kind                         |
+| `packages/db-schema/src/schema/auth/usersInAuth.ts`                             | declares the storage bytes counter                                               |
+| `packages/db-schema/src/schema/auth/apiKeysInAuth.ts`                           | declares the request count and the remaining budget                              |
+| `packages/db-schema/src/schema/resource/resourcesInResource.ts`                 | declares the content size and the two content versions                           |
+| `packages/db-schema/src/schema/resource/resourceViewsInResource.ts`             | declares the view count                                                          |
+| `packages/db-schema/src/schema/resource/resourcePublicationsInResource.ts`      | declares the published content version and the publish version                   |
+| `packages/db-schema/src/schema/resource/resourceVersionsInResource.ts`          | declares the plaintext and stored bytes                                          |
+| `packages/db-schema/src/schema/resource/resourceActivitiesInResource.ts`        | declares the publish version as inherited                                        |
+| `packages/db-schema/src/schema/resource/surveyResponsesInResource.ts`           | records the model version as an input, declared by no kind                       |
+| `packages/db-schema/src/schema/achievement/userAchievementsInAchievement.ts`    | declares the achievement amount                                                  |
+| `apps/web/app/models/shared/overlay/Draft.ts`                                   | the overlay's draft omits each derived key                                       |
+| `apps/web/app/models/shared/overlay/ViewRow.ts`                                 | the overlay's read type: a draft that carries each derived key readonly          |
+| `apps/web/app/services/shared/overlay/createTable.ts`                           | reports each table's derived names                                               |
+| `apps/web/app/services/shared/overlay/getHeldRowEntry.ts`                       | refuses a patch that gives a derived key a value other than the held one         |
+| `packages/db-schema/src/services/derived/createDerivedTriggerSql.ts`            | the trigger template one aggregate relation is written from                      |
+| `packages/db-schema/src/services/derived/constants.ts`                          | the answer-only counter declaration the six counters share                       |
+| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedDerivedSyntaxes.ts` | refuses a `.set` that names a key the triggers and the generated column maintain |
+| `apps/web/server/services/derived/readDerivedFields.ts`                         | the batched read by table and keys, answered with each row's version             |
+| `apps/web/server/trpc/routers/derived.ts`                                       | the read procedure the client store calls                                        |
+| `apps/web/server/db/migrations/core/20261129062655_derived_triggers`            | the derived triggers and the one recompute of each count                         |
+| `apps/web/server/db/migrations/core/20261129063529_posts_ranking_stored`        | the stored ranking, behind the parity guard, with the keep-aside rebuild         |
 
 The declaration helper, the kinds, the collector and the generated set sit in the folders the layout below names, beside the code that reads them.
 
@@ -70,6 +85,7 @@ packages/db-schema/src/services/derived/
   getDerivedInputs.ts         the columns a declaration reads
   listDerivedColumns.ts       collects a table's declarations and checks each row's own inputs
   readDerivedDeclarations.ts  reads a table's collected declarations
+  createDerivedTriggerSql.ts  the trigger template one aggregate relation is written from
 packages/db-schema/src/models/derived/
   AggregateDerivedDeclaration.ts      an aggregate: a count, a sum or a max, over its contributor
   AggregateReduction.ts               Count, Sum or Max
@@ -151,7 +167,8 @@ Every other column is a plain input, and its reason is one of these:
 
 ## Notes
 
-- Nothing reads the committed set except the check in the `scripts` suite. The overlay reads each table's collected declarations instead, so a later change that reads the set is the first reader of the file itself.
+- The committed set is read by the check in the `scripts` suite, and by the lint selector that refuses a `.set` naming a derived key (`scripts/src/services/oxlint/selectorBan/syntaxes/restrictedDerivedSyntaxes.ts`). The overlay reads each table's collected declarations instead.
 - A declaration names its kind, and a kind's required attributes are checked when the declaration is built. A declaration missing one of them fails the schema build, not a later write.
 - The set holds each declaration with its table's database name. `pnpm -C scripts derived:gen` regenerates it. The check holds the committed file to a fresh generation over every store, so a set edited by hand, or a declaration never regenerated, fails the suite.
+- Six counters share one declaration, `ANSWER_ONLY_COUNTER_DECLARATION`, since they are an integer with a zero default and the duplicate-code scan reads their repetition as a clone. A helper that returned the column would name the derived key symbol in its inferred type, which declaration emit refuses (TS4023), so the constant is shared instead. The counters with another builder keep their own declaration.
 - A row's inputs are checked when its table is built, against the table's own columns. An aggregate's contributor is a table name, so its inputs are checked by the generation step, which resolves every contributor across the stores and fails naming the missing input.
