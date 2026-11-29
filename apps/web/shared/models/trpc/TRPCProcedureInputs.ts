@@ -76,6 +76,6 @@ export interface TRPCProcedureInputs {
 // A resource's save input is its own content schema under the shared save schema, so each save path reads through here
 interface ResourceContentSaveInput<TContentSchema extends z.ZodType> {
   content: z.input<TContentSchema>;
-  contentVersion: ResourceInResource["contentVersion"];
+  contentVersion: number;
   id: ResourceInResource["id"];
 }
