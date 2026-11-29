@@ -3,6 +3,7 @@ import type { Context } from "#server/trpc/context";
 import type { BlobDeletionQueueMessage, ResourceInResource } from "@esposter/db-schema";
 
 import { readStorageBytesUsed } from "#server/services/resource/readStorageBytesUsed.test";
+import { setupTodoListResource } from "#server/services/resource/setupTodoListResource.test";
 import { getSnapshotObjectBlobName } from "#server/services/resource/snapshot/getSnapshotObjectBlobName";
 import { getSnapshotSummary } from "#server/services/resource/snapshot/getSnapshotSummary";
 import { readSnapshotHistory } from "#server/services/resource/snapshot/readSnapshotHistory";
@@ -10,8 +11,6 @@ import { readSnapshotVersionContent } from "#server/services/resource/snapshot/r
 import { takeResourceRevision } from "#server/services/resource/snapshot/takeResourceRevision";
 import { getBucket } from "#server/services/storage/getBucket";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockContext } from "#server/trpc/createMockContext.test";
-import { getMockSession } from "#server/trpc/getMockSession.test";
 import { SNAPSHOT_INTERVAL_MS } from "#shared/services/resource/constants";
 import { SnapshotChannelDefinitionMap } from "#shared/services/resource/SnapshotChannelDefinitionMap";
 import { deleteDirectory, getContentBlobName, writeJsonBlob } from "@esposter/db";
@@ -30,7 +29,7 @@ import {
 import { takeOne } from "@esposter/shared";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 
 const seedContentBlob = async (id: ResourceInResource["id"], content: string) => {
   const bucket = getBucket(StorageBucket.ResourceAssets);
@@ -55,19 +54,12 @@ describe(takeResourceRevision, () => {
       where: { channel: { eq: SnapshotChannel.Revisions }, resourceId: { eq: resource.id }, version: { eq: version } },
     });
 
-  beforeAll(async () => {
-    mockContext = await createMockContext();
-    ctx = { ...mockContext, ...getMockSession() };
-  });
+  const todoList = setupTodoListResource(name);
 
-  beforeEach(async () => {
-    vi.useFakeTimers({ now: 0, toFake: ["Date"] });
-    resource = takeOne(
-      await mockContext.db
-        .insert(resourcesInResource)
-        .values({ name, type: ResourceType.TodoList, userId: ctx.user.id })
-        .returning(),
-    );
+  beforeEach(() => {
+    mockContext = todoList.getMockContext();
+    ctx = todoList.getAuthedContext();
+    resource = todoList.getResource();
   });
 
   afterEach(async () => {

@@ -5,12 +5,11 @@ import type { Except } from "type-fest";
 import { checkIsJsonSizeWithin } from "#server/services/resource/checkIsJsonSizeWithin";
 import { MAX_AGENT_READ_SIZE } from "#server/services/resource/constants";
 import { getJsonByteSize } from "#server/services/resource/getJsonByteSize";
+import { getMemberSizes } from "#server/services/resource/getMemberSizes";
 import { encodePageCursor } from "@esposter/db-schema";
 import { checkIsPlainObject, getResult, parseJsonPointer, readJsonValue } from "@esposter/shared";
 import { TRPCError } from "@trpc/server";
 
-const getMemberSizes = (members: [string, unknown][]) =>
-  Object.fromEntries(members.map(([key, member]) => [key, getJsonByteSize(member)]));
 // The stored JSON at a pointer, an array a page at a time with its length beside the page and the cursor for the next.
 // Past the read cap the content is left out and the size of each of its members answered instead, so the agent narrows
 // The read rather than receive a truncated document

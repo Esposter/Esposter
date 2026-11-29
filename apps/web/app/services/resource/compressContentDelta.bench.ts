@@ -1,3 +1,4 @@
+import { createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
 import { compressContentDelta } from "#src/services/resource/compressContentDelta";
 import { instantiateZstdEncoder } from "#src/services/resource/instantiateZstdEncoder";
 import { DEFAULT_COMPRESSION_LEVEL, getWindowLog } from "@esposter/shared";
@@ -9,14 +10,7 @@ import { describe, test } from "vitest";
 const BENCH_DOCUMENT_BYTE_COUNTS = [1_000_000, 10_000_000];
 // Rows of a Sheet-like document, the one resource type that reaches these sizes
 const createDocument = (byteCount: number, editedIndex = -1) =>
-  new TextEncoder().encode(
-    JSON.stringify({
-      rows: Array.from({ length: Math.floor(byteCount / 64) }, (_value, index) => ({
-        data: { a: index, b: index === editedIndex ? "edited" : `${index % 97}` },
-        id: `${index}`,
-      })),
-    }),
-  );
+  new TextEncoder().encode(createSheetDocument(byteCount, editedIndex));
 // The generated build against the libzstd node:zlib links, on the same parameters: the committed module is only as
 // Fast as the flags it was built with, so a regeneration that loses them drifts from `native` here
 describe(compressContentDelta, () => {

@@ -1,3 +1,4 @@
+import { createOwnerDatabase } from "#server/services/resource/createOwnerDatabase.test";
 import { readResourceAccess } from "#server/services/resource/readResourceAccess";
 import { createMockDb } from "@esposter/db-mock";
 import {
@@ -6,7 +7,6 @@ import {
   ResourceType,
   resourceVersionsInResource,
   SnapshotChannel,
-  usersInAuth,
 } from "@esposter/db-schema";
 import { v7 } from "uuid";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -26,19 +26,7 @@ describe(readResourceAccess, () => {
     isPublished: boolean;
     ownerId: string;
   }) => {
-    const { db } = await createMockDb();
-    const createdAt = new Date(0);
-    await db
-      .insert(usersInAuth)
-      .values({
-        biography: "",
-        createdAt,
-        email: "email",
-        emailVerified: true,
-        id: ownerId,
-        name: "name",
-        updatedAt: createdAt,
-      });
+    const { createdAt, db } = await createOwnerDatabase(ownerId);
     await db
       .insert(resourcesInResource)
       .values({

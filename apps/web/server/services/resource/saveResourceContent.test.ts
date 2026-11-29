@@ -7,12 +7,11 @@ import { userObjectCalls } from "#server/composables/realtime/useUserObject.test
 import { readResourceContent } from "#server/services/resource/readResourceContent";
 import { readStorageBytesUsed } from "#server/services/resource/readStorageBytesUsed.test";
 import { saveResourceContent } from "#server/services/resource/saveResourceContent";
+import { setupTodoListResource } from "#server/services/resource/setupTodoListResource.test";
 import { readSnapshotHistory } from "#server/services/resource/snapshot/readSnapshotHistory";
 import { readSnapshotVersionContent } from "#server/services/resource/snapshot/readSnapshotVersionContent";
 import { softDeleteResources } from "#server/services/resource/softDeleteResources";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockContext } from "#server/trpc/createMockContext.test";
-import { getMockSession } from "#server/trpc/getMockSession.test";
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { DatasetAggregationType } from "#shared/models/dataset/DatasetAggregationType";
@@ -49,7 +48,7 @@ import {
 import { jsonDateParse, takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 import { PositionedElementType } from "vue-block-editor-headless";
 
 // The upload is the seam a post-blob failure has to be injected at: it is the only step between the version bump
@@ -68,17 +67,16 @@ vi.mock(import("@esposter/db"), async (importOriginal) => {
   return { ...original, chargeStorageLedgerEntry: chargeMock, writeJsonBlob: uploadMock };
 });
 
-// The one place a resource's content blob is written, so its whole tail — the save event, the activity entry
-// And the type's registered after-save hook — is asserted here once. TodoList is the representative type: it is
 const getReminderCalls = () => userObjectCalls.filter(({ method }) => method === "reconcileTodoReminders");
 
-// The one with a registered after-save hook
 // Each page names an image by the url of its own blob, so the content and the blobs are built from one resource id
 const createWebpageContent = (resourceId: ResourceInResource["id"], hashes: string[]) =>
   new WebpageEditor({
     content: hashes.map((hash) => createTestImageNode(getResourceAssetUrl(getResourceFileBlobName(resourceId, hash)))),
   });
 
+// The one place a resource's content blob is written, so its whole tail — the save event, the activity entry
+// And the type's registered after-save hook — is asserted here once. TodoList is the representative type.
 describe(saveResourceContent, () => {
   let mockContext: Context;
   let ctx: AuthedContext;
@@ -174,19 +172,12 @@ describe(saveResourceContent, () => {
       .map((workingRow) => workingRow.assetHash)
       .toSorted();
 
-  beforeAll(async () => {
-    mockContext = await createMockContext();
-    ctx = { ...mockContext, ...getMockSession() };
-  });
+  const todoList = setupTodoListResource(name);
 
-  beforeEach(async () => {
-    vi.useFakeTimers({ now: 0, toFake: ["Date"] });
-    resource = takeOne(
-      await mockContext.db
-        .insert(resourcesInResource)
-        .values({ name, type: ResourceType.TodoList, userId: ctx.user.id })
-        .returning(),
-    );
+  beforeEach(() => {
+    mockContext = todoList.getMockContext();
+    ctx = todoList.getAuthedContext();
+    resource = todoList.getResource();
   });
 
   afterEach(async () => {
@@ -416,9 +407,7 @@ describe(saveResourceContent, () => {
         contentVersion: program.contentVersion + 1,
         resource: program,
       }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: Invalid operation: Update, name: Resource, cannot save resource content with old content version]`,
-    );
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: ${STALE_CONTENT_VERSION_ERROR_MESSAGE}]`);
 
     await expect(readResourceLinkTargets(program.id)).resolves.toStrictEqual([
       { targetId: surveyId, type: ResourceLinkType.Survey },

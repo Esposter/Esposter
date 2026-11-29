@@ -2,6 +2,7 @@ import type { R2Bucket } from "@cloudflare/workers-types";
 import type { Database } from "@esposter/db-schema";
 
 import { cloneContentAssets } from "#server/services/resource/cloneContentAssets";
+import { createOwnerDatabase } from "#server/services/resource/createOwnerDatabase.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { deleteDirectory, listBlobNames } from "@esposter/db";
@@ -15,7 +16,6 @@ import {
   resourceVersionsInResource,
   SnapshotChannel,
   StorageBucket,
-  usersInAuth,
 } from "@esposter/db-schema";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -61,7 +61,7 @@ describe(cloneContentAssets, () => {
   // The owner's copy is answered by its ownership lookup alone, so this stub serves every case that reads an
   // Owned resource. A stranger's copy also reads the publication, which the stub does not serve, so those cases seed
   // The real database
-  const createOwnerDatabase = () =>
+  const createOwnerLookupStub = () =>
     ({
       query: {
         resourcesInResource: { findFirst: () => Promise.resolve({ id: sourceResourceId }) },
@@ -71,19 +71,7 @@ describe(cloneContentAssets, () => {
     }) as unknown as Database;
   // The rows the readability answer reads, in a real database, so the counts below are the queries production runs
   const createSeededDatabase = async ({ isPublished, ownerId }: { isPublished: boolean; ownerId: string }) => {
-    const { db } = await createMockDb();
-    const createdAt = new Date(0);
-    await db
-      .insert(usersInAuth)
-      .values({
-        biography: "",
-        createdAt,
-        email: "email",
-        emailVerified: true,
-        id: ownerId,
-        name: "name",
-        updatedAt: createdAt,
-      });
+    const { db } = await createOwnerDatabase(ownerId);
     await db
       .insert(resourcesInResource)
       .values({ id: sourceResourceId, name: "name", type: ResourceType.Webpage, userId: ownerId });
@@ -135,7 +123,7 @@ describe(cloneContentAssets, () => {
 
     const content = { html: `<img src="${getResourceAssetUrl(sourceBlobName)}">` };
     const clonedContent = await cloneContentAssets(
-      createOwnerDatabase(),
+      createOwnerLookupStub(),
       userId,
       content,
       sourceResourceId,
@@ -153,7 +141,7 @@ describe(cloneContentAssets, () => {
     const url = getResourceAssetUrl(sourceBlobName);
     const content = { html: `<img src="${url}"><img src="${url}">` };
     const clonedContent = await cloneContentAssets(
-      createOwnerDatabase(),
+      createOwnerLookupStub(),
       userId,
       content,
       sourceResourceId,
@@ -173,7 +161,7 @@ describe(cloneContentAssets, () => {
     await getMockBucket().put(destinationBlobName, new Uint8Array(1));
     const content = { html: `<img src="${getResourceAssetUrl(sourceBlobName)}">` };
     const clonedContent = await cloneContentAssets(
-      createOwnerDatabase(),
+      createOwnerLookupStub(),
       userId,
       content,
       sourceResourceId,
@@ -204,7 +192,7 @@ describe(cloneContentAssets, () => {
 
     const content = { elements: [{ fileId: hash }] };
     const clonedContent = await cloneContentAssets(
-      createOwnerDatabase(),
+      createOwnerLookupStub(),
       userId,
       content,
       sourceResourceId,

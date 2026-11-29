@@ -77,18 +77,26 @@ export const saveResourceContent = async (
       noop,
       console.error,
     );
+  const getResourceLinkTargets = ResourceTypeGetLinkTargetsMap.get(resource.type);
   // Read before the write overwrites it, so an after-save hook can diff against it (undefined on the first write).
   // Only paid where a hook is registered, and best-effort like the hook itself.
-  // An unreadable prior blob degrades to "no previous content" rather than blocking a valid write.
-  const previousContent: unknown = ResourceAfterSaveContentMap[resource.type]
-    ? await getResultAsync(() =>
-        readResourceContent(ResourceDefinitionMap[resource.type].contentSchema, id),
-      ).match<unknown>(
-        (priorContent) => priorContent,
-        // An unreadable prior blob is no previous content, so the write it would diff against still goes through
-        () => undefined,
-      )
-    : undefined;
+  const [previousContent, storedResourceLinkTargets] = await Promise.all([
+    ResourceAfterSaveContentMap[resource.type]
+      ? getResultAsync(() =>
+          readResourceContent(ResourceDefinitionMap[resource.type].contentSchema, id),
+        ).match<unknown>(
+          (priorContent) => priorContent,
+          // An unreadable prior blob is no previous content, so the write it would diff against still goes through
+          () => undefined,
+        )
+      : undefined,
+    getResourceLinkTargets
+      ? ctx.db.query.resourceLinksInResource.findMany({
+          columns: { targetId: true, type: true },
+          where: { sourceId: { eq: id } },
+        })
+      : [],
+  ]);
   // Whether the upload was attempted decides how a failed save unwinds, not whether it resolved.
   // An upload that rejects may still have landed the blob.
   // The mistakes are unequal: clearing links whose upload never landed costs their reads until the next save.
@@ -119,19 +127,12 @@ export const saveResourceContent = async (
   // `resolveIdentifiedToken` reads them to decide whether a participant token was issued for the survey being answered.
   // So a link that lags its blob authorizes against content that is gone.
   // One still naming an unbound survey answers yes to a revoked token.
-  const getResourceLinkTargets = ResourceTypeGetLinkTargetsMap.get(resource.type);
   const resourceLinkTargets = getResourceLinkTargets?.(parsedContent) ?? [];
   // Only when the set moved: most saves leave a resource's links alone.
   // A type declaring none never reads them, so neither pays for a write.
   const resourceLinkKeys = new Set(
     resourceLinkTargets.map((resourceLinkTarget) => getResourceLinkKey(resourceLinkTarget)),
   );
-  const storedResourceLinkTargets = getResourceLinkTargets
-    ? await ctx.db.query.resourceLinksInResource.findMany({
-        columns: { targetId: true, type: true },
-        where: { sourceId: { eq: id } },
-      })
-    : [];
   const hasResourceLinksChanged =
     storedResourceLinkTargets.length !== resourceLinkKeys.size ||
     storedResourceLinkTargets.some(
@@ -140,7 +141,7 @@ export const saveResourceContent = async (
   // A save's links are a set its content version names.
   // The clear and the write are guarded on that version.
   // So a save superseded since it established its version clears nothing and writes nothing.
-  const isCurrentContentVersion = (expectedContentVersion: number) =>
+  const getCurrentContentVersionWhere = (expectedContentVersion: number) =>
     exists(
       ctx.db
         .select({ id: resourcesInResource.id })
@@ -148,14 +149,14 @@ export const saveResourceContent = async (
         .where(and(eq(resourcesInResource.id, id), eq(resourcesInResource.contentVersion, expectedContentVersion))),
     );
   // No links is the set that can never be wrong — it authorizes nothing — so a clear is safe to apply anywhere
-  const clearResourceLinks = (where?: ReturnType<typeof isCurrentContentVersion>) =>
+  const clearResourceLinks = (where?: ReturnType<typeof getCurrentContentVersionWhere>) =>
     ctx.db.delete(resourceLinksInResource).where(and(eq(resourceLinksInResource.sourceId, id), where));
   // The clear and the write are one batch, with the write guarded on the version as the clear is.
   // So the set is either the one this save wrote or the one the save that superseded it wrote.
   const writeResourceLinks = (expectedContentVersion: number) => {
     const now = Date.now();
     return ctx.db.batch([
-      clearResourceLinks(isCurrentContentVersion(expectedContentVersion)),
+      clearResourceLinks(getCurrentContentVersionWhere(expectedContentVersion)),
       ctx.db.insert(resourceLinksInResource).select(
         ctx.db
           .select({
@@ -166,7 +167,7 @@ export const saveResourceContent = async (
             updatedAt: epochMsSql(now).as("updatedAt"),
           })
           .from(sql`json_each(${JSON.stringify(resourceLinkTargets)}) AS link`)
-          .where(isCurrentContentVersion(expectedContentVersion)),
+          .where(getCurrentContentVersionWhere(expectedContentVersion)),
       ),
     ]);
   };
@@ -215,7 +216,7 @@ export const saveResourceContent = async (
       .returning();
     if (!updatedResource) throw new TRPCError({ code: "BAD_REQUEST", message: STALE_CONTENT_VERSION_ERROR_MESSAGE });
     savedResource = updatedResource;
-    if (hasResourceLinksChanged) await clearResourceLinks(isCurrentContentVersion(savedResource.contentVersion));
+    if (hasResourceLinksChanged) await clearResourceLinks(getCurrentContentVersionWhere(savedResource.contentVersion));
     await getResultAsync(async () => {
       await writeContentBlob();
       removedAssetHashes = await pruneWorkingAssets(ctx.db, id, assetHashes);
