@@ -244,7 +244,7 @@ describe("directMessageRouter", () => {
     expect.hasAssertions();
 
     const { directMessage, user } = await createDirectMessageWithFriend(mockContext);
-    const displayName = "Ally";
+    const displayName = "a";
     await mockContext.db
       .update(usersToRoomsInMessage)
       .set({ displayName })
@@ -283,17 +283,17 @@ describe("directMessageRouter", () => {
     });
     await mockContext.db
       .update(usersToRoomsInMessage)
-      .set({ displayName: "Zed" })
+      .set({ displayName: "b" })
       .where(and(eq(usersToRoomsInMessage.roomId, directMessage.id), eq(usersToRoomsInMessage.userId, user.id)));
     await mockContext.db
       .update(usersToRoomsInMessage)
-      .set({ displayName: "Amy" })
+      .set({ displayName: "a" })
       .where(and(eq(usersToRoomsInMessage.roomId, directMessage.id), eq(usersToRoomsInMessage.userId, addedUser.id)));
     const directMessages = await directMessageCaller.readDirectMessages();
 
     expect(takeOne(directMessages.participants).participants.map(({ displayName }) => displayName)).toStrictEqual([
-      "Amy",
-      "Zed",
+      "a",
+      "b",
     ]);
     expect(takeOne(directMessages.items).participantKey).toBe(
       getDirectMessageParticipantKey([addedUser.id, mainUser.id, user.id]),

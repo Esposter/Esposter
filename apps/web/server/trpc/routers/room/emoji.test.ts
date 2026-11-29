@@ -5,7 +5,7 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 
 import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockAuthSession, createMockCaller } from "#server/trpc/context.test";
+import { createMockOtherUserCaller } from "#server/trpc/context.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { emojiRouter } from "#server/trpc/routers/room/emoji";
@@ -197,10 +197,7 @@ describe("emojiRouter", () => {
     expect.hasAssertions();
 
     const member = await createMember();
-    const memberRoomEmojiCaller = await createMockCaller(
-      emojiRouter,
-      await createMockAuthSession(mockContext.db, member),
-    );
+    const memberRoomEmojiCaller = await createMockOtherUserCaller(emojiRouter, mockContext.db, member);
 
     await expect(
       memberRoomEmojiCaller.generateUploadRoomEmojiPresignedUrlEntity({ mimetype, roomId, size }),
@@ -211,10 +208,7 @@ describe("emojiRouter", () => {
     expect.hasAssertions();
 
     const { member } = await setupMemberWithRole(RoomPermission.ManageEmojis, position);
-    const memberRoomEmojiCaller = await createMockCaller(
-      emojiRouter,
-      await createMockAuthSession(mockContext.db, member),
-    );
+    const memberRoomEmojiCaller = await createMockOtherUserCaller(emojiRouter, mockContext.db, member);
     const { id } = await memberRoomEmojiCaller.generateUploadRoomEmojiPresignedUrlEntity({ mimetype, roomId, size });
     await uploadRoomEmojiBlob(id);
     const roomEmoji = await memberRoomEmojiCaller.createRoomEmoji({ id, name, roomId });
@@ -306,10 +300,7 @@ describe("emojiRouter", () => {
 
     const roomEmoji = await createRoomEmoji();
     const member = await createMember();
-    const memberRoomEmojiCaller = await createMockCaller(
-      emojiRouter,
-      await createMockAuthSession(mockContext.db, member),
-    );
+    const memberRoomEmojiCaller = await createMockOtherUserCaller(emojiRouter, mockContext.db, member);
 
     await expect(
       memberRoomEmojiCaller.deleteRoomEmoji({ id: roomEmoji.id, roomId }),
@@ -321,10 +312,7 @@ describe("emojiRouter", () => {
 
     const roomEmoji = await createRoomEmoji();
     const member = await createMember();
-    const memberRoomEmojiCaller = await createMockCaller(
-      emojiRouter,
-      await createMockAuthSession(mockContext.db, member),
-    );
+    const memberRoomEmojiCaller = await createMockOtherUserCaller(emojiRouter, mockContext.db, member);
     const roomEmojis = await memberRoomEmojiCaller.readRoomEmojis({ roomId });
 
     expect(roomEmojis).toHaveLength(1);

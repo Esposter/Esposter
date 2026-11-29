@@ -137,7 +137,7 @@ export const directMessageRouter = router({
     // The memberships and the key are one batch, and both are written only while the room still holds the key.
     // The list is computed from that key.
     // A refused key inserts no membership, so the key and the memberships it names land together or not at all.
-    const isRoomKeyUnchanged = getParticipantKeyUnchangedWhere(ctx.db, roomId, participantKey);
+    const participantKeyUnchangedWhere = getParticipantKeyUnchangedWhere(ctx.db, roomId, participantKey);
     // A re-added member is revived from the tombstone their removal left, as a fresh membership.
     // The added users are bound once, as a JSON array, so the statement takes any number of them.
     const [, updatedRoomRows] = await runParticipantBatch(() =>
@@ -152,10 +152,13 @@ export const directMessageRouter = router({
                 userId: sql<string>`participant.value`.as("userId"),
               })
               .from(sql`json_each(${JSON.stringify(addedUserIds)}) AS participant`)
-              .where(isRoomKeyUnchanged),
+              .where(participantKeyUnchangedWhere),
           )
           .onConflictDoUpdate(getReviveMembershipConflict()),
-        updateDirectMessageParticipantKey(ctx.db, roomId, isRoomKeyUnchanged, [...participantIds, ...addedUserIds]),
+        updateDirectMessageParticipantKey(ctx.db, roomId, participantKeyUnchangedWhere, [
+          ...participantIds,
+          ...addedUserIds,
+        ]),
       ]),
     );
     requireMutation(updatedRoomRows[0], Operation.Update, DerivedDatabaseEntityType.DirectMessage, roomId);
@@ -205,7 +208,7 @@ export const directMessageRouter = router({
     // The membership and the key are one batch under the same guard as the add.
     // Both are written only while the room still holds the key the list is computed from.
     // A refused key leaves the membership in place.
-    const isRoomKeyUnchanged = getParticipantKeyUnchangedWhere(ctx.db, roomId, room.participantKey);
+    const participantKeyUnchangedWhere = getParticipantKeyUnchangedWhere(ctx.db, roomId, room.participantKey);
     // The membership, then the key, then the membership's cascade, so the batch's second result is the room.
     // The cascade reads the membership's own tombstone, which the guard lets through only while the key is unchanged.
     // A refused key leaves the children live too.
@@ -213,7 +216,7 @@ export const directMessageRouter = router({
       ctx.db,
       roomId,
       userId,
-      isRoomKeyUnchanged,
+      participantKeyUnchangedWhere,
     );
     const batchRows = await runParticipantBatch(() =>
       ctx.db.batch([
@@ -221,7 +224,7 @@ export const directMessageRouter = router({
         updateDirectMessageParticipantKey(
           ctx.db,
           roomId,
-          isRoomKeyUnchanged,
+          participantKeyUnchangedWhere,
           remainingParticipantIds,
           checkIsRoomOwner(room, userId) ? nextOwnerId : undefined,
         ),

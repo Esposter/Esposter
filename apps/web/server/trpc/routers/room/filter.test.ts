@@ -2,7 +2,7 @@ import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { createMockAuthSession, createMockCaller } from "#server/trpc/context.test";
+import { createMockOtherUserCaller } from "#server/trpc/context.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { filterRouter } from "#server/trpc/routers/room/filter";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
@@ -89,10 +89,7 @@ describe("filterRouter", () => {
 
     await roomFilterCaller.upsertRoomFilter({ roomId, words });
     const member = await createMember();
-    const memberRoomFilterCaller = await createMockCaller(
-      filterRouter,
-      await createMockAuthSession(mockContext.db, member),
-    );
+    const memberRoomFilterCaller = await createMockOtherUserCaller(filterRouter, mockContext.db, member);
 
     await expect(memberRoomFilterCaller.readRoomFilter({ roomId })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: FORBIDDEN]`,
@@ -103,10 +100,7 @@ describe("filterRouter", () => {
     expect.hasAssertions();
 
     const member = await createMember();
-    const memberRoomFilterCaller = await createMockCaller(
-      filterRouter,
-      await createMockAuthSession(mockContext.db, member),
-    );
+    const memberRoomFilterCaller = await createMockOtherUserCaller(filterRouter, mockContext.db, member);
 
     await expect(memberRoomFilterCaller.upsertRoomFilter({ roomId, words })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: FORBIDDEN]`,
@@ -117,10 +111,7 @@ describe("filterRouter", () => {
     expect.hasAssertions();
 
     const { member } = await setupMemberWithRole(RoomPermission.ManageRoom, position);
-    const memberRoomFilterCaller = await createMockCaller(
-      filterRouter,
-      await createMockAuthSession(mockContext.db, member),
-    );
+    const memberRoomFilterCaller = await createMockOtherUserCaller(filterRouter, mockContext.db, member);
     const upsertedRoomFilter = await memberRoomFilterCaller.upsertRoomFilter({ roomId, words });
 
     expect(upsertedRoomFilter.words).toStrictEqual(words);

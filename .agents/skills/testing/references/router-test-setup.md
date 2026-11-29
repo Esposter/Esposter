@@ -21,13 +21,13 @@ A caller is its context. `createMockContext(authSession?)` acts as the default i
 
 - **Owner = base user, always.** The suite's default caller (`createCallerFactory(router)(mockContext)` in `beforeAll`) is the owner. Never mint another user just to own a room.
 - **`getMockSession()`** is the default identity, one user and one session for the whole run.
-- **`createMockAuthSession(db, existingUser?)`** is a fresh user with a session row of their own. Given a user the test already has, it is a second device of theirs. Build a caller over it to act as that user:
+- **`createMockAuthSession(db, existingUser?)`** is a fresh user with a session row of their own. Given a user the test already has, it is a second device of theirs. **`createMockOtherUserCaller(router, db, existingUser?)`** builds a caller over one to act as that user:
 
   ```ts
-  const memberRoomCaller = await createMockCaller(roomRouter, await createMockAuthSession(mockContext.db));
+  const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db);
   ```
 
-  `createMockCaller(router, authSession?)` is the one helper for a second caller; a suite never keeps a local room-caller twin of it.
+  It is `createMockCaller(router, authSession?)` over `createMockAuthSession`; a suite never writes that composition inline, and never keeps a local room-caller twin of either.
 
 - **`createMockUser(db)`** is a second user for the test to _act on_ rather than _act as_: it returns the user alone.
 - **Two devices of one person** are two auth sessions of one user, each its own context. A test whose behaviour turns on `session.id` builds them explicitly rather than expecting a fresh session per call.

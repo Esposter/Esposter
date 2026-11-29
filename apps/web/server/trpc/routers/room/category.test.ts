@@ -19,7 +19,7 @@ describe("categoryRouter", () => {
   let mockContext: Context;
   let roomCategoryCaller: DecorateRouterRecord<TRPCRouter["room"]["category"]>;
   const name = "name";
-  const updatedName = "updatedName";
+  const updatedName = "a";
 
   beforeAll(async () => {
     mockContext = await createMockContext();
