@@ -19,7 +19,7 @@ so under the default set every D1 call stalls: the suites that faked it cost the
 more a test than their clock-only neighbours, and one of them held a CI shard for most of its run. The server reads the
 time through `Date.now()` and nothing it runs on a timer is under test, so `toFake: ["Date"]` (with `"Temporal"` where
 the code reads `Temporal.Now`) loses nothing. `testing/fake-clock-only` reports any other list, or none, in a suite
-importing `@esposter/db-mock` or the app's `trpc/context.test`.
+importing `@esposter/db-mock` or the app's `trpc/createMockContext.test`.
 
 **The `setupMswTrpc` teardown uses a real timer boundary.** It captures `setTimeout` when the helper module loads, before
 tests install fake timers, so the wait for in-flight requests still runs even when the code under test uses a fake
