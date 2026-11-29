@@ -10,6 +10,8 @@ describe("carousel", () => {
 
     const html = await renderToString(createSSRApp(Carousel));
 
-    expect(html).toContain('class="skeleton"');
+    expect(html).toMatchInlineSnapshot(
+      `"<div h-full ui-body><!-- A drawing left keeps its calculator, so coming back to it redraws nothing --><!--[--><div size-full relative><div class="skeleton" data-ui-style="standard" aria-hidden="true" inset-0 absolute data-v-49698af2></div></div><!--]--></div>"`,
+    );
   });
 });
