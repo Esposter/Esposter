@@ -47,7 +47,7 @@ D1 table `threadFollowsInMessage`: `userId`, `roomId`, and `threadRootId` (the r
 
 ## Procedures
 
-All under `message.` in `server/trpc/routers/message/index.ts`, member-gated:
+All under `message.threadFollow.` in `server/trpc/routers/message/threadFollow.ts`, member-gated:
 
 | Procedure                                  | Purpose                                                                                                                                                                                                              |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

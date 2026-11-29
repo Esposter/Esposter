@@ -1,8 +1,7 @@
 import type { ReadMySentMessagesResult } from "#shared/models/db/message/ReadMySentMessagesResult";
 import type { SearchMessagesResult } from "#shared/models/db/message/SearchMessagesResult";
 import type { MessageFilePresignedUrlEntity } from "#shared/models/message/file/MessageFilePresignedUrlEntity";
-import type { ReadFollowedThreadsResult } from "#shared/models/message/thread/ReadFollowedThreadsResult";
-import type { AnchoredPage, Page, PageCursor, RoomMessage, ThreadFollowInMessage } from "@esposter/db-schema";
+import type { AnchoredPage, Page, PageCursor, RoomMessage } from "@esposter/db-schema";
 
 import { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import { addMentionCounts } from "#server/services/message/addMentionCounts";
@@ -18,8 +17,6 @@ import { rejectMessageCreation } from "#server/services/message/moderation/rejec
 import { readMySentMessages } from "#server/services/message/readMySentMessages";
 import { searchMessages } from "#server/services/message/searchMessages";
 import { takeBackMentionCounts } from "#server/services/message/takeBackMentionCounts";
-import { readThreadFollows } from "#server/services/message/thread/readThreadFollows";
-import { upsertThreadUnfollow } from "#server/services/message/thread/upsertThreadUnfollow";
 import { updateUserToRoom } from "#server/services/message/updateUserToRoom";
 import { publishBlobDeletion } from "#server/services/queue/publishBlobDeletion";
 import { getRoomActor } from "#server/services/realtime/getRoomActor";
@@ -39,11 +36,11 @@ import { emojiRouter } from "#server/trpc/routers/message/emoji";
 import { moderationRouter } from "#server/trpc/routers/message/moderation";
 import { scheduledMessageRouter } from "#server/trpc/routers/message/scheduledMessage";
 import { scheduledMessageJobRouter } from "#server/trpc/routers/message/scheduledMessageJob";
+import { threadFollowRouter } from "#server/trpc/routers/message/threadFollow";
 import { deleteFileInputSchema } from "#shared/models/db/message/DeleteFileInput";
 import { deleteLinkPreviewResponseInputSchema } from "#shared/models/db/message/DeleteLinkPreviewResponseInput";
 import { deleteMessageInputSchema } from "#shared/models/db/message/DeleteMessageInput";
 import { deleteUploadFilesInputSchema } from "#shared/models/db/message/DeleteUploadFilesInput";
-import { followThreadInputSchema } from "#shared/models/db/message/FollowThreadInput";
 import { forwardMessageInputSchema } from "#shared/models/db/message/ForwardMessageInput";
 import { generateDownloadFilePresignedUrlsInputSchema } from "#shared/models/db/message/GenerateDownloadFilePresignedUrlsInput";
 import { generateDownloadThumbnailPresignedUrlsInputSchema } from "#shared/models/db/message/GenerateDownloadThumbnailPresignedUrlsInput";
@@ -55,7 +52,6 @@ import { readMessagesInputSchema } from "#shared/models/db/message/ReadMessagesI
 import { readMySentMessagesInputSchema } from "#shared/models/db/message/ReadMySentMessagesInput";
 import { readThreadInputSchema } from "#shared/models/db/message/ReadThreadInput";
 import { searchMessagesInputSchema } from "#shared/models/db/message/SearchMessagesInput";
-import { unfollowThreadInputSchema } from "#shared/models/db/message/UnfollowThreadInput";
 import { unpinMessageInputSchema } from "#shared/models/db/message/UnpinMessageInput";
 import { updateMessageInputSchema } from "#shared/models/db/message/UpdateMessageInput";
 import { votePollInputSchema } from "#shared/models/db/message/VotePollInput";
@@ -66,7 +62,6 @@ import { getResolvedDisplayName } from "#shared/services/room/getResolvedDisplay
 import {
   claimMessageSendSlot,
   cloneFiles,
-  createThreadFollow,
   generateDownloadFilePresignedUrls,
   generateDownloadThumbnailPresignedUrls,
   getFileBlobNames,
@@ -77,7 +72,6 @@ import {
   DatabaseEntityType,
   getLiveMembershipRelationalWhere,
   getMimeCategory,
-  MAX_FOLLOWED_THREADS,
   MessageType,
   ROOM_MESSAGE_PAGE_SORT,
   roomIdSchema,
@@ -179,12 +173,6 @@ const baseMessageRouter = router({
         console.error,
       );
     }),
-  // The bell is the member's own decision, so it clears any unfollow they recorded earlier. Its row comes back with its
-  // Version
-  followThread: getMemberProcedure(followThreadInputSchema, "roomId").mutation<ThreadFollowInMessage>(
-    async ({ ctx, input: { roomId, threadRootId } }) =>
-      takeOne(await createThreadFollow(ctx.db, { roomId, threadRootId, userId: ctx.user.id }, true)),
-  ),
   forwardMessage: getMemberProcedure(forwardMessageInputSchema, "roomId")
     .meta({ staticReason: "The room objects push the forwarded messages to their sockets as typed events" })
     .mutation<void>(async ({ ctx, input: { id, message, roomId, roomIds } }) => {
@@ -333,19 +321,6 @@ const baseMessageRouter = router({
       }).match(noop, console.error);
       return pinnedMessage;
     }),
-  // One read for both shapes the client needs: `follows` is the follow state, every row the member holds in the room,
-  // With the Unfollowed ones kept as rows so a read cannot list a thread the member has since left. `threads` is the
-  // Drawer's roots, for The live follows only, and drops deleted roots so the drawer never lists a dangling follow
-  readFollowedThreads: getMemberProcedure(roomIdSchema, "roomId").query<ReadFollowedThreadsResult>(
-    async ({ ctx, input: { roomId } }) => {
-      const follows = await readThreadFollows(ctx.db, roomId, ctx.user.id);
-      const threadRootIds = follows.filter(({ isUnfollowed }) => !isUnfollowed).map(({ threadRootId }) => threadRootId);
-      if (threadRootIds.length === 0) return { follows, threads: [] };
-      // The follows come back newest root first, so the object's roots do too. The drawer lists the newest of them
-      const threads = await useRoomObject(roomId).readThreads(threadRootIds.slice(0, MAX_FOLLOWED_THREADS));
-      return { follows, threads };
-    },
-  ),
   readMessages: getMemberProcedure(readMessagesInputSchema, "roomId")
     .meta({ staticReason: "The room object pushes its messages to its sockets as typed events" })
     .query<Page<RoomMessage>>(async ({ input: { cursor, filter, limit, roomId } }) =>
@@ -404,10 +379,6 @@ const baseMessageRouter = router({
       else if (inFilterRoomIds.length > 0) await assertIsMember(ctx, inFilterRoomIds);
       return searchMessages(input);
     }),
-  unfollowThread: getMemberProcedure(unfollowThreadInputSchema, "roomId").mutation<ThreadFollowInMessage>(
-    async ({ ctx, input: { roomId, threadRootId } }) =>
-      takeOne(await upsertThreadUnfollow(ctx.db, { roomId, threadRootId, userId: ctx.user.id })),
-  ),
   unpinMessage: getMessageProcedure(unpinMessageInputSchema, MessageOperation.Pin)
     .meta({ staticReason: "The room object pushes the unpin to its sockets as a typed event" })
     .mutation<RoomMessage>(({ ctx, input }) =>
@@ -465,5 +436,6 @@ export const messageRouter = mergeRouters(
     moderation: moderationRouter,
     scheduledMessage: scheduledMessageRouter,
     scheduledMessageJob: scheduledMessageJobRouter,
+    threadFollow: threadFollowRouter,
   }),
 );

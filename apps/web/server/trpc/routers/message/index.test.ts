@@ -590,9 +590,9 @@ describe("messageRouter", () => {
 
     roomObject.readThreads.mockReturnValue([]);
 
-    const followedRow = await messageCaller.followThread({ roomId, threadRootId: messageId });
+    const followedRow = await messageCaller.threadFollow.followThread({ roomId, threadRootId: messageId });
 
-    const followedThreads = await messageCaller.readFollowedThreads({ roomId });
+    const followedThreads = await messageCaller.threadFollow.readFollowedThreads({ roomId });
 
     expect(followedThreads).toStrictEqual({ follows: [followedRow], threads: [] });
     expect(roomObject.readThreads).toHaveBeenCalledExactlyOnceWith([messageId]);
@@ -601,10 +601,10 @@ describe("messageRouter", () => {
   test("unfollows a thread, which leaves the followed list", async () => {
     expect.hasAssertions();
 
-    await messageCaller.followThread({ roomId, threadRootId: messageId });
-    const unfollowedRow = await messageCaller.unfollowThread({ roomId, threadRootId: messageId });
+    await messageCaller.threadFollow.followThread({ roomId, threadRootId: messageId });
+    const unfollowedRow = await messageCaller.threadFollow.unfollowThread({ roomId, threadRootId: messageId });
 
-    const followedThreads = await messageCaller.readFollowedThreads({ roomId });
+    const followedThreads = await messageCaller.threadFollow.readFollowedThreads({ roomId });
 
     expect(followedThreads).toStrictEqual({ follows: [unfollowedRow], threads: [] });
   });
@@ -614,10 +614,10 @@ describe("messageRouter", () => {
   test("reads an unfollowed thread's follow row with the version the unfollow left it at", async () => {
     expect.hasAssertions();
 
-    const followedRow = await messageCaller.followThread({ roomId, threadRootId: messageId });
-    const unfollowedRow = await messageCaller.unfollowThread({ roomId, threadRootId: messageId });
+    const followedRow = await messageCaller.threadFollow.followThread({ roomId, threadRootId: messageId });
+    const unfollowedRow = await messageCaller.threadFollow.unfollowThread({ roomId, threadRootId: messageId });
 
-    const { follows, threads } = await messageCaller.readFollowedThreads({ roomId });
+    const { follows, threads } = await messageCaller.threadFollow.readFollowedThreads({ roomId });
 
     expect(unfollowedRow.version).toBeGreaterThan(followedRow.version);
     expect(follows).toStrictEqual([unfollowedRow]);
@@ -630,10 +630,11 @@ describe("messageRouter", () => {
     expect.hasAssertions();
 
     const { named, uncovered } = await getUncoveredWrites({
-      call: (context) => createCallerFactory(messageRouter)(context).followThread({ roomId, threadRootId: messageId }),
+      call: (context) =>
+        createCallerFactory(messageRouter)(context).threadFollow.followThread({ roomId, threadRootId: messageId }),
       context: mockContext,
       entry: getThreadFollowEntry(roomId, messageId, userId, false, new Date(0)),
-      path: "followThread",
+      path: "threadFollow.followThread",
       tables: [threadFollowTable],
     });
 
@@ -644,13 +645,13 @@ describe("messageRouter", () => {
   test("the unfollow's entry covers the follow row its header names", async () => {
     expect.hasAssertions();
 
-    await messageCaller.followThread({ roomId, threadRootId: messageId });
+    await messageCaller.threadFollow.followThread({ roomId, threadRootId: messageId });
     const { named, uncovered } = await getUncoveredWrites({
       call: (context) =>
-        createCallerFactory(messageRouter)(context).unfollowThread({ roomId, threadRootId: messageId }),
+        createCallerFactory(messageRouter)(context).threadFollow.unfollowThread({ roomId, threadRootId: messageId }),
       context: mockContext,
       entry: getThreadFollowEntry(roomId, messageId, userId, true, new Date(0)),
-      path: "unfollowThread",
+      path: "threadFollow.unfollowThread",
       tables: [threadFollowTable],
     });
 
@@ -665,10 +666,10 @@ describe("messageRouter", () => {
     roomObject.readThreads.mockReturnValue([newerRoot]);
     // Followed newer first, so a read that returns the follows latest-first hands the room the older root ahead of the
     // Newer one, and only the router's own sort puts the newer root first
-    await messageCaller.followThread({ roomId, threadRootId: newerRoot.id });
-    await messageCaller.followThread({ roomId, threadRootId: messageId });
+    await messageCaller.threadFollow.followThread({ roomId, threadRootId: newerRoot.id });
+    await messageCaller.threadFollow.followThread({ roomId, threadRootId: messageId });
 
-    const { threads } = await messageCaller.readFollowedThreads({ roomId });
+    const { threads } = await messageCaller.threadFollow.readFollowedThreads({ roomId });
 
     expect(roomObject.readThreads).toHaveBeenCalledExactlyOnceWith([newerRoot.id, messageId]);
     expect(threads).toStrictEqual([newerRoot]);

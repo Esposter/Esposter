@@ -77,7 +77,7 @@ export const useThreadFollowStore = defineStore("message/threadFollow", () => {
     async (roomId) => {
       const { answer, messages } = await inFlightChanges.read(
         roomId,
-        () => $trpc.message.readFollowedThreads.query({ roomId }),
+        () => $trpc.message.threadFollow.readFollowedThreads.query({ roomId }),
         (readAnswer) => readAnswer.threads,
       );
       const roomThreads = messages.map((thread) => ({ ...thread, roomId }));
@@ -119,7 +119,7 @@ export const useThreadFollowStore = defineStore("message/threadFollow", () => {
       setFollowedRoots(roomId, [...roots, { ...threadRoot }]);
     writeOptimistic(
       async () => {
-        const follow = await $trpc.message.followThread.mutate({ roomId, threadRootId });
+        const follow = await $trpc.message.threadFollow.followThread.mutate({ roomId, threadRootId });
         if (!threadRoot) await getResultAsync(() => refetchFollowedThreads(roomId)).match(noop, createErrorAlert);
         return createRowResponse(threadFollowTable, follow);
       },
@@ -135,7 +135,7 @@ export const useThreadFollowStore = defineStore("message/threadFollow", () => {
   }) => {
     writeOptimistic(
       async () => {
-        const follow = await $trpc.message.unfollowThread.mutate({ roomId, threadRootId });
+        const follow = await $trpc.message.threadFollow.unfollowThread.mutate({ roomId, threadRootId });
         return createRowResponse(threadFollowTable, follow);
       },
       { entry: getThreadFollowEntry(roomId, threadRootId, userId.value, true, new Date()), onError: createErrorAlert },

@@ -40,7 +40,7 @@ describe(useThreadFollowStore, () => {
   const holdFollowsRead = () => {
     const read = Promise.withResolvers<ReadFollowedThreadsResult>();
     const readStarted = Promise.withResolvers<void>();
-    trpcMsw.message.readFollowedThreads.query(() => {
+    trpcMsw.message.threadFollow.readFollowedThreads.query(() => {
       readStarted.resolve();
       return read.promise;
     });
@@ -50,7 +50,7 @@ describe(useThreadFollowStore, () => {
   beforeEach(() => {
     useSession.mockReturnValue(ref({ data: { user: { id: userId } } }));
     setRouteId(roomId);
-    trpcMsw.message.readFollowedThreads.query(() => ({ follows: [follow], threads: [root] }));
+    trpcMsw.message.threadFollow.readFollowedThreads.query(() => ({ follows: [follow], threads: [root] }));
     trpcMsw.room.readUsersByIds.query(() => []);
   });
 
@@ -89,7 +89,7 @@ describe(useThreadFollowStore, () => {
     expect.hasAssertions();
 
     const handler = vi.fn<() => ReadFollowedThreadsResult>(() => ({ follows: [follow], threads: [] }));
-    trpcMsw.message.readFollowedThreads.query(handler);
+    trpcMsw.message.threadFollow.readFollowedThreads.query(handler);
     const threadFollowStore = useThreadFollowStore();
     const { checkIsFollowing, readFollowedThreads } = threadFollowStore;
     const inFlightLoad = readFollowedThreads(roomId);
@@ -108,7 +108,7 @@ describe(useThreadFollowStore, () => {
 
     const author = createUser();
     const thread = { ...createOptimisticMessage({ roomId, type: MessageType.Message }, author.id), replyCount: 0 };
-    trpcMsw.message.readFollowedThreads.query(() => ({
+    trpcMsw.message.threadFollow.readFollowedThreads.query(() => ({
       follows: [{ ...follow, threadRootId: thread.id }],
       threads: [thread],
     }));
@@ -125,7 +125,7 @@ describe(useThreadFollowStore, () => {
     expect.hasAssertions();
 
     const { read, readStarted } = holdFollowsRead();
-    trpcMsw.message.followThread.mutation(() => follow);
+    trpcMsw.message.threadFollow.followThread.mutation(() => follow);
     const threadFollowStore = useThreadFollowStore();
     const { followThread, readFollowedThreads } = threadFollowStore;
     const { followedThreads } = storeToRefs(threadFollowStore);
@@ -159,7 +159,7 @@ describe(useThreadFollowStore, () => {
   test("a member follows a thread whose replies have not loaded", async () => {
     expect.hasAssertions();
 
-    trpcMsw.message.followThread.mutation(() => follow);
+    trpcMsw.message.threadFollow.followThread.mutation(() => follow);
     const threadFollowStore = useThreadFollowStore();
     const { checkIsFollowing, followThread } = threadFollowStore;
     const { followedThreads } = storeToRefs(threadFollowStore);

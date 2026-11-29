@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { ClientMessage } from "#src/models/message/ClientMessage";
 import type { ComposerTarget } from "#src/models/message/ComposerTarget";
+import type { MockSessionValue } from "#src/services/auth/authClient.test";
 import type { Page } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
@@ -8,7 +9,7 @@ import { MimeType } from "#shared/models/file/MimeType";
 import { createPendingQuery } from "#src/composables/data/pagination/createPendingQuery.test";
 import { goOnline } from "#src/composables/shared/network.test";
 import { MessageHook } from "#src/models/message/MessageHook";
-import { signInAs, type MockSessionValue, useSession } from "#src/services/auth/authClient.test";
+import { signInAs, useSession } from "#src/services/auth/authClient.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { SPOILER_FILENAME_PREFIX } from "#src/services/message/file/constants";
 import { createMessage as createRoomMessage } from "#src/services/message/message/createMessage.test";
@@ -58,7 +59,9 @@ describe(useDataStore, () => {
   const newerCursor = v7();
 
   // The store reads only `session.value.data.user.id`, so signing in is that slice of the session ref
-  const signIn = () => signInAs(userId);
+  const signIn = () => {
+    signInAs(userId);
+  };
 
   beforeEach(() => {
     setRouteId(roomId);
@@ -367,7 +370,7 @@ describe(useDataStore, () => {
     trpcMsw.message.createMessage.mutation(() =>
       createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId),
     );
-    trpcMsw.message.readFollowedThreads.query(() => ({
+    trpcMsw.message.threadFollow.readFollowedThreads.query(() => ({
       follows: [
         {
           createdAt: new Date(0),
