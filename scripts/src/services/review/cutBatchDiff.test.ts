@@ -12,7 +12,7 @@ describe(cutBatchDiff, () => {
   test("cuts one line that is past the character limit, as a generated file's diff is", () => {
     expect.hasAssertions();
 
-    const { diff, isDiffCut } = cutBatchDiff(["+".repeat(REVIEW_DIFF_CHARACTER_LIMIT * 25)]);
+    const { diff, isDiffCut } = cutBatchDiff(["+".repeat(REVIEW_DIFF_CHARACTER_LIMIT + 1)]);
 
     expect(diff).toHaveLength(REVIEW_DIFF_CHARACTER_LIMIT);
     expect(isDiffCut).toBe(true);

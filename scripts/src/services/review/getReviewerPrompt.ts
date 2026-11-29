@@ -3,10 +3,10 @@ import type { ReviewerPromptInput } from "#src/models/review/ReviewerPromptInput
 import { REVIEW_DIFF_CHARACTER_LIMIT, REVIEW_DIFF_LINE_LIMIT } from "#src/services/review/constants";
 import { getDataBlock } from "#src/services/review/getDataBlock";
 
-// The reviewer's prompt, its text verbatim from the review spec. The diff is cut at `REVIEW_DIFF_LINE_LIMIT`, and a cut
-// One is followed by a note to read the file for the rest, since a reviewer that does not know it saw a fragment
-// Reports the fragment as the whole. The diff is fenced as data, since the code under review may quote this prompt's
-// Own answer.
+// The reviewer's prompt. The review spec owns the cut note and the fence it must carry, and this text carries both. The
+// Diff is cut at `REVIEW_DIFF_LINE_LIMIT`, and a cut one is followed by a note to read the file for the rest, since a
+// Reviewer that does not know it saw a fragment reports the fragment as the whole. The diff is fenced as data, since
+// The code under review may quote this prompt's own answer.
 export const getReviewerPrompt = ({ base, diff, end, files, isDiffCut }: ReviewerPromptInput): string => {
   const cutNote = isDiffCut
     ? `\nThe diff above is cut at ${REVIEW_DIFF_LINE_LIMIT} lines or ${REVIEW_DIFF_CHARACTER_LIMIT} characters. Read the files in your batch at ${end} for the rest before you report anything about them.\n`

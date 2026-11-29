@@ -8,7 +8,7 @@ import { getFixJobName } from "#src/services/review/getFixJobName";
 // One concurrency group and never overlap. The jobs are read only for another run, and a run that cannot be read
 // Has none.
 export const checkIsHeldByLiveRun = (
-  issue: number,
+  issueNumber: number,
   issueRunId: string,
   currentRunId: string,
   getRunJobs: (runId: string) => ReviewRunJob[],
@@ -17,5 +17,5 @@ export const checkIsHeldByLiveRun = (
   issueRunId !== "" &&
   issueRunId !== currentRunId &&
   getRunJobs(issueRunId).some(
-    ({ name, status }) => status !== "completed" && (name === REVIEW_JOB_NAME || name === getFixJobName(issue)),
+    ({ name, status }) => status !== "completed" && (name === REVIEW_JOB_NAME || name === getFixJobName(issueNumber)),
   );
