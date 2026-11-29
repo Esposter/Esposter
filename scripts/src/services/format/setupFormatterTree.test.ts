@@ -9,7 +9,8 @@ const CONFIGURATION_PACKAGE = join("packages", "configuration");
 
 // A temporary checkout holding the two files, each unformatted, and an empty vite configuration for vize to read.
 // Its oxfmt configuration is a copy of the repository's, so the patterns the test runs under are the repository's own.
-// `node_modules` and the configuration package link to the repository's, so the copy resolves `oxfmt` and the source it imports as the repository does.
+// `node_modules` and the configuration package link to the repository's.
+// So the copy resolves `oxfmt` and the source it imports as the repository does.
 // The path is the physical one: the formatter matches its ignore patterns against the path it resolves.
 // Through a symlinked temporary folder, that resolved path is not the one the patterns name.
 // Returns a getter for the checkout, since each test gets its own
