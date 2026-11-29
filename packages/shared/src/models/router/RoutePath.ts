@@ -12,6 +12,7 @@ export const RoutePath: {
   readonly FluidSimulator: "/fluid-simulator";
   readonly Genshin: "/genshin";
   readonly Github: "https://github.com/Esposter/Esposter";
+  readonly ImageStudio: "/image-studio";
   readonly Index: "/";
   readonly Login: "/login";
   readonly Messages: (id: string) => string;
@@ -49,6 +50,7 @@ export const RoutePath: {
   FluidSimulator: "/fluid-simulator",
   Genshin: "/genshin",
   Github: `https://github.com/${SITE_NAME}/${SITE_NAME}`,
+  ImageStudio: "/image-studio",
   Index: "/",
   Login: "/login",
   Messages: (id: string) => `/messages/${id}`,
