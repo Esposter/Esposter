@@ -1,4 +1,4 @@
-import { PARITY_REFERENCE_MAP_PATH } from "#src/services/genshinParity/commands/constants";
+import { PARITY_REFERENCE_MAP_PATH } from "#src/services/genshinParity/shared/constants";
 import { getPoseBar } from "#src/services/genshinParity/witness/getPoseBar";
 import { replaceReferenceCameraPose } from "#src/services/genshinParity/witness/replaceReferenceCameraPose";
 import { readFile, writeFile } from "node:fs/promises";
@@ -15,7 +15,7 @@ export const writeHeldCameraPose = async ({
   pose: readonly number[];
   reference: string;
   refined: boolean;
-  rms: number | undefined;
+  rms?: number | undefined;
 }): Promise<string> => {
   const bar = getPoseBar(reference);
   if (refined) return "not written: a refinement moved the pose off its landmarks";

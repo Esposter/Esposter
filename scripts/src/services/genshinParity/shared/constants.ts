@@ -98,6 +98,8 @@ export const PARITY_SHARED_DIRECTORY: string = join(
   "genshinParity",
   "shared",
 );
+// The map naming every reference, whose held cameras `pose --write` rewrites
+export const PARITY_REFERENCE_MAP_PATH: string = join(PARITY_SHARED_DIRECTORY, "ParityReferenceMap.ts");
 // A scene's structure is read at this width, small enough that its texture is gone and its shapes and light remain
 export const STRUCTURE_WIDTH = 480;
 // The width a whole-frame measure opens its reference at: the witness draws its targets and shots at the full frame, so
