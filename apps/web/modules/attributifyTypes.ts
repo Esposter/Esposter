@@ -1,12 +1,13 @@
 import type { UnoGenerator } from "unocss";
 
 import unoConfig from "#uno.config";
-import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { glob, readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { addTypeTemplate, defineNuxtModule } from "nuxt/kit";
 import { createGenerator } from "unocss";
 import { camelize } from "vue";
+
+import { checkIsNotFound } from "../../../packages/shared-node/src/services/checkIsNotFound.ts";
 
 // Attributify matches an attribute as `[name=""]` when it is valueless and `[name~="value"]` when it has one, so the
 // Name runs up to whichever of the two closes it; a variant's own brackets, as in `data-[state=open]:op`, hold neither
