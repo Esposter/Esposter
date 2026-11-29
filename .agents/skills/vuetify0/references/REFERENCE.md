@@ -8,7 +8,7 @@ Detailed API documentation for `@vuetify/v0` composables, components, utilities,
 - Browser & Environment (breakpoints, media queries, storage)
 - DOM Observation (resize, intersection, mutation observers)
 - Event Handling (click outside, hotkeys, event listeners)
-- Headless Components (Tabs, Dialog, Popover, Form, Checkbox, Radio, Pagination)
+- Headless Components (Tabs, Dialog, Checkbox, Radio)
 - Utility Functions (mergeDeep, clamp, range, useId)
 - Type Guards (isString, isObject, isNullOrUndefined, etc.)
 - Plugins (theme, locale, features, permissions, logger, stack, notifications)
@@ -20,223 +20,216 @@ Detailed API documentation for `@vuetify/v0` composables, components, utilities,
 ### Selection Patterns
 
 #### createSingle — Single Selection
-
 ```ts
-import { createSingle } from "@vuetify/v0";
+import { createSingle } from '@vuetify/v0'
 
-const selector = createSingle({ mandatory: "force" });
+const selector = createSingle({ mandatory: 'force' })
 
-selector.register({ id: "light", value: "light" });
-selector.register({ id: "dark", value: "dark" });
+selector.register({ id: 'light', value: 'light' })
+selector.register({ id: 'dark', value: 'dark' })
 
-selector.selectedId; // Ref<string | undefined>
-selector.selectedValue; // Ref<T | undefined>
-selector.select("dark");
+selector.selectedId    // Ref<string | undefined>
+selector.selectedValue // Ref<T | undefined>
+selector.select('dark')
 ```
 
 #### createSelection — Multi Selection
-
 ```ts
-import { createSelection } from "@vuetify/v0";
+import { createSelection } from '@vuetify/v0'
 
-const selection = createSelection({ multiple: true });
+const selection = createSelection({ multiple: true })
 
-selection.register({ id: "a", value: "A" });
-selection.register({ id: "b", value: "B" });
+selection.register({ id: 'a', value: 'A' })
+selection.register({ id: 'b', value: 'B' })
 
-selection.toggle("a");
-selection.selectedIds; // Set<string>
-selection.isSelected("a"); // boolean
+selection.toggle('a')
+selection.selectedIds  // Set<string>
+selection.selected('a') // boolean
 ```
 
 #### createGroup — Multi Selection with Tri-State
-
 ```ts
-import { createGroup } from "@vuetify/v0";
+import { createGroup } from '@vuetify/v0'
 
-const group = createGroup();
+const group = createGroup()
 
-group.selectAll();
-group.toggleAll();
-group.isMixed; // true when partially selected
-group.isAllSelected;
+group.selectAll()
+group.toggleAll()
+group.isMixed.value       // true when the selection is partial
+group.isAllSelected.value // true when every item is selected
 ```
 
 #### createStep — Sequential Navigation
-
 ```ts
-import { createStep } from "@vuetify/v0";
+import { createStep } from '@vuetify/v0'
 
-const stepper = createStep({ circular: true });
+const stepper = createStep({ circular: true })
 
-stepper.register({ id: "step1" });
-stepper.register({ id: "step2" });
-stepper.register({ id: "step3" });
+stepper.register({ id: 'step1' })
+stepper.register({ id: 'step2' })
+stepper.register({ id: 'step3' })
 
-stepper.next();
-stepper.prev();
-stepper.first();
-stepper.last();
+stepper.next()
+stepper.prev()
+stepper.first()
+stepper.last()
 ```
 
 #### createNested — Hierarchical Selection
-
 ```ts
-import { createNested } from "@vuetify/v0";
+import { createNested } from '@vuetify/v0'
 
-const tree = createNested();
+const tree = createNested()
 
-tree.register({ id: "parent", value: "Parent" });
-tree.register({ id: "child", value: "Child", parent: "parent" });
+tree.register({ id: 'parent', value: 'Parent' })
+tree.register({ id: 'child', value: 'Child', parentId: 'parent' })
 
-tree.getPath("child"); // ['parent', 'child']
-tree.getDescendants("parent"); // ['child']
+tree.getPath('child')        // ['parent', 'child']
+tree.getDescendants('parent') // ['child']
 ```
 
 ### Form Handling
 
 #### createForm — Validation
-
 ```ts
-import { createForm, createValidation } from "@vuetify/v0";
-import { shallowRef } from "vue";
+import { createForm, createValidation } from '@vuetify/v0'
+import { shallowRef } from 'vue'
 
-const form = createForm();
+const form = createForm()
+const email = shallowRef('')
+const validation = createValidation({
+  value: email,
+  rules: ['required', 'email'],
+})
 
-const email = createValidation({
-  value: shallowRef(""),
-  rules: [
-    (v) => !!v || "Required",
-    (v) => /.+@.+/.test(v) || "Invalid email",
-    async (v) => (await checkAvailable(v)) || "Email taken",
-  ],
-});
-form.register({ value: email });
+form.register({ value: validation })
 
-email.isValid; // true | false | null (pending)
-email.errors; // string[]
-email.validate();
-
-form.submit(); // Validates all fields
+validation.isValid.value
+await form.submit()
+form.reset()
 ```
 
 #### createOtp — OTP / verification code
-
 ```ts
-import { createOtp } from "@vuetify/v0";
+import { createOtp } from '@vuetify/v0'
 
-const otp = createOtp({ length: 6, pattern: "numeric", onComplete: async (value) => await verify(value) });
+const otp = createOtp({
+  length: 6,
+  pattern: 'numeric',
+  onComplete: async value => await verify(value),
+})
 
-otp.write(0, "4");
-otp.distribute("123456"); // returns count consumed
-otp.value.value; // joined string
-otp.isComplete.value;
+otp.write(0, '4')
+otp.distribute('123456') // returns count consumed
+otp.value.value     // joined string
+otp.isComplete.value
 ```
 
 ### Context & State Sharing
 
 #### createContext — Type-Safe Provide/Inject
-
 ```ts
-import { createContext } from "@vuetify/v0";
+import { createContext } from '@vuetify/v0'
 
 interface ThemeContext {
-  mode: Ref<string>;
-  toggle: () => void;
+  mode: Ref<string>
+  toggle: () => void
 }
 
-const [useTheme, provideTheme] = createContext<ThemeContext>("Theme");
+const [useTheme, provideTheme] = createContext<ThemeContext>('v0:theme')
 
 // Provider
-provideTheme({ mode, toggle });
+provideTheme({ mode, toggle })
 
 // Consumer (throws helpful error if not provided)
-const { mode, toggle } = useTheme();
+const { mode, toggle } = useTheme()
 ```
 
 #### createTrinity — Context with Defaults
-
 ```ts
-import { createTrinity } from "@vuetify/v0";
+import { createTrinity } from '@vuetify/v0'
 
-const [useConfig, provideConfig, defaultConfig] = createTrinity<Config>("Config", { theme: "light", locale: "en" });
+const [useConfig, provideConfig, config] = createTrinity('v0:config', {
+  theme: 'light',
+  locale: 'en',
+})
 ```
 
 ### Collection Management
 
 #### createRegistry — Item Lifecycle
-
 ```ts
-import { createRegistry } from "@vuetify/v0";
+import { createRegistry } from '@vuetify/v0'
 
-const registry = createRegistry<{ id: string; label: string }>();
+const registry = createRegistry()
 
-registry.register({ id: "item1", label: "Item 1" });
-registry.unregister("item1");
+registry.register({ id: 'item1', value: 'Item 1' })
+registry.unregister('item1')
 
-registry.items; // Map<string, Item>
-registry.ids; // string[]
+registry.keys()
+registry.values()
 ```
 
 ### Data Utilities
 
 #### createFilter — Array Filtering
-
 ```ts
 import { createFilter } from '@vuetify/v0'
 
-const { apply } = createFilter({ keys: ['name', 'email'] })
+const filter = createFilter({ keys: ['name', 'email'] })
 const query = shallowRef('')
-const users = shallowRef([...])
+const users = shallowRef<Record<string, unknown>[]>([])
 
-const { items: filtered } = apply(query, users)
+const { items } = filter.apply(query, users)
 ```
 
 #### createPagination — Page Navigation
-
 ```ts
-import { createPagination } from "@vuetify/v0";
+import { createPagination } from '@vuetify/v0'
 
-const pagination = createPagination({ page: 1, itemsPerPage: 10, size: 100 });
+const pagination = createPagination({
+  page: 1,
+  itemsPerPage: 10,
+  size: 100,
+})
 
-pagination.next();
-pagination.prev();
-pagination.first();
-pagination.last();
+pagination.next()
+pagination.prev()
+pagination.first()
+pagination.last()
 ```
 
 #### createVirtual — Virtual Scrolling
-
 ```ts
-import { createVirtual } from "@vuetify/v0";
+import { createVirtual } from '@vuetify/v0'
+import { ref } from 'vue'
 
-// The rendered window of largeList, its offset and the list's full size
-const { items, offset, size, scrollTo } = createVirtual(largeList, { itemHeight: 48 });
+const rows = ref<unknown[]>([])
+const virtual = createVirtual(rows, { itemHeight: 48 })
+
+virtual.items
+virtual.size
+virtual.scrollTo(0)
 ```
 
 #### createTimeline — Undo/Redo
-
 ```ts
-import { createTimeline } from "@vuetify/v0";
+import { createTimeline } from '@vuetify/v0'
 
-const timeline = createTimeline({ maxSize: 50 });
+const timeline = createTimeline({ size: 50 })
 
-timeline.push(state);
-timeline.undo();
-timeline.redo();
-timeline.canUndo;
-timeline.canRedo;
+timeline.register({ value: state })
+timeline.undo()
+timeline.redo()
 ```
 
 #### createQueue — FIFO with Timeouts
-
 ```ts
-import { createQueue } from "@vuetify/v0";
+import { createQueue } from '@vuetify/v0'
 
-const notifications = createQueue({ timeout: 5000 });
+const notifications = createQueue({ timeout: 5000 })
 
-notifications.push({ message: "Saved!" });
-// Auto-removes after 5 seconds
+notifications.register({ value: 'Saved!' })
 ```
 
 ---
@@ -244,9 +237,13 @@ notifications.push({ message: "Saved!" });
 ## Browser & Environment
 
 ### Constants
-
 ```ts
-import { IN_BROWSER, SUPPORTS_TOUCH, SUPPORTS_OBSERVER, SUPPORTS_INTERSECTION_OBSERVER } from "@vuetify/v0/constants";
+import {
+  IN_BROWSER,
+  SUPPORTS_TOUCH,
+  SUPPORTS_OBSERVER,
+  SUPPORTS_INTERSECTION_OBSERVER
+} from '@vuetify/v0/constants'
 
 if (IN_BROWSER && SUPPORTS_OBSERVER) {
   // Safe to use ResizeObserver
@@ -254,19 +251,19 @@ if (IN_BROWSER && SUPPORTS_OBSERVER) {
 ```
 
 ### useBreakpoints
-
 ```ts
-import { useBreakpoints } from "@vuetify/v0";
+import { useBreakpoints } from '@vuetify/v0'
 
-const { xs, sm, md, lg, xl, xxl, smAndUp, mdAndDown } = useBreakpoints();
+const { xs, sm, md, lg, xl, xxl, smAndUp, mdAndDown } = useBreakpoints()
 ```
 
+Install `createBreakpointsPlugin` first. Without it these stay on the `xs` fallback (width 0) and do not track the viewport.
+
 ### useMediaQuery
-
 ```ts
-import { useMediaQuery } from "@vuetify/v0";
+import { useMediaQuery } from '@vuetify/v0'
 
-const { matches } = useMediaQuery("(prefers-color-scheme: dark)");
+const { matches } = useMediaQuery('(prefers-color-scheme: dark)')
 ```
 
 ---
@@ -274,29 +271,26 @@ const { matches } = useMediaQuery("(prefers-color-scheme: dark)");
 ## DOM Observation
 
 ### useResizeObserver
-
 ```ts
-import { useResizeObserver } from "@vuetify/v0";
+import { useResizeObserver } from '@vuetify/v0'
 
-const el = shallowRef<HTMLElement>();
-const { width, height, pause, resume } = useResizeObserver(el);
+const el = shallowRef<HTMLElement>()
+const { width, height, pause, resume } = useResizeObserver(el)
 ```
 
 ### useIntersectionObserver
-
 ```ts
-import { useIntersectionObserver } from "@vuetify/v0";
+import { useIntersectionObserver } from '@vuetify/v0'
 
-const el = shallowRef<HTMLElement>();
-const { isIntersecting } = useIntersectionObserver(el, { threshold: 0.1 });
+const el = shallowRef<HTMLElement>()
+const { isIntersecting } = useIntersectionObserver(el, () => {}, { threshold: 0.1 })
 ```
 
 ### useMutationObserver
-
 ```ts
-import { useMutationObserver } from "@vuetify/v0";
+import { useMutationObserver } from '@vuetify/v0'
 
-useMutationObserver(el, callback, { childList: true, subtree: true });
+useMutationObserver(el, callback, { childList: true, subtree: true })
 ```
 
 ---
@@ -304,29 +298,26 @@ useMutationObserver(el, callback, { childList: true, subtree: true });
 ## Event Handling
 
 ### useEventListener
-
 ```ts
-import { useEventListener } from "@vuetify/v0";
+import { useEventListener } from '@vuetify/v0'
 
-useEventListener(window, "resize", onResize);
+useEventListener(window, 'resize', onResize)
 // Auto-cleanup on unmount
 ```
 
 ### useHotkey
-
 ```ts
-import { useHotkey } from "@vuetify/v0";
+import { useHotkey } from '@vuetify/v0'
 
-useHotkey("ctrl+k", openCommandPalette);
-useHotkey("g-h", navigateHome); // Sequence: g then h
+useHotkey('ctrl+k', openCommandPalette)
+useHotkey('g-h', navigateHome) // Sequence: g then h
 ```
 
 ### useClickOutside
-
 ```ts
-import { useClickOutside } from "@vuetify/v0";
+import { useClickOutside } from '@vuetify/v0'
 
-useClickOutside(menuRef, close, { touchThreshold: 500 });
+useClickOutside(menuRef, close)
 ```
 
 ---
@@ -336,10 +327,9 @@ useClickOutside(menuRef, close, { touchThreshold: 500 });
 All components are unstyled, accessible, and follow WAI-ARIA patterns.
 
 ### Tabs
-
 ```vue
 <script setup>
-import { Tabs } from "@vuetify/v0";
+import { Tabs } from '@vuetify/v0'
 </script>
 
 <template>
@@ -356,10 +346,9 @@ import { Tabs } from "@vuetify/v0";
 ```
 
 ### Dialog
-
 ```vue
 <script setup>
-import { Dialog } from "@vuetify/v0";
+import { Dialog } from '@vuetify/v0'
 </script>
 
 <template>
@@ -375,10 +364,9 @@ import { Dialog } from "@vuetify/v0";
 ```
 
 ### Checkbox
-
 ```vue
 <script setup>
-import { Checkbox } from "@vuetify/v0";
+import { Checkbox } from '@vuetify/v0'
 </script>
 
 <template>
@@ -386,70 +374,57 @@ import { Checkbox } from "@vuetify/v0";
     <Checkbox.Root v-model="checked">
       <Checkbox.Indicator />
     </Checkbox.Root>
-    <span>Accept terms</span>
+    Accept terms
   </label>
 </template>
 ```
 
 ### Radio
-
 ```vue
 <script setup>
-import { Radio } from "@vuetify/v0";
+import { Radio } from '@vuetify/v0'
 </script>
 
 <template>
   <Radio.Group v-model="selected">
     <Radio.Root value="a">
       <Radio.Indicator />
-      <span>Option A</span>
+      Option A
     </Radio.Root>
     <Radio.Root value="b">
       <Radio.Indicator />
-      <span>Option B</span>
+      Option B
     </Radio.Root>
   </Radio.Group>
 </template>
 ```
 
-### Available Components
-
-| Component        | Purpose                                 |
-| ---------------- | --------------------------------------- |
-| `Atom`           | Polymorphic element (render as any tag) |
-| `Avatar`         | Image with fallback                     |
-| `Checkbox`       | Checkbox control (standalone or group)  |
-| `Dialog`         | Modal overlay with focus trap           |
-| `ExpansionPanel` | Accordion (single or multi-expand)      |
-| `Group`          | Multi-selection container               |
-| `Pagination`     | Page navigation                         |
-| `Popover`        | Toggle overlay (CSS anchor positioning) |
-| `Radio`          | Radio buttons with roving tabindex      |
-| `Scrim`          | Overlay backdrop                        |
-| `Selection`      | Generic selection container             |
-| `Single`         | Single selection container              |
-| `Step`           | Stepper/wizard                          |
-| `Tabs`           | Tab navigation                          |
+The skill lists every component. The samples above are calls, not the catalog.
 
 ---
 
 ## Utility Functions
 
 ```ts
-import { mergeDeep, clamp, range, useId } from "@vuetify/v0/utilities";
+import {
+  mergeDeep,
+  clamp,
+  range,
+  useId
+} from '@vuetify/v0/utilities'
 
 // Deep merge (prototype pollution safe)
-const config = mergeDeep({}, defaults, overrides);
+const config = mergeDeep({}, defaults, overrides)
 
 // Clamp number to range
-const clamped = clamp(value, 0, 100);
+const clamped = clamp(value, 0, 100)
 
 // Create number array
-const nums = range(5); // [0, 1, 2, 3, 4]
-const nums2 = range(5, 1); // [1, 2, 3, 4, 5]
+const nums = range(5) // [0, 1, 2, 3, 4]
+const nums2 = range(5, 1) // [1, 2, 3, 4, 5]
 
 // SSR-safe unique ID
-const id = useId();
+const id = useId()
 ```
 
 ## Type Guards
@@ -467,11 +442,11 @@ import {
   isNullOrUndefined,
   isPrimitive,
   isSymbol,
-  isNaN,
-} from "@vuetify/v0/utilities";
+  isNaN
+} from '@vuetify/v0/utilities'
 
 if (isObject(value)) {
-  // value is Record<string, any>
+  // value is a plain object
 }
 ```
 
@@ -489,16 +464,20 @@ import {
   createLocalePlugin,
   createBreakpointsPlugin,
   createDatePlugin,
-  createStoragePlugin,
-} from "@vuetify/v0";
+  createStoragePlugin
+} from '@vuetify/v0'
 
 // In main.ts
-app.use(
-  createThemePlugin({
-    themes: { light: { colors: { primary: "#3b82f6" } }, dark: { colors: { primary: "#60a5fa" } } },
-  }),
-);
+app.use(createThemePlugin({
+  themes: {
+    light: { colors: { primary: '#3b82f6' } },
+    dark: { colors: { primary: '#60a5fa' } }
+  }
+}))
 
 // In components
-const { current, toggle } = useTheme();
+const theme = useTheme()
+
+theme.selectedId.value
+theme.cycle()
 ```

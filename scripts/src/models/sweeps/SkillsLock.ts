@@ -1,4 +1,8 @@
-// The skills installer's lock file, read for the names of what it installed and nothing else
+// The skills installer's lock file, read for the names of what it installed and the hash each copy was installed with
 export interface SkillsLock {
-  skills: Record<string, unknown>;
+  skills: Record<string, SkillsLockEntry>;
+}
+
+export interface SkillsLockEntry {
+  computedHash: string;
 }

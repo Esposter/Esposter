@@ -1,5 +1,17 @@
 import oxfmtConfiguration from "@esposter/configuration/oxfmt";
+import { readFileSync } from "node:fs";
 
 // The formatter finds its configuration at the repository root.
 // The configuration itself is the shared package's, and a generator formatting its output reads it too.
-export default oxfmtConfiguration;
+// A vendored skill is its publisher's bytes, which its lock entry hashes, so a format pass never rewrites its folder
+// The lock holds no dates, and this root config cannot import `scripts`' parseMachineJson
+// oxlint-disable-next-line no-restricted-properties -- a lock with no dates needs no revival
+const skillsLock: { skills: Record<string, unknown> } = JSON.parse(
+  readFileSync(new URL("skills-lock.json", import.meta.url), "utf8"),
+);
+const vendoredSkillPatterns = Object.keys(skillsLock.skills).map((name) => `.agents/skills/${name}/**`);
+
+export default {
+  ...oxfmtConfiguration,
+  ignorePatterns: [...(oxfmtConfiguration.ignorePatterns ?? []), ...vendoredSkillPatterns],
+};

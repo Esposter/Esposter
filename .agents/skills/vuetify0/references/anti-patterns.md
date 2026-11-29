@@ -15,19 +15,18 @@ Common mistakes when using v0 and their proper solutions.
 - Quick Fixes — common one-liner corrections
 
 ### ❌ Manual Selection Logic
-
 ```ts
 // BAD - Custom selection state
-const selected = ref<string[]>([]);
-const isSelected = (id: string) => selected.value.includes(id);
+const selected = ref<string[]>([])
+const isSelected = (id: string) => selected.value.includes(id)
 const toggle = (id: string) => {
-  const index = selected.value.indexOf(id);
+  const index = selected.value.indexOf(id)
   if (index >= 0) {
-    selected.value.splice(index, 1);
+    selected.value.splice(index, 1)
   } else {
-    selected.value.push(id);
+    selected.value.push(id)
   }
-};
+}
 
 // Problems:
 // - No reactivity optimization
@@ -39,18 +38,17 @@ const toggle = (id: string) => {
 
 ```ts
 // GOOD - Use v0 selection composables
-const selection = createSelection({ multiple: true });
-selection.toggle(id); // Handles all the complexity
+const selection = createSelection({ multiple: true })
+selection.toggle(id) // Handles all the complexity
 ```
 
 ### ❌ Custom Single Selection
-
 ```ts
 // BAD - Manual single selection
-const active = ref<string | null>(null);
+const active = ref<string | null>(null)
 const select = (id: string) => {
-  active.value = active.value === id ? null : id;
-};
+  active.value = active.value === id ? null : id
+}
 
 // Problems:
 // - No mandatory selection support
@@ -61,27 +59,30 @@ const select = (id: string) => {
 
 ```ts
 // GOOD - Use createSingle
-const single = createSingle({ mandatory: "force" });
-single.select(id); // Handles mandatory logic
+const single = createSingle({ mandatory: 'force' })
+single.select(id) // Handles mandatory logic
 ```
 
 ### ❌ Array-Based Group Selection
-
 ```ts
 // BAD - Manual tri-state logic
-const selected = ref<string[]>([]);
-const allIds = computed(() => items.value.map((item) => item.id));
+const selected = ref<string[]>([])
+const allIds = computed(() => items.value.map(item => item.id))
 
-const isAllSelected = computed(() => selected.value.length === allIds.value.length);
-const isSomeSelected = computed(() => selected.value.length > 0 && selected.value.length < allIds.value.length);
+const isAllSelected = computed(() => 
+  selected.value.length === allIds.value.length
+)
+const isSomeSelected = computed(() => 
+  selected.value.length > 0 && selected.value.length < allIds.value.length
+)
 
 const toggleAll = () => {
   if (isAllSelected.value) {
-    selected.value = [];
+    selected.value = []
   } else {
-    selected.value = [...allIds.value];
+    selected.value = [...allIds.value]
   }
-};
+}
 
 // Problems:
 // - Complex tri-state logic
@@ -92,20 +93,19 @@ const toggleAll = () => {
 
 ```ts
 // GOOD - Use createGroup
-const group = createGroup();
-group.toggleAll(); // Perfect tri-state handling
+const group = createGroup()
+group.toggleAll() // Perfect tri-state handling
 ```
 
 ## Context Anti-Patterns
 
 ### ❌ Manual Provide/Inject
-
 ```ts
 // BAD - Unsafe provide/inject
-provide("theme", themeState);
+provide('theme', themeState)
 
 // In child component
-const theme = inject("theme"); // Could be undefined!
+const theme = inject('theme') // Could be undefined!
 
 // Problems:
 // - No type safety
@@ -116,20 +116,19 @@ const theme = inject("theme"); // Could be undefined!
 
 ```ts
 // GOOD - Type-safe context
-const [useTheme, provideTheme] = createContext<ThemeState>("Theme");
+const [useTheme, provideTheme] = createContext<ThemeState>('v0:theme')
 
 // Provider
-provideTheme(themeState);
+provideTheme(themeState)
 
 // Consumer - throws descriptive error if missing
-const theme = useTheme(); // Always defined, type-safe
+const theme = useTheme() // Always defined, type-safe
 ```
 
 ### ❌ Global State Instead of Context
-
 ```ts
 // BAD - Global singletons
-const globalTheme = reactive({ mode: "light" });
+const globalTheme = reactive({ mode: 'light' })
 
 // Problems:
 // - No isolation between app instances
@@ -140,31 +139,30 @@ const globalTheme = reactive({ mode: "light" });
 
 ```ts
 // GOOD - Proper context hierarchy
-const [useTheme, provideTheme] = createContext<Theme>("Theme");
+const [useTheme, provideTheme] = createContext<Theme>('v0:theme')
 // Each provider creates isolated scope
 ```
 
 ## Form Anti-Patterns
 
 ### ❌ Manual Form Validation
-
 ```ts
 // BAD - Custom validation logic
-const email = ref("");
-const emailError = ref("");
+const email = ref('')
+const emailError = ref('')
 
 const validateEmail = () => {
   if (!email.value) {
-    emailError.value = "Required";
-    return false;
+    emailError.value = 'Required'
+    return false
   }
-  if (!email.value.includes("@")) {
-    emailError.value = "Invalid email";
-    return false;
+  if (!email.value.includes('@')) {
+    emailError.value = 'Invalid email'
+    return false
   }
-  emailError.value = "";
-  return true;
-};
+  emailError.value = ''
+  return true
+}
 
 // Problems:
 // - Manual error state management
@@ -176,27 +174,25 @@ const validateEmail = () => {
 
 ```ts
 // GOOD - Use createForm
-const form = createForm();
+import { shallowRef } from 'vue'
+import { createForm, createValidation } from '@vuetify/v0'
 
-form.register({
-  value: createValidation({
-    value: shallowRef(""),
-    rules: [
-      (v) => !!v || "Required",
-      (v) => v.includes("@") || "Invalid email",
-      async (v) => (await checkAvailable(v)) || "Email taken",
-    ],
-  }),
-});
+const form = createForm()
+const email = shallowRef('')
+const validation = createValidation({
+  value: email,
+  rules: ['required', 'email'],
+})
+
+form.register({ value: validation })
 ```
 
 ## Browser Anti-Patterns
 
 ### ❌ Manual SSR Checks
-
 ```ts
 // BAD - Unsafe environment detection
-if (typeof window !== "undefined") {
+if (typeof window !== 'undefined') {
   // Browser-only code
 }
 
@@ -209,7 +205,7 @@ if (typeof window !== "undefined") {
 
 ```ts
 // GOOD - Use provided constants
-import { IN_BROWSER } from "@vuetify/v0/constants";
+import { IN_BROWSER } from '@vuetify/v0/constants'
 
 if (IN_BROWSER) {
   // Browser-only code
@@ -217,22 +213,21 @@ if (IN_BROWSER) {
 ```
 
 ### ❌ Manual DOM Observers
-
 ```ts
 // BAD - Manual ResizeObserver
-const observer = new ResizeObserver((entries) => {
+const observer = new ResizeObserver(entries => {
   // Handle resize
-});
+})
 
 onMounted(() => {
   if (elementRef.value) {
-    observer.observe(elementRef.value);
+    observer.observe(elementRef.value)
   }
-});
+})
 
 onUnmounted(() => {
-  observer.disconnect();
-});
+  observer.disconnect()
+})
 
 // Problems:
 // - Manual lifecycle management
@@ -243,25 +238,24 @@ onUnmounted(() => {
 
 ```ts
 // GOOD - Use composable
-const { width, height } = useResizeObserver(elementRef);
+const { width, height } = useResizeObserver(elementRef)
 // Auto-cleanup on unmount
 ```
 
 ### ❌ Manual Event Listeners
-
 ```ts
 // BAD - Manual event management
 const handleResize = () => {
   // Handle resize
-};
+}
 
 onMounted(() => {
-  window.addEventListener("resize", handleResize);
-});
+  window.addEventListener('resize', handleResize)
+})
 
 onUnmounted(() => {
-  window.removeEventListener("resize", handleResize);
-});
+  window.removeEventListener('resize', handleResize)
+})
 
 // Problems:
 // - Manual cleanup required
@@ -272,25 +266,24 @@ onUnmounted(() => {
 
 ```ts
 // GOOD - Auto-cleanup events
-useEventListener(window, "resize", handleResize);
+useEventListener(window, 'resize', handleResize)
 // Automatically removed on unmount
 ```
 
 ## Registry Anti-Patterns
 
 ### ❌ Manual Collection Management
-
 ```ts
 // BAD - Manual item tracking
-const items = ref(new Map<string, Item>());
+const items = ref(new Map<string, Item>())
 
 const register = (item: Item) => {
-  items.value.set(item.id, item);
-};
+  items.value.set(item.id, item)
+}
 
 const unregister = (id: string) => {
-  items.value.delete(id);
-};
+  items.value.delete(id)
+}
 
 // Problems:
 // - Manual lifecycle management
@@ -301,22 +294,21 @@ const unregister = (id: string) => {
 
 ```ts
 // GOOD - Use registry
-const registry = createRegistry<Item>();
+const registry = createRegistry<Item>()
 
-// Auto-cleanup on component unmount
-registry.register({ id: "item1", value: item });
+const ticket = registry.register({ id: 'item1', value: item })
+onBeforeUnmount(() => ticket.unregister())
 ```
 
 ## Performance Anti-Patterns
 
 ### ❌ Recreating Composables
-
 ```ts
 // BAD - Creating composables inside computed/watch
 const count = computed(() => {
-  const selection = createSelection(); // New instance every time!
-  return selection.selected.value.size;
-});
+  const selection = createSelection() // New instance every time!
+  return selection.selectedIds.size
+})
 
 // Problems:
 // - Creates new instances on every computation
@@ -327,25 +319,24 @@ const count = computed(() => {
 
 ```ts
 // GOOD - Create once, use many times
-const selection = createSelection();
-const selectedCount = computed(() => selection.selected.value.size);
+const selection = createSelection()
+const selectedCount = computed(() => selection.selectedIds.size)
 ```
 
 ### ❌ Not Using Provided Utilities
-
 ```ts
 // BAD - Manual deep merge
 const mergeObjects = (target: any, source: any) => {
   for (const key in source) {
-    if (typeof source[key] === "object" && source[key] !== null) {
-      target[key] = target[key] || {};
-      mergeObjects(target[key], source[key]);
+    if (typeof source[key] === 'object' && source[key] !== null) {
+      target[key] = target[key] || {}
+      mergeObjects(target[key], source[key])
     } else {
-      target[key] = source[key];
+      target[key] = source[key]
     }
   }
-  return target;
-};
+  return target
+}
 
 // Problems:
 // - Not prototype-pollution safe
@@ -356,42 +347,34 @@ const mergeObjects = (target: any, source: any) => {
 
 ```ts
 // GOOD - Use provided utility
-import { mergeDeep } from "@vuetify/v0/utilities";
-const result = mergeDeep(target, source); // Safe & optimized
+import { mergeDeep } from '@vuetify/v0/utilities'
+const result = mergeDeep(target, source) // Safe & optimized
 ```
 
 ## Component Anti-Patterns
 
-### ❌ Overriding Component Structure
-
-```ts
-// BAD - Breaking compound component patterns
+### ❌ Replacing compound parts with plain elements
+```vue
+<!-- BAD - a div and a button are not a tablist -->
 <Tabs.Root>
-  <div class="my-custom-wrapper">
-    <Tabs.List>
-      <!-- This breaks the component relationship -->
-    </Tabs.List>
+  <div>
+    <button>Overview</button>
   </div>
 </Tabs.Root>
-
-// Problems:
-// - Breaks ARIA relationships
-// - Loses keyboard navigation
-// - Breaks focus management
-// - Accessibility issues
 ```
 
-```ts
-// GOOD - Follow component structure
+A wrapper between `Tabs.Root` and `Tabs.List` does not break this. Context is provide/inject, and `aria-controls` links by id. Dropping `Tabs.List` and `Tabs.Item` does: no `tablist` or `tab` role, no arrow-key navigation.
+
+```vue
+<!-- GOOD -->
 <Tabs.Root>
   <Tabs.List class="my-custom-styles">
-    <!-- Keep proper structure, add styling -->
+    <Tabs.Item value="overview">Overview</Tabs.Item>
   </Tabs.List>
 </Tabs.Root>
 ```
 
 ### ❌ Not Using Provided Slots
-
 ```ts
 // BAD - Recreating component functionality
 <div class="my-dialog" v-if="open">
@@ -402,10 +385,9 @@ const result = mergeDeep(target, source); // Safe & optimized
 </div>
 
 // Problems:
+// - No dialog role
 // - No focus trap
-// - No ARIA attributes
-// - No keyboard handling
-// - No portal rendering
+// - No backdrop or escape-to-close
 // - Accessibility issues
 ```
 
@@ -436,7 +418,7 @@ When refactoring existing code:
 # Find manual selection arrays
 grep -r "ref<.*\[\]>" --include="*.vue" --include="*.ts"
 
-# Find manual provide/inject
+# Find manual provide/inject  
 grep -r "inject(" --include="*.vue" --include="*.ts"
 
 # Find window checks
@@ -452,11 +434,11 @@ grep -r "typeof window" --include="*.vue" --include="*.ts"
 ```ts
 // Wrong — sibling index is wrong by the time the registry updates
 onMounted(() => {
-  const ticket = single.register({ id, value });
-});
+  const ticket = single.register({ id, value })
+})
 
 // Right — register synchronously so index order matches DOM order
-const ticket = single.register({ id, value });
+const ticket = single.register({ id, value })
 ```
 
 Items registered in `onMounted` fire after all siblings have already registered and the parent has potentially already selected a default. This causes off-by-one indices, incorrect initial selection, and `useProxyRegistry` rendering in the wrong order.
@@ -467,10 +449,10 @@ Items registered in `onMounted` fire after all siblings have already registered 
 
 ```ts
 // Wrong — context may already be torn down by the time onUnmounted fires
-onUnmounted(() => single.unregister(ticket.id));
+onUnmounted(() => single.unregister(ticket.id))
 
 // Right — context is still reachable in onBeforeUnmount
-onBeforeUnmount(() => single.unregister(ticket.id));
+onBeforeUnmount(() => single.unregister(ticket.id))
 ```
 
 ---
@@ -479,13 +461,13 @@ onBeforeUnmount(() => single.unregister(ticket.id));
 
 ```ts
 // Wrong — ambiguous, may collide with other libraries
-export const [useRoot, provideRoot] = createContext("accordion");
+export const [useRoot, provideRoot] = createContext('accordion')
 
 // Right — namespaced with colon separator
-export const [useRoot, provideRoot] = createContext("v0:accordion");
+export const [useRoot, provideRoot] = createContext('v0:accordion')
 ```
 
-Keys without `:` violate v0's §9.3 contract and will throw in strict mode.
+A key without `:` warns in development. It does not throw.
 
 ---
 
@@ -493,10 +475,10 @@ Keys without `:` violate v0's §9.3 contract and will throw in strict mode.
 
 ```ts
 // Wrong — creates a new registry on every reactive update
-const group = computed(() => createGroup());
+const group = computed(() => createGroup())
 
 // Right — call composables once at setup time
-const group = createGroup();
+const group = createGroup()
 ```
 
 Composables set up their own internal reactive state on creation. Calling them inside `computed` or `watch` creates orphaned instances that accumulate on every re-run and are never cleaned up.
@@ -506,13 +488,13 @@ Composables set up their own internal reactive state on creation. Calling them i
 ### Pass props as getters into composables
 
 ```ts
-const { gap } = defineProps<{ gap?: number }>();
+const { gap } = defineProps<{ gap?: number }>()
 
 // Wrong — captures gap at setup time; prop changes are ignored
-createOverflow({ gap });
+createOverflow({ gap })
 
 // Right — getter re-reads the current prop value on every recompute
-createOverflow({ gap: () => gap });
+createOverflow({ gap: () => gap })
 ```
 
 Any composable option typed as `MaybeRefOrGetter<T>` must receive a getter, not a destructured value.

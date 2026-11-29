@@ -21,19 +21,19 @@ An accordion with single-open behavior built on `createSingle`.
 
 ```ts
 // AccordionRoot.vue — script lang="ts" (top of dual-script SFC)
-import { createContext } from "@vuetify/v0";
-import type { SingleContext } from "@vuetify/v0";
+import { createContext } from '@vuetify/v0'
+import type { SingleContext } from '@vuetify/v0'
 
 export interface AccordionContext {
-  single: SingleContext;
+  single: SingleContext
 }
 
 // [useAccordionRoot, provideAccordionRoot] — the DI pair
-export const [useAccordionRoot, provideAccordionRoot] = createContext<AccordionContext>("v0:accordion");
+export const [useAccordionRoot, provideAccordionRoot] =
+  createContext<AccordionContext>('v0:accordion')
 ```
 
 Key rules:
-
 - Key must contain `:` — `v0:accordion`, not `accordion` (§9.3)
 - Use `createContext`, never raw `provide`/`inject` (§6.5)
 - Export the `use*` function so sub-components can import it
@@ -45,25 +45,28 @@ Key rules:
 ```vue
 <!-- AccordionRoot.vue -->
 <script lang="ts">
-import { createContext } from "@vuetify/v0";
-import type { SingleContext } from "@vuetify/v0";
+import { createContext } from '@vuetify/v0'
+import type { SingleContext } from '@vuetify/v0'
 
 export interface AccordionContext {
-  single: SingleContext;
+  single: SingleContext
 }
 
-export const [useAccordionRoot, provideAccordionRoot] = createContext<AccordionContext>("v0:accordion");
+export const [useAccordionRoot, provideAccordionRoot] =
+  createContext<AccordionContext>('v0:accordion')
 </script>
 
 <script setup lang="ts">
-import { createSingle } from "@vuetify/v0";
+import { createSingle } from '@vuetify/v0'
 
-const { mandatory = true } = defineProps<{ mandatory?: boolean | "force" }>();
+const { mandatory = false } = defineProps<{
+  mandatory?: boolean | 'force'
+}>()
 
-const single = createSingle({ mandatory });
+const single = createSingle({ mandatory: () => mandatory })
 
 // Provide state to all descendants
-provideAccordionRoot({ single });
+provideAccordionRoot({ single })
 </script>
 
 <template>
@@ -80,35 +83,38 @@ provideAccordionRoot({ single });
 ```vue
 <!-- AccordionItem.vue -->
 <script setup lang="ts">
-import { onBeforeUnmount } from "vue";
-import { useAccordionRoot } from "./AccordionRoot.vue";
+import { onBeforeUnmount } from 'vue'
+import { useAccordionRoot } from './AccordionRoot.vue'
 
-const { id, value } = defineProps<{ id: string; value: string }>();
+const { id, value } = defineProps<{
+  id: string
+  value: string
+}>()
 
 // Consume parent context — throws a descriptive error if used outside Root
-const { single } = useAccordionRoot();
+const { single } = useAccordionRoot()
 
 // Register in setup, not onMounted — so sibling index is correct before DOM paint (§6.8)
-const ticket = single.register({ id, value });
+const ticket = single.register({ id, value })
 
 // onBeforeUnmount, not onUnmounted — context is still reachable here (§7.3)
-onBeforeUnmount(() => single.unregister(ticket.id));
+onBeforeUnmount(() => single.unregister(ticket.id))
 </script>
 
 <template>
   <div>
     <button
       :id="`accordion-trigger-${id}`"
-      :aria-expanded="single.isSelected(id)"
+      :aria-expanded="single.selected(id)"
       :aria-controls="`accordion-panel-${id}`"
-      :data-state="single.isSelected(id) ? 'open' : 'closed'"
+      :data-state="single.selected(id) ? 'open' : 'closed'"
       @click="single.toggle(id)"
     >
       <slot name="trigger" />
     </button>
 
     <div
-      v-if="single.isSelected(id)"
+      v-if="single.selected(id)"
       :id="`accordion-panel-${id}`"
       role="region"
       :aria-labelledby="`accordion-trigger-${id}`"
@@ -148,12 +154,12 @@ When the Root needs to react to which children are registered (e.g. to render a 
 ```vue
 <!-- TabsRoot.vue (setup script) -->
 <script setup lang="ts">
-import { createSingle, useProxyRegistry } from "@vuetify/v0";
+import { createSingle, useProxyRegistry } from '@vuetify/v0'
 
-const single = createSingle({ mandatory: "force" });
+const single = createSingle({ mandatory: 'force', events: true })
 
-// Reactive view of the registry — updates when children mount/unmount
-const proxy = useProxyRegistry(single.registry, { events: true });
+// Reactive view of the registry. `events: true` belongs on the registry.
+const proxy = useProxyRegistry(single)
 </script>
 
 <template>
@@ -162,7 +168,7 @@ const proxy = useProxyRegistry(single.registry, { events: true });
     <button
       v-for="item in proxy.values"
       :key="item.id"
-      :data-selected="single.isSelected(item.id) || undefined"
+      :data-selected="single.selected(item.id) || undefined"
       @click="single.select(item.id)"
     >
       {{ item.value }}
@@ -196,13 +202,13 @@ Exception: use `v-if` when the child is structurally absent (never mounted yet, 
 When passing a component prop into a composable option, always wrap it as a getter — never pass the destructured value directly:
 
 ```ts
-const { gap } = defineProps<{ gap?: number }>();
+const { gap } = defineProps<{ gap?: number }>()
 
 // Wrong — captures gap at setup time, prop changes never propagate
-createOverflow({ gap });
+createOverflow({ gap })
 
 // Right — getter re-reads the prop on every recompute
-createOverflow({ gap: () => gap });
+createOverflow({ gap: () => gap })
 ```
 
 This applies to any composable option typed as `MaybeRefOrGetter<T>`. See §4.3.
