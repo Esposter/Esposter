@@ -105,6 +105,34 @@ describe(sanitizeHtml, () => {
     expect(sanitizeHtml(`${"<div>".repeat(300)}x`)).toBe(`${"<div>".repeat(257)}${"</div>".repeat(257)}`);
   });
 
+  // sanitize-html#10: a paragraph whose text sits in a child element was collapsed as empty
+  test("#10: a paragraph whose text sits in a child element is kept with it", () => {
+    expect.hasAssertions();
+
+    expect(sanitizeHtml(`<p><span>sss</span></p>`)).toBe(`<p><span>sss</span></p>`);
+  });
+
+  // sanitize-html#19: an unquoted attribute value holding double quotes was read as several attributes
+  test("#19: an unquoted attribute value holding double quotes stays one escaped attribute", () => {
+    expect.hasAssertions();
+
+    expect(
+      sanitizeHtml(`<IMG SRC= onmouseover="alert('XSS');">`, {
+        allowedAttributes: { img: ["src"] },
+        allowedTags: ["img"],
+      }),
+    ).toBe(`<img src="onmouseover=&quot;alert('XSS');&quot;">`);
+  });
+
+  // sanitize-html#39: an allowed tag with no attribute rule threw on an attribute it carried
+  test("#39: an allowed tag with no attribute rule keeps its text and drops its attributes, without throwing", () => {
+    expect.hasAssertions();
+
+    expect(sanitizeHtml(`<span title="sss">sss</span>`, { allowedAttributes: { a: ["href"] } })).toBe(
+      "<span>sss</span>",
+    );
+  });
+
   test("#77: a paragraph left open at the end of a nested textarea is closed in the output", () => {
     expect.hasAssertions();
 

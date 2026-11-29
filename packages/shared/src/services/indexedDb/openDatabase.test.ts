@@ -271,7 +271,20 @@ describe(openDatabase, () => {
     database.close();
   });
 
-  test("loads without an indexedDB global, since nothing reads it at import", async () => {
+  // jakearchibald/idb#115: a detached .then left a rejected open that no caller could catch
+  test("#115 a failed open rejects the promise its caller holds", async () => {
+    expect.hasAssertions();
+
+    const database = await openDatabase<Schema>("rejects", 2);
+    database.close();
+
+    await expect(openTestDatabase("rejects")).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[VersionError: An attempt was made to open a database using a lower version than the existing version.]`,
+    );
+  });
+
+  // jakearchibald/idb#44: the Node entry's stubs returned rejected promises, which a service worker mock left unhandled
+  test("#44 loads without an indexedDB global, since nothing reads it at import", async () => {
     expect.hasAssertions();
 
     vi.resetModules();
