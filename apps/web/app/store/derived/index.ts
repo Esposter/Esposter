@@ -6,19 +6,10 @@ import type { PendingPredictions } from "#src/models/derived/PendingPredictions"
 import type { PostDerivedFields } from "#src/models/derived/PostDerivedFields";
 
 import { MAX_DERIVED_FIELDS_KEYS_PER_READ } from "#shared/models/db/derived/ReadDerivedFieldsInput";
+import { applyPrediction } from "#src/services/derived/applyPrediction";
 import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { createBatchedRefresh } from "#src/services/shared/createBatchedRefresh";
 import { chunk, getSynchronizedFunction, settleAll } from "@esposter/shared";
-
-const applyPrediction = (
-  values: Partial<PostDerivedFields> | undefined,
-  { change, field }: DerivedFieldPrediction,
-): Partial<PostDerivedFields> | undefined => {
-  if ("value" in change) return { ...values, [field]: change.value };
-
-  const held = values?.[field];
-  return values && typeof held === "number" ? { ...values, [field]: held + change.by } : values;
-};
 
 // The one owner of the values the server derives on rows, by table and row id. A value is held at its row's version,
 // Since a derived value moves in the write that raises that version, and a read that answers at an older version does
@@ -90,15 +81,5 @@ export const useDerivedStore = defineStore("derived", () => {
     arriveCounts(postCounts);
     refreshDerivedInBackground(postCounts.map(({ id }) => id));
   };
-  return {
-    arriveCounts,
-    arriveDerived,
-    getDerived,
-    getHeldDerived,
-    predict,
-    refreshDerived,
-    refreshDerivedInBackground,
-    settle,
-    takeCounts,
-  };
+  return { arriveDerived, getDerived, getHeldDerived, predict, refreshDerivedInBackground, settle, takeCounts };
 });

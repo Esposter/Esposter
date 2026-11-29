@@ -4,6 +4,7 @@ import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
 import { MAX_DERIVED_FIELDS_KEYS_PER_READ } from "#shared/models/db/derived/ReadDerivedFieldsInput";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDerivedStore } from "#src/store/derived/index";
+import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
 
@@ -23,9 +24,10 @@ describe(useDerivedStore, () => {
     trpcMsw.derived.readFields.query(({ input }) => readFields(input.keys));
     const postIds = Array.from({ length: MAX_DERIVED_FIELDS_KEYS_PER_READ + 1 }, () => v7());
     const derivedStore = useDerivedStore();
-    const { refreshDerived } = derivedStore;
+    const { refreshDerivedInBackground } = derivedStore;
 
-    await refreshDerived(postIds);
+    refreshDerivedInBackground(postIds);
+    await waitForSynchronizedFunctions();
 
     expect(readFields.mock.calls.map(([keysChunk]) => keysChunk.length)).toStrictEqual([
       MAX_DERIVED_FIELDS_KEYS_PER_READ,
