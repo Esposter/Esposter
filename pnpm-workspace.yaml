@@ -137,7 +137,7 @@ catalog:
   link-preview-js: ^6.0.0
   linkifyjs: ^4.4.0
   lowlight: ^3.3.0
-  lru-cache: ^11.5.3
+  lru-cache: ^11.5.4
   marked: ^18.3.0
   mime-db: ^1.54.0
   miniflare: 5.20261127.0-beta
