@@ -164,4 +164,32 @@ describe(useHostedAssetsPreload, () => {
     expect(status.value).toBe(HostedAssetPreloadStatus.Failed);
     await expect(listHeldHostedAssetUrls(cache)).resolves.toStrictEqual(new Set([staleUrl]));
   });
+
+  // A cancelled download is not a failed one, and holds nothing it did not finish, so the page can show it as stopped
+  test("a download its signal aborts goes idle and holds nothing", async () => {
+    expect.hasAssertions();
+
+    vi.stubGlobal("caches", { open: () => Promise.resolve(createMockCache()) });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>(
+        (_input, init) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => {
+              reject(new Error(" "));
+            });
+          }),
+      ),
+    );
+    const onHeld = vi.fn<() => void>();
+    const { preload, status } = useHostedAssetsPreload(() => Promise.resolve(set), onHeld);
+    const controller = new AbortController();
+    const run = preload(controller.signal);
+    controller.abort();
+    await vi.runAllTimersAsync();
+    await run;
+
+    expect(status.value).toBe(HostedAssetPreloadStatus.Idle);
+    expect(onHeld).not.toHaveBeenCalled();
+  });
 });
