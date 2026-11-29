@@ -1,11 +1,11 @@
 import { linkFormatterDependencies } from "#src/services/format/linkFormatterDependencies.test";
 import { HOOKS_PATH } from "#src/services/setup/constants";
 import { OXFMT_CONFIGURATION_FILE, REPOSITORY_ROOT, VITE_CONFIGURATION_FILE } from "#src/services/shared/constants";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { execFileSync } from "@esposter/shared-node/child-process";
-import { copyFileSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "vitest";
 
 const runGit = (root: string, args: string[]): string =>
   execFileSync("git", ["-c", "commit.gpgsign=false", ...args], { cwd: root, encoding: "utf8" });
@@ -18,20 +18,17 @@ const getComponent = (script: string, template: string) =>
 describe("pre-commit hook", () => {
   const FILE_NAME = "module.ts";
   const HOOKS_DIRECTORY = join(REPOSITORY_ROOT, HOOKS_PATH);
+  const getRoot = setupTemporaryRoot("pre-commit-hook-");
   let root: string;
 
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), "pre-commit-hook-")));
+    root = getRoot();
     runGit(root, ["init", "--quiet"]);
     runGit(root, ["config", "user.email", "hook@example.com"]);
     runGit(root, ["config", "user.name", "Hook"]);
     runGit(root, ["config", "core.hooksPath", HOOKS_DIRECTORY]);
     copyFileSync(join(REPOSITORY_ROOT, OXFMT_CONFIGURATION_FILE), join(root, OXFMT_CONFIGURATION_FILE));
     linkFormatterDependencies(root);
-  });
-
-  afterEach(() => {
-    rmSync(root, { force: true, recursive: true });
   });
 
   test("a commit of a partly staged file takes the staged hunk formatted and leaves the unstaged hunk out", () => {

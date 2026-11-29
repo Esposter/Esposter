@@ -26,8 +26,9 @@ describe("benchmarkReporter", () => {
   const REPORTER_PACKAGE_NAME = "@esposter/shared-node";
   // Discovered from the bench files themselves rather than listed: a listed set stops covering the package that
   // Adds its first bench after this was written, which is one of the two ways the invariant breaks.
-  const BENCHING_PACKAGE_PATHS = readWorkspacePackageDirectories(REPOSITORY_ROOT).filter(
-    (packagePath) => readSweepFilePaths(`${packagePath}/**/*.bench.ts`).length > 0,
+  const BENCH_FILE_PATHS = readSweepFilePaths("**/*.bench.ts");
+  const BENCHING_PACKAGE_PATHS = readWorkspacePackageDirectories(REPOSITORY_ROOT).filter((packagePath) =>
+    BENCH_FILE_PATHS.some((filePath) => filePath.startsWith(`${packagePath}/`)),
   );
   // The other way, and the one that has already happened: the root owns no bench file, so nothing about the tree
   // Points at it — yet 🏎️ Bench starts its `vitest bench --run` here, which makes the root a run directory with
