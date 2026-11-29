@@ -20,9 +20,9 @@ interface Props {
 // A trigger and the panel it opens: a menu's shape for content that is not a list of actions, such as links grouped
 // Under headings. What a call site passes goes to the trigger, which opens the panel natively through its popover
 // Target, so a second click on it closes the panel rather than light-dismissing it and opening it again
-// @TODO: no upstream issue — ubugeeei-prod/vize: `strictComponentAttrs` reads `$attrs` as forwarded when it is bound
-// Or spread, not when `mergeProps` takes it, so the trigger's leading `...$attrs` types the call site's attributes as
-// The button's. `mergeProps` writes every key it holds anyway
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14056 — `strictComponentAttrs` reads `$attrs` as forwarded when
+// It is bound or spread, not when `mergeProps` takes it, so the trigger's leading `...$attrs` types the call site's
+// Attributes as the button's. `mergeProps` writes every key it holds anyway
 defineOptions({ inheritAttrs: false });
 defineSlots<{
   default: (props: { close: () => void }) => VNode;

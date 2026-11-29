@@ -56,7 +56,7 @@ export const nonVitestModules: NonNullable<NuxtConfig["modules"]> = [
   UNPLUGIN_PWA_NUXT_MODULE_PATH,
 ];
 // Allowlist instead of subtract: add a module to the Vitest branch only when a test needs it (then re-run).
-// @TODO: no upstream issue — ubugeeei-prod/vize: `@vizejs/nuxt` gives a component's module the id
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14055 — `@vizejs/nuxt` gives a component's module the id
 // `<file>.vue?vue&vize`, so `nuxt:component-name-plugin` and unhead's `useSeoMeta` transform skip it; the Vize module
 // Joins this branch once both see the plain path, and the app's `typescript` dev dependency goes with
 // `@vue/compiler-sfc`

@@ -17,9 +17,9 @@ interface Props {
   variant?: UiButtonVariant | undefined;
 }
 // The tooltip renders no element of its own, so what a call site passes goes to the button
-// @TODO: no upstream issue — ubugeeei-prod/vize: `strictComponentAttrs` reads `$attrs` as forwarded when it is bound
-// Or spread, not when `mergeProps` takes it, so the trigger's leading `...$attrs` types the call site's attributes as
-// The button's. `mergeProps` writes every key it holds anyway
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14056 — `strictComponentAttrs` reads `$attrs` as forwarded when
+// It is bound or spread, not when `mergeProps` takes it, so the trigger's leading `...$attrs` types the call site's
+// Attributes as the button's. `mergeProps` writes every key it holds anyway
 defineOptions({ inheritAttrs: false });
 defineProps<Props>();
 </script>
