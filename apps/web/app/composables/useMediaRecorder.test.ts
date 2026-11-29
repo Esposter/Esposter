@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-/* oxlint-disable typescript/no-floating-promises -- the device never answers, so no start settles to await */
 import { useMediaRecorder } from "#src/composables/useMediaRecorder";
+import { flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -20,14 +20,16 @@ describe(useMediaRecorder, () => {
     vi.unstubAllGlobals();
   });
 
-  // The device is still being asked for, so there is no recorder to read a state from. A second start must wait for the
-  // First rather than open a second stream
-  test("a start made while the first still waits on the device asks for no second stream", () => {
+  // The device is still being asked for, so there is no recorder to read a state from. A second start is dropped rather
+  // Than opening a second stream, and the first is refused so the write it made settles before the test ends
+  test("a start made while the first still waits on the device asks for no second stream", async () => {
     expect.hasAssertions();
 
+    getUserMedia.mockRejectedValueOnce(new DOMException("", "NotAllowedError"));
     const { start } = useMediaRecorder();
     start();
     start();
+    await flushPromises();
 
     expect(getUserMedia).toHaveBeenCalledTimes(1);
   });

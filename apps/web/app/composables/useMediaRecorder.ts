@@ -1,6 +1,6 @@
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useAlertStore } from "#src/store/alert";
-import { getResultAsync, noop, withFinalizerAsync } from "@esposter/shared";
+import { getResultAsync, noop } from "@esposter/shared";
 
 interface UseMediaRecorderOptions {
   constraints?: MaybeRefOrGetter<MediaStreamConstraints>;
@@ -20,6 +20,7 @@ export const useMediaRecorder = ({ constraints = {}, onError, onStart, onStop }:
     stop: stopStream,
     stream,
   } = useUserMedia({ constraints: computed(() => toValue(constraints)) });
+  const { executeBackgroundMutation } = useMutation();
   // MediaRecorder has no change event, so its imperative state is mirrored into a ref on each lifecycle event.
   const state = ref<RecordingState>();
   const setupMediaRecorder = (newMediaRecorder: MediaRecorder) => {
@@ -38,14 +39,12 @@ export const useMediaRecorder = ({ constraints = {}, onError, onStart, onStop }:
     newMediaRecorder.onerror = onLifecycle(onError);
   };
 
-  // Held across the device's await, since no recorder exists to read the state of until the stream is in hand.
-  // Once the recorder is made, a start reads its own state, not the mirror that lands on the lifecycle event
-  let isStarting = false;
-  const start = async () => {
-    if (isStarting || (mediaRecorder.value && mediaRecorder.value.state !== "inactive")) return;
+  // Until the device's stream is in hand there is no recorder to read a state from, so a start made meanwhile
+  // Is dropped by the exclusive write. Once the recorder is made, a start reads its own state, not the lifecycle mirror
+  const start = () => {
+    if (mediaRecorder.value && mediaRecorder.value.state !== "inactive") return;
     else if (isSupported.value) {
-      isStarting = true;
-      await withFinalizerAsync(
+      executeBackgroundMutation(
         async () => {
           data.value = [];
           // Release any lingering stream so useUserMedia re-requests a fresh one.
@@ -64,9 +63,7 @@ export const useMediaRecorder = ({ constraints = {}, onError, onStart, onStop }:
           mediaRecorder.value = newMediaRecorder;
           newMediaRecorder.start();
         },
-        () => {
-          isStarting = false;
-        },
+        { isExclusive: true, key: "recording", onError: console.error },
       );
     } else createAlert("Media devices API is not supported in this environment.", "error");
   };
