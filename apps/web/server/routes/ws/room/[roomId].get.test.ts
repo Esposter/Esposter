@@ -1,8 +1,8 @@
 import type { db } from "#server/db/index";
-import type { RequestEvent } from "nuxt/server";
 
 import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
 import { createSessionPayload } from "#server/routes/ws/createSessionPayload.test";
+import { createSocketEvent } from "#server/routes/ws/createSocketEvent.test";
 import roomSocket from "#server/routes/ws/room/[roomId].get";
 import { readSession } from "#server/services/auth/readSession";
 import { assertIsMember } from "#server/services/room/assertIsMember";
@@ -12,6 +12,8 @@ import { describe, expect, test, vi } from "vitest";
 vi.mock(import("#server/db/index"), () => ({ db: {} as unknown as typeof db }));
 vi.mock(import("#server/services/auth/readSession"), () => ({ readSession: vi.fn<typeof readSession>() }));
 vi.mock(import("#server/services/room/assertIsMember"), () => ({ assertIsMember: vi.fn<typeof assertIsMember>() }));
+
+const roomId = "11111111-1111-7111-8111-111111111111";
 
 describe("ws/room/[roomId]", () => {
   test("refuses a socket with no session", async () => {
@@ -37,19 +39,11 @@ describe("ws/room/[roomId]", () => {
     roomObjectCalls.length = 0;
     await roomSocket(createEvent());
 
-    expect(roomObjectCalls.map(({ method, roomId }) => ({ method, roomId }))).toStrictEqual([
-      { method: "fetch", roomId: "11111111-1111-7111-8111-111111111111" },
+    expect(roomObjectCalls.map((call) => ({ method: call.method, roomId: call.roomId }))).toStrictEqual([
+      { method: "fetch", roomId },
     ]);
   });
 });
 
-const createEvent = () => {
-  const url =
-    "https://esposter.com/ws/room/11111111-1111-7111-8111-111111111111?deviceId=33333333-3333-7333-8333-333333333333";
-  return {
-    context: { params: { roomId: "11111111-1111-7111-8111-111111111111" } },
-    req: new Request(url, { headers: { Upgrade: "websocket" } }),
-    res: { headers: new Headers() },
-    url: new URL(url),
-  } as unknown as RequestEvent;
-};
+const createEvent = () =>
+  createSocketEvent(`https://esposter.com/ws/room/${roomId}?deviceId=33333333-3333-7333-8333-333333333333`, { roomId });

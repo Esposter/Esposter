@@ -1,9 +1,9 @@
 import type { db } from "#server/db/index";
-import type { RequestEvent } from "nuxt/server";
 
 import { callObjectCalls } from "#server/composables/realtime/useCallObject.test";
 import callSocket from "#server/routes/ws/call/[callSessionId].get";
 import { createSessionPayload } from "#server/routes/ws/createSessionPayload.test";
+import { createSocketEvent } from "#server/routes/ws/createSocketEvent.test";
 import { readSession } from "#server/services/auth/readSession";
 import { checkIsCallConnectionAdmitted } from "#server/services/message/call/checkIsCallConnectionAdmitted";
 import { describe, expect, test, vi } from "vitest";
@@ -11,8 +11,10 @@ import { describe, expect, test, vi } from "vitest";
 vi.mock(import("#server/db/index"), () => ({ db: {} }) as unknown as Partial<{ db: typeof db }>);
 vi.mock(import("#server/services/auth/readSession"), () => ({ readSession: vi.fn<typeof readSession>() }));
 vi.mock(import("#server/services/message/call/checkIsCallConnectionAdmitted"), () => ({
-  checkIsCallConnectionAdmitted: vi.fn<(...args: unknown[]) => Promise<boolean>>(),
+  checkIsCallConnectionAdmitted: vi.fn<typeof checkIsCallConnectionAdmitted>(),
 }));
+
+const callSessionId = "abcdefghijkl";
 
 describe("ws/call/[callSessionId]", () => {
   test("refuses a socket with no session", async () => {
@@ -38,18 +40,13 @@ describe("ws/call/[callSessionId]", () => {
     callObjectCalls.length = 0;
     await callSocket(createEvent());
 
-    expect(callObjectCalls.map(({ callSessionId, method }) => ({ callSessionId, method }))).toStrictEqual([
-      { callSessionId: "abcdefghijkl", method: "fetch" },
+    expect(callObjectCalls.map((call) => ({ callSessionId: call.callSessionId, method: call.method }))).toStrictEqual([
+      { callSessionId, method: "fetch" },
     ]);
   });
 });
 
-const createEvent = () => {
-  const url = "https://esposter.com/ws/call/abcdefghijkl?deviceId=33333333-3333-7333-8333-333333333333";
-  return {
-    context: { params: { callSessionId: "abcdefghijkl" } },
-    req: new Request(url, { headers: { Upgrade: "websocket" } }),
-    res: { headers: new Headers() },
-    url: new URL(url),
-  } as unknown as RequestEvent;
-};
+const createEvent = () =>
+  createSocketEvent(`https://esposter.com/ws/call/${callSessionId}?deviceId=33333333-3333-7333-8333-333333333333`, {
+    callSessionId,
+  });
