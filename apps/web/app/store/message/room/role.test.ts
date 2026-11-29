@@ -24,8 +24,8 @@ const removed = <TRow extends { deletedAt: Date | null; version: number }>(row: 
 describe(useRoleStore, () => {
   const roomId = v7();
   const { trpcMsw } = setupMswTrpc();
-  const first = createRoomRole({ name: "name", position: 1, roomId });
-  const second = createRoomRole({ name: "name", position: 2, roomId });
+  const firstRole = createRoomRole({ name: "name", position: 1, roomId });
+  const secondRole = createRoomRole({ name: "name", position: 2, roomId });
 
   // Every role is its own target, so a settings panel's writes overlap and a rejected edit leaves only its own role as
   // It was
@@ -35,15 +35,15 @@ describe(useRoleStore, () => {
     trpcMsw.role.updateRole.mutation(() => {
       throw TEST_TRPC_ERROR;
     });
-    trpcMsw.role.deleteRole.mutation(() => removed(second));
+    trpcMsw.role.deleteRole.mutation(() => removed(secondRole));
     const roleStore = useRoleStore();
     const { arriveRoomRoles, deleteRole, getRoles, updateRole } = roleStore;
-    arriveRoomRoles([first, second]);
-    updateRole({ id: first.id, name: "renamed", roomId });
-    deleteRole({ id: second.id, roomId });
+    arriveRoomRoles([firstRole, secondRole]);
+    updateRole({ id: firstRole.id, name: "renamed", roomId });
+    deleteRole({ id: secondRole.id, roomId });
     await flushPromises();
 
-    expect(getRoles(roomId)).toStrictEqual([first]);
+    expect(getRoles(roomId)).toStrictEqual([firstRole]);
   });
 
   // A deletion that is rejected leaves its role listed, where the server still holds it
@@ -51,18 +51,18 @@ describe(useRoleStore, () => {
     expect.hasAssertions();
 
     trpcMsw.role.deleteRole.mutation(({ input: { id } }) => {
-      if (id === first.id) throw TEST_TRPC_ERROR;
+      if (id === firstRole.id) throw TEST_TRPC_ERROR;
 
-      return removed(second);
+      return removed(secondRole);
     });
     const roleStore = useRoleStore();
     const { arriveRoomRoles, deleteRole, getRoles } = roleStore;
-    arriveRoomRoles([first, second]);
-    deleteRole({ id: first.id, roomId });
-    deleteRole({ id: second.id, roomId });
+    arriveRoomRoles([firstRole, secondRole]);
+    deleteRole({ id: firstRole.id, roomId });
+    deleteRole({ id: secondRole.id, roomId });
     await flushPromises();
 
-    expect(getRoles(roomId)).toStrictEqual([first]);
+    expect(getRoles(roomId)).toStrictEqual([firstRole]);
   });
 
   // An edit and a deletion of one role share its target, and both are rejected, so the role is listed as the server
@@ -78,12 +78,12 @@ describe(useRoleStore, () => {
     });
     const roleStore = useRoleStore();
     const { arriveRoomRoles, deleteRole, getRoles, updateRole } = roleStore;
-    arriveRoomRoles([first, second]);
-    updateRole({ id: first.id, name: "renamed", roomId });
-    deleteRole({ id: first.id, roomId });
+    arriveRoomRoles([firstRole, secondRole]);
+    updateRole({ id: firstRole.id, name: "renamed", roomId });
+    deleteRole({ id: firstRole.id, roomId });
     await flushPromises();
 
-    expect(getRoles(roomId)).toStrictEqual([second, first]);
+    expect(getRoles(roomId)).toStrictEqual([secondRole, firstRole]);
   });
 
   // A member's roles are written through per-role targets, so an assignment and a revocation for the same member run
@@ -93,7 +93,7 @@ describe(useRoleStore, () => {
 
     const userId = v7();
     trpcMsw.role.revokeRole.mutation(({ ctx, input: { roleId }, path }) => {
-      if (roleId === first.id) throw TEST_TRPC_ERROR;
+      if (roleId === firstRole.id) throw TEST_TRPC_ERROR;
 
       appendRowVersions(ctx.responseHeaders, path, [
         { key: { roleId, roomId, userId }, table: getTableName(usersToRoomRolesInMessage), version: 1 },
@@ -104,13 +104,13 @@ describe(useRoleStore, () => {
     });
     const roleStore = useRoleStore();
     const { getMemberRoles, revokeRole } = roleStore;
-    serveMemberRoles(trpcMsw, roomId, userId, [first, second]);
+    serveMemberRoles(trpcMsw, roomId, userId, [firstRole, secondRole]);
     await useReadMemberRoles()({ roomId, userIds: [userId] });
-    revokeRole({ roleId: first.id, roomId, userId });
-    revokeRole({ roleId: second.id, roomId, userId });
+    revokeRole({ roleId: firstRole.id, roomId, userId });
+    revokeRole({ roleId: secondRole.id, roomId, userId });
     await flushPromises();
 
-    expect(getMemberRoles(roomId, userId)).toStrictEqual([first]);
+    expect(getMemberRoles(roomId, userId)).toStrictEqual([firstRole]);
   });
 
   // The same pair on one member's role: an assignment that is rejected and a revocation of that role that is rejected
@@ -127,9 +127,9 @@ describe(useRoleStore, () => {
     });
     const roleStore = useRoleStore();
     const { arriveRoomRoles, assignRole, getMemberRoles, revokeRole } = roleStore;
-    arriveRoomRoles([first, second]);
-    assignRole({ roleId: first.id, roomId, userId });
-    revokeRole({ roleId: first.id, roomId, userId });
+    arriveRoomRoles([firstRole, secondRole]);
+    assignRole({ roleId: firstRole.id, roomId, userId });
+    revokeRole({ roleId: firstRole.id, roomId, userId });
     await flushPromises();
 
     expect(getMemberRoles(roomId, userId)).toStrictEqual([]);
@@ -144,8 +144,8 @@ describe(useRoleStore, () => {
     const memberRole = (isRevoked: boolean) => ({
       createdAt: new Date(0),
       deletedAt: isRevoked ? new Date(0) : null,
-      role: first,
-      roleId: first.id,
+      role: firstRole,
+      roleId: firstRole.id,
       roomId,
       updatedAt: new Date(0),
       userId,
@@ -158,14 +158,14 @@ describe(useRoleStore, () => {
     });
     trpcMsw.role.revokeRole.mutation(({ ctx, path }) => {
       appendRowVersions(ctx.responseHeaders, path, [
-        { key: { roleId: first.id, roomId, userId }, table: getTableName(usersToRoomRolesInMessage), version: 1 },
+        { key: { roleId: firstRole.id, roomId, userId }, table: getTableName(usersToRoomRolesInMessage), version: 1 },
       ]);
       return [memberRole(true)];
     });
     const roleStore = useRoleStore();
     const { getMemberRoles, revokeRole } = roleStore;
     const read = useReadMemberRoles()({ roomId, userIds: [userId] });
-    revokeRole({ roleId: first.id, roomId, userId });
+    revokeRole({ roleId: firstRole.id, roomId, userId });
     await flushPromises();
     releaseRead();
     await read;
@@ -180,12 +180,12 @@ describe(useRoleStore, () => {
 
     const otherRoomId = v7();
     const otherRole = createRoomRole({ name: "name", position: 1, roomId: otherRoomId });
-    trpcMsw.role.readRoles.query(({ input }) => (input.roomIds[0] === roomId ? [first] : [otherRole]));
+    trpcMsw.role.readRoles.query(({ input }) => (input.roomIds[0] === roomId ? [firstRole] : [otherRole]));
     const roleStore = useRoleStore();
     const { getRoles, readRoles } = roleStore;
     await readRoles({ roomIds: [roomId, otherRoomId] });
 
-    expect(getRoles(roomId)).toStrictEqual([first]);
+    expect(getRoles(roomId)).toStrictEqual([firstRole]);
     expect(getRoles(otherRoomId)).toStrictEqual([otherRole]);
   });
 
@@ -202,8 +202,8 @@ describe(useRoleStore, () => {
       return input.userIds.map((userId) => ({
         createdAt: new Date(0),
         deletedAt: null,
-        role: first,
-        roleId: first.id,
+        role: firstRole,
+        roleId: firstRole.id,
         roomId,
         updatedAt: new Date(0),
         userId,

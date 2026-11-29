@@ -92,7 +92,8 @@ export const useRealtimeStore = defineStore("message/room/realtime", () => {
   );
   // A speaker picked mid-call reaches the elements already on the page through the SDK, so an element attached later
   // Takes the picked output here rather than the system default
-  const setRemoteAudio = (key: string, identity: string, track: MediaStreamTrack | undefined) => {
+  const setRemoteAudio = (identity: string, source: RemoteAudioSource, track: MediaStreamTrack | undefined) => {
+    const key = getRemoteAudioKey(identity, source);
     remoteAudioElementMap.get(key)?.element.remove();
     remoteAudioElementMap.delete(key);
     if (!track) return;
@@ -112,11 +113,7 @@ export const useRealtimeStore = defineStore("message/room/realtime", () => {
     isScreenSharing: boolean,
     { audio, video }: { audio?: MediaStreamTrack; video?: MediaStreamTrack },
   ) => {
-    setRemoteAudio(
-      getRemoteAudioKey(identity, RemoteAudioSource.ScreenShare),
-      identity,
-      isScreenSharing ? audio : undefined,
-    );
+    setRemoteAudio(identity, RemoteAudioSource.ScreenShare, isScreenSharing ? audio : undefined);
     setRemoteScreenShareStream(identity, isScreenSharing && video ? new MediaStream([video]) : undefined);
   };
   const setActiveSpeaker = (identity: string | undefined) => {
@@ -167,18 +164,14 @@ export const useRealtimeStore = defineStore("message/room/realtime", () => {
     const identity = participant.customParticipantId;
     if (!identity) return;
     setRemoteAudio(
-      getRemoteAudioKey(identity, RemoteAudioSource.Microphone),
       identity,
+      RemoteAudioSource.Microphone,
       participant.audioEnabled ? participant.audioTrack : undefined,
     );
     setRemoteVideoStream(identity, participant.videoEnabled ? new MediaStream([participant.videoTrack]) : undefined);
     setRemoteScreenShare(identity, participant.screenShareEnabled, participant.screenShareTracks);
     participant.on("audioUpdate", ({ audioEnabled, audioTrack }) => {
-      setRemoteAudio(
-        getRemoteAudioKey(identity, RemoteAudioSource.Microphone),
-        identity,
-        audioEnabled ? audioTrack : undefined,
-      );
+      setRemoteAudio(identity, RemoteAudioSource.Microphone, audioEnabled ? audioTrack : undefined);
     });
     participant.on("videoUpdate", ({ videoEnabled, videoTrack }) => {
       setRemoteVideoStream(identity, videoEnabled ? new MediaStream([videoTrack]) : undefined);
@@ -189,7 +182,7 @@ export const useRealtimeStore = defineStore("message/room/realtime", () => {
   };
   const detachRemoteParticipant = ({ customParticipantId: identity }: RTKParticipant) => {
     if (!identity) return;
-    setRemoteAudio(getRemoteAudioKey(identity, RemoteAudioSource.Microphone), identity, undefined);
+    setRemoteAudio(identity, RemoteAudioSource.Microphone, undefined);
     setRemoteScreenShare(identity, false, {});
     setRemoteVideoStream(identity, undefined);
   };
@@ -348,7 +341,8 @@ export const useRealtimeStore = defineStore("message/room/realtime", () => {
   // It
   const setVirtualBackground = (virtualBackground: string) => {
     applyVirtualBackground(virtualBackground, () => {
-      updateUserSettings({ virtualBackground });
+      if (virtualBackground !== userSettingsStore.userSettings?.virtualBackground)
+        updateUserSettings({ virtualBackground });
     });
   };
   // Selecting a device just writes the persisted ref (via setActiveDevice); these watchers hand the pick to the

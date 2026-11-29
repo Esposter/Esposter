@@ -68,6 +68,7 @@ describe(useRealtimeStore, () => {
   };
   beforeEach(() => {
     useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userSettings.userId } } }));
+    vi.spyOn(RealtimeKitVideoBackgroundTransformer, "isSupported").mockReturnValue(true);
   });
 
   afterEach(() => {
@@ -80,16 +81,7 @@ describe(useRealtimeStore, () => {
   test("ends a virtual background read quietly when the camera switched off during the read", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(RealtimeKitVideoBackgroundTransformer, "isSupported").mockReturnValue(true);
-    type VideoMiddleware = Awaited<
-      ReturnType<RealtimeKitVideoBackgroundTransformer["createStaticBackgroundVideoMiddleware"]>
-    >;
-    const transformer = {
-      createStaticBackgroundVideoMiddleware: vi.fn<
-        RealtimeKitVideoBackgroundTransformer["createStaticBackgroundVideoMiddleware"]
-      >(() => Promise.resolve(vi.fn<VideoMiddleware>())),
-      destruct: vi.fn<RealtimeKitVideoBackgroundTransformer["destruct"]>(),
-    };
+    const transformer = createTransformer();
     vi.spyOn(RealtimeKitVideoBackgroundTransformer, "init").mockResolvedValue(
       transformer as unknown as RealtimeKitVideoBackgroundTransformer,
     );
@@ -121,7 +113,6 @@ describe(useRealtimeStore, () => {
   test("releases the transformer a superseded pick built", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(RealtimeKitVideoBackgroundTransformer, "isSupported").mockReturnValue(true);
     const firstTransformer = createTransformer();
     const secondTransformer = createTransformer();
     vi.spyOn(RealtimeKitVideoBackgroundTransformer, "init")
@@ -156,7 +147,6 @@ describe(useRealtimeStore, () => {
   test("releases the transformer a pick built when the pick fails", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(RealtimeKitVideoBackgroundTransformer, "isSupported").mockReturnValue(true);
     const transformer = createTransformer();
     vi.spyOn(RealtimeKitVideoBackgroundTransformer, "init").mockResolvedValue(
       transformer as unknown as RealtimeKitVideoBackgroundTransformer,
@@ -179,7 +169,6 @@ describe(useRealtimeStore, () => {
   test("does not save a virtual background the video refused", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(RealtimeKitVideoBackgroundTransformer, "isSupported").mockReturnValue(true);
     vi.spyOn(RealtimeKitVideoBackgroundTransformer, "init").mockResolvedValue(
       createTransformer() as unknown as RealtimeKitVideoBackgroundTransformer,
     );
@@ -212,7 +201,6 @@ describe(useRealtimeStore, () => {
   test("a camera starting again re-applies the saved background once a refused pick has taken it off the video", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(RealtimeKitVideoBackgroundTransformer, "isSupported").mockReturnValue(true);
     vi.spyOn(RealtimeKitVideoBackgroundTransformer, "init").mockResolvedValue(
       createTransformer() as unknown as RealtimeKitVideoBackgroundTransformer,
     );
@@ -244,7 +232,6 @@ describe(useRealtimeStore, () => {
   test("applies a pick only once the pick before it has finished applying", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(RealtimeKitVideoBackgroundTransformer, "isSupported").mockReturnValue(true);
     vi.spyOn(RealtimeKitVideoBackgroundTransformer, "init").mockResolvedValue(
       createTransformer() as unknown as RealtimeKitVideoBackgroundTransformer,
     );
@@ -356,18 +343,18 @@ describe(useRealtimeStore, () => {
   test("a kick from the meeting does not end the call, so the rejoin that follows still has it to rejoin", async () => {
     expect.hasAssertions();
 
-    const first = createMeeting();
-    const second = createMeeting();
+    const firstMeeting = createMeeting();
+    const secondMeeting = createMeeting();
     const init = vi
       .spyOn(RealtimeKitClient, "init")
-      .mockResolvedValueOnce(first.meeting as unknown as RealtimeKitClient)
-      .mockResolvedValueOnce(second.meeting as unknown as RealtimeKitClient);
+      .mockResolvedValueOnce(firstMeeting.meeting as unknown as RealtimeKitClient)
+      .mockResolvedValueOnce(secondMeeting.meeting as unknown as RealtimeKitClient);
     const realtimeStore = useRealtimeStore();
     const { connect, rejoin } = realtimeStore;
     const disconnectHandler = vi.fn<() => Promise<void>>();
     await connect(authToken, disconnectHandler, false);
 
-    first.meeting.self.emit("roomLeft", { state: "kicked" });
+    firstMeeting.meeting.self.emit("roomLeft", { state: "kicked" });
     rejoin(rejoinToken, false);
     await waitForSynchronizedFunctions();
 
@@ -398,23 +385,23 @@ describe(useRealtimeStore, () => {
     async (canPublishMicrophone) => {
       expect.hasAssertions();
 
-      const first = createMeeting();
-      const second = createMeeting();
+      const firstMeeting = createMeeting();
+      const secondMeeting = createMeeting();
       vi.spyOn(RealtimeKitClient, "init")
-        .mockResolvedValueOnce(first.meeting as unknown as RealtimeKitClient)
-        .mockResolvedValueOnce(second.meeting as unknown as RealtimeKitClient);
+        .mockResolvedValueOnce(firstMeeting.meeting as unknown as RealtimeKitClient)
+        .mockResolvedValueOnce(secondMeeting.meeting as unknown as RealtimeKitClient);
       const realtimeStore = useRealtimeStore();
       const { connect, rejoin, setCamera } = realtimeStore;
       await connect(authToken, vi.fn<() => Promise<void>>(), true);
-      Object.assign(first.meeting.self, { audioEnabled: true });
+      Object.assign(firstMeeting.meeting.self, { audioEnabled: true });
       await setCamera(true);
 
       rejoin(rejoinToken, canPublishMicrophone);
       await waitForSynchronizedFunctions();
 
-      expect(first.meeting.leave).toHaveBeenCalledExactlyOnceWith();
-      expect(second.meeting.self.enableAudio).toHaveBeenCalledTimes(canPublishMicrophone ? 1 : 0);
-      expect(second.meeting.self.enableVideo).toHaveBeenCalledExactlyOnceWith();
+      expect(firstMeeting.meeting.leave).toHaveBeenCalledExactlyOnceWith();
+      expect(secondMeeting.meeting.self.enableAudio).toHaveBeenCalledTimes(canPublishMicrophone ? 1 : 0);
+      expect(secondMeeting.meeting.self.enableVideo).toHaveBeenCalledExactlyOnceWith();
     },
   );
 });

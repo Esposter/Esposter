@@ -10,6 +10,7 @@ import { compareMemberNames } from "#src/services/message/member/compareMemberNa
 import { getRenameMemberEntry } from "#src/services/message/member/getRenameMemberEntry";
 import { memberRoleChangeHooks } from "#src/services/message/member/memberRoleChangeHooks";
 import { memberTable } from "#src/services/message/member/memberTable";
+import { notifyMemberRoleChange } from "#src/services/message/member/notifyMemberRoleChange";
 import { toMemberRow } from "#src/services/message/member/toMemberRow";
 import { collectRowVersions } from "#src/services/realtime/collectRowVersions";
 import { createBatchedRefresh } from "#src/services/shared/createBatchedRefresh";
@@ -18,7 +19,6 @@ import { createArrival } from "#src/services/shared/overlay/createArrival";
 import { createHeaderConfirmations } from "#src/services/shared/overlay/createHeaderConfirmations";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useRoomStore } from "#src/store/message/room/index";
-import { useRoleStore } from "#src/store/message/room/role";
 import { useUserStore } from "#src/store/message/user/index";
 import { useOverlayStore } from "#src/store/overlay";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
@@ -46,8 +46,6 @@ const joinListedMembers = <T>(
 export const useMemberStore = defineStore("message/user/member", () => {
   const { $trpc } = useNuxtApp();
   const roomStore = useRoomStore();
-  const roleStore = useRoleStore();
-  const { notifyMemberRoleChange } = roleStore;
   const userStore = useUserStore();
   const { storeRoomMembers, storeUser } = userStore;
   const overlayStore = useOverlayStore();

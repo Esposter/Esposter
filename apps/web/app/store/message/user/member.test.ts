@@ -6,6 +6,7 @@ import type { UserInRoom } from "#shared/models/db/room/UserInRoom";
 import type { PublicUser, RoomRoleInMessage } from "@esposter/db-schema";
 
 import { useUserToRoomSubscribables } from "#src/composables/message/subscribables/useUserToRoomSubscribables";
+import { notifyMemberRoleChange } from "#src/services/message/member/notifyMemberRoleChange";
 import { serveMemberRoles } from "#src/services/message/member/serveMemberRoles.test";
 import { createRoomRole } from "#src/services/message/room/createRoomRole.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
@@ -14,7 +15,6 @@ import { readActiveTopicReads } from "#src/services/realtime/collectTopics";
 import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { useRoleStore } from "#src/store/message/room/role";
 import { useUserStore } from "#src/store/message/user/index";
 import { useMemberStore } from "#src/store/message/user/member";
 import { useConnectionStore } from "#src/store/realtime/connection";
@@ -167,8 +167,6 @@ describe(useMemberStore, () => {
     const memberStore = useMemberStore();
     const { refreshMemberCounts } = memberStore;
     const { memberCountsByTopRole } = storeToRefs(memberStore);
-    const roleStore = useRoleStore();
-    const { notifyMemberRoleChange } = roleStore;
     serveCounts(1, [{ count: 1, roleId: role.id }]);
     await refreshMemberCounts([roomId]);
     serveCounts(1, [

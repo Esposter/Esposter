@@ -340,7 +340,6 @@ export const useRoleStore = defineStore("message/room/role", () => {
     markMemberRolesRead,
     memberPermissionOverrideMap,
     myPermissions,
-    notifyMemberRoleChange,
     readMemberPermissionOverrides,
     readMyPermissions,
     readRoles,
