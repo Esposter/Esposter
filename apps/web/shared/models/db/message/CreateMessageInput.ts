@@ -35,6 +35,8 @@ export const createMessageInputSchema = refineMessageSchema(
       ...roomIdSchema.shape,
       type: userMessageTypeSchema.default(MessageType.Message),
     })
+    // The sanitize sits at the object, not on the message field, since only the object carries the type that skips
+    // A poll's body
     .overwrite(({ message, type, ...input }) => ({
       ...input,
       message: message === undefined || type === MessageType.Poll ? message : sanitizeTextHtml(message),
