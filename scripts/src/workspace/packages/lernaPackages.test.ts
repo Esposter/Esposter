@@ -12,9 +12,8 @@ import { describe, expect, test } from "vitest";
  * `lerna.json` has to repeat the workspace globs because lerna-lite reads neither `pnpm-workspace.yaml` nor a
  * `workspaces` field pnpm does not use — with no `packages` key it silently falls back to its own default,
  * `packages/*`, and versions only what that glob happens to reach. That is not a failure anyone sees: the release
- * runs green, publishes the libraries, and leaves every member outside `packages/` pinned at whatever version it
- * held the day it moved — which is exactly what the move to `apps/` did. So the repeat is enforced rather than
- * trusted, against the one file pnpm actually reads.
+ * runs green, publishes the libraries, and leaves every member outside `packages/` pinned at the version it already
+ * holds. So the repeat is enforced rather than trusted, against the one file pnpm actually reads.
  */
 describe("lernaPackages", () => {
   test("declare every workspace glob pnpm does", () => {

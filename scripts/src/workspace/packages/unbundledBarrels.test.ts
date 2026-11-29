@@ -84,13 +84,13 @@ describe("unbundledBarrels", () => {
         .join("\n");
 
       expect(code).toContain("MessageType");
-      expect(code).not.toContain("pgTable");
+      expect(code).not.toContain("sqliteTable");
     },
     BUNDLE_TIMEOUT_MS,
   );
 
   // CI uploads each package's `dist` as an artifact that skips a hidden folder by default, so a vendored file under
-  // Pnpm's `.pnpm` was missing from the app build and its import of the file failed to resolve
+  // Pnpm's `.pnpm` is skipped by the upload and its import of that file cannot resolve in the app build
   test("a build writes no folder a tool skips as hidden", { timeout: TREE_READ_TIMEOUT_MS }, () => {
     expect.hasAssertions();
 
@@ -105,7 +105,7 @@ describe("unbundledBarrels", () => {
   });
 
   // Pnpm keeps a package's folder name whole on Linux and shortens it to a hash on Windows, and a declaration imports
-  // The vendored file by that name, so the size record differed between CI's build and a checkout on Windows
+  // The vendored file by that name, so a build names its folder by the version alone, with no peer suffix
   test("a vendored package's folder is named by its version alone", { timeout: TREE_READ_TIMEOUT_MS }, () => {
     expect.hasAssertions();
 
@@ -138,10 +138,10 @@ describe("unbundledBarrels", () => {
     expect(stylesheetImporters).toStrictEqual([]);
   });
 
-  // A dependency a build copies out of a pnpm store lands under `vendor`, named by its package. Copied under the folder
-  // It Was read from, the copy named the machine that built it: the global store sits in `~/Library`, outside the
-  // Repository, So the copy went to `dist/Library` and a declaration imported it by a path no other machine has. Both
-  // The folder and a Module's specifier of a store path are that defect, so either one fails here
+  // A dependency a build copies out of a pnpm store lands under `vendor`, named by its package and never by the
+  // Machine's store folder: the global store sits in `~/Library`, outside the repository, so a path under it names
+  // The machine that built the file, and a declaration importing that path names a place no other machine has. Both
+  // The folder and a module's specifier of a store path are that defect, so either one fails here
   test("a build names no folder of the machine that built it", { timeout: TREE_READ_TIMEOUT_MS }, () => {
     expect.hasAssertions();
 

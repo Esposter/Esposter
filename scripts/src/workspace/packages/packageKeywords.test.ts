@@ -37,12 +37,16 @@ describe("package keywords", () => {
   // The members pnpm reads, each manifest read raw: its keywords are not in the build's manifest type
   const MANIFESTS = readWorkspacePackages(REPOSITORY_ROOT).map(({ directory, workspaceDirectory }) => {
     const manifest = readJsonFile(resolve(REPOSITORY_ROOT, workspaceDirectory, directory, PACKAGE_JSON_FILENAME));
-    return { directory: workspaceDirectory, isPrivate: manifest.private === true, manifest, name: directory };
+    return { directory, isPrivate: manifest.private === true, manifest, workspaceDirectory };
   });
-  const PUBLISHED_PACKAGES = MANIFESTS.filter(({ directory, isPrivate }) => directory === "packages" && !isPrivate);
+  const PUBLISHED_PACKAGES = MANIFESTS.filter(
+    ({ isPrivate, workspaceDirectory }) => workspaceDirectory === "packages" && !isPrivate,
+  );
   // Named rather than counted: the package that fails names itself in the failure
   const getFailingNames = (checkIsFailing: (keywords: string[]) => boolean): string[] =>
-    PUBLISHED_PACKAGES.filter(({ manifest }) => checkIsFailing(readKeywords(manifest))).map(({ name }) => name);
+    PUBLISHED_PACKAGES.filter(({ manifest }) => checkIsFailing(readKeywords(manifest))).map(
+      ({ directory }) => directory,
+    );
 
   test("are as many as name a package and no more", () => {
     expect.hasAssertions();
@@ -75,7 +79,7 @@ describe("package keywords", () => {
 
     expect(
       MANIFESTS.filter(({ isPrivate, manifest }) => isPrivate && readKeywords(manifest).length > 0).map(
-        ({ name }) => name,
+        ({ directory }) => directory,
       ),
     ).toStrictEqual([]);
   });
@@ -83,10 +87,10 @@ describe("package keywords", () => {
   test("link to the package's own page and the repository's issues", () => {
     expect.hasAssertions();
 
-    const failingNames = PUBLISHED_PACKAGES.filter(({ manifest, name }) => {
+    const failingNames = PUBLISHED_PACKAGES.filter(({ directory, manifest }) => {
       const { bugs, homepage } = manifest as { bugs?: { url?: string }; homepage?: string };
-      return homepage !== getPackageHomepage(name) || bugs?.url !== GITHUB_ISSUES_URL;
-    }).map(({ name }) => name);
+      return homepage !== getPackageHomepage(directory) || bugs?.url !== GITHUB_ISSUES_URL;
+    }).map(({ directory }) => directory);
 
     expect(failingNames).toStrictEqual([]);
   });
