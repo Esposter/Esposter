@@ -42,7 +42,8 @@
       "source": "./src/objects/user/migrations/migrations.js",
       "default": "./dist/objects/user/migrations/migrations.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./derived-columns": "./generated/derived/derivedColumns.json"
   },
   "publishConfig": {
     "exports": {
@@ -50,7 +51,8 @@
       "./objects/call/migrations/migrations": "./dist/objects/call/migrations/migrations.js",
       "./objects/room/migrations/migrations": "./dist/objects/room/migrations/migrations.js",
       "./objects/user/migrations/migrations": "./dist/objects/user/migrations/migrations.js",
-      "./package.json": "./package.json"
+      "./package.json": "./package.json",
+      "./derived-columns": "./generated/derived/derivedColumns.json"
     }
   },
   "scripts": {

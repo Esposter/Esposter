@@ -13,6 +13,9 @@ const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfiguration(), {
     "src/objects/room/migrations/migrations.js",
     "src/objects/user/migrations/migrations.js",
   ],
+  // The derived set the derived-key lint reads, as data rather than by a path the root lint config would resolve
+  // Through the scripts constants, whose imports reach built copies a fresh checkout does not have yet
+  exports: { customExports: { "./derived-columns": "./generated/derived/derivedColumns.json" } },
   loader: { ".sql": "text" },
 });
 
