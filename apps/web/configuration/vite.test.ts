@@ -3,6 +3,15 @@ import type { Nuxt, ViteConfig } from "nuxt/schema";
 import { vite, viteHooks } from "#configuration/vite";
 import { assert, describe, expect, test, vi } from "vitest";
 
+// Runs the hook's `vite:extend` over a config, as Nuxt does for the app's build folder
+const runViteExtend = async (config: ViteConfig) => {
+  const extend = viteHooks?.["vite:extend"];
+  assert.exists(extend);
+  await extend({ config, entry: "", nuxt: { options: { app: { buildAssetsDir: "/_nuxt/" } } } as Nuxt } as Parameters<
+    typeof extend
+  >[0]);
+};
+
 describe("vite", () => {
   test.each([
     ["fails the build on", "INEFFECTIVE_DYNAMIC_IMPORT", "error"],
@@ -39,11 +48,7 @@ describe("viteHooks", () => {
   const extendConfig = async () => {
     const renderBuiltUrl = vi.fn<NonNullable<NonNullable<ViteConfig["experimental"]>["renderBuiltUrl"]>>(() => nuxtUrl);
     const config: ViteConfig = { experimental: { renderBuiltUrl } };
-    const extend = viteHooks?.["vite:extend"];
-    assert.exists(extend);
-    await extend({ config, entry: "", nuxt: { options: { app: { buildAssetsDir: "/_nuxt/" } } } as Nuxt } as Parameters<
-      typeof extend
-    >[0]);
+    await runViteExtend(config);
     const extendedRenderBuiltUrl = config.experimental?.renderBuiltUrl;
     assert.exists(extendedRenderBuiltUrl);
     return extendedRenderBuiltUrl;
@@ -88,13 +93,7 @@ describe("viteHooks assetFileNames", () => {
       expect.hasAssertions();
 
       const config: ViteConfig = { build: { rolldownOptions: { output: { assetFileNames: nuxtAssetFileNames } } } };
-      const extend = viteHooks?.["vite:extend"];
-      assert.exists(extend);
-      await extend({
-        config,
-        entry: "",
-        nuxt: { options: { app: { buildAssetsDir: "/_nuxt/" } } } as Nuxt,
-      } as Parameters<typeof extend>[0]);
+      await runViteExtend(config);
       const output = config.build?.rolldownOptions?.output;
       assert.exists(output);
       assert(!Array.isArray(output));

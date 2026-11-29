@@ -6,18 +6,17 @@ import {
   NUXT_IMAGE_ERROR_HANDLER,
   REALTIME_ASSETS_URL,
 } from "#configuration/constants";
-import { getCloudflareEnvironment } from "#configuration/wrangler";
+import { getHostedAssetOrigin } from "#configuration/getHostedAssetOrigin";
 import { MAX_REQUEST_SIZE } from "#shared/services/app/constants";
 import { BASE_URL } from "#src/services/desmos/constants";
 import { createHash } from "node:crypto";
 
 import { CLOUDFLARE_ACCOUNT_ID } from "../../../packages/db-schema/src/services/cloudflare/constants.ts";
-import { HostedAssetOriginMap } from "../../../packages/db-schema/src/services/storage/HostedAssetOriginMap.ts";
 
 // R2's S3 endpoint for the account: a private object's presigned URL names it, so the browser's PUTs and GETs go there
-const R2_ENDPOINT = `https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+export const R2_ENDPOINT = `https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com`;
 // The origin the game's engines load every hosted object from, in this environment
-const HOSTED_ASSET_ORIGIN = HostedAssetOriginMap[getCloudflareEnvironment()];
+const HOSTED_ASSET_ORIGIN = getHostedAssetOrigin();
 
 export const security: NonNullable<NuxtConfig["security"]> = {
   headers: {

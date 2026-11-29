@@ -3,7 +3,9 @@ import type { NuxtConfig } from "nuxt/schema";
 
 import { compatibilityDate } from "#configuration/compatibilityDate";
 import { TEMPORAL_POLYFILL_BASE_URL } from "#configuration/constants";
-import { getCloudflareEnvironment, getEnvironmentWrangler } from "#configuration/wrangler";
+import { getCloudflareEnvironment } from "#configuration/getCloudflareEnvironment";
+import { getDependencyDirectory } from "#configuration/getDependencyDirectory";
+import { getEnvironmentWrangler } from "#configuration/wrangler";
 import { MEGABYTE } from "#shared/services/app/constants";
 import { GENSHIN_REGION_DATA_BASE_URL } from "#shared/services/genshin/constants";
 import { PDF_CMAP_BASE_URL, PDF_STANDARD_FONT_DATA_BASE_URL, PDF_WASM_BASE_URL } from "#src/services/pdf/constants";
@@ -12,12 +14,12 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 
 // The world package's own folder, found through its manifest, which is there before any build
-const genshinWorldDirectory = dirname(createRequire(import.meta.url).resolve("genshin-world/package.json"));
+const genshinWorldDirectory = getDependencyDirectory("genshin-world/package.json");
 // The PDF renderer's own folder of character maps, fonts and decoders, served from its install rather than a copy
-const pdfjsDistDirectory = dirname(createRequire(import.meta.url).resolve("pdfjs-dist/package.json"));
+const pdfjsDistDirectory = getDependencyDirectory("pdfjs-dist/package.json");
 // The Workers runtime the dev runner emulates Workers with: the catalog's miniflare, which `@esposter/db-mock`
 // Installs, reached through that package's manifest since the app declares no miniflare of its own
-const dbMockDirectory = dirname(createRequire(import.meta.url).resolve("@esposter/db-mock/package.json"));
+const dbMockDirectory = getDependencyDirectory("@esposter/db-mock/package.json");
 const miniflareDirectory = dirname(
   createRequire(join(dbMockDirectory, "package.json")).resolve("miniflare/package.json"),
 );
@@ -72,6 +74,6 @@ export const nitro: NonNullable<NuxtConfig["nitro"]> = {
     { baseURL: PDF_CMAP_BASE_URL, dir: join(pdfjsDistDirectory, "cmaps") },
     { baseURL: PDF_STANDARD_FONT_DATA_BASE_URL, dir: join(pdfjsDistDirectory, "standard_fonts") },
     { baseURL: PDF_WASM_BASE_URL, dir: join(pdfjsDistDirectory, "wasm") },
-    { baseURL: TEMPORAL_POLYFILL_BASE_URL, dir: dirname(createRequire(import.meta.url).resolve("temporal-polyfill")) },
+    { baseURL: TEMPORAL_POLYFILL_BASE_URL, dir: getDependencyDirectory("temporal-polyfill") },
   ],
 };

@@ -35,6 +35,7 @@ const getContrastRatio = (hexColor: string, otherHexColor: string) => {
 };
 
 describe("uiPaletteMap", () => {
+  const wcagAaContrastRatio = 4.5;
   const foregroundTokens = [
     UiToken.Accent,
     UiToken.Error,
@@ -59,7 +60,9 @@ describe("uiPaletteMap", () => {
 
     const palette = UiPaletteMap[uiStyle][themeMode];
 
-    expect(getContrastRatio(palette[foregroundToken], palette[surfaceToken])).toBeGreaterThanOrEqual(4.5);
+    expect(getContrastRatio(palette[foregroundToken], palette[surfaceToken])).toBeGreaterThanOrEqual(
+      wcagAaContrastRatio,
+    );
   });
 
   // The accent and danger buttons draw their label in the background colour on a fill of their own
@@ -74,7 +77,9 @@ describe("uiPaletteMap", () => {
 
     const palette = UiPaletteMap[uiStyle][themeMode];
 
-    expect(getContrastRatio(palette[UiToken.Background], palette[fillToken])).toBeGreaterThanOrEqual(4.5);
+    expect(getContrastRatio(palette[UiToken.Background], palette[fillToken])).toBeGreaterThanOrEqual(
+      wcagAaContrastRatio,
+    );
   });
 
   // Standard's tonal button is a translucent tone of the accent over whatever it sits on, its label the accent
@@ -96,7 +101,7 @@ describe("uiPaletteMap", () => {
           palette[UiToken.Accent],
           getMixedHexColor(palette[UiToken.Accent], STANDARD_TONAL_MIX_PERCENTAGE, palette[surfaceToken]),
         ),
-      ).toBeGreaterThanOrEqual(4.5);
+      ).toBeGreaterThanOrEqual(wcagAaContrastRatio);
     },
   );
 });

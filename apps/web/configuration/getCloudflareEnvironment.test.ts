@@ -1,4 +1,4 @@
-import { getCloudflareEnvironment } from "#configuration/wrangler";
+import { getCloudflareEnvironment } from "#configuration/getCloudflareEnvironment";
 import { Environment } from "#shared/models/environment/Environment";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -13,7 +13,7 @@ describe(getCloudflareEnvironment, () => {
     expect.hasAssertions();
 
     vi.stubEnv("CLOUDFLARE_ENV", undefined);
-    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NODE_ENV", Environment.Production);
 
     expect(getCloudflareEnvironment()).toBe(CloudflareEnvironment.Production);
   });

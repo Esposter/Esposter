@@ -1,8 +1,7 @@
 import type { NuxtConfig } from "nuxt/schema";
 
-import { getCloudflareEnvironment } from "#configuration/wrangler";
+import { getHostedAssetOrigin } from "#configuration/getHostedAssetOrigin";
 
-import { HostedAssetOriginMap } from "../../../packages/db-schema/src/services/storage/HostedAssetOriginMap.ts";
 import { execFileSync } from "../../../packages/shared-node/src/services/childProcess/execFileSync.ts";
 
 // Only what the browser needs — everything under `public` is serialised into the client payload. Server code reads its
@@ -17,8 +16,7 @@ export const runtimeConfig: NonNullable<NuxtConfig["runtimeConfig"]> = {
     buildVersion: Number(execFileSync("git", ["rev-list", "--count", "HEAD"], { encoding: "utf8" })),
     // An unset value is the empty string, so the key is in place for the build to fill
     facebook: { clientId: process.env.FACEBOOK_CLIENT_ID ?? "" },
-    // The origin the game's hosted objects are read from in this environment, which the engines and loaders fetch from
-    hostedAssets: { baseUrl: HostedAssetOriginMap[getCloudflareEnvironment()] },
+    hostedAssets: { baseUrl: getHostedAssetOrigin() },
     publicAssets: { baseUrl: process.env.PUBLIC_ASSETS_BASE_URL ?? "" },
     vapid: { publicKey: process.env.VAPID_PUBLIC_KEY ?? "" },
   },

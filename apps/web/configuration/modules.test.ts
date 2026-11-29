@@ -12,8 +12,6 @@ describe("modules", () => {
     .filter(([, version]) => version === "workspace:*")
     .map(([name]) => name);
 
-  // `nuxt prepare` loads every module from the app's postinstall, before any workspace package is built, so a bare
-  // Package name resolves to a `dist` a fresh clone does not have yet
   test("registers every workspace module by its source path", () => {
     expect.hasAssertions();
 

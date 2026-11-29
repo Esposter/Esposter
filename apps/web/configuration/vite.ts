@@ -39,10 +39,8 @@ export const vite: NonNullable<NuxtConfig["vite"]> = {
     include: ["@jsonforms/core > ajv", "@jsonforms/core > ajv-formats"],
   },
 };
-
 // The app assets the three.js scenes load by URL at runtime, the textures the bundle names into the engine folder
 const ENGINE_ASSET_REGEX = /(?:^|[/\\])assets[/\\]visual[/\\]/u;
-
 // Nuxt resolves a client chunk's imported asset against the chunk (`new URL(file, import.meta.url)`, an absolute URL
 // Once read) where the server render writes it through `__buildAssetsURL`, root-relative: every server-rendered
 // `<img>` of an imported asset then hydrated as a mismatch. The client resolves its assets through the same helper

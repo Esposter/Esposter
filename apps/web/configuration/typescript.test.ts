@@ -1,13 +1,12 @@
+import { getDependencyDirectory } from "#configuration/getDependencyDirectory";
 import { typescript } from "#configuration/typescript";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 describe("typescript", () => {
-  // The tsconfigs spell the condition rather than import it, since the config loads before
-  // `@esposter/configuration` is built — so this is what holds the spelling to the one the packages export under
+  // Holds the condition typescript.ts spells to the one the packages export under
   test("resolves every generated tsconfig through the source condition", () => {
     expect.hasAssertions();
 
@@ -30,7 +29,7 @@ describe("typescript", () => {
   test("checks templates as strictly as the Vue packages do", async () => {
     expect.hasAssertions();
 
-    const configurationPath = dirname(createRequire(import.meta.url).resolve("@esposter/configuration/package.json"));
+    const configurationPath = getDependencyDirectory("@esposter/configuration/package.json");
     // oxlint-disable-next-line no-restricted-properties -- a tsconfig holds no dates to revive
     const { vueCompilerOptions } = JSON.parse(await readFile(join(configurationPath, "tsconfig.vue.json"), "utf8")) as {
       vueCompilerOptions: Record<string, unknown>;
