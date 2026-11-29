@@ -17,9 +17,17 @@
 ## 2. Resweep
 
 - [ ] 2.1 Sample every question: the units `pnpm ai:sweep:sample` prints, read in full, each judged for every question listed beside it, and a `Sampled:` trailer per question naming its defects. Verified by `pnpm ai:sweep:status` listing each ledger's unread units as sampled or open.
+
+  Handoff. Two sittings are open, their batches committed in `sitting.tar.gz` beside this page. Unpack it there with `tar -xzf sitting.tar.gz`, which gives a `sitting/` folder, and delete the archive in the commit that records the last fixer.
+  - **The touched sitting** was drawn by `pnpm ai:sweep:sample --touched c88450312d..b5b28e3792` into `sitting/touched.txt` and batched into `sitting/touched-batches/`. Every batch with a `.jsonl` beside it is read. A batch with none is still owed a reader under `.agents/skills/sweeps/references/sample-reader.md`, three batches per `haiku` reader. After the last reader, run `pnpm ai:sweep:record sitting/touched-batches --fixer <fixers dir>` and dispatch the fixers under `sample-fixer.md`. Three of the read defects are what the fixers take first:
+    - Account deletion cascades away the moderation records whose target is the deleted person, through the `targetUserId` foreign key, where the account-deletion spec says they are kept. The design says they go.
+    - Two defects in the hosted-assets preload. A joined read inherits the first preload's abort signal in `storeHostedAssetFile.ts`. Overlapping preloads can leave the status at Idle while a newer call still downloads, in `useHostedAssetsPreload.ts`.
+    - `readLoraLayer` accepts any rank, so a hostile LoRA file can hold the page for minutes.
+  - **The seeded sample** is `sitting/sample.txt`, with `sitting/sample.clean.txt` its clean form, in `sitting/sample-batches/`. None of its 50 batches is read yet. It runs the same readers and fixers, then `pnpm ai:sweep:sampled sitting/sample.clean.txt <fixers dir>` writes the `Sampled:` trailers.
+
 - [ ] 2.2 For each question whose sample found a defect, write the find recipe or lint rule for it and sample again; read the question unit by unit only where the defect has no mechanical shape. Verified by `pnpm ai:sweep:status` listing no open unit.
 - [ ] 2.3 Archive this change once `pnpm ai:sweep:status` lists no open unit. Verified by `pnpm exec openspec archive architecture-ledger-refresh --yes` succeeding.
 
 ## 3. Decisions
 
-- [ ] 3.1 Decide whether the sweep-first rule holds for a sampled question. `.agents/skills/sweeps/references/draining.md` exempts a sampled question's open cells from the pass, so the pass is owed only for a question read unit by unit; AGENTS.md's Finishing step 3 states the rule with no such carve-out. Choose one rule, align the other to it in the same commit, and sweep the consequence. Verified by `draining.md`, `sweeps/SKILL.md`'s sample paragraph and AGENTS.md agreeing, and by `pnpm ai:sweep:status` listing the cells the decision leaves open.
+- [x] 3.1 Decide whether the sweep-first rule holds for a sampled question. `.agents/skills/sweeps/references/draining.md` exempts a sampled question's open cells from the pass, so the pass is owed only for a question read unit by unit; AGENTS.md's Finishing step 3 states the rule with no such carve-out. Choose one rule, align the other to it in the same commit, and sweep the consequence. Verified by `draining.md`, `sweeps/SKILL.md`'s sample paragraph and AGENTS.md agreeing, and by `pnpm ai:sweep:status` listing the cells the decision leaves open.
