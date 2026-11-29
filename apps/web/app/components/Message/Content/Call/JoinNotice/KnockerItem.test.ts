@@ -1,8 +1,6 @@
 // @vitest-environment nuxt
+import { createCallRoomMember } from "#src/components/Message/Content/Call/JoinNotice/createCallRoomMember.test";
 import MessageContentCallJoinNoticeKnockerItem from "#src/components/Message/Content/Call/JoinNotice/KnockerItem.vue";
-import { createUser } from "#src/services/message/user/createUser.test";
-import { useCallStore } from "#src/store/message/room/call/index";
-import { useUserStore } from "#src/store/message/user/index";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -12,14 +10,7 @@ describe("messageContentCallJoinNoticeKnockerItem", () => {
   test("names the knocker by the room display name", async () => {
     expect.hasAssertions();
 
-    const roomId = v7();
-    const user = createUser();
-    const callStore = useCallStore();
-    const { callRoomId } = storeToRefs(callStore);
-    callRoomId.value = roomId;
-    const userStore = useUserStore();
-    const { storeRoomMembers } = userStore;
-    storeRoomMembers(roomId, [{ ...user, displayName: "displayName" }]);
+    const user = createCallRoomMember();
     const component = await mountSuspended(MessageContentCallJoinNoticeKnockerItem, {
       props: {
         knocker: {

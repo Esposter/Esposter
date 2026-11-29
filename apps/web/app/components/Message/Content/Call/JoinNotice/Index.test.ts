@@ -1,9 +1,7 @@
 // @vitest-environment nuxt
+import { createCallRoomMember } from "#src/components/Message/Content/Call/JoinNotice/createCallRoomMember.test";
 import MessageContentCallJoinNotice from "#src/components/Message/Content/Call/JoinNotice/Index.vue";
-import { createUser } from "#src/services/message/user/createUser.test";
-import { useCallStore } from "#src/store/message/room/call/index";
 import { useParticipantStore } from "#src/store/message/room/call/participant";
-import { useUserStore } from "#src/store/message/user/index";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -13,14 +11,7 @@ describe("messageContentCallJoinNotice", () => {
   test("names the joiner by the room display name", async () => {
     expect.hasAssertions();
 
-    const roomId = v7();
-    const user = createUser();
-    const callStore = useCallStore();
-    const { callRoomId } = storeToRefs(callStore);
-    callRoomId.value = roomId;
-    const userStore = useUserStore();
-    const { storeRoomMembers } = userStore;
-    storeRoomMembers(roomId, [{ ...user, displayName: "displayName" }]);
+    const user = createCallRoomMember();
     const participantStore = useParticipantStore();
     const { storeJoinedCallParticipant } = participantStore;
     storeJoinedCallParticipant(v7(), {
