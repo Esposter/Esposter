@@ -1,17 +1,16 @@
 // @vitest-environment nuxt
 import { useReadRooms } from "#src/composables/message/room/useReadRooms";
-import { useSession } from "#src/services/auth/authClient.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
 import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
 import { useRoomDialogStore } from "#src/store/message/room/dialog";
 import { useRoomStore } from "#src/store/message/room/index";
+import { mockReaderSession } from "#src/store/message/room/mockReaderSession.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
-import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useRoomStore, () => {
@@ -72,8 +71,7 @@ describe(useRoomStore, () => {
   test("takes a room off the list with the membership tombstone its leave answers with", async () => {
     expect.hasAssertions();
 
-    const session = { user: { id: v7() } };
-    useSession.mockImplementation((fetcher) => (fetcher ? { data: ref(session) } : ref({ data: session })));
+    const session = mockReaderSession();
     trpcMsw.room.leaveRoom.mutation(() =>
       createUserToRoom({ deletedAt: new Date(0), roomId: first.id, userId: session.user.id, version: 1 }),
     );
@@ -112,8 +110,7 @@ describe(useRoomStore, () => {
   test("a late page read does not re-add a room whose membership tombstone arrived", async () => {
     expect.hasAssertions();
 
-    const session = { user: { id: v7() } };
-    useSession.mockImplementation((fetcher) => (fetcher ? { data: ref(session) } : ref({ data: session })));
+    const session = mockReaderSession();
     const liveMembership = createUserToRoom({ roomId: first.id, userId: session.user.id });
     const { promise: lateReadHeld, resolve: onLateReadHeld } = Promise.withResolvers<true>();
     const { promise: tombstoneArrived, resolve: onTombstoneArrived } = Promise.withResolvers<true>();
@@ -156,8 +153,7 @@ describe(useRoomStore, () => {
   test("a resume read drops a room removed while the reader was offline", async () => {
     expect.hasAssertions();
 
-    const session = { user: { id: v7() } };
-    useSession.mockImplementation((fetcher) => (fetcher ? { data: ref(session) } : ref({ data: session })));
+    const session = mockReaderSession();
     pushRooms(first);
     trpcMsw.room.readRooms.query(() => ({ items: [], nextCursor: "" }));
     trpcMsw.userToRoom.readMyUsersToRooms.query(({ input }) =>
@@ -179,8 +175,7 @@ describe(useRoomStore, () => {
   test("a cached page restores its rooms at their versions, and the list shows them once the membership is held", () => {
     expect.hasAssertions();
 
-    const session = { user: { id: v7() } };
-    useSession.mockImplementation((fetcher) => (fetcher ? { data: ref(session) } : ref({ data: session })));
+    const session = mockReaderSession();
     const roomStore = useRoomStore();
     const { rooms } = storeToRefs(roomStore);
     const { getSlice } = roomStore;

@@ -66,7 +66,7 @@ const isLeaveOpen = ref(false);
       :confirm="() =>
         currentDirectMessage &&
         removingParticipant &&
-        deleteDirectMessageParticipant(currentDirectMessage.id, removingParticipant.id)"
+        deleteDirectMessageParticipant({ roomId: currentDirectMessage.id, userId: removingParticipant.id })"
     >
       <p>Remove {{ removingParticipant.displayName }} from this conversation?</p>
     </UiConfirmDialog>

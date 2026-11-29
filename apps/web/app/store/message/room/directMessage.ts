@@ -1,3 +1,4 @@
+import type { DeleteDirectMessageParticipantInput } from "#shared/models/db/room/DeleteDirectMessageParticipantInput";
 import type { DirectMessageParticipants } from "#shared/models/db/room/DirectMessageParticipants";
 import type { HideDirectMessageInput } from "#shared/models/db/room/HideDirectMessageInput";
 import type { MemberInRoom } from "#shared/models/db/room/MemberInRoom";
@@ -21,7 +22,7 @@ import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { useUserStore } from "#src/store/message/user/index";
 import { useOverlayStore } from "#src/store/overlay";
 import { MessageType, RoomType } from "@esposter/db-schema";
-import { getOrCreate, getResultAsync, noop, RoutePath, takeOne } from "@esposter/shared";
+import { getOrCreate, getResultAsync, noop, RoutePath, takeOne, withFinalizerAsync } from "@esposter/shared";
 
 export const useDirectMessageStore = defineStore("message/room/directMessage", () => {
   const { $trpc } = useNuxtApp();
@@ -123,7 +124,6 @@ export const useDirectMessageStore = defineStore("message/room/directMessage", (
   };
   const createDirectMessage = async (userIds: string[]) => {
     const createdRoomId = await createDirectMessageRoom(userIds);
-    // Whether the server kept it, so the dialog that asked stays open over a refusal
     if (!createdRoomId) return false;
 
     await navigateTo(RoutePath.Messages(createdRoomId));
@@ -133,17 +133,26 @@ export const useDirectMessageStore = defineStore("message/room/directMessage", (
   // Create first. The message is the reader's own.
   const inviteDirectMessage = async (roomId: string, inviteLink: string) => {
     invitingDirectMessageIds.value.add(roomId);
-    await getResultAsync(() =>
-      createMessage({ files: [], message: inviteLink, replyToId: null, roomId, type: MessageType.Message }),
-    ).match(noop, createErrorAlert);
-    invitingDirectMessageIds.value.delete(roomId);
+    await withFinalizerAsync(
+      () =>
+        getResultAsync(() =>
+          createMessage({ files: [], message: inviteLink, replyToId: null, roomId, type: MessageType.Message }),
+        ).match(noop, createErrorAlert),
+      () => {
+        invitingDirectMessageIds.value.delete(roomId);
+      },
+    );
   };
   // The invite a friend is sent creates the direct message where none exists, and the reader stays on the screen they
   // Are on. So unlike createDirectMessage this does not navigate, and the message is the reader's own.
   const inviteFriend = async (friendId: PublicUser["id"], inviteLink: string) => {
     creatingFriendIds.value.add(friendId);
-    const roomId = await createDirectMessageRoom([friendId]);
-    creatingFriendIds.value.delete(friendId);
+    const roomId = await withFinalizerAsync(
+      () => createDirectMessageRoom([friendId]),
+      () => {
+        creatingFriendIds.value.delete(friendId);
+      },
+    );
     if (roomId) await inviteDirectMessage(roomId, inviteLink);
   };
   // Hiding is an entry over the viewer's own membership: the conversation leaves the list while the write is out.
@@ -158,19 +167,17 @@ export const useDirectMessageStore = defineStore("message/room/directMessage", (
   // A participant's removal is awaited, and the membership the server tombstoned arrives, which takes them off
   // The list. A leave is the same removal of the viewer, so a reader who leaves is taken off the conversation by the
   // Same arrival.
-  const deleteDirectMessageParticipant = (roomId: string, participantId: PublicUser["id"]) =>
+  const deleteDirectMessageParticipant = (input: DeleteDirectMessageParticipantInput) =>
     writeAwaited(
       async () => [
         createArrival(
           memberTable,
-          toMemberRow(
-            await $trpc.room.directMessage.deleteDirectMessageParticipant.mutate({ roomId, userId: participantId }),
-          ),
+          toMemberRow(await $trpc.room.directMessage.deleteDirectMessageParticipant.mutate(input)),
         ),
       ],
       { awaitedBecause: AwaitedReason.ServerDecidedOutcome, onError: createErrorAlert },
     );
-  const leaveDirectMessage = (roomId: string) => deleteDirectMessageParticipant(roomId, userId.value);
+  const leaveDirectMessage = (roomId: string) => deleteDirectMessageParticipant({ roomId, userId: userId.value });
 
   return {
     arriveDirectMessageParticipants,

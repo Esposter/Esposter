@@ -12,12 +12,12 @@ import { createArrival } from "#src/services/shared/overlay/createArrival";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useUserStore } from "#src/store/message/user/index";
 import { useOverlayStore } from "#src/store/overlay";
-import { withFinalizerAsync } from "@esposter/shared";
+import { getResultAsync, withFinalizerAsync } from "@esposter/shared";
 
 export const useInviteStore = defineStore("message/room/invite", () => {
   const { $trpc } = useNuxtApp();
   const runtimeConfig = useRuntimeConfig();
-  const sessionUserId = useSessionUserId();
+  const userId = useSessionUserId();
   const overlayStore = useOverlayStore();
   const { arrive, view, writeAwaited } = overlayStore;
   const userStore = useUserStore();
@@ -29,9 +29,7 @@ export const useInviteStore = defineStore("message/room/invite", () => {
     () =>
       new Map<RoomInMessage["id"], InviteInMessage>(
         inviteRows.value
-          .filter(
-            (invite): invite is InviteInMessage => invite.userId === sessionUserId.value && checkIsVersioned(invite),
-          )
+          .filter((invite): invite is InviteInMessage => invite.userId === userId.value && checkIsVersioned(invite))
           .map((invite) => [invite.roomId, invite]),
       ),
   );
@@ -63,14 +61,20 @@ export const useInviteStore = defineStore("message/room/invite", () => {
   // Would replace it. The read's answer arrives like any other, so a stored link that has lapsed or been revoked since
   // Is replaced by the tombstone the server returns
   const readStoredInvite = async (roomId: RoomInMessage["id"]) => {
-    const readInvite = await $trpc.invite.readMyInvite.query({ roomId });
+    const readInvite = await getResultAsync(() => $trpc.invite.readMyInvite.query({ roomId })).match(
+      (invite) => invite,
+      (error) => {
+        createErrorAlert(error);
+        return undefined;
+      },
+    );
     if (readInvite) arrive(inviteTable, readInvite);
     return inviteMap.value.get(roomId);
   };
   // The absolute link a friend is sent, minted anew only when the one the member holds has lapsed or run out, at the
   // Default expiry and the same use limit. Undefined when no usable link can be sent: the room is paused, or the
   // Create did not land
-  const getUsableInviteLink = async ({ id, isInvitePaused }: Pick<RoomInMessage, "id" | "isInvitePaused">) => {
+  const readUsableInviteLink = async ({ id, isInvitePaused }: Pick<RoomInMessage, "id" | "isInvitePaused">) => {
     if (isInvitePaused) return undefined;
 
     const invite = inviteMap.value.get(id) ?? (await readStoredInvite(id));
@@ -87,5 +91,5 @@ export const useInviteStore = defineStore("message/room/invite", () => {
       : undefined;
   };
 
-  return { checkIsCreateInvitePending, createInvite, getUsableInviteLink, inviteMap, readStoredInvite };
+  return { checkIsCreateInvitePending, createInvite, inviteMap, readUsableInviteLink, readStoredInvite };
 });

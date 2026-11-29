@@ -14,11 +14,12 @@ import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealti
 import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useDirectMessageStore } from "#src/store/message/room/directMessage";
+import { mockReaderSession } from "#src/store/message/room/mockReaderSession.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { getRouteParam } from "#src/util/router/getRouteParam";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { getScopeTopic, MessageType, RoomType, usersToRoomsInMessage } from "@esposter/db-schema";
+import { getScopeTopic, MessageType, RealtimeEventType, RoomType, usersToRoomsInMessage } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
@@ -32,7 +33,11 @@ vi.mock(
 );
 
 // A participant as a read answers them: the membership row a room's members read, with the user it belongs to
-const participantsOf = (participantRoomId: string, users: PublicUser[], version = 0): DirectMessageParticipants[] => [
+const createParticipants = (
+  participantRoomId: string,
+  users: PublicUser[],
+  version = 0,
+): DirectMessageParticipants[] => [
   {
     participants: users.map((user) => ({
       deletedAt: null,
@@ -45,18 +50,12 @@ const participantsOf = (participantRoomId: string, users: PublicUser[], version 
     roomId: participantRoomId,
   },
 ];
-const mockReaderSession = () => {
-  const session = { user: { id: v7() } };
-  useSession.mockImplementation((fetcher) => (fetcher ? { data: ref(session) } : ref({ data: session })));
-  return session;
-};
-
 describe(useDirectMessageStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const roomId = v7();
-  const first = createUser({ name: "first" });
-  const second = createUser({ name: "second" });
-  const third = createUser({ name: "third" });
+  const first = createUser({ name: "a" });
+  const second = createUser({ name: "b" });
+  const third = createUser({ name: "c" });
   const trpcError = new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
   beforeEach(() => {
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
@@ -66,6 +65,7 @@ describe(useDirectMessageStore, () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.useRealTimers();
   });
 
@@ -85,8 +85,8 @@ describe(useDirectMessageStore, () => {
     const directMessageStore = useDirectMessageStore();
     const { arriveDirectMessageParticipants, deleteDirectMessageParticipant, getDirectMessageParticipants } =
       directMessageStore;
-    arriveDirectMessageParticipants(participantsOf(roomId, [first, second, third]));
-    await deleteDirectMessageParticipant(roomId, second.id);
+    arriveDirectMessageParticipants(createParticipants(roomId, [first, second, third]));
+    await deleteDirectMessageParticipant({ roomId, userId: second.id });
 
     expect(getDirectMessageParticipants(roomId).map(({ id }) => id)).toStrictEqual([first.id, third.id]);
     expect(alerts.value).toHaveLength(0);
@@ -104,8 +104,8 @@ describe(useDirectMessageStore, () => {
     const directMessageStore = useDirectMessageStore();
     const { arriveDirectMessageParticipants, deleteDirectMessageParticipant, getDirectMessageParticipants } =
       directMessageStore;
-    arriveDirectMessageParticipants(participantsOf(roomId, [first, second, third]));
-    await deleteDirectMessageParticipant(roomId, second.id);
+    arriveDirectMessageParticipants(createParticipants(roomId, [first, second, third]));
+    await deleteDirectMessageParticipant({ roomId, userId: second.id });
 
     expect(getDirectMessageParticipants(roomId).map(({ id }) => id)).toStrictEqual([first.id, second.id, third.id]);
     expect(alerts.value).toHaveLength(1);
@@ -127,7 +127,7 @@ describe(useDirectMessageStore, () => {
       return {
         items: [directMessage],
         nextCursor: "",
-        participants: participantsOf(directMessage.id, [first, second]),
+        participants: createParticipants(directMessage.id, [first, second]),
       };
     });
     trpcMsw.userToRoom.readMyUsersToRooms.query(() => []);
@@ -153,7 +153,7 @@ describe(useDirectMessageStore, () => {
           userId: second.id,
           version: 1,
         },
-        type: "leaveRoom",
+        type: RealtimeEventType.LeaveRoom,
       }),
     );
     await flushPromises();
@@ -362,7 +362,11 @@ describe(useDirectMessageStore, () => {
     let listReads = 0;
     trpcMsw.room.directMessage.readDirectMessages.query(() => {
       listReads++;
-      return { items: [directMessage], nextCursor: "", participants: participantsOf(directMessage.id, participants) };
+      return {
+        items: [directMessage],
+        nextCursor: "",
+        participants: createParticipants(directMessage.id, participants),
+      };
     });
     trpcMsw.userToRoom.readMyUsersToRooms.query(() => []);
     const directMessageStore = useDirectMessageStore();
@@ -388,14 +392,14 @@ describe(useDirectMessageStore, () => {
           userId: third.id,
           version: 0,
         },
-        type: "joinRoom",
+        type: RealtimeEventType.JoinRoom,
       }),
     );
     await waitForSynchronizedFunctions();
 
     expect(listReads).toBe(1);
 
-    onUserFrame?.(JSON.stringify({ data: { topic: membershipTopic }, type: "invalidate" }));
+    onUserFrame?.(JSON.stringify({ data: { topic: membershipTopic }, type: RealtimeEventType.Invalidate }));
     await waitForSynchronizedFunctions();
 
     expect(listReads).toBe(2);

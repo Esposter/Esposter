@@ -19,7 +19,7 @@ const { answer } = useDialogAnswer(isOpen);
 const directMessageStore = useDirectMessageStore();
 const { inviteFriend } = directMessageStore;
 const inviteStore = useInviteStore();
-const { getUsableInviteLink } = inviteStore;
+const { readUsableInviteLink } = inviteStore;
 const { invitableRooms } = useInvitableRooms();
 const roomItems = computed<UiListItem<string>[]>(() =>
   invitableRooms.value.map(({ id, image, name }) => ({ image, title: name, value: id })),
@@ -39,7 +39,7 @@ const roomItems = computed<UiListItem<string>[]>(() =>
 
         const { id: friendId } = friend;
         await answer(async () => {
-          const inviteLink = await getUsableInviteLink(room);
+          const inviteLink = await readUsableInviteLink(room);
           if (inviteLink) await inviteFriend(friendId, inviteLink);
         }, AwaitedReason.ServerIssuedValue);
       }"

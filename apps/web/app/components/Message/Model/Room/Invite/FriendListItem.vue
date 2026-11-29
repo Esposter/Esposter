@@ -19,7 +19,7 @@ const directMessageStore = useDirectMessageStore();
 const { checkIsInviteDirectMessagePending, checkIsInviteFriendPending, inviteDirectMessage, inviteFriend } =
   directMessageStore;
 const inviteStore = useInviteStore();
-const { getUsableInviteLink } = inviteStore;
+const { readUsableInviteLink } = inviteStore;
 const checkIsRecipientPending = ({ id, isGroup }: InviteRecipient) =>
   isGroup ? checkIsInviteDirectMessagePending(id) : checkIsInviteFriendPending(id);
 </script>
@@ -36,7 +36,7 @@ const checkIsRecipientPending = ({ id, isGroup }: InviteRecipient) =>
         :is-pending="checkIsRecipientPending(recipient)"
         :variant="UiButtonVariant.Accent"
         @click="async () => {
-          const inviteLink = await getUsableInviteLink(room);
+          const inviteLink = await readUsableInviteLink(room);
           if (!inviteLink) return;
           if (recipient.isGroup) await inviteDirectMessage(recipient.id, inviteLink);
           else await inviteFriend(recipient.id, inviteLink);

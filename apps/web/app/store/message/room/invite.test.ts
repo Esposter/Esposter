@@ -91,8 +91,8 @@ describe(useInviteStore, () => {
       return { invite: { ...invite, user: creator }, replacedInvites: [] };
     });
     const inviteStore = useInviteStore();
-    const { getUsableInviteLink } = inviteStore;
-    const inviteLink = await getUsableInviteLink(room);
+    const { readUsableInviteLink } = inviteStore;
+    const inviteLink = await readUsableInviteLink(room);
 
     expect(inviteLink).toBe(getInviteLink(useRuntimeConfig().public.baseUrl, invite.id));
     expect(isCreateCalled).toBe(false);
@@ -107,8 +107,8 @@ describe(useInviteStore, () => {
     trpcMsw.invite.readMyInvite.query(() => ({ ...lapsedInvite, deletedAt: new Date(0), version: 1 }));
     trpcMsw.invite.createInvite.mutation(() => ({ invite: { ...freshInvite, user: creator }, replacedInvites: [] }));
     const inviteStore = useInviteStore();
-    const { getUsableInviteLink } = inviteStore;
-    const inviteLink = await getUsableInviteLink(room);
+    const { readUsableInviteLink } = inviteStore;
+    const inviteLink = await readUsableInviteLink(room);
 
     expect(inviteLink).toBe(getInviteLink(useRuntimeConfig().public.baseUrl, freshInvite.id));
   });

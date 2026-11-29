@@ -17,6 +17,7 @@ import { createRowResponse } from "#src/services/shared/overlay/createRowRespons
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useRoomStore } from "#src/store/message/room/index";
 import { useOverlayStore } from "#src/store/overlay";
+import { withFinalizerAsync } from "@esposter/shared";
 
 export const useRoomEmojiStore = defineStore("message/room/emoji", () => {
   const { $trpc } = useNuxtApp();
@@ -53,23 +54,27 @@ export const useRoomEmojiStore = defineStore("message/room/emoji", () => {
   const isRoomEmojisLoaded = computed(() => loadedRoomEmojisRoomId.value === roomStore.scopedRoomId);
   const readRoomEmojis = async (roomId: RoomInMessage["id"]) => {
     isRoomEmojisPending.value = true;
-    await readRoomEmojiRows(() => $trpc.room.emoji.readRoomEmojis.query({ roomId }), {
-      onError: (error) => {
-        roomEmojisError.value = error.message;
-        createErrorAlert(error);
+    await withFinalizerAsync(
+      () =>
+        readRoomEmojiRows(() => $trpc.room.emoji.readRoomEmojis.query({ roomId }), {
+          onError: (error) => {
+            roomEmojisError.value = error.message;
+            createErrorAlert(error);
+          },
+          onSuccess: () => {
+            roomEmojisError.value = "";
+            loadedRoomEmojisRoomId.value = roomId;
+          },
+        }),
+      () => {
+        isRoomEmojisPending.value = false;
       },
-      onSuccess: () => {
-        roomEmojisError.value = "";
-        loadedRoomEmojisRoomId.value = roomId;
-      },
-    });
-    isRoomEmojisPending.value = false;
+    );
   };
   // Three steps in one action, because the row may only ever name a blob that landed: mint the write target,
   // Put the image there, then create the row that names it. A failure before the last step leaves a blob no row
   // Reaches, under the `{roomId}/…` prefix the room's own teardown sweeps
   const createRoomEmoji = async (input: Except<CreateRoomEmojiInput, "id">, file: File) => {
-    // Whether the server kept it, so the dialog that asked stays open over a refusal
     let isCreated = false;
     await writeAwaited(
       async () => {
