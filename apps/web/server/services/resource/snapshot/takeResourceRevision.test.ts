@@ -10,6 +10,7 @@ import { takeResourceRevision } from "#server/services/resource/snapshot/takeRes
 import { getBucket } from "#server/services/storage/getBucket";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { createMockContext, getMockSession } from "#server/trpc/context.test";
+import { SNAPSHOT_INTERVAL_MS } from "#shared/services/resource/constants";
 import { SnapshotChannelDefinitionMap } from "#shared/services/resource/SnapshotChannelDefinitionMap";
 import { deleteDirectory, getContentBlobName, writeJsonBlob } from "@esposter/db";
 import { QueueJobMessagesMap } from "@esposter/db-mock";
@@ -142,6 +143,21 @@ describe(takeResourceRevision, () => {
     });
 
     expect(revisedResource?.revisionTakenAt).toStrictEqual(new Date(0));
+  });
+
+  // A revision is a count, not an edit: the update time the readers take as a resource's last edit stays where the
+  // Last edit left it, so a revision taken with no change to the content does not make the resource look saved
+  test("leaves the update time of its resource where the last edit left it", async () => {
+    expect.hasAssertions();
+
+    await seedContentBlob(resource.id, serializedContent);
+    vi.setSystemTime(SNAPSHOT_INTERVAL_MS);
+    await takeResourceRevision(ctx, resource, SnapshotReason.BeforeRestore);
+    const revisedResource = await mockContext.db.query.resourcesInResource.findFirst({
+      where: { id: { eq: resource.id } },
+    });
+
+    expect(revisedResource?.updatedAt).toStrictEqual(resource.updatedAt);
   });
 
   // Every caller reads its row before it saves, so two concurrent saves both hold a clock from before either

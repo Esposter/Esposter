@@ -43,10 +43,15 @@ export const takeResourceRevision = async (
   // Writes, so two concurrent saves both hold a `revisionTakenAt` from before either took a revision and both
   // Pass that check — the throttle only holds if the row itself refuses the second one. Losing the race is not a
   // Failure: the interval already has its recovery point. A deliberate take (before a restore, before an import)
-  // Claims unconditionally, because there the revision is the thing that makes the act undoable
+  // Claims unconditionally, because there the revision is the thing that makes the act undoable. The update time is
+  // Kept: a revision is a count, not an edit, so the resource's readers still see its last edit
   const [updatedResource] = await ctx.db
     .update(resourcesInResource)
-    .set({ revisionTakenAt: new Date(), revisionVersion: sql`${resourcesInResource.revisionVersion} + 1` })
+    .set({
+      revisionTakenAt: new Date(),
+      revisionVersion: sql`${resourcesInResource.revisionVersion} + 1`,
+      updatedAt: resourcesInResource.updatedAt,
+    })
     .where(
       and(
         getOwnedLiveResourceWhere(resource.userId, id),
