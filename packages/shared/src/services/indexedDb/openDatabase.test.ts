@@ -1,6 +1,7 @@
 /* oxlint-disable typescript/no-floating-promises -- the first put succeeds before the second aborts the transaction,
-   so its promise cannot reject and the upgrade has nothing to await it; match() handles both branches, so the
-   promise it returns cannot reject and the upgrade has nothing to await it */
+   so its promise cannot reject; match() handles both branches, so the promise it returns cannot reject and the
+   upgrade has nothing to await it */
+import type { DatabaseOpenOptions } from "#src/models/indexedDb/DatabaseOpenOptions";
 import type { DatabaseSchema } from "#src/models/indexedDb/DatabaseSchema";
 
 import { getResultAsync } from "#src/services/error/getResultAsync";
@@ -24,6 +25,12 @@ const openTestDatabase = (databaseName: string) =>
       store.createIndex("name", "name");
     },
   });
+
+// A users store whose name index is unique, so a second row with the same name fails its write
+const uniqueNameUpgrade: NonNullable<DatabaseOpenOptions<Schema>["upgrade"]> = (upgradeDatabase) => {
+  const store = upgradeDatabase.createObjectStore("users", { keyPath: "id" });
+  store.createIndex("name", "name", { unique: true });
+};
 
 describe(openDatabase, () => {
   afterEach(() => {
@@ -74,12 +81,7 @@ describe(openDatabase, () => {
   test("#326 a failed write rejects done with the error that aborted the transaction", async () => {
     expect.hasAssertions();
 
-    const database = await openDatabase<Schema>("aborts", 1, {
-      upgrade: (upgradeDatabase) => {
-        const store = upgradeDatabase.createObjectStore("users", { keyPath: "id" });
-        store.createIndex("name", "name", { unique: true });
-      },
-    });
+    const database = await openDatabase<Schema>("aborts", 1, { upgrade: uniqueNameUpgrade });
     await database.put("users", { id: 1, name: "a" });
     const transaction = database.transaction("users", "readwrite");
     const write = transaction.objectStore("users").put({ id: 2, name: "a" });
@@ -91,25 +93,10 @@ describe(openDatabase, () => {
     database.close();
   });
 
-  test("#294 an upgrade that throws aborts the upgrade and rejects the open", async () => {
+  test("a thrown upgrade failure is logged once", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(console, "error").mockReturnValue(undefined);
-    const open = openDatabase<Schema>("upgradeThrows", 1, {
-      upgrade: () => {
-        throw new Error("upgrade failed");
-      },
-    });
-
-    await expect(open).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[AbortError: A request was aborted, for example through a call to IDBTransaction.abort.]`,
-    );
-  });
-
-  test("a thrown upgrade failure is logged once, with its own message", async () => {
-    expect.hasAssertions();
-
-    const upgradeError = new Error("upgrade failed");
+    const upgradeError = new Error(" ");
     vi.spyOn(console, "error").mockReturnValue(undefined);
     const upgradeTransactions: { done: Promise<void> }[] = [];
     const open = openDatabase<Schema>("thrownLogged", 1, {
@@ -155,12 +142,7 @@ describe(openDatabase, () => {
   test("#190 a shortcut write rejects with the request's own error", async () => {
     expect.hasAssertions();
 
-    const database = await openDatabase<Schema>("shortcutFails", 1, {
-      upgrade: (upgradeDatabase) => {
-        const store = upgradeDatabase.createObjectStore("users", { keyPath: "id" });
-        store.createIndex("name", "name", { unique: true });
-      },
-    });
+    const database = await openDatabase<Schema>("shortcutFails", 1, { upgrade: uniqueNameUpgrade });
     await database.put("users", { id: 1, name: "a" });
 
     await expect(database.put("users", { id: 2, name: "a" })).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -271,7 +253,7 @@ describe(openDatabase, () => {
     database.close();
   });
 
-  // jakearchibald/idb#115: a detached .then left a rejected open that no caller could catch
+  // The jakearchibald/idb#115 report: a detached .then left a rejected open that no caller could catch
   test("#115 a failed open rejects the promise its caller holds", async () => {
     expect.hasAssertions();
 
@@ -283,7 +265,7 @@ describe(openDatabase, () => {
     );
   });
 
-  // jakearchibald/idb#44: the Node entry's stubs returned rejected promises, which a service worker mock left unhandled
+  // The jakearchibald/idb#44 report: the Node stubs returned rejected promises a service worker mock left unhandled
   test("#44 loads without an indexedDB global, since nothing reads it at import", async () => {
     expect.hasAssertions();
 

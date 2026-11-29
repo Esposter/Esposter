@@ -10,14 +10,14 @@ import { wrapTransaction } from "#src/services/indexedDb/wrapTransaction";
 export const wrapDatabase = <TSchema extends DatabaseSchema = DatabaseSchema>(
   database: IDBDatabase,
 ): Database<TSchema> => {
+  const getObjectStore = <TStoreName extends DatabaseStoreName<TSchema>, TMode extends IDBTransactionMode>(
+    storeName: TStoreName,
+    mode: TMode,
+  ) => wrapObjectStore<TSchema, TStoreName, TMode>(database.transaction(storeName, mode).objectStore(storeName));
   const getReadonlyObjectStore = <TStoreName extends DatabaseStoreName<TSchema>>(storeName: TStoreName) =>
-    wrapObjectStore<TSchema, TStoreName, "readonly">(
-      database.transaction(storeName, "readonly").objectStore(storeName),
-    );
+    getObjectStore<TStoreName, "readonly">(storeName, "readonly");
   const getReadwriteObjectStore = <TStoreName extends DatabaseStoreName<TSchema>>(storeName: TStoreName) =>
-    wrapObjectStore<TSchema, TStoreName, "readwrite">(
-      database.transaction(storeName, "readwrite").objectStore(storeName),
-    );
+    getObjectStore<TStoreName, "readwrite">(storeName, "readwrite");
   const transaction = <TStoreName extends DatabaseStoreName<TSchema>, TMode extends IDBTransactionMode = "readonly">(
     storeNames: readonly TStoreName[] | TStoreName,
     mode?: TMode,

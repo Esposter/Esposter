@@ -28,6 +28,6 @@ describe(checkIsLocalUrl, () => {
 
   test("an unparsable string is not local", () => {
     expect.hasAssertions();
-    expect(checkIsLocalUrl("not a url")).toBe(false);
+    expect(checkIsLocalUrl("")).toBe(false);
   });
 });

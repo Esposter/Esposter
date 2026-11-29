@@ -3,8 +3,8 @@ import { noop } from "#src/util/function/noop";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(withFinalizer, () => {
-  const callbackError = new Error("callback");
-  const finalizerError = new Error("finalizer");
+  const callbackError = new Error("a");
+  const finalizerError = new Error("b");
 
   afterEach(() => {
     vi.restoreAllMocks();
@@ -24,7 +24,7 @@ describe(withFinalizer, () => {
           throw finalizerError;
         },
       ),
-    ).toThrowErrorMatchingInlineSnapshot(`[Error: callback]`);
+    ).toThrowErrorMatchingInlineSnapshot(`[Error: a]`);
     expect(consoleErrorSpy).toHaveBeenCalledExactlyOnceWith(finalizerError);
   });
 
@@ -35,6 +35,6 @@ describe(withFinalizer, () => {
       withFinalizer(noop, () => {
         throw finalizerError;
       });
-    }).toThrowErrorMatchingInlineSnapshot(`[Error: finalizer]`);
+    }).toThrowErrorMatchingInlineSnapshot(`[Error: b]`);
   });
 });
