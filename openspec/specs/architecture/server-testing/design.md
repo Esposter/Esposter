@@ -95,13 +95,13 @@ All cleanup — the database and its buckets — lives in `afterEach`, never `be
 
 ## Key files
 
-| File                                                              | Role                                                                                                                                                                             |
-| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/db-mock/src/createMockDb.ts`                            | Miniflare setup, migrations and bindings                                                                                                                                         |
-| `packages/db-mock/src/services/createMigratedMockDatabase.ts`     | The migrated template and each file's copy of it; its helpers are `getTemplateDirectory.ts`, `getTemplateKey.ts`, `removeAbandonedEntries.ts` and `checkIsNotFound.ts` beside it |
-| `packages/db-mock/src/setupMockBucket.ts`                         | A suite's bucket, made before its hooks and disposed after them                                                                                                                  |
-| `apps/web/server/services/storage/setupMockStorageBucket.test.ts` | The same, recorded where `getBucket` reads it                                                                                                                                    |
-| `apps/web/server/trpc/context.test.ts`                            | `createMockContext` and the identity helpers                                                                                                                                     |
+| File                                                              | Role                                                                                                                                                                                                                            |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/db-mock/src/createMockDb.ts`                            | Miniflare setup, migrations and bindings                                                                                                                                                                                        |
+| `packages/db-mock/src/services/createMigratedMockDatabase.ts`     | The migrated template and each file's copy of it; its helpers are `getTemplateDirectory.ts`, `getTemplateKey.ts`, `removeAbandonedEntries.ts` beside it, and its not-found check is `@esposter/shared-node`'s `checkIsNotFound` |
+| `packages/db-mock/src/setupMockBucket.ts`                         | A suite's bucket, made before its hooks and disposed after them                                                                                                                                                                 |
+| `apps/web/server/services/storage/setupMockStorageBucket.test.ts` | The same, recorded where `getBucket` reads it                                                                                                                                                                                   |
+| `apps/web/server/trpc/context.test.ts`                            | `createMockContext` and the identity helpers                                                                                                                                                                                    |
 
 ## Adding a new router test
 

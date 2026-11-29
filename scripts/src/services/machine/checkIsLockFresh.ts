@@ -1,6 +1,6 @@
 import { EMPTY_LOCK_GRACE_MILLISECONDS } from "#src/services/machine/constants";
-import { checkIsNotFound } from "#src/services/shared/checkIsNotFound";
 import { getResult } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { statSync } from "node:fs";
 
 // A lock with no process id yet is its writer's while it is fresh, since the writer writes its id in just after

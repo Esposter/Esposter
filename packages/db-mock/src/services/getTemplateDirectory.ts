@@ -1,8 +1,8 @@
-import { checkIsNotFound } from "#src/services/checkIsNotFound";
 import { BUILD_PREFIX, TEMPLATE_ROOT } from "#src/services/constants";
 import { createMockDatabase } from "#src/services/createMockDatabase";
 import { getTemplateKey } from "#src/services/getTemplateKey";
 import { getResultAsync } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, rename, rm, utimes } from "node:fs/promises";
 import { join } from "node:path";

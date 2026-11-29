@@ -1,8 +1,8 @@
 import type { FileEntry } from "#src/models/fleet/data/FileEntry";
 import type { Dirent } from "node:fs";
 
-import { checkIsNotFound } from "#src/services/shared/checkIsNotFound";
 import { getResultAsync, MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
 

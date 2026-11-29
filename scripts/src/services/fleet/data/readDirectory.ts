@@ -4,8 +4,8 @@ import type { Dirent } from "node:fs";
 import { checkIsDirectory } from "#src/services/fleet/data/checkIsDirectory";
 import { STAT_CONCURRENCY } from "#src/services/fleet/data/constants";
 import { toFileEntry } from "#src/services/fleet/data/toFileEntry";
-import { checkIsNotFound } from "#src/services/shared/checkIsNotFound";
 import { getResultAsync } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { opendir } from "node:fs/promises";
 
 // A directory's direct files with size and mtime, and its child directories' names. Entries stream in and their stats

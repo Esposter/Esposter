@@ -1,6 +1,6 @@
 import { GAME_EXECUTABLE_PATH } from "#src/services/genshinParity/shared/constants";
-import { checkIsNotFound } from "#src/services/shared/checkIsNotFound";
 import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 

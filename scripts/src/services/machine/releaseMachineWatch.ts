@@ -1,6 +1,6 @@
 import { MACHINE_LOCK_PATH } from "#src/services/machine/constants";
-import { checkIsNotFound } from "#src/services/shared/checkIsNotFound";
 import { getResult } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { readFileSync, rmSync } from "node:fs";
 
 // Removes the claim only while this process still holds it, so a watcher that exits never clears another's

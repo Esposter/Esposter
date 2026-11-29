@@ -1,11 +1,11 @@
 import type { MockDatabase } from "#src/models/MockDatabase";
 
-import { checkIsNotFound } from "#src/services/checkIsNotFound";
 import { COPY_PREFIX, TEMPLATE_ROOT } from "#src/services/constants";
 import { createMockDatabase } from "#src/services/createMockDatabase";
 import { getTemplateDirectory } from "#src/services/getTemplateDirectory";
 import { removeAbandonedEntries } from "#src/services/removeAbandonedEntries";
 import { getResultAsync, noop } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { cp, mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 

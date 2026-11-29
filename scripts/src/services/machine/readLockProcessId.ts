@@ -1,5 +1,5 @@
-import { checkIsNotFound } from "#src/services/shared/checkIsNotFound";
 import { getResult } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { readFileSync } from "node:fs";
 
 // An empty lock has no process id yet, and `Number("")` would read it as process 0, so it is undefined here.

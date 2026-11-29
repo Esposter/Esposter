@@ -1,5 +1,5 @@
-import { checkIsNotFound } from "#src/services/shared/checkIsNotFound";
 import { getResult } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { renameSync } from "node:fs";
 
 // Moves the lock aside, which is false when there was no lock at the path to move

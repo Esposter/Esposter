@@ -1,8 +1,8 @@
 import { MEDIA_ENGINE_ACCELERATION } from "#src/services/fleet/constants";
 import { parseHardwareAccelerations } from "#src/services/fleet/parseHardwareAccelerations";
 import { runMachineCommand } from "#src/services/machine/runMachineCommand";
-import { checkIsNotFound } from "#src/services/shared/checkIsNotFound";
 import { getResultAsync } from "@esposter/shared";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 
 // Whether FFmpeg lists the hardware acceleration the media engine decodes with. A missing FFmpeg is no engine, not an
 // Error; any other failure of the probe is one, since reading it as no engine would drop the capability from the
