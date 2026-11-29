@@ -124,6 +124,10 @@ The converter found these facts, which differ from the plan above:
 - **`iTXt` over `tEXt` for the settings.** A prompt is text in any script, and `tEXt` holds only Latin-1, so a Japanese prompt would be written as garbage or refused. `iTXt` is PNG's own UTF-8 text chunk, uncompressed here, and the settings are read by any reader that reads PNG text.
 - **Images for the session only.** A stored gallery is a second feature with its own quota and deletion. Saving a PNG with its settings keeps every image the user wants.
 
+## Open questions
+
+- **The bound on several LoRAs' sum.** `LORA_MAX_RANK` (`packages/image-diffusion/src/constants.ts`) is 128 and caps each layer, but several LoRAs that each stay under it can still sum past it on one slot. The cost of combining a whole file is unmeasured until the converter publishes the slot list (task 3.1), so the bound on the sum is decided by task 4.3's run on the owner's GPU, and not before.
+
 ## Key files
 
 | File                                                               | Role                                                              |
