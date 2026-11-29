@@ -22,7 +22,7 @@ registerCallAdminActionHook(AdminActionType.ForceMute, async () => {
 });
 ```
 
-`KickFromCall` checks `callRoomId` like the other leave hooks — the kick is from that room's call, never from a call the user is in elsewhere.
+The `KickFromCall` room check is the one `references/leave-boundaries.md` gives its entry.
 
 ## Narrowing a connection's publishing
 

@@ -17,19 +17,19 @@ A call's join code is the row's `id`, made by `createId(CALL_ID_LENGTH)` — the
 
 ## Standalone vs room calls
 
-A room call joins by `joinCallByRoomId` under room RBAC; a standalone call is `createCall()` then `joinCall({ id })`, open to the creator and admitted knockers; a thread call is a room call keyed by its thread (`references/call-kinds.md`).
+Which join procedure a call takes, and what a thread call is keyed by, is in `references/call-kinds.md`.
 
 ## Call session lifecycle
 
-`readCallSessionId` on room entry, `joinCallByRoomId` or `joinCall` to join, the call socket opened for `callSessionId`, and `leaveCall` writing a room call's duration message when its last participant leaves (`references/session-lifecycle.md`).
+The join and leave steps, in order, are in `references/session-lifecycle.md`.
 
 ## Call leave boundaries
 
-Only user intent, moderation, session loss and leaving `/calls/[id]` remove the local participant — room navigation never does (`references/leave-boundaries.md`).
+What removes the local participant, and what does not, is in `references/leave-boundaries.md`.
 
 ## Client-side call stores
 
-`useCallStore` holds `activeCallSessionId` (the call the user is in) and `currentRoomCallSessionId` (the viewed room's) — never swapped; participants are `useParticipantStore`, media `useMediaStore`, and every track and device `useRealtimeStore` (`references/client-stores.md`).
+Which store owns each part of a call's client state, and the two session ids that must never be swapped, is in `references/client-stores.md`.
 
 ## Deep Dives
 
