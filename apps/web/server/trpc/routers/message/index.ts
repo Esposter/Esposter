@@ -430,7 +430,7 @@ const baseMessageRouter = router({
       );
       // Best-effort behind the edit, which the room object has already committed: a failed count costs a badge, where
       // Rethrowing would reject an edit that landed. The take-back lands before the add, since a take-back run after it
-      // would reach the count the add made for a member both texts name
+      // Would reach the count the add made for a member both texts name
       await getResultAsync(() => takeBackMentionCounts(ctx.db, input.roomId, previousMessage)).match(
         noop,
         console.error,

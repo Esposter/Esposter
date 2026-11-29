@@ -75,7 +75,7 @@ describe("trpcProcedure", () => {
     },
     // Every other bare code is left alone — only BAD_REQUEST carries the always-a-message rule, and the
     // Authorization guards throw a bare FORBIDDEN, and a missing session a bare UNAUTHORIZED, deliberately:
-    // errorLink answers both (architecture).
+    // The error link answers both (architecture).
     {
       name: "bareUnauthorized",
       source: `export const a = () => { throw new ${ERROR_CLASS}({ ${CODE_KEY}: "${UNAUTHORIZED}" }); };`,

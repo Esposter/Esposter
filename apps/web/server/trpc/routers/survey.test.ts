@@ -111,7 +111,7 @@ describe("surveyRouter", () => {
   const createResponseSurvey = (surveySettings = settings, surveyDocument = numberDocument) =>
     createPublishedSurvey(caller, name, { document: surveyDocument, settings: surveySettings });
   // An Identified survey plus a program bound to it over the key values given, returning the survey, its participants
-  // and the first participant's token
+  // And the first participant's token
   const setupIdentifiedSurvey = async (keyValues = [keyValue]) => {
     const survey = await createResponseSurvey(identifiedSettings);
     const program = await createBoundProgram({ keyValues, name, programCaller, sheetCaller, surveyId: survey.id });
