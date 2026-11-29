@@ -56,6 +56,12 @@ describe(createDerivedTriggerSql, () => {
         .where(eq(postsInPost.id, postId)),
     ).updatedAt;
 
+  const insertUser = async () => {
+    const userId = v7();
+    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
+    return userId;
+  };
+
   beforeAll(async () => {
     mockDatabase = await createMockDb();
   });
@@ -92,8 +98,7 @@ describe(createDerivedTriggerSql, () => {
   test("a revived vote moves the count of its post by its value", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
+    const userId = await insertUser();
     const postId = await insertPost(userId);
     await mockDatabase.db.insert(likesInPost).values({ deletedAt: new Date(), postId, userId, value: 1 });
     await expect(readCounts(postId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 0 });
@@ -106,8 +111,7 @@ describe(createDerivedTriggerSql, () => {
   test("a removed comment lowers every post above it by the comments it removed", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
+    const userId = await insertUser();
     const rootId = await insertPost(userId);
     const replyId = await insertPost(userId, { ancestorIds: [rootId], parentId: rootId });
     const nestedReplyId = await insertPost(userId, { ancestorIds: [rootId, replyId], parentId: replyId });
@@ -124,8 +128,7 @@ describe(createDerivedTriggerSql, () => {
   test("a change to the key column of a relation is refused", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
+    const userId = await insertUser();
     const postId = await insertPost(userId);
     const otherPostId = await insertPost(userId);
     await mockDatabase.db.insert(likesInPost).values({ postId, userId, value: 1 });
@@ -146,8 +149,7 @@ describe(createDerivedTriggerSql, () => {
   test("a change to the ancestor list of a post is refused", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
+    const userId = await insertUser();
     const postId = await insertPost(userId);
     const otherPostId = await insertPost(userId);
 
@@ -161,37 +163,24 @@ describe(createDerivedTriggerSql, () => {
     );
   });
 
-  test("a moved count raises the version of its post", async () => {
+  test("a moved count raises the version of its post and leaves its update time unchanged", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
+    const userId = await insertUser();
     const postId = await insertPost(userId);
     const versionBefore = await readVersion(postId);
-
-    await mockDatabase.db.insert(likesInPost).values({ postId, userId, value: 1 });
-
-    await expect(readVersion(postId)).resolves.toBe(versionBefore + 1);
-  });
-
-  test("a moved count leaves the update time of its post unchanged", async () => {
-    expect.hasAssertions();
-
-    const userId = v7();
-    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
-    const postId = await insertPost(userId);
     const updatedAtBefore = await readUpdatedAt(postId);
 
     await mockDatabase.db.insert(likesInPost).values({ postId, userId, value: 1 });
 
+    await expect(readVersion(postId)).resolves.toBe(versionBefore + 1);
     await expect(readUpdatedAt(postId)).resolves.toStrictEqual(updatedAtBefore);
   });
 
   test("a count moved on a post leaves the counts of its replies unchanged", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
+    const userId = await insertUser();
     const rootId = await insertPost(userId);
     const replyId = await insertPost(userId, { ancestorIds: [rootId], parentId: rootId });
 
@@ -200,11 +189,6 @@ describe(createDerivedTriggerSql, () => {
     await expect(readCounts(replyId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 0 });
   });
 
-  const insertUser = async () => {
-    const userId = v7();
-    await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
-    return userId;
-  };
   const createdAt = new Date(POST_RANKING_EPOCH_MS + POST_RANKING_AGE_PER_ORDER_OF_MAGNITUDE_MS);
 
   test("a ranking follows its vote in the same write", async () => {

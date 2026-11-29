@@ -1,11 +1,9 @@
+import { DENOISER_DOWN, DENOISER_UP, SLOTS } from "#src/lora/constants.test";
 import { createTensor } from "#src/lora/createTensor.test";
 import { mapLoraKeys } from "#src/lora/mapLoraKeys";
 import { describe, expect, test } from "vitest";
 
 describe(mapLoraKeys, () => {
-  const SLOTS = [{ inputDimension: 2, outputDimension: 2, slotName: "layers.0.attention.to_q" }];
-  const DENOISER_DOWN = "diffusion_model.layers.0.attention.to_q.lora_A.weight";
-  const DENOISER_UP = "diffusion_model.layers.0.attention.to_q.lora_B.weight";
   const TEXT_ENCODER_DOWN = "lora_te_text_model_encoder_layers_0_self_attn_q_proj.lora_down.weight";
   const TEXT_ENCODER_UP = "lora_te_text_model_encoder_layers_0_self_attn_q_proj.lora_up.weight";
 

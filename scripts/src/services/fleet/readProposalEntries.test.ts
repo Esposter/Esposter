@@ -46,23 +46,6 @@ describe(readProposalEntries, () => {
     ]);
   });
 
-  test("a unit with a free open task is offered at that task's phase, its marked task left out", () => {
-    expect.hasAssertions();
-
-    const files: QueueFile[] = [
-      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: "## Key files\n\n| `scripts/src/first.ts` | a file |\n" },
-      { path: `${CHANGE}/${PROPOSAL_METADATA_FILE}`, text: "x-phase: 3\n" },
-      {
-        path: `${CHANGE}/${PROPOSAL_TASKS_FILE}`,
-        text: `- [ ] 1.1 [phase 1] [waits: ${OTHER_CHANGE} task 2.1] text\n- [ ] 1.2 [phase 4] text\n`,
-      },
-    ];
-
-    expect(readProposalEntries(files).map(({ phase, waiting }) => ({ phase, waiting }))).toStrictEqual([
-      { phase: 4, waiting: "" },
-    ]);
-  });
-
   test("a unit whose every open task waits on a marker is waiting on those blockers, once each", () => {
     expect.hasAssertions();
 
@@ -79,7 +62,7 @@ describe(readProposalEntries, () => {
     ]);
   });
 
-  test("a unit whose only open task names two blockers stays out of the pick until both markers are gone", () => {
+  test("a unit waits on its blockers only while every open task is marked, and is offered at a free task's phase otherwise", () => {
     expect.hasAssertions();
 
     expect(
@@ -88,6 +71,9 @@ describe(readProposalEntries, () => {
     expect(readEntries(`- [ ] 1.1 [phase 1] [waits: ${OTHER_CHANGE} task 2.2] text\n`)).toStrictEqual([
       { phase: undefined, waiting: `${OTHER_CHANGE} task 2.2` },
     ]);
+    expect(
+      readEntries(`- [ ] 1.1 [phase 1] [waits: ${OTHER_CHANGE} task 2.1] text\n- [ ] 1.2 [phase 4] text\n`),
+    ).toStrictEqual([{ phase: 4, waiting: "" }]);
     expect(readEntries("- [ ] 1.1 [phase 1] text\n")).toStrictEqual([{ phase: 1, waiting: "" }]);
   });
 

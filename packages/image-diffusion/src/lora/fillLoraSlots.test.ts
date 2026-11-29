@@ -1,4 +1,5 @@
 import { LORA_SLOT_RANK } from "#src/constants";
+import { DENOISER_DOWN, DENOISER_UP, KOHYA_FILE, SLOTS } from "#src/lora/constants.test";
 import { createTensor } from "#src/lora/createTensor.test";
 import { fillLoraSlots } from "#src/lora/fillLoraSlots";
 import { mapLoraKeys } from "#src/lora/mapLoraKeys";
@@ -6,22 +7,10 @@ import { readSlotChange } from "#src/lora/readSlotChange.test";
 import { describe, expect, test } from "vitest";
 
 describe(fillLoraSlots, () => {
-  const SLOTS = [{ inputDimension: 2, outputDimension: 2, slotName: "layers.0.attention.to_q" }];
-  const KOHYA_DOWN = "lora_unet_layers_0_attention_to_q.lora_down.weight";
-  const KOHYA_UP = "lora_unet_layers_0_attention_to_q.lora_up.weight";
-  const DENOISER_DOWN = "diffusion_model.layers.0.attention.to_q.lora_A.weight";
-  const DENOISER_UP = "diffusion_model.layers.0.attention.to_q.lora_B.weight";
-
   test("a LoRA fills the model's slots at its strength", () => {
     expect.hasAssertions();
 
-    const { layers } = mapLoraKeys(
-      new Map([
-        [KOHYA_DOWN, createTensor([1, 2], [1, 0])],
-        [KOHYA_UP, createTensor([2, 1], [1, 0])],
-      ]),
-      SLOTS,
-    );
+    const { layers } = mapLoraKeys(KOHYA_FILE, SLOTS);
 
     const down = new Float32Array(LORA_SLOT_RANK * 2);
     down.set([1, 0]);
@@ -35,13 +24,7 @@ describe(fillLoraSlots, () => {
   test("two LoRAs apply together", () => {
     expect.hasAssertions();
 
-    const first = mapLoraKeys(
-      new Map([
-        [KOHYA_DOWN, createTensor([1, 2], [1, 0])],
-        [KOHYA_UP, createTensor([2, 1], [1, 0])],
-      ]),
-      SLOTS,
-    ).layers;
+    const first = mapLoraKeys(KOHYA_FILE, SLOTS).layers;
     const second = mapLoraKeys(
       new Map([
         [DENOISER_DOWN, createTensor([1, 2], [0, 1])],

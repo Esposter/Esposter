@@ -50,62 +50,36 @@ describe(generateImage, () => {
     });
   });
 
-  test("a generation cancelled during its last step produces no image", async () => {
-    expect.hasAssertions();
+  test.each([CANCEL_AT_CALL, STEPS])(
+    "cancelling during denoiser call %s produces no image and decodes nothing",
+    async (cancelAt) => {
+      expect.hasAssertions();
 
-    const controller = new AbortController();
-    let calls = 0;
-    const textEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
-    const denoiser = createSession(() => {
-      calls += 1;
-      if (calls === STEPS) controller.abort();
-      return Promise.resolve({ velocity: createVelocity() });
-    });
-    const decoder = createSession(() => Promise.resolve({ image: createImage() }));
+      const controller = new AbortController();
+      let calls = 0;
+      const textEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
+      const denoiser = createSession(() => {
+        calls += 1;
+        if (calls === cancelAt) controller.abort();
+        return Promise.resolve({ velocity: createVelocity() });
+      });
+      const decoder = createSession(() => Promise.resolve({ image: createImage() }));
 
-    await expect(
-      generateImage({
-        denoiserFeeds: {},
-        height: IMAGE_SIZE,
-        prompt: PROMPT,
-        seed: 0,
-        sessions: { decoder, denoiser, textEncoder },
-        signal: controller.signal,
-        steps: STEPS,
-        tokenize,
-        width: IMAGE_SIZE,
-      }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
-    expect(decoder.run).not.toHaveBeenCalled();
-  });
-
-  test("cancelling stops the generation before its next step", async () => {
-    expect.hasAssertions();
-
-    const controller = new AbortController();
-    let calls = 0;
-    const textEncoder = createSession(() => Promise.resolve({ prompt_embeds: createPromptEmbeds() }));
-    const denoiser = createSession(() => {
-      calls += 1;
-      if (calls === CANCEL_AT_CALL) controller.abort();
-      return Promise.resolve({ velocity: createVelocity() });
-    });
-    const decoder = createSession(() => Promise.resolve({ image: createImage() }));
-
-    await expect(
-      generateImage({
-        denoiserFeeds: {},
-        height: IMAGE_SIZE,
-        prompt: PROMPT,
-        seed: 0,
-        sessions: { decoder, denoiser, textEncoder },
-        signal: controller.signal,
-        steps: STEPS,
-        tokenize,
-        width: IMAGE_SIZE,
-      }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
-    expect(denoiser.run).toHaveBeenCalledTimes(CANCEL_AT_CALL);
-    expect(decoder.run).not.toHaveBeenCalled();
-  });
+      await expect(
+        generateImage({
+          denoiserFeeds: {},
+          height: IMAGE_SIZE,
+          prompt: PROMPT,
+          seed: 0,
+          sessions: { decoder, denoiser, textEncoder },
+          signal: controller.signal,
+          steps: STEPS,
+          tokenize,
+          width: IMAGE_SIZE,
+        }),
+      ).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: This operation was aborted]`);
+      expect(denoiser.run).toHaveBeenCalledTimes(cancelAt);
+      expect(decoder.run).not.toHaveBeenCalled();
+    },
+  );
 });

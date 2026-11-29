@@ -18,46 +18,47 @@ describe(getHeldRowEntry, () => {
       id: text().primaryKey(),
     }),
   );
-  const treeTable = createTable(
-    sqliteTable("tree", {
+  const copyTable = createTable(
+    sqliteTable("copy", {
       ancestorIds: derived(
         { inputs: ["parentId"], kind: DerivedKind.Inherited, prediction: DerivedPrediction.Predicted },
         text({ mode: "json" }).$type<string[]>().notNull().default([]),
       ),
       id: text().primaryKey(),
-      parentId: text(),
-    }),
-  );
-
-  const clockTable = createTable(
-    sqliteTable("clock", {
-      id: text().primaryKey(),
       lastAt: derived(
         { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
         integer({ mode: "timestamp_ms" }).notNull(),
       ),
+      parentId: text(),
     }),
   );
 
-  test("a patch that copies a derived date at the same time is not refused", () => {
+  // A patch's date is built in the test, as the held row's is: a date built when the file is collected is not the
+  // Same prototype, and a deep check reads the two as different
+  test.each([
+    ["date by its time", () => ({ lastAt: new Date(1000) })],
+    ["array by its value", () => ({ ancestorIds: ["b"] })],
+  ])("a patch copying an equal derived %s is not refused", (_kind, makePatch) => {
     expect.hasAssertions();
 
     const slotFor = createSlotFor(shallowRef<HeldTables>({}));
     const heldRow = {
+      ancestorIds: ["b"],
       createdAt: new Date(0),
       deletedAt: null,
       id: "a",
       lastAt: new Date(1000),
+      parentId: "b",
       updatedAt: new Date(0),
       version: 0,
     };
-    slotFor(clockTable).arrive(heldRow);
-    const patch = { lastAt: new Date(1000) };
-    const entry = getHeldRowEntry(clockTable, ["a"], (row) => ({ ...row, ...patch }));
+    slotFor(copyTable).arrive(heldRow);
+    const patch = makePatch();
+    const entry = getHeldRowEntry(copyTable, ["a"], (row) => ({ ...row, ...patch }));
 
     entry(createKeyedView(slotFor, { handles: new Set(), touches: [] }));
 
-    expect(slotFor(clockTable).list()).toStrictEqual([heldRow]);
+    expect(slotFor(copyTable).list()).toStrictEqual([heldRow]);
   });
 
   test("a patch naming a derived key is refused", () => {
@@ -75,27 +76,6 @@ describe(getHeldRowEntry, () => {
       `[InvalidOperationError: Invalid operation: Update, name: counter.count, a patch moves a derived value, which the server alone derives]`,
     );
     expect(slotFor(counterTable).list()).toStrictEqual([heldRow]);
-  });
-
-  test("a patch copying an equal derived array by value is not refused", () => {
-    expect.hasAssertions();
-
-    const slotFor = createSlotFor(shallowRef<HeldTables>({}));
-    const heldRow = {
-      ancestorIds: ["b"],
-      createdAt: new Date(0),
-      deletedAt: null,
-      id: "a",
-      parentId: "b",
-      updatedAt: new Date(0),
-      version: 0,
-    };
-    slotFor(treeTable).arrive(heldRow);
-    const entry = getHeldRowEntry(treeTable, ["a"], (row) => ({ ...row, ancestorIds: ["b"] }));
-
-    entry(createKeyedView(slotFor, { handles: new Set(), touches: [] }));
-
-    expect(slotFor(treeTable).list()).toStrictEqual([heldRow]);
   });
 
   test("a change that leaves a derived key out keeps the held value", () => {

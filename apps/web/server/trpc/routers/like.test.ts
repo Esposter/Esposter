@@ -75,20 +75,6 @@ describe("likeRouter", () => {
     expect(uncovered).toStrictEqual([]);
   });
 
-  // A refused vote is answered with its error alone, so no derived value is read back for it
-  test("a refused vote answers with its error and no derived values", async () => {
-    expect.hasAssertions();
-
-    const newPost = await postCaller.createPost({ title });
-    await likeCaller.createLike({ postId: newPost.id, value });
-
-    await expect(
-      likeCaller.createLike({ postId: newPost.id, value: updatedValue }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: ${new InvalidOperationError(Operation.Create, DatabaseEntityType.Like, JSON.stringify({ postId: newPost.id, value: updatedValue })).message}]`,
-    );
-  });
-
   test("a refused vote moves no count", async () => {
     expect.hasAssertions();
 
