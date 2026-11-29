@@ -10,6 +10,6 @@ export interface SafetensorsTensorInfo {
 
 export const safetensorsTensorInfoSchema: z.ZodType<SafetensorsTensorInfo> = z.object({
   data_offsets: z.tuple([z.int().nonnegative(), z.int().nonnegative()]),
-  dtype: z.enum([SafetensorsDtype.Bfloat16, SafetensorsDtype.Float16, SafetensorsDtype.Float32]),
+  dtype: z.enum(SafetensorsDtype),
   shape: z.array(z.int().nonnegative()),
 });
