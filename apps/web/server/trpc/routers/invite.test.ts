@@ -49,6 +49,8 @@ describe("inviteRouter", () => {
   // Default caller unless a test names the one acting
   const createUnlimitedInvite = async (inviteRoomId: string, caller = inviteCaller) =>
     (await caller.createInvite({ expireAfterMinutes: 0, maxUses: 0, roomId: inviteRoomId })).invite;
+  const readInviteUses = (inviteId: string) =>
+    mockContext.db.query.invitesInMessage.findFirst({ columns: { uses: true }, where: { id: { eq: inviteId } } });
 
   beforeAll(() => {
     mockContext = getMockContext();
@@ -97,6 +99,43 @@ describe("inviteRouter", () => {
     expect(invite.isMember).toBe(false);
     expect(invite.room.memberCount).toBe(2);
     expect(invite.room).not.toHaveProperty("usersToRoomsInMessage");
+  });
+
+  test("a join adds one to the uses of its invite", async () => {
+    expect.hasAssertions();
+
+    const newRoom = await roomCaller.createRoom({ name });
+    const newInvite = await createUnlimitedInvite(newRoom.id);
+    const joinerRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db);
+    await joinerRoomCaller.joinRoom(newInvite.id);
+    const invite = await readInviteUses(newInvite.id);
+
+    assert.exists(invite);
+
+    expect(invite.uses).toBe(1);
+  });
+
+  // The second joiner finds the link used up, so the join is refused and its statement counts nothing
+  test("a refused join adds nothing to the uses of its invite", async () => {
+    expect.hasAssertions();
+
+    const newRoom = await roomCaller.createRoom({ name });
+    const { invite: newInvite } = await inviteCaller.createInvite({
+      expireAfterMinutes: 0,
+      maxUses,
+      roomId: newRoom.id,
+    });
+    const firstJoinerRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db);
+    await firstJoinerRoomCaller.joinRoom(newInvite.id);
+    const refusedJoinerRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db);
+
+    await expect(refusedJoinerRoomCaller.joinRoom(newInvite.id)).rejects.toMatchObject({ code: "NOT_FOUND" });
+
+    const invite = await readInviteUses(newInvite.id);
+
+    assert.exists(invite);
+
+    expect(invite.uses).toBe(maxUses);
   });
 
   test("reads non-existent invite", async () => {

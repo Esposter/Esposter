@@ -33,7 +33,7 @@ import { resourceIdInputSchema } from "#shared/models/db/resource/ResourceIdInpu
 import { ResourceOperationType } from "#shared/models/notification/ResourceOperationType";
 import { ResourceOperationTitleMap } from "#shared/services/notification/ResourceOperationTitleMap";
 import { getResourceContentSchema } from "#shared/services/resource/getResourceContentSchema";
-import { getLivePublicationWhere } from "@esposter/db";
+import { applyAssignedValue, applyCounterDelta, getLivePublicationWhere } from "@esposter/db";
 import {
   DatabaseEntityType,
   ResourceActivityType,
@@ -140,8 +140,11 @@ export const createPublishProcedures = <TType extends ResourceType>(
                   set: {
                     deletedAt: null,
                     publishedAt: new Date(now),
-                    publishedContentVersion,
-                    publishVersion: sql`${resourcePublicationsInResource.publishVersion} + 1`,
+                    ...applyAssignedValue(
+                      resourcePublicationsInResource.publishedContentVersion,
+                      publishedContentVersion,
+                    ),
+                    ...applyCounterDelta(resourcePublicationsInResource.publishVersion, 1),
                   },
                   target: resourcePublicationsInResource.resourceId,
                 })

@@ -1,6 +1,7 @@
 import type { Database, UserInAuth } from "@esposter/db-schema";
 import type { SQL } from "drizzle-orm";
 
+import { applyCounterDelta } from "#src/services/derived/applyCounterDelta";
 import { storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
 import { inArray, sql } from "drizzle-orm";
 
@@ -21,12 +22,11 @@ export const releaseStorageLedgerEntriesByWhere = async (
 ): Promise<UserInAuth["id"][]> => {
   if (!where) return [];
 
+  const releasedBytes = sql`(SELECT COALESCE(SUM(${storageLedgerInStorage.countedBytes}), 0) FROM ${storageLedgerInStorage} WHERE ${where} AND ${storageLedgerInStorage.userId} = ${usersInAuth.id})`;
   const [, releasedStorageLedgerEntries]: [unknown, { userId: UserInAuth["id"] }[]] = await db.batch([
     db
       .update(usersInAuth)
-      .set({
-        storageBytesUsed: sql`MAX(0, ${usersInAuth.storageBytesUsed} - (SELECT COALESCE(SUM(${storageLedgerInStorage.countedBytes}), 0) FROM ${storageLedgerInStorage} WHERE ${where} AND ${storageLedgerInStorage.userId} = ${usersInAuth.id}))`,
-      })
+      .set(applyCounterDelta(usersInAuth.storageBytesUsed, sql`-${releasedBytes}`, 0))
       .where(
         inArray(
           usersInAuth.id,

@@ -3,6 +3,7 @@
 import type { ReconcileStorageLedgerEntryResult } from "#src/models/storage/ReconcileStorageLedgerEntryResult";
 import type { Database, StorageBucket, StorageLedgerEntryInStorage } from "@esposter/db-schema";
 
+import { applyCounterDelta } from "#src/services/derived/applyCounterDelta";
 import { checkIsNewerSequencer } from "#src/services/storage/checkIsNewerSequencer";
 import { storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
 import { and, eq, exists, isNull, sql } from "drizzle-orm";
@@ -77,7 +78,7 @@ export const reconcileStorageLedgerEntry = async (
       // Row it leaves is returned, so the owner's usage can be sent without a read of it
       db
         .update(usersInAuth)
-        .set({ storageBytesUsed: sql`MAX(0, ${usersInAuth.storageBytesUsed} + ${actualBytes - countedBytes})` })
+        .set(applyCounterDelta(usersInAuth.storageBytesUsed, actualBytes - countedBytes, 0))
         .where(
           and(
             eq(usersInAuth.id, userId),

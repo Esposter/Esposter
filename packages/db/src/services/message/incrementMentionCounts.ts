@@ -1,8 +1,8 @@
 import type { Database, RoomMessage, UserToRoomInMessage } from "@esposter/db-schema";
 
+import { applyCounterDelta } from "#src/services/derived/applyCounterDelta";
 import { getMentionTargetWhere } from "#src/services/message/mention/getMentionTargetWhere";
 import { usersToRoomsInMessage } from "@esposter/db-schema";
-import { sql } from "drizzle-orm";
 
 // Bumps the per-user mention counter for every member targeted by the message's mentions in a
 // Single batched UPDATE (the userStatuses join for @here lives in the inArray subquery), excluding
@@ -16,7 +16,7 @@ export const incrementMentionCounts = async (
 
   return db
     .update(usersToRoomsInMessage)
-    .set({ mentionCount: sql`${usersToRoomsInMessage.mentionCount} + 1` })
+    .set(applyCounterDelta(usersToRoomsInMessage.mentionCount, 1))
     .where(mentionTargetWhere)
     .returning();
 };

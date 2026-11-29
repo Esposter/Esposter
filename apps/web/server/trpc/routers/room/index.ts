@@ -51,7 +51,15 @@ import { readRoomsInputSchema } from "#shared/models/db/room/ReadRoomsInput";
 import { readUsersByIdsInputSchema } from "#shared/models/db/room/ReadUsersByIdsInput";
 import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
-import { createPageSort, createPresignedPutUrl, getPageOrderBy, getPageWhere, inJsonArray, toPage } from "@esposter/db";
+import {
+  applyCounterDelta,
+  createPageSort,
+  createPresignedPutUrl,
+  getPageOrderBy,
+  getPageWhere,
+  inJsonArray,
+  toPage,
+} from "@esposter/db";
 import {
   DatabaseEntityType,
   DEFAULT_EVERYONE_PERMISSIONS,
@@ -154,7 +162,7 @@ export const baseRoomRouter = router({
     const [, joinedRows] = await ctx.db.batch([
       ctx.db
         .update(invitesInMessage)
-        .set({ uses: sql`${invitesInMessage.uses} + 1` })
+        .set(applyCounterDelta(invitesInMessage.uses, 1))
         .where(and(getLiveInviteWhere(ctx.db, input, userId), getNotLiveMembershipWhere(ctx.db, userId))),
       ctx.db
         .insert(usersToRoomsInMessage)

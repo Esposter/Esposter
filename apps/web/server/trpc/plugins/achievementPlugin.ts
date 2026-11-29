@@ -4,6 +4,7 @@ import type { UserAchievementInAchievementWithRelations } from "@esposter/db-sch
 import { callUserObjects } from "#server/services/realtime/callUserObjects";
 import { requireMutation } from "#server/trpc/guards/requireMutation";
 import { achievementDefinitions } from "#shared/services/achievement/achievementDefinitions";
+import { applyCounterDelta } from "@esposter/db";
 import { achievementsInAchievement, DatabaseEntityType, userAchievementsInAchievement } from "@esposter/db-schema";
 import { getResultAsync, noop, Operation } from "@esposter/shared";
 import { initTRPC } from "@trpc/server";
@@ -58,7 +59,7 @@ export const achievementPlugin = t.procedure.use(async ({ ctx, getRawInput, next
               })
               .onConflictDoUpdate({
                 set: {
-                  amount: sql`${userAchievementsInAchievement.amount} + ${incrementAmount}`,
+                  ...applyCounterDelta(userAchievementsInAchievement.amount, incrementAmount),
                   unlockedAt: sql`CASE WHEN ${userAchievementsInAchievement.amount} + ${incrementAmount} >= ${amount} THEN ${now.getTime()} ELSE NULL END`,
                 },
                 setWhere: isNull(userAchievementsInAchievement.unlockedAt),

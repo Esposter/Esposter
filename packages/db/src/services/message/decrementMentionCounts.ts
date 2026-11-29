@@ -1,8 +1,9 @@
 import type { Database, RoomMessage, UserToRoomInMessage } from "@esposter/db-schema";
 
+import { applyCounterDelta } from "#src/services/derived/applyCounterDelta";
 import { getMentionTargetWhere } from "#src/services/message/mention/getMentionTargetWhere";
 import { usersToRoomsInMessage } from "@esposter/db-schema";
-import { and, isNull, lt, lte, ne, or, sql } from "drizzle-orm";
+import { and, isNull, lt, lte, ne, or } from "drizzle-orm";
 
 // Takes back the count a message made for each member it mentioned, when the message is deleted or edited away from the
 // Mention. The text's counts were made when it was last written — its edit, or else its send — and a count is held only
@@ -25,7 +26,7 @@ export const decrementMentionCounts = async (
 
   return db
     .update(usersToRoomsInMessage)
-    .set({ mentionCount: sql`${usersToRoomsInMessage.mentionCount} - 1` })
+    .set(applyCounterDelta(usersToRoomsInMessage.mentionCount, -1))
     .where(
       and(
         mentionTargetWhere,

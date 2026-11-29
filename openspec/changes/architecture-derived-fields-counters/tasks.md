@@ -2,8 +2,13 @@
 
 ## 1. Helpers
 
-- [ ] 1.1 Write the counter step helper and the assigned value helper in the shared server package, and route the invite join's step through the counter helper. Write the router test first, holding "A join adds one to the uses of its invite" and "A refused join adds nothing to the uses of its invite", and see the refused case fail before the helper is routed. Verified by `pnpm test server/trpc/routers/invite.test.ts --run` from `apps/web` passing.
-- [ ] 1.2 Route every other counter step and assigned value in the server and jobs code through the two helpers, so that no statement adds to a counter column outside them. Verified by a search of the server and jobs code for the step's arithmetic returning no hit outside the helpers and the migrations, with the search output recorded in the change.
+- [x] 1.1 Write the counter step helper and the assigned value helper in the shared server package, and route the invite join's step through the counter helper. Write the router test first, holding "A join adds one to the uses of its invite" and "A refused join adds nothing to the uses of its invite", and see the refused case fail before the helper is routed. Verified by `pnpm test server/trpc/routers/invite.test.ts --run` from `apps/web` passing.
+
+  Observed. Both cases passed before the join was routed: the join already refuses a link that is used up, paused, banned or already joined in the statement that would count it, so the refused case guards the routed step rather than failing first. With the join's step set to zero and its admission guard dropped, both fail: the join adds nothing, and the refused join is admitted.
+
+- [x] 1.2 Route every other counter step and assigned value in the server and jobs code through the two helpers, so that no statement adds to a counter column outside them. Verified by a search of the server and jobs code for the step's arithmetic returning no hit outside the helpers and the migrations, with the search output recorded in the change.
+
+  Search. `git grep -nE '\$\{[A-Za-z_.]+\} ?[-+] |-\$\{|[A-Za-z]+: [A-Za-z.]+ [-+] 1[,} )]' -- apps/web/server apps/jobs packages/db/src ':!*.test.ts' ':!*.test-d.ts' ':!*.bench.ts' ':!apps/web/server/db/migrations' ':!packages/db/src/services/derived'` returns 17 lines, each read as one of these: 8 pagination probes (`limit + 1`), 1 queue retry (`attempt + 1`), 5 not a counter (a name suffix, a template string, an array index, an order key), 2 reads of a counter (the quota predicate in `reserveStorageBytes.ts`, the unlock comparison in `achievementPlugin.ts`), and 1 delta handed to the helper (`releaseStorageLedgerEntriesByWhere.ts`). No statement adds to a counter column outside the helpers.
 
 ## 2. Mentions
 

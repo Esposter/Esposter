@@ -11,9 +11,10 @@ import { writeSnapshotVersion } from "#server/services/resource/snapshot/writeSn
 import { SNAPSHOT_INTERVAL_MS } from "#shared/services/resource/constants";
 import { getSnapshotRetainedSince } from "#shared/services/resource/getSnapshotRetainedSince";
 import { SnapshotChannelDefinitionMap } from "#shared/services/resource/SnapshotChannelDefinitionMap";
+import { applyCounterDelta } from "@esposter/db";
 import { resourcesInResource, resourceVersionsInResource, SnapshotChannel, SnapshotReason } from "@esposter/db-schema";
 import { getResultAsync, noop } from "@esposter/shared";
-import { and, eq, isNull, lte, or, sql } from "drizzle-orm";
+import { and, eq, isNull, lte, or } from "drizzle-orm";
 
 // A point the owner can return to, taken from the working copy as it stands. Returns the version it wrote, or
 // Undefined when there was nothing to take — a resource whose content blob does not exist yet has no state worth
@@ -49,7 +50,7 @@ export const takeResourceRevision = async (
     .update(resourcesInResource)
     .set({
       revisionTakenAt: new Date(),
-      revisionVersion: sql`${resourcesInResource.revisionVersion} + 1`,
+      ...applyCounterDelta(resourcesInResource.revisionVersion, 1),
       updatedAt: resourcesInResource.updatedAt,
     })
     .where(

@@ -20,7 +20,7 @@ import { chargeAndEmitStorageLedgerEntry } from "#server/services/storage/charge
 import { getBucket } from "#server/services/storage/getBucket";
 import { SNAPSHOT_INTERVAL_MS, STALE_CONTENT_VERSION_ERROR_MESSAGE } from "#shared/services/resource/constants";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
-import { getContentBlobName, writeJsonBlob } from "@esposter/db";
+import { applyAssignedValue, applyCounterDelta, getContentBlobName, writeJsonBlob } from "@esposter/db";
 import {
   ResourceActivityType,
   resourceLinksInResource,
@@ -195,7 +195,7 @@ export const saveResourceContent = async (
     await writeContentBlob();
     await ctx.db
       .update(resourcesInResource)
-      .set({ contentHash, contentSize })
+      .set({ contentHash, ...applyAssignedValue(resourcesInResource.contentSize, contentSize) })
       .where(getOwnedLiveResourceWhere(resource.userId, id));
     removedAssetHashes = await pruneWorkingAssets(ctx.db, id, assetHashes);
     savedResource = { ...resource, contentHash, contentSize };
@@ -204,7 +204,11 @@ export const saveResourceContent = async (
     // So concurrent saves cannot both pass and silently lose one write.
     const [updatedResource] = await ctx.db
       .update(resourcesInResource)
-      .set({ contentHash, contentSize, contentVersion: contentVersion + 1 })
+      .set({
+        contentHash,
+        ...applyAssignedValue(resourcesInResource.contentSize, contentSize),
+        ...applyCounterDelta(resourcesInResource.contentVersion, 1),
+      })
       .where(
         and(getOwnedLiveResourceWhere(resource.userId, id), eq(resourcesInResource.contentVersion, contentVersion)),
       )
@@ -222,7 +226,11 @@ export const saveResourceContent = async (
       await getResultAsync(() =>
         ctx.db
           .update(resourcesInResource)
-          .set({ contentHash: resource.contentHash, contentSize: resource.contentSize, contentVersion })
+          .set({
+            contentHash: resource.contentHash,
+            ...applyAssignedValue(resourcesInResource.contentSize, resource.contentSize),
+            ...applyCounterDelta(resourcesInResource.contentVersion, -1),
+          })
           .where(
             and(
               ownedBy(resourcesInResource, id, resource.userId),

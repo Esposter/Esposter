@@ -8,7 +8,7 @@ import { getMemberProcedure } from "#server/trpc/procedure/room/getMemberProcedu
 import { standardAuthedProcedure } from "#server/trpc/procedure/standardAuthedProcedure";
 import { readMyUsersToRoomsInputSchema } from "#shared/models/db/userToRoom/ReadMyUsersToRoomsInput";
 import { updateUserToRoomInputSchema } from "#shared/models/db/userToRoom/UpdateUserToRoomInput";
-import { inJsonArray } from "@esposter/db";
+import { applyAssignedValue, inJsonArray } from "@esposter/db";
 import { roomIdSchema, usersToRoomsInMessage } from "@esposter/db-schema";
 import { and, eq, ne } from "drizzle-orm";
 
@@ -18,7 +18,7 @@ export const userToRoomRouter = router({
     const updatedUserToRoom = (
       await ctx.db
         .update(usersToRoomsInMessage)
-        .set({ mentionCount: 0 })
+        .set(applyAssignedValue(usersToRoomsInMessage.mentionCount, 0))
         .where(and(getRoomMembershipWhere(input.roomId, ctx.user.id), ne(usersToRoomsInMessage.mentionCount, 0)))
         .returning()
     )[0];
