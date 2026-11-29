@@ -20,7 +20,7 @@ import type { Object3D, SkinnedMesh } from "three";
 
 import { useCanvasPointerLock } from "#src/composables/useCanvasPointerLock";
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
+import { Element as ElementModel } from "#src/models/Element";
 import { createSkinnedMeshFinder } from "#src/services/character/createSkinnedMeshFinder";
 import { CAMERA_FRAME_PRIORITY, FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createKitState } from "#src/services/kit/createKitState";
@@ -53,6 +53,8 @@ import {
 } from "genshin-engine";
 import { PerspectiveCamera, Vector2, Vector3 } from "three";
 
+// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
+// Until a release does not
 interface Props {
   // What the character is drawn on, which the scene places in the floating origin's group: it is stood at the body's
   // Feet in the world's own coordinates and turned the way the body faces
@@ -116,8 +118,9 @@ const { onBeforeRender } = useLoop();
 const ground = createGroundQuery(getGroundHeight, waterLevel);
 // Whether the character on the field has Anemo's resonance, which Impetuous Winds is, read as it is asked
 const checkIsImpetuousWinds = (): boolean =>
-  kitContext.characterIdCombatantMap.get(getActiveCharacterId(party))?.elementalResonances.includes(Element.Anemo) ??
-  false;
+  kitContext.characterIdCombatantMap
+    .get(getActiveCharacterId(party))
+    ?.elementalResonances.includes(ElementModel.Anemo) ?? false;
 const characterController = createCharacterController({
   ground,
   landmarkCollider,

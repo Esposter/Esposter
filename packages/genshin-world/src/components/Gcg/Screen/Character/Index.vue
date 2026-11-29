@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import type { Element } from "#src/models/Element";
+import type { Element as ElementModel } from "#src/models/Element";
 import type { GcgAura } from "#src/models/gcg/GcgAura";
 
 import { formatGcgNumberLabel } from "#src/services/gcg/formatGcgNumberLabel";
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 
+// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
+// Until a release does not
 interface Props {
   // The aura the character holds: an element, or none
-  aura: Element | GcgAura;
+  aura: ElementModel | GcgAura;
   // The energy it holds toward its burst, and the most it can hold
   energy: number;
   // The game's label for the energy, or "" where it has no text id yet

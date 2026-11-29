@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import type { Element } from "#src/models/Element";
+import type { Element as ElementModel } from "#src/models/Element";
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 
+// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
+// Until a release does not
 interface Props {
   // The face the die shows: one of the seven elements, or Omni
-  face: Element | GcgDieFace;
+  face: ElementModel | GcgDieFace;
   isSelected: boolean;
 }
 

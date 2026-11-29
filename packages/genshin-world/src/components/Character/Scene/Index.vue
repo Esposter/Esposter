@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import type { CharacterMenuTab } from "genshin-interface";
 
-import { Element } from "#src/models/Element";
+import { Element as ElementModel } from "#src/models/Element";
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
 
+// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
+// Until a release does not
 interface Props {
   // The element of the character the scene stands behind, Geo's when it has none
-  element?: Element | undefined;
+  element?: ElementModel | undefined;
   // The open tab, whose frame each Geo tint is sampled from
   tab: CharacterMenuTab;
 }
 
-const { element = Element.Geo } = defineProps<Props>();
+const { element = ElementModel.Geo } = defineProps<Props>();
 </script>
 
 <template>

@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import type { Element } from "#src/models/Element";
+import type { Element as ElementModel } from "#src/models/Element";
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 
 import GcgScreenDie from "#src/components/Gcg/Screen/Die/Index.vue";
 
+// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
+// Until a release does not
 interface Props {
   // The side's dice this round, each showing one face: one of the seven elements, or Omni
-  dice: (Element | GcgDieFace)[];
+  dice: (ElementModel | GcgDieFace)[];
   // The dice a Toss-Up being played has taken as its payment
   paidDiceIndices: number[];
   // The dice the player has picked to pay or reroll with

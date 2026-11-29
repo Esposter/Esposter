@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Element } from "#src/models/Element";
+import type { Element as ElementModel } from "#src/models/Element";
 import type { SkillGlyphs } from "#src/models/hud/SkillGlyphs";
 import type { Input } from "genshin-engine";
 import type { GameText } from "genshin-text";
@@ -19,12 +19,14 @@ import {
 } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
+// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
+// Until a release does not
 interface Props {
   // The member on the field's burst: the seconds left of its cooldown and its whole cooldown, its energy and its cost
   burstCooldown: number;
   burstCooldownSeconds: number;
   // The element the burst's fill and charged disc are coloured in, none for a member the roster's table gives none
-  element?: Element | undefined;
+  element?: ElementModel | undefined;
   energy: number;
   energyCost: number;
   // The seconds left of the equipped gadget's cooldown, and its whole cooldown, none while no gadget is equipped
