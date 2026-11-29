@@ -10,6 +10,7 @@
     "scripts/**/*.ts",
     "src/**/*.ts",
     "../oxlint.config.ts",
+    "../packages/configuration/src/services/constants.ts",
     "../oxlint/**/*.ts",
     "../apps/jobs/src/models/environment/*.ts",
     "../apps/realtime/src/models/environment/*.ts",
