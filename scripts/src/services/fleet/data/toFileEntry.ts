@@ -2,6 +2,7 @@ import type { FileEntry } from "#src/models/fleet/data/FileEntry";
 import type { Dirent } from "node:fs";
 
 import { matchNotFoundAsync } from "#src/services/shared/matchNotFoundAsync";
+import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
 
