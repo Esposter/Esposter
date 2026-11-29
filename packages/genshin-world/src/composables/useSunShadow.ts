@@ -43,8 +43,11 @@ export const useSunShadow = ({
     // The frame draws. The body casts only into the nearest cascades, the others' slices lying past the reach of its
     // Shadow
     light.shadow.needsUpdate = isMoved;
-    for (const [index, { shadow }] of cascadedShadowNode.lights.entries())
+    const { lights } = cascadedShadowNode;
+    for (let index = 0; index < lights.length; index++) {
+      const shadow = lights[index]?.shadow;
       if (shadow) shadow.needsUpdate = isSunOrEnemyMoved || (isBodyMoved && index < BODY_SHADOW_CASCADES);
+    }
     if (!isMoved) return;
     drawnSunDirection.copy(sunDirection);
     if (characterBody) drawnBodyMatrix.copy(characterBody.matrix);

@@ -12,7 +12,13 @@ import { toValue } from "vue";
 const checkIsSelectionSettled = (
   { count, keys }: TerrainSelection,
   checkIsSettled: (key: number) => boolean,
-): boolean => keys.subarray(0, count).every((key) => checkIsSettled(key));
+): boolean => {
+  for (let index = 0; index < count; index++) {
+    const key = keys[index];
+    if (key !== undefined && !checkIsSettled(key)) return false;
+  }
+  return true;
+};
 
 // Each frame the quadtree is walked from the eye's world position, what is missing is asked for, and the tiles to
 // Draw are shown in place of last frame's. It is walked twice: in the view, for what is asked for first and what makes
