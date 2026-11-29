@@ -16,7 +16,8 @@ const readSecurity = async () => {
   const { security } = await import("#configuration/security");
   return security;
 };
-const readContentSecurityPolicy = async () => readSecurityHeader(await readSecurity(), "contentSecurityPolicy");
+const readContentSecurityPolicy = async () =>
+  readSecurityHeader(await readSecurity(), (headers) => headers.contentSecurityPolicy || undefined);
 
 describe("security", () => {
   const hostedOrigin = HostedAssetOriginMap[CloudflareEnvironment.Production];
@@ -30,7 +31,7 @@ describe("security", () => {
 
     expect((await readContentSecurityPolicy())?.["frame-ancestors"]).toStrictEqual(["'none'"]);
 
-    expect(readSecurityHeader(await readSecurity(), "xFrameOptions")).toBe("DENY");
+    expect(readSecurityHeader(await readSecurity(), (headers) => headers.xFrameOptions)).toBe("DENY");
   });
 
   test("holds the hosts the app's fetches and media need", async () => {

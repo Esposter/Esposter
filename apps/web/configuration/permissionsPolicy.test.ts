@@ -39,7 +39,7 @@ describe("permissionsPolicy", () => {
     expect.hasAssertions();
 
     const isCalled = sources.some((source) => callRegex.test(source));
-    const permissionsPolicy = readSecurityHeader(security, "permissionsPolicy");
+    const permissionsPolicy = readSecurityHeader(security, (headers) => headers.permissionsPolicy || undefined);
     // A feature's value is its origin list, or `false` to deny it outright
     const origins = permissionsPolicy?.[feature];
 
