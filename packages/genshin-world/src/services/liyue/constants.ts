@@ -4,6 +4,8 @@ import type { LatheSection } from "genshin-engine";
 export const LIYUE_LACQUER_COLOR = 0xa8262a;
 export const LIYUE_ROOF_COLOR = 0xd8a33a;
 export const LIYUE_STONE_COLOR = 0xcfc6b2;
+// Provisional: each building dimension below is an estimate until a still or clip of the building fits it
+// The roadmap's References sought list names the clips it waits on
 // The stone terrace a building stands on, in metres past its walls and above the ground
 export const LIYUE_TERRACE_MARGIN = 1.2;
 export const LIYUE_TERRACE_HEIGHT = 0.8;

@@ -41,20 +41,26 @@ const UNIT_PERIMETER = UNIT_SIDES.flatMap(([from, to]) =>
 // One roof tier: a shell that rises from its eave to a flat top, its corners upturned, and a finial on each top corner.
 // The rings step inward from the eave to the top, and the faces are wound so their normals point out and up
 export const createLiyueRoofTierGeometry = ({ baseY, halfDepth, halfWidth }: LiyueRoofTierOptions): BufferGeometry => {
-  const positions: number[] = [];
-  const uvs: number[] = [];
+  const perimeterLength = UNIT_PERIMETER.length;
+  const vertexCount = (LIYUE_ROOF_RING_COUNT + 1) * perimeterLength;
+  const positions = new Float32Array(vertexCount * 3);
+  const uvs = new Float32Array(vertexCount * 2);
+  let vertex = 0;
   for (let ring = 0; ring <= LIYUE_ROOF_RING_COUNT; ring++) {
     const progress = ring / LIYUE_ROOF_RING_COUNT;
     const scale = 1 - progress * (1 - LIYUE_ROOF_RIDGE_SCALE);
     const rise = LIYUE_ROOF_TIER_HEIGHT * (1 - (1 - progress) ** 2);
-    for (const [index, [unitX, unitZ]] of UNIT_PERIMETER.entries()) {
+    for (const [unitX, unitZ] of UNIT_PERIMETER) {
       const lift = (LIYUE_ROOF_EAVE_CURL * (unitX ** 2 + unitZ ** 2) * (1 - progress)) / 2;
-      positions.push(unitX * halfWidth * scale, baseY + lift + rise, unitZ * halfDepth * scale);
-      uvs.push(index / UNIT_PERIMETER.length, progress);
+      positions[vertex * 3] = unitX * halfWidth * scale;
+      positions[vertex * 3 + 1] = baseY + lift + rise;
+      positions[vertex * 3 + 2] = unitZ * halfDepth * scale;
+      uvs[vertex * 2] = (vertex % perimeterLength) / perimeterLength;
+      uvs[vertex * 2 + 1] = progress;
+      vertex++;
     }
   }
   const indices: number[] = [];
-  const perimeterLength = UNIT_PERIMETER.length;
   for (let ring = 0; ring < LIYUE_ROOF_RING_COUNT; ring++)
     for (let side = 0; side < perimeterLength; side++) {
       const next = (side + 1) % perimeterLength;
