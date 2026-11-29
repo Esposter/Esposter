@@ -3,6 +3,7 @@
 - `packages/db-mock` — `CHANGELOG.md`, `README.md`, `package.json`
 - `packages/db-mock/src` — the rest
 - `packages/db-mock/src/workers`
+- `packages/db-mock/src/models`, `packages/db-mock/src/vitest`
 - `packages/db-mock` — `tsconfig.json`, `tsdown.config.ts`, `vitest.config.ts`
 - `packages/db/src/models`
 - `packages/db/src/services/message`, `packages/db/src/services/notification`
