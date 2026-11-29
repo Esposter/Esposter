@@ -40,7 +40,7 @@
       "default": "./dist/global-setup.js"
     },
     "./vitest": {
-      "source": "./src/setupMockBucket.ts",
+      "source": "./src/vitest/index.ts",
       "default": "./dist/vitest.js"
     },
     "./workers": {

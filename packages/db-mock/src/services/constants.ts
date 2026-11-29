@@ -12,6 +12,8 @@ export const DRIZZLE_MIGRATIONS_TABLE = "__drizzle_migrations";
 // The tables an FTS5 virtual table keeps beside itself, named `<table>_<suffix>`. A reset deletes from the virtual
 // Table, which clears these too, and deleting from them directly would corrupt the index
 export const FTS5_SHADOW_TABLE_SUFFIXES: string[] = ["config", "content", "data", "docsize", "idx"];
+// SQLite's path for a database held in memory rather than in a file
+export const IN_MEMORY_DATABASE_PATH = ":memory:";
 // Applying the migrations is most of a file's fixed cost: each statement crosses Miniflare's binding one call at a
 // Time, so every file paid the whole folder again. The migrated state is the same for every file, so the first one
 // Builds it once into a folder named by its key, and every file copies that folder into a persistence root of its own,

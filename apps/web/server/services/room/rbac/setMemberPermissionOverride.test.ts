@@ -2,7 +2,7 @@ import type { MockDatabase } from "@esposter/db-mock";
 
 import { setMemberPermissionOverride } from "#server/services/room/rbac/setMemberPermissionOverride";
 import { getPermissions } from "@esposter/db";
-import { createMockDb } from "@esposter/db-mock";
+import { setupMockDb } from "@esposter/db-mock/vitest";
 import {
   RoomPermission,
   roomRolesInMessage,
@@ -11,11 +11,12 @@ import {
   usersToRoomsInMessage,
 } from "@esposter/db-schema";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 
 describe(setMemberPermissionOverride, () => {
   // The highest bit a stored bitfield carries. It is read back from D1 as text, so it is exact where a JS number is not
   const highestBit = 1n << 62n;
+  const { getMockDatabase } = setupMockDb();
   let mockDatabase: MockDatabase;
 
   // A room with one member and its @everyone role, which every member holds, so the override has a row to sit over
@@ -36,16 +37,8 @@ describe(setMemberPermissionOverride, () => {
     return { roomId, userId };
   };
 
-  beforeAll(async () => {
-    mockDatabase = await createMockDb();
-  });
-
-  afterEach(async () => {
-    await mockDatabase.reset();
-  });
-
-  afterAll(async () => {
-    await mockDatabase.dispose();
+  beforeAll(() => {
+    mockDatabase = getMockDatabase();
   });
 
   test("a bit past the number range reads back exact after it is allowed", async () => {

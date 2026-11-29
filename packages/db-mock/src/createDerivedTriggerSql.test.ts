@@ -1,8 +1,8 @@
 import type { MockDatabase } from "#src/models/MockDatabase";
 
-import { createMockDb } from "#src/createMockDb";
 import { createMigratedMockDatabase } from "#src/services/createMigratedMockDatabase";
 import { getMigrationsDirectory } from "#src/services/getMigrationsDirectory";
+import { setupMockDb } from "#src/vitest/setupMockDb";
 import { createUser } from "#src/workers/services/createUser";
 import {
   CloudflareDatabaseRole,
@@ -24,9 +24,10 @@ import { cp, mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 
 describe(createDerivedTriggerSql, () => {
+  const { getMockDatabase } = setupMockDb();
   let mockDatabase: MockDatabase;
 
   const insertPost = async (userId: string, values: { ancestorIds?: string[]; parentId?: string } = {}) => {
@@ -61,17 +62,15 @@ describe(createDerivedTriggerSql, () => {
     await mockDatabase.db.insert(usersInAuth).values(createUser(userId));
     return userId;
   };
+  const insertRootAndReply = async () => {
+    const userId = await insertUser();
+    const rootId = await insertPost(userId);
+    const replyId = await insertPost(userId, { ancestorIds: [rootId], parentId: rootId });
+    return { replyId, rootId, userId };
+  };
 
-  beforeAll(async () => {
-    mockDatabase = await createMockDb();
-  });
-
-  afterEach(async () => {
-    await mockDatabase.reset();
-  });
-
-  afterAll(async () => {
-    await mockDatabase.dispose();
+  beforeAll(() => {
+    mockDatabase = getMockDatabase();
   });
 
   // A migration that rebuilds a table drops the triggers on it, so the migrated database must hold exactly the triggers
@@ -100,7 +99,7 @@ describe(createDerivedTriggerSql, () => {
 
     const userId = await insertUser();
     const postId = await insertPost(userId);
-    await mockDatabase.db.insert(likesInPost).values({ deletedAt: new Date(), postId, userId, value: 1 });
+    await mockDatabase.db.insert(likesInPost).values({ deletedAt: new Date(0), postId, userId, value: 1 });
     await expect(readCounts(postId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 0 });
 
     await mockDatabase.db.update(likesInPost).set({ deletedAt: null }).where(eq(likesInPost.postId, postId));
@@ -111,15 +110,13 @@ describe(createDerivedTriggerSql, () => {
   test("a removed comment lowers every post above it by the comments it removed", async () => {
     expect.hasAssertions();
 
-    const userId = await insertUser();
-    const rootId = await insertPost(userId);
-    const replyId = await insertPost(userId, { ancestorIds: [rootId], parentId: rootId });
+    const { replyId, rootId, userId } = await insertRootAndReply();
     const nestedReplyId = await insertPost(userId, { ancestorIds: [rootId, replyId], parentId: replyId });
     await expect(readCounts(rootId)).resolves.toStrictEqual({ commentCount: 2, likeCount: 0 });
 
     await mockDatabase.db
       .update(postsInPost)
-      .set({ deletedAt: new Date() })
+      .set({ deletedAt: new Date(0) })
       .where(inArray(postsInPost.id, [replyId, nestedReplyId]));
 
     await expect(readCounts(rootId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 0 });
@@ -180,9 +177,7 @@ describe(createDerivedTriggerSql, () => {
   test("a count moved on a post leaves the counts of its replies unchanged", async () => {
     expect.hasAssertions();
 
-    const userId = await insertUser();
-    const rootId = await insertPost(userId);
-    const replyId = await insertPost(userId, { ancestorIds: [rootId], parentId: rootId });
+    const { replyId, rootId, userId } = await insertRootAndReply();
 
     await mockDatabase.db.insert(likesInPost).values({ postId: rootId, userId, value: 1 });
 

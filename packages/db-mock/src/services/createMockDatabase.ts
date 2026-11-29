@@ -6,7 +6,7 @@ import { emptyD1Database } from "#src/services/emptyD1Database";
 import { emptyR2Bucket } from "#src/services/emptyR2Bucket";
 import { getMockBindings } from "#src/services/getMockBindings";
 import { CORE_BINDING } from "@esposter/configuration/constants";
-import { relations, StorageBucket } from "@esposter/db-schema";
+import { relations, StorageBuckets } from "@esposter/db-schema";
 import { drizzle } from "drizzle-orm/d1";
 import { migrate } from "drizzle-orm/d1/migrator";
 import { Miniflare } from "miniflare";
@@ -47,7 +47,7 @@ export const createMockDatabase = async (
     reset: async () => {
       await Promise.all([
         emptyD1Database(coreDatabase),
-        ...Object.values(StorageBucket).map(async (bucket) => emptyR2Bucket(await miniflare.getR2Bucket(bucket))),
+        ...StorageBuckets.map(async (bucket) => emptyR2Bucket(await miniflare.getR2Bucket(bucket))),
       ]);
     },
   };

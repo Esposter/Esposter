@@ -1,13 +1,15 @@
 import type { MockDatabase } from "#src/models/MockDatabase";
 
 import { createMockDb } from "#src/createMockDb";
+import { setupMockDb } from "#src/vitest/setupMockDb";
 import { accountsInAuth, StorageBucket, usersInAuth } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 
 describe(createMockDb, () => {
+  const { getMockDatabase } = setupMockDb();
   let mockDatabase: MockDatabase;
 
   const insertUser = async (userId: string) => {
@@ -16,16 +18,8 @@ describe(createMockDb, () => {
       .values({ email: `${userId}@example.com`, emailVerified: false, id: userId, name: userId });
   };
 
-  beforeAll(async () => {
-    mockDatabase = await createMockDb();
-  });
-
-  afterEach(async () => {
-    await mockDatabase.reset();
-  });
-
-  afterAll(async () => {
-    await mockDatabase.dispose();
+  beforeAll(() => {
+    mockDatabase = getMockDatabase();
   });
 
   // An account is a credential the user row owns, so the user row's deletion must take it along rather than
