@@ -183,9 +183,10 @@ flowchart TD
 ```
 
 - **In scope — defect.** Reproduced against the upstream package first, so the regression test is known to fail on the code it replaces, then fixed. The test names the issue.
+- **A defect a later release already fixed.** Its class depends on the job the verdict serves. An admission or a bump keeps the dependency and inherits the release's fix, so the report is a false positive, linked to the release. An absorption replaces the dependency with code of our own, and the rewrite inherits none of the fix, so the report is in scope, defect: its regression test, which passes on the upstream package, is kept there as the pin.
 - **In scope — feature.** Wanted by our design: implemented and tested. A feature the audit judges over-engineering, or that no design of ours needs, keeps that verdict and is not built, whether or not the replaced package offered it.
 - **Out of scope.** The behaviour lives in a dependency on either side — the framework, the security middleware, the engine. The verdict names that owner, and whatever constraint it leaves us is recorded on the page that owns our side of it. One issue can split: the part in the adapter's code is fixed, and the part in its neighbour is out of scope.
-- **False positive.** A usage question, a documentation gap, a duplicate, or a defect a later upstream release already fixed. The verdict says which, and links the evidence — the answering comment, the duplicate, the release.
+- **False positive.** A usage question, a documentation gap, a duplicate, or a defect a later release already fixed on an admission or a bump (sorted by the bullet _A defect a later release already fixed_). The verdict says which, and links the evidence — the answering comment, the duplicate, the release.
 
 ## Handing the standing part to the enforcer
 

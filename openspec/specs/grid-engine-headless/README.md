@@ -18,7 +18,7 @@ The classes are the triage classes of `dependency-admission`, with the cases thi
 - **Declined**: a feature the app never calls and no design of ours needs. The groups below name the design's declined decisions.
 - **False positive**: a report that does not reproduce, a usage question, a documentation gap, a duplicate, or housekeeping.
 
-A defect that a maintainer confirmed and a later release fixed stays in scope, with its test as the pin. A report that does not reproduce on the installed package is a false positive, unless its test is kept as a pin, as #551's is.
+A defect that a maintainer confirmed and a later release fixed stays in scope, with its test as the pin, because this package replaces grid-engine rather than keeping it, so the fix is not inherited. The split by job is the owner's, in the [dependency admission page](../architecture/dependency-admission/design.md) ("Triage"). A report that does not reproduce on the installed package is a false positive, unless its test is kept as a pin, as #551's is.
 
 | Class             | Issues | Pull requests | Total |
 | :---------------- | :----- | :------------ | :---- |
