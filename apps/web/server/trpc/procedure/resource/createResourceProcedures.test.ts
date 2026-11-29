@@ -32,12 +32,12 @@ import { webpageRouter } from "#server/trpc/routers/webpage";
 import { whiteboardRouter } from "#server/trpc/routers/whiteboard";
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
-import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
 import { MimeType } from "#shared/models/file/MimeType";
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { TodoListItem } from "#shared/models/resource/todoList/TodoListItem";
 import { WebpageEditor } from "#shared/models/webpageEditor/data/WebpageEditor";
 import { createTestImageNode } from "#shared/services/pageBuilder/constants.test";
+import { createStarterEmail } from "#shared/services/pageBuilder/email/createStarterEmail";
 import { createEmptyBlueprint } from "#shared/services/resource/blueprint/createEmptyBlueprint";
 import {
   ASSET_DECISION_CLOCK_MARGIN_MS,
@@ -191,7 +191,7 @@ describe(createResourceProcedures, () => {
   const resourceTypeCreateContentMap = {
     [ResourceType.Blueprint]: createEmptyBlueprint,
     [ResourceType.Dashboard]: () => new Dashboard(),
-    [ResourceType.Email]: () => new EmailEditor(),
+    [ResourceType.Email]: createStarterEmail,
     [ResourceType.Note]: createEmptyNote,
     [ResourceType.Program]: createEmptyProgram,
     [ResourceType.Sheet]: createDefaultSheetResource,
@@ -209,7 +209,7 @@ describe(createResourceProcedures, () => {
     }),
     [ResourceType.Dashboard]: () => new Dashboard({ visuals: [new Visual()] }),
     [ResourceType.Email]: () => {
-      const email = new EmailEditor();
+      const email = createStarterEmail();
       email.root = { props: { ...email.root.props, title: "changed" } };
       return email;
     },

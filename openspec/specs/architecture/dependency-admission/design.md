@@ -20,6 +20,8 @@ Bytes, imports and call sites are the evidence; those three are the charge. A pa
 
 **A lazy import is kept only where the entry chunk shrinks.** `re2js` and `emojilib` were each measured as a lazy `import()` at their use sites, and neither is kept: both load in split chunks outside the entry, so a dynamic import moves no byte out of it. Each is a few tens of kilobytes gzipped, the same order as drizzle-orm's share, and converting either would make a synchronous compile or search asynchronous, a cost with nothing to show for it at startup.
 
+**The starter email's reader stays out of the entry chunk.** Parsing the starter email goes through an HTML parser, and the reader with it costs about fifty kilobytes gzipped. The email editor is built from saved content without the starter, so only the code that creates an email for a person reaches the reader. The export that saves an open email loads the email store with a lazy import, since the export menu is on every resource page and the store reaches the reader; that keeps the reader in a split chunk, and the entry chunk drops its bytes.
+
 ## The admission test
 
 The same gate decides a package we are considering adding and one already in the catalog. Maintenance is an agent's compute rather than a person's time, so a small utility costs almost nothing to own, and owning it pays: it is rewritten to our conventions, built as ESM by our own tsdown, carries no CommonJS interop, and leaves every upstream issue fixed with a regression test naming it rather than inherited. What a dependency still buys is a size we would not write, a feed of fixes or data we would not otherwise see, and the tooling the rest of the pipeline stands on.

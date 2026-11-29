@@ -6,7 +6,6 @@ import type { Except } from "type-fest";
 import { datasetReferenceSchema } from "#shared/models/dataset/DatasetReference";
 import { AItemEntity, aItemEntitySchema } from "#shared/models/entity/AItemEntity";
 import { emailDocumentSchema } from "#shared/services/pageBuilder/email/emailDocumentSchema";
-import { readStarterEmail } from "#shared/services/pageBuilder/email/readStarterEmail";
 import { MAX_RESOURCE_CONTENT_SIZE } from "#shared/services/resource/constants";
 import { z } from "zod";
 
@@ -23,12 +22,6 @@ export class EmailEditor extends AItemEntity {
   constructor(init?: Partial<EmailEditor>) {
     super();
     Object.assign(this, init);
-    // The starter fills only the document the caller left unset, so a root it was given keeps its props
-    if (init?.content === undefined || init?.root === undefined) {
-      const starter = readStarterEmail();
-      this.content = init?.content ?? starter.content;
-      this.root = init?.root ?? starter.root;
-    }
   }
 }
 

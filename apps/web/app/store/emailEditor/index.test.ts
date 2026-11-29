@@ -3,7 +3,13 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
-import { TEST_ID, TEST_LABEL, TEST_OTHER_ID, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
+import {
+  TEST_ID,
+  TEST_LABEL,
+  TEST_LANG,
+  TEST_OTHER_ID,
+  TEST_THIRD_ID,
+} from "#shared/services/pageBuilder/constants.test";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
@@ -146,5 +152,21 @@ describe(useEmailEditorStore, () => {
     await waitForSynchronizedFunctions();
 
     expect(datasetReference.value).toStrictEqual(chosenDatasetReference);
+  });
+
+  test("a deserialized email keeps its saved body and head", async () => {
+    expect.hasAssertions();
+
+    content = new EmailEditor({
+      content: [{ props: { children: [], id: TEST_ID }, type: MjmlNodeType.Section }],
+      root: { props: { lang: TEST_LANG, title: TEST_LABEL } },
+    });
+    const emailEditorStore = useEmailEditorStore();
+    const { loadContent } = emailEditorStore;
+    const pageBuilderDocumentStore = usePageBuilderDocumentStore();
+    const { getEmailDocument } = pageBuilderDocumentStore;
+    await loadContent();
+
+    expect(getEmailDocument(resourceId)).toStrictEqual({ content: content.content, root: content.root });
   });
 });

@@ -1,6 +1,7 @@
 import type { DatasetReference } from "#shared/models/dataset/DatasetReference";
 
 import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
+import { createStarterEmail } from "#shared/services/pageBuilder/email/createStarterEmail";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { createContentData } from "#src/services/resource/createContentData";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
@@ -20,7 +21,8 @@ export const useEmailEditorStore = defineStore("emailEditor", () => {
     saveContent,
   } = createContentData(
     ResourceType.Email,
-    (data) => new EmailEditor(data),
+    // A resource whose blob is not written yet has no data, and its email begins from the starter
+    (data) => (data ? new EmailEditor(data) : createStarterEmail()),
     // The page builder edits the body and head the content holds, so every read hands them over, and a reload drops the
     // History of the document it replaces
     (email) => {
