@@ -28,6 +28,35 @@ describe(storeHostedAssetFile, () => {
     expect(onChunk).toHaveBeenCalledExactlyOnceWith(modelText.length);
   });
 
+  test("a joined store is cancelled by its own signal only, so the first store's abort leaves the joined download running", async () => {
+    expect.hasAssertions();
+
+    const cache = createMockCache();
+    const requested = Promise.withResolvers<void>();
+    const response = Promise.withResolvers<Response>();
+    vi.spyOn(globalThis, "fetch").mockImplementation((_input, init) => {
+      requested.resolve();
+      return Promise.race([
+        response.promise,
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => {
+            reject(new Error(" "));
+          });
+        }),
+      ]);
+    });
+    const firstAbort = new AbortController();
+    const first = storeHostedAssetFile(cache, TEST_MODEL_URL, noop, firstAbort.signal);
+    const joined = storeHostedAssetFile(cache, TEST_MODEL_URL, noop);
+    await requested.promise;
+    firstAbort.abort();
+    response.resolve(new Response(modelText));
+    const [firstOutcome, joinedOutcome] = await Promise.allSettled([first, joined]);
+
+    expect(joinedOutcome.status).toBe("fulfilled");
+    expect(firstOutcome).toStrictEqual({ reason: firstAbort.signal.reason, status: "rejected" });
+  });
+
   test("a url the cache already holds is answered from it, so the store does not fetch it again", async () => {
     expect.hasAssertions();
 
