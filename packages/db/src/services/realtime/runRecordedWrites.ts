@@ -1,5 +1,5 @@
-import type { TopicNamespace } from "#src/models/realtime/TopicNamespace";
-import type { ColumnTopic } from "@esposter/db-schema";
+import type { ObjectNamespace } from "#src/models/realtime/ObjectNamespace";
+import type { ColumnTopic, TopicObjectRpc } from "@esposter/db-schema";
 import type { AsyncLocalStorage } from "node:async_hooks";
 
 import { publishTopicsBestEffort } from "#src/services/realtime/publishTopicsBestEffort";
@@ -15,7 +15,7 @@ export const runRecordedWrites = <TScope, TId, TResult>(
   publish: {
     failure: string;
     readTopics: () => ColumnTopic[] | Promise<ColumnTopic[]>;
-    topicNamespace: TopicNamespace<TId>;
+    topicNamespace: ObjectNamespace<Pick<TopicObjectRpc, "publish">, TId>;
   },
 ): Promise<Awaited<TResult>> =>
   withFinalizerAsync<Awaited<TResult>>(
