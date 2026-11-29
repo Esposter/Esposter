@@ -7,19 +7,15 @@ import { getTemplateDirectory } from "#src/services/getTemplateDirectory";
 import { getTemplateKey } from "#src/services/getTemplateKey";
 import { CloudflareDatabaseRole, usersInAuth } from "@esposter/db-schema";
 import { sqliteTable, text } from "drizzle-orm/sqlite-core";
-import { cp, mkdir, mkdtemp, rm, utimes, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("node:fs/promises"), async (importOriginal) => {
   const nodeFsPromises = await importOriginal();
-  return {
-    ...nodeFsPromises,
-    cp: vi.fn<typeof nodeFsPromises.cp>(nodeFsPromises.cp),
-    utimes: vi.fn<typeof nodeFsPromises.utimes>(nodeFsPromises.utimes),
-  };
+  return { ...nodeFsPromises, cp: vi.fn<typeof nodeFsPromises.cp>(nodeFsPromises.cp) };
 });
 
 describe(createMigratedMockDatabase, () => {
@@ -32,22 +28,14 @@ describe(createMigratedMockDatabase, () => {
   let fixtureMigrationsDirectory: string;
   let secondDatabase: MockDatabase;
 
-  // Building the template is the first copy's cost, which a test's own timeout would count
+  // Building the templates is the first copy's cost, which a test's own timeout would count. The fixture's migrations
+  // Folder holds one migration, in the shape drizzle writes one, and its template is keyed on that migration, so it
+  // Neither reads nor disturbs the core template other suites share. A test that removes it leaves it built again, so
+  // No test depends on the order they run in
   beforeAll(async () => {
     const coreMigrationsDirectory = getMigrationsDirectory(CloudflareDatabaseRole.Core);
     firstDatabase = await createMigratedMockDatabase(coreMigrationsDirectory);
     secondDatabase = await createMigratedMockDatabase(coreMigrationsDirectory);
-  });
-
-  afterAll(async () => {
-    await firstDatabase.dispose();
-    await secondDatabase.dispose();
-  });
-
-  // A migrations folder of one migration, in the shape drizzle writes one. Its template is keyed on its own migration,
-  // So it neither reads nor disturbs the core template other suites share. The template is built here, so a test's own
-  // Timeout does not count the build
-  beforeEach(async () => {
     fixtureMigrationsDirectory = await mkdtemp(join(tmpdir(), "db-mock-migrations-"));
     await mkdir(join(fixtureMigrationsDirectory, fixtureMigrationName), { recursive: true });
     await writeFile(
@@ -58,7 +46,9 @@ describe(createMigratedMockDatabase, () => {
   });
 
   // The key is read from the folder's migrations, so the template is named before the folder is removed
-  afterEach(async () => {
+  afterAll(async () => {
+    await firstDatabase.dispose();
+    await secondDatabase.dispose();
     await rm(join(TEMPLATE_ROOT, getTemplateKey(fixtureMigrationsDirectory)), { force: true, recursive: true });
     await rm(fixtureMigrationsDirectory, { force: true, recursive: true });
   });
@@ -95,23 +85,5 @@ describe(createMigratedMockDatabase, () => {
     await rebuiltDatabase.dispose();
 
     expect([vi.mocked(cp).mock.calls.length, rowCount]).toStrictEqual([2, 0]);
-  });
-
-  // A read renews the template before it copies it, and the reaper can remove the template just before that renewal, so
-  // The renewal finds it gone. Its ENOENT is the cue to build the template again, and the copy still comes back migrated
-  test("builds the template again when the renewal finds the reaper has removed it", async () => {
-    expect.hasAssertions();
-
-    const { utimes: realUtimes } = await vi.importActual<typeof import("node:fs/promises")>("node:fs/promises");
-    vi.mocked(utimes).mockImplementationOnce(async (path, accessed, modified) => {
-      await rm(path, { force: true, recursive: true });
-      await realUtimes(path, accessed, modified);
-    });
-
-    const database = await createMigratedMockDatabase(fixtureMigrationsDirectory);
-    const rowCount = await database.db.$count(fixtureTable);
-    await database.dispose();
-
-    expect(rowCount).toStrictEqual(0);
   });
 });

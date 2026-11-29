@@ -1,28 +1,17 @@
 /* oxlint-disable selector-ban/no-restricted-syntax -- the bindings and the object's state are stand-ins, cast to the
    types their reader takes, since the runtime's own types exist only inside the Worker */
 import type { ObjectInvoker } from "@esposter/db";
-import type { RoomActor, UserStatusInMessage } from "@esposter/db-schema";
+import type { RoomActor } from "@esposter/db-schema";
 
 import { RoomObject } from "#src/durableObjects/RoomObject";
 import { createSocket } from "#src/services/durableObject/createMockSocket.test";
+import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
 import { getObjectStub } from "@esposter/db";
 import { createMockDb, createMockObjectState } from "@esposter/db-mock";
 import { getDeviceSocketTag, getUserSocketTag, topicSchema } from "@esposter/db-schema";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, test, vi } from "vitest";
-
-const createStatus = (userId: string): UserStatusInMessage => ({
-  createdAt: new Date(0),
-  deletedAt: null,
-  expiresAt: null,
-  isConnected: true,
-  message: "",
-  status: null,
-  updatedAt: new Date(0),
-  userId,
-  version: 0,
-});
 
 describe(RoomObject, () => {
   // The room a member leaves: fifty members online, each holding one socket, and the leaver holding two, a desktop and
@@ -102,11 +91,11 @@ describe(RoomObject, () => {
           getUserSocketTag(userId),
           getDeviceSocketTag(memberDeviceIds[index]),
         ]);
-        room.attachMember(userId, createStatus(userId));
+        room.attachMember(userId, createOnlineStatus(userId));
       }
       for (const deviceId of leaverDeviceIds)
         state.ctx.acceptWebSocket(createSocket(), [getUserSocketTag(leaverUserId), getDeviceSocketTag(deviceId)]);
-      room.attachMember(leaverUserId, createStatus(leaverUserId));
+      room.attachMember(leaverUserId, createOnlineStatus(leaverUserId));
       for (let index = 0; index < LEAVER_SCHEDULED_MESSAGE_COUNT; index++)
         // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: each insert re-arms the alarm
         await room.createScheduledMessage({ id: v7(), message: "", runAt: new Date(SCHEDULED_DELAY_MS) }, leaverActor);

@@ -1,5 +1,6 @@
 import { BUILD_PREFIX, COPY_PREFIX, REMOVE_PREFIX, TEMPLATE_ROOT } from "#src/services/constants";
 import { removeAbandonedEntries } from "#src/services/removeAbandonedEntries";
+import { takeOne } from "@esposter/shared";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, rmSync, utimesSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -76,7 +77,7 @@ describe(removeAbandonedEntries, () => {
   });
 
   // On Windows a copy stays locked while the Miniflare process that opened it runs, which can outlive its test process
-  test("keeps an entry it cannot remove, rather than failing the file that made the next copy", () => {
+  test("keeps an entry it cannot remove, warning with the aside it is left at, rather than failing the file that made the next copy", () => {
     expect.hasAssertions();
 
     const name = `${COPY_PREFIX}-${DEAD_PROCESS_ID}-a`;
@@ -87,7 +88,7 @@ describe(removeAbandonedEntries, () => {
       if (basename(target).startsWith(removingPrefix)) throw new Error(" ");
       removeEntry?.(target, options);
     });
-    vi.spyOn(console, "error").mockReturnValue(undefined);
+    const consoleError = vi.spyOn(console, "error").mockReturnValue(undefined);
 
     expect(() => {
       removeAbandonedEntries();
@@ -96,5 +97,7 @@ describe(removeAbandonedEntries, () => {
     const asides = readdirSync(TEMPLATE_ROOT).filter((entry) => entry.startsWith(removingPrefix));
     createdNames.push(...asides);
     expect([existsSync(path), asides.length]).toStrictEqual([false, 1]);
+    const [logged] = takeOne(consoleError.mock.calls, 0);
+    expect(logged).toContain(join(TEMPLATE_ROOT, takeOne(asides, 0)));
   });
 });

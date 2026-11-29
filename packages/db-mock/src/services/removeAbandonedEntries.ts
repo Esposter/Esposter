@@ -32,13 +32,16 @@ const checkIsUnusedTemplate = (path: string) => {
 const removeEntry = (path: string, checkIsAbandoned: () => boolean) => {
   if (!checkIsAbandoned()) return;
   const removingPath = join(TEMPLATE_ROOT, `${REMOVE_PREFIX}-${process.pid}-${randomBytes(8).toString("hex")}`);
+  // The entry is kept where it was until the rename moves it aside, so the warning names whichever path holds it
+  let keptPath = path;
   getResult(() => {
     renameSync(path, removingPath);
+    keptPath = removingPath;
     rmSync(removingPath, { force: true, recursive: true });
   }).match(noop, (error) => {
     // An entry another run removed first is gone, which is the answer rather than a failure
     if (!checkIsNotFound(error))
-      console.error(`Kept ${path}, which a later run removes once nothing holds it open`, error);
+      console.error(`Kept ${keptPath}, which a later run removes once nothing holds it open`, error);
   });
 };
 
