@@ -15,7 +15,7 @@ describe("derived type", () => {
       "ancestorIds" | "commentCount" | "depth" | "likeCount" | "ranking"
     >();
     // @ts-expect-error A derived key is readonly in a row, so a client write to it is refused
-    row.likeCount = 1;
+    row.likeCount = 0;
     row.description = "";
   });
 

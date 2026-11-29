@@ -15,7 +15,7 @@ describe(derived, () => {
     const posts = sqliteTable("posts", {
       likeCount: derived(
         {
-          contributor: "likes",
+          contributor: "a",
           kind: DerivedKind.Aggregate,
           prediction: DerivedPrediction.Predicted,
           reduction: AggregateReduction.Sum,
