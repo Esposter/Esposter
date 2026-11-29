@@ -42,7 +42,7 @@ The database keeps the aggregates and the ranking, and the routers keep only the
 
 A vote or comment write keeps its guards and ends its batch with one more statement: `readDerivedFields` reads the counts of the posts it changed at their new versions. The answer therefore holds what the triggers left, and no later write can change it before it is read. The generic read takes a table and keys, and its input takes at most `MAX_DERIVED_FIELDS_KEYS_PER_READ` of them; a key that matches no row is answered with nothing.
 
-The triggers and the stored ranking are migrations under `apps/web/server/db/migrations/core`. The ranking's migration rebuilds the posts table in the keep-aside form, behind a parity guard that stops it if any stored ranking differs from its definition.
+The triggers and the stored ranking are migrations under `apps/web/server/db/migrations/core`. The derived-triggers migration recomputes each count once from its rows. The ranking's migration rebuilds the posts table in the keep-aside form, then creates each trigger once and stores the ranking as a generated column over the definition `getPostRanking` states, which a test holds the stored value to on a sampled grid.
 
 ## Key files
 
@@ -72,8 +72,8 @@ The triggers and the stored ranking are migrations under `apps/web/server/db/mig
 | `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedDerivedSyntaxes.ts` | refuses a `.set` that names a key the triggers and the generated column maintain |
 | `apps/web/server/services/derived/readDerivedFields.ts`                         | the batched read by table and keys, answered with each row's version             |
 | `apps/web/server/trpc/routers/derived.ts`                                       | the read procedure the client store calls                                        |
-| `apps/web/server/db/migrations/core/20261129062655_derived_triggers`            | the derived triggers and the one recompute of each count                         |
-| `apps/web/server/db/migrations/core/20261129063529_posts_ranking_stored`        | the stored ranking, behind the parity guard, with the keep-aside rebuild         |
+| `apps/web/server/db/migrations/core/20261129062655_derived_triggers`            | the one recompute of each count                                                  |
+| `apps/web/server/db/migrations/core/20261129063529_posts_ranking_stored`        | the derived triggers and the stored ranking, with the keep-aside rebuild         |
 
 The declaration helper, the kinds, the collector and the generated set sit in the folders the layout below names, beside the code that reads them.
 
@@ -137,8 +137,8 @@ Declared columns, grouped by kind:
 
 The writers that confirm them:
 
-- `posts.commentCount` steps `+1` over the reply's ancestors and `-` the removed subtree (`apps/web/server/trpc/routers/post.ts`).
-- `posts.likeCount` steps by the vote's value and by the difference of a changed vote (`apps/web/server/trpc/routers/like.ts`).
+- `posts.commentCount` is moved by the triggers on `post_posts`: a reply's insert and a change to its `deletedAt` step each post over the reply's `ancestorIds` (`packages/db-schema/src/services/derived/createDerivedTriggerSql.ts`).
+- `posts.likeCount` is moved by the triggers on `post_likes`, by the vote's value and by the difference of a changed vote, from the same template.
 - `rooms.lastMessageAt` is the maximum of the room object's message clock, written to D1 by the room object (`apps/realtime/src/durableObjects/RoomObject.ts`).
 - `posts.ranking` is `getPostRanking` of the like count and the post's creation time. The table stores it as a generated column, so no write names it.
 - `posts.depth` is the parent's depth plus one, and `posts.ancestorIds` is the parent's ancestors plus the parent, both written at insert.

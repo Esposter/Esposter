@@ -24,15 +24,18 @@ const GUARDED_KEYS = [
 ];
 const GUARDED_KEY_PATTERN = `/^(${GUARDED_KEYS.join("|")})$/`;
 
-// A derived key set in the object a drizzle `.set(...)` takes is a write that bypasses the trigger, so it is refused
-// Wherever it is written. A Map's two-argument `set` is not matched. Nothing in the server needs the write, since the
-// Helpers that maintain these keys are the triggers the migration writes, which are SQL and are not scanned here
+// The object a drizzle `.set(...)` takes, and an upsert's `set` under `onConflictDoUpdate`, where a derived key is set
+const SET_OBJECT = `:matches(CallExpression[callee.property.name='set'][arguments.length=1] > ObjectExpression, CallExpression[callee.property.name='onConflictDoUpdate'] > ObjectExpression > Property[key.name='set'] > ObjectExpression)`;
+
+// A derived key set in either object is a write that bypasses the trigger, so it is refused wherever it is written.
+// A quoted key is refused as an identifier is, and a Map's two-argument `set` is not matched.
+// The server never needs that write: its helpers are the migration's triggers, which lint does not scan.
 export const RESTRICTED_DERIVED_SYNTAXES: SelectorBanList = {
   bans: [
     {
       message:
         "A derived count is moved by the trigger on the row that changes it, never set by hand — write the row and let the database move the count (see openspec/specs/architecture/derived-fields/design.md).",
-      selector: `CallExpression[callee.property.name='set'][arguments.length=1] > ObjectExpression > Property[key.name=${GUARDED_KEY_PATTERN}]`,
+      selector: `${SET_OBJECT} > Property:matches([key.name=${GUARDED_KEY_PATTERN}], [key.value=${GUARDED_KEY_PATTERN}])`,
     },
   ],
   files: SCRIPT_FILES,

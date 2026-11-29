@@ -14,8 +14,8 @@ import { usePostCountStore } from "#src/store/post/count";
 import { NO_ROW_VERSION } from "@esposter/db-schema";
 
 // The one write path for a vote, over every copy of its post on screen: the feed, a thread and the post page read the
-// Vote from the overlay, so a vote is drawn once and reaches each of them. A vote's count is the server's, and it is
-// Read back once the vote is kept
+// Vote from the overlay, so a vote is drawn once and reaches each of them. A vote's counts are the server's, and the
+// Answer to the vote carries them
 export const useLikeStore = defineStore("post/like", () => {
   const { $trpc } = useNuxtApp();
   const userId = useSessionUserId();
@@ -23,8 +23,6 @@ export const useLikeStore = defineStore("post/like", () => {
   const { writeOptimistic } = overlayStore;
   const postCountStore = usePostCountStore();
   const { setPostCounts } = postCountStore;
-  // A count is read back whatever the write's answer, since another viewer's vote may have moved it
-  // Even when this one is refused
   // A write answers with the counts its batch left, so they are taken from the answer and not read back
   const writeAndSetCounts = async <T extends LikeWriteAnswer>(write: () => Promise<T>) => {
     const answer = await write();

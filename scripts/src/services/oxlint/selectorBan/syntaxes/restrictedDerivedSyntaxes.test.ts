@@ -13,6 +13,19 @@ describe("restrictedDerivedSyntaxes", () => {
         violations: 1,
       },
       {
+        filePath: "upsertDerivedCountSet.ts",
+        name: "an upsert's set of a derived key is refused by lint",
+        source:
+          'await db.insert(postsInPost).values({ id: "" }).onConflictDoUpdate({ set: { commentCount: 0 }, target: postsInPost.id });',
+        violations: 1,
+      },
+      {
+        filePath: "quotedDerivedCountSet.ts",
+        name: "a set of a quoted derived key is refused by lint",
+        source: 'await db.update(postsInPost).set({ "likeCount": 1 }).where(eq(postsInPost.id, ""));',
+        violations: 1,
+      },
+      {
         filePath: "plainFieldSet.ts",
         name: "a set of a plain field is left alone",
         source: 'await db.update(postsInPost).set({ title: "" }).where(eq(postsInPost.id, ""));',
