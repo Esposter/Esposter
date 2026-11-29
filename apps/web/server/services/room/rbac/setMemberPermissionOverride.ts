@@ -1,5 +1,3 @@
-/* oxlint-disable no-await-in-loop -- Retry: a concurrent override that got there first makes this one lose, so each
-   attempt reads the row that beat it */
 import type { Context } from "#server/trpc/context";
 import type { UpsertMemberPermissionOverrideInput } from "#shared/models/db/role/UpsertMemberPermissionOverrideInput";
 
@@ -18,14 +16,16 @@ const MAX_MEMBER_PERMISSION_OVERRIDE_ATTEMPTS = 3;
 export const setMemberPermissionOverride = async (db: Context["db"], input: UpsertMemberPermissionOverrideInput) => {
   const { roomId, userId } = input;
   const { allow: allowColumn, deny: denyColumn } = roomMemberPermissionsInMessage;
-  const isMemberRow = getMemberPermissionOverrideRowWhere(roomId, userId);
+  const memberRowWhere = getMemberPermissionOverrideRowWhere(roomId, userId);
   for (let attempt = 0; attempt < MAX_MEMBER_PERMISSION_OVERRIDE_ATTEMPTS; attempt++) {
+    // oxlint-disable no-await-in-loop -- Retry: a concurrent override that got there first makes this one lose
     const [current] = await db
       .select({ allow: allowColumn, deny: denyColumn })
       .from(roomMemberPermissionsInMessage)
-      .where(isMemberRow);
+      .where(memberRowWhere);
     const override = mergeMemberPermissionOverride(current ?? { allow: 0n, deny: 0n }, input);
     const written = await writeMemberPermissionOverride(db, { current, override, roomId, userId });
+    // oxlint-enable no-await-in-loop
     if (written) return written;
   }
 

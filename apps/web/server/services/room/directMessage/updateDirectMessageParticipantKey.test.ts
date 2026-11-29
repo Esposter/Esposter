@@ -1,32 +1,18 @@
-import type { MockDatabase } from "@esposter/db-mock";
-
 import { getDirectMessageParticipantKey } from "#server/services/room/directMessage/getDirectMessageParticipantKey";
 import { updateDirectMessageParticipantKey } from "#server/services/room/directMessage/updateDirectMessageParticipantKey";
-import { createMockDb } from "@esposter/db-mock";
+import { setupMockDb } from "@esposter/db-mock/vitest";
 import { roomsInMessage, RoomType, usersInAuth } from "@esposter/db-schema";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(updateDirectMessageParticipantKey, () => {
-  let mockDatabase: MockDatabase;
-
-  beforeAll(async () => {
-    mockDatabase = await createMockDb();
-  });
-
-  afterEach(async () => {
-    await mockDatabase.reset();
-  });
-
-  afterAll(async () => {
-    await mockDatabase.dispose();
-  });
+  const { getMockDatabase } = setupMockDb();
 
   test("refuses a key written against a key a concurrent change has replaced, and keeps the key that change set", async () => {
     expect.hasAssertions();
 
-    const { db } = mockDatabase;
+    const { db } = getMockDatabase();
     const firstUserId = v7();
     const secondUserId = v7();
     const thirdUserId = v7();
@@ -39,23 +25,23 @@ describe(updateDirectMessageParticipantKey, () => {
           email: `${id}@example.com`,
           emailVerified: false,
           id,
-          name: id,
+          name: "name",
         })),
       );
     const staleKey = getDirectMessageParticipantKey([firstUserId, secondUserId]);
     await db
       .insert(roomsInMessage)
       .values({ id: roomId, participantKey: staleKey, type: RoomType.DirectMessage, userId: firstUserId });
-    const isKeyStale = eq(roomsInMessage.participantKey, staleKey);
+    const staleKeyWhere = eq(roomsInMessage.participantKey, staleKey);
 
     // A concurrent add lands first, so the room now holds the key of the three it names
-    const concurrentRows = await updateDirectMessageParticipantKey(db, roomId, isKeyStale, [
+    const concurrentRows = await updateDirectMessageParticipantKey(db, roomId, staleKeyWhere, [
       firstUserId,
       secondUserId,
       thirdUserId,
     ]);
     // The other add was computed from the list before that one landed, and its write matches no row
-    const staleRows = await updateDirectMessageParticipantKey(db, roomId, isKeyStale, [
+    const staleRows = await updateDirectMessageParticipantKey(db, roomId, staleKeyWhere, [
       firstUserId,
       secondUserId,
       fourthUserId,

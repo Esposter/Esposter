@@ -7,7 +7,6 @@ import { describe, expect, test } from "vitest";
 describe(getTopRolePosition, () => {
   const { getMockContext, getRoleCaller, getRoomId } = setupRoomSuite();
   const name = "name";
-  const updatedName = "updatedName";
   const position = 1;
   const updatedPosition = position + 1;
 
@@ -41,7 +40,7 @@ describe(getTopRolePosition, () => {
     const roleCaller = getRoleCaller();
     const roomId = getRoomId();
     const moderatorRole = await roleCaller.createRole({ id: v7(), name, position, roomId });
-    const seniorRole = await roleCaller.createRole({ id: v7(), name: updatedName, position: updatedPosition, roomId });
+    const seniorRole = await roleCaller.createRole({ id: v7(), name, position: updatedPosition, roomId });
     await roleCaller.assignRole({ roleId: moderatorRole.id, roomId, userId: owner.id });
     await roleCaller.assignRole({ roleId: seniorRole.id, roomId, userId: owner.id });
 

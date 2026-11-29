@@ -1,9 +1,9 @@
+import { getMemberPermissionOverrideRowWhere } from "#server/services/room/rbac/getMemberPermissionOverrideRowWhere";
 import { setMemberPermissionOverride } from "#server/services/room/rbac/setMemberPermissionOverride";
 import { getMockSession } from "#server/trpc/context.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import { checkHasPermission } from "@esposter/db";
 import { roomMemberPermissionsInMessage, RoomPermission } from "@esposter/db-schema";
-import { and, eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -106,12 +106,7 @@ describe(checkHasPermission, () => {
     await getMockContext()
       .db.update(roomMemberPermissionsInMessage)
       .set({ deletedAt: new Date(0) })
-      .where(
-        and(
-          eq(roomMemberPermissionsInMessage.roomId, getRoomId()),
-          eq(roomMemberPermissionsInMessage.userId, member.id),
-        ),
-      );
+      .where(getMemberPermissionOverrideRowWhere(getRoomId(), member.id));
     const hasManageAfterRevoke = await checkHasPermission(
       getMockContext().db,
       member.id,

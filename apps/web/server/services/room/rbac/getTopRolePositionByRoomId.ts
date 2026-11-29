@@ -1,5 +1,6 @@
 import type { Context } from "#server/trpc/context";
 
+import { NO_ROLE_POSITION } from "#server/services/room/rbac/constants";
 import { inJsonArray } from "@esposter/db";
 import { getLiveRowWhere, roomRolesInMessage, usersToRoomRolesInMessage } from "@esposter/db-schema";
 import { and, eq, max } from "drizzle-orm";
@@ -18,5 +19,5 @@ export const getTopRolePositionByRoomId = async (db: Context["db"], userId: stri
       ),
     )
     .groupBy(roomRolesInMessage.roomId);
-  return new Map(positions.map(({ maxPosition, roomId }) => [roomId, maxPosition ?? -1]));
+  return new Map(positions.map(({ maxPosition, roomId }) => [roomId, maxPosition ?? NO_ROLE_POSITION]));
 };

@@ -10,6 +10,6 @@ export const runParticipantBatch = <T>(batch: () => Promise<T>): Promise<T> =>
     (error) => {
       if (checkIsUniqueViolation(error))
         throw new TRPCError({ code: "CONFLICT", message: "Another direct message already has these participants" });
-      throw error;
+      else throw error;
     },
   );

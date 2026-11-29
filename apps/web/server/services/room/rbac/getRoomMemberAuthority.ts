@@ -3,15 +3,13 @@ import type { RoomMemberAuthority } from "#shared/models/room/RoomMemberAuthorit
 
 import { checkIsRoomOwner } from "#server/services/room/rbac/checkIsRoomOwner";
 import { getTopRolePosition } from "#server/services/room/rbac/getTopRolePosition";
+import { readRoomOwner } from "#server/services/room/rbac/readRoomOwner";
 
 export const getRoomMemberAuthority = async (
   db: Context["db"],
   userId: string,
   roomId: string,
 ): Promise<RoomMemberAuthority> => {
-  const [room, topPosition] = await Promise.all([
-    db.query.roomsInMessage.findFirst({ columns: { userId: true }, where: { id: { eq: roomId } } }),
-    getTopRolePosition(db, userId, roomId),
-  ]);
+  const [room, topPosition] = await Promise.all([readRoomOwner(db, roomId), getTopRolePosition(db, userId, roomId)]);
   return { isOwner: checkIsRoomOwner(room, userId), topPosition };
 };

@@ -7,7 +7,6 @@ import { describe, expect, test } from "vitest";
 describe(getTopRolePositionByRoomId, () => {
   const { getMockContext, getRoleCaller, getRoomCaller, getRoomId } = setupRoomSuite();
   const name = "name";
-  const updatedName = "updatedName";
   const position = 1;
   const updatedPosition = position + 1;
 
@@ -17,20 +16,18 @@ describe(getTopRolePositionByRoomId, () => {
     const owner = getMockSession().user;
     const roleCaller = getRoleCaller();
     const roomId = getRoomId();
-    const otherRoom = await getRoomCaller().createRoom({ name: updatedName });
+    const otherRoom = await getRoomCaller().createRoom({ name });
     const role = await roleCaller.createRole({ id: v7(), name, position, roomId });
-    const otherRole = await roleCaller.createRole({
-      id: v7(),
-      name: updatedName,
-      position: updatedPosition,
-      roomId: otherRoom.id,
-    });
+    const otherRole = await roleCaller.createRole({ id: v7(), name, position: updatedPosition, roomId: otherRoom.id });
     await roleCaller.assignRole({ roleId: role.id, roomId, userId: owner.id });
     await roleCaller.assignRole({ roleId: otherRole.id, roomId: otherRoom.id, userId: owner.id });
 
-    const topPositionMap = await getTopRolePositionByRoomId(getMockContext().db, owner.id, [roomId, otherRoom.id]);
+    const roomIdTopPositionMap = await getTopRolePositionByRoomId(getMockContext().db, owner.id, [
+      roomId,
+      otherRoom.id,
+    ]);
 
-    expect(topPositionMap.get(roomId)).toBe(position);
-    expect(topPositionMap.get(otherRoom.id)).toBe(updatedPosition);
+    expect(roomIdTopPositionMap.get(roomId)).toBe(position);
+    expect(roomIdTopPositionMap.get(otherRoom.id)).toBe(updatedPosition);
   });
 });

@@ -31,17 +31,17 @@ export const writeMemberPermissionOverride = async (
     roomId: roomIdColumn,
     userId: userIdColumn,
   } = roomMemberPermissionsInMessage;
-  const isMemberRow = getMemberPermissionOverrideRowWhere(roomId, userId);
-  const isUnchanged = current
-    ? and(isMemberRow, eq(allowColumn, current.allow), eq(denyColumn, current.deny))
-    : isMemberRow;
+  const memberRowWhere = getMemberPermissionOverrideRowWhere(roomId, userId);
+  const unchangedWhere = current
+    ? and(memberRowWhere, eq(allowColumn, current.allow), eq(denyColumn, current.deny))
+    : memberRowWhere;
   if (!(override.allow | override.deny)) {
     if (!current) return [];
 
     const removed = await db
       .update(roomMemberPermissionsInMessage)
       .set({ deletedAt: new Date() })
-      .where(isUnchanged)
+      .where(unchangedWhere)
       .returning();
     return removed.length > 0 ? removed : undefined;
   } else if (!current) {
@@ -58,6 +58,6 @@ export const writeMemberPermissionOverride = async (
     return written.length > 0 ? written : undefined;
   }
 
-  const updatedRows = await db.update(roomMemberPermissionsInMessage).set(override).where(isUnchanged).returning();
+  const updatedRows = await db.update(roomMemberPermissionsInMessage).set(override).where(unchangedWhere).returning();
   return updatedRows.length > 0 ? updatedRows : undefined;
 };

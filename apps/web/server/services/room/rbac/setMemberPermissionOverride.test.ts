@@ -29,11 +29,11 @@ describe(setMemberPermissionOverride, () => {
       { email: `${ownerId}@example.com`, emailVerified: false, id: ownerId, name: ownerId },
       { email: `${userId}@example.com`, emailVerified: false, id: userId, name: userId },
     ]);
-    await db.insert(roomsInMessage).values({ id: roomId, name: "room", userId: ownerId });
+    await db.insert(roomsInMessage).values({ id: roomId, name: "name", userId: ownerId });
     await db.insert(usersToRoomsInMessage).values({ roomId, userId });
     await db
       .insert(roomRolesInMessage)
-      .values({ isEveryone: true, name: "@everyone", permissions: RoomPermission.ReadMessages, roomId });
+      .values({ isEveryone: true, name: "name", permissions: RoomPermission.ReadMessages, roomId });
     return { roomId, userId };
   };
 

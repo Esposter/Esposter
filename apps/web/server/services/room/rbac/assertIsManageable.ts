@@ -2,6 +2,7 @@ import type { Context } from "#server/trpc/context";
 
 import { checkIsRoomOwner } from "#server/services/room/rbac/checkIsRoomOwner";
 import { getTopRolePosition } from "#server/services/room/rbac/getTopRolePosition";
+import { readRoomOwner } from "#server/services/room/rbac/readRoomOwner";
 import { checkIsMemberManageable } from "#shared/services/room/rbac/checkIsMemberManageable";
 import { TRPCError } from "@trpc/server";
 
@@ -14,7 +15,7 @@ export const assertIsManageable = async (
   roomId: string,
 ): Promise<void> => {
   const [room, actorTopPosition, targetTopPosition] = await Promise.all([
-    db.query.roomsInMessage.findFirst({ columns: { userId: true }, where: { id: { eq: roomId } } }),
+    readRoomOwner(db, roomId),
     getTopRolePosition(db, actorUserId, roomId),
     getTopRolePosition(db, targetUserId, roomId),
   ]);
