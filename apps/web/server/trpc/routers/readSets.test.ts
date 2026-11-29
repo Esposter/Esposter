@@ -106,7 +106,7 @@ describe(computeReadSet, () => {
         tables: ["app_bookmarks", "message_usersToRooms", "resource_resourcePublications", "resource_resources"],
       }),
       name: "the bookmark dock reads its bookmarks, their targets and publications, and the viewer's room memberships",
-      read: (context: Context) => createCallerFactory(bookmarkRouter)(context).readBookmarks(),
+      read: (context: Context) => createCallerFactory(bookmarkRouter)(context).readBookmarks({}),
     },
     {
       expected: (userId: string) => ({

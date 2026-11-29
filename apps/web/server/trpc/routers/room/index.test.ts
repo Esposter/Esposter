@@ -1343,10 +1343,10 @@ describe("roomRouter", () => {
 
     const { bookmark, invite, path, room } = await createBookmarkedJoinableRoom(mockContext);
     const dockCaller = createCallerFactory(bookmarkRouter)(mockContext);
-    const dockBefore = await dockCaller.readBookmarks();
+    const { items: dockBefore } = await dockCaller.readBookmarks({});
 
     await createCallerFactory(roomRouter)(mockContext).joinRoom(invite.id);
-    const dockAfter = await dockCaller.readBookmarks();
+    const { items: dockAfter } = await dockCaller.readBookmarks({});
 
     expect(dockBefore.find((read) => read.path === path)).toStrictEqual({ ...bookmark, isAvailable: false });
     expect(dockAfter.find((read) => read.path === path)).toStrictEqual({

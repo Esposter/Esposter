@@ -75,7 +75,7 @@ const recordSidebarRead = async (
 // The bookmark dock's read as the viewer, recorded for the write that follows it
 const recordBookmarkRead = async (context: Awaited<ReturnType<typeof createMockContext>>) => {
   const read = recordStatements(context.db);
-  await createCallerFactory(bookmarkRouter)({ ...context, db: read.database }).readBookmarks();
+  await createCallerFactory(bookmarkRouter)({ ...context, db: read.database }).readBookmarks({});
   return read;
 };
 
@@ -114,7 +114,7 @@ describe("topicMatch", () => {
     });
     const schemaTableNames = getSchemaTables().map((table) => getTableName(table));
     const reads: ((database: Database) => Promise<unknown>)[] = [
-      (database) => createCallerFactory(bookmarkRouter)({ ...context, db: database }).readBookmarks(),
+      (database) => createCallerFactory(bookmarkRouter)({ ...context, db: database }).readBookmarks({}),
       (database) => createCallerFactory(postRouter)({ ...context, db: database }).readPosts(),
       (database) => createCallerFactory(roomRouter)({ ...context, db: database }).readRooms(),
       (database) => createCallerFactory(friendRouter)({ ...context, db: database }).searchUsers({ name: "User" }),
