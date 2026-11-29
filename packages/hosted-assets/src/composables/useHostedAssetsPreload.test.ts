@@ -2,7 +2,13 @@ import type { HostedAssetPreloadSet } from "#src/models/HostedAssetPreloadSet";
 
 import { useHostedAssetsPreload } from "#src/composables/useHostedAssetsPreload";
 import { HostedAssetPreloadStatus } from "#src/models/HostedAssetPreloadStatus";
-import { TEST_CHANGED_MODEL_URL, TEST_CHANGED_SHA256, TEST_MODEL_URL, TEST_ORIGIN } from "#src/services/constants.test";
+import {
+  TEST_CHANGED_MODEL_URL,
+  TEST_CHANGED_SHA256,
+  TEST_MODEL_URL,
+  TEST_ORIGIN,
+  TEST_TERMS_URL,
+} from "#src/services/constants.test";
 import { listHeldHostedAssetUrls } from "#src/services/listHeldHostedAssetUrls";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -191,5 +197,44 @@ describe(useHostedAssetsPreload, () => {
 
     expect(status.value).toBe(HostedAssetPreloadStatus.Idle);
     expect(onHeld).not.toHaveBeenCalled();
+  });
+
+  test("an older preload aborted after a newer one began leaves the status downloading", async () => {
+    expect.hasAssertions();
+
+    vi.stubGlobal("caches", { open: () => Promise.resolve(createMockCache()) });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>(
+        (_input, init) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => {
+              reject(new Error(" "));
+            });
+          }),
+      ),
+    );
+    const newerSet: HostedAssetPreloadSet = {
+      files: [{ bytes: 5, path: "terms.txt", url: TEST_TERMS_URL }],
+      scopePrefixes: [`${TEST_ORIGIN}/a/`],
+    };
+    const readPreloadSet = vi
+      .fn<() => Promise<HostedAssetPreloadSet>>()
+      .mockResolvedValueOnce(set)
+      .mockResolvedValueOnce(newerSet);
+    const { preload, status } = useHostedAssetsPreload(readPreloadSet, vi.fn<() => void>());
+    const olderAbort = new AbortController();
+    const older = preload(olderAbort.signal);
+    const newerAbort = new AbortController();
+    const newer = preload(newerAbort.signal);
+    olderAbort.abort();
+    await vi.runAllTimersAsync();
+    await older;
+
+    expect(status.value).toBe(HostedAssetPreloadStatus.Downloading);
+
+    newerAbort.abort();
+    await vi.runAllTimersAsync();
+    await newer;
   });
 });

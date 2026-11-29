@@ -11,7 +11,8 @@ import { computed, ref } from "vue";
 // Whether any file is still being fetched. Nothing starts until `preload` is called.
 // `onHeld` is called once every file is held. Each call plans again, so the files already held are not fetched twice.
 // An aborted signal stops the fetching and leaves the set Idle. The files it finished stay held, and nothing reads as
-// Failed
+// Failed. Only the newest call writes the status and the progress, so an older call that settles or is aborted after a
+// Newer one began leaves them to the newer call
 export const useHostedAssetsPreload = (
   readPreloadSet: () => Promise<HostedAssetPreloadSet>,
   onHeld: () => void,
@@ -25,7 +26,11 @@ export const useHostedAssetsPreload = (
   });
   // Whether the planned files are still being fetched, which a set with nothing pending never is
   const isDownloading = computed(() => status.value === HostedAssetPreloadStatus.Downloading && pendingBytes.value > 0);
+  let latestPreload: symbol | undefined;
   const preload = async (signal?: AbortSignal): Promise<void> => {
+    const preloadCall = Symbol("preload");
+    latestPreload = preloadCall;
+    const checkIsLatestPreload = (): boolean => latestPreload === preloadCall;
     status.value = HostedAssetPreloadStatus.Downloading;
     loadedBytes.value = 0;
     pendingBytes.value = 0;
@@ -34,11 +39,12 @@ export const useHostedAssetsPreload = (
         preloadHostedAssets(
           preloadSet,
           (progress) => {
+            if (!checkIsLatestPreload()) return;
             loadedBytes.value = progress.loadedBytes;
             pendingBytes.value = progress.pendingBytes;
           },
           () => {
-            status.value = HostedAssetPreloadStatus.Ready;
+            if (checkIsLatestPreload()) status.value = HostedAssetPreloadStatus.Ready;
             onHeld();
           },
           signal,
@@ -46,12 +52,12 @@ export const useHostedAssetsPreload = (
       )
       .match(noop, (error) => {
         if (signal?.aborted) {
-          status.value = HostedAssetPreloadStatus.Idle;
+          if (checkIsLatestPreload()) status.value = HostedAssetPreloadStatus.Idle;
           return;
         }
 
         console.error(error);
-        status.value = HostedAssetPreloadStatus.Failed;
+        if (checkIsLatestPreload()) status.value = HostedAssetPreloadStatus.Failed;
       });
   };
   return { downloadProgress, isDownloading, preload, status };
