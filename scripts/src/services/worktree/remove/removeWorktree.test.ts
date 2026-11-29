@@ -1,6 +1,6 @@
+import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
-import { NODE_MODULES_FOLDER } from "#src/services/worktree/remove/constants";
 import { removeWorktree } from "#src/services/worktree/remove/removeWorktree";
 import { getResult, noop } from "@esposter/shared";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";

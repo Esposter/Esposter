@@ -1,5 +1,5 @@
 import { APPS_DIRECTORY, PACKAGES_DIRECTORY } from "#src/services/package/new/constants";
-import { NODE_MODULES_FOLDER } from "#src/services/worktree/remove/constants";
+import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 

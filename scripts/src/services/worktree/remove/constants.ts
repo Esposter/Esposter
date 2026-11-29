@@ -1,7 +1,6 @@
 // The command a failed create or a landing that could not remove its worktree names to clear it from outside
 export const WORKTREE_REMOVE_COMMAND = "pnpm ai:worktree:remove";
 export const GIT_FOLDER = ".git";
-export const NODE_MODULES_FOLDER = "node_modules";
 // The folder under the git common directory a loaded binary is moved into.
 // A later removal can delete it once nothing has it loaded.
 export const WORKTREE_TRASH_FOLDER = "worktree-trash";

@@ -54,8 +54,6 @@ export const MINIFIED_MARKER = ".min.";
 export const IMPLICIT_MODULE_SUFFIXES: string[] = ["", ".js", ".mjs", ".cjs", "/index.js"];
 // The scope every declarations-only package is published under
 export const TYPES_SCOPE = "@types/";
-// Where a package's own dependencies sit: beside its realpath, under pnpm's store layout
-export const NODE_MODULES_DIRECTORY = "node_modules";
 
 // One `git grep` finds every import of a package in the tracked source, matching `from "<name>"`, `import("<name>"` and
 // A side-effect `import "<name>"` opening its line

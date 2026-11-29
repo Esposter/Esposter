@@ -1,5 +1,4 @@
-import { NODE_MODULES_DIRECTORY } from "#src/services/dependencies/score/constants";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { NODE_MODULES_FOLDER, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { readdirSync, readlinkSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -22,7 +21,7 @@ describe("packageSymlinks", () => {
     readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
       const path = join(directory, entry.name);
       if (entry.isSymbolicLink()) return [path];
-      else if (entry.isDirectory() && entry.name !== NODE_MODULES_DIRECTORY) return readSymlinkPaths(path);
+      else if (entry.isDirectory() && entry.name !== NODE_MODULES_FOLDER) return readSymlinkPaths(path);
       else return [];
     });
 

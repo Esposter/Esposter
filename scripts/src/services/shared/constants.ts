@@ -7,6 +7,9 @@ import { findRepositoryRoot } from "@esposter/shared-node/find-repository-root";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
+// The folder a package installs its dependencies into, beside its realpath under pnpm's store layout, and the one a
+// Worktree or a dependency walk skips
+export const NODE_MODULES_FOLDER = "node_modules";
 export const MAIN_BRANCH = "main";
 // The queue every change lands on, and the branch `main` is the reviewed prefix of
 export const QUEUE_BRANCH = "ai/queue";

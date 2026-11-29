@@ -1,6 +1,6 @@
 /* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation each regex literal
    here would otherwise infer */
-import { NODE_MODULES_FOLDER } from "#src/services/worktree/remove/constants";
+import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
 
 // The scripts package every worktree's `ai:` commands run from.
 // So the packages it depends on are built whatever packages are named.

@@ -1,4 +1,5 @@
-import { GIT_FOLDER, NODE_MODULES_FOLDER } from "#src/services/worktree/remove/constants";
+import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
+import { GIT_FOLDER } from "#src/services/worktree/remove/constants";
 import { removeTree } from "#src/services/worktree/remove/removeTree";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";

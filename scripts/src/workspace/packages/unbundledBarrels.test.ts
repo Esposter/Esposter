@@ -1,5 +1,4 @@
-import { NODE_MODULES_DIRECTORY } from "#src/services/dependencies/score/constants";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { NODE_MODULES_FOLDER, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { readTsdownPackagePaths } from "#src/workspace/packages/readTsdownPackagePaths.test";
@@ -41,7 +40,7 @@ describe("unbundledBarrels", () => {
   const PEER_SUFFIX_FOLDER_REGEX = /^@?[^@]+@[^_]+_/u;
   // The folders a machine names in a path: a pnpm store on macOS sits under `Library`, and a copy kept from one under
   // `node_modules` is what `vendor` replaces
-  const MACHINE_FOLDER_NAMES = new Set(["Library", NODE_MODULES_DIRECTORY]);
+  const MACHINE_FOLDER_NAMES = new Set(["Library", NODE_MODULES_FOLDER]);
   // The workspace's own folders that hold a package, `packages/shared` among them. A member at the root, such as
   // `scripts`, is left out: a bare name matches the `scripts` folder a vendored package carries, and clean output would
   // Flag it

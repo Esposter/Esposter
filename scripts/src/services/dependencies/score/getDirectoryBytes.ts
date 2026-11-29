@@ -1,4 +1,4 @@
-import { NODE_MODULES_DIRECTORY } from "#src/services/dependencies/score/constants";
+import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -9,7 +9,7 @@ export const getDirectoryBytes = (directory: string): number => {
 
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const entryPath = join(directory, entry.name);
-    if (entry.isDirectory() && entry.name !== NODE_MODULES_DIRECTORY) bytes += getDirectoryBytes(entryPath);
+    if (entry.isDirectory() && entry.name !== NODE_MODULES_FOLDER) bytes += getDirectoryBytes(entryPath);
     else if (entry.isFile()) bytes += statSync(entryPath).size;
   }
 
