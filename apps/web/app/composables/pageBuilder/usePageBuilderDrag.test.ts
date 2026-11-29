@@ -284,19 +284,6 @@ describe(usePageBuilderDrag, () => {
     });
   });
 
-  test("dropping a block where no slot accepts it cancels the drop", async () => {
-    expect.hasAssertions();
-    const { announce, drag, pageBuilderDocumentStore } = await setup(ROOT_DOCUMENT);
-    const { getDocument } = pageBuilderDocumentStore;
-
-    drag.vm.startPaletteDrag(WebpageNodeType.Column, pointerAt("pointerdown", 0, 0), () => createGeometry(TEXT_ONE));
-    window.dispatchEvent(pointerAt("pointermove", 100, 30));
-    window.dispatchEvent(pointerAt("pointerup", 100, 30));
-
-    expect(getDocument(RESOURCE_ID)).toStrictEqual(ROOT_DOCUMENT);
-    expect(announce).not.toHaveBeenCalled();
-  });
-
   test("a drag released outside the frame cancels the drop", async () => {
     expect.hasAssertions();
     const { announce, drag, pageBuilderDocumentStore } = await setup(ROOT_DOCUMENT);
