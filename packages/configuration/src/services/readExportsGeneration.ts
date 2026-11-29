@@ -6,7 +6,6 @@ import { join } from "node:path";
 
 // The `.` export of a package whose barrel is its entry, which is the one a library's manifest names
 const BARREL_SOURCE = `./${SOURCE_DIRECTORY_NAME}/${BARREL_FILE}`;
-
 // Read off the package itself, so no build option states it beside the package: one that ships `.vue` files answers
 // Vue, one whose `.` export names its `src/index.ts` answers TypeScript, and any other names its own entrypoints, so it
 // Answers None. A Nuxt module's `.` export names its `src/module.ts`, which is why it answers None too

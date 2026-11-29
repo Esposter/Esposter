@@ -1,5 +1,6 @@
 import type { TestSpecification, Vitest } from "vitest/node";
 
+import { TEST_TIMINGS_PATH } from "#src/services/constants";
 import { DurationSequencer } from "#src/services/DurationSequencer";
 import { TEST_FILENAME } from "#src/services/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -8,7 +9,7 @@ import { join } from "node:path";
 import { afterAll, describe, expect, test } from "vitest";
 
 describe(DurationSequencer, () => {
-  const root = mkdtempSync(join(tmpdir(), "duration-sequencer-"));
+  const root = mkdtempSync(join(tmpdir(), TEST_FILENAME));
   const DURATIONS = { "a.test.ts": 9, "b.test.ts": 1, "c.test.ts": 4, "d.test.ts": 4 };
   const SHARED_PATH = join(TEST_FILENAME, `${TEST_FILENAME}.test.ts`);
   const files = Object.keys(DURATIONS).map(
@@ -23,7 +24,7 @@ describe(DurationSequencer, () => {
 
   mkdirSync(join(root, ".vitest"));
   writeFileSync(
-    join(root, ".vitest/timings.json"),
+    join(root, TEST_TIMINGS_PATH),
     JSON.stringify({
       projects: {
         project: {
