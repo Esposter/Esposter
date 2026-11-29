@@ -13,7 +13,7 @@ interface Props {
   pointer: string;
 }
 
-const { node, pointer } = defineProps<Props>();
+const { pointer } = defineProps<Props>();
 const { duplicateNode, updateNodeProps } = useSurveyCreatorCommands();
 const rateTypeItems = computed<Item[]>(() =>
   Object.values(SurveyRatingType).map((rateType) => ({

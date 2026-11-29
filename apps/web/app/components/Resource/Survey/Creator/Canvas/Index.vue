@@ -26,7 +26,7 @@ registerSlots(() => getSurveyDropSlots(canvas.value ?? undefined, surveyDocument
         v-for="(page, pageIndex) of surveyDocument.content"
         :key="page.props.id"
         :page
-        :page-index="pageIndex"
+        :page-index
       />
       <UiButton
         b-dashed

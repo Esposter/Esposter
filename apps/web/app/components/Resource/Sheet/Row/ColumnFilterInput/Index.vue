@@ -9,7 +9,7 @@ interface Props {
 }
 
 const modelValue = defineModel<ColumnFilter | undefined>({ required: true });
-const { column } = defineProps<Props>();
+defineProps<Props>();
 </script>
 
 <template>

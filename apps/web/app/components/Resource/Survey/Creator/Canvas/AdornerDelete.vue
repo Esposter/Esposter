@@ -7,7 +7,7 @@ interface Props {
   pointer: string;
 }
 
-const { pointer } = defineProps<Props>();
+defineProps<Props>();
 const { removeNode } = useSurveyCreatorCommands();
 const isDeleteOpen = ref(false);
 </script>

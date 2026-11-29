@@ -15,7 +15,7 @@ interface Props {
   pageIndex: number;
 }
 
-const { page, pageIndex } = defineProps<Props>();
+const { pageIndex } = defineProps<Props>();
 const surveyCreatorStore = useSurveyCreatorStore();
 const { selectedPointer } = storeToRefs(surveyCreatorStore);
 const { getSelectionBindings } = useSurveyCanvasSelection();

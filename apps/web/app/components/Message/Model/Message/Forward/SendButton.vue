@@ -12,7 +12,7 @@ interface Props {
   forward: ClientMessage;
 }
 
-const { forward } = defineProps<Props>();
+defineProps<Props>();
 const alertStore = useAlertStore();
 const { createAlert } = alertStore;
 const forwardStore = useForwardStore();

@@ -11,7 +11,7 @@ interface Props {
 }
 
 const modelValue = defineModel<BooleanColumnFilter | undefined>({ required: true });
-const { column } = defineProps<Props>();
+defineProps<Props>();
 const booleanValue = computed<BooleanFilterValue>({
   get: () => modelValue.value?.value ?? "",
   set: (value) => {

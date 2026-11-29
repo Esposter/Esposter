@@ -10,7 +10,7 @@ interface Props {
 }
 
 const modelValue = defineModel<NumberRangeColumnFilter | undefined>({ required: true });
-const { column } = defineProps<Props>();
+defineProps<Props>();
 // A number range is one filter while either bound is set, and none once both are cleared
 const setNumberRange = (minimum: string, maximum: string) => {
   // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a number input's value is never whitespace
