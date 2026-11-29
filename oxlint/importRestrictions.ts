@@ -68,7 +68,8 @@ const WORKSPACE_LIBRARY_NAMES = readdirSync(new URL("../packages/", import.meta.
   });
 const WORKSPACE_LIBRARY_IMPORT_PATTERN: RestrictedImportPattern = {
   allowTypeImports: true,
-  group: ["@esposter/*", ...WORKSPACE_LIBRARY_NAMES],
+  // `*` stops at a `/` as in a gitignore, so each name is matched with and without a subpath export
+  group: ["@esposter/**", ...WORKSPACE_LIBRARY_NAMES.flatMap((name) => [name, `${name}/**`])],
   message:
     "The Nuxt configuration and the app's local modules load in `nuxt prepare`, the app's postinstall, before any workspace library is built — a runtime import of one by its name fails every fresh install. Import the npm package the library wraps, or the library's source file by its path; types are fine.",
 };

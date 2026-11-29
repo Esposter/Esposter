@@ -1,9 +1,10 @@
 import { getDependencyDirectory } from "#configuration/getDependencyDirectory";
 import { typescript } from "#configuration/typescript";
-import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
+
+import { SOURCE_CONDITION } from "../../../packages/configuration/src/services/constants.ts";
 
 describe("typescript", () => {
   // Holds the condition typescript.ts spells to the one the packages export under
