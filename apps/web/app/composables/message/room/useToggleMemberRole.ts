@@ -2,7 +2,7 @@ import type { PublicUser, RoomInMessage, RoomRoleInMessage } from "@esposter/db-
 
 import { checkIsManageable } from "#shared/services/room/rbac/checkIsManageable";
 import { checkIsMemberManageable } from "#shared/services/room/rbac/checkIsMemberManageable";
-import { useRoomStore } from "#src/store/message/room/index";
+import { checkIsRoomOwner } from "#src/services/message/room/checkIsRoomOwner";
 import { useRoleStore } from "#src/store/message/room/role";
 
 // One membership toggle, shared by every surface that offers one — the settings member editor and the profile
@@ -13,8 +13,6 @@ export const useToggleMemberRole = (
   userId: MaybeRefOrGetter<PublicUser["id"]>,
   role: MaybeRefOrGetter<RoomRoleInMessage>,
 ) => {
-  const roomStore = useRoomStore();
-  const { rooms } = storeToRefs(roomStore);
   const roleStore = useRoleStore();
   const { assignRole, getMemberRoles, getMyPermissions, revokeRole } = roleStore;
   const hasRole = computed(() =>
@@ -29,7 +27,7 @@ export const useToggleMemberRole = (
     if (!myPermissions) return false;
 
     const topPosition = Math.max(-1, ...getMemberRoles(roomIdValue, userIdValue).map(({ position }) => position));
-    const isOwner = rooms.value.find(({ id }) => id === roomIdValue)?.userId === userIdValue;
+    const isOwner = checkIsRoomOwner(roomIdValue, userIdValue);
     return (
       checkIsManageable(myPermissions.topRolePosition, toValue(role).position, myPermissions.isRoomOwner) &&
       checkIsMemberManageable(
