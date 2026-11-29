@@ -15,19 +15,23 @@ const enabledModsAtom = atom({ key: "enabledMods", plugin: "genshin-mods" } as c
 // A declaration, not an arrow: the hooks module's bundle
 // oxlint-disable-next-line func-style -- follows an imported helper that takes `$` only into a function declaration
 export async function watchPulse($: EngineInterface): Promise<void> {
-  if (!(await read($, enabledModsAtom)).pulse) return;
-
-  const cwd = await $.session.cwd();
-  if (!(await $.fs.exists(`${cwd}/${MACHINE_WATCHER_SCRIPT}`))) return;
-  // The spawn rejects its first pull when the command cannot start, so the loop settles here.
-  // Either way, the retry arms.
-  await Promise.allSettled([
+  // Every engine call sits inside the settled block, since `fs.exists` rejects when it is refused, and a rejection
+  // That escaped it would end the chain without arming the retry. The spawn rejects its first pull when the command
+  // Cannot start, which settles here the same way
+  const [outcome] = await Promise.allSettled([
     Promise.try(async () => {
+      if (!(await read($, enabledModsAtom)).pulse) return false;
+
+      const cwd = await $.session.cwd();
+      if (!(await $.fs.exists(`${cwd}/${MACHINE_WATCHER_SCRIPT}`))) return false;
       for await (const _ of $.process.spawn({ argv: ["pnpm", "ai:machine:watch"], cwd })) {
         // The watcher's output is discarded, since nothing in the session reads it
       }
+      return true;
     }),
   ]);
+  // The pulse is off, or the watcher is not in this checkout, so there is nothing to start again
+  if (outcome.status === "fulfilled" && !outcome.value) return;
 
   $.clock.after(MACHINE_WATCHER_RETRY_MILLISECONDS, () => {
     runDetached(() => watchPulse($));

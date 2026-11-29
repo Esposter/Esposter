@@ -30,4 +30,19 @@ describe(watchPulse, () => {
 
     expect(after.mock.calls.map(([delayMs]) => delayMs)).toStrictEqual([MACHINE_WATCHER_RETRY_MILLISECONDS]);
   });
+
+  test("arms the retry when the engine refuses the check before the watcher starts", async () => {
+    expect.hasAssertions();
+
+    const after = vi.fn<(delayMs: number, callback: () => void) => void>();
+    const $ = {
+      clock: { after },
+      fs: { exists: () => Promise.reject(new Error(" ")) },
+      session: { cwd: () => Promise.resolve("/repo") },
+    } as unknown as EngineInterface;
+
+    await watchPulse($);
+
+    expect(after.mock.calls.map(([delayMs]) => delayMs)).toStrictEqual([MACHINE_WATCHER_RETRY_MILLISECONDS]);
+  });
 });
