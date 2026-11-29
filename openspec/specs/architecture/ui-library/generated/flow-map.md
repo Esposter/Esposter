@@ -15,6 +15,7 @@ flowchart LR
   route_dungeons["/dungeons"]
   route_fluid_simulator["/fluid-simulator"]
   route_genshin["/genshin"]
+  route_image_studio["/image-studio"]
   route_login["/login"]
   route_messages["/messages"]
   route_messages_id_["/messages/[id]"]
@@ -49,6 +50,7 @@ flowchart LR
   shell --> route_dungeons
   shell --> route_fluid_simulator
   shell --> route_genshin
+  shell --> route_image_studio
   shell --> route_login
   shell --> route_messages
   shell --> route_messages_id_
