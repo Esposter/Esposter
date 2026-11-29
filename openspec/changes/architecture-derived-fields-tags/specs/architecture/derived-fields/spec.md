@@ -58,6 +58,6 @@ A patch written through the overlay SHALL be refused when it names a derived key
 
 #### Scenario: A patch naming a derived key is refused
 
-- **GIVEN** an overlay patch for a row that names one of the row's derived keys
+- **GIVEN** an overlay patch for a row that gives one of the row's derived keys a value other than the held one
 - **WHEN** the patch is applied
 - **THEN** the patch is refused and no value of the row changes

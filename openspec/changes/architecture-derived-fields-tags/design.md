@@ -19,7 +19,7 @@ Three consumers read the collected declarations:
 
 - **The generator** writes the derived set from every table's declarations into one generated JSON file. Each later change reads that file, and no other file names the set.
 - **The types** mark each derived key readonly on the row types the table produces, and leave it out of the draft and patch types. A type-level marker on the declared column's value carries the fact, so the marker is what a type test proves.
-- **The overlay** reads the derived names from the table it is given, so a patch that names one is refused at runtime, for a caller that reaches the overlay without the types.
+- **The overlay** reads the derived names from the table it is given, so a patch that moves one is refused at runtime, for a caller that reaches the overlay without the types.
 
 The classification completes the program's inventory: each candidate column is read against its writer. A column the writer confirms gets its declaration. A column that is a plain input stays undeclared, and its reason is recorded in the classification below and in the program's inventory.
 
@@ -29,6 +29,7 @@ The classification completes the program's inventory: each candidate column is r
 - **No registry of derived columns.** A registry is a list kept by hand beside the declarations, and it drifts the first time a declaration lands without its entry. The generated set is derived from the declarations, so it cannot.
 - **A type-level marker, and a runtime declaration.** A type alone cannot tell the predictor which relation a value moves along, and a runtime property alone cannot make a row type readonly. Both are needed, and each is one declaration.
 - **The marker's shape is the one a type test proves.** A plain number must stay assignable where the server writes the value through a SQL expression, and must become readonly where a client reads it. The brand is an optional string-keyed property, `DERIVED_VALUE_KEY`, which `DerivedKeys` reads off a row. A unique-symbol brand failed declaration emit (TS4023) in every schema module that infers a table's type, since the symbol cannot be named from them. The optional brand keeps a plain number assignable, and `derived.test-d.ts` holds both sides of the choice.
+- **A patch names a derived key by moving it.** Every patch spreads the held row, so each derived key it carries comes along with the value it already held. A key the change gives a different value is the one the patch names, and only that one is refused, so the spread of an unchanged derived value passes.
 - **A patch is a draft.** The overlay has no patch type of its own: its patches are written through `Draft`, so the draft type is the one a patch omits its derived keys through, and no separate patch type is declared.
 - **A write's step or assigned value is an entry's declaration, never a patch.** The runtime refusal applies to a patch's fields. A counter step or an assigned value reaches the overlay as the entry's own declaration, which only the counter or assigned helper applies, so the refusal does not meet it.
 - **A contributor is named by its table's database name, not imported.** The posts table's `likeCount` counts the likes table, whose foreign key imports the posts table, so an imported contributor is a module cycle the lint refuses. Scope columns are named the same way and checked against the schema by a test, which is the pattern the schema already uses. A contributor's name is resolved by the generation step, which reads every store's tables.
@@ -56,6 +57,7 @@ The classification completes the program's inventory: each candidate column is r
 | `packages/db-schema/src/schema/achievement/userAchievementsInAchievement.ts` | declares the achievement amount                                            |
 | `apps/web/app/models/shared/overlay/Draft.ts`                                | the overlay's draft omits each derived key, typed from `DerivedDraft`      |
 | `apps/web/app/services/shared/overlay/createTable.ts`                        | reports each table's derived names, and the overlay refuses a patch to one |
+| `apps/web/app/services/shared/overlay/getHeldRowEntry.ts`                    | refuses a patch that gives a derived key a value other than the held one   |
 
 The declaration helper, the kinds, the collector and the generated set are new, and sit in the folders the layout below names, beside the code that reads them.
 

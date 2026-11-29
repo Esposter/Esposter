@@ -15,4 +15,4 @@
 
 ## 4. Runtime
 
-- [ ] 4.1 Have the overlay's table descriptor report its derived names, and refuse a patch that names one. Write the overlay test first, holding "A patch naming a derived key is refused", and see it fail before the check exists. Verified by `pnpm test app/services/shared/overlay --run` from `apps/web` passing.
+- [x] 4.1 Have the overlay's table descriptor report its derived names, and refuse a patch that names one. Write the overlay test first, holding "A patch naming a derived key is refused", and see it fail before the check exists. Verified by `pnpm test app/services/shared/overlay --run` from `apps/web` passing.
