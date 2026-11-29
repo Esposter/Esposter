@@ -34,6 +34,16 @@ describe("blob state procedures", () => {
   const getCaller = async () => createCallerFactory(blobStateRouter)(await createMockContext());
   const { getMockBucket } = setupMockStorageBucket(StorageBucket.UserAssets);
 
+  // A save written through the procedure, with the caller that wrote it and the blob the store now holds for it
+  const createSavedBlob = async () => {
+    const caller = await getCaller();
+    await caller.saveSave({ data: { value: 0 } });
+    const [blobName] = await listBlobNames(getMockBucket(), "");
+    assert.exists(blobName);
+
+    return { blobName, caller };
+  };
+
   beforeEach(() => {
     MockPublishedTopics.length = 0;
   });
@@ -101,10 +111,7 @@ describe("blob state procedures", () => {
   test("fails a read of a save it cannot decode rather than answering with a fresh save", async () => {
     expect.hasAssertions();
 
-    const caller = await getCaller();
-    await caller.saveSave({ data: { value: 0 } });
-    const [blobName] = await listBlobNames(getMockBucket(), "");
-    assert.exists(blobName);
+    const { blobName, caller } = await createSavedBlob();
     await getMockBucket().put(blobName, Buffer.from(" "));
 
     await expect(caller.readSave()).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: Unknown frame descriptor]`);
@@ -115,10 +122,7 @@ describe("blob state procedures", () => {
     expect.hasAssertions();
 
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const caller = await getCaller();
-    await caller.saveSave({ data: { value: 0 } });
-    const [blobName] = await listBlobNames(getMockBucket(), "");
-    assert.exists(blobName);
+    const { blobName, caller } = await createSavedBlob();
     const unparseableBlob = await compressZstd(JSON.stringify({ value: "many" }));
     await getMockBucket().put(blobName, unparseableBlob);
 

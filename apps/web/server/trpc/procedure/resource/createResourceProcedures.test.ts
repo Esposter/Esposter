@@ -157,6 +157,19 @@ describe(createResourceProcedures, () => {
     await dashboardCaller.saveResourceContent({ content: new Dashboard(), contentVersion: 0, id: newResource.id });
     return newResource;
   };
+  // A webpage with one file blob and a saved image node that names it, the setup the tests that use a file in place start from
+  const createWebpageWithImage = async () => {
+    const newResource = await webpageCaller.createResource({ name });
+    const blobName = `${getResourceFilesDirectoryName(newResource.id)}/${hash}`;
+    await getMockBucket().put(blobName, Buffer.alloc(1));
+    await webpageCaller.saveResourceContent({
+      content: new WebpageEditor({ content: [createTestImageNode(getResourceAssetUrl(blobName))] }),
+      contentVersion: 0,
+      id: newResource.id,
+    });
+
+    return { blobName, newResource };
+  };
   // Each type's caller, made by its own router over the mock context once its row runs. Each entry is checked at its
   // Own router against the procedures its capabilities generate, so a router that renames or drops one fails at that
   // Entry
@@ -289,6 +302,12 @@ describe(createResourceProcedures, () => {
     });
   };
 
+  // Deletes a resource between a publish's object write and its batch, the window a delete from another request can take
+  const deleteResourceAfterPut = (resourceId: string) =>
+    interceptPut(async () => {
+      await softDeleteResources(mockContext.db, eq(resourcesInResource.id, resourceId));
+    });
+
   const readResourceViews = (resourceId: string) =>
     mockContext.db.select().from(resourceViewsInResource).where(eq(resourceViewsInResource.resourceId, resourceId));
 
@@ -395,12 +414,10 @@ describe(createResourceProcedures, () => {
   test("fails save content with old content version", async () => {
     expect.hasAssertions();
 
-    const newResource = await dashboardCaller.createResource({ name });
-    const dashboard = new Dashboard();
-    await dashboardCaller.saveResourceContent({ content: dashboard, contentVersion: 0, id: newResource.id });
+    const newResource = await createSavedResource();
 
     await expect(
-      dashboardCaller.saveResourceContent({ content: dashboard, contentVersion: 0, id: newResource.id }),
+      dashboardCaller.saveResourceContent({ content: new Dashboard(), contentVersion: 0, id: newResource.id }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: ${STALE_CONTENT_VERSION_ERROR_MESSAGE}]`);
   });
 
@@ -762,9 +779,7 @@ describe(createResourceProcedures, () => {
     const newResource = await createSavedResource();
     // The delete lands once the publish has passed its owner guard and stored its object, and before the batch that
     // Writes the publication: the window a delete from another request can take
-    interceptPut(async () => {
-      await softDeleteResources(mockContext.db, eq(resourcesInResource.id, newResource.id));
-    });
+    deleteResourceAfterPut(newResource.id);
 
     await expect(dashboardCaller.publishResource({ id: newResource.id })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new NotFoundError(DatabaseEntityType.Resource, newResource.id).message}]`,
@@ -799,9 +814,7 @@ describe(createResourceProcedures, () => {
         where: { channel: { eq: SnapshotChannel.Published }, resourceId: { eq: newResource.id }, version: { eq: 1 } },
       });
     const publishedVersion = await readPublishedVersion();
-    interceptPut(async () => {
-      await softDeleteResources(mockContext.db, eq(resourcesInResource.id, newResource.id));
-    });
+    deleteResourceAfterPut(newResource.id);
 
     await expect(dashboardCaller.publishResource({ id: newResource.id })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new NotFoundError(DatabaseEntityType.Resource, newResource.id).message}]`,
@@ -822,9 +835,7 @@ describe(createResourceProcedures, () => {
       id: newResource.id,
     });
     await dashboardCaller.unpublishResource({ id: newResource.id });
-    interceptPut(async () => {
-      await softDeleteResources(mockContext.db, eq(resourcesInResource.id, newResource.id));
-    });
+    deleteResourceAfterPut(newResource.id);
 
     await expect(dashboardCaller.publishResource({ id: newResource.id })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new NotFoundError(DatabaseEntityType.Resource, newResource.id).message}]`,
@@ -887,11 +898,8 @@ describe(createResourceProcedures, () => {
 
     const newResource = await dashboardCaller.createResource({ name });
 
-    await expect(
-      dashboardCaller.readPublishedResourceContent(newResource.id),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[TRPCError: ${new NotFoundError(DatabaseEntityType.ResourcePublication, newResource.id).message}]`,
-    );
+    // The refusal is pinned by the unpublished read test above, so this one owns only that a refused read counts nothing
+    await dashboardCaller.readPublishedResourceContent(newResource.id).catch(noop);
 
     const viewCount = await dashboardCaller.readResourceViewCount({ id: newResource.id });
 
@@ -901,10 +909,9 @@ describe(createResourceProcedures, () => {
   test("serves the public read when the view counter fails", async () => {
     expect.hasAssertions();
 
-    const newResource = await dashboardCaller.createResource({ name });
-    const dashboard = new Dashboard();
-    await dashboardCaller.saveResourceContent({ content: dashboard, contentVersion: 0, id: newResource.id });
+    const newResource = await createSavedResource();
     await dashboardCaller.publishResource({ id: newResource.id });
+    const savedContent = await dashboardCaller.readResourceContent({ id: newResource.id });
     // The counter's write is the one a failing database would reject, so the failure is injected on the insert
     vi.spyOn(mockContext.db, "insert").mockImplementation(() => {
       throw new Error(" ");
@@ -913,7 +920,7 @@ describe(createResourceProcedures, () => {
     const { content } = await dashboardCaller.readPublishedResourceContent(newResource.id);
 
     // Telemetry must never break serving the page
-    expect(content).toStrictEqual(jsonDateParse(JSON.stringify(dashboard)));
+    expect(content).toStrictEqual(jsonDateParse(JSON.stringify(savedContent)));
     await expect(dashboardCaller.readResourceViewCount({ id: newResource.id })).resolves.toBe(0);
   });
 
@@ -933,29 +940,16 @@ describe(createResourceProcedures, () => {
     await expect(readResourceViews(newResource.id)).resolves.toStrictEqual([]);
   });
 
-  test("generates upload file presigned url entities", async () => {
-    expect.hasAssertions();
-
-    const newResource = await webpageCaller.createResource({ name });
-    const presignedUrlEntities = await webpageCaller.generateUploadFilePresignedUrlEntities({
-      files: [{ hash, mimetype, size }],
-      id: newResource.id,
-    });
-
-    const blobName = `${getResourceFilesDirectoryName(newResource.id)}/${hash}`;
-
-    expect(presignedUrlEntities).toStrictEqual([
-      { id: hash, isHeld: false, presignedUrl: expect.stringContaining(`/${blobName}?`) },
-    ]);
-  });
-
   // A webpage's media field offers its videos beside its images, so its upload takes them
-  test("generates upload file presigned url entities for a webpage video", async () => {
+  test.each([
+    { label: "an image", mimetype },
+    { label: "a video", mimetype: MimeType.VideoMp4 },
+  ])("generates upload file presigned url entities for $label on a webpage", async ({ mimetype: fileMimetype }) => {
     expect.hasAssertions();
 
     const newResource = await webpageCaller.createResource({ name });
     const presignedUrlEntities = await webpageCaller.generateUploadFilePresignedUrlEntities({
-      files: [{ hash, mimetype: MimeType.VideoMp4, size }],
+      files: [{ hash, mimetype: fileMimetype, size }],
       id: newResource.id,
     });
 
@@ -1038,44 +1032,12 @@ describe(createResourceProcedures, () => {
 
   // The file's blob is named by its hash and the delete hands that hash to the release path. No row names the file, so
   // The release decides to delete it and publishes the deletion; the Function performs it, so the blob is still here
-  test("deleting a file no row names publishes its deletion", async () => {
-    expect.hasAssertions();
-
-    const newResource = await webpageCaller.createResource({ name });
-    const blobName = `${getResourceFilesDirectoryName(newResource.id)}/${hash}`;
-    await getMockBucket().put(blobName, Buffer.alloc(1));
-    // The store stamps the upload with its own clock, not the pinned one, so the clock moves to the end of the grace
-    // Window that stamp opens, which is when the release may delete the blob
-    const upload = await getMockBucket().head(blobName);
-    assert.exists(upload);
-    vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(upload.uploaded.getTime() + ASSET_GRACE_MS));
-
-    await webpageCaller.deleteFile({ blobPath: hash, id: newResource.id });
-    const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion) ?? [];
-
-    expect(blobDeletionEvents).toStrictEqual([
-      {
-        blobNames: [blobName],
-        decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),
-        storageBucket: StorageBucket.ResourceAssets,
-      },
-    ]);
-    await expect(getMockBucket().head(blobName)).resolves.not.toBeNull();
-  });
-
   // A version naming an asset the bucket no longer holds is refused, so a publish that races a file's delete cannot
   // Store a page whose image is gone
   test("publishing a version whose asset was just deleted fails", async () => {
     expect.hasAssertions();
 
-    const newResource = await webpageCaller.createResource({ name });
-    const blobName = `${getResourceFilesDirectoryName(newResource.id)}/${hash}`;
-    await getMockBucket().put(blobName, Buffer.alloc(1));
-    await webpageCaller.saveResourceContent({
-      content: new WebpageEditor({ content: [createTestImageNode(getResourceAssetUrl(blobName))] }),
-      contentVersion: 0,
-      id: newResource.id,
-    });
+    const { blobName, newResource } = await createWebpageWithImage();
     // Deleted after the working copy named it, as the file delete does before the release decides on it
     await getMockBucket().delete(blobName);
 
@@ -1087,14 +1049,7 @@ describe(createResourceProcedures, () => {
   test("publishing a version touches the assets it names", async () => {
     expect.hasAssertions();
 
-    const newResource = await webpageCaller.createResource({ name });
-    const blobName = `${getResourceFilesDirectoryName(newResource.id)}/${hash}`;
-    await getMockBucket().put(blobName, Buffer.alloc(1));
-    await webpageCaller.saveResourceContent({
-      content: new WebpageEditor({ content: [createTestImageNode(getResourceAssetUrl(blobName))] }),
-      contentVersion: 0,
-      id: newResource.id,
-    });
+    const { blobName, newResource } = await createWebpageWithImage();
 
     await webpageCaller.publishResource({ id: newResource.id });
 
@@ -1279,6 +1234,7 @@ describe(createResourceProcedures, () => {
             storageBucket: StorageBucket.ResourceAssets,
           },
         ]);
+        await expect(getMockBucket().head(blobName)).resolves.not.toBeNull();
       });
     },
     type,
@@ -1290,9 +1246,8 @@ describe(createResourceProcedures, () => {
     createContent: () => ResourceContent<TType>,
   ) => ({
     defineTests: () => {
-      test("publishes a resource, and reads its publication and published content back", async () => {
-        expect.hasAssertions();
-
+      // A saved resource published once, the state both publish tests start from
+      const createPublishedResource = async () => {
         const caller = createCaller();
 
         const newResource = await caller.createResource({ name });
@@ -1302,6 +1257,14 @@ describe(createResourceProcedures, () => {
           id: newResource.id,
         });
         const publication = await caller.publishResource({ id: newResource.id });
+
+        return { caller, newResource, publication };
+      };
+
+      test("publishes a resource, and reads its publication and published content back", async () => {
+        expect.hasAssertions();
+
+        const { caller, newResource, publication } = await createPublishedResource();
         const readPublication = await caller.readResourcePublication({ id: newResource.id });
         const { content: publishedContent, name: publishedName } = await caller.readPublishedResourceContent(
           newResource.id,
@@ -1323,15 +1286,7 @@ describe(createResourceProcedures, () => {
       test("unpublishes a resource, which then reads as unpublished", async () => {
         expect.hasAssertions();
 
-        const caller = createCaller();
-
-        const newResource = await caller.createResource({ name });
-        await caller.saveResourceContent({
-          content: createContent(),
-          contentVersion: newResource.contentVersion,
-          id: newResource.id,
-        });
-        await caller.publishResource({ id: newResource.id });
+        const { caller, newResource } = await createPublishedResource();
         await caller.unpublishResource({ id: newResource.id });
 
         const removedPublication = await caller.readResourcePublication({ id: newResource.id });
