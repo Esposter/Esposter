@@ -1,13 +1,12 @@
 import { CacheTag } from "#src/models/cache/CacheTag";
 import { useCacheStore } from "#src/store/cache";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { flushPromises } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe(useCacheStore, () => {
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   test("invalidates only the caches registered under the tag", async () => {
     expect.hasAssertions();

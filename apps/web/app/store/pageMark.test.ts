@@ -1,18 +1,16 @@
 import { PageMarkType } from "#shared/models/app/PageMarkType";
 import { usePageMarkStore } from "#src/store/pageMark";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { ResourceType } from "@esposter/db-schema";
 import { ZERO_UUID } from "@esposter/shared";
-import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(usePageMarkStore, () => {
   const path = "";
   const mark = { id: ZERO_UUID, resourceType: ResourceType.Blueprint, type: PageMarkType.Resource };
   const newMark = { id: ZERO_UUID, resourceType: ResourceType.Dashboard, type: PageMarkType.Resource };
 
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   test("reads the mark of the page at the path mounted last, and the one before once it leaves", () => {
     expect.hasAssertions();

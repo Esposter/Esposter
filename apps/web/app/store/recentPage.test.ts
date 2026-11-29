@@ -3,17 +3,18 @@ import { PageMarkType } from "#shared/models/app/PageMarkType";
 import { RECENT_PAGES_CLOCK_INTERVAL_MS, RECENT_PAGES_STORED_LIMIT } from "#src/services/app/constants";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { useRecentPageStore } from "#src/store/recentPage";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { ResourceType } from "@esposter/db-schema";
 import { ZERO_UUID } from "@esposter/shared";
-import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useRecentPageStore, () => {
+  setupPinia();
+
   const path = "";
   const title = "title";
 
   beforeEach(() => {
-    setActivePinia(createPinia());
     vi.useFakeTimers({ now: 0, toFake: ["Date", "setInterval"] });
   });
 

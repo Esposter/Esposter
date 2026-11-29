@@ -1,16 +1,14 @@
 // @vitest-environment happy-dom
 import { useAlertStore } from "#src/store/alert";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { takeOne } from "@esposter/shared";
-import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(useAlertStore, () => {
   const text = "";
   const otherText = " ";
 
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   test("refreshes an identical alert instead of stacking a second copy", () => {
     expect.hasAssertions();

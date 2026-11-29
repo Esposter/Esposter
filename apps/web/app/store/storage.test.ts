@@ -1,16 +1,12 @@
 // @vitest-environment nuxt
 import type { UserInAuth } from "@esposter/db-schema";
 
-import { useSession } from "#src/services/auth/authClient.test";
+import { setupSession } from "#src/services/auth/setupSession.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useStorageStore } from "#src/store/storage";
 import { StorageTier, StorageTierQuotaMap } from "@esposter/db-schema";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test, vi } from "vitest";
-
-interface MockSessionValue {
-  data?: { user: { id: string } } | undefined;
-}
+import { describe, expect, test, vi } from "vitest";
 
 describe(useStorageStore, () => {
   const { trpcMsw } = setupMswTrpc();
@@ -33,9 +29,7 @@ describe(useStorageStore, () => {
   const pushedStorageUser: UserInAuth = { ...storageUser, storageBytesUsed: 1, version: 1 };
   const baseStorageUsage = { quotaBytes: StorageTierQuotaMap[StorageTier.Free], tier: StorageTier.Free };
 
-  beforeEach(() => {
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
-  });
+  setupSession(userId);
 
   // The meter is remounted on every navigation inside the explorer, because the layout it lives in is declared
   // Per page — so the number is read once and held here, rather than the bar blanking and re-reading per page

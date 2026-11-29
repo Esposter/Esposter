@@ -11,6 +11,7 @@ import { createRowTable } from "#src/services/shared/overlay/createRowTable.test
 import { createTable } from "#src/services/shared/overlay/createTable";
 import { useDerivedStore } from "#src/store/derived/index";
 import { useOverlayStore } from "#src/store/overlay";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { TOMBSTONE_RETENTION_MS } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
@@ -19,6 +20,8 @@ import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useOverlayStore, () => {
+  setupPinia();
+
   // Every write a test holds pending answers this one deferred, which the test's teardown answers with nothing, so the
   // Shared setup's drain of every fire-and-forget finds them settled
   let heldWrite = Promise.withResolvers<WriteResponse>();
@@ -55,6 +58,9 @@ describe(useOverlayStore, () => {
   const setRowName = (view: KeyedView, value: string) => {
     view.set(table, ["a"], { deletedAt: null, id: "a", name: value, version: 1 });
   };
+  const setOtherRowName = (view: KeyedView) => {
+    setRowName(view, otherName);
+  };
   const writeFirstRow = (view: KeyedView) => {
     view.set(table, ["a"], { ...heldRow, version: 0 });
   };
@@ -73,7 +79,6 @@ describe(useOverlayStore, () => {
 
   beforeEach(() => {
     heldWrite = Promise.withResolvers<WriteResponse>();
-    setActivePinia(createPinia());
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
   });
 
@@ -189,9 +194,7 @@ describe(useOverlayStore, () => {
     const { arrive, view: readView, writeOptimistic } = overlayStore;
     arrive(table, { deletedAt: expiredDeletedAt, id: "a", name, version: 5 });
     writeOptimistic(() => Promise.resolve({ arrivals: [], confirmed: [createConfirmation(table, ["a"], 0)] }), {
-      entry: (view) => {
-        setRowName(view, otherName);
-      },
+      entry: setOtherRowName,
       onError: noop,
     });
     await flushPromises();
@@ -368,12 +371,7 @@ describe(useOverlayStore, () => {
     const overlayStore = useOverlayStore();
     const { arrive, view: readView, writeOptimistic } = overlayStore;
     arrive(table, heldRow);
-    writeOptimistic(() => heldWrite.promise, {
-      entry: (view) => {
-        setRowName(view, otherName);
-      },
-      onError: noop,
-    });
+    writeOptimistic(() => heldWrite.promise, { entry: setOtherRowName, onError: noop });
     writeOptimistic(() => heldWrite.promise, {
       entry: (view) => {
         setRowName(view, serverName);
@@ -396,9 +394,7 @@ describe(useOverlayStore, () => {
     arrive(table, heldRow);
     arriveDerived(POST_DERIVED_TABLE, "a", 1, likeCountValues);
     writeOptimistic(() => Promise.reject(new Error(" ")), {
-      entry: (view) => {
-        setRowName(view, otherName);
-      },
+      entry: setOtherRowName,
       onError,
       predictions: [likeCountPrediction],
     });
@@ -424,9 +420,7 @@ describe(useOverlayStore, () => {
     arrive(table, heldRow);
     arriveDerived(POST_DERIVED_TABLE, "a", 1, likeCountValues);
     writeOptimistic(() => Promise.resolve({ arrivals: [], confirmed: [createConfirmation(table, ["a"], 2)] }), {
-      entry: (view) => {
-        setRowName(view, otherName);
-      },
+      entry: setOtherRowName,
       onError: noop,
       predictions: [likeCountPrediction],
     });
@@ -450,12 +444,7 @@ describe(useOverlayStore, () => {
     const overlayStore = useOverlayStore();
     const { arrive, view: readView, writeOptimistic } = overlayStore;
     arrive(table, heldRow);
-    writeOptimistic(() => Promise.resolve(noChange), {
-      entry: (view) => {
-        setRowName(view, otherName);
-      },
-      onError: noop,
-    });
+    writeOptimistic(() => Promise.resolve(noChange), { entry: setOtherRowName, onError: noop });
 
     expect(readView(table).value).toStrictEqual([{ ...heldRow, name: otherName }]);
 
@@ -476,12 +465,7 @@ describe(useOverlayStore, () => {
           arrivals: [createArrival(table, { ...heldRow, name: serverName, version: 2 })],
           confirmed: [createConfirmation(table, ["a"], 2)],
         }),
-      {
-        entry: (view) => {
-          setRowName(view, otherName);
-        },
-        onError: noop,
-      },
+      { entry: setOtherRowName, onError: noop },
     );
     await flushPromises();
 
