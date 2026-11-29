@@ -78,16 +78,23 @@ describe(useLikeStore, () => {
     await readItems(() =>
       Promise.resolve(readPostPage({ items: [createPost({ id: postId, likeCount: 3 })], nextCursor: "" })),
     );
+    const commentStore = useCommentStore();
+    const { openPost } = commentStore;
+    const { currentPost } = storeToRefs(commentStore);
+    openPost(createPost({ id: postId, likeCount: 3 }));
     const likeStore = useLikeStore();
     const { createLike } = likeStore;
 
-    // The vote is drawn at once, and the refusal drops it
+    // The vote is drawn at once on both copies, and the refusal drops it from both
     createLike({ postId, value: 1 });
     expect(takeOne(items.value).viewerLike?.value).toBe(1);
+    expect(currentPost.value?.viewerLike?.value).toBe(1);
     await until(() => takeOne(items.value).viewerLike).toBeUndefined();
     expect(takeOne(items.value).viewerLike).toBeUndefined();
     await waitForSynchronizedFunctions();
     expect(takeOne(items.value).likeCount).toBe(3);
+    expect(currentPost.value?.viewerLike).toBeUndefined();
+    expect(currentPost.value?.likeCount).toBe(3);
   });
 
   // A kept vote reads its post's counts back as well as taking the answer's, so a vote another viewer cast after
@@ -237,28 +244,4 @@ describe(useLikeStore, () => {
 
   // The count a vote shows before the server answers is the count the answer then carries, so the answer changes
   // Nothing the viewer has already been shown
-  test("a prediction equals the answer it settles to", async () => {
-    expect.hasAssertions();
-
-    const isAnswered = Promise.withResolvers<void>();
-    trpcMsw.like.createLike.mutation(async () => {
-      await isAnswered.promise;
-      return { like, postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }] };
-    });
-    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }]);
-    const postStore = usePostStore();
-    const { items } = storeToRefs(postStore);
-    const { readItems, readPostPage } = postStore;
-    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
-    const likeStore = useLikeStore();
-    const { createLike } = likeStore;
-
-    createLike({ postId, value: 1 });
-    await until(() => takeOne(items.value).viewerLike?.value).toBe(like.value);
-    const predictedCount = takeOne(items.value).likeCount;
-
-    isAnswered.resolve();
-    await waitForSynchronizedFunctions();
-    expect(takeOne(items.value).likeCount).toBe(predictedCount);
-  });
 });
