@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends string">
 import type { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
+import type { VNodeProps } from "vue";
 
 import { POPOVER_POSITION_AREA, POPOVER_POSITION_TRY } from "#src/services/ui/constants";
 import { usePopover } from "@vuetify/v0";
@@ -44,7 +45,7 @@ attach(content);
   <UiTooltip #default="{ activatorProps }" :is-disabled="isOpen || isLabelVisible" :label>
     <UiButton
       ref="trigger"
-      :="{ ...$attrs, ...mergeProps(activatorProps, $attrs) }"
+      :="mergeProps(activatorProps, $attrs as VNodeProps)"
       :aria-controls="id"
       :aria-expanded="isOpen"
       aria-haspopup="menu"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import type { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import type { VNodeProps } from "vue";
 
 import { mergeProps } from "vue";
 
@@ -32,7 +33,7 @@ defineProps<Props>();
     </template>
     <template #default="{ activatorProps }">
       <UiButton
-        :="{ ...$attrs, ...mergeProps(activatorProps, $attrs, disabledReason ? { 'aria-disabled': true } : {}) }"
+        :="mergeProps(activatorProps, $attrs as VNodeProps, disabledReason ? { 'aria-disabled': true } : {})"
         :aria-label="label"
         class="aria-disabled:op-disabled"
         :is-pending
