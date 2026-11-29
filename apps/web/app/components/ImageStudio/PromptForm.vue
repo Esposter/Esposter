@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageStudioGenerateSettings";
+
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiTextFieldType } from "#src/models/ui/UiTextFieldType";
 import { checkIsBlankText } from "@esposter/shared";
@@ -9,7 +11,7 @@ interface Props {
 }
 
 defineProps<Props>();
-const emit = defineEmits<{ generate: [settings: { prompt: string; seed: number; size: number; steps: number }] }>();
+const emit = defineEmits<{ generate: [settings: ImageStudioGenerateSettings] }>();
 const prompt = ref("");
 const seed = ref("0");
 const size = ref("512");

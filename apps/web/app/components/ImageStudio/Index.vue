@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageStudioGenerateSettings";
 import type { ImageStudioLora } from "#src/models/imageStudio/ImageStudioLora";
 
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
@@ -104,7 +105,7 @@ const revokePreview = () => {
 };
 onUnmounted(revokePreview);
 
-const generate = async (settings: { prompt: string; seed: number; size: number; steps: number }) => {
+const generate = async (settings: ImageStudioGenerateSettings) => {
   const loraSnapshot = loras.value;
   isGenerating.value = true;
   generationProgress.value = 0;
