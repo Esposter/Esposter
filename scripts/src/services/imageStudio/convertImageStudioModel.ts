@@ -21,9 +21,9 @@ import { selectBuild } from "#src/services/imageStudio/selectBuild";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
-// Exports the three components in fp32, takes the PyTorch reference on fixed inputs, then builds each weight width
-// And measures it against that reference. The report names the smallest build that measures under the bar,
-// Which publishing takes.
+// Exports the three components in fp32, takes the PyTorch reference on fixed inputs, then builds each weight width.
+// Each build is measured against that reference, and the report names the smallest one that measures under the bar.
+// Publishing takes that build.
 export const convertImageStudioModel = async (snapshot: string): Promise<ConvertReport> => {
   const licence = await checkSnapshotLicence(snapshot);
   await mkdir(MEASURE_DIRECTORY, { recursive: true });
