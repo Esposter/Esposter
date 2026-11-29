@@ -4,8 +4,8 @@ import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 
-// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
-// Until a release does not
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
+// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The face the die shows: one of the seven elements, or Omni
   face: ElementModel | GcgDieFace;

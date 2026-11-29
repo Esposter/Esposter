@@ -28,8 +28,8 @@ import { CharacterMenu, CharacterMenuTab, CloseButton, CloseButtonMark, GameScre
 import { GAME_CREAM, GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
 import { GameLanguage, GameTextKey } from "genshin-text";
 
-// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
-// Until a release does not
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
+// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The character the screen opens on, the one on the field
   activeCharacterId: number;

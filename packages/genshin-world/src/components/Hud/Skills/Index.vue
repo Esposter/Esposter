@@ -19,8 +19,8 @@ import {
 } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
-// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
-// Until a release does not
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
+// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The member on the field's burst: the seconds left of its cooldown and its whole cooldown, its energy and its cost
   burstCooldown: number;

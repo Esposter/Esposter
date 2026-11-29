@@ -4,8 +4,8 @@ import type { CharacterMenuTab } from "genshin-interface";
 import { Element as ElementModel } from "#src/models/Element";
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
 
-// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
-// Until a release does not
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
+// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The element of the character the scene stands behind, Geo's when it has none
   element?: ElementModel | undefined;

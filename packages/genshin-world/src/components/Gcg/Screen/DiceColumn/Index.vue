@@ -4,8 +4,8 @@ import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 
 import GcgScreenDie from "#src/components/Gcg/Screen/Die/Index.vue";
 
-// @TODO: not filed upstream yet. vize 0.816 emits a syntax error for an imported `Element` (TS1005), so it is aliased
-// Until a release does not
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
+// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The side's dice this round, each showing one face: one of the seven elements, or Omni
   dice: (ElementModel | GcgDieFace)[];
