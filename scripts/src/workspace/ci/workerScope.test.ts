@@ -1,4 +1,4 @@
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -9,7 +9,7 @@ import { assert, describe, expect, test } from "vitest";
 
 const getPackageDirectory = (path: string): string => {
   const directory = dirname(path);
-  return existsSync(join(directory, "package.json")) ? directory : getPackageDirectory(directory);
+  return existsSync(join(directory, PACKAGE_JSON_FILENAME)) ? directory : getPackageDirectory(directory);
 };
 
 /**

@@ -30,10 +30,9 @@ describe("benchmarkReporter", () => {
   const BENCHING_PACKAGE_PATHS = readWorkspacePackageDirectories(REPOSITORY_ROOT).filter((packagePath) =>
     BENCH_FILE_PATHS.some((filePath) => filePath.startsWith(`${packagePath}/`)),
   );
-  // The other way, and the one that has already happened: the root owns no bench file, so nothing about the tree
-  // Points at it — yet 🏎️ Bench starts its `vitest bench --run` here, which makes the root a run directory with
-  // No import to justify the dependency. That asymmetry is exactly what made it read as a leftover when the
-  // Dev dependencies serving only the tooling tree were removed. `""` is the root's own directory.
+  // The other way: the root owns no bench file, so nothing about the tree points at it, yet 🏎️ Bench starts its
+  // `vitest bench --run` here, which makes the root a run directory with no import to justify its dependency.
+  // The `""` entry is the root's own directory.
   const RUN_DIRECTORIES = ["", ...BENCHING_PACKAGE_PATHS];
 
   test("resolves from every directory a bench run can start in", () => {
