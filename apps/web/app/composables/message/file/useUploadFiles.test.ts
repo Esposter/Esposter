@@ -5,7 +5,6 @@ import type { inferProcedureInput } from "@trpc/server";
 
 import { MimeType } from "#shared/models/file/MimeType";
 import { STORAGE_QUOTA_EXCEEDED_ERROR_MESSAGE } from "#shared/services/storage/constants";
-import { useUploadFiles } from "#src/composables/message/file/useUploadFiles";
 import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useUploadFileStore } from "#src/store/message/input/uploadFile";
@@ -71,9 +70,9 @@ describe(useUploadFiles, () => {
     const deleteUploadFiles = vi.fn<(options: { input: DeleteUploadFilesInput }) => void>();
     trpcMsw.message.deleteUploadFiles.mutation(deleteUploadFiles);
     uploadFileToUrlMock.mockImplementation((_blob: Blob, url: string) =>
-      url === thumbnailPresignedUrl ? Promise.reject(new Error(filename)) : Promise.resolve(),
+      url === thumbnailPresignedUrl ? Promise.reject(new Error(" ")) : Promise.resolve(),
     );
-    await useUploadFiles(target)([createFile()]);
+    await useUploadFiles(() => target)([createFile()]);
 
     expect(getComposerFiles(target)).toHaveLength(1);
     expect(deleteUploadFiles).not.toHaveBeenCalled();
@@ -88,8 +87,8 @@ describe(useUploadFiles, () => {
     const { getComposerFiles } = uploadFileStore;
     const deleteUploadFiles = vi.fn<(options: { input: DeleteUploadFilesInput }) => void>();
     trpcMsw.message.deleteUploadFiles.mutation(deleteUploadFiles);
-    uploadFileToUrlMock.mockRejectedValue(new Error(filename));
-    await useUploadFiles(target)([createFile()]);
+    uploadFileToUrlMock.mockRejectedValue(new Error(" "));
+    await useUploadFiles(() => target)([createFile()]);
 
     expect(getComposerFiles(target)).toHaveLength(0);
     expect(deleteUploadFiles).toHaveBeenCalledTimes(1);
@@ -108,7 +107,7 @@ describe(useUploadFiles, () => {
     });
     const uploadFileStore = useUploadFileStore();
     const { getComposerFiles } = uploadFileStore;
-    await useUploadFiles(target)([createFile()]);
+    await useUploadFiles(() => target)([createFile()]);
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
 
@@ -130,9 +129,9 @@ describe(useUploadFiles, () => {
     trpcMsw.message.deleteUploadFiles.mutation(deleteUploadFiles);
     uploadFileToUrlMock.mockImplementation(() => {
       setRouteId(otherRoomId);
-      return Promise.reject(new Error(filename));
+      return Promise.reject(new Error(" "));
     });
-    await useUploadFiles(target)([createFile()]);
+    await useUploadFiles(() => target)([createFile()]);
 
     expect(deleteUploadFiles).toHaveBeenCalledTimes(1);
 
@@ -153,7 +152,7 @@ describe(useUploadFiles, () => {
     const uploadFileStore = useUploadFileStore();
     const { getComposerFiles } = uploadFileStore;
     uploadFileToUrlMock.mockResolvedValue(undefined);
-    await useUploadFiles(threadTarget)([createFile()]);
+    await useUploadFiles(() => threadTarget)([createFile()]);
 
     expect(getComposerFiles(threadTarget)).toHaveLength(1);
     expect(getComposerFiles(target)).toHaveLength(0);
@@ -180,9 +179,9 @@ describe(useUploadFiles, () => {
               resolve();
             }, 0);
           })
-        : Promise.reject(new Error(filename)),
+        : Promise.reject(new Error(" ")),
     );
-    await useUploadFiles(target)([createFile(), createFile()]);
+    await useUploadFiles(() => target)([createFile(), createFile()]);
 
     expect(isSlowUploadFinished).toBe(true);
     expect(deleteUploadFiles).toHaveBeenCalledTimes(1);
@@ -203,7 +202,7 @@ describe(useUploadFiles, () => {
     const uploadFileStore = useUploadFileStore();
     const { getComposerFiles } = uploadFileStore;
     uploadFileToUrlMock.mockResolvedValue(undefined);
-    await useUploadFiles(target)([createFile()]);
+    await useUploadFiles(() => target)([createFile()]);
 
     expect(takeOne(getComposerFiles(target)).hasThumbnail).toBe(true);
   });
@@ -214,9 +213,9 @@ describe(useUploadFiles, () => {
     const uploadFileStore = useUploadFileStore();
     const { getComposerFiles } = uploadFileStore;
     uploadFileToUrlMock.mockImplementation((_blob: Blob, url: string) =>
-      url === thumbnailPresignedUrl ? Promise.reject(new Error(filename)) : Promise.resolve(),
+      url === thumbnailPresignedUrl ? Promise.reject(new Error(" ")) : Promise.resolve(),
     );
-    await useUploadFiles(target)([createFile()]);
+    await useUploadFiles(() => target)([createFile()]);
 
     expect(takeOne(getComposerFiles(target)).hasThumbnail).toBe(false);
   });

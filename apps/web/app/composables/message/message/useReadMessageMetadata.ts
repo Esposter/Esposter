@@ -15,7 +15,6 @@ export const useReadMessageMetadata = () => {
   // Screen may be another one
   return async (roomId: RoomInMessage["id"], messages: ClientMessage[]) => {
     if (messages.length === 0) return;
-
     // A reactor is named by its row in the room, so the reactors of the emojis read are read too
     const readReactorMembers = async () => {
       const emojis = await readEmojis(

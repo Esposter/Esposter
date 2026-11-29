@@ -28,7 +28,7 @@ export const useComposer = async (target: MaybeRefOrGetter<ComposerTarget>) => {
   const { getComposerFiles } = uploadFileStore;
   const replyStore = useReplyStore();
   const { replyToId } = storeToRefs(replyStore);
-  const uploadFiles = useUploadFiles(target);
+  const uploadFiles = useUploadFiles(() => toValue(target));
   // One send for both composers: the room's own, and the thread pane's, which differ only in whose text and
   // Attachments they take and in what the reply points at. A pane send always replies to the thread root — that
   // Is what puts it in the thread rather than merely in the room — where the room composer replies to whatever

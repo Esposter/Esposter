@@ -22,7 +22,7 @@ const getDropTarget = (event: DragEvent): ComposerTarget =>
     ? { roomId: activeRoomId.value, threadRootId: activeThreadRootId.value }
     : { roomId: currentRoomId.value, threadRootId: 0 };
 const dropTarget = ref<ComposerTarget>({ roomId: "", threadRootId: 0 });
-const uploadFiles = useUploadFiles(dropTarget);
+const uploadFiles = useUploadFiles(() => dropTarget.value);
 const { isOverDropZone } = useDropZone(defaultDocument, {
   onDrop: getSynchronizedFunction(async (files: File[] | null, event: DragEvent) => {
     dropTarget.value = getDropTarget(event);

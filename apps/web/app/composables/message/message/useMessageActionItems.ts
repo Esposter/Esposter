@@ -141,17 +141,12 @@ export const useMessageActionItems = (message: ClientMessage, isEditable: Ref<bo
   const actionMessageItems = computed<Item[]>(() => {
     switch (message.type) {
       case MessageType.Call:
-        return [markUnreadFromHereItem, copyMessageLinkItem];
-      case MessageType.EditRoom:
-        return [copyTextItem, markUnreadFromHereItem, copyMessageLinkItem];
-      case MessageType.Message:
-        return [copyTextItem, ...pinMessageItems.value, markUnreadFromHereItem, copyMessageLinkItem];
       case MessageType.PinMessage:
-        return [markUnreadFromHereItem, copyMessageLinkItem];
       case MessageType.Poll:
-        return [...pinMessageItems.value, markUnreadFromHereItem, copyMessageLinkItem];
       case MessageType.System:
-        return [markUnreadFromHereItem, copyMessageLinkItem];
+        return [...pinMessageItems.value, markUnreadFromHereItem, copyMessageLinkItem];
+      case MessageType.EditRoom:
+      case MessageType.Message:
       case MessageType.Webhook:
         return [copyTextItem, ...pinMessageItems.value, markUnreadFromHereItem, copyMessageLinkItem];
       default:

@@ -1,5 +1,4 @@
 // @vitest-environment nuxt
-import { useReadPinnedMessages } from "#src/composables/message/message/useReadPinnedMessages";
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";

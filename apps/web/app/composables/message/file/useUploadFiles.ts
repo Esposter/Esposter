@@ -15,7 +15,7 @@ import { getResultAsync, noop, takeOne, withFinalizerAsync } from "@esposter/sha
 
 // The composer the files are being attached to, passed in rather than read from the current room: the thread
 // Pane's composer accepts its own attachments, and both are on screen at once
-export const useUploadFiles = (target: MaybeRefOrGetter<ComposerTarget>) => {
+export const useUploadFiles = (target: () => ComposerTarget) => {
   const { $trpc } = useNuxtApp();
   const alertStore = useAlertStore();
   const { createAlert } = alertStore;
@@ -32,7 +32,7 @@ export const useUploadFiles = (target: MaybeRefOrGetter<ComposerTarget>) => {
     storeUploadStart,
   } = uploadFileStore;
   return async (newFiles: File[] | null) => {
-    const targetValue = toValue(target);
+    const targetValue = target();
     const files = getComposerFiles(targetValue);
     if (!targetValue.roomId || !newFiles) return;
     else if (files.length + newFiles.length > FILE_MAX_LENGTH) {

@@ -4,7 +4,7 @@ import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { getMimeCategory, MimeCategory } from "@esposter/db-schema";
 import { downloadUrl } from "@esposter/shared";
 
-const { file, index, isOpen, isZoomed, url, view, viewableFiles, zoom } = useFileViewer();
+const { file, index, isOpen, isZoomed, onWheel, url, view, viewableFiles } = useFileViewer();
 const isExpanded = ref(false);
 // Over the whole page the picture takes the room the page gives it, past the title bar and the footer, as it does in
 // The middle of the screen
@@ -29,7 +29,7 @@ const mediaHeightClass = computed(() => (isExpanded.value ? "max-h-[88dvh]" : "m
       items-center
       justify-center
       of-hidden
-      @wheel="(event) => zoom(event)"
+      @wheel="(event) => onWheel(event)"
     >
       <video
         v-if="getMimeCategory(file.mimetype) === MimeCategory.Video"

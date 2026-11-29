@@ -16,8 +16,9 @@ export const useFileViewer = () => {
   const { viewingFileId, viewingRoomId } = storeToRefs(fileDialogStore);
   // The gallery of the room the viewed file's message is in, never the one on screen
   const viewableFiles = computed(() => getViewableFiles(viewingRoomId.value));
+  const index = computed(() => viewableFiles.value.findIndex(({ id }) => id === viewingFileId.value));
   const { isOpen, item: file } = useSingletonDialog(viewingFileId, () =>
-    viewableFiles.value.find(({ id }) => id === viewingFileId.value),
+    index.value === -1 ? undefined : viewableFiles.value[index.value],
   );
   const image = useTemplateRef<HTMLDivElement>("image");
   // Cursor is inherited from the frame rather than set here, so the zoom-in/grab affordance stays a binding on an
@@ -29,7 +30,6 @@ export const useFileViewer = () => {
     panOnlyWhenZoomed: true,
     step: ZOOM_SCALE_PER_WHEEL_STEP,
   });
-  const index = computed(() => viewableFiles.value.findIndex(({ id }) => id === viewingFileId.value));
   // Read by id rather than captured when the viewer opened, so the store's refresh sweep re-minting an expiring
   // Presigned read urls reaches a viewer that is still on screen
   const url = computed(() => (file.value ? (getFileUrlMap(viewingRoomId.value)?.get(file.value.id)?.url ?? "") : ""));
@@ -38,7 +38,7 @@ export const useFileViewer = () => {
     if (nextFile) viewingFileId.value = nextFile.id;
   };
   // Panzoom claims the wheel itself, so the guard is what leaves a video's own wheel behaviour alone
-  const zoom = (event: WheelEvent) => {
+  const onWheel = (event: WheelEvent) => {
     if (!panzoom.value) return;
     const { scale } = panzoom.value.zoomWithWheel(event);
     // Back at the fitted size there is nothing outside the frame to pan into, so an offset dragged in while zoomed
@@ -78,5 +78,5 @@ export const useFileViewer = () => {
       : [],
   );
 
-  return { file, index, isOpen, isZoomed, url, view, viewableFiles, zoom };
+  return { file, index, isOpen, isZoomed, onWheel, url, view, viewableFiles };
 };

@@ -1,7 +1,6 @@
 // @vitest-environment nuxt
 import type { RoomMessage } from "@esposter/db-schema";
 
-import { useReadReplies } from "#src/composables/message/message/useReadReplies";
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
 import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";

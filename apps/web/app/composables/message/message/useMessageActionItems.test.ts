@@ -42,6 +42,8 @@ describe(useMessageActionItems, () => {
   setupSession(getMockSession().user.id);
   const roomId = v7();
   const markUnreadTitle = "Mark Unread From Here";
+  // The click's type is never read, since no item's handler takes its event
+  const mouseEventType = "";
   const epoch = new Date(0);
   const nextDay = new Date(Temporal.Duration.from({ days: 1 }).total("milliseconds"));
   const dayAfter = new Date(Temporal.Duration.from({ days: 2 }).total("milliseconds"));
@@ -79,7 +81,10 @@ describe(useMessageActionItems, () => {
     getSlice(roomId).items.value = [messageEntity];
     const item = await mountActionItem(messageEntity, "Unpin Message");
     const otherItem = await mountActionItem(messageEntity, "Unpin Message");
-    await Promise.all([item.onClick?.(new MouseEvent("click")), otherItem.onClick?.(new MouseEvent("click"))]);
+    await Promise.all([
+      item.onClick?.(new MouseEvent(mouseEventType)),
+      otherItem.onClick?.(new MouseEvent(mouseEventType)),
+    ]);
 
     expect(takeOne(getSlice(roomId).items.value).isPinned).toBe(false);
   });
@@ -103,8 +108,8 @@ describe(useMessageActionItems, () => {
     arriveUserToRooms([userToRoom]);
     const item = await mountActionItem(createMessage(nextDay), markUnreadTitle);
     const rejectedItem = await mountActionItem(createMessage(dayAfter), markUnreadTitle);
-    item.onClick?.(new MouseEvent("click"));
-    rejectedItem.onClick?.(new MouseEvent("click"));
+    item.onClick?.(new MouseEvent(mouseEventType));
+    rejectedItem.onClick?.(new MouseEvent(mouseEventType));
     await flushPromises();
 
     expect(acceptedLastReadAt).toBeDefined();
@@ -128,7 +133,7 @@ describe(useMessageActionItems, () => {
     });
     updateUserToRoom({ displayName: "queued", roomId });
     const item = await mountActionItem(createMessage(nextDay), markUnreadTitle);
-    item.onClick?.(new MouseEvent("click"));
+    item.onClick?.(new MouseEvent(mouseEventType));
     await flushPromises();
 
     expect(receivedUpdate).toHaveBeenCalledExactlyOnceWith({ displayName: "queued", roomId });

@@ -1,5 +1,4 @@
 // @vitest-environment nuxt
-import { useReadMessages } from "#src/composables/message/message/useReadMessages";
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
 import { useEmojiStore } from "#src/store/message/emoji";
