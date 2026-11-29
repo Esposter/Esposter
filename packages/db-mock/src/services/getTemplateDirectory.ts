@@ -9,8 +9,9 @@ import { join } from "node:path";
 
 export const getTemplateDirectory = async (coreMigrationsDirectory: string): Promise<string> => {
   const templateDirectory = join(TEMPLATE_ROOT, getTemplateKey(coreMigrationsDirectory));
-  // A read renews the template's age, so the reaper takes only a template no run has read for its age. The reaper takes
-  // No lock, so a template it removes before this renewal is found gone by it, and the renewal's ENOENT is what builds it
+  // A read renews the template's age, so the reaper takes only a template no run has read for its age.
+  // The reaper takes no lock, so a template it removes before this renewal is found gone by it, and the renewal's
+  // ENOENT is what builds it
   const now = new Date();
   const renewal = getResultAsync(async () => utimes(templateDirectory, now, now));
   const isRenewed = await renewal.match(

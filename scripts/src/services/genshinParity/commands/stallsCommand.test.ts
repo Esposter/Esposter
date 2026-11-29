@@ -13,16 +13,36 @@ describe("stallsCommand", () => {
     vi.clearAllMocks();
   });
 
-  test.each([
-    ["1600", "1600 is not 2 comma-separated numbers"],
-    ["1600x", "1600, holds an empty entry, not a number"],
-    ["axb", "a,b holds a, not a number"],
-  ])("refuses the size %s before it measures", async (size, message) => {
+  test("refuses the size 1600 before it measures", async () => {
     expect.hasAssertions();
 
     await expect(
-      runCommand(genshinParityCommand, { rawArgs: ["stalls", "login-door", "--size", size] }),
-    ).rejects.toThrow(new InvalidOperationError(Operation.Read, "size", message));
+      runCommand(genshinParityCommand, { rawArgs: ["stalls", "login-door", "--size", "1600"] }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, "size", "1600 is not 2 comma-separated numbers").message}]`,
+    );
+    expect(measureStalls).not.toHaveBeenCalled();
+  });
+
+  test("refuses the size 1600x before it measures", async () => {
+    expect.hasAssertions();
+
+    await expect(
+      runCommand(genshinParityCommand, { rawArgs: ["stalls", "login-door", "--size", "1600x"] }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, "size", "1600, holds an empty entry, not a number").message}]`,
+    );
+    expect(measureStalls).not.toHaveBeenCalled();
+  });
+
+  test("refuses the size axb before it measures", async () => {
+    expect.hasAssertions();
+
+    await expect(
+      runCommand(genshinParityCommand, { rawArgs: ["stalls", "login-door", "--size", "axb"] }),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, "size", "a,b holds a, not a number").message}]`,
+    );
     expect(measureStalls).not.toHaveBeenCalled();
   });
 });
