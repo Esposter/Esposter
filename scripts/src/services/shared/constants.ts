@@ -47,7 +47,7 @@ export const PARITY_FOLDER_NAME = "genshin-parity";
 // The repository's own formatter, run as its binary over each JSON file a script writes. Its configuration is the
 // Root's, And its ignore rule passes a file under `generated/` through as it was written, so a writer's output there is
 // Kept.
-export const OXFMT_BINARY_RELATIVE_PATH: string = join("node_modules", "oxfmt", "bin", "oxfmt");
+export const OXFMT_BINARY_RELATIVE_PATH: string = join(NODE_MODULES_FOLDER, "oxfmt", "bin", "oxfmt");
 export const OXFMT_CONFIGURATION_FILE = "oxfmt.config.ts";
 export const OXFMT_BINARY_PATH: string = join(REPOSITORY_ROOT, OXFMT_BINARY_RELATIVE_PATH);
 export const OXFMT_CONFIGURATION_PATH: string = join(REPOSITORY_ROOT, OXFMT_CONFIGURATION_FILE);
@@ -61,7 +61,7 @@ export const VITE_CONFIGURATION_FILE = "vite.config.ts";
 // Binary, the configuration and the flags
 export const OXFMT_ARGUMENTS_MAX_LENGTH: number = 24 * KIBIBYTE;
 // Beside pnpm's own cache directories, under the install it is derived from: what the scripts keep between runs
-export const CACHE_DIRECTORY: string = join(REPOSITORY_ROOT, "node_modules", ".cache", "@esposter", "scripts");
+export const CACHE_DIRECTORY: string = join(REPOSITORY_ROOT, NODE_MODULES_FOLDER, ".cache", "@esposter", "scripts");
 // The wiki answers this many titles in one imageinfo call, and this many file reads at once is as many as a run asks of
 // Its file host
 export const MAX_WIKI_TITLES_PER_QUERY = 50;
