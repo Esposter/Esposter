@@ -6,7 +6,6 @@ import { runGit } from "#src/services/shared/runGit";
 import { execFileSync } from "@esposter/shared-node/child-process";
 
 const NEWLINE_BYTE = 0x0a;
-
 // Every file under a folder as the queue branch on origin holds it, never as the checkout does: a checkout behind
 // Origin still lists an item another worker finished and deleted, and the fleet would offer it again. The caller
 // Fetches first. One `git cat-file --batch` reads them all, each answered as a `<sha> blob <size>` line, its bytes and

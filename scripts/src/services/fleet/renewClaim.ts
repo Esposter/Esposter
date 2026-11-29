@@ -25,5 +25,5 @@ export const renewClaim = async (entry: string, holder: ClaimHolder): Promise<Re
   };
   const outcome = pushFleetRef(`${CLAIM_REF_PREFIX}${entry}`, createFleetCommit(message), remote.sha);
   if (outcome === FleetPushOutcome.Pushed) return RenewalDecision.Renew;
-  return outcome === FleetPushOutcome.Gone ? RenewalDecision.Deleted : RenewalDecision.Moved;
+  else return outcome === FleetPushOutcome.Gone ? RenewalDecision.Deleted : RenewalDecision.Moved;
 };

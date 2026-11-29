@@ -15,7 +15,6 @@ const parseBlockers = (text: string): ProposalBlocker[] =>
     change: groups?.change ?? "",
     task: groups?.task ?? "",
   }));
-
 // A change's tasks from its tasks.md text, each holding its marker's phase or else the change's x-phase, and the
 // Blockers its waits markers name. The pick phase is the lowest among its open tasks that carry no waits marker, so a
 // Task waiting on another change is never picked; a done task's markers are read but never count

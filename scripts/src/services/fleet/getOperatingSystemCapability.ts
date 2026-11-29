@@ -1,12 +1,14 @@
+import { DetectedCapability } from "#src/models/fleet/DetectedCapability";
+
 // The capability a platform name stands for, or undefined for a platform the fleet has no name for
 export const getOperatingSystemCapability = (platform: string): string | undefined => {
   switch (platform) {
     case "darwin":
-      return "macos";
+      return DetectedCapability.MacOs;
     case "linux":
-      return "linux";
+      return DetectedCapability.Linux;
     case "win32":
-      return "windows";
+      return DetectedCapability.Windows;
     default:
       return undefined;
   }

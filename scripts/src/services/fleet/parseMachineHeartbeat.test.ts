@@ -7,7 +7,7 @@ describe(parseMachineHeartbeat, () => {
     cpu: 12,
     freeMemory: 20.5,
     gpu: 3,
-    machine: "pc",
+    machine: "machine",
     platform: "win32",
   };
 
@@ -20,13 +20,7 @@ describe(parseMachineHeartbeat, () => {
   test("reads a heartbeat without a gpu reading as one that measured none", () => {
     expect.hasAssertions();
 
-    const withoutGpu = {
-      at: HEARTBEAT.at,
-      cpu: HEARTBEAT.cpu,
-      freeMemory: HEARTBEAT.freeMemory,
-      machine: HEARTBEAT.machine,
-      platform: HEARTBEAT.platform,
-    };
+    const withoutGpu = Object.fromEntries(Object.entries(HEARTBEAT).filter(([key]) => key !== "gpu"));
 
     expect(parseMachineHeartbeat(JSON.stringify(withoutGpu))).toStrictEqual(withoutGpu);
   });
@@ -34,13 +28,7 @@ describe(parseMachineHeartbeat, () => {
   test("reads a heartbeat without a platform, as one an older watcher pushed", () => {
     expect.hasAssertions();
 
-    const withoutPlatform = {
-      at: HEARTBEAT.at,
-      cpu: HEARTBEAT.cpu,
-      freeMemory: HEARTBEAT.freeMemory,
-      gpu: HEARTBEAT.gpu,
-      machine: HEARTBEAT.machine,
-    };
+    const withoutPlatform = Object.fromEntries(Object.entries(HEARTBEAT).filter(([key]) => key !== "platform"));
 
     expect(parseMachineHeartbeat(JSON.stringify(withoutPlatform))).toStrictEqual(withoutPlatform);
   });

@@ -1,3 +1,4 @@
+import { DetectedCapability } from "#src/models/fleet/DetectedCapability";
 import { SITE_NAME } from "@esposter/shared";
 import { STATE_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
@@ -35,14 +36,7 @@ export const ALL_AREAS: readonly string[] = ["*"];
 export const GENSHIN_FLEET_AREA = "genshin";
 // The capabilities read off the machine itself, which every run rewrites. Any other capability in a profile was set by
 // The user, and is kept
-export const DETECTED_CAPABILITIES: readonly string[] = [
-  "game-exports",
-  "game-install",
-  "linux",
-  "macos",
-  "media-engine",
-  "windows",
-];
+export const DETECTED_CAPABILITIES: readonly string[] = Object.values(DetectedCapability);
 export const MEDIA_ENGINE_ACCELERATION = "d3d11va";
 // The folder of the compute queue's areas: each area's design holds its runnable items under `## Queue` and its waiting
 // Ones under `## Waiting`

@@ -8,7 +8,6 @@ import { z } from "zod";
 const FIELD_REGEX = /^(?<key>[a-z][\w-]*):(?<value>.*(?:\n[ \t].*)*)$/gmu;
 const LINE_BREAK_REGEX = /\s*\n\s*/gu;
 const PHASE_REGEX = /^\d+$/u;
-
 // OpenSpec keeps its own keys and leaves an `x-` key to the tools that read it. A phase is read off its text as an
 // Integer, so a word or a fraction fails the regex and a number past the last phase fails the range
 const ProposalMetadataSchema = z
@@ -28,7 +27,6 @@ const ProposalMetadataSchema = z
       waiting,
     }),
   ) satisfies z.ZodType<ProposalMetadata>;
-
 // The fleet's fields a change's `.openspec.yaml` names, each defaulted when absent, and its phase, undefined when it
 // Names none. A change naming none of them is ready to build with only its Key files as its touch set
 export const parseProposalMetadata = (text: string): ProposalMetadata => {

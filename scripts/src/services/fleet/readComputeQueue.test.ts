@@ -1,4 +1,5 @@
 import { FleetEntryKind } from "#src/models/fleet/FleetEntryKind";
+import { COMPUTE_QUEUE_INDEX_FILE, COMPUTE_QUEUE_PAGE_FILE } from "#src/services/fleet/constants";
 import { readComputeQueue } from "#src/services/fleet/readComputeQueue";
 import { describe, expect, test } from "vitest";
 
@@ -26,9 +27,9 @@ describe(readComputeQueue, () => {
     expect.hasAssertions();
 
     const { entries } = readComputeQueue([
-      { path: "compute/README.md", text: INDEX },
+      { path: `compute/${COMPUTE_QUEUE_INDEX_FILE}`, text: INDEX },
       {
-        path: "compute/a/design.md",
+        path: `compute/a/${COMPUTE_QUEUE_PAGE_FILE}`,
         text: "## Queue\n\n- [ ] `[cpu]` {alpha-run} — **Alpha.**\n- [ ] `[page]` {alpha-page} — **Alpha page.**\n\n## Waiting\n\n",
       },
     ]);
@@ -41,10 +42,10 @@ describe(readComputeQueue, () => {
 
     expect(
       readComputeQueue([
-        { path: "compute/README.md", text: INDEX },
+        { path: `compute/${COMPUTE_QUEUE_INDEX_FILE}`, text: INDEX },
         { path: "compute/b/spec.md", text: "## Queue\n\n- [ ] `[cpu]` {spec-run} — **Spec.**\n" },
-        { path: "compute/b/design.md", text: PAGE_B },
-        { path: "compute/a/design.md", text: PAGE_A },
+        { path: `compute/b/${COMPUTE_QUEUE_PAGE_FILE}`, text: PAGE_B },
+        { path: `compute/a/${COMPUTE_QUEUE_PAGE_FILE}`, text: PAGE_A },
       ]),
     ).toStrictEqual({
       entries: [
@@ -80,11 +81,11 @@ describe(readComputeQueue, () => {
 
     expect(() =>
       readComputeQueue([
-        { path: "compute/README.md", text: INDEX },
-        { path: "compute/d/design.md", text: PAGE_A },
+        { path: `compute/${COMPUTE_QUEUE_INDEX_FILE}`, text: INDEX },
+        { path: `compute/d/${COMPUTE_QUEUE_PAGE_FILE}`, text: PAGE_A },
       ]),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: compute/d/design.md, its area has no row in the Phases table of the compute README]`,
+      `[InvalidOperationError: Invalid operation: Read, name: compute/d/${COMPUTE_QUEUE_PAGE_FILE}, its area has no row in the Phases table of the compute README]`,
     );
   });
 
@@ -93,9 +94,9 @@ describe(readComputeQueue, () => {
 
     expect(() =>
       readComputeQueue([
-        { path: "compute/README.md", text: INDEX },
-        { path: "compute/a/design.md", text: PAGE_A },
-        { path: "compute/c/design.md", text: PAGE_A },
+        { path: `compute/${COMPUTE_QUEUE_INDEX_FILE}`, text: INDEX },
+        { path: `compute/a/${COMPUTE_QUEUE_PAGE_FILE}`, text: PAGE_A },
+        { path: `compute/c/${COMPUTE_QUEUE_PAGE_FILE}`, text: PAGE_A },
       ]),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: alpha-run, more than one compute design holds this id]`,

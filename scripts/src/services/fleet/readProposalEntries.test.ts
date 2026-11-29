@@ -13,9 +13,10 @@ import { describe, expect, test } from "vitest";
 describe(readProposalEntries, () => {
   const CHANGE = `${PROPOSALS_DIRECTORY}/genshin-first`;
   const OTHER_CHANGE = "genshin-other";
+  const DESIGN_TEXT = "## Key files\n\n| `scripts/src/first.ts` | a file |\n";
   const readEntries = (tasksText: string) =>
     readProposalEntries([
-      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: "## Key files\n\n| `scripts/src/first.ts` | a file |\n" },
+      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: DESIGN_TEXT },
       { path: `${CHANGE}/${PROPOSAL_TASKS_FILE}`, text: tasksText },
     ]).map(({ phase, waiting }) => ({ phase, waiting }));
 
@@ -23,7 +24,7 @@ describe(readProposalEntries, () => {
     expect.hasAssertions();
 
     const files: QueueFile[] = [
-      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: "## Key files\n\n| `scripts/src/first.ts` | a file |\n" },
+      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: DESIGN_TEXT },
       {
         path: `${CHANGE}/${PROPOSAL_METADATA_FILE}`,
         text: 'x-needs: [game-install]\nx-phase: 3\nx-touches: ["apps/web/**"]\nx-waiting: "namecard art"\n',
@@ -50,7 +51,7 @@ describe(readProposalEntries, () => {
     expect.hasAssertions();
 
     const files: QueueFile[] = [
-      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: "## Key files\n\n| `scripts/src/first.ts` | a file |\n" },
+      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: DESIGN_TEXT },
       {
         path: `${CHANGE}/${PROPOSAL_TASKS_FILE}`,
         text: `- [ ] 1.1 [waits: ${OTHER_CHANGE} task 2.1] text\n- [ ] 1.2 [waits: ${OTHER_CHANGE} task 2.1] text\n- [x] 1.3 text\n`,
@@ -81,7 +82,7 @@ describe(readProposalEntries, () => {
     expect.hasAssertions();
 
     const files: QueueFile[] = [
-      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: "## Key files\n\n| `scripts/src/first.ts` | a file |\n" },
+      { path: `${CHANGE}/${PROPOSAL_DESIGN_FILE}`, text: DESIGN_TEXT },
       { path: `${CHANGE}/${PROPOSAL_METADATA_FILE}`, text: 'x-waiting: "namecard art"\n' },
       { path: `${CHANGE}/${PROPOSAL_TASKS_FILE}`, text: `- [ ] 1.1 [waits: ${OTHER_CHANGE} task 2.1] text\n` },
     ];

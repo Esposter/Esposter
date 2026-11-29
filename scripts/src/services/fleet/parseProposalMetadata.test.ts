@@ -2,6 +2,8 @@ import { parseProposalMetadata } from "#src/services/fleet/parseProposalMetadata
 import { describe, expect, test } from "vitest";
 
 describe(parseProposalMetadata, () => {
+  const EMPTY_METADATA = { areas: [], needs: [], phase: undefined, touches: [], waiting: "" };
+
   test("reads the needs, touches and waiting a change's metadata names", () => {
     expect.hasAssertions();
 
@@ -18,6 +20,14 @@ describe(parseProposalMetadata, () => {
     });
   });
 
+  test("reads a quoted touch that holds a comma as one touch", () => {
+    expect.hasAssertions();
+
+    expect(parseProposalMetadata('schema: spec-driven\nx-touches: ["apps/{a,b}/**"]\n').touches).toStrictEqual([
+      "apps/{a,b}/**",
+    ]);
+  });
+
   test("reads a sequence a formatter wrapped over the lines below its key", () => {
     expect.hasAssertions();
 
@@ -29,25 +39,13 @@ describe(parseProposalMetadata, () => {
   test("reads the phase a change names as its integer", () => {
     expect.hasAssertions();
 
-    expect(parseProposalMetadata("schema: spec-driven\nx-phase: 3\n")).toStrictEqual({
-      areas: [],
-      needs: [],
-      phase: 3,
-      touches: [],
-      waiting: "",
-    });
+    expect(parseProposalMetadata("schema: spec-driven\nx-phase: 3\n")).toStrictEqual({ ...EMPTY_METADATA, phase: 3 });
   });
 
   test("reads every field as empty when the change names none, its phase included", () => {
     expect.hasAssertions();
 
-    expect(parseProposalMetadata("schema: spec-driven\n")).toStrictEqual({
-      areas: [],
-      needs: [],
-      phase: undefined,
-      touches: [],
-      waiting: "",
-    });
+    expect(parseProposalMetadata("schema: spec-driven\n")).toStrictEqual(EMPTY_METADATA);
   });
 
   test("rejects a phase past the last one, so a phase off the list is not silently taken", () => {

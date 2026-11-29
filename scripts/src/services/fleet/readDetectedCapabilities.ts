@@ -1,3 +1,4 @@
+import { DetectedCapability } from "#src/models/fleet/DetectedCapability";
 import { checkHasMediaEngine } from "#src/services/fleet/checkHasMediaEngine";
 import { getOperatingSystemCapability } from "#src/services/fleet/getOperatingSystemCapability";
 import { GAME_DIRECTORY, PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";
@@ -11,8 +12,8 @@ export const readDetectedCapabilities = async (): Promise<string[]> => {
   const operatingSystem = getOperatingSystemCapability(process.platform);
   if (operatingSystem !== undefined) capabilities.push(operatingSystem);
   if (existsSync(join(GAME_DIRECTORY, "GenshinImpact_Data", "StreamingAssets", "AssetBundles", "blocks")))
-    capabilities.push("game-install");
-  if (existsSync(join(PARITY_DIRECTORY, "extracted"))) capabilities.push("game-exports");
-  if (process.platform === "darwin" || (await checkHasMediaEngine())) capabilities.push("media-engine");
+    capabilities.push(DetectedCapability.GameInstall);
+  if (existsSync(join(PARITY_DIRECTORY, "extracted"))) capabilities.push(DetectedCapability.GameExports);
+  if (process.platform === "darwin" || (await checkHasMediaEngine())) capabilities.push(DetectedCapability.MediaEngine);
   return capabilities;
 };

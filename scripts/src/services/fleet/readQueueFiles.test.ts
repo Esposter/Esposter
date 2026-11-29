@@ -1,3 +1,8 @@
+import {
+  COMPUTE_QUEUE_DIRECTORY,
+  COMPUTE_QUEUE_INDEX_FILE,
+  COMPUTE_QUEUE_PAGE_FILE,
+} from "#src/services/fleet/constants";
 import { readComputeQueue } from "#src/services/fleet/readComputeQueue";
 import { readQueueFiles } from "#src/services/fleet/readQueueFiles";
 import { QUEUE_BRANCH, REMOTE_QUEUE_REF } from "#src/services/shared/constants";
@@ -8,7 +13,7 @@ import { describe, expect, test } from "vitest";
 
 describe(readQueueFiles, () => {
   const { commitFile, getCwd, publish, switchTo } = setupFixtureRepository();
-  const INDEX_PATH = "compute/README.md";
+  const INDEX_PATH = `${COMPUTE_QUEUE_DIRECTORY}/${COMPUTE_QUEUE_INDEX_FILE}`;
   const INDEX_TEXT = [
     "## Phases",
     "",
@@ -17,7 +22,7 @@ describe(readQueueFiles, () => {
     "| Genshin | [Genshin](genshin/design.md) | Screen | 1 |",
     "",
   ].join("\n");
-  const PAGE_PATH = "compute/genshin/design.md";
+  const PAGE_PATH = `${COMPUTE_QUEUE_DIRECTORY}/genshin/${COMPUTE_QUEUE_PAGE_FILE}`;
   const DONE_LINE = "- [ ] `[cpu]` {done-run} — **Done.**";
   const OPEN_LINE = "- [ ] `[cpu]` {open-run} — **Open.**";
 
@@ -32,7 +37,7 @@ describe(readQueueFiles, () => {
 
     expect(readFileSync(join(getCwd(), PAGE_PATH), "utf8")).toBe(`## Queue\n\n${DONE_LINE}\n${OPEN_LINE}\n`);
     expect(
-      readComputeQueue(readQueueFiles("compute", REMOTE_QUEUE_REF, getCwd())).entries.map(({ id }) => id),
+      readComputeQueue(readQueueFiles(COMPUTE_QUEUE_DIRECTORY, REMOTE_QUEUE_REF, getCwd())).entries.map(({ id }) => id),
     ).toStrictEqual(["open-run"]);
   });
 });

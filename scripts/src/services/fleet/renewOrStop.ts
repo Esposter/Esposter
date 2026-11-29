@@ -10,7 +10,6 @@ const RENEWAL_STOP_REASONS: Record<Exclude<RenewalDecision, typeof RenewalDecisi
   [RenewalDecision.Moved]: "its claim moved during the renewal",
   [RenewalDecision.TakenOver]: "another machine or worker holds it",
 };
-
 // The reason a renewal stops the hold, or undefined when the hold goes on. A renewal that cannot reach the remote is
 // Logged and retried on the next interval, so a network failure never ends the hold
 export const renewOrStop = async (entry: string, holder: ClaimHolder): Promise<string | undefined> =>

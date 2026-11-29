@@ -2,7 +2,7 @@ import { parseMachineProfile } from "#src/services/fleet/parseMachineProfile";
 import { describe, expect, test } from "vitest";
 
 describe(parseMachineProfile, () => {
-  const PROFILE = { areas: ["genshin"], capabilities: ["windows"], id: "macbook" };
+  const PROFILE = { areas: ["genshin"], capabilities: ["windows"], id: "id" };
 
   test("reads a complete profile", () => {
     expect.hasAssertions();
