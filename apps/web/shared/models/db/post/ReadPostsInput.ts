@@ -7,8 +7,8 @@ import { z } from "zod";
 // Sorted page's cursor is parsed for the sort it names and so cannot be extended as an object
 export const readPostsInputSchema = z
   .object({
-    [selectPostInPostSchema.keyof().enum.parentId]: selectPostInPostSchema.shape.parentId.default(null),
-    [selectPostInPostSchema.keyof().enum.userId]: userIdSchema.shape.userId.optional(),
+    parentId: selectPostInPostSchema.shape.parentId.default(null),
+    userId: userIdSchema.shape.userId.optional(),
   })
   .and(createSortedPageInputSchema(z.enum(PostSortType), PostSortTypePageSortMap, PostSortType.Hot))
   .prefault({});
