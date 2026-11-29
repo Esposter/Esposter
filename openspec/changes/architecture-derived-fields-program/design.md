@@ -265,7 +265,7 @@ Each item below is a question the build answers. The outcome named under it is t
 | `apps/web/server/services/resource/incrementResourceViewCount.ts`            | the counter step for a view                                                                 |
 | `apps/web/server/services/storage/reserveStorageBytes.ts`                    | the counter step for stored bytes                                                           |
 | `apps/web/server/trpc/routers/invite.ts`                                     | the counter step for an invite's uses                                                       |
-| `apps/web/app/store/post/count.ts`                                           | removed; its one store is replaced by the derived field store                               |
+| "apps/web/app/store/post/count.ts"                                           | removed; its one store is replaced by the derived field store                               |
 | `apps/web/app/composables/post/usePostRows.ts`                               | reads derived fields through the one store, replacing its version check                     |
 | `apps/web/app/services/shared/overlay/createTable.ts`                        | reports each table's derived names, so the overlay refuses a patch to one                   |
 | `apps/web/app/store/overlay.ts`                                              | runs the predictor inside each write and settles or drops its predictions                   |
