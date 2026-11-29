@@ -1,20 +1,12 @@
 import type { SearchMessagesInput } from "#shared/models/db/message/SearchMessagesInput";
 import type { SearchMessagesResult } from "#shared/models/db/message/SearchMessagesResult";
-import type { Filter } from "@esposter/db-schema";
 
 import { fanOutRoomReads } from "#server/services/message/fanOutRoomReads";
-import { getInFilterRoomIds } from "#server/services/message/getInFilterRoomIds";
+import { getSearchRoomIds } from "#server/services/message/getSearchRoomIds";
 import { getSearchableFilters } from "#shared/services/message/getSearchableFilters";
 import { toMergedPage } from "@esposter/db";
 import { FilterType, getRoomSearchPageSort } from "@esposter/db-schema";
 
-// The rooms a search asks: the rooms its `in:` filters name, or else the room it was made in. The `in:` list is the
-// Caller's own and is bounded at the router, so the fan-out is bounded by what they asked for. A room's object answers
-// The filters that are not `in:`
-const getSearchRoomIds = (filters: Filter[], roomId: string): string[] => {
-  const inRoomIds = getInFilterRoomIds(filters);
-  return inRoomIds.length > 0 ? inRoomIds : [roomId];
-};
 // Each room is asked for its matches after the cursor, and they merge into one page in the order the query gives them.
 // The count of every match is answered with the first page only, since it is the same for every page of the search
 export const searchMessages = async ({

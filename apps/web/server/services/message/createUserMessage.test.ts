@@ -1,8 +1,7 @@
-import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import type { AuthSession } from "#server/models/auth/AuthSession";
 import type { Context } from "#server/trpc/context";
-import type { RoomObjectRpc } from "@esposter/db-schema";
 
+import { roomObjectReplies } from "#server/composables/realtime/useRoomObject.test";
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { createUserMessage } from "#server/services/message/createUserMessage";
 import { readThreadFollows } from "#server/services/message/thread/readThreadFollows";
@@ -25,15 +24,10 @@ import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vite
 
 // The room's object writes the message and answers for the root a reply names, so both are faked here: the thread
 // Follows are real rows, made from whichever author the object reports
-const { roomObject } = vi.hoisted(() => ({
-  roomObject: {
-    createMessage: vi.fn<RoomObjectRpc["createMessage"]>(),
-    readMessagesByIds: vi.fn<RoomObjectRpc["readMessagesByIds"]>(),
-  },
-}));
-vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
-  useRoomObject: () => roomObject as unknown as ReturnType<typeof useRoomObject>,
-}));
+vi.mock(
+  import("#server/composables/realtime/useRoomObject"),
+  () => import("#server/composables/realtime/useRoomObject.test"),
+);
 describe(createUserMessage, () => {
   // The roots a member follows, newest first, which is the list a reply's follow decides on: the live rows only
   const readFollowedThreadRootIds = async (roomId: string, userId: string) =>
@@ -56,8 +50,7 @@ describe(createUserMessage, () => {
 
   afterEach(async () => {
     vi.restoreAllMocks();
-    roomObject.createMessage.mockReset();
-    roomObject.readMessagesByIds.mockReset();
+    roomObjectReplies.clear();
     QueueJobMessagesMap.clear();
     await mockContext.db.delete(roomsInMessage);
   });
@@ -82,7 +75,7 @@ describe(createUserMessage, () => {
   };
   // The room answers the write with the message it stored, which is the root the replies below name
   const postRoot = (roomId: string) => {
-    roomObject.createMessage.mockResolvedValueOnce(createRoomMessage({ id: rootId, userId: rootAuthor.user.id }));
+    roomObjectReplies.set("createMessage", () => createRoomMessage({ id: rootId, userId: rootAuthor.user.id }));
     return createUserMessage(
       mockContext.db,
       { userId: rootAuthor.user.id },
@@ -90,7 +83,7 @@ describe(createUserMessage, () => {
     );
   };
   const createReply = (roomId: string, replyToId: number) => {
-    roomObject.createMessage.mockResolvedValueOnce(
+    roomObjectReplies.set("createMessage", () =>
       createRoomMessage({ id: replyId, replyToId, userId: replier.user.id }),
     );
     return createUserMessage(
@@ -104,8 +97,8 @@ describe(createUserMessage, () => {
     expect.hasAssertions();
 
     const room = await createRoom();
-    const storedAt = new Date(1000);
-    roomObject.createMessage.mockResolvedValueOnce(
+    const storedAt = new Date(Temporal.Duration.from({ seconds: 1 }).total("milliseconds"));
+    roomObjectReplies.set("createMessage", () =>
       createRoomMessage({ createdAt: storedAt, id: rootId, userId: rootAuthor.user.id }),
     );
     await createUserMessage(
@@ -129,7 +122,7 @@ describe(createUserMessage, () => {
 
     const room = await createRoom();
     const root = await postRoot(room.id);
-    roomObject.readMessagesByIds.mockResolvedValue([root]);
+    roomObjectReplies.set("readMessagesByIds", () => [root]);
     await createReply(room.id, root.id);
     const rootAuthorFollows = await readFollowedThreadRootIds(room.id, rootAuthor.user.id);
     const replierFollows = await readFollowedThreadRootIds(room.id, replier.user.id);
@@ -146,7 +139,7 @@ describe(createUserMessage, () => {
 
     const room = await createRoom();
     const root = await postRoot(room.id);
-    roomObject.readMessagesByIds.mockResolvedValue([root]);
+    roomObjectReplies.set("readMessagesByIds", () => [root]);
     await createReply(room.id, root.id);
     await upsertThreadUnfollow(mockContext.db, { roomId: room.id, threadRootId: root.id, userId: rootAuthor.user.id });
     await createReply(room.id, root.id);
@@ -171,7 +164,7 @@ describe(createUserMessage, () => {
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(noop);
     const room = await createRoom();
     const webhookRoot = createRoomMessage({ appUserId: v7(), type: MessageType.Webhook });
-    roomObject.readMessagesByIds.mockResolvedValue([webhookRoot]);
+    roomObjectReplies.set("readMessagesByIds", () => [webhookRoot]);
     await createReply(room.id, webhookRoot.id);
     const replierFollows = await readFollowedThreadRootIds(room.id, replier.user.id);
 

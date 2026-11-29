@@ -4,21 +4,12 @@ import type { RoomActor, RoomMessage } from "@esposter/db-schema";
 
 import { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import { rejectMessageCreation } from "#server/services/message/moderation/rejectMessageCreation";
+import { readThreadRootUserId } from "#server/services/message/readThreadRootUserId";
 import { updateUserToRoom } from "#server/services/message/updateUserToRoom";
 import { getJobQueue } from "#server/services/queue/getJobQueue";
 import { claimMessageSendSlot, createReplyThreadFollows, getLinkPreviewResponse } from "@esposter/db";
 import { AppNotificationType, MessageType, publishNotification, QueueJob } from "@esposter/db-schema";
 import { getResultAsync, noop, normalizeString } from "@esposter/shared";
-
-type RoomObject = ReturnType<typeof useRoomObject>;
-// The root's author, which a reply's thread follow owes the root's author a follow for. A message that is not a reply
-// Has no root to read
-const readThreadRootUserId = async (roomObject: RoomObject, replyToId: null | number) => {
-  if (replyToId === null) return undefined;
-
-  const [threadRoot] = await roomObject.readMessagesByIds([replyToId]);
-  return threadRoot?.userId ?? undefined;
-};
 
 export const createUserMessage = async (
   db: Context["db"],
@@ -52,16 +43,19 @@ export const createUserMessage = async (
   // The sender has read the room through their own message. The read clock is the message's time as the room's object
   // Stamped it, since the room's activity reads the same clock, and a web Worker's earlier time would leave the
   // Room unread. The message has landed, so a failed read clock costs an unread badge, never the send
-  await getResultAsync(() => updateUserToRoom(db, actor.userId, { lastReadAt: newMessage.createdAt, roomId })).match(
-    noop,
-    console.error,
-  );
   // A follow failure must never fail the reply that already landed — but strictly
-  // Before the publish below, for the reason `createReplyThreadFollows` states
-  await getResultAsync(async () => {
-    const threadRootUserId = await readThreadRootUserId(roomObject, newMessage.replyToId);
-    await createReplyThreadFollows(db, { message: newMessage, roomId, threadRootUserId });
-  }).match(noop, console.error);
+  // Before the publish below, for the reason `createReplyThreadFollows` states. The read clock and the follows write
+  // Different rows and neither reads the other, so they run together, and the publish waits for both
+  await Promise.all([
+    getResultAsync(() => updateUserToRoom(db, actor.userId, { lastReadAt: newMessage.createdAt, roomId })).match(
+      noop,
+      console.error,
+    ),
+    getResultAsync(async () => {
+      const threadRootUserId = await readThreadRootUserId(roomObject, newMessage.replyToId);
+      await createReplyThreadFollows(db, { message: newMessage, roomId, threadRootUserId });
+    }).match(noop, console.error),
+  ]);
   // One notification for the send, thread reply or not: the room's own recipients and the thread's followers are one
   // Recipient set resolved by ProcessNotification, so a follower is never notified twice and this path runs no
   // Recipient query of its own. A failed publish loses one notification, never the message

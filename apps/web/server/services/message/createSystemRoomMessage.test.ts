@@ -1,22 +1,25 @@
-import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
-import type { RoomObjectRpc } from "@esposter/db-schema";
-
+import { roomObjectCalls, roomObjectFailures } from "#server/composables/realtime/useRoomObject.test";
 import { createSystemRoomMessage } from "#server/services/message/createSystemRoomMessage";
 import { MessageType } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";
 import { v7 } from "uuid";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 // The room's object is faked, so each test reads what the line asked the room to write
-const { roomObject } = vi.hoisted(() => ({ roomObject: { createMessage: vi.fn<RoomObjectRpc["createMessage"]>() } }));
-vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
-  useRoomObject: () => roomObject as unknown as ReturnType<typeof useRoomObject>,
-}));
+vi.mock(
+  import("#server/composables/realtime/useRoomObject"),
+  () => import("#server/composables/realtime/useRoomObject.test"),
+);
 
 describe(createSystemRoomMessage, () => {
   const message = "message";
   const roomId = v7();
   const userId = v7();
+
+  afterEach(() => {
+    roomObjectCalls.length = 0;
+    roomObjectFailures.clear();
+  });
 
   // No device is named, so the room echoes the line to every tab of the member, including the one that caused it
   test("posts the line to the room as the member, with no device to leave out", async () => {
@@ -24,7 +27,13 @@ describe(createSystemRoomMessage, () => {
 
     await createSystemRoomMessage(roomId, userId, message).match(noop, (error) => error);
 
-    expect(roomObject.createMessage).toHaveBeenCalledExactlyOnceWith({ message, type: MessageType.System }, { userId });
+    expect(roomObjectCalls).toStrictEqual([
+      {
+        args: [{ message, replyToId: undefined, type: MessageType.System }, { userId }],
+        method: "createMessage",
+        roomId,
+      },
+    ]);
   });
 
   test("passes the reply target and the type through for a line that points at another message", async () => {
@@ -36,10 +45,9 @@ describe(createSystemRoomMessage, () => {
       (error) => error,
     );
 
-    expect(roomObject.createMessage).toHaveBeenCalledExactlyOnceWith(
-      { message, replyToId, type: MessageType.PinMessage },
-      { userId },
-    );
+    expect(roomObjectCalls).toStrictEqual([
+      { args: [{ message, replyToId, type: MessageType.PinMessage }, { userId }], method: "createMessage", roomId },
+    ]);
   });
 
   // The line is handed back as a failure rather than logged here, so the caller that knows what it announced owns the
@@ -48,7 +56,7 @@ describe(createSystemRoomMessage, () => {
     expect.hasAssertions();
 
     const error = new Error(" ");
-    roomObject.createMessage.mockRejectedValueOnce(error);
+    roomObjectFailures.set("createMessage", error);
 
     const result = await createSystemRoomMessage(roomId, userId, message).match(noop, (caught) => caught);
 

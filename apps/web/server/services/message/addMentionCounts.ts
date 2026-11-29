@@ -11,9 +11,7 @@ export const addMentionCounts = async (
   roomId: string,
   message: Pick<RoomMessage, "message" | "userId">,
 ): Promise<void> => {
-  if (!message.userId) return;
-
-  await applyMentionCounts(roomId, () =>
+  await applyMentionCounts(roomId, message.userId, () =>
     incrementMentionCounts(db, { message: message.message, roomId, userId: message.userId }),
   );
 };

@@ -1,11 +1,10 @@
-import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import type { useUserObject } from "#server/composables/realtime/useUserObject";
-import type { MockDatabase } from "@esposter/db-mock";
-import type { Database, RoomObjectRpc, UserObjectRpc } from "@esposter/db-schema";
+import type { Database, UserObjectRpc } from "@esposter/db-schema";
 
+import { roomObjectReplies } from "#server/composables/realtime/useRoomObject.test";
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { readMySentMessages } from "#server/services/message/readMySentMessages";
-import { createMockDb } from "@esposter/db-mock";
+import { setupMockDb } from "@esposter/db-mock/vitest";
 import {
   encodePageCursor,
   roomsInMessage,
@@ -14,52 +13,44 @@ import {
   usersToRoomsInMessage,
 } from "@esposter/db-schema";
 import { eq } from "drizzle-orm";
-import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { v7 } from "uuid";
+import { beforeAll, describe, expect, test, vi } from "vitest";
 
 // The sender's index is the user's object and each room's messages are that room's object, so both are faked. The rooms
 // The page names are real rows, read for the room each message came from
-const { roomObject, userObject } = vi.hoisted(() => ({
-  roomObject: { readMessagesByIds: vi.fn<RoomObjectRpc["readMessagesByIds"]>() },
+const { userObject } = vi.hoisted(() => ({
   userObject: { readSentMessages: vi.fn<UserObjectRpc["readSentMessages"]>() },
 }));
-vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
-  useRoomObject: () => roomObject as unknown as ReturnType<typeof useRoomObject>,
-}));
+vi.mock(
+  import("#server/composables/realtime/useRoomObject"),
+  () => import("#server/composables/realtime/useRoomObject.test"),
+);
 vi.mock(import("#server/composables/realtime/useUserObject"), () => ({
   useUserObject: () => userObject as unknown as ReturnType<typeof useUserObject>,
 }));
 
 describe(readMySentMessages, () => {
-  const userId = "8f1c6a2e-4b7d-7e9a-8c31-2d5f7a9b0c11";
-  const roomId = "3a9e0d4c-6b2f-7a7e-9d15-7c8b1e2f3a22";
-  const otherRoomId = "c4d7b2a1-9e3f-7f60-8a2b-5e6d7c8b9a33";
+  const userId = v7();
+  const roomId = v7();
+  const otherRoomId = v7();
   const createdAt = new Date(0);
   const memberships = [
     { roomId, userId },
     { roomId: otherRoomId, userId },
   ];
 
+  const { getMockDatabase } = setupMockDb();
   let db: Database;
-  let mockDatabase: MockDatabase;
 
-  beforeAll(async () => {
-    mockDatabase = await createMockDb();
-    db = mockDatabase.db;
-  });
-
-  afterEach(async () => {
-    await mockDatabase.reset();
-  });
-
-  afterAll(async () => {
-    await mockDatabase.dispose();
+  beforeAll(() => {
+    db = getMockDatabase().db;
   });
 
   const insertUserAndRooms = async () => {
-    await db.insert(usersInAuth).values({ email: "ann@example.com", emailVerified: false, id: userId, name: "Ann" });
+    await db.insert(usersInAuth).values({ email: "email", emailVerified: false, id: userId, name: "name" });
     await db.insert(roomsInMessage).values([
-      { id: roomId, name: "room", userId },
-      { id: otherRoomId, name: "other", userId },
+      { id: roomId, name: "name", userId },
+      { id: otherRoomId, name: "name", userId },
     ]);
     await db.insert(usersToRoomsInMessage).values(memberships);
   };
@@ -74,7 +65,7 @@ describe(readMySentMessages, () => {
       { createdAt, messageId: 2, roomId: otherRoomId, version: 0 },
       { createdAt, messageId: 3, roomId, version: 0 },
     ]);
-    roomObject.readMessagesByIds.mockImplementation((ids) => messages.filter(({ id }) => ids.includes(id)));
+    roomObjectReplies.set("readMessagesByIds", (ids) => messages.filter(({ id }) => (ids as number[]).includes(id)));
 
     const { items, nextCursor } = await readMySentMessages({ cursor: START_PAGE_CURSOR, limit: 2 }, db, userId);
 
@@ -100,7 +91,7 @@ describe(readMySentMessages, () => {
       { createdAt, messageId: 1, roomId, version: 0 },
       { createdAt, messageId: 2, roomId, version: 0 },
     ]);
-    roomObject.readMessagesByIds.mockReturnValue([createRoomMessage({ id: 1, userId })]);
+    roomObjectReplies.set("readMessagesByIds", () => [createRoomMessage({ id: 1, userId })]);
 
     const { items, nextCursor } = await readMySentMessages({ cursor: START_PAGE_CURSOR, limit: 2 }, db, userId);
 
@@ -118,7 +109,7 @@ describe(readMySentMessages, () => {
       { createdAt, messageId: 1, roomId, version: 0 },
       { createdAt, messageId: 2, roomId, version: 0 },
     ]);
-    roomObject.readMessagesByIds.mockReturnValue([]);
+    roomObjectReplies.set("readMessagesByIds", () => []);
 
     const { items, nextCursor } = await readMySentMessages({ cursor: START_PAGE_CURSOR, limit: 1 }, db, userId);
 
@@ -136,7 +127,9 @@ describe(readMySentMessages, () => {
       { createdAt, messageId: 1, roomId: otherRoomId, version: 0 },
       { createdAt, messageId: 2, roomId, version: 0 },
     ]);
-    roomObject.readMessagesByIds.mockImplementation((ids) => ids.map((id) => createRoomMessage({ id, userId })));
+    roomObjectReplies.set("readMessagesByIds", (ids) =>
+      (ids as number[]).map((id) => createRoomMessage({ id, userId })),
+    );
 
     const { items } = await readMySentMessages({ cursor: START_PAGE_CURSOR, limit: 2 }, db, userId);
 

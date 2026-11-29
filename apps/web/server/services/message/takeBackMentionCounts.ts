@@ -11,7 +11,5 @@ export const takeBackMentionCounts = async (
   roomId: string,
   message: Pick<RoomMessage, "createdAt" | "editedAt" | "message" | "userId">,
 ): Promise<void> => {
-  if (!message.userId) return;
-
-  await applyMentionCounts(roomId, () => decrementMentionCounts(db, { ...message, roomId }));
+  await applyMentionCounts(roomId, message.userId, () => decrementMentionCounts(db, { ...message, roomId }));
 };

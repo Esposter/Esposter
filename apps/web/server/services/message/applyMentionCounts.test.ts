@@ -17,7 +17,7 @@ describe(applyMentionCounts, () => {
     expect.hasAssertions();
 
     const roomId = v7();
-    await applyMentionCounts(roomId, () => Promise.reject(new Error(" ")));
+    await applyMentionCounts(roomId, v7(), () => Promise.reject(new Error(" ")));
 
     expect(useRoomObject).toHaveBeenCalledExactlyOnceWith(roomId);
     expect(roomObject.requestDerivedCountReconcile).toHaveBeenCalledExactlyOnceWith();

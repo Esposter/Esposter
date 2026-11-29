@@ -7,6 +7,7 @@ import { useUserObject } from "#server/composables/realtime/useUserObject";
 import { fanOutRoomReads } from "#server/services/message/fanOutRoomReads";
 import { inJsonArray, toPage } from "@esposter/db";
 import { getLiveRowWhere, roomsInMessage, SENT_MESSAGE_PAGE_SORT, usersToRoomsInMessage } from "@esposter/db-schema";
+import { getOrCreate } from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
 
 // The sender's index names each sent message by its room and id, newest first. Each room's object is asked for the
@@ -22,11 +23,10 @@ export const readMySentMessages = async (
   const rows = await useUserObject(userId).readSentMessages({ cursor, limit: limit + 1 });
   const page = toPage(rows, SENT_MESSAGE_PAGE_SORT, cursor, limit);
   const roomIdMessageIdsMap = new Map<string, number[]>();
-  for (const { messageId, roomId } of page.items)
-    roomIdMessageIdsMap.set(roomId, [...(roomIdMessageIdsMap.get(roomId) ?? []), messageId]);
+  for (const { messageId, roomId } of page.items) getOrCreate(roomIdMessageIdsMap, roomId, () => []).push(messageId);
 
   const roomIds = [...roomIdMessageIdsMap.keys()];
-  const [messagesByRoomId, rooms] = await Promise.all([
+  const [roomIdMessagesMap, rooms] = await Promise.all([
     fanOutRoomReads(roomIds, async (roomObject, roomId) => {
       const messages: RoomMessage[] = await roomObject.readMessagesByIds(roomIdMessageIdsMap.get(roomId) ?? []);
       return new Map(messages.map((message) => [message.id, message]));
@@ -49,7 +49,7 @@ export const readMySentMessages = async (
   const roomMap = new Map(rooms.map(({ room }) => [room.id, room]));
   return {
     items: page.items.flatMap(({ messageId, roomId }) => {
-      const message = messagesByRoomId.get(roomId)?.get(messageId);
+      const message = roomIdMessagesMap.get(roomId)?.get(messageId);
       const room = roomMap.get(roomId);
       return message && room ? [{ message, room }] : [];
     }),

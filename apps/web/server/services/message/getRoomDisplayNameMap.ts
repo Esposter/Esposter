@@ -8,14 +8,14 @@ import { getDisplayNameExpression, usersInAuth, usersToRoomsInMessage } from "@e
 // Such rows are an audit actor or a moderation note's author.
 // A user without a membership in the room falls back to the account name.
 export const getRoomDisplayNameMap = async (db: Context["db"], roomId: string, userIds: string[]) => {
-  const displayNameMap = new Map<string, string>();
-  if (userIds.length === 0) return displayNameMap;
+  const userIdDisplayNameMap = new Map<string, string>();
+  if (userIds.length === 0) return userIdDisplayNameMap;
 
   const rows = await db
     .select({ displayName: getDisplayNameExpression(usersToRoomsInMessage, usersInAuth), id: usersInAuth.id })
     .from(usersInAuth)
     .leftJoin(usersToRoomsInMessage, getRoomMemberJoinCondition(roomId))
     .where(inJsonArray(usersInAuth.id, [...new Set(userIds)]));
-  for (const { displayName, id } of rows) displayNameMap.set(id, displayName);
-  return displayNameMap;
+  for (const { displayName, id } of rows) userIdDisplayNameMap.set(id, displayName);
+  return userIdDisplayNameMap;
 };
