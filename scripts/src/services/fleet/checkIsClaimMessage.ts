@@ -1,10 +1,10 @@
 import type { ClaimMessage } from "#src/models/fleet/ClaimMessage";
 
 import { checkIsInstant } from "#src/services/fleet/checkIsInstant";
+import { checkIsRecord } from "@esposter/shared";
 
 export const checkIsClaimMessage = (value: unknown): value is ClaimMessage =>
-  typeof value === "object" &&
-  value !== null &&
+  checkIsRecord(value) &&
   "claimedAt" in value &&
   checkIsInstant(value.claimedAt) &&
   "entry" in value &&

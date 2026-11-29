@@ -1,8 +1,7 @@
 import type { ClaimHolder } from "#src/models/fleet/ClaimHolder";
 
 import { claimFleetEntry } from "#src/services/fleet/claimFleetEntry";
-import { formatMachineLoad } from "#src/services/fleet/formatMachineLoad";
-import { readMachineSample } from "#src/services/fleet/readMachineSample";
+import { readMachineLoad } from "#src/services/fleet/readMachineLoad";
 import { readRequiredMachineProfile } from "#src/services/fleet/readRequiredMachineProfile";
 import { requireFleetWorker } from "#src/services/fleet/requireFleetWorker";
 
@@ -14,7 +13,6 @@ export const claimFleetEntryHere = async (
 ): Promise<{ holder: ClaimHolder } & ReturnType<typeof claimFleetEntry>> => {
   const profile = readRequiredMachineProfile();
   const holder: ClaimHolder = { machine: profile.id, worker: requireFleetWorker(worker) };
-  const sample = await readMachineSample();
-  const load = formatMachineLoad(sample.cpuPercentage, sample.gpuPercentage, sample.freeGigabytes, process.platform);
+  const load = await readMachineLoad();
   return { holder, ...claimFleetEntry(entry, holder, load) };
 };

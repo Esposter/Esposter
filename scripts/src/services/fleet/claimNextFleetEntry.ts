@@ -4,10 +4,9 @@ import type { FleetEntryKind } from "#src/models/fleet/FleetEntryKind";
 import { ClaimAttempt } from "#src/models/fleet/ClaimAttempt";
 import { claimFleetEntry } from "#src/services/fleet/claimFleetEntry";
 import { filterFleetEntries } from "#src/services/fleet/filterFleetEntries";
-import { formatMachineLoad } from "#src/services/fleet/formatMachineLoad";
 import { readClaimedRefs } from "#src/services/fleet/readClaimedRefs";
 import { readFleetEntries } from "#src/services/fleet/readFleetEntries";
-import { readMachineSample } from "#src/services/fleet/readMachineSample";
+import { readMachineLoad } from "#src/services/fleet/readMachineLoad";
 import { readRequiredMachineProfile } from "#src/services/fleet/readRequiredMachineProfile";
 import { selectTakeableEntries } from "#src/services/fleet/selectTakeableEntries";
 
@@ -20,8 +19,8 @@ export const claimNextFleetEntry = async (
   worker: string,
 ): Promise<FleetEntry | undefined> => {
   const profile = readRequiredMachineProfile();
-  const sample = await readMachineSample();
-  const load = formatMachineLoad(sample.cpuPercentage, sample.gpuPercentage, sample.freeGigabytes, process.platform);
+  // The sample takes a second, and the queue and the claims it is judged against are read while it runs
+  const loadSample = readMachineLoad();
   const { entries, skipped } = readFleetEntries();
   if (skipped > 0)
     console.warn(`skipped ${skipped} compute-queue line(s) with no {id}, so they cannot be taken until they have one`);
@@ -31,6 +30,7 @@ export const claimNextFleetEntry = async (
     readClaimedRefs(),
     Temporal.Now.instant().epochMilliseconds,
   );
+  const load = await loadSample;
   for (const entry of candidates)
     if (claimFleetEntry(entry.id, { machine: profile.id, worker }, load).attempt === ClaimAttempt.Won) return entry;
   return undefined;
