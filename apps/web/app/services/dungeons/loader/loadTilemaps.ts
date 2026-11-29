@@ -12,7 +12,6 @@ const TILEMAP_FILE_KEY_MAP = {
   [TilemapKey.HomeBuilding1]: DungeonsKeys.SceneWorldHomeHomeBuilding1TilemapJson,
   [TilemapKey.HomeBuilding2]: DungeonsKeys.SceneWorldHomeHomeBuilding2TilemapJson,
 } as const satisfies Record<TilemapKey, DungeonsKey>;
-
 // A map's Tiled JSON loads by its url, and each tileset it names by the url of that tileset's definition
 export const loadTilemaps = (scene: SceneWithPlugins, origin: string) => {
   const tilesetURLs = getTilesetUrls(origin);
