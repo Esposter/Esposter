@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-unsafe-type-assertion -- the held trie is typed as the table's rows, and a written row
-   is read with its derived keys present */
 import type { Draft } from "#src/models/shared/overlay/Draft";
 import type { DraftHandle } from "#src/models/shared/overlay/DraftHandle";
 import type { HeldTables } from "#src/models/shared/overlay/HeldTables";
@@ -27,7 +25,9 @@ export const createSlot = <TRow extends Versioned>(
 ): Slot<TRow> => {
   // The trie of this table's rows, typed by the row: the table's name is the one table whose rows the trie holds
   // The held tables are keyed by table name, which relates the trie to its rows at runtime only.
+  // oxlint-disable typescript/no-unsafe-type-assertion -- the held trie is typed as this table's rows by name
   const readHeldTrie = () => (heldTables.value[table.name] ?? createKeyTrieNode<Versioned>()) as KeyTrieNode<TRow>;
+  // oxlint-enable typescript/no-unsafe-type-assertion
   const writeHeldRow = (key: RowKey, row: TRow) => {
     const heldTrie = readHeldTrie();
     writeKeyTrie(heldTrie, key, row);
@@ -42,7 +42,9 @@ export const createSlot = <TRow extends Versioned>(
   };
   // A row an entry wrote is read as a view row, which types each derived key present. A row the client created holds no
   // Derived value until its answer names one, and the read types it present all the same, as the held rows are typed
+  // oxlint-disable typescript/no-unsafe-type-assertion -- a written row is read with its derived keys present
   const asViewRow = (row: Draft<TRow> | TRow) => row as ViewRow<TRow>;
+  // oxlint-enable typescript/no-unsafe-type-assertion
   // Rows an entry wrote in the current draft, over held state until the draft ends
   let overrides = createKeyTrieNode<Draft<TRow>>();
   const handle: DraftHandle = {
