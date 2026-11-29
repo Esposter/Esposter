@@ -12,7 +12,7 @@ const QUEST_REGEX = new RegExp(String.raw`\b${QUEST_ID_PATTERN}\b`, "u");
 // Of every phase
 export const parseRoadmapItems = (text: string): GenshinRoadmapReading => {
   const items: GenshinRoadmapItem[] = [];
-  const names = new Map<number, string>();
+  const phaseNameMap = new Map<number, string>();
   let phase: number | undefined;
   for (const line of text.split("\n")) {
     const heading = readRoadmapPhaseHeading(line);
@@ -20,9 +20,9 @@ export const parseRoadmapItems = (text: string): GenshinRoadmapReading => {
     // Any other level-two heading ends the phase, so a checkbox under no phase heading is an item of no phase
     if (heading !== undefined) {
       phase = heading.phase;
-      names.set(phase, heading.name);
+      phaseNameMap.set(phase, heading.name);
     } else if (line.startsWith("## ")) phase = undefined;
     else if (mark !== undefined) items.push({ isDone: mark === "x", phase, quest: QUEST_REGEX.exec(line)?.groups?.id });
   }
-  return { items, names };
+  return { items, phaseNameMap };
 };

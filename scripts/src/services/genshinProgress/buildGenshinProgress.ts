@@ -25,7 +25,7 @@ export const buildGenshinProgress = (units: GenshinUnits, capabilities: readonly
       const phaseUnits = placed.filter((unit) => unit.phase === phase);
       return {
         checks: [...getPhaseChecks(phase, units.areas, units.exit), ...getQuestChecks(phaseUnits)],
-        name: units.roadmap.names.get(phase) ?? "",
+        name: units.roadmap.phaseNameMap.get(phase) ?? "",
         phase,
         rows: getPhaseRows(phaseUnits),
       };

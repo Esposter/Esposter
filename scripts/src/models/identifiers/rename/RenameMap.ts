@@ -4,7 +4,7 @@
 export interface RenameMap {
   accessors: string[];
   modules: string[];
-  renames: Record<string, string>;
+  oldNameNewNameMap: Record<string, string>;
+  oldSpecifierNewSpecifierMap: Record<string, string>;
   sources: string[];
-  specifiers: Record<string, string>;
 }

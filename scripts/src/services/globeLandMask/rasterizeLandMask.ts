@@ -1,4 +1,3 @@
-import type { LandRows } from "#src/models/globeLandMask/LandRows";
 import type { WorldFeature } from "#src/models/globeLandMask/WorldFeature";
 
 import { GeometryType } from "#src/models/globeLandMask/GeometryType";
@@ -7,12 +6,13 @@ import { takeOne } from "@esposter/shared";
 /**
  * A scanline fill: each row's centre latitude crosses every edge it spans, and between the sorted crossings of one
  * country the line is inside it (an even count of crossings, so a hole's edges close their own gap). A country is
- * filled on its own, and the spans of all of them are merged afterwards, so touching countries become one run
+ * filled on its own, and the spans of all of them are merged afterwards, so touching countries become one run. A row
+ * is its land as runs, `[startColumn, endColumn, ...]` with each end exclusive
  */
 export const rasterizeLandMask = (
   features: readonly WorldFeature[],
   cellsPerDegree: number,
-): { cellsPerDegree: number; rows: LandRows } => {
+): { cellsPerDegree: number; rows: number[][] } => {
   const width = 360 * cellsPerDegree;
   const height = 180 * cellsPerDegree;
   const spansByRow: [number, number][][] = Array.from({ length: height }, () => []);
@@ -40,7 +40,7 @@ export const rasterizeLandMask = (
       }
     }
   }
-  const rows: LandRows = spansByRow.map((spans) => {
+  const rows: number[][] = spansByRow.map((spans) => {
     const merged: number[] = [];
     for (const [start, end] of spans.toSorted((firstSpan, secondSpan) => firstSpan[0] - secondSpan[0])) {
       const lastEnd = merged.at(-1);

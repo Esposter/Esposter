@@ -5,7 +5,13 @@ import { renameSource } from "#src/services/identifiers/rename/renameSource";
 import { describe, expect, test } from "vitest";
 
 describe(renameSource, () => {
-  const renameMap: RenameMap = { accessors: ["q"], modules: ["m"], renames: { a: "b" }, sources: [], specifiers: {} };
+  const renameMap: RenameMap = {
+    accessors: ["q"],
+    modules: ["m"],
+    oldNameNewNameMap: { a: "b" },
+    oldSpecifierNewSpecifierMap: {},
+    sources: [],
+  };
 
   test("renames a bound name in code and leaves strings, comments, template text, keys and properties", () => {
     expect.hasAssertions();
@@ -87,7 +93,12 @@ describe(renameSource, () => {
     expect.hasAssertions();
 
     expect(
-      renameSource("a.ts", 'import "m/a";\nimport "m/ab";\n', { ...renameMap, specifiers: { "m/a": "m/b" } }, false),
+      renameSource(
+        "a.ts",
+        'import "m/a";\nimport "m/ab";\n',
+        { ...renameMap, oldSpecifierNewSpecifierMap: { "m/a": "m/b" } },
+        false,
+      ),
     ).toBe('import "m/b";\nimport "m/ab";\n');
   });
 

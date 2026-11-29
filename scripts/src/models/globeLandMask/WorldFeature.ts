@@ -15,11 +15,9 @@ const multiPolygonGeometrySchema: z.ZodObject<{
   coordinates: z.ZodArray<typeof polygonCoordinatesSchema>;
   type: z.ZodLiteral<typeof GeometryType.MultiPolygon>;
 }> = z.object({ coordinates: z.array(polygonCoordinatesSchema), type: z.literal(GeometryType.MultiPolygon) });
-
 // One country of the world GeoJSON, by its shape
 export const worldFeatureSchema: z.ZodObject<{
   geometry: z.ZodDiscriminatedUnion<[typeof polygonGeometrySchema, typeof multiPolygonGeometrySchema], "type">;
 }> = z.object({ geometry: z.discriminatedUnion("type", [polygonGeometrySchema, multiPolygonGeometrySchema]) });
-
 // Derived from the schema, since a written interface would nest an enum the lint rule cannot match
 export type WorldFeature = z.infer<typeof worldFeatureSchema>;

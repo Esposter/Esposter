@@ -15,9 +15,9 @@ import { parseSource } from "#src/services/shared/parseSource";
 // Renamed with every read of it, which keeps the code meaning what it did. What this cannot see bound is left for
 // The typecheck to find
 export const renameIdentifiers = (text: string, renameMap: RenameMap, isSource: boolean): string => {
-  const { accessors, renames, specifiers } = renameMap;
+  const { accessors, oldNameNewNameMap, oldSpecifierNewSpecifierMap } = renameMap;
   const { aliasedNames, boundNames, importRegex } = computeBoundNames(renameMap, text, isSource);
-  const getRename = (name: string) => renames[name] ?? name;
+  const getRename = (name: string) => oldNameNewNameMap[name] ?? name;
   const aliasedRegex =
     aliasedNames.size > 0 ? new RegExp(`(?<![\\w$])(${getAlternation(aliasedNames)})(?=\\s+as\\s)`, "gu") : undefined;
 
@@ -38,7 +38,9 @@ export const renameIdentifiers = (text: string, renameMap: RenameMap, isSource: 
       if (parent?.type === "MemberExpression" && !parent.computed && parent.property === identifier) {
         const { object } = parent;
         const accessor = object.type === "MemberExpression" && !object.computed ? object.property : object;
-        return Object.hasOwn(renames, name) && accessor.type === "Identifier" && accessors.includes(accessor.name)
+        return Object.hasOwn(oldNameNewNameMap, name) &&
+          accessor.type === "Identifier" &&
+          accessors.includes(accessor.name)
           ? getRename(name)
           : undefined;
       }
@@ -75,7 +77,7 @@ export const renameIdentifiers = (text: string, renameMap: RenameMap, isSource: 
     renamedText += aliasedText.slice(last);
   }
   // A moved file's specifier is a string, so it is rewritten whole and never as a fragment of another specifier
-  for (const [from, to] of Object.entries(specifiers))
+  for (const [from, to] of Object.entries(oldSpecifierNewSpecifierMap))
     renamedText = renamedText.replaceAll(new RegExp(`(["'])${RegExp.escape(from)}\\1`, "gu"), `$1${to}$1`);
   return renamedText;
 };

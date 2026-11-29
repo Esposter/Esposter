@@ -32,7 +32,7 @@ describe(parseRoadmapItems, () => {
         { isDone: false, phase: 3, quest: undefined },
         { isDone: false, phase: 3, quest: "351" },
       ],
-      names: new Map([
+      phaseNameMap: new Map([
         [2, "The interface"],
         [3, "The playable core"],
       ]),

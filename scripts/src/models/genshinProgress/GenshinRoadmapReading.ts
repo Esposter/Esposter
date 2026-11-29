@@ -3,5 +3,5 @@ import type { GenshinRoadmapItem } from "#src/models/genshinProgress/GenshinRoad
 // The roadmap's items, and the name each phase heading gives its phase
 export interface GenshinRoadmapReading {
   items: GenshinRoadmapItem[];
-  names: Map<number, string>;
+  phaseNameMap: Map<number, string>;
 }

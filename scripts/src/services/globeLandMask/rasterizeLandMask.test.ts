@@ -1,4 +1,3 @@
-import type { LandRows } from "#src/models/globeLandMask/LandRows";
 import type { WorldFeature } from "#src/models/globeLandMask/WorldFeature";
 
 import { GeometryType } from "#src/models/globeLandMask/GeometryType";
@@ -14,7 +13,7 @@ const createSquare = (west: number, south: number, east: number, north: number):
 ];
 
 // The rows holding a run, each with its index and its runs, so the rows that hold none are asserted as empty too
-const getOccupiedRows = (rows: LandRows): [number, number[]][] =>
+const getOccupiedRows = (rows: number[][]): [number, number[]][] =>
   rows.flatMap((row, index) => (row.length > 0 ? [[index, row] as [number, number[]]] : []));
 
 describe(rasterizeLandMask, () => {
