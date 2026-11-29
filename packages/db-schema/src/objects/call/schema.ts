@@ -1,6 +1,6 @@
 import type { PublishSource } from "#src/models/message/call/PublishSource";
 
-import { createVersionSchema } from "#src/createMetadataSchema";
+import { createVersionSchema } from "#src/createVersionSchema";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 // The columns a connection in the call is held by, shared by the participant and knocker tables.

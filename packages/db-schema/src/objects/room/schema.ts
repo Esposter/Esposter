@@ -2,7 +2,7 @@ import type { LinkPreviewResponse } from "#src/models/message/linkPreview/LinkPr
 import type { MessageType } from "#src/models/message/MessageType";
 import type { FileEntity } from "#src/models/streams/FileEntity";
 
-import { createVersionSchema } from "#src/createMetadataSchema";
+import { createVersionSchema } from "#src/createVersionSchema";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sql } from "drizzle-orm";
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";

@@ -1,4 +1,4 @@
-import { createVersionSchema } from "#src/createMetadataSchema";
+import { createVersionSchema } from "#src/createVersionSchema";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
