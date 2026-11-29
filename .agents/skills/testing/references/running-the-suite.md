@@ -42,4 +42,5 @@ Each entry under `testResults[].assertionResults` carries its `title` and `durat
 
 ## Scoping a local run
 
+- **`apps/web`'s test script builds the packages first.** Its `test` script is `vp run -w build:packages && vitest`, so every `pnpm test <paths> --run` there builds the workspace packages before vitest starts, which is the cost of a narrowed run in that package. A bare `vitest` skips the build and reads whatever stale output the packages hold, so it is never the substitute.
 - **Never run the full suite locally** — `pnpm test <paths> --run` with the paths the change touched, and `-u` only when refreshing a snapshot on purpose. CI is the regression net and shards it across runners; a local run answers one question about one change. The scope is what the diff touched: the files changed, their direct consumers, and any suite whose snapshots the change moves — when unsure whether a distant suite is affected, name it in the same invocation rather than widening to everything, since a second path argument costs seconds and the full sweep costs the session.
