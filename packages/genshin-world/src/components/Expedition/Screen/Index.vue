@@ -166,7 +166,8 @@ const nations = computed<ExpeditionNation[]>(() => [{ hasAlert: false, name: gam
   <!-- The expedition screen opened over the world by Katheryne's talk: the places open to Mondstadt's map as pins with
        the expedition away from each, the picked place's panel and its action, and the character picker a send opens -->
   <GameScreen role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.ExpeditionTitle]">
-    <!-- A send takes the character picked on the place's duration, a recall takes the expedition away, and a claim takes its Reward into the bag and the wallet when the bag takes every item whole -->
+    <!-- A send takes the character picked on the place's duration, a recall takes the expedition away, and a claim
+         takes its reward into the bag and the wallet when the bag takes every item whole -->
     <ExpeditionScreen
       v-model:nation="nation"
       v-model:is-picking="isPicking"

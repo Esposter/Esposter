@@ -188,7 +188,9 @@ const pickRecipe = (id: number) => {
        recipes on the left with the chosen one's amount and cost beside them, or the queues each holding an order that
        forges over real time and is obtained when it is done -->
   <GameScreen class="forge-screen" role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.ForgeTitle]">
-    <!-- Starts the picked order in a free queue, its materials, Mora and talents taken, and leaves the forge as it was where The forge refuses it Obtains a finished queue: the units done are taken into the bag, the Adventure EXP gained, and the queue freed unless Units are still left in it -->
+    <!-- Starts the picked order in a free queue, its materials, Mora and talents taken, and leaves the forge as it was
+         where the forge refuses it. Obtains a finished queue: the units done are taken into the bag, the Adventure EXP
+         gained, and the queue freed unless units are still left in it -->
     <ForgeScreen
       v-model:amount="amount"
       v-model:tab="tab"
