@@ -47,10 +47,39 @@ describe(mapLoraKeys, () => {
     );
   });
 
-  test("a LoRA whose layers are all over the rank bound is refused as not fitting", () => {
+  test("a LoRA layer over the rank bound is refused", () => {
     expect.hasAssertions();
 
     const rank = LORA_MAX_RANK + 1;
+    const overBoundDown = "diffusion_model.layers.1.attention.to_q.lora_A.weight";
+    const overBoundUp = "diffusion_model.layers.1.attention.to_q.lora_B.weight";
+    const slots = [...SLOTS, { inputDimension: 2, outputDimension: 2, slotName: "layers.1.attention.to_q" }];
+
+    expect(
+      mapLoraKeys(
+        new Map([
+          [DENOISER_DOWN, createTensor([1, 2], [1, 0])],
+          [DENOISER_UP, createTensor([2, 1], [1, 0])],
+          [overBoundDown, { data: new Float32Array(rank * 2), shape: [rank, 2] }],
+          [overBoundUp, { data: new Float32Array(2 * rank), shape: [2, rank] }],
+        ]),
+        slots,
+      ),
+    ).toStrictEqual({
+      layers: [
+        {
+          alpha: 1,
+          down: Float32Array.of(1, 0),
+          inputDimension: 2,
+          outputDimension: 2,
+          rank: 1,
+          slotName: "layers.0.attention.to_q",
+          up: Float32Array.of(1, 0),
+        },
+      ],
+      skipped: [overBoundDown, overBoundUp],
+    });
+
     const file = new Map([
       [DENOISER_DOWN, { data: new Float32Array(rank * 2), shape: [rank, 2] }],
       [DENOISER_UP, { data: new Float32Array(2 * rank), shape: [2, rank] }],
