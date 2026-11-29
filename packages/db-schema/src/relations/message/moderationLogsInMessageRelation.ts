@@ -6,7 +6,7 @@ export const moderationLogsInMessageRelation = defineRelationsPart(schema, (r) =
     room: r.one.roomsInMessage({ from: r.moderationLogsInMessage.roomId, optional: false, to: r.roomsInMessage.id }),
     targetUser: r.one.usersInAuth({
       from: r.moderationLogsInMessage.targetUserId,
-      optional: false,
+      optional: true,
       to: r.usersInAuth.id,
     }),
   },

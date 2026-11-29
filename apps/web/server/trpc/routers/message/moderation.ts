@@ -261,13 +261,14 @@ export const moderationRouter = router({
     const displayNameMap = await getRoomDisplayNameMap(
       ctx.db,
       roomId,
-      page.items.flatMap((item) => (item.actorUserId ? [item.actorUserId, item.targetUserId] : [item.targetUserId])),
+      page.items.flatMap((item) => [item.actorUserId, item.targetUserId].filter((userId) => userId !== null)),
     );
     return {
       items: page.items.map((item) => ({
         ...item,
         actorDisplayName: item.actorUserId ? (displayNameMap.get(item.actorUserId) ?? "") : "",
-        targetDisplayName: displayNameMap.get(item.targetUserId) ?? "",
+        // A record whose target's account is gone has no name to show
+        targetDisplayName: item.targetUserId ? (displayNameMap.get(item.targetUserId) ?? "") : "",
       })),
       nextCursor: page.nextCursor,
     };

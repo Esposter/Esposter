@@ -4,7 +4,8 @@ import { moderationLogsInMessage, roomsInMessage } from "@esposter/db-schema";
 import { and, eq, inArray } from "drizzle-orm";
 
 // The moderation actions one person took as moderator or admin in the rooms they own.
-// Each carries its action type, its time, and the id of the person it was taken against.
+// Each carries its action type, its time, and the id of the person it was taken against
+// Or null once that person's account is gone.
 // The owned rooms are a subquery, so one read covers every room.
 // The row holds no content of the target's, so none is read.
 export const readRoomModerationActionsByUser = async (db: Database, userId: UserInAuth["id"]) => {

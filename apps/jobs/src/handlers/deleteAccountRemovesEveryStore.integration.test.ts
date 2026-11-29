@@ -169,9 +169,9 @@ describe(deleteAccountHandler, () => {
           { roomId: memberRoomId, userId },
           { roomId: memberRoomId, userId: otherUserId },
         ]),
-        // The moderation record names the account in a room the account does not own. Its target is a foreign key with
-        // A cascade, so it goes with the account's row. The account's own action against the other account, in the same
-        // Room, is kept with its author blanked
+        // The moderation record names the account in a room the account does not own. Its target is a foreign key
+        // Set to null, so the record stays with its target cleared. The account's own action against the other
+        // Account, in the same room, is kept with its author blanked
         mockDb.insert(moderationLogsInMessage).values([
           { actorUserId: otherUserId, roomId: memberRoomId, targetUserId: userId, type: AdminActionType.Warn },
           { actorUserId: userId, roomId: memberRoomId, targetUserId: otherUserId, type: AdminActionType.Warn },
@@ -338,24 +338,21 @@ describe(deleteAccountHandler, () => {
     await expect(readBlobNamesUnder(StorageBucket.GenshinAssets, `${userId}/`)).resolves.toStrictEqual([]);
     await expect(readBlobNamesUnder(StorageBucket.ClickerAssets, `${userId}/`)).resolves.toStrictEqual([]);
 
-    // The moderation record that names the account went with the account's row.
-    // The account's activity on a resource it does not own is kept.
-    // Its author is cleared, since the trail outlives the person who wrote it
+    // The moderation record that named the account is kept with its target cleared. The account's own action in the
+    // Room is kept with its author cleared, since the trail outlives the person who wrote it
     await expect(
       mockDb
-        .select({ id: moderationLogsInMessage.id })
+        .select({ targetUserId: moderationLogsInMessage.targetUserId })
         .from(moderationLogsInMessage)
-        .where(eq(moderationLogsInMessage.targetUserId, userId)),
-    ).resolves.toStrictEqual([]);
+        .where(eq(moderationLogsInMessage.actorUserId, otherUserId)),
+    ).resolves.toStrictEqual([{ targetUserId: null }]);
     await expect(
       mockDb
-        .select({
-          actorUserId: moderationLogsInMessage.actorUserId,
-          targetUserId: moderationLogsInMessage.targetUserId,
-        })
+        .select({ actorUserId: moderationLogsInMessage.actorUserId })
         .from(moderationLogsInMessage)
-        .where(eq(moderationLogsInMessage.roomId, memberRoomId)),
-    ).resolves.toStrictEqual([{ actorUserId: null, targetUserId: otherUserId }]);
+        .where(eq(moderationLogsInMessage.targetUserId, otherUserId)),
+    ).resolves.toStrictEqual([{ actorUserId: null }]);
+    // The account's activity on a resource it does not own is kept
     await expect(
       mockDb
         .select({ userId: resourceActivitiesInResource.userId })

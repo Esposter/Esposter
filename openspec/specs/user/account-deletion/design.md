@@ -56,7 +56,7 @@ The order is the mechanism. The user row goes last because its cascade removes t
 7. **User object prefixes.** `deleteUserDirectories` removes everything under `{userId}/` in `genshin-assets`, `public-user-assets`, `user-assets` and `clicker-assets`. It is a prefix delete that lists keys in pages and deletes them in batches of up to a thousand, and an empty prefix counts as done. The clicker and user-assets buckets each hold the person's save under the prefix.
 8. **Export archives.** `deleteAccountDataExportArchives` reads the object key of each `dataExports` row the account owns. It skips a row that names no object, which is a queued export with no archive yet, and deletes the named objects in `user-assets` through `deleteBlobs`. The archive is named by its export id under `exports/` and sits under no user prefix, so its row is the only way to find it. An archive an earlier attempt already removed counts as done.
 9. **Moderation actors.** `clearAccountModerationActor` sets the account's `actorUserId` to null on every moderation log row it took as a moderator, in every room, so each room keeps the record without the person's name. It is one D1 update served by the actor index, and a replay finds no rows left to blank.
-10. **User row.** `eraseAccountUserRow` deletes the user row and nothing else. The cascade removes the person's likes, posts and their replies, and each removed row moves the counts it feeds through the trigger on its table, so the counts and the stored rankings are left at their recomputation with no recount or ranking statement of the job's own.
+10. **User row.** `eraseAccountUserRow` deletes the user row and nothing else. The cascade removes the person's likes, posts and their replies, and each removed row moves the counts it feeds through the trigger on its table, so the counts and the stored rankings are left at their recomputation with no recount or ranking statement of the job's own. The same delete sets the target of each kept moderation record that names the person to null, through its foreign key (see Decisions).
 
 A profile image's presigned upload URL outlives the request that minted it, so an image can land in `public-user-assets` after the sweep has passed. The landing's object-create notification sends it to the `DeleteOrphanedProfileImage` queue, and `deleteOrphanedProfileImageHandler` deletes it when the account row is gone or carries `deletionRequestedAt`, and keeps it for an account in use. It is the one reader of the marker outside the mutation.
 
@@ -84,7 +84,9 @@ Every step treats an already-gone target as done. A missing object's delete coun
 
 **Resources go through the purge that exists.** `purgeResource` already deletes a resource's objects and ledger rows, then the row, in a safe order, so each owned resource is passed to it.
 
-**The foreign keys cascade.** Each reference to a user or a room is a foreign key with its cascade, so deleting the row removes what references it, and no step deletes accounts or rooms' dependent rows by hand.
+**The foreign keys remove or clear.** A reference to a user or a room is a foreign key whose action follows what the referencing row is to the domain. A row that belongs to the person or the room cascades with it, so deleting the row removes it. A moderation record kept as the audit trail sets its reference to null. No step deletes accounts or rooms' dependent rows by hand.
+
+**A kept record clears the name of the person it names.** A moderation record in another person's room that names the account as its target is kept, so its reference is set to null rather than left holding the id. An id with no account behind it would be a name in every room's log that nothing could resolve. The moderator side already avoids that by clearing its actor the same way (step 9).
 
 **Counts move with the rows the cascade removes, and the row goes in one statement.** The erasure is one delete of the user row, and each removed like or post moves the count it feeds through its trigger, so no recount runs before or after it. The stored ranking is a generated column of its count, so it follows the count with no write of its own.
 
@@ -99,31 +101,32 @@ Every step treats an already-gone target as done. A missing object's delete coun
 ## Limits the spec states
 
 - The sweep finds a person's rooms through their memberships, so a message they wrote in a room they have since left stays attributed to them. Their scheduled messages are the exception, since the index names them whatever room they are in.
-- Moderation records in other people's rooms where the user is the moderator, and resource activity on resources the user does not own, are kept as the platform's audit trail, with the moderator's id set to null by the sweep. Moderation records that name the user as target go with the account. Whether that retention is lawful is an owner decision.
+- Moderation records in other people's rooms where the user is the moderator, and resource activity on resources the user does not own, are kept as the platform's audit trail, with the moderator's id set to null by the sweep. Moderation records in other people's rooms that name the user as target are kept too, with the target set to null by the foreign key, as the spec states. Whether that retention is lawful is an owner decision.
 - A like the erased person changes while the erase runs is removed at the value it holds when the cascade reaches it, and its trigger moves the count by that value, so the count stays at its recomputation.
 
 ## Key files
 
-| Path                                                               | Role                                                                                                                           |
-| :----------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web/server/trpc/routers/user.ts`                             | The `deleteAccount` mutation                                                                                                   |
-| `apps/web/server/services/user/deleteAccountSessions.ts`           | Ends the account's sessions; their sockets close with their rows                                                               |
-| `apps/web/app/components/User/DeleteAccountCard/Index.vue`         | The Delete account card and its typed confirmation                                                                             |
-| `apps/web/app/components/Ui/ConfirmDialog.vue`                     | The confirmation dialog that gates on the typed name                                                                           |
-| `apps/web/app/services/user/settings/AccountDeletionKeptItems.ts`  | The kept list the confirmation names                                                                                           |
-| `packages/db-schema/src/schema/auth/usersInAuth.ts`                | The `deletionRequestedAt` marker                                                                                               |
-| `packages/db-schema/src/schema/auth/accountsInAuth.ts`             | The `accounts` foreign key, cascading                                                                                          |
-| `packages/db-schema/src/models/queue/DeleteAccountQueueMessage.ts` | The job's message, parsed on receipt                                                                                           |
-| `packages/db-schema/src/services/queue/QueueJobMaxRetriesMap.ts`   | The retry count per job, `DeleteAccount` among them                                                                            |
-| `apps/jobs/src/handlers/deleteAccountHandler.ts`                   | The sweep, in order                                                                                                            |
-| `apps/jobs/src/services/account/`                                  | One service per step                                                                                                           |
-| `apps/jobs/src/services/account/clearAccountModerationActor.ts`    | Blanks the moderator id on the account's moderation log rows                                                                   |
-| `apps/jobs/src/services/account/eraseAccountUserRow.ts`            | Deletes the user row; the cascade moves each count through its trigger                                                         |
-| `apps/jobs/src/handlers/deleteOrphanedProfileImageHandler.ts`      | Removes a profile image that lands after the sweep                                                                             |
-| `apps/realtime/src/durableObjects/RoomObject.ts`                   | The room object: `deleteAll`, `deleteUserReactions` and the reaction rule it shares with a member's own take-back, the erasure |
-| `packages/db/src/services/storage/listChargedBlobsByUser.ts`       | Reads the account's storage ledger rows                                                                                        |
-| `packages/db/src/services/storage/deleteStorageBlobs.ts`           | Removes charged objects and releases their charge                                                                              |
-| `packages/db/src/services/storage/deleteUserDirectories.ts`        | The `{userId}/` prefix sweep                                                                                                   |
-| `packages/db/src/services/storage/deleteBlobs.ts`                  | Removes named objects, counting a missing one as done                                                                          |
-| `packages/db/src/services/resource/purgeResource.ts`               | The purge each owned resource goes through                                                                                     |
-| `apps/web/server/trpc/routers/message/emoji.ts`                    | The emoji router, which applies the same reaction rule                                                                         |
+| Path                                                                     | Role                                                                                                                           |
+| :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web/server/trpc/routers/user.ts`                                   | The `deleteAccount` mutation                                                                                                   |
+| `apps/web/server/services/user/deleteAccountSessions.ts`                 | Ends the account's sessions; their sockets close with their rows                                                               |
+| `apps/web/app/components/User/DeleteAccountCard/Index.vue`               | The Delete account card and its typed confirmation                                                                             |
+| `apps/web/app/components/Ui/ConfirmDialog.vue`                           | The confirmation dialog that gates on the typed name                                                                           |
+| `apps/web/app/services/user/settings/AccountDeletionKeptItems.ts`        | The kept list the confirmation names                                                                                           |
+| `packages/db-schema/src/schema/auth/usersInAuth.ts`                      | The `deletionRequestedAt` marker                                                                                               |
+| `packages/db-schema/src/services/message/createRoomTargetUserColumns.ts` | The moderation records' target, a foreign key set to null when the account row is deleted                                      |
+| `packages/db-schema/src/schema/auth/accountsInAuth.ts`                   | The `accounts` foreign key, cascading                                                                                          |
+| `packages/db-schema/src/models/queue/DeleteAccountQueueMessage.ts`       | The job's message, parsed on receipt                                                                                           |
+| `packages/db-schema/src/services/queue/QueueJobMaxRetriesMap.ts`         | The retry count per job, `DeleteAccount` among them                                                                            |
+| `apps/jobs/src/handlers/deleteAccountHandler.ts`                         | The sweep, in order                                                                                                            |
+| `apps/jobs/src/services/account/`                                        | One service per step                                                                                                           |
+| `apps/jobs/src/services/account/clearAccountModerationActor.ts`          | Blanks the moderator id on the account's moderation log rows                                                                   |
+| `apps/jobs/src/services/account/eraseAccountUserRow.ts`                  | Deletes the user row; the cascade moves each count through its trigger                                                         |
+| `apps/jobs/src/handlers/deleteOrphanedProfileImageHandler.ts`            | Removes a profile image that lands after the sweep                                                                             |
+| `apps/realtime/src/durableObjects/RoomObject.ts`                         | The room object: `deleteAll`, `deleteUserReactions` and the reaction rule it shares with a member's own take-back, the erasure |
+| `packages/db/src/services/storage/listChargedBlobsByUser.ts`             | Reads the account's storage ledger rows                                                                                        |
+| `packages/db/src/services/storage/deleteStorageBlobs.ts`                 | Removes charged objects and releases their charge                                                                              |
+| `packages/db/src/services/storage/deleteUserDirectories.ts`              | The `{userId}/` prefix sweep                                                                                                   |
+| `packages/db/src/services/storage/deleteBlobs.ts`                        | Removes named objects, counting a missing one as done                                                                          |
+| `packages/db/src/services/resource/purgeResource.ts`                     | The purge each owned resource goes through                                                                                     |
+| `apps/web/server/trpc/routers/message/emoji.ts`                          | The emoji router, which applies the same reaction rule                                                                         |

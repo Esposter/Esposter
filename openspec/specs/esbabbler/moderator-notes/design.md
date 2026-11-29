@@ -17,7 +17,7 @@ Room deletion removes a room's notes by cascade from the room row.
 
 ## Data model
 
-SQLite table `moderationNotes` in core: `roomId` and `targetUserId` are foreign keys that cascade from the room and the member's account, `actorUserId` is set to null when the moderator's account is deleted, and `note` is bounded by `MODERATION_NOTE_MAX_LENGTH`, declared in `packages/db-schema/src/services/message/constants.ts`. One index over room, target and creation time serves both the newest-first page and the count. There is no edit or delete.
+SQLite table `moderationNotes` in core: `roomId` is a foreign key that cascades from the room, `targetUserId` is set to null when the member's account is deleted and `actorUserId` when the moderator's is, and `note` is bounded by `MODERATION_NOTE_MAX_LENGTH`, declared in `packages/db-schema/src/services/message/constants.ts`. One index over room, target and creation time serves both the newest-first page and the count. There is no edit or delete. A note whose target's account is gone is kept, but no read has a target to name, so no procedure returns it.
 
 ## Procedures
 
