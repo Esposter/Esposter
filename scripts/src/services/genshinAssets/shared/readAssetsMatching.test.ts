@@ -1,8 +1,6 @@
 import { readAssetsMatching } from "#src/services/genshinAssets/shared/readAssetsMatching";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { setupIndexFixture } from "#src/services/genshinAssets/shared/setupIndexFixture.test";
+import { describe, expect, test } from "vitest";
 
 describe(readAssetsMatching, () => {
   const FIXTURE_LINES = [
@@ -10,24 +8,13 @@ describe(readAssetsMatching, () => {
     "Eff_Water_Ripple_04\tMesh\t00/00000891.blk\t42\t1",
     "Eff_Cast_01\tMesh\t00/00000891.blk\t43\t1",
   ];
-  let directory = "";
-  let indexPath = "";
-
-  beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), "index-find-"));
-    indexPath = join(directory, "index.tsv");
-    await writeFile(indexPath, `${FIXTURE_LINES.join("\n")}\n`);
-  });
-
-  afterAll(async () => {
-    await rm(directory, { force: true, recursive: true });
-  });
+  const getIndexPath = setupIndexFixture("index-find-", FIXTURE_LINES);
 
   test("a name pattern prints each index row's type, block and path ID", async () => {
     expect.hasAssertions();
 
     await expect(
-      readAssetsMatching(/^Eff_Water_Ripple_/u, { indexCommand: "tool map", indexPath }),
+      readAssetsMatching(/^Eff_Water_Ripple_/u, { indexCommand: "", indexPath: getIndexPath() }),
     ).resolves.toStrictEqual([
       {
         block: "00/00000890.blk",

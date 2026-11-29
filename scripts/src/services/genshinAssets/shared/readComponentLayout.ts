@@ -8,7 +8,7 @@ import { readSceneLayout } from "#src/services/genshinAssets/shared/readSceneLay
 import { withFinalizerAsync } from "@esposter/shared";
 
 // The layout reads still in flight, by component. A component's fit starts several reads at once, each needing the
-// Layout first, and Windrise's dumps are about 190,000 files, so they share one read rather than parsing them four
+// Layout first, and Windrise's dumps hold many files, so they share one read rather than parsing them four
 // Times at once. The entry is dropped as the read settles, so no layout outlives the readers holding it
 const componentPendingLayoutMap = new Map<DerivedAssetComponent, Promise<SceneLayout>>();
 

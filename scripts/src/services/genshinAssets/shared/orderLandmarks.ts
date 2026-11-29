@@ -7,4 +7,7 @@ import { compareText } from "@esposter/shared";
 // Two writers would move each other's landmarks on every run.
 // Sorted by this key, the file is the same whichever writer ran last.
 export const orderLandmarks = <T extends { id: string }>(landmarks: readonly T[]): T[] =>
-  landmarks.toSorted((left, right) => compareNaturally(left.id, right.id) || compareText(left.id, right.id));
+  landmarks.toSorted(
+    (firstLandmark, secondLandmark) =>
+      compareNaturally(firstLandmark.id, secondLandmark.id) || compareText(firstLandmark.id, secondLandmark.id),
+  );
