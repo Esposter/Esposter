@@ -23,7 +23,7 @@ describe(useTypingEvents, () => {
   test("does not remove a typist after its scope is disposed", async () => {
     expect.hasAssertions();
 
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
     const roomId = v7();
     const userId = v7();
     setRouteId(roomId);

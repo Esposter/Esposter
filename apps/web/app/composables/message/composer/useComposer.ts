@@ -16,7 +16,7 @@ import { MessageType } from "@esposter/db-schema";
 
 // Everything a composer needs that does not depend on which composer it is — the room's and the thread pane's
 // Differ only in their target, the room's extra slash-command extension, and the header above the editor
-export const useComposer = async (target: MaybeRefOrGetter<ComposerTarget>) => {
+export const useComposer = async (target: () => ComposerTarget) => {
   const dataStore = useDataStore();
   const { items } = storeToRefs(dataStore);
   const { sendMessage } = dataStore;
@@ -28,7 +28,7 @@ export const useComposer = async (target: MaybeRefOrGetter<ComposerTarget>) => {
   const { getComposerFiles } = uploadFileStore;
   const replyStore = useReplyStore();
   const { replyToId } = storeToRefs(replyStore);
-  const uploadFiles = useUploadFiles(() => toValue(target));
+  const uploadFiles = useUploadFiles(target);
   // One send for both composers: the room's own, and the thread pane's, which differ only in whose text and
   // Attachments they take and in what the reply points at. A pane send always replies to the thread root — that
   // Is what puts it in the thread rather than merely in the room — where the room composer replies to whatever
@@ -48,8 +48,8 @@ export const useComposer = async (target: MaybeRefOrGetter<ComposerTarget>) => {
   };
   // A thread pane's composer edits its thread's replies, and the room's composer the room's messages
   const keyboardExtension = await useKeyboardShortcutsExtension(
-    (editor) => sendComposerMessage(editor, toValue(target)),
-    () => (toValue(target).threadRootId ? threadMessages.value : items.value),
+    (editor) => sendComposerMessage(editor, target()),
+    () => (target().threadRootId ? threadMessages.value : items.value),
   );
   const extensions = [
     keyboardExtension,

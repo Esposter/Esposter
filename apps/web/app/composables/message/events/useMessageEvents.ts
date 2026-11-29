@@ -13,17 +13,17 @@ export const useMessageEvents = () => {
   onScopeDispose(
     onRoomEvent(
       "createMessage",
-      getSynchronizedFunction((data, roomId) =>
+      getSynchronizedFunction((newMessages, roomId) =>
         getResultAsync(async () => {
           // A member who joined in a previous session fires no onJoinRoom, so their data is loaded here for
           // The author info a new message needs
-          const userIds = getDistinctIds(data.map(({ userId }) => userId));
+          const userIds = getDistinctIds(newMessages.map(({ userId }) => userId));
           // A failed lookup only leaves its author unnamed, so the messages still land
           if (userIds.length > 0)
             await getResultAsync(() => readUsersByIds(roomId, userIds)).match(noop, console.error);
           // Each message is its own unit: one whose Create hooks reject stays out of the list and is logged, and the
           // Rest of the batch still lands behind it
-          for (const newMessage of data)
+          for (const newMessage of newMessages)
             // oxlint-disable-next-line no-await-in-loop -- Order is the contract: messages enter the list in order
             await getResultAsync(() => storeCreateMessage({ ...newMessage, roomId })).match(noop, console.error);
         }).match(noop, console.error),

@@ -16,7 +16,7 @@ import { Extension } from "@tiptap/vue-3";
 // The same reason: ArrowUp edits the last own message of the conversation the composer is in, not the room's
 export const useKeyboardShortcutsExtension = async (
   send: (editor: Editor) => Promisable<void>,
-  messages: MaybeRefOrGetter<readonly ClientMessage[]>,
+  messages: () => readonly ClientMessage[],
 ) => {
   const messageStore = useMessageStore();
   const { editingMessageId } = storeToRefs(messageStore);
@@ -28,7 +28,7 @@ export const useKeyboardShortcutsExtension = async (
           if (!EMPTY_TEXT_REGEX.test(this.editor.getText())) return false;
           const userId = session.value?.user.id;
           if (!userId) return false;
-          const lastOwnMessage = toValue(messages)
+          const lastOwnMessage = messages()
             .toSorted((firstMessage, secondMessage) => compareCreatedAt(secondMessage, firstMessage))
             .find(
               ({ deletedAt, type, userId: messageUserId }) =>

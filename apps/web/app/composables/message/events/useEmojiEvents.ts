@@ -6,13 +6,12 @@ export const useEmojiEvents = () => {
   const { storeEmoji } = emojiStore;
   const connectionStore = useConnectionStore();
   const { onRoomEvent } = connectionStore;
-
-  // A removal is an update too, since the room sends the row with no reactor at its version
   onScopeDispose(
     onRoomEvent("createEmoji", (newEmoji, roomId) => {
       storeEmoji(roomId, newEmoji);
     }),
   );
+  // A removal is an update too, since the room sends the row with no reactor at its version
   onScopeDispose(
     onRoomEvent("updateEmoji", (updatedEmoji, roomId) => {
       storeEmoji(roomId, updatedEmoji);

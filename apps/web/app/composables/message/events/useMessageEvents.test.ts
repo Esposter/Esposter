@@ -1,4 +1,6 @@
 // @vitest-environment nuxt
+import type { EffectScope } from "vue";
+
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { useMessageEvents } from "#src/composables/message/events/useMessageEvents";
 import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
@@ -9,7 +11,7 @@ import { useConnectionStore } from "#src/store/realtime/connection";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(
   import("#src/services/realtime/openRealtimeSocket"),
@@ -18,6 +20,31 @@ vi.mock(
 
 describe(useMessageEvents, () => {
   const { trpcMsw } = setupMswTrpc();
+  let scope: EffectScope;
+
+  beforeEach(() => {
+    scope = effectScope();
+  });
+
+  afterEach(() => {
+    scope.stop();
+  });
+
+  // Runs useMessageEvents in the scope and opens the room's socket, answering the frame handler it was opened with
+  const openRoomFrameHandler = async (roomId: string) => {
+    scope.run(() => {
+      useMessageEvents();
+    });
+    const connectionStore = useConnectionStore();
+    const { openRoom } = connectionStore;
+    await openRoom(
+      roomId,
+      () => undefined,
+      () => undefined,
+    );
+    const [, onFrame] = getLastOpenRealtimeSocketCall();
+    return onFrame;
+  };
 
   // A message's id is only the room's own, so a frame lands in the room its socket was opened for, never another
   test("files a created message under the room its socket was opened for, by its integer id", async () => {
@@ -26,20 +53,9 @@ describe(useMessageEvents, () => {
     const roomId = v7();
     const otherRoomId = v7();
     const messageId = 1;
-    const scope = effectScope();
-    scope.run(() => {
-      useMessageEvents();
-    });
-    const connectionStore = useConnectionStore();
-    const { openRoom } = connectionStore;
+    const onFrame = await openRoomFrameHandler(otherRoomId);
     const dataStore = useDataStore();
     const { getSlice } = dataStore;
-    await openRoom(
-      otherRoomId,
-      () => undefined,
-      () => undefined,
-    );
-    const [, onFrame] = getLastOpenRealtimeSocketCall();
 
     onFrame?.(JSON.stringify({ data: [createRoomMessage({ id: messageId })], type: "createMessage" }));
     await flushPromises();
@@ -48,7 +64,6 @@ describe(useMessageEvents, () => {
     expect(getSlice(otherRoomId).items.value.map(({ id, roomId: messageRoomId }) => [id, messageRoomId])).toStrictEqual(
       [[messageId, otherRoomId]],
     );
-    scope.stop();
   });
 
   test("removes a deleted message from the room its socket was opened for", async () => {
@@ -56,20 +71,9 @@ describe(useMessageEvents, () => {
 
     const roomId = v7();
     const messageId = 1;
-    const scope = effectScope();
-    scope.run(() => {
-      useMessageEvents();
-    });
-    const connectionStore = useConnectionStore();
-    const { openRoom } = connectionStore;
+    const onFrame = await openRoomFrameHandler(roomId);
     const dataStore = useDataStore();
     const { getSlice } = dataStore;
-    await openRoom(
-      roomId,
-      () => undefined,
-      () => undefined,
-    );
-    const [, onFrame] = getLastOpenRealtimeSocketCall();
     onFrame?.(JSON.stringify({ data: [createRoomMessage({ id: messageId })], type: "createMessage" }));
     await flushPromises();
 
@@ -83,7 +87,6 @@ describe(useMessageEvents, () => {
     await flushPromises();
 
     expect(getSlice(roomId).items.value).toHaveLength(0);
-    scope.stop();
   });
 
   // The author is not a member the room has returned, so the frame's author lookup reaches the room and fails. A failed
@@ -96,26 +99,14 @@ describe(useMessageEvents, () => {
     trpcMsw.room.readUsersByIds.query(() => {
       throw TEST_TRPC_ERROR;
     });
-    const scope = effectScope();
-    scope.run(() => {
-      useMessageEvents();
-    });
-    const connectionStore = useConnectionStore();
-    const { openRoom } = connectionStore;
+    const onFrame = await openRoomFrameHandler(roomId);
     const dataStore = useDataStore();
     const { getSlice } = dataStore;
-    await openRoom(
-      roomId,
-      () => undefined,
-      () => undefined,
-    );
-    const [, onFrame] = getLastOpenRealtimeSocketCall();
     onFrame?.(
       JSON.stringify({ data: [{ ...createRoomMessage({ id: messageId }), userId: v7() }], type: "createMessage" }),
     );
     await waitForSynchronizedFunctions();
 
     expect(getSlice(roomId).items.value.map(({ id }) => id)).toStrictEqual([messageId]);
-    scope.stop();
   });
 });
