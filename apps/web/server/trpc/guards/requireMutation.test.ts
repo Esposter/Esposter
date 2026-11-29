@@ -16,26 +16,16 @@ describe(requireMutation, () => {
     expect(returnedResult).toBe(result);
   });
 
-  test("throws TRPCError with code BAD_REQUEST when result is undefined (default)", () => {
+  test.each([
+    { code: undefined, expectedCode: "BAD_REQUEST" },
+    { code: "NOT_FOUND", expectedCode: "NOT_FOUND" },
+  ] as const)("throws TRPCError with code $expectedCode when result is undefined", ({ code, expectedCode }) => {
     expect.hasAssertions();
 
     getResult(() => {
-      requireMutation(undefined, Operation.Create, name, "-1");
+      requireMutation(undefined, Operation.Create, name, "-1", code);
     }).match(noop, (error) => {
-      expect((error as TRPCError).code).toBe("BAD_REQUEST");
-      expect(error).toMatchInlineSnapshot(
-        `[TRPCError: ${new InvalidOperationError(Operation.Create, name, "-1").message}]`,
-      );
-    });
-  });
-
-  test("throws TRPCError with code NOT_FOUND when result is undefined and code param is NOT_FOUND", () => {
-    expect.hasAssertions();
-
-    getResult(() => {
-      requireMutation(undefined, Operation.Create, name, "-1", "NOT_FOUND");
-    }).match(noop, (error) => {
-      expect((error as TRPCError).code).toBe("NOT_FOUND");
+      expect((error as TRPCError).code).toBe(expectedCode);
       expect(error).toMatchInlineSnapshot(
         `[TRPCError: ${new InvalidOperationError(Operation.Create, name, "-1").message}]`,
       );

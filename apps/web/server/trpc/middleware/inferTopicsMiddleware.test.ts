@@ -42,6 +42,9 @@ const readUser = ({ ctx, input }: { ctx: Pick<Context, "db">; input: string }) =
 const renameUser = async ({ ctx, input }: { ctx: Pick<Context, "db">; input: z.output<typeof renameInputSchema> }) =>
   (await ctx.db.update(usersInAuth).set({ name: input.name }).where(eq(usersInAuth.id, input.id)).returning())[0];
 
+const getTopicNames = (responseHeaders: Headers, path: string) =>
+  readTopicsHeader(responseHeaders, path).flatMap(({ topics }) => topics.map(({ topic }) => topic));
+
 const testRouter = router({
   confirmUpload: publicProcedure.input(userInputSchema).mutation<void>(({ input }) => {
     confirmBlobUpload(StorageBucket.UserAssets, input);
@@ -113,6 +116,10 @@ describe("inferTopicsMiddleware", () => {
   const userTable = getTableName(usersInAuth);
   const usersToRoomTable = getTableName(usersToRoomsInMessage);
   const userAssetsRootTopic = getBlobTopic(getStorageBucketBindingName(StorageBucket.UserAssets), "");
+  const getRenamedUserTopics = (userId: string) => [
+    { columns: ["name", "updatedAt", "version"], topic: `${userTable}:*` },
+    { columns: ["name", "updatedAt", "version"], topic: `${userTable}:id=${userId}` },
+  ];
   // The router reads its bucket through getBucket, which the fixture's record serves, so no getter is taken here
   setupMockStorageBucket(StorageBucket.UserAssets);
 
@@ -129,9 +136,7 @@ describe("inferTopicsMiddleware", () => {
     const { user } = await createMockAuthSession(context.db);
     await createTestCaller(context).readUser(user.id);
 
-    expect(
-      readTopicsHeader(context.responseHeaders, "readUser").flatMap(({ topics }) => topics.map(({ topic }) => topic)),
-    ).toStrictEqual([`${userTable}:id=${user.id}`]);
+    expect(getTopicNames(context.responseHeaders, "readUser")).toStrictEqual([`${userTable}:id=${user.id}`]);
   });
 
   // A mutation publishes what its writes changed: the table, and each row's scope values from the rows it returned
@@ -142,10 +147,7 @@ describe("inferTopicsMiddleware", () => {
     const { user } = await createMockAuthSession(context.db);
     await createTestCaller(context).renameUser({ id: user.id, name: "renamed" });
 
-    expect(MockPublishedTopics).toStrictEqual([
-      { columns: ["name", "updatedAt", "version"], topic: `${userTable}:*` },
-      { columns: ["name", "updatedAt", "version"], topic: `${userTable}:id=${user.id}` },
-    ]);
+    expect(MockPublishedTopics).toStrictEqual(getRenamedUserTopics(user.id));
   });
 
   // A mutation names each row it changed by its key and version, so its answer settles the entry the write made at that
@@ -278,10 +280,7 @@ describe("inferTopicsMiddleware", () => {
       createTestCaller(context).renameThenFail({ id: user.id, name: "refused" }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: Rename refused]`);
 
-    expect(MockPublishedTopics).toStrictEqual([
-      { columns: ["name", "updatedAt", "version"], topic: `${userTable}:*` },
-      { columns: ["name", "updatedAt", "version"], topic: `${userTable}:id=${user.id}` },
-    ]);
+    expect(MockPublishedTopics).toStrictEqual(getRenamedUserTopics(user.id));
   });
 
   // A blob a failed mutation wrote is published too, for the same reason as a row it wrote
@@ -293,10 +292,12 @@ describe("inferTopicsMiddleware", () => {
       createTestCaller(await createMockContext()).putBlobThenFail(key),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: Write refused]`);
 
-    expect(getMockPublishedTopics()).toContain(`USER_ASSETS:${key}`);
+    expect(getMockPublishedTopics()).toContain(
+      getBlobTopic(getStorageBucketBindingName(StorageBucket.UserAssets), key),
+    );
   });
 
-  // A read under the budget names each row it read, as it always has
+  // A read under the budget names each row it read
   test("names each row a read under the budget read, unchanged", async () => {
     expect.hasAssertions();
 
@@ -305,11 +306,9 @@ describe("inferTopicsMiddleware", () => {
     const secondUserId = v7();
     await createTestCaller(context).readNamesByIds([firstUserId, secondUserId]);
 
-    expect(
-      readTopicsHeader(context.responseHeaders, "readNamesByIds").flatMap(({ topics }) =>
-        topics.map(({ topic }) => topic),
-      ),
-    ).toStrictEqual([`${userTable}:id=${firstUserId}`, `${userTable}:id=${secondUserId}`].toSorted());
+    expect(getTopicNames(context.responseHeaders, "readNamesByIds")).toStrictEqual(
+      [`${userTable}:id=${firstUserId}`, `${userTable}:id=${secondUserId}`].toSorted(),
+    );
   });
 
   // A list past the budget names no row of its own: its table's row topics collapse to the table-wide topic, which
@@ -321,11 +320,7 @@ describe("inferTopicsMiddleware", () => {
     const ids = Array.from({ length: MAX_READ_TOPICS + 1 }, () => v7());
     await createTestCaller(context).readNamesByIds(ids);
 
-    expect(
-      readTopicsHeader(context.responseHeaders, "readNamesByIds").flatMap(({ topics }) =>
-        topics.map(({ topic }) => topic),
-      ),
-    ).toStrictEqual([`${userTable}:*`]);
+    expect(getTopicNames(context.responseHeaders, "readNamesByIds")).toStrictEqual([`${userTable}:*`]);
   });
 
   // Two lists in one `and` count together, so each can be under the budget and the pair still past it
@@ -338,11 +333,7 @@ describe("inferTopicsMiddleware", () => {
     const otherIds = Array.from({ length: halfLength }, () => v7());
     await createTestCaller(context).readNamesInBothLists({ ids, otherIds });
 
-    expect(
-      readTopicsHeader(context.responseHeaders, "readNamesInBothLists").flatMap(({ topics }) =>
-        topics.map(({ topic }) => topic),
-      ),
-    ).toStrictEqual([`${userTable}:*`]);
+    expect(getTopicNames(context.responseHeaders, "readNamesInBothLists")).toStrictEqual([`${userTable}:*`]);
   });
 
   // A join returns a row per membership, and each row names the room its membership is in. A join past the budget's
@@ -365,11 +356,10 @@ describe("inferTopicsMiddleware", () => {
     );
     await createTestCaller(context).readRoomsOf(user.id);
 
-    expect(
-      readTopicsHeader(context.responseHeaders, "readRoomsOf").flatMap(({ topics }) =>
-        topics.map(({ topic }) => topic),
-      ),
-    ).toStrictEqual([`${roomTable}:*`, `${usersToRoomTable}:*`]);
+    expect(getTopicNames(context.responseHeaders, "readRoomsOf")).toStrictEqual([
+      `${roomTable}:*`,
+      `${usersToRoomTable}:*`,
+    ]);
   });
 
   // A read names one topic per room it reads, each the room's own messages. Past the header's budget those collapse to
@@ -381,11 +371,7 @@ describe("inferTopicsMiddleware", () => {
     const context = await createMockContext();
     await createTestCaller(context).readRoomMessages(Array.from({ length: MAX_READ_TOPICS + 1 }, () => v7()));
 
-    expect(
-      readTopicsHeader(context.responseHeaders, "readRoomMessages").flatMap(({ topics }) =>
-        topics.map(({ topic }) => topic),
-      ),
-    ).toStrictEqual(["room/*:messages:*"]);
+    expect(getTopicNames(context.responseHeaders, "readRoomMessages")).toStrictEqual(["room/*:messages:*"]);
   });
 
   // A write to a row a collapsed read does not name wakes the read through its table's topic, which the write publishes
@@ -415,9 +401,7 @@ describe("inferTopicsMiddleware", () => {
     const context = await createMockContext();
     await createTestCaller(context).readBlobs(Array.from({ length: MAX_READ_TOPICS + 1 }, () => v7()));
 
-    expect(
-      readTopicsHeader(context.responseHeaders, "readBlobs").flatMap(({ topics }) => topics.map(({ topic }) => topic)),
-    ).toStrictEqual([userAssetsRootTopic]);
+    expect(getTopicNames(context.responseHeaders, "readBlobs")).toStrictEqual([userAssetsRootTopic]);
   });
 
   // The root is published by a write to any key of the bucket, so a collapsed read is woken by a write to a key it did

@@ -16,6 +16,9 @@ vi.mock(import("#shared/util/environment/constants"), async (importOriginal) => 
   IS_PRODUCTION: true,
 }));
 
+const createLimit = (outcome: RateLimitOutcome) =>
+  vi.fn<(options: RateLimitOptions) => Promise<RateLimitOutcome>>().mockResolvedValue(outcome);
+
 describe(getRateLimitedMiddleware, () => {
   const testRouter = router({
     ping: publicProcedure.use(getRateLimitedMiddleware(RateLimiterType.Standard)).query<boolean>(() => true),
@@ -38,9 +41,7 @@ describe(getRateLimitedMiddleware, () => {
   test("refuses an authed caller whose key the binding has spent", async () => {
     expect.hasAssertions();
 
-    const limit = vi
-      .fn<(options: RateLimitOptions) => Promise<RateLimitOutcome>>()
-      .mockResolvedValue({ success: false });
+    const limit = createLimit({ success: false });
     env.RATE_LIMITER_STANDARD = { limit };
 
     await expect(caller.ping()).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: TOO_MANY_REQUESTS]`);
@@ -51,9 +52,7 @@ describe(getRateLimitedMiddleware, () => {
   test("passes an authed caller whose key the binding still has budget for", async () => {
     expect.hasAssertions();
 
-    const limit = vi
-      .fn<(options: RateLimitOptions) => Promise<RateLimitOutcome>>()
-      .mockResolvedValue({ success: true });
+    const limit = createLimit({ success: true });
     env.RATE_LIMITER_STANDARD = { limit };
 
     await expect(caller.ping()).resolves.toBe(true);
@@ -64,9 +63,7 @@ describe(getRateLimitedMiddleware, () => {
   test("keys an anonymous caller on its procedure path and address", async () => {
     expect.hasAssertions();
 
-    const limit = vi
-      .fn<(options: RateLimitOptions) => Promise<RateLimitOutcome>>()
-      .mockResolvedValue({ success: true });
+    const limit = createLimit({ success: true });
     env.RATE_LIMITER_STANDARD = { limit };
     const anonymousContext = await createMockContext(null);
 
@@ -78,9 +75,7 @@ describe(getRateLimitedMiddleware, () => {
   test("bypasses an anonymous caller with no resolvable address", async () => {
     expect.hasAssertions();
 
-    const limit = vi
-      .fn<(options: RateLimitOptions) => Promise<RateLimitOutcome>>()
-      .mockResolvedValue({ success: false });
+    const limit = createLimit({ success: false });
     env.RATE_LIMITER_STANDARD = { limit };
     vi.spyOn(console, "warn").mockImplementation(noop);
     const anonymousContext = await createMockContext(null);
@@ -95,9 +90,7 @@ describe(getRateLimitedMiddleware, () => {
     expect.hasAssertions();
 
     const { user } = getMockSession();
-    const limit = vi
-      .fn<(options: RateLimitOptions) => Promise<RateLimitOutcome>>()
-      .mockResolvedValue({ success: true });
+    const limit = createLimit({ success: true });
     env.RATE_LIMITER_STANDARD = { limit };
 
     const agentContext = await createMockContext({ session: getAgentSession(user, ""), user });

@@ -53,10 +53,10 @@ export const inferTopicsMiddleware = t.middleware(async ({ ctx, meta, next, path
       );
   }
   // A mutation that succeeds names each row it changed by its key and the version the write left it at, so its answer
-  // Settles The entry the client made for that write at those versions. A write that changed more rows than
-  // MAX_WRITE_ROW_VERSIONS names None of them, so the header never grows with a bulk write: its entry drops on the
-  // Answer, and its rows come back through the Topic refetch the publish below wakes. A failed mutation names none: its
-  // Entry drops, and a write that landed before the failure Is published below
+  // Settles the entry the client made for that write at those versions. A write that changed more rows than
+  // MAX_WRITE_ROW_VERSIONS names none of them, so the header never grows with a bulk write: its entry drops on the
+  // Answer, and its rows come back through the topic refetch the publish below wakes. A failed mutation names none: its
+  // Entry drops, and a write that landed before the failure is published below
   if (type === "mutation" && result.ok) {
     const rowVersions = getWriteRowVersions(recorded.statements);
     if (rowVersions.length <= MAX_WRITE_ROW_VERSIONS)
@@ -64,7 +64,7 @@ export const inferTopicsMiddleware = t.middleware(async ({ ctx, meta, next, path
         ctx.responseHeaders.append(ROW_VERSIONS_HEADER, formatRowVersionHeaderValue(path, rowVersion));
   }
   // A write is published whichever procedure makes it and however it ends, since a query may delete the rows it reads
-  // (a Lapsed invite) and a write may land before the procedure fails. A published topic only wakes a reader to refetch
+  // (a lapsed invite) and a write may land before the procedure fails. A published topic only wakes a reader to refetch
   await publishTopicsBestEffort(
     async () => [...(await computeWriteTopics(recorded.statements)), ...blobs.writes.map((topic) => ({ topic }))],
     `Failed to publish the topics of "${path}":`,
