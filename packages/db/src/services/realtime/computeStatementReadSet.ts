@@ -1,4 +1,8 @@
-import type { ReadSet, ReadSetJoin, ReadSetKey, ReadSetLevel, ReadSetScope } from "#src/models/realtime/ReadSet";
+import type { ReadSet } from "#src/models/realtime/ReadSet";
+import type { ReadSetJoin } from "#src/models/realtime/ReadSetJoin";
+import type { ReadSetKey } from "#src/models/realtime/ReadSetKey";
+import type { ReadSetLevel } from "#src/models/realtime/ReadSetLevel";
+import type { ReadSetScope } from "#src/models/realtime/ReadSetScope";
 import type { SQLWrapper } from "drizzle-orm";
 
 import { FilterSite } from "#src/models/realtime/FilterSite";
@@ -280,12 +284,12 @@ const toJoin = (
   const leftKey = toKey(left, getLevelIndex(context));
   // A subquery's selected column is read in the subquery's own level, which the walk has not opened yet: -1 is the
   // Level no declared occurrence holds, so that side is never named by its rows
-  if (isSubquery) return { kind: JoinKind.Subquery, left: leftKey, right: toKey(right, -1) };
+  if (isSubquery) return { joinKind: JoinKind.Subquery, left: leftKey, right: toKey(right, -1) };
   const rightKey = toKey(right, getLevelIndex(context));
   const nullFilled = context.join?.isLeft ? getNullFilled(left, right, context.join.relation) : undefined;
   return nullFilled === undefined
-    ? { kind: JoinKind.Inner, left: leftKey, right: rightKey }
-    : { kind: JoinKind.Left, left: leftKey, nullFilled, right: rightKey };
+    ? { joinKind: JoinKind.Inner, left: leftKey, right: rightKey }
+    : { joinKind: JoinKind.Left, left: leftKey, nullFilled, right: rightKey };
 };
 // A left join null-fills the rows of its occurrence. A derived table's column names its base table, not an occurrence
 // The statement declares, so it records nothing: its key would be the key of an outer occurrence of the same table
@@ -320,7 +324,7 @@ const addJoins = (
       // Opened yet
       const equated = isSubquery ? { ...join.right, level: context.readSet.levels.length } : join.right;
       context.equalities.push({ left: join.left, right: equated });
-      if (join.kind === JoinKind.Left)
+      if (join.joinKind === JoinKind.Left)
         addNullFilled(join.nullFilled === JoinSide.Left ? leftColumn : rightColumn, context);
     }
 };
@@ -339,9 +343,9 @@ const addFilters = (columns: ReadColumn[], context: ReadContext) => {
   for (const readColumn of columns)
     readSet.filters.push({
       column: readColumn.key,
+      filterSite: getFilterSite(readColumn, join),
       level: getLevelIndex(context),
       occurrence: readColumn.occurrence,
-      site: getFilterSite(readColumn, join),
       table: getTableName(readColumn.owner),
     });
 };
@@ -754,7 +758,7 @@ const toSelectedJoin = (
   equalities: ReadEquality[],
 ): ReadSetJoin => {
   const left = toSelectedKey(join.left, selections, nullFilledKeys, equalities);
-  if (join.kind !== JoinKind.Subquery)
+  if (join.joinKind !== JoinKind.Subquery)
     return { ...join, left, right: toSelectedKey(join.right, selections, nullFilledKeys, equalities) };
   const outer = findOwnSelection(join.left, selections);
   return outer === undefined

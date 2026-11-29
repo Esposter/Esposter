@@ -1,4 +1,5 @@
-import type { ReferencingColumn, ReferencingKey } from "#src/models/realtime/ReferencingKey";
+import type { ReferencingColumn } from "#src/models/realtime/ReferencingColumn";
+import type { ReferencingKey } from "#src/models/realtime/ReferencingKey";
 import type { Column, Table } from "drizzle-orm";
 
 import { getSchemaTables } from "#src/services/realtime/getSchemaTables";

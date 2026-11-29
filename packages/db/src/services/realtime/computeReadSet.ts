@@ -1,11 +1,9 @@
-import type {
-  ReadSet,
-  ReadSetColumn,
-  ReadSetFilter,
-  ReadSetJoin,
-  ReadSetKey,
-  ReadSetScope,
-} from "#src/models/realtime/ReadSet";
+import type { ReadSet } from "#src/models/realtime/ReadSet";
+import type { ReadSetColumn } from "#src/models/realtime/ReadSetColumn";
+import type { ReadSetFilter } from "#src/models/realtime/ReadSetFilter";
+import type { ReadSetJoin } from "#src/models/realtime/ReadSetJoin";
+import type { ReadSetKey } from "#src/models/realtime/ReadSetKey";
+import type { ReadSetScope } from "#src/models/realtime/ReadSetScope";
 import type { RecordedStatement } from "#src/models/realtime/RecordedStatement";
 
 import { JoinSide } from "#src/models/realtime/JoinSide";
@@ -14,10 +12,10 @@ import { computeStatementReadSet } from "#src/services/realtime/computeStatement
 const toSideSerial = ({ column, level, occurrence, selectedAs, table }: ReadSetKey) =>
   `${level}:${occurrence}:${table}.${column}${selectedAs === undefined ? "" : `@${selectedAs}`}`;
 const toColumnSerial = ({ column, table }: ReadSetColumn) => `${table}.${column}`;
-const toFilterSerial = ({ column, level, occurrence, site, table }: ReadSetFilter) =>
-  `${level}:${occurrence}:${toColumnSerial({ column, table })}@${site}`;
-const toJoinSerial = ({ kind, left, nullFilled, right }: ReadSetJoin) =>
-  `${kind}:${nullFilled ?? ""}:${toSideSerial(left)}|${toSideSerial(right)}`;
+const toFilterSerial = ({ column, filterSite, level, occurrence, table }: ReadSetFilter) =>
+  `${level}:${occurrence}:${toColumnSerial({ column, table })}@${filterSite}`;
+const toJoinSerial = ({ joinKind, left, nullFilled, right }: ReadSetJoin) =>
+  `${joinKind}:${nullFilled ?? ""}:${toSideSerial(left)}|${toSideSerial(right)}`;
 const toScopeSerial = ({ column, isSecret, table, value }: ReadSetScope) =>
   `${table}.${column}=${JSON.stringify(value)}${isSecret ? "#secret" : ""}`;
 
@@ -25,7 +23,7 @@ const toScopeSerial = ({ column, isSecret, table, value }: ReadSetScope) =>
 // Null-filled side moves with its column
 const orderJoin = (join: ReadSetJoin): ReadSetJoin => {
   if (toColumnSerial(join.left) <= toColumnSerial(join.right)) return join;
-  const flipped: ReadSetJoin = { kind: join.kind, left: join.right, right: join.left };
+  const flipped: ReadSetJoin = { joinKind: join.joinKind, left: join.right, right: join.left };
   if (join.nullFilled === undefined) return flipped;
   return { ...flipped, nullFilled: join.nullFilled === JoinSide.Left ? JoinSide.Right : JoinSide.Left };
 };

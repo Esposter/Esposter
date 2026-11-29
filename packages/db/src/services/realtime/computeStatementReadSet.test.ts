@@ -33,7 +33,7 @@ describe(computeStatementReadSet, () => {
     expect(statements.map(({ statement }) => computeStatementReadSet(statement).joins)).toStrictEqual([
       [
         {
-          kind: "inner",
+          joinKind: "inner",
           left: {
             column: "roomId",
             level: 0,
@@ -147,9 +147,9 @@ describe(computeStatementReadSet, () => {
     expect(filters).toStrictEqual([
       {
         column: "roomId",
+        filterSite: "where",
         level: 0,
         occurrence: getTableName(usersToRoomsInMessage),
-        site: "where",
         table: getTableName(usersToRoomsInMessage),
       },
     ]);

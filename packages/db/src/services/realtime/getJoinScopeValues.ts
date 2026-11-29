@@ -1,5 +1,6 @@
 import type { JoinSide } from "#src/models/realtime/JoinSide";
-import type { ReadSetJoin, ReadSetKey } from "#src/models/realtime/ReadSet";
+import type { ReadSetJoin } from "#src/models/realtime/ReadSetJoin";
+import type { ReadSetKey } from "#src/models/realtime/ReadSetKey";
 import type { ScopeValue } from "#src/models/realtime/ScopeValue";
 
 import { JoinKind } from "#src/models/realtime/JoinKind";
@@ -25,9 +26,9 @@ const getSideScopeValues = (side: ReadSetKey, partner: ReadSetKey, rows: unknown
 // The partner's rows are in the read whether or not the named side has a row for their value.
 // An `in` over the table itself keeps its subquery's rows too, since each value it names is held by an outer row
 const checkIsPreservingJoin = (join: ReadSetJoin, side: JoinSide): boolean =>
-  join.kind === JoinKind.Left
+  join.joinKind === JoinKind.Left
     ? join.nullFilled === side
-    : join.kind === JoinKind.Subquery && join.left.table === join.right.table;
+    : join.joinKind === JoinKind.Subquery && join.left.table === join.right.table;
 
 // The scope values the rows a read returned name for each table occurrence that a preserving join keeps.
 // Only an occurrence in `namable` is named this way. A side's value is the one its partner key holds in each row.

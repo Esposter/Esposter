@@ -22,9 +22,11 @@ const getNamableOccurrences = (readSet: ReadSet): Set<string> => {
     readSet.occurrences.filter(({ isScoped }) => isScoped).map((occurrence) => getOccurrenceKey(occurrence)),
   );
   const blockedKeys = new Set([
-    ...readSet.filters.filter(({ site }) => site !== FilterSite.LeftJoinOn).map((filter) => getOccurrenceKey(filter)),
+    ...readSet.filters
+      .filter(({ filterSite }) => filterSite !== FilterSite.LeftJoinOn)
+      .map((filter) => getOccurrenceKey(filter)),
     ...readSet.joins
-      .filter(({ kind }) => kind === JoinKind.Inner)
+      .filter(({ joinKind }) => joinKind === JoinKind.Inner)
       .flatMap(({ left, right }) => [getOccurrenceKey(left), getOccurrenceKey(right)]),
   ]);
   return new Set(keys.filter((key) => !scopedKeys.has(key) && !blockedKeys.has(key)));

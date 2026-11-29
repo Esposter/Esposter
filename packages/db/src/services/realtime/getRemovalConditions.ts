@@ -1,5 +1,6 @@
 import type { ChangedCondition } from "#src/models/realtime/ChangedCondition";
-import type { ReferencingColumn, ReferencingKey } from "#src/models/realtime/ReferencingKey";
+import type { ReferencingColumn } from "#src/models/realtime/ReferencingColumn";
+import type { ReferencingKey } from "#src/models/realtime/ReferencingKey";
 import type { Database } from "@esposter/db-schema";
 import type { SQL, Table } from "drizzle-orm";
 
