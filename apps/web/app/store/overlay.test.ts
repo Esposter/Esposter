@@ -1,8 +1,10 @@
+import type { DerivedFieldPrediction } from "#src/models/derived/DerivedFieldPrediction";
 import type { Arrival } from "#src/models/shared/overlay/Arrival";
 import type { KeyedView } from "#src/models/shared/overlay/KeyedView";
 import type { WriteResponse } from "#src/models/shared/overlay/WriteResponse";
 
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
+import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { createArrival } from "#src/services/shared/overlay/createArrival";
 import { createConfirmation } from "#src/services/shared/overlay/createConfirmation";
 import { createRowTable } from "#src/services/shared/overlay/createRowTable.test";
@@ -39,11 +41,22 @@ describe(useOverlayStore, () => {
   const otherName = " ";
   const serverName = "  ";
   const noChange: WriteResponse = { arrivals: [], confirmed: [] };
+  // The held row at version one, and the rows a test derives from it by spreading the one field it changes
+  const heldRow = { deletedAt: null, id: "a", name, version: 1 };
+  const heldMembership = { ...heldRow, isHidden: true };
+  const tombstone = { ...heldRow, deletedAt: new Date(0), version: 2 };
+  const likeCountValues = { likeCount: 1 };
+  const likeCountPrediction: DerivedFieldPrediction = {
+    change: { by: 1 },
+    field: "likeCount",
+    id: "a",
+    table: POST_DERIVED_TABLE,
+  };
   const setRowName = (view: KeyedView, value: string) => {
     view.set(table, ["a"], { deletedAt: null, id: "a", name: value, version: 1 });
   };
   const writeFirstRow = (view: KeyedView) => {
-    view.set(table, ["a"], { deletedAt: null, id: "a", name, version: 0 });
+    view.set(table, ["a"], { ...heldRow, version: 0 });
   };
   const writeOtherRow = (view: KeyedView) => {
     view.set(table, ["b"], { deletedAt: null, id: "b", name, version: 0 });
@@ -65,7 +78,7 @@ describe(useOverlayStore, () => {
   });
 
   afterEach(() => {
-    heldWrite.resolve({ arrivals: [], confirmed: [] });
+    heldWrite.resolve(noChange);
     vi.useRealTimers();
   });
 
@@ -91,12 +104,10 @@ describe(useOverlayStore, () => {
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
-    arrive(membershipTable, { deletedAt: null, id: "a", isHidden: true, name, version: 1 });
+    arrive(membershipTable, heldMembership);
     arrive(membershipProjectionTable, { deletedAt: null, id: "a", name: otherName, version: 2 });
 
-    expect(readView(membershipTable).value).toStrictEqual([
-      { deletedAt: null, id: "a", isHidden: true, name: otherName, version: 2 },
-    ]);
+    expect(readView(membershipTable).value).toStrictEqual([{ ...heldMembership, name: otherName, version: 2 }]);
   });
 
   test("a projected arrival before the full row of its version keeps the full row's columns", () => {
@@ -104,12 +115,10 @@ describe(useOverlayStore, () => {
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
-    arrive(membershipProjectionTable, { deletedAt: null, id: "a", name, version: 1 });
-    arrive(membershipTable, { deletedAt: null, id: "a", isHidden: true, name, version: 1 });
+    arrive(membershipProjectionTable, heldRow);
+    arrive(membershipTable, heldMembership);
 
-    expect(readView(membershipTable).value).toStrictEqual([
-      { deletedAt: null, id: "a", isHidden: true, name, version: 1 },
-    ]);
+    expect(readView(membershipTable).value).toStrictEqual([heldMembership]);
   });
 
   test("a newer full arrival replaces the columns a projection carried", () => {
@@ -117,12 +126,10 @@ describe(useOverlayStore, () => {
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
-    arrive(membershipProjectionTable, { deletedAt: null, id: "a", name, version: 1 });
-    arrive(membershipTable, { deletedAt: null, id: "a", isHidden: true, name: otherName, version: 2 });
+    arrive(membershipProjectionTable, heldRow);
+    arrive(membershipTable, { ...heldMembership, name: otherName, version: 2 });
 
-    expect(readView(membershipTable).value).toStrictEqual([
-      { deletedAt: null, id: "a", isHidden: true, name: otherName, version: 2 },
-    ]);
+    expect(readView(membershipTable).value).toStrictEqual([{ ...heldMembership, name: otherName, version: 2 }]);
   });
 
   test("a revival past a forgotten tombstone takes no column of that tombstone", () => {
@@ -132,22 +139,14 @@ describe(useOverlayStore, () => {
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
     arrive(membershipTable, { deletedAt: expiredDeletedAt, id: "a", isHidden: true, name, version: 5 });
-    arrive(membershipProjectionTable, { deletedAt: null, id: "a", name: serverName, version: 0 });
+    arrive(membershipProjectionTable, { ...heldRow, name: serverName, version: 0 });
 
-    expect(readView(membershipTable).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 0 }]);
+    expect(readView(membershipTable).value).toStrictEqual([{ ...heldRow, name: serverName, version: 0 }]);
   });
 
   test.each([
-    [
-      "a tombstone removes its row from the view",
-      { deletedAt: null, id: "a", name, version: 1 },
-      { deletedAt: new Date(0), id: "a", name, version: 2 },
-    ],
-    [
-      "an older live arrival cannot revive a tombstone",
-      { deletedAt: new Date(0), id: "a", name, version: 2 },
-      { deletedAt: null, id: "a", name, version: 1 },
-    ],
+    ["a tombstone removes its row from the view", heldRow, tombstone],
+    ["an older live arrival cannot revive a tombstone", tombstone, heldRow],
   ])("%s", (_title, firstRow, secondRow) => {
     expect.hasAssertions();
 
@@ -163,7 +162,7 @@ describe(useOverlayStore, () => {
     [
       "a revived row at version zero arrives as new once the tombstone held for its key is past the retention",
       expiredDeletedAt,
-      [{ deletedAt: null, id: "a", name: serverName, version: 0 }],
+      [{ ...heldRow, name: serverName, version: 0 }],
     ],
     [
       "a revived row at version zero is still rejected while the tombstone held for its key is inside the retention",
@@ -177,7 +176,7 @@ describe(useOverlayStore, () => {
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
     arrive(table, { deletedAt: heldDeletedAt, id: "a", name, version: 5 });
-    arrive(table, { deletedAt: null, id: "a", name: serverName, version: 0 });
+    arrive(table, { ...heldRow, name: serverName, version: 0 });
 
     expect(readView(table).value).toStrictEqual(expectedRows);
   });
@@ -197,11 +196,11 @@ describe(useOverlayStore, () => {
     });
     await flushPromises();
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: otherName, version: 1 }]);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, name: otherName }]);
 
-    arrive(table, { deletedAt: null, id: "a", name: serverName, version: 0 });
+    arrive(table, { ...heldRow, name: serverName, version: 0 });
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 0 }]);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, name: serverName, version: 0 }]);
   });
 
   test("absence removes nothing: a row a later arrival does not name stays held", () => {
@@ -209,14 +208,11 @@ describe(useOverlayStore, () => {
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arrive(table, { deletedAt: null, id: "b", name, version: 1 });
-    arrive(table, { deletedAt: null, id: "b", name: otherName, version: 2 });
+    arrive(table, heldRow);
+    arrive(table, { ...heldRow, id: "b" });
+    arrive(table, { ...heldRow, id: "b", name: otherName, version: 2 });
 
-    expect(readView(table).value).toStrictEqual([
-      { deletedAt: null, id: "a", name, version: 1 },
-      { deletedAt: null, id: "b", name: otherName, version: 2 },
-    ]);
+    expect(readView(table).value).toStrictEqual([heldRow, { ...heldRow, id: "b", name: otherName, version: 2 }]);
   });
 
   test("a row nothing holds accepts a version-zero arrival, as a client placeholder's first server row does", () => {
@@ -224,9 +220,9 @@ describe(useOverlayStore, () => {
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 0 });
+    arrive(table, { ...heldRow, version: 0 });
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 0 }]);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, version: 0 }]);
   });
 
   test("two Table objects over one table share the rows held for it", () => {
@@ -235,13 +231,10 @@ describe(useOverlayStore, () => {
     const overlayStore = useOverlayStore();
     const { arrive, view: readView } = overlayStore;
     const sameTable = createTable(rowTable);
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arrive(sameTable, { deletedAt: null, id: "b", name, version: 1 });
+    arrive(table, heldRow);
+    arrive(sameTable, { ...heldRow, id: "b" });
 
-    expect(readView(table).value).toStrictEqual([
-      { deletedAt: null, id: "a", name, version: 1 },
-      { deletedAt: null, id: "b", name, version: 1 },
-    ]);
+    expect(readView(table).value).toStrictEqual([heldRow, { ...heldRow, id: "b" }]);
   });
 
   test("a store hydrated from the state a server render serialised answers its view with the rows, with no read run", () => {
@@ -251,7 +244,7 @@ describe(useOverlayStore, () => {
     setActivePinia(serverPinia);
     const serverOverlayStore = useOverlayStore();
     const { $state, arrive } = serverOverlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arrive(table, heldRow);
     // The payload carries the store's state as plain data, so the server's held tables are cloned out of Pinia's
     // Reactive state
     const payload = structuredClone($state.heldTables);
@@ -261,7 +254,7 @@ describe(useOverlayStore, () => {
     const clientOverlayStore = useOverlayStore();
     const { view: readView } = clientOverlayStore;
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
+    expect(readView(table).value).toStrictEqual([heldRow]);
   });
 
   test("an entry that throws in the view leaves the view equal to held state and reports its error once to its write", async () => {
@@ -271,8 +264,8 @@ describe(useOverlayStore, () => {
     const { arrive, view: readView, writeOptimistic } = overlayStore;
     const onError = vi.fn<(error: Error) => void>();
     const thrown = new Error(" ");
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arrive(table, { deletedAt: null, id: "b", name, version: 1 });
+    arrive(table, heldRow);
+    arrive(table, { ...heldRow, id: "b" });
     writeOptimistic(() => heldWrite.promise, {
       entry: (view) => {
         setRowName(view, otherName);
@@ -282,17 +275,14 @@ describe(useOverlayStore, () => {
     });
     arrive(table, { deletedAt: new Date(0), id: "b", name, version: 2 });
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
+    expect(readView(table).value).toStrictEqual([heldRow]);
     await flushPromises();
     expect(onError).toHaveBeenCalledExactlyOnceWith(thrown);
 
     // The entry stays pending, so each recomputation runs it again, and its error is still reported once
-    arrive(table, { deletedAt: null, id: "c", name, version: 1 });
+    arrive(table, { ...heldRow, id: "c" });
 
-    expect(readView(table).value).toStrictEqual([
-      { deletedAt: null, id: "a", name, version: 1 },
-      { deletedAt: null, id: "c", name, version: 1 },
-    ]);
+    expect(readView(table).value).toStrictEqual([heldRow, { ...heldRow, id: "c" }]);
     await flushPromises();
     expect(onError).toHaveBeenCalledExactlyOnceWith(thrown);
   });
@@ -305,7 +295,7 @@ describe(useOverlayStore, () => {
     const onError = vi.fn<(error: Error) => void>();
     const mutate = vi.fn<() => Promise<WriteResponse>>(() => heldWrite.promise);
     const thrown = new Error(" ");
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arrive(table, heldRow);
     writeOptimistic(mutate, {
       entry: (view) => {
         setRowName(view, otherName);
@@ -316,7 +306,7 @@ describe(useOverlayStore, () => {
 
     expect(mutate).not.toHaveBeenCalled();
     expect(onError).toHaveBeenCalledExactlyOnceWith(thrown);
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
+    expect(readView(table).value).toStrictEqual([heldRow]);
   });
 
   test.each([
@@ -377,7 +367,7 @@ describe(useOverlayStore, () => {
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView, writeOptimistic } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arrive(table, heldRow);
     writeOptimistic(() => heldWrite.promise, {
       entry: (view) => {
         setRowName(view, otherName);
@@ -403,23 +393,23 @@ describe(useOverlayStore, () => {
     const derivedStore = useDerivedStore();
     const { arriveDerived, getDerived } = derivedStore;
     const onError = vi.fn<(error: Error) => void>();
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arriveDerived("post_posts", "a", 1, { likeCount: 1 });
+    arrive(table, heldRow);
+    arriveDerived(POST_DERIVED_TABLE, "a", 1, likeCountValues);
     writeOptimistic(() => Promise.reject(new Error(" ")), {
       entry: (view) => {
         setRowName(view, otherName);
       },
       onError,
-      predictions: [{ change: { by: 1 }, field: "likeCount", id: "a", table: "post_posts" }],
+      predictions: [likeCountPrediction],
     });
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: otherName, version: 1 }]);
-    expect(getDerived("post_posts", "a")?.likeCount).toBe(2);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, name: otherName }]);
+    expect(getDerived(POST_DERIVED_TABLE, "a")?.likeCount).toBe(2);
 
     await flushPromises();
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
-    expect(getDerived("post_posts", "a")?.likeCount).toBe(1);
+    expect(readView(table).value).toStrictEqual([heldRow]);
+    expect(getDerived(POST_DERIVED_TABLE, "a")?.likeCount).toBe(1);
     expect(onError).toHaveBeenCalledExactlyOnceWith(new Error(" "));
   });
 
@@ -431,24 +421,24 @@ describe(useOverlayStore, () => {
     const { arrive, view: readView, writeOptimistic } = overlayStore;
     const derivedStore = useDerivedStore();
     const { arriveDerived, getDerived } = derivedStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
-    arriveDerived("post_posts", "a", 1, { likeCount: 1 });
+    arrive(table, heldRow);
+    arriveDerived(POST_DERIVED_TABLE, "a", 1, likeCountValues);
     writeOptimistic(() => Promise.resolve({ arrivals: [], confirmed: [createConfirmation(table, ["a"], 2)] }), {
       entry: (view) => {
         setRowName(view, otherName);
       },
       onError: noop,
-      predictions: [{ change: { by: 1 }, field: "likeCount", id: "a", table: "post_posts" }],
+      predictions: [likeCountPrediction],
     });
     await flushPromises();
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: otherName, version: 1 }]);
-    expect(getDerived("post_posts", "a")?.likeCount).toBe(2);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, name: otherName }]);
+    expect(getDerived(POST_DERIVED_TABLE, "a")?.likeCount).toBe(2);
 
-    arrive(table, { deletedAt: null, id: "a", name: serverName, version: 2 });
+    arrive(table, { ...heldRow, name: serverName, version: 2 });
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 2 }]);
-    expect(getDerived("post_posts", "a")?.likeCount).toBe(1);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, name: serverName, version: 2 }]);
+    expect(getDerived(POST_DERIVED_TABLE, "a")?.likeCount).toBe(1);
   });
 
   // A write whose header named no row, as one past the header's budget does, confirms nothing: its entry drops with its
@@ -459,7 +449,7 @@ describe(useOverlayStore, () => {
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView, writeOptimistic } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arrive(table, heldRow);
     writeOptimistic(() => Promise.resolve(noChange), {
       entry: (view) => {
         setRowName(view, otherName);
@@ -467,11 +457,11 @@ describe(useOverlayStore, () => {
       onError: noop,
     });
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: otherName, version: 1 }]);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, name: otherName }]);
 
     await flushPromises();
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
+    expect(readView(table).value).toStrictEqual([heldRow]);
   });
 
   test("a response that carries its row settles the entry at once", async () => {
@@ -479,11 +469,11 @@ describe(useOverlayStore, () => {
 
     const overlayStore = useOverlayStore();
     const { arrive, view: readView, writeOptimistic } = overlayStore;
-    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arrive(table, heldRow);
     writeOptimistic(
       () =>
         Promise.resolve({
-          arrivals: [createArrival(table, { deletedAt: null, id: "a", name: serverName, version: 2 })],
+          arrivals: [createArrival(table, { ...heldRow, name: serverName, version: 2 })],
           confirmed: [createConfirmation(table, ["a"], 2)],
         }),
       {
@@ -495,7 +485,7 @@ describe(useOverlayStore, () => {
     );
     await flushPromises();
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 2 }]);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, name: serverName, version: 2 }]);
   });
 
   test("two awaited responses for one row hold the higher version, whichever arrives first", async () => {
@@ -513,12 +503,12 @@ describe(useOverlayStore, () => {
       awaitedBecause: AwaitedReason.ServerDecidedOutcome,
       onError: noop,
     });
-    second.resolve([createArrival(table, { deletedAt: null, id: "a", name: serverName, version: 2 })]);
+    second.resolve([createArrival(table, { ...heldRow, name: serverName, version: 2 })]);
     await secondWrite;
-    first.resolve([createArrival(table, { deletedAt: null, id: "a", name, version: 1 })]);
+    first.resolve([createArrival(table, heldRow)]);
     await firstWrite;
 
-    expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name: serverName, version: 2 }]);
+    expect(readView(table).value).toStrictEqual([{ ...heldRow, name: serverName, version: 2 }]);
   });
 
   test("an awaited write is issued at once, since it has no entry and so no queue key", async () => {

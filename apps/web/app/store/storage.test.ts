@@ -31,6 +31,7 @@ describe(useStorageStore, () => {
     version: 0,
   };
   const pushedStorageUser: UserInAuth = { ...storageUser, storageBytesUsed: 1, version: 1 };
+  const baseStorageUsage = { quotaBytes: StorageTierQuotaMap[StorageTier.Free], tier: StorageTier.Free };
 
   beforeEach(() => {
     useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
@@ -50,11 +51,7 @@ describe(useStorageStore, () => {
     await readStorageUsage();
 
     expect(handler).toHaveBeenCalledTimes(1);
-    expect(storageUsage.value).toStrictEqual({
-      bytesUsed: storageUser.storageBytesUsed,
-      quotaBytes: StorageTierQuotaMap[StorageTier.Free],
-      tier: StorageTier.Free,
-    });
+    expect(storageUsage.value).toStrictEqual({ ...baseStorageUsage, bytesUsed: storageUser.storageBytesUsed });
   });
 
   // The subscription is established before the first read is issued, so a charge can land between the two. The
@@ -71,11 +68,7 @@ describe(useStorageStore, () => {
     storeUpdateStorageUsage(pushedStorageUser);
     storeUpdateStorageUsage(storageUser);
 
-    expect(storageUsage.value).toStrictEqual({
-      bytesUsed: pushedStorageUser.storageBytesUsed,
-      quotaBytes: StorageTierQuotaMap[StorageTier.Free],
-      tier: StorageTier.Free,
-    });
+    expect(storageUsage.value).toStrictEqual({ ...baseStorageUsage, bytesUsed: pushedStorageUser.storageBytesUsed });
   });
 
   test("keeps a pushed total that lands while the read is in flight over the read's older row", async () => {
@@ -91,10 +84,6 @@ describe(useStorageStore, () => {
     readResult.resolve(storageUser);
     await readPromise;
 
-    expect(storageUsage.value).toStrictEqual({
-      bytesUsed: pushedStorageUser.storageBytesUsed,
-      quotaBytes: StorageTierQuotaMap[StorageTier.Free],
-      tier: StorageTier.Free,
-    });
+    expect(storageUsage.value).toStrictEqual({ ...baseStorageUsage, bytesUsed: pushedStorageUser.storageBytesUsed });
   });
 });
