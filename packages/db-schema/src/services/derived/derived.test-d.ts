@@ -35,4 +35,11 @@ describe("derived type", () => {
 
     expectTypeOf<number>().toExtend<PostRow["likeCount"]>();
   });
+
+  test("a column typed any is no derived column", () => {
+    expect.hasAssertions();
+
+    // oxlint-disable-next-line typescript/no-explicit-any -- the case under test is an `any` column
+    expectTypeOf<DerivedKeys<{ anything: any; description: string }>>().toEqualTypeOf<never>();
+  });
 });
