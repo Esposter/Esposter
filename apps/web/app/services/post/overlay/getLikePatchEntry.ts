@@ -9,6 +9,7 @@ import { getLikeRowKey } from "#src/services/post/overlay/getLikeRowKey";
 export const getLikePatchEntry =
   (userId: LikeInPost["userId"], postId: LikeInPost["postId"], patch: Partial<LikeInPost>): Entry =>
   (view) => {
+    // Read by its key as getSetLikeEntry reads it, so a write to that post queues behind this patch too
     view.get(postTable, [postId]);
     const key = getLikeRowKey(userId, postId);
     const like = view.get(likeTable, key);
