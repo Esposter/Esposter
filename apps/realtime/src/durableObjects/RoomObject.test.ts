@@ -1357,7 +1357,7 @@ describe(RoomObject, () => {
     getUserStub(userId).removeSentMessagesInRoom.mockRejectedValueOnce(new Error(" "));
 
     await expect(object.deleteAll([userId, otherUserId])).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[AggregateError: The room is kept, since 1 index or person removal(s) failed]`,
+      `[AggregateError: The room is kept, since 1 index or person removal failed]`,
     );
     await expect(object.readMessages(newestPage)).resolves.toHaveLength(1);
     expect(getUserStub(otherUserId).broadcastEvent).not.toHaveBeenCalled();

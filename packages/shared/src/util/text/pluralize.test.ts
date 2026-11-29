@@ -1,4 +1,4 @@
-import { pluralize } from "#shared/util/text/pluralize";
+import { pluralize } from "#src/util/text/pluralize";
 import { describe, expect, test } from "vitest";
 
 describe(pluralize, () => {

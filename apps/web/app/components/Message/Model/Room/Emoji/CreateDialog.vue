@@ -3,7 +3,6 @@ import type { RoomInMessage } from "@esposter/db-schema";
 
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
 import { MAX_ROOM_EMOJI_SIZE_BYTES, MAX_ROOM_EMOJIS } from "#shared/services/message/constants";
-import { pluralize } from "#shared/util/text/pluralize";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { UiToken } from "#src/models/ui/UiToken";
 import { getFileSize } from "#src/services/file/getFileSize";
@@ -11,7 +10,7 @@ import { validateFile } from "#src/services/file/validateFile";
 import { getEmojiShortcode } from "#src/services/message/emoji/getEmojiShortcode";
 import { useRoomEmojiStore } from "#src/store/message/room/emoji";
 import { selectRoomEmojiInMessageSchema } from "@esposter/db-schema";
-import { checkIsBlankText } from "@esposter/shared";
+import { checkIsBlankText, pluralize } from "@esposter/shared";
 
 interface Props {
   roomId: RoomInMessage["id"];

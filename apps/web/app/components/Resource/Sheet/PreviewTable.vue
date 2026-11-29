@@ -4,9 +4,8 @@ import type { Row } from "#shared/models/resource/sheet/datasource/Row";
 import type { UiDataTableColumn } from "#src/models/ui/UiDataTableColumn";
 import type { ToData } from "@esposter/shared";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { SHEET_IMPORT_PREVIEW_ROW_COUNT } from "#src/services/resource/constants";
-import { takeOne } from "@esposter/shared";
+import { pluralize, takeOne } from "@esposter/shared";
 
 interface Props {
   dataSource: Pick<DataSource, "columns" | "rows">;

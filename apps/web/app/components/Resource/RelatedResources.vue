@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ResourceInResource } from "@esposter/db-schema";
 
-import { pluralize } from "#shared/util/text/pluralize";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   id: ResourceInResource["id"];

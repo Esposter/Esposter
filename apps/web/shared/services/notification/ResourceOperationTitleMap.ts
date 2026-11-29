@@ -1,5 +1,5 @@
 import { ResourceOperationType } from "#shared/models/notification/ResourceOperationType";
-import { pluralize } from "#shared/util/text/pluralize";
+import { pluralize } from "@esposter/shared";
 
 // One wording per operation, read by both ends of it: the tab composes the toast it shows immediately, and the
 // Mutation composes the notification it publishes to the owner's other devices. Written twice, the two would

@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { pluralize } from "#shared/util/text/pluralize";
 import { createRouteParamValidator } from "#src/services/router/createRouteParamValidator";
 import { createEntityNotFoundError } from "#src/services/shared/error/createEntityNotFoundError";
 import { DatabaseEntityType, selectInviteInMessageSchema } from "@esposter/db-schema";
-import { RoutePath } from "@esposter/shared";
+import { pluralize, RoutePath } from "@esposter/shared";
 
 definePageMeta({
   middleware: "auth",

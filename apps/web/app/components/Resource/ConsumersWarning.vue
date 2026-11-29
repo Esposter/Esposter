@@ -2,7 +2,7 @@
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
-import { pluralize } from "#shared/util/text/pluralize";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   ids: ResourceInResource["id"][];

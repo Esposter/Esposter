@@ -3,7 +3,6 @@ import type { ProgramStatusRow } from "#shared/models/resource/program/ProgramSt
 
 import { MimeType } from "#shared/models/file/MimeType";
 import { ProgramInviteScope } from "#shared/models/resource/program/ProgramInviteScope";
-import { pluralize } from "#shared/util/text/pluralize";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { MutationStatus } from "#src/models/shared/MutationStatus";
 import { formatTruncationCount } from "#src/services/dataset/formatTruncationCount";
@@ -19,7 +18,7 @@ import { useResourceStore } from "#src/store/resource/index";
 import { useProgramStore } from "#src/store/resource/program/index";
 import { getRouteParam } from "#src/util/router/getRouteParam";
 import { NotificationSeverity, ResourceType } from "@esposter/db-schema";
-import { downloadFile, getResultAsync, RoutePath } from "@esposter/shared";
+import { downloadFile, getResultAsync, pluralize, RoutePath } from "@esposter/shared";
 
 // The status blade's participants, the command that generates them, and the invite files exported from the same rows.
 // The blade reads its rows once, and the export checks against those rows rather than reading them a second time

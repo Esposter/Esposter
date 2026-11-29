@@ -2,7 +2,6 @@
 import type { Item } from "#src/models/shared/Item";
 import type { RoomInMessage } from "@esposter/db-schema";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { checkHasRoomDraft } from "#src/services/message/room/list/checkHasRoomDraft";
@@ -13,6 +12,7 @@ import { useRoomStore } from "#src/store/message/room/index";
 import { useRoleStore } from "#src/store/message/room/role";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { RoomPermission } from "@esposter/db-schema";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   room: RoomInMessage;

@@ -6,10 +6,9 @@ import { CommandType } from "#shared/models/resource/sheet/commands/CommandType"
 import { Row } from "#shared/models/resource/sheet/datasource/Row";
 import { coerceValue } from "#shared/services/resource/sheet/column/coerceValue";
 import { getValueSize } from "#shared/services/resource/sheet/commands/getValueSize";
-import { pluralize } from "#shared/util/text/pluralize";
 import { createPastedRowData } from "#src/services/resource/sheet/commands/createPastedRowData";
 import { writeCellValue } from "#src/services/resource/sheet/commands/writeCellValue";
-import { takeOne } from "@esposter/shared";
+import { pluralize, takeOne } from "@esposter/shared";
 
 export class PasteRangeCommand extends ADataSourceCommand<typeof CommandType.PasteRange> {
   readonly type = CommandType.PasteRange;

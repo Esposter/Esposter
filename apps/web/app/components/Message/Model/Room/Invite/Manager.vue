@@ -3,7 +3,6 @@ import type { CreateInviteInput } from "#shared/models/db/room/CreateInviteInput
 import type { RoomInMessage } from "@esposter/db-schema";
 
 import { DEFAULT_INVITE_EXPIRE_AFTER_MINUTES, INVITE_MAX_USES_OPTIONS } from "#shared/services/room/invite/constants";
-import { pluralize } from "#shared/util/text/pluralize";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiToken } from "#src/models/ui/UiToken";
@@ -14,7 +13,7 @@ import { getNumberSelectItems } from "#src/services/message/shared/getNumberSele
 import { useInviteStore } from "#src/store/message/room/invite";
 import { useRoleStore } from "#src/store/message/room/role";
 import { RoomPermission } from "@esposter/db-schema";
-import { getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction, pluralize } from "@esposter/shared";
 
 interface Props {
   room: RoomInMessage;

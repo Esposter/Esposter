@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { pluralize } from "#shared/util/text/pluralize";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   label: string;

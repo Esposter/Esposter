@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { DATASET_ROW_CAP_DESCRIPTION } from "#shared/services/dataset/constants";
 import { getDatasetTruncation } from "#shared/services/dataset/getDatasetTruncation";
-import { pluralize } from "#shared/util/text/pluralize";
 import { formatTruncationCount } from "#src/services/dataset/formatTruncationCount";
 import { compileStoredEmail } from "#src/services/emailEditor/compileStoredEmail";
 import { exportPersonalizedRows } from "#src/services/emailEditor/exportPersonalizedRows";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useEmailExportDialogStore } from "#src/store/emailEditor/exportDialog";
 import { useResourceStore } from "#src/store/resource/index";
-import { getResultAsync, noop } from "@esposter/shared";
+import { getResultAsync, noop, pluralize } from "@esposter/shared";
 
 const emailExportDialogStore = useEmailExportDialogStore();
 const { pendingDataset } = storeToRefs(emailExportDialogStore);

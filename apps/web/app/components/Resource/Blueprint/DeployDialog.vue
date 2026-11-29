@@ -3,7 +3,6 @@ import type { BlueprintDeployment } from "#shared/models/resource/blueprint/Blue
 
 import { buildBlueprintDeployReviews } from "#shared/services/resource/blueprint/buildBlueprintDeployReviews";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
-import { pluralize } from "#shared/util/text/pluralize";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
@@ -12,7 +11,7 @@ import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { useNotificationStore } from "#src/store/notification";
 import { useBlueprintStore } from "#src/store/resource/blueprint/index";
 import { useResourceStore } from "#src/store/resource/index";
-import { RoutePath } from "@esposter/shared";
+import { pluralize, RoutePath } from "@esposter/shared";
 
 interface Props {
   // Set while the manifest on screen differs from the saved one, since a deploy runs the saved manifest

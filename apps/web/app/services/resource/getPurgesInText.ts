@@ -1,7 +1,7 @@
 import type { ResourceInResource } from "@esposter/db-schema";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { RECYCLE_BIN_RETENTION_MS } from "@esposter/db-schema";
+import { pluralize } from "@esposter/shared";
 
 // The bin's whole point is the deadline, so the column says how long is left rather than a date.
 // Anything already past its window is awaiting the next sweep, not staying forever.

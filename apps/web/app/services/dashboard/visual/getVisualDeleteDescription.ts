@@ -2,7 +2,7 @@ import type { Visual } from "#shared/models/dashboard/data/Visual";
 
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
-import { pluralize } from "#shared/util/text/pluralize";
+import { pluralize } from "@esposter/shared";
 
 // What the delete confirm says of a visual. A group names itself and counts every visual of its tree, since all of them
 // Go

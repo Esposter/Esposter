@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { pluralize } from "#shared/util/text/pluralize";
 import { useSlashCommandStore } from "#src/store/message/input/slashCommand";
 import { checkHasChordModifier } from "#src/util/dom/checkHasChordModifier";
 import { checkIsCaretAtStart } from "#src/util/dom/checkIsCaretAtStart";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   isFocused?: true | undefined;

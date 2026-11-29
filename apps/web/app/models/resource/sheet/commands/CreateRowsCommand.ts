@@ -5,8 +5,7 @@ import type { ToData } from "@esposter/shared";
 import { ADataSourceCommand } from "#shared/models/resource/sheet/commands/ADataSourceCommand";
 import { CommandType } from "#shared/models/resource/sheet/commands/CommandType";
 import { getValueSize } from "#shared/services/resource/sheet/commands/getValueSize";
-import { pluralize } from "#shared/util/text/pluralize";
-import { takeOne } from "@esposter/shared";
+import { pluralize, takeOne } from "@esposter/shared";
 
 export class CreateRowsCommand extends ADataSourceCommand<typeof CommandType.CreateRows> {
   readonly type = CommandType.CreateRows;

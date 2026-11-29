@@ -5,9 +5,8 @@ import { blueprintResourceSchema } from "#shared/models/resource/blueprint/Bluep
 import { sheetResourceSchema } from "#shared/models/resource/sheet/SheetResource";
 import { todoListResourceSchema } from "#shared/models/resource/todoList/TodoListResource";
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
-import { pluralize } from "#shared/util/text/pluralize";
 import { ResourceType } from "@esposter/db-schema";
-import { getResult } from "@esposter/shared";
+import { getResult, pluralize } from "@esposter/shared";
 
 // Each entry names its own content schema, so its summary is typed by that schema and the map is read by a plain
 // Call on the type. Content the schema cannot read has no summary

@@ -6,8 +6,7 @@ import { ADataSourceCommand } from "#shared/models/resource/sheet/commands/AData
 import { CommandType } from "#shared/models/resource/sheet/commands/CommandType";
 import { alignRowDataToColumns } from "#shared/services/resource/sheet/commands/alignRowDataToColumns";
 import { restoreAtIndices } from "#shared/services/resource/sheet/commands/restoreAtIndices";
-import { pluralize } from "#shared/util/text/pluralize";
-import { takeOne, toRawDeep } from "@esposter/shared";
+import { pluralize, takeOne, toRawDeep } from "@esposter/shared";
 
 export class DeleteColumnsCommand extends ADataSourceCommand<typeof CommandType.DeleteColumns> {
   readonly type = CommandType.DeleteColumns;

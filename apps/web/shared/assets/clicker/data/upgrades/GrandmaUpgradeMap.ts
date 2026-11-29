@@ -5,7 +5,7 @@ import type { Except } from "type-fest";
 import { EffectType } from "#shared/models/clicker/data/effect/EffectType";
 import { Target } from "#shared/models/clicker/data/Target";
 import { GrandmaUpgradeId } from "#shared/models/clicker/data/upgrade/GrandmaUpgradeId";
-import { pluralize } from "#shared/util/text/pluralize";
+import { pluralize } from "@esposter/shared";
 
 // Every grandma upgrade doubles the grandmas, so its description and effect are written once
 const getGrandmaMultiplier = (): Pick<Upgrade<GrandmaUpgradeId>, "description" | "effects"> => ({

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { ClientThread } from "#src/models/message/ClientThread";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { useThreadFollowStore } from "#src/store/message/threadFollow";
 import { MessageType } from "@esposter/db-schema";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   thread: ClientThread;

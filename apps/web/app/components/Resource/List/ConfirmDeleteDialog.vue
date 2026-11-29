@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { ResourceInResource } from "@esposter/db-schema";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { useListDialogStore } from "#src/store/resource/listDialog";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   deleteResources: (resources: ResourceInResource[]) => void;

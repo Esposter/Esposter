@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { PostInPostWithRelations } from "@esposter/db-schema";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
-import { RoutePath } from "@esposter/shared";
+import { pluralize, RoutePath } from "@esposter/shared";
 
 interface Props {
   post: PostInPostWithRelations;

@@ -2,8 +2,8 @@
 import type { NoteTextCounts } from "#src/models/resource/note/NoteTextCounts";
 import type { Editor } from "@tiptap/core";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { getNoteTextCounts } from "#src/services/resource/note/getNoteTextCounts";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   editor?: Editor | undefined;

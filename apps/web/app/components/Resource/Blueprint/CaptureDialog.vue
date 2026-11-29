@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { MAX_BLUEPRINT_ENTRIES } from "#shared/services/resource/blueprint/constants";
-import { pluralize } from "#shared/util/text/pluralize";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { MutationStatus } from "#src/models/shared/MutationStatus";
 import { SAVE_AS_BLUEPRINT_TITLE } from "#src/services/resource/constants";
@@ -8,7 +7,7 @@ import { UiRules } from "#src/services/ui/UiRules";
 import { useNotificationStore } from "#src/store/notification";
 import { useBlueprintCaptureDialogStore } from "#src/store/resource/blueprint/captureDialog";
 import { NotificationSeverity, RESOURCE_NAME_MAX_LENGTH } from "@esposter/db-schema";
-import { RoutePath } from "@esposter/shared";
+import { pluralize, RoutePath } from "@esposter/shared";
 
 const { $trpc } = useNuxtApp();
 const { executeMutation } = useMutation();

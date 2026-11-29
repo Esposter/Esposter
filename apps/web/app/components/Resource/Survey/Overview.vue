@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { ResourceInResource } from "@esposter/db-schema";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { ResourceBladeSlug } from "#src/models/resource/ResourceBladeSlug";
 import { formatTruncationCount } from "#src/services/dataset/formatTruncationCount";
 import { getResourceBladePath } from "#src/services/resource/getResourceBladePath";
 import { useSurveyStore } from "#src/store/survey/index";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   isPending: boolean;

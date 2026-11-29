@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { DataSource } from "#shared/models/resource/sheet/datasource/DataSource";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { useRowDialogStore } from "#src/store/resource/sheet/rowDialog";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   dataSource: DataSource;

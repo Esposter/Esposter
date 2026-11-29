@@ -5,7 +5,7 @@ import type { Except } from "type-fest";
 import { EffectType } from "#shared/models/clicker/data/effect/EffectType";
 import { Target } from "#shared/models/clicker/data/Target";
 import { CursorUpgradeId } from "#shared/models/clicker/data/upgrade/CursorUpgradeId";
-import { pluralize } from "#shared/util/text/pluralize";
+import { pluralize } from "@esposter/shared";
 
 // Each fingers upgrade multiplies the gain from the Thousand Fingers by its own value.
 // Both its description and its effect are written once from that value

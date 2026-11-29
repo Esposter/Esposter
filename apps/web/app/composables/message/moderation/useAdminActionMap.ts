@@ -1,9 +1,9 @@
 import type { AdminAction } from "#src/models/message/moderation/AdminAction";
 
-import { pluralize } from "#shared/util/text/pluralize";
 import { AdminActionHookMap } from "#src/services/message/moderation/AdminActionHookMap";
 import { useAlertStore } from "#src/store/alert";
 import { AdminActionType, AdminActionTypes } from "@esposter/db-schema";
+import { pluralize } from "@esposter/shared";
 
 export const useAdminActionMap = () => {
   const alertStore = useAlertStore();

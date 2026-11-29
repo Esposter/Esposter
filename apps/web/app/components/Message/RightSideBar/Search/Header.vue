@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { pluralize } from "#shared/util/text/pluralize";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { useSearchMessageStore } from "#src/store/message/search/index";
+import { pluralize } from "@esposter/shared";
 
 const searchMessageStore = useSearchMessageStore();
 const { count, isPending } = storeToRefs(searchMessageStore);

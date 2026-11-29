@@ -82,7 +82,7 @@ import {
   usersToRoomsInMessage,
 } from "@esposter/db-schema";
 import roomMigrations from "@esposter/db-schema/objects/room/migrations/migrations";
-import { chunk, getResultAsync, getSearchExpression, noop, NotFoundError } from "@esposter/shared";
+import { chunk, getResultAsync, getSearchExpression, noop, NotFoundError, pluralize } from "@esposter/shared";
 import { and, asc, count, eq, getTableColumns, gt, inArray, isNotNull, isNull, lte, max, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
@@ -244,7 +244,7 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     if (failures.length > 0)
       throw new AggregateError(
         failures,
-        `The room is kept, since ${failures.length} index or person removal(s) failed`,
+        `The room is kept, since ${failures.length} index or person ${pluralize("removal", failures.length)} failed`,
       );
 
     for (const webSocket of this.ctx.getWebSockets()) webSocket.close(1000, "Room deleted");
