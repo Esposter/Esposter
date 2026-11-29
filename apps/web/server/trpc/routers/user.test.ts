@@ -76,9 +76,10 @@ describe("userRouter", () => {
   const mimetype = MimeType.Png;
   const name = "name";
   const publishError = new Error(" ");
+  const savedName = "a";
   const size = 1;
   const unexpiredAt = new Date(Temporal.Duration.from({ days: 7 }).total("milliseconds"));
-  const updatedMessage = "updatedMessage";
+  const updatedMessage = "";
   const refusedDataExportId = v7();
   const userId = getMockSession().user.id;
   // A second session the caller holds, and a revoke that deletes its row the way better-auth would
@@ -380,7 +381,6 @@ describe("userRouter", () => {
   test("a save shows its new name to the members of each room the person is in", async () => {
     expect.hasAssertions();
 
-    const savedName = "saved name";
     const room = await createCallerFactory(roomRouter)(mockContext).createRoom({ name });
     const roomCaller = createCallerFactory(roomRouter)(mockContext);
     await roomCaller.readMembers({ roomId: room.id });
@@ -396,7 +396,6 @@ describe("userRouter", () => {
   test("a save shows its new name on the pending requests its receiver lists", async () => {
     expect.hasAssertions();
 
-    const savedName = "saved name";
     const receiverSession = await createMockAuthSession(mockContext.db);
     const receiverCaller = createCallerFactory(friendRequestRouter)(await createMockContext(receiverSession));
     await createCallerFactory(friendRequestRouter)(mockContext).sendFriendRequest(receiverSession.user.id);
@@ -412,7 +411,6 @@ describe("userRouter", () => {
   test("a save shows its new name on the blocked list of each person who blocked the one saving", async () => {
     expect.hasAssertions();
 
-    const savedName = "saved name";
     const blockerSession = await createMockAuthSession(mockContext.db);
     const blockerCaller = createCallerFactory(blockRouter)(await createMockContext(blockerSession));
     await blockerCaller.createBlock(getMockSession().user.id);
