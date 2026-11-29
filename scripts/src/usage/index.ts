@@ -24,7 +24,7 @@ await runCommand(
     },
     meta: {
       description: "Print where Claude Code usage went, by bucket and model family, and the heaviest transcripts",
-      name: "usage",
+      name: "ai:usage",
     },
     run: ({ args }) => {
       const days = Number(args.days);

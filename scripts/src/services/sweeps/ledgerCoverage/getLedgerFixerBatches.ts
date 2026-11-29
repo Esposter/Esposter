@@ -16,6 +16,10 @@ export const getLedgerFixerBatches = (
       cells.filter((cell) => !checkIsLedgerCellClean(cell)),
       unitAreas,
     ),
-    (unit) => Math.max(1, unit.judgements.flatMap(({ findings }) => findings).length),
+    (unit) =>
+      Math.max(
+        1,
+        unit.judgements.reduce((count, { findings }) => count + findings.length, 0),
+      ),
     findingsLimit,
   );

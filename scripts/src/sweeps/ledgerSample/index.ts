@@ -21,7 +21,7 @@ await runCommand(
         default: Temporal.Now.plainDateISO().toString(),
         description: "The seed the draw is ordered by, the day's date by default",
         required: false,
-        type: "positional",
+        type: "string",
       },
       touched: {
         description:
