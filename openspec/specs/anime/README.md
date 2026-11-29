@@ -20,5 +20,6 @@ Paths relative to `apps/web/app`.
 
 - The previous, next and Animate controls are siblings of the calculator's element, never drawn into it: a dark drawing is the calculator's own container inverted by a filter, which inverts anything inside it, so a control drawn there takes the inverted colours of its variant and loses its contrast.
 - The drawing gives each expression its default colour on a copy, so the expression sets stay as authored and every mount reads them unchanged.
+- The carousel keeps two skeletons, and they cover two moments that never overlap. `ClientOnly`'s fallback is the server render and the first client render: it is the only skeleton the server emits, since a server-side async drawing would be loaded and drawn there. `Suspense`'s fallback is the wait for a drawing's chunk once `ClientOnly` has mounted, when the first render's skeleton is already gone. A single shared skeleton would need a component for two elements, which costs more than the copy it removes.
 - Adding a drawing is an expressions file, a component thin enough to be all boilerplate, and a `DRAWINGS` entry.
 - The area is a finished gallery with no roadmap — it grows when someone makes new art, which is an authoring act, not a feature.
