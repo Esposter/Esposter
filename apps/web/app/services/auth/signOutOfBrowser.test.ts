@@ -5,18 +5,19 @@ import { signOut } from "#src/services/auth/authClient.test";
 import { signOutOfBrowser } from "#src/services/auth/signOutOfBrowser";
 import { MemberIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/MemberIndexedDbStoreConfiguration";
 import { MessageIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/MessageIndexedDbStoreConfiguration";
+import { DATABASE_NAME } from "#src/services/cache/indexedDb/openIndexedDb";
 import { readIndexedDb } from "#src/services/cache/indexedDb/readIndexedDb";
 import { setupIndexedDbSuite } from "#src/services/cache/indexedDb/setupIndexedDbSuite.test";
 import { writeIndexedDb } from "#src/services/cache/indexedDb/writeIndexedDb";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { noop, RoutePath, SITE_NAME, takeOne, toRawDeep } from "@esposter/shared";
+import { noop, RoutePath, takeOne, toRawDeep } from "@esposter/shared";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // Rows an earlier page load left in the database, written straight to IndexedDB so this module never opens it
 const writeEarlierPageRows = (message: ClientMessage) =>
   new Promise<void>((resolve, reject) => {
     const { indexName, keyPath, storeName } = MessageIndexedDbStoreConfiguration;
-    const request = indexedDB.open(SITE_NAME.toLowerCase(), 1);
+    const request = indexedDB.open(DATABASE_NAME, 1);
     request.onupgradeneeded = () => {
       request.result.createObjectStore(storeName, { keyPath }).createIndex(indexName, indexName);
     };
@@ -29,11 +30,11 @@ const writeEarlierPageRows = (message: ClientMessage) =>
         resolve();
       };
       transaction.onerror = () => {
-        reject(new Error("The earlier page's rows could not be written"));
+        reject(new Error(" "));
       };
     };
     request.onerror = () => {
-      reject(new Error("The database could not be opened to write the earlier page's rows"));
+      reject(new Error(" "));
     };
   });
 

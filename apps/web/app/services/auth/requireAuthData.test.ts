@@ -9,19 +9,14 @@ describe(requireAuthData, () => {
   });
 
   // The api's own sentence tells the reader what to do, so it is raised ahead of the http status text
-  test("rejects with the api's message rather than the status text", async () => {
+  test.each([
+    ["the api's message rather than the status text", { message: " ", statusText: "" }],
+    ["the status text when the api gives no message", { statusText: " " }],
+  ])("rejects with %s", async (_title, error) => {
     expect.hasAssertions();
 
-    await expect(
-      requireAuthData(Promise.resolve({ data: null, error: { message: " ", statusText: "" } })),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
-  });
-
-  test("rejects with the status text when the api gives no message", async () => {
-    expect.hasAssertions();
-
-    await expect(
-      requireAuthData(Promise.resolve({ data: null, error: { statusText: " " } })),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
+    await expect(requireAuthData(Promise.resolve({ data: null, error }))).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[Error:  ]`,
+    );
   });
 });
