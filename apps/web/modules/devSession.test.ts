@@ -1,3 +1,5 @@
+import { TEST_FILENAME } from "#modules/constants.test";
+import { createNuxt } from "#modules/createNuxt.test";
 import devSession from "#modules/devSession";
 import { DEV_SESSION_ROUTE } from "#server/services/devSession/constants";
 import { join } from "node:path";
@@ -11,14 +13,14 @@ vi.mock(import("nuxt/kit"), async (importOriginal) => ({
 
 describe("devSession", () => {
   // The module reads of Nuxt whether it runs under `nuxt dev` and where the server directory is
-  const serverDir = "a";
-  const createNuxt = (isDevelopment: boolean) =>
-    ({ options: { dev: isDevelopment, serverDir } }) as unknown as Parameters<typeof devSession>[1];
+  const serverDir = TEST_FILENAME;
+  const createDevSessionNuxt = (isDevelopment: boolean) =>
+    createNuxt<Parameters<typeof devSession>[1]>(isDevelopment, serverDir);
 
   test("a production build carries no session route", async () => {
     expect.hasAssertions();
 
-    await devSession({}, createNuxt(false));
+    await devSession({}, createDevSessionNuxt(false));
 
     expect(addServerHandler).not.toHaveBeenCalled();
   });
@@ -26,7 +28,7 @@ describe("devSession", () => {
   test("registers the session route under nuxt dev", async () => {
     expect.hasAssertions();
 
-    await devSession({}, createNuxt(true));
+    await devSession({}, createDevSessionNuxt(true));
 
     expect(addServerHandler).toHaveBeenCalledExactlyOnceWith({
       handler: join(serverDir, "services", "devSession", "postDevSession.ts"),
