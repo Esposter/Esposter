@@ -128,7 +128,7 @@ A message sent by its author SHALL render before its attachments finish loading,
 
 ### Requirement: A server-owned aggregate is re-read, never adjusted by the client
 
-A count the server derives from many rows SHALL be re-read from the server on every change to its inputs, and the client SHALL NOT move it by a delta, except for the viewer's own vote's effect on its count, which the read-back replaces. Reads of one aggregate SHALL apply only the latest started.
+A count the server derives from many rows, and a total the server reads from the rows it returns, SHALL be re-read from the server on every change to its inputs. A declared derived value moves only by the prediction its declaration gives, and the server's answer replaces that prediction; a total the client does not predict is never moved by the client. Reads of one aggregate apply only the latest started.
 
 #### Scenario: a leave re-reads the room's totals instead of decrementing them
 
@@ -243,30 +243,6 @@ A row an overlay table receives from the server SHALL apply only when nothing is
 - **WHEN** the server's first row for it arrives at version zero
 - **THEN** the row replaces the placeholder
 
-### Requirement: A vote's mark shows at once and its count is the server's
-
-A viewer's own vote SHALL show its mark at once as an overlay entry, and a count SHALL move only to the value the server reads back after the write settles, so a refused vote needs no count taken back.
-
-#### Scenario: The viewer's own mark changes at once
-
-- **GIVEN** a post the viewer has voted on, and a vote the other way
-- **WHEN** the viewer changes the vote and the server has not answered
-- **THEN** the viewer's own vote shows the new value
-
-#### Scenario: A count holds its value until the read-back arrives
-
-- **GIVEN** a post whose like count is shown with a value
-- **WHEN** the viewer likes the post and the server has not answered
-- **THEN** the like count shows the same value
-- **AND** it shows the value the server reads back once the write settles
-
-#### Scenario: A refused vote drops its mark and the count is read back
-
-- **GIVEN** a vote the server refuses
-- **WHEN** the write settles with an error
-- **THEN** the viewer's mark shows its stored value
-- **AND** the like count is read back from the server
-
 ### Requirement: A write waits for the server only when the server alone can answer
 
 A write SHALL wait for the server's answer before the screen changes only when what the reader sees next is a value only the server issues, an outcome the server decides, or a step that cannot be undone, and a write that carries a version token applies at once like any other.
@@ -289,3 +265,26 @@ A write SHALL wait for the server's answer before the screen changes only when w
 - **GIVEN** a like that is already being created
 - **WHEN** the reader clicks the like again
 - **THEN** no second like is created
+
+### Requirement: A vote's mark and its count show at once, and the server's answer settles both
+
+A viewer's own vote SHALL show its mark at once as an overlay entry, and its count SHALL move at once by the prediction the vote's declaration gives, until the server's answer replaces it, so that a refused vote drops both.
+
+#### Scenario: A mark of the viewer changes at once
+
+- **GIVEN** a post the viewer has voted on, and a vote the other way
+- **WHEN** the viewer changes the vote and the server has not answered
+- **THEN** the viewer's own vote shows the new value
+
+#### Scenario: A count moves at once by the vote
+
+- **GIVEN** a post whose like count is shown with a value
+- **WHEN** the viewer likes the post and the server has not answered
+- **THEN** the like count shows the value the vote makes
+
+#### Scenario: A refused vote drops its mark and the count is read back
+
+- **GIVEN** a vote the server refuses
+- **WHEN** the write settles with an error
+- **THEN** the viewer's mark shows its stored value
+- **AND** the like count is read back from the server
