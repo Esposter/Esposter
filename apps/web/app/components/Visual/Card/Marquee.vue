@@ -9,7 +9,7 @@ defineProps<Props>();
 </script>
 
 <template>
-  <div :style="{ '--duration': '10s', '--transition': '.15s', '--active': 0 }" class="window">
+  <div :style="{ '--duration': '10s', '--active': 0 }" class="window">
     <div class="scene" h-64>
       <!-- The row counts and each card's row come from the cards themselves, one layout for two columns and one for a
         Single column, so the stylesheet never counts the cards it lays out -->
@@ -87,8 +87,8 @@ defineProps<Props>();
 
 .item {
   transition:
-    transform var(--transition),
-    scale var(--transition);
+    transform var(--ui-motion-short),
+    scale var(--ui-motion-short);
   scale: calc(1 + (var(--active) * 0.05));
   transform: translate3d(0, 0, calc(var(--active) * 1.5rem));
 }
