@@ -48,12 +48,20 @@ describe(getVitestBrowserConfiguration, () => {
     expect(getVitestBrowserConfiguration({ height: 1, width: 1 }).define).toStrictEqual({ IS_VISUAL_UPDATE: "false" });
   });
 
-  test.each(["win32", "darwin"])("image name on platform %s", (platform) => {
+  const indexImagePath = join("/root", SOURCE_DIRECTORY_NAME, COMPONENTS_DIRECTORY, "Index.png");
+  const resolveIndexOn = (platform: string) =>
+    resolveScreenshotPath({ arg: "Index", ext: ".png", platform, root: "/root" });
+
+  test("image name on a Windows machine", () => {
     expect.hasAssertions();
 
-    expect(resolveScreenshotPath({ arg: "Index", ext: ".png", platform, root: "/root" })).toBe(
-      join("/root", SOURCE_DIRECTORY_NAME, COMPONENTS_DIRECTORY, "Index.png"),
-    );
+    expect(resolveIndexOn("win32")).toBe(indexImagePath);
+  });
+
+  test("image name on a macOS machine", () => {
+    expect.hasAssertions();
+
+    expect(resolveIndexOn("darwin")).toBe(indexImagePath);
   });
 
   test("two approved images for one screen fail the run and name the screen", () => {
