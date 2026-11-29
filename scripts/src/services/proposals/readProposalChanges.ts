@@ -19,7 +19,7 @@ import { getProposalId } from "#src/services/proposals/getProposalId";
 // Folder sits directly under the changes root, and a unit to build when it has a design; a program is the umbrella over
 // The changes sharing its prefix, so it is an id a change may wait on but never a unit itself. Its metadata is parsed
 // Here, once, and its tasks are read against that metadata's phase, so the phase it is picked at is the lowest among
-// Its open tasks
+// Its open tasks that carry no waits marker
 export const readProposalChanges = (files: readonly QueueFile[]): ProposalChange[] => {
   const openFiles = files.filter(({ path }) => getProposalId(path) !== ARCHIVE_FOLDER);
   const openIds = new Set(openFiles.map(({ path }) => getProposalId(path)));

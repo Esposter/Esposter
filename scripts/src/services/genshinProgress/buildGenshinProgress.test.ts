@@ -14,6 +14,7 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(buildGenshinProgress, () => {
+  const OTHER_CHANGE = "genshin-x";
   const noExit: GenshinExitReadings = {
     approvals: new Map(),
     lockKeys: { indexes: [], objects: [] },
@@ -186,9 +187,9 @@ describe(buildGenshinProgress, () => {
             needs: [],
             phase: 2,
             tasks: [
-              { isDone: false, number: "", phase: 2 },
-              { isDone: false, number: "", phase: 4 },
-              { isDone: true, number: "", phase: 2 },
+              { blockerChange: "", blockerTask: "", isDone: false, number: "", phase: 2 },
+              { blockerChange: "", blockerTask: "", isDone: false, number: "", phase: 4 },
+              { blockerChange: "", blockerTask: "", isDone: true, number: "", phase: 2 },
             ],
             waiting: "",
           },
@@ -228,13 +229,72 @@ describe(buildGenshinProgress, () => {
     ]);
   });
 
+  test("a change's open task with a waits marker counts as waiting on the blocker that marker names", () => {
+    expect.hasAssertions();
+
+    const { phases } = buildGenshinProgress(
+      {
+        areas: [],
+        changes: [
+          {
+            needs: [],
+            phase: 2,
+            tasks: [
+              { blockerChange: OTHER_CHANGE, blockerTask: "1.1", isDone: false, number: "", phase: 2 },
+              { blockerChange: "", blockerTask: "", isDone: false, number: "", phase: 4 },
+            ],
+            waiting: "",
+          },
+        ],
+        exit: noExit,
+        roadmap: { items: [], names: new Map() },
+        scriptedQuests: [],
+      },
+      [],
+    );
+
+    expect(takeOne(phases, 2).rows).toStrictEqual([
+      {
+        blocked: 0,
+        done: 0,
+        firstBlocker: `${OTHER_CHANGE} task 1.1`,
+        kind: GenshinProgressKind.Change,
+        notMeasurable: 0,
+        runnable: 0,
+        scripted: 0,
+        units: 1,
+        waiting: 1,
+      },
+    ]);
+    expect(takeOne(phases, 4).rows).toStrictEqual([
+      {
+        blocked: 0,
+        done: 0,
+        firstBlocker: "",
+        kind: GenshinProgressKind.Change,
+        notMeasurable: 0,
+        runnable: 1,
+        scripted: 0,
+        units: 1,
+        waiting: 0,
+      },
+    ]);
+  });
+
   test("a change with no open task counts as done in its own phase", () => {
     expect.hasAssertions();
 
     const { phases } = buildGenshinProgress(
       {
         areas: [],
-        changes: [{ needs: [], phase: 6, tasks: [{ isDone: true, number: "", phase: 6 }], waiting: "" }],
+        changes: [
+          {
+            needs: [],
+            phase: 6,
+            tasks: [{ blockerChange: "", blockerTask: "", isDone: true, number: "", phase: 6 }],
+            waiting: "",
+          },
+        ],
         exit: noExit,
         roadmap: { items: [], names: new Map() },
         scriptedQuests: [],

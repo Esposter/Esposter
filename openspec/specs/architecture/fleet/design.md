@@ -45,7 +45,7 @@ The profile's `id` and `areas` are never overwritten once the user has set them.
 An entry is one unit of work a machine may take, from two sources, both read off `ai/queue` as origin holds it, fetched fresh. The checkout's own copy is never read: one behind origin still lists an item another machine finished and deleted, and would offer it again.
 
 - **The compute queue.** Each open item under the **Queue** heading of a design in `openspec/specs/genshin/compute/` has an id in braces and its needs after `needs`. Its written paths are its touch set. Its phase is its page's, as `.agents/skills/genshin-parity/references/compute-queue.md` sets out. An item under **Waiting** is not offered.
-- **The open changes** under `openspec/changes/`, the units `pnpm ai:proposals:report` reads, a program and a roadmap excepted. A change's touch set is its Key files table plus the `x-touches` globs its `.openspec.yaml` names, and a change with an `x-waiting` blocker is not offered.
+- **The open changes** under `openspec/changes/`, the units `pnpm ai:proposals:report` reads, a program and a roadmap excepted. A change's touch set is its Key files table plus the `x-touches` globs its `.openspec.yaml` names. A change whose `x-waiting` names a whole-change blocker is not offered, and a task whose waits marker names another change's task is held alone: the change waits only when every one of its open tasks carries a marker, and its phase is the lowest among the open tasks that carry no waits marker.
 
 An entry is taken when the machine has its needs, its area is lent, it is not waiting, no live claim holds it, and its touch set overlaps no live claim's. Of the entries that are, the first in the pick order is taken: the lowest phase first, an entry with no phase after every phase, and within a phase the order the entries are read in, the compute items in their pages' order and then the open units cheapest first. Two entries whose paths do not overlap run in parallel on different machines; two that do wait for each other. Nothing takeable means the machine stays idle.
 
@@ -71,23 +71,25 @@ No export or recording is ever committed, published or sent to a hosted service.
 
 ## Key files
 
-| File                                                  | Role                                                                                                     |
-| :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
-| `scripts/src/fleet/profile/index.ts`                  | Writes the machine's profile from what it detects, keeping the id and areas the user set                 |
-| `scripts/src/fleet/claim/index.ts`                    | Claims an entry as a ref on origin, exit 0 when won and exit 1 naming the holder                         |
-| `scripts/src/fleet/hold/index.ts`                     | Claims an entry, then renews the claim every ten minutes until it is released                            |
-| `scripts/src/fleet/release/index.ts`                  | Deletes an entry's claim, or with a miss keeps it as the holder's final word                             |
-| `scripts/src/fleet/next/index.ts`                     | Claims the first entry this worker may take and prints its id and worker                                 |
-| `scripts/src/fleet/status/index.ts`                   | Fetches every claim and heartbeat and prints the machines and the claims                                 |
-| `scripts/src/fleet/data/index.ts`                     | The `ai:fleet:data` command: manifest, files, stamps, pull and push over ssh                             |
-| `scripts/src/services/fleet/selectTakeableEntries.ts` | Selects the entries a machine may take from its profile and the live claims, lowest phase first          |
-| `scripts/src/services/fleet/claimFleetEntry.ts`       | Wins a claim with a plain push, adopts its own, or takes over a stale one with an explicit lease         |
-| `scripts/src/services/fleet/pushFleetRef.ts`          | Points a fleet ref at a commit under a lease, and reads a failed push by where the remote holds the ref  |
-| `scripts/src/services/fleet/runFleetRefGit.ts`        | Runs a git call to origin's fleet refs under the fleet's bound, so a stalled network fails it            |
-| `scripts/src/services/fleet/parseComputeQueue.ts`     | Reads one compute page's open items, with their ids, needs and written paths, under its queue heading    |
-| `scripts/src/services/fleet/parseComputePhases.ts`    | Reads the compute index's Phases table: a row's page folder and phase, a phase off the list dropped      |
-| `scripts/src/services/fleet/readComputeQueue.ts`      | Reads every compute page's items with its row's phase, and throws on a shared id or a page with no row   |
-| `scripts/src/services/fleet/readQueueFiles.ts`        | Reads a folder's files off origin's `ai/queue` in one `git cat-file --batch`, never off the checkout     |
-| `scripts/src/services/machine/readLastPush.ts`        | Reads the last commit this machine's git identity landed on origin/ai/queue, which its heartbeat carries |
-| `scripts/src/services/machine/watchMachine.ts`        | Samples the machine each minute and pushes its heartbeat every ten minutes                               |
-| `openspec/specs/genshin/compute/`                     | The compute queue's designs, whose items the fleet takes                                                 |
+| File                                                  | Role                                                                                                        |
+| :---------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
+| `scripts/src/fleet/profile/index.ts`                  | Writes the machine's profile from what it detects, keeping the id and areas the user set                    |
+| `scripts/src/fleet/claim/index.ts`                    | Claims an entry as a ref on origin, exit 0 when won and exit 1 naming the holder                            |
+| `scripts/src/fleet/hold/index.ts`                     | Claims an entry, then renews the claim every ten minutes until it is released                               |
+| `scripts/src/fleet/release/index.ts`                  | Deletes an entry's claim, or with a miss keeps it as the holder's final word                                |
+| `scripts/src/fleet/next/index.ts`                     | Claims the first entry this worker may take and prints its id and worker                                    |
+| `scripts/src/fleet/status/index.ts`                   | Fetches every claim and heartbeat and prints the machines and the claims                                    |
+| `scripts/src/fleet/data/index.ts`                     | The `ai:fleet:data` command: manifest, files, stamps, pull and push over ssh                                |
+| `scripts/src/services/fleet/parseProposalTasks.ts`    | Reads each task's phase and waits marker, and the pick phase over the open tasks that carry no waits marker |
+| `scripts/src/services/fleet/getProposalWaiting.ts`    | Gives a change's blocker: its whole-change `x-waiting`, or the markers' blockers when every open task waits |
+| `scripts/src/services/fleet/selectTakeableEntries.ts` | Selects the entries a machine may take from its profile and the live claims, lowest phase first             |
+| `scripts/src/services/fleet/claimFleetEntry.ts`       | Wins a claim with a plain push, adopts its own, or takes over a stale one with an explicit lease            |
+| `scripts/src/services/fleet/pushFleetRef.ts`          | Points a fleet ref at a commit under a lease, and reads a failed push by where the remote holds the ref     |
+| `scripts/src/services/fleet/runFleetRefGit.ts`        | Runs a git call to origin's fleet refs under the fleet's bound, so a stalled network fails it               |
+| `scripts/src/services/fleet/parseComputeQueue.ts`     | Reads one compute page's open items, with their ids, needs and written paths, under its queue heading       |
+| `scripts/src/services/fleet/parseComputePhases.ts`    | Reads the compute index's Phases table: a row's page folder and phase, a phase off the list dropped         |
+| `scripts/src/services/fleet/readComputeQueue.ts`      | Reads every compute page's items with its row's phase, and throws on a shared id or a page with no row      |
+| `scripts/src/services/fleet/readQueueFiles.ts`        | Reads a folder's files off origin's `ai/queue` in one `git cat-file --batch`, never off the checkout        |
+| `scripts/src/services/machine/readLastPush.ts`        | Reads the last commit this machine's git identity landed on origin/ai/queue, which its heartbeat carries    |
+| `scripts/src/services/machine/watchMachine.ts`        | Samples the machine each minute and pushes its heartbeat every ten minutes                                  |
+| `openspec/specs/genshin/compute/`                     | The compute queue's designs, whose items the fleet takes                                                    |

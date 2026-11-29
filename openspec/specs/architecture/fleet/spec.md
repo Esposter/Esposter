@@ -58,6 +58,25 @@ A unit of work SHALL be taken only when its needs are met, it is not waiting, no
 - **WHEN** machines look for work
 - **THEN** the unit is not offered
 
+#### Scenario: A change with a task waiting on another change's task
+
+- **GIVEN** a change whose open task `1.1` carries a waits marker naming a task of another change, and whose open task `1.2` carries none
+- **WHEN** machines look for work
+- **THEN** the change is offered at the phase of task `1.2`
+- **AND** task `1.1` is not offered
+
+#### Scenario: A change whose every open task waits
+
+- **GIVEN** a change whose every open task carries a waits marker
+- **WHEN** machines look for work
+- **THEN** the change is not offered
+
+#### Scenario: A change held by a whole-change blocker
+
+- **GIVEN** a change whose `x-waiting` names a blocker, and whose open tasks carry none
+- **WHEN** machines look for work
+- **THEN** the change is not offered, its unblocked tasks included
+
 ### Requirement: Exactly one machine wins a claim
 
 A claim on a unit SHALL be won by exactly one machine, so that two machines never work the same unit.

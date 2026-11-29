@@ -19,7 +19,7 @@ stateDiagram-v2
   Built --> Open: a later change carries a new delta
 ```
 
-The proposals report (`pnpm ai:proposals:report`) groups the open changes by the phase each is picked at, and ranks each group cheapest first. A change's id gives its area, and its `.openspec.yaml` carries the fields the fleet schedules by beside the CLI's own: the model that wrote it, the changes it needs first, the files it touches, what it waits on and the phase it holds. How a task names another phase, and why a change is picked at the lowest phase among its open tasks, is the [change metadata](../../../../.agents/skills/openspec/references/change-metadata.md) reference's.
+The proposals report (`pnpm ai:proposals:report`) groups the open changes by the phase each is picked at, and ranks each group cheapest first. A change's id gives its area, and its `.openspec.yaml` carries the fields the fleet schedules by beside the CLI's own: the model that wrote it, the changes it needs first, the files it touches, what it waits on and the phase it holds. How a task names another phase or waits on another change's task, and why a change is picked at the lowest phase among its open tasks that wait on nothing, is the [change metadata](../../../../.agents/skills/openspec/references/change-metadata.md) reference's.
 
 ## Key files
 
