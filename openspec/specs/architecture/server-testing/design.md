@@ -36,15 +36,15 @@ The Workers test doubles (the object stubs, the bucket and queue doubles, `creat
 
 **Why a bucket from `createMockBucket` boots its own Miniflare.** It returns a fresh bucket per call with its own `dispose`, used by files that open no database. Served from the database's instance, it would share its state across calls and with `reset()`, which empties every storage bucket, and a bucket-only file would boot D1 as well, so the second boot is kept. A suite takes one through `setupMockBucket` (`@esposter/db-mock/vitest`), which makes it before the suite's own hooks and disposes it after them, so a suite writes no hook for either; an app suite calls `setupMockStorageBucket` (`apps/web/server/services/storage/setupMockStorageBucket.test.ts`), which also records the bucket where `getBucket` reads it. Seeding and clearing between tests stay the suite's own.
 
-**Environment cost.** Server tests — including almost every tRPC router test — run in the default `node` environment. They get **no DOM** — happy-dom is built by the nuxt environment only, so there is no manual happy-dom registration and node-env tests run without a `window`. A server test pays only the Miniflare boot + the auth `vi.mock` (plus the cheap global `fake-indexeddb/auto` polyfill). The one exception is a router that calls a Nuxt composable neither `context.test.ts` nor `shared/test/setup.ts` mocks, and such a router declares `// @vitest-environment nuxt` and pays the Nuxt environment build.
+**Environment cost.** Server tests — including almost every tRPC router test — run in the default `node` environment. They get **no DOM** — happy-dom is built by the nuxt environment only, so there is no manual happy-dom registration and node-env tests run without a `window`. A server test pays only the Miniflare boot + the auth `vi.mock` (plus the cheap global `fake-indexeddb/auto` polyfill). The one exception is a router that calls a Nuxt composable neither `createMockContext.test.ts` nor `shared/test/setup.ts` mocks, and such a router declares `// @vitest-environment nuxt` and pays the Nuxt environment build.
 
 ### 2. Bindings in place of service mocks
 
 No cloud client is mocked. A service takes the binding it uses as a parameter, so a test passes `getBucket(...)` or `getQueue(...)` from `createMockDb` and no in-memory store stands in for a client. `reset()` empties the database and buckets after every test.
 
-### 3. `context.test.ts` — wiring hub
+### 3. Wiring hub — `createMockContext.test.ts` and the session helpers beside it
 
-`apps/web/server/trpc/context.test.ts` is the central test utility file. It exports the session helpers and the mock context consumed by every tRPC router test. The auth mock itself is registered once, by the shared test setup file.
+`apps/web/server/trpc/createMockContext.test.ts` builds the mock context consumed by every tRPC router test. The session helpers sit one per file beside it: `getMockSession.test.ts` returns the default identity, `createMockAuthSession.test.ts` and `createMockUser.test.ts` build a session and a user, and `createMockCaller.test.ts` builds a caller over a context. The auth mock itself is registered once, by the shared test setup file.
 
 **A test names its caller through its context.** Production reads the session once per request, in `createContext`, into `ctx.user` and `ctx.session`. A test builds the context itself, so it hands the caller in rather than mocking a session read: there is no queue, and a context's caller is fixed for its life.
 
@@ -102,11 +102,11 @@ All cleanup — the database and its buckets — lives in `afterEach`, never `be
 | `packages/db-mock/src/vitest/setupMockBucket.ts`                  | A suite's bucket, made before its hooks and disposed after them                                                                                                                                                                                    |
 | `packages/db-mock/src/vitest/setupMockDb.ts`                      | A suite's migrated database, made before its hooks, emptied after each test and disposed after the last                                                                                                                                            |
 | `apps/web/server/services/storage/setupMockStorageBucket.test.ts` | The same, recorded where `getBucket` reads it                                                                                                                                                                                                      |
-| `apps/web/server/trpc/context.test.ts`                            | `createMockContext` and the identity helpers                                                                                                                                                                                                       |
+| `apps/web/server/trpc/createMockContext.test.ts`                  | `createMockContext`, the mock context every router test takes; the session helpers are beside it                                                                                                                                                   |
 
 ## Adding a new router test
 
-1. No environment directive — router tests run in the default `node` environment. Add `// @vitest-environment nuxt` as the first line only when the router calls a Nuxt composable that neither `context.test.ts` nor `shared/test/setup.ts` mocks.
+1. No environment directive — router tests run in the default `node` environment. Add `// @vitest-environment nuxt` as the first line only when the router calls a Nuxt composable that neither `createMockContext.test.ts` nor `shared/test/setup.ts` mocks.
 2. Import `createMockContext`, session helpers, and your router from their canonical locations.
 3. Follow the `beforeAll → createMockContext → createCallerFactory` pattern.
 4. Use the base user (from `getMockSession()`) as the room/resource owner.
