@@ -13,11 +13,13 @@ import { getMemberRoomIds } from "@esposter/db";
 // A post like carries the time it was made.
 // A reaction carries none: its row is shared by its reactors, so its time is the first reactor's
 export const writeLikeEntries = async (archive: UserDataArchive, userId: UserInAuth["id"]): Promise<void> => {
-  const likes = await getDb().query.likesInPost.findMany({
-    columns: { createdAt: true, postId: true, value: true },
-    where: { deletedAt: { isNull: true }, userId: { eq: userId } },
-  });
-  const roomIds = await getMemberRoomIds(getDb(), userId);
+  const [likes, roomIds] = await Promise.all([
+    getDb().query.likesInPost.findMany({
+      columns: { createdAt: true, postId: true, value: true },
+      where: { deletedAt: { isNull: true }, userId: { eq: userId } },
+    }),
+    getMemberRoomIds(getDb(), userId),
+  ]);
   const emojiReactions: { emojiTag: string; kind: ArchiveLikeKind; roomId: string; targetId: number }[] = [];
   for (const roomId of roomIds)
     /* oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one room at a time, and one page of its

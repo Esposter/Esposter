@@ -9,21 +9,9 @@ import { OBJECT_READ_PAGE_LIMIT } from "#src/services/shared/constants";
 import { getDb } from "#src/services/shared/getDb";
 import { readPages } from "#src/services/shared/readPages";
 import { readPagesToEnd } from "#src/services/shared/readPagesToEnd";
+import { encodeMessagesJson } from "#src/services/user/encodeMessagesJson";
 import { writeRoomFileEntries } from "#src/services/user/writeRoomFileEntries";
 import { getMemberRoomIds } from "@esposter/db";
-
-// The messages as one JSON array, encoded page by page as the archive reads them, so the array is never held whole
-const encodeMessagesJson = async function* (pages: AsyncIterable<RoomMessage[]>): AsyncGenerator<Uint8Array> {
-  const encoder = new TextEncoder();
-  let separator = "";
-  yield encoder.encode("[");
-  for await (const page of pages)
-    for (const message of page) {
-      yield encoder.encode(`${separator}${JSON.stringify(message)}`);
-      separator = ",";
-    }
-  yield encoder.encode("]");
-};
 
 // The rooms the person is a member of are written one at a time.
 // Each is written as its messages.json, streamed from the room's object, and then the attachments those messages name.

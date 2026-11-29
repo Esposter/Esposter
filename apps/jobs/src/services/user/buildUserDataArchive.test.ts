@@ -23,6 +23,7 @@ import {
   AppNotificationType,
   blocksInSocial,
   bookmarksInApp,
+  CALL_ID_LENGTH,
   callSessionsInMessage,
   EmailAchievementName,
   friendRequestsInSocial,
@@ -67,6 +68,13 @@ import { afterAll, afterEach, assert, beforeAll, beforeEach, describe, expect, t
 import { z } from "zod";
 
 let mockDb: Database;
+// The person and one other user, inserted for the tests that read the person's rows beside someone else's
+const insertUserPair = async () => {
+  const userId = v7();
+  const otherUserId = v7();
+  await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
+  return { otherUserId, userId };
+};
 
 vi.mock(import("#src/services/shared/getDb"), () => ({
   getDb() {
@@ -157,10 +165,8 @@ describe(buildUserDataArchive, () => {
   test("unzips to the entries the design lists, asking only the rooms the person is in for their own messages", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     await mockDb.insert(accountsInAuth).values({ accountId: "accountId", id: v7(), providerId: "providerId", userId });
 
     // A room the person is a member of, with their message and its attachment
@@ -378,8 +384,7 @@ describe(buildUserDataArchive, () => {
       { createdAt: like.createdAt, kind: ArchiveLikeKind.Post, targetId: otherPost.id, value: 1 },
       { emojiTag, kind: ArchiveLikeKind.Emoji, roomId: room.id, targetId: messageId },
     ]);
-    // A request the person sent carries the time it was sent. One they received is the sender's act, and a friendship
-    // Is one row for the pair, made when the receiver accepted it, so neither carries a time
+    // Only the request the person sent carries a time, so the request they received and the friendship carry none
     expect(getEntryJson(entries, "friends.json")).toStrictEqual({
       friends: [{ id: friendUserId, name }],
       received: [{ id: receivedUserId, name }],
@@ -390,10 +395,8 @@ describe(buildUserDataArchive, () => {
   test("writes an owned room's record with its settings, images and emoji, and no other member's record", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ isReadOnly: true, name, userId }).returning());
     await joinRoom(room.id, userId, otherUserId);
     const roomEmoji = takeOne(await mockDb.insert(roomEmojisInMessage).values({ name, roomId: room.id }).returning());
@@ -438,10 +441,8 @@ describe(buildUserDataArchive, () => {
   test("writes the person's own search queries with their filters, and no other person's", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
     await joinRoom(room.id, userId, otherUserId);
     const searchHistory = takeOne(
@@ -507,7 +508,6 @@ describe(buildUserDataArchive, () => {
     // The hashes, sizes and revision counters are the store's bookkeeping, and the update and delete times are not the
     // Person's, so the record holds what the person wrote and when it was created
     expect(getEntryJson(entries, `resources/${resource.id}/resource.json`)).toStrictEqual({
-      contentVersion: 0,
       createdAt: resource.createdAt,
       id: resource.id,
       name,
@@ -548,10 +548,8 @@ describe(buildUserDataArchive, () => {
   test("writes the moderation actions the person took in rooms they own, and no other moderator's", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const ownedRoom = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId }).returning());
     const otherRoom = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
 
@@ -584,10 +582,8 @@ describe(buildUserDataArchive, () => {
   test("writes the moderation records that name the person as their target, from both tables, and none about other people", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
     const recordTime = new Date(Temporal.Duration.from({ minutes: 5 }).total("milliseconds"));
     // The log and note name the person as their target in a room they are not in.
@@ -630,20 +626,20 @@ describe(buildUserDataArchive, () => {
   test("writes the calls the person started, without their join ids, and no other person's call", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
     // A room holds one call per thread, so the other person's call is in a room of their own
     const otherRoom = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    // A call id is exactly CALL_ID_LENGTH alphanumerics, so these are twelve characters each
     const callSession = takeOne(
-      await mockDb.insert(callSessionsInMessage).values({ id: "callSession1", roomId: room.id, userId }).returning(),
+      await mockDb
+        .insert(callSessionsInMessage)
+        .values({ id: "a".repeat(CALL_ID_LENGTH), roomId: room.id, userId })
+        .returning(),
     );
     await mockDb
       .insert(callSessionsInMessage)
-      .values({ id: "callSession2", roomId: otherRoom.id, userId: otherUserId });
+      .values({ id: "b".repeat(CALL_ID_LENGTH), roomId: otherRoom.id, userId: otherUserId });
 
     await buildUserDataArchive(userId, blobName);
     const entries = await readArchiveEntries(blobName);
@@ -658,10 +654,8 @@ describe(buildUserDataArchive, () => {
   test("writes the person's own thread decisions, an unfollow included, and no other person's", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
     await joinRoom(room.id, userId, otherUserId);
     // The person's unfollow is a decision they made, so its row stays; the other person's follow of the same thread is
@@ -688,10 +682,8 @@ describe(buildUserDataArchive, () => {
   test("writes the person's memberships in rooms they do not own, with their roles, and no other member's", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
     const ownedRoom = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId }).returning());
     const roomRole = takeOne(await mockDb.insert(roomRolesInMessage).values({ name, roomId: room.id }).returning());
@@ -734,10 +726,8 @@ describe(buildUserDataArchive, () => {
   test("writes the person's own favorites and accesses of a resource, and no other person's", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const resource = takeOne(
       await mockDb
         .insert(resourcesInResource)
@@ -770,10 +760,8 @@ describe(buildUserDataArchive, () => {
   test("archives every page of a room's messages in order, asking each page for the ids after the one before it", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
     await joinRoom(room.id, userId, otherUserId);
     const pagedMessages = Array.from({ length: OBJECT_READ_PAGE_LIMIT + 1 }, (_value, index) => `${message}${index}`);
@@ -829,10 +817,8 @@ describe(buildUserDataArchive, () => {
   test("archives every page of a person's reactions in a room, asking each page for the key after the one before it", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
     await mockDb.insert(usersToRoomsInMessage).values({ roomId: room.id, userId });
     // The tags are padded so their order is the order the room keys them in
@@ -862,7 +848,7 @@ describe(buildUserDataArchive, () => {
         targetId: messageId,
       })),
     );
-    const lastKey = { emojiTag: reactions[OBJECT_READ_PAGE_LIMIT - 1]?.emojiTag, messageId };
+    const lastKey = { emojiTag: takeOne(reactions, OBJECT_READ_PAGE_LIMIT - 1).emojiTag, messageId };
     expect(roomObjectCalls.filter(({ method }) => method === "exportUserReactions")).toStrictEqual([
       {
         args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],

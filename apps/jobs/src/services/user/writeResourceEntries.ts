@@ -22,7 +22,7 @@ import { eq } from "drizzle-orm";
 // A resource they only work on belongs to its owner, so it is not read here
 export const writeResourceEntries = async (archive: UserDataArchive, userId: UserInAuth["id"]): Promise<void> => {
   const resources = await getDb().query.resourcesInResource.findMany({
-    columns: { contentVersion: true, createdAt: true, id: true, name: true, tags: true, type: true },
+    columns: { createdAt: true, id: true, name: true, tags: true, type: true },
     where: { userId: { eq: userId } },
   });
   const bucket = getBucket(StorageBucket.ResourceAssets);

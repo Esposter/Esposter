@@ -11,13 +11,9 @@ import { getLiveRowWhere } from "@esposter/db-schema";
 // The mention count is derived from other people's messages, and the slowmode and timeout clocks are operational.
 // So none of them is written
 export const writeMembershipEntry = async (archive: UserDataArchive, userId: UserInAuth["id"]): Promise<void> => {
-  const rooms = await getDb().query.roomsInMessage.findMany({
-    columns: { id: true },
-    where: { userId: { eq: userId } },
-  });
-  const ownedRoomIds = new Set(rooms.map(({ id }) => id));
-  const memberships = (
-    await getDb().query.usersToRoomsInMessage.findMany({
+  const [rooms, rawMemberships, memberRoles] = await Promise.all([
+    getDb().query.roomsInMessage.findMany({ columns: { id: true }, where: { userId: { eq: userId } } }),
+    getDb().query.usersToRoomsInMessage.findMany({
       columns: {
         categoryId: true,
         createdAt: true,
@@ -28,12 +24,14 @@ export const writeMembershipEntry = async (archive: UserDataArchive, userId: Use
         roomId: true,
       },
       where: { RAW: getLiveRowWhere, userId: { eq: userId } },
-    })
-  ).filter(({ roomId }) => !ownedRoomIds.has(roomId));
-  const memberRoles = await getDb().query.usersToRoomRolesInMessage.findMany({
-    columns: { roleId: true },
-    where: { RAW: getLiveRowWhere, userId: { eq: userId } },
-  });
+    }),
+    getDb().query.usersToRoomRolesInMessage.findMany({
+      columns: { roleId: true },
+      where: { RAW: getLiveRowWhere, userId: { eq: userId } },
+    }),
+  ]);
+  const ownedRoomIds = new Set(rooms.map(({ id }) => id));
+  const memberships = rawMemberships.filter(({ roomId }) => !ownedRoomIds.has(roomId));
   const roleIds = memberRoles.map(({ roleId }) => roleId);
   const roomRoles =
     roleIds.length > 0
