@@ -6,10 +6,10 @@ import { z } from "zod";
 export const readSafetensorsHeader = (text: string): Record<string, unknown> =>
   getResult(() => jsonDateParse(text)).match(
     (header) => {
-      const object = z.record(z.string(), z.unknown()).safeParse(header);
-      if (!object.success)
+      const headerResult = z.record(z.string(), z.unknown()).safeParse(header);
+      if (!headerResult.success)
         throw new InvalidOperationError(Operation.Read, readSafetensorsHeader.name, "its header is not a JSON object");
-      return object.data;
+      return headerResult.data;
     },
     () => {
       throw new InvalidOperationError(Operation.Read, readSafetensorsHeader.name, "its header is not JSON");

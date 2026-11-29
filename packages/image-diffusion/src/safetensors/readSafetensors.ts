@@ -7,7 +7,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // The header entry that holds the file's metadata rather than a tensor
 const METADATA_KEY = "__metadata__";
-
 // Every tensor a safetensors file holds, by name, its values read as float32 whatever dtype the file stores them in
 export const readSafetensors = (bytes: Uint8Array): Map<string, SafetensorsTensor> => {
   if (bytes.byteLength < SAFETENSORS_HEADER_LENGTH_BYTES)

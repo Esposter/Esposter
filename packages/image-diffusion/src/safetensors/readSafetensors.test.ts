@@ -18,7 +18,7 @@ describe(readSafetensors, () => {
 
     const bytes = createSafetensors(
       {
-        __metadata__: { format: "pt" },
+        __metadata__: {},
         bias: { data_offsets: [10, 12], dtype: "F16", shape: [1] },
         scale: { data_offsets: [8, 10], dtype: "BF16", shape: [1] },
         weight: { data_offsets: [0, 8], dtype: "F32", shape: [2] },
