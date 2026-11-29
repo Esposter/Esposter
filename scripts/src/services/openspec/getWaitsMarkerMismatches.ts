@@ -6,7 +6,6 @@ import { parseProposalTasks } from "#src/services/fleet/parseProposalTasks";
 // A `[waits` marker as written in any case and spacing, through its closing bracket, so a message quotes it and not
 // The whole line
 const MARKER_TEXT_REGEX = /\[\s*waits?\b[^\]]*\]?/giu;
-
 // Every waits marker in an open change's tasks that the parser does not read as one of its task's blockers, and every
 // One it does read that names a change which is not open or a task that change lacks. Each mismatch is one message, so
 // A change's tasks read in order
@@ -28,9 +27,8 @@ export const getWaitsMarkerMismatches = (changes: readonly Pick<OpenChange, "id"
 
         const blockerTasks = changeTasksMap.get(blocker.change);
         if (!blockerTasks) return [`${id}: "${marker}" names ${blocker.change}, which is not an open change`];
-        if (!blockerTasks.some(({ number }) => number === blocker.task))
-          return [`${id}: "${marker}" names task ${blocker.task}, which ${blocker.change} does not have`];
-        return [];
+        if (blockerTasks.some(({ number }) => number === blocker.task)) return [];
+        else return [`${id}: "${marker}" names task ${blocker.task}, which ${blocker.change} does not have`];
       });
     }),
   );

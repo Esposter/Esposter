@@ -5,7 +5,6 @@ const REQUIREMENT_REGEX = /^###\s+Requirement:\s*(?<title>.*)$/u;
 // Between two spans is never read as a path. Scenarios are outside a requirement's body, so their citations are never
 // Read here.
 const SOURCE_PATH_REGEX = /`[^`\s]*(?:\/[^`\s]*|\.(?:cs|go|js|json|md|png|snap|ts|txt|vue))`/u;
-
 // Returns one finding per requirement-body line that cites a source, formatted `path:line: message`. A requirement's
 // Body ends at the next heading of any level, so a scenario's own citations and the design's Sources are never read
 // As body.

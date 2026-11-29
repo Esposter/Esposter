@@ -10,10 +10,8 @@ export const DELTA_SPECS_FOLDER = "specs";
 // The folders whose pages describe what does not exist by design: a change not yet shipped, a deferred idea and a
 // Rejected one
 export const OPENSPEC_UNSHIPPED_FOLDERS: readonly string[] = ["changes", "deferred", "rejected"];
-
 // Every spec in the tree, the live ones and the delta of each open change alike; `archive/` holds shipped deltas too.
 export const OPENSPEC_SPEC_PATHSPEC: `${typeof OPENSPEC_DIRECTORY}/**${typeof OPENSPEC_SPEC_FILE}` = `${OPENSPEC_DIRECTORY}/**${OPENSPEC_SPEC_FILE}`;
-
 // A date in prose is one of three forms: `2026-10-29`, `October 29, 2026` (a full or three-letter month) or `29 October
 // 2026`. One that begins a path segment (after a `/`) is a name, not prose: an archived folder's name, a wiki page's
 // Title

@@ -3,6 +3,10 @@ import { describe, expect, test } from "vitest";
 
 describe(lintScenarios, () => {
   const SPEC_PATH = "openspec/changes/example/specs/example/spec.md";
+  const SCENARIO_HEADING = "#### Scenario: Opens";
+  const WHEN_STEP = "- **WHEN** the page loads";
+  const THEN_STEP = "- **THEN** the list is shown";
+  const PROSE_LINE = "Prose.";
 
   test("accepts a scenario of WHEN then THEN, with GIVEN and AND steps where they belong", () => {
     expect.hasAssertions();
@@ -24,7 +28,7 @@ describe(lintScenarios, () => {
   test("accepts a scenario with no GIVEN step", () => {
     expect.hasAssertions();
 
-    const markdown = ["#### Scenario: Opens", "- **WHEN** the page loads", "- **THEN** the list is shown"].join("\n");
+    const markdown = [SCENARIO_HEADING, WHEN_STEP, THEN_STEP].join("\n");
 
     expect(lintScenarios(SPEC_PATH, markdown)).toStrictEqual([]);
   });
@@ -32,7 +36,7 @@ describe(lintScenarios, () => {
   test("reports a scenario with no THEN step", () => {
     expect.hasAssertions();
 
-    const markdown = ["#### Scenario: Opens", "- **WHEN** the page loads"].join("\n");
+    const markdown = [SCENARIO_HEADING, WHEN_STEP].join("\n");
 
     expect(lintScenarios(SPEC_PATH, markdown)).toStrictEqual([
       `${SPEC_PATH}:1: scenario "Opens" must read GIVEN? WHEN THEN, found "WHEN"`,
@@ -42,7 +46,7 @@ describe(lintScenarios, () => {
   test("reports a scenario whose THEN comes before its WHEN", () => {
     expect.hasAssertions();
 
-    const markdown = ["#### Scenario: Opens", "- **THEN** the list is shown", "- **WHEN** the page loads"].join("\n");
+    const markdown = [SCENARIO_HEADING, THEN_STEP, WHEN_STEP].join("\n");
 
     expect(lintScenarios(SPEC_PATH, markdown)).toStrictEqual([
       `${SPEC_PATH}:1: scenario "Opens" must read GIVEN? WHEN THEN, found "THEN WHEN"`,
@@ -52,12 +56,7 @@ describe(lintScenarios, () => {
   test("reports a scenario that holds two behaviours", () => {
     expect.hasAssertions();
 
-    const markdown = [
-      "#### Scenario: Two outcomes",
-      "- **WHEN** the page loads",
-      "- **THEN** the list is shown",
-      "- **THEN** the count is shown",
-    ].join("\n");
+    const markdown = ["#### Scenario: Two outcomes", WHEN_STEP, THEN_STEP, "- **THEN** the count is shown"].join("\n");
 
     expect(lintScenarios(SPEC_PATH, markdown)).toStrictEqual([
       `${SPEC_PATH}:1: scenario "Two outcomes" must read GIVEN? WHEN THEN, found "WHEN THEN THEN"`,
@@ -67,12 +66,7 @@ describe(lintScenarios, () => {
   test("reports prose inside a scenario and keeps reading the steps after it", () => {
     expect.hasAssertions();
 
-    const markdown = [
-      "#### Scenario: Opens",
-      "The list is usually shown quickly.",
-      "- **WHEN** the page loads",
-      "- **THEN** the list is shown",
-    ].join("\n");
+    const markdown = [SCENARIO_HEADING, PROSE_LINE, WHEN_STEP, THEN_STEP].join("\n");
 
     expect(lintScenarios(SPEC_PATH, markdown)).toStrictEqual([
       `${SPEC_PATH}:2: scenario "Opens" holds prose; use "- **WHEN** ..." steps only`,
@@ -84,17 +78,17 @@ describe(lintScenarios, () => {
 
     const markdown = [
       "## Purpose",
-      "A capability that does a thing for a reader who needs it done.",
+      PROSE_LINE,
       "",
       "### Requirement: Example",
       "The system SHALL example, with prose and a path such as `src/example.ts`.",
       "",
-      "#### Scenario: Opens",
-      "- **WHEN** the page loads",
-      "- **THEN** the list is shown",
+      SCENARIO_HEADING,
+      WHEN_STEP,
+      THEN_STEP,
       "",
       "## Notes",
-      "Closing prose after the last scenario.",
+      PROSE_LINE,
     ].join("\n");
 
     expect(lintScenarios(SPEC_PATH, markdown)).toStrictEqual([]);
@@ -104,10 +98,10 @@ describe(lintScenarios, () => {
     expect.hasAssertions();
 
     const markdown = [
-      "#### Scenario: Opens",
+      SCENARIO_HEADING,
       "- **GIVEN** the page is open",
-      "- **WHEN** the page loads",
-      "- **THEN** the list is shown",
+      WHEN_STEP,
+      THEN_STEP,
       "##### Notes",
       "Closing prose under a deeper heading.",
     ].join("\n");

@@ -5,7 +5,6 @@ import { HEADING_REGEX, SCENARIO_HEADING_REGEX } from "#src/services/openspec/co
 import { getScenarioTitle } from "#src/services/openspec/getScenarioTitle";
 
 const STEP_REGEX = /^-\s+\*\*(?<keyword>GIVEN|WHEN|THEN|AND)\*\*\s+\S/u;
-
 // Returns one finding per broken scenario or stray line, formatted `path:line: message`. A scenario ends at the next
 // Heading of any level, so requirement bodies and the prose around them are never read as steps.
 export const lintScenarios = (path: string, markdown: string): string[] => {

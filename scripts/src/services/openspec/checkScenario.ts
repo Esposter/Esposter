@@ -6,5 +6,5 @@ const SEQUENCE_REGEX = /^(?:GIVEN )?WHEN THEN$/u;
 export const checkScenario = (path: string, { keywords, line, title }: ScenarioBlock): string[] => {
   const sequence = keywords.filter((keyword) => keyword !== "AND").join(" ");
   if (SEQUENCE_REGEX.test(sequence)) return [];
-  return [`${path}:${line}: scenario "${title}" must read GIVEN? WHEN THEN, found "${sequence}"`];
+  else return [`${path}:${line}: scenario "${title}" must read GIVEN? WHEN THEN, found "${sequence}"`];
 };

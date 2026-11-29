@@ -3,13 +3,16 @@ import { describe, expect, test } from "vitest";
 
 describe(lintRequirementSources, () => {
   const SPEC_PATH = "openspec/specs/example/spec.md";
+  const REQUIREMENT_HEADING = "### Requirement: Example";
+  const REQUIREMENT_BODY = "The system SHALL example.";
+  const SOURCE_FINDING = `${SPEC_PATH}:2: requirement "Example" cites a source in its body; move the citation to the design's Sources or Key files`;
 
   test("accepts a requirement body that states only behaviour", () => {
     expect.hasAssertions();
 
     const markdown = [
-      "### Requirement: Example",
-      "The system SHALL example.",
+      REQUIREMENT_HEADING,
+      REQUIREMENT_BODY,
       "",
       "#### Scenario: Example",
       "- **GIVEN** a signed-in user",
@@ -24,31 +27,27 @@ describe(lintRequirementSources, () => {
     expect.hasAssertions();
 
     const markdown = [
-      "### Requirement: Example",
+      REQUIREMENT_HEADING,
       "The system SHALL example (`{cache-root}/gcsim-v2.47.2/internal/characters/example/skill.go` lines 21 to 23).",
     ].join("\n");
 
-    expect(lintRequirementSources(SPEC_PATH, markdown)).toStrictEqual([
-      `${SPEC_PATH}:2: requirement "Example" cites a source in its body; move the citation to the design's Sources or Key files`,
-    ]);
+    expect(lintRequirementSources(SPEC_PATH, markdown)).toStrictEqual([SOURCE_FINDING]);
   });
 
   test("reports a bare source file name in a requirement body", () => {
     expect.hasAssertions();
 
-    const markdown = ["### Requirement: Example", "The system SHALL follow `skill.go` line 22."].join("\n");
+    const markdown = [REQUIREMENT_HEADING, "The system SHALL follow `skill.go` line 22."].join("\n");
 
-    expect(lintRequirementSources(SPEC_PATH, markdown)).toStrictEqual([
-      `${SPEC_PATH}:2: requirement "Example" cites a source in its body; move the citation to the design's Sources or Key files`,
-    ]);
+    expect(lintRequirementSources(SPEC_PATH, markdown)).toStrictEqual([SOURCE_FINDING]);
   });
 
   test("ignores a source path in a scenario, which keeps its own evidence", () => {
     expect.hasAssertions();
 
     const markdown = [
-      "### Requirement: Example",
-      "The system SHALL example.",
+      REQUIREMENT_HEADING,
+      REQUIREMENT_BODY,
       "",
       "#### Scenario: Example",
       "- **THEN** the form is refused (`{cache-root}/gcsim-v2.47.2/internal/characters/example/skill.go` line 22)",
@@ -60,7 +59,7 @@ describe(lintRequirementSources, () => {
   test("ignores the text between two code spans on one line", () => {
     expect.hasAssertions();
 
-    const markdown = ["### Requirement: Example", "The system SHALL accept `add` / `remove` operations."].join("\n");
+    const markdown = [REQUIREMENT_HEADING, "The system SHALL accept `add` / `remove` operations."].join("\n");
 
     expect(lintRequirementSources(SPEC_PATH, markdown)).toStrictEqual([]);
   });
@@ -68,7 +67,7 @@ describe(lintRequirementSources, () => {
   test("ignores a backticked identifier that names no file", () => {
     expect.hasAssertions();
 
-    const markdown = ["### Requirement: Example", "The system SHALL return `Operation.Add` as `undefined`."].join("\n");
+    const markdown = [REQUIREMENT_HEADING, "The system SHALL return `Operation.Add` as `undefined`."].join("\n");
 
     expect(lintRequirementSources(SPEC_PATH, markdown)).toStrictEqual([]);
   });

@@ -4,7 +4,6 @@ import { PROPOSALS_DIRECTORY } from "#src/services/proposals/constants";
 import { dirname } from "node:path";
 
 const SPECS_DIRECTORY = `${OPENSPEC_DIRECTORY}/specs`;
-
 // The folders an OpenSpec page is one statement of, each a page of it shares by design: a capability's spec and design
 // Describe one thing, a change's proposal, design, tasks and deltas are one decision, and a delta restates the
 // Requirement it modifies, so it belongs to the capability its path names as well. A path outside the tree has none

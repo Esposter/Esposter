@@ -2,23 +2,26 @@ import { getScenarioTaskMismatches } from "#src/services/openspec/getScenarioTas
 import { describe, expect, test } from "vitest";
 
 describe(getScenarioTaskMismatches, () => {
+  const POSE_TITLE = "A rig keeps its pose";
+  const WEIGHT_TITLE = "A rig keeps its weight";
+
   test("reports a title a task names after 'scenario' that the delta lacks, and the scenario it holds unnamed", () => {
     expect.hasAssertions();
 
-    const tasksText = "scenario 'A rig keeps its pose'";
+    const tasksText = `scenario '${POSE_TITLE}'`;
 
-    expect(getScenarioTaskMismatches(tasksText, ["A rig keeps its weight"])).toStrictEqual({
-      unheldByDelta: ["A rig keeps its pose"],
-      unnamedByTasks: ["A rig keeps its weight"],
+    expect(getScenarioTaskMismatches(tasksText, [WEIGHT_TITLE])).toStrictEqual({
+      unheldByDelta: [POSE_TITLE],
+      unnamedByTasks: [WEIGHT_TITLE],
     });
   });
 
   test("reports a scenario of the delta that no task quotes", () => {
     expect.hasAssertions();
 
-    expect(getScenarioTaskMismatches("", ["A rig keeps its weight"])).toStrictEqual({
+    expect(getScenarioTaskMismatches("", [WEIGHT_TITLE])).toStrictEqual({
       unheldByDelta: [],
-      unnamedByTasks: ["A rig keeps its weight"],
+      unnamedByTasks: [WEIGHT_TITLE],
     });
   });
 
@@ -26,12 +29,12 @@ describe(getScenarioTaskMismatches, () => {
     expect.hasAssertions();
 
     const tasksText = [
-      "scenarios 'A rig keeps its pose' and",
-      '"A rig keeps its weight"',
+      `scenarios '${POSE_TITLE}' and`,
+      `"${WEIGHT_TITLE}"`,
       "'a quote no scenario word precedes'",
     ].join("\n");
 
-    expect(getScenarioTaskMismatches(tasksText, ["A rig keeps its pose", "A rig keeps its weight"])).toStrictEqual({
+    expect(getScenarioTaskMismatches(tasksText, [POSE_TITLE, WEIGHT_TITLE])).toStrictEqual({
       unheldByDelta: [],
       unnamedByTasks: [],
     });

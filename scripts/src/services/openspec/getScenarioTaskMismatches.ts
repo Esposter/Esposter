@@ -5,7 +5,6 @@ import { readScenarioClaims } from "#src/services/openspec/readScenarioClaims";
 
 // Each quote mark a task opens or closes a title with; a quote is read from each one
 const QUOTE_MARK_REGEX = /['"]/gu;
-
 // A scenario is named when a task quotes its title as the delta holds it, wherever the quote stands.
 // So it is unnamed only when no quote of it appears.
 // A quote after the word is more than a name: it claims the delta holds that scenario.
