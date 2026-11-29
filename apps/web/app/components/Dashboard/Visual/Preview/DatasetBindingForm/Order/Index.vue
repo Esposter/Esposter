@@ -33,7 +33,7 @@ const directionItems = DatasetOrderDirections.map((value) => ({ title: value, va
 <template>
   <div flex flex-wrap gap-2 items-end>
     <div flex flex-col gap-1 w-64>
-      <span text-muted>Order by</span>
+      <UiFieldLabel label="Order by" />
       <UiSelect
         :items="orderByItems"
         :model-value="orderByValue"
@@ -51,7 +51,7 @@ const directionItems = DatasetOrderDirections.map((value) => ({ title: value, va
       />
     </div>
     <div v-if="order" flex flex-col gap-1 w-48>
-      <span text-muted>Direction</span>
+      <UiFieldLabel label="Direction" />
       <UiSelect
         :model-value="order.direction"
         :items="directionItems"

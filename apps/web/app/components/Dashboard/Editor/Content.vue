@@ -50,6 +50,9 @@ const transferVisual = (transfer: DashboardGridTransfer) => {
   />
   <div v-else ref="canvas" p-3 flex-1>
     <DashboardGrid
+      w-full
+      min-h-full
+      bg-background
       :visuals
       :collision="dashboard.collision"
       :column-number="DASHBOARD_NO_COLUMNS"
@@ -74,12 +77,3 @@ const transferVisual = (transfer: DashboardGridTransfer) => {
   </div>
   <DashboardEditorDialogs />
 </template>
-
-<style scoped>
-/* The grid is the page's background, in the library's tokens */
-.dashboard-grid {
-  width: 100%;
-  min-height: 100%;
-  background-color: var(--ui-background);
-}
-</style>

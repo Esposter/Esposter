@@ -60,7 +60,7 @@ watch(dataset, (newDataset) => {
     />
     <template v-if="modelValue">
       <div flex flex-col gap-1 w-64>
-        <span text-muted>X column</span>
+        <UiFieldLabel label="X column" />
         <UiSelect
           :model-value="modelValue.query.xColumn"
           :items="columnItems"

@@ -50,7 +50,7 @@ const chartTypeItems = computed(() =>
   <UiForm p-3 flex flex-1 flex-col gap-4 min-h-0 of-y-auto>
     <div flex flex-wrap gap-3>
       <div flex flex-col gap-1 w-64>
-        <span text-muted>Visual type</span>
+        <UiFieldLabel label="Visual type" />
         <UiSelect
           :items="visualTypeItems"
           label="Visual type"
@@ -59,7 +59,7 @@ const chartTypeItems = computed(() =>
         />
       </div>
       <div v-if="isChartVisual" flex flex-col gap-1 w-64>
-        <span text-muted>Chart type</span>
+        <UiFieldLabel label="Chart type" />
         <UiSelect v-model="editedItem.chart.type" :items="chartTypeItems" label="Chart type" />
       </div>
     </div>
