@@ -4,6 +4,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { RoomObjectRpc } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
+import { roomObject } from "#server/composables/realtime/useRoomObject.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { scheduledMessageRouter } from "#server/trpc/routers/message/scheduledMessage";
@@ -13,23 +14,8 @@ import { NotFoundError } from "@esposter/shared";
 import { v7 } from "uuid";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
-// The room's object is programmable: each RPC the router reaches is a typed fake a test sets, so the router's checks
-// Are made through them rather than through a Durable Object that does not run here
-const { roomObject, useRoomObjectMock } = vi.hoisted(() => {
-  const roomFake = {
-    createMessage: vi.fn<RoomObjectRpc["createMessage"]>(),
-    createScheduledMessage: vi.fn<RoomObjectRpc["createScheduledMessage"]>(),
-    deleteScheduledMessage: vi.fn<RoomObjectRpc["deleteScheduledMessage"]>(),
-    readScheduledMessages: vi.fn<RoomObjectRpc["readScheduledMessages"]>(),
-    updateScheduledMessage: vi.fn<RoomObjectRpc["updateScheduledMessage"]>(),
-  };
-  return { roomObject: roomFake, useRoomObjectMock: vi.fn<(roomId: string) => typeof roomFake>(() => roomFake) };
-});
-
-// The stub a Worker hands out is typed by the binding, which the web app types by no RPC, so the fake answers as the
-// Stub it stands in for
 vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
-  useRoomObject: (roomId: string) => useRoomObjectMock(roomId) as unknown as ReturnType<typeof useRoomObject>,
+  useRoomObject: () => roomObject as unknown as ReturnType<typeof useRoomObject>,
 }));
 
 describe("scheduledMessageRouter", () => {

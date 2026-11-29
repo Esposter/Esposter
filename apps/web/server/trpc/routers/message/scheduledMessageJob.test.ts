@@ -1,10 +1,11 @@
 import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
-import type { useUserObject } from "#server/composables/realtime/useUserObject";
 import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
-import type { RoomObjectRpc, UserObjectRpc } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
+import { roomObject } from "#server/composables/realtime/useRoomObject.test";
+import { useUserObject } from "#server/composables/realtime/useUserObject";
+import { userObject } from "#server/composables/realtime/useUserObject.test";
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
@@ -17,39 +18,15 @@ import { and, eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
-// The person's object and the room's are programmable: each RPC the router reaches is a typed fake a test sets, so the
-// Router's reads and writes are checked through them rather than through a Durable Object that does not run here
-const { roomObject, userObject, useRoomObjectMock, useUserObjectMock } = vi.hoisted(() => {
-  const roomFake = {
-    deleteScheduledMessage: vi.fn<RoomObjectRpc["deleteScheduledMessage"]>(),
-    readScheduledMessages: vi.fn<RoomObjectRpc["readScheduledMessages"]>(),
-  };
-  const userFake = {
-    addJoinedCall: vi.fn<UserObjectRpc["addJoinedCall"]>(),
-    addReminder: vi.fn<UserObjectRpc["addReminder"]>(),
-    countScheduledMessageJobs: vi.fn<UserObjectRpc["countScheduledMessageJobs"]>(),
-    readJoinedCallIds: vi.fn<UserObjectRpc["readJoinedCallIds"]>(),
-    readReminders: vi.fn<UserObjectRpc["readReminders"]>(),
-    readScheduledMessages: vi.fn<UserObjectRpc["readScheduledMessages"]>(),
-    removeJoinedCall: vi.fn<UserObjectRpc["removeJoinedCall"]>(),
-    removeReminder: vi.fn<UserObjectRpc["removeReminder"]>(),
-    removeScheduledMessage: vi.fn<UserObjectRpc["removeScheduledMessage"]>(),
-  };
-  return {
-    roomObject: roomFake,
-    userObject: userFake,
-    useRoomObjectMock: vi.fn<(roomId: string) => typeof roomFake>(() => roomFake),
-    useUserObjectMock: vi.fn<(userId: string) => typeof userFake>(() => userFake),
-  };
-});
-
-// The stub a Worker hands out is typed by the binding, which the web app types by no RPC.
-// So the fake answers as the stub it stands in for.
+// The room's and the person's objects are the shared fakes a test programs. The person's is a spy, since a test asserts
+// Which person it was asked for
 vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
-  useRoomObject: (roomId: string) => useRoomObjectMock(roomId) as unknown as ReturnType<typeof useRoomObject>,
+  useRoomObject: () => roomObject as unknown as ReturnType<typeof useRoomObject>,
 }));
 vi.mock(import("#server/composables/realtime/useUserObject"), () => ({
-  useUserObject: (userId: string) => useUserObjectMock(userId) as unknown as ReturnType<typeof useUserObject>,
+  useUserObject: vi.fn<(userId: string) => ReturnType<typeof useUserObject>>(
+    () => userObject as unknown as ReturnType<typeof useUserObject>,
+  ),
 }));
 
 describe("scheduledMessageJobRouter", () => {
@@ -86,7 +63,7 @@ describe("scheduledMessageJobRouter", () => {
 
     const reminder = await scheduledMessageJobCaller.scheduleReminder({ roomId, runAt, text });
 
-    expect(useUserObjectMock).toHaveBeenCalledExactlyOnceWith(getMockSession().user.id);
+    expect(vi.mocked(useUserObject)).toHaveBeenCalledExactlyOnceWith(getMockSession().user.id);
     expect(userObject.addReminder).toHaveBeenCalledExactlyOnceWith(reminder);
     expect(reminder).toStrictEqual({ id: reminder.id, roomId, runAt, text });
     expect(reminder.id).toBeTypeOf("string");

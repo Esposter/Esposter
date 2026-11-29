@@ -1,10 +1,12 @@
-import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import type { useUserObject } from "#server/composables/realtime/useUserObject";
 import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
-import type { RoomMessage, RoomObjectRpc, UserObjectRpc } from "@esposter/db-schema";
+import type { RoomMessage } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
+import { useRoomObject } from "#server/composables/realtime/useRoomObject";
+import { roomObject } from "#server/composables/realtime/useRoomObject.test";
+import { userObject } from "#server/composables/realtime/useUserObject.test";
 import { MAX_FORWARD_ROOMS, MAX_SEARCH_ROOMS } from "#server/services/message/constants";
 import { createRoomMessage as baseCreateRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { takeBackMentionCounts } from "#server/services/message/takeBackMentionCounts";
@@ -48,90 +50,15 @@ import { and, eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
-// The room and user objects are programmable: every RPC is a typed fake whose return value a test sets. Each contract
-// Is listed in full with `satisfies`, so a method added to either interface fails here until it has a fake
-const { roomObject, userObject, useRoomObjectMock, useUserObjectMock } = vi.hoisted(() => {
-  const roomObjectFake = {
-    addReaction: vi.fn<RoomObjectRpc["addReaction"]>(),
-    attachMember: vi.fn<RoomObjectRpc["attachMember"]>(),
-    broadcastEvent: vi.fn<RoomObjectRpc["broadcastEvent"]>(),
-    closeSession: vi.fn<RoomObjectRpc["closeSession"]>(),
-    createMessage: vi.fn<RoomObjectRpc["createMessage"]>(),
-    createScheduledMessage: vi.fn<RoomObjectRpc["createScheduledMessage"]>(),
-    createWebhookMessage: vi.fn<RoomObjectRpc["createWebhookMessage"]>(),
-    deleteAll: vi.fn<RoomObjectRpc["deleteAll"]>(),
-    deleteFile: vi.fn<RoomObjectRpc["deleteFile"]>(),
-    deleteLinkPreview: vi.fn<RoomObjectRpc["deleteLinkPreview"]>(),
-    deleteMessage: vi.fn<RoomObjectRpc["deleteMessage"]>(),
-    deleteScheduledMessage: vi.fn<RoomObjectRpc["deleteScheduledMessage"]>(),
-    deleteUserMessages: vi.fn<RoomObjectRpc["deleteUserMessages"]>(),
-    deleteUserReactions: vi.fn<RoomObjectRpc["deleteUserReactions"]>(),
-    detachMember: vi.fn<RoomObjectRpc["detachMember"]>(),
-    exportUserMessages: vi.fn<RoomObjectRpc["exportUserMessages"]>(),
-    exportUserReactions: vi.fn<RoomObjectRpc["exportUserReactions"]>(),
-    notifyOnlineMembers: vi.fn<RoomObjectRpc["notifyOnlineMembers"]>(),
-    pinMessage: vi.fn<RoomObjectRpc["pinMessage"]>(),
-    readMessages: vi.fn<RoomObjectRpc["readMessages"]>(),
-    readMessagesByIds: vi.fn<RoomObjectRpc["readMessagesByIds"]>(),
-    readReactions: vi.fn<RoomObjectRpc["readReactions"]>(),
-    readScheduledMessages: vi.fn<RoomObjectRpc["readScheduledMessages"]>(),
-    readThread: vi.fn<RoomObjectRpc["readThread"]>(),
-    readThreads: vi.fn<RoomObjectRpc["readThreads"]>(),
-    reconcileDerivedCounts: vi.fn<RoomObjectRpc["reconcileDerivedCounts"]>(),
-    removeMember: vi.fn<RoomObjectRpc["removeMember"]>(),
-    removeReaction: vi.fn<RoomObjectRpc["removeReaction"]>(),
-    requestDerivedCountReconcile: vi.fn<RoomObjectRpc["requestDerivedCountReconcile"]>(),
-    searchMessages: vi.fn<RoomObjectRpc["searchMessages"]>(),
-    setMemberStatus: vi.fn<RoomObjectRpc["setMemberStatus"]>(),
-    unpinMessage: vi.fn<RoomObjectRpc["unpinMessage"]>(),
-    updateMessage: vi.fn<RoomObjectRpc["updateMessage"]>(),
-    updateScheduledMessage: vi.fn<RoomObjectRpc["updateScheduledMessage"]>(),
-    votePoll: vi.fn<RoomObjectRpc["votePoll"]>(),
-  } satisfies RoomObjectRpc;
-  const userObjectFake = {
-    addJoinedCall: vi.fn<UserObjectRpc["addJoinedCall"]>(),
-    addReminder: vi.fn<UserObjectRpc["addReminder"]>(),
-    addScheduledMessage: vi.fn<UserObjectRpc["addScheduledMessage"]>(),
-    addSentMessage: vi.fn<UserObjectRpc["addSentMessage"]>(),
-    broadcastEvent: vi.fn<UserObjectRpc["broadcastEvent"]>(),
-    closeSession: vi.fn<UserObjectRpc["closeSession"]>(),
-    countScheduledMessageJobs: vi.fn<UserObjectRpc["countScheduledMessageJobs"]>(),
-    erase: vi.fn<UserObjectRpc["erase"]>(),
-    invalidate: vi.fn<UserObjectRpc["invalidate"]>(),
-    readJoinedCallIds: vi.fn<UserObjectRpc["readJoinedCallIds"]>(),
-    readReminders: vi.fn<UserObjectRpc["readReminders"]>(),
-    readScheduledMessages: vi.fn<UserObjectRpc["readScheduledMessages"]>(),
-    readSentMessages: vi.fn<UserObjectRpc["readSentMessages"]>(),
-    reconcileTodoReminders: vi.fn<UserObjectRpc["reconcileTodoReminders"]>(),
-    removeJoinedCall: vi.fn<UserObjectRpc["removeJoinedCall"]>(),
-    removeReminder: vi.fn<UserObjectRpc["removeReminder"]>(),
-    removeRoomScheduledItems: vi.fn<UserObjectRpc["removeRoomScheduledItems"]>(),
-    removeScheduledMessage: vi.fn<UserObjectRpc["removeScheduledMessage"]>(),
-    removeSentMessages: vi.fn<UserObjectRpc["removeSentMessages"]>(),
-    removeSentMessagesInRoom: vi.fn<UserObjectRpc["removeSentMessagesInRoom"]>(),
-    replaceSession: vi.fn<UserObjectRpc["replaceSession"]>(),
-    roomActivity: vi.fn<UserObjectRpc["roomActivity"]>(),
-    updateAchievement: vi.fn<UserObjectRpc["updateAchievement"]>(),
-    updateUsage: vi.fn<UserObjectRpc["updateUsage"]>(),
-    updateUserToRoom: vi.fn<UserObjectRpc["updateUserToRoom"]>(),
-    upsertStatus: vi.fn<UserObjectRpc["upsertStatus"]>(),
-  } satisfies UserObjectRpc;
-
-  return {
-    roomObject: roomObjectFake,
-    userObject: userObjectFake,
-    useRoomObjectMock: vi.fn<(roomId: string) => RoomObjectRpc>(() => roomObjectFake),
-    useUserObjectMock: vi.fn<(userId: string) => UserObjectRpc>(() => userObjectFake),
-  };
-});
-
 // The stub a Worker hands out is typed by the binding, which the web app types by no RPC, so the fake answers as the
-// Stub it stands in for. Only the calls a test makes are checked, through the typed fake above
+// Stub it stands in for. Only the calls a test makes are checked, through the typed fakes the colocated doubles hold
 vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
-  useRoomObject: (roomId: string) => useRoomObjectMock(roomId) as unknown as ReturnType<typeof useRoomObject>,
+  useRoomObject: vi.fn<(roomId: string) => ReturnType<typeof useRoomObject>>(
+    () => roomObject as unknown as ReturnType<typeof useRoomObject>,
+  ),
 }));
 vi.mock(import("#server/composables/realtime/useUserObject"), () => ({
-  useUserObject: (userId: string) => useUserObjectMock(userId) as unknown as ReturnType<typeof useUserObject>,
+  useUserObject: () => userObject as unknown as ReturnType<typeof useUserObject>,
 }));
 // The take-back catches its own writes, so the only rejection that can reach the router is one a test queues here. The
 // Real take-back runs unless a test says otherwise
@@ -802,7 +729,7 @@ describe("messageRouter", () => {
     await createRoomMember(mockContext, blockedRoom.id, member);
     await createRoomMember(mockContext, openRoom.id, member);
     // Each join writes a line to its room, which is not the forward this test is about
-    useRoomObjectMock.mockClear();
+    vi.mocked(useRoomObject).mockClear();
     roomObject.createMessage.mockClear();
     const memberCaller = await createMockOtherUserCaller(messageRouter, mockContext.db, member);
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(noop);
@@ -813,7 +740,7 @@ describe("messageRouter", () => {
       memberCaller.forwardMessage({ id: messageId, message: "", roomId, roomIds: [blockedRoom.id, openRoom.id] }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: Message contains blocked content.]`);
 
-    expect(useRoomObjectMock).not.toHaveBeenCalledWith(blockedRoom.id);
+    expect(useRoomObject).not.toHaveBeenCalledWith(blockedRoom.id);
     expect(roomObject.createMessage).toHaveBeenCalledExactlyOnceWith(
       { files: [], isForward: true, message: filteredMessage, type: MessageType.Message },
       { userId: member.id },

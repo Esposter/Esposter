@@ -3,10 +3,10 @@
 import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
-import type { RoomObjectRpc } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
 import { useCallObject } from "#server/composables/realtime/useCallObject";
+import { roomObject } from "#server/composables/realtime/useRoomObject.test";
 import { createCallSessionId } from "#server/services/message/call/createCallSessionId";
 import { DELETE_USER_MESSAGES_PAGE_LIMIT } from "#server/services/message/constants";
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
@@ -41,17 +41,6 @@ import { and, eq } from "drizzle-orm";
 import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#server/composables/realtime/useCallObject"), () => ({ useCallObject: vi.fn<typeof useCallObject>() }));
-// The room's object writes the system lines and purges a soft-banned member's messages, so it is faked: each method
-// Answers what a test sets, and what the router sent it is what the tests read
-const { roomObject } = vi.hoisted(() => ({
-  roomObject: {
-    broadcastEvent: vi.fn<RoomObjectRpc["broadcastEvent"]>(),
-    createMessage: vi.fn<RoomObjectRpc["createMessage"]>(),
-    deleteUserMessages: vi.fn<RoomObjectRpc["deleteUserMessages"]>(),
-    notifyOnlineMembers: vi.fn<RoomObjectRpc["notifyOnlineMembers"]>(),
-    removeMember: vi.fn<RoomObjectRpc["removeMember"]>(),
-  },
-}));
 vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
   useRoomObject: () => roomObject as unknown as ReturnType<typeof useRoomObject>,
 }));

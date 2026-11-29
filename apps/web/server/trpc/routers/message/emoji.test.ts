@@ -1,9 +1,9 @@
 import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
-import type { RoomObjectRpc } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
+import { roomObject } from "#server/composables/realtime/useRoomObject.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { emojiRouter } from "#server/trpc/routers/message/emoji";
@@ -13,15 +13,6 @@ import { DatabaseEntityType } from "@esposter/db-schema";
 import { NotFoundError } from "@esposter/shared";
 import { beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
-// A reaction is held by its message's room, so the room's object is faked: each method answers what a test sets, and
-// The router's own work — who the reactor is, and what a missing reaction is — is what the tests read
-const { roomObject } = vi.hoisted(() => ({
-  roomObject: {
-    addReaction: vi.fn<RoomObjectRpc["addReaction"]>(),
-    readReactions: vi.fn<RoomObjectRpc["readReactions"]>(),
-    removeReaction: vi.fn<RoomObjectRpc["removeReaction"]>(),
-  },
-}));
 vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
   useRoomObject: () => roomObject as unknown as ReturnType<typeof useRoomObject>,
 }));
