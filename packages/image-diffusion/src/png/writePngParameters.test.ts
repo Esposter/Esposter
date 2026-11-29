@@ -2,9 +2,6 @@ import { PNG_CHUNK_OVERHEAD_BYTES } from "#src/constants";
 import { writePngParameters } from "#src/png/writePngParameters";
 import { describe, expect, test } from "vitest";
 
-// A one-pixel PNG, the form a canvas encodes: its IHDR chunk first, then its IDAT and IEND
-const PNG_BASE64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
-
 // Each chunk is a big-endian length, its four-letter type, its data and a CRC, which the reader here skips
 const readChunks = (png: Uint8Array): { data: Uint8Array; type: string }[] => {
   const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
@@ -30,6 +27,9 @@ const readText = (data: Uint8Array): [string, string] => {
 };
 
 describe(writePngParameters, () => {
+  // A one-pixel PNG, the form a canvas encodes: its IHDR chunk first, then its IDAT and IEND
+  const PNG_BASE64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
   test("a saved image carries its settings", () => {
     expect.hasAssertions();
 
