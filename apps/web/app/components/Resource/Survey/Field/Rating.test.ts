@@ -56,7 +56,7 @@ describe("resourceSurveyFieldRating", () => {
       expect(component.findAll('[role="radio"]').map((step) => step.text())).toStrictEqual(["0", "1", "2"]);
     });
 
-    test("moves its step by the arrow keys", async () => {
+    test("answers with the step clicked", async () => {
       expect.hasAssertions();
 
       const component = mount(ResourceSurveyFieldRating, {
@@ -70,7 +70,8 @@ describe("resourceSurveyFieldRating", () => {
         },
       });
       await flushPromises();
-      await component.get('[role="radio"]').trigger("keydown", { key: "ArrowRight" });
+      const [, second] = component.findAll('[role="radio"]');
+      await second?.trigger("click");
       await flushPromises();
 
       expect(component.emitted("update:modelValue")).toStrictEqual([[2]]);

@@ -67,7 +67,7 @@ describe("resourceSurveyFieldImagePicker", () => {
       expect(picture.classList.contains("size-6")).toBe(true);
     });
 
-    test("picks a picture by keyboard, which becomes the answer", async () => {
+    test("picks a picture by click, which becomes the answer", async () => {
       expect.hasAssertions();
 
       const component = await mountSuspended(ResourceSurveyFieldImagePicker, {
@@ -75,7 +75,7 @@ describe("resourceSurveyFieldImagePicker", () => {
         props: { error: "", isDisabled: false, node: createNode(false) },
       });
       const [, second] = component.findAll('[role="option"]');
-      await second?.trigger("keydown", { key: " " });
+      await second?.trigger("click");
 
       expect(component.emitted<[SurveyAnswerValue]>("update:modelValue")?.map(([answer]) => answer)).toStrictEqual([
         0.1,

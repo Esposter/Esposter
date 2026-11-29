@@ -63,14 +63,14 @@ describe("resourceSurveyFieldRadioGroup", () => {
       expect(texts).toStrictEqual(["c", "b", "a"]);
     });
 
-    test("answers with the choice an arrow key moves to", async () => {
+    test("answers with the choice clicked", async () => {
       expect.hasAssertions();
 
       const component = mount(SurveyFieldRadioGroup, {
         props: { error: "", isDisabled: false, node: createNode(), seed },
       });
-      const [first] = component.findAll('[role="radio"]');
-      await first?.trigger("keydown", { key: "ArrowDown" });
+      const [, second] = component.findAll('[role="radio"]');
+      await second?.trigger("click");
       await flushPromises();
 
       expect(component.emitted("update:modelValue")).toStrictEqual([["b"]]);

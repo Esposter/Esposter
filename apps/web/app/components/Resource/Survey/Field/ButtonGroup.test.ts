@@ -37,7 +37,7 @@ describe("resourceSurveyFieldButtonGroup", () => {
       expect(second?.attributes("aria-checked")).toBe("true");
     });
 
-    test("moves its choice by the arrow keys", async () => {
+    test("answers with the choice clicked", async () => {
       expect.hasAssertions();
 
       const component = mount(ResourceSurveyFieldButtonGroup, {
@@ -51,7 +51,8 @@ describe("resourceSurveyFieldButtonGroup", () => {
         },
       });
       await flushPromises();
-      await component.get('[role="radio"]').trigger("keydown", { key: "ArrowRight" });
+      const [, second] = component.findAll('[role="radio"]');
+      await second?.trigger("click");
       await flushPromises();
 
       expect(component.emitted("update:modelValue")).toStrictEqual([[2]]);

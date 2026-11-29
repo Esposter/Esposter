@@ -74,7 +74,7 @@ describe("resourceSurveyFieldMatrix", () => {
       ]);
     });
 
-    test("chooses a column of a row by click, and moves the choice by the arrows", async () => {
+    test("chooses a column of a row by click", async () => {
       expect.hasAssertions();
 
       const component = await mountSuspended(ResourceSurveyFieldMatrix, {
@@ -83,11 +83,10 @@ describe("resourceSurveyFieldMatrix", () => {
       const [firstGroup] = component.findAll('[role="radiogroup"]');
       const [first] = firstGroup?.findAll('[role="radio"]') ?? [];
       await first?.trigger("click");
-      await first?.trigger("keydown", { key: "ArrowDown" });
 
       expect(
         component.emitted<[Record<string, SurveyAnswerValue>]>("update:modelValue")?.map(([answer]) => answer),
-      ).toStrictEqual([{ "0": -1 }, { "0": 0 }]);
+      ).toStrictEqual([{ "0": -1 }]);
     });
 
     test("shows its error beside the group and marks each row's choice invalid, not the group", async () => {

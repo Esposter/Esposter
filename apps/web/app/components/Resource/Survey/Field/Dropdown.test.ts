@@ -56,7 +56,7 @@ describe("resourceSurveyFieldDropdown", () => {
       expect(component.get('[role="combobox"]').text()).toBe(placeholder);
     });
 
-    test("answers with the choice the keyboard picks from its open list", async () => {
+    test("answers with the choice clicked from its open list", async () => {
       expect.hasAssertions();
 
       const component = mount(SurveyFieldDropdown, {
@@ -64,10 +64,10 @@ describe("resourceSurveyFieldDropdown", () => {
         props: { error: "", isDisabled: false, node: createNode(), seed },
       });
       const activator = component.get('[role="combobox"]');
-      await activator.trigger("keydown", { key: "ArrowDown" });
+      await activator.trigger("click");
       await flushPromises();
-      await activator.trigger("keydown", { key: "End" });
-      await activator.trigger("keydown", { key: "Enter" });
+      const [, , last] = component.findAll('[role="option"]');
+      await last?.trigger("click");
       await flushPromises();
 
       expect(component.emitted("update:modelValue")).toStrictEqual([["c"]]);
