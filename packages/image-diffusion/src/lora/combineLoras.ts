@@ -1,4 +1,5 @@
 import type { LoraChange } from "#src/models/LoraChange";
+import type { LoraMatrices } from "#src/models/LoraMatrices";
 
 import { combineBasis } from "#src/lora/combineBasis";
 import { dotProduct } from "#src/lora/dotProduct";
@@ -9,10 +10,7 @@ import { takeOne } from "@esposter/shared";
 // Several LoRAs' changes to one layer, summed at their scales and truncated to the slot's rank by a singular value
 // Decomposition. The sum is never formed: each change's columns are factored first, so the decomposition is over the
 // Total rank and not the layer's size
-export const combineLoras = (
-  changes: readonly LoraChange[],
-  slotRank: number,
-): { down: Float32Array; up: Float32Array } => {
+export const combineLoras = (changes: readonly LoraChange[], slotRank: number): LoraMatrices => {
   const { inputDimension, outputDimension } = takeOne(changes, 0);
   // Each component of each change is one column of the up side and one column of the down side
   const upColumns: Float64Array[] = [];
