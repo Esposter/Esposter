@@ -44,7 +44,7 @@ describe(useUploadResourceFile, () => {
     uploadFileToUrlMock.mockRejectedValue(new StorageStatusError(Operation.Create, "uploadFileToUrl", 412));
     const file = createFile();
     const hash = await getSha256Hex(new Uint8Array(await file.arrayBuffer()));
-    const assetUrl = await useUploadResourceFile(ResourceType.Webpage, resourceId)(file);
+    const assetUrl = await useUploadResourceFile(ResourceType.Webpage, () => resourceId)(file);
 
     expect(assetUrl).toBe(getResourceAssetUrl(getResourceFileBlobName(resourceId, hash)));
   });
@@ -55,7 +55,7 @@ describe(useUploadResourceFile, () => {
     generateUploadFilePresignedUrlEntities();
     uploadFileToUrlMock.mockResolvedValue();
     const hash = "a".repeat(64);
-    const assetUrl = await useUploadResourceFile(ResourceType.Webpage, resourceId)(createFile(), hash);
+    const assetUrl = await useUploadResourceFile(ResourceType.Webpage, () => resourceId)(createFile(), hash);
 
     expect(getSha256HexMock).not.toHaveBeenCalled();
     expect(assetUrl).toBe(getResourceAssetUrl(getResourceFileBlobName(resourceId, hash)));
@@ -68,7 +68,7 @@ describe(useUploadResourceFile, () => {
     generateUploadFilePresignedUrlEntities();
     uploadFileToUrlMock.mockRejectedValue(new StorageStatusError(Operation.Create, "uploadFileToUrl", 403));
 
-    const uploadResourceFile = useUploadResourceFile(ResourceType.Webpage, resourceId);
+    const uploadResourceFile = useUploadResourceFile(ResourceType.Webpage, () => resourceId);
 
     await expect(uploadResourceFile(createFile())).rejects.toThrowErrorMatchingInlineSnapshot(
       `[StorageStatusError: Invalid operation: Create, name: uploadFileToUrl, Storage answered 403]`,
@@ -82,7 +82,7 @@ describe(useUploadResourceFile, () => {
     generateUploadFilePresignedUrlEntities();
     uploadFileToUrlMock.mockResolvedValue();
     const file = createFile();
-    await useUploadResourceFile(ResourceType.Webpage, resourceId)(file);
+    await useUploadResourceFile(ResourceType.Webpage, () => resourceId)(file);
 
     expect(uploadFileToUrlMock).toHaveBeenCalledExactlyOnceWith(file, presignedUrl, { isCreateOnly: true });
   });

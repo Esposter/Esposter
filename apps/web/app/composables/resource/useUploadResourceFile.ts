@@ -13,11 +13,11 @@ import { getResultAsync } from "@esposter/shared";
 // Does not already hold that object, and the stable asset url is handed back for the editor to embed. Reads resolve
 // Through /api/resource-assets, so content never carries a signature. Only a FileAssets type can upload, so the
 // Capability is the parameter type rather than a check that throws once the upload runs
-export const useUploadResourceFile = (type: FileAssetsResourceType, id: MaybeRefOrGetter<string>) => {
+export const useUploadResourceFile = (type: FileAssetsResourceType, id: () => string) => {
   const getResourceRouter = useResourceRouter();
   return async (file: File, hash?: string) => {
     const { generateUploadFilePresignedUrlEntities } = getResourceRouter(type);
-    const idValue = toValue(id);
+    const idValue = id();
     // A caller that has already hashed the bytes passes the hash, so they are read and hashed once
     const fileHash = hash ?? (await getSha256Hex(new Uint8Array(await file.arrayBuffer())));
     const assetUrl = getResourceAssetUrl(getResourceFileBlobName(idValue, fileHash));
