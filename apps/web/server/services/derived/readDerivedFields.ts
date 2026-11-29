@@ -17,7 +17,6 @@ const DERIVED_FIELDS_TABLES = {
     table: postsInPost,
   },
 } as const satisfies Record<DerivedFieldsTableName, unknown>;
-
 // The fields of the rows named by key, each at the version its row holds. A key that names no row is answered with
 // Nothing
 export const readDerivedFields = (db: Context["db"], tableName: DerivedFieldsTableName, keys: string[]) => {
