@@ -1,6 +1,7 @@
-import { AGENT_DIRECTORY } from "@esposter/configuration/constants";
 import oxfmtConfiguration from "@esposter/configuration/oxfmt";
 import { existsSync, readFileSync } from "node:fs";
+
+import { AGENT_DIRECTORY } from "./packages/configuration/src/services/constants.ts";
 
 // The formatter finds its configuration at the repository root.
 // The configuration itself is the shared package's, and a generator formatting its output reads it too.
