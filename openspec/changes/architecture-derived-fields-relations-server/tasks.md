@@ -4,11 +4,11 @@
 
 Each task here records its outcome in the design's Verification section. No task in sections 1 to 5 starts before its outcome is recorded.
 
-- [ ] 0.1 Read the two SQLite pages on triggers and generated columns, check that D1 runs a trigger and a multi-statement trigger body through a migration, both locally and remotely against a scratch database, and record the outcome. The outcome decides whether the triggers in section 1 are built or the write path recomputes the targets. Verified by the design listing the D1 outcome, and by the scratch database check's output recorded with the change.
-- [ ] 0.2 Check whether a foreign-key cascade fires the child's delete trigger in packages/db-mock, and record the outcome. Task 2.3 builds the account-erase path on it. Verified by the check's output recorded with the change and the design listing the outcome.
-- [ ] 0.3 Compare the database's math functions with the ranking definition on the sampled grid, and record whether the ranking is a stored generated column or a batch recompute. Task 3.1 builds the chosen storage. Verified by the parity output recorded with the change and the design listing the outcome.
-- [ ] 0.4 Check whether drizzle-kit's snapshot ignores triggers, and record whether the generator appends them to each migration. Verified by the snapshot check's output recorded with the change and the design listing the outcome.
-- [ ] 0.5 Find each reader that treats updatedAt as an edit marker in apps/web and apps/jobs, record each in the design, and fix it so a count leaves that column alone. Verified by the search output recorded with the change and each fixed reader's test passing.
+- [x] 0.1 Read the two SQLite pages on triggers and generated columns, check that D1 runs a trigger and a multi-statement trigger body through a migration, both locally and remotely against a scratch database, and record the outcome. The outcome decides whether the triggers in section 1 are built or the write path recomputes the targets. Verified by the design listing the D1 outcome, and by the scratch database check's output recorded with the change.
+- [x] 0.2 Check whether a foreign-key cascade fires the child's delete trigger in packages/db-mock, and record the outcome. Task 2.3 builds the account-erase path on it. Verified by the check's output recorded with the change and the design listing the outcome.
+- [x] 0.3 Compare the database's math functions with the ranking definition on the sampled grid, and record whether the ranking is a stored generated column or a batch recompute. Task 3.1 builds the chosen storage. Verified by the parity output recorded with the change and the design listing the outcome.
+- [x] 0.4 Check whether drizzle-kit's snapshot ignores triggers, and record whether the generator appends them to each migration. Verified by the snapshot check's output recorded with the change and the design listing the outcome.
+- [x] 0.5 Find each reader that treats updatedAt as an edit marker in apps/web and apps/jobs, record each in the design, and fix it so a count leaves that column alone. Verified by the search output recorded with the change and each fixed reader's test passing.
 
 ## 1. Triggers
 
