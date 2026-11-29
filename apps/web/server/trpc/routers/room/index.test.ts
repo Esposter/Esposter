@@ -1,5 +1,6 @@
 import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
+import type { CreateInviteInput } from "#shared/models/db/room/CreateInviteInput";
 import type { BlobDeletionQueueMessage } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
@@ -118,7 +119,7 @@ describe("roomRouter", () => {
   const publicUserAssetsUrlPrefix = `${TEST_ORIGIN}/${StorageBucket.PublicUserAssets}/`;
   const getBlobName = (publicUrl: string) => publicUrl.slice(publicUserAssetsUrlPrefix.length);
   // A link with a fixed number of uses that never lapses, for the tests about how the uses run out
-  const createInviteWithUses = async (inviteRoomId: string, uses: number) =>
+  const createInviteWithUses = async (inviteRoomId: string, uses: CreateInviteInput["maxUses"]) =>
     (await inviteCaller.createInvite({ expireAfterMinutes: 0, maxUses: uses, roomId: inviteRoomId })).invite;
   // A link that never lapses, which is what every test not about expiry or exhaustion joins through
   const createUnlimitedInvite = async (inviteRoomId: string) => createInviteWithUses(inviteRoomId, 0);
