@@ -4,16 +4,16 @@ This program's work is its four changes, in order. Each change's own tasks name 
 
 ## 1. Declaration
 
-- [x] 1.1 Build the tags change: [architecture-derived-fields-tags](../archive/2026-11-29-architecture-derived-fields-tags/tasks.md). Built first, since every later change reads its declarations.
+- [x] 1.1 Build the tags change: [architecture-derived-fields-tags](../2026-11-29-architecture-derived-fields-tags/tasks.md). Built first, since every later change reads its declarations.
 
 ## 2. Relations
 
-- [x] 2.1 Build the server half of the relations: [architecture-derived-fields-relations-server](../archive/2026-11-29-architecture-derived-fields-relations-server/tasks.md). Built on the declarations, and before any client change, since the client reads the answers it gives.
-- [x] 2.2 Build the client half of the relations: [architecture-derived-fields-relations-client](../archive/2026-11-29-architecture-derived-fields-relations-client/tasks.md). Built on the answers, and retires the count lint selectors in the same change.
+- [x] 2.1 Build the server half of the relations: [architecture-derived-fields-relations-server](../2026-11-29-architecture-derived-fields-relations-server/tasks.md). Built on the declarations, and before any client change, since the client reads the answers it gives.
+- [x] 2.2 Build the client half of the relations: [architecture-derived-fields-relations-client](../2026-11-29-architecture-derived-fields-relations-client/tasks.md). Built on the answers, and retires the count lint selectors in the same change.
 
 ## 3. Counters
 
-- [x] 3.1 Build the counters: [architecture-derived-fields-counters](../archive/2026-11-30-architecture-derived-fields-counters/tasks.md). Built last, on the helpers the relations changes add.
+- [x] 3.1 Build the counters: [architecture-derived-fields-counters](../2026-11-30-architecture-derived-fields-counters/tasks.md). Built last, on the helpers the relations changes add.
 
 ## 4. Closing
 

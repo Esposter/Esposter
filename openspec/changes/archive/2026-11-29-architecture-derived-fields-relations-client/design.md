@@ -1,6 +1,6 @@
 # Client predictions for derived fields
 
-Built on the [server maintenance change](../archive/2026-11-29-architecture-derived-fields-relations-server/design.md), and third of the four changes in the [derived fields program](../architecture-derived-fields-program/design.md). This change replaces the post count store with one store for every derived value, adds the predictor that moves a value at once from the row a write replaces, routes every display of a derived value through that store, and retires the count lint selectors whose rule the types now carry.
+Built on the [server maintenance change](../2026-11-29-architecture-derived-fields-relations-server/design.md), and third of the four changes in the [derived fields program](../2026-11-30-architecture-derived-fields-program/design.md). This change replaces the post count store with one store for every derived value, adds the predictor that moves a value at once from the row a write replaces, routes every display of a derived value through that store, and retires the count lint selectors whose rule the types now carry.
 
 ## How it works
 

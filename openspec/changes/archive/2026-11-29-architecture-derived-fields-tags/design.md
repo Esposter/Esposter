@@ -1,6 +1,6 @@
 # Derived field declarations
 
-Built as the first of the four changes in the [derived fields program](../../architecture-derived-fields-program/design.md), which sets the kinds, the inventory and the rules every later change follows. This change adds the declaration itself, the generated set that reads the declarations, the types that keep a client from writing a derived value, and the classification of every candidate column the inventory lists.
+Built as the first of the four changes in the [derived fields program](../2026-11-30-architecture-derived-fields-program/design.md), which sets the kinds, the inventory and the rules every later change follows. This change adds the declaration itself, the generated set that reads the declarations, the types that keep a client from writing a derived value, and the classification of every candidate column the inventory lists.
 
 ## How it works
 

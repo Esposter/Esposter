@@ -17,12 +17,12 @@ This program adds:
 
 It is delivered in four changes, built in this order, each shippable on its own with the tree whole:
 
-| Change                                                                                           | Delivers                                                                                                |
-| :----------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
-| [tags](../archive/2026-11-29-architecture-derived-fields-tags/design.md)                         | the declaration, its kinds, the generated set, the types, and the classification of every column        |
-| [relations-server](../archive/2026-11-29-architecture-derived-fields-relations-server/design.md) | triggers, the ranking as a stored generated value, the write answer, the batched read and the recompute |
-| [relations-client](../archive/2026-11-29-architecture-derived-fields-relations-client/design.md) | the one store, the predictor, the vote and comment predictions, and the retirement of the count lint    |
-| [counters](../archive/2026-11-30-architecture-derived-fields-counters/design.md)                 | the counter, assigned and answer-only values, and the repair of values that cross a store boundary      |
+| Change                                                                                   | Delivers                                                                                                |
+| :--------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------ |
+| [tags](../2026-11-29-architecture-derived-fields-tags/design.md)                         | the declaration, its kinds, the generated set, the types, and the classification of every column        |
+| [relations-server](../2026-11-29-architecture-derived-fields-relations-server/design.md) | triggers, the ranking as a stored generated value, the write answer, the batched read and the recompute |
+| [relations-client](../2026-11-29-architecture-derived-fields-relations-client/design.md) | the one store, the predictor, the vote and comment predictions, and the retirement of the count lint    |
+| [counters](../2026-11-30-architecture-derived-fields-counters/design.md)                 | the counter, assigned and answer-only values, and the repair of values that cross a store boundary      |
 
 ## Settled — do not re-propose
 
@@ -163,7 +163,7 @@ The key columns of a relation are immutable after insert. A trigger refuses an u
 
 ## Where the value lives
 
-Each table belongs to the D1 core or to one object's storage, as [Cloudflare services](../../specs/architecture/cloudflare-services/design.md) sets out. A trigger reaches only its own database, so a relation that crosses the boundary is written by the write path that changes its contributing row, through the same helper the database uses. Such a write is not atomic with its source. When the write fails after its source row is written, the write path enqueues one reconcile that recounts the value from its source. The [counters](../archive/2026-11-30-architecture-derived-fields-counters/design.md) change owns that repair.
+Each table belongs to the D1 core or to one object's storage, as [Cloudflare services](../../../specs/architecture/cloudflare-services/design.md) sets out. A trigger reaches only its own database, so a relation that crosses the boundary is written by the write path that changes its contributing row, through the same helper the database uses. Such a write is not atomic with its source. When the write fails after its source row is written, the write path enqueues one reconcile that recounts the value from its source. The [counters](../2026-11-30-architecture-derived-fields-counters/design.md) change owns that repair.
 
 ## Answers and reads
 
