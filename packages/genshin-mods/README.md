@@ -5,15 +5,17 @@
 [![NPM downloads][badge-npm-downloads]][url-npm]
 [![NPM Unpacked Size (with version)][badge-npm-unpacked-size]][url-npm]
 
-A Claude Code plugin of mods. Five mods draw one band above the prompt, in the session character's colour:
+A Claude Code plugin of seven mods, each switched by its own command. The band above the prompt, in the session character's colour, shows:
 
 - waypoints: the next steps, one press away
 - what the session is spending, with a one-press handoff
-- recording mode
+- recording mode, marked in red while it is on
 - a goal's task list and clock
-- a question before an edit to a file that another session just changed
+- each prompt's seven sins, scored with TypeSafe: a line in the band and bars in a pane
 
-Three guards also run:
+Ward asks before an edit to a file that another session just changed, and pulse keeps the machine watcher running from any session. Neither draws a row above the prompt.
+
+Guards also run:
 
 - a delegation guard that refuses any subagent not on haiku, and nudges a run of lookups toward a haiku agent
 - a disk-scan guard that refuses a Bash scan from a root or a home folder
