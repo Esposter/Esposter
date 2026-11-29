@@ -14,7 +14,7 @@ Exports and records hold only paths relative to the data root, and each record i
 
 ## Waiting on
 
-Task 3.1 waits on task 1.2 of [genshin-pipeline-provenance](../genshin-pipeline-provenance/proposal.md), which stamps each fit's output. No other task waits on a sister change.
+Only task 3.1 waits on a sister change.
 
 ## Impact
 

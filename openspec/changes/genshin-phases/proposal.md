@@ -17,10 +17,6 @@ The recreation's work is classed into ordered phases, each with an exit gate.
 
 - **genshin/phases** (new)
 
-## Waiting on
-
-- Task 4.11, the first script, waits on the quests change's tasks 1.4 to 1.9, which place the go-tos of the steps the script plays ([quests](../genshin-quests/design.md)).
-
 ## Impact
 
 The Genshin roadmap's structure, every Genshin change's metadata, the compute pages' item order, the fleet's pick of the next entry and the proposals report. It adds a progress report to the scripts package and a test that holds the classification.

@@ -14,7 +14,7 @@ The macOS AnimeStudio build is accepted only when its file count for each refere
 
 ## Waiting on
 
-Task 1.1 waits on tasks 2.4 and 3.1 of [genshin-pipeline-provenance](../genshin-pipeline-provenance/proposal.md). The reproduction run also needs the PC.
+The reproduction run also needs the PC.
 
 ## Impact
 

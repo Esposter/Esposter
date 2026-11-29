@@ -60,7 +60,7 @@
 
   Blocked: the bite's meshes and textures come from the owner's `extract fishing`, and the compare over the strike frame is a parity run this round does not take.
 
-- [ ] 3.11 [phase 7] Write the fit and publish for the cat and dog models, which the wildlife change's pet kind draws once its task 5.1 lands. Verify: `pnpm -C scripts genshin:assets fit animals --dry-run` names the pet records, and `pnpm -C scripts genshin:data verify` passes after publish.
+- [ ] 3.11 [phase 7] [waits: genshin-wildlife task 5.1] Write the fit and publish for the cat and dog models, which the wildlife change's pet kind draws once its task 5.1 lands. Verify: `pnpm -C scripts genshin:assets fit animals --dry-run` names the pet records, and `pnpm -C scripts genshin:data verify` passes after publish.
 
   Blocked: the cat and dog models come from the owner's `extract animals`; the pet kind waits on genshin-wildlife task 5.1.
 

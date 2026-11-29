@@ -6,7 +6,7 @@
 
 ## 2. Items
 
-- [ ] 2.1 Place each offering's items at its spawned places, once the spawned places change exists. Verify: a test named after the scenario 'An item for an offering is found exploring its place'. Blocked: the spawned places change's fitted places do not reach the world yet (its task 1.2 is open, and nothing reads them), so there is no place for an offering's item to stand at, and no test or code places one. The items need definitions too: `buildItems` publishes only the Frostbearing Tree's items, so the bag cannot hold the other offerings' items until it reads every offering's levels.
+- [ ] 2.1 [waits: genshin-spawned-places task 1.2] Place each offering's items at its spawned places, once the spawned places change exists. Verify: a test named after the scenario 'An item for an offering is found exploring its place'. Blocked: the spawned places change's fitted places do not reach the world yet (its task 1.2 is open, and nothing reads them), so there is no place for an offering's item to stand at, and no test or code places one. The items need definitions too: `buildItems` publishes only the Frostbearing Tree's items, so the bag cannot hold the other offerings' items until it reads every offering's levels.
 
 ## 3. Rule check
 
