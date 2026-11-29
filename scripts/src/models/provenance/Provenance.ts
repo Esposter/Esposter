@@ -1,12 +1,9 @@
-import { z } from "zod";
+import type { OperatingSystem } from "#src/models/provenance/OperatingSystem";
+import type { ProducerVersion } from "#src/models/provenance/ProducerVersion";
+import type { ProvenanceSource } from "#src/models/provenance/ProvenanceSource";
+import type { ToolDigest } from "#src/models/provenance/ToolDigest";
 
-// The repository commit a command's code was at, whether its producer's paths held uncommitted changes then, and those
-// Paths
-export interface ProducerVersion {
-  commit: string;
-  isDirty: boolean;
-  producerPaths: string[];
-}
+import { z } from "zod";
 
 // The provenance stamp an output carries beside it: the game version of the install it was read from,
 // The command that wrote it, the operating system, the producer's commit and the pinned tools it ran. It holds no
@@ -18,27 +15,6 @@ export interface Provenance {
   producer: ProducerVersion;
   sources: ProvenanceSource[];
   tools: ToolDigest[];
-}
-
-// A source an output was built from, by name, with the commit it was fetched at or the SHA-256 of its file where it has
-// One
-export interface ProvenanceSource {
-  commit?: string | undefined;
-  name: string;
-  sha256?: string | undefined;
-}
-
-// The platform, release and build the command ran on
-interface OperatingSystem {
-  platform: string;
-  release: string;
-  version: string;
-}
-
-// A pinned tool a command ran, named and identified by the SHA-256 of its binary
-interface ToolDigest {
-  name: string;
-  sha256: string;
 }
 
 export const provenanceSchema: z.ZodType<Provenance> = z.object({

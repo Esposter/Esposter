@@ -1,8 +1,8 @@
 import type { RealtimeKitCredentials } from "#src/models/realtimeKit/RealtimeKitCredentials";
 import type { CallParticipant } from "@esposter/db-schema";
 
-import { HttpMethod } from "#src/models/realtimeKit/HttpMethod";
 import { requestRealtimeKit } from "#src/services/realtimeKit/requestRealtimeKit";
+import { HttpMethod } from "@esposter/shared";
 import { z } from "zod";
 
 // Adds a connection to the meeting with the preset that matches what it may publish, and returns the token.

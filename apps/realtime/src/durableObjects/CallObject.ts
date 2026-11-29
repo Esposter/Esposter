@@ -14,7 +14,6 @@ import type {
 import type { SQL } from "drizzle-orm";
 
 import { RealtimeObject } from "#src/durableObjects/RealtimeObject";
-import { HttpMethod } from "#src/models/realtimeKit/HttpMethod";
 import { createDurableObjectDatabase } from "#src/services/durableObject/createDurableObjectDatabase";
 import { createObjectHandle } from "#src/services/durableObject/createObjectHandle";
 import { getObjectName } from "#src/services/durableObject/getObjectName";
@@ -43,7 +42,7 @@ import {
   TopicKind,
 } from "@esposter/db-schema";
 import callMigrations from "@esposter/db-schema/objects/call/migrations/migrations";
-import { getResultAsync, noop, takeOne, withFinalizerAsync } from "@esposter/shared";
+import { getResultAsync, HttpMethod, noop, takeOne, withFinalizerAsync } from "@esposter/shared";
 import { and, eq, isNotNull, lt } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { v7 } from "uuid";

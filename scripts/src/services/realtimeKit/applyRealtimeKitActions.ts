@@ -4,12 +4,11 @@ import type { RealtimeKitDesired } from "#src/models/realtimeKit/RealtimeKitDesi
 import type { RealtimeKitExisting } from "#src/models/realtimeKit/RealtimeKitExisting";
 import type { CloudflareEnvironment } from "@esposter/db-schema";
 
-import { RequestMethod } from "#src/models/realtimeKit/RequestMethod";
 import { getEscKey } from "#src/services/realtimeKit/getEscKey";
 import { getRealtimeKitPresetBody } from "#src/services/realtimeKit/getRealtimeKitPresetBody";
 import { requestCloudflare } from "#src/services/realtimeKit/requestCloudflare";
 import { setEscValue } from "#src/services/realtimeKit/setEscValue";
-import { InvalidOperationError, Operation } from "@esposter/shared";
+import { HttpMethod, InvalidOperationError, Operation } from "@esposter/shared";
 import { z } from "zod";
 
 const successSchema = z.object({ success: z.literal(true) });
@@ -38,7 +37,7 @@ export const applyRealtimeKitActions = async (
       case "createApp": {
         const { data } = await requestCloudflare(credentials, {
           body: { name: desired.appName },
-          method: RequestMethod.Post,
+          method: HttpMethod.Post,
           path: "/realtime/kit/apps",
           schema: z.object({ data: z.object({ app: z.object({ id: z.string() }) }) }),
         });
@@ -48,7 +47,7 @@ export const applyRealtimeKitActions = async (
       case "createPreset":
         await requestCloudflare(credentials, {
           body: getRealtimeKitPresetBody(action.preset),
-          method: RequestMethod.Post,
+          method: HttpMethod.Post,
           path: `/realtime/kit/${requireAppId()}/presets`,
           schema: successSchema,
         });
@@ -56,7 +55,7 @@ export const applyRealtimeKitActions = async (
       case "createWebhook":
         await requestCloudflare(credentials, {
           body: { enabled: true, events: desired.webhookEvents, name: desired.appName, url: desired.webhookUrl },
-          method: RequestMethod.Post,
+          method: HttpMethod.Post,
           path: `/realtime/kit/${requireAppId()}/webhooks`,
           schema: successSchema,
         });
@@ -67,7 +66,7 @@ export const applyRealtimeKitActions = async (
       case "updateWebhook":
         await requestCloudflare(credentials, {
           body: { enabled: true, events: desired.webhookEvents, url: desired.webhookUrl },
-          method: RequestMethod.Patch,
+          method: HttpMethod.Patch,
           path: `/realtime/kit/${requireAppId()}/webhooks/${action.id}`,
           schema: successSchema,
         });

@@ -1,7 +1,6 @@
 import type { CloudflareCredentials } from "#src/models/realtimeKit/CloudflareCredentials";
 import type { z } from "zod";
 
-import { RequestMethod } from "#src/models/realtimeKit/RequestMethod";
 import {
   CLOUDFLARE_API_MAX_BYTES,
   CLOUDFLARE_API_ORIGIN,
@@ -12,13 +11,13 @@ import { fetchResponse } from "#src/services/shared/fetchResponse";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readBoundedResponse } from "#src/services/shared/readBoundedResponse";
 import { CLOUDFLARE_ACCOUNT_ID } from "@esposter/db-schema";
-import { InvalidOperationError, Operation } from "@esposter/shared";
+import { HttpMethod, InvalidOperationError, Operation } from "@esposter/shared";
 
 // The operation a refused request is named as, so the error reads as the write or the read it was
-const METHOD_OPERATION_MAP: Record<RequestMethod, Operation> = {
-  [RequestMethod.Get]: Operation.Read,
-  [RequestMethod.Patch]: Operation.Update,
-  [RequestMethod.Post]: Operation.Create,
+const METHOD_OPERATION_MAP: Record<HttpMethod, Operation> = {
+  [HttpMethod.Get]: Operation.Read,
+  [HttpMethod.Patch]: Operation.Update,
+  [HttpMethod.Post]: Operation.Create,
 };
 
 // Every Cloudflare call the provisioning makes, under the environment's RealtimeKit token, which
@@ -27,7 +26,7 @@ const METHOD_OPERATION_MAP: Record<RequestMethod, Operation> = {
 // Its body, since a body can echo a token
 export const requestCloudflare = async <Schema extends z.ZodType>(
   { apiToken }: CloudflareCredentials,
-  { body, method, path, schema }: { body?: unknown; method: RequestMethod; path: string; schema: Schema },
+  { body, method, path, schema }: { body?: unknown; method: HttpMethod; path: string; schema: Schema },
 ): Promise<z.output<Schema>> => {
   const response = await fetchResponse(`${CLOUDFLARE_API_ORIGIN}/accounts/${CLOUDFLARE_ACCOUNT_ID}${path}`, {
     body: body === undefined ? undefined : JSON.stringify(body),

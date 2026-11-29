@@ -1,6 +1,6 @@
-import { HttpMethod } from "#src/models/realtimeKit/HttpMethod";
 import { getRealtimeKitCredentials } from "#src/services/realtimeKit/getRealtimeKitCredentials";
 import { requestRealtimeKit } from "#src/services/realtimeKit/requestRealtimeKit";
+import { HttpMethod } from "@esposter/shared";
 import { z } from "zod";
 
 // Disconnects one connection at RealtimeKit, for a departure the server decides rather than the departing client. A

@@ -1,9 +1,8 @@
 import type { RealtimeKitCredentials } from "#src/models/realtimeKit/RealtimeKitCredentials";
 
-import { HttpMethod } from "#src/models/realtimeKit/HttpMethod";
 import { REALTIMEKIT_API_ORIGIN } from "#src/services/realtimeKit/constants";
 import { CLOUDFLARE_ACCOUNT_ID } from "@esposter/db-schema";
-import { InvalidOperationError, Operation } from "@esposter/shared";
+import { HttpMethod, InvalidOperationError, Operation } from "@esposter/shared";
 import { z } from "zod";
 
 // Every RealtimeKit REST call goes through here: the account's API token, and the reply's

@@ -2,7 +2,7 @@
    otherwise infer; `isolatedDeclarations` demands the annotation this template literal would otherwise infer */
 import type { SampledInstrument } from "#src/models/genshinAssets/shared/SampledInstrument";
 import type { SoundStart } from "#src/models/genshinAssets/sound/SoundStart";
-import type { ProvenanceTool } from "#src/models/provenance/ProvenanceOptions";
+import type { ProvenanceTool } from "#src/models/provenance/ProvenanceTool";
 import type { AnimeStudioOptions } from "#src/models/recreation/animeStudio/AnimeStudioOptions";
 import type { PinnedTool } from "#src/models/shared/PinnedTool";
 

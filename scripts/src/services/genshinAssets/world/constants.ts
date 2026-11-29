@@ -1,7 +1,7 @@
 /* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a template literal
    would otherwise infer; `isolatedDeclarations` demands the annotation this pattern would otherwise infer;
    isolatedDeclarations demands the annotation this value would otherwise infer */
-import type { ProvenanceSource } from "#src/models/provenance/Provenance";
+import type { ProvenanceSource } from "#src/models/provenance/ProvenanceSource";
 
 import { PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { MEBIBYTE } from "#src/services/shared/constants";

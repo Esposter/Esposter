@@ -1,4 +1,4 @@
-import type { ProvenanceTool } from "#src/models/provenance/ProvenanceOptions";
+import type { ProvenanceTool } from "#src/models/provenance/ProvenanceTool";
 
 import { checkIsVouchedBy } from "#src/services/provenance/checkIsVouchedBy";
 import { copyFileProvenance } from "#src/services/provenance/copyFileProvenance";

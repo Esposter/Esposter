@@ -1,4 +1,4 @@
-import type { ProducerVersion } from "#src/models/provenance/Provenance";
+import type { ProducerVersion } from "#src/models/provenance/ProducerVersion";
 
 import { PRODUCER_STALE_WINDOW_DAYS } from "#src/services/producerStamp/constants";
 import { formatProducerStaleness } from "#src/services/producerStamp/formatProducerStaleness";
