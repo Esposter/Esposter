@@ -322,6 +322,8 @@ packageExtensions:
       onnxruntime-common: "*"
 
 permissions:
+  "@nuxt/scripts":
+    skills: true
   "@nuxtjs/seo":
     skills: true
   "@trpc/client":
