@@ -1,6 +1,6 @@
 # Anime carousel fallback
 
-Open work for `components/Anime/Carousel.vue`, listed in [the anime spec](../../specs/anime/README.md).
+Open work for `components/Anime/Carousel.vue`, listed in [the anime spec](../../../specs/anime/README.md).
 
 ## Next
 

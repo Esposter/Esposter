@@ -56,7 +56,7 @@ describe(useDeleteResources, () => {
   });
 
   // The list also drives the blade's Explorer, so deleting the resource the blade is open on has to leave it —
-  // Otherwise every later blade action throws UNAUTHORIZED and the editor error-toasts on each autosave
+  // Otherwise every later blade action throws FORBIDDEN and the editor error-toasts on each autosave
   test("leaves a blade whose resource the list deleted", async () => {
     expect.hasAssertions();
 

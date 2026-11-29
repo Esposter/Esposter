@@ -44,7 +44,7 @@ throw getNotFoundError(DatabaseEntityType.Foo, input.fooId);
 
 A signed-in caller refused by an ownership, membership or permission check is thrown bare as `FORBIDDEN`: `throw new TRPCError({ code: "FORBIDDEN" })` with no message. That is what every such check in the tree does. There is nothing to say: the caller failed a check, and wording _which_ check describes the permission model to the one caller who should not be reading it. A constructor would exist only to attach that sentence, so there is none — the absence is the rule, not a gap someone forgot to fill.
 
-`UNAUTHORIZED` means one thing, a caller with no session, and is thrown bare by the authed procedure middleware (`getAuthedMiddleware`). It is never thrown from a check that runs after the session is established, because the client answers it by sending the caller to login (`references/alerting.md`).
+`UNAUTHORIZED` means one thing, a caller with no session, and is thrown bare by the authed procedure middleware (`getAuthedMiddleware`) and by a public procedure that needs a session for the input it was given (`readUserAchievements` with no user named). It is never thrown from a check that runs after the session is established, because the client answers it by sending the caller to login (`references/alerting.md`).
 
 `getForbiddenError(reason)` is the bare code's counterpart with a message, and that is why it takes a string: a `FORBIDDEN` naming a **condition the caller can act on** — "Must join call first", "Must be admitted to join this call" — where the reason is the whole point of the error. Choose by asking whether the caller can do anything with the answer: bare `FORBIDDEN` when not, `getForbiddenError(reason)` when they can, and `UNAUTHORIZED` only for no session.
 
