@@ -115,7 +115,7 @@ Every feature is described under `openspec/`, and where its folder lives says wh
 | Slash commands — the registry and adding one                                       | `slash-commands` skill                                      |
 | Reviewing anything — lanes, scope, findings, the stop rule                         | `code-review` skill                                         |
 | Static files — bundled under `app/assets`, or fixed under `public`                 | `openspec/specs/architecture/static-assets/design.md`       |
-| Enforcing a rule — construction, primitive, lint, test, then prose                 | `openspec/specs/architecture/enforcement-ladder/design.md`  |
+| Enforcing a rule — construction, primitive, build, lint, test, then prose          | `openspec/specs/architecture/enforcement-ladder/design.md`  |
 | Architecture compass — infer or derive from the code, never declare beside it      | `openspec/specs/architecture/write-once/design.md`          |
 | Where an artifact lives — the repo or R2, never one disk                           | `openspec/specs/architecture/recoverability/design.md`      |
 
