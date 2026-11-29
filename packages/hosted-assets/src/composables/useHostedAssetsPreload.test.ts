@@ -18,8 +18,19 @@ describe(useHostedAssetsPreload, () => {
   const modelFile = { bytes: 5, path: "model.pmx", url: modelUrl };
   const set: HostedAssetPreloadSet = { files: [modelFile], scopePrefixes: [`${TEST_ORIGIN}/a/`] };
 
+  // Runs a preload to the end over a cache, and answers its status and the spy of onHeld
+  const runPreload = async (cache: ReturnType<typeof createMockCache>) => {
+    vi.stubGlobal("caches", { open: () => Promise.resolve(cache) });
+    const onHeld = vi.fn<() => void>();
+    const { preload, status } = useHostedAssetsPreload(() => Promise.resolve(set), onHeld);
+    const run = preload();
+    await vi.runAllTimersAsync();
+    await run;
+    return { onHeld, status };
+  };
+
   beforeEach(() => {
-    vi.useFakeTimers({ now: 0 });
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
     vi.stubGlobal(
       "fetch",
       vi.fn<typeof fetch>(() => Promise.resolve(new Response(null, { status: 404 }))),
@@ -102,13 +113,7 @@ describe(useHostedAssetsPreload, () => {
 
     const cache = createMockCache();
     await cache.put(modelUrl, new Response(null));
-    vi.stubGlobal("caches", { open: () => Promise.resolve(cache) });
-
-    const onHeld = vi.fn<() => void>();
-    const { preload, status } = useHostedAssetsPreload(() => Promise.resolve(set), onHeld);
-    const run = preload();
-    await vi.runAllTimersAsync();
-    await run;
+    const { onHeld, status } = await runPreload(cache);
 
     expect(status.value).toBe(HostedAssetPreloadStatus.Ready);
     expect(onHeld).toHaveBeenCalledExactlyOnceWith();
@@ -142,13 +147,7 @@ describe(useHostedAssetsPreload, () => {
     await cache.put(modelUrl, new Response(null));
     await cache.put(staleUrl, new Response(null));
     vi.spyOn(cache, "delete").mockRejectedValue(new Error(" "));
-    vi.stubGlobal("caches", { open: () => Promise.resolve(cache) });
-
-    const onHeld = vi.fn<() => void>();
-    const { preload, status } = useHostedAssetsPreload(() => Promise.resolve(set), onHeld);
-    const run = preload();
-    await vi.runAllTimersAsync();
-    await run;
+    const { onHeld, status } = await runPreload(cache);
 
     expect(status.value).toBe(HostedAssetPreloadStatus.Ready);
     expect(onHeld).toHaveBeenCalledExactlyOnceWith();
