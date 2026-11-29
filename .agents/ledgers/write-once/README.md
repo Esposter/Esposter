@@ -31,7 +31,7 @@ A copy an outside reader must hold is not removed. Each keeps the test that hold
 - **GitHub workflows** cannot read TypeScript, so the cache path in `CI.yaml` and `build-packages.yaml` is spelled out (`pathLiterals.test.ts`).
 - **The disk-scan mod** ships without `@esposter/shared`, so its refusal spells the parity folder under the data root itself (same test).
 - **lerna-lite** reads only `lerna.json`, so its workspace globs repeat `pnpm-workspace.yaml` (`lernaPackages.test.ts`).
-- **Configs loaded outside the import map** — `.gitignore` and the oxlint config repeat the agent directories (`agentDirectories.test.ts`).
+- **Configs that cannot import** — `.gitignore` repeats the agent worktrees directory (`agentDirectories.test.ts`).
 - **pnpm's and npm's vocabulary** — their command names and dependency fields (`packageScripts.test.ts`, `publishedDependencies.test.ts`).
 - **Manifest placement** that pnpm and npm read, held to what the sources import (`typeOnlyDependencies.test.ts`, `peerDependencies.test.ts`).
 - **Committed records** held to a fresh build — `bundle-sizes.md` and the `*.bench.md` reports (`bundleSizes.test.ts`, `benchArtifacts.test.ts`).

@@ -1,11 +1,8 @@
-/* oxlint-disable no-restricted-imports -- the repo-root linter config, which no `#` map can reach */
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { AGENT_ALIAS_DIRECTORY, AGENT_WORKTREES_DIRECTORY } from "@esposter/configuration/constants";
+import { AGENT_WORKTREES_DIRECTORY } from "@esposter/configuration/constants";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
-
-import oxlintConfiguration from "../../../../oxlint.config.ts";
 
 const readGitignorePatterns = (): string[] =>
   readFileSync(resolve(REPOSITORY_ROOT, ".gitignore"), "utf8")
@@ -13,23 +10,10 @@ const readGitignorePatterns = (): string[] =>
     .map((line) => line.trim());
 
 /**
- * The configs below cannot import the constants — `.gitignore` has no imports, and the oxlint config is loaded by its
- * tool from the repository root, outside any package's import map — so they repeat the literal and these
- * tests are the only thing holding the copies to the owner — two of them have already been un-excluded once by an
- * unrelated edit widening a glob. The oxlint assertions below read `oxlint.config.ts`'s `ignorePatterns` directly.
+ * The `.gitignore` has no imports, so it repeats the worktrees directory, and this test is the only thing holding that
+ * copy to the owner.
  */
 describe("agentDirectories", () => {
-  // Only a tool that follows directory symlinks enumerates the tree a second time under the alias, which is why
-  // The alias is absent from the two below: oxfmt and git.
-  test.each([
-    ["the alias", AGENT_ALIAS_DIRECTORY],
-    ["the worktrees", AGENT_WORKTREES_DIRECTORY],
-  ])("excludes %s from the oxlint ignore patterns", (_label, directory) => {
-    expect.hasAssertions();
-
-    expect(oxlintConfiguration.ignorePatterns).toContain(directory);
-  });
-
   // The agent harness writes `.git/info/exclude`, which is machine-local — no clone or CI runner has it, so the
   // Checked-in ignore is what keeps a worktree out of `git status` everywhere else.
   test("excludes the worktrees from git", () => {

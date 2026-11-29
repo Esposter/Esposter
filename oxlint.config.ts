@@ -27,6 +27,8 @@ import { JS_PLUGINS } from "#oxlint/jsPlugins";
 import { POLLING_MESSAGE, USE_ROUTER_PAGE_MESSAGE } from "#oxlint/messages";
 import { defineConfig } from "oxlint";
 
+import { AGENT_ALIAS_DIRECTORY, AGENT_WORKTREES_DIRECTORY } from "./packages/configuration/src/services/constants.ts";
+
 // The type-aware rules run on `tsrs-lint`, which oxlint launches with no flags, so its switches are set through the
 // Environment it inherits. Every `vp lint` loads this file before oxlint starts its backend, so this is the one place.
 // They are `--runExternalCode` and `--fast`, the two the typecheck scripts pass. The first runs the content mapper that
@@ -46,7 +48,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     style: "error",
     suspicious: "error",
   },
-  ignorePatterns: ["public", TILESET_IGNORE_PATTERN, ".agents/worktrees", ".claude"],
+  ignorePatterns: ["public", TILESET_IGNORE_PATTERN, AGENT_WORKTREES_DIRECTORY, AGENT_ALIAS_DIRECTORY],
   jsPlugins: JS_PLUGINS,
   options: { reportUnusedDisableDirectives: "error", typeAware: true },
   overrides: [
