@@ -26,6 +26,25 @@ describe("restrictedDerivedSyntaxes", () => {
         violations: 1,
       },
       {
+        filePath: "counterSet.ts",
+        name: "a set of a counter outside its helper is refused by lint",
+        source: 'await db.update(usersInAuth).set({ storageBytesUsed: 0 }).where(eq(usersInAuth.id, ""));',
+        violations: 1,
+      },
+      {
+        filePath: "assignedSet.ts",
+        name: "a set of an assigned value outside its helper is refused by lint",
+        source: 'await db.update(resourcesInResource).set({ contentSize: 0 }).where(eq(resourcesInResource.id, ""));',
+        violations: 1,
+      },
+      {
+        filePath: "helperCounterSet.ts",
+        name: "a counter written through its helper is left alone",
+        source:
+          'await db.update(usersInAuth).set(applyCounterDelta(usersInAuth.storageBytesUsed, 1)).where(eq(usersInAuth.id, ""));',
+        violations: 0,
+      },
+      {
         filePath: "plainFieldSet.ts",
         name: "a set of a plain field is left alone",
         source: 'await db.update(postsInPost).set({ title: "" }).where(eq(postsInPost.id, ""));',
