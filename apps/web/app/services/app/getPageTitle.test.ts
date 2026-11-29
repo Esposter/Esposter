@@ -1,4 +1,5 @@
 import { PAGE_TITLE_SEPARATOR, SITE_NAME } from "#shared/services/app/constants";
+import { MESSAGE_DISPLAY_NAME } from "#shared/services/message/constants";
 import { getPageTitle } from "#src/services/app/getPageTitle";
 import { describe, expect, test } from "vitest";
 
@@ -8,6 +9,8 @@ describe(getPageTitle, () => {
 
     const pageName = " ";
 
-    expect(getPageTitle(`${SITE_NAME}${PAGE_TITLE_SEPARATOR}${pageName}`)).toBe(pageName);
+    expect(
+      getPageTitle(`${SITE_NAME}${PAGE_TITLE_SEPARATOR}${MESSAGE_DISPLAY_NAME}${PAGE_TITLE_SEPARATOR}${pageName}`),
+    ).toBe(pageName);
   });
 });

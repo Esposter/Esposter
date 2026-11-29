@@ -7,7 +7,6 @@ import { getPageLinkItem } from "#src/services/app/getPageLinkItem";
 
 // Declared rather than inferred: an inferred union gives every member every key, so a check on one key narrows nothing
 type PageIcon = { icon: string } | { meaning: UiIconMeaning } | undefined;
-
 // A place's icon: a product's, secondary page's or the settings' own, as a class, or a meaning the dock draws in the
 // Reader's style. A page its path says nothing about takes its mark's, a resource its type's class and a room the room
 // Meaning, and one with no mark has none, so the dock draws its title's first letter and two of them stay told apart
