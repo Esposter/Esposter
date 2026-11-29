@@ -44,13 +44,10 @@ describe(createSingleFlight, () => {
 
   test("clears the flight when a run rejects, so the next call runs", async () => {
     expect.hasAssertions();
-    const run = vi
-      .fn<() => Promise<void>>()
-      .mockRejectedValueOnce(new Error("The run failed"))
-      .mockResolvedValue(undefined);
+    const run = vi.fn<() => Promise<void>>().mockRejectedValueOnce(new Error(" ")).mockResolvedValue(undefined);
     const flush = createSingleFlight(run);
 
-    await expect(flush()).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: The run failed]`);
+    await expect(flush()).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
     await flush();
 
     expect(run).toHaveBeenCalledTimes(2);

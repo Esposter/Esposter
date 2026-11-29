@@ -1,3 +1,4 @@
+import { MAX_COLOR_CHANNEL } from "#src/services/shared/constants";
 import { parseRgbColor } from "#src/services/shared/parseRgbColor";
 import { describe, expect, test } from "vitest";
 
@@ -5,7 +6,7 @@ describe(parseRgbColor, () => {
   test("a colour the browser computes in rgb is read as its sRGB channels", () => {
     expect.hasAssertions();
 
-    expect(parseRgbColor("rgb(255, 0, 0)")).toStrictEqual([1, 0, 0]);
+    expect(parseRgbColor(`rgb(${MAX_COLOR_CHANNEL}, 0, 0)`)).toStrictEqual([1, 0, 0]);
   });
 
   test("a translucent colour is read as nothing", () => {

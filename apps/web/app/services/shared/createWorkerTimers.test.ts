@@ -12,7 +12,7 @@ const fireTimer = (worker: EventTarget, id: number) => {
 };
 
 describe(createWorkerTimers, () => {
-  const delayMs = 10;
+  const delayMs = 0.1;
 
   test("hands out ids from 1 and posts each request to the worker", () => {
     expect.hasAssertions();

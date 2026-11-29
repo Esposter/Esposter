@@ -7,6 +7,7 @@ import { takeOne } from "@esposter/shared";
 // On: the browser converts it to sRGB there. A translucent colour reads as nothing, as it does in rgb
 export const getCanvasSrgbColor = (computedColor: string): SrgbColor | undefined => {
   const context = window.document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  // A browser without a 2D context has no pixel to read, so the colour is unread, as a translucent one is
   if (!context) return undefined;
 
   context.fillStyle = computedColor;

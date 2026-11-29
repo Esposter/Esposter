@@ -15,12 +15,11 @@ describe(createOperationData, () => {
   test("pushes appends and unshifts prepends", () => {
     expect.hasAssertions();
 
-    const { pushItems, unshiftItems } = operationData;
     const pushedItem = new TodoListItem();
     const unshiftedItem = new TodoListItem();
     items.value = [existingItem];
-    pushItems(pushedItem);
-    unshiftItems(unshiftedItem);
+    operationData.pushItems(pushedItem);
+    operationData.unshiftItems(unshiftedItem);
 
     expect(items.value).toStrictEqual([unshiftedItem, existingItem, pushedItem]);
   });
@@ -52,14 +51,13 @@ describe(createOperationData, () => {
   test("updates", () => {
     expect.hasAssertions();
 
-    const { createItem, updateItem } = operationData;
     const newItem = new TodoListItem();
-    const updatedName = "updatedName";
-    createItem(newItem);
+    const updatedName = "name";
+    operationData.createItem(newItem);
 
     // oxlint-disable-next-line typescript/no-misused-spread -- a copy wants its own fields, not its prototype
     const updatedItem = { ...newItem, name: updatedName };
-    updateItem(updatedItem);
+    operationData.updateItem(updatedItem);
 
     expect(items.value[0]).toStrictEqual(new TodoListItem(updatedItem));
   });
@@ -67,10 +65,9 @@ describe(createOperationData, () => {
   test("deletes", () => {
     expect.hasAssertions();
 
-    const { createItem, deleteItem } = operationData;
     const newItem = new TodoListItem();
-    createItem(newItem);
-    deleteItem({ id: newItem.id });
+    operationData.createItem(newItem);
+    operationData.deleteItem({ id: newItem.id });
 
     expect(items.value).toHaveLength(0);
   });

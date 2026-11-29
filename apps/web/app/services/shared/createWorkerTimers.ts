@@ -1,12 +1,9 @@
+import type { PendingTimer } from "#src/models/shared/PendingTimer";
 import type { TimerRequest } from "#src/models/shared/TimerRequest";
 import type { TimerResponse } from "#src/models/shared/TimerResponse";
 
 import { TimerMethod } from "#src/models/shared/TimerMethod";
 
-interface PendingTimer {
-  callback: () => void;
-  isInterval: boolean;
-}
 // The page side of the timer worker: ids start at 1 as the spec requires, a call to clear an id that is not pending
 // Does nothing as the spec does, and a timeout is forgotten as it fires
 export const createWorkerTimers = (worker: Pick<Worker, "addEventListener" | "postMessage">) => {

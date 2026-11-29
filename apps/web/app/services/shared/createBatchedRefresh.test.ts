@@ -3,9 +3,15 @@ import { createBatchedRefresh } from "#src/services/shared/createBatchedRefresh"
 import { getSynchronizedFunction, waitForSynchronizedFunctions } from "@esposter/shared";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+// Rejects its first run and resolves every run after it, recording the keys of each run
+const createFailingOnceRefresh = (refreshedKeys: string[][]) => (keys: string[]) => {
+  refreshedKeys.push(keys);
+  return refreshedKeys.length === 1 ? Promise.reject(new Error(" ")) : Promise.resolve();
+};
+
 describe(createBatchedRefresh, () => {
   beforeEach(() => {
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
     vi.spyOn(console, "error").mockReturnValue(undefined);
   });
 
@@ -41,10 +47,7 @@ describe(createBatchedRefresh, () => {
     expect.hasAssertions();
 
     const refreshedKeys: string[][] = [];
-    const markChanged = createBatchedRefresh((keys: string[]) => {
-      refreshedKeys.push(keys);
-      return refreshedKeys.length === 1 ? Promise.reject(new Error(" ")) : Promise.resolve();
-    });
+    const markChanged = createBatchedRefresh(createFailingOnceRefresh(refreshedKeys));
     await markChanged([""]);
     const secondChange = markChanged([" "]);
     await vi.runAllTimersAsync();
@@ -58,10 +61,7 @@ describe(createBatchedRefresh, () => {
     expect.hasAssertions();
 
     const refreshedKeys: string[][] = [];
-    const markChanged = createBatchedRefresh((keys: string[]) => {
-      refreshedKeys.push(keys);
-      return refreshedKeys.length === 1 ? Promise.reject(new Error(" ")) : Promise.resolve();
-    });
+    const markChanged = createBatchedRefresh(createFailingOnceRefresh(refreshedKeys));
     await markChanged([""]);
     await vi.runAllTimersAsync();
 
@@ -72,10 +72,7 @@ describe(createBatchedRefresh, () => {
     expect.hasAssertions();
 
     const refreshedKeys: string[][] = [];
-    const markChanged = createBatchedRefresh((keys: string[]) => {
-      refreshedKeys.push(keys);
-      return refreshedKeys.length === 1 ? Promise.reject(new Error(" ")) : Promise.resolve();
-    });
+    const markChanged = createBatchedRefresh(createFailingOnceRefresh(refreshedKeys));
     getSynchronizedFunction(() => markChanged([""]))();
     const drainedKeys = (async () => {
       await waitForSynchronizedFunctions();
