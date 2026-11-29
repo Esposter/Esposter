@@ -1,15 +1,18 @@
+import { AGENT_DIRECTORY } from "@esposter/configuration/constants";
 import oxfmtConfiguration from "@esposter/configuration/oxfmt";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 // The formatter finds its configuration at the repository root.
 // The configuration itself is the shared package's, and a generator formatting its output reads it too.
-// A vendored skill is its publisher's bytes, which its lock entry hashes, so a format pass never rewrites its folder
+// A vendored skill is its publisher's bytes, which its lock entry hashes, so a format pass never rewrites its folder.
+// A tree with no vendored skill has no lock, as a copy of this config in a scratch formatter tree has none
 // The lock holds no dates, and this root config cannot import `scripts`' parseMachineJson
-// oxlint-disable-next-line no-restricted-properties -- a lock with no dates needs no revival
-const skillsLock: { skills: Record<string, unknown> } = JSON.parse(
-  readFileSync(new URL("skills-lock.json", import.meta.url), "utf8"),
-);
-const vendoredSkillPatterns = Object.keys(skillsLock.skills).map((name) => `.agents/skills/${name}/**`);
+const skillsLockUrl = new URL("skills-lock.json", import.meta.url);
+const skillsLock: { skills: Record<string, unknown> } = existsSync(skillsLockUrl)
+  ? // oxlint-disable-next-line no-restricted-properties -- a lock with no dates needs no revival
+    JSON.parse(readFileSync(skillsLockUrl, "utf8"))
+  : { skills: {} };
+const vendoredSkillPatterns = Object.keys(skillsLock.skills).map((name) => `${AGENT_DIRECTORY}/skills/${name}/**`);
 
 export default {
   ...oxfmtConfiguration,
