@@ -56,6 +56,7 @@ pnpm ai:worktree:remove
 pnpm bench:types
 pnpm bundle-sizes:gen
 pnpm crossOS
+pnpm derived:gen
 pnpm dev:seed
 pnpm genshin:animestudio:build
 pnpm genshin:assets

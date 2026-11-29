@@ -22,7 +22,9 @@
 - `packages/db-schema/src/models/message` — the rest
 - `packages/db-schema/src/models` — `shared`, `resource`, `notification`, `user`, `survey`, `file`
 - `packages/db-schema/src/models` — `achievement`
+- `packages/db-schema/src/models/derived`
 - `packages/db-schema/src/services` — `achievement`, `auth`, `bookmark`, `cloudflare`, `file`, `message`, `notification`, `pagination`, `post`, `program`
+- `packages/db-schema/src/services/derived`
 - `packages/db-schema/src/services/queue`
 - `packages/db-schema/src/services` — `realtime`, `resource`, `room`, `shared`
 - `packages/db-schema/src/services` — `social`, `storage`
