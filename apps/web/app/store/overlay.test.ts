@@ -7,6 +7,7 @@ import { createArrival } from "#src/services/shared/overlay/createArrival";
 import { createConfirmation } from "#src/services/shared/overlay/createConfirmation";
 import { createRowTable } from "#src/services/shared/overlay/createRowTable.test";
 import { createTable } from "#src/services/shared/overlay/createTable";
+import { useDerivedStore } from "#src/store/derived/index";
 import { useOverlayStore } from "#src/store/overlay";
 import { TOMBSTONE_RETENTION_MS } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";
@@ -441,6 +442,57 @@ describe(useOverlayStore, () => {
 
     expect(readView(table).value).toStrictEqual([{ deletedAt: null, id: "a", name, version: 1 }]);
     expect(onError).toHaveBeenCalledExactlyOnceWith(new Error(" "));
+  });
+
+  // A write's predictions go with its entry: a refused write drops them, so the derived value is the one held
+  test("a refused write drops its prediction, leaving the derived value as held state was", async () => {
+    expect.hasAssertions();
+
+    const overlayStore = useOverlayStore();
+    const { arrive, writeOptimistic } = overlayStore;
+    const derivedStore = useDerivedStore();
+    const { arriveDerived, getDerived } = derivedStore;
+    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arriveDerived("post_posts", "a", 1, { likeCount: 1 });
+    writeOptimistic(() => Promise.reject(new Error(" ")), {
+      entry: (view) => {
+        setRowName(view, otherName);
+      },
+      onError: noop,
+      predictions: [{ change: { by: 1 }, field: "likeCount", id: "a", table: "post_posts" }],
+    });
+
+    expect(getDerived("post_posts", "a")?.likeCount).toBe(2);
+
+    await flushPromises();
+
+    expect(getDerived("post_posts", "a")?.likeCount).toBe(1);
+  });
+
+  // A confirmed write's predictions stay until its row arrives at the version its answer named, and drop with the entry
+  test("a confirmed write's prediction stays until its row arrives at the version the response named", async () => {
+    expect.hasAssertions();
+
+    const overlayStore = useOverlayStore();
+    const { arrive, writeOptimistic } = overlayStore;
+    const derivedStore = useDerivedStore();
+    const { arriveDerived, getDerived } = derivedStore;
+    arrive(table, { deletedAt: null, id: "a", name, version: 1 });
+    arriveDerived("post_posts", "a", 1, { likeCount: 1 });
+    writeOptimistic(() => Promise.resolve({ arrivals: [], confirmed: [createConfirmation(table, ["a"], 2)] }), {
+      entry: (view) => {
+        setRowName(view, otherName);
+      },
+      onError: noop,
+      predictions: [{ change: { by: 1 }, field: "likeCount", id: "a", table: "post_posts" }],
+    });
+    await flushPromises();
+
+    expect(getDerived("post_posts", "a")?.likeCount).toBe(2);
+
+    arrive(table, { deletedAt: null, id: "a", name: serverName, version: 2 });
+
+    expect(getDerived("post_posts", "a")?.likeCount).toBe(1);
   });
 
   test("a confirmed entry stays until the row arrives at the version the response named", async () => {

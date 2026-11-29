@@ -13,9 +13,9 @@ import { getSetPostEntry } from "#src/services/post/overlay/getSetPostEntry";
 import { createArrival } from "#src/services/shared/overlay/createArrival";
 import { createRowResponse } from "#src/services/shared/overlay/createRowResponse";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
+import { useDerivedStore } from "#src/store/derived/index";
 import { useUserStore } from "#src/store/message/user/index";
 import { useOverlayStore } from "#src/store/overlay";
-import { usePostCountStore } from "#src/store/post/count";
 import { EMPTY_TEXT_REGEX } from "#src/util/text/constants";
 import { NO_ROW_VERSION } from "@esposter/db-schema";
 import { getPostRanking, getResultAsync } from "@esposter/shared";
@@ -26,8 +26,8 @@ export const useCommentStore = defineStore("post/comment", () => {
   const session = useSessionData();
   const overlayStore = useOverlayStore();
   const { arrive, writeAwaited, writeOptimistic } = overlayStore;
-  const postCountStore = usePostCountStore();
-  const { refreshPostCountsInBackground } = postCountStore;
+  const derivedStore = useDerivedStore();
+  const { refreshDerivedInBackground } = derivedStore;
   const userStore = useUserStore();
   const { storeUser } = userStore;
   const { getPostWithRelations, postMap, storePostRelations } = usePostRows();
@@ -146,13 +146,15 @@ export const useCommentStore = defineStore("post/comment", () => {
     writeOptimistic(
       async () => {
         const { ancestorIds, comment } = await $trpc.post.createComment.mutate({ ...input, id: newComment.id });
-        refreshPostCountsInBackground(ancestorIds);
+        refreshDerivedInBackground(ancestorIds);
         return createRowResponse(postTable, storePostRelations(comment));
       },
       {
         entry: getSetPostEntry(newComment),
+        // A refused reply reads back the counts it would have moved, since another viewer's change may have moved them
         onError: (error) => {
           createErrorAlert(error);
+          refreshDerivedInBackground(newComment.ancestorIds);
           onRefused?.();
         },
       },
@@ -178,7 +180,7 @@ export const useCommentStore = defineStore("post/comment", () => {
     writeAwaited(
       async () => {
         const { ancestorIds, removedPosts } = await $trpc.post.deleteComment.mutate(input);
-        refreshPostCountsInBackground(ancestorIds);
+        refreshDerivedInBackground(ancestorIds);
         deleteBranch(input);
         dropBranchKeys(removedPosts.map(({ id }) => id));
         return removedPosts.map((post) => createArrival(postTable, post));

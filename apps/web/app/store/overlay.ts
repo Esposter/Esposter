@@ -12,6 +12,7 @@ import { createSlotFor } from "#src/services/shared/overlay/createSlotFor";
 import { createWriteQueue } from "#src/services/shared/overlay/createWriteQueue";
 import { listOverlayRows } from "#src/services/shared/overlay/listOverlayRows";
 import { recordTouches } from "#src/services/shared/overlay/recordTouches";
+import { useDerivedStore } from "#src/store/derived/index";
 import { getResult, getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 
 // The write registry of one Pinia instance: the held server rows of every table, the pending entries and the write
@@ -24,8 +25,13 @@ export const useOverlayStore = defineStore("overlay", () => {
   const enqueue = createWriteQueue();
   // Pending entries in issue order. A shallow ref, since an entry is a function the view calls and not state it reads
   const pendingEntries = shallowRef<PendingEntry[]>([]);
+  // A write's predictions of derived values are held under its entry, so they settle with it and nowhere else
+  const derivedStore = useDerivedStore();
+  const { predict, settle } = derivedStore;
+  const isSettled = (pendingEntry: PendingEntry) => checkIsSettled(pendingEntry, slotFor);
   const settlePendingEntries = () => {
-    pendingEntries.value = pendingEntries.value.filter((pendingEntry) => !checkIsSettled(pendingEntry, slotFor));
+    for (const pendingEntry of pendingEntries.value.filter((entry) => isSettled(entry))) settle(pendingEntry);
+    pendingEntries.value = pendingEntries.value.filter((pendingEntry) => !isSettled(pendingEntry));
   };
   // Every row a response returned is an arrival, and the entries those rows confirm drop with them
   const applyArrivals = (arrivals: Arrival[]) => {
@@ -42,10 +48,14 @@ export const useOverlayStore = defineStore("overlay", () => {
     computed(() => listOverlayRows(slotFor, table, pendingEntries.value));
   // The write's entry is applied at once and its queue key comes from the rows it touches, found by running it now. An
   // Entry that throws here cannot name its keys, so the write sends nothing and its error goes to the write
-  const writeOptimistic = (mutate: () => Promise<WriteResponse>, { entry, onError }: OptimisticWriteOptions) => {
+  const writeOptimistic = (
+    mutate: () => Promise<WriteResponse>,
+    { entry, onError, predictions = [] }: OptimisticWriteOptions,
+  ) => {
     getResult(() => recordTouches(slotFor, entry)).match(
       (touches) => {
         const pendingEntry: PendingEntry = { entry, onError };
+        predict(pendingEntry, predictions);
         pendingEntries.value = [...pendingEntries.value, pendingEntry];
         getSynchronizedFunction(() =>
           enqueue(touches, () =>
@@ -56,6 +66,7 @@ export const useOverlayStore = defineStore("overlay", () => {
               },
               (error) => {
                 pendingEntries.value = pendingEntries.value.filter((other) => other !== pendingEntry);
+                settle(pendingEntry);
                 onError(error);
               },
             ),

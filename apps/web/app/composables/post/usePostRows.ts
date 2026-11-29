@@ -3,13 +3,13 @@ import type { LikeInPost, PostInPost, PostInPostWithRelations } from "@esposter/
 
 import { useSessionUserId } from "#src/composables/auth/useSessionUserId";
 import { likeTable, postTable } from "#src/services/post/overlay/constants";
+import { useDerivedStore } from "#src/store/derived/index";
 import { useUserStore } from "#src/store/message/user/index";
 import { useOverlayStore } from "#src/store/overlay";
-import { usePostCountStore } from "#src/store/post/count";
 import { NO_ROW_VERSION } from "@esposter/db-schema";
 
 // The post rows the feed, the threads and the post page hold, read back as posts with their relations. An author is the
-// User store's row, the counts are the count store's, and the viewer's vote is the vote row the overlay holds, so the
+// User store's row, the counts are the derived store's, and the viewer's vote is the vote row the overlay holds, so the
 // Row itself keeps none of them. A removed vote is a tombstone the overlay leaves out, so it reads as no vote
 export const usePostRows = () => {
   const userId = useSessionUserId();
@@ -18,9 +18,8 @@ export const usePostRows = () => {
   const userStore = useUserStore();
   const { userMap } = storeToRefs(userStore);
   const { storeUser } = userStore;
-  const postCountStore = usePostCountStore();
-  const { postCounts } = storeToRefs(postCountStore);
-  const { setPostCounts } = postCountStore;
+  const derivedStore = useDerivedStore();
+  const { arriveDerived, getDerived } = derivedStore;
   const postRows = view(postTable);
   const likeRows = view(likeTable);
   // A row an entry drew without a version is below every version, as a placeholder is
@@ -38,15 +37,13 @@ export const usePostRows = () => {
     const user = userMap.value.get(post.userId);
     if (!user) return undefined;
 
-    // The store holds the newest counts it has seen, by version, so a count at the row's version or a later one is the
-    // Count drawn
+    // The derived store holds each count at its post's version, with the predictions of the votes still pending
     const version = post.version ?? NO_ROW_VERSION;
-    const counts = postCounts.value.get(post.id);
-    const isCountCurrent = counts !== undefined && counts.version >= version;
+    const counts = getDerived("post_posts", post.id);
     return {
       ...post,
-      commentCount: isCountCurrent ? counts.commentCount : post.commentCount,
-      likeCount: isCountCurrent ? counts.likeCount : post.likeCount,
+      commentCount: counts?.commentCount ?? post.commentCount,
+      likeCount: counts?.likeCount ?? post.likeCount,
       user,
       version,
       viewerLike: viewerLikeMap.value.get(post.id),
@@ -56,7 +53,7 @@ export const usePostRows = () => {
   // The post row the overlay holds, which the caller arrives
   const storePostRelations = ({ user, viewerLike, ...post }: PostInPostWithRelations): PostInPost => {
     storeUser(user);
-    setPostCounts([post]);
+    arriveDerived("post_posts", post.id, post.version, { commentCount: post.commentCount, likeCount: post.likeCount });
     if (viewerLike) arrive(likeTable, viewerLike);
     return post;
   };

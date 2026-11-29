@@ -1,4 +1,5 @@
 // @vitest-environment nuxt
+import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
 import type { LikeInPost } from "@esposter/db-schema";
 
 import { useSession } from "#src/services/auth/authClient.test";
@@ -8,9 +9,9 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCommentStore } from "#src/store/post/comment/index";
 import { usePostStore } from "#src/store/post/index";
 import { useLikeStore } from "#src/store/post/like";
-import { takeOne } from "@esposter/shared";
+import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useLikeStore, () => {
   const { trpcMsw } = setupMswTrpc();
@@ -40,6 +41,7 @@ describe(useLikeStore, () => {
       like,
       postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }],
     }));
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }]);
     const postStore = usePostStore();
     const { items } = storeToRefs(postStore);
     const { readItems, readPostPage } = postStore;
@@ -57,6 +59,7 @@ describe(useLikeStore, () => {
     await until(() => takeOne(items.value).likeCount).toBe(like.value);
     expect(takeOne(items.value).viewerLike?.value).toBe(like.value);
     expect(currentPost.value?.viewerLike?.value).toBe(like.value);
+    await waitForSynchronizedFunctions();
     expect(currentPost.value?.likeCount).toBe(like.value);
   });
 
@@ -68,6 +71,7 @@ describe(useLikeStore, () => {
     trpcMsw.like.createLike.mutation(() => {
       throw TEST_TRPC_ERROR;
     });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 3, version: 1 }]);
     const postStore = usePostStore();
     const { items } = storeToRefs(postStore);
     const { readItems, readPostPage } = postStore;
@@ -82,7 +86,56 @@ describe(useLikeStore, () => {
     expect(takeOne(items.value).viewerLike?.value).toBe(1);
     await until(() => takeOne(items.value).viewerLike).toBeUndefined();
     expect(takeOne(items.value).viewerLike).toBeUndefined();
+    await waitForSynchronizedFunctions();
     expect(takeOne(items.value).likeCount).toBe(3);
+  });
+
+  // A kept vote reads its post's counts back as well as taking the answer's, so a vote another viewer cast after
+  // This one reaches the post too
+  test("reads back the counts of a post once its vote is kept", async () => {
+    expect.hasAssertions();
+
+    trpcMsw.like.createLike.mutation(() => ({
+      like,
+      postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }],
+    }));
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 2, version: 2 }]);
+    const postStore = usePostStore();
+    const { items } = storeToRefs(postStore);
+    const { readItems, readPostPage } = postStore;
+    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
+    const likeStore = useLikeStore();
+    const { createLike } = likeStore;
+
+    createLike({ postId, value: 1 });
+
+    await until(() => takeOne(items.value).likeCount).toBe(2);
+    await waitForSynchronizedFunctions();
+    expect(takeOne(items.value).likeCount).toBe(2);
+  });
+
+  // A refused vote drops its mark, and the count the post shows is read back from the server, since another viewer's
+  // Vote may have moved it even though this one was refused
+  test("reads back the count of a post whose vote the server refuses", async () => {
+    expect.hasAssertions();
+
+    trpcMsw.like.createLike.mutation(() => {
+      throw TEST_TRPC_ERROR;
+    });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 5, version: 2 }]);
+    const postStore = usePostStore();
+    const { items } = storeToRefs(postStore);
+    const { readItems, readPostPage } = postStore;
+    await readItems(() =>
+      Promise.resolve(readPostPage({ items: [createPost({ id: postId, likeCount: 3 })], nextCursor: "" })),
+    );
+    const likeStore = useLikeStore();
+    const { createLike } = likeStore;
+
+    createLike({ postId, value: 1 });
+
+    await until(() => takeOne(items.value).likeCount).toBe(5);
+    expect(takeOne(items.value).viewerLike).toBeUndefined();
   });
 
   // A removed vote is the server's tombstone, which the view leaves out, so the post reads as having no vote of the
@@ -99,6 +152,13 @@ describe(useLikeStore, () => {
       like: { ...like, deletedAt: new Date(0), version: 1 },
       postCounts: [{ commentCount: 0, id: postId, likeCount: 0, version: 2 }],
     }));
+    // The vote's count is read back once it is kept, and the removal's once it is kept, so each read answers its
+    // Own
+    const readCounts = vi
+      .fn<() => PostCountsRow[]>()
+      .mockReturnValueOnce([{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }])
+      .mockReturnValue([{ commentCount: 0, id: postId, likeCount: 0, version: 2 }]);
+    trpcMsw.derived.readFields.query(readCounts);
     const postStore = usePostStore();
     const { items } = storeToRefs(postStore);
     const { readItems, readPostPage } = postStore;
@@ -111,6 +171,7 @@ describe(useLikeStore, () => {
     deleteLike(postId);
 
     await until(() => takeOne(items.value).likeCount).toBe(0);
+    await waitForSynchronizedFunctions();
     expect(takeOne(items.value).viewerLike).toBeUndefined();
   });
 });

@@ -6,8 +6,8 @@ import { createPost } from "#src/services/post/createPost.test";
 import { createRemovedPost } from "#src/services/post/createRemovedPost.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
+import { useDerivedStore } from "#src/store/derived/index";
 import { useCommentStore } from "#src/store/post/comment/index";
-import { usePostCountStore } from "#src/store/post/count";
 import { usePostStore } from "#src/store/post/index";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
 import { v7 } from "uuid";
@@ -85,7 +85,11 @@ describe(useCommentStore, () => {
         throw TEST_TRPC_ERROR;
       }
 
-      return { ancestorIds: [postId], removedPosts: [createRemovedPost(otherComment)] };
+      return {
+        ancestorIds: [postId],
+        postCounts: [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion }],
+        removedPosts: [createRemovedPost(otherComment)],
+      };
     });
     // The accepted delete reads the counts it moved, and the test waits for that read so it does not end before it
     const isCountRead = Promise.withResolvers<void>();
@@ -114,6 +118,7 @@ describe(useCommentStore, () => {
     const reply = createPost({ depth: 2, parentId: comment.id });
     trpcMsw.post.deleteComment.mutation(() => ({
       ancestorIds: [postId],
+      postCounts: [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion }],
       removedPosts: [createRemovedPost(comment), createRemovedPost(reply)],
     }));
     trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion }]);
@@ -128,6 +133,7 @@ describe(useCommentStore, () => {
     await deleteComment(comment.id);
 
     await until(() => currentPost.value?.commentCount).toBe(0);
+    await waitForSynchronizedFunctions();
     expect(branchComments.value).toStrictEqual([]);
     expect(getSlice(comment.id).items.value).toStrictEqual([]);
   });
@@ -170,6 +176,10 @@ describe(useCommentStore, () => {
     trpcMsw.post.createComment.mutation(({ input }) => ({
       ancestorIds: [postId, repliedToComment.id],
       comment: { ...reply, id: input.id },
+      postCounts: [
+        { commentCount: 2, id: postId, likeCount: 0, version: countVersion },
+        { commentCount: 1, id: repliedToComment.id, likeCount: 0, version: countVersion },
+      ],
     }));
     trpcMsw.derived.readFields.query(() => [
       { commentCount: 2, id: postId, likeCount: 0, version: countVersion },
@@ -186,6 +196,7 @@ describe(useCommentStore, () => {
 
     await until(() => currentPost.value?.commentCount).toBe(2);
     await until(() => takeOne(getBranchItems(postId).value).commentCount).toBe(1);
+    await waitForSynchronizedFunctions();
     expect(repliedToBranch.value).toHaveLength(1);
   });
 
@@ -198,6 +209,7 @@ describe(useCommentStore, () => {
     trpcMsw.post.createComment.mutation(({ input }) => ({
       ancestorIds: [postId],
       comment: { ...reply, id: input.id },
+      postCounts: [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }],
     }));
     trpcMsw.derived.readFields.query(() => [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }]);
     const postStore = usePostStore();
@@ -225,9 +237,9 @@ describe(useCommentStore, () => {
     trpcMsw.post.updateComment.mutation(({ input }) =>
       createPost({ ...input, commentCount: 0, depth: 1, parentId: postId, version: 1 }),
     );
-    const postCountStore = usePostCountStore();
-    const { setPostCounts } = postCountStore;
-    setPostCounts([{ commentCount: 1, id: editedComment.id, likeCount: 0, version: 2 }]);
+    const derivedStore = useDerivedStore();
+    const { arriveDerived } = derivedStore;
+    arriveDerived("post_posts", editedComment.id, 2, { commentCount: 1, likeCount: 0 });
     const commentStore = useCommentStore();
     const { getBranchItems, updateComment } = commentStore;
     seedBranch(postId, [editedComment]);

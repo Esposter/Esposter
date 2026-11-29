@@ -2,8 +2,8 @@
 
 ## 1. Store
 
-- [ ] 1.1 Replace the post count store with the derived field store: held values by table, row and field with their versions, pending predictions by write, and the read as held plus pending, applied at the overlay's version rule. Write the store tests first, holding "A read landing during a pending write keeps the prediction" and "An older read never overwrites a newer held value", and see them fail before the store exists. Verified by `pnpm test app/store/derived --run` from `apps/web` passing.
-- [ ] 1.2 Settle each write's predictions on its answer, read back the values a settled write touched, and drop them with a read-back on a refusal. Write the tests first, holding "An answer replaces the prediction at the version it carries", "A settled write reads back the values it touched" and "A refused write drops its prediction and reads the value back", and see them fail first. Verified by those tests passing.
+- [x] 1.1 Replace the post count store with the derived field store: held values by table, row and field with their versions, pending predictions by write, and the read as held plus pending, applied at the overlay's version rule. Write the store tests first, holding "A read landing during a pending write keeps the prediction" and "An older read never overwrites a newer held value", and see them fail before the store exists. Verified by `pnpm test app/store/derived --run` from `apps/web` passing.
+- [x] 1.2 Settle each write's predictions on its answer, read back the values a settled write touched, and drop them with a read-back on a refusal. Write the tests first, holding "An answer replaces the prediction at the version it carries", "A settled write reads back the values it touched" and "A refused write drops its prediction and reads the value back", and see them fail first. Verified by those tests passing.
 
 ## 2. Predictor
 
