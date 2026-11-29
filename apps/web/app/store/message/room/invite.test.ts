@@ -9,6 +9,7 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useInviteStore } from "#src/store/message/room/invite";
 import { useOverlayStore } from "#src/store/overlay";
 import { SECRET_TOKEN_LENGTH } from "@esposter/shared";
+import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -95,6 +96,26 @@ describe(useInviteStore, () => {
     const inviteLink = await readUsableInviteLink(room);
 
     expect(inviteLink).toBe(getInviteLink(useRuntimeConfig().public.baseUrl, invite.id));
+    expect(isCreateCalled).toBe(false);
+  });
+
+  // A read that fails leaves the member's link unknown, and a create would replace it if it is live
+  test("sends no link and mints none when the read of the member's link fails", async () => {
+    expect.hasAssertions();
+
+    let isCreateCalled = false;
+    trpcMsw.invite.readMyInvite.query(() => {
+      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: " " });
+    });
+    trpcMsw.invite.createInvite.mutation(() => {
+      isCreateCalled = true;
+      return { invite: { ...invite, user: creator }, replacedInvites: [] };
+    });
+    const inviteStore = useInviteStore();
+    const { readUsableInviteLink } = inviteStore;
+    const inviteLink = await readUsableInviteLink(room);
+
+    expect(inviteLink).toBeUndefined();
     expect(isCreateCalled).toBe(false);
   });
 

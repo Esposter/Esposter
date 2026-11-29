@@ -19,7 +19,7 @@ import { useRoomDialogStore } from "#src/store/message/room/dialog";
 import { useOverlayStore } from "#src/store/overlay";
 import { getRouteParam } from "#src/util/router/getRouteParam";
 import { RoomType } from "@esposter/db-schema";
-import { omitUndefined, RoutePath, withFinalizerAsync } from "@esposter/shared";
+import { omitUndefined, RoutePath } from "@esposter/shared";
 
 export const useRoomStore = defineStore("message/room", () => {
   const { $trpc } = useNuxtApp();
@@ -96,37 +96,27 @@ export const useRoomStore = defineStore("message/room", () => {
   const isCreateRoomPending = ref(false);
   const createRoom = async (input: CreateRoomInput) => {
     isCreateRoomPending.value = true;
-    await withFinalizerAsync(
-      () =>
-        writeAwaited(
-          async () => {
-            const newRoom = await $trpc.room.createRoom.mutate(input);
-            return [createArrival(roomTable, newRoom), ...(await readMyMembershipArrivals(newRoom.id))];
-          },
-          { awaitedBecause: AwaitedReason.ServerIssuedValue, onError: createErrorAlert },
-        ),
-      () => {
-        isCreateRoomPending.value = false;
+    await writeAwaited(
+      async () => {
+        const newRoom = await $trpc.room.createRoom.mutate(input);
+        return [createArrival(roomTable, newRoom), ...(await readMyMembershipArrivals(newRoom.id))];
       },
+      { awaitedBecause: AwaitedReason.ServerIssuedValue, onError: createErrorAlert },
     );
+    isCreateRoomPending.value = false;
   };
   const joinRoom = async (input: JoinRoomInput) => {
     let joinedRoomId = "";
     isJoinRoomPending.value = true;
-    await withFinalizerAsync(
-      () =>
-        writeAwaited(
-          async () => {
-            const joinedRoom = await $trpc.room.joinRoom.mutate(input);
-            joinedRoomId = joinedRoom.id;
-            return [createArrival(roomTable, joinedRoom), ...(await readMyMembershipArrivals(joinedRoom.id))];
-          },
-          { awaitedBecause: AwaitedReason.ServerIssuedValue, onError: createErrorAlert },
-        ),
-      () => {
-        isJoinRoomPending.value = false;
+    await writeAwaited(
+      async () => {
+        const joinedRoom = await $trpc.room.joinRoom.mutate(input);
+        joinedRoomId = joinedRoom.id;
+        return [createArrival(roomTable, joinedRoom), ...(await readMyMembershipArrivals(joinedRoom.id))];
       },
+      { awaitedBecause: AwaitedReason.ServerIssuedValue, onError: createErrorAlert },
     );
+    isJoinRoomPending.value = false;
     if (joinedRoomId) await navigateTo(RoutePath.Messages(joinedRoomId));
   };
   // A leave and a deletion are awaited, so the room leaves the list when the server answers with the membership it

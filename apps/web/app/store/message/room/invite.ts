@@ -61,34 +61,39 @@ export const useInviteStore = defineStore("message/room/invite", () => {
   // Would replace it. The read's answer arrives like any other, so a stored link that has lapsed or been revoked since
   // Is replaced by the tombstone the server returns
   const readStoredInvite = async (roomId: RoomInMessage["id"]) => {
-    const readInvite = await getResultAsync(() => $trpc.invite.readMyInvite.query({ roomId })).match(
-      (invite) => invite,
-      (error) => {
-        createErrorAlert(error);
-        return undefined;
-      },
-    );
+    const readInvite = await $trpc.invite.readMyInvite.query({ roomId });
     if (readInvite) arrive(inviteTable, readInvite);
     return inviteMap.value.get(roomId);
   };
-  // The absolute link a friend is sent, minted anew only when the one the member holds has lapsed or run out, at the
-  // Default expiry and the same use limit. Undefined when no usable link can be sent: the room is paused, or the
-  // Create did not land
-  const readUsableInviteLink = async ({ id, isInvitePaused }: Pick<RoomInMessage, "id" | "isInvitePaused">) => {
-    if (isInvitePaused) return undefined;
-
-    const invite = inviteMap.value.get(id) ?? (await readStoredInvite(id));
+  // The absolute link of the invite given while it is usable, else of one minted in its place at the default expiry and
+  // The same use limit. Undefined when the create did not land
+  const getSendableInviteLink = async (roomId: RoomInMessage["id"], invite: InviteInMessage | undefined) => {
     if (invite && checkIsInviteUsable(invite)) return getInviteLink(runtimeConfig.public.baseUrl, invite.id);
 
     await createInvite({
       expireAfterMinutes: DEFAULT_INVITE_EXPIRE_AFTER_MINUTES,
       maxUses: INVITE_MAX_USES_OPTIONS.find((uses) => uses === invite?.maxUses) ?? 0,
-      roomId: id,
+      roomId,
     });
-    const newInvite = inviteMap.value.get(id);
+    const newInvite = inviteMap.value.get(roomId);
     return newInvite && checkIsInviteUsable(newInvite)
       ? getInviteLink(runtimeConfig.public.baseUrl, newInvite.id)
       : undefined;
+  };
+  // The link a friend is sent. Undefined when no usable link can be sent: the room is paused, the create did not land,
+  // Or the read of the member's link failed, since a create then could replace a live link already in someone's inbox
+  const readUsableInviteLink = async ({ id, isInvitePaused }: Pick<RoomInMessage, "id" | "isInvitePaused">) => {
+    if (isInvitePaused) return undefined;
+
+    const invite = inviteMap.value.get(id);
+    if (invite) return getSendableInviteLink(id, invite);
+    return getResultAsync(() => readStoredInvite(id)).match(
+      (storedInvite) => getSendableInviteLink(id, storedInvite),
+      (error) => {
+        createErrorAlert(error);
+        return undefined;
+      },
+    );
   };
 
   return { checkIsCreateInvitePending, createInvite, inviteMap, readUsableInviteLink, readStoredInvite };
