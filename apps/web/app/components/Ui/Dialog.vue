@@ -25,7 +25,7 @@ interface Props {
   // What kind of thing the title names, drawn small above it: an editor's "Todo" over the todo's name
   overline?: string | undefined;
   placement?: UiDialogPlacement | undefined;
-  role?: HTMLAttributes["role"];
+  role?: HTMLAttributes["role"] | undefined;
   // How wide it stands, for a placement that stands in the page; a drawer and the full screen keep their own width
   size?: UiDialogSize | undefined;
   title: string;

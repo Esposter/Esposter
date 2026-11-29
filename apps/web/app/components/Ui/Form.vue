@@ -5,7 +5,7 @@ import { Form } from "@vuetify/v0";
 
 interface Props {
   id?: string | undefined;
-  role?: HTMLAttributes["role"];
+  role?: HTMLAttributes["role"] | undefined;
 }
 
 // A form's fields validate as the reader types, so whether it may be submitted is known before the button is pressed:
