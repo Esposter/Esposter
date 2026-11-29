@@ -328,10 +328,9 @@ describe(buildUserDataArchive, () => {
       .insert(usersInAuth)
       .values([createUser(userId), createUser(otherUserId), createUser(receivedUserId), createUser(friendUserId)]);
 
-    // The person's post carries a like count from others, which the archive does not write
-    const post = takeOne(
-      await mockDb.insert(postsInPost).values({ description, likeCount: 1, title, userId }).returning(),
-    );
+    // The person's post carries a like count from others, which the database keeps from the dislike below and the
+    // Archive does not write
+    const post = takeOne(await mockDb.insert(postsInPost).values({ description, title, userId }).returning());
     const otherPost = takeOne(
       await mockDb.insert(postsInPost).values({ description, title, userId: otherUserId }).returning(),
     );
