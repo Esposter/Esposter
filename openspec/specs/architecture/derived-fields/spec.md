@@ -250,13 +250,19 @@ A removal SHALL predict the change to each post above it only when the removed r
 
 ### Requirement: A predicted value settles on the answer and drops on a refusal
 
-An answer SHALL replace the held value of each derived row it carries, at the version the answer carries, and the write's predictions SHALL be removed when the write settles, whether it succeeded or was refused.
+An answer SHALL replace the held value of each derived field it carries, at the version the answer carries, and SHALL keep the held value of each field it does not carry. The write's predictions SHALL be removed when the write settles, whether it succeeded or was refused.
 
 #### Scenario: An answer replaces the prediction at the version it carries
 
 - **GIVEN** a predicted count and a write that answers with the count at a newer version
 - **WHEN** the write settles
 - **THEN** the shown count is the answer's count and the prediction is gone
+
+#### Scenario: A count answer keeps the inherited values the post is held with
+
+- **GIVEN** a post held with its inherited values, and a count answer at a newer version that names the counts alone
+- **WHEN** the answer arrives
+- **THEN** the post's inherited values stay held, so a reply under the post is drawn at once
 
 #### Scenario: A refused write drops its prediction and reads the value back
 

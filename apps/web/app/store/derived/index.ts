@@ -28,7 +28,8 @@ export const useDerivedStore = defineStore("derived", () => {
   const heldRows = ref(new Map<DerivedFieldsTableName, Map<string, HeldDerivedRow>>());
   // Shallow, since a token is an identity the store matches and never reads into
   const pendingPredictions = shallowRef<PendingPredictions[]>([]);
-  // Held at the row's version or a later one. An arrival at the held version fills the values it names
+  // Held at the row's version or a later one. An arrival overrides the values it names and keeps the rest: a count
+  // Answer names the counts alone, and the inherited values a row is held with are set at its insert and never move
   const arriveDerived = (
     table: DerivedFieldsTableName,
     id: string,
@@ -39,8 +40,7 @@ export const useDerivedStore = defineStore("derived", () => {
     const heldRow = rows.get(id);
     if (heldRow && heldRow.version > version) return false;
 
-    const heldValues = heldRow?.version === version ? heldRow.values : {};
-    rows.set(id, { values: { ...heldValues, ...values }, version });
+    rows.set(id, { values: { ...heldRow?.values, ...values }, version });
     heldRows.value.set(table, rows);
     return true;
   };

@@ -63,6 +63,20 @@ describe(useDerivedStore, () => {
     expect(getDerived(tableName, postId)?.likeCount).toBe(2);
   });
 
+  // A count answer names the counts alone, so the inherited values the post was held with stay held: a reply under the
+  // Post reads them, and a vote moves none of them
+  test("a count answered at a newer version keeps the inherited values held", () => {
+    expect.hasAssertions();
+
+    const derivedStore = useDerivedStore();
+    const { arriveDerived, getDerived } = derivedStore;
+    arriveDerived(tableName, postId, countVersion, { ancestorIds: [], commentCount: 0, depth: 0, likeCount: 1 });
+
+    arriveDerived(tableName, postId, countVersion + 1, { commentCount: 0, likeCount: 2 });
+
+    expect(getDerived(tableName, postId)).toStrictEqual({ ancestorIds: [], commentCount: 0, depth: 0, likeCount: 2 });
+  });
+
   // An answer holds the value the server kept at the version it carries, and settling the write drops its prediction,
   // So the answer's value is the one shown
   test("an answer replaces the prediction at the version it carries", () => {
