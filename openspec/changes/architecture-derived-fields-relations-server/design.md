@@ -45,6 +45,7 @@ The D1 probes ran in the Miniflare D1 that `packages/db-mock` runs, from a scrat
 
 ## Notes
 
+- The trigger migration lands in the landing that removes the count arithmetic, and not before. A trigger beside the arithmetic counts each move twice, and the arithmetic removed before a trigger exists moves nothing, so the two land together. The triggers of section 1 are applied by the test fixture alone, which keeps the production database as it was until then. The ranking is stored by a migration of its own, since it rebuilds the posts table, and that migration lands with the removal of the ranking writes.
 - A migration that stores the ranking as a generated column rebuilds the posts table, since an existing table cannot take a stored generated column. The rebuild copies every row, so the parity query runs before it, and the deploy stops if any stored ranking differs from the expression by more than the parity tolerance.
 - Removed with the arithmetic: the ranking update that followed every vote, the account job that recomputed rankings, and the subtree count subquery in the comment delete. The subtree itself is still removed by the existing tombstone statement, and each removed row moves its ancestors through its own trigger.
 - A create path that wrote the ranking itself stops doing so, since a generated column cannot be written.
@@ -62,6 +63,7 @@ The D1 probes ran in the Miniflare D1 that `packages/db-mock` runs, from a scrat
 | `apps/web/server/services/post/tombstonePostSubtree.ts`       | removes the subtree; the triggers move each ancestor per removed row                                            |
 | `apps/web/shared/models/db/post/ReadPostCountsInput.ts`       | replaced by the generic read's input                                                                            |
 | `apps/web/app/store/post/count.ts`                            | its one read moves to the generic read, so the store compiles at every commit                                   |
+| `packages/db-mock/src/createDerivedTriggerSql.test.ts`        | asserts the trigger behaviour the template writes, against the migrated database                                |
 | `apps/web/server/trpc/routers/like.test.ts`                   | asserts the answers and the trigger-moved counts                                                                |
 | `apps/web/server/trpc/routers/post.test.ts`                   | asserts the comment counts through the triggers, and the generic read                                           |
 | `apps/jobs/src/services/account/computePostRankingUpdates.ts` | removed; the ranking follows its inputs without a job                                                           |

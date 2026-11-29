@@ -14,7 +14,7 @@ Each count is moved by hand in its own write, so a cascade, a job or a raw state
 - The ranking is a stored value computed from the count, or recomputed in the write when the database cannot compute it.
 - The vote and comment writes lose their count arithmetic, and answer with the derived values they changed.
 - The post-specific count read is replaced by a read of derived values by table and key.
-- A migration adds the triggers and recomputes each aggregate once.
+- A migration adds the triggers and recomputes each count once, in the landing that removes the count arithmetic; the ranking is stored by a migration of its own.
 
 ## Capabilities
 
