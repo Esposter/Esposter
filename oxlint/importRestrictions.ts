@@ -118,7 +118,7 @@ export const WEB_LOADER_IMPORT_PATTERNS: RestrictedImportPattern[] = [
   ...WEB_ALIAS_IMPORT_PATTERNS,
   WORKSPACE_LIBRARY_IMPORT_PATTERN,
   {
-    group: [...RELATIVE_IMPORT_GROUP, "!../../packages/**", "!../../../packages/**"],
+    group: [...RELATIVE_IMPORT_GROUP, "!../../packages/**", "!../../../packages/**", "!../../../../packages/**"],
     message: RELATIVE_IMPORT_MESSAGE,
   },
 ];

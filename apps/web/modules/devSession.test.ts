@@ -14,8 +14,7 @@ vi.mock(import("nuxt/kit"), async (importOriginal) => ({
 describe("devSession", () => {
   // The module reads of Nuxt whether it runs under `nuxt dev` and where the server directory is
   const serverDir = TEST_FILENAME;
-  const createDevSessionNuxt = (isDevelopment: boolean) =>
-    createNuxt<Parameters<typeof devSession>[1]>(isDevelopment, serverDir);
+  const createDevSessionNuxt = (isDevelopment: boolean) => createNuxt(isDevelopment, serverDir);
 
   test("a production build carries no session route", async () => {
     expect.hasAssertions();

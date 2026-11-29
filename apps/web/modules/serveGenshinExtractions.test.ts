@@ -12,8 +12,7 @@ vi.mock(import("nuxt/kit"), async (importOriginal) => ({
 }));
 
 // The module reads nothing of Nuxt but whether it runs under `nuxt dev` and where the server's directory is
-const createServeNuxt = (isDevelopment: boolean) =>
-  createNuxt<Parameters<typeof serveGenshinExtractions>[1]>(isDevelopment, "");
+const createServeNuxt = (isDevelopment: boolean) => createNuxt(isDevelopment, "");
 
 describe("serveGenshinExtractions", () => {
   test("the app's server serves no game asset", async () => {
