@@ -13,12 +13,8 @@ import {
   RESOURCE_LIST_ITEMS_PER_PAGE,
   RESOURCE_LIST_ITEMS_PER_PAGE_OPTIONS,
   RESTORE_ACTION_TITLE,
-  RETENTION_ERROR_PERCENTAGE,
-  RETENTION_WARNING_PERCENTAGE,
 } from "#src/services/resource/constants";
 import { DeletedResourceColumnKey, DeletedResourceHeaders } from "#src/services/resource/DeletedResourceHeaders";
-import { getPurgesInText } from "#src/services/resource/getPurgesInText";
-import { getRetentionElapsedPercentage } from "#src/services/resource/getRetentionElapsedPercentage";
 import { NO_ACTION_ITEMS } from "#src/services/shared/constants";
 import { useRecycleBinDialogStore } from "#src/store/resource/recycleBinDialog";
 import { RECYCLE_BIN_RETENTION_DAYS } from "@esposter/db-schema";
@@ -108,16 +104,11 @@ watchImmediate([page, itemsPerPage, sortBy], async () => {
           :="RESOURCE_DATE_TIME_ATTRIBUTES"
           :datetime="item.deletedAt"
         />
-        <div v-else-if="column.key === DeletedResourceColumnKey.Retention" flex gap-2 items-center>
-          <UiMeter
-            :high="RETENTION_ERROR_PERCENTAGE"
-            :label="`Retention of ${item.name}`"
-            :low="RETENTION_WARNING_PERCENTAGE"
-            :value="getRetentionElapsedPercentage(item.deletedAt)"
-            :value-text="getPurgesInText(item.deletedAt)"
-          />
-          <span text-muted text-nowrap aria-hidden="true">{{ getPurgesInText(item.deletedAt) }}</span>
-        </div>
+        <RetentionCell
+          v-else-if="column.key === DeletedResourceColumnKey.Retention"
+          :deleted-at="item.deletedAt"
+          :name="item.name"
+        />
         <UiOverflowMenu
           v-else-if="column.key === DeletedResourceColumnKey.Actions"
           :items="resourceIdActionItemsMap.get(item.id) ?? NO_ACTION_ITEMS"
