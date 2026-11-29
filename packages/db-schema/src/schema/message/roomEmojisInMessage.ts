@@ -1,6 +1,10 @@
 import { messageSchema } from "#src/schema/message/messageSchema";
 import { roomsInMessage } from "#src/schema/message/roomsInMessage";
-import { ROOM_EMOJI_NAME_MAX_LENGTH, ROOM_EMOJI_NAME_REGEX } from "#src/services/room/constants";
+import {
+  ROOM_EMOJI_NAME_CHARSET,
+  ROOM_EMOJI_NAME_MAX_LENGTH,
+  ROOM_EMOJI_NAME_REGEX,
+} from "#src/services/room/constants";
 import { createNameCheckSql } from "#src/services/shared/createNameCheckSql";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
@@ -25,10 +29,12 @@ export const roomEmojisInMessage = sqliteTable(
   {
     extraConfig: ({ deletedAt, name, roomId }) => [
       check("roomEmojis_name_length_check", createNameCheckSql(name, ROOM_EMOJI_NAME_MAX_LENGTH)),
-      // SQLite has no regex operator, so the charset is GLOB's spelling of ROOM_EMOJI_NAME_REGEX.
-      // It is non-empty and holds no character outside the set.
-      // The zod schema still tests the regex itself, so a change to it must be mirrored here.
-      check("roomEmojis_name_charset_check", sql`${name} <> '' AND ${name} NOT GLOB '*[^a-z0-9_]*'`),
+      // SQLite has no regex operator, so GLOB reads the same charset the regex is built from. The value is
+      // Non-empty and holds no character outside the set.
+      check(
+        "roomEmojis_name_charset_check",
+        sql`${name} <> '' AND ${name} NOT GLOB ${sql.raw(`'*[^${ROOM_EMOJI_NAME_CHARSET}]*'`)}`,
+      ),
       // One shortcode names at most one live emoji in a room, which is what makes `:name:` resolvable at all.
       // A deleted emoji is a tombstone outside the index, so its name is free again for a new emoji.
       uniqueIndex("roomEmojis_roomId_name_unique")

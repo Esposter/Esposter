@@ -1,5 +1,3 @@
-/* oxlint-disable selector-ban/no-restricted-syntax -- the select schema refines the Drizzle columns' own nullable
-   expiry and status */
 import { UserStatus, userStatusSchema } from "#src/models/user/UserStatus";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { messageSchema } from "#src/schema/message/messageSchema";
@@ -36,7 +34,9 @@ export type UserStatusInMessage = typeof userStatusesInMessage.$inferSelect;
 
 export const selectUserStatusInMessageSchema = createSelectSchema(userStatusesInMessage, {
   // The wire carries ISO dates, so the expiry is read back into a date
-  expiresAt: () => z.coerce.date().nullable(),
+  expiresAt: () => z.coerce.date(),
   message: (schema) => createNormalizedStringSchema(STATUS_MESSAGE_MAX_LENGTH, schema),
+  /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- drizzle takes an object refinement as it is, so the
+     status column's own nullable is written here */
   status: userStatusSchema.nullable(),
 });

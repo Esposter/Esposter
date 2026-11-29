@@ -23,7 +23,7 @@ export const usersToRoomRolesInMessage = sqliteTable(
       }).onDelete("cascade"),
       index("usersToRoomRoles_roleId_index").on(roleId),
       // Serves a room's role rows in the order the top-role query walks them (a window partitioned by userId).
-      // It also serves a room filter on its own, so the single-column room index it replaces is a prefix of this one
+      // It also serves a room filter on its own, since the room column leads it
       index("usersToRoomRoles_roomId_userId_index").on(roomId, userId),
       createTombstoneIndex("usersToRoomRoles", deletedAt),
     ],

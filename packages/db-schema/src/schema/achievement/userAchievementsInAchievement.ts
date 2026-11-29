@@ -1,10 +1,9 @@
 import type { DerivedRow } from "#src/models/derived/DerivedRow";
 
-import { DerivedKind } from "#src/models/derived/DerivedKind";
-import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { achievementSchema } from "#src/schema/achievement/achievementSchema";
 import { achievementsInAchievement } from "#src/schema/achievement/achievementsInAchievement";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
+import { ANSWER_ONLY_COUNTER_DECLARATION } from "#src/services/derived/constants";
 import { derived } from "#src/services/derived/derived";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { sqliteTable } from "#src/sqliteTable";
@@ -17,10 +16,7 @@ export const userAchievementsInAchievement = sqliteTable(
     achievementId: text()
       .notNull()
       .references(() => achievementsInAchievement.id, { onDelete: "cascade" }),
-    amount: derived(
-      { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
-      integer().notNull(),
-    ),
+    amount: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull()),
     unlockedAt: integer({ mode: "timestamp_ms" }),
     userId: text()
       .notNull()

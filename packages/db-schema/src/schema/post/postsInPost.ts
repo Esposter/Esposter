@@ -15,7 +15,11 @@ import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSq
 import { createNameSchema } from "#src/services/shared/createNameSchema";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { POST_RANKING_AGE_PER_ORDER_OF_MAGNITUDE_MS, POST_RANKING_EPOCH_MS } from "@esposter/shared";
+import {
+  createUniquePrimitiveArraySchema,
+  POST_RANKING_AGE_PER_ORDER_OF_MAGNITUDE_MS,
+  POST_RANKING_EPOCH_MS,
+} from "@esposter/shared";
 import { sql } from "drizzle-orm";
 import { check, index, integer, real, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
@@ -110,14 +114,14 @@ export const postsInPost = sqliteTable(
 export type PostInPost = DerivedRow<typeof postsInPost.$inferSelect>;
 
 export const selectPostInPostSchema = createSelectSchema(postsInPost, {
-  ancestorIds: () => z.array(z.uuidv7()),
+  ancestorIds: () => createUniquePrimitiveArraySchema(z.uuidv7()),
   description: (schema) => createPostDescriptionSchema(schema, 0),
   id: () => z.uuidv7(),
   parentId: () => z.uuidv7(),
   title: (schema) => createNameSchema(POST_TITLE_MAX_LENGTH, schema),
 });
 export const selectCommentInPostSchema = createSelectSchema(postsInPost, {
-  ancestorIds: () => z.array(z.uuidv7()),
+  ancestorIds: () => createUniquePrimitiveArraySchema(z.uuidv7()),
   description: (schema) => createPostDescriptionSchema(schema, 1),
   id: () => z.uuidv7(),
   parentId: () => z.uuidv7(),

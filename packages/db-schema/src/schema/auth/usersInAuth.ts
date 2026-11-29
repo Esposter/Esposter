@@ -28,10 +28,10 @@ export const usersInAuth = sqliteTable(
     id: text().primaryKey(),
     image: text().notNull().default(""),
     name: text().notNull(),
-    // The running total of blob bytes this user is accountable for, moved only through the storageLedger
-    // Ledger so every increment has a row that can later give it back. Stored rather than recomputed:
-    // There is no per-user blob prefix or size index, so recomputing means enumerating every directory.
-    // A JS number is safe here — a 10 GiB quota is ~1e10, far under the 2^53 integer ceiling.
+    // The running total of blob bytes this user is accountable for, moved only through storageLedgerInStorage, so every
+    // Increment has a row that can later give it back. Stored rather than recomputed: There is no per-user blob prefix
+    // Or size index, so recomputing means enumerating every directory. A JS number is safe here: a 10 GiB quota is
+    // ~1e10, far under the 2^53 integer ceiling.
     storageBytesUsed: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull().default(0)),
     storageTier: createEnumColumn(StorageTier).notNull().default(StorageTier.Free),
   },
