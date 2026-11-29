@@ -1,17 +1,10 @@
 <script setup lang="ts">
 import type { Item } from "#src/models/shared/Item";
-import type { SurveyNodeType, SurveyPlaceableNode } from "vue-survey-engine-headless";
+import type { SurveyPlaceableNode } from "vue-survey-engine-headless";
 
 import { useSurveyCreatorCommands } from "#src/composables/survey/useSurveyCreatorCommands";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
-import { getSurveyKindChangeTypes } from "#src/services/resource/survey/getSurveyKindChangeTypes";
-import { getSurveyKindItems } from "#src/services/resource/survey/getSurveyKindItems";
-import {
-  checkIsSurveyAnsweringNode,
-  convertSurveyNodeKind,
-  SurveyNodeType as SurveyNodeTypeValue,
-  SurveyRatingType,
-} from "vue-survey-engine-headless";
+import { checkIsSurveyAnsweringNode, SurveyNodeType, SurveyRatingType } from "vue-survey-engine-headless";
 
 interface Props {
   // The selected element the bar acts on
@@ -21,22 +14,7 @@ interface Props {
 }
 
 const { node, pointer } = defineProps<Props>();
-const { convertNodeKind, duplicateNode, removeNode, updateNodeProps } = useSurveyCreatorCommands();
-const isDeleteOpen = ref(false);
-const isKindChangeOpen = ref(false);
-// The kind a change that drops content is waiting on the owner to confirm
-const pendingKind = ref<SurveyNodeType>();
-// A kind change that drops nothing applies at once, and one that drops content asks first
-const chooseKind = (type: SurveyNodeType) => {
-  const change = convertSurveyNodeKind(node, type);
-  if (change === undefined) return;
-
-  if (change.isContentDropped) {
-    pendingKind.value = type;
-    isKindChangeOpen.value = true;
-  } else convertNodeKind(pointer, type);
-};
-const kindItems = computed<Item[]>(() => getSurveyKindItems(getSurveyKindChangeTypes(node), chooseKind));
+const { duplicateNode, updateNodeProps } = useSurveyCreatorCommands();
 const rateTypeItems = computed<Item[]>(() =>
   Object.values(SurveyRatingType).map((rateType) => ({
     meaning: UiIconMeaning.Star,
@@ -46,9 +24,6 @@ const rateTypeItems = computed<Item[]>(() =>
     title: `Rate ${rateType}`,
   })),
 );
-const confirmKindChange = () => {
-  if (pendingKind.value !== undefined) convertNodeKind(pointer, pendingKind.value);
-};
 </script>
 
 <template>
@@ -74,26 +49,10 @@ const confirmKindChange = () => {
       >
         Required
       </UiButton>
-      <UiOverflowMenu :items="kindItems" label="Change kind" />
+      <ResourceSurveyCreatorCanvasAdornerKindChange :node :pointer />
     </template>
-    <UiOverflowMenu v-if="node.type === SurveyNodeTypeValue.Rating" :items="rateTypeItems" label="Rate type" />
+    <UiOverflowMenu v-if="node.type === SurveyNodeType.Rating" :items="rateTypeItems" label="Rate type" />
     <UiIconButton label="Duplicate" :meaning="UiIconMeaning.Copy" @click="duplicateNode(pointer)" />
-    <UiIconButton label="Delete" :meaning="UiIconMeaning.Delete" @click="isDeleteOpen = true" />
-    <UiConfirmDialog
-      v-model="isDeleteOpen"
-      confirm-label="Delete"
-      :confirm="() => removeNode(pointer)"
-      title="Delete element"
-    >
-      The element and everything in it will be removed.
-    </UiConfirmDialog>
-    <UiConfirmDialog
-      v-model="isKindChangeOpen"
-      confirm-label="Change kind"
-      :confirm="confirmKindChange"
-      title="Change kind"
-    >
-      The new kind does not hold some of this question's settings, and they will be dropped.
-    </UiConfirmDialog>
+    <ResourceSurveyCreatorCanvasAdornerDelete :pointer />
   </div>
 </template>

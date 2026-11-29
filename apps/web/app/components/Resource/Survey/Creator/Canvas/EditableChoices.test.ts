@@ -23,7 +23,7 @@ const loadChoiceQuestion = (choices: SurveyChoice[]) => {
   useSurveyCreatorCommands().select("/content/0/props/children/0");
   return surveyCreatorStore;
 };
-const findChoice = (component: VueWrapper, index: number) => component.get(`span[aria-label="Choice ${index}"]`);
+const findChoice = (component: VueWrapper, index: number) => component.get(`button[aria-label="Choice ${index}"]`);
 
 describe("resourceSurveyCreatorCanvasEditableChoices", () => {
   test("enter in the last choice adds one", async () => {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { checkIsBlankText } from "@esposter/shared";
 
 interface Props {
@@ -57,15 +58,7 @@ onMounted(() => {
     @keydown.enter.prevent="submit()"
     @keydown.escape.prevent="restore()"
   />
-  <span
-    v-else
-    tabindex="0"
-    :aria-label="label"
-    cursor-text
-    :text-muted="!modelValue || undefined"
-    @click="startEditing()"
-    @keydown.enter.prevent="startEditing()"
-  >
+  <UiButton v-else :aria-label="label" :variant="UiButtonVariant.Quiet" @click="startEditing()">
     {{ checkIsBlankText(modelValue) ? label : modelValue }}
-  </span>
+  </UiButton>
 </template>

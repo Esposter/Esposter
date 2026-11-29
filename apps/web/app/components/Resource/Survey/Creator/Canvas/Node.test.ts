@@ -36,7 +36,7 @@ describe("resourceSurveyCreatorCanvasNode", () => {
     const { document } = storeToRefs(surveyCreatorStore);
     useSurveyCreatorCommands().select(FIRST_POINTER);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
-    await component.get('span[aria-label="Title"]').trigger("click");
+    await component.get('button[aria-label="Title"]').trigger("click");
     await component.get('input[aria-label="Title"]').setValue("Why");
     await component.get('input[aria-label="Title"]').trigger("keydown", { key: "Enter" });
     await flushPromises();
@@ -51,7 +51,7 @@ describe("resourceSurveyCreatorCanvasNode", () => {
     const { document } = storeToRefs(surveyCreatorStore);
     useSurveyCreatorCommands().select(FIRST_POINTER);
     const component = await mountSuspended(ResourceSurveyCreatorCanvas);
-    await component.get('span[aria-label="Title"]').trigger("click");
+    await component.get('button[aria-label="Title"]').trigger("click");
     await component.get('input[aria-label="Title"]').setValue("Why");
     await component.get('input[aria-label="Title"]').trigger("keydown", { key: "Enter" });
     useSurveyCreatorCommands().undo();

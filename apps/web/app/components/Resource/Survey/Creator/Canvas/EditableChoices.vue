@@ -2,7 +2,6 @@
 import type { SurveyChoice } from "vue-survey-engine-headless";
 
 import { useSurveyCreatorCommands } from "#src/composables/survey/useSurveyCreatorCommands";
-import { getMovedItems } from "#src/services/shared/getMovedItems";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { checkIsBlankText } from "@esposter/shared";
 import { getBlockNode } from "vue-block-editor-headless";
@@ -18,6 +17,7 @@ const { pointer } = defineProps<Props>();
 const surveyCreatorStore = useSurveyCreatorStore();
 const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 const { updateNodeProps } = useSurveyCreatorCommands();
+const { announcement, reorderByKey } = useReorder();
 // A row added by Enter opens for typing as it is drawn, so its value is held until the row mounts
 const addedValue = ref<SurveyChoice["value"]>();
 // Each edit reads the choices the store holds.
@@ -59,37 +59,46 @@ const submitChoice = (index: number, text: string) => {
   addedValue.value = value;
   writeChoices([...currentChoices, { text: "", value }]);
 };
-// Alt with the up or down arrow moves the choice one place.
-// The key stops at the choice, so the element does not move with it.
-const onChoiceKeydown = (event: KeyboardEvent, index: number) => {
+// Alt with the up or down arrow moves the choice one place, read out through the live region.
+// The key stops at the choice, so the element does not move with it, and the focus goes back to the key's target once
+// The choice is drawn in its new place.
+const onChoiceKeydown = async (event: KeyboardEvent, index: number) => {
   if (!event.altKey || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
 
-  event.preventDefault();
   event.stopPropagation();
-  const moved = getMovedItems(readChoices(), index, index + (event.key === "ArrowUp" ? -1 : 1));
-  if (moved) writeChoices(moved);
+  const currentChoices = readChoices();
+  const choice = currentChoices.at(index);
+  if (choice === undefined) return;
+
+  const { target } = event;
+  await reorderByKey(event, currentChoices, choice, writeChoices, () => {
+    if (target instanceof HTMLElement) target.focus();
+  });
 };
 </script>
 
 <template>
-  <ol pl-0 list-none flex flex-col gap-1>
-    <li
-      v-for="(choice, index) of choices"
-      :key="String(choice.value)"
-      flex
-      gap-2
-      items-center
-      @keydown="(event: KeyboardEvent) => onChoiceKeydown(event, index)"
-      @focusout="onChoiceFocusout(index)"
-    >
-      <span text-muted aria-hidden="true">{{ index + 1 }}.</span>
-      <ResourceSurveyCreatorCanvasEditableText
-        :model-value="choice.text"
-        :label="`Choice ${index + 1}`"
-        :is-initially-editing="choice.value === addedValue || undefined"
-        @update:model-value="(text) => updateText(index, text)"
-        @enter="(text) => submitChoice(index, text)"
-      />
-    </li>
-  </ol>
+  <div>
+    <ol pl-0 list-none flex flex-col gap-1>
+      <li
+        v-for="(choice, index) of choices"
+        :key="String(choice.value)"
+        flex
+        gap-2
+        items-center
+        @keydown="(event: KeyboardEvent) => onChoiceKeydown(event, index)"
+        @focusout="onChoiceFocusout(index)"
+      >
+        <span text-muted aria-hidden="true">{{ index + 1 }}.</span>
+        <ResourceSurveyCreatorCanvasEditableText
+          :model-value="choice.text"
+          :label="`Choice ${index + 1}`"
+          :is-initially-editing="choice.value === addedValue || undefined"
+          @update:model-value="(text) => updateText(index, text)"
+          @enter="(text) => submitChoice(index, text)"
+        />
+      </li>
+    </ol>
+    <div aria-live="polite" sr-only>{{ announcement }}</div>
+  </div>
 </template>
