@@ -2,7 +2,7 @@ import { ChangeStatus } from "#src/models/queue/ChangeStatus";
 import { GENERATED_PATH, OUTSIDE_PATH, UNPARSABLE_PATH, UNPARSABLE_SOURCE } from "#src/services/format/constants.test";
 import { setupFormatterTree } from "#src/services/format/setupFormatterTree.test";
 import { readUnformattedPaths } from "#src/services/precheck/readUnformattedPaths";
-import { REPOSITORY_ROOT, VITE_CONFIGURATION_FILE } from "#src/services/shared/constants";
+import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test, vi } from "vitest";
@@ -27,7 +27,6 @@ describe(readUnformattedPaths, () => {
 
     const root = getRoot();
     const componentPath = "Component.vue";
-    writeFileSync(join(root, VITE_CONFIGURATION_FILE), "export default {};\n");
     writeFileSync(join(root, componentPath), "<template><div/></template>\n");
 
     expect(
