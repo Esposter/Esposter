@@ -1,0 +1,64 @@
+{
+  "name": "image-diffusion",
+  "version": "4.19.0",
+  "description": "The image pipeline for Image Studio: a safetensors reader, LoRA slots combined per layer, a flow-matching sampler and the PNG settings chunk, over ONNX Runtime sessions the consumer brings.",
+  "keywords": [
+    "diffusion",
+    "flow-matching",
+    "lora",
+    "onnx",
+    "png",
+    "safetensors",
+    "text-to-image"
+  ],
+  "homepage": "https://github.com/Esposter/Esposter/blob/main/packages/image-diffusion#readme",
+  "bugs": {
+    "url": "https://github.com/Esposter/Esposter/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Jimmy Chen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Esposter/Esposter.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "dist/index.d.ts",
+  "imports": {
+    "#src/*": "./src/*.ts"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest",
+    "typecheck": "tsrs --fast"
+  },
+  "dependencies": {
+    "@esposter/shared": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@esposter/configuration": "workspace:*",
+    "onnxruntime-common": "catalog:",
+    "tsdown": "catalog:"
+  },
+  "peerDependencies": {
+    "onnxruntime-common": "catalog:"
+  }
+}

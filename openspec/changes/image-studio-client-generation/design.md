@@ -68,9 +68,11 @@ The sessions live in a dedicated Web Worker, so a step never blocks the page. Th
 3. It runs the flow-matching sampler for eight steps. Z-Image Turbo is distilled to need no classifier-free guidance, so each step is a single denoiser call.
 4. It decodes the latent to pixels.
 
+The sessions speak one contract, which the converter must match. The text encoder takes `input_ids` and `attention_mask` and returns `prompt_embeds`. The denoiser takes `latent`, `timestep` (one minus the step's sigma, the reference pipeline's normalised time), `prompt_embeds` and the LoRA slot feeds, and returns `velocity`: the reference transformer's output with its sign flipped, which is the direction the sampler steps along. The decoder takes the final `latent` and returns `image` in [-1, 1], and its graph includes the VAE's latent scaling and shift. The tokenizer is the consumer's, passed in with the prompt, since the pipeline does not carry Qwen's tokenizer.
+
 After each step it reports progress and reads the cancel flag, so a cancellation lands within one step. A lost GPU device, or an allocation the GPU refuses, fails the generation with a message suggesting a smaller size or low-memory mode, and the sessions are rebuilt before the next generation.
 
-An image is saved as a PNG whose `tEXt` chunk carries the prompt, the seed, the size, the steps, the model and each LoRA's file name and strength.
+An image is saved as a PNG whose `iTXt` chunks carry the prompt, the seed, the size, the steps, the model and each LoRA's file name and strength.
 
 ### LoRAs
 
@@ -106,6 +108,7 @@ No browser port of Z-Image Turbo carries LoRA slots, so the command builds them,
 - **Slot graphs over merging a LoRA into the weights.** Merging on the device would dequantize and requantize six billion weights for every LoRA change. Exporting a model per LoRA cannot take a file the user brings. Slots keep the base weights fixed and make one LoRA's strength a single input.
 - **A package with the consumer's session, as `pitch-transcription` does.** `image-diffusion` builds its tensors from `onnxruntime-common`, and the worker brings `onnxruntime-web`. So the pipeline's pure parts (key mapping, the truncation, the sampler, the PNG chunk) are tested under Node with fake sessions, and no test needs a GPU. Transformers.js, already in the catalog, has no pipeline for these models.
 - **ONNX Runtime Web's faster WebGPU build.** anima-webgpu reports that the default build lacks the DP4A and FlashAttention kernels its other build carries. Task 4.1 times both on the owner's GPU and keeps the faster one.
+- **`iTXt` over `tEXt` for the settings.** A prompt is text in any script, and `tEXt` holds only Latin-1, so a Japanese prompt would be written as garbage or refused. `iTXt` is PNG's own UTF-8 text chunk, uncompressed here, and the settings are read by any reader that reads PNG text.
 - **Images for the session only.** A stored gallery is a second feature with its own quota and deletion. Saving a PNG with its settings keeps every image the user wants.
 
 ## Key files
@@ -129,7 +132,7 @@ packages/image-diffusion/
     lora/          mapLoraKeys, combineLoras (scale, sum, truncated SVD), fillLoraSlots
     sampler/       flow-matching schedule and step, seeded noise
     pipeline/      generateImage over the three sessions, progress and cancel
-    png/           writePngParameters: the tEXt chunk
+    png/           writePngParameters: the iTXt chunks
 apps/web/app/
   pages/image-studio.vue
   components/ImageStudio/   ModelCard, DownloadConfirmDialog, DownloadProgress, PromptForm, LoraPanel, ImageResult

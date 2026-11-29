@@ -4,9 +4,9 @@ The pipeline's tests run under Node with fake ONNX Runtime sessions and syntheti
 
 ## 1. The pipeline package
 
-- [ ] 1.1 Create the `image-diffusion` package from the shared package configuration, with its row in the `AGENTS.md` package table, and read a safetensors file's header and tensors from bytes. Verify: the package's README example compiles, and the reader's tests run under `pnpm test` in the package.
-- [ ] 1.2 Write the flow-matching sampler, the seeded noise and `generateImage` over the text encoder, denoiser and decoder sessions, with progress and a cancel check between steps. Verify: tests named after the scenarios 'A prompt becomes an image' and 'Cancelling stops the generation before its next step' written first and seen failing.
-- [ ] 1.3 Write the PNG parameters chunk. Verify: a test named after the scenario 'A saved image carries its settings' written first and seen failing.
+- [x] 1.1 Create the `image-diffusion` package from the shared package configuration, with its row in the `AGENTS.md` package table, and read a safetensors file's header and tensors from bytes. Verify: the package's README example compiles, and the reader's tests run under `pnpm test` in the package.
+- [x] 1.2 Write the flow-matching sampler, the seeded noise and `generateImage` over the text encoder, denoiser and decoder sessions, with progress and a cancel check between steps. Verify: tests named after the scenarios 'A prompt becomes an image' and 'Cancelling stops the generation before its next step' written first and seen failing.
+- [x] 1.3 Write the PNG parameters chunk. Verify: a test named after the scenario 'A saved image carries its settings' written first and seen failing.
 
 ## 2. LoRAs
 
