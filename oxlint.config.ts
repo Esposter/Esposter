@@ -46,7 +46,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     style: "error",
     suspicious: "error",
   },
-  ignorePatterns: ["public", TILESET_IGNORE_PATTERN, ".agents/worktrees", ".claude", "**/auto-imports.d.ts"],
+  ignorePatterns: ["public", TILESET_IGNORE_PATTERN, ".agents/worktrees", ".claude"],
   jsPlugins: JS_PLUGINS,
   options: { reportUnusedDisableDirectives: "error", typeAware: true },
   overrides: [

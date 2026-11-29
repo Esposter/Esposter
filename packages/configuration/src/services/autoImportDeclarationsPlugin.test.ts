@@ -23,7 +23,7 @@ describe(autoImportDeclarationsPlugin, () => {
   test("the declarations are written to Vite's root, not the working directory", async () => {
     expect.hasAssertions();
 
-    const { buildStart, configResolved } = autoImportDeclarationsPlugin(["vue"]);
+    const { buildStart, configResolved } = autoImportDeclarationsPlugin(["vue"], []);
     (configResolved as (config: ResolvedConfig) => void)({ root } as ResolvedConfig);
     await (buildStart as () => Promise<void>)();
 

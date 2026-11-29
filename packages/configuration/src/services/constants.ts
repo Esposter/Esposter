@@ -33,6 +33,8 @@ export const KIBIBYTE: number = 2 ** 10;
 // Shared by the SFC build and the SFC test run, so a component cannot compile against one set of ambient
 // Imports and be tested against another.
 export const VUE_AUTO_IMPORTS = ["pinia", "vue"] as const;
+// Pinia's deprecated alias of `mapState`, used nowhere, so neither the transform injects it nor a declaration types it
+export const IGNORED_VUE_AUTO_IMPORTS = ["mapGetters"] as const;
 // A request for a stylesheet: a `.css` file, or a component's style block, whose request ends in `lang.css`
 export const STYLESHEET_REQUEST_REGEX: RegExp = /\.css(?:\?|$)/u;
 // The export condition under which a package resolves to its own TypeScript source rather than its build.
