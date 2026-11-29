@@ -94,9 +94,20 @@ A LoRA whose rank exceeds 48, or several whose summed rank does, loses its small
 
 ### The weights
 
-The conversion command in `scripts` reads the official Z-Image Turbo release, exports the denoiser with its LoRA slots, the text encoder (Qwen3-4B) and the decoder to ONNX, and quantizes the weights. It writes each graph's weights as external data files small enough for the bucket's object limit, and publishes them through hosted assets, which commits the lock. It checks each component's licence as it reads it, and refuses a component whose licence is not Apache-2.0 or MIT.
+The conversion command in `scripts` reads the official Z-Image Turbo release and exports its denoiser with LoRA slots, its text encoder (Qwen3-4B) and its decoder to ONNX, quantized to int4 and int8. It checks each component's licence as it reads it, and refuses a component whose licence is not Apache-2.0 or MIT. The graphs are written by Python entry scripts under `scripts/src/imageStudio/convert/`, each a single file that `uv` runs with its dependency versions pinned in its inline block. They import a few shared helper modules from the same folder, so the repository keeps no Python environment of its own. The export and the quantizing run on the CPU, so their cost is memory and disk rather than GPU time.
 
-No browser port of Z-Image Turbo carries LoRA slots, so the command builds them, taking the slot construction from anima-webgpu's converter, which is MIT. It quantizes the denoiser and the text encoder to int4 and to int8, and measures each denoiser call against the PyTorch reference on fixed prompts and seeds. It publishes the smaller build whose relative difference per call stays under 3%, the upper end anima-webgpu reports for its own distilled preset. The int4 build is estimated at 5.5 to 6 GB, about 3 GB for the denoiser and 2 GB for the text encoder, but that figure is an estimate from the parameter counts until the command measures it.
+No browser port of Z-Image Turbo carries LoRA slots, so the command builds them, taking the slot construction from anima-webgpu's converter, which is MIT. The command measures each build's denoiser calls and its text encoder against the PyTorch reference on fixed prompts and seeds, and names the smaller build whose relative difference stays under 3%, the upper end anima-webgpu reports for its own distilled preset. The int4 build is estimated at 5.5 to 6 GB, about 3 GB for the denoiser and 2 GB for the text encoder, but that figure is an estimate from the parameter counts until the command measures it.
+
+The converter found these facts, which differ from the plan above:
+
+- **Object size.** Hosted assets refuse an object over `HOSTED_OBJECT_MAX_BYTES` (`scripts/src/services/hostedAssets/constants.ts`), so each graph's weights are written as data files below it. The denoiser's large matrices are split along their output dimension and joined by a Concat node, and the text encoder's vocabulary table is held as fp16 row chunks, gathered and summed under a mask. A tensor still over the cap fails the conversion rather than being written.
+- **Real arithmetic for the rotary embedding.** ONNX has no complex tensors, and diffusers computes Z-Image's rotary embedding in complex numbers. The denoiser export rewrites it as cos and sin pairs for the export only, and restores diffusers' own code afterwards. The self-test checks the rewrite against the PyTorch output.
+- **Linear layers with a bias.** The exporter writes such a layer as a Gemm, not a MatMul. The quantizer converts a plain Gemm to MatMulNBits followed by an Add of the bias, and refuses a Gemm that scales or transposes its input.
+- **Graph metadata.** The exporter records each node's Python stack. The converter clears it before saving, since on the tiny denoiser it was most of the graph's bytes, and a graph of thousands of nodes would otherwise approach the object cap.
+- **Dynamic prompt length.** diffusers calls `len()` on the prompt, and that call fixes the length a graph accepts. For the export the length is read from the tensor's shape instead, so one graph takes any prompt length and any latent size.
+- **Slot names.** A slot is named by its module path, such as `layers.0.attention.to_q`, and its feeds are `<slot>.down`, `<slot>.up` and `<slot>.scale`. The targets are the attention projections and feed-forward layers of the main, noise-refiner and context-refiner stacks; the adaLN modulation layers take no slot.
+- **Gating.** A build is named only when both its denoiser and its text encoder measure under the bar. Each measurement runs in its own process, so the PyTorch reference for one component is not held in memory beside another's.
+- **Publishing is separate.** The command writes builds under the machine cache and names the smaller one, and it has no publish flag. Publishing through hosted assets is task 3.2, which also needs content types for `.onnx` and `.bin` files, since hosted assets' table does not map them yet.
 
 ## Decisions
 
@@ -138,7 +149,10 @@ apps/web/app/
   components/ImageStudio/   ModelCard, DownloadConfirmDialog, DownloadProgress, PromptForm, LoraPanel, ImageResult
   workers/imageStudio.ts    the sessions and the pipeline, off the main thread
 scripts/src/imageStudio/
-  convertModel.ts           export with slots, quantize, measure, split, publish
+  convertModel.ts           the conversion command: export, quantize, measure, name the smaller build
+  convert/                  the uv scripts it runs: exports, LoRA slots, quantize, shard, measure
+scripts/src/services/imageStudio/   the command's steps: licence check, uv runs, measurement, the bar
+scripts/src/models/imageStudio/     the shapes of a measured build and of the report
 ```
 
 ## Notes
@@ -153,4 +167,5 @@ scripts/src/imageStudio/
 - [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/blame/main/README.md) — the model, its parameter count, its eight-step distillation and its Apache-2.0 licence.
 - [webnn/Z-Image-Turbo](https://huggingface.co/webnn/Z-Image-Turbo/blob/main/README.md) — an ONNX port run by ONNX Runtime Web on WebNN and WebGPU, which shows the model's graphs export and run in a browser.
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) — the WebGPU execution provider and external data loading.
+- [diffusers' Z-Image transformer](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/models/transformers/transformer_z_image.py) — the class the denoiser export wraps, whose padding, length and rotary code the export patches; its code is Apache-2.0.
 - [onnxruntime-web](https://www.npmjs.com/package/onnxruntime-web) — the browsers its WebGPU backend lists.
