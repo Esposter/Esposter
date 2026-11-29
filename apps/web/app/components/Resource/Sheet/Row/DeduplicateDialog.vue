@@ -34,14 +34,13 @@ const duplicateColumns = computed<UiDataTableColumn<{ id: string } & IndexedRow>
   })),
 ]);
 const keepModeItems = KeepDuplicateModes.map((mode) => ({ title: `Keep ${mode}`, value: mode }));
-const deleteDuplicates = () => deleteDuplicateRows(keepMode.value);
 </script>
 
 <template>
   <StyledDialog
     v-model="isOpen"
     confirm-label="Delete duplicates"
-    :confirm="deleteDuplicates"
+    :confirm="() => deleteDuplicateRows(keepMode)"
     :confirm-variant="UiButtonVariant.Danger"
     :is-confirm-disabled="duplicateCount === 0 || undefined"
     :size="UiDialogSize.Large"

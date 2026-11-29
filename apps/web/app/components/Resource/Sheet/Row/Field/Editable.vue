@@ -42,7 +42,8 @@ const submitEdit = () => {
   });
   updateRow(new Row(editedRow));
 };
-
+// The grid moves only on a key pressed on the cell itself, so the editor's field keeps its arrows, which move to the
+// Adjacent row's cell from here
 const focusCell = (targetRowIndex: number, targetColumnName: string) => {
   submitEdit();
   requestFocus(targetRowIndex, targetColumnName);

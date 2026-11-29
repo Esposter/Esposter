@@ -11,7 +11,7 @@ import { NumberFormat } from "#shared/models/resource/sheet/column/NumberFormat"
 import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import { createRow } from "#shared/models/resource/sheet/datasource/createRow.test";
 import { USD_CURRENCY_FORMATTER } from "#shared/services/intl/constants";
-import ResourceSheetRowColumnFilterInput from "#src/components/Resource/Sheet/Row/ColumnFilterInput.vue";
+import ResourceSheetRowColumnFilterInput from "#src/components/Resource/Sheet/Row/ColumnFilterInput/Index.vue";
 import ResourceSheetRowTable from "#src/components/Resource/Sheet/Row/Table.vue";
 import { createBooleanColumn } from "#src/composables/resource/sheet/commands/createBooleanColumn.test";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
