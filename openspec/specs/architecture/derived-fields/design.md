@@ -29,7 +29,7 @@ Every candidate column of the program's inventory is read against its writer. A 
 - **No registry of derived columns.** A registry is a list kept by hand beside the declarations, and it drifts the first time a declaration lands without its entry. The generated set is derived from the declarations, so it cannot drift.
 - **A type-level marker, and a runtime declaration.** A type alone cannot tell the predictor which relation a value moves along, and a runtime property alone cannot make a row type readonly. Both are needed, and each is one declaration.
 - **The marker's shape is the one a type test proves.** A plain number stays assignable where the server writes the value through a SQL expression, and becomes readonly where a client reads it. The brand is an optional string-keyed property, `DERIVED_VALUE_KEY`, which `DerivedKeys` reads off a row. A unique-symbol brand fails declaration emit (TS4023) in every schema module that infers a table's type, since the symbol cannot be named from them. The optional brand keeps a plain number assignable, and `derived.test-d.ts` holds both sides of the choice.
-- **A patch names a derived key by moving it.** Every patch spreads the held row, so each derived key it carries comes along with the value it already held. Only a key the change gives a different value is named by the patch, and only that key is refused. A spread of an unchanged derived value passes. Presence alone cannot tell a copied key from a named one, which is why the refusal compares values.
+- **A patch names a derived key by moving it.** Every patch spreads the held row, so each derived key it carries comes along with the value it already held. Only a key the change gives a different value is named by the patch, and only that key is refused. A spread of an unchanged derived value passes. Presence alone cannot tell a copied key from a named one, which is why the refusal compares values. A change that leaves a derived key out keeps the held value, since the server alone derives it.
 - **A patch is a draft.** The overlay has no patch type of its own. Its patches are written through `Draft`, so the draft type is the one a patch omits its derived keys through, and no separate patch type is declared.
 - **A write's step or assigned value is an entry's declaration, never a patch.** The runtime refusal applies to a patch's fields. A counter step or an assigned value reaches the overlay as the entry's own declaration, which only the counter or assigned helper applies, so the refusal does not meet it.
 - **A contributor is named by its table's database name, not imported.** The posts table's `likeCount` counts the likes table, whose foreign key imports the posts table, so an imported contributor would be a module cycle the lint refuses. Scope columns are named the same way and checked against the schema by a test. The generation step resolves a contributor's name across every store's tables.
@@ -55,7 +55,8 @@ Every candidate column of the program's inventory is read against its writer. A 
 | `packages/db-schema/src/schema/resource/resourceActivitiesInResource.ts`     | declares the publish version as inherited                                |
 | `packages/db-schema/src/schema/resource/surveyResponsesInResource.ts`        | records the model version as an input, declared by no kind               |
 | `packages/db-schema/src/schema/achievement/userAchievementsInAchievement.ts` | declares the achievement amount                                          |
-| `apps/web/app/models/shared/overlay/Draft.ts`                                | the overlay's draft omits each derived key, typed from `DerivedDraft`    |
+| `apps/web/app/models/shared/overlay/Draft.ts`                                | the overlay's draft omits each derived key                               |
+| `apps/web/app/models/shared/overlay/ViewRow.ts`                              | the overlay's read type: a draft that carries each derived key readonly  |
 | `apps/web/app/services/shared/overlay/createTable.ts`                        | reports each table's derived names                                       |
 | `apps/web/app/services/shared/overlay/getHeldRowEntry.ts`                    | refuses a patch that gives a derived key a value other than the held one |
 
@@ -106,7 +107,7 @@ The generated set sits outside `src/generated`, which the registry generator cle
 
 Every integer, real and timestamp column of the schema is read against its writer. The declared columns are the ones whose writer computes the value from other data, a step, or a copy. Each is listed below with the writer it is read against.
 
-Declared, twenty-one columns, grouped by kind:
+Declared columns, grouped by kind:
 
 | Kind              | Columns                                                                                                                                                                                                                                                              |
 | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

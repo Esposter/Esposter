@@ -4,7 +4,7 @@ This program's work is its four changes, in order. Each change's own tasks name 
 
 ## 1. Declaration
 
-- [ ] 1.1 Build the tags change: [architecture-derived-fields-tags](../archive/2026-11-29-architecture-derived-fields-tags/tasks.md). Built first, since every later change reads its declarations.
+- [x] 1.1 Build the tags change: [architecture-derived-fields-tags](../archive/2026-11-29-architecture-derived-fields-tags/tasks.md). Built first, since every later change reads its declarations.
 
 ## 2. Relations
 

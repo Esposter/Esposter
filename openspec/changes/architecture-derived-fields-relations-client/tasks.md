@@ -18,7 +18,7 @@
 
 ## 4. Types and enforcement
 
-- [ ] 4.1 Type the client's drafts and patches without derived keys, type the reply placeholder as a draft so it no longer computes its ranking, and retire the count lint selectors and their tests, since the readonly types refuse the same writes on the client. Verified by the typecheck passing, and by the restricted syntax tests holding no selector for a count field.
+- [ ] 4.1 Type the reply placeholder as a draft so it no longer computes its ranking, and retire the count lint selectors and their tests, since the readonly types refuse the same writes on the client. Verified by the typecheck passing, and by the restricted syntax tests holding no selector for a count field.
 
 ## 5. Specs
 
