@@ -37,6 +37,8 @@ const { origin } = useRequestURL();
 const shareMessage = computed(() =>
   getShareMessage(note.value, `${origin}${RoutePath.View(resource.type, resource.id)}`),
 );
+// A template expression cannot reach Temporal, which the template does not expose, so the zone is read in script
+const getTimeZone = () => Temporal.Now.timeZoneId();
 const isValid = ref(true);
 const noteRules = computed(() => [
   () =>
@@ -84,11 +86,7 @@ const noteRules = computed(() => [
             if (!room) return;
 
             return getResultAsync(() =>
-              $trpc.message.createMessage.mutate({
-                message: shareMessage,
-                roomId,
-                timeZone: Temporal.Now.timeZoneId(),
-              }),
+              $trpc.message.createMessage.mutate({ message: shareMessage, roomId, timeZone: getTimeZone() }),
             ).match(() => {
               createNotification({
                 action: { title: 'Open room', to: RoutePath.Messages(room.value) },
