@@ -69,6 +69,7 @@ import {
   storageLedgerInStorage,
 } from "@esposter/db-schema";
 import {
+  getResultAsync,
   InvalidOperationError,
   jsonDateParse,
   noop,
@@ -158,7 +159,8 @@ describe(createResourceProcedures, () => {
     await dashboardCaller.saveResourceContent({ content: new Dashboard(), contentVersion: 0, id: newResource.id });
     return newResource;
   };
-  // A webpage with one file blob and a saved image node that names it, the setup the tests that use a file in place start from
+  // A webpage with one file blob and a saved image node that names it.
+  // The setup the tests that use a file in place start from
   const createWebpageWithImage = async () => {
     const newResource = await webpageCaller.createResource({ name });
     const blobName = `${getResourceFilesDirectoryName(newResource.id)}/${hash}`;
@@ -303,11 +305,13 @@ describe(createResourceProcedures, () => {
     });
   };
 
-  // Deletes a resource between a publish's object write and its batch, the window a delete from another request can take
-  const deleteResourceAfterPut = (resourceId: string) =>
+  // Deletes a resource between a publish's object write and its batch.
+  // That is the window a delete from another request can take
+  const deleteResourceAfterPut = (resourceId: string) => {
     interceptPut(async () => {
       await softDeleteResources(mockContext.db, eq(resourcesInResource.id, resourceId));
     });
+  };
 
   const readResourceViews = (resourceId: string) =>
     mockContext.db.select().from(resourceViewsInResource).where(eq(resourceViewsInResource.resourceId, resourceId));
@@ -899,8 +903,12 @@ describe(createResourceProcedures, () => {
 
     const newResource = await dashboardCaller.createResource({ name });
 
-    // The refusal is pinned by the unpublished read test above, so this one owns only that a refused read counts nothing
-    await dashboardCaller.readPublishedResourceContent(newResource.id).catch(noop);
+    // The refusal is pinned by the unpublished read test above.
+    // This one owns only that a refused read counts nothing
+    await getResultAsync(() => dashboardCaller.readPublishedResourceContent(newResource.id)).match(
+      noop,
+      (error) => error,
+    );
 
     const viewCount = await dashboardCaller.readResourceViewCount({ id: newResource.id });
 
@@ -1240,6 +1248,23 @@ describe(createResourceProcedures, () => {
     },
     type,
   });
+  // A saved resource published once, the state both publish tests start from
+  const createPublishedResource = async <TType extends PublishableResourceType>(
+    createCaller: () => PublishableCaller<TType>,
+    createContent: () => ResourceContent<TType>,
+  ) => {
+    const caller = createCaller();
+
+    const newResource = await caller.createResource({ name });
+    await caller.saveResourceContent({
+      content: createContent(),
+      contentVersion: newResource.contentVersion,
+      id: newResource.id,
+    });
+    const publication = await caller.publishResource({ id: newResource.id });
+
+    return { caller, newResource, publication };
+  };
   // One publishable type's row: the procedures its publishable capability generates beside the base ones
   const createPublishableRow = <TType extends PublishableResourceType>(
     type: TType,
@@ -1247,25 +1272,10 @@ describe(createResourceProcedures, () => {
     createContent: () => ResourceContent<TType>,
   ) => ({
     defineTests: () => {
-      // A saved resource published once, the state both publish tests start from
-      const createPublishedResource = async () => {
-        const caller = createCaller();
-
-        const newResource = await caller.createResource({ name });
-        await caller.saveResourceContent({
-          content: createContent(),
-          contentVersion: newResource.contentVersion,
-          id: newResource.id,
-        });
-        const publication = await caller.publishResource({ id: newResource.id });
-
-        return { caller, newResource, publication };
-      };
-
       test("publishes a resource, and reads its publication and published content back", async () => {
         expect.hasAssertions();
 
-        const { caller, newResource, publication } = await createPublishedResource();
+        const { caller, newResource, publication } = await createPublishedResource(createCaller, createContent);
         const readPublication = await caller.readResourcePublication({ id: newResource.id });
         const { content: publishedContent, name: publishedName } = await caller.readPublishedResourceContent(
           newResource.id,
@@ -1287,7 +1297,7 @@ describe(createResourceProcedures, () => {
       test("unpublishes a resource, which then reads as unpublished", async () => {
         expect.hasAssertions();
 
-        const { caller, newResource } = await createPublishedResource();
+        const { caller, newResource } = await createPublishedResource(createCaller, createContent);
         await caller.unpublishResource({ id: newResource.id });
 
         const removedPublication = await caller.readResourcePublication({ id: newResource.id });

@@ -70,7 +70,8 @@ describe("programRouter", () => {
   const document = createSurveyDocumentWith([{ name: "a", type: SurveyNodeType.Rating }]);
   const settings = surveySettingsSchema.parse({});
   const identifiedSettings: typeof settings = { ...settings, responseMode: SurveyResponseMode.Identified };
-  // Two blank key values, which are skipped, and two distinct keys, one answered and one not, for the status to tell apart
+  // Two blank key values, which are skipped.
+  // Two distinct keys, one answered and one not, for the status to tell apart.
   const keyValues = ["", " ", "a", "b"];
   const keyValue = "keyValue";
   const danglingProgramBindingErrorMessage = new InvalidOperationError(

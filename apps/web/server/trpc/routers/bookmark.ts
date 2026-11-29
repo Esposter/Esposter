@@ -69,7 +69,8 @@ export const bookmarkRouter = router({
       },
     );
   }),
-  // Answers the row as it now stands: a live one when the page is bookmarked, its tombstone when the removal just left it.
+  // Answers the row as it now stands.
+  // It is a live one when the page is bookmarked, or its tombstone when the removal just left it.
   toggleBookmark: standardAuthedProcedure
     .input(toggleBookmarkInputSchema)
     .mutation<BookmarkInApp>(async ({ ctx, input }) => {

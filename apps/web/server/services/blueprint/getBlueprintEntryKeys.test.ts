@@ -23,10 +23,10 @@ describe(getBlueprintEntryKeys, () => {
     const name = "Ab".repeat(RESOURCE_NAME_MAX_LENGTH / 2);
     const [key, suffixedKey] = getBlueprintEntryKeys([name, name]);
 
-    expect(key).toStrictEqual(
+    expect(key).toBe(
       "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-a",
     );
-    expect(suffixedKey).toStrictEqual(
+    expect(suffixedKey).toBe(
       "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-2",
     );
   });

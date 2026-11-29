@@ -109,7 +109,8 @@ export const surveyRouter = router({
         throw getInvalidParticipantTokenError();
       // Response models are plain records, so duplicates are detected structurally rather than by reference.
       // A page-only write persists only when it advances the resume position: identical answers on the same or an
-      // Earlier page are refused as a duplicate model, which leaves the stored resume page as it was, unless they submit the draft
+      // Earlier page are refused as a duplicate model, which leaves the stored resume page as it was, unless they
+      // Submit the draft
       else if (
         JSON.stringify(input.model) === JSON.stringify(surveyResponse.model) &&
         input.pageNo <= surveyResponse.pageNo &&
