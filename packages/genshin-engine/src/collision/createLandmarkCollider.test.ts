@@ -16,15 +16,14 @@ const createRoot = (): Group => {
 
 describe(createLandmarkCollider, () => {
   const RADIUS = 0.5;
+  const capsule = new Capsule(new Vector3(8.75, 0, 0), new Vector3(8.75, 0.5, 0), RADIUS);
 
   test("pushes a capsule out of a landmark's face along its normal, in the root's frame", () => {
     expect.hasAssertions();
 
     const landmarkCollider = createLandmarkCollider();
     landmarkCollider.syncLandmarks(createRoot());
-    const capsulePush = landmarkCollider.pushCapsule(
-      new Capsule(new Vector3(8.75, 0, 0), new Vector3(8.75, 0.5, 0), RADIUS),
-    );
+    const capsulePush = landmarkCollider.pushCapsule(capsule);
 
     expect(capsulePush?.depth).toBeCloseTo(0.25, 9);
     expect(capsulePush?.normal.toArray()).toStrictEqual([-1, 0, 0]);
@@ -39,9 +38,7 @@ describe(createLandmarkCollider, () => {
     root.clear();
     landmarkCollider.syncLandmarks(root);
 
-    expect(
-      landmarkCollider.pushCapsule(new Capsule(new Vector3(8.75, 0, 0), new Vector3(8.75, 0.5, 0), RADIUS)),
-    ).toBeUndefined();
+    expect(landmarkCollider.pushCapsule(capsule)).toBeUndefined();
   });
 
   test("casts a sphere until it touches a landmark", () => {
@@ -51,7 +48,6 @@ describe(createLandmarkCollider, () => {
     landmarkCollider.syncLandmarks(createRoot());
     const travelled = landmarkCollider.castSphere(new Vector3(0, 0, 0), new Vector3(1, 0, 0), 20, RADIUS);
 
-    expect(travelled).toBeGreaterThan(9 - RADIUS * 2);
-    expect(travelled).toBeLessThanOrEqual(9 - RADIUS);
+    expect(travelled).toBe(8.25);
   });
 });
