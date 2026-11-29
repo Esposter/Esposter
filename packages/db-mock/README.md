@@ -16,20 +16,25 @@ Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/
 
 ## <a name="key-exports">🧩 Key Exports</a>
 
-| Export                   | Kind     | Purpose                                                                                                                                          |
-| ------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `createMockDb`           | function | Returns the file's `MockDatabase`, opened on its own copy of the database the migrations build. Calls in one file share the instance             |
-| `env`                    | const    | The `cloudflare:workers` stand-in. `createMockDb` copies the instance's bindings into it, so code reached through a test reads the same bindings |
-| `mockTopicNamespace`     | const    | The Topic objects' binding as a fake: each publish it receives is recorded in `MockPublishedTopics` with the columns it named                    |
-| `MockPublishedTopics`    | const    | Every topic a write published, in publish order, with the columns each publish named                                                             |
-| `getMockPublishedTopics` | function | The names of the topics published so far                                                                                                         |
-| `bindMockTopicNamespace` | function | Binds `mockTopicNamespace` into the `env` stand-in, which the web and jobs setup files call                                                      |
+| Export                   | Kind     | Purpose                                                                                                                              |
+| ------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `createMockDb`           | function | Returns the file's `MockDatabase`, opened on its own copy of the database the migrations build. Calls in one file share the instance |
+| `mockTopicNamespace`     | const    | The Topic objects' binding as a fake: each publish it receives is recorded in `MockPublishedTopics` with the columns it named        |
+| `MockPublishedTopics`    | const    | Every topic a write published, in publish order, with the columns each publish named                                                 |
+| `getMockPublishedTopics` | function | The names of the topics published so far                                                                                             |
+| `bindMockTopicNamespace` | function | Binds `mockTopicNamespace` into the `env` stand-in, which the web and jobs setup files call                                          |
 
 The in-memory Cache Storage is the `@esposter/db-mock/cache` entry, not the main one, since the main entry's `createMockDb` loads Miniflare into any suite that imports it:
 
 | Export            | Kind     | Purpose                                                                                                                                                                 |
 | ----------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `createMockCache` | function | An in-memory Cache Storage (`delete`, `keys`, `match`, `put`) for the suites that read a hosted product's files through a cache, shared by every package that tests one |
+
+The `cloudflare:workers` stand-in is the `@esposter/db-mock/cloudflare-workers` entry, not the main one. The test runners alias that module to it, and the entry imports nothing:
+
+| Export | Kind  | Purpose                                                                                                                                          |
+| ------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `env`  | const | The `cloudflare:workers` stand-in. `createMockDb` copies the instance's bindings into it, so code reached through a test reads the same bindings |
 
 The Workers test doubles are the `@esposter/db-mock/workers` entry, not the main one. Their types are the Workers globals, which only the packages that load the Workers types have, so the main entry stays free of them:
 
@@ -46,7 +51,7 @@ The Workers test doubles are the `@esposter/db-mock/workers` entry, not the main
 
 ## <a name="usage">📝 Usage</a>
 
-`@esposter/db-mock` is a `devDependency`. Import it only in test files. The Vitest configuration of an app that reads `cloudflare:workers` aliases that module to this package:
+`@esposter/db-mock` is a `devDependency`. Import it only in test files and in scripts, such as the dev seed. The Vitest configuration of an app that reads `cloudflare:workers` aliases that module to this package:
 
 ```ts
 import { createMockDb } from "@esposter/db-mock";
@@ -66,7 +71,7 @@ beforeEach(async () => {
 });
 ```
 
-`reset` empties every table of both databases, the full-text tables included, and every bucket. Queues cannot be emptied, since a queue producer has no consumer in the mock.
+`reset` empties every table of the core database, the full-text tables included, and every bucket. Queues cannot be emptied, since a queue producer has no consumer in the mock.
 
 ## <a name="license">⚖️ License</a>
 
