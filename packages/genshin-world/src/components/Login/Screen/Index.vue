@@ -146,16 +146,18 @@ watchImmediate(stage, (newStage) => {
     flyOn();
   }
 });
-const onClick = (event: MouseEvent): void => {
-  if (checkIsNestedInteraction(event)) return;
-  else if (stage.value === LoginStage.Title) stage.value = LoginStage.Preparing;
-  // The door opens only once it has risen into place, as its prompt says it can
-  else if (stage.value === LoginStage.Door && isDoorFormed.value) stage.value = LoginStage.Entering;
-};
 </script>
 
 <template>
-  <GameScreen class="login-screen" @click="(event: MouseEvent) => onClick(event)">
+  <GameScreen
+    class="login-screen"
+    @click="(event: MouseEvent) => {
+      if (checkIsNestedInteraction(event)) return;
+      else if (stage === LoginStage.Title) stage = LoginStage.Preparing;
+      // The door opens only once it has risen into place, as its prompt says it can
+      else if (stage === LoginStage.Door && isDoorFormed) stage = LoginStage.Entering;
+    }"
+  >
     <TresCanvas
       :renderer="createTresRenderer"
       :tone-mapping="GENSHIN_TONE_MAPPING"
