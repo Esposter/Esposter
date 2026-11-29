@@ -1,6 +1,32 @@
 # ED6 Formats Reader
 
-A TypeScript package that reads the Trails in the Sky trilogy's PC data (archives, images and scenario scripts) from bytes the caller hands it, so a later viewer or modding tool needs no other language and no native dependency.
+A TypeScript package, `ed6-formats`, that reads the Trails in the Sky trilogy's PC data (archives, images and scenario scripts) from bytes the caller hands it, so a later viewer or recreation needs no other language and no native dependency. It was designed as a change and deferred before its build, with its research kept here.
+
+## Why deferred
+
+The reader has one consumer: a recreation of the games, which is not planned yet. Built now, it would be a package nothing imports, checked only by a dump command over the owner's installs.
+
+**Revisit when:** a recreation of the Trails in the Sky games is started. The design below is the change's to revise then; its tasks and scenarios are rewritten against the code of that day.
+
+## Why a reader of our own
+
+The Trails in the Sky trilogy (FC, SC and the 3rd) runs on Nihon Falcom's ED6 engine, and no TypeScript library reads its files. The community tools that do are written in Rust, Python, C# and C++, and almost none of them carry a licence this repository can take code from: the useful three are GPL-3.0 and the rest state no licence at all. The formats themselves are small and well understood, though. The community's documented two-mode decompressor decodes the compressed entries of the owner's PC installs of all three games, with one open exception among the second game's `._DT` tables. A reader in TypeScript is therefore within reach, and it is the base any later viewer or modding tool would stand on.
+
+## What it would add
+
+A new workspace package, `ed6-formats`, reads the trilogy's PC data from bytes handed to it, in Node or a browser, with no native dependency:
+
+- **Archives.** It lists an `ED6_DTnn.dir` index, finds an entry by its 8.3 name, and returns the entry's bytes from the paired `.dat`, decompressed when they are compressed.
+- **Images.** It turns a hidden DDS entry (`._DS`), a raw pixel sheet (`._CH`), a chip sheet composed from a `._CH` and its `._CP` layout, and a font (`._DA`) into RGBA pixels with their size.
+- **Scenario scripts.** It reads a scena file (`._SN`) into its functions and instructions, with every line of dialogue decoded to a string.
+
+A command in `scripts` dumps an install through the package, which is how the package is checked against the real data, since no game file ever enters the repository or CI.
+
+## Not in it
+
+- **A playable runtime, or any recreation of the games.** The package reads files and hands back data. Running the first game natively from the owner's own copy already exists as a static recompilation (its Sources entry), and the games' art, text and music never leave the owner's machine.
+- **3D models (`._X2`, `._X3`) and maps.** The only decoder is GPL-3.0 and its author states much of the format is not understood. A reader for them is its own change once this one ships.
+- **Writing archives back,** battle and animation scripts (`AS*._DT`), the data tables, and the 3D remake, which runs on a different engine.
 
 ## Scope
 
