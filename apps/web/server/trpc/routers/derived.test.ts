@@ -45,9 +45,10 @@ describe("derivedRouter", () => {
     const childIds = new Map<string, string[]>();
     const votes = new Map<string, number>();
     let seed = 1;
+    // The product is exact past 2^53 with Math.imul, and the draw reads high bits, since an LCG's low bits cycle
     const draw = (bound: number) => {
-      seed = (seed * 1103515245 + 12345) % 2147483648;
-      return seed % bound;
+      seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff;
+      return (seed >>> 16) % bound;
     };
     const descendantIds = (id: string): string[] => [
       id,

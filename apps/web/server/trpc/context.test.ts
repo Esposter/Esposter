@@ -89,7 +89,7 @@ export const createMockOtherUserCaller = async <TRecord extends TRPCRouterRecord
 
 const seedMockDb = async () => {
   const { db } = await baseCreateMockDb();
-  authMocks.state.insert = db.insert.bind(db);
+  authMocks.sessionInsertBinding.insert = db.insert.bind(db);
   await db.insert(usersInAuth).values({ ...authMocks.user, image: authMocks.user.image ?? "" });
   await insertMockSession(getMockSession());
   return db;

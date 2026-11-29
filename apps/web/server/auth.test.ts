@@ -8,7 +8,7 @@ import { v7 } from "uuid";
 import { describe, vi } from "vitest";
 
 export const createMockSession = (userId: string): AuthSession["session"] => {
-  const createdAt = new Date();
+  const createdAt = new Date(0);
   return {
     createdAt,
     expiresAt: new Date(createdAt.getTime() + Temporal.Duration.from({ days: 1 }).total("milliseconds")),
@@ -20,7 +20,7 @@ export const createMockSession = (userId: string): AuthSession["session"] => {
   };
 };
 
-const createdAt = new Date();
+const createdAt = new Date(0);
 const user: AuthSession["user"] = {
   biography: "",
   createdAt,
@@ -35,11 +35,11 @@ const user: AuthSession["user"] = {
 // Bound before any test can spy on it, because a suite stubbing `db.insert` to make application code fail must
 // Not also break the harness's bookkeeping. A suite with no database of its own — an app-side store or composable
 // Test — leaves it unset and gets sessions that exist only as objects, which is all it reads
-const state: { insert?: Context["db"]["insert"] } = {};
+const sessionInsertBinding: { insert?: Context["db"]["insert"] } = {};
 
 export const insertMockSession = async ({ session, user: sessionUser }: AuthSession) => {
-  if (!state.insert) return;
-  await state
+  if (!sessionInsertBinding.insert) return;
+  await sessionInsertBinding
     .insert(sessionsInAuth)
     .values({
       expiresAt: session.expiresAt,
@@ -68,7 +68,7 @@ export const authMocks = {
   // Two revoke methods are stubbed here alongside getSession
   revokeOtherSessions: vi.fn<(input: { headers: Headers }) => Promise<void>>(),
   revokeSession: vi.fn<(input: { body: { token: string }; headers: Headers }) => Promise<void>>(),
-  state,
+  sessionInsertBinding,
   user,
 };
 
