@@ -20,7 +20,12 @@ describe(getWaitsMarkerMismatches, () => {
   test("reports a marker the parser does not read, whether it is a range, lacks its task word or is misspelt", () => {
     expect.hasAssertions();
 
-    const markers = [`[waits: ${SECOND} task 2.1-2.3]`, `[waits: ${SECOND} 2.1]`, `[wait: ${SECOND} task 2.1]`];
+    const markers = [
+      `[waits: ${SECOND} task 2.1-2.3]`,
+      `[waits: ${SECOND} 2.1]`,
+      `[wait: ${SECOND} task 2.1]`,
+      `[Waits: ${SECOND} task 2.1]`,
+    ];
 
     expect(
       getWaitsMarkerMismatches([

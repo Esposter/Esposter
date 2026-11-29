@@ -3,8 +3,9 @@ import type { OpenChange } from "#src/models/openspec/OpenChange";
 
 import { parseProposalTasks } from "#src/services/fleet/parseProposalTasks";
 
-// A `[waits` marker as written, through its closing bracket, so a message quotes it and not the whole line
-const MARKER_TEXT_REGEX = /\[waits?\b[^\]]*\]?/gu;
+// A `[waits` marker as written in any case and spacing, through its closing bracket, so a message quotes it and not
+// The whole line
+const MARKER_TEXT_REGEX = /\[\s*waits?\b[^\]]*\]?/giu;
 
 // Every marker in an open change's tasks that the parser does not read as exactly one waits marker on a task line, and
 // Every one it does read that names a change which is not open or a task that change lacks. Each mismatch is one
