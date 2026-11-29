@@ -34,7 +34,6 @@ import { defineConfig } from "oxlint";
 // @TODO: https://github.com/voidzero-dev/vite-plus/issues/3476
 process.env.TSRS_FAST = "1";
 process.env.TSRS_LINT_RUN_EXTERNAL_CODE = "1";
-
 // The Tiled tileset `.tsx` files are XML, not code, so oxlint skips them.
 const TILESET_IGNORE_PATTERN = "**/assets/dungeons/tilesets/**/*.tsx";
 

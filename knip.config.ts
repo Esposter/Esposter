@@ -19,6 +19,7 @@ const knipConfiguration: KnipConfig = {
       // `pnpm -r --parallel typecheck`'s bare script name as a binary
       ignoreBinaries: ["wrangler", "typecheck"],
       // The OpenSpec skill invokes this CLI with `pnpm exec`, which Knip does not trace from skill prose
+      // Vitest resolves the bench reporter from a path string at the repo root, which Knip does not trace
       ignoreDependencies: ["@esposter/shared-node", "@fission-ai/openspec", "@lerna-lite/publish"],
     },
     "apps/infra": { entry: ["src/**/*.ts"] },
