@@ -1,17 +1,13 @@
 <script setup lang="ts">
 import { pluralize } from "#shared/util/text/pluralize";
+import { createRouteParamValidator } from "#src/services/router/createRouteParamValidator";
 import { createEntityNotFoundError } from "#src/services/shared/error/createEntityNotFoundError";
-import { getRouteParam } from "#src/util/router/getRouteParam";
 import { DatabaseEntityType, selectInviteInMessageSchema } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";
 
 definePageMeta({
   middleware: "auth",
-  validate: async (route) => {
-    const code = getRouteParam(route.params, "code");
-    const parsedCode = await selectInviteInMessageSchema.shape.id.safeParseAsync(code);
-    return parsedCode.success;
-  },
+  validate: createRouteParamValidator(selectInviteInMessageSchema.shape.id, "code"),
 });
 
 const { $trpc } = useNuxtApp();

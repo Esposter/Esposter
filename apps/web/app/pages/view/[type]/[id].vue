@@ -10,7 +10,6 @@ if (!viewComponent) throw createError({ status: 404, statusText: "Resource view 
 // A srcdoc frame is a whole document of its own, so it fills the viewport beneath the dock; the other renderers are
 // Documents that scroll with the page, and keep the page's flow
 const isFrame = type === ResourceType.Email || type === ResourceType.Webpage;
-// The renderer is what reads the resource, so it names the page after it (useReadPublishedResourceContent)
 </script>
 
 <template>

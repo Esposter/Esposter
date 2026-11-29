@@ -1,18 +1,14 @@
 <script setup lang="ts">
+import { createRouteParamValidator } from "#src/services/router/createRouteParamValidator";
 import { createEntityNotFoundError } from "#src/services/shared/error/createEntityNotFoundError";
 import { useCallStore } from "#src/store/message/room/call/index";
 import { useKnockerStore } from "#src/store/message/room/call/knocker";
-import { getRouteParam } from "#src/util/router/getRouteParam";
 import { DatabaseEntityType, selectCallSessionInMessageSchema } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";
 
 definePageMeta({
   middleware: "auth",
-  validate: async (route) => {
-    const id = getRouteParam(route.params, "id");
-    const parsedId = await selectCallSessionInMessageSchema.shape.id.safeParseAsync(id);
-    return parsedId.success;
-  },
+  validate: createRouteParamValidator(selectCallSessionInMessageSchema.shape.id, "id"),
 });
 
 const route = useRoute();

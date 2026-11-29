@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { PageMarkType } from "#shared/models/app/PageMarkType";
-import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { ResourceBladeType } from "#src/models/resource/ResourceBladeType";
 import { parseResourceBlade } from "#src/services/resource/parseResourceBlade";
 import { checkIsUuidRouteId } from "#src/services/router/checkIsUuidRouteId";
 import { useResourceStore } from "#src/store/resource/index";
 import { getRouteParam } from "#src/util/router/getRouteParam";
+import { checkIsBlankText } from "@esposter/shared";
 
 // Key by id only so switching blades reuses this page (the left resource list stays mounted instead of refetching);
 // The page still remounts when the id changes. Per-type blade slugs need the loaded resource's type, so the blade
@@ -27,12 +27,14 @@ const { isPending: isReadPending, readResource } = useReadOpenResource();
 const isPending = computed(() => isReadPending.value || isReloadPending.value);
 await readResource();
 if (!resource.value) throw createError({ status: 404, statusText: "Resource not found" });
-const routeBlade = computed(() => getRouteParam(route.params, "blade") || ResourceBladeType.Overview);
+const routeBlade = computed(() => {
+  const blade = getRouteParam(route.params, "blade");
+  return checkIsBlankText(blade) ? ResourceBladeType.Overview : blade;
+});
 const activeBlade = computed(() => parseResourceBlade(routeBlade.value));
 // Opening a resource is what Recent is a list of — the Recent route, Home's Recent tab and the palette
 // Scope's "Recently opened" group all read the rows this writes
 useRecordResourceAccess(resource);
-// The dock draws the resource by its type's icon rather than its name's first letter
 usePageMark(
   () => resource.value && { id: resource.value.id, resourceType: resource.value.type, type: PageMarkType.Resource },
 );
