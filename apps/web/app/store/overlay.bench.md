@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: f2249d4832
+- Commit: 8cd03b0ae8
 - Node: v26.13.1
 - OS: win32 10.0.19045 (x64)
 - CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
@@ -19,5 +19,5 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task                    | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ----------------------- | ------- | --------- | ------- | -------- | ------- |
-| without pending entries | 1.00×   | 0.0246    | ±3.24%  | 0.0267   | 10      |
-| with 3 pending entries  | 0.65×   | 0.0379    | ±10.31% | 0.0518   | 10      |
+| without pending entries | 1.00×   | 0.0256    | ±11.87% | 0.0360   | 10      |
+| with 3 pending entries  | 0.67×   | 0.0384    | ±18.27% | 0.0636   | 10      |
