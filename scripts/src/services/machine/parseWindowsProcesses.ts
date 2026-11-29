@@ -1,27 +1,24 @@
 import type { WindowsProcess } from "#src/models/machine/WindowsProcess";
 
+import { windowsProcessRowSchema } from "#src/models/machine/WindowsProcessRow";
 import { WINDOWS_TICKS_PER_SECOND } from "#src/services/machine/constants";
 import { normalizeProcessName } from "#src/services/machine/normalizeProcessName";
+import { parseMachineJson } from "#src/services/shared/parseMachineJson";
+import { getResult } from "@esposter/shared";
+import { z } from "zod";
 
-// One process per row, as the PowerShell listing prints it: `pid|parent|name|CPU ticks|executable|command line`. The
-// Command line comes last so a `|` inside it stays part of it. A row that is not a process is skipped
-const ROW_REGEX =
-  /^(?<processId>\d+)\|(?<parentProcessId>\d+)\|(?<name>[^|]+)\|(?<cpuTicks>\d+)\|(?<executablePath>[^|]*)\|(?<commandLine>.*)$/u;
-
+// The PowerShell listing is a JSON array with one object per process, so each field is read by its name
 export const parseWindowsProcesses = (output: string): WindowsProcess[] =>
-  output.split("\n").flatMap((line) => {
-    const match = ROW_REGEX.exec(line.trim());
-    if (!match) return [];
-    const [, processId = "", parentProcessId = "", name = "", ticks = "", executablePath = "", commandLine = ""] =
-      match;
-    return [
-      {
+  getResult(() => z.array(windowsProcessRowSchema).parse(parseMachineJson(output))).match(
+    (rows) =>
+      rows.map(({ commandLine, cpuTicks, executablePath, name, parentProcessId, processId }) => ({
         commandLine,
-        cpuSeconds: Number(ticks) / WINDOWS_TICKS_PER_SECOND,
+        cpuSeconds: cpuTicks / WINDOWS_TICKS_PER_SECOND,
         executablePath,
         name: normalizeProcessName(name),
-        parentProcessId: Number(parentProcessId),
-        processId: Number(processId),
-      },
-    ];
-  });
+        parentProcessId,
+        processId,
+      })),
+    // A listing that is not a process list reads as none, so a tick sweeps nothing rather than a live run
+    () => [],
+  );

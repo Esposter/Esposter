@@ -2,13 +2,27 @@ import { parseWindowsProcesses } from "#src/services/machine/parseWindowsProcess
 import { describe, expect, test } from "vitest";
 
 describe(parseWindowsProcesses, () => {
-  test("reads each process's parent, CPU seconds, name and executable, keeping a pipe inside its command line", () => {
+  test("reads each process's parent, CPU seconds, name, executable and command line", () => {
     expect.hasAssertions();
 
-    const output = String.raw`4120|1|find.exe|1234567890|C:\Program Files\Git\usr\bin\find.exe|find / -name x
-9876|4120|RG.EXE|0||rg --files | more
-
-`;
+    const output = JSON.stringify([
+      {
+        commandLine: "find / -name x",
+        cpuTicks: 1234567890,
+        executablePath: String.raw`C:\Program Files\Git\usr\bin\find.exe`,
+        name: "find.exe",
+        parentProcessId: 1,
+        processId: 4120,
+      },
+      {
+        commandLine: "rg --files | more",
+        cpuTicks: 0,
+        executablePath: "",
+        name: "RG.EXE",
+        parentProcessId: 4120,
+        processId: 9876,
+      },
+    ]);
 
     expect(parseWindowsProcesses(output)).toStrictEqual([
       {
@@ -28,5 +42,11 @@ describe(parseWindowsProcesses, () => {
         processId: 9876,
       },
     ]);
+  });
+
+  test("reads a listing that is not a process list as none", () => {
+    expect.hasAssertions();
+
+    expect(parseWindowsProcesses("")).toStrictEqual([]);
   });
 });
