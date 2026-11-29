@@ -32,8 +32,7 @@ const isExportConfirmOpen = ref(false);
 const regeneratingKeyValue = ref("");
 const isRegenerateConfirmOpen = ref(false);
 const isIssuedLinkOpen = computed({
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a link the server issued, never typed
-  get: () => issuedLink.value !== "",
+  get: () => Boolean(issuedLink.value),
   set: (isOpen) => {
     if (!isOpen) issuedLink.value = "";
   },
@@ -70,7 +69,7 @@ await Promise.all([readStatus(), programResource.value.surveyId ? refreshSurveyC
       buttons cannot all fit beside the heading -->
     <div flex flex-wrap gap-4 items-center>
       <h2 ui-heading>Status</h2>
-      <p v-if="!isReadStatusError" text-sm text-muted flex-1 min-w-0 truncate>
+      <p v-if="!isReadStatusError" text-muted flex-1 min-w-0 truncate>
         {{ isRespondedPartial ? "at least " : "" }}{{ respondedCount }} of {{ statusRows.length }} responded
       </p>
       <UiButton @click="askExportInvites(ProgramInviteScope.All)">Export invites</UiButton>

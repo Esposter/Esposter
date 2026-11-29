@@ -21,7 +21,7 @@ const audience = computed({
   },
 });
 const { dataset, error } = useDataset(audience);
-const selectedSurveyId = ref("");
+const selectedSurveyId = computed(() => programResource.value.surveyId);
 const surveyContentId = ref("");
 const { data: surveyContent, refresh: refreshSurveyContent } = useQuery(
   () => $trpc.survey.readResourceContent.query({ id: selectedSurveyId.value }),
@@ -51,7 +51,6 @@ await loadContent();
 watchImmediate(
   () => programResource.value.surveyId,
   async (surveyId) => {
-    selectedSurveyId.value = surveyId;
     surveyContentId.value = "";
     if (surveyId) await refreshSurveyContent();
   },
@@ -84,7 +83,7 @@ watchAutosave(programResource, saveProgram);
       <p text-muted>The dataset the participants come from, and the column that tells one participant from another.</p>
       <DatasetReferencePicker v-model="audience" :error />
       <div flex flex-col gap-1>
-        <span text-sm text-muted>Key column</span>
+        <UiFieldLabel label="Key column" />
         <UiSelect v-model="programResource.keyColumn" :items="keyColumnItems" label="Key column" />
       </div>
     </UiFrame>
