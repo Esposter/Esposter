@@ -41,7 +41,7 @@ export const HUD_SHORTCUTS: readonly { icon: MenuEntryIcon; inputAction: InputAc
 // Colours and each layer filled with its tone as sampled there. The whole head in the navy its star and eye show
 // Through, then its white, the grey of its left lock, its crown's tan and its cape's blue
 // Its navy is measured on `hud-paimon-button`: the reference averages (47, 61, 75) under our navy's mask, where the
-// Still's #364f69 (54, 79, 105) ran its blue 27 levels high
+// Still's #364f69 (54, 79, 105) ran its blue 30 levels high
 export const PAIMON_EMBLEM_LAYERS: readonly { color: string; path: string }[] = [
   {
     color: "#2f3d4b",
