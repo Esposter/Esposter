@@ -53,11 +53,6 @@ const knipConfiguration: KnipConfig = {
         // Knip does not read as a use, and Nuxt resolves it from the app, so the app declares the package and nothing
         // Imports it
         "genshin-interface",
-        // @TODO: https://github.com/nuxt/scripts/pull/946 — drop it once a stable `@nuxt/scripts` 2 ships it (it is in
-        // 2.0.0-beta.13). 1.x mounts its `nuxt-scripts-cache` storage on unstorage's lru-cache driver, which loads
-        // `lru-cache` without declaring it, so the app declares it, nothing in the app imports it, and without it
-        // `nuxt prepare` fails under CI's install
-        "lru-cache",
         // @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — knip reads an `#app` import as the package it
         // Resolves to, which is the `nuxt-nightly` alias until the catalog's `nuxt` is a range again
         "nuxt-nightly",

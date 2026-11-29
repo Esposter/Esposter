@@ -113,7 +113,6 @@
     "image-diffusion": "workspace:*",
     "keyframe-store": "workspace:*",
     "lowlight": "catalog:",
-    "lru-cache": "catalog:",
     "marked": "catalog:",
     "math-expression-compiler": "workspace:*",
     "minisearch": "catalog:",
