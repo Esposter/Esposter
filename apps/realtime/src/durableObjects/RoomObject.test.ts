@@ -7,6 +7,7 @@ import { RoomObject } from "#src/durableObjects/RoomObject";
 import { createSocket, readFrames } from "#src/services/durableObject/createMockSocket.test";
 import { observeWakes, verifyWakes } from "#src/services/durableObject/wakeCheck.test";
 import { ROOM_ACTIVITY_DELAY_MS, ROOM_MEMBER_REMOVED_CODE, WRITE_RETRY_DELAY_MS } from "#src/services/room/constants";
+import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
 import { getWokenTopics, toMergedPage } from "@esposter/db";
 import { createMockDb, createMockObjectState, QueueJobMessagesMap } from "@esposter/db-mock";
 import { createUser } from "@esposter/db-mock/workers";
@@ -46,20 +47,6 @@ const mentioning = (mentionedUserId: string) =>
 
 // A reaction's key, which is how a reaction is paged
 const toReactionKey = ({ emojiTag, messageId }: RoomReaction) => ({ emojiTag, messageId });
-
-// A member's status as the room is sent it when the member comes online or goes offline
-const createStatus = (statusUserId: string, isConnected: boolean) => ({
-  createdAt: new Date(0),
-  deletedAt: null,
-  expiresAt: null,
-  isConnected,
-  message: "",
-  status: null,
-  updatedAt: new Date(0),
-  userId: statusUserId,
-  // The row is first written online at version zero, and going offline is the one change after it
-  version: isConnected ? 0 : 1,
-});
 
 // A search read as the web merges it: each room answers its matches after the cursor, and the merged page keeps `limit`
 const readSearchPage = async (
@@ -919,8 +906,8 @@ describe(RoomObject, () => {
     await mockDatabase.db.insert(usersInAuth).values(createUser(offlineUserId));
     await mockDatabase.db.insert(usersToRoomsInMessage).values({ roomId, userId: offlineUserId });
     const { object, state } = createRoomObject();
-    await object.attachMember(userId, createStatus(userId, true));
-    await object.attachMember(otherUserId, createStatus(otherUserId, true));
+    await object.attachMember(userId, createOnlineStatus(userId));
+    await object.attachMember(otherUserId, createOnlineStatus(otherUserId));
     await sendMessage(object, "first");
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(0).add({ milliseconds: ROOM_ACTIVITY_DELAY_MS / 4 }));
     const last = await sendMessage(object, "second");
@@ -976,7 +963,7 @@ describe(RoomObject, () => {
     // The wave and the send are held in flight on purpose, and the check reads each write back before the write
     // Returns, which a Held write cannot allow, so this test's room is not observed
     const object = new RoomObject(createMockObjectState(roomId).ctx as unknown as DurableObjectState, environment);
-    object.attachMember(userId, createStatus(userId, true));
+    object.attachMember(userId, createOnlineStatus(userId));
     const first = await sendMessage(object, "first");
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS));
     const wave = object.alarm();
@@ -1002,7 +989,7 @@ describe(RoomObject, () => {
     expect.hasAssertions();
 
     const { object } = createRoomObject();
-    await object.attachMember(userId, createStatus(userId, true));
+    await object.attachMember(userId, createOnlineStatus(userId));
     const leaveEvent = {
       data: { deletedAt: new Date(0), displayName: "", roomId, userId: otherUserId, version: 1 },
       type: "leaveRoom",
@@ -1300,7 +1287,7 @@ describe(RoomObject, () => {
     expect.hasAssertions();
 
     const { object } = createRoomObject();
-    await object.attachMember(otherUserId, createStatus(otherUserId, true));
+    await object.attachMember(otherUserId, createOnlineStatus(otherUserId));
     await sendMessage(object, "hello");
     getUserStub(userId).removeSentMessagesInRoom.mockRejectedValueOnce(new Error("The index is unreachable"));
 
@@ -1320,8 +1307,8 @@ describe(RoomObject, () => {
     const { object, state } = createRoomObject();
     const socket = createSocket();
     state.ctx.acceptWebSocket(socket, [getUserSocketTag(userId), getDeviceSocketTag(deviceId)]);
-    const connectedStatus = createStatus(otherUserId, true);
-    const disconnectedStatus = createStatus(otherUserId, false);
+    const connectedStatus = createOnlineStatus(otherUserId);
+    const disconnectedStatus = { ...createOnlineStatus(otherUserId), isConnected: false, version: 1 };
 
     await object.attachMember(otherUserId, connectedStatus);
     await object.detachMember(otherUserId, disconnectedStatus);
