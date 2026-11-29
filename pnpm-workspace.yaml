@@ -28,7 +28,7 @@ bail: false
 
 catalog:
   "@arethetypeswrong/core": ^0.18.5
-  "@better-auth/api-key": ^1.7.28
+  "@better-auth/api-key": ^1.7.29
   "@better-auth/drizzle-adapter": ^1.7.29
   "@cloudflare/realtimekit": ^2.1.0
   "@cloudflare/realtimekit-virtual-background": ^0.0.3
