@@ -11,6 +11,9 @@ const readWorkflowFiles = (): { content: string; path: string }[] =>
 // Each list item is one step or one entry, so a save step's `if:` and its `uses:` are read together
 const getListItems = (content: string): string[] => content.split(/^\s*- /mu);
 
+const readCompositeAction = (name: string): string =>
+  readFileSync(join(REPOSITORY_ROOT, ".github", "actions", name, "action.yaml"), "utf8");
+
 describe("ciCaches", () => {
   // A cache is saved from the default branch and `ai/queue` alone, so every other branch restores what those two saved.
   // Restoring rather than writing its own copy is the point. Each save has to carry this condition, which
@@ -56,7 +59,7 @@ describe("ciCaches", () => {
   test("a cached task run counts as replayed only when its summary reads every task hit", () => {
     expect.hasAssertions();
 
-    const action = readFileSync(join(REPOSITORY_ROOT, ".github", "actions", "run-cached-task", "action.yaml"), "utf8");
+    const action = readCompositeAction("run-cached-task");
     const pattern = /grep -qE '(?<pattern>[^']+)' "\$RUNNER_TEMP\/vp-run\.log"/u.exec(action)?.groups?.pattern ?? "";
     const replayedRegex = new RegExp(pattern, "u");
 
@@ -64,5 +67,15 @@ describe("ciCaches", () => {
     expect(replayedRegex.test("vp run: 29/30 cache hit (97%), 31/31 successful")).toBe(false);
     expect(replayedRegex.test("vp run: 0/30 cache hit (0%), 31/31 successful")).toBe(false);
     expect(replayedRegex.test("~/packages/db$ pnpm run build ◉ cache hit, replaying")).toBe(false);
+  });
+
+  // A lock named here would keep a product declared later out of the key the lister feeds
+  test("the game data mirror key reads its lock paths from the lister and names no lock file", () => {
+    expect.hasAssertions();
+
+    const action = readCompositeAction("game-data-mirror-key");
+
+    expect(action).toContain("hosted-assets lock-paths");
+    expect(action).not.toMatch(/Lock\.json/u);
   });
 });
