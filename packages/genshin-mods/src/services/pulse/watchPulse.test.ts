@@ -20,9 +20,7 @@ describe(watchPulse, () => {
     const $ = {
       clock: { after },
       fs: { exists: () => Promise.resolve(true) },
-      process: {
-        spawn: () => ({ [Symbol.asyncIterator]: () => ({ next: () => Promise.reject(new Error("ENOENT")) }) }),
-      },
+      process: { spawn: () => ({ [Symbol.asyncIterator]: () => ({ next: () => Promise.reject(new Error(" ")) }) }) },
       session: { cwd: () => Promise.resolve("/repo") },
     } as unknown as EngineInterface;
 
