@@ -123,7 +123,10 @@ export const useThreadFollowStore = defineStore("message/threadFollow", () => {
         if (!threadRoot) await getResultAsync(() => refetchFollowedThreads(roomId)).match(noop, createErrorAlert);
         return createRowResponse(threadFollowTable, follow);
       },
-      { entry: getThreadFollowEntry(roomId, threadRootId, userId.value, false, new Date()), onError: createErrorAlert },
+      {
+        entry: getThreadFollowEntry(roomId, threadRootId, userId.value, { isUnfollowed: false, now: new Date() }),
+        onError: createErrorAlert,
+      },
     );
   };
   const unfollowThread = ({
@@ -138,7 +141,10 @@ export const useThreadFollowStore = defineStore("message/threadFollow", () => {
         const follow = await $trpc.message.threadFollow.unfollowThread.mutate({ roomId, threadRootId });
         return createRowResponse(threadFollowTable, follow);
       },
-      { entry: getThreadFollowEntry(roomId, threadRootId, userId.value, true, new Date()), onError: createErrorAlert },
+      {
+        entry: getThreadFollowEntry(roomId, threadRootId, userId.value, { isUnfollowed: true, now: new Date() }),
+        onError: createErrorAlert,
+      },
     );
   };
 

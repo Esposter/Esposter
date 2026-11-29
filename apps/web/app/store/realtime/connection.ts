@@ -1,62 +1,18 @@
 import type { RoomEvent, Topic, TopicRead, UserClientFrame } from "@esposter/db-schema";
-import type { z } from "zod";
 
-import { getDeviceId } from "#src/services/realtime/getDeviceId";
+import { createEventHub } from "#src/services/realtime/createEventHub";
+import { createSocketUrl } from "#src/services/realtime/createSocketUrl";
+import { createWatchFrame } from "#src/services/realtime/createWatchFrame";
 import { openRealtimeSocket } from "#src/services/realtime/openRealtimeSocket";
-import { callEventSchema, MAX_FRAME_TOPICS, roomEventSchema, unionColumns, userEventSchema } from "@esposter/db-schema";
-import { chunk, getOrCreate, jsonDateParse } from "@esposter/shared";
-
-type EventData<TEvent extends { data: unknown; type: string }, TType extends TEvent["type"]> = Extract<
-  TEvent,
-  { type: TType }
->["data"];
-
-// The handlers a scope's frames reach, keyed by the frame's type. A frame is parsed by its scope's schema before any
-// Handler sees it, and a frame that fails the schema is logged and dropped. Handlers are held outside reactive state,
-// Since none is read. The context is what the socket that carried the frame was opened for: a room's socket names its
-// Room, since a message is named by its room and its integer id, and a frame carries neither
-const createEventHub = <TEvent extends { data: unknown; type: string }, TContext = undefined>(
-  schema: z.ZodType<TEvent>,
-) => {
-  const handlers = new Map<string, Set<(data: never, context: TContext) => void>>();
-
-  const on = <TType extends TEvent["type"]>(
-    type: TType,
-    handler: (data: EventData<TEvent, TType>, context: TContext) => void,
-  ) => {
-    const typeHandlers = getOrCreate(handlers, type, () => new Set<(data: never, context: TContext) => void>());
-    typeHandlers.add(handler);
-    return () => {
-      typeHandlers.delete(handler);
-    };
-  };
-
-  const dispatch = (text: string, context: TContext) => {
-    const frame = schema.safeParse(jsonDateParse(text));
-    if (frame.success)
-      /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- handlers are held by the frame's runtime type,
-         so a handler takes the union of the frames' data it is handed, which no one handler's data type accepts */
-      for (const handler of handlers.get(frame.data.type) ?? []) handler(frame.data.data as never, context);
-    else console.error(frame.error);
-  };
-
-  return { dispatch, on };
-};
-
-// The frame a read's watch sends up the user socket: the read's time, its signature and its topics, as the server
-// Signed them
-const createWatchFrame = ({ readAt, signature, topics }: TopicRead): UserClientFrame => ({
-  data: { readAt, signature, topics },
-  type: "watch",
-});
-
-const createSocketUrl = (path: string, after?: number) => {
-  const url = new URL(path, window.location.href);
-  url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-  url.searchParams.set("deviceId", getDeviceId());
-  if (after !== undefined) url.searchParams.set("after", String(after));
-  return url.href;
-};
+import {
+  callEventSchema,
+  MAX_FRAME_TOPICS,
+  RealtimeEventType,
+  roomEventSchema,
+  unionColumns,
+  userEventSchema,
+} from "@esposter/db-schema";
+import { chunk } from "@esposter/shared";
 
 // The one place the app's live sockets are opened and closed: the person's own socket, the socket of the room a page
 // Shows and the socket of the call a person is in. Each frame is dispatched to the handlers registered for its type
@@ -85,7 +41,6 @@ export const useConnectionStore = defineStore("realtime/connection", () => {
     closeUserSocket = undefined;
     sendUserSocketFrame = undefined;
   };
-
   // A call's socket is the call's own, so it is opened by the call's id and closed when the person leaves. Opening the
   // Call the socket already holds is a no-op, so a knock that opened it is not reconnected when the knock is admitted.
   // The promise settles once the socket's first attempt opens or closes, so a read made after it misses no change
@@ -194,7 +149,7 @@ export const useConnectionStore = defineStore("realtime/connection", () => {
     const refetches = new Set([...watchedReads].flatMap(({ read, refetch }) => (checkMatch(read) ? [refetch] : [])));
     for (const refetch of refetches) refetch();
   };
-  userHub.on("invalidate", ({ topic }) => {
+  userHub.on(RealtimeEventType.Invalidate, ({ topic }) => {
     refetchWatches((read) => read.topics.some((columnTopic) => columnTopic.topic === topic));
   });
 

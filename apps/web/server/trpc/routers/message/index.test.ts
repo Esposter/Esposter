@@ -560,7 +560,7 @@ describe("messageRouter", () => {
       call: (context) =>
         createCallerFactory(messageRouter)(context).threadFollow.followThread({ roomId, threadRootId: messageId }),
       context: mockContext,
-      entry: getThreadFollowEntry(roomId, messageId, userId, false, new Date(0)),
+      entry: getThreadFollowEntry(roomId, messageId, userId, { isUnfollowed: false, now: new Date(0) }),
       path: "threadFollow.followThread",
       tables: [threadFollowTable],
     });
@@ -577,7 +577,7 @@ describe("messageRouter", () => {
       call: (context) =>
         createCallerFactory(messageRouter)(context).threadFollow.unfollowThread({ roomId, threadRootId: messageId }),
       context: mockContext,
-      entry: getThreadFollowEntry(roomId, messageId, userId, true, new Date(0)),
+      entry: getThreadFollowEntry(roomId, messageId, userId, { isUnfollowed: true, now: new Date(0) }),
       path: "threadFollow.unfollowThread",
       tables: [threadFollowTable],
     });

@@ -22,9 +22,9 @@ describe(useUserToRoomStore, () => {
   test("shows a write on the viewer's row at once, and holds the server's row once it answers", async () => {
     expect.hasAssertions();
 
-    const { promise: isAnswered, resolve: answer } = Promise.withResolvers<void>();
+    const { promise: answerReleased, resolve: answer } = Promise.withResolvers<void>();
     trpcMsw.userToRoom.updateUserToRoom.mutation(async ({ input }) => {
-      await isAnswered;
+      await answerReleased;
       return { ...userToRoom, displayName: input.displayName ?? userToRoom.displayName, version: 1 };
     });
     const userToRoomStore = useUserToRoomStore();
@@ -45,9 +45,9 @@ describe(useUserToRoomStore, () => {
   test("leaves the viewer's own row as it was when the write names another member", async () => {
     expect.hasAssertions();
 
-    const { promise: isAnswered, resolve: answer } = Promise.withResolvers<void>();
+    const { promise: answerReleased, resolve: answer } = Promise.withResolvers<void>();
     trpcMsw.userToRoom.updateUserToRoom.mutation(async () => {
-      await isAnswered;
+      await answerReleased;
       return { ...userToRoom, version: 1 };
     });
     const userToRoomStore = useUserToRoomStore();
@@ -68,10 +68,10 @@ describe(useUserToRoomStore, () => {
     const first = "";
     const second = "a";
     const sent: string[] = [];
-    const { promise: isFirstAnswered, resolve: answerFirst } = Promise.withResolvers<void>();
+    const { promise: firstAnswerReleased, resolve: answerFirst } = Promise.withResolvers<void>();
     trpcMsw.userToRoom.updateUserToRoom.mutation(async ({ input }) => {
       sent.push(input.displayName ?? "");
-      if (input.displayName === first) await isFirstAnswered;
+      if (input.displayName === first) await firstAnswerReleased;
 
       return { ...userToRoom, displayName: input.displayName ?? "", version: sent.length };
     });
@@ -113,9 +113,9 @@ describe(useUserToRoomStore, () => {
   test("opening a room shows its mention count at zero at once", async () => {
     expect.hasAssertions();
 
-    const { promise: isAnswered, resolve: answer } = Promise.withResolvers<void>();
+    const { promise: answerReleased, resolve: answer } = Promise.withResolvers<void>();
     trpcMsw.userToRoom.clearMentionCount.mutation(async () => {
-      await isAnswered;
+      await answerReleased;
     });
     const userToRoomStore = useUserToRoomStore();
     const { arriveUserToRooms, clearMentionCount, getMyUserToRoom } = userToRoomStore;
