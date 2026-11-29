@@ -52,8 +52,8 @@ describe(useWorldSave, () => {
     assert.exists(worldSave);
     const camp = { id: "made-up-camp", position: { x: 1, z: 2 } };
 
-    events.emit("campCleared", camp);
-    events.emit("campCleared", camp);
+    events.emit("clearCamp", camp);
+    events.emit("clearCamp", camp);
 
     expect(worldSave.clearedCamps.value).toStrictEqual([camp]);
   });

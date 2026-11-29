@@ -112,7 +112,7 @@ export const useWorldSave = ({
     worldSessionStore.setInventory(nextInventory);
     worldSessionStore.setWallet(nextWallet);
   };
-  worldSessionStore.events.on("campCleared", (camp) => {
+  worldSessionStore.events.on("clearCamp", (camp) => {
     if (clearedCamps.value.some(({ id }) => id === camp.id)) return;
     clearedCamps.value = [...clearedCamps.value, camp];
   });

@@ -1144,7 +1144,7 @@ useWorldSaveSync({
         :world-level
         :world-level-rows="adventureRankTables.worldLevelRows"
         @charge="chargeParty()"
-        @camp-cleared="(camp) => events.emit('campCleared', camp)"
+        @clear-camp="(camp) => events.emit('clearCamp', camp)"
         @camp-locks="(locks) => (campLockSources = locks)"
         @defeat="(enemy, enemyDrops) => defeatEnemy(enemy, enemyDrops)"
         @enter-combat="events.emit('enterCombat')"

@@ -15,9 +15,9 @@ import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 export interface WorldEventMap {
   achievementEvents: [AchievementEvent[]];
   bagChange: [Inventory];
-  // A camp whose last enemy is defeated, with the point it stands at, which the save keeps as cleared
-  campCleared: [camp: ClearedCamp];
   chestOpened: [];
+  // A camp whose last enemy is defeated, with the point it stands at, which the save keeps as cleared
+  clearCamp: [camp: ClearedCamp];
   defeatEnemy: [Enemy];
   // The first unlock of a domain entrance, by the entry id it enters. A domain's weekly boss entrance opens by its
   // Quests, so it raises none

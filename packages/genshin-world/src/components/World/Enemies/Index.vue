@@ -100,9 +100,9 @@ const {
 } = defineProps<Props>();
 // A strike for combat to land on the active character, and a defeated enemy's drops for the bag and the party
 const emit = defineEmits<{
-  campCleared: [camp: ClearedCamp];
   // Each camp as a lock on the chests within its reach, done once every member is dead or not spawned
   campLocks: [locks: ChestLockSource[]];
+  clearCamp: [camp: ClearedCamp];
   defeat: [enemy: Enemy, enemyDrops: EnemyDrops];
   // The party entering combat once an enemy is aggravated on it, and leaving it once none has been for the grace period
   enterCombat: [];
@@ -142,7 +142,7 @@ const fixedStepLoop = useEnemySimulation({
   getEnemyCamps,
   getWorldNow,
   kitEffectState: () => kitEffectState,
-  onCampCleared: (camp) => emit("campCleared", camp),
+  onCampCleared: (camp) => emit("clearCamp", camp),
   onDefeat: (enemy, enemyDrops) => emit("defeat", enemy, enemyDrops),
   onEnterCombat: () => emit("enterCombat"),
   onLeaveCombat: () => emit("leaveCombat"),

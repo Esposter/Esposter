@@ -246,9 +246,9 @@ const {
   windriseData,
 } = defineProps<Props>();
 const emit = defineEmits<{
-  campCleared: [camp: ClearedCamp];
   campLocks: [locks: ChestLockSource[]];
   charge: [];
+  clearCamp: [camp: ClearedCamp];
   coldDamage: [damage: number];
   defeat: [enemy: Enemy, enemyDrops: EnemyDrops];
   enterCombat: [];
@@ -591,7 +591,7 @@ onUnmounted(() => {
       :target="characterBody?.position"
       :world-level
       :world-level-rows
-      @camp-cleared="(camp) => emit('campCleared', camp)"
+      @clear-camp="(camp) => emit('clearCamp', camp)"
       @camp-locks="(locks) => emit('campLocks', locks)"
       @defeat="(enemy, enemyDrops) => emit('defeat', enemy, enemyDrops)"
       @enter-combat="emit('enterCombat')"

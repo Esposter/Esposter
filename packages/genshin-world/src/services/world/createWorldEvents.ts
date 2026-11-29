@@ -6,8 +6,8 @@ export const createWorldEvents = (): WorldEvents => {
   const listenerMap: { [K in keyof WorldEventMap]: ((...payload: WorldEventMap[K]) => void)[] } = {
     achievementEvents: [],
     bagChange: [],
-    campCleared: [],
     chestOpened: [],
+    clearCamp: [],
     defeatEnemy: [],
     domainEntryUnlocked: [],
     enterCombat: [],
