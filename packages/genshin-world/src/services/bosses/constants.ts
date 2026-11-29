@@ -2,7 +2,8 @@ import type { StormterrorPhase } from "#src/models/bosses/StormterrorPhase";
 
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 
-// A normal boss comes back this long after its Trounce Blossom is claimed, and not until then while it is unclaimed
+// A normal boss comes back this long after its Trounce Blossom is claimed, and not until then while it is unclaimed,
+// PROVISIONAL until a recording measures it
 export const BOSS_RESPAWN_AFTER_CLAIM_DURATION: Temporal.Duration = Temporal.Duration.from({ seconds: 5 });
 // The enemy kinds a weekly boss is, whose defeat leaves a weekly Trounce Blossom rather than a normal boss's
 export const WEEKLY_BOSS_ENEMY_KIND_IDS: readonly EnemyKindId[] = [EnemyKindId.StormterrorDvalin];
@@ -117,14 +118,15 @@ export const STORMTERROR_WIND_CURRENTS = [{ name: "Anemograna's updraft", source
 // Triggered once, from the wiki
 export const PERPETUAL_MECHANICAL_ARRAY_HEALTH_GATE = 0.3;
 // The share of its max health at which Defensive Mode triggers, when it has not triggered before its first timed
-// Activation
+// Activation, from the wiki's Perpetual Mechanical Array page
 export const PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_HEALTH = 0.35;
 // The seconds into the fight of its first timed Defensive Mode activation, its initial cooldown on the wiki's AI table
 export const PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_SECONDS = 40;
 // The seconds Defensive Mode holds with its highlighted sentinel standing before the boss exits it, the exit's cooldown
 // On the wiki's AI table (PROVISIONAL: the wiki says only "a long period of time")
 export const PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_EXIT_SECONDS = 150;
-// The seconds the boss is paralysed once its highlighted sentinel is disabled
+// The seconds the boss is paralysed once its highlighted sentinel is disabled, from the wiki's Perpetual Mechanical
+// Array page
 export const PERPETUAL_MECHANICAL_ARRAY_PARALYSIS_SECONDS = 20;
 // The seconds the boss is invulnerable for as its paralysis ends, before it pulls its sentinels back in
 export const PERPETUAL_MECHANICAL_ARRAY_INVULNERABLE_SECONDS = 1;
