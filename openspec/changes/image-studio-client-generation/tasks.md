@@ -10,8 +10,8 @@ The pipeline's tests run under Node with fake ONNX Runtime sessions and syntheti
 
 ## 2. LoRAs
 
-- [ ] 2.1 Map kohya and `diffusion_model.` keys to slot names, list the keys that map to nothing, and refuse a file whose keys all fail to map. Verify: tests named after the scenarios 'A LoRA fills the model's slots at its strength', 'A text-encoder LoRA's keys are reported as skipped' and 'A LoRA for another model is refused' written first and seen failing.
-- [ ] 2.2 Combine several LoRAs by scaled sum and truncated SVD to the slot's rank. Verify: tests named after the scenarios 'Two LoRAs apply together' and 'A combination over the slot's rank keeps its largest components' written first and seen failing.
+- [x] 2.1 Map kohya and `diffusion_model.` keys to slot names, list the keys that map to nothing, and refuse a file whose keys all fail to map. Verify: tests named after the scenarios 'A LoRA fills the model's slots at its strength', 'A text-encoder LoRA's keys are reported as skipped' and 'A LoRA for another model is refused' written first and seen failing.
+- [x] 2.2 Combine several LoRAs by scaled sum and truncated SVD to the slot's rank. Verify: tests named after the scenarios 'Two LoRAs apply together' and 'A combination over the slot's rank keeps its largest components' written first and seen failing.
 
 ## 3. The weights
 

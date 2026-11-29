@@ -20,3 +20,6 @@ export const PNG_CRC_POLYNOMIAL = 0xedb88320;
 // The Jacobi sweeps a singular value decomposition runs at most, and the rotation size it treats as converged
 export const SVD_MAX_SWEEPS = 30;
 export const SVD_TOLERANCE = 1e-12;
+// The prefixes a LoRA key names its slot with: kohya's underscored module name, and the diffusion_model form
+export const KOHYA_LORA_PREFIX = "lora_unet_";
+export const DIFFUSION_MODEL_LORA_PREFIX = "diffusion_model.";
