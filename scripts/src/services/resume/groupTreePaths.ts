@@ -1,8 +1,8 @@
 import type { ResumeItem } from "#src/models/resume/ResumeItem";
 
 import { TREE_ACTION, TREE_GROUP_SEGMENT_COUNT } from "#src/services/resume/constants";
+import { LOCKFILE } from "@esposter/configuration/constants";
 
-const LOCKFILE_PATH = "pnpm-lock.yaml";
 const MANIFEST_REGEX = /(?:^|\/)(?:package\.json|pnpm-workspace\.yaml)$/u;
 
 // The pending paths of `git status --porcelain`, counted by their first two path segments. A rename counts under its
@@ -14,7 +14,7 @@ export const groupTreePaths = (porcelainLines: readonly string[]): ResumeItem[] 
   const isLockfileDrift = !paths.some((path) => MANIFEST_REGEX.test(path));
   const countMap = new Map<string, number>();
   for (const path of paths) {
-    if (isLockfileDrift && path === LOCKFILE_PATH) continue;
+    if (isLockfileDrift && path === LOCKFILE) continue;
     const group = path.split("/").slice(0, TREE_GROUP_SEGMENT_COUNT).join("/");
     countMap.set(group, (countMap.get(group) ?? 0) + 1);
   }
