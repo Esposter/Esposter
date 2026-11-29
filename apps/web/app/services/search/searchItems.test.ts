@@ -7,10 +7,10 @@ describe(searchItems, () => {
   const firstItem = { description: "c", title: "ab" };
   const secondItem = { description: "ab", title: "d" };
 
-  test("returns every item for an empty query", () => {
+  test.each(["", " "])("returns every item for a blank query %j", (query) => {
     expect.hasAssertions();
 
-    expect(searchItems([firstItem, secondItem], "", getFields)).toStrictEqual([firstItem, secondItem]);
+    expect(searchItems([firstItem, secondItem], query, getFields)).toStrictEqual([firstItem, secondItem]);
   });
 
   test("matches a prefix in any field, ignoring case", () => {
