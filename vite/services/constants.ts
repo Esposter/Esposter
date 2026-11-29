@@ -33,6 +33,9 @@ export const PACKAGE_BUILD_WRITTEN_PATTERNS: string[] = [
   "src/index.ts",
 ];
 
+// The parity page's production build, written into the world package by `build:parity`
+export const PARITY_BUILD_PATTERN = "parity-build/**";
+
 // The files a package's build rewrites, or another task writes into the package, relative to the package.
 // The package's build writes its barrels, so both are rewritten.
 // A task that reads a file it also rewrites is one `vp` refuses to cache.
@@ -40,8 +43,7 @@ export const PACKAGE_REWRITTEN_PATTERNS: string[] = [
   ...PACKAGE_BUILD_WRITTEN_PATTERNS,
   // A tool's own cache, which a build writes into the package's `node_modules` and nothing reads back as an input
   "node_modules/.cache/**",
-  // The parity page's production build, written into the world package by `build:parity`
-  "parity-build/**",
+  PARITY_BUILD_PATTERN,
 ];
 
 // The generated sources a package's own build hook rewrites: db-schema's registry and genshin-world's kit map.

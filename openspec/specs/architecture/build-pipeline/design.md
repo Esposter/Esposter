@@ -157,15 +157,15 @@ A package keeps the flat `.` export by default. A subpath export or entry is add
 
 ## Key files
 
-| File                                                            | Role                                                                                                                                |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `vite/services/readPackageBuildTasks.ts`                        | Generates each package's `build:<directory>` task from its manifest, and orders them as `build:packages`                            |
-| `vite/services/constants.ts`                                    | The files every package's build rewrites, its barrels among them, which the build cache leaves out of its inputs                    |
-| `packages/configuration/src/services/getTsdownConfiguration.ts` | The base every config composes onto                                                                                                 |
-| `packages/configuration/src/services/getPackagePatterns.ts`     | Turns package names into subpath-aware patterns                                                                                     |
-| `packages/configuration/src/services/readPackageManifest.ts`    | Reads the manifest every derivation starts from, parsed through its schema                                                          |
-| `packages/configuration/tsconfig.base.json`                     | Root of the preset chain                                                                                                            |
-| `packages/configuration/tsconfig.build.base.json`               | The excludes of the Vue declaration program                                                                                         |
-| `packages/configuration/src/services/generateExports.ts`        | Writes the barrels, leaving out a package's on-demand directories                                                                   |
-| `packages/configuration/src/services/readExportsGeneration.ts`  | Reads each package's barrel answer off the package: its `.vue` files, then its `.` export                                           |
-| `apps/web/package.json`                                         | Its `dev` script runs the root `build:packages` vp task, replayed from vp's cache when no package changed, before `nuxt dev` starts |
+| File                                                            | Role                                                                                                                                                                                 |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `vite/services/readPackageBuildTasks.ts`                        | Generates each package's `build:<directory>` task from its manifest, and orders them as `build:packages`                                                                             |
+| `vite/services/constants.ts`                                    | The files every package's build writes, which the build cache declares as outputs so a replay restores them, and the wider set it rewrites, which the cache leaves out of its inputs |
+| `packages/configuration/src/services/getTsdownConfiguration.ts` | The base every config composes onto                                                                                                                                                  |
+| `packages/configuration/src/services/getPackagePatterns.ts`     | Turns package names into subpath-aware patterns                                                                                                                                      |
+| `packages/configuration/src/services/readPackageManifest.ts`    | Reads the manifest every derivation starts from, parsed through its schema                                                                                                           |
+| `packages/configuration/tsconfig.base.json`                     | Root of the preset chain                                                                                                                                                             |
+| `packages/configuration/tsconfig.build.base.json`               | The excludes of the Vue declaration program                                                                                                                                          |
+| `packages/configuration/src/services/generateExports.ts`        | Writes the barrels, leaving out a package's on-demand directories                                                                                                                    |
+| `packages/configuration/src/services/readExportsGeneration.ts`  | Reads each package's barrel answer off the package: its `.vue` files, then its `.` export                                                                                            |
+| `apps/web/package.json`                                         | Its `dev` script runs the root `build:packages` vp task, replayed from vp's cache when no package changed, before `nuxt dev` starts                                                  |
