@@ -1,9 +1,11 @@
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { readTsdownPackagePaths } from "#src/workspace/packages/readTsdownPackagePaths.test";
+import { SITE_NAME } from "@esposter/shared";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative, resolve, sep } from "node:path";
+import { join, relative, resolve, win32 } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "vite";
 import { assert, describe, expect, onTestFinished, test } from "vitest";
@@ -15,6 +17,14 @@ const readDistDirectory = (packagePath: string) => {
   assert(existsSync(distDirectory), `${packagePath} has no dist, so the build has not run`);
 
   return distDirectory;
+};
+// Matches a built path that holds one of the workspace's folders, as `packages/shared/` does in
+// `…/Esposter/packages/shared/`. A file names the source root it was built from by its own path, so one under a
+// Workspace folder is that root leaked into the output, whatever folder the checkout sits in. A vendored folder named
+// `vendor` or `pnpm` names no workspace folder, so it is not matched
+const hasWorkspacePackageFolder = (path: string, workspaceDirectories: readonly string[]) => {
+  const normalizedPath = `/${path.replaceAll("\\", "/")}/`;
+  return workspaceDirectories.some((directory) => normalizedPath.includes(`/${directory}/`));
 };
 
 /** A package builds one file per module, so a consumer's bundler drops every module an import does not reach. The
@@ -30,25 +40,18 @@ describe("unbundledBarrels", () => {
   // The folders a machine names in a path: a pnpm store on macOS sits under `Library`, and a copy kept from one under
   // `node_modules` is what `vendor` replaces
   const MACHINE_FOLDER_NAMES = new Set(["Library", "node_modules"]);
-  // The checkout's own path is the backstop for a module a build names from the folder its bundle shares, which is the
-  // Home folder once a store is among them. It is matched as neighbouring folder pairs, since one name alone would also
-  // Match a checkout under a folder named like the build's own `vendor` or `pnpm`
-  const CHECKOUT_FOLDER_PAIRS = new Set(
-    REPOSITORY_ROOT.split(sep).flatMap((folder, index, folders) =>
-      index + 1 < folders.length ? [`${folder}${sep}${folders[index + 1]}`] : [],
-    ),
+  // The workspace's own folders that hold a package, `packages/shared` among them. A member at the root, such as
+  // `scripts`, is left out: a bare name matches the `scripts` folder a vendored package carries, and clean output would
+  // Flag it
+  const WORKSPACE_DIRECTORIES = readWorkspacePackageDirectories(REPOSITORY_ROOT).filter((directory) =>
+    directory.includes("/"),
   );
   // Matches the path of a pnpm store, which only the machine that built a file has
   const STORE_PATH_REGEX = /pnpm\/store\/|links\/@\//u;
   const PACKAGE_PATHS = readTsdownPackagePaths();
-  const isMachinePath = (path: string) => {
-    const segments = path.split(sep);
-    return segments.some(
-      (segment, index) =>
-        MACHINE_FOLDER_NAMES.has(segment) ||
-        (index + 1 < segments.length && CHECKOUT_FOLDER_PAIRS.has(`${segment}${sep}${segments[index + 1]}`)),
-    );
-  };
+  const isMachinePath = (path: string) =>
+    path.split(/[\\/]/u).some((segment) => MACHINE_FOLDER_NAMES.has(segment)) ||
+    hasWorkspacePackageFolder(path, WORKSPACE_DIRECTORIES);
 
   const BUNDLE_TIMEOUT_MS = Temporal.Duration.from({ seconds: 60 }).total("milliseconds");
   const DB_SCHEMA_ENTRY = pathToFileURL(resolve(REPOSITORY_ROOT, "packages/db-schema/dist/index.js")).href;
@@ -164,5 +167,26 @@ describe("unbundledBarrels", () => {
     );
 
     expect([...machineFolders, ...storePaths]).toStrictEqual([]);
+  });
+
+  // The signal reads the path alone, so it is held here on fixture paths, which need no build: a checkout under a home
+  // Folder and CI's checkout under the runner's work folder both leak, while a clean entry and a vendored folder do not
+  test.each([
+    [
+      "a checkout under a home folder leaks its source root",
+      win32.join("Users", "a", SITE_NAME, "packages", "shared", "src", "index.js"),
+      true,
+    ],
+    [
+      "CI's checkout under the runner's work folder leaks its source root",
+      "home/runner/work/Esposter/Esposter/packages/shared/src/index.js",
+      true,
+    ],
+    ["a clean build's entry names no workspace folder", "index.js", false],
+    ["a vendored folder named vendor or pnpm names no workspace folder", "vendor/pnpm/x.js", false],
+  ])("%s", (_description, path, isLeaked) => {
+    expect.hasAssertions();
+
+    expect(hasWorkspacePackageFolder(path, WORKSPACE_DIRECTORIES)).toBe(isLeaked);
   });
 });
