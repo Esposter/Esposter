@@ -14,7 +14,13 @@ const emit = defineEmits<{ save: [] }>();
 
 <template>
   <div p-3 flex flex-col gap-3 ui-card>
-    <img :src="previewUrl" :width="size" :height="size" :alt="`A generated image, ${size} by ${size} pixels`" w-full />
+    <NuxtImg
+      :src="previewUrl"
+      :width="size"
+      :height="size"
+      :alt="`A generated image, ${size} by ${size} pixels`"
+      w-full
+    />
     <UiButton :variant="UiButtonVariant.Accent" @click="emit('save')">Save PNG</UiButton>
   </div>
 </template>

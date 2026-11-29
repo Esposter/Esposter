@@ -12,9 +12,9 @@ interface Props {
   pendingBytes: number;
 }
 
+const isOpen = defineModel<boolean>({ default: false });
 const { freeBytes, pendingBytes } = defineProps<Props>();
 const emit = defineEmits<{ confirm: [] }>();
-const isOpen = defineModel<boolean>({ default: false });
 const hasRoom = computed(() => freeBytes >= pendingBytes);
 </script>
 
