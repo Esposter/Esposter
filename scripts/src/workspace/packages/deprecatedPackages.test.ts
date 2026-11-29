@@ -1,9 +1,7 @@
-import { DependencyGroup } from "#src/models/outdatedDependencies/shared/DependencyGroup";
 import { getDeprecatedPackages } from "#src/services/dependencyAdmission/getDeprecatedPackages";
 import { getDirectResolutions } from "#src/services/dependencyAdmission/getDirectResolutions";
-import { getSection } from "#src/services/outdatedDependencies/workspace/getSection";
-import { parseWorkspaceEntries } from "#src/services/outdatedDependencies/workspace/parseWorkspaceEntries";
 import { LOCKFILE_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { readCatalogNames } from "#src/workspace/readCatalogNames.test";
 import { WORKSPACE_FILE } from "@esposter/configuration/constants";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,10 +16,7 @@ describe("deprecatedPackages", () => {
 
     const workspaceYaml = readFileSync(join(REPOSITORY_ROOT, WORKSPACE_FILE), "utf8");
     const lockYaml = readFileSync(LOCKFILE_PATH, "utf8");
-    const catalogNames = parseWorkspaceEntries(
-      DependencyGroup.Catalog,
-      getSection(DependencyGroup.Catalog, workspaceYaml),
-    ).map(({ packageName }) => packageName);
+    const catalogNames = readCatalogNames(workspaceYaml);
     const resolutions = getDirectResolutions(lockYaml);
     const deprecatedPackages = getDeprecatedPackages(lockYaml);
 

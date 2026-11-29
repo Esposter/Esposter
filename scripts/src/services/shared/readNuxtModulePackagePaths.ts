@@ -6,6 +6,4 @@ import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackage
 export const readNuxtModulePackagePaths = (): string[] =>
   readWorkspacePackages(REPOSITORY_ROOT)
     .filter(({ manifest }) => checkIsNuxtModuleManifest(manifest))
-    .map(({ directory, workspaceDirectory }) =>
-      workspaceDirectory ? `${workspaceDirectory}/${directory}` : directory,
-    );
+    .map(({ path }) => path);

@@ -37,10 +37,7 @@ const readHeldNames = (manifest: PackageManifest) =>
 const readPackages = (checkIsKept: (manifest: PackageManifest) => boolean) =>
   readWorkspacePackages(REPOSITORY_ROOT)
     .filter(({ manifest }) => checkIsKept(manifest))
-    .map(({ directory, manifest, workspaceDirectory }) => ({
-      manifest,
-      packagePath: workspaceDirectory ? `${workspaceDirectory}/${directory}` : directory,
-    }));
+    .map(({ manifest, path }) => ({ manifest, packagePath: path }));
 
 /**
  * A private package is built into one artifact, so its `dependencies` are the names its code loads and its

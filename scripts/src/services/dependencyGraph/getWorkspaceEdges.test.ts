@@ -9,9 +9,19 @@ import { describe, expect, test } from "vitest";
 // And only show up as a second dashed curve laid over a solid one the first time someone writes them.
 describe(getWorkspaceEdges, () => {
   const workspacePackages: WorkspacePackage[] = [
-    { directory: "web", manifest: { name: "@esposter/web" }, workspaceDirectory: "apps" },
-    { directory: "configuration", manifest: { name: "@esposter/configuration" }, workspaceDirectory: "packages" },
-    { directory: "shared", manifest: { name: "@esposter/shared" }, workspaceDirectory: "packages" },
+    { directory: "web", manifest: { name: "@esposter/web" }, path: "apps/web", workspaceDirectory: "apps" },
+    {
+      directory: "configuration",
+      manifest: { name: "@esposter/configuration" },
+      path: "packages/configuration",
+      workspaceDirectory: "packages",
+    },
+    {
+      directory: "shared",
+      manifest: { name: "@esposter/shared" },
+      path: "packages/shared",
+      workspaceDirectory: "packages",
+    },
   ];
   const pnpmProjects: PnpmProject[] = [
     {

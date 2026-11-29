@@ -1,5 +1,6 @@
 import { PNPM_ARGS, PNPM_FILE, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
+import { DISTRIBUTION_DIRECTORY } from "@esposter/configuration/constants";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { execFileSync } from "@esposter/shared-node/child-process";
 import { rmSync } from "node:fs";
@@ -74,7 +75,7 @@ test.skipIf(!isBenchable)("build - packages", async ({ bench }) => {
         // `tsdown` cleans `dist` before writing anyway, so this states the starting state rather than creating it —
         // A package that ever turned `clean` off would otherwise be measured incrementally without the report
         // Saying so. The removal is milliseconds against a build of seconds.
-        rmSync(join(directory, "dist"), { force: true, recursive: true });
+        rmSync(join(directory, DISTRIBUTION_DIRECTORY), { force: true, recursive: true });
         runPnpm(["--filter", packageName, "build"]);
       }),
     ),

@@ -8,7 +8,12 @@ const createWorkspacePackage = (
   directory: string,
   workspaceDirectory: string,
   manifest: PackageManifest,
-): WorkspacePackage => ({ directory, manifest, workspaceDirectory });
+): WorkspacePackage => ({
+  directory,
+  manifest,
+  path: workspaceDirectory ? `${workspaceDirectory}/${directory}` : directory,
+  workspaceDirectory,
+});
 
 describe(getBuildDirectories, () => {
   test("builds the workspace packages the scripts package depends on that have a build, and no other", () => {

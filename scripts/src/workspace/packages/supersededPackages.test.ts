@@ -1,9 +1,7 @@
-import { DependencyGroup } from "#src/models/outdatedDependencies/shared/DependencyGroup";
 import { getSupersededCatalogEntries } from "#src/services/dependencyAdmission/getSupersededCatalogEntries";
 import { SupersededPackageMap } from "#src/services/dependencyAdmission/SupersededPackageMap";
-import { getSection } from "#src/services/outdatedDependencies/workspace/getSection";
-import { parseWorkspaceEntries } from "#src/services/outdatedDependencies/workspace/parseWorkspaceEntries";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { readCatalogNames } from "#src/workspace/readCatalogNames.test";
 import { WORKSPACE_FILE } from "@esposter/configuration/constants";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,10 +14,7 @@ describe("supersededPackages", () => {
     expect.hasAssertions();
 
     const workspaceYaml = readFileSync(join(REPOSITORY_ROOT, WORKSPACE_FILE), "utf8");
-    const catalogNames = parseWorkspaceEntries(
-      DependencyGroup.Catalog,
-      getSection(DependencyGroup.Catalog, workspaceYaml),
-    ).map(({ packageName }) => packageName);
+    const catalogNames = readCatalogNames(workspaceYaml);
 
     expect(getSupersededCatalogEntries(catalogNames, SupersededPackageMap)).toStrictEqual([]);
   });

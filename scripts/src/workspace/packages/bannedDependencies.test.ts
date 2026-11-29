@@ -35,7 +35,7 @@ describe("bannedDependencies", () => {
   test("a manifest names a banned dependency", () => {
     expect.hasAssertions();
 
-    expect(getBannedDependencies({ dependencies: { moment: "^2.30.1" } })).toStrictEqual([
+    expect(getBannedDependencies({ dependencies: { moment: "" } })).toStrictEqual([
       {
         mapping: {
           moduleName: "moment",

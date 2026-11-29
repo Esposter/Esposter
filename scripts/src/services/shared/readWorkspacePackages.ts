@@ -21,12 +21,15 @@ export const readWorkspacePackages = (root: string): WorkspacePackage[] => {
     .toSorted()
     .map((packageJsonPath) => {
       const packageDirectory = dirname(packageJsonPath);
+      const directory = basename(packageDirectory);
+      // Empty for a member that sits at the repository root rather than under a workspace directory: there is
+      // No directory to group it by, and the graph draws it outside the clusters rather than inventing one.
+      const workspaceDirectory = relative(root, dirname(packageDirectory));
       return {
-        directory: basename(packageDirectory),
+        directory,
         manifest: parseMachineJson<PackageManifest>(readFileSync(packageJsonPath, "utf8")),
-        // Empty for a member that sits at the repository root rather than under a workspace directory: there is
-        // No directory to group it by, and the graph draws it outside the clusters rather than inventing one.
-        workspaceDirectory: relative(root, dirname(packageDirectory)),
+        path: workspaceDirectory ? `${workspaceDirectory}/${directory}` : directory,
+        workspaceDirectory,
       };
     });
 };

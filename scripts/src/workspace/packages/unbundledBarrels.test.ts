@@ -1,7 +1,9 @@
+import { NODE_MODULES_DIRECTORY } from "#src/services/dependencies/score/constants";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { readTsdownPackagePaths } from "#src/workspace/packages/readTsdownPackagePaths.test";
+import { DISTRIBUTION_DIRECTORY } from "@esposter/configuration/constants";
 import { SITE_NAME } from "@esposter/shared";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,7 +15,7 @@ import { assert, describe, expect, onTestFinished, test } from "vitest";
 // A package that builds has its `dist` once the build has run, which CI's coverage job waits for.
 // A missing one is a build that did not run, and it fails here rather than passing over the package
 const readDistDirectory = (packagePath: string) => {
-  const distDirectory = resolve(REPOSITORY_ROOT, packagePath, "dist");
+  const distDirectory = resolve(REPOSITORY_ROOT, packagePath, DISTRIBUTION_DIRECTORY);
   assert(existsSync(distDirectory), `${packagePath} has no dist, so the build has not run`);
 
   return distDirectory;
@@ -39,7 +41,7 @@ describe("unbundledBarrels", () => {
   const PEER_SUFFIX_FOLDER_REGEX = /^@?[^@]+@[^_]+_/u;
   // The folders a machine names in a path: a pnpm store on macOS sits under `Library`, and a copy kept from one under
   // `node_modules` is what `vendor` replaces
-  const MACHINE_FOLDER_NAMES = new Set(["Library", "node_modules"]);
+  const MACHINE_FOLDER_NAMES = new Set(["Library", NODE_MODULES_DIRECTORY]);
   // The workspace's own folders that hold a package, `packages/shared` among them. A member at the root, such as
   // `scripts`, is left out: a bare name matches the `scripts` folder a vendored package carries, and clean output would
   // Flag it
@@ -179,7 +181,7 @@ describe("unbundledBarrels", () => {
     ],
     [
       "CI's checkout under the runner's work folder leaks its source root",
-      "home/runner/work/Esposter/Esposter/packages/shared/src/index.js",
+      `home/runner/work/${SITE_NAME}/${SITE_NAME}/packages/shared/src/index.js`,
       true,
     ],
     ["a clean build's entry names no workspace folder", "index.js", false],

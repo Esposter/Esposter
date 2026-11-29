@@ -11,12 +11,7 @@ import { describe, expect, test } from "vitest";
  * them reads as complete from either file alone, so both are held to the one list pnpm reads.
  */
 describe("packageInventories", () => {
-  const workspacePackages = readWorkspacePackages(REPOSITORY_ROOT).map(
-    ({ directory, manifest, workspaceDirectory }) => ({
-      manifest,
-      path: workspaceDirectory ? `${workspaceDirectory}/${directory}` : directory,
-    }),
-  );
+  const workspacePackages = readWorkspacePackages(REPOSITORY_ROOT);
 
   test.each([AGENTS_FILE, README_FILE])("%s names every workspace member", (filename) => {
     expect.hasAssertions();

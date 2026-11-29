@@ -1,4 +1,5 @@
 import { getImporterVersions } from "#src/services/outdatedDependencies/lock/getImporterVersions";
+import { readLockfileTree } from "#src/services/outdatedDependencies/lock/readLockfileTree";
 import { describe, expect, test } from "vitest";
 
 describe(getImporterVersions, () => {
@@ -18,6 +19,6 @@ describe(getImporterVersions, () => {
       "",
     ].join("\n");
 
-    expect(getImporterVersions(lockYaml, ".")).toStrictEqual(new Map([["foo", "1.2.3"]]));
+    expect(getImporterVersions(readLockfileTree(lockYaml), ".")).toStrictEqual(new Map([["foo", "1.2.3"]]));
   });
 });

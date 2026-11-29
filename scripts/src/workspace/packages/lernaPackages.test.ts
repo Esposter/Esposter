@@ -1,4 +1,5 @@
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { LERNA_FILE } from "#src/services/package/new/constants";
+import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { parseWorkspacePackageGlobs } from "@esposter/configuration";
@@ -16,13 +17,11 @@ import { describe, expect, test } from "vitest";
  * trusted, against the one file pnpm actually reads.
  */
 describe("lernaPackages", () => {
-  const LERNA_FILENAME = "lerna.json";
-
   test("declare every workspace glob pnpm does", () => {
     expect.hasAssertions();
 
     const { packages } = parseMachineJson<{ packages: string[] }>(
-      readFileSync(resolve(REPOSITORY_ROOT, LERNA_FILENAME), "utf8"),
+      readFileSync(resolve(REPOSITORY_ROOT, LERNA_FILE), "utf8"),
     );
 
     expect(packages).toStrictEqual(
@@ -36,12 +35,12 @@ describe("lernaPackages", () => {
     expect.hasAssertions();
 
     const { version } = parseMachineJson<{ version: string }>(
-      readFileSync(resolve(REPOSITORY_ROOT, LERNA_FILENAME), "utf8"),
+      readFileSync(resolve(REPOSITORY_ROOT, LERNA_FILE), "utf8"),
     );
     const offVersionDirectories = readWorkspacePackageDirectories(REPOSITORY_ROOT).filter(
       (packageDirectory) =>
         parseMachineJson<{ version: string }>(
-          readFileSync(resolve(REPOSITORY_ROOT, packageDirectory, "package.json"), "utf8"),
+          readFileSync(resolve(REPOSITORY_ROOT, packageDirectory, PACKAGE_JSON_FILENAME), "utf8"),
         ).version !== version,
     );
 
