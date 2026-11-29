@@ -37,6 +37,7 @@ A copy an outside reader must hold is not removed. Each keeps the test that hold
 - **Committed records** held to a fresh build — `bundle-sizes.md` and the `*.bench.md` reports (`bundleSizes.test.ts`, `benchArtifacts.test.ts`).
 - **Judgement lists**, where the words are the decision and not a copy: the noise keywords, the counted nouns, and the superseded-package map, which npm does not mark (`packageKeywords.test.ts`, `preciseCounts.test.ts`, `supersededPackages.test.ts`).
 - **Detectors** of restated copies enforce this rule rather than restate it: `restatedGameColours`, `restatedPointers`, `toolchainVersionRestatements`, `duplicateProse` and `duplicateCode`.
+- **A seeded generator written into three published packages.** Mulberry32 is written out in `packages/image-diffusion/src/sampler/createSeededRandom.ts`, `packages/genshin-engine/src/random/createSeededRandom.ts` and `packages/vue-survey-engine-headless/src/services/createSeededRandom.ts`. Each package is published alone, so one shared home would make each depend on a new published package for five lines, which the admission test does not hold (`openspec/specs/architecture/dependency-admission/design.md`, "The admission test"). No copy has to match another, since each package's seeds are its own, so none needs an enforcer.
 
 ## Open findings
 
