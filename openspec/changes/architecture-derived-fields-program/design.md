@@ -176,7 +176,7 @@ The read is public and rate-limited, so its answer is a public answer, and it is
 - It answers only the tables `DERIVED_FIELDS_TABLE_NAMES` lists, and its input refuses any other name.
 - It answers a row only while the row is live. A public read of a post answers no removed post, so the read answers none either. A write asks for a removed row with `includeRemoved` when its batch reads a row it touched, since its answer carries the counts the batch left, and a removal is such a write.
 - A table joins that list only when its derived values are as public as the rows its public read returns. Post counts join, because `readPost` and `readPosts` are public and carry the counts of each live post they answer.
-- A table whose rows are scoped to a caller never joins. A room's mention counts and a user's storage are read by their own guarded procedures, `userToRoom.readMyUsersToRooms` and `storage.readUsage`, which answer only the caller's rows. They reach a client in those reads, on the owner's socket where the server pushes them, or in the answer of a write that changes them.
+- A table whose rows are scoped to a caller never joins, so its values reach a client through that caller's own guarded reads and never through a public one. A room's mention counts and a user's storage are the two today.
 
 ## The client
 

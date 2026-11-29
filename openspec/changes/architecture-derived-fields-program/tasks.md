@@ -17,4 +17,4 @@ This program's work is its four changes, in order. Each change's own tasks name 
 
 ## 4. Closing
 
-- [ ] 4.1 Archive each change as it ships, and rewrite the capability design as built in `specs/architecture/derived-fields`. Verified by `pnpm exec openspec archive <id> --yes` succeeding for each change in turn.
+- [x] 4.1 Archive each change as it ships, and rewrite the capability design as built in `specs/architecture/derived-fields`. Verified by `pnpm exec openspec archive <id> --yes` succeeding for each change in turn.

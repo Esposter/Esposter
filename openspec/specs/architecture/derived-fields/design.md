@@ -20,7 +20,7 @@ flowchart LR
   S --> U["Displayed value"]
 ```
 
-A vote shows its count at once and settles on the server's answer. A refusal drops the prediction and reads the value back.
+The sequence below follows one vote from the press to its settlement, including the refused path.
 
 ```mermaid
 sequenceDiagram
@@ -143,7 +143,7 @@ The predictor runs inside the overlay write. For each row the write sets, it com
 
 An answer applies through `takeCounts` and settles its prediction. A refused write drops its prediction and reads the value back.
 
-Once every write issued against a held state has settled, each held derived value equals the server's value at its version. While a write is pending, a read may already include its effect, so the value shows that effect twice until the write settles, and the answer and the read back settle it.
+When every write issued against a held state has settled, the held values match the server's values at their versions. Until then a read can carry a pending write's effect, which a viewer may see counted twice, and the write's answer or its read back removes the double count.
 
 A patch to a derived key is refused at runtime by the overlay. The overlay's table reports each table's derived names, and a patch that gives a derived key a value other than the held one is refused, while one that copies the held value passes. Drafts omit the derived keys, and each overlay row type carries them readonly.
 
