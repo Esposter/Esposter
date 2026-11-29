@@ -22,7 +22,7 @@ Deeper operational reference lives beside the code in `apps/infra/docs/` (the Cl
 - **Typed decisions** — issue triage runs on a typed-decision model rather than a session. → [Typed decisions](typed-decisions/design.md)
 - **Branch namespaces** — a branch's name is the whole convention for who may create and push it, enforced by rulesets. → [Branch namespaces](branch-namespaces/design.md)
 - **Every GitHub default declared** — the repository's Actions surface lives in the provider beside its refs, and CodeQL scans `main`. → [Pulumi layout](pulumi-layout/design.md)
-- **Claude interface** — a persona plugin and spoken replies for one workspace package; the desktop stage stays two proposals behind a gate of use. → [Claude interface](claude-interface/README.md)
+- **Claude interface** — a persona plugin and spoken replies for one workspace package; the desktop stage is rejected ([persona desktop stage](../../rejected/infra/persona-desktop-stage/design.md)). → [Claude interface](claude-interface/README.md)
 - **Genshin mods** — the mods and the delegation guard run on the function hooks, so nothing is written into the person's settings. → [Genshin mods](claude-interface/genshin-mods/README.md)
 - **Agent console retirement** — the console's code, specs and ideas are removed and the host package is unpublished from npm; the executable stays on the releases that carried it. → [Agent console](../../rejected/infra/agent-console/design.md)
 - **Pulumi preview in CI** — every push to `ai/queue` that touches `apps/infra` previews the plan against the prod stack, its cloud credentials read from the secrets environment rather than stored in the repository. → [Pulumi infrastructure](../../../.agents/skills/pulumi-infra/SKILL.md)

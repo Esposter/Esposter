@@ -14,47 +14,49 @@ Esbabbler is Esposter's messaging module: a Discord-like experience with rooms, 
 
 ## Pages
 
-| Page                                                                 | Covers                                                             |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [messaging](messaging/design.md)                                     | Message storage, send flow, message types, real-time fan-out       |
-| [message list rendering](message-list-rendering/design.md)           | Per-item weight budget, single-instance menu/dialogs, emoji index  |
-| [message list scrolling](message-list-scrolling/design.md)           | Present detection, jump-to-present, newer-page anchor compensation |
-| [emoji](emoji/design.md)                                             | One emoji index — picker, reactions, `:` autocomplete, tones       |
-| [custom emoji](custom-emoji/design.md)                               | Per-room uploads — count cap, id-keyed tag, content node           |
-| [file & media](file-media/design.md)                                 | Image thumbnails, per-room attachment limits, attachment browsing  |
-| [code viewer](code-viewer/design.md)                                 | Read-only code attachments, grammar by filename, the app's theme   |
-| [spoilers](spoilers/design.md)                                       | Text and attachment spoilers, hidden until a reader reveals them   |
-| [message search](message-search/design.md)                           | Right-sidebar search — filter chips, free text, search history     |
-| [friends and DMs](friends-and-dms/design.md)                         | Friend requests, blocking, 1:1 and group direct messages           |
-| [RBAC](rbac/design.md)                                               | Roles, permission bitfield, hierarchy, procedure guards            |
-| [member permission overrides](member-permission-overrides/design.md) | One member's allow and deny bits, folded into their permissions    |
-| [moderation](moderation/design.md)                                   | Admin actions, word filter, bans/timeouts, audit log               |
-| [automod actions](automod-actions/design.md)                         | Word-filter reject/warn/timeout actions via the admin machinery    |
-| [moderator notes](moderator-notes/design.md)                         | Private, append-only per-member moderator notes                    |
-| [threads](threads/design.md)                                         | Thread pane, its composer, thread calls, split view, thread route  |
-| [thread follows](thread-follows/design.md)                           | Follow threads, notify-on-reply, Followed Threads drawer           |
-| [invites](invites/design.md)                                         | Invite links with expiry and max-use options                       |
-| [display names](display-names/design.md)                             | Per-room display names and resolution                              |
-| [mention badges](mention-badges/design.md)                           | Mention-only unread counts in the room sidebar                     |
-| [profiles and presence](profiles-and-presence/design.md)             | Profile card/editing and Online/Idle/DND/Offline presence          |
-| [calls](calls/README.md)                                             | RealtimeKit sessions, membership boundary, knock lobby             |
-| [call view](calls/call-view/design.md)                               | Call surface, prejoin/ready room, tiles, control bar               |
-| [screen share](calls/screenshare/design.md)                          | Screen-share tracks, presenter layout, moderation                  |
-| [picture-in-picture](calls/picture-in-picture/design.md)             | Document PiP pop-out of the active call                            |
-| [per-user volume](calls/per-user-volume/design.md)                   | Per-participant in-call volume slider (client-only)                |
-| [user settings](settings/design.md)                                  | Message-scoped user settings dialog + `userSettingsInMessage`      |
-| [room settings](room-settings/design.md)                             | Room settings dialog — Discord categories + permission gating      |
-| [room UI](room-ui/design.md)                                         | Room-shell polish — member grouping, resizable sidebars, density   |
-| [voice & video settings](voice-video/design.md)                      | Voice & Video panel and live RealtimeKit application               |
-| [push-to-talk](push-to-talk/design.md)                               | Hold-to-talk keybind, mic gate, release delay                      |
-| [push notifications](push-notifications/design.md)                   | Web push delivery and recipient filtering                          |
-| [slash commands](slash-commands/design.md)                           | `/command` registry, picker, execution model                       |
-| [scheduled messages](scheduled-messages/design.md)                   | `/remind` + `/schedule` jobs and the room object alarm             |
-| [drafts & sent](drafts-and-sent/design.md)                           | Cross-room Drafts / Scheduled / Sent view                          |
-| [offline cache](offline-cache/design.md)                             | IndexedDB offline mirror of Pinia state                            |
-| [webhooks](webhooks/design.md)                                       | Inbound webhooks and their app-user bot identities                 |
-| [deferred](../../deferred/esbabbler/)                                | Ideas deferred, each with a revisit trigger                        |
-| [rejected](../../rejected/esbabbler/)                                | Ideas decided against                                              |
+| Page                                                                 | Covers                                                                                                                    |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [messaging](messaging/design.md)                                     | Message storage, send flow, message types, real-time fan-out                                                              |
+| [message list rendering](message-list-rendering/design.md)           | Per-item weight budget, single-instance menu/dialogs, emoji index                                                         |
+| [message list scrolling](message-list-scrolling/design.md)           | Present detection, jump-to-present, newer-page anchor compensation                                                        |
+| [emoji](emoji/design.md)                                             | One emoji index — picker, reactions, `:` autocomplete, tones                                                              |
+| [custom emoji](custom-emoji/design.md)                               | Per-room uploads — count cap, id-keyed tag, content node                                                                  |
+| [file & media](file-media/design.md)                                 | Image thumbnails, per-room attachment limits, attachment browsing                                                         |
+| [code viewer](code-viewer/design.md)                                 | Read-only code attachments, grammar by filename, the app's theme                                                          |
+| [spoilers](spoilers/design.md)                                       | Text and attachment spoilers, hidden until a reader reveals them                                                          |
+| [message search](message-search/design.md)                           | Right-sidebar search — filter chips, free text, search history                                                            |
+| [friends and DMs](friends-and-dms/design.md)                         | Friend requests, blocking, 1:1 and group direct messages                                                                  |
+| [RBAC](rbac/design.md)                                               | Roles, permission bitfield, hierarchy, procedure guards                                                                   |
+| [member permission overrides](member-permission-overrides/design.md) | One member's allow and deny bits, folded into their permissions                                                           |
+| [moderation](moderation/design.md)                                   | Admin actions, word filter, bans/timeouts, audit log                                                                      |
+| [automod actions](automod-actions/design.md)                         | Word-filter reject/warn/timeout actions via the admin machinery                                                           |
+| [moderator notes](moderator-notes/design.md)                         | Private, append-only per-member moderator notes                                                                           |
+| [threads](threads/design.md)                                         | Thread pane, its composer, thread calls, split view, thread route                                                         |
+| [thread follows](thread-follows/design.md)                           | Follow threads, notify-on-reply, Followed Threads drawer                                                                  |
+| [invites](invites/design.md)                                         | Invite links with expiry and max-use options                                                                              |
+| [display names](display-names/design.md)                             | Per-room display names and resolution                                                                                     |
+| [mention badges](mention-badges/design.md)                           | Mention-only unread counts in the room sidebar                                                                            |
+| [profiles and presence](profiles-and-presence/design.md)             | Profile card/editing and Online/Idle/DND/Offline presence                                                                 |
+| [calls](calls/README.md)                                             | RealtimeKit sessions, membership boundary, knock lobby                                                                    |
+| [call view](calls/call-view/design.md)                               | Call surface, prejoin/ready room, tiles, control bar                                                                      |
+| [screen share](calls/screenshare/design.md)                          | Screen-share tracks, presenter layout, moderation                                                                         |
+| [picture-in-picture](calls/picture-in-picture/design.md)             | Document PiP pop-out of the active call                                                                                   |
+| [per-user volume](calls/per-user-volume/design.md)                   | Per-participant in-call volume slider (client-only)                                                                       |
+| [virtual backgrounds](calls/virtual-backgrounds/design.md)           | Camera backgrounds the media pipeline composites behind you: the bundled presets and up to `MAX_CALL_BACKGROUNDS` uploads |
+| [blocked call audio](calls/blocked-audio/design.md)                  | Call audio a browser blocks until the reader makes a gesture                                                              |
+| [user settings](settings/design.md)                                  | Message-scoped user settings dialog + `userSettingsInMessage`                                                             |
+| [room settings](room-settings/design.md)                             | Room settings dialog — Discord categories + permission gating                                                             |
+| [room UI](room-ui/design.md)                                         | Room-shell polish — member grouping, resizable sidebars, density                                                          |
+| [voice & video settings](voice-video/design.md)                      | Voice & Video panel and live RealtimeKit application                                                                      |
+| [push-to-talk](push-to-talk/design.md)                               | Hold-to-talk keybind, mic gate, release delay                                                                             |
+| [push notifications](push-notifications/design.md)                   | Web push delivery and recipient filtering                                                                                 |
+| [slash commands](slash-commands/design.md)                           | `/command` registry, picker, execution model                                                                              |
+| [scheduled messages](scheduled-messages/design.md)                   | `/remind` + `/schedule` jobs and the room object alarm                                                                    |
+| [drafts & sent](drafts-and-sent/design.md)                           | Cross-room Drafts / Scheduled / Sent view                                                                                 |
+| [offline cache](offline-cache/design.md)                             | IndexedDB offline mirror of Pinia state                                                                                   |
+| [webhooks](webhooks/design.md)                                       | Inbound webhooks and their app-user bot identities                                                                        |
+| [deferred](../../deferred/esbabbler/)                                | Ideas deferred, each with a revisit trigger                                                                               |
+| [rejected](../../rejected/esbabbler/)                                | Ideas decided against                                                                                                     |
 
 ## Shipped log
 

@@ -17,10 +17,9 @@ Claude Code loads **mods**: plugins whose hooks are a TypeScript module the engi
 
 ## How to use it
 
-A checkout enables the plugin at project scope through `.agents/settings.json`, beside the persona, so a clone opened in Claude Code has it once the person trusts the repository. Anyone else installs it from the repository's marketplace:
+A checkout enables the plugin at project scope through `.agents/settings.json`, beside the persona, so a clone opened in Claude Code has it once the person trusts the repository. Anyone else installs it from the repository's marketplace, which [persona-plugin](../persona-plugin/README.md) adds:
 
 ```bash
-claude plugin marketplace add Esposter/Esposter
 claude plugin install genshin-mods@esposter
 ```
 
