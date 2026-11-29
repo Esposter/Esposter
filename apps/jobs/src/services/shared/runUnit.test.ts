@@ -57,9 +57,9 @@ describe(runUnit, () => {
     await expect(
       runUnit(async () => {
         await getDb().update(usersInAuth).set({ name: "a" }).where(eq(usersInAuth.id, userId));
-        throw new Error("a");
+        throw new Error(" ");
       }),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: a]`);
+    ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
 
     expect(getMockPublishedTopics()).toContain(authTableTopic);
   });

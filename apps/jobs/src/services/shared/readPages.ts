@@ -1,4 +1,4 @@
-/* oxlint-disable no-await-in-loop -- Bounded concurrency: one page of a list is read at a time, each from the last
+/* oxlint-disable no-await-in-loop -- Pagination: one page of a list is read at a time, each from the last
    item of the page before it */
 // Each page of a keyed read, from the start of its list to the end. A page is asked for from the last item of the one
 // Before It, and a page shorter than the limit is the last one, so an item is never read twice and none is skipped. A
