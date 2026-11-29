@@ -1,10 +1,10 @@
 import { mkdtempSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe } from "vitest";
+import { afterEach, beforeEach } from "vitest";
 
 // A temporary root each test writes into, removed after it. Registers its hooks itself, so it must be called at the top
-// of the suite, before the suite's own hooks. Returns a getter for the root, since each test gets its own
+// Of the suite, before the suite's own hooks. Returns a getter for the root, since each test gets its own
 export const setupTemporaryRoot = (prefix: string): (() => string) => {
   let root: string;
 
@@ -18,5 +18,3 @@ export const setupTemporaryRoot = (prefix: string): (() => string) => {
 
   return () => root;
 };
-
-describe.todo("setupTemporaryRoot");
