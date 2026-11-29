@@ -15,6 +15,7 @@ describe(useUserToRoomStore, () => {
   const roomId = v7();
   const displayName = "displayName";
   const userToRoom = createUserToRoom({ roomId, userId });
+  const mentionedUserToRoom = createUserToRoom({ mentionCount: 1, roomId, userId });
   setupSession(userId);
 
   // The viewer's row takes the field at once, and the server's row holds once it answers
@@ -106,5 +107,46 @@ describe(useUserToRoomStore, () => {
 
     expect(getMyUserToRoom(roomId)?.displayName).toBe(userToRoom.displayName);
     expect(alerts.value).toHaveLength(1);
+  });
+
+  // The viewer's mention count reads zero at once, before the server answers the clear
+  test("opening a room shows its mention count at zero at once", async () => {
+    expect.hasAssertions();
+
+    const { promise: isAnswered, resolve: answer } = Promise.withResolvers<void>();
+    trpcMsw.userToRoom.clearMentionCount.mutation(async () => {
+      await isAnswered;
+    });
+    const userToRoomStore = useUserToRoomStore();
+    const { arriveUserToRooms, clearMentionCount, getMyUserToRoom } = userToRoomStore;
+    arriveUserToRooms([mentionedUserToRoom]);
+    clearMentionCount(roomId);
+
+    expect(getMyUserToRoom(roomId)?.mentionCount).toBe(0);
+
+    answer();
+    await flushPromises();
+  });
+
+  // The zero is read before the refusal, so the restore is a change back to the held count and not an unchanged one
+  test("a refused clear restores the held mention count", async () => {
+    expect.hasAssertions();
+
+    const { promise: isRefused, resolve: refuse } = Promise.withResolvers<void>();
+    trpcMsw.userToRoom.clearMentionCount.mutation(async () => {
+      await isRefused;
+      throw TEST_TRPC_ERROR;
+    });
+    const userToRoomStore = useUserToRoomStore();
+    const { arriveUserToRooms, clearMentionCount, getMyUserToRoom } = userToRoomStore;
+    arriveUserToRooms([mentionedUserToRoom]);
+    clearMentionCount(roomId);
+
+    expect(getMyUserToRoom(roomId)?.mentionCount).toBe(0);
+
+    refuse();
+    await flushPromises();
+
+    expect(getMyUserToRoom(roomId)?.mentionCount).toBe(mentionedUserToRoom.mentionCount);
   });
 });

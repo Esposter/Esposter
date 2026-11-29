@@ -3,6 +3,7 @@ import type { CursorPaginationSlice } from "#src/models/pagination/cursor/Cursor
 import type { UserToRoomInMessage } from "@esposter/db-schema";
 
 import { userToRoomTable } from "#src/services/message/userToRoom/constants";
+import { getUserToRoomAssignedEntry } from "#src/services/message/userToRoom/getUserToRoomAssignedEntry";
 import { getUserToRoomPatchEntry } from "#src/services/message/userToRoom/getUserToRoomPatchEntry";
 import { collectRowVersions } from "#src/services/realtime/collectRowVersions";
 import { checkIsVersioned } from "#src/services/shared/overlay/checkIsVersioned";
@@ -77,6 +78,25 @@ export const useUserToRoomStore = defineStore("message/room/userToRoom", () => {
       },
     );
   };
+  // The viewer's mention count is cleared by an assigned value its write states, so it reads zero at once. A refused
+  // Clear drops the entry, and the held count shows again
+  const clearMentionCount = (roomId: UserToRoomInMessage["roomId"]) => {
+    writeOptimistic(
+      async () => {
+        const { rowVersions } = await collectRowVersions(() => $trpc.userToRoom.clearMentionCount.mutate({ roomId }));
+        return { arrivals: [], confirmed: createHeaderConfirmations([userToRoomTable], rowVersions) };
+      },
+      { entry: getUserToRoomAssignedEntry(userId.value, roomId, { mentionCount: 0 }), onError: createErrorAlert },
+    );
+  };
 
-  return { arriveUserToRooms, getMyUserToRoom, getSlice, markMyUserToRoomsLoaded, myUserToRoom, updateUserToRoom };
+  return {
+    arriveUserToRooms,
+    clearMentionCount,
+    getMyUserToRoom,
+    getSlice,
+    markMyUserToRoomsLoaded,
+    myUserToRoom,
+    updateUserToRoom,
+  };
 });

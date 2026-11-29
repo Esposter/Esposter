@@ -13,7 +13,7 @@
 ## 2. Mentions
 
 - [x] 2.1 Enqueue a reconcile for a room when its mention count update fails after the message is written, and have the reconcile recount the mention counts and the last message time from the messages. Write the tests first, holding "A failed mention write enqueues a reconcile for its room", "A reconcile recounts the mention count and the last message time from the messages of the room" and "A burst of failed mention writes queues one reconcile for the room", and see them fail before the reconcile exists. Verified by the reconcile handler's test passing under `pnpm -C apps/jobs exec vitest run`.
-- [ ] 2.2 Clear the reader's mention count to zero when the room is read. The reset is an assigned entry its write states, so the predictor shows zero at once and a refusal restores the held count; it is not a patch, so the overlay's refusal does not apply. Write the store tests first, holding "Opening a room shows its mention count at zero at once" and "A refused clear restores the held mention count", and see them fail first. Verified by `pnpm test app/store/message --run` from `apps/web` passing.
+- [x] 2.2 Clear the reader's mention count to zero when the room is read. The reset is an assigned entry its write states, so the predictor shows zero at once and a refusal restores the held count; it is not a patch, so the overlay's refusal does not apply. Write the store tests first, holding "Opening a room shows its mention count at zero at once" and "A refused clear restores the held mention count", and see them fail first. Verified by `pnpm test app/store/message --run` from `apps/web` passing.
 
 ## 3. Answer-only values
 

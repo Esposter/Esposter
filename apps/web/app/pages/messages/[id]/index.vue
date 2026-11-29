@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { PageMarkType } from "#shared/models/app/PageMarkType";
 import { checkIsUuidRouteId } from "#src/services/router/checkIsUuidRouteId";
+import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 
 definePageMeta({ middleware: "auth", validate: checkIsUuidRouteId });
 
@@ -12,14 +13,13 @@ usePageMark(() => ({ id: roomId, type: PageMarkType.Room }));
 useNavigateFromRemovedRoom();
 // Marking the room read is a write nothing on the page waits for, so it is sent without holding up the render
 const { executeBackgroundMutation } = useMutation();
-executeBackgroundMutation(
-  () =>
-    Promise.all([
-      $trpc.userToRoom.updateUserToRoom.mutate({ lastReadAt: new Date(), roomId }),
-      $trpc.userToRoom.clearMentionCount.mutate({ roomId }),
-    ]),
-  { key: roomId },
-);
+executeBackgroundMutation(() => $trpc.userToRoom.updateUserToRoom.mutate({ lastReadAt: new Date(), roomId }), {
+  key: roomId,
+});
+// The mention count clears as a store write, which applies at once, so the zero shows on this render
+const userToRoomStore = useUserToRoomStore();
+const { clearMentionCount } = userToRoomStore;
+clearMentionCount(roomId);
 </script>
 
 <template>
