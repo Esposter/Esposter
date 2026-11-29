@@ -29,6 +29,8 @@ export const MAX_BUFFER_BYTES: number = 256 * MEBIBYTE;
 // Command. A formatter, a barrel generator or a git call answers in seconds, so one still running at this bound has
 // Stalled: a script that waits on it forever gives no way to tell a hang from a slow check
 export const CHILD_PROCESS_TIMEOUT_MS: number = Temporal.Duration.from({ minutes: 5 }).total("milliseconds");
+// The status `git grep` exits with when nothing matched, which is an answer to read rather than a failure
+export const GIT_GREP_NO_MATCH_STATUS: number = 1;
 
 // Every script reads and writes against the repository rather than against `scripts/`. A `..` chain is what this
 // Was, and it is wrong the first time the file counting it moves a directory. The walk-up to the manifest survives

@@ -1,6 +1,5 @@
 import { findOverWidthCommentLines } from "#src/services/oxlint/comments/findOverWidthCommentLines";
-import { getNonEmptyLines } from "#src/services/shared/getNonEmptyLines";
-import { runGit } from "#src/services/shared/runGit";
+import { readGitGrepLines } from "#src/services/shared/readGitGrepLines";
 import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
 import { describe, expect, test } from "vitest";
 
@@ -23,7 +22,7 @@ describe("templateCommentWidths", () => {
     expect.hasAssertions();
 
     expect(
-      getNonEmptyLines(runGit(["grep", "-l", "-F", "<!--", "--", "*.vue"])).flatMap((file) =>
+      readGitGrepLines(["-l", "-F", "<!--", "--", "*.vue"]).flatMap((file) =>
         findTemplateOverWidthLines(readRepositoryFile(file)).map((line) => `${file}:${line}`),
       ),
     ).toStrictEqual([]);

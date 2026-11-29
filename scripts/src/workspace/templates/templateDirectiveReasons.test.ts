@@ -1,6 +1,5 @@
 import { DIRECTIVE_REASON_REGEX } from "#src/services/oxlint/comments/constants";
-import { getNonEmptyLines } from "#src/services/shared/getNonEmptyLines";
-import { runGit } from "#src/services/shared/runGit";
+import { readGitGrepLines } from "#src/services/shared/readGitGrepLines";
 import { describe, expect, test } from "vitest";
 
 // The template half of oxlint's `comments/require-directive-reason`, which reads no template (the `formatting` skill),
@@ -13,12 +12,10 @@ describe("templateDirectiveReasons", () => {
     expect.hasAssertions();
 
     expect(
-      getNonEmptyLines(runGit(["grep", "-n", "-E", String.raw`<!--\s*oxlint-disable`, "--", "*.vue"])).filter(
-        (grepLine) => {
-          const match = DIRECTIVE_COMMENT_REGEX.exec(grepLine);
-          return match !== null && !DIRECTIVE_REASON_REGEX.test(` ${match.groups?.body ?? ""} `);
-        },
-      ),
+      readGitGrepLines(["-n", "-E", String.raw`<!--\s*oxlint-disable`, "--", "*.vue"]).filter((grepLine) => {
+        const match = DIRECTIVE_COMMENT_REGEX.exec(grepLine);
+        return match !== null && !DIRECTIVE_REASON_REGEX.test(` ${match.groups?.body ?? ""} `);
+      }),
     ).toStrictEqual([]);
   });
 });
