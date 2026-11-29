@@ -47,14 +47,14 @@ const numberRows = computed(() => {
 <template>
   <section p-4 flex flex-col gap-2 ui-frame>
     <h3 ui-title>{{ card.title }}</h3>
-    <p text-sm text-muted>{{ card.answeredCount }} {{ pluralize("response", card.answeredCount) }}</p>
+    <p ui-lede text-muted>{{ card.answeredCount }} {{ pluralize("response", card.answeredCount) }}</p>
     <template v-if="card.type === SurveySummaryCardType.Choice && chart">
       <p v-if="card.average !== undefined">Average {{ NUMBER_FORMATTER.format(card.average) }}</p>
       <StyledApexChart :options="chart.options" :series="chart.series" type="bar" />
     </template>
     <dl v-else-if="card.type === SurveySummaryCardType.Number" flex flex-wrap gap-6>
       <div v-for="[term, value] of numberRows" :key="term">
-        <dt text-sm text-muted>{{ term }}</dt>
+        <dt text-muted>{{ term }}</dt>
         <dd>{{ NUMBER_FORMATTER.format(value) }}</dd>
       </div>
     </dl>
