@@ -1,7 +1,7 @@
+import type { LoraMatrices } from "#src/models/LoraMatrices";
+
 // A denoiser slot's inputs: its down and up matrices, and the scale they are applied at
-export interface LoraSlotFill {
-  down: Float32Array;
+export interface LoraSlotFill extends LoraMatrices {
   scale: number;
   slotName: string;
-  up: Float32Array;
 }
