@@ -5,6 +5,7 @@ import { createRoomMessage } from "#src/services/shared/createRoomMessage.test";
 import { getBucket } from "#src/services/storage/getBucket";
 import { seedBlob } from "#src/services/storage/seedBlob.test";
 import { getDataExportBlobName } from "#src/services/user/getDataExportBlobName";
+import { seedAccountBlobs } from "#src/services/user/seedAccountBlobs.test";
 import { getContentBlobName, getFileBlobNames, writeJsonBlob } from "@esposter/db";
 import { createMockDb } from "@esposter/db-mock";
 import {
@@ -22,8 +23,6 @@ import {
   friendsInSocial,
   getResourceFileBlobName,
   getRoomEmojiBlobName,
-  getSaveBlobName,
-  getUserProfileImageBlobName,
   likesInPost,
   moderationLogsInMessage,
   postsInPost,
@@ -121,10 +120,7 @@ describe(exportUserDataHandler, () => {
     await seedBlob(StorageBucket.ResourceAssets, getResourceFileBlobName(resource.id, assetHash));
 
     // The account's profile image, a call background, its save, and a moderation record naming it as the target
-    await seedBlob(StorageBucket.PublicUserAssets, getUserProfileImageBlobName(userId));
-    await seedBlob(StorageBucket.UserAssets, `${userId}/CallBackground/0`);
-    const genshinAssetsBucket = getBucket(StorageBucket.GenshinAssets);
-    await writeJsonBlob(genshinAssetsBucket, getSaveBlobName(userId), content);
+    await seedAccountBlobs(userId, content);
     await mockDb
       .insert(moderationLogsInMessage)
       .values({ actorUserId: otherUserId, roomId: room.id, targetUserId: userId, type: AdminActionType.Warn });

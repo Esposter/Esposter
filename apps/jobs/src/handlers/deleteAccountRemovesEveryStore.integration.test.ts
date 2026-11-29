@@ -6,6 +6,7 @@ import { createRoomMessage } from "#src/services/shared/createRoomMessage.test";
 import { getBucket } from "#src/services/storage/getBucket";
 import { readBlobNames } from "#src/services/storage/readBlobNames.test";
 import { seedBlob } from "#src/services/storage/seedBlob.test";
+import { seedAccountBlobs } from "#src/services/user/seedAccountBlobs.test";
 import { chargeStorageLedgerEntry, getContentBlobName, writeJsonBlob } from "@esposter/db";
 import { createMockDb } from "@esposter/db-mock";
 import {
@@ -24,7 +25,6 @@ import {
   AdminActionType,
   apiKeysInAuth,
   getSaveBlobName,
-  getUserProfileImageBlobName,
   moderationLogsInMessage,
   programParticipantsInResource,
   resourceActivitiesInResource,
@@ -148,7 +148,6 @@ describe(deleteAccountHandler, () => {
     // A version's object is stored under its resource's directory at its hash, as the snapshot store writes it
     const versionBlobName = `${ownedResourceId}/objects/${hash}`;
     const tokenHash = await hashSecretToken(generateSecretToken());
-    const genshinAssetsBucket = getBucket(StorageBucket.GenshinAssets);
 
     // The rows go in one batch, which runs them in order, so each foreign key is written before the row that names it.
     // The objects are written beside it: the version's row is written after its object, since the row records the size
@@ -201,9 +200,7 @@ describe(deleteAccountHandler, () => {
       seedBlob(StorageBucket.MessageAssets, memberRoomAttachmentBlobName),
       seedBlob(StorageBucket.MessageAssets, otherMemberRoomAttachmentBlobName),
       // The account's own blob directories
-      seedBlob(StorageBucket.PublicUserAssets, getUserProfileImageBlobName(userId)),
-      seedBlob(StorageBucket.UserAssets, `${userId}/CallBackground/0`),
-      writeJsonBlob(genshinAssetsBucket, getSaveBlobName(userId), content),
+      seedAccountBlobs(userId, content),
       seedBlob(StorageBucket.ClickerAssets, getSaveBlobName(userId)),
       seedBlob(StorageBucket.UserAssets, getSaveBlobName(userId)),
     ]);

@@ -18,7 +18,6 @@ export const reconcileStorageLedgerEntryHandler = async (body: unknown): Promise
   // The notification names its bucket as any string, and a name the storage enum does not declare has no row to find
   const { data: storageBucket } = storageBucketSchema.safeParse(bucket);
   if (!storageBucket) return;
-
   // R2 gives no per-object ordering token, so the notification's own time orders two writes to one name.
   // A reconcile applies a notification only when it is newer than the one already applied
   const { chargedUserId } = await reconcileStorageLedgerEntry(
