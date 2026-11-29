@@ -11,6 +11,8 @@ describe(recordTouches, () => {
   const rowTable = createRowTable();
   const table = createTable(rowTable);
   const name = "";
+  const baseRow = { deletedAt: null, name, version: 0 };
+  const writtenRow = { ...baseRow, id: "b" };
 
   test("records the keys of the rows an entry reads and writes", () => {
     expect.hasAssertions();
@@ -20,7 +22,7 @@ describe(recordTouches, () => {
     expect(
       recordTouches(slotFor, (view) => {
         view.get(table, ["a"]);
-        view.set(table, ["b"], { deletedAt: null, id: "b", name, version: 0 });
+        view.set(table, ["b"], writtenRow);
       }),
     ).toStrictEqual([
       { key: ["a"], table: "row" },
@@ -35,7 +37,7 @@ describe(recordTouches, () => {
 
     expect(
       recordTouches(slotFor, (view) => {
-        view.set(table, ["b"], { deletedAt: null, id: "b", name, version: 0 });
+        view.set(table, ["b"], writtenRow);
       }),
     ).toHaveLength(1);
     expect(slotFor(table).list()).toStrictEqual([]);
@@ -46,12 +48,12 @@ describe(recordTouches, () => {
 
     const entry = (view: KeyedView) => {
       view.get(table, ["a"]);
-      view.set(table, ["b"], { deletedAt: null, id: "b", name, version: 0 });
+      view.set(table, ["b"], writtenRow);
     };
     const emptySlotFor = createSlotFor(shallowRef<HeldTables>({}));
     const populatedSlotFor = createSlotFor(shallowRef<HeldTables>({}));
-    populatedSlotFor(table).arrive({ deletedAt: null, id: "a", name, version: 0 });
-    populatedSlotFor(table).arrive({ deletedAt: null, id: "c", name, version: 0 });
+    populatedSlotFor(table).arrive({ ...baseRow, id: "a" });
+    populatedSlotFor(table).arrive({ ...baseRow, id: "c" });
 
     expect(recordTouches(populatedSlotFor, entry)).toStrictEqual(recordTouches(emptySlotFor, entry));
   });
