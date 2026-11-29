@@ -11,26 +11,25 @@ import { describe, expect, test } from "vitest";
 const getVersion = (state: ContentSyncState) =>
   state.kind === ContentSyncKind.Unread ? undefined : state.base.version;
 
-describe("content sync transitions", () => {
+describe(reduceContentSync, () => {
   // The invariants checked one transition at a time, over every state kind and every event with each relation its
   // Parameters can bear to the state — older, equal or newer than the base's version, the same or another hash. The
   // Reducer only compares values for equality and versions for order, so these cases are all the cases there are. Each
   // Invariant is inductive: one that holds from every state across every transition holds along every sequence of them,
   // So no interleaving is explored and the check costs states times events
   // (openspec/specs/architecture/content-sync/design.md)
-  const base: ContentBase = { hash: "base", json: "base", version: 5 };
-  const sent = { content: "sent", json: "sent" };
-  const latest = { content: "latest", json: "latest" };
-  const remoteVersions = [undefined, 6] as const;
+  const base: ContentBase = { hash: "a", json: "a", version: 0 };
+  const sent = { content: "b", json: "b" };
+  const latest = { content: "c", json: "c" };
+  const remoteVersions = [undefined, 1] as const;
 
-  const states: ContentSyncState[] = [
-    { kind: ContentSyncKind.Unread },
-    { base, kind: ContentSyncKind.Synced },
-    { base, kind: ContentSyncKind.Dirty },
-    { base, kind: ContentSyncKind.Failed },
-    { base, kind: ContentSyncKind.Adopting, remoteVersion: 6 },
-    { base, kind: ContentSyncKind.Conflict, remoteVersion: 6 },
-    ...[false, true].flatMap((isEdited) =>
+  // Keyed by kind, so a kind added to the union is a missing key the compiler refuses until its states are listed
+  const kindStatesMap: Record<ContentSyncKind, ContentSyncState[]> = {
+    [ContentSyncKind.Adopting]: [{ base, kind: ContentSyncKind.Adopting, remoteVersion: 1 }],
+    [ContentSyncKind.Conflict]: [{ base, kind: ContentSyncKind.Conflict, remoteVersion: 1 }],
+    [ContentSyncKind.Dirty]: [{ base, kind: ContentSyncKind.Dirty }],
+    [ContentSyncKind.Failed]: [{ base, kind: ContentSyncKind.Failed }],
+    [ContentSyncKind.Saving]: [false, true].flatMap((isEdited) =>
       [false, true].flatMap((isReloading) =>
         [undefined, latest].flatMap((next) =>
           remoteVersions.map((remoteVersion): ContentSyncState => ({
@@ -45,9 +44,12 @@ describe("content sync transitions", () => {
         ),
       ),
     ),
-  ];
-  const versions = [4, 5, 6, 7];
-  const hashes = ["base", "sent", "other"];
+    [ContentSyncKind.Synced]: [{ base, kind: ContentSyncKind.Synced }],
+    [ContentSyncKind.Unread]: [{ kind: ContentSyncKind.Unread }],
+  };
+  const states = Object.values(kindStatesMap).flat();
+  const versions = [-1, 0, 1, 2];
+  const hashes = ["a", "b", "d"];
   const events: ContentSyncEvent[] = [
     { type: ContentSyncEventType.Edited },
     { type: ContentSyncEventType.MineKept },
@@ -56,8 +58,8 @@ describe("content sync transitions", () => {
     { type: ContentSyncEventType.TheirsTaken },
     { isStale: false, type: ContentSyncEventType.SaveRejected },
     { isStale: true, type: ContentSyncEventType.SaveRejected },
-    { json: "seeded", type: ContentSyncEventType.Seeded },
-    ...["base", "edited"].map((json): ContentSyncEvent => ({
+    { json: "e", type: ContentSyncEventType.Seeded },
+    ...["a", "f"].map((json): ContentSyncEvent => ({
       snapshot: { content: json, json },
       type: ContentSyncEventType.SaveRequested,
     })),
@@ -70,7 +72,7 @@ describe("content sync transitions", () => {
     ),
   ];
 
-  test("preserve every invariant from every state across every event", () => {
+  test("content sync preserves every invariant from every state across every event", () => {
     expect.hasAssertions();
 
     const violations: string[] = [];
