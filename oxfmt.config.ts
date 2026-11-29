@@ -1,3 +1,5 @@
+import type { OxfmtConfig } from "oxfmt";
+
 import oxfmtConfiguration from "@esposter/configuration/oxfmt";
 import { existsSync, readFileSync } from "node:fs";
 
@@ -15,7 +17,9 @@ const skillsLock: { skills: Record<string, unknown> } = existsSync(skillsLockUrl
   : { skills: {} };
 const vendoredSkillPatterns = Object.keys(skillsLock.skills).map((name) => `${AGENT_DIRECTORY}/skills/${name}/**`);
 
-export default {
+const rootOxfmtConfiguration: OxfmtConfig = {
   ...oxfmtConfiguration,
   ignorePatterns: [...(oxfmtConfiguration.ignorePatterns ?? []), ...vendoredSkillPatterns],
 };
+
+export default rootOxfmtConfiguration;

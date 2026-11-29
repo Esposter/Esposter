@@ -1,8 +1,8 @@
-import { NODE_MODULES_DIRECTORY } from "#src/services/dependencies/score/constants";
+import { linkFormatterDependencies } from "#src/services/format/linkFormatterDependencies.test";
 import { HOOKS_PATH } from "#src/services/setup/constants";
 import { OXFMT_CONFIGURATION_FILE, REPOSITORY_ROOT, VITE_CONFIGURATION_FILE } from "#src/services/shared/constants";
 import { execFileSync } from "@esposter/shared-node/child-process";
-import { copyFileSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
@@ -27,7 +27,7 @@ describe("pre-commit hook", () => {
     runGit(root, ["config", "user.name", "Hook"]);
     runGit(root, ["config", "core.hooksPath", HOOKS_DIRECTORY]);
     copyFileSync(join(REPOSITORY_ROOT, OXFMT_CONFIGURATION_FILE), join(root, OXFMT_CONFIGURATION_FILE));
-    symlinkSync(join(REPOSITORY_ROOT, NODE_MODULES_DIRECTORY), join(root, NODE_MODULES_DIRECTORY), "junction");
+    linkFormatterDependencies(root);
   });
 
   afterEach(() => {

@@ -13,7 +13,7 @@ runs:
       id: key
       shell: bash
       run: |
-        lockPaths=$(pnpm -s -C scripts hosted-assets lock-paths)
+        lockPaths=$(pnpm -s -C scripts run hosted-assets lock-paths)
         mapfile -t locks <<< "$lockPaths"
         # A product declared before its first publish has no lock yet, so it keys as its path alone
         lockHash=$(for lock in "${locks[@]}"; do
