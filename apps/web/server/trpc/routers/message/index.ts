@@ -310,11 +310,10 @@ const baseMessageRouter = router({
         files,
       );
       // The grant travels with the write target: whoever can upload the blob is the only one who can reclaim it
-      return filePresignedUrlEntities.map((filePresignedUrlEntity) =>
-        Object.assign(filePresignedUrlEntity, {
-          token: createUploadFileToken(ctx.user.id, roomId, filePresignedUrlEntity.id),
-        }),
-      );
+      return filePresignedUrlEntities.map((filePresignedUrlEntity) => ({
+        ...filePresignedUrlEntity,
+        token: createUploadFileToken(ctx.user.id, roomId, filePresignedUrlEntity.id),
+      }));
     }),
   // The pinned message as the object now stores it is the answer, since the object sends the pin to every socket
   // Except this device's own
@@ -430,7 +429,8 @@ const baseMessageRouter = router({
         JSON.stringify(input),
       );
       // Best-effort behind the edit, which the room object has already committed: a failed count costs a badge, where
-      // Rethrowing would reject an edit that landed
+      // Rethrowing would reject an edit that landed. The take-back lands before the add, since a take-back run after it
+      // would reach the count the add made for a member both texts name
       await getResultAsync(() => takeBackMentionCounts(ctx.db, input.roomId, previousMessage)).match(
         noop,
         console.error,

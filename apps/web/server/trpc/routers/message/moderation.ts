@@ -258,7 +258,7 @@ export const moderationRouter = router({
       .orderBy(...getPageOrderBy(sort, cursor))
       .limit(limit + 1);
     const page = toPage(logs, MODERATION_LOG_PAGE_SORT, cursor, limit);
-    const displayNameMap = await getRoomDisplayNameMap(
+    const userIdDisplayNameMap = await getRoomDisplayNameMap(
       ctx.db,
       roomId,
       page.items.flatMap((item) => [item.actorUserId, item.targetUserId].filter((userId) => userId !== null)),
@@ -266,9 +266,9 @@ export const moderationRouter = router({
     return {
       items: page.items.map((item) => ({
         ...item,
-        actorDisplayName: item.actorUserId ? (displayNameMap.get(item.actorUserId) ?? "") : "",
+        actorDisplayName: item.actorUserId ? (userIdDisplayNameMap.get(item.actorUserId) ?? "") : "",
         // A record whose target's account is gone has no name to show
-        targetDisplayName: item.targetUserId ? (displayNameMap.get(item.targetUserId) ?? "") : "",
+        targetDisplayName: item.targetUserId ? (userIdDisplayNameMap.get(item.targetUserId) ?? "") : "",
       })),
       nextCursor: page.nextCursor,
     };
@@ -294,7 +294,7 @@ export const moderationRouter = router({
       .orderBy(...getPageOrderBy(sort, cursor))
       .limit(limit + 1);
     const page = toPage(notes, MODERATION_NOTE_PAGE_SORT, cursor, limit);
-    const displayNameMap = await getRoomDisplayNameMap(
+    const userIdDisplayNameMap = await getRoomDisplayNameMap(
       ctx.db,
       roomId,
       page.items.flatMap(({ actorUserId }) => (actorUserId ? [actorUserId] : [])),
@@ -303,7 +303,7 @@ export const moderationRouter = router({
       items: page.items.map((note) => ({
         ...note,
         // A note whose author's account is gone has no name to show
-        actorDisplayName: note.actorUserId ? (displayNameMap.get(note.actorUserId) ?? "") : "",
+        actorDisplayName: note.actorUserId ? (userIdDisplayNameMap.get(note.actorUserId) ?? "") : "",
       })),
       nextCursor: page.nextCursor,
     };

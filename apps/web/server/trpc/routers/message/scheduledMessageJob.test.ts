@@ -69,6 +69,12 @@ describe("scheduledMessageJobRouter", () => {
     userObject.readScheduledMessages.mockResolvedValue([]);
   });
 
+  // The person leaves the room, so its membership row is gone for them
+  const leaveRoom = () =>
+    mockContext.db
+      .delete(usersToRoomsInMessage)
+      .where(and(eq(usersToRoomsInMessage.roomId, roomId), eq(usersToRoomsInMessage.userId, getMockSession().user.id)));
+
   afterEach(() => {
     vi.clearAllMocks();
   });
@@ -128,7 +134,7 @@ describe("scheduledMessageJobRouter", () => {
       {
         deletedAt: null,
         id: scheduledMessageId,
-        message: "later",
+        message: "",
         replyToId: null,
         runAt: soonerRunAt,
         userId: v7(),
@@ -152,9 +158,7 @@ describe("scheduledMessageJobRouter", () => {
     expect.hasAssertions();
 
     userObject.readScheduledMessages.mockResolvedValue([{ id: v7(), roomId, runAt }]);
-    await mockContext.db
-      .delete(usersToRoomsInMessage)
-      .where(and(eq(usersToRoomsInMessage.roomId, roomId), eq(usersToRoomsInMessage.userId, getMockSession().user.id)));
+    await leaveRoom();
     const { items } = await scheduledMessageJobCaller.readMyScheduledMessageJobs({ limit: 10 });
 
     expect(items).toStrictEqual([]);
@@ -167,9 +171,7 @@ describe("scheduledMessageJobRouter", () => {
     expect.hasAssertions();
 
     userObject.readReminders.mockResolvedValue([{ deletedAt: null, id: v7(), roomId, runAt, text, version: 0 }]);
-    await mockContext.db
-      .delete(usersToRoomsInMessage)
-      .where(and(eq(usersToRoomsInMessage.roomId, roomId), eq(usersToRoomsInMessage.userId, getMockSession().user.id)));
+    await leaveRoom();
     const { items } = await scheduledMessageJobCaller.readMyScheduledMessageJobs({ limit: 10 });
 
     expect(items).toStrictEqual([]);

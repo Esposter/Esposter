@@ -111,7 +111,7 @@ describe("moderationRouter", () => {
     },
   );
 
-  test.each([AdminActionType.CreateBan, AdminActionType.SoftBan] as const)(
+  test.each([AdminActionType.CreateBan, AdminActionType.SoftBan, AdminActionType.KickFromRoom] as const)(
     "executeAdminAction %s leaves the membership as a tombstone at a higher version",
     async (type) => {
       expect.hasAssertions();
@@ -125,6 +125,7 @@ describe("moderationRouter", () => {
       assert.exists(removedMembership);
       expect(removedMembership.deletedAt).not.toBeNull();
       expect(removedMembership.version).toBe(joinedMembership.version + 1);
+      await expect(readMembershipRows(member.id)).resolves.toHaveLength(0);
     },
   );
 
@@ -157,21 +158,6 @@ describe("moderationRouter", () => {
     await expect(
       memberCaller.executeAdminAction({ roomId, targetUserId: ownerId, type: AdminActionType.CreateBan }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: FORBIDDEN]`);
-  });
-
-  test(`executeAdminAction ${AdminActionType.KickFromRoom} leaves the membership as a tombstone at a higher version`, async () => {
-    expect.hasAssertions();
-
-    const member = await createMember();
-    const joinedMembership = await readMembership(member.id);
-    await moderationCaller.executeAdminAction({ roomId, targetUserId: member.id, type: AdminActionType.KickFromRoom });
-    const removedMembership = await readMembership(member.id);
-
-    assert.exists(joinedMembership);
-    assert.exists(removedMembership);
-    expect(removedMembership.deletedAt).not.toBeNull();
-    expect(removedMembership.version).toBe(joinedMembership.version + 1);
-    await expect(readMembershipRows(member.id)).resolves.toHaveLength(0);
   });
 
   test(`executeAdminAction ${AdminActionType.TimeoutUser} sets timeoutUntil to now plus the duration`, async () => {
@@ -357,8 +343,6 @@ describe("moderationRouter", () => {
   test("readModerationLog filters by targetUserId", async () => {
     expect.hasAssertions();
 
-    // Sequential: `createMember` replaces the room's invite for its caller,
-    // So the two cannot overlap
     const firstMember = await createMember();
     const secondMember = await createMember();
     await moderationCaller.executeAdminAction({
@@ -483,8 +467,6 @@ describe("moderationRouter", () => {
   test("readModerationNotes returns only the target member's notes", async () => {
     expect.hasAssertions();
 
-    // Sequential: `createMember` replaces the room's invite for its caller,
-    // So the two cannot overlap
     const firstMember = await createMember();
     const secondMember = await createMember();
     await moderationCaller.createModerationNote({ note, roomId, targetUserId: firstMember.id });
@@ -615,7 +597,7 @@ describe("moderationRouter", () => {
     const { named, uncovered } = await getUncoveredWrites({
       call: (context) => createCallerFactory(moderationRouter)(context).deleteBan({ roomId, userId: member.id }),
       context: mockContext,
-      entry: getDeleteBanEntry(roomId, member.id, new Date()),
+      entry: getDeleteBanEntry(roomId, member.id, new Date(0)),
       path: "deleteBan",
       tables: [banTable],
     });

@@ -275,7 +275,7 @@ describe("messageRouter", () => {
   test("updates the message as its sender, with the text it is given, and answers the message the room stores", async () => {
     expect.hasAssertions();
 
-    const updatedMessage = createRoomMessage({ editedAt: new Date(), message: updatedText, version: 1 });
+    const updatedMessage = createRoomMessage({ editedAt, message: updatedText, version: 1 });
     roomObject.readMessagesByIds.mockReturnValue([createRoomMessage()]);
     roomObject.updateMessage.mockReturnValue({ message: updatedMessage, previousMessage: createRoomMessage() });
 
@@ -338,7 +338,7 @@ describe("messageRouter", () => {
 
     const error = new Error(" ");
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(noop);
-    const updatedMessage = createRoomMessage({ editedAt: new Date(), message: updatedText, version: 1 });
+    const updatedMessage = createRoomMessage({ editedAt, message: updatedText, version: 1 });
     roomObject.readMessagesByIds.mockReturnValue([createRoomMessage()]);
     roomObject.updateMessage.mockReturnValue({ message: updatedMessage, previousMessage: createRoomMessage() });
     vi.mocked(takeBackMentionCounts).mockRejectedValueOnce(error);
@@ -358,7 +358,7 @@ describe("messageRouter", () => {
     const mentionedText = createMentionMessage(member.id);
     roomObject.readMessagesByIds.mockReturnValue([createRoomMessage({ message: text })]);
     roomObject.updateMessage.mockReturnValue({
-      message: createRoomMessage({ editedAt: new Date(), message: mentionedText }),
+      message: createRoomMessage({ editedAt, message: mentionedText }),
       previousMessage: createRoomMessage({ message: text }),
     });
 
@@ -367,7 +367,7 @@ describe("messageRouter", () => {
 
     roomObject.readMessagesByIds.mockReturnValue([createRoomMessage({ message: mentionedText })]);
     roomObject.updateMessage.mockReturnValue({
-      message: createRoomMessage({ editedAt: new Date(), message: text }),
+      message: createRoomMessage({ editedAt, message: text }),
       previousMessage: createRoomMessage({ message: mentionedText }),
     });
 
@@ -384,7 +384,7 @@ describe("messageRouter", () => {
     await setMembership(member.id, 1);
     roomObject.readMessagesByIds.mockReturnValue([createRoomMessage({ message: text })]);
     roomObject.updateMessage.mockReturnValue({
-      message: createRoomMessage({ editedAt: new Date(), message: text }),
+      message: createRoomMessage({ editedAt, message: text }),
       previousMessage: createRoomMessage({ message: createMentionMessage(member.id) }),
     });
 
