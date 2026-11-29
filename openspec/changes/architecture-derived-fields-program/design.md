@@ -232,7 +232,7 @@ Each item below is a question the build answers. The outcome named under it is t
 
 ## Notes
 
-- The rule that the client never moves a count by a delta is overturned for a prediction whose before is known. The client-data requirement that states it is modified in the relations-client change, and the direction it names, a delta with no held before, is rejected in Settled above.
+- The client-data requirement that states the no-delta rule is modified in the relations-client change. Settled above rejects the delta with no held before that the requirement's direction names.
 - The post comment-count requirement, which says every post above a comment counts it, holds unchanged. Its implementation moves from hand-written statements to triggers, and its scenarios need no change.
 
 ## Key files
@@ -240,7 +240,7 @@ Each item below is a question the build answers. The outcome named under it is t
 | File                                                                         | Role after the program                                                                      |
 | :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
 | `packages/db-schema/src/sqliteTable.ts`                                      | collects each column's declaration onto the table, as it already collects the table's scope |
-| `packages/db-schema/src/createMetadataSchema.ts`                             | the version column every declared aggregate's trigger raises                                |
+| `packages/db-schema/src/createVersionSchema.ts`                              | the version column every declared aggregate's trigger raises                                |
 | `packages/db-schema/src/schema/post/postsInPost.ts`                          | declares `commentCount`, `likeCount`, `ranking`, `depth` and `ancestorIds`                  |
 | `packages/db-schema/src/schema/message/usersToRoomsInMessage.ts`             | declares `mentionCount`                                                                     |
 | `packages/db-schema/src/schema/message/roomsInMessage.ts`                    | declares `lastMessageAt`                                                                    |
