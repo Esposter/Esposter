@@ -6,13 +6,14 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 /**
- * The enum copies a table the agent tree owns (`.agents/triage-labels.md`), because a label string is what `gh`
+ * The value set copies a table the agent tree owns (`.agents/triage-labels.md`), because a label string is what `gh`
  * is handed and prose cannot be typed against. Two copies drift silently and neither failure is visible where it
  * is made: a label renamed in the table leaves the labeller writing one the skills no longer speak, and a label
  * the infrastructure never declares is one `gh issue edit --add-label` rejects at the tracker, halfway through a
  * triage run. Both are held here.
  */
 const compareStrings = (first: string, second: string): number => first.localeCompare(second);
+const sortLabels = (labels: string[]): string[] => labels.toSorted(compareStrings);
 
 describe("triageLabel", () => {
   // The label column of the tracker's own table
@@ -26,9 +27,7 @@ describe("triageLabel", () => {
     const table = readFileSync(join(REPOSITORY_ROOT, TRIAGE_LABELS_PATH), "utf8");
     const tabledLabels = Array.from(table.matchAll(LABEL_ROW_REGEX), ({ groups }) => groups?.label ?? "");
 
-    expect(
-      Object.values(TriageLabel).toSorted((firstLabel, secondLabel) => compareStrings(firstLabel, secondLabel)),
-    ).toStrictEqual(tabledLabels.toSorted((firstLabel, secondLabel) => compareStrings(firstLabel, secondLabel)));
+    expect(sortLabels(Object.values(TriageLabel))).toStrictEqual(sortLabels(tabledLabels));
   });
 
   test("names only labels the repository declares", () => {
