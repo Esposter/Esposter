@@ -22,4 +22,4 @@ Where such a message is all a throw carries — a third-party parse error quotin
 
 So a `test.each` row cannot carry its own. Every row of a table runs the same `expect` line, and vitest rejects a second, different snapshot there ("with different snapshots cannot be called at the same location").
 
-A table whose rows share one message is fine — `[TRPCError: UNAUTHORIZED]` across six permission-gated procedures is the usual shape. Twin suites that differ **in the message** (`Must be call creator to admit knockers` / `…to dismiss knockers`) stay written out: the message naming the operation is what each row would be proving, and it is the half a table cannot express.
+A table whose rows share one message is fine — `[TRPCError: FORBIDDEN]` across six permission-gated procedures is the usual shape. Twin suites that differ **in the message** (`Must be call creator to admit knockers` / `…to dismiss knockers`) stay written out: the message naming the operation is what each row would be proving, and it is the half a table cannot express.

@@ -64,7 +64,7 @@ A member SHALL be able to assign, remove or moderate another member's roles only
 
 - **GIVEN** two members whose highest roles are at the same position
 - **WHEN** one tries to assign a role to the other
-- **THEN** the action is refused as unauthorized
+- **THEN** the action is refused as forbidden
 
 #### Scenario: a member targets someone ranked below them
 
@@ -96,7 +96,7 @@ A member-targeting action SHALL be allowed only when the caller holds the permis
 
 - **GIVEN** a member holding the kick members permission whose highest role is below the target's
 - **WHEN** the member tries to kick the target
-- **THEN** the action is refused as unauthorized
+- **THEN** the action is refused as forbidden
 
 ### Requirement: A room's sensitive reads require the permission of the panel they feed
 

@@ -40,11 +40,13 @@ throw getNotFoundError(DatabaseEntityType.Foo, input.fooId);
 
 `new TRPCError({ code, message: new InvalidOperationError(...).message })` written out at a throw site is the anti-pattern: it re-decides the code per site, and drifts from the guards' text the moment either changes. Where one feature throws the same rejection from several places, give it a named constructor that calls these (`getInvalidBlueprintError`, `getDanglingProgramBindingError`) so the arguments are stated once too.
 
-## `UNAUTHORIZED` is the one code thrown bare, and has no constructor
+## Refusals: which code, and whether it carries a message
 
-`throw new TRPCError({ code: "UNAUTHORIZED" })` with no message is correct and is what every ownership, membership and permission check in the tree does. There is nothing to say: the caller failed a check, and wording _which_ check describes the permission model to the one caller who should not be reading it. A constructor would exist only to attach that sentence, so there is none — the absence is the rule, not a gap someone forgot to fill.
+A signed-in caller refused by an ownership, membership or permission check is thrown bare as `FORBIDDEN`: `throw new TRPCError({ code: "FORBIDDEN" })` with no message. That is what every such check in the tree does. There is nothing to say: the caller failed a check, and wording _which_ check describes the permission model to the one caller who should not be reading it. A constructor would exist only to attach that sentence, so there is none — the absence is the rule, not a gap someone forgot to fill.
 
-`getForbiddenError(reason)` is its opposite and that is why it takes a string: a `FORBIDDEN` names a **condition the caller can act on** — "Must join call first", "Must be admitted to join this call" — so the reason is the whole point of the error. Choose between the two by asking whether the caller can do anything with the answer.
+`UNAUTHORIZED` means one thing, a caller with no session, and is thrown bare by the authed procedure middleware (`getAuthedMiddleware`). It is never thrown from a check that runs after the session is established, because the client answers it by sending the caller to login (`references/alerting.md`).
+
+`getForbiddenError(reason)` is the bare code's counterpart with a message, and that is why it takes a string: a `FORBIDDEN` naming a **condition the caller can act on** — "Must join call first", "Must be admitted to join this call" — where the reason is the whole point of the error. Choose by asking whether the caller can do anything with the answer: bare `FORBIDDEN` when not, `getForbiddenError(reason)` when they can, and `UNAUTHORIZED` only for no session.
 
 ## A `cause` without a `message` rewrites what the client is told
 

@@ -10,7 +10,7 @@ Presence in the map encodes capability; the value encodes permission. The outer 
 The two produce **different failure modes**, and conflating them is what lets a client offer actions the server refuses:
 
 - an operation the type does not declare → `BAD_REQUEST`, for every caller **including one holding `ManageMessages`**. A moderator still cannot edit a poll's body, because that operation does not exist — it is not a permission they are missing.
-- an operation it declares but this caller may not perform → `UNAUTHORIZED`.
+- an operation it declares but this caller may not perform → `FORBIDDEN`.
 
 Rules:
 

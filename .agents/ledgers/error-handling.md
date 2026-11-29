@@ -351,7 +351,7 @@
 
 Notes on a tree several units share:
 
-- `apps/web/server/trpc/routers` — `call`, `role`, `userToRoom`, `webhook`: a bare `UNAUTHORIZED` here is the sanctioned form
+- `apps/web/server/trpc/routers` — `call`, `role`, `userToRoom`, `webhook`: a bare `FORBIDDEN` here is the sanctioned form
 - `apps/web/server/services` — `achievement`, `app`, `auth`, `blobState`, `blueprint`, `dashboard`: the `CONFLICT` pair is the documented exception
 - `apps/web/app/store` — `achievement`, `alert`, `bookmark`, `cache`, `clicker`, `clipboard`, `dashboard`: reports through `useMutation`
 - `apps/web/app/store/dungeons` — `UI`, `battle`, `controls`, `dialog`, `index`, `inventory`, `monsterDetails`, `monsterParty`, `player`, `scene`, `settings`, `title`: reports through `useMutation`

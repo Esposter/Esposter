@@ -2,14 +2,12 @@
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { Operation } from "@trpc/client";
 
-import { getSession } from "#src/services/auth/authClient.test";
 import { errorLink } from "#src/services/trpc/errorLink";
 import { useAlertStore } from "#src/store/alert";
 import { RoutePath, waitForSynchronizedFunctions } from "@esposter/shared";
 import { TRPCClientError } from "@trpc/client";
 import { observable } from "@trpc/server/observable";
 import { createPinia, setActivePinia } from "pinia";
-import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { navigateTo } = vi.hoisted(() => ({
@@ -23,7 +21,6 @@ vi.mock(import("#app/composables/router"), async (importOriginal) => ({ ...(awai
 describe(errorLink, () => {
   const message = "";
   const unauthorizedCode = "UNAUTHORIZED";
-  const userId = v7();
 
   const createTrpcClientError = (code: string) =>
     TRPCClientError.from<TRPCRouter>({ error: { code: -1, data: { code }, message } });
@@ -62,7 +59,6 @@ describe(errorLink, () => {
   beforeEach(() => {
     setActivePinia(createPinia());
     navigateTo.mockClear();
-    getSession.mockResolvedValue({ data: { user: { id: userId } }, error: null });
   });
 
   test("alerts a background rejection it owns, because no caller alerts a code the link claims", async () => {
@@ -81,51 +77,32 @@ describe(errorLink, () => {
   test("never moves a background rejection, so the hourly sweep cannot bounce the user to login", async () => {
     expect.hasAssertions();
 
-    getSession.mockResolvedValue({ data: null, error: null });
-    await rejectThrough("FORBIDDEN", true);
-
-    expect(navigateTo).not.toHaveBeenCalled();
-  });
-
-  // A public procedure refuses a signed-out caller on its own terms, such as a survey respondent's bad link token, and
-  // Signing in would not change the answer
-  test("never sends a signed-out caller a procedure refuses to login", async () => {
-    expect.hasAssertions();
-
-    getSession.mockResolvedValue({ data: null, error: null });
-    await rejectThrough("FORBIDDEN");
-
-    expect(navigateTo).not.toHaveBeenCalled();
-  });
-
-  // The server refuses a signed-in caller a permission under the same code
-  test("holds a caller the server still finds signed in", async () => {
-    expect.hasAssertions();
-
-    await rejectThrough(unauthorizedCode);
-
-    expect(navigateTo).not.toHaveBeenCalled();
-  });
-
-  // Callers leave a missing session to the link, so one it sends nobody to login for is alerted by nobody else
-  test("alerts a missing session it holds in place because the session cannot be read", async () => {
-    expect.hasAssertions();
-
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
-    getSession.mockResolvedValue({ data: null, error: { status: 500 } });
-    await rejectThrough(unauthorizedCode);
+    await rejectThrough(unauthorizedCode, true);
 
     expect(navigateTo).not.toHaveBeenCalled();
     expect(alerts.value).toHaveLength(1);
   });
 
-  test("sends a caller the server finds no session for to login", async () => {
+  // A procedure refuses a caller on its own terms, such as a survey respondent's bad link token, and signing in would
+  // Not change the answer, so the caller is alerted rather than sent to login
+  test("alerts a FORBIDDEN rejection without sending the caller to login", async () => {
     expect.hasAssertions();
 
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
-    getSession.mockResolvedValue({ data: null, error: null });
+    await rejectThrough("FORBIDDEN");
+
+    expect(navigateTo).not.toHaveBeenCalled();
+    expect(alerts.value).toHaveLength(1);
+  });
+
+  test("sends a caller with no session to login, without an alert", async () => {
+    expect.hasAssertions();
+
+    const alertStore = useAlertStore();
+    const { alerts } = storeToRefs(alertStore);
     await rejectThrough(unauthorizedCode);
 
     expect(navigateTo).toHaveBeenCalledExactlyOnceWith(RoutePath.Login);
