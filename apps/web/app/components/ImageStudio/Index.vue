@@ -65,7 +65,6 @@ const cancelDownload = () => {
 onUnmounted(cancelDownload);
 
 // The LoRAs are read on the device, each file in turn, so a file the model has no slot for is refused in its place
-// The LoRAs are read on the device, each file in turn, so a file the model has no slot for is refused in its place
 const loras = shallowRef<ImageStudioLora[]>([]);
 const loraRefusal = ref("");
 const isLoraTruncated = computed(() => checkLoraCombinationTruncated(loras.value));
