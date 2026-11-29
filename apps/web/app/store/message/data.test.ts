@@ -8,11 +8,12 @@ import { MimeType } from "#shared/models/file/MimeType";
 import { createPendingQuery } from "#src/composables/data/pagination/createPendingQuery.test";
 import { goOnline } from "#src/composables/shared/network.test";
 import { MessageHook } from "#src/models/message/MessageHook";
-import { useSession } from "#src/services/auth/authClient.test";
+import { signInAs, type MockSessionValue, useSession } from "#src/services/auth/authClient.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { SPOILER_FILENAME_PREFIX } from "#src/services/message/file/constants";
 import { createMessage as createRoomMessage } from "#src/services/message/message/createMessage.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
+import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useInputStore } from "#src/store/message/input/index";
@@ -26,10 +27,6 @@ import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-
-interface MockSessionValue {
-  data?: { user: { id: string } } | undefined;
-}
 
 // The composer's preview urls are incidental to every test that stubs them
 const stubObjectUrls = () => {
@@ -54,12 +51,14 @@ describe(useDataStore, () => {
   const createFile = (newFilename = filename) => new File([message], newFilename, { type: mimetype });
   // The room numbers the messages it stores from one, and a mutation names one of those ids rather than a bubble's
   const roomMessageId = 1;
+  const createRoomOptimisticMessage = () => ({
+    ...createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId),
+    id: roomMessageId,
+  });
   const newerCursor = v7();
 
   // The store reads only `session.value.data.user.id`, so signing in is that slice of the session ref
-  const signIn = () => {
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
-  };
+  const signIn = () => signInAs(userId);
 
   beforeEach(() => {
     setRouteId(roomId);
@@ -79,7 +78,7 @@ describe(useDataStore, () => {
     const { createMessage } = dataStore;
     // A Create hook fetches attachment download URLs over the network; a rejection there must roll the
     // Optimistically-rendered bubble back out instead of leaving a permanent loading entity in the list.
-    vi.spyOn(MessageHookMap[Operation.Create], "run").mockRejectedValueOnce(new Error(message));
+    vi.spyOn(MessageHookMap[Operation.Create], "run").mockRejectedValueOnce(new Error(" "));
     const isCreated = await createMessage({ files: [], message, replyToId: null, roomId, type: MessageType.Message });
 
     expect(isCreated).toBe(false);
@@ -129,7 +128,7 @@ describe(useDataStore, () => {
     signIn();
     const dataStore = useDataStore();
     const { sendMessage } = dataStore;
-    vi.spyOn(MessageHookMap[Operation.Create], "run").mockRejectedValueOnce(new Error(message));
+    vi.spyOn(MessageHookMap[Operation.Create], "run").mockRejectedValueOnce(new Error(" "));
     const resetSendSpy = vi.spyOn(MessageHookMap[MessageHook.ResetSend], "run");
     await sendMessage({ files: [], message, replyToId: null, roomId, type: MessageType.Message });
 
@@ -342,11 +341,11 @@ describe(useDataStore, () => {
     const { createMessage } = dataStore;
     const { promise, resolve } = Promise.withResolvers<ClientMessage>();
     trpcMsw.message.createMessage.mutation(() => promise);
-    const isCreated = createMessage({ files: [], message, replyToId: null, roomId, type: MessageType.Message });
+    const createPromise = createMessage({ files: [], message, replyToId: null, roomId, type: MessageType.Message });
     await flushPromises();
     const placeholder = takeOne(items.value);
     resolve({ ...createRoomMessage(roomId, message), userId });
-    await isCreated;
+    await createPromise;
 
     expect(items.value).toHaveLength(1);
     expect(takeOne(items.value)).toBe(placeholder);
@@ -478,9 +477,7 @@ describe(useDataStore, () => {
     const dataStore = useDataStore();
     const { items } = storeToRefs(dataStore);
     const { getSlice, updateMessage } = dataStore;
-    getSlice(roomId).items.value = [
-      { ...createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId), id: roomMessageId },
-    ];
+    getSlice(roomId).items.value = [createRoomOptimisticMessage()];
     await updateMessage({ id: roomMessageId, message: updatedMessage, roomId });
 
     expect(takeOne(items.value).message).toBe(updatedMessage);
@@ -491,14 +488,12 @@ describe(useDataStore, () => {
     expect.hasAssertions();
 
     trpcMsw.message.updateMessage.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message });
+      throw TEST_TRPC_ERROR;
     });
     const dataStore = useDataStore();
     const { items } = storeToRefs(dataStore);
     const { getSlice, updateMessage } = dataStore;
-    getSlice(roomId).items.value = [
-      { ...createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId), id: roomMessageId },
-    ];
+    getSlice(roomId).items.value = [createRoomOptimisticMessage()];
     const isUpdated = await updateMessage({ id: roomMessageId, message: rejectedMessage, roomId });
 
     expect(isUpdated).toBe(false);
@@ -569,7 +564,7 @@ describe(useDataStore, () => {
     const acceptedFileId = v7();
     const keptFileId = v7();
     trpcMsw.message.deleteFile.mutation(({ input }) => {
-      if (input.fileId === rejectedFileId) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message });
+      if (input.fileId === rejectedFileId) throw TEST_TRPC_ERROR;
 
       return {
         ...createRoomMessage(roomId, message),
@@ -614,9 +609,7 @@ describe(useDataStore, () => {
     const dataStore = useDataStore();
     const { items } = storeToRefs(dataStore);
     const { getSlice, pinMessage } = dataStore;
-    getSlice(roomId).items.value = [
-      { ...createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId), id: roomMessageId },
-    ];
+    getSlice(roomId).items.value = [createRoomOptimisticMessage()];
     const isPinned = await pinMessage({ id: roomMessageId, roomId });
 
     expect(isPinned).toBe(true);
@@ -627,21 +620,19 @@ describe(useDataStore, () => {
     expect.hasAssertions();
 
     trpcMsw.message.pinMessage.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message });
+      throw TEST_TRPC_ERROR;
     });
     const dataStore = useDataStore();
     const { items } = storeToRefs(dataStore);
     const { getSlice, pinMessage } = dataStore;
-    getSlice(roomId).items.value = [
-      { ...createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId), id: roomMessageId },
-    ];
+    getSlice(roomId).items.value = [createRoomOptimisticMessage()];
     const isPinned = await pinMessage({ id: roomMessageId, roomId });
 
     expect(isPinned).toBe(false);
     expect(takeOne(items.value).isPinned).toBe(false);
   });
 
-  // The race a rollback used to lose: a read of the message from before the unpin lands after the unpin's answer. The
+  // A read of the message from before the unpin can land after the unpin's answer. The
   // Answer names the newer version, so the read's older copy cannot pin the message again
   test("a late read of a pinned message does not re-pin it once the unpin is answered", async () => {
     expect.hasAssertions();
@@ -675,20 +666,16 @@ describe(useDataStore, () => {
     const dataStore = useDataStore();
     const { items } = storeToRefs(dataStore);
     const { deleteMessage, getSlice } = dataStore;
-    getSlice(roomId).items.value = [
-      { ...createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId), id: roomMessageId },
-    ];
+    getSlice(roomId).items.value = [createRoomOptimisticMessage()];
     const isDeleted = await deleteMessage({ id: roomMessageId, roomId });
 
     expect(isDeleted).toBe(true);
     expect(items.value).toStrictEqual([]);
 
     trpcMsw.message.deleteMessage.mutation(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message });
+      throw TEST_TRPC_ERROR;
     });
-    getSlice(roomId).items.value = [
-      { ...createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId), id: roomMessageId },
-    ];
+    getSlice(roomId).items.value = [createRoomOptimisticMessage()];
     const isRefused = await deleteMessage({ id: roomMessageId, roomId });
 
     expect(isRefused).toBe(false);

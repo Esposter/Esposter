@@ -3,25 +3,22 @@ import type { RoomReaction } from "@esposter/db-schema";
 
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { getEntityIdEqualComparator } from "#src/services/entity/getEntityIdEqualComparator";
+import { getEmojiKey } from "#src/services/message/emoji/getEmojiKey";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
 import { checkIsNewerArrival } from "#src/services/shared/overlay/checkIsNewerArrival";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
-import { getOrCreate, ID_SEPARATOR, Operation } from "@esposter/shared";
-
-// A reaction is one emoji on one message, so its identity is the room, the message and the emoji, and a press on it is
-// Held while its write is out. A message's id is numbered within its room, so the room is part of the key
-const getEmojiKey = ({ emojiTag, messageId, roomId }: ReactionIdentityInput) =>
-  `${roomId}${ID_SEPARATOR}${messageId}${ID_SEPARATOR}${emojiTag}`;
+import { getOrCreate, Operation } from "@esposter/shared";
 
 export const useEmojiStore = defineStore("message/emoji", () => {
   const session = useSessionData();
   const { $trpc } = useNuxtApp();
   // A message's reactions, filed under the room they belong to and then under the message. A reaction with no reactor
   // Is held too, since its removal's version is what an older copy of it loses to
-  const emojiMap: Ref<Map<string, Map<number, RoomReaction[]>>> = ref(new Map());
-  const getHeldEmojis = (roomId: string, messageId: number) => emojiMap.value.get(roomId)?.get(messageId) ?? [];
+  const roomMessageEmojiMap: Ref<Map<string, Map<number, RoomReaction[]>>> = ref(new Map());
+  const getHeldEmojis = (roomId: string, messageId: number) =>
+    roomMessageEmojiMap.value.get(roomId)?.get(messageId) ?? [];
   const setHeldEmojis = (roomId: string, messageId: number, emojis: RoomReaction[]) => {
-    getOrCreate(emojiMap.value, roomId, () => new Map<number, RoomReaction[]>()).set(messageId, emojis);
+    getOrCreate(roomMessageEmojiMap.value, roomId, () => new Map<number, RoomReaction[]>()).set(messageId, emojis);
   };
   // A read never writes, since a read can run during a render: a message nothing has set reads as none
   const getEmojis = (roomId: string, messageId: number) =>

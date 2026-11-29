@@ -16,6 +16,7 @@ import { BACKOFF_BASE_DELAY_MS, BACKOFF_MAX_DELAY_MS } from "#shared/services/pa
 import { MessageHook } from "#src/models/message/MessageHook";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
+import { getVotingPollKey } from "#src/services/message/getVotingPollKey";
 import { messageHolderRegistry } from "#src/services/message/messageHolderRegistry";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
 import { updateMessageCopy } from "#src/services/message/updateMessageCopy";
@@ -34,9 +35,6 @@ import {
   Operation,
   withFinalizerAsync,
 } from "@esposter/shared";
-
-// A message id is only unique within its room, so a poll with a vote out is keyed by its room and its id together
-const getVotingPollKey = ({ id, roomId }: Pick<ClientMessage, "id" | "roomId">) => `${roomId}:${id}`;
 
 export const useDataStore = defineStore("message/data", () => {
   const session = useSessionData();
@@ -150,8 +148,7 @@ export const useDataStore = defineStore("message/data", () => {
         // From its own sender (the subscription echo is filtered for the sending session, so nothing restores
         // It) and invites the duplicate resend openspec/specs/architecture/persist-then-notify/design.md exists
         // To prevent. The bubble also stays the sender's copy of a genuinely rejected message — the composer is already
-        // Reset —
-        // So it holds its loading state and the alert says what happened.
+        // Reset — so it holds its loading state and the alert says what happened.
         // The composer's attachments come back, held rather than discarded since the bubble — so the user retries
         // With the files already uploaded instead of re-picking them, and their grants can still reclaim the
         // Blobs. The cost is the lost-response case: a message that did land keeps a composer copy whose delete
@@ -276,14 +273,12 @@ export const useDataStore = defineStore("message/data", () => {
           ),
         )
       ).flat();
-      const liveMessageMap = new Map(liveMessages.map((message) => [message.id, message]));
-      await Promise.all(
-        Array.from(heldIds, async (messageId) => {
-          const liveMessage = liveMessageMap.get(messageId);
-          if (liveMessage) await storeUpdateMessage({ ...liveMessage, roomId });
-          else await storeDeleteMessage({ id: messageId, roomId });
-        }),
-      );
+      await Promise.all([
+        ...liveMessages.map((liveMessage) => storeUpdateMessage({ ...liveMessage, roomId })),
+        ...Array.from(heldIds)
+          .filter((messageId) => !liveMessages.some(({ id }) => id === messageId))
+          .map((messageId) => storeDeleteMessage({ id: messageId, roomId })),
+      ]);
     }).match(noop, console.error),
   );
 

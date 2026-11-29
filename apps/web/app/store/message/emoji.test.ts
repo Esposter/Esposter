@@ -3,7 +3,7 @@ import type { RoomReaction } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { useReadEmojis } from "#src/composables/message/emoji/useReadEmojis";
-import { useSession } from "#src/services/auth/authClient.test";
+import { signInAs, type MockSessionValue, useSession } from "#src/services/auth/authClient.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -12,10 +12,6 @@ import { Operation } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-
-interface MockSessionValue {
-  data?: { user: { id: string } } | undefined;
-}
 
 describe(useEmojiStore, () => {
   const { trpcMsw } = setupMswTrpc();
@@ -57,7 +53,7 @@ describe(useEmojiStore, () => {
     expect.hasAssertions();
 
     const userId = getMockSession().user.id;
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
+    signInAs(userId);
     const { promise: readResponse, resolve: resolveRead } = Promise.withResolvers<RoomReaction[]>();
     trpcMsw.message.emoji.readReactions.query(() => readResponse);
     trpcMsw.message.emoji.removeReaction.mutation(() => createReaction([], 2));
@@ -81,7 +77,7 @@ describe(useEmojiStore, () => {
     expect.hasAssertions();
 
     const userId = getMockSession().user.id;
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
+    signInAs(userId);
     trpcMsw.message.emoji.readReactions.query(() => []);
     const emojiStore = useEmojiStore();
     const { getEmojis, storeEmoji } = emojiStore;
@@ -99,7 +95,7 @@ describe(useEmojiStore, () => {
 
     const userId = getMockSession().user.id;
     const otherUserId = v7();
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
+    signInAs(userId);
     trpcMsw.message.emoji.addReaction.mutation(() => createReaction([userId], 2));
     const emojiStore = useEmojiStore();
     const { getEmojis, storeEmoji, toggleEmoji } = emojiStore;
@@ -117,7 +113,7 @@ describe(useEmojiStore, () => {
 
     const userId = getMockSession().user.id;
     const otherUserId = v7();
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
+    signInAs(userId);
     const { promise: addResponse, reject: refuseAdd } = Promise.withResolvers<RoomReaction>();
     trpcMsw.message.emoji.addReaction.mutation(() => addResponse);
     const emojiStore = useEmojiStore();
@@ -143,7 +139,7 @@ describe(useEmojiStore, () => {
     expect.hasAssertions();
 
     const userId = getMockSession().user.id;
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
+    signInAs(userId);
     const calledProcedures: string[] = [];
     trpcMsw.message.emoji.addReaction.mutation(() => {
       calledProcedures.push("addReaction");
@@ -166,7 +162,7 @@ describe(useEmojiStore, () => {
     expect.hasAssertions();
 
     const userId = getMockSession().user.id;
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
+    signInAs(userId);
     const calledProcedures: string[] = [];
     const { promise: addResponse, resolve: resolveAdd } = Promise.withResolvers<RoomReaction>();
     trpcMsw.message.emoji.addReaction.mutation(() => {
@@ -196,7 +192,7 @@ describe(useEmojiStore, () => {
 
     const userId = getMockSession().user.id;
     const otherRoomId = v7();
-    useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
+    signInAs(userId);
     const sentRoomIds: string[] = [];
     const { promise: addResponse, resolve: resolveAdd } = Promise.withResolvers<RoomReaction>();
     trpcMsw.message.emoji.addReaction.mutation(({ input }) => {

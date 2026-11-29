@@ -17,6 +17,12 @@ export const apiKeyDelete = vi.fn<(input: unknown) => Promise<unknown>>();
 export const listAccounts = vi.fn<() => Promise<unknown>>();
 export const unlinkAccount = vi.fn<(input: unknown) => Promise<unknown>>();
 export const updateUser = vi.fn<(input: unknown) => Promise<unknown>>();
+export interface MockSessionValue {
+  data?: { user: { id: string } } | undefined;
+}
+export const signInAs = (userId: string) => {
+  useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userId } } }));
+};
 export const authClient = {
   apiKey: { delete: apiKeyDelete, list: apiKeyList },
   listAccounts,
