@@ -481,9 +481,9 @@ describe(computeWriteTopics, () => {
     await insertUser(db, userId);
     await insertUser(db, replierId);
     await insertUser(db, nestedReplierId);
-    await db.insert(postsInPost).values({ id: postId, ranking: 0, userId });
-    await db.insert(postsInPost).values({ id: replyId, parentId: postId, ranking: 0, userId: replierId });
-    await db.insert(postsInPost).values({ id: nestedReplyId, parentId: replyId, ranking: 0, userId: nestedReplierId });
+    await db.insert(postsInPost).values({ id: postId, userId });
+    await db.insert(postsInPost).values({ id: replyId, parentId: postId, userId: replierId });
+    await db.insert(postsInPost).values({ id: nestedReplyId, parentId: replyId, userId: nestedReplierId });
     const { database, statements } = recordStatements(db);
 
     await database.delete(postsInPost).where(eq(postsInPost.id, postId)).returning();

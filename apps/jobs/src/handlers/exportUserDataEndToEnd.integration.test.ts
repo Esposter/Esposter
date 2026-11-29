@@ -90,11 +90,9 @@ describe(exportUserDataHandler, () => {
     await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
 
     // The account's own post, a like of the other person's post, and a friendship with the other person
-    const post = takeOne(
-      await mockDb.insert(postsInPost).values({ description, ranking: 0, title, userId }).returning(),
-    );
+    const post = takeOne(await mockDb.insert(postsInPost).values({ description, title, userId }).returning());
     const otherPost = takeOne(
-      await mockDb.insert(postsInPost).values({ description, ranking: 0, title, userId: otherUserId }).returning(),
+      await mockDb.insert(postsInPost).values({ description, title, userId: otherUserId }).returning(),
     );
     await mockDb.insert(likesInPost).values({ postId: otherPost.id, userId, value: 1 });
     await mockDb.insert(friendsInSocial).values({ id: v7(), receiverId: userId, senderId: otherUserId });

@@ -330,10 +330,10 @@ describe(buildUserDataArchive, () => {
 
     // The person's post carries a like count from others, which the archive does not write
     const post = takeOne(
-      await mockDb.insert(postsInPost).values({ description, likeCount: 1, ranking: 0, title, userId }).returning(),
+      await mockDb.insert(postsInPost).values({ description, likeCount: 1, title, userId }).returning(),
     );
     const otherPost = takeOne(
-      await mockDb.insert(postsInPost).values({ description, ranking: 0, title, userId: otherUserId }).returning(),
+      await mockDb.insert(postsInPost).values({ description, title, userId: otherUserId }).returning(),
     );
     // The person likes the other post, and another person's dislike of the person's own post is not theirs to list
     const like = takeOne(
