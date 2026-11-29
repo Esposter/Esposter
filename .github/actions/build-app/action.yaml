@@ -14,7 +14,8 @@ runs:
       with:
         filter: ${{ inputs.package }}...
 
-    # Uncached: this closure-only install cannot replay CI's full library set (`openspec/specs/architecture/monorepo-tooling/design.md` → `## CI job shape`)
+    # Uncached: this closure-only install cannot replay CI's full library set
+    # (`openspec/specs/architecture/monorepo-tooling/design.md` → `## CI job shape`)
     - name: 🏗️ Build dependencies
       shell: bash
       env:

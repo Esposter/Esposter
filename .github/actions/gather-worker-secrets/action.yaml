@@ -11,8 +11,9 @@ outputs:
 runs:
   using: composite
   steps:
-    # `pulumi env get` prints a value as it is, so each line of it is masked before the value is used. The file holds every value
-    # the Worker gets, and lives under the runner's temporary directory, which the runner removes when the job ends
+    # `pulumi env get` prints a value as it is, so each line of it is masked before the value is used. The file holds
+    # every value the Worker gets, and lives under the runner's temporary directory, which the runner removes when the
+    # job ends
     - name: 🔐 Gather the secrets
       id: gather
       shell: bash

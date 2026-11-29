@@ -1,9 +1,9 @@
 name: 🚀 Release
 
-# The nightly release, of main: only what a review has passed ships. `check` first recovers the latest tag when its release
-# is missing or a draft. Otherwise `version` gates the tree and versions and tags main's new commits, `push` lands that
-# version commit and its tag on main, and `finish` runs FinishRelease.yaml on the tag: the packages npm lacks, the draft,
-# and the public release last. The push to main starts the review run that merges main into ai/queue
+# The nightly release, of main: only what a review has passed ships. `check` first recovers the latest tag when its
+# release is missing or a draft. Otherwise `version` gates the tree and versions and tags main's new commits, `push`
+# lands that version commit and its tag on main, and `finish` runs FinishRelease.yaml on the tag: the packages npm
+# lacks, the draft, and the public release last. The push to main starts the review run that merges main into ai/queue
 # (`MergeMain.yaml`), so nothing here dispatches it.
 on:
   schedule:
@@ -42,8 +42,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag="$(git describe --tags --abbrev=0)"
-          # A latest tag whose release is missing or still a draft is one a previous run did not finish, so it is finished
-          # before anything new ships: the night after a failed run finishes it with no one dispatching the workflow
+          # A latest tag whose release is missing or still a draft is one a previous run did not finish, so it is
+          # finished before anything new ships: the night after a failed run finishes it with no one dispatching the
+          # workflow
           recover=""
           if isDraft="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2> "$RUNNER_TEMP/releaseError")"; then
             if [ "$isDraft" = true ]; then recover="$tag"; fi
@@ -65,9 +66,9 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-  # The one job that runs the repository's own code on main: the install and its dependencies' scripts, the gates, lerna's
-  # lifecycle scripts. It holds no credential for that reason, so it cannot push, and it hands the version commit and its
-  # tag to `push` as a bundle.
+  # The one job that runs the repository's own code on main: the install and its dependencies' scripts, the gates,
+  # lerna's lifecycle scripts. It holds no credential for that reason, so it cannot push, and it hands the version
+  # commit and its tag to `push` as a bundle.
   version:
     name: Version
     needs: check
@@ -94,7 +95,8 @@ jobs:
       - name: 🆔 Identify the releaser
         uses: ./.github/actions/set-git-identity
 
-      # `scripts` too: the root's oxlint config loads its plugins, so the gates need the `scripts` project's dependencies
+      # `scripts` too: the root's oxlint config loads its plugins, so the gates need the `scripts` project's
+      # dependencies
       - name: 🚧 Gate the tree
         run: pnpm release:gate
 
@@ -118,10 +120,9 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The push goes through the collector's token, not the workflow's: main's ruleset lets only the Admin role update it, the role
-  # the review's fast-forward pushes with. This job runs no repository code, no install and no script, so the token meets
-  # nothing but git. It takes the bundle from a job that did run that code, and so verifies it first: a fast-forward of main
-  # that changes only versions and changelogs and carries one tag.
+  # The push goes through the collector's token, since main's ruleset lets only the Admin role update it
+  # (`openspec/specs/infra/review/design.md`). This job runs no repository code, so the token meets nothing but git, and
+  # the bundle it takes from `version` is verified first.
   push:
     name: Push
     needs: version
@@ -144,7 +145,8 @@ jobs:
           name: release-bundle
           path: ${{ runner.temp }}
 
-      # A main that moved since `version` read it fails here, before anything is pushed, and the next night versions from the tip
+      # A main that moved since `version` read it fails here, before anything is pushed, and the next night versions
+      # from the tip
       - name: 🔎 Verify the version commit
         run: |
           git bundle verify "$RUNNER_TEMP/release.bundle"
@@ -163,7 +165,8 @@ jobs:
           fi
 
       # The header `actions/checkout` would persist, held by this one command's environment instead of a git config, and
-      # masked. Atomic, so the branch never moves without its tag, and a rejected push fails the job before anything is published
+      # masked. Atomic, so the branch never moves without its tag, and a rejected push fails the job before anything is
+      # published
       - name: 🚚 Push the version commit
         env:
           PUSH_TOKEN: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
@@ -176,8 +179,8 @@ jobs:
             GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $credential" \
             git push --atomic origin refs/release/main:refs/heads/main "refs/tags/$tag:refs/tags/$tag"
 
-  # The tag this night released, or the one `check` found unfinished. Skipped on a quiet night, and a failed `version` or
-  # `push` ends the run before it, so no release is drafted for a tag that main never received
+  # The tag this night released, or the one `check` found unfinished. Skipped on a quiet night, and a failed `version`
+  # or `push` ends the run before it, so no release is drafted for a tag that main never received
   finish:
     name: Finish
     needs: [check, version, push]

@@ -11,7 +11,8 @@ permissions:
 jobs:
   build-packages:
     name: Build Packages
-    # The two callers' copies queue on the commit (openspec/specs/architecture/monorepo-tooling/design.md → ## CI job shape)
+    # The two callers' copies queue on the commit (openspec/specs/architecture/monorepo-tooling/design.md → ## CI job
+    # shape)
     concurrency:
       group: build-packages-${{ github.sha }}
       cancel-in-progress: false
@@ -27,7 +28,7 @@ jobs:
       - name: 🔧 Setup Project Dependencies
         uses: ./.github/actions/setup-project-dependencies
       # Filtered to the libraries and the scripts package, which the game data fill below runs from; the apps' trees are
-      # Install work nothing here reads
+      # install work nothing here reads
       - name: 📦 Install dependencies
         uses: ./.github/actions/install-projects
         with:

@@ -1,8 +1,8 @@
 name: 🔍 Review
 
 # The review of what lands on `ai/queue`: haiku reviewers over every window owed, one review issue per chunk of a passed
-# window's findings, one fixer per issue, and a settle job that settles what the fixers left open. `main` moves only by the
-# review's fast-forward through the passed prefix (`services/review`, `openspec/specs/infra/review/design.md`).
+# window's findings, one fixer per issue, and a settle job that settles what the fixers left open. `main` moves only by
+# the review's fast-forward through the passed prefix (`services/review`, `openspec/specs/infra/review/design.md`).
 on:
   push:
     branches: [ai/queue]
@@ -25,14 +25,14 @@ jobs:
     # The settle job reads this name (`REVIEW_JOB_NAME`) to tell whether a run is still opening issues
     name: Review
     runs-on: ubuntu-latest
-    # The review job alone holds the group: one run reviews and one waits behind it, so the next review starts as soon as
-    # this one ends, while this run's fixers are still working. A newer waiting run replaces an older one, which is
+    # The review job alone holds the group: one run reviews and one waits behind it, so the next review starts as soon
+    # as this one ends, while this run's fixers are still working. A newer waiting run replaces an older one, which is
     # harmless, since every run reviews everything owed at its start.
     concurrency:
       group: review-${{ inputs.from && 'range' || 'queue' }}
       cancel-in-progress: false
-    # Bounded by the run's deadline (`REVIEW_RUN_DEADLINE`, 300 minutes), which leaves the batches past it for the next run
-    # and lets the batches started before it finish. 360 minutes is GitHub's hosted maximum.
+    # Bounded by the run's deadline (`REVIEW_RUN_DEADLINE`, 300 minutes), which leaves the batches past it for the next
+    # run and lets the batches started before it finish. 360 minutes is GitHub's hosted maximum.
     timeout-minutes: 360
     outputs:
       fix_issues: ${{ steps.review.outputs.fix_issues }}
@@ -45,7 +45,8 @@ jobs:
           token: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
           persist-credentials: false
 
-      # The bundle-size record is checked against the build of this checkout's commit, so the commit is named before the build
+      # The bundle-size record is checked against the build of this checkout's commit, so the commit is named before the
+      # build
       - name: 🧾 Name the built commit
         run: echo "REVIEW_BUILT_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
@@ -74,8 +75,8 @@ jobs:
       - name: 🤝 Trust the workspace
         uses: ./.github/actions/trust-workspace
 
-      # A deadline the review leaves windows to is continued by a dispatch through the collector's token, so the job's own
-      # token stays read-only
+      # A deadline the review leaves windows to is continued by a dispatch through the collector's token, so the job's
+      # own token stays read-only
       - name: 🔍 Review
         id: review
         env:
@@ -97,8 +98,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # One fix job per review issue of this run, in a matrix. No concurrency group: each fixer lands its commits on `ai/queue`
-  # by pull and push.
+  # One fix job per review issue of this run, in a matrix. No concurrency group: each fixer lands its commits on
+  # `ai/queue` by pull and push.
   fix:
     # The settle job reads this name (`getFixJobName`) to tell whether an issue's fixer is still on it
     name: Fix issue #${{ matrix.issue }}
@@ -120,26 +121,8 @@ jobs:
           token: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
           persist-credentials: false
 
-      - name: 💾 Add swap
-        uses: ./.github/actions/add-swap
-
-      - name: 🔧 Setup Project Dependencies
-        uses: ./.github/actions/setup-project-dependencies
-
-      - name: 📦 Install the packages and scripts
-        uses: ./.github/actions/install-projects
-
-      - name: 🏗️ Build packages
-        uses: ./.github/actions/run-cached-task
-        with:
-          task: build:packages
-          save: false
-
-      - name: 🆔 Identify the fixer
-        uses: ./.github/actions/identify-bot
-
-      - name: 🤝 Trust the workspace
-        uses: ./.github/actions/trust-workspace
+      - name: 🔧 Prepare the review queue
+        uses: ./.github/actions/prepare-review-queue
 
       - name: 📥 Download findings
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -161,9 +144,9 @@ jobs:
     needs: [review, fix]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    # Bounded by GitHub's hosted maximum for the whole job, since it settles every open issue in turn. No settler starts past
-    # the loop's deadline (`REVIEW_SETTLE_DEADLINE`), each settler session has its own wall clock limit of 120 minutes, and
-    # the issues the deadline leaves stay open for the run it dispatches.
+    # Bounded by GitHub's hosted maximum for the whole job, since it settles every open issue in turn. No settler starts
+    # past the loop's deadline (`REVIEW_SETTLE_DEADLINE`), each settler session has its own wall clock limit of 120
+    # minutes, and the issues the deadline leaves stay open for the run it dispatches.
     timeout-minutes: 360
     concurrency:
       group: review-settle
@@ -177,26 +160,8 @@ jobs:
           token: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
           persist-credentials: false
 
-      - name: 💾 Add swap
-        uses: ./.github/actions/add-swap
-
-      - name: 🔧 Setup Project Dependencies
-        uses: ./.github/actions/setup-project-dependencies
-
-      - name: 📦 Install the packages and scripts
-        uses: ./.github/actions/install-projects
-
-      - name: 🏗️ Build packages
-        uses: ./.github/actions/run-cached-task
-        with:
-          task: build:packages
-          save: false
-
-      - name: 🆔 Identify the settler
-        uses: ./.github/actions/identify-bot
-
-      - name: 🤝 Trust the workspace
-        uses: ./.github/actions/trust-workspace
+      - name: 🔧 Prepare the review queue
+        uses: ./.github/actions/prepare-review-queue
 
       - name: ⚖️ Settle
         env:

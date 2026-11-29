@@ -1,0 +1,26 @@
+name: Prepare Review Queue
+description: Ready the ai/queue checkout a review job made to run the review's own code — swap, the dependencies and the packages they build, the bot's identity and the trusted workspace
+runs:
+  using: composite
+  steps:
+    # Read from the checkout the job made, so the job's checkout of ai/queue must come before this action
+    - name: 💾 Add swap
+      uses: ./.github/actions/add-swap
+
+    - name: 🔧 Setup Project Dependencies
+      uses: ./.github/actions/setup-project-dependencies
+
+    - name: 📦 Install the packages and scripts
+      uses: ./.github/actions/install-projects
+
+    - name: 🏗️ Build packages
+      uses: ./.github/actions/run-cached-task
+      with:
+        task: build:packages
+        save: false
+
+    - name: 🆔 Identify the bot
+      uses: ./.github/actions/identify-bot
+
+    - name: 🤝 Trust the workspace
+      uses: ./.github/actions/trust-workspace
