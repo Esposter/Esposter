@@ -17,8 +17,8 @@
 # url = "https://download.pytorch.org/whl/cpu"
 # explicit = true
 # ///
-# Adapted from anima-webgpu (https://github.com/joykst96/anima-webgpu), export/export_text_encoder.py, which is MIT-licensed.
-# The notice below is the one that licence requires in every copy or substantial portion of the work.
+# Adapted from anima-webgpu (https://github.com/joykst96/anima-webgpu), export/export_text_encoder.py, which is
+# MIT-licensed. The notice below is the one that licence requires in every copy or substantial portion of the work.
 #
 # MIT License
 #

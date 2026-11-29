@@ -21,13 +21,15 @@ import { selectBuild } from "#src/services/imageStudio/selectBuild";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
-// Exports the three components in fp32, takes the PyTorch reference on fixed inputs, then builds each weight width and
-// measures it against that reference. The report names the smallest build that measures under the bar, which publishing takes.
+// Exports the three components in fp32, takes the PyTorch reference on fixed inputs, then builds each weight width
+// And measures it against that reference. The report names the smallest build that measures under the bar,
+// Which publishing takes.
 export const convertImageStudioModel = async (snapshot: string): Promise<ConvertReport> => {
   const licence = await checkSnapshotLicence(snapshot);
   await mkdir(MEASURE_DIRECTORY, { recursive: true });
 
   const capArguments = ["--cap-bytes", String(CONVERT_CAP_BYTES)];
+  // Each PyTorch run is its own process: the encoder and the denoiser each take most of the machine's memory at fp32
   await runConvertStep("exportDenoiser.py", ["--snapshot", snapshot, "--out-dir", DENOISER_DIRECTORY]);
   await runConvertStep("exportTextEncoder.py", [
     "--snapshot",
@@ -38,7 +40,6 @@ export const convertImageStudioModel = async (snapshot: string): Promise<Convert
   ]);
   await runConvertStep("exportDecoder.py", ["--snapshot", snapshot, "--out-dir", DECODER_DIRECTORY]);
 
-  // Each PyTorch run is its own process, since the encoder and the denoiser each take most of the machine's memory at fp32
   await runConvertStep("measure.py", ["text-reference", "--snapshot", snapshot, "--out", TEXT_REFERENCE_PATH]);
   await runConvertStep("measure.py", [
     "denoiser-reference",
@@ -51,12 +52,14 @@ export const convertImageStudioModel = async (snapshot: string): Promise<Convert
   ]);
 
   const builds: ConvertBuild[] = [];
+  // The builds run one at a time, since no measured peak shows two of them fit in memory together
+  // oxlint-disable no-await-in-loop -- Bounded concurrency: one build at a time, as two at once are unmeasured
   for (const bits of BUILD_BITS) {
     const buildDirectory = join(BUILDS_DIRECTORY, `int${bits}`);
     await quantizeConvertBuild(buildDirectory, bits);
     const measured = await measureConvertBuild(buildDirectory);
     builds.push({ bits, bytes: await readBuildBytes(buildDirectory), ...measured });
   }
-
+  // oxlint-enable no-await-in-loop
   return { builds, licence, selected: selectBuild(builds) };
 };

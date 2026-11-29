@@ -1,6 +1,7 @@
-# Adapted from diffusers' models/transformers/transformer_z_image.py, which is licensed under the Apache License, Version 2.0
-# (Copyright 2025 Alibaba Z-Image Team and The HuggingFace Team, http://www.apache.org/licenses/LICENSE-2.0). The attention
-# processor, the rotary embedding and the padding helper below are rewritten for ONNX, which has no complex tensors and
+# Adapted from diffusers' models/transformers/transformer_z_image.py, which is licensed under the Apache License,
+# Version 2.0 (Copyright 2025 Alibaba Z-Image Team and The HuggingFace Team,
+# http://www.apache.org/licenses/LICENSE-2.0). The attention processor, the rotary embedding and the padding helper
+# below are rewritten for ONNX, which has no complex tensors and
 # needs no length fixed by a Python int; the notice above covers the code they reproduce.
 """Patches that let diffusers' Z-Image transformer export to ONNX, applied for the export and undone after it.
 

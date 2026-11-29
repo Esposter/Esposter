@@ -46,13 +46,13 @@ from diffusers import AutoencoderKL, ZImageTransformer2DModel
 from exportDecoder import DecoderGraph, export_decoder
 from exportDenoiser import DenoiserGraph, export_denoiser
 from exportTextEncoder import export_text_encoder
-from measure import measure_build, reference_velocities, relative_difference
+from measure import measure_build, record_text_reference, reference_velocities, relative_difference
 from quantize import quantize_file
 from shardOnnxData import shard_file
 from transformers import Qwen3Config, Qwen3Model
 
-# Small enough that the tiny weights split as the real ones do; the tiny graph structure is larger than any tiny weight, so
-# it takes its own cap, far above the real graph's size as the hosted object cap is far above the real graph
+# Small enough that the tiny weights split as the real ones do; the tiny graph structure is larger than any tiny weight,
+# so it takes its own cap, far above the real graph's size as the hosted object cap is far above the real graph
 CAP_BYTES = 8192
 GRAPH_CAP_BYTES = 1 << 20
 TINY_SIDE = 8
@@ -61,8 +61,8 @@ VOCABULARY = 300
 TOLERANCE_EXPORT = 1e-3
 TOLERANCE_TEXT_CHUNKS = 1e-2
 TOLERANCE_QUANTIZED = 0.03
-# The int4 builds round far more than int8, and on the tiny model's random weights an int4 build measures about 0.12 from
-# rounding alone. This bound is a sanity check that catches a packing or unpacking error, which shows as far larger
+# The int4 builds round far more than int8, and on the tiny model's random weights an int4 build measures about 0.12
+# from rounding alone. This bound is a sanity check that catches a packing or unpacking error, which shows as far larger
 TOLERANCE_INT4_PACKING = 0.25
 
 
@@ -156,7 +156,8 @@ def main() -> None:
     )
     assert export_difference < TOLERANCE_EXPORT, f"denoiser export differs by {export_difference}"
 
-    # A latent and a prompt whose lengths are already multiples of the padding multiple take the branch that pads nothing
+    # A latent and a prompt whose lengths are already multiples of the padding multiple take the branch that pads
+    # nothing
     aligned_latent = torch.randn(1, LATENT_CHANNELS, 16, 16)
     aligned_embeds = torch.randn(1, SEQ_MULTI_OF, 32)
     with torch.no_grad():
@@ -181,7 +182,7 @@ def main() -> None:
     assert text_difference < TOLERANCE_TEXT_CHUNKS, f"text encoder export differs by {text_difference}"
 
     decoder_session = ort.InferenceSession(decoder_path, providers=["CPUExecutionProvider"])
-    decoded = run(decoder_session, {"latent": latent.numpy()})
+    decoded = run(decoder_session, {LATENT: latent.numpy()})
     with torch.no_grad():
         expected_image = DecoderGraph(plain_vae)(latent).numpy()
     decoder_difference = relative_difference(decoded, expected_image)
@@ -202,10 +203,7 @@ def main() -> None:
     reference = {}
     for prompt_index in range(len(MEASURE_PROMPTS)):
         prompt_ids = torch.randint(0, VOCABULARY, (1, TINY_TEXT_LENGTH))
-        with torch.no_grad():
-            prompt_embeds = plain_text_model(input_ids=prompt_ids, output_hidden_states=True).hidden_states[-2]
-        reference[f"input_ids_{prompt_index}"] = prompt_ids.numpy()
-        reference[f"prompt_embeds_{prompt_index}"] = prompt_embeds[0].numpy()
+        record_text_reference(reference, prompt_index, plain_text_model, prompt_ids)
     reference.update(reference_velocities(plain_transformer, reference, TINY_SIDE))
 
     report = {"exportRelativeDifference": export_difference, "textChunkRelativeDifference": text_difference, "decoderRelativeDifference": decoder_difference, "builds": {}}

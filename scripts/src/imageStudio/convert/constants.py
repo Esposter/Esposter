@@ -32,7 +32,8 @@ MEASURE_STEP_INDICES = [0, 4, 7]
 # The latent side the measurement runs at, which is 256 pixels square
 MEASURE_LATENT_SIDE = 32
 
-# The file each exported graph is written as, beside its weights; the export writes them and the measuring step reads them
+# The file each exported graph is written as, beside its weights; the export writes them and the measuring step reads
+# them
 DENOISER_FILE_NAME = "denoiser.onnx"
 TEXT_ENCODER_FILE_NAME = "text_encoder.onnx"
 DECODER_FILE_NAME = "decoder.onnx"

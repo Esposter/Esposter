@@ -68,7 +68,8 @@ from exportPatches import export_patches
 from torch import nn
 from torch.export import Dim
 
-# The latent side the graph is traced at: a dynamic export only needs it to be representative, and it keeps the trace quick
+# The latent side the graph is traced at: a dynamic export only needs it to be representative, and it keeps the trace
+# quick
 TRACE_LATENT_SIDE = 16
 
 
@@ -87,7 +88,8 @@ class DenoiserGraph(nn.Module):
         prompt_embeds: torch.Tensor,
         slot_tensors: tuple[torch.Tensor, ...],
     ) -> torch.Tensor:
-        # The feeds are set on the layers of the transformer this call runs, so a layer always reads the feeds of its own call
+        # The feeds are set on the layers of the transformer this call runs, so a layer always reads the feeds of its
+        # own call
         layers = {module.slot: module for module in self.transformer.modules() if isinstance(module, LoraSlotLinear)}
         for index, slot in enumerate(self.slots):
             layers[slot].feeds = (slot_tensors[3 * index], slot_tensors[3 * index + 1], slot_tensors[3 * index + 2])

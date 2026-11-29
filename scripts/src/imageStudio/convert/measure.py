@@ -69,17 +69,21 @@ def relative_difference(candidate: np.ndarray, reference: np.ndarray) -> float:
     return float(np.linalg.norm(candidate - reference) / np.linalg.norm(reference))
 
 
-def reference_text(text_model, tokenizer, prompts: list[str]) -> dict[str, np.ndarray]:
-    """The token ids and the penultimate hidden state the reference pipeline conditions on, for each prompt."""
+def record_text_reference(reference: dict[str, np.ndarray], index: int, text_model, input_ids) -> None:
+    """Records one prompt's token ids and penultimate hidden state, the keys the reference pipeline conditions on."""
     import torch
 
+    with torch.no_grad():
+        embeds = text_model(input_ids=input_ids, output_hidden_states=True).hidden_states[-2]
+    reference[f"input_ids_{index}"] = input_ids.numpy()
+    reference[f"prompt_embeds_{index}"] = embeds[0].numpy()
+
+
+def reference_text(text_model, tokenizer, prompts: list[str]) -> dict[str, np.ndarray]:
+    """The token ids and the penultimate hidden state the reference pipeline conditions on, for each prompt."""
     reference: dict[str, np.ndarray] = {}
     for index, prompt in enumerate(prompts):
-        input_ids = tokenizer(prompt, return_tensors="pt").input_ids
-        with torch.no_grad():
-            embeds = text_model(input_ids=input_ids, output_hidden_states=True).hidden_states[-2]
-        reference[f"input_ids_{index}"] = input_ids.numpy()
-        reference[f"prompt_embeds_{index}"] = embeds[0].numpy()
+        record_text_reference(reference, index, text_model, tokenizer(prompt, return_tensors="pt").input_ids)
     return reference
 
 
@@ -118,6 +122,7 @@ def measure_build(build_dir: str, reference: dict[str, np.ndarray], side: int) -
         for slot_input in denoiser_session.get_inputs()
         if slot_input.name not in (LATENT, TIMESTEP, PROMPT_EMBEDS)
     }
+    timesteps = measured_timesteps()
     text_differences = []
     denoiser_differences = []
     for prompt_index in range(len(MEASURE_PROMPTS)):
@@ -130,7 +135,7 @@ def measure_build(build_dir: str, reference: dict[str, np.ndarray], side: int) -
         candidate_embeds = reference[f"prompt_embeds_{prompt_index}"][np.newaxis]
 
         latent = measured_latent(MEASURE_SEEDS[prompt_index], side)
-        for step_index, timestep in enumerate(measured_timesteps()):
+        for step_index, timestep in enumerate(timesteps):
             feeds = {
                 LATENT: latent,
                 TIMESTEP: np.array([timestep], dtype=np.float32),
