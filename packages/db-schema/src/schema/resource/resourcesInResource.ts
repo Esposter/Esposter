@@ -7,6 +7,7 @@ import { resourceTagsSchema } from "#src/models/resource/ResourceTags";
 import { ResourceType } from "#src/models/resource/ResourceType";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
+import { ANSWER_ONLY_COUNTER_DECLARATION } from "#src/services/derived/constants";
 import { derived } from "#src/services/derived/derived";
 import { RESOURCE_NAME_MAX_LENGTH } from "#src/services/resource/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
@@ -36,10 +37,7 @@ export const resourcesInResource = sqliteTable(
       { inputs: [], kind: DerivedKind.Assigned, prediction: DerivedPrediction.AnswerOnly },
       integer().notNull().default(0),
     ),
-    contentVersion: derived(
-      { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
-      integer().notNull().default(0),
-    ),
+    contentVersion: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull().default(0)),
     id: text()
       .primaryKey()
       .$defaultFn(() => v7()),
@@ -53,10 +51,7 @@ export const resourcesInResource = sqliteTable(
     // Which answer which revisions exist — a number is claimed before its write, so a failed write leaves a
     // Number with no row, and the ring-buffer eviction makes the two disagree by design.
     // See openspec/specs/resource/resource-snapshots/design.md
-    revisionVersion: derived(
-      { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
-      integer().notNull().default(0),
-    ),
+    revisionVersion: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull().default(0)),
     tags: text({ mode: "json" }).notNull().default({}).$type<ResourceTags>(),
     type: createEnumColumn(ResourceType).notNull(),
     userId: text()

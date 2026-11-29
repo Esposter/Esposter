@@ -1,8 +1,7 @@
 import type { DerivedRow } from "#src/models/derived/DerivedRow";
 
-import { DerivedKind } from "#src/models/derived/DerivedKind";
-import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { messageSchema } from "#src/schema/message/messageSchema";
+import { ANSWER_ONLY_COUNTER_DECLARATION } from "#src/services/derived/constants";
 import { derived } from "#src/services/derived/derived";
 import { createRoomUserColumns } from "#src/services/message/createRoomUserColumns";
 import { createExactLengthCheckSql } from "#src/services/shared/createExactLengthCheckSql";
@@ -27,10 +26,7 @@ export const invitesInMessage = sqliteTable(
     // 0 = unlimited uses — the numeric empty sentinel, stored as-is so it propagates end-to-end
     maxUses: integer().notNull().default(0),
     ...createRoomUserColumns(),
-    uses: derived(
-      { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
-      integer().notNull().default(0),
-    ),
+    uses: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull().default(0)),
   },
   {
     extraConfig: ({ deletedAt, id, maxUses, roomId, uses }) => [
