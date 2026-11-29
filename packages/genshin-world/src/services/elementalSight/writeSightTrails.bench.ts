@@ -29,8 +29,11 @@ const createCourts = (count: number): GroundPoint[] =>
 describe(writeSightTrails, () => {
   test.for(BENCH_TRAIL_COUNTS)("%i trails", async (count, { bench }) => {
     const courts = createCourts(count);
-    const ribbon = createRibbon();
-    await bench("write", () => {
+    let ribbon = createRibbon();
+    const beforeEach = () => {
+      ribbon = createRibbon();
+    };
+    await bench("write", { beforeEach }, () => {
       writeSightTrails(ribbon, elementalSight, ORIGIN, courts, getGroundHeight);
     }).run(BENCHMARK_RUN_OPTIONS);
   });
