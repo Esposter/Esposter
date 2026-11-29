@@ -24,7 +24,6 @@ export class EmailEditor extends AItemEntity {
     Object.assign(this, init);
   }
 }
-
 // The document's schema, which takes the body and head alone, with the dataset binding and the published html beside
 // Them
 export const emailEditorSchema = emailDocumentSchema.and(
