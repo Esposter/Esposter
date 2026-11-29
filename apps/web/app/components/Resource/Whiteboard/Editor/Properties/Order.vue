@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useWhiteboardSelectionOperations } from "#src/composables/whiteboard/useWhiteboardSelectionOperations";
 import { WHITEBOARD_STACK_ITEMS } from "#src/services/whiteboard/arrange/constants";
 import { getStackOperations } from "#src/services/whiteboard/arrange/getStackOperations";
 

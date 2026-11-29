@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { EditorToolbarGroup } from "#src/models/editor/EditorToolbarGroup";
 
-import { useInsertWhiteboardImages } from "#src/composables/whiteboard/useInsertWhiteboardImages";
 import { EditorToolbarGroupKind } from "#src/models/editor/EditorToolbarGroupKind";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { GestureTool } from "#src/models/whiteboard/GestureTool";

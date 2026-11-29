@@ -35,7 +35,6 @@ const style = computed<CSSProperties | undefined>(() => {
   return {
     background: "transparent",
     color: getElementStrokeAttributes(element).stroke,
-    fieldSizing: "content",
     fontFamily: TEXT_FONT_FAMILY,
     fontSize: `${placement.textSize * scale}px`,
     left: `${(placement.point.x - viewport.value.x) * scale}px`,
@@ -64,6 +63,7 @@ useAutofocus(textarea);
     select-text
     absolute
     of-hidden
+    field-sizing-content
     :style
     @blur="emit('blur')"
     @compositionend="emit('compositionEnd')"

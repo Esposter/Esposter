@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useWhiteboardSelectionOperations } from "#src/composables/whiteboard/useWhiteboardSelectionOperations";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { DistributeAxis } from "#src/models/whiteboard/DistributeAxis";
 import { WHITEBOARD_ALIGN_ITEMS } from "#src/services/whiteboard/arrange/constants";

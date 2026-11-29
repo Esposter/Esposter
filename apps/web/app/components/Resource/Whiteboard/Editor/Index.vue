@@ -2,12 +2,6 @@
 import type { Point } from "vue-block-editor-headless";
 import type { Context } from "vue-editor-layout-headless";
 
-import { useWhiteboardArrangeKeyboard } from "#src/composables/whiteboard/useWhiteboardArrangeKeyboard";
-import { useWhiteboardContextMenu } from "#src/composables/whiteboard/useWhiteboardContextMenu";
-import { useWhiteboardGesture } from "#src/composables/whiteboard/useWhiteboardGesture";
-import { useWhiteboardKeyboard } from "#src/composables/whiteboard/useWhiteboardKeyboard";
-import { useWhiteboardTextEdit } from "#src/composables/whiteboard/useWhiteboardTextEdit";
-import { useWhiteboardViewportKeyboard } from "#src/composables/whiteboard/useWhiteboardViewportKeyboard";
 import { EditorType } from "#src/models/editor/EditorType";
 import { getHitElementId } from "#src/services/whiteboard/gesture/getHitElementId";
 import { getHitTolerance } from "#src/services/whiteboard/gesture/getHitTolerance";
@@ -66,12 +60,6 @@ const { onOpenContextMenu } = useWhiteboardContextMenu(editState, {
   pasteText: pasteClipboardText,
   selectAll,
 });
-// A key the text box takes stays in it: Escape discards the edit.
-// The window's shortcuts would otherwise clear the selection on that same key.
-const onTextKeydown = (event: KeyboardEvent) => {
-  onTextEditKeydown(event);
-  if (event.defaultPrevented) event.stopPropagation();
-};
 // The canvas draws no text of the element being edited, since the editor over it is that text.
 // The store outlives the editor.
 // So an edit still open when it unmounts clears the id here, or the element's text stays hidden on the next open.
@@ -135,6 +123,8 @@ if (editState.value.document.elements.length > 0)
           <ResourceWhiteboardEditorSnapGuides />
         </template>
         <template #html>
+          <!-- A key the text box takes stays in it: Escape discards the edit.
+            The window's shortcuts would otherwise clear the selection on that same key -->
           <ResourceWhiteboardEditorTextEdit
             v-if="textEditElement"
             v-model="draft"
@@ -142,7 +132,10 @@ if (editState.value.document.elements.length > 0)
             @blur="onBlur()"
             @composition-end="onCompositionEnd()"
             @composition-start="onCompositionStart()"
-            @keydown="(event) => onTextKeydown(event)"
+            @keydown="(event) => {
+              onTextEditKeydown(event);
+              if (event.defaultPrevented) event.stopPropagation();
+            }"
           />
         </template>
       </ResourceWhiteboardEditorCanvas>

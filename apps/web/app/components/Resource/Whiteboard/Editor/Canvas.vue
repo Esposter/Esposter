@@ -4,7 +4,6 @@ import type { GestureWheelEvent } from "#src/models/whiteboard/GestureWheelEvent
 import type { Point } from "vue-block-editor-headless";
 
 import { MimeType } from "#shared/models/file/MimeType";
-import { useInsertWhiteboardImages } from "#src/composables/whiteboard/useInsertWhiteboardImages";
 import { GesturePointerAction } from "#src/models/whiteboard/GesturePointerAction";
 import { getWorldPoint } from "#src/services/whiteboard/gesture/getWorldPoint";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
@@ -49,14 +48,6 @@ const emitPointer = (action: GesturePointerAction, event: PointerEvent) => {
     screen: getScreenPoint(event),
   });
 };
-const emitWheel = (event: WheelEvent) => {
-  emit("wheel", {
-    deltaX: event.deltaX,
-    deltaY: event.deltaY,
-    isZoomKey: event.ctrlKey || event.metaKey,
-    screen: getScreenPoint(event),
-  });
-};
 </script>
 
 <template>
@@ -78,7 +69,14 @@ const emitWheel = (event: WheelEvent) => {
     @pointerup="(event) => emitPointer(GesturePointerAction.Up, event)"
     @pointercancel="(event) => emitPointer(GesturePointerAction.Cancel, event)"
     @dblclick="(event) => emit('doubleClick', getScreenPoint(event))"
-    @wheel.prevent="(event) => emitWheel(event)"
+    @wheel.prevent="(event) => {
+      emit('wheel', {
+        deltaX: event.deltaX,
+        deltaY: event.deltaY,
+        isZoomKey: event.ctrlKey || event.metaKey,
+        screen: getScreenPoint(event),
+      });
+    }"
     @paste="(event) => {
       insertImages([...(event.clipboardData?.files ?? [])]);
       emit('paste', event.clipboardData?.getData(MimeType.PlainText) ?? '');
