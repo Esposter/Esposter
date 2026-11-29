@@ -1,6 +1,7 @@
 import type { CommandDef } from "citty";
 
 import { fillCommand } from "#src/services/hostedAssets/commands/fillCommand";
+import { lockPathsCommand } from "#src/services/hostedAssets/commands/lockPathsCommand";
 import { publishCommand } from "#src/services/hostedAssets/commands/publishCommand";
 import { pullCommand } from "#src/services/hostedAssets/commands/pullCommand";
 import { repairCommand } from "#src/services/hostedAssets/commands/repairCommand";
@@ -17,6 +18,7 @@ export const hostedAssetsCommand: CommandDef = defineCommand({
   },
   subCommands: {
     fill: fillCommand,
+    "lock-paths": lockPathsCommand,
     publish: publishCommand,
     pull: pullCommand,
     repair: repairCommand,

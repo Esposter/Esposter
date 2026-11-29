@@ -135,6 +135,7 @@ The repository declares no certificate. Each hosted hostname is one label under 
 | `packages/hosted-assets/src/services/dropHostedAssetFile.ts`                              | a product's drop of one object from the cache by its url, so its next read fetches it again     |
 | `scripts/src/models/hostedAssets/HostedAssetProduct.ts`                                   | the product declaration: bucket, lock, name, scopes and source                                  |
 | `scripts/src/services/hostedAssets/getHostedAssetProducts.ts`                             | the list of every product the tools cover                                                       |
+| `scripts/src/services/hostedAssets/getHostedAssetLockPaths.ts`                            | the repository path of every product's lock, which the mirror's key hashes                      |
 | `scripts/src/services/hostedAssets/constants.ts`                                          | the object cap, the audio refusals, the reuse and retention windows, and the concurrency bounds |
 | `scripts/src/services/hostedAssets/assertHostedAssetSource.ts`                            | refuses an uncompressed, oversized or untyped source file, naming it                            |
 | `scripts/src/services/hostedAssets/readHostedAssetSourceFolder.ts`                        | walks a files product's folder, refusing symbolic links and skipping unhosted extensions        |
@@ -149,7 +150,7 @@ The repository declares no certificate. Each hosted hostname is one label under 
 | `scripts/src/services/hostedAssets/repairHostedAssets.ts`                                 | copies each object a bucket lacks from the other environment's bucket                           |
 | `scripts/src/services/hostedAssets/pullHostedAssetFiles.ts`                               | restores a files product's working copy from its objects                                        |
 | `scripts/src/services/hostedAssets/pruneHostedAssets.ts`                                  | deletes the unreachable objects older than the retention window, under the product's scopes     |
-| `scripts/src/services/hostedAssets/commands/hostedAssetsCommand.ts`                       | the `hosted-assets` command with its fill, publish, pull, repair and verify subcommands         |
+| `scripts/src/services/hostedAssets/commands/hostedAssetsCommand.ts`                       | the `hosted-assets` command: fill, lock-paths, publish, pull, repair and verify                 |
 | `packages/shared-node/src/services/cache/constants.ts`                                    | the content cache folder every checkout on a machine shares                                     |
 | `packages/db-mock/src/services/createMockCache.ts`                                        | the in-memory Cache Storage the preload suites use                                              |
 | `packages/db-schema/src/services/storage/HostedAssetOriginMap.ts`                         | each environment's hosted origin                                                                |

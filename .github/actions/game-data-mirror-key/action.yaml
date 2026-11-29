@@ -7,8 +7,18 @@ outputs:
 runs:
   using: composite
   steps:
-    # Read from the checkout, so a caller checks out before it runs this action
+    # The locks are the ones `pnpm hosted-assets lock-paths` lists, so a product declared later changes the key with no
+    # edit here (`openspec/specs/architecture/ci-caches/design.md`). Read from the checkout, so a caller checks out and
+    # builds the libraries before it runs this action: the lister imports their output
     - name: 🔑 Hash the game data locks
       id: key
       shell: bash
-      run: echo "key=game-data-mirror-${{ hashFiles('packages/genshin-world/src/generated/gameDataLock.json', 'apps/web/shared/generated/hostedAssets/dungeonsLock.json') }}" >> "$GITHUB_OUTPUT"
+      run: |
+        lockPaths=$(pnpm -s -C scripts hosted-assets lock-paths)
+        mapfile -t locks <<< "$lockPaths"
+        # A product declared before its first publish has no lock yet: it keys as its path alone, so the declaration
+        # still changes the key
+        lockHash=$(for lock in "${locks[@]}"; do
+          if [ -f "$lock" ]; then sha256sum "$lock"; else echo "absent  $lock"; fi
+        done | sha256sum | cut -d ' ' -f 1)
+        echo "key=game-data-mirror-$lockHash" >> "$GITHUB_OUTPUT"

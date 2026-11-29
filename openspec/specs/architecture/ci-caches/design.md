@@ -21,7 +21,7 @@ flowchart TD
   Branch -->|no| Nothing["the run saves nothing"]
 ```
 
-The game-data mirror is keyed on the hashes of every product's lock, and `build-packages` fills it and saves it under that key. The vp task cache is keyed per run, so it is the one cache that changes on every executed run; it is small, and its save is gated the same way as the others.
+The game-data mirror is keyed on the hashes of every product's lock. The product list is `getHostedAssetProducts`, which `pnpm hosted-assets lock-paths` prints as one repository path per lock, and the `game-data-mirror-key` action hashes exactly the files that list names, so a product declared later changes the key with no workflow edit. Both jobs that read the key run the lister after the libraries' output is on disk, since it imports them: `build-packages` after its build, and the coverage shards after `setup-packages` downloads the `package-builds` artifact. `build-packages` fills the mirror and saves it under that key. The vp task cache is keyed per run, so it is the one cache that changes on every executed run; it is small, and its save is gated the same way as the others.
 
 Each coverage shard restores and saves Vitest's module cache, its persisted transforms, keyed on the shard, the lockfile and the commit, and restored from the newest entry under the same shard and lockfile. An entry inside it is keyed on what its transform read, so one written for an earlier commit is reused as it stands. Nuxt adds its auto-imports and components to the key, without which a moved composable left its callers importing the old file. A lockfile change starts the cache over, which is also what keeps entries no file names any more from accumulating. The save runs whether the suite passed or failed, since a failing suite transformed its modules all the same.
 
@@ -31,12 +31,14 @@ Each coverage shard restores and saves Vitest's module cache, its persisted tran
 
 ## Key files
 
-| File                                          | Role                                                                                                   |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `.github/actions/run-cached-task/action.yaml` | restores and saves the vp task cache; the save is gated                                                |
-| `.github/workflows/build-packages.yaml`       | restores the game-data mirror everywhere; fills and saves it on the two                                |
-| `.github/workflows/CI.yaml`                   | the coverage shards restore the mirror and never save it, and restore and save the Vitest module cache |
-| `scripts/src/workspace/ci/ciCaches.test.ts`   | the guard: no combined cache action, gated saves                                                       |
+| File                                                           | Role                                                                                                   |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `.github/actions/run-cached-task/action.yaml`                  | restores and saves the vp task cache; the save is gated                                                |
+| `.github/actions/game-data-mirror-key/action.yaml`             | hashes the lock of every product `pnpm hosted-assets lock-paths` lists, and names the mirror's key     |
+| `scripts/src/services/hostedAssets/getHostedAssetLockPaths.ts` | the repository path of every declared product's lock, the list the key hashes                          |
+| `.github/workflows/build-packages.yaml`                        | restores the game-data mirror everywhere; fills and saves it on the two                                |
+| `.github/workflows/CI.yaml`                                    | the coverage shards restore the mirror and never save it, and restore and save the Vitest module cache |
+| `scripts/src/workspace/ci/ciCaches.test.ts`                    | the guard: no combined cache action, gated saves                                                       |
 
 ## Notes
 
