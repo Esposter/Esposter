@@ -9,6 +9,7 @@ import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
 import { getObjectStub } from "@esposter/db";
 import { createMockDb, createMockObjectState } from "@esposter/db-mock";
 import { getDeviceSocketTag, getUserSocketTag, topicSchema } from "@esposter/db-schema";
+import { takeOne } from "@esposter/shared";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, test, vi } from "vitest";
@@ -89,7 +90,7 @@ describe(RoomObject, () => {
       for (const [index, userId] of memberUserIds.entries()) {
         state.ctx.acceptWebSocket(createSocket(), [
           getUserSocketTag(userId),
-          getDeviceSocketTag(memberDeviceIds[index]),
+          getDeviceSocketTag(takeOne(memberDeviceIds, index)),
         ]);
         room.attachMember(userId, createOnlineStatus(userId));
       }
