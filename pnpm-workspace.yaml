@@ -52,7 +52,7 @@ catalog:
   "@lerna-lite/publish": ^5.9.0
   "@lezer/highlight": ^1.2.5
   "@modelcontextprotocol/sdk": ^1.32.2
-  "@nuxt/fonts": ^1.2.1
+  "@nuxt/fonts": ^1.2.2
   "@nuxt/image": ^2.2.1
   # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to ranges, with the Renovate rule that holds the
   # Aliases, once Nuxt 5 reaches `latest`: until then it ships only as nightly packages
@@ -93,8 +93,8 @@ catalog:
   "@types/web-push": ^3.6.4
   "@typesafe-ai/sdk": ^0.7.0
   "@unocss/nuxt": ^66.13.0
-  "@unplugin-pwa/core": ^0.0.10
-  "@unplugin-pwa/vite": ^0.0.10
+  "@unplugin-pwa/core": ^0.0.12
+  "@unplugin-pwa/vite": ^0.0.12
   "@vite-pwa/workbox-build": ^8.0.15
   "@vite-pwa/workbox-swkit": ^8.0.15
   "@vite-pwa/workbox-window": ^8.0.15
@@ -107,10 +107,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.815.0
-  "@vizejs/nuxt": ^0.815.0
-  "@vizejs/unplugin": ^0.815.0
-  "@vizejs/vite-plugin": ^0.815.0
+  "@vizejs/native": ^0.817.0
+  "@vizejs/nuxt": ^0.817.0
+  "@vizejs/unplugin": ^0.817.0
+  "@vizejs/vite-plugin": ^0.817.0
   "@vue/compiler-core": ^3.5.46
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
@@ -140,7 +140,7 @@ catalog:
   lru-cache: ^11.5.4
   marked: ^18.3.0
   mime-db: ^1.54.0
-  miniflare: 5.20261127.0-beta
+  miniflare: 5.20261127.1-beta
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
@@ -173,7 +173,7 @@ catalog:
   rou3: ^1.0.0
   sharp: ^0.35.6
   superjson: ^2.2.7
-  temporal-polyfill: ^1.0.8
+  temporal-polyfill: ^1.0.9
   three: ^0.187.0
   three-mesh-bvh: ^0.10.0
   tinybench: ^6.2.5
@@ -194,11 +194,11 @@ catalog:
   vite-plus: ^1.8.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.815.0
+  vize: ^0.817.0
   vue: ^3.5.46
   vue-router: ^5.5.3
   web-push: ^4.0.0
-  wrangler: ^4.169.0
+  wrangler: ^4.169.1
   write-excel-file: ^4.1.1
   zod: ^4.6.7
 
