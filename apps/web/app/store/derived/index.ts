@@ -1,20 +1,18 @@
 import type { DerivedFieldsTableName } from "#shared/models/db/derived/ReadDerivedFieldsInput";
-import type { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
+import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
+import type { DerivedFieldPrediction } from "#src/models/derived/DerivedFieldPrediction";
+import type { HeldDerivedRow } from "#src/models/derived/HeldDerivedRow";
 import type { PendingPredictions } from "#src/models/derived/PendingPredictions";
 import type { PostDerivedFields } from "#src/models/derived/PostDerivedFields";
 
 import { MAX_DERIVED_FIELDS_KEYS_PER_READ } from "#shared/models/db/derived/ReadDerivedFieldsInput";
+import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { createBatchedRefresh } from "#src/services/shared/createBatchedRefresh";
 import { chunk, getSynchronizedFunction, settleAll } from "@esposter/shared";
 
-interface HeldDerivedRow {
-  values: Partial<PostDerivedFields>;
-  version: number;
-}
-
 const applyPrediction = (
   values: Partial<PostDerivedFields> | undefined,
-  { change, field }: DerivedPrediction,
+  { change, field }: DerivedFieldPrediction,
 ): Partial<PostDerivedFields> | undefined => {
   if ("value" in change) return { ...values, [field]: change.value };
 
@@ -46,6 +44,14 @@ export const useDerivedStore = defineStore("derived", () => {
     heldRows.value.set(table, rows);
     return true;
   };
+  // A held value as the server last answered it, with no prediction applied
+  const getHeldDerived = (table: DerivedFieldsTableName, id: string): HeldDerivedRow | undefined =>
+    heldRows.value.get(table)?.get(id);
+  // The counts a read or a write answer carries, each held at its own version
+  const arriveCounts = (counts: PostCountsRow[]) => {
+    for (const { commentCount, id, likeCount, version } of counts)
+      arriveDerived(POST_DERIVED_TABLE, id, version, { commentCount, likeCount });
+  };
   // A held value, with each pending prediction applied in issue order. A difference has nothing to move until a value
   // Is held, so it is dropped, while a set value stands even for a row the store does not hold yet
   const getDerived = (table: DerivedFieldsTableName, id: string): Partial<PostDerivedFields> | undefined => {
@@ -54,10 +60,10 @@ export const useDerivedStore = defineStore("derived", () => {
       .filter((prediction) => prediction.table === table && prediction.id === id);
     return predictions.reduce<Partial<PostDerivedFields> | undefined>(
       (values, prediction) => applyPrediction(values, prediction),
-      heldRows.value.get(table)?.get(id)?.values,
+      getHeldDerived(table, id)?.values,
     );
   };
-  const predict = (token: object, predictions: DerivedPrediction[]) => {
+  const predict = (token: object, predictions: DerivedFieldPrediction[]) => {
     pendingPredictions.value = [...pendingPredictions.value, { predictions, token }];
   };
   const settle = (token: object) => {
@@ -70,14 +76,29 @@ export const useDerivedStore = defineStore("derived", () => {
     const { $trpc } = useNuxtApp();
     const reads = await settleAll(
       chunk(postIds, MAX_DERIVED_FIELDS_KEYS_PER_READ).map(
-        (postIdsChunk) => () => $trpc.derived.readFields.query({ keys: postIdsChunk, table: "post_posts" }),
+        (postIdsChunk) => () => $trpc.derived.readFields.query({ keys: postIdsChunk, table: POST_DERIVED_TABLE }),
       ),
       1,
     );
-    for (const { commentCount, id, likeCount, version } of reads.flat())
-      arriveDerived("post_posts", id, version, { commentCount, likeCount });
+    arriveCounts(reads.flat());
   });
   // Sent with no caller waiting: the batched read logs its own failure and reads again
   const refreshDerivedInBackground = getSynchronizedFunction(refreshDerived);
-  return { arriveDerived, getDerived, predict, refreshDerived, refreshDerivedInBackground, settle };
+  // A write's answer carries the counts its batch left, which arrive at their versions, and each count it touched is
+  // Read again, since another viewer's change may have moved it too
+  const takeCounts = (postCounts: PostCountsRow[]) => {
+    arriveCounts(postCounts);
+    refreshDerivedInBackground(postCounts.map(({ id }) => id));
+  };
+  return {
+    arriveCounts,
+    arriveDerived,
+    getDerived,
+    getHeldDerived,
+    predict,
+    refreshDerived,
+    refreshDerivedInBackground,
+    settle,
+    takeCounts,
+  };
 });

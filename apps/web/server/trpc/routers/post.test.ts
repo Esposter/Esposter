@@ -341,7 +341,10 @@ describe("postRouter", () => {
       call: (context) =>
         createCallerFactory(postRouter)(context).createComment({ description, id: replyId, parentId: newComment.id }),
       context: mockContext,
-      entry: getSetPostEntry({ ...newComment, id: replyId, parentId: newComment.id }),
+      entry: getSetPostEntry({ ...newComment, id: replyId, parentId: newComment.id }, [
+        ...newComment.ancestorIds,
+        newComment.id,
+      ]),
       path: "createComment",
       tables: [postTable],
     });

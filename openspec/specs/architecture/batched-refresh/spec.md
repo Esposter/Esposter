@@ -70,7 +70,7 @@ A failed run SHALL schedule one more run without a mark, paced by the backoff fr
 
 ### Requirement: A post count reaches every copy the client holds through one store
 
-A count the server keeps on a post SHALL reach every copy the post or comment stores hold through `usePostCountStore`, which SHALL take a count only when its version is not older than the one it holds, whether the count came from a read or from a write's answer.
+A count the server keeps on a post SHALL reach every copy the post or comment stores hold through `useDerivedStore`, which SHALL take a count only when its version is not older than the one it holds, whether the count came from a read or from a write's answer.
 
 #### Scenario: A reply reaches the feed's copy of its parent
 

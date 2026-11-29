@@ -4,9 +4,12 @@ import { PostSortType } from "#shared/models/post/PostSortType";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createPost } from "#src/services/post/createPost.test";
 import { createRemovedPost } from "#src/services/post/createRemovedPost.test";
+import { postTable } from "#src/services/post/overlay/constants";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDerivedStore } from "#src/store/derived/index";
+import { useUserStore } from "#src/store/message/user/index";
+import { useOverlayStore } from "#src/store/overlay";
 import { useCommentStore } from "#src/store/post/comment/index";
 import { usePostStore } from "#src/store/post/index";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
@@ -296,5 +299,192 @@ describe(useCommentStore, () => {
     openPost(createPost());
 
     expect(commentSortType.value).toBe(PostSortType.Hot);
+  });
+
+  // A reply is drawn with the counts it adds to the posts above it at once, before the server answers
+  test("a reply shows the counts of the posts above it at once", async () => {
+    expect.hasAssertions();
+
+    const reply = createPost({ depth: 1, parentId: postId });
+    const isAnswered = Promise.withResolvers<void>();
+    useSession.mockReturnValue(ref({ data: { user: getMockSession().user } }));
+    trpcMsw.post.createComment.mutation(async ({ input }) => {
+      await isAnswered.promise;
+      return {
+        ancestorIds: [postId],
+        comment: { ...reply, id: input.id },
+        postCounts: [{ commentCount: 2, id: postId, likeCount: 0, version: countVersion }],
+      };
+    });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 2, id: postId, likeCount: 0, version: countVersion }]);
+    const commentStore = useCommentStore();
+    const { currentPost } = storeToRefs(commentStore);
+    const { createComment, openPost } = commentStore;
+    openPost(createPost({ commentCount: 1, id: postId }));
+
+    createComment({ description: "a", parentId: postId });
+    await until(() => currentPost.value?.commentCount).toBe(2);
+    expect(currentPost.value?.commentCount).toBe(2);
+
+    isAnswered.resolve();
+    await waitForSynchronizedFunctions();
+    expect(currentPost.value?.commentCount).toBe(2);
+  });
+
+  // A reply starts with no counts of its own, and they stay zero until the server answers with any
+  test("a new reply starts its own count at zero", async () => {
+    expect.hasAssertions();
+
+    const reply = createPost({ depth: 1, parentId: postId });
+    const isAnswered = Promise.withResolvers<void>();
+    useSession.mockReturnValue(ref({ data: { user: getMockSession().user } }));
+    trpcMsw.post.createComment.mutation(async ({ input }) => {
+      await isAnswered.promise;
+      return { ancestorIds: [postId], comment: { ...reply, id: input.id }, postCounts: [] };
+    });
+    const commentStore = useCommentStore();
+    const { createComment, getBranchItems, openPost } = commentStore;
+    openPost(createPost({ id: postId }));
+    const replies = getBranchItems(postId);
+
+    createComment({ description: "a", parentId: postId });
+    await until(() => replies.value.length).toBe(1);
+    expect(takeOne(replies.value).commentCount).toBe(0);
+    expect(takeOne(replies.value).likeCount).toBe(0);
+
+    isAnswered.resolve();
+    await waitForSynchronizedFunctions();
+    expect(takeOne(replies.value).commentCount).toBe(0);
+  });
+
+  // A removal takes the comment and every reply beneath it, so each post above the comment loses that many. The
+  // Comment's own count is the replies beneath it, and it is held here, so the removal predicts the whole of that loss
+  test("a removal with a held subtree count predicts each post above it", async () => {
+    expect.hasAssertions();
+
+    const removedComment = createPost({ ancestorIds: [postId], commentCount: 2, depth: 1, parentId: postId });
+    const isAnswered = Promise.withResolvers<void>();
+    trpcMsw.post.deleteComment.mutation(async () => {
+      await isAnswered.promise;
+      return {
+        ancestorIds: [postId],
+        postCounts: [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion }],
+        removedPosts: [createRemovedPost(removedComment)],
+      };
+    });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion }]);
+    const commentStore = useCommentStore();
+    const { currentPost } = storeToRefs(commentStore);
+    const { deleteComment, openPost } = commentStore;
+    openPost(createPost({ commentCount: 3, id: postId }));
+    seedBranch(postId, [removedComment]);
+
+    const isDeleted = deleteComment(removedComment.id);
+    await until(() => currentPost.value?.commentCount).toBe(0);
+    expect(currentPost.value?.commentCount).toBe(0);
+
+    isAnswered.resolve();
+    await isDeleted;
+    await waitForSynchronizedFunctions();
+    expect(currentPost.value?.commentCount).toBe(0);
+  });
+
+  // A comment whose own count is not held cannot say how many replies its removal takes, so the posts above it keep
+  // Their held counts until the server answers with theirs
+  test("a removal with no held subtree count waits for its answer", async () => {
+    expect.hasAssertions();
+
+    const removedComment = createPost({ ancestorIds: [postId], depth: 1, parentId: postId });
+    const isAnswered = Promise.withResolvers<void>();
+    trpcMsw.post.deleteComment.mutation(async () => {
+      await isAnswered.promise;
+      return {
+        ancestorIds: [postId],
+        postCounts: [{ commentCount: 2, id: postId, likeCount: 0, version: countVersion }],
+        removedPosts: [createRemovedPost(removedComment)],
+      };
+    });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 2, id: postId, likeCount: 0, version: countVersion }]);
+    const commentStore = useCommentStore();
+    const { currentPost } = storeToRefs(commentStore);
+    const { deleteComment, openPost } = commentStore;
+    openPost(createPost({ commentCount: 3, id: postId }));
+    // Held on the overlay without its derived values, so the comment is drawn but its own count is not held
+    const { user, ...heldComment } = removedComment;
+    const userStore = useUserStore();
+    const { storeUser } = userStore;
+    storeUser(user);
+    const overlayStore = useOverlayStore();
+    const { arrive } = overlayStore;
+    arrive(postTable, heldComment);
+
+    const isDeleted = deleteComment(removedComment.id);
+    await until(() => currentPost.value?.commentCount).toBe(3);
+    expect(currentPost.value?.commentCount).toBe(3);
+
+    isAnswered.resolve();
+    await isDeleted;
+    await waitForSynchronizedFunctions();
+    expect(currentPost.value?.commentCount).toBe(2);
+  });
+
+  // A reply under a parent not held is not drawn until its answer, since the inherited values it would show are the
+  // Server's to give
+  test("a reply to a parent not held shows once its answer arrives", async () => {
+    expect.hasAssertions();
+
+    const reply = createPost({ depth: 1, parentId: postId });
+    const isAnswered = Promise.withResolvers<void>();
+    useSession.mockReturnValue(ref({ data: { user: getMockSession().user } }));
+    trpcMsw.post.createComment.mutation(async ({ input }) => {
+      await isAnswered.promise;
+      return {
+        ancestorIds: [postId],
+        comment: { ...reply, id: input.id },
+        postCounts: [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }],
+      };
+    });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 1, id: postId, likeCount: 0, version: countVersion }]);
+    const commentStore = useCommentStore();
+    const { createComment, getBranchItems } = commentStore;
+    const replies = getBranchItems(postId);
+
+    createComment({ description: "a", parentId: postId });
+    expect(replies.value).toStrictEqual([]);
+
+    isAnswered.resolve();
+    await until(() => replies.value.length).toBe(1);
+    await waitForSynchronizedFunctions();
+    expect(replies.value).toHaveLength(1);
+  });
+
+  // A reply under a reply still pending takes the chain and depth its parent predicts, so it draws at once beneath them
+  test("a reply to a pending reply draws under its predicted chain", async () => {
+    expect.hasAssertions();
+
+    const isAnswered = Promise.withResolvers<void>();
+    useSession.mockReturnValue(ref({ data: { user: getMockSession().user } }));
+    trpcMsw.post.createComment.mutation(async ({ input }) => {
+      await isAnswered.promise;
+      return {
+        ancestorIds: [postId],
+        comment: createPost({ depth: input.parentId === postId ? 1 : 2, id: input.id, parentId: input.parentId }),
+        postCounts: [],
+      };
+    });
+    const commentStore = useCommentStore();
+    const { createComment, getBranchItems, openPost } = commentStore;
+    openPost(createPost({ id: postId }));
+    createComment({ description: "a", parentId: postId });
+    const pendingReplyId = takeOne(getBranchItems(postId).value).id;
+
+    createComment({ description: "b", parentId: pendingReplyId });
+    const replies = getBranchItems(pendingReplyId);
+    await until(() => replies.value.length).toBe(1);
+    expect(takeOne(replies.value).depth).toBe(2);
+
+    isAnswered.resolve();
+    await waitForSynchronizedFunctions();
+    expect(takeOne(replies.value).depth).toBe(2);
   });
 });

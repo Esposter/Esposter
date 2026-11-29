@@ -1,6 +1,5 @@
 import type { CreateLikeInput } from "#shared/models/db/post/CreateLikeInput";
 import type { DeleteLikeInput } from "#shared/models/db/post/DeleteLikeInput";
-import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
 import type { UpdateLikeInput } from "#shared/models/db/post/UpdateLikeInput";
 
 import { useSessionUserId } from "#src/composables/auth/useSessionUserId";
@@ -22,14 +21,7 @@ export const useLikeStore = defineStore("post/like", () => {
   const overlayStore = useOverlayStore();
   const { writeOptimistic } = overlayStore;
   const derivedStore = useDerivedStore();
-  const { arriveDerived, refreshDerivedInBackground } = derivedStore;
-  // A write's answer holds the counts its batch left, which are taken as they arrive. A count is read back once the
-  // Vote is kept, since another viewer's vote may have moved it too
-  const takeCounts = (postCounts: PostCountsRow[]) => {
-    for (const { commentCount, id, likeCount, version } of postCounts)
-      arriveDerived("post_posts", id, version, { commentCount, likeCount });
-    refreshDerivedInBackground(postCounts.map(({ id }) => id));
-  };
+  const { refreshDerivedInBackground, takeCounts } = derivedStore;
   // A refused vote drops its mark, and its post's count is read back from the server for the same reason
   const onVoteRefused = (postId: string) => (error: Error) => {
     createErrorAlert(error);

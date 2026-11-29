@@ -73,7 +73,8 @@ describe("derivedRouter", () => {
           await likeCaller.deleteLike(postId);
           votes.delete(postId);
         } else {
-          const value = -(votes.get(postId) ?? 0);
+          // A vote that is held is one of the two values, so its change is the other one
+          const value = votes.get(postId) === 1 ? -1 : 1;
           await likeCaller.updateLike({ postId, value });
           votes.set(postId, value);
         }

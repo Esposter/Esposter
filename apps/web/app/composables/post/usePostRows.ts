@@ -2,6 +2,7 @@ import type { ViewRow } from "#src/models/shared/overlay/ViewRow";
 import type { LikeInPost, PostInPost, PostInPostWithRelations } from "@esposter/db-schema";
 
 import { useSessionUserId } from "#src/composables/auth/useSessionUserId";
+import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { likeTable, postTable } from "#src/services/post/overlay/constants";
 import { useDerivedStore } from "#src/store/derived/index";
 import { useUserStore } from "#src/store/message/user/index";
@@ -37,13 +38,16 @@ export const usePostRows = () => {
     const user = userMap.value.get(post.userId);
     if (!user) return undefined;
 
-    // The derived store holds each count at its post's version, with the predictions of the votes still pending
+    // The derived store holds each derived value at its post's version, with the predictions still pending
     const version = post.version ?? NO_ROW_VERSION;
-    const counts = getDerived("post_posts", post.id);
+    const derived = getDerived(POST_DERIVED_TABLE, post.id);
     return {
       ...post,
-      commentCount: counts?.commentCount ?? post.commentCount,
-      likeCount: counts?.likeCount ?? post.likeCount,
+      ancestorIds: derived?.ancestorIds ?? post.ancestorIds,
+      commentCount: derived?.commentCount ?? post.commentCount,
+      depth: derived?.depth ?? post.depth,
+      likeCount: derived?.likeCount ?? post.likeCount,
+      ranking: derived?.ranking ?? post.ranking,
       user,
       version,
       viewerLike: viewerLikeMap.value.get(post.id),
@@ -53,7 +57,13 @@ export const usePostRows = () => {
   // The post row the overlay holds, which the caller arrives
   const storePostRelations = ({ user, viewerLike, ...post }: PostInPostWithRelations): PostInPost => {
     storeUser(user);
-    arriveDerived("post_posts", post.id, post.version, { commentCount: post.commentCount, likeCount: post.likeCount });
+    arriveDerived(POST_DERIVED_TABLE, post.id, post.version, {
+      ancestorIds: post.ancestorIds,
+      commentCount: post.commentCount,
+      depth: post.depth,
+      likeCount: post.likeCount,
+      ranking: post.ranking,
+    });
     if (viewerLike) arrive(likeTable, viewerLike);
     return post;
   };

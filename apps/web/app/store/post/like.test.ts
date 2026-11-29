@@ -92,7 +92,7 @@ describe(useLikeStore, () => {
 
   // A kept vote reads its post's counts back as well as taking the answer's, so a vote another viewer cast after
   // This one reaches the post too
-  test("reads back the counts of a post once its vote is kept", async () => {
+  test("a settled write reads back the values it touched", async () => {
     expect.hasAssertions();
 
     trpcMsw.like.createLike.mutation(() => ({
@@ -116,7 +116,7 @@ describe(useLikeStore, () => {
 
   // A refused vote drops its mark, and the count the post shows is read back from the server, since another viewer's
   // Vote may have moved it even though this one was refused
-  test("reads back the count of a post whose vote the server refuses", async () => {
+  test("a refused write drops its prediction and reads the value back", async () => {
     expect.hasAssertions();
 
     trpcMsw.like.createLike.mutation(() => {
@@ -173,5 +173,92 @@ describe(useLikeStore, () => {
     await until(() => takeOne(items.value).likeCount).toBe(0);
     await waitForSynchronizedFunctions();
     expect(takeOne(items.value).viewerLike).toBeUndefined();
+  });
+
+  // A vote is drawn with the count it makes at once, before the server answers, and the answer then settles the count
+  test("a vote shows its count at once on the post", async () => {
+    expect.hasAssertions();
+
+    const isAnswered = Promise.withResolvers<void>();
+    trpcMsw.like.createLike.mutation(async () => {
+      await isAnswered.promise;
+      return { like, postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }] };
+    });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }]);
+    const postStore = usePostStore();
+    const { items } = storeToRefs(postStore);
+    const { readItems, readPostPage } = postStore;
+    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
+    const likeStore = useLikeStore();
+    const { createLike } = likeStore;
+
+    createLike({ postId, value: 1 });
+    await until(() => takeOne(items.value).viewerLike?.value).toBe(like.value);
+    expect(takeOne(items.value).likeCount).toBe(like.value);
+
+    isAnswered.resolve();
+    await waitForSynchronizedFunctions();
+    expect(takeOne(items.value).likeCount).toBe(like.value);
+  });
+
+  // A vote changed to the other value moves the count by the difference from the vote it replaces, not by the new value
+  test("a vote change moves the count by the difference from the held vote", async () => {
+    expect.hasAssertions();
+
+    const changedLike = { ...like, value: -like.value, version: 1 };
+    const isAnswered = Promise.withResolvers<void>();
+    trpcMsw.like.updateLike.mutation(async () => {
+      await isAnswered.promise;
+      return {
+        like: changedLike,
+        postCounts: [{ commentCount: 0, id: postId, likeCount: changedLike.value, version: 1 }],
+      };
+    });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: changedLike.value, version: 1 }]);
+    const postStore = usePostStore();
+    const { items } = storeToRefs(postStore);
+    const { readItems, readPostPage } = postStore;
+    await readItems(() =>
+      Promise.resolve(
+        readPostPage({ items: [createPost({ id: postId, likeCount: like.value, viewerLike: like })], nextCursor: "" }),
+      ),
+    );
+    const likeStore = useLikeStore();
+    const { updateLike } = likeStore;
+
+    updateLike({ postId, value: -1 });
+    await until(() => takeOne(items.value).viewerLike?.value).toBe(changedLike.value);
+    expect(takeOne(items.value).likeCount).toBe(changedLike.value);
+
+    isAnswered.resolve();
+    await waitForSynchronizedFunctions();
+    expect(takeOne(items.value).likeCount).toBe(changedLike.value);
+  });
+
+  // The count a vote shows before the server answers is the count the answer then carries, so the answer changes
+  // Nothing the viewer has already been shown
+  test("a prediction equals the answer it settles to", async () => {
+    expect.hasAssertions();
+
+    const isAnswered = Promise.withResolvers<void>();
+    trpcMsw.like.createLike.mutation(async () => {
+      await isAnswered.promise;
+      return { like, postCounts: [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }] };
+    });
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: like.value, version: 1 }]);
+    const postStore = usePostStore();
+    const { items } = storeToRefs(postStore);
+    const { readItems, readPostPage } = postStore;
+    await readItems(() => Promise.resolve(readPostPage({ items: [createPost({ id: postId })], nextCursor: "" })));
+    const likeStore = useLikeStore();
+    const { createLike } = likeStore;
+
+    createLike({ postId, value: 1 });
+    await until(() => takeOne(items.value).viewerLike?.value).toBe(like.value);
+    const predictedCount = takeOne(items.value).likeCount;
+
+    isAnswered.resolve();
+    await waitForSynchronizedFunctions();
+    expect(takeOne(items.value).likeCount).toBe(predictedCount);
   });
 });

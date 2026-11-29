@@ -2,13 +2,17 @@ import type { CreateCommentInput } from "#shared/models/db/post/CreateCommentInp
 import type { DeleteCommentInput } from "#shared/models/db/post/DeleteCommentInput";
 import type { UpdateCommentInput } from "#shared/models/db/post/UpdateCommentInput";
 import type { PostKey } from "#src/models/post/PostKey";
+import type { Draft } from "#src/models/shared/overlay/Draft";
 import type { Page, PostInPost, PostInPostWithRelations, PublicUser } from "@esposter/db-schema";
 import type { Except } from "type-fest";
 
 import { PostSortType } from "#shared/models/post/PostSortType";
 import { usePostRows } from "#src/composables/post/usePostRows";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
+import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
+import { predictRemoval } from "#src/services/derived/predictDerivedFields";
 import { postTable } from "#src/services/post/overlay/constants";
+import { getReplyPredictions } from "#src/services/post/overlay/getReplyPredictions";
 import { getSetPostEntry } from "#src/services/post/overlay/getSetPostEntry";
 import { createArrival } from "#src/services/shared/overlay/createArrival";
 import { createRowResponse } from "#src/services/shared/overlay/createRowResponse";
@@ -17,8 +21,7 @@ import { useDerivedStore } from "#src/store/derived/index";
 import { useUserStore } from "#src/store/message/user/index";
 import { useOverlayStore } from "#src/store/overlay";
 import { EMPTY_TEXT_REGEX } from "#src/util/text/constants";
-import { NO_ROW_VERSION } from "@esposter/db-schema";
-import { getPostRanking, getResultAsync } from "@esposter/shared";
+import { getResultAsync, noop } from "@esposter/shared";
 import { v7 } from "uuid";
 
 export const useCommentStore = defineStore("post/comment", () => {
@@ -27,7 +30,7 @@ export const useCommentStore = defineStore("post/comment", () => {
   const overlayStore = useOverlayStore();
   const { arrive, writeAwaited, writeOptimistic } = overlayStore;
   const derivedStore = useDerivedStore();
-  const { refreshDerivedInBackground } = derivedStore;
+  const { getDerived, getHeldDerived, refreshDerivedInBackground, takeCounts } = derivedStore;
   const userStore = useUserStore();
   const { storeUser } = userStore;
   const { getPostWithRelations, postMap, storePostRelations } = usePostRows();
@@ -99,9 +102,9 @@ export const useCommentStore = defineStore("post/comment", () => {
     arrive(postTable, storePostRelations(post));
   };
 
-  // The comment is drawn as it is sent: the reader is its author, it inherits its parent's chain, and a new reply has
-  // No votes or replies of its own. The counts it moves on the posts above it are the server's, so they are read back
-  // Once it lands. `onRefused` hands the composer its text back
+  // The reply is drawn as it is sent. A reply under a held parent takes its inherited values from the parent, and its
+  // Counts start at zero, so both are predicted; a reply under a parent not held is drawn only by its answer, since no
+  // Value it inherits is known. `onRefused` hands the composer its text back
   const createComment = (input: Except<CreateCommentInput, "id">, onRefused?: () => void) => {
     if (EMPTY_TEXT_REGEX.test(input.description)) return;
 
@@ -111,7 +114,13 @@ export const useCommentStore = defineStore("post/comment", () => {
       onRefused?.();
       return;
     }
-    const parent = postMap.value.get(input.parentId);
+    const parentRow = postMap.value.get(input.parentId);
+    const parentDerived = getDerived(POST_DERIVED_TABLE, input.parentId);
+    // A parent is held when its row and its inherited values are, and a pending reply's predicted values are held
+    const parent =
+      parentRow && parentDerived?.ancestorIds && parentDerived.depth !== undefined
+        ? { ancestorIds: parentDerived.ancestorIds, depth: parentDerived.depth, id: parentRow.id }
+        : undefined;
     const createdAt = new Date();
     const publicUser: PublicUser = {
       biography: user.biography,
@@ -122,41 +131,38 @@ export const useCommentStore = defineStore("post/comment", () => {
       name: user.name,
       updatedAt: user.updatedAt,
     };
-    const newComment: PostInPost = {
-      ancestorIds: parent ? [...parent.ancestorIds, parent.id] : [input.parentId],
-      commentCount: 0,
+    const id = v7();
+    const reply: Draft<PostInPost> = {
       createdAt,
       deletedAt: null,
-      depth: parent ? parent.depth + 1 : 1,
       description: input.description,
-      id: v7(),
-      likeCount: 0,
+      id,
       parentId: input.parentId,
-      ranking: getPostRanking(0, createdAt),
       title: "",
       updatedAt: createdAt,
       userId: user.id,
-      version: NO_ROW_VERSION,
     };
     storeUser(publicUser);
     // The branch lists the reply at once, where its entry draws it. A refused reply stays listed as an id with no row,
     // Which the branch draws as nothing
     const branch = getSlice(input.parentId);
-    branch.items.value = [...branch.items.value, { id: newComment.id }];
+    branch.items.value = [...branch.items.value, { id }];
+    const parentChain = parent ? [...parent.ancestorIds, parent.id] : [];
     writeOptimistic(
       async () => {
-        const { ancestorIds, comment } = await $trpc.post.createComment.mutate({ ...input, id: newComment.id });
-        refreshDerivedInBackground(ancestorIds);
+        const { comment, postCounts } = await $trpc.post.createComment.mutate({ ...input, id });
+        takeCounts(postCounts);
         return createRowResponse(postTable, storePostRelations(comment));
       },
       {
-        entry: getSetPostEntry(newComment),
-        // A refused reply reads back the counts it would have moved, since another viewer's change may have moved them
+        entry: parent ? getSetPostEntry(reply, parentChain) : noop,
+        // A refused reply reads back the counts its prediction moved, since another viewer's change may have moved them
         onError: (error) => {
           createErrorAlert(error);
-          refreshDerivedInBackground(newComment.ancestorIds);
+          refreshDerivedInBackground(parentChain);
           onRefused?.();
         },
+        predictions: parent ? getReplyPredictions(id, parent) : [],
       },
     );
   };
@@ -174,19 +180,29 @@ export const useCommentStore = defineStore("post/comment", () => {
       },
     );
   // The answer names each reply a removal takes as well as the comment and the posts above it, and no entry can name
-  // The replies, so the removal waits for the answer. The branch beneath the comment is emptied only once the server
-  // Keeps the removal, and the counters above it are read back then
-  const deleteComment = async (input: DeleteCommentInput) =>
-    writeAwaited(
+  // The replies, so the comment waits for the answer. The posts above it show the removal's predicted counts meanwhile,
+  // Where the comment's own count is held. The branch beneath the comment is emptied only once the server keeps it
+  const deleteComment = async (input: DeleteCommentInput) => {
+    const comment = postMap.value.get(input);
+    const commentDerived = getDerived(POST_DERIVED_TABLE, input);
+    return writeAwaited(
       async () => {
-        const { ancestorIds, removedPosts } = await $trpc.post.deleteComment.mutate(input);
-        refreshDerivedInBackground(ancestorIds);
+        const { postCounts, removedPosts } = await $trpc.post.deleteComment.mutate(input);
+        takeCounts(postCounts);
         deleteBranch(input);
         dropBranchKeys(removedPosts.map(({ id }) => id));
         return removedPosts.map((post) => createArrival(postTable, post));
       },
-      { awaitedBecause: AwaitedReason.ServerDecidedOutcome, onError: createErrorAlert },
+      {
+        awaitedBecause: AwaitedReason.ServerDecidedOutcome,
+        onError: (error) => {
+          createErrorAlert(error);
+          refreshDerivedInBackground(commentDerived?.ancestorIds ?? []);
+        },
+        predictions: comment ? predictRemoval({ ...comment, ...commentDerived }, getHeldDerived) : [],
+      },
     );
+  };
 
   return {
     arrivePost,

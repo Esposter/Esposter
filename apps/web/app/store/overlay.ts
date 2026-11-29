@@ -7,11 +7,13 @@ import type { Table } from "#src/models/shared/overlay/Table";
 import type { Versioned } from "#src/models/shared/overlay/Versioned";
 import type { WriteResponse } from "#src/models/shared/overlay/WriteResponse";
 
+import { predictDerivedFields } from "#src/services/derived/predictDerivedFields";
 import { checkIsSettled } from "#src/services/shared/overlay/checkIsSettled";
 import { createSlotFor } from "#src/services/shared/overlay/createSlotFor";
 import { createWriteQueue } from "#src/services/shared/overlay/createWriteQueue";
 import { listOverlayRows } from "#src/services/shared/overlay/listOverlayRows";
 import { recordTouches } from "#src/services/shared/overlay/recordTouches";
+import { recordWrites } from "#src/services/shared/overlay/recordWrites";
 import { useDerivedStore } from "#src/store/derived/index";
 import { getResult, getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 
@@ -27,11 +29,14 @@ export const useOverlayStore = defineStore("overlay", () => {
   const pendingEntries = shallowRef<PendingEntry[]>([]);
   // A write's predictions of derived values are held under its entry, so they settle with it and nowhere else
   const derivedStore = useDerivedStore();
-  const { predict, settle } = derivedStore;
+  const { getHeldDerived, predict, settle } = derivedStore;
   const isSettled = (pendingEntry: PendingEntry) => checkIsSettled(pendingEntry, slotFor);
   const settlePendingEntries = () => {
-    for (const pendingEntry of pendingEntries.value.filter((entry) => isSettled(entry))) settle(pendingEntry);
-    pendingEntries.value = pendingEntries.value.filter((pendingEntry) => !isSettled(pendingEntry));
+    const pending: PendingEntry[] = [];
+    for (const pendingEntry of pendingEntries.value)
+      if (isSettled(pendingEntry)) settle(pendingEntry);
+      else pending.push(pendingEntry);
+    pendingEntries.value = pending;
   };
   // Every row a response returned is an arrival, and the entries those rows confirm drop with them
   const applyArrivals = (arrivals: Arrival[]) => {
@@ -55,7 +60,8 @@ export const useOverlayStore = defineStore("overlay", () => {
     getResult(() => recordTouches(slotFor, entry)).match(
       (touches) => {
         const pendingEntry: PendingEntry = { entry, onError };
-        predict(pendingEntry, predictions);
+        const writes = recordWrites(slotFor, pendingEntries.value, entry);
+        predict(pendingEntry, predictDerivedFields(writes, predictions, getHeldDerived));
         pendingEntries.value = [...pendingEntries.value, pendingEntry];
         getSynchronizedFunction(() =>
           enqueue(touches, () =>
@@ -82,16 +88,25 @@ export const useOverlayStore = defineStore("overlay", () => {
   // Responses, and it is issued at once
   // Resolves whether the server kept the write, so a caller that closes a dialog or leaves a page on success
   // Reads it here
-  const writeAwaited = (mutate: () => Promise<Arrival[]>, { onError }: AwaitedWriteOptions): Promise<boolean> =>
-    getResultAsync(mutate).match(
+  const writeAwaited = (
+    mutate: () => Promise<Arrival[]>,
+    { onError, predictions = [] }: AwaitedWriteOptions,
+  ): Promise<boolean> => {
+    // Its predictions show while the write waits, and settle with its answer or its refusal
+    const token = {};
+    predict(token, predictions);
+    return getResultAsync(mutate).match(
       (arrivals) => {
+        settle(token);
         applyArrivals(arrivals);
         return true;
       },
       (error) => {
+        settle(token);
         onError(error);
         return false;
       },
     );
+  };
   return { arrive, heldTables, view, writeAwaited, writeOptimistic };
 });
