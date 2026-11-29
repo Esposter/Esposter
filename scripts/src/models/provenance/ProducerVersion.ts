@@ -5,7 +5,3 @@ export interface ProducerVersion {
   isDirty: boolean;
   producerPaths: string[];
 }
-
-// The provenance stamp an output carries beside it: the game version of the install it was read from,
-// The command that wrote it, the operating system, the producer's commit and the pinned tools it ran. It holds no
-// Absolute path
