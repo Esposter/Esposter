@@ -19,8 +19,14 @@ Every list pages by keyset: the next page is the rows after the last row answere
 **The lists read whole.** `readMutualRooms` answers at most `MAX_READ_LIMIT` rooms in one read with no cursor, and the
 profile card shows every room it answers. `readProgramStatus` reads a program's participants the same way, and its status
 says so with `isParticipantsPartial`. Both are exemptions from keyset paging: a viewer sharing more rooms with a user than
-the cap sees the first `MAX_READ_LIMIT` of them, and a program past the cap shows only its first participants. No other
-list is read this way.
+the cap sees the first `MAX_READ_LIMIT` of them, and a program past the cap shows only its first participants.
+
+`readDataset` answers a resource's rows whole, and `readSurveyResponseRecords` answers the Responses blade's records from the
+same capped source. Both stop at `MAX_READ_LIMIT`, and `totalRows` with `isCountCapped` tell the consumer when the cap cut
+them. They are exempt because their consumers aggregate over every row: the dashboard snapshot, the audience, the CSV export,
+the import, and the blade's summary cards. A total over a page is wrong by the list-totals rule, so paging either read needs
+its aggregate answered by the server first. `readPointsLeaderboard` answers a top window of `MAX_POINTS_LEADERBOARD_ENTRIES`
+with the caller's own entry beside it, a window by design rather than a cap that cuts a list. No other list is read this way.
 
 ### The wire
 
