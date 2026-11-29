@@ -41,7 +41,8 @@
   "dependencies": {
     "@esposter/db-schema": "workspace:*",
     "@esposter/shared": "workspace:*",
-    "@pulumi/cloudflare": "catalog:"
+    "@pulumi/cloudflare": "catalog:",
+    "@pulumi/github": "catalog:"
   },
   "devDependencies": {
     "@esposter/configuration": "workspace:*",
@@ -49,7 +50,6 @@
     "tsdown": "catalog:"
   },
   "peerDependencies": {
-    "@pulumi/github": "catalog:",
     "@pulumi/pulumi": "catalog:"
   }
 }
