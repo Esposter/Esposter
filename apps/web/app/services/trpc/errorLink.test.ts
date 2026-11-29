@@ -87,7 +87,18 @@ describe(errorLink, () => {
     expect(navigateTo).not.toHaveBeenCalled();
   });
 
-  // The server refuses a signed-in caller what it may not do under the same codes
+  // A public procedure refuses a signed-out caller on its own terms, such as a survey respondent's bad link token, and
+  // Signing in would not change the answer
+  test("never sends a signed-out caller a procedure refuses to login", async () => {
+    expect.hasAssertions();
+
+    getSession.mockResolvedValue({ data: null, error: null });
+    await rejectThrough("FORBIDDEN");
+
+    expect(navigateTo).not.toHaveBeenCalled();
+  });
+
+  // The server refuses a signed-in caller a permission under the same code
   test("holds a caller the server still finds signed in", async () => {
     expect.hasAssertions();
 

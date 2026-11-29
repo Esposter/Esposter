@@ -23,8 +23,10 @@ export const errorLink: TRPCLink<TRPCRouter> =
           const { createAlert } = alertStore;
 
           if (ALERTED_ERROR_CODES.has(error.data.code)) createAlert(error.message, "error");
-          else if (["FORBIDDEN", "UNAUTHORIZED"].includes(error.data.code)) {
-            // Both codes also refuse a signed-in caller, so only a caller with no server session is sent to login
+          else if (error.data.code === "UNAUTHORIZED") {
+            // The code also refuses a signed-in caller a permission, so only a caller with no server session is sent to
+            // Login. FORBIDDEN refuses a caller on the procedure's own terms, a survey respondent's link token among them,
+            // So it sends nobody to login
             const isSignedOut =
               !op.context.isBackground &&
               (await getResultAsync(() => authClient.getSession())
@@ -34,7 +36,7 @@ export const errorLink: TRPCLink<TRPCRouter> =
                   () => false,
                 ));
             if (isSignedOut) await navigateTo(RoutePath.Login);
-            else if (error.data.code === "UNAUTHORIZED") createAlert(error.message, "error");
+            else createAlert(error.message, "error");
           }
         }),
         next: (value) => {
