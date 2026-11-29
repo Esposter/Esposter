@@ -1,11 +1,12 @@
 import type { CommissionTask } from "../../types";
 import type { TaskTool } from "./TaskTool";
+import type { TaskUpdateStatus } from "./TaskUpdateStatus";
 
 // One task tool call with what its result says, in the shapes the engine's own tools declare
 export type TaskCall =
   | {
       id: string;
-      status?: "deleted" | CommissionTask["status"] | undefined;
+      status?: TaskUpdateStatus | CommissionTask["status"] | undefined;
       subject?: string | undefined;
       tool: typeof TaskTool.TaskUpdate;
     }

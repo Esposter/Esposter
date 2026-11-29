@@ -4,6 +4,7 @@ import { atom, update } from "claude-code";
 
 import { InitialState } from "../InitialState";
 import { relay } from "./relay";
+import { settlePress } from "./settlePress";
 
 const isHandingOffAtom = atom({ key: "isHandingOff", plugin: "genshin-mods" } as const, InitialState.isHandingOff);
 // The relay is settled rather than awaited, so a clear or submit that rejects still brings the buttons back
@@ -11,7 +12,6 @@ const isHandingOffAtom = atom({ key: "isHandingOff", plugin: "genshin-mods" } as
    helper that takes `$` only into a function declaration */
 export async function handOff($: EngineInterface): Promise<void> {
   await update($, isHandingOffAtom, () => true);
-  const [outcome] = await Promise.allSettled([relay($)]);
+  await settlePress($, () => relay($), "The handoff failed");
   await update($, isHandingOffAtom, () => false);
-  if (outcome.status === "rejected") $.ui.toast(`The handoff failed: ${String(outcome.reason)}.`);
 }

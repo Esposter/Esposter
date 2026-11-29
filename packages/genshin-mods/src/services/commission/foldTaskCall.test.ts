@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { TaskStatus } from "../../models/TaskStatus";
 import { TaskTool } from "../../models/TaskTool";
+import { TaskUpdateStatus } from "../../models/TaskUpdateStatus";
 import { foldTaskCall } from "./foldTaskCall";
 
 describe(foldTaskCall, () => {
@@ -26,7 +27,9 @@ describe(foldTaskCall, () => {
   test("removes a deleted task", () => {
     expect.hasAssertions();
 
-    expect(foldTaskCall([pending], { id, status: "deleted", tool: TaskTool.TaskUpdate })).toStrictEqual([]);
+    expect(foldTaskCall([pending], { id, status: TaskUpdateStatus.Deleted, tool: TaskTool.TaskUpdate })).toStrictEqual(
+      [],
+    );
   });
 
   test("replaces the list with a todo list, ids by place", () => {

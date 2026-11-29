@@ -10,9 +10,9 @@ import { drawWaypointsRow } from "./drawWaypointsRow";
 import { readAccent } from "./readAccent";
 
 const enabledModsAtom = atom({ key: "enabledMods", plugin: "genshin-mods" } as const, InitialState.enabledMods);
-
-// The plugin's one band, a row per mod with something to say, each row drawn in its own file. The veil's marker first,
-// So a recording never runs with it off unnoticed, and the engine's own band whenever no mod has anything to say
+// The plugin's one band, a row per mod with something to say, each row drawn in its own file.
+// The veil's marker goes first, so a recording never runs with it off unnoticed.
+// The engine's own band shows whenever no mod has anything to say.
 export const registerBand = (on: On, typeSafeKey: string): void => {
   on("ui.render", { component: "AbovePrompt" }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e);

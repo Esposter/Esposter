@@ -3,8 +3,7 @@ import type { TaskCall } from "../../models/TaskCall";
 
 import { TaskStatus } from "../../models/TaskStatus";
 import { TaskTool } from "../../models/TaskTool";
-
-const DELETED_STATUS = "deleted";
+import { TaskUpdateStatus } from "../../models/TaskUpdateStatus";
 
 export const foldTaskCall = (tasks: CommissionTask[], call: TaskCall): CommissionTask[] => {
   switch (call.tool) {
@@ -12,7 +11,7 @@ export const foldTaskCall = (tasks: CommissionTask[], call: TaskCall): Commissio
       return [...tasks, { id: call.id, status: TaskStatus.Pending, subject: call.subject }];
     case TaskTool.TaskUpdate: {
       const { id, status, subject } = call;
-      if (status === DELETED_STATUS) return tasks.filter((task) => task.id !== id);
+      if (status === TaskUpdateStatus.Deleted) return tasks.filter((task) => task.id !== id);
       else
         return tasks.map((task) =>
           task.id === id ? { ...task, status: status ?? task.status, subject: subject ?? task.subject } : task,
