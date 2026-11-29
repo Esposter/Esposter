@@ -13,13 +13,13 @@ describe(checkIsFullRun, () => {
 
   test.each([
     [["run", "--changed"]],
-    [["run", "--related", ""]],
-    [["run", "-t", ""]],
+    [["run", "--related"]],
+    [["run", "-t"]],
     [["run", "--testNamePattern="]],
     [["run", "--project="]],
-    [["run", "--project", ""]],
+    [["run", "--project"]],
     [["run", "--shard="]],
-    [["run", "--shard", ""]],
+    [["run", "--shard"]],
     [["run", ""]],
   ])("%j is a subset run", (args) => {
     expect.hasAssertions();
