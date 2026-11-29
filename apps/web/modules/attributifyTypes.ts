@@ -1,6 +1,7 @@
 import type { UnoGenerator } from "unocss";
 
 import unoConfig from "#uno.config";
+import { checkIsNotFound } from "@esposter/shared-node/check-is-not-found";
 import { glob, readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { addTypeTemplate, defineNuxtModule } from "nuxt/kit";
@@ -28,7 +29,7 @@ export const getAttributifyNames = async (generator: UnoGenerator, tokens: Set<s
 const readContents = async (path: string) => {
   const [outcome] = await Promise.allSettled([readFile(path, "utf8")]);
   if (outcome.status === "fulfilled") return outcome.value;
-  else if (outcome.reason instanceof Error && "code" in outcome.reason && outcome.reason.code === "ENOENT") return "";
+  else if (checkIsNotFound(outcome.reason)) return "";
   else throw outcome.reason;
 };
 // Every template's tokens, kept by file with a count of the files holding each token, so a file's update costs that
