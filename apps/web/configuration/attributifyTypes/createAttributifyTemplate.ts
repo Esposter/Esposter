@@ -30,14 +30,22 @@ export const createAttributifyTemplate = (directory: string, generatorPromise: P
       // The reported paths are taken before the reads, so an edit reported during a read queues its file again
       const paths = [...dirtyPaths];
       dirtyPaths.clear();
-      const updates = await Promise.all(
-        paths.map(async (path) => {
-          const tokens = new Set<string>();
-          const text = await readContents(path);
-          await generator.applyExtractors(text, relative(sourceDirectory, path), tokens);
-          return { path, tokens };
-        }),
-      );
+      const [outcome] = await Promise.allSettled([
+        Promise.all(
+          paths.map(async (path) => {
+            const tokens = new Set<string>();
+            const text = await readContents(path);
+            await generator.applyExtractors(text, relative(sourceDirectory, path), tokens);
+            return { path, tokens };
+          }),
+        ),
+      ]);
+      // A failed read indexes none of the batch, so every path is queued again for the next call to read
+      if (outcome.status === "rejected") {
+        for (const path of paths) dirtyPaths.add(path);
+        throw outcome.reason;
+      }
+      const updates = outcome.value;
       const changes = updates.map(({ path, tokens }) => tokenIndex.update(path, tokens));
       if (!isGenerated || changes.includes(true)) {
         isGenerated = true;

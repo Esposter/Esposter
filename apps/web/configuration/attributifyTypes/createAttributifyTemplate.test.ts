@@ -110,6 +110,34 @@ describe(createAttributifyTemplate, () => {
     `);
   });
 
+  test("declares a utility of a batch whose read failed once the failing file is gone", async () => {
+    expect.hasAssertions();
+
+    const template = createAttributifyTemplate(directory, createGenerator(unoConfig));
+    const brokenPath = join(directory, `${TEST_FILENAME}.vue`);
+    await mkdir(brokenPath);
+    await writeFile(join(directory, "b.vue"), withName);
+    await expect(template.getContents()).rejects.toMatchObject({ code: "EISDIR" });
+    await rm(brokenPath, { recursive: true });
+    template.onWatch("unlink", brokenPath);
+
+    await expect(template.getContents()).resolves.toMatchInlineSnapshot(`
+      "interface AttributifyAttributes {
+        "flex-col"?: unknown;
+        "flexCol"?: unknown;
+      }
+
+      declare module "vue" {
+        interface AllowedComponentProps extends AttributifyAttributes {}
+        interface HTMLAttributes extends AttributifyAttributes {}
+        interface SVGAttributes extends AttributifyAttributes {}
+      }
+
+      export {};
+      "
+    `);
+  });
+
   test("declares a utility an edit adds to a file whose own name begins with two dots", async () => {
     expect.hasAssertions();
 
