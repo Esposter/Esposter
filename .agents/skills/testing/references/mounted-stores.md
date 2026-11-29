@@ -30,5 +30,6 @@ Every room- and resource-scoped store keys its state by the id in the route, so 
 
 ```ts
 const wrapper = await mountSuspended(Foo);
-setRouteId(roomId); // after the mount, and never a bare `currentRoute.value.params.id = roomId`
+// Set it after the mount, never with a bare `currentRoute.value.params.id = roomId`.
+setRouteId(roomId);
 ```

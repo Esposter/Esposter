@@ -31,7 +31,7 @@ reading the session sets `useSession`'s return in a `beforeEach`. A Proxy no col
 
 Place mock files directly next to the service, same directory, `.test.ts` suffix (`src/services/getFoo.ts` → `src/services/getFoo.test.ts`).
 
-**Export with the real name — never a `Mock` suffix** (e.g. `getFoo`, not `getFooMock`). This lets `vi.mock(import("real"), () => import("real.test"))` work and lets tests import from the real path to get the mock. Centralize all `as unknown as` casts in the mock file. Every mock-only `.test.ts` must end with `describe.todo("serviceName")` so Vitest accepts it without a real suite:
+**Export with the real name — never a `Mock` suffix** (e.g. `getFoo`, not `getFooMock`). This lets `vi.mock(import("real"), () => import("real.test"))` work and lets tests import from the real path to get the mock. Centralize all `as unknown as` casts in the mock file. Every mock-only `.test.ts` ends with the `describe.todo` placeholder that `test-helper-files.md` sets for helper files:
 
 ```ts
 // src/services/getFoo.test.ts — export the real name, cast here, end with describe.todo
