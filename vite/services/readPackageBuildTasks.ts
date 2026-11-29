@@ -2,6 +2,7 @@ import type { RunTask } from "#vite/models/RunTask";
 
 import {
   BUILD_HOOK_GENERATED_PATTERNS,
+  PACKAGE_BUILD_WRITTEN_PATTERNS,
   PACKAGE_REWRITTEN_PATTERNS,
   PACKAGES_DIRECTORY,
 } from "#vite/services/constants";
@@ -26,7 +27,11 @@ export const readPackageBuildTasks = (): [string, RunTask][] => {
     return [
       getBuildTaskName(directory),
       {
-        cache: createBuildCache(directory, [...PACKAGE_REWRITTEN_PATTERNS, ...BUILD_HOOK_GENERATED_PATTERNS]),
+        cache: createBuildCache(
+          directory,
+          [...PACKAGE_REWRITTEN_PATTERNS, ...BUILD_HOOK_GENERATED_PATTERNS],
+          [...PACKAGE_BUILD_WRITTEN_PATTERNS, ...BUILD_HOOK_GENERATED_PATTERNS],
+        ),
         command: "pnpm run build",
         cwd: `${PACKAGES_DIRECTORY}/${directory}`,
         dependsOn: dependencyNames.flatMap((dependencyName) => buildTaskNameMap.get(dependencyName) ?? []),

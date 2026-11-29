@@ -23,14 +23,21 @@ export const PNPM_STATE_PATTERNS: CachePattern[] = [
 // So the check keeps it under `node_modules/.cache` instead.
 export const ROOT_TSBUILDINFO_PATH = "node_modules/.cache/tsrs/root.tsbuildinfo";
 
-// The files a package's build rewrites, or another task writes into the package, relative to the package.
-// The package's build writes its barrels, so both are rewritten.
-// A task that reads a file it also rewrites is one `vp` refuses to cache.
-export const PACKAGE_REWRITTEN_PATTERNS: string[] = [
+// The files a package's own build writes, relative to the package: its dist and its generated barrels and auto-imports.
+// They are declared as outputs, since automatic write tracking can leave a build's files out of its archive.
+// A replay restores only what the archive holds, so a declared glob archives each file that exists when the task ends.
+export const PACKAGE_BUILD_WRITTEN_PATTERNS: string[] = [
   "auto-imports.d.ts",
   "dist/**",
   "src/components/index.ts",
   "src/index.ts",
+];
+
+// The files a package's build rewrites, or another task writes into the package, relative to the package.
+// The package's build writes its barrels, so both are rewritten.
+// A task that reads a file it also rewrites is one `vp` refuses to cache.
+export const PACKAGE_REWRITTEN_PATTERNS: string[] = [
+  ...PACKAGE_BUILD_WRITTEN_PATTERNS,
   // A tool's own cache, which a build writes into the package's `node_modules` and nothing reads back as an input
   "node_modules/.cache/**",
   // The parity page's production build, written into the world package by `build:parity`
