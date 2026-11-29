@@ -18,6 +18,7 @@ describe(getDuplicateCodeFindings, () => {
     join(REPOSITORY_ROOT, directory),
   );
   const readPluginRoot = (sourceId: string) => pluginRoots.find((pluginRoot) => sourceId.startsWith(pluginRoot));
+  const TWO_DECLARATIONS = `const a = 0;\nconst b = 1;`;
 
   test("reads a clone whose lines are import declarations in both files as no finding", () => {
     expect.hasAssertions();
@@ -33,6 +34,7 @@ describe(getDuplicateCodeFindings, () => {
     const sourceIdA = join(REPOSITORY_ROOT, "a");
     const sourceA = `import a from "a";\nimport b from "b";\nconst first = 0;\nconst second = 1;`;
     const sourceB = `import a from "a";\nimport b from "b";\nconst third = 2;\nconst fourth = 3;`;
+
     expect(
       getDuplicateCodeFindings([createClone(1, 4)], (sourceId) => (sourceId === sourceIdA ? sourceA : sourceB)),
     ).toStrictEqual([]);
@@ -92,6 +94,7 @@ describe(getDuplicateCodeFindings, () => {
         start: { column: 24, line: 1 },
       },
     };
+
     expect(getDuplicateCodeFindings([clone], (sourceId) => (sourceId === sourceIdA ? sourceA : sourceB))).toStrictEqual(
       [],
     );
@@ -103,7 +106,7 @@ describe(getDuplicateCodeFindings, () => {
     expect(
       getDuplicateCodeFindings(
         [createClone(1, 2, "packages/first/src/a.ts", "packages/second/src/b.ts")],
-        () => `const a = 0;\nconst b = 1;`,
+        () => TWO_DECLARATIONS,
         readPluginRoot,
       ),
     ).toStrictEqual([]);
@@ -115,7 +118,7 @@ describe(getDuplicateCodeFindings, () => {
     expect(
       getDuplicateCodeFindings(
         [createClone(1, 2, "packages/first/src/a.ts", "packages/first/src/b.ts")],
-        () => `const a = 0;\nconst b = 1;`,
+        () => TWO_DECLARATIONS,
         readPluginRoot,
       ),
     ).toStrictEqual([{ lines: 2, paths: ["packages/first/src/a.ts:1", "packages/first/src/b.ts:1"] }]);
@@ -134,7 +137,7 @@ describe(getDuplicateCodeFindings, () => {
             "packages/mod/src/services/registerBand.ts",
           ),
         ],
-        () => `const a = 0;\nconst b = 1;`,
+        () => TWO_DECLARATIONS,
         readPluginRoot,
       ),
     ).toStrictEqual([]);
@@ -146,7 +149,7 @@ describe(getDuplicateCodeFindings, () => {
     expect(
       getDuplicateCodeFindings(
         [createClone(1, 2, "packages/mod/src/services/ward/getWard.ts", "packages/mod/src/services/getBand.ts")],
-        () => `const a = 0;\nconst b = 1;`,
+        () => TWO_DECLARATIONS,
         readPluginRoot,
       ),
     ).toStrictEqual([
