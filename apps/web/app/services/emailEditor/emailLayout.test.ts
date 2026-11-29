@@ -2,7 +2,7 @@ import type { Context, ResolvedLayout, ResolvedRegion } from "vue-editor-layout-
 
 import { EmailContentKey } from "#src/models/emailEditor/EmailContentKey";
 import { EmailView } from "#src/models/pageBuilder/EmailView";
-import { emailLayout, emailPanelNameMap } from "#src/services/emailEditor/emailLayout";
+import { EMAIL_BLOCKS_REGION_ID, emailLayout, emailPanelNameMap } from "#src/services/emailEditor/emailLayout";
 import { PAGE_BUILDER_SELECTION_KIND_MAP } from "#src/services/pageBuilder/pageBuilderLayout";
 import { assert, describe, expect, test } from "vitest";
 import {
@@ -22,7 +22,6 @@ const getRegion = (resolvedLayout: ResolvedLayout, regionId: string): ResolvedRe
 
 describe("emailLayout", () => {
   const barRegionId = "bar";
-  const blocksRegionId = "blocks";
   const inspectorRegionId = "inspector";
   const registeredContentKeys = Object.values(EmailContentKey);
   const selectionKinds = Object.values(PAGE_BUILDER_SELECTION_KIND_MAP);
@@ -60,7 +59,11 @@ describe("emailLayout", () => {
     const designLayout = resolveLayout(emailLayout, designContext, SizeClass.Expanded, readerState);
     const previewLayout = resolveLayout(emailLayout, previewContext, SizeClass.Expanded, readerState);
 
-    expect(designLayout.regions.map(({ id }) => id)).toStrictEqual([barRegionId, blocksRegionId, inspectorRegionId]);
+    expect(designLayout.regions.map(({ id }) => id)).toStrictEqual([
+      barRegionId,
+      EMAIL_BLOCKS_REGION_ID,
+      inspectorRegionId,
+    ]);
     expect(previewLayout.regions.map(({ id }) => id)).toStrictEqual([barRegionId]);
   });
 

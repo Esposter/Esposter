@@ -10,6 +10,7 @@ import {
 import {
   PAGE_BUILDER_PANEL_ID_MAP,
   PAGE_BUILDER_PANEL_NAME_MAP,
+  PAGE_BUILDER_REGION_ID_MAP,
   PAGE_BUILDER_SELECTION_KIND_MAP,
 } from "#src/services/pageBuilder/pageBuilderLayout";
 import { RegionEdge, RegionOpening } from "vue-editor-layout-headless";
@@ -20,7 +21,7 @@ const EMAIL_BAR_SIZE = 112;
 const BAR_SIZE = { defaultSize: EMAIL_BAR_SIZE, maximumSize: EMAIL_BAR_SIZE, minimumSize: EMAIL_BAR_SIZE };
 // The blocks region holds the layers tree as its structure tab, so a text edit's end shows that tab before it returns
 // Focus to the tree. The ids are named here, so the editor's reveal and the layout name the same panel
-export const EMAIL_BLOCKS_REGION_ID = "blocks";
+export const EMAIL_BLOCKS_REGION_ID = PAGE_BUILDER_REGION_ID_MAP.Blocks;
 export const EMAIL_STRUCTURE_PANEL_ID = "structure";
 // The email's arrangement: the bar over the canvas, the blocks at the start and the inspector at the end. The blocks
 // And the inspector are drawn in Design alone, so Preview shows the compiled message with nothing editing beside it.
@@ -30,8 +31,8 @@ export const emailLayout: Layout = {
   panels: [
     {
       condition: {},
-      id: "bar",
-      regionId: "bar",
+      id: PAGE_BUILDER_PANEL_ID_MAP.Bar,
+      regionId: PAGE_BUILDER_REGION_ID_MAP.Bar,
       selectionKindContentKeyMap: {},
       wildcardContentKey: EmailContentKey.Bar,
     },
@@ -52,28 +53,28 @@ export const emailLayout: Layout = {
     {
       condition: { modes: [EmailView.Design], selectionKinds: [PAGE_BUILDER_SELECTION_KIND_MAP.Nothing] },
       id: "prompt",
-      regionId: "inspector",
+      regionId: PAGE_BUILDER_REGION_ID_MAP.Inspector,
       selectionKindContentKeyMap: {},
       wildcardContentKey: EmailContentKey.Prompt,
     },
     {
       condition: { modes: [EmailView.Design], selectionKinds: [PAGE_BUILDER_SELECTION_KIND_MAP.Nothing] },
       id: "settings",
-      regionId: "inspector",
+      regionId: PAGE_BUILDER_REGION_ID_MAP.Inspector,
       selectionKindContentKeyMap: {},
       wildcardContentKey: EmailContentKey.Content,
     },
     {
       condition: { modes: [EmailView.Design], selectionKinds: [PAGE_BUILDER_SELECTION_KIND_MAP.Node] },
       id: "content",
-      regionId: "inspector",
+      regionId: PAGE_BUILDER_REGION_ID_MAP.Inspector,
       selectionKindContentKeyMap: {},
       wildcardContentKey: EmailContentKey.Content,
     },
     {
       condition: { modes: [EmailView.Design], selectionKinds: [PAGE_BUILDER_SELECTION_KIND_MAP.Node] },
       id: "style",
-      regionId: "inspector",
+      regionId: PAGE_BUILDER_REGION_ID_MAP.Inspector,
       selectionKindContentKeyMap: {},
       wildcardContentKey: EmailContentKey.Style,
     },
@@ -82,7 +83,7 @@ export const emailLayout: Layout = {
     {
       ...BAR_SIZE,
       edge: RegionEdge.Top,
-      id: "bar",
+      id: PAGE_BUILDER_REGION_ID_MAP.Bar,
       opening: RegionOpening.WithContent,
       sizeClassEdgeMap: {},
       sizeClassPresentationMap: DOCKED_REGION_PRESENTATION_MAP,
@@ -98,7 +99,7 @@ export const emailLayout: Layout = {
     {
       ...SIDE_REGION_SIZE,
       edge: RegionEdge.End,
-      id: "inspector",
+      id: PAGE_BUILDER_REGION_ID_MAP.Inspector,
       opening: RegionOpening.WithContent,
       sizeClassEdgeMap: {},
       sizeClassPresentationMap: SIDE_REGION_PRESENTATION_MAP,
