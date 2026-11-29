@@ -1,9 +1,9 @@
 import { computeOwedReviews } from "#src/services/proposals/computeOwedReviews";
+import { EPOCH_DATE } from "#src/services/proposals/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeOwedReviews, () => {
   const area = "a";
-  const passDate = new Date(0).toISOString().slice(0, 10);
   const shipDate = new Date(Temporal.Duration.from({ days: 1 }).total("milliseconds")).toISOString().slice(0, 10);
   const hash = "a";
   const otherHash = "b";
@@ -14,9 +14,9 @@ describe(computeOwedReviews, () => {
     expect(
       computeOwedReviews(
         [{ area, date: shipDate, hash, timestamp: 1 }],
-        [{ areas: [area], date: passDate, hash: otherHash, timestamp: 0 }],
+        [{ areas: [area], date: EPOCH_DATE, hash: otherHash, timestamp: 0 }],
       ),
-    ).toStrictEqual([{ area, lastPassDate: passDate, lastShipDate: shipDate }]);
+    ).toStrictEqual([{ area, lastPassDate: EPOCH_DATE, lastShipDate: shipDate }]);
   });
 
   test("owes a pass where no pass ever named the area", () => {

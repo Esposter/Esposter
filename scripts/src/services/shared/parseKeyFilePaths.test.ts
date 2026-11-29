@@ -1,4 +1,4 @@
-import { parseKeyFilePaths } from "#src/services/fleet/parseKeyFilePaths";
+import { parseKeyFilePaths } from "#src/services/shared/parseKeyFilePaths";
 import { describe, expect, test } from "vitest";
 
 describe(parseKeyFilePaths, () => {
@@ -32,9 +32,15 @@ describe(parseKeyFilePaths, () => {
     ]);
   });
 
-  test("reads a proposal without a Key files table as touching nothing", () => {
+  test("reads a Key files table with no rows as an empty list", () => {
     expect.hasAssertions();
 
-    expect(parseKeyFilePaths("## Shape\n\n| `a.ts` | x |")).toStrictEqual([]);
+    expect(parseKeyFilePaths("## Key files\n\n| File | Role |\n| --- | --- |")).toStrictEqual([]);
+  });
+
+  test("reads a proposal without a Key files table as having no table", () => {
+    expect.hasAssertions();
+
+    expect(parseKeyFilePaths("## Shape\n\n| `a.ts` | x |")).toBeUndefined();
   });
 });

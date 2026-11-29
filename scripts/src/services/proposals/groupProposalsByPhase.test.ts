@@ -1,17 +1,8 @@
 import type { ProposalSummary } from "#src/models/proposals/ProposalSummary";
 
+import { createProposalSummary } from "#src/services/proposals/createProposalSummary.test";
 import { groupProposalsByPhase } from "#src/services/proposals/groupProposalsByPhase";
 import { describe, expect, test } from "vitest";
-
-const createSummary = (overrides: Partial<ProposalSummary>): ProposalSummary => ({
-  blockerIds: [],
-  hasKeyFiles: true,
-  id: "first",
-  keyFileCount: 0,
-  signals: [],
-  waiting: "",
-  ...overrides,
-});
 
 const getHeadingIds = (summaries: ProposalSummary[]) =>
   groupProposalsByPhase(summaries)
@@ -23,16 +14,16 @@ describe(groupProposalsByPhase, () => {
     expect.hasAssertions();
 
     const summaries = [
-      createSummary({ id: "phase-3-cheapest", phase: 3 }),
-      createSummary({ id: "no-phase" }),
-      createSummary({ id: "phase-0", phase: 0 }),
-      createSummary({ id: "phase-3-next", phase: 3 }),
+      createProposalSummary({ id: "a", phase: 3 }),
+      createProposalSummary({ id: "b" }),
+      createProposalSummary({ id: "c", phase: 0 }),
+      createProposalSummary({ id: "d", phase: 3 }),
     ];
 
     expect(getHeadingIds(summaries)).toStrictEqual([
-      { heading: "Phase 0", ids: ["phase-0"] },
-      { heading: "Phase 3", ids: ["phase-3-cheapest", "phase-3-next"] },
-      { heading: "No phase", ids: ["no-phase"] },
+      { heading: "Phase 0", ids: ["c"] },
+      { heading: "Phase 3", ids: ["a", "d"] },
+      { heading: "No phase", ids: ["b"] },
     ]);
   });
 
@@ -40,14 +31,14 @@ describe(groupProposalsByPhase, () => {
     expect.hasAssertions();
 
     const summaries = [
-      createSummary({ id: "phase-3", phase: 3 }),
-      createSummary({ id: "waiting-at-phase-0", phase: 0, waiting: "genshin-x task 1.1" }),
-      createSummary({ id: "waiting-every-task", waiting: "namecard art" }),
+      createProposalSummary({ id: "a", phase: 3 }),
+      createProposalSummary({ id: "b", phase: 0, waiting: "a" }),
+      createProposalSummary({ id: "c", waiting: "a" }),
     ];
 
     expect(getHeadingIds(summaries)).toStrictEqual([
-      { heading: "Phase 3", ids: ["phase-3"] },
-      { heading: "Waiting", ids: ["waiting-at-phase-0", "waiting-every-task"] },
+      { heading: "Phase 3", ids: ["a"] },
+      { heading: "Waiting", ids: ["b", "c"] },
     ]);
   });
 });

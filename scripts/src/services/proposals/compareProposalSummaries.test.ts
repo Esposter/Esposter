@@ -1,18 +1,10 @@
-import type { ProposalSummary } from "#src/models/proposals/ProposalSummary";
-
 import { ProposalSignal } from "#src/models/proposals/ProposalSignal";
 import { compareProposalSummaries } from "#src/services/proposals/compareProposalSummaries";
+import { createProposalSummary } from "#src/services/proposals/createProposalSummary.test";
 import { describe, expect, test } from "vitest";
 
 describe(compareProposalSummaries, () => {
-  const summary: ProposalSummary = {
-    blockerIds: [],
-    hasKeyFiles: true,
-    id: "a",
-    keyFileCount: 0,
-    signals: [],
-    waiting: "",
-  };
+  const summary = createProposalSummary();
 
   test("orders sized before unsized, unblocked before blocked, then fewer signals, then fewer files", () => {
     expect.hasAssertions();
