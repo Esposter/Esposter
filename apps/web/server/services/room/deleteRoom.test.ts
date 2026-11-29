@@ -1,5 +1,5 @@
 import { deleteRoom } from "#server/services/room/deleteRoom";
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import {
   getLiveRowWhere,

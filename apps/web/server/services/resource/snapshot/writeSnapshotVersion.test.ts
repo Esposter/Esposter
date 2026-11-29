@@ -4,7 +4,8 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { writeSnapshotVersion } from "#server/services/resource/snapshot/writeSnapshotVersion";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockContext, getMockSession } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { deleteDirectory, listBlobNames } from "@esposter/db";
 import { QueueJobMessagesMap } from "@esposter/db-mock";

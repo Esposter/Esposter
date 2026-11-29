@@ -52,8 +52,9 @@ vi.mock(import("#server/services/realtime/publishTopicsBestEffort"), async (impo
   bindMockTopicNamespace(env);
   return importOriginal();
 });
-// The user object client redirects to its colocated in-memory double, here rather than in `context.test.ts`: a
-// `vi.mock` is hoisted only within the file that writes it, so one registered from an imported module never intercepts
+// The user object client redirects to its colocated in-memory double, here rather than in an imported helper such as
+// `createMockContext.test.ts`: a `vi.mock` is hoisted only within the file that writes it, so one registered from an
+// Imported module never intercepts
 // A test file's own direct import of the same composable. A setup file runs before the test module is imported, so
 // Registering once here covers both. The factory is lazy, so a test that touches no user object pays nothing.
 vi.mock(

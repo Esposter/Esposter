@@ -1,6 +1,7 @@
 import type { Context } from "#server/trpc/context";
 
-import { createMockUser, getMockSession } from "#server/trpc/context.test";
+import { createMockUser } from "#server/trpc/createMockUser.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { createFriends } from "#server/trpc/routers/createFriends.test";
 import { directMessageRouter } from "#server/trpc/routers/room/directMessage";

@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import MessageModelRoomSettingsTypeProfileIndex from "#src/components/Message/Model/Room/Settings/Type/Profile/Index.vue";
 import { setupSession } from "#src/services/auth/setupSession.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";

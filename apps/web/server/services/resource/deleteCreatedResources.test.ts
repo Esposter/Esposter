@@ -5,7 +5,8 @@ import type { R2Bucket } from "@cloudflare/workers-types";
 import { deleteCreatedResources } from "#server/services/resource/deleteCreatedResources";
 import { mockBuckets } from "#server/services/storage/getBucket.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockContext, getMockSession } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import {
   resourceActivitiesInResource,
   ResourceActivityType,

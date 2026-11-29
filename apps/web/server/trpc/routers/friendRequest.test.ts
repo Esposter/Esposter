@@ -2,14 +2,12 @@ import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import {
-  createMockAuthSession,
-  createMockCaller,
-  createMockContext,
-  createMockOtherUserCaller,
-  createMockUser,
-  getMockSession,
-} from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
+import { createMockUser } from "#server/trpc/createMockUser.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { blockRouter } from "#server/trpc/routers/block";

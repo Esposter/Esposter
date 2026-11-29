@@ -2,7 +2,8 @@ import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { createMockContext, getMockSession } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { categoryRouter } from "#server/trpc/routers/room/category";

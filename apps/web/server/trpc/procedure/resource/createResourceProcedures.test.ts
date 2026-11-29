@@ -16,7 +16,8 @@ import { getStagingContentBlobName } from "#server/services/resource/getStagingC
 import { softDeleteResources } from "#server/services/resource/softDeleteResources";
 import { mockBuckets } from "#server/services/storage/getBucket.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockContext, createMockOtherUserCaller } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { createResourceProcedures } from "#server/trpc/procedure/resource/createResourceProcedures";
 import { blueprintRouter } from "#server/trpc/routers/blueprint";

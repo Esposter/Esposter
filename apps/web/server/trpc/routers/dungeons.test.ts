@@ -2,7 +2,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockContext } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { dungeonsRouter } from "#server/trpc/routers/dungeons";
 import { Dungeons } from "#shared/models/dungeons/data/Dungeons";

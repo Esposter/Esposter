@@ -1,6 +1,8 @@
 import type { Context } from "#server/trpc/context";
 
-import { createMockAuthSession, createMockContext, getMockSession } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { bookmarkRouter } from "#server/trpc/routers/bookmark";
 import { friendRouter } from "#server/trpc/routers/friend";

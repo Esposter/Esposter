@@ -1,7 +1,7 @@
 import type { Context } from "#server/trpc/context";
 
 import { createMcpServer } from "#server/services/mcp/createMcpServer";
-import { createMockContext } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
 import { trpcRouter } from "#server/trpc/routers/index";
 import { McpScope } from "@esposter/db-schema";
 import { jsonDateParse } from "@esposter/shared";

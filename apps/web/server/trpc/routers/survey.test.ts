@@ -10,7 +10,8 @@ import {
   INVALID_PARTICIPANT_TOKEN_ERROR_REASON,
   OLD_MODEL_VERSION_ERROR_REASON,
 } from "#server/services/survey/constants";
-import { createMockAuthSession, createMockCaller } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { createBoundProgram } from "#server/trpc/routers/createBoundProgram.test";

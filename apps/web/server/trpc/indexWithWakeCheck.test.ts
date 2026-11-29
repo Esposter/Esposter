@@ -1,8 +1,8 @@
 import type { Context } from "#server/trpc/context";
-import type { RawCallerFactory } from "#server/trpc/liveTopicWakeCheck.test";
+import type { RawCallerFactory } from "#server/trpc/createWakeCheckedCaller.test";
 import type { AnyRouter } from "@trpc/server";
 
-import { createWakeCheckedCaller } from "#server/trpc/liveTopicWakeCheck.test";
+import { createWakeCheckedCaller } from "#server/trpc/createWakeCheckedCaller.test";
 import { describe, vi } from "vitest";
 
 // The real tRPC index. The setup file hands this module to every suite in its place

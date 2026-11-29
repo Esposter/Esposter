@@ -3,7 +3,7 @@ import type { IndexedDbDatabaseSchema } from "#src/models/cache/indexedDb/Indexe
 import type { IndexedDbStoreName } from "#src/models/cache/indexedDb/IndexedDbStoreName";
 import type { CursorPaginationSlice } from "#src/models/pagination/cursor/CursorPaginationSlice";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { flushCache } from "#src/composables/cache/indexedDb/flushCache.test";
 import { goOffline, goOnline } from "#src/composables/shared/network.test";
 import { MessageIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/MessageIndexedDbStoreConfiguration";

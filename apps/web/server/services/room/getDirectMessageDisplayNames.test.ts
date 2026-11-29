@@ -1,5 +1,6 @@
 import { getDirectMessageDisplayNames } from "#server/services/room/getDirectMessageDisplayNames";
-import { createMockContext, createMockUser } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { createMockUser } from "#server/trpc/createMockUser.test";
 import { D1_MAX_BOUND_PARAMETERS, getRowsPerStatement } from "@esposter/db";
 import { roomsInMessage, RoomType, usersToRoomsInMessage } from "@esposter/db-schema";
 import { chunk } from "@esposter/shared";

@@ -1,6 +1,6 @@
 import { getMemberPermissionOverrideRowWhere } from "#server/services/room/rbac/getMemberPermissionOverrideRowWhere";
 import { setMemberPermissionOverride } from "#server/services/room/rbac/setMemberPermissionOverride";
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import { checkHasPermission } from "@esposter/db";
 import { roomMemberPermissionsInMessage, RoomPermission } from "@esposter/db-schema";

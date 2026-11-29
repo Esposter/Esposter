@@ -4,7 +4,9 @@ import type { BookmarkPageLink } from "#shared/models/app/BookmarkPageLink";
 import type { ReadBookmark } from "#shared/models/db/bookmark/ReadBookmark";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { createMockAuthSession, createMockCaller, getMockSession } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { bookmarkRouter } from "#server/trpc/routers/bookmark";

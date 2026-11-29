@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { ResourceInResource } from "@esposter/db-schema";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import ResourceShareDialog from "#src/components/Resource/ShareDialog.vue";
 import UiForm from "#src/components/Ui/Form.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";

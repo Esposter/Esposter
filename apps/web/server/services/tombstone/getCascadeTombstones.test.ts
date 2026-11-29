@@ -1,5 +1,5 @@
 import { getCascadeTombstones } from "#server/services/tombstone/getCascadeTombstones";
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import {
   bookmarksInApp,

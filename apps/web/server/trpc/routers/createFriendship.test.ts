@@ -1,6 +1,6 @@
 import type { Context } from "#server/trpc/context";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createFriends } from "#server/trpc/routers/createFriends.test";
 import { describe } from "vitest";
 

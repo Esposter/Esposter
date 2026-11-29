@@ -11,7 +11,8 @@ import { readSnapshotHistory } from "#server/services/resource/snapshot/readSnap
 import { readSnapshotVersionContent } from "#server/services/resource/snapshot/readSnapshotVersionContent";
 import { softDeleteResources } from "#server/services/resource/softDeleteResources";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockContext, getMockSession } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { DatasetAggregationType } from "#shared/models/dataset/DatasetAggregationType";

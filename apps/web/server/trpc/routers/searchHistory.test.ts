@@ -2,7 +2,8 @@ import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { createMockAuthSession, createMockCaller } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { searchHistoryRouter } from "#server/trpc/routers/searchHistory";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";

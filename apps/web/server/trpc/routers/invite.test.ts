@@ -3,12 +3,10 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
 import { banRoomMember } from "#server/services/message/moderation/banRoomMember";
-import {
-  createMockAuthSession,
-  createMockCaller,
-  createMockOtherUserCaller,
-  getMockSession,
-} from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
+import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { createRoomMember } from "#server/trpc/routers/createRoomMember.test";
 import { inviteRouter } from "#server/trpc/routers/invite";

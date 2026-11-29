@@ -3,7 +3,7 @@ import { rmSync } from "node:fs";
 
 // Runs once for the whole run: clears the records of an earlier run, then, after every file, reports what the wake
 // Check saw, and fails the run when a watched procedure no suite calls and the run is a full one
-export default function setup() {
+const setup = () => {
   rmSync(getWakeRecordDirectory(process.cwd()), { force: true, recursive: true });
   return () => {
     const records = readWakeRecords(process.cwd());
@@ -32,4 +32,6 @@ export default function setup() {
       console.warn(message);
     }
   };
-}
+};
+
+export default setup;

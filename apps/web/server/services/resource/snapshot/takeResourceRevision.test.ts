@@ -10,7 +10,8 @@ import { readSnapshotVersionContent } from "#server/services/resource/snapshot/r
 import { takeResourceRevision } from "#server/services/resource/snapshot/takeResourceRevision";
 import { getBucket } from "#server/services/storage/getBucket";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockContext, getMockSession } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { SNAPSHOT_INTERVAL_MS } from "#shared/services/resource/constants";
 import { SnapshotChannelDefinitionMap } from "#shared/services/resource/SnapshotChannelDefinitionMap";
 import { deleteDirectory, getContentBlobName, writeJsonBlob } from "@esposter/db";

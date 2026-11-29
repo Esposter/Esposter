@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { PostSortType } from "#shared/models/post/PostSortType";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createPost } from "#src/services/post/createPost.test";

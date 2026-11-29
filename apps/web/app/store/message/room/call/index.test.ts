@@ -2,7 +2,7 @@
 import type { ClientMessage } from "#src/models/message/ClientMessage";
 import type { CallParticipantRow } from "@esposter/db-schema";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createId } from "#shared/util/math/random/createId";
 import { useCallParticipantActions } from "#src/composables/message/room/call/useCallParticipantActions";
 import { useSession } from "#src/services/auth/authClient.test";

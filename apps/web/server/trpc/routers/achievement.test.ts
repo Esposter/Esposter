@@ -4,7 +4,10 @@ import type { UserAchievementInAchievementWithRelations } from "@esposter/db-sch
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
 import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
-import { createMockAuthSession, createMockCaller, createMockUser, getMockSession } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
+import { createMockUser } from "#server/trpc/createMockUser.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createSavedWebpage } from "#server/trpc/routers/createSavedWebpage.test";
 import { trpcRouter } from "#server/trpc/routers/index";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";

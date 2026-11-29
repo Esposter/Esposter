@@ -3,7 +3,7 @@ import type { UpdateUserToRoomInput } from "#shared/models/db/userToRoom/UpdateU
 import type { ClientMessage } from "#src/models/message/ClientMessage";
 import type { Item } from "#src/models/shared/Item";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { setupSession } from "#src/services/auth/setupSession.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";

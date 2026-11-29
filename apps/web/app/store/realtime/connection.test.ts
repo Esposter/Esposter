@@ -1,7 +1,8 @@
 // @vitest-environment nuxt
 import type { ColumnTopic, RoomMessage, TopicRead } from "@esposter/db-schema";
 
-import { createMockAuthSession, createMockContext } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { friendRouter } from "#server/trpc/routers/friend";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";

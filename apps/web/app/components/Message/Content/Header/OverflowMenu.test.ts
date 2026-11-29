@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { UpdateUserToRoomInput } from "#shared/models/db/userToRoom/UpdateUserToRoomInput";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import MessageContentHeaderOverflowMenu from "#src/components/Message/Content/Header/OverflowMenu.vue";
 import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
 import { RightDrawer } from "#src/models/message/RightDrawer";

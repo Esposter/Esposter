@@ -1,5 +1,5 @@
 import { resolveLiveInvite } from "#server/services/room/resolveLiveInvite";
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import { bansInMessage, invitesInMessage } from "@esposter/db-schema";
 import { SECRET_TOKEN_LENGTH } from "@esposter/shared";

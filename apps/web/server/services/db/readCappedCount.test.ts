@@ -1,7 +1,8 @@
 import type { Context } from "#server/trpc/context";
 
 import { readCappedCount } from "#server/services/db/readCappedCount";
-import { createMockContext, createMockUser } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { createMockUser } from "#server/trpc/createMockUser.test";
 import { usersInAuth } from "@esposter/db-schema";
 import { inArray } from "drizzle-orm";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";

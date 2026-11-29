@@ -6,7 +6,8 @@ import type { MjmlFlowNode, MjmlLeafNode } from "mjml-blocks";
 
 import { ProgramStatusDatasetColumnName } from "#server/models/dataset/programStatus/ProgramStatusDatasetColumnName";
 import { DANGLING_PROGRAM_BINDING_REASON } from "#server/services/program/constants";
-import { createMockAuthSession, createMockContext } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { AUDIENCE_KEY_COLUMN, createAudienceSheet } from "#server/trpc/routers/createAudienceSheet.test";
 import { createBoundProgram } from "#server/trpc/routers/createBoundProgram.test";

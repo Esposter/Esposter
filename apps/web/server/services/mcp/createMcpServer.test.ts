@@ -2,7 +2,7 @@ import type { Context } from "#server/trpc/context";
 import type { AnyRouter } from "@trpc/server";
 
 import { createMcpServer } from "#server/services/mcp/createMcpServer";
-import { createMockContext } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
 import { publicProcedure, router } from "#server/trpc/index";
 import { McpScope, McpScopes } from "@esposter/db-schema";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";

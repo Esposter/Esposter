@@ -4,7 +4,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
 import { updateResourceContent } from "#server/services/resource/updateResourceContent";
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";
 import { todoListRouter } from "#server/trpc/routers/todoList";
 import { STALE_CONTENT_VERSION_ERROR_MESSAGE } from "#shared/services/resource/constants";

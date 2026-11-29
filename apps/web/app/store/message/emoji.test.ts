@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { RoomReaction } from "@esposter/db-schema";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { useReadEmojis } from "#src/composables/message/emoji/useReadEmojis";
 import { useSession } from "#src/services/auth/authClient.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";

@@ -3,7 +3,8 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { CreateWebhookInput } from "#shared/models/db/webhook/CreateWebhookInput";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { createMockAuthSession, createMockCaller } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";

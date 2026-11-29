@@ -4,12 +4,10 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 import type { Session } from "better-auth";
 
 import { createMockSession } from "#server/auth.test";
-import {
-  createMockContext,
-  getMockRevokeOtherSessions,
-  getMockRevokeSession,
-  getMockSession,
-} from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockRevokeOtherSessions } from "#server/trpc/getMockRevokeOtherSessions.test";
+import { getMockRevokeSession } from "#server/trpc/getMockRevokeSession.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { sessionRouter } from "#server/trpc/routers/session";
 import { sessionsInAuth } from "@esposter/db-schema";

@@ -3,7 +3,8 @@ import type { Context } from "#server/trpc/context";
 import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
 import { executeAutomodAction } from "#server/services/message/moderation/executeAutomodAction";
 import { getRoomMembershipWhere } from "#server/services/room/getRoomMembershipWhere";
-import { createMockContext, getMockSession } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { computeWriteTopics, recordStatements } from "@esposter/db";
 import {
   AdminActionType,

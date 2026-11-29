@@ -1,5 +1,5 @@
 import { getTopRolePositionByRoomId } from "#server/services/room/rbac/getTopRolePositionByRoomId";
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";

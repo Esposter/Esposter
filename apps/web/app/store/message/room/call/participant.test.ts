@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { CallParticipant, CallParticipantRow } from "@esposter/db-schema";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createId } from "#shared/util/math/random/createId";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useParticipantStore } from "#src/store/message/room/call/participant";

@@ -3,7 +3,7 @@ import type { ClientMessage } from "#src/models/message/ClientMessage";
 import type { ComposerTarget } from "#src/models/message/ComposerTarget";
 import type { Page } from "@esposter/db-schema";
 
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { MimeType } from "#shared/models/file/MimeType";
 import { createPendingQuery } from "#src/composables/data/pagination/createPendingQuery.test";
 import { goOnline } from "#src/composables/shared/network.test";

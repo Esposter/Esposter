@@ -1,7 +1,8 @@
 import type { Context } from "#server/trpc/context";
 
 import { generateReservedMessageFilePresignedUrlEntities } from "#server/services/message/file/generateReservedMessageFilePresignedUrlEntities";
-import { createMockContext, createMockUser } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { createMockUser } from "#server/trpc/createMockUser.test";
 import { MimeType } from "#shared/models/file/MimeType";
 import {
   MAX_THUMBNAIL_BYTES,

@@ -3,7 +3,8 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { checkIsResourceObjectLockAcquired } from "#server/services/resource/snapshot/checkIsResourceObjectLockAcquired";
 import { releaseResourceObjectLock } from "#server/services/resource/snapshot/releaseResourceObjectLock";
-import { createMockContext, getMockSession } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { resourceObjectLocksInResource, resourcesInResource, ResourceType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { eq } from "drizzle-orm";

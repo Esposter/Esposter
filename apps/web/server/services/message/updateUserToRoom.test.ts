@@ -1,5 +1,5 @@
 import { updateUserToRoom } from "#server/services/message/updateUserToRoom";
-import { getMockSession } from "#server/trpc/context.test";
+import { getMockSession } from "#server/trpc/getMockSession.test";
 import { readRoomMembershipRows } from "#server/trpc/routers/readRoomMembershipRows.test";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import { RoomPermission } from "@esposter/db-schema";

@@ -2,7 +2,7 @@ import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { createMockContext } from "#server/trpc/context.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { derivedRouter } from "#server/trpc/routers/derived";
 import { likeRouter } from "#server/trpc/routers/like";

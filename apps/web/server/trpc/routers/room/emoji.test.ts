@@ -5,7 +5,7 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 
 import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
-import { createMockOtherUserCaller } from "#server/trpc/context.test";
+import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { emojiRouter } from "#server/trpc/routers/room/emoji";

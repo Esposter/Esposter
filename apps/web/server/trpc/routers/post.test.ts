@@ -3,12 +3,10 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { PostInPost } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import {
-  createMockAuthSession,
-  createMockCaller,
-  createMockContext,
-  createMockOtherUserCaller,
-} from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { blockRouter } from "#server/trpc/routers/block";

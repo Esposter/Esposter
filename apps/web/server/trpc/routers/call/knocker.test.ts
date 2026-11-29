@@ -3,12 +3,10 @@ import type { CallParticipantRow } from "@esposter/db-schema";
 
 import { useCallObject } from "#server/composables/realtime/useCallObject";
 import { createParticipant } from "#server/services/message/call/createParticipant";
-import {
-  createMockAuthSession,
-  createMockCaller,
-  createMockContext,
-  createMockOtherUserCaller,
-} from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockCaller } from "#server/trpc/createMockCaller.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
+import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
 import { callRouter } from "#server/trpc/routers/call/index";
 import { callSessionsInMessage } from "@esposter/db-schema";
 import { v7 } from "uuid";

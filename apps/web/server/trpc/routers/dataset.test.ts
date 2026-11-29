@@ -5,7 +5,8 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 
 import { SurveyResponseDatasetColumnName } from "#server/models/dataset/surveyResponses/SurveyResponseDatasetColumnName";
 import { insertSurveyResponses } from "#server/services/survey/insertSurveyResponses.test";
-import { createMockAuthSession, createMockContext } from "#server/trpc/context.test";
+import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
+import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { createPageDocument } from "#server/trpc/routers/createPageDocument.test";
 import { createPublishedSurvey } from "#server/trpc/routers/createPublishedSurvey.test";

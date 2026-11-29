@@ -28,15 +28,13 @@ interface UncoveredWritesInput<TRows extends Versioned[]> {
   tables: TablesOf<TRows>;
 }
 
-// A row the database holds for a table, checked against the table's select model. The row is held as the table's own
-// Row
-const checkIsRowOf = <TRow extends Versioned>(table: Table<TRow>, row: unknown): row is TRow =>
-  createSelectSchema(table.source).safeParse(row).success;
-
-// Loads a table's rows from the database into the held state, through the slot the overlay reads them from
+// Loads a table's rows from the database into the held state, through the slot the overlay reads them from. A row
+// The table's select model accepts is held as the table's own row, the model built once for every row of the table
 const seedTable = async <TRow extends Versioned>(db: Context["db"], slotFor: SlotFor, table: Table<TRow>) => {
   const rows = await db.select().from(table.source);
-  for (const row of rows) if (checkIsRowOf(table, row)) slotFor(table).arrive(row);
+  const selectSchema = createSelectSchema(table.source);
+  const checkIsRowOf = (row: unknown): row is TRow => selectSchema.safeParse(row).success;
+  for (const row of rows) if (checkIsRowOf(row)) slotFor(table).arrive(row);
 };
 
 // The rows a write named in its response, and those of them its entry does not touch, at the state the seeded database
