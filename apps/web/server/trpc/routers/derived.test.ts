@@ -125,4 +125,17 @@ describe("derivedRouter", () => {
       expect(ranking).toBeCloseTo(getPostRanking(likeCount, createdAt), 9);
     }
   });
+
+  // A removed post is no post to a public read, so its counts are not answered either. This runs after the sequence
+  // above, since it leaves a removed row the sequence would count as a post
+  test("a removed post's counts are not answered", async () => {
+    expect.hasAssertions();
+
+    const { id: livePostId } = await postCaller.createPost({ title });
+    const { id: removedPostId } = await postCaller.createPost({ title });
+    await postCaller.deletePost(removedPostId);
+    const counts = await derivedCaller.readFields({ keys: [livePostId, removedPostId], table: "post_posts" });
+
+    expect(counts.map(({ id }) => id)).toStrictEqual([livePostId]);
+  });
 });

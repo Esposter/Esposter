@@ -36,7 +36,7 @@ export const likeRouter = router({
           target: [likesInPost.userId, likesInPost.postId],
         })
         .returning(),
-      readDerivedFields(ctx.db, "post_posts", [input.postId]),
+      readDerivedFields(ctx.db, "post_posts", [input.postId], { includeRemoved: true }),
     ]);
     const like = requireMutation(newLikeRows[0], Operation.Create, DatabaseEntityType.Like, JSON.stringify(input));
     requireMutation(postCounts[0], Operation.Update, DatabaseEntityType.Post, input.postId);
@@ -57,7 +57,7 @@ export const likeRouter = router({
         .set({ deletedAt: new Date() })
         .where(getLikeWhere(input, userId, existingLike.value))
         .returning(),
-      readDerivedFields(ctx.db, "post_posts", [input]),
+      readDerivedFields(ctx.db, "post_posts", [input], { includeRemoved: true }),
     ]);
     const removedLike = requireMutation(removedLikeRows[0], Operation.Delete, DatabaseEntityType.Like, input);
     requireMutation(postCounts[0], Operation.Update, DatabaseEntityType.Post, input);
@@ -84,7 +84,7 @@ export const likeRouter = router({
           .set({ value })
           .where(getLikeWhere(postId, userId, existingLike.value))
           .returning(),
-        readDerivedFields(ctx.db, "post_posts", [postId]),
+        readDerivedFields(ctx.db, "post_posts", [postId], { includeRemoved: true }),
       ]);
       const updatedLike = requireMutation(
         updatedLikeRows[0],

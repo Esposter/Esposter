@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the one declaration every server-derived column carries, the generated set that reads the declarations, and the types and overlay checks that keep a client from writing a derived value.
+Defines how each server-derived value is declared, kept right by the database and the server, predicted by the client and read back from the server: the declaration a column carries, the triggers, counter helpers and reconcile that maintain it, the write answers and guarded batched read that deliver it, and the client store and predictor that show it.
 
 ## Requirements
 
@@ -140,9 +140,9 @@ A write that changes a derived value SHALL answer with the version and values of
 - **WHEN** the vote is written
 - **THEN** the answer is the refusal and holds no derived values
 
-### Requirement: A batched read answers each key with its version and values, chunked at the cap
+### Requirement: A batched read answers each live row it names with its version and values, chunked at the cap
 
-The read SHALL answer each key it is given with the key's version and derived values, in chunks no larger than the cap, so that a larger set of keys is read in several requests and no key is answered twice.
+The read SHALL answer each key it is given that names a live row of a table it accepts with the row's version and derived values, in chunks no larger than the cap, so that a larger set of keys is read in several requests and no key is answered twice. A table outside the accepted list SHALL be refused by the read's input, so the read answers no other table.
 
 #### Scenario: A read of more keys than the cap is answered in chunks
 
@@ -155,6 +155,12 @@ The read SHALL answer each key it is given with the key's version and derived va
 - **GIVEN** a key naming no row of the table
 - **WHEN** the read is made
 - **THEN** the answer holds no entry for that key
+
+#### Scenario: A removed post's counts are not answered
+
+- **GIVEN** a post that has been removed
+- **WHEN** its key is read
+- **THEN** the answer holds no entry for that post, as the public read of the post answers none
 
 ### Requirement: Every declared aggregate equals its recomputation after any sequence of writes
 

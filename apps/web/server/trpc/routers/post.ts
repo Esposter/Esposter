@@ -78,7 +78,7 @@ export const postRouter = router({
           .returning(),
         // Every ancestor's count is moved by the reply's own trigger, and the batch ends by reading them, so the answer
         // Holds the counts the reply left at the version it left them
-        readDerivedFields(ctx.db, "post_posts", ancestorIds),
+        readDerivedFields(ctx.db, "post_posts", ancestorIds, { includeRemoved: true }),
       ]);
       // No row back means the guard lost, so the parent was removed after the read, and the reply is refused as a
       // Missing post, the same refusal the read makes
@@ -136,7 +136,7 @@ export const postRouter = router({
       const subtreeWhere = getPostSubtreeWhere(input, threadRootId);
       const [removedRows, postCounts] = await ctx.db.batch([
         tombstonePostSubtree(ctx.db, subtreeWhere, ownedComment),
-        readDerivedFields(ctx.db, "post_posts", ancestorIds),
+        readDerivedFields(ctx.db, "post_posts", ancestorIds, { includeRemoved: true }),
       ]);
       requireMutation(removedRows[0], Operation.Delete, DerivedDatabaseEntityType.Comment, input);
       return { ancestorIds, postCounts, removedPosts: removedRows };
