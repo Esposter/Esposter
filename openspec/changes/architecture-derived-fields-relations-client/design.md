@@ -32,33 +32,43 @@ Every display of a derived value reads through the store, so the post rows, the 
 
 ## Key files
 
-| File                                                                          | Role after this change                                                                                                                                            |
-| :---------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web/app/store/post/count.ts`                                            | removed; its held counts and its batched read move to the derived field store                                                                                     |
-| `apps/web/app/store/post/count.test.ts`                                       | removed with its store; its read and version tests move to the derived field store's test                                                                         |
-| `apps/web/app/models/post/PostCountFields.ts`                                 | removed; the answer's shape comes from the generic answer model                                                                                                   |
-| `apps/web/app/store/overlay.ts`                                               | runs the predictor inside each write, and settles or drops its predictions with its answer                                                                        |
-| `apps/web/app/store/post/like.ts`                                             | the vote writes stop calling the count store, and rely on the overlay's predictor                                                                                 |
-| `apps/web/app/store/post/like.test.ts`                                        | asserts the vote's predicted count, its settle and its refusal                                                                                                    |
-| `apps/web/app/store/post/comment/index.ts`                                    | the comment writes stop calling the count store and rely on the predictor for their ancestors; the reply placeholder is a draft that does not compute its ranking |
-| `apps/web/app/store/post/comment/index.test.ts`                               | asserts the reply predictions, the removal predictions and the copy that waits for its answer                                                                     |
-| `apps/web/app/composables/post/usePostRows.ts`                                | reads derived fields through the store, replacing its own version check                                                                                           |
-| `apps/web/app/services/post/overlay/getSetLikeEntry.ts`                       | the vote create entry the predictor reads the view's before from                                                                                                  |
-| `apps/web/app/services/post/overlay/getLikePatchEntry.ts`                     | the vote update and removal entries the predictor reads the view's before from                                                                                    |
-| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedSyntaxes.ts`      | its count selectors are retired, since the readonly types now refuse the same writes                                                                              |
-| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedSyntaxes.test.ts` | its tests for the retired selectors are retired with them                                                                                                         |
-| `openspec/specs/architecture/client-data/design.md`                           | its count rules, its anti-patterns and its key files are rewritten as built                                                                                       |
-| `openspec/specs/post/likes/design.md`                                         | its vote count rules and key files are rewritten as built                                                                                                         |
+| File                                                                          | Role after this change                                                                                                                                                |
+| :---------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web/app/store/post/count.ts`                                            | removed; its held counts and its batched read move to the derived field store                                                                                         |
+| `apps/web/app/store/post/count.test.ts`                                       | removed with its store; its read and version tests move to the derived field store's test                                                                             |
+| `apps/web/app/models/post/PostCountFields.ts`                                 | removed; the answer's shape comes from the generic answer model                                                                                                       |
+| `apps/web/app/store/overlay.ts`                                               | runs the predictor inside each write, and settles or drops its predictions with its answer                                                                            |
+| `apps/web/app/store/post/like.ts`                                             | the vote writes stop calling the count store, and rely on the overlay's predictor                                                                                     |
+| `apps/web/app/store/post/like.test.ts`                                        | asserts the vote's predicted count, its settle and its refusal                                                                                                        |
+| `apps/web/app/store/post/comment/index.ts`                                    | the comment writes stop calling the count store and rely on the predictor for their ancestors; the reply placeholder is a draft that does not compute its ranking     |
+| `apps/web/app/store/post/comment/index.test.ts`                               | asserts the reply predictions, the removal predictions and the copy that waits for its answer                                                                         |
+| `apps/web/app/composables/post/usePostRows.ts`                                | reads derived fields through the store, replacing its own version check                                                                                               |
+| `apps/web/app/services/post/overlay/getSetLikeEntry.ts`                       | the vote create entry the predictor reads the view's before from                                                                                                      |
+| `apps/web/app/services/post/overlay/getLikePatchEntry.ts`                     | the vote update and removal entries the predictor reads the view's before from                                                                                        |
+| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedSyntaxes.ts`      | the post count selectors are retired, since the readonly types now refuse the same writes; the room's member count selector stays, since the client never predicts it |
+| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedSyntaxes.test.ts` | its tests for the retired selectors are retired with them                                                                                                             |
+| `openspec/specs/architecture/client-data/design.md`                           | its count rules, its anti-patterns and its key files are rewritten as built                                                                                           |
+| `openspec/specs/post/likes/design.md`                                         | its vote count rules and key files are rewritten as built                                                                                                             |
 
-The store, the predictor and the settle helper are new, and sit in the folders below beside the code that uses them.
+The store, the predictor, the recorder and their models are new, and sit beside the code that uses them.
 
 ```text
 apps/web/app/store/derived/
-  index.ts                    the derived field store: held values, pending predictions, reads
+  index.ts                                   the derived store: held values by table, row and field, pending predictions, reads
 apps/web/app/services/derived/
-  getContributionDifference.ts  the difference a row makes to a target, from the held row it replaces
-  predictDerivedFields.ts       the predictions a write's recorded rows give
-  settleDerivedFields.ts        the held values an answer sets, and the predictions it settles
+  constants.ts                               the table whose derived values the client holds
+  predictDerivedFields.ts                    the predictions a write's recorded rows give, and a removal's
+apps/web/app/services/shared/overlay/
+  recordWrites.ts                            replays the pending entries, then records the rows an entry sets and the rows the view holds before each
+apps/web/app/services/post/overlay/
+  getReplyPredictions.ts                     a reply's inherited values, predicted from the parent's chain and depth
+apps/web/app/models/derived/
+  DerivedFieldPrediction.ts                  one prediction: a difference or a value, by table, row and field
+  HeldDerivedRow.ts                          the held values of one row and the version they are held at
+  PendingPredictions.ts                      the predictions a write has pending, by its token
+  PostDerivedFields.ts                       the post's derived fields
+apps/web/app/models/shared/overlay/
+  RecordedWrite.ts                           one row an entry sets, with the row the view held before it
 ```
 
 ## Notes
@@ -67,4 +77,5 @@ apps/web/app/services/derived/
 - A copy the client cannot take from a held source is not predicted, since a guess at the source's copied values would be shown as fact. The row waits for its answer.
 - A value shown while a write is pending may include the effect of a read that already saw the write. That window is the program's accepted convergence window, and it closes when the write settles.
 - A reply's placeholder is a draft, so it takes no derived keys. Its counts start at zero, which the predictor states, and its ranking is not computed on the client.
-- The predictor and the trigger template compute the same difference, one in TypeScript and one in SQL. A test runs sampled writes through both and checks each prediction against the answer it settles to, where the held rows equal the server's.
+- The predictor and the trigger template compute the same difference, one in TypeScript and one in SQL. No test runs writes through both: the vote's closing check holds the predicted count equal to the answer it settles to (task 2.4), and the SQL side is held by the server suites that read the counts it writes (`apps/web/server/trpc/routers/post.test.ts`, `derived.test.ts`).
+- Judgement calls. The client's `DerivedPrediction` is named `DerivedFieldPrediction`, since the database schema already exports the name. A removal is awaited with its predictions, so the delete dialog's contract holds. A reply under a parent not held is written optimistically with a no-op entry, and its answer's row confirms it. A removal predicts only from a held subtree count at the current version. A `memberCount` selector stays in the lint list, since the client never predicts a total. The derived fields' name check is a predicate, not a cast. The batched-refresh and client-data documents rename `usePostCountStore` to `useDerivedStore` by name only, since the rules they state are unchanged. The shared overlay folder is its own sweep unit, since the predictor's recorder took it past the unit cap.
