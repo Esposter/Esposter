@@ -78,6 +78,8 @@ The type-aware rules read the `.ts` files of the program and never a component's
 
 **A consequence of the content mapper: a generic component's props are typed.** The mapper types a generic `.vue` component's test-utils `props()`, so a type-aware rule can report an assertion over an optional wrapper as unnecessary. The fix narrows the wrapper first, never a disable.
 
+**The sorting rules keep two ancestor walks.** `scripts/src/services/oxlint/sorting/checkIsNodeInsideDeferredFunction.ts` walks up from a read to its sorting node by identity and returns at the first deferred function. `scripts/src/services/oxlint/sorting/computeModuleDependencies/computeAncestors.ts` walks up to a statement by range and collects the ancestors its guard passes. Rejected: one walk that takes a stop test and a short-circuit mode, since each caller would use half of it, for a loop of a few lines. The deferred walk's stop must stay identity: a range test ends the walk at a deferred arrow that shares its statement's range, as in a bare `() => { read(x) }` with no semicolon, so the arrow is never checked. `checkIsNodeInsideDeferredFunction.test.ts` pins that case.
+
 ## Two formatters
 
 Oxfmt formats every file but a component, and `vize fmt` formats the components: oxfmt has no plugin API, so neither can run inside the other, and vize formats no Markdown, YAML or standalone CSS. Each ignores the other's files. The shared `fmt` block in `vite.config.ts` is oxfmt's configuration, and vize reads it too, with `vue.fmt` (`VUE_OPTIONS`, `vite/vueOptions.ts`) merged over it key by key. Two keys differ there:
