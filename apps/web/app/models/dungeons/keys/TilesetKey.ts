@@ -4,6 +4,6 @@ import { mergeObjectsStrict } from "@esposter/shared";
 const ExtraTilesetKey = { Dungeon: "Dungeon" } as const;
 
 export const TilesetKey = mergeObjectsStrict(BaseTilesetKey, ExtraTilesetKey);
-export type TilesetKey = keyof typeof TilesetKey;
+export type TilesetKey = (typeof TilesetKey)[keyof typeof TilesetKey];
 
 export const TilesetKeys = Object.values(TilesetKey);
