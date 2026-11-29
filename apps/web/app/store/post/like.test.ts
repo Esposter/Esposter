@@ -241,7 +241,4 @@ describe(useLikeStore, () => {
     await waitForSynchronizedFunctions();
     expect(takeOne(items.value).likeCount).toBe(changedLike.value);
   });
-
-  // The count a vote shows before the server answers is the count the answer then carries, so the answer changes
-  // Nothing the viewer has already been shown
 });
