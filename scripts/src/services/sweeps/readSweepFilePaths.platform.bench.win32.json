@@ -1,7 +1,7 @@
 {
   "files": [
     {
-      "filepath": "src/services/sweeps/readSweepFilePaths.bench.ts",
+      "filepath": "src/services/sweeps/readSweepFilePaths.platform.bench.ts",
       "groups": [
         {
           "benchmarks": [
