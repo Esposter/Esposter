@@ -1,4 +1,3 @@
-import { getMockPublishedTopics, MockPublishedTopics } from "#server/services/realtime/publishTopics.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { createMockContext, getMockSession } from "#server/trpc/context.test";
 import { createCallerFactory, router } from "#server/trpc/index";
@@ -6,6 +5,7 @@ import { createReadBlobStateProcedure } from "#server/trpc/procedure/blobState/c
 import { createSaveBlobStateProcedure } from "#server/trpc/procedure/blobState/createSaveBlobStateProcedure";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
 import { compressZstd, deleteDirectory, listBlobNames } from "@esposter/db";
+import { getMockPublishedTopics, MockPublishedTopics } from "@esposter/db-mock";
 import { getBlobTopic, getSaveBlobName, getStorageBucketBindingName, StorageBucket } from "@esposter/db-schema";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 import { z } from "zod";

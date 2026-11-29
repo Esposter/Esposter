@@ -1,12 +1,12 @@
 import type { Database } from "@esposter/db-schema";
 
 import { deleteAccountOwnedRooms } from "#src/services/account/deleteAccountOwnedRooms";
-import { getReaderWakes, MockPublishedTopics } from "#src/services/realtime/publishTopics.test";
+import { getReaderWakes } from "#src/services/realtime/getReaderWakes.test";
 import { runUnit } from "#src/services/shared/runUnit";
 import { readBlobNames } from "#src/services/storage/readBlobNames.test";
 import { seedBlob } from "#src/services/storage/seedBlob.test";
 import { getMemberRoomIds } from "@esposter/db";
-import { createMockDb } from "@esposter/db-mock";
+import { createMockDb, MockPublishedTopics } from "@esposter/db-mock";
 import {
   clearMockBuckets,
   clearRoomObjectCalls,

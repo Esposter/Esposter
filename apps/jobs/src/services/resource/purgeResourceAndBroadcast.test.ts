@@ -1,11 +1,11 @@
 import type { Database } from "@esposter/db-schema";
 
-import { getReaderWakes, MockPublishedTopics } from "#src/services/realtime/publishTopics.test";
+import { getReaderWakes } from "#src/services/realtime/getReaderWakes.test";
 import { purgeResourceAndBroadcast } from "#src/services/resource/purgeResourceAndBroadcast";
 import { runUnit } from "#src/services/shared/runUnit";
 import { getBucket } from "#src/services/storage/getBucket";
 import { readDeletedResourcePage } from "@esposter/db";
-import { createMockDb } from "@esposter/db-mock";
+import { createMockDb, MockPublishedTopics } from "@esposter/db-mock";
 import { createUser, disposeMockBuckets, openMockBuckets } from "@esposter/db-mock/workers";
 import {
   getScopeTopic,

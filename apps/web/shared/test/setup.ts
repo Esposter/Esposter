@@ -48,8 +48,8 @@ vi.mock(import("#server/services/queue/getJobQueue"), () => import("#server/serv
 // Schema the mock namespace is built on
 vi.mock(import("#server/services/realtime/publishTopicsBestEffort"), async (importOriginal) => {
   const { env } = await import("cloudflare:workers");
-  const { mockTopicNamespace } = await import("#server/services/realtime/publishTopics.test");
-  Object.assign(env, { TOPIC: mockTopicNamespace });
+  const { bindMockTopicNamespace } = await import("@esposter/db-mock");
+  bindMockTopicNamespace(env);
   return importOriginal();
 });
 // The user object client redirects to its colocated in-memory double, here rather than in `context.test.ts`: a

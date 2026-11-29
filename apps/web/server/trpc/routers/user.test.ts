@@ -6,7 +6,6 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
 import { getCallBackgroundBlobName } from "#server/services/message/call/getCallBackgroundBlobName";
 import { MockJobQueue } from "#server/services/queue/getJobQueue.test";
-import { getMockPublishedTopics, MockPublishedTopics } from "#server/services/realtime/publishTopics.test";
 import { getBucket } from "#server/services/storage/getBucket";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { DATA_EXPORT_LINK_DURATION_MS } from "#server/services/user/constants";
@@ -33,7 +32,7 @@ import { TEST_ORIGIN } from "#shared/services/pageBuilder/constants.test";
 import { userSettingsTable } from "#src/services/message/user/settings/constants";
 import { getUpdateUserSettingsEntry } from "#src/services/message/user/settings/getUpdateUserSettingsEntry";
 import { deleteDirectory } from "@esposter/db";
-import { QueueJobMessagesMap } from "@esposter/db-mock";
+import { getMockPublishedTopics, MockPublishedTopics, QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   DatabaseEntityType,
   dataExportsInUser,

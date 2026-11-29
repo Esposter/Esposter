@@ -1,13 +1,13 @@
 import type { Database } from "@esposter/db-schema";
 
 import { exportUserDataHandler } from "#src/handlers/exportUserDataHandler";
-import { getReaderWakes, MockPublishedTopics } from "#src/services/realtime/publishTopics.test";
+import { getReaderWakes } from "#src/services/realtime/getReaderWakes.test";
 import { createRoomMessage } from "#src/services/shared/createRoomMessage.test";
 import { runUnit } from "#src/services/shared/runUnit";
 import { readBlobNames } from "#src/services/storage/readBlobNames.test";
 import { getDataExportBlobName } from "#src/services/user/getDataExportBlobName";
 import { getFileBlobNames, readDataExport } from "@esposter/db";
-import { createMockDb } from "@esposter/db-mock";
+import { createMockDb, MockPublishedTopics } from "@esposter/db-mock";
 import {
   clearMockBuckets,
   clearRoomObjectCalls,

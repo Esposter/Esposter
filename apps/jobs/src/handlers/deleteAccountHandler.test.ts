@@ -1,13 +1,13 @@
 import type { Database } from "@esposter/db-schema";
 
 import { deleteAccountHandler } from "#src/handlers/deleteAccountHandler";
-import { getReaderWakes, MockPublishedTopics } from "#src/services/realtime/publishTopics.test";
+import { getReaderWakes } from "#src/services/realtime/getReaderWakes.test";
 import { OBJECT_READ_PAGE_LIMIT } from "#src/services/shared/constants";
 import { runUnit } from "#src/services/shared/runUnit";
 import { readBlobNames } from "#src/services/storage/readBlobNames.test";
 import { seedBlob } from "#src/services/storage/seedBlob.test";
 import { getContentBlobName, getMemberRoomIds } from "@esposter/db";
-import { createMockDb } from "@esposter/db-mock";
+import { createMockDb, MockPublishedTopics } from "@esposter/db-mock";
 import {
   clearMockBuckets,
   clearRoomObjectCalls,

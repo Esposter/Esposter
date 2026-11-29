@@ -1,11 +1,6 @@
 // @vitest-environment nuxt
 import type { ColumnTopic, RoomMessage, TopicRead } from "@esposter/db-schema";
 
-import {
-  getMockPublishedTopics,
-  MockPublishedTopics,
-  mockTopicNamespace,
-} from "#server/services/realtime/publishTopics.test";
 import { createMockAuthSession, createMockContext } from "#server/trpc/context.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { friendRouter } from "#server/trpc/routers/friend";
@@ -17,6 +12,7 @@ import {
   sendRealtimeFrame,
 } from "#src/services/realtime/openRealtimeSocket.test";
 import { useConnectionStore } from "#src/store/realtime/connection";
+import { getMockPublishedTopics, MockPublishedTopics, mockTopicNamespace } from "@esposter/db-mock";
 import {
   CALL_ID_LENGTH,
   friendsInSocial,

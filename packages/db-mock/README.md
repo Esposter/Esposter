@@ -16,10 +16,14 @@ Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/
 
 ## <a name="key-exports">🧩 Key Exports</a>
 
-| Export         | Kind     | Purpose                                                                                                                                          |
-| -------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `createMockDb` | function | Returns the file's `MockDatabase`, opened on its own copy of the database the migrations build. Calls in one file share the instance             |
-| `env`          | const    | The `cloudflare:workers` stand-in. `createMockDb` copies the instance's bindings into it, so code reached through a test reads the same bindings |
+| Export                   | Kind     | Purpose                                                                                                                                          |
+| ------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `createMockDb`           | function | Returns the file's `MockDatabase`, opened on its own copy of the database the migrations build. Calls in one file share the instance             |
+| `env`                    | const    | The `cloudflare:workers` stand-in. `createMockDb` copies the instance's bindings into it, so code reached through a test reads the same bindings |
+| `mockTopicNamespace`     | const    | The Topic objects' binding as a fake: each publish it receives is recorded in `MockPublishedTopics` with the columns it named                    |
+| `MockPublishedTopics`    | const    | Every topic a write published, in publish order, with the columns each publish named                                                             |
+| `getMockPublishedTopics` | function | The names of the topics published so far                                                                                                         |
+| `bindMockTopicNamespace` | function | Binds `mockTopicNamespace` into the `env` stand-in, which the web and jobs setup files call                                                      |
 
 The in-memory Cache Storage is the `@esposter/db-mock/cache` entry, not the main one, since the main entry's `createMockDb` loads Miniflare into any suite that imports it:
 

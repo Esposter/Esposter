@@ -4,10 +4,10 @@ import type { ColumnTopic } from "@esposter/db-schema";
 import type { WakeRecord } from "@esposter/shared-node/wake-check";
 import type { AnyRouter } from "@trpc/server";
 
-import { MockPublishedTopics } from "#server/services/realtime/publishTopics.test";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
 import { transformer } from "#shared/services/trpc/transformer";
 import { getWokenTopics } from "@esposter/db";
+import { MockPublishedTopics } from "@esposter/db-mock";
 import { getResultAsync } from "@esposter/shared";
 import { getWakeRecordDirectory } from "@esposter/shared-node/wake-check";
 import { createHash } from "node:crypto";

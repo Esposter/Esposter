@@ -1,8 +1,7 @@
-import { getMockPublishedTopics, MockPublishedTopics } from "#src/services/realtime/publishTopics.test";
 import { getDb } from "#src/services/shared/getDb";
 import { runUnit } from "#src/services/shared/runUnit";
 import { getBucket } from "#src/services/storage/getBucket";
-import { createMockDb } from "@esposter/db-mock";
+import { createMockDb, getMockPublishedTopics, MockPublishedTopics } from "@esposter/db-mock";
 import { createUser } from "@esposter/db-mock/workers";
 import { getTableTopic, StorageBucket, usersInAuth } from "@esposter/db-schema";
 import { env } from "cloudflare:workers";

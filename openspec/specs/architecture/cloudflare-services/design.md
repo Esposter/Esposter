@@ -82,6 +82,8 @@ Each topic a write publishes goes to its `TopicObject`, which arms one alarm per
 
 A wake check, which runs only in tests, holds this to account. After each write it reruns every recorded read of a suite and fails when the write changed an answer that no topic the write published woke. The web and realtime suites each run it.
 
+The Topic objects exist only inside the realtime Worker, so tests stand in for their binding with a fake in `@esposter/db-mock`. `mockTopicNamespace` records each publish in `MockPublishedTopics` with the columns it named, and a suite reads that record through `getMockPublishedTopics` for the names alone. `bindMockTopicNamespace` writes the fake into the `env` stand-in; the web and jobs setup files call it inside the mock of the module that publishes, so a file that never publishes loads none of it. A jobs suite that replays a reader's statements against the recorded publishes does so through a helper of its own, since the recorder comes from `@esposter/db`, which devDepends on db-mock.
+
 ```mermaid
 sequenceDiagram
   participant W as writing Worker or object
@@ -206,6 +208,8 @@ The decisions behind this split, and the alternatives they beat, are recorded in
 | `packages/db-schema/src/models/realtime/`                                   | the `RoomEvent`, `CallEvent` and `UserEvent` unions                                                                                 |
 | `packages/db-schema/src/services/cloudflare/CloudflareCoreDatabaseIdMap.ts` | each environment's D1 database id                                                                                                   |
 | `packages/db-mock/src/createMockDb.ts`                                      | Miniflare's D1 for tests                                                                                                            |
+| `packages/db-mock/src/services/mockTopicNamespace.ts`                       | the Topic objects' fake binding for tests, recording each publish in `MockPublishedTopics` with the columns it named                |
+| `packages/db-mock/src/services/bindMockTopicNamespace.ts`                   | writes that fake into the `env` stand-in, which the web and jobs setup files call                                                   |
 | `apps/infra/src/cloudflare/`                                                | the Cloudflare resources the Pulumi program declares                                                                                |
 | `.github/workflows/CI.yaml`                                                 | the checks                                                                                                                          |
 | `.github/workflows/Deploy.yaml`                                             | the deploy that runs on `main` and `ai/queue`                                                                                       |

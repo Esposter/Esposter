@@ -4,11 +4,11 @@ import { MOCK_ENDPOINT } from "#src/services/notification/constants.test";
 import { sendNotification } from "#src/services/notification/sendNotification";
 import { setupWebPushSuite } from "#src/services/notification/setupWebPushSuite.test";
 import { webpush } from "#src/services/notification/webpush.test";
-import { getMockPublishedTopics, getReaderWakes, MockPublishedTopics } from "#src/services/realtime/publishTopics.test";
+import { getReaderWakes } from "#src/services/realtime/getReaderWakes.test";
 import { getDb } from "#src/services/shared/getDb";
 import { runUnit } from "#src/services/shared/runUnit";
 import { readNotificationRows } from "@esposter/db";
-import { createMockDb } from "@esposter/db-mock";
+import { createMockDb, getMockPublishedTopics, MockPublishedTopics } from "@esposter/db-mock";
 import { createUser } from "@esposter/db-mock/workers";
 import {
   AppNotificationType,

@@ -6,7 +6,6 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 
 import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
 import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
-import { getMockPublishedTopics, MockPublishedTopics } from "#server/services/realtime/publishTopics.test";
 import { getDirectMessageParticipantKey } from "#server/services/room/directMessage/getDirectMessageParticipantKey";
 import { createMockAuthSession, createMockContext, createMockUser, getMockSession } from "#server/trpc/context.test";
 import { createCallerFactory } from "#server/trpc/index";
@@ -21,6 +20,7 @@ import { roomRouter } from "#server/trpc/routers/room/index";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
 import { userToRoomTable } from "#src/services/message/userToRoom/constants";
 import { getUserToRoomPatchEntry } from "#src/services/message/userToRoom/getUserToRoomPatchEntry";
+import { getMockPublishedTopics, MockPublishedTopics } from "@esposter/db-mock";
 import {
   DatabaseEntityType,
   DerivedDatabaseEntityType,

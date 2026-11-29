@@ -2,7 +2,6 @@ import type { Context } from "#server/trpc/context";
 import type { ColumnTopic } from "@esposter/db-schema";
 
 import { insertRows } from "#server/services/db/insertRows.test";
-import { getMockPublishedTopics, MockPublishedTopics } from "#server/services/realtime/publishTopics.test";
 import { recordObjectReads } from "#server/services/realtime/recordObjectReads";
 import { confirmBlobUpload } from "#server/services/storage/confirmBlobUpload";
 import { getBucket } from "#server/services/storage/getBucket";
@@ -12,6 +11,7 @@ import { createCallerFactory, publicProcedure, router } from "#server/trpc/index
 import { ROW_VERSIONS_HEADER } from "#shared/services/realtime/constants";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
 import { getWokenTopics, inJsonArray } from "@esposter/db";
+import { getMockPublishedTopics, MockPublishedTopics } from "@esposter/db-mock";
 import {
   getBlobTopic,
   getStorageBucketBindingName,

@@ -5,7 +5,7 @@ import { vi } from "vitest";
 // Schema the mock namespace is built on
 vi.mock(import("#src/services/shared/runUnit"), async (importOriginal) => {
   const { env } = await import("cloudflare:workers");
-  const { mockTopicNamespace } = await import("#src/services/realtime/publishTopics.test");
-  Object.assign(env, { TOPIC: mockTopicNamespace });
+  const { bindMockTopicNamespace } = await import("@esposter/db-mock");
+  bindMockTopicNamespace(env);
   return importOriginal();
 });
