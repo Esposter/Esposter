@@ -1,4 +1,4 @@
-import { DrizzleLogger } from "#server/db/logger";
+import { DrizzleLogger } from "#server/models/db/DrizzleLogger";
 import { IS_PRODUCTION } from "#shared/util/environment/constants";
 import { relations } from "@esposter/db-schema";
 import { env } from "cloudflare:workers";

@@ -10,8 +10,8 @@ describe("overlayTombstoneTables", () => {
   // A soft delete is an update whose set assigns deletedAt a value other than null.
   // The table is the one the nearest update before the set names.
   // A set passed as a variable rather than written as an object literal is not read.
-  const SOFT_DELETE_PATTERN = /\.update\((?<table>\w+)\)(?:(?!\.update\()[\s\S])*?\.set\(\{(?<assignments>[^}]*)\}/gu;
-  const DELETED_AT_ASSIGNMENT = /\bdeletedAt\b(?!\s*:\s*null\b)/u;
+  const SOFT_DELETE_REGEX = /\.update\((?<table>\w+)\)(?:(?!\.update\()[\s\S])*?\.set\(\{(?<assignments>[^}]*)\}/gu;
+  const DELETED_AT_ASSIGNMENT_REGEX = /\bdeletedAt\b(?!\s*:\s*null\b)/u;
   const identifierTableNameMap = new Map<string, string>(
     Object.entries(dbSchema).flatMap(([identifier, value]) =>
       is(value, SQLiteTable) ? [[identifier, getTableName(value)] as const] : [],
@@ -24,9 +24,9 @@ describe("overlayTombstoneTables", () => {
       .filter((path) => path.endsWith(".ts") && !path.endsWith(".test.ts"))
       .map((path) => readFileSync(join(serverDirectory, path), "utf8"));
     for (const source of sources)
-      for (const { groups } of source.matchAll(SOFT_DELETE_PATTERN)) {
+      for (const { groups } of source.matchAll(SOFT_DELETE_REGEX)) {
         const { assignments = "", table = "" } = groups ?? {};
-        if (DELETED_AT_ASSIGNMENT.test(assignments)) tableNames.add(identifierTableNameMap.get(table) ?? table);
+        if (DELETED_AT_ASSIGNMENT_REGEX.test(assignments)) tableNames.add(identifierTableNameMap.get(table) ?? table);
       }
     return [...tableNames].toSorted();
   };

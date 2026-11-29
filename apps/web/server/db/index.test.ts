@@ -1,4 +1,4 @@
-import type { db as realDb } from "#server/db/index";
+import type { db as baseDb } from "#server/db/index";
 import type { Database } from "@esposter/db-schema";
 
 import { relations } from "@esposter/db-schema";
@@ -18,7 +18,7 @@ const getDatabase = (): Database => {
   return database;
 };
 
-export const db = new Proxy({} as typeof realDb, {
+export const db = new Proxy({} as typeof baseDb, {
   get: (_target, property) => {
     const database = getDatabase();
     const value: unknown = Reflect.get(database, property);
