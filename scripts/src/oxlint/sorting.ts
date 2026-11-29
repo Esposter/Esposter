@@ -4,10 +4,8 @@ import { definePlugin } from "@oxlint/plugins";
 import { readdirSync } from "node:fs";
 
 const RULES_DIRECTORY = new URL("../services/oxlint/sorting/rules/", import.meta.url);
-
-// The sort rules perfectionist's natural preset ran, each one a module under `rules/` named after its rule, so a rule
-// Is named by its file. They share one comparator and one set of reporters, and read the scope manager as well as the
-// Node and its source text
+// The sort rules, each one a module under `rules/` named after its rule, so a rule is named by its file. They share
+// One comparator and one set of reporters, and read the scope manager as well as the Node and its source text
 const plugin: Plugin = definePlugin({
   meta: { name: "sorting" },
   rules: Object.fromEntries(
