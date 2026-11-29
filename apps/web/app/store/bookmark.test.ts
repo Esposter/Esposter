@@ -4,7 +4,7 @@ import type { BookmarkInApp } from "@esposter/db-schema";
 
 import { PageMarkType } from "#shared/models/app/PageMarkType";
 import { setupSession } from "#src/services/auth/setupSession.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBookmarkStore } from "#src/store/bookmark";
 import { ResourceType } from "@esposter/db-schema";
 import { TRPCError } from "@trpc/server";

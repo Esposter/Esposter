@@ -5,11 +5,11 @@ import { TRPCOfflineClientError } from "#src/models/trpc/TRPCOfflineClientError"
 import { observable } from "@trpc/server/observable";
 
 export const createOfflineLink =
-  (online: Ref<boolean>): TRPCLink<TRPCRouter> =>
+  (isOnline: Ref<boolean>): TRPCLink<TRPCRouter> =>
   () =>
   ({ next, op }) =>
     observable((observer) => {
-      if (!online.value && op.type !== "subscription") {
+      if (!isOnline.value && op.type !== "subscription") {
         observer.error(new TRPCOfflineClientError());
         return undefined;
       } else return next(op).subscribe(observer);

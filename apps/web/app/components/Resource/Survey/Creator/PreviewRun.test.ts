@@ -6,7 +6,7 @@ import ResourceSurveyCreatorPreviewRun from "#src/components/Resource/Survey/Cre
 import { createSurveyTestDocument } from "#src/services/survey/createSurveyTestDocument.test";
 import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.test";
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { jsonDateParse } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

@@ -3,7 +3,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import ResourceHomeList from "#src/components/Resource/Home/List.vue";
 import ResourceHomeRecentsList from "#src/components/Resource/Home/RecentsList.vue";
 import { CacheTag } from "#src/models/cache/CacheTag";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCacheStore } from "#src/store/cache";
 import { useRecentStore } from "#src/store/resource/recent";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

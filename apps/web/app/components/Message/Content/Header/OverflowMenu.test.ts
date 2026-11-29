@@ -9,7 +9,7 @@ import { setupSession } from "#src/services/auth/setupSession.test";
 import { NotificationTypeLabelMap } from "#src/services/message/NotificationTypeLabelMap";
 import { RightDrawerToggleMap } from "#src/services/message/RightDrawerToggleMap";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { NotificationType } from "@esposter/db-schema";

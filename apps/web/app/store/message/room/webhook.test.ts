@@ -4,7 +4,7 @@ import type { PublicWebhookInMessage } from "@esposter/db-schema";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createWebhook } from "#src/services/message/room/createWebhook.test";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useWebhookStore } from "#src/store/message/room/webhook";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { TRPCError } from "@trpc/server";

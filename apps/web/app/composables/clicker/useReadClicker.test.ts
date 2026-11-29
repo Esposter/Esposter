@@ -9,7 +9,7 @@ import { useSession } from "#src/services/auth/authClient.test";
 import { createClicker } from "#src/services/clicker/createClicker";
 import { toClickerSave } from "#src/services/clicker/save/toClickerSave";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useClickerStore } from "#src/store/clicker/index";
 import { useOfflineProgressStore } from "#src/store/clicker/offlineProgress";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

@@ -4,7 +4,7 @@ import type { PointsLeaderboard } from "#shared/models/achievement/PointsLeaderb
 import AchievementLeaderboardCard from "#src/components/Achievement/Leaderboard/Card.vue";
 import AchievementLeaderboard from "#src/components/Achievement/Leaderboard/Index.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";

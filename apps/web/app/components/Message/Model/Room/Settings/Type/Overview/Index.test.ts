@@ -6,7 +6,7 @@ import MessageModelRoomSettingsTypeOverviewSlowmodeField from "#src/components/M
 import MessageModelRoomSettingsTypeOverviewTopicField from "#src/components/Message/Model/Room/Settings/Type/Overview/TopicField.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomStore } from "#src/store/message/room/index";
 import { omitUndefined } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

@@ -7,7 +7,7 @@ import { getNoteExtensions } from "#shared/services/resource/note/getNoteExtensi
 import ResourceNoteCountLine from "#src/components/Resource/Note/CountLine.vue";
 import ResourceNoteEditor from "#src/components/Resource/Note/Editor.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { getResourceFileBlobName, ResourceType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { Editor } from "@tiptap/core";

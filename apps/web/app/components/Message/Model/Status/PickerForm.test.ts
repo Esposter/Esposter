@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import MessageModelStatusPickerForm from "#src/components/Message/Model/Status/PickerForm.vue";
 import { useSession } from "#src/services/auth/authClient.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useStatusStore } from "#src/store/message/user/status";
 import { UserStatus } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";

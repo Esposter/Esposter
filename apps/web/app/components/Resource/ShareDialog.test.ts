@@ -7,7 +7,7 @@ import UiForm from "#src/components/Ui/Form.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createRoom } from "#src/services/message/room/createRoom.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { MessageType, NotificationSeverity, ResourceType } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";

@@ -2,7 +2,7 @@
 import { WebpageEditor } from "#shared/models/webpageEditor/data/WebpageEditor";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import ResourceWebpageSettings from "#src/components/Resource/Webpage/Settings.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useWebpageEditorStore } from "#src/store/webpageEditor/index";
 import { ResourceType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

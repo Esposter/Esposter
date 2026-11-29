@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { PostSortType } from "#shared/models/post/PostSortType";
 import { useReadPosts } from "#src/composables/post/useReadPosts";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePostStore } from "#src/store/post/index";
 import { createEmptyPage } from "@esposter/db-schema";
 import { describe, expect, test } from "vitest";

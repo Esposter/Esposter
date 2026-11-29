@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { SearchHistoryInMessage } from "@esposter/db-schema";
 
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useSearchHistoryStore } from "#src/store/message/search/history";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { v7 } from "uuid";

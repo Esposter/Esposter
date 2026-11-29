@@ -6,7 +6,7 @@ import type { SurveyDocument } from "vue-survey-engine-headless";
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
 import { useSurveyStore } from "#src/store/survey/index";
 import { ResourceType, SurveyResponseMode } from "@esposter/db-schema";

@@ -2,7 +2,7 @@
 import type { PostCountFields } from "#src/models/post/PostCountFields";
 
 import { MAX_POST_COUNTS_PER_READ } from "#shared/models/db/post/ReadPostCountsInput";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePostCountStore } from "#src/store/post/count";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";

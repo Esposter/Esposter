@@ -6,7 +6,7 @@ import DashboardVisualPreviewActionsMenu from "#src/components/Dashboard/Visual/
 import EditorShell from "#src/components/Editor/Shell.vue";
 import ResourceDashboardView from "#src/components/Resource/Dashboard/View.vue";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";

@@ -8,7 +8,7 @@ import DashboardIndex from "#src/components/Dashboard/Index.vue";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
 import { readTileRectangles } from "#src/services/dashboard/grid/readTileRectangles.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { downloadFile } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

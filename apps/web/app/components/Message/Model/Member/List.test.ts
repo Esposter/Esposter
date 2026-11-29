@@ -5,7 +5,7 @@ import UiPopover from "#src/components/Ui/Popover.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

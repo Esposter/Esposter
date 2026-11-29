@@ -2,7 +2,7 @@
 
 import { PostSortType } from "#shared/models/post/PostSortType";
 import { createPost } from "#src/services/post/createPost.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCommentStore } from "#src/store/post/comment/index";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";

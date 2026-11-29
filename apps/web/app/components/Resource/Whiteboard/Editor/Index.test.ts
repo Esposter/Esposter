@@ -12,7 +12,7 @@ import UiPalette from "#src/components/Ui/Palette/Index.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { RESOURCE_AUTOSAVE_DEBOUNCE_MS } from "#src/services/resource/constants";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { pressKey, WHITEBOARD_ARROW, WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
 import { WHITEBOARD_DUPLICATE_OFFSET } from "#src/services/whiteboard/edit/constants";
 import { serializeClipboardElements } from "#src/services/whiteboard/serializeClipboardElements";

@@ -2,7 +2,7 @@
 import type { ModerationNoteInRoom } from "#shared/models/db/room/ModerationNoteInRoom";
 
 import { useCreateModerationNote } from "#src/composables/message/moderation/useCreateModerationNote";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";

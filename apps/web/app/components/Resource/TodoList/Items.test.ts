@@ -6,7 +6,7 @@ import { TodoListItem } from "#shared/models/resource/todoList/TodoListItem";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import ResourceTodoListItems from "#src/components/Resource/TodoList/Items.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { ResourceType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

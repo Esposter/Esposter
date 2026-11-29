@@ -5,7 +5,7 @@ import type { Router } from "vue-router";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useDeleteResources } from "#src/composables/resource/list/useDeleteResources";
 import { resourceTable } from "#src/services/resource/overlay/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useOverlayStore } from "#src/store/overlay";
 import { MAX_READ_LIMIT, RoutePath } from "@esposter/shared";
 import { TRPCError } from "@trpc/server";

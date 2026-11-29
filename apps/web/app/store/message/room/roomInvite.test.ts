@@ -4,7 +4,7 @@ import type { InviteInMessageWithCreator } from "@esposter/db-schema";
 import { inviteCreateHooks } from "#src/services/message/room/invite/inviteCreateHooks";
 import { inviteTable } from "#src/services/message/room/overlay/constants";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomInviteStore } from "#src/store/message/room/roomInvite";
 import { useOverlayStore } from "#src/store/overlay";
 import { SECRET_TOKEN_LENGTH } from "@esposter/shared";

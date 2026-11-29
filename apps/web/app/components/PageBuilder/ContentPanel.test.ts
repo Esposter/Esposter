@@ -38,7 +38,7 @@ import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { renderCanvasVNodes } from "#src/services/pageBuilder/renderCanvasVNodes";
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { getUnpublishedResourceMessage } from "#src/services/resource/getUnpublishedResourceMessage";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";

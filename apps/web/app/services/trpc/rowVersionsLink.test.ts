@@ -19,7 +19,7 @@ describe(rowVersionsLink, () => {
 
     const rowVersion = { key: { id: v7() }, table, version: 0 };
     const headers = new Headers({ [ROW_VERSIONS_HEADER]: formatRowVersionHeaderValue(path, rowVersion) });
-    const op = { context: {}, id: 1, input: undefined, path, signal: null, type: "mutation" } satisfies Operation;
+    const op = { context: {}, id: 0, input: undefined, path, signal: null, type: "mutation" } satisfies Operation;
     const link = rowVersionsLink({});
     const { rowVersions } = await collectRowVersions(() =>
       observableToPromise(
@@ -42,7 +42,7 @@ describe(rowVersionsLink, () => {
 
     const rowVersion = { key: { id: v7() }, table, version: 0 };
     const headers = new Headers({ [ROW_VERSIONS_HEADER]: formatRowVersionHeaderValue(path, rowVersion) });
-    const op = { context: {}, id: 1, input: undefined, path, signal: null, type: "query" } satisfies Operation;
+    const op = { context: {}, id: 0, input: undefined, path, signal: null, type: "query" } satisfies Operation;
     const link = rowVersionsLink({});
     const { rowVersions } = await collectRowVersions(() =>
       observableToPromise(
@@ -64,7 +64,7 @@ describe(rowVersionsLink, () => {
     expect.hasAssertions();
 
     const value = { context: {}, result: { data: true } };
-    const op = { context: {}, id: 1, input: undefined, path, signal: null, type: "mutation" } satisfies Operation;
+    const op = { context: {}, id: 0, input: undefined, path, signal: null, type: "mutation" } satisfies Operation;
     const link = rowVersionsLink({});
     const result = await observableToPromise(
       link({

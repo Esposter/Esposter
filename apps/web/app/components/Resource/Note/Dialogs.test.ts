@@ -5,7 +5,7 @@ import { EMPTY_NOTE_DOC } from "#shared/services/resource/constants";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import ResourceNoteDialogs from "#src/components/Resource/Note/Dialogs.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNoteStore } from "#src/store/resource/note/index";
 import { useNotePortableDialogStore } from "#src/store/resource/note/portableDialog";
 import { ResourceType } from "@esposter/db-schema";

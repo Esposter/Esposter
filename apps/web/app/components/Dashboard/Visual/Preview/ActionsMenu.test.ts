@@ -9,7 +9,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import DashboardVisualPreviewActionsMenu from "#src/components/Dashboard/Visual/Preview/ActionsMenu.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardDialogStore } from "#src/store/dashboard/dialog";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";

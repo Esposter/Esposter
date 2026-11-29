@@ -3,7 +3,7 @@ import type { RoomEmojiWithPresignedUrl } from "@esposter/db-schema";
 
 import { EmojiType } from "#src/models/message/emoji/EmojiType";
 import { roomEmojiTable } from "#src/services/message/room/overlay/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomEmojiStore } from "#src/store/message/room/emoji";
 import { useOverlayStore } from "#src/store/overlay";
 import { setRouteId } from "#src/util/router/setRouteId.test";

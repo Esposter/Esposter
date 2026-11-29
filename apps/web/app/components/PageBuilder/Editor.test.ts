@@ -37,7 +37,7 @@ import { PAGE_BUILDER_REGION_ID_MAP, PAGE_BUILDER_REGION_NAME_MAP } from "#src/s
 import { parseClipboardNodes } from "#src/services/pageBuilder/serializeClipboardNodes";
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { RESOURCE_AUTOSAVE_DEBOUNCE_MS } from "#src/services/resource/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { createEmptyPage } from "@esposter/db-schema";

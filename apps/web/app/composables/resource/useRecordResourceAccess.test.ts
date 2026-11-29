@@ -3,7 +3,7 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { CacheTag } from "#src/models/cache/CacheTag";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCacheStore } from "#src/store/cache";
 import { describe, expect, test } from "vitest";
 

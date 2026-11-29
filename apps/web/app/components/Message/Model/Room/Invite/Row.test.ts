@@ -4,7 +4,7 @@ import type { InviteInMessageWithCreator } from "@esposter/db-schema";
 import MessageModelRoomInviteEditButton from "#src/components/Message/Model/Room/Invite/EditButton.vue";
 import MessageModelRoomInviteRow from "#src/components/Message/Model/Room/Invite/Row.vue";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { RoomPermission } from "@esposter/db-schema";
 import { SECRET_TOKEN_LENGTH } from "@esposter/shared";

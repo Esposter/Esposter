@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import MessageModelRoomSettingsTypeInviteCreateButton from "#src/components/Message/Model/Room/Settings/Type/Invite/CreateButton.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { RoomPermission } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

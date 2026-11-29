@@ -4,7 +4,7 @@ import { formatTopicsHeaderValue } from "#shared/services/realtime/formatTopicsH
 import { goOnline } from "#src/composables/shared/network.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserStore } from "#src/store/message/user/index";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { setRouteId } from "#src/util/router/setRouteId.test";

@@ -6,7 +6,7 @@ import { createRoomRole } from "#src/services/message/member/createRoomRole.test
 import { userToRoomRoleTable } from "#src/services/message/role/constants";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { useOverlayStore } from "#src/store/overlay";
 import { TRPCError } from "@trpc/server";

@@ -2,7 +2,7 @@
 import type { ModerationLogInRoom } from "#shared/models/db/room/ModerationLogInRoom";
 
 import { useReadModerationLog } from "#src/composables/message/moderation/useReadModerationLog";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { createEmptyPage } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";

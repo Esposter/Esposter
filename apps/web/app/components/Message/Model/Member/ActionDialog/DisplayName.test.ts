@@ -5,7 +5,7 @@ import type { UpdateUserToRoomInput } from "#shared/models/db/userToRoom/UpdateU
 import MessageModelMemberActionDialogDisplayName from "#src/components/Message/Model/Member/ActionDialog/DisplayName.vue";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserStore } from "#src/store/message/user/index";
 import { useMemberStore } from "#src/store/message/user/member";
 import { setRouteId } from "#src/util/router/setRouteId.test";

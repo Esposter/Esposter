@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { createMessage } from "#src/services/message/message/createMessage.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useForwardStore } from "#src/store/message/input/forward";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { v7 } from "uuid";

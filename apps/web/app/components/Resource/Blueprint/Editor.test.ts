@@ -8,7 +8,7 @@ import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { showOpenFilePicker } from "#src/services/file/showOpenFilePicker";
 import { PortableFormatMap } from "#src/services/resource/PortableFormatMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBlueprintStore } from "#src/store/resource/blueprint/index";
 import { ResourceType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

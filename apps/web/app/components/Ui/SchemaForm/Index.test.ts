@@ -8,7 +8,7 @@ import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { ResourceLinkType, ResourceType } from "@esposter/db-schema";
 import { noop, takeOne } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

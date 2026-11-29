@@ -6,7 +6,7 @@ import { PostSortType } from "#shared/models/post/PostSortType";
 import { usePagedPostRead } from "#src/composables/post/usePagedPostRead";
 import { createPost } from "#src/services/post/createPost.test";
 import { AsyncDataKey } from "#src/services/shared/AsyncDataKey";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePostStore } from "#src/store/post/index";
 import { encodePageCursor, START_PAGE_CURSOR } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";

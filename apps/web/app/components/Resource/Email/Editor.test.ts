@@ -9,7 +9,7 @@ import ResourceEmailEditor from "#src/components/Resource/Email/Editor.vue";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { TEST_ROOT_TEXT_ID, TEST_SECTION_ID, TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
 import { createEmailButtonSection } from "#src/services/pageBuilder/email/createEmailButtonSection.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { ResourceType } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";

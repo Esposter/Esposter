@@ -2,7 +2,7 @@
 import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import ResourceEmailImportDialog from "#src/components/Resource/Email/ImportDialog.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useEmailImportDialogStore } from "#src/store/emailEditor/importDialog";
 import { ResourceType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

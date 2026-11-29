@@ -3,7 +3,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { createResourceListItemWithFavorite } from "#shared/services/resource/list/createResourceListItemWithFavorite.test";
 import { useReadFavorites } from "#src/composables/resource/useReadFavorites";
 import { setupSession } from "#src/services/auth/setupSession.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useFavoriteStore } from "#src/store/resource/favorite";
 import { useRecentStore } from "#src/store/resource/recent";
 import { TRPCError } from "@trpc/server";

@@ -5,7 +5,7 @@ import { getMockSession } from "#server/trpc/context.test";
 import { useReadEmojis } from "#src/composables/message/emoji/useReadEmojis";
 import { useSession } from "#src/services/auth/authClient.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useEmojiStore } from "#src/store/message/emoji";
 import { Operation } from "@esposter/shared";
 import { TRPCError } from "@trpc/server";

@@ -13,7 +13,7 @@ import { createOptimisticMessage } from "#src/services/message/createOptimisticM
 import { SPOILER_FILENAME_PREFIX } from "#src/services/message/file/constants";
 import { createMessage as createRoomMessage } from "#src/services/message/message/createMessage.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useInputStore } from "#src/store/message/input/index";
 import { useUploadFileStore } from "#src/store/message/input/uploadFile";

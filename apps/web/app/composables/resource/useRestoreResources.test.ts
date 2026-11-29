@@ -2,7 +2,7 @@
 
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { resourceTable } from "#src/services/resource/overlay/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useOverlayStore } from "#src/store/overlay";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";

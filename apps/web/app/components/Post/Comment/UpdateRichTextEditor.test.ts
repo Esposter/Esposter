@@ -5,7 +5,7 @@ import PostCommentUpdateRichTextEditor from "#src/components/Post/Comment/Update
 import PostDescriptionEditor from "#src/components/Post/Description/Editor.vue";
 import { createPost } from "#src/services/post/createPost.test";
 import { findButton } from "#src/services/shared/findButton.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";

@@ -5,7 +5,7 @@ import MessageContentHeaderCreateDirectMessageParticipantDialog from "#src/compo
 import { useSession } from "#src/services/auth/authClient.test";
 import { createFriend } from "#src/services/message/user/createFriend.test";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { takeOne } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

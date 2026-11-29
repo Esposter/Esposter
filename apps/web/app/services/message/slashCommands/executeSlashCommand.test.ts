@@ -7,7 +7,7 @@ import { createUserToRoom } from "#src/services/message/room/createUserToRoom.te
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
 import { UNFLIP_FACE } from "#src/services/message/slashCommands/constants";
 import { executeSlashCommand } from "#src/services/message/slashCommands/executeSlashCommand";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useRoomStore } from "#src/store/message/room/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";

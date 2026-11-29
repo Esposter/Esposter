@@ -16,7 +16,7 @@ import { getFieldInput } from "#src/components/PageBuilder/StylePanel/getFieldIn
 import { getSectorTitle } from "#src/components/PageBuilder/StylePanel/getSectorTitle.test";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

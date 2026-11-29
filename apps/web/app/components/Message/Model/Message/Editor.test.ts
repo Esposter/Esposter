@@ -4,7 +4,7 @@ import type { ClientMessage } from "#src/models/message/ClientMessage";
 import MessageModelMessageEditor from "#src/components/Message/Model/Message/Editor.vue";
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { findButton } from "#src/services/shared/findButton.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";

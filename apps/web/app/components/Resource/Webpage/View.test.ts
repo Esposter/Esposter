@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { WebpageEditor } from "#shared/models/webpageEditor/data/WebpageEditor";
 import ResourceWebpageView from "#src/components/Resource/Webpage/View.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";

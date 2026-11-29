@@ -6,7 +6,7 @@ import type { MockInstance } from "vitest";
 import { useReadSearchedMessages } from "#src/composables/message/search/useReadSearchedMessages";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useSearchHistoryStore } from "#src/store/message/search/history";
 import { useSearchMessageStore } from "#src/store/message/search/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";

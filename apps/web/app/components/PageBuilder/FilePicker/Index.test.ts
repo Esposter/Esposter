@@ -4,7 +4,7 @@ import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { MimeCategory, ResourceType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

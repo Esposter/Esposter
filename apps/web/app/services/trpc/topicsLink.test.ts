@@ -20,7 +20,7 @@ describe(topicsLink, () => {
     const headers = new Headers({
       [TOPICS_HEADER]: formatTopicsHeaderValue(path, { readAt, signature, topics: [{ topic }] }),
     });
-    const op = { context: {}, id: 1, input: undefined, path, signal: null, type: "query" } satisfies Operation;
+    const op = { context: {}, id: 0, input: undefined, path, signal: null, type: "query" } satisfies Operation;
     const link = topicsLink({});
     const { reads } = await collectTopics(() =>
       observableToPromise(

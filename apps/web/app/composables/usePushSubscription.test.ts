@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { usePushSubscription } from "#src/composables/usePushSubscription";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, onTestFinished, test, vi } from "vitest";

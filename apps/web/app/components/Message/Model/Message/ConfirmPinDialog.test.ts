@@ -2,7 +2,7 @@
 import MessageModelMessageConfirmPinDialog from "#src/components/Message/Model/Message/ConfirmPinDialog.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useMessageDialogStore } from "#src/store/message/dialog";
 import { useUserStore } from "#src/store/message/user/index";

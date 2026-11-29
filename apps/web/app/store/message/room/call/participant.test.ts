@@ -3,7 +3,7 @@ import type { CallParticipant, CallParticipantRow } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/context.test";
 import { createId } from "#shared/util/math/random/createId";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useParticipantStore } from "#src/store/message/room/call/participant";
 import { CALL_ID_LENGTH } from "@esposter/db-schema";
 import { v7 } from "uuid";

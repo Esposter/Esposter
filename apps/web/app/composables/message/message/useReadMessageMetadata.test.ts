@@ -2,7 +2,7 @@
 import type { ReadMessagesByIdsInput } from "#shared/models/db/message/ReadMessagesByIdsInput";
 
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { MessageType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";

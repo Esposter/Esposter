@@ -13,7 +13,7 @@ import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
 import { useSession } from "#src/services/auth/authClient.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
 import { ResourceType, SurveyResponseMode } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";

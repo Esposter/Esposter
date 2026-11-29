@@ -2,7 +2,7 @@
 import { MimeType } from "#shared/models/file/MimeType";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useFileStore } from "#src/store/message/file/index";
 import { useThreadStore } from "#src/store/message/thread";

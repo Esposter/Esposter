@@ -6,7 +6,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import DatasetReferencePicker from "#src/components/Dataset/ReferencePicker.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useSession } from "#src/services/auth/authClient.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";

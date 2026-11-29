@@ -2,7 +2,7 @@
 import MessageModelRoomSettingsTypeRoleDeleteButton from "#src/components/Message/Model/Room/Settings/Type/Role/DeleteButton.vue";
 import MessageModelRoomSettingsTypeRoleListIndex from "#src/components/Message/Model/Room/Settings/Type/Role/List/Index.vue";
 import { createRoomRole } from "#src/services/message/room/createRoomRole.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { RoomPermission } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

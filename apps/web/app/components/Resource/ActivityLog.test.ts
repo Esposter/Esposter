@@ -3,7 +3,7 @@ import type { Page, ResourceActivityInResource } from "@esposter/db-schema";
 
 import ResourceActivityLog from "#src/components/Resource/ActivityLog.vue";
 import UiSkeleton from "#src/components/Ui/Skeleton.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useActivityStore } from "#src/store/resource/activity";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

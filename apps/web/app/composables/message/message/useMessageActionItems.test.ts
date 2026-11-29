@@ -7,7 +7,7 @@ import { getMockSession } from "#server/trpc/context.test";
 import { setupSession } from "#src/services/auth/setupSession.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { setRouteId } from "#src/util/router/setRouteId.test";

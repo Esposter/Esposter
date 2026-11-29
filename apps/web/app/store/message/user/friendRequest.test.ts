@@ -6,7 +6,7 @@ import { createFriendRequest } from "#src/services/message/user/createFriendRequ
 import { createUser } from "#src/services/message/user/createUser.test";
 import { friendRequestTable } from "#src/services/message/user/pair/constants";
 import { appendRowVersions } from "#src/services/trpc/appendRowVersions.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useFriendStore } from "#src/store/message/user/friend";
 import { useFriendRequestStore } from "#src/store/message/user/friendRequest";

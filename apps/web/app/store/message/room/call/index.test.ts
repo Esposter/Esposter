@@ -7,7 +7,7 @@ import { createId } from "#shared/util/math/random/createId";
 import { useCallParticipantActions } from "#src/composables/message/room/call/useCallParticipantActions";
 import { useSession } from "#src/services/auth/authClient.test";
 import { AdminActionHookMap } from "#src/services/message/moderation/AdminActionHookMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useCallStore } from "#src/store/message/room/call/index";
 import { useKnockerStore } from "#src/store/message/room/call/knocker";

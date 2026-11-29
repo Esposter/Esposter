@@ -4,7 +4,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import ResourceProgramSetup from "#src/components/Resource/Program/Setup.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { useSession } from "#src/services/auth/authClient.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { createEmptyPage, ResourceType, SurveyResponseMode } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

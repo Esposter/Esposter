@@ -4,7 +4,7 @@ import type { DraftItem } from "#src/models/message/draftsAndSent/DraftItem";
 import MessageDraftsAndSentDraftSendButton from "#src/components/Message/DraftsAndSent/Draft/SendButton.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useInputStore } from "#src/store/message/input/index";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

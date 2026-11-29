@@ -6,7 +6,7 @@ import { ProgramInviteScope } from "#shared/models/resource/program/ProgramInvit
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useProgramStatus } from "#src/composables/resource/program/useProgramStatus";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useProgramStore } from "#src/store/resource/program/index";
 import { ResourceType } from "@esposter/db-schema";
 import { TRPCError } from "@trpc/server";

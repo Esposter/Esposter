@@ -7,7 +7,7 @@ import { RecurrenceUnit } from "#shared/models/resource/todoList/RecurrenceUnit"
 import { TodoListItem } from "#shared/models/resource/todoList/TodoListItem";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
 import { useTodoListStore } from "#src/store/resource/todoList/index";
 import { ResourceType } from "@esposter/db-schema";

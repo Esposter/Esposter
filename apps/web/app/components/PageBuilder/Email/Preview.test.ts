@@ -8,7 +8,7 @@ import PageBuilderEmailPreview from "#src/components/PageBuilder/Email/Preview.v
 import { EditorFindingSeverity } from "#src/models/editor/EditorFindingSeverity";
 import { RESOURCE_AUTOSAVE_DEBOUNCE_MS } from "#src/services/resource/constants";
 import { TRPC_CLIENT_PATH } from "#src/services/trpc/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

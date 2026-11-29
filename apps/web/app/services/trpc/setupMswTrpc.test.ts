@@ -8,14 +8,14 @@ import { setupServer } from "msw/node";
 import { createTRPCMsw } from "trpc-msw";
 import { afterAll, afterEach, beforeAll, describe, expect, vi } from "vitest";
 
-// The timer the harness bounds its wait with, taken as the module loads, before any test fakes the clock, so a suite
-// May fake `setTimeout` and the harness still waits its one turn on the real one
-const { setTimeout: realSetTimeout } = globalThis;
-
 // What every mocked call is answered with. The headers a resolver appends to it are sent back on the call's response
 interface MswContext {
   responseHeaders: Headers;
 }
+
+// The timer the harness bounds its wait with, taken as the module loads, before any test fakes the clock, so a suite
+// May fake `setTimeout` and the harness still waits its one turn on the real one
+const { setTimeout: realSetTimeout } = globalThis;
 
 // Client-side tRPC calls are answered at the network, not by replacing the client: the real plugin, its links and
 // Its transformer all run, and the mock router answers with the real server's transformer and error formatter.

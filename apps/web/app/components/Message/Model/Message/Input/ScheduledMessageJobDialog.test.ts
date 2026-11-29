@@ -3,7 +3,7 @@ import type { ScheduledRoomMessage } from "@esposter/db-schema";
 
 import MessageModelMessageInputScheduledMessageJobDialog from "#src/components/Message/Model/Message/Input/ScheduledMessageJobDialog.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useScheduledMessageJobDialogStore } from "#src/store/message/input/scheduledMessageJobDialog";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { ScheduledMessageJobType } from "@esposter/db-schema";

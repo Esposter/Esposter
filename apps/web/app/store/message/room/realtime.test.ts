@@ -5,7 +5,7 @@ import { useSession } from "#src/services/auth/authClient.test";
 import { createMeeting } from "#src/services/message/room/realtime/createMeeting.test";
 import { createParticipant } from "#src/services/message/room/realtime/createParticipant.test";
 import { spyOnMeetingInit } from "#src/services/message/room/realtime/spyOnMeetingInit.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useMediaStore } from "#src/store/message/room/call/media";
 import { useRealtimeStore } from "#src/store/message/room/realtime";

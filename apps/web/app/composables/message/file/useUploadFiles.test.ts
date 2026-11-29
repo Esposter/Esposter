@@ -5,7 +5,7 @@ import type { inferProcedureInput } from "@trpc/server";
 
 import { MimeType } from "#shared/models/file/MimeType";
 import { STORAGE_QUOTA_EXCEEDED_ERROR_MESSAGE } from "#shared/services/storage/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useUploadFileStore } from "#src/store/message/input/uploadFile";
 import { setRouteId } from "#src/util/router/setRouteId.test";

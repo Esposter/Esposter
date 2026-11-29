@@ -2,7 +2,7 @@
 import { useCancelScheduledMessageJobToDraft } from "#src/composables/message/draftsAndSent/useCancelScheduledMessageJobToDraft";
 import { createScheduledMessageJob } from "#src/services/message/draftsAndSent/createScheduledMessageJob.test";
 import { getScheduledMessageJobText } from "#src/services/message/draftsAndSent/getScheduledMessageJobText";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useInputStore } from "#src/store/message/input/index";
 import { ScheduledMessageJobType } from "@esposter/db-schema";
 import { TRPCError } from "@trpc/server";

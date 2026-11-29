@@ -4,7 +4,7 @@ import type { VueWrapper } from "@vue/test-utils";
 
 import UserDataExportCard from "#src/components/User/DataExportCard/Index.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { DataExportStatus } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

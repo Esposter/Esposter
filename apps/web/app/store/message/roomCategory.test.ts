@@ -2,7 +2,7 @@
 import { getMockSession } from "#server/trpc/context.test";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createRoomCategory } from "#src/services/message/roomCategory/createRoomCategory.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useRoomCategoryStore } from "#src/store/message/roomCategory";
 import { TRPCError } from "@trpc/server";

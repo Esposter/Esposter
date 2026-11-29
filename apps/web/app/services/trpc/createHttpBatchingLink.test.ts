@@ -4,7 +4,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import { DEVICE_ID_HEADER } from "#shared/services/realtime/constants";
 import { getDeviceId } from "#src/services/realtime/getDeviceId";
 import { createHttpBatchingLink } from "#src/services/trpc/createHttpBatchingLink";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { createTRPCClient } from "@trpc/client";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";

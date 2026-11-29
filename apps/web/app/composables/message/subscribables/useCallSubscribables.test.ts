@@ -7,7 +7,7 @@ import { createMeeting } from "#src/services/message/room/realtime/createMeeting
 import { createParticipant } from "#src/services/message/room/realtime/createParticipant.test";
 import { spyOnMeetingInit } from "#src/services/message/room/realtime/spyOnMeetingInit.test";
 import { createCounter } from "#src/services/shared/createCounter.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCallStore } from "#src/store/message/room/call/index";
 import { useParticipantStore } from "#src/store/message/room/call/participant";
 import { useRealtimeStore } from "#src/store/message/room/realtime";

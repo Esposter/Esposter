@@ -4,7 +4,7 @@ import { PostSortType } from "#shared/models/post/PostSortType";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createPost } from "#src/services/post/createPost.test";
 import { createRemovedPost } from "#src/services/post/createRemovedPost.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCommentStore } from "#src/store/post/comment/index";
 import { usePostCountStore } from "#src/store/post/count";
 import { usePostStore } from "#src/store/post/index";

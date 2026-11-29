@@ -2,7 +2,7 @@
 import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import ResourceSheetDialogs from "#src/components/Resource/Sheet/Dialogs.vue";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
 import { useSheetPortableDialogStore } from "#src/store/resource/sheet/portableDialog";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

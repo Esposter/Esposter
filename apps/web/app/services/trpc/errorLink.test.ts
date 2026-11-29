@@ -22,10 +22,11 @@ vi.mock(import("#app/composables/router"), async (importOriginal) => ({ ...(awai
 
 describe(errorLink, () => {
   const message = "";
+  const unauthorizedCode = "UNAUTHORIZED";
   const userId = v7();
 
   const createTrpcClientError = (code: string) =>
-    TRPCClientError.from<TRPCRouter>({ error: { code: -32001, data: { code }, message } });
+    TRPCClientError.from<TRPCRouter>({ error: { code: -1, data: { code }, message } });
 
   // Drives one rejection through the link exactly as the client does — the caller's own handler sees the error
   // Through the returned promise, which is where the double-alert question is asked
@@ -90,7 +91,7 @@ describe(errorLink, () => {
   test("holds a caller the server still finds signed in", async () => {
     expect.hasAssertions();
 
-    await rejectThrough("UNAUTHORIZED");
+    await rejectThrough(unauthorizedCode);
 
     expect(navigateTo).not.toHaveBeenCalled();
   });
@@ -102,20 +103,19 @@ describe(errorLink, () => {
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
     getSession.mockResolvedValue({ data: null, error: { status: 500 } });
-    await rejectThrough("UNAUTHORIZED");
+    await rejectThrough(unauthorizedCode);
 
     expect(navigateTo).not.toHaveBeenCalled();
     expect(alerts.value).toHaveLength(1);
   });
 
-  // The client's own session store would still read signed in here, once the session has expired on the server
   test("sends a caller the server finds no session for to login", async () => {
     expect.hasAssertions();
 
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
     getSession.mockResolvedValue({ data: null, error: null });
-    await rejectThrough("UNAUTHORIZED");
+    await rejectThrough(unauthorizedCode);
 
     expect(navigateTo).toHaveBeenCalledExactlyOnceWith(RoutePath.Login);
     expect(alerts.value).toHaveLength(0);

@@ -17,7 +17,7 @@ import { EditorFindingSeverity } from "#src/models/editor/EditorFindingSeverity"
 import { getCritiqueEditorFinding } from "#src/services/pageBuilder/getCritiqueEditorFinding";
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { readBrowserColor } from "#src/services/shared/readBrowserColor";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { useWebpageEditorStore } from "#src/store/webpageEditor/index";
 import { ResourceType } from "@esposter/db-schema";

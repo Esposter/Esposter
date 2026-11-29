@@ -23,7 +23,7 @@ import { ResourceSaveState } from "#src/models/resource/ResourceSaveState";
 import { resourceTable } from "#src/services/resource/overlay/constants";
 import { ResourceContentHookMap } from "#src/services/resource/ResourceContentHookMap";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { useOverlayStore } from "#src/store/overlay";
 import { useResourceStore } from "#src/store/resource/index";

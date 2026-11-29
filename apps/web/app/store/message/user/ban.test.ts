@@ -3,7 +3,7 @@ import type { BanInRoom } from "#shared/models/db/room/BanInRoom";
 import type { MemberInRoom } from "#shared/models/db/room/MemberInRoom";
 
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBanStore } from "#src/store/message/user/ban";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { TRPCError } from "@trpc/server";

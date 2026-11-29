@@ -3,7 +3,7 @@ import type { RoomMessage } from "@esposter/db-schema";
 
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useReplyStore } from "#src/store/message/input/reply";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { Operation } from "@esposter/shared";

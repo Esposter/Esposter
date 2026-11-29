@@ -7,7 +7,7 @@ import DashboardVisualCard from "#src/components/Dashboard/Visual/Card.vue";
 import DashboardVisualIndex from "#src/components/Dashboard/Visual/Index.vue";
 import DashboardVisualTable from "#src/components/Dashboard/Visual/Table.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";

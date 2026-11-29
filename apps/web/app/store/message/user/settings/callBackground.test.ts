@@ -3,7 +3,7 @@ import type { CallBackground } from "#shared/models/message/call/CallBackground"
 
 import { CallVirtualBackgroundDefinitions } from "#src/services/message/room/call/CallVirtualBackgroundDefinitions";
 import { getCallBackgroundSelection } from "#src/services/message/room/call/getCallBackgroundSelection";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCallBackgroundStore } from "#src/store/message/user/settings/callBackground";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";

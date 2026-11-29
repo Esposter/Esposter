@@ -4,7 +4,7 @@ import type { VueWrapper } from "@vue/test-utils";
 
 import MessageModelRoomSettingsTypeWordFilterForm from "#src/components/Message/Model/Room/Settings/Type/WordFilter/Form.vue";
 import MessageModelRoomSettingsTypeWordFilterWordsInput from "#src/components/Message/Model/Room/Settings/Type/WordFilter/WordsInput.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { WordFilterAction } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

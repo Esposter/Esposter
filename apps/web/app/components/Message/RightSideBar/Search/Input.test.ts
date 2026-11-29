@@ -3,7 +3,7 @@ import type { searchMessagesInputSchema } from "#shared/models/db/message/Search
 import type { z } from "zod";
 
 import MessageRightSideBarSearchInput from "#src/components/Message/RightSideBar/Search/Input.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useSearchMessageStore } from "#src/store/message/search/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { DEFAULT_PAGE_LIMIT, FilterType } from "@esposter/db-schema";

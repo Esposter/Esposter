@@ -3,7 +3,7 @@ import type { RoomCategoryInMessage } from "@esposter/db-schema";
 
 import { useReadRoomCategories } from "#src/composables/message/room/useReadRoomCategories";
 import { createRoomCategory } from "#src/services/message/roomCategory/createRoomCategory.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomCategoryStore } from "#src/store/message/roomCategory";
 import { TRPCError } from "@trpc/server";
 import { describe, expect, test, vi } from "vitest";

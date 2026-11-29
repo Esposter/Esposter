@@ -4,7 +4,7 @@ import type { MemberInRoom } from "#shared/models/db/room/MemberInRoom";
 
 import { useReadMembers } from "#src/composables/message/room/useReadMembers";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useMemberStore } from "#src/store/message/user/member";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

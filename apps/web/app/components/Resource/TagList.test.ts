@@ -5,7 +5,7 @@ import ResourceTagList from "#src/components/Resource/TagList.vue";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import UiItemContent from "#src/components/Ui/ItemContent.vue";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";

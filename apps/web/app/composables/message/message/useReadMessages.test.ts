@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { createMessage } from "#src/services/message/message/createMessage.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useEmojiStore } from "#src/store/message/emoji";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import MessageDraftsAndSentScheduleDialog from "#src/components/Message/DraftsAndSent/ScheduleDialog.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDraftsAndSentScheduleDialogStore } from "#src/store/message/draftsAndSent/scheduleDialog";
 import { useInputStore } from "#src/store/message/input/index";
 import { waitForSynchronizedFunctions } from "@esposter/shared";

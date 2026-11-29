@@ -5,7 +5,7 @@ import { MimeType } from "#shared/models/file/MimeType";
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { StorageStatusError } from "#src/models/file/StorageStatusError";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { getResourceFileBlobName, ResourceType } from "@esposter/db-schema";
 import { Operation } from "@esposter/shared";
 import { v7 } from "uuid";

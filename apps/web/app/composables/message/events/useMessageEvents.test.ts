@@ -2,7 +2,7 @@
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { useMessageEvents } from "#src/composables/message/events/useMessageEvents";
 import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { waitForSynchronizedFunctions } from "@esposter/shared";

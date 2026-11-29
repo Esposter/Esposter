@@ -4,7 +4,7 @@ import type { InviteInMessage } from "@esposter/db-schema";
 import { useReadMyInvite } from "#src/composables/message/room/useReadMyInvite";
 import { setupSession } from "#src/services/auth/setupSession.test";
 import { inviteTable } from "#src/services/message/room/overlay/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useInviteStore } from "#src/store/message/room/invite";
 import { useOverlayStore } from "#src/store/overlay";
 import { SECRET_TOKEN_LENGTH } from "@esposter/shared";

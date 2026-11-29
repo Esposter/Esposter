@@ -9,7 +9,7 @@ import { createGroupChain } from "#shared/services/dashboard/createGroupChain.te
 import { listVisuals } from "#shared/services/dashboard/listVisuals";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { ResourceType } from "@esposter/db-schema";

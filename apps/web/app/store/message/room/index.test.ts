@@ -3,7 +3,7 @@ import { useReadRooms } from "#src/composables/message/room/useReadRooms";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoomDialogStore } from "#src/store/message/room/dialog";
 import { useRoomStore } from "#src/store/message/room/index";
 import { mockReaderSession } from "#src/store/message/room/mockReaderSession.test";

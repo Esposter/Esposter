@@ -6,7 +6,7 @@ import type { GenshinSave } from "genshin-world/save";
 import { useGenshinSave } from "#src/composables/genshin/useGenshinSave";
 import { useSession } from "#src/services/auth/authClient.test";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";

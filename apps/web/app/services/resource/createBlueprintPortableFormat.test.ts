@@ -6,7 +6,7 @@ import { useReadOpenResource } from "#src/composables/resource/useReadOpenResour
 import { showOpenFilePicker } from "#src/services/file/showOpenFilePicker";
 import { createBlueprintPortableFormat } from "#src/services/resource/createBlueprintPortableFormat";
 import { PortableFormatMap } from "#src/services/resource/PortableFormatMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useBlueprintStore } from "#src/store/resource/blueprint/index";
 import { useResourceStore } from "#src/store/resource/index";

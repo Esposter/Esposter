@@ -57,7 +57,7 @@ Not every piece of test scaffolding is a workaround, and treating them alike wou
 | `packages/db-mock/src/globalSetup.ts`                            | Builds the migrated database template before test workers start                        |
 | `apps/web/shared/test/setup.ts`                                  | Storage, mocks, warm-up, auto-unmount and the synchronized-callback drain              |
 | `apps/web/vitest.config.ts`                                      | Setup files, node default, timeouts and combined database and wake-check global setups |
-| `apps/web/app/services/trpc/mswTrpc.test.ts`                     | The `fetch` realignment and real-timer request boundary                                |
+| `apps/web/app/services/trpc/setupMswTrpc.test.ts`                | The `fetch` realignment and real-timer request boundary                                |
 | `apps/web/configuration/modules.ts`                              | The Vitest module allowlist                                                            |
 | `packages/vue-phaserjs/src/test/setupCanvas.ts`                  | The canvas context mock Phaser boots against                                           |
 | `packages/configuration/src/services/dynamicJsonImportPlugin.ts` | The dynamic JSON import attribute workaround                                           |

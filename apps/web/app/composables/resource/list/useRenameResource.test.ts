@@ -6,7 +6,7 @@ import { createResourceListItemWithFavorite } from "#shared/services/resource/li
 import { useRenameResource } from "#src/composables/resource/list/useRenameResource";
 import { useReadFavorites } from "#src/composables/resource/useReadFavorites";
 import { resourceTable } from "#src/services/resource/overlay/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useOverlayStore } from "#src/store/overlay";
 import { useFavoriteStore } from "#src/store/resource/favorite";
 import { TRPCError } from "@trpc/server";

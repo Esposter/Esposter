@@ -2,7 +2,7 @@
 import MessageModelMessageLinkPreviewConfirmRemoveDialog from "#src/components/Message/Model/Message/LinkPreview/ConfirmRemoveDialog.vue";
 import MessageModelMessageLinkPreviewContainer from "#src/components/Message/Model/Message/LinkPreview/Container.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useLinkPreviewDialogStore } from "#src/store/message/linkPreviewDialog";
 import { setRouteId } from "#src/util/router/setRouteId.test";

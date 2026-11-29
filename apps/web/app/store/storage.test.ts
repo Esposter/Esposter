@@ -2,7 +2,7 @@
 import type { UserInAuth } from "@esposter/db-schema";
 
 import { useSession } from "#src/services/auth/authClient.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useStorageStore } from "#src/store/storage";
 import { StorageTier, StorageTierQuotaMap } from "@esposter/db-schema";
 import { v7 } from "uuid";

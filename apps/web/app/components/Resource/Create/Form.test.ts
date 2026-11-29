@@ -3,7 +3,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import ResourceCreateForm from "#src/components/Resource/Create/Form.vue";
 import ResourceWhiteboardEditor from "#src/components/Resource/Whiteboard/Editor/Index.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
 import { ResourceType } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";

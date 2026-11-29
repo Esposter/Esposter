@@ -1,4 +1,4 @@
-import type { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import type { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import type { RoomRoleInMessage } from "@esposter/db-schema";
 
 import { describe } from "vitest";

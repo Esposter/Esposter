@@ -4,7 +4,7 @@ import type { BlueprintResource } from "#shared/models/resource/blueprint/Bluepr
 import { createEmptyBlueprint } from "#shared/services/resource/blueprint/createEmptyBlueprint";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useBlueprintStore } from "#src/store/resource/blueprint/index";
 import { ResourceType } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";

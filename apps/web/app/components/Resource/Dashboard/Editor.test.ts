@@ -22,7 +22,7 @@ import { DashboardLayout } from "#src/services/dashboard/editor/DashboardLayout"
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { RESOURCE_AUTOSAVE_DEBOUNCE_MS } from "#src/services/resource/constants";
 import { stubApexChartEngine } from "#src/services/styled/stubApexChartEngine.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { ResourceType } from "@esposter/db-schema";

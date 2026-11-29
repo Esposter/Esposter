@@ -3,7 +3,7 @@ import type { SurveyResponseInResource } from "@esposter/db-schema";
 
 import { useSurveyResponse } from "#src/composables/survey/useSurveyResponse";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { TRPCError } from "@trpc/server";
 import { v7 } from "uuid";

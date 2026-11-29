@@ -9,7 +9,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { PortableFormatMap } from "#src/services/resource/PortableFormatMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useEmailEditorStore } from "#src/store/emailEditor/index";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";

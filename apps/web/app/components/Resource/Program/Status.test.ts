@@ -13,7 +13,7 @@ import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createParticipantLinksCsv } from "#src/services/resource/program/createParticipantLinksCsv";
 import { createProgramInviteHtml } from "#src/services/resource/program/createProgramInviteHtml";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { ResourceType, SurveyResponseMode } from "@esposter/db-schema";
 import { downloadFile, generateSecretToken, RoutePath, takeOne } from "@esposter/shared";

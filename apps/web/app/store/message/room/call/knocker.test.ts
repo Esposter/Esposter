@@ -2,7 +2,7 @@
 import type { CallParticipant, CallParticipantRow } from "@esposter/db-schema";
 
 import { createId } from "#shared/util/math/random/createId";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useKnockerStore } from "#src/store/message/room/call/knocker";
 import { CALL_ID_LENGTH } from "@esposter/db-schema";
 import { TRPCError } from "@trpc/server";

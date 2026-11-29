@@ -4,7 +4,7 @@ import type { UserInRoom } from "#shared/models/db/room/UserInRoom";
 import { useRefreshRoomUsers } from "#src/composables/message/room/useRefreshRoomUsers";
 import { setRoomUsers } from "#src/services/message/room/setRoomUsers";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserStore } from "#src/store/message/user/index";
 import { takeOne } from "@esposter/shared";
 import { v7 } from "uuid";

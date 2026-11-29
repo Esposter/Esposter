@@ -20,7 +20,7 @@ import {
 } from "#src/services/dashboard/constants";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { stubApexChartEngine } from "#src/services/styled/stubApexChartEngine.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { useCommandStore } from "#src/store/ui/command";

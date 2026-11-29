@@ -1,4 +1,4 @@
-import type { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import type { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import type { FriendInSocialWithRelations } from "@esposter/db-schema";
 
 import { useFriendStore } from "#src/store/message/user/friend";

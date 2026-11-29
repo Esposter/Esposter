@@ -4,7 +4,7 @@ import type { FriendRequestInSocialWithRelations } from "@esposter/db-schema";
 import MessageModelUserProfileCard from "#src/components/Message/Model/User/ProfileCard/Index.vue";
 import { createFriendRequest } from "#src/services/message/user/createFriendRequest.test";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

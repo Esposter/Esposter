@@ -3,7 +3,7 @@ import type { ReadNotificationsResult } from "#shared/models/db/notification/Rea
 import type { AppNotification } from "#src/models/notification/AppNotification";
 import type { NotificationInNotification } from "@esposter/db-schema";
 
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
 import { AppNotificationType, NotificationSeverity } from "@esposter/db-schema";
 import { TRPCError } from "@trpc/server";

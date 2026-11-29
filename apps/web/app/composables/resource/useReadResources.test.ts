@@ -5,7 +5,7 @@ import type { PageCursor } from "@esposter/db-schema";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { ResourceUpdatedFilter } from "#src/models/resource/list/ResourceUpdatedFilter";
 import { resourceTable } from "#src/services/resource/overlay/constants";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useOverlayStore } from "#src/store/overlay";
 import { encodePageCursor, START_PAGE_CURSOR } from "@esposter/db-schema";
 import { v7 } from "uuid";

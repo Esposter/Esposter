@@ -5,7 +5,7 @@ import { setupSession } from "#src/services/auth/setupSession.test";
 import { getInviteLink } from "#src/services/message/room/invite/getInviteLink";
 import { inviteTable } from "#src/services/message/room/overlay/constants";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useInviteStore } from "#src/store/message/room/invite";
 import { useOverlayStore } from "#src/store/overlay";
 import { SECRET_TOKEN_LENGTH } from "@esposter/shared";

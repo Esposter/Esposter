@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useReplyStore } from "#src/store/message/input/reply";
 import { setRouteId } from "#src/util/router/setRouteId.test";

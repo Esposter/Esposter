@@ -4,7 +4,7 @@ import type { PollMessageContent } from "@esposter/db-schema";
 import { useVotePoll } from "#src/composables/message/poll/useVotePoll";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { MessageType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";

@@ -3,7 +3,7 @@ import type { VueWrapper } from "@vue/test-utils";
 
 import MessageModelMessageForwardSendButton from "#src/components/Message/Model/Message/Forward/SendButton.vue";
 import { createMessage } from "#src/services/message/message/createMessage.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useForwardStore } from "#src/store/message/input/forward";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

@@ -8,7 +8,7 @@ import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import DashboardVisualPreviewContainer from "#src/components/Dashboard/Visual/Preview/Container.vue";
 import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { downloadFile } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";

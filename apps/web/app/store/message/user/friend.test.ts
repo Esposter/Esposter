@@ -5,7 +5,7 @@ import { createUser } from "#src/services/message/user/createUser.test";
 import { blockTable, friendTable } from "#src/services/message/user/pair/constants";
 import { seedFriends } from "#src/services/message/user/seedFriends.test";
 import { appendRowVersions } from "#src/services/trpc/appendRowVersions.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useBlockStore } from "#src/store/message/user/block";
 import { useFriendStore } from "#src/store/message/user/friend";

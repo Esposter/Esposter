@@ -6,7 +6,7 @@ import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetU
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { WhiteboardExportFormat } from "#src/models/whiteboard/WhiteboardExportFormat";
 import { rasterizeSvg } from "#src/services/capture/rasterizeSvg";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { exportWhiteboard } from "#src/services/whiteboard/export/exportWhiteboard";
 import { useAlertStore } from "#src/store/alert";
 import { useResourceStore } from "#src/store/resource/index";

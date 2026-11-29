@@ -4,7 +4,7 @@ import UserDeleteAccountCard from "#src/components/User/DeleteAccountCard/Index.
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { useSession } from "#src/services/auth/authClient.test";
 import { signOutOfBrowser } from "#src/services/auth/signOutOfBrowser";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { RoutePath } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";

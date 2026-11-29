@@ -3,7 +3,7 @@ import type { LikeInPost } from "@esposter/db-schema";
 
 import { useSession } from "#src/services/auth/authClient.test";
 import { createPost } from "#src/services/post/createPost.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useCommentStore } from "#src/store/post/comment/index";
 import { usePostStore } from "#src/store/post/index";
 import { useLikeStore } from "#src/store/post/like";

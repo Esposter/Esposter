@@ -3,7 +3,7 @@ import type { Editor } from "@tiptap/core";
 
 import { createRoomRole } from "#src/services/message/member/createRoomRole.test";
 import { MentionSuggestion } from "#src/services/message/MentionSuggestion";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useRoleStore } from "#src/store/message/room/role";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { RoomPermission } from "@esposter/db-schema";

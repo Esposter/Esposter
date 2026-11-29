@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import MessageLeftSideBarRooms from "#src/components/Message/LeftSideBar/Rooms.vue";
 import { useSession } from "#src/services/auth/authClient.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { createEmptyPage } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";

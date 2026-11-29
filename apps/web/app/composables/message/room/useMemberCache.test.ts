@@ -9,7 +9,7 @@ import { MemberIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb
 import { resetIndexedDb } from "#src/services/cache/indexedDb/openIndexedDb";
 import { writeIndexedDb } from "#src/services/cache/indexedDb/writeIndexedDb";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { setupMswTrpc } from "#src/services/trpc/mswTrpc.test";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useMemberStore } from "#src/store/message/user/member";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { takeOne } from "@esposter/shared";
