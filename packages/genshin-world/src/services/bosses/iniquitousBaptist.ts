@@ -94,7 +94,6 @@ export const INIQUITOUS_BAPTIST_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The seconds the first or second shield is given before Phase Cycle's orbs detonate, 30 by the wiki, not yet run
 export const INIQUITOUS_BAPTIST_EARLY_SHIELD_SECONDS = 30;
 // The seconds the third shield onwards is given before Elemental Rings, 25 by the wiki, not yet run

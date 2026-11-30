@@ -61,7 +61,6 @@ export const EMPEROR_OF_FIRE_AND_IRON_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The Pyro shield on the Molten Horns, in Gauge Units, whose break ends the horns phase. Not yet run
 export const EMPEROR_OF_FIRE_AND_IRON_HORNS_SHIELD_GAUGE_UNITS = 16;
 // The seconds after the horns break before the Emperor regrows them, from its Regeneration entry. Not yet run

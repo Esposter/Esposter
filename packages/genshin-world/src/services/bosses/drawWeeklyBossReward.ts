@@ -32,6 +32,7 @@ export const drawWeeklyBossReward = (worldLevel: number, random: () => number): 
     if (gemCount > 0)
       rewards.push({ count: gemCount, id: takeRandom(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, tier), random) });
   }
+
   if (random() < WEEKLY_BOSS_DREAM_SOLVENT_CHANCE) rewards.push({ count: 1, id: WEEKLY_BOSS_DREAM_SOLVENT_ITEM_ID });
   return rewards;
 };

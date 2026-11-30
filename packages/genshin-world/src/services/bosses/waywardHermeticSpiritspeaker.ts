@@ -52,7 +52,6 @@ export const WAYWARD_HERMETIC_SPIRITSPEAKER_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The Radiant Reflections the ritual summons, all of which must be destroyed before the boss reappears, is not yet run
 export const WAYWARD_HERMETIC_SPIRITSPEAKER_RADIANT_REFLECTION_COUNT = 4;
 // The Cryo shield gauge each Radiant Reflection carries, which its destruction breaks, is not yet run

@@ -5,7 +5,6 @@ import { STORMTERROR_PHASES } from "#src/services/bosses/constants";
 
 // The fight as it begins: the first phase, with no time spent in it and no shield broken
 export const STORMTERROR_FIGHT_START: StormterrorFight = { phase: 1, phaseElapsedSeconds: 0, totalShieldBreaks: 0 };
-
 // Steps the fight by the time that passed and the shield breaks since, moving it on from each phase that is over. Each
 // Phase it leaves names the transition attack Dvalin performs as it ends, in the order they happen
 export const stepStormterrorFight = (
@@ -23,9 +22,11 @@ export const stepStormterrorFight = (
     checkIsStormterrorPhaseOver(phaseRow, { phase, phaseElapsedSeconds, totalShieldBreaks })
   ) {
     if (phaseRow.transitionAttack !== undefined) transitionAttacks.push(phaseRow.transitionAttack);
+    // The seconds past the time limit carry into the next phase, and none carry when the time limit has not run out
+    phaseElapsedSeconds = Math.max(0, phaseElapsedSeconds - phaseRow.timeLimitSeconds);
     phase += 1;
-    phaseElapsedSeconds = 0;
     phaseRow = STORMTERROR_PHASES[phase - 1];
   }
+
   return { fight: { phase, phaseElapsedSeconds, totalShieldBreaks }, transitionAttacks };
 };

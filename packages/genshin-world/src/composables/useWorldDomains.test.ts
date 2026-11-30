@@ -7,14 +7,12 @@ import type { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBoss
 import { useWorldDomains } from "#src/composables/useWorldDomains";
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { DomainLevelState } from "#src/models/domains/DomainLevelState";
-import { EnemyFamily } from "#src/models/enemy/EnemyFamily";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { EnemyState } from "#src/models/enemy/EnemyState";
-import { PoiseType } from "#src/models/enemy/PoiseType";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { STORMTERROR_FINALE_ATTACK } from "#src/services/bosses/constants";
+import { createTestBoss } from "#src/services/bosses/createTestBoss.test";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { createElementalState } from "#src/services/combat/aura/createElementalState";
 import { readGameDataEntry } from "#src/services/data/readGameDataEntry";
 import { computeDomainScenePose } from "#src/services/domains/computeDomainScenePose";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
@@ -51,36 +49,8 @@ const createDomainEntrance = (): DomainEntranceLandmark => ({
   titleTextKey: GameTextKey.DomainEntrance24,
 });
 
-// A boss in the arena's camp, staggered by its shield's break, with every other field made up
-const createBrokenBoss = (campId: string): Enemy => ({
-  attackCooldownSeconds: 0,
-  campId,
-  droppedThresholdCount: 0,
-  elementalNodePulsesLeft: 0,
-  elementalReactions: [],
-  elementalState: createElementalState(),
-  enemyFamily: EnemyFamily.EnemiesOfNote,
-  enemyKindId: EnemyKindId.StormterrorDvalin,
-  heading: 0,
-  health: 1,
-  hitSeconds: Infinity,
-  home: { x: 0, z: 0 },
-  id: "boss",
-  internalCooldownMap: new Map(),
-  level: 1,
-  maxHealth: 1,
-  moondriftHarmonyHits: [],
-  moveIndex: 0,
-  patrol: [],
-  patrolIndex: 0,
-  poise: 0,
-  poiseBrokenSeconds: 0,
-  position: { x: 0, z: 0 },
-  state: EnemyState.Stagger,
-  stateSeconds: 0,
-  statuses: [],
-  traits: { energyDrops: [], poiseType: PoiseType.Boss },
-});
+// A boss in the arena's camp, staggered by its shield's break
+const createBrokenBoss = (campId: string): Enemy => createTestBoss({ campId, poise: 0, state: EnemyState.Stagger });
 
 const createDomains = (clock = createWorldClock(Temporal.Instant.fromEpochMilliseconds(0))) => {
   // The challenge levels the tests enter, made up with the one enemy each fight needs: the weekly boss's at rank 40,

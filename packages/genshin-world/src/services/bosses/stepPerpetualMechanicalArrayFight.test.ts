@@ -13,6 +13,14 @@ import {
 import { describe, expect, test } from "vitest";
 
 describe(stepPerpetualMechanicalArrayFight, () => {
+  // The fight at the moment Defensive Mode triggers on its health floor, for the tests that step on from it
+  const DEFENSIVE_MODE_FIGHT = stepPerpetualMechanicalArrayFight(
+    PERPETUAL_MECHANICAL_ARRAY_FIGHT_START,
+    0,
+    PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_HEALTH,
+    false,
+  ).fight;
+
   test("the boss enters Defensive Mode once its health reaches 35% before its first timed activation", () => {
     expect.hasAssertions();
 
@@ -94,13 +102,7 @@ describe(stepPerpetualMechanicalArrayFight, () => {
   test("defeating the highlighted Ruin Sentinel paralyses the boss", () => {
     expect.hasAssertions();
 
-    const { fight: inDefensiveMode } = stepPerpetualMechanicalArrayFight(
-      PERPETUAL_MECHANICAL_ARRAY_FIGHT_START,
-      0,
-      PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_HEALTH,
-      false,
-    );
-    const { fight, modesEntered } = stepPerpetualMechanicalArrayFight(inDefensiveMode, 0, 0, true);
+    const { fight, modesEntered } = stepPerpetualMechanicalArrayFight(DEFENSIVE_MODE_FIGHT, 0, 0, true);
 
     expect(fight).toStrictEqual({
       fightSeconds: 0,
@@ -176,14 +178,8 @@ describe(stepPerpetualMechanicalArrayFight, () => {
   test("a defensive mode holds while its highlighted sentinel stands, short of its exit time", () => {
     expect.hasAssertions();
 
-    const { fight: inDefensiveMode } = stepPerpetualMechanicalArrayFight(
-      PERPETUAL_MECHANICAL_ARRAY_FIGHT_START,
-      0,
-      PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_HEALTH,
-      false,
-    );
     const { fight, modesEntered } = stepPerpetualMechanicalArrayFight(
-      inDefensiveMode,
+      DEFENSIVE_MODE_FIGHT,
       PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_EXIT_SECONDS - 1,
       PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_HEALTH,
       false,
@@ -196,14 +192,8 @@ describe(stepPerpetualMechanicalArrayFight, () => {
   test("a defensive mode exits without paralysis once its exit time passes with the sentinel standing", () => {
     expect.hasAssertions();
 
-    const { fight: inDefensiveMode } = stepPerpetualMechanicalArrayFight(
-      PERPETUAL_MECHANICAL_ARRAY_FIGHT_START,
-      0,
-      PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_HEALTH,
-      false,
-    );
     const { fight, modesEntered } = stepPerpetualMechanicalArrayFight(
-      inDefensiveMode,
+      DEFENSIVE_MODE_FIGHT,
       PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_EXIT_SECONDS,
       PERPETUAL_MECHANICAL_ARRAY_DEFENSIVE_MODE_HEALTH,
       false,

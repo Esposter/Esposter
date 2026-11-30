@@ -63,7 +63,6 @@ export const ICEWIND_SUITE_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The share of its max HP at which the duo starts a Climax, from both challenges' Climax entries. Not yet run
 export const ICEWIND_SUITE_CLIMAX_HEALTH_PERCENT = 71;
 // The seconds since the fight or the last Climax at which the duo starts a Climax, from the same entries. Not yet run

@@ -55,7 +55,6 @@ export const EXPERIMENTAL_FIELD_GENERATOR_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The Pneuma-aligned hits that end the Gravity Reduction Field, from the wiki's Gravity Reduction Field entry. Not yet
 // Run
 export const EXPERIMENTAL_FIELD_GENERATOR_GRAVITY_FIELD_HIT_COUNT = 3;

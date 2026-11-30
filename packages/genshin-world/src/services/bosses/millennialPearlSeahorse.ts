@@ -83,7 +83,6 @@ export const MILLENNIAL_PEARL_SEAHORSE_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The Xenomare Pearl's shield durability in Gauge Units, whose break ends the pearl phase. Not yet run
 export const MILLENNIAL_PEARL_SEAHORSE_PEARL_SHIELD_GAUGE_UNITS = 19;
 // The pearl's durability in Gauge Units below which Fontemer Hoarthunder is used, from its entry. Not yet run

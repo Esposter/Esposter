@@ -34,6 +34,19 @@ describe(stepStormterrorFight, () => {
     expect(transitionAttacks).toStrictEqual([takeOne(STORMTERROR_PHASES, 0).transitionAttack]);
   });
 
+  test("a phase that ends on its time limit carries the seconds past it into the next phase", () => {
+    expect.hasAssertions();
+
+    const { fight, transitionAttacks } = stepStormterrorFight(
+      STORMTERROR_FIGHT_START,
+      takeOne(STORMTERROR_PHASES, 0).timeLimitSeconds + 5,
+      0,
+    );
+
+    expect(fight).toStrictEqual({ phase: 2, phaseElapsedSeconds: 5, totalShieldBreaks: 0 });
+    expect(transitionAttacks).toStrictEqual([takeOne(STORMTERROR_PHASES, 0).transitionAttack]);
+  });
+
   test("a phase ends when the fight's shield breaks reach its limit", () => {
     expect.hasAssertions();
 

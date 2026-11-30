@@ -49,7 +49,6 @@ export const HYDRO_TULPA_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The seconds between the Half-Tulpas that spawn for the Hydro Tulpa to absorb, from its Absorb Half-Tulpa entry. Not
 // Yet run
 export const HYDRO_TULPA_HALF_TULPA_SPAWN_SECONDS = 12.5;

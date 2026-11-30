@@ -46,7 +46,6 @@ export const SETEKH_WENUT_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The share of its health at which the Setekh Wenut enters Phase 2, 97.5% by the wiki, not yet run
 export const SETEKH_WENUT_PHASE_2_HEALTH_PERCENT = 97.5;
 // The seconds into the fight at which it enters Phase 2 whatever its health, 20 by the wiki, not yet run

@@ -1,6 +1,7 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
 import { Element } from "#src/models/shared/Element";
+import { STORMTERROR_ENERGY_LIGHTNING_ATTACK } from "#src/services/bosses/constants";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
 // Stormterror's moves from the wiki's Stormterror Dvalin page, as a stand-in set.
@@ -40,7 +41,7 @@ export const STORMTERROR_MOVES: BossMove[] = [
   {
     atkPercent: 50,
     element: Element.Anemo,
-    name: "Energy Lightning",
+    name: STORMTERROR_ENERGY_LIGHTNING_ATTACK,
     recoverySeconds: ENEMY_RECOVERY_SECONDS,
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },

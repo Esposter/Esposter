@@ -45,7 +45,6 @@ export const GOLDFLAME_QUCUSAUR_TYRANT_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The seconds the Golden Flame form lasts before it expires, a time limit whose mechanic is not yet run
 export const GOLDFLAME_QUCUSAUR_TYRANT_GOLDEN_FLAME_SECONDS = 45;
 // The Pyro shield gauge the Golden Flame form gains, whose destruction exits the form early, is not yet run

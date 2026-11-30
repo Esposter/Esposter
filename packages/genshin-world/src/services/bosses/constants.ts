@@ -97,6 +97,8 @@ export const WEEKLY_BOSS_DREAM_SOLVENT_ITEM_ID = 113021;
 export const WEEKLY_BOSS_DREAM_SOLVENT_CHANCE = 0.33;
 // The attack the phases one, two and four end with, by identifier, as no move of Dvalin's carries its English name
 export const STORMTERROR_FINALE_ATTACK = "finaleAttack";
+// The move the third phase ends with, named as the moves list names it, since startBossMove finds a move by its name
+export const STORMTERROR_ENERGY_LIGHTNING_ATTACK = "Energy Lightning";
 // The phases of the fight from the wiki's Stormterror Dvalin page, each with its shield's time limit and the number of
 // Shield breaks that end it, and the attack that transitions into the next phase. The fifth phase lasts to the
 // Fight's end. Its timings are PROVISIONAL, read from the page, which cites the speedrun recording "Confront
@@ -105,7 +107,7 @@ export const STORMTERROR_FINALE_ATTACK = "finaleAttack";
 export const STORMTERROR_PHASES: readonly StormterrorPhase[] = [
   { shieldLimit: 1, timeLimitSeconds: 120, transitionAttack: STORMTERROR_FINALE_ATTACK },
   { shieldLimit: 3, timeLimitSeconds: 480, transitionAttack: STORMTERROR_FINALE_ATTACK },
-  { shieldLimit: 5, timeLimitSeconds: 120, transitionAttack: "Energy Lightning" },
+  { shieldLimit: 5, timeLimitSeconds: 120, transitionAttack: STORMTERROR_ENERGY_LIGHTNING_ATTACK },
   { shieldLimit: 6, timeLimitSeconds: 480, transitionAttack: STORMTERROR_FINALE_ATTACK },
   { shieldLimit: Number.POSITIVE_INFINITY, timeLimitSeconds: Number.POSITIVE_INFINITY },
 ];

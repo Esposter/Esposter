@@ -67,7 +67,6 @@ export const SECRET_SOURCE_AUTOMATON_CONFIGURATION_DEVICE_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The points the Adaptive Countermeasures gauge holds when it is full, at which its sweeps fire, is not yet run
 export const SECRET_SOURCE_AUTOMATON_CONFIGURATION_DEVICE_ADAPTIVE_COUNTERMEASURES_FULL_POINTS = 200;
 // The share of its max HP the Stygian Onslaught variant's ward is, which breaks at the full gauge, is not yet run

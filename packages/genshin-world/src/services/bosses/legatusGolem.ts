@@ -86,7 +86,6 @@ export const LEGATUS_GOLEM_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The Geo Shield's durability in Gauge Units, from its entry. Not yet run
 export const LEGATUS_GOLEM_GEO_SHIELD_GAUGE_UNITS = 32;
 // The share of its original durability a regained Geo Shield is halved down to, from its entry. Not yet run

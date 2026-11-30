@@ -59,6 +59,5 @@ export const JADEPLUME_TERRORSHROOM_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The seconds the Jadeplume Terrorshroom is paralysed for after an activated attack, about 15 by the wiki, not yet run
 export const JADEPLUME_TERRORSHROOM_PARALYSIS_SECONDS = 15;
