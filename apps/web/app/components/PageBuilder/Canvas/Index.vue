@@ -131,7 +131,7 @@ useCommands((): UiCommand[] => [
 useEventListener(
   () => contentRoot.value?.ownerDocument,
   "keydown",
-  (event) => {
+  (event: KeyboardEvent) => {
     if (checkIsEditableTarget(event.target)) return;
 
     const frameKeyAction = frameKeyActions[event.key];
