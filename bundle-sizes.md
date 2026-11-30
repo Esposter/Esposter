@@ -4,10 +4,10 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4224109 | 4125.1 |
-| genshin-world              | **/*.d.ts                     | 2813626 | 2747.7 |
+| genshin-world              | **/*.js                       | 4225208 | 4126.2 |
+| genshin-world              | **/*.d.ts                     | 2814193 | 2748.2 |
 | @esposter/db               | **/*.js                       |  830259 |  810.8 |
-| genshin-text               | **/*.js                       |  625628 |  611.0 |
+| genshin-text               | **/*.js                       |  628042 |  613.3 |
 | genshin-engine             | **/*.js                       |  358763 |  350.4 |
 | genshin-interface          | **/*.d.ts                     |  336589 |  328.7 |
 | genshin-world              | index.d.ts                    |  284848 |  278.2 |
@@ -35,7 +35,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | @esposter/db-schema        | index.js                      |   44983 |   43.9 |
 | math-expression-compiler   | **/*.d.ts                     |   44485 |   43.4 |
 | genshin-engine             | index.js                      |   40066 |   39.1 |
-| genshin-text               | **/*.d.ts                     |   39254 |   38.3 |
+| genshin-text               | **/*.d.ts                     |   39329 |   38.4 |
 | parse-tmx                  | **/*.js                       |   38758 |   37.8 |
 | vue-pdfjs-headless         | **/*.js                       |   32365 |   31.6 |
 | survey-expression          | **/*.d.ts                     |   32318 |   31.6 |
@@ -188,4 +188,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 183 files, 13266232 bytes, 12955.3 KiB, 12.65 MiB
+**Total:** 183 files, 13270387 bytes, 12959.4 KiB, 12.66 MiB
