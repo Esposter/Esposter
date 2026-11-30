@@ -150,6 +150,19 @@ describe("imageStudio", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  test("a plan that cannot be read downloads nothing", async () => {
+    expect.hasAssertions();
+
+    // The plan's cache read is the first one the page makes, and it fails. The reads after it succeed, so a download
+    // started on the unread plan would go ahead
+    vi.stubGlobal("caches", {
+      open: vi.fn<() => Promise<typeof cache>>().mockRejectedValueOnce(new Error(" ")).mockResolvedValue(cache),
+    });
+    await mountImageStudio();
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   test("the confirmation dialog states the download's cost", async () => {
     expect.hasAssertions();
 

@@ -15,15 +15,14 @@ const preloadSet = getHostedAssetPreloadSet(origin, Object.values(imageStudioLoc
 const sessionFiles = readImageStudioSessionFiles(origin, imageStudioLock);
 // Read on the client, since the browser's GPU is not there to read on the server
 const isWebGpuSupported = ref<boolean>();
-const isPlanRead = ref(false);
-const pendingBytes = ref(0);
+// Undefined until the plan is read, so a plan that cannot be read is never taken for a model with nothing to download
+const pendingBytes = ref<number>();
 const freeBytes = ref<number>();
 const isConfirmOpen = ref(false);
 let downloadController: AbortController | undefined;
 // A browser that gives no storage estimate leaves its room unknown, which must not block a download, so the room
 // Reads as unbounded
 const roomBytes = computed(() => freeBytes.value ?? Number.POSITIVE_INFINITY);
-const minutes = computed(() => estimateDownloadMinutes(pendingBytes.value));
 // A prompt waits for the worker to hold the model's sessions, since a generation started while they load would open a
 // Second set on the GPU
 const isModelLoaded = ref(false);
@@ -41,7 +40,6 @@ const { downloadProgress, preload, status } = useHostedAssetsPreload(
 const refreshPlan = () =>
   getResultAsync(() => readImageStudioPlan(preloadSet)).match((plan) => {
     pendingBytes.value = plan.pendingBytes;
-    isPlanRead.value = true;
   }, console.error);
 
 const download = async () => {
@@ -94,22 +92,22 @@ onMounted(async () => {
         @remove="(index) => remove(index)"
         @set-strength="(index, strength) => setStrength(index, strength)"
       />
-      <template v-if="isPlanRead">
+      <ImageStudioDownloadProgress
+        v-if="status === HostedAssetPreloadStatus.Downloading"
+        :value="downloadProgress"
+        @cancel="cancelDownload()"
+      />
+      <template v-if="pendingBytes !== undefined">
         <ImageStudioModelCard
           :is-downloading="status === HostedAssetPreloadStatus.Downloading || undefined"
           :is-unavailable="sessionFiles ? undefined : true"
           :pending-bytes
           @download="isConfirmOpen = true"
         />
-        <ImageStudioDownloadProgress
-          v-if="status === HostedAssetPreloadStatus.Downloading"
-          :value="downloadProgress"
-          @cancel="cancelDownload()"
-        />
         <ImageStudioDownloadConfirmDialog
           v-model="isConfirmOpen"
           :free-bytes="roomBytes"
-          :minutes
+          :minutes="estimateDownloadMinutes(pendingBytes)"
           :pending-bytes
           @confirm="download()"
         />
