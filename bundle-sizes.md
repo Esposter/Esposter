@@ -6,17 +6,17 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | :------------------------- | :---------------------------- | ------: | -----: |
 | genshin-world              | **/*.js                       | 4223215 | 4124.2 |
 | genshin-world              | **/*.d.ts                     | 2811272 | 2745.4 |
-| @esposter/db               | **/*.js                       |  830259 |  810.8 |
+| @esposter/db               | **/*.js                       |  830189 |  810.7 |
 | genshin-text               | **/*.js                       |  628042 |  613.3 |
 | genshin-engine             | **/*.js                       |  358763 |  350.4 |
 | genshin-interface          | **/*.d.ts                     |  339448 |  331.5 |
 | genshin-world              | index.d.ts                    |  284739 |  278.1 |
 | genshin-world              | style.css                     |  274658 |  268.2 |
-| genshin-interface          | **/*.js                       |  270245 |  263.9 |
+| genshin-interface          | **/*.js                       |  270244 |  263.9 |
 | @esposter/db-schema        | **/*.js                       |  251368 |  245.5 |
 | vue-phaserjs               | **/*.d.ts                     |  240503 |  234.9 |
 | genshin-world              | index.js                      |  234000 |  228.5 |
-| genshin-interface          | style.css                     |  195715 |  191.1 |
+| genshin-interface          | style.css                     |  195800 |  191.2 |
 | genshin-engine             | **/*.d.ts                     |  134363 |  131.2 |
 | @esposter/shared           | **/*.js                       |  133198 |  130.1 |
 | math-expression-compiler   | **/*.js                       |  111976 |  109.4 |
@@ -188,4 +188,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 183 files, 13271069 bytes, 12960.0 KiB, 12.66 MiB
+**Total:** 183 files, 13271083 bytes, 12960.0 KiB, 12.66 MiB
