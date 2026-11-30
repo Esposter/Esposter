@@ -136,7 +136,7 @@ const consumedText = computed(() =>
   font-size: calc(var(--reference-pixel) * 29);
 }
 
-/* The EXP track under the level: a hairline in the game's dark red */
+/* The EXP track under the level: a hairline in the game's dark purple */
 .exp-track {
   position: absolute;
   top: calc(var(--reference-pixel) * 165);
