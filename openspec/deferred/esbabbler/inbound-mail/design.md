@@ -83,7 +83,7 @@ A refusal returns to the sender at once. A mail that is stored and queued is the
 
 - **The catch-all names the jobs Worker, so it waits for the Worker's deploy.** The deploy that ships the `email` handler comes first and `pnpm infra:up` second, the same order the first deploy uses for a custom domain.
 - **Cloudflare owns Email Routing's own records and locks them.** The MX, SPF and DKIM records it adds cannot be edited from the DNS page, so the program declares the routing settings and the catch-all and never a `DnsRecord` for those three. Existing non-Cloudflare MX records block onboarding, so the null MX and SPF records from the registrar change are deleted in an apply of their own, before the routing resources are created: Pulumi runs independent creates and deletes in parallel, and a create that races the delete is refused.
-- **The inbox room holds no other webhook.** A room takes one webhook (`WEBHOOK_MAX_LENGTH`), and the inbox's is its mail bot.
+- **The inbox room holds no other webhook.** A room takes one webhook (`MAX_ROOM_WEBHOOKS`), and the inbox's is its mail bot.
 - **A stranger's mail is untrusted input at every step.** Its text is escaped, its markup is dropped, its link text is never followed by the Worker, and nothing it contains reaches a query.
 - **A revival decides one thing first: who reads.** The room, the agent and the by-hand interim all start from the same stored original, so the interim never has to be undone.
 
