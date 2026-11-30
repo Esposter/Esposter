@@ -497,6 +497,15 @@
 - `packages/genshin-world/src/services/kit/characters/eula`
 - `packages/genshin-world/src/services/kit/characters/faruzan`
 - `packages/genshin-world/src/services/kit/characters/fischl`
+- `packages/genshin-world/src/services/kit/characters/kaeya`
+- `packages/genshin-world/src/services/kit/characters/kazuha`
+- `packages/genshin-world/src/services/kit/characters/keqing`
+- `packages/genshin-world/src/services/kit/characters/kinich`
+- `packages/genshin-world/src/services/kit/characters/kirara`
+- `packages/genshin-world/src/services/kit/characters/klee`
+- `packages/genshin-world/src/services/kit/characters/yunjin`
+- `packages/genshin-world/src/services/kit/characters/zhongli`
+- `packages/genshin-world/src/services/kit/characters/zibai`
 - `packages/genshin-world/src/services/leyLine`
 - `packages/genshin-world/src/services` — `liyue`, `mail`
 - `packages/genshin-world/src/services/map` — `MapPinPathMap.ts`, `checkIsWeeklyBossEntrance.ts`, `computeAreaLabels.test.ts`, `computeAreaLabels.ts`, `computeFilledAreaIds.ts`, `computeJumpLandmarkTextKey.test.ts`, `computeJumpLandmarkTextKey.ts`, `computeJumpPose.test.ts`, `computeJumpPose.ts`, `computeMapFrameTransform.test.ts`, `computeMapFrameTransform.ts`, `computeNavigationMark.test.ts`, `computeNavigationMark.ts`, `computeStandingPose.ts`, `computeUnlockedJumpLandmarks.test.ts`, `computeUnlockedJumpLandmarks.ts`, `computeWheelZoomMetres.test.ts`, `computeWheelZoomMetres.ts`, `computeZoomMetresAtShare.test.ts`, `computeZoomMetresAtShare.ts`, `computeZoomShare.test.ts`, `computeZoomShare.ts`, `constants.ts`, `findAreaAt.test.ts`, `findAreaAt.ts`, `findAreaNameAt.test.ts`, `findAreaNameAt.ts`, `findLandmarkArea.test.ts`, `findLandmarkArea.ts`, `findNearestLandmark.test.ts`, `findNearestLandmark.ts`, `findNearestTeleportWaypoint.test.ts`, `findNearestTeleportWaypoint.ts`, `findPointedLandmark.test.ts`, `findPointedLandmark.ts`, `projectMapPoint.test.ts`, `projectMapPoint.ts`, `readMapSubareaLabels.test.ts`, `readMapSubareaLabels.ts`, `unprojectMapPoint.test.ts`
