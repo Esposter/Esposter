@@ -5,12 +5,13 @@ import {
   ROOM_EMOJI_NAME_MAX_LENGTH,
   ROOM_EMOJI_NAME_REGEX,
 } from "#src/services/room/constants";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createNameCheckSql } from "#src/services/shared/createNameCheckSql";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
 import { normalizeString } from "@esposter/shared";
 import { sql } from "drizzle-orm";
-import { check, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { check, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -37,9 +38,7 @@ export const roomEmojisInMessage = sqliteTable(
       ),
       // One shortcode names at most one live emoji in a room, which is what makes `:name:` resolvable at all.
       // A deleted emoji is a tombstone outside the index, so its name is free again for a new emoji.
-      uniqueIndex("roomEmojis_roomId_name_deletedAt_unique")
-        .on(roomId, name)
-        .where(sql`${deletedAt} IS NULL`),
+      createIndex("roomEmojis", [roomId, name], { unique: true, where: sql`${deletedAt} IS NULL` }),
       createTombstoneIndex("roomEmojis", deletedAt),
     ],
     schema: messageSchema,

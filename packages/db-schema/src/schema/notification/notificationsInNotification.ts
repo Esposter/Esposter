@@ -3,10 +3,11 @@ import { NotificationSeverity } from "#src/models/notification/NotificationSever
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { notificationSchema } from "#src/schema/notification/notificationSchema";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
 import { sql } from "drizzle-orm";
-import { index, integer, text } from "drizzle-orm/sqlite-core";
+import { integer, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -47,12 +48,10 @@ export const notificationsInNotification = sqliteTable(
     // Nothing purges a notification once it is read.
     // The partial index is the size of the answer instead, and the answer is what a bell shows.
     // Its predicate is spelled exactly as the query's, so the planner needs no implication proof
-    extraConfig: ({ deletedAt, isRead, userId }) => [
-      index("notifications_userId_id_index").on(userId, sql`"id" DESC`),
-      index("notifications_userId_createdAt_index").on(userId, sql`"createdAt" DESC`),
-      index("notifications_userId_isRead_index")
-        .on(userId)
-        .where(sql`${isRead} = 0`),
+    extraConfig: ({ createdAt, deletedAt, id, isRead, userId }) => [
+      createIndex("notifications", [userId, sql`${id} DESC`]),
+      createIndex("notifications", [userId, sql`${createdAt} DESC`]),
+      createIndex("notifications", [userId], { where: sql`${isRead} = 0` }),
       createTombstoneIndex("notifications", deletedAt),
     ],
     schema: notificationSchema,

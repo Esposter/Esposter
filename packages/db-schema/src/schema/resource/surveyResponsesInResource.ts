@@ -1,7 +1,8 @@
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
+import { createIndex } from "#src/services/shared/createIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { index, integer, text } from "drizzle-orm/sqlite-core";
+import { integer, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -33,7 +34,7 @@ export const surveyResponsesInResource = sqliteTable(
     extraConfig: ({ id, isDraft, resourceId }) => [
       // A survey's submitted responses are counted and listed oldest-first on id, which is creation order, and its
       // Deletion cascades through it
-      index("surveyResponses_resourceId_isDraft_id_index").on(resourceId, isDraft, id),
+      createIndex("surveyResponses", [resourceId, isDraft, id]),
     ],
     schema: resourceSchema,
     scope: { columns: ["resourceId"] },

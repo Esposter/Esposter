@@ -1,8 +1,9 @@
 import { sessionsInAuth } from "#src/schema/auth/sessionsInAuth";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { notificationSchema } from "#src/schema/notification/notificationSchema";
+import { createIndex } from "#src/services/shared/createIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { index, integer, text, unique } from "drizzle-orm/sqlite-core";
+import { integer, text, unique } from "drizzle-orm/sqlite-core";
 import { v7 } from "uuid";
 
 // The notification schema rather than messageSchema: a row is per-session and per-user with nothing message-shaped
@@ -37,7 +38,7 @@ export const pushSubscriptionsInNotification = sqliteTable(
       // Registered for this user", and the delivery read falls back to a scan of every subscription in the system
       unique("pushSubscriptions_userId_endpoint_unique").on(userId, endpoint),
       // The cascade reads this column on every session delete, which is every sign-out and every expiry sweep
-      index("pushSubscriptions_sessionId_index").on(sessionId),
+      createIndex("pushSubscriptions", [sessionId]),
     ],
     schema: notificationSchema,
   },

@@ -21,7 +21,8 @@
 - `apps/web/server/trpc` — `context.ts`, `createMockAuthSession.test.ts`, `createMockCaller.test.ts`, `createMockContext.test.ts`, `createMockDb.test.ts`, `createMockOtherUserCaller.test.ts`, `createMockUser.test.ts`, `createWakeCheckedCaller.test.ts`, `getMockCreateApiKey.test.ts`, `getMockRevokeOtherSessions.test.ts`, `getMockRevokeSession.test.ts`, `getMockSession.test.ts`, `index.ts`, `indexWithWakeCheck.test.ts`, `liveTopicWakeCheck.harness.test.ts`, `liveTopicWakeCheck.test.ts`, `liveTopicWakeCheckGlobal.ts`, `optimisticWriteCrossCheck.harness.test.ts`, `optimisticWriteCrossCheck.test.ts`, `rootConfig.ts`, `trpc.ts`
 - `apps/web/server/models`
 - `apps/web/server/composables`
-- `apps/web/server/db/migrations`
+- `apps/web/server/db/migrations/core` — `20261114145101_core`, `20261115064440_bookmark_targets`, `20261115093923_room_last_message_and_list_indexes`, `20261115121310_search_history_id_index`, `20261116052904_storage_ledger_bucket_column`, `20261119190734_search_history_identity_unique`, `20261119213721_row_version`, `20261120035000_tombstone_partial_indexes`, `20261120035808_tombstone_deleted_at_index`, `20261120051340_likes_tombstone_index`, `20261120060536_tombstone_emoji_invite_webhook`
+- `apps/web/server/db/migrations/core` — `20261120081004_role_tombstone_indexes`, `20261120085332_rooms_tombstone_deleted_at_index`, `20261120115918_posts_tombstone_index`, `20261129062655_derived_triggers`, `20261129063529_posts_ranking_stored`, `20261129105736_moderation_target_set_null`, `20261130023139_resource_and_export_column_renames`, `20261130025756_resource_version_hash_checks`, `20261130064643_index_names_to_pattern`, `20261130070332_room_emoji_index_predicate`, `20261130070536_post_order_index_names`
 - `apps/web/server/db` — the rest
 - `apps/web/server/api`
 - `apps/web/server/plugins`

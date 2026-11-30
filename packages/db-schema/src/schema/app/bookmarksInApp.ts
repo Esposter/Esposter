@@ -3,12 +3,13 @@ import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { roomsInMessage } from "#src/schema/message/roomsInMessage";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
 import { BOOKMARK_PATH_MAX_LENGTH, BOOKMARK_TITLE_MAX_LENGTH } from "#src/services/bookmark/constants";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createMaxLengthCheckSql } from "#src/services/shared/createMaxLengthCheckSql";
 import { createNameSchema } from "#src/services/shared/createNameSchema";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
 import { sql } from "drizzle-orm";
-import { check, index, primaryKey, text } from "drizzle-orm/sqlite-core";
+import { check, primaryKey, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 
 // A page of the app the reader bookmarked to the dock: its path, the title it was bookmarked under, and the resource
@@ -33,12 +34,8 @@ export const bookmarksInApp = sqliteTable(
       // A page shows one target at most, so a row names one or none
       check("bookmarks_resourceId_roomId_check", sql`${resourceId} IS NULL OR ${roomId} IS NULL`),
       // Only a bookmark with a target is ever looked up by it, so each index holds just those rows
-      index("bookmarks_resourceId_index")
-        .on(resourceId)
-        .where(sql`${resourceId} IS NOT NULL`),
-      index("bookmarks_roomId_index")
-        .on(roomId)
-        .where(sql`${roomId} IS NOT NULL`),
+      createIndex("bookmarks", [resourceId], { where: sql`${resourceId} IS NOT NULL` }),
+      createIndex("bookmarks", [roomId], { where: sql`${roomId} IS NOT NULL` }),
       createTombstoneIndex("bookmarks", deletedAt),
     ],
     schema: appSchema,

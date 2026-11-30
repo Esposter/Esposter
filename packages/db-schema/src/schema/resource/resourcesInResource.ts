@@ -9,10 +9,11 @@ import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { derived } from "#src/services/derived/derived";
 import { RESOURCE_NAME_MAX_LENGTH } from "#src/services/resource/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createNameCheckSql } from "#src/services/shared/createNameCheckSql";
 import { createNameSchema } from "#src/services/shared/createNameSchema";
 import { sqliteTable } from "#src/sqliteTable";
-import { check, index, integer, text } from "drizzle-orm/sqlite-core";
+import { check, integer, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -58,11 +59,11 @@ export const resourcesInResource = sqliteTable(
       check("resources_name_length_check", createNameCheckSql(name, RESOURCE_NAME_MAX_LENGTH)),
       // Every owner's list is ordered by one of its columns with the id breaking ties, so each sort a list offers is an
       // Index led by the owner: the owner's rows, the cascade of a user's deletion and every count land on these too
-      index("resources_userId_createdAt_id_index").on(userId, createdAt, id),
-      index("resources_userId_deletedAt_id_index").on(userId, deletedAt, id),
-      index("resources_userId_name_id_index").on(userId, name, id),
-      index("resources_userId_resourceType_id_index").on(userId, resourceType, id),
-      index("resources_userId_updatedAt_id_index").on(userId, updatedAt, id),
+      createIndex("resources", [userId, createdAt, id]),
+      createIndex("resources", [userId, deletedAt, id]),
+      createIndex("resources", [userId, name, id]),
+      createIndex("resources", [userId, resourceType, id]),
+      createIndex("resources", [userId, updatedAt, id]),
     ],
     schema: resourceSchema,
     scope: { columns: ["id", "userId"] },

@@ -9,13 +9,14 @@ import { roomsInMessage } from "#src/schema/message/roomsInMessage";
 import { derived } from "#src/services/derived/derived";
 import { DISPLAY_NAME_MAX_LENGTH } from "#src/services/room/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createMaxLengthCheckSql } from "#src/services/shared/createMaxLengthCheckSql";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
 import { createNormalizedStringSchema } from "@esposter/shared";
 import { sql } from "drizzle-orm";
-import { check, index, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
+import { check, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { z } from "zod";
 
@@ -47,14 +48,10 @@ export const usersToRoomsInMessage = sqliteTable(
       check("usersToRooms_mentionCount_check", createMinimumCheckSql(mentionCount, 0)),
       // The primary key leads with userId, so a room-wide question (its members, its member count) has no index of its
       // Own without this one
-      index("usersToRooms_roomId_index").on(roomId),
+      createIndex("usersToRooms", [roomId]),
       // A category deletion sets its members' rows null, so the foreign key is indexed by the rows that hold one
-      index("usersToRooms_categoryId_index")
-        .on(categoryId)
-        .where(sql`${categoryId} IS NOT NULL`),
-      index("usersToRooms_timeoutUntil_index")
-        .on(timeoutUntil)
-        .where(sql`${timeoutUntil} IS NOT NULL`),
+      createIndex("usersToRooms", [categoryId], { where: sql`${categoryId} IS NOT NULL` }),
+      createIndex("usersToRooms", [timeoutUntil], { where: sql`${timeoutUntil} IS NOT NULL` }),
       createTombstoneIndex("usersToRooms", deletedAt),
     ],
     schema: messageSchema,

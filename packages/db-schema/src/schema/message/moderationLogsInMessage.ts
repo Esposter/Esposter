@@ -2,8 +2,9 @@ import { AdminActionType } from "#src/models/message/AdminActionType";
 import { messageSchema } from "#src/schema/message/messageSchema";
 import { createRoomTargetUserColumns } from "#src/services/message/createRoomTargetUserColumns";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createIndex } from "#src/services/shared/createIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { index, integer, text } from "drizzle-orm/sqlite-core";
+import { integer, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -27,10 +28,10 @@ export const moderationLogsInMessage = sqliteTable(
   {
     extraConfig: ({ actorUserId, id, roomId, targetUserId }) => [
       // A room's log pages newest-first on id, which is creation order, and its deletion cascades through it
-      index("moderationLogs_roomId_id_index").on(roomId, id),
+      createIndex("moderationLogs", [roomId, id]),
       // An archive reads the actions one person took, and the actions taken against them, across every room
-      index("moderationLogs_actorUserId_index").on(actorUserId),
-      index("moderationLogs_targetUserId_index").on(targetUserId),
+      createIndex("moderationLogs", [actorUserId]),
+      createIndex("moderationLogs", [targetUserId]),
     ],
     schema: messageSchema,
     scope: { columns: ["roomId"] },

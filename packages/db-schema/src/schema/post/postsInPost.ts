@@ -10,6 +10,7 @@ import { postSchema } from "#src/schema/post/postSchema";
 import { derived } from "#src/services/derived/derived";
 import { POST_DESCRIPTION_MAX_LENGTH, POST_TITLE_MAX_LENGTH } from "#src/services/post/constants";
 import { createPostDescriptionSchema } from "#src/services/post/createPostDescriptionSchema";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createMaxLengthCheckSql } from "#src/services/shared/createMaxLengthCheckSql";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { createNameSchema } from "#src/services/shared/createNameSchema";
@@ -21,7 +22,7 @@ import {
   POST_RANKING_EPOCH_MS,
 } from "@esposter/shared";
 import { sql } from "drizzle-orm";
-import { check, index, integer, real, text } from "drizzle-orm/sqlite-core";
+import { check, integer, real, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -83,7 +84,18 @@ export const postsInPost = sqliteTable(
       .references(() => usersInAuth.id, { onDelete: "cascade" }),
   },
   {
-    extraConfig: ({ commentCount, deletedAt, description, parentId, title, userId }) => [
+    extraConfig: ({
+      ancestorIds,
+      commentCount,
+      deletedAt,
+      description,
+      id,
+      likeCount,
+      parentId,
+      ranking,
+      title,
+      userId,
+    }) => [
       // No min(1): a post may be a comment, which has no title
       check("posts_title_length_check", createMaxLengthCheckSql(title, POST_TITLE_MAX_LENGTH)),
       check("posts_description_length_check", createMaxLengthCheckSql(description, POST_DESCRIPTION_MAX_LENGTH)),
@@ -92,17 +104,17 @@ export const postsInPost = sqliteTable(
       // A foreign key gets no index of its own in SQLite, and every read of a thread asks this one question:
       // One parent's children, best first. The feed asks it too — a root post is the parent that is null. Each sort
       // That readPosts offers leads with its own key under the parent, so a page is a range scan in that order
-      index("posts_parentId_ranking_index").on(parentId, sql`"ranking" DESC`, sql`"id" DESC`),
-      index("posts_parentId_id_index").on(parentId, sql`"id" DESC`),
-      index("posts_parentId_likeCount_index").on(parentId, sql`"likeCount" DESC`, sql`"id" DESC`),
+      createIndex("posts", [parentId, sql`${ranking} DESC`, sql`${id} DESC`]),
+      createIndex("posts", [parentId, sql`${id} DESC`]),
+      createIndex("posts", [parentId, sql`${likeCount} DESC`, sql`${id} DESC`]),
       // The same orders for one author's posts, which readPosts filters by, and the index a user's deletion cascades
       // Through: a foreign key gets no index of its own in SQLite
-      index("posts_userId_ranking_index").on(userId, sql`"ranking" DESC`, sql`"id" DESC`),
-      index("posts_userId_id_index").on(userId, sql`"id" DESC`),
-      index("posts_userId_likeCount_index").on(userId, sql`"likeCount" DESC`, sql`"id" DESC`),
+      createIndex("posts", [userId, sql`${ranking} DESC`, sql`${id} DESC`]),
+      createIndex("posts", [userId, sql`${id} DESC`]),
+      createIndex("posts", [userId, sql`${likeCount} DESC`, sql`${id} DESC`]),
       // The thread a post is in is its first ancestor, which every post beneath it shares. Deleting a post reads that
       // Thread's rows rather than every post, so the index is on the expression the subtree reads, not on a column
-      index("posts_ancestorIds_index").on(sql`json_extract("ancestorIds", '$[0]')`),
+      createIndex("posts", [sql`json_extract(${ancestorIds}, '$[0]')`]),
       // A removal leaves its subtree as tombstones, which the nightly purge reads through this index
       createTombstoneIndex("posts", deletedAt),
     ],

@@ -17,6 +17,8 @@ One rule, no exceptions: **`{table}_{column…}_{qualifier…}_{kind}`**, where 
 
 **There is no "semantic name" escape.** A constraint whose meaning reads better as a phrase (`no_self_block`) still names its table and columns, because the phrase is the one thing the error message cannot tell you — `blocks_blockerId_blockedId_check` says where to look, and the `sql` body says what it forbids. A partial index names the predicate's column too (`roomRoles_roomId_isEveryone_unique`), so two partial uniques on one column stay distinguishable.
 
+**An index is never named by hand.** It is declared through `createIndex` (`packages/db-schema/src/services/shared/createIndex.ts`), which derives the name above from the columns its parts read and from its predicate, each once. A column is written as the column (`${createdAt} DESC`, `json_extract(${ancestorIds}, …)`), so the name can see it. The tombstone index is `createTombstoneIndex`, which calls it.
+
 Renaming any of these changes no data, so consistency here never costs rows. Express it to drizzle-kit as an explicit rename where it asks, rather than letting it infer a drop and recreate — see `references/migrations.md`.
 
 ## CHECK constraints with `sql` template literals

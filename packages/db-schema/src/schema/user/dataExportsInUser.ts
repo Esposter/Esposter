@@ -2,9 +2,10 @@ import { DataExportStatus } from "#src/models/user/DataExportStatus";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { userSchema } from "#src/schema/user/userSchema";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createIndex } from "#src/services/shared/createIndex";
 import { sqliteTable } from "#src/sqliteTable";
 import { sql } from "drizzle-orm";
-import { index, integer, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { integer, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -38,14 +39,13 @@ export const dataExportsInUser = sqliteTable(
     extraConfig: ({ dataExportStatus, userId }) => [
       // Bounds the work an account can start: a second request while one export is queued or building finds the first
       // One rather than inserting another row
-      uniqueIndex("dataExports_userId_dataExportStatus_unique")
-        .on(userId)
-        .where(
-          sql`${dataExportStatus} IN ('${sql.raw(DataExportStatus.Queued)}', '${sql.raw(DataExportStatus.Building)}')`,
-        ),
+      createIndex("dataExports", [userId], {
+        unique: true,
+        where: sql`${dataExportStatus} IN ('${sql.raw(DataExportStatus.Queued)}', '${sql.raw(DataExportStatus.Building)}')`,
+      }),
       // The cascade from a user's deletion reads every export of that user, whatever its status, which the partial
       // Index above cannot serve
-      index("dataExports_userId_index").on(userId),
+      createIndex("dataExports", [userId]),
     ],
     schema: userSchema,
   },

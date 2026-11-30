@@ -1,10 +1,11 @@
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { postSchema } from "#src/schema/post/postSchema";
 import { postsInPost } from "#src/schema/post/postsInPost";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
 import { sql } from "drizzle-orm";
-import { check, index, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
+import { check, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { z } from "zod";
 
@@ -24,7 +25,7 @@ export const likesInPost = sqliteTable(
       primaryKey({ columns: [userId, postId] }),
       check("likes_value_check", sql`${value} = 1 OR ${value} = -1`),
       // The primary key leads with userId, so a post's deletion cascading into its likes has no index without this one
-      index("likes_postId_index").on(postId),
+      createIndex("likes", [postId]),
       createTombstoneIndex("likes", deletedAt),
     ],
     schema: postSchema,

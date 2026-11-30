@@ -1,9 +1,10 @@
 import { socialSchema } from "#src/schema/social/socialSchema";
 import { createDistinctCheckSql } from "#src/services/shared/createDistinctCheckSql";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createSenderReceiverColumns } from "#src/services/social/createSenderReceiverColumns";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { check, index, text } from "drizzle-orm/sqlite-core";
+import { check, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 
 export const friendsInSocial = sqliteTable(
@@ -18,8 +19,8 @@ export const friendsInSocial = sqliteTable(
   {
     extraConfig: ({ deletedAt, receiverId, senderId }) => [
       check("friends_senderId_receiverId_check", createDistinctCheckSql(senderId, receiverId)),
-      index("friends_receiverId_index").on(receiverId),
-      index("friends_senderId_index").on(senderId),
+      createIndex("friends", [receiverId]),
+      createIndex("friends", [senderId]),
       createTombstoneIndex("friends", deletedAt),
     ],
     schema: socialSchema,

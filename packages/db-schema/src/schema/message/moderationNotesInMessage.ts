@@ -1,8 +1,9 @@
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { messageSchema } from "#src/schema/message/messageSchema";
 import { createRoomTargetUserColumns } from "#src/services/message/createRoomTargetUserColumns";
+import { createIndex } from "#src/services/shared/createIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { index, text } from "drizzle-orm/sqlite-core";
+import { text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -23,9 +24,9 @@ export const moderationNotesInMessage = sqliteTable(
     extraConfig: ({ actorUserId, id, roomId, targetUserId }) => [
       // A target's notes in a room page newest-first on id, which is creation order.
       // Their badge counts the same rows, so the same index serves it.
-      index("moderationNotes_roomId_targetUserId_id_index").on(roomId, targetUserId, id),
-      index("moderationNotes_actorUserId_index").on(actorUserId),
-      index("moderationNotes_targetUserId_index").on(targetUserId),
+      createIndex("moderationNotes", [roomId, targetUserId, id]),
+      createIndex("moderationNotes", [actorUserId]),
+      createIndex("moderationNotes", [targetUserId]),
     ],
     schema: messageSchema,
     scope: { columns: ["roomId"] },

@@ -1,7 +1,8 @@
 import { authSchema } from "#src/schema/auth/authSchema";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
+import { createIndex } from "#src/services/shared/createIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { index, integer, text } from "drizzle-orm/sqlite-core";
+import { integer, text } from "drizzle-orm/sqlite-core";
 
 export const sessionsInAuth = sqliteTable(
   "sessions",
@@ -18,7 +19,7 @@ export const sessionsInAuth = sqliteTable(
   {
     extraConfig: ({ userId }) => [
       // A user's active sessions are read by owner, and a user's deletion cascades through it
-      index("sessions_userId_index").on(userId),
+      createIndex("sessions", [userId]),
     ],
     schema: authSchema,
     scope: { columns: ["userId"] },

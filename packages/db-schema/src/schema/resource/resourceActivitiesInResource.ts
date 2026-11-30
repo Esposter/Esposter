@@ -11,9 +11,10 @@ import { API_KEY_NAME_MAX_LENGTH } from "#src/services/auth/constants";
 import { derived } from "#src/services/derived/derived";
 import { RESOURCE_NAME_MAX_LENGTH } from "#src/services/resource/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createNameSchema } from "#src/services/shared/createNameSchema";
 import { sqliteTable } from "#src/sqliteTable";
-import { index, integer, text } from "drizzle-orm/sqlite-core";
+import { integer, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -46,12 +47,12 @@ export const resourceActivitiesInResource = sqliteTable(
   {
     extraConfig: ({ apiKeyId, createdAt, id, resourceId, userId }) => [
       // A resource's trail pages newest-first on id, which is creation order, and its deletion cascades through it
-      index("resourceActivities_resourceId_id_index").on(resourceId, id),
+      createIndex("resourceActivities", [resourceId, id]),
       // The save coalesce reads one user's recent saves of a resource by a time window.
       // So createdAt stays in this index.
-      index("resourceActivities_resourceId_createdAt_id_index").on(resourceId, createdAt, id),
-      index("resourceActivities_apiKeyId_index").on(apiKeyId),
-      index("resourceActivities_userId_index").on(userId),
+      createIndex("resourceActivities", [resourceId, createdAt, id]),
+      createIndex("resourceActivities", [apiKeyId]),
+      createIndex("resourceActivities", [userId]),
     ],
     schema: resourceSchema,
   },

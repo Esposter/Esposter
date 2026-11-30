@@ -11,16 +11,17 @@ label — add a partial index whose predicate is the filter, so the index is the
 size of the table:
 
 ```ts
-extraConfig: ({ isRead, userId }) => [
-  index("foos_userId_createdAt_index").on(userId, sql`"createdAt" DESC`),
-  index("foos_userId_isRead_index").on(userId).where(sql`${isRead} = false`),
+extraConfig: ({ createdAt, isRead, userId }) => [
+  createIndex("foos", [userId, sql`${createdAt} DESC`]),
+  createIndex("foos", [userId], { where: sql`${isRead} = false` }),
 ],
 ```
 
 **Spell the predicate exactly as the query spells it** (`= false` against an `eq(column, false)` filter, not
 `NOT column`): matching a differently-phrased predicate costs the planner an implication proof it may decline,
 and a partial index the planner will not use is a write cost with no read benefit. The predicate's column joins
-the index name, per the naming rule under "Naming".
+the index name, per the naming rule under "Naming" in `references/table-constraints.md`, which `createIndex`
+derives from the `where` it is given.
 
 This is not speculative tuning — it is the read pattern being known and fixed. A count whose subset is unbounded
 (no filter, or a filter matching most rows) gets no partial index; it is already the composite index's job.
@@ -37,7 +38,7 @@ the whole table. The rule, applied to every table a read touches:
 - **Order the trailing columns by the read's `ORDER BY`**, with the window's partition key first, so the planner needs no sort:
   `usersToRoomRoles_roomId_userId_index` serves the top-role query's `row_number() over (partition by userId ...)`.
 - **A foreign key gets no index of its own, and SQLite does not add one.** Index every foreign key whose parent's delete cascades through it, or whose
-  children a read filters by: `posts_userId_ranking_index` serves an author's feed and the cascade of a user's deletion.
+  children a read filters by: `posts_userId_ranking_id_index` serves an author's feed and the cascade of a user's deletion.
 - **A composite that starts with a column another index already leads with is redundant.** Replace the single-column
   index rather than keep both; the composite answers its filter.
 

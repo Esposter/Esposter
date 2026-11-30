@@ -1,6 +1,7 @@
 import { createVersionSchema } from "#src/createVersionSchema";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
-import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 // The messages a person sent, one row each, appended by the room that stored the message.
 // A message is removed when it is deleted.
@@ -15,7 +16,7 @@ export const sentMessagesInUser = sqliteTable(
   },
   (table) => [
     primaryKey({ columns: [table.roomId, table.messageId] }),
-    index("sentMessagesInUser_createdAt_roomId_messageId_index").on(table.createdAt, table.roomId, table.messageId),
+    createIndex("sentMessagesInUser", [table.createdAt, table.roomId, table.messageId]),
   ],
 );
 
@@ -40,7 +41,7 @@ export const scheduledMessagesInUser = sqliteTable(
     ...createVersionSchema(),
   },
   (table) => [
-    index("scheduledMessagesInUser_runAt_scheduledId_index").on(table.runAt, table.scheduledId),
+    createIndex("scheduledMessagesInUser", [table.runAt, table.scheduledId]),
     createTombstoneIndex("scheduledMessagesInUser", table.deletedAt),
   ],
 );
@@ -59,7 +60,7 @@ export const remindersInUser = sqliteTable(
     ...createVersionSchema(),
   },
   (table) => [
-    index("remindersInUser_runAt_id_index").on(table.runAt, table.id),
+    createIndex("remindersInUser", [table.runAt, table.id]),
     createTombstoneIndex("remindersInUser", table.deletedAt),
   ],
 );
@@ -76,6 +77,6 @@ export const todoRemindersInUser = sqliteTable(
   },
   (table) => [
     primaryKey({ columns: [table.resourceId, table.itemId] }),
-    index("todoRemindersInUser_dueAt_index").on(table.dueAt),
+    createIndex("todoRemindersInUser", [table.dueAt]),
   ],
 );

@@ -2,9 +2,10 @@ import { StorageBucket } from "#src/models/storage/StorageBucket";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { storageSchema } from "#src/schema/storage/storageSchema";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { sqliteTable } from "#src/sqliteTable";
-import { check, index, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
+import { check, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
 
 // The per-blob ledger behind `users.storageBytesUsed`: one row per write target this user was handed, holding
 // Exactly the bytes the counter is carrying on its behalf. Every increment of the counter writes a row in the
@@ -46,7 +47,7 @@ export const storageLedgerInStorage = sqliteTable(
       check("storageLedger_countedBytes_check", createMinimumCheckSql(countedBytes, 0)),
       // Backs the outstanding-reservation cap and the expired-hold collection, both of which lead with the
       // User on every reserve. No index leads with `reconciledAt`: nothing scans the ledger account-wide
-      index("storageLedger_userId_reconciledAt_index").on(userId, reconciledAt),
+      createIndex("storageLedger", [userId, reconciledAt]),
     ],
     schema: storageSchema,
   },

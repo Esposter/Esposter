@@ -3,9 +3,10 @@ import type { MessageType } from "#src/models/message/MessageType";
 import type { FileEntity } from "#src/models/streams/FileEntity";
 
 import { createVersionSchema } from "#src/createVersionSchema";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sql } from "drizzle-orm";
-import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 // One row is one message in the room.
 // Its id is the room's sequence: `autoIncrement` keeps it from being handed out again after the newest row is removed.
@@ -50,13 +51,11 @@ export const messagesInRoom = sqliteTable(
   // The newest-first search without text reads by time, then id, so its keyset is served by the same pair.
   // The pinned messages are the live rows that are pinned, so the index holds only those, in id order
   (table) => [
-    index("messages_createdAt_id_index").on(table.createdAt, table.id),
-    index("messages_id_deletedAt_isPinned_index")
-      .on(table.id)
-      .where(sql`${table.deletedAt} IS NULL AND ${table.isPinned} = 1`),
-    index("messages_replyToId_id_index").on(table.replyToId, table.id),
-    index("messages_userId_id_index").on(table.userId, table.id),
-    uniqueIndex("messages_webhookDeliveryId_unique").on(table.webhookDeliveryId),
+    createIndex("messages", [table.createdAt, table.id]),
+    createIndex("messages", [table.id], { where: sql`${table.deletedAt} IS NULL AND ${table.isPinned} = 1` }),
+    createIndex("messages", [table.replyToId, table.id]),
+    createIndex("messages", [table.userId, table.id]),
+    createIndex("messages", [table.webhookDeliveryId], { unique: true }),
   ],
 );
 
@@ -117,7 +116,7 @@ export const scheduledMessagesInRoom = sqliteTable(
     ...createVersionSchema(),
   },
   (table) => [
-    index("scheduledMessages_runAt_index").on(table.runAt),
+    createIndex("scheduledMessages", [table.runAt]),
     createTombstoneIndex("scheduledMessages", table.deletedAt),
   ],
 );

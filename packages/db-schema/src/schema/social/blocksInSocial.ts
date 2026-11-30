@@ -1,9 +1,10 @@
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { socialSchema } from "#src/schema/social/socialSchema";
 import { createDistinctCheckSql } from "#src/services/shared/createDistinctCheckSql";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { check, index, primaryKey, text } from "drizzle-orm/sqlite-core";
+import { check, primaryKey, text } from "drizzle-orm/sqlite-core";
 
 export const blocksInSocial = sqliteTable(
   "blocks",
@@ -19,7 +20,7 @@ export const blocksInSocial = sqliteTable(
     extraConfig: ({ blockedId, blockerId, deletedAt }) => [
       primaryKey({ columns: [blockerId, blockedId] }),
       check("blocks_blockerId_blockedId_check", createDistinctCheckSql(blockerId, blockedId)),
-      index("blocks_blockedId_index").on(blockedId),
+      createIndex("blocks", [blockedId]),
       createTombstoneIndex("blocks", deletedAt),
     ],
     schema: socialSchema,

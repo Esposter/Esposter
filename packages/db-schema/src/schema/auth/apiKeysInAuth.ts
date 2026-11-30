@@ -2,8 +2,9 @@ import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { authSchema } from "#src/schema/auth/authSchema";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { derived } from "#src/services/derived/derived";
+import { createIndex } from "#src/services/shared/createIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { index, integer, text } from "drizzle-orm/sqlite-core";
+import { integer, text } from "drizzle-orm/sqlite-core";
 
 // Better-auth's API key plugin's own model, declared here because its drizzle adapter writes to the schema it is
 // Handed. Every column is the plugin's, nullable where the plugin leaves a field absent, and its schema check fails a
@@ -37,9 +38,9 @@ export const apiKeysInAuth = sqliteTable(
   },
   {
     extraConfig: ({ configId, key, referenceId }) => [
-      index("apiKeys_configId_index").on(configId),
-      index("apiKeys_key_index").on(key),
-      index("apiKeys_referenceId_index").on(referenceId),
+      createIndex("apiKeys", [configId]),
+      createIndex("apiKeys", [key]),
+      createIndex("apiKeys", [referenceId]),
     ],
     schema: authSchema,
   },

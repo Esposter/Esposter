@@ -4,11 +4,12 @@ import { messageSchema } from "#src/schema/message/messageSchema";
 import { roomsInMessage } from "#src/schema/message/roomsInMessage";
 import { WEBHOOK_NAME_MAX_LENGTH } from "#src/services/message/webhook/constants";
 import { SECRET_TOKEN_HASH_LENGTH } from "#src/services/shared/constants";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createNameCheckSql } from "#src/services/shared/createNameCheckSql";
 import { createNameSchema } from "#src/services/shared/createNameSchema";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { check, index, integer, text, unique } from "drizzle-orm/sqlite-core";
+import { check, integer, text, unique } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -39,7 +40,7 @@ export const webhooksInMessage = sqliteTable(
     extraConfig: ({ deletedAt, name, roomId, tokenHash }) => [
       check("webhooks_name_length_check", createNameCheckSql(name, WEBHOOK_NAME_MAX_LENGTH)),
       // A room's webhook list and its create-time count read by room, and its deletion cascades through it
-      index("webhooks_roomId_index").on(roomId),
+      createIndex("webhooks", [roomId]),
       // A delivery is matched to its webhook by the hash of the credential it presents, so one lookup answers it
       unique("webhooks_tokenHash_unique").on(tokenHash),
       createTombstoneIndex("webhooks", deletedAt),

@@ -1,12 +1,13 @@
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { messageSchema } from "#src/schema/message/messageSchema";
 import { ROOM_CATEGORY_NAME_MAX_LENGTH } from "#src/services/room/constants";
+import { createIndex } from "#src/services/shared/createIndex";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { createNameCheckSql } from "#src/services/shared/createNameCheckSql";
 import { createNameSchema } from "#src/services/shared/createNameSchema";
 import { createTombstoneIndex } from "#src/services/tombstone/createTombstoneIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { check, index, integer, text } from "drizzle-orm/sqlite-core";
+import { check, integer, text } from "drizzle-orm/sqlite-core";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { v7 } from "uuid";
 import { z } from "zod";
@@ -28,7 +29,7 @@ export const roomCategoriesInMessage = sqliteTable(
       check("roomCategories_name_length_check", createNameCheckSql(name, ROOM_CATEGORY_NAME_MAX_LENGTH)),
       check("roomCategories_position_check", createMinimumCheckSql(position, 0)),
       // A reader's categories are read by owner, and a user's deletion cascades through it
-      index("roomCategories_userId_index").on(userId),
+      createIndex("roomCategories", [userId]),
       createTombstoneIndex("roomCategories", deletedAt),
     ],
     schema: messageSchema,

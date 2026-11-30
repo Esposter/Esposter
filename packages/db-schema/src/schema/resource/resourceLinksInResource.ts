@@ -2,8 +2,9 @@ import { ResourceLinkType } from "#src/models/resource/ResourceLinkType";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
+import { createIndex } from "#src/services/shared/createIndex";
 import { sqliteTable } from "#src/sqliteTable";
-import { index, primaryKey, text } from "drizzle-orm/sqlite-core";
+import { primaryKey, text } from "drizzle-orm/sqlite-core";
 
 // Every cross-resource reference a resource's content holds, projected from that content on each save so "what
 // Points at this?" is one indexed lookup rather than a read of every blob. The content stays the source of
@@ -26,7 +27,7 @@ export const resourceLinksInResource = sqliteTable(
     extraConfig: ({ resourceLinkType, sourceId, targetId }) => [
       primaryKey({ columns: [sourceId, resourceLinkType, targetId] }),
       // The reverse lookup: everything using one target in one role
-      index("resourceLinks_targetId_resourceLinkType_index").on(targetId, resourceLinkType),
+      createIndex("resourceLinks", [targetId, resourceLinkType]),
     ],
     schema: resourceSchema,
   },
