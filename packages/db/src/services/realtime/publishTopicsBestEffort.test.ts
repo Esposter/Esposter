@@ -1,7 +1,7 @@
 import type { ColumnTopic, Topic } from "@esposter/db-schema";
 
 import { publishTopicsBestEffort } from "#src/services/realtime/publishTopicsBestEffort";
-import { getColumnTopic, getTopic, TopicKind, topicSchema } from "@esposter/db-schema";
+import { getColumnTopic, getScopeTopic, getTopic, TopicKind, topicSchema } from "@esposter/db-schema";
 import { noop, ZERO_UUID } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -45,7 +45,7 @@ describe(publishTopicsBestEffort, () => {
   test("publishes a topic named with several column lists once, with the columns of all of them", async () => {
     expect.hasAssertions();
 
-    const scopeTopic = `message_usersToRooms:roomId=${ZERO_UUID}` as const;
+    const scopeTopic = getScopeTopic("message_usersToRooms", "roomId", ZERO_UUID);
     const published: ColumnTopic[] = [];
     await publishTopicsBestEffort(
       createTopicNamespace(published),
@@ -70,10 +70,7 @@ describe(publishTopicsBestEffort, () => {
 
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
     const error = new Error(" ");
-    const topicNamespace = {
-      get: () => ({ publish: () => Promise.reject(error) }),
-      idFromName: (name: string) => topicSchema.parse(name),
-    };
+    const topicNamespace = { ...createTopicNamespace([]), get: () => ({ publish: () => Promise.reject(error) }) };
 
     await publishTopicsBestEffort(topicNamespace, () => [{ topic: roomTopic }], failure);
 
