@@ -12,14 +12,14 @@ const BENCH_PAGE_COUNTS = [10, 100, 500];
 const WORDS_PER_PAGE = 1000;
 const getText = (pageIndex: number) =>
   Array.from({ length: WORDS_PER_PAGE }, (_value, index) => `a${pageIndex}b${index}`).join(" ");
-const getPages = (getPageText: (pageIndex: number) => string, pageCount: number): CitingPage[] =>
+const createPages = (getPageText: (pageIndex: number) => string, pageCount: number): CitingPage[] =>
   Array.from({ length: pageCount }, (_value, pageIndex) => ({ path: String(pageIndex), text: getPageText(pageIndex) }));
 
 describe(getDuplicateProse, () => {
   test.for(BENCH_PAGE_COUNTS)("%i pages", async (pageCount, { bench }) => {
-    const distinctPages = getPages(getText, pageCount);
-    const pairedPages = getPages((pageIndex) => getText(Math.floor(pageIndex / 2)), pageCount);
-    const templatePages = getPages(() => getText(0), pageCount);
+    const distinctPages = createPages(getText, pageCount);
+    const pairedPages = createPages((pageIndex) => getText(Math.floor(pageIndex / 2)), pageCount);
+    const templatePages = createPages(() => getText(0), pageCount);
     await bench.compare(
       bench("distinct", () => {
         getDuplicateProse(distinctPages);

@@ -4,12 +4,13 @@ import { describe, expect, test } from "vitest";
 
 describe(getFileOrganizationFindings, () => {
   const SERVICE_PATH = "apps/web/app/services/a/a.ts";
+  const exportPairFinding = { names: ["a", "b"], path: SERVICE_PATH, type: FileOrganizationFindingType.ExportsPerFile };
 
   test("reports a second concern beside the first", () => {
     expect.hasAssertions();
 
     expect(getFileOrganizationFindings(SERVICE_PATH, "export const a = 0;\nexport const b = 0;\n")).toStrictEqual([
-      { names: ["a", "b"], path: SERVICE_PATH, type: FileOrganizationFindingType.ExportsPerFile },
+      exportPairFinding,
     ]);
   });
 
@@ -17,6 +18,7 @@ describe(getFileOrganizationFindings, () => {
     expect.hasAssertions();
 
     const source = "export type User = 0;\nexport const deleteUser = 0;\n";
+
     expect(getFileOrganizationFindings(SERVICE_PATH, source)).toStrictEqual([
       { names: ["User", "deleteUser"], path: SERVICE_PATH, type: FileOrganizationFindingType.ExportsPerFile },
       { names: ["User"], path: SERVICE_PATH, type: FileOrganizationFindingType.TypeOutsideModels },
@@ -70,13 +72,20 @@ describe(getFileOrganizationFindings, () => {
     expect.hasAssertions();
 
     const source = "export interface Thing {}\n";
+
     expect(getFileOrganizationFindings(SERVICE_PATH, source)).toStrictEqual([
       { names: ["Thing"], path: SERVICE_PATH, type: FileOrganizationFindingType.TypeOutsideModels },
     ]);
     expect(getFileOrganizationFindings("apps/web/app/models/a/Thing.ts", source)).toStrictEqual([]);
     expect(getFileOrganizationFindings("packages/shared/src/util/types/Thing.ts", source)).toStrictEqual([]);
     expect(getFileOrganizationFindings("apps/web/app/components/Thing.ts", source)).toStrictEqual([]);
-    expect(getFileOrganizationFindings("apps/web/app/components/Other.ts", source)).toHaveLength(1);
+    expect(getFileOrganizationFindings("apps/web/app/components/Other.ts", source)).toStrictEqual([
+      {
+        names: ["Thing"],
+        path: "apps/web/app/components/Other.ts",
+        type: FileOrganizationFindingType.TypeOutsideModels,
+      },
+    ]);
   });
 
   test("reports a local type unless it is the colocated map", () => {
@@ -145,6 +154,6 @@ describe(getFileOrganizationFindings, () => {
 
     expect(
       getFileOrganizationFindings(SERVICE_PATH, "export const a = () => 0;\nexport function b() {}\n"),
-    ).toStrictEqual([{ names: ["a", "b"], path: SERVICE_PATH, type: FileOrganizationFindingType.ExportsPerFile }]);
+    ).toStrictEqual([exportPairFinding]);
   });
 });

@@ -1,10 +1,14 @@
+import { SHINGLE_SIZE } from "#src/services/sweeps/duplicateProse/constants";
 import { getRestatedPointerFindings } from "#src/services/sweeps/duplicateProse/getRestatedPointerFindings";
+import { SETTLED_HEADING } from "#src/services/sweeps/skillDocs/constants";
 import { describe, expect, test } from "vitest";
 
 describe(getRestatedPointerFindings, () => {
-  const ARGUMENT =
-    "the queue holds the overflow for the next run rather than hiding the work from every reviewer of the change";
+  // One word per position, so a run is exactly a shingle long and its text is its words in order
+  const ARGUMENT = Array.from({ length: SHINGLE_SIZE + 1 }, (_value, index) => `a${index}`).join(" ");
+  const SKILL_PATH = ".agents/skills/example/SKILL.md";
   const OWNER_PATH = "openspec/specs/infra/review/design.md";
+  const OWNER_PAGE = { path: OWNER_PATH, text: `# Review\n\nRejected: excluding files. ${ARGUMENT}.\n` };
   // No tracked path is in these fixtures, so the run is judged as prose, with no repository read
   const NO_REPOSITORY_PATHS = new Set<string>();
 
@@ -13,16 +17,10 @@ describe(getRestatedPointerFindings, () => {
 
     expect(
       getRestatedPointerFindings(
-        [
-          {
-            path: ".agents/skills/example/SKILL.md",
-            text: `## Settled — do not re-propose\n\n- **Excluding files.** ${ARGUMENT}.\n`,
-          },
-          { path: OWNER_PATH, text: `# Review\n\nRejected: excluding files. ${ARGUMENT}.\n` },
-        ],
+        [{ path: SKILL_PATH, text: `${SETTLED_HEADING}\n\n- **Excluding files.** ${ARGUMENT}.\n` }, OWNER_PAGE],
         NO_REPOSITORY_PATHS,
       ).map(({ otherPath, path }) => `${path} → ${otherPath}`),
-    ).toStrictEqual([".agents/skills/example/SKILL.md → openspec/specs/infra/review/design.md"]);
+    ).toStrictEqual([`${SKILL_PATH} → ${OWNER_PATH}`]);
   });
 
   test("allows a settled line sharing a run with the page it points at", () => {
@@ -31,11 +29,8 @@ describe(getRestatedPointerFindings, () => {
     expect(
       getRestatedPointerFindings(
         [
-          {
-            path: ".agents/skills/example/SKILL.md",
-            text: `## Settled — do not re-propose\n\n- **Excluding files.** ${ARGUMENT} (\`${OWNER_PATH}\`).\n`,
-          },
-          { path: OWNER_PATH, text: `# Review\n\nRejected: excluding files. ${ARGUMENT}.\n` },
+          { path: SKILL_PATH, text: `${SETTLED_HEADING}\n\n- **Excluding files.** ${ARGUMENT} (\`${OWNER_PATH}\`).\n` },
+          OWNER_PAGE,
         ],
         NO_REPOSITORY_PATHS,
       ),
@@ -48,7 +43,7 @@ describe(getRestatedPointerFindings, () => {
     expect(
       getRestatedPointerFindings(
         [
-          { path: ".agents/skills/example/SKILL.md", text: `# Example\n\n${ARGUMENT}.\n` },
+          { path: SKILL_PATH, text: `# Example\n\n${ARGUMENT}.\n` },
           { path: OWNER_PATH, text: `# Review\n\n${ARGUMENT}.\n` },
         ],
         NO_REPOSITORY_PATHS,

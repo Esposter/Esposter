@@ -8,6 +8,8 @@ describe(getDuplicateProse, () => {
   const text = words.join(" ");
   const firstPath = "a";
   const secondPath = "b";
+  const thirdPath = "c";
+  const expectedRun = [{ paths: [firstPath, secondPath], words }];
 
   // The whole reason this scan exists: a scan that reports nothing reads exactly like a tree with one owner per
   // Topic, so the first thing it owes is a planted copy it does report
@@ -19,7 +21,7 @@ describe(getDuplicateProse, () => {
         { path: firstPath, text },
         { path: secondPath, text: `${text} b` },
       ]),
-    ).toStrictEqual([{ paths: [firstPath, secondPath], words }]);
+    ).toStrictEqual(expectedRun);
   });
 
   // A shingle the second page repeats is kept at its first position there, so a pair can run on over the first
@@ -28,6 +30,7 @@ describe(getDuplicateProse, () => {
     expect.hasAssertions();
 
     const separatedText = `${words.slice(0, SHINGLE_SIZE).join(" ")} c ${words.slice(1).join(" ")}`;
+
     expect(
       getDuplicateProse([
         { path: firstPath, text },
@@ -43,6 +46,7 @@ describe(getDuplicateProse, () => {
     expect.hasAssertions();
 
     const shorterText = Array.from({ length: SHINGLE_SIZE }, (_value, index) => `b${index}`).join(" ");
+
     expect(
       getDuplicateProse([
         { path: firstPath, text: `${shorterText} c ${text}` },
@@ -70,7 +74,7 @@ describe(getDuplicateProse, () => {
       getDuplicateProse([
         { path: firstPath, text },
         { path: secondPath, text },
-        { path: "c", text },
+        { path: thirdPath, text },
       ]),
     ).toStrictEqual([]);
   });
@@ -85,7 +89,7 @@ describe(getDuplicateProse, () => {
       getDuplicateProse([
         { path: firstPath, text: `${template} same` },
         { path: secondPath, text: `${template} same` },
-        { path: "c", text: `${template} other` },
+        { path: thirdPath, text: `${template} other` },
       ]),
     ).toStrictEqual([]);
   });
@@ -162,7 +166,7 @@ describe(getDuplicateProse, () => {
         { path: firstPath, text: `---\n${text}\n---\n${text.toUpperCase()}` },
         { path: secondPath, text: `\`${words.join("`, `")}\`` },
       ]),
-    ).toStrictEqual([{ paths: [firstPath, secondPath], words }]);
+    ).toStrictEqual(expectedRun);
   });
 
   // Two pages that cite one source share its address, which is the one string the citation has to be
