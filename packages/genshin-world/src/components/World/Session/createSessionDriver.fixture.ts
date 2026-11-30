@@ -30,7 +30,6 @@ export const createSessionDriver = (devRegistry: DevRegistry) => {
   let lastSave: GenshinSave | undefined;
   let savedSave: GenshinSave | undefined;
   let unmountScreen: (() => Promise<void>) | undefined;
-
   // One scripted frame, then one real frame, so the worker's answers land between two frames
   const frame = async () => {
     scriptedClock.stepFrame();

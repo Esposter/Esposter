@@ -24,6 +24,14 @@ const readHolds = (devRegistry: DevRegistry) => ({
   mora: devRegistry.run(`bag ${Currency.Mora}`),
   questStep: devRegistry.run(`quest ${QuestId.WanderersTrail}`),
 });
+// A session's registry and its driver, the driver disposed when the case that makes them finishes
+const createSession = () => {
+  const devRegistry = createDevRegistry();
+  const sessionDriver = createSessionDriver(devRegistry);
+  onTestFinished(() => sessionDriver.dispose());
+
+  return { devRegistry, sessionDriver };
+};
 // The value the HUD's Sheer Cold bar reads, which the session writes from the gauge's value each time it changes
 const readSheerColdValue = (): number => {
   const bar = document.querySelector<HTMLElement>(".sheer-cold");
@@ -39,6 +47,8 @@ const checkIsStandingIn = (devRegistry: DevRegistry, area: string): boolean => {
 };
 
 describe("worldSession", () => {
+  // A wallet holding one Mora, which a save seeds for a case to read back
+  const MORA_WALLET = { ...EMPTY_GENSHIN_SAVE.wallet, currencies: { ...EMPTY_CURRENCIES, [Currency.Mora]: 1 } };
   // A session mounts a whole world and unmounts it, which takes longer than the default timeout on a machine the suite
   // Shares with its other files, so each case gets a minute
   const timeoutMs = 60_000;
@@ -48,15 +58,13 @@ describe("worldSession", () => {
     async () => {
       expect.hasAssertions();
 
-      const devRegistry = createDevRegistry();
-      const sessionDriver = createSessionDriver(devRegistry);
-      onTestFinished(() => sessionDriver.dispose());
+      const { devRegistry, sessionDriver } = createSession();
       // A save that holds one step of Wanderer's Trail, one defeat and one Mora, so each reading is off its empty value
       const seededSave: GenshinSave = {
         ...EMPTY_GENSHIN_SAVE,
         archive: { ...EMPTY_GENSHIN_SAVE.archive, kills: { "-1": 1 } },
         quests: { [QuestId.WanderersTrail]: { objectiveCounts: [], stepIndex: 1 } },
-        wallet: { ...EMPTY_GENSHIN_SAVE.wallet, currencies: { ...EMPTY_CURRENCIES, [Currency.Mora]: 1 } },
+        wallet: MORA_WALLET,
       };
       // The quest's own record, read as the world reads it, so the total the quest reading gives is the record's
       const quest = questSchema.parse(await QuestLoaderMap[QuestId.WanderersTrail](GAME_DATA_LOCAL_BASE_URL));
@@ -84,9 +92,7 @@ describe("worldSession", () => {
     async () => {
       expect.hasAssertions();
 
-      const devRegistry = createDevRegistry();
-      const sessionDriver = createSessionDriver(devRegistry);
-      onTestFinished(() => sessionDriver.dispose());
+      const { sessionDriver } = createSession();
       // A traveler's name one character past the save's bound, which the world carries through as it was saved
       const refusedSave: GenshinSave = {
         ...EMPTY_GENSHIN_SAVE,
@@ -134,15 +140,10 @@ describe("worldSession", () => {
     async () => {
       expect.hasAssertions();
 
-      const devRegistry = createDevRegistry();
-      const sessionDriver = createSessionDriver(devRegistry);
-      onTestFinished(() => sessionDriver.dispose());
+      const { devRegistry, sessionDriver } = createSession();
       // A save holding one Mora, so a second mount that kept the first session's bag would read it where its own save
       // Has none
-      const moraSave: GenshinSave = {
-        ...EMPTY_GENSHIN_SAVE,
-        wallet: { ...EMPTY_GENSHIN_SAVE.wallet, currencies: { ...EMPTY_CURRENCIES, [Currency.Mora]: 1 } },
-      };
+      const moraSave: GenshinSave = { ...EMPTY_GENSHIN_SAVE, wallet: MORA_WALLET };
       const mounted = await sessionDriver.mount(moraSave);
       const firstMora = readHolds(devRegistry).mora;
       const firstSaved = await sessionDriver.save();
@@ -178,9 +179,7 @@ describe("worldSession", () => {
       const CLIMATE_AREA = "Dragonspine";
       // The gauge fills a point a second in the climate, so a second's frames after the landing leave the bar a value
       const SECOND_FRAMES = Math.round(1000 / SCRIPTED_FRAME_MS);
-      const devRegistry = createDevRegistry();
-      const sessionDriver = createSessionDriver(devRegistry);
-      onTestFinished(() => sessionDriver.dispose());
+      const { devRegistry, sessionDriver } = createSession();
       const mounted = await sessionDriver.mount();
       const teleported = devRegistry.run(`teleport ${CLIMATE_AREA}`);
       const landed = await stepFramesUntil(sessionDriver.frame, () =>
@@ -201,9 +200,7 @@ describe("worldSession", () => {
     async () => {
       expect.hasAssertions();
 
-      const devRegistry = createDevRegistry();
-      const sessionDriver = createSessionDriver(devRegistry);
-      onTestFinished(() => sessionDriver.dispose());
+      const { devRegistry, sessionDriver } = createSession();
       const firstMounted = await sessionDriver.mount();
       const secondMounted = await sessionDriver.mount();
       await sessionDriver.dispose();

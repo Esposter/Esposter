@@ -955,7 +955,6 @@ const { stepFrame } = useWorldFrame({
 });
 // The locked jump landmark the HUD points to
 const { pointedLandmark } = useWorldPointedLandmark({ mapCamera });
-// The locomotion phase of the character on the field, which Windrise's Sheer Cold gauge reads its swimming off
 // The character on the field's locomotion and max HP, which the sheer cold gauge reads each frame
 const getCharacter = () => {
   const phase = character.value?.phase;
@@ -1753,7 +1752,8 @@ useWorldSaveSync({
 </template>
 
 <style scoped>
-/* Provisional: where the game's hint sits and how long it stays wait on the bag-full hint clip in the roadmap's References sought list, of the English client at 1080 high */
+/* Provisional: where the game's hint sits and how long it stays wait on the bag-full hint clip in the roadmap's
+   References sought list, of the English client at 1080 high */
 .bag-full-hint {
   position: absolute;
   top: 50%;

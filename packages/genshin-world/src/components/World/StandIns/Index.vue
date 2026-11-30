@@ -23,7 +23,6 @@ interface Props {
 }
 
 const { color, getGroundHeight, lightUniforms, places, radius, rampTexture, shape } = defineProps<Props>();
-
 // Every stand-in is one shape of one instanced draw sharing one material. The stand-ins are placed anywhere in the
 // World, so the mesh's bounds, measured from its geometry alone, would cull them. An instanced mesh's count is fixed at
 // Setup, so the parent mounts this keyed by the number of places, and a change in that number mounts it again

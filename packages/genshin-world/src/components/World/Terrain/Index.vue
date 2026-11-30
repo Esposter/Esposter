@@ -133,21 +133,23 @@ const { checkIsSettled, select, settle, shown, viewDraws } = useTerrainSelection
   tileStreamer,
 });
 
+// Sets the visibility of each tile a selection holds
+const setSelectionVisible = (selection: TerrainSelection, visible: boolean) => {
+  for (let drawIndex = 0; drawIndex < selection.count; drawIndex++) {
+    const tile = tileStreamer.get(selection.keys[drawIndex] ?? 0);
+    if (tile instanceof Mesh) tile.visible = visible;
+  }
+};
+
 onBeforeRender(() => {
   const activeCamera = camera.value;
   if (!activeCamera) return;
   select(activeCamera, origin);
   // The eye the ground morphs by is written here too, so every pass of the frame draws the ground the view selected
   morphEye.value.setFromMatrixPosition(activeCamera.matrixWorld);
-  for (let drawIndex = 0; drawIndex < shown.count; drawIndex++) {
-    const tile = tileStreamer.get(shown.keys[drawIndex] ?? 0);
-    if (tile instanceof Mesh) tile.visible = false;
-  }
+  setSelectionVisible(shown, false);
   for (const drawnKeys of ringDrawnKeysMap.values()) drawnKeys.length = 0;
-  for (let drawIndex = 0; drawIndex < draws.count; drawIndex++) {
-    const tile = tileStreamer.get(draws.keys[drawIndex] ?? 0);
-    if (tile instanceof Mesh) tile.visible = true;
-  }
+  setSelectionVisible(draws, true);
   for (let drawIndex = 0; drawIndex < viewDraws.count; drawIndex++) {
     const key = viewDraws.keys[drawIndex] ?? 0;
     if (!checkIsNear(key)) ringDrawnKeysMap.get(getTerrainTileLevel(key))?.push(key);

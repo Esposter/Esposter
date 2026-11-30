@@ -68,8 +68,9 @@ const emit = defineEmits<{
   font-size: 0.875rem;
 }
 
-/* Provisional: no reference frame shows the tip's button, so its states are the cream pill's own: a white ring lights at
-   its edge when hovered or focused (`ringButton.css`), and a press tints it slate with its words cream */
+/* Provisional: no reference frame shows the tip's button, which waits on the tip popup clip in the roadmap's
+   References sought list, so its states are the cream pill's own: a white ring lights at its edge when hovered
+   or focused (`ringButton.css`), and a press tints it slate with its words cream */
 .dismiss {
   --hover-duration: v-bind(INTERACTION_HOVER_DURATION);
   --state-duration: v-bind(INTERACTION_REST_DURATION);
