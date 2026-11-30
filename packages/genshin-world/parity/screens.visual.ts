@@ -1,5 +1,6 @@
 import "@fontsource/signika/600.css";
-import { getScreenBoxStyle, SCREEN_BOX_WIDTH } from "#parity/getScreenBoxStyle";
+import { SCREEN_BOX_WIDTH } from "#parity/constants";
+import { getScreenBoxStyle } from "#parity/getScreenBoxStyle";
 import { loadScreens } from "#parity/screens";
 import { capitalize, getResultAsync } from "@esposter/shared";
 import {

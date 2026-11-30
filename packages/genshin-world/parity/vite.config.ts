@@ -9,7 +9,6 @@ import { defaultClientConditions, defineConfig } from "vite";
 
 // A fixture and its reference are the parity page's own, each a lazy chunk of its screen
 const PARITY_ONLY_MODULE_REGEX = /\.(?:fixture|reference)\.ts$/u;
-
 // The parity page: the interface screens alone on Vite, without Nuxt, so a screen is up in about a second. Its root is
 // The package, so the page and the visual suite glob the screens from `/src` alike. Its siblings are read from their
 // Source, as the tests read them, so a change to the engine or the interface library shows without a build. A

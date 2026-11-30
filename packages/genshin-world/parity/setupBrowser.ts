@@ -5,7 +5,6 @@ import { aroundEach, expect } from "vitest";
 import { config } from "vitest-browser-vue";
 
 config.global.stubs = { ...config.global.stubs, NuxtImg: NuxtImgStub, NuxtTime: NuxtTimeStub };
-
 // A browser test whose body logs a Vue warning fails by name, as a visual case does for its fixture
 aroundEach(async (runTest) => {
   const messages = await recordConsoleWarnings(runTest);

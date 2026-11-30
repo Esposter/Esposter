@@ -1,7 +1,6 @@
 import type { CSSProperties } from "vue";
 
-// The game's screen is this many pixels wide, and the box a screen is mounted in is that wide at the window's height
-export const SCREEN_BOX_WIDTH = 1920;
+import { SCREEN_BOX_WIDTH } from "#parity/constants";
 
 // The style of the box a screen is mounted in `left` pixels from the window's left edge, the parity page's and the
 // Visual suite's alike: a unit is the window's pixel, as the game draws its interface at the window's height

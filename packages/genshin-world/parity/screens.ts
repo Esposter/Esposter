@@ -40,15 +40,12 @@ const loadEntry = async ({ directory, loadComponent, loadFixture, name }: Screen
   directory,
   name,
 });
-
 // The names of the screens on the parity page, which its index lists them by
 export const screenNames: string[] = screenEntries.map(({ name }) => name);
-
 // The screen a name draws, with its fixture imported, or nothing when no screen has that name
 export const loadScreen = async (name: null | string) => {
   const entry = screenEntries.find((candidate) => candidate.name === name);
   return entry ? loadEntry(entry) : undefined;
 };
-
 // Every screen with its fixture imported, for the visual suite, which shoots them all
 export const loadScreens = () => Promise.all(screenEntries.map((entry) => loadEntry(entry)));
