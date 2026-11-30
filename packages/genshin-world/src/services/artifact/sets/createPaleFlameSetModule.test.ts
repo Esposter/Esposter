@@ -4,7 +4,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { PALE_FLAME_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createPaleFlameSetModule } from "#src/services/artifact/sets/createPaleFlameSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
@@ -16,8 +15,8 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { emitKitEvent } from "#src/services/kit/emitKitEvent";
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
+import { hitKitEnemy } from "#src/services/kit/hitKitEnemy.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
@@ -39,21 +38,6 @@ const getBonuses = (wearer: Combatant, kitEffectState: KitEffectState) => {
 
 describe(createPaleFlameSetModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  // An enemy the given combatant's attack of the given kind hits, as the kit sends it
-  const hitEnemy = (striker: Combatant, attackTag: AttackTag, context: ReturnType<typeof createKitTestContext>) => {
-    emitKitEvent(
-      {
-        attackTag,
-        enemy,
-        hit: KIT.plungeCollision,
-        isCritical: false,
-        isDefeated: false,
-        kind: KitEventKind.DamageTaken,
-        striker,
-      },
-      context,
-    );
-  };
 
   test("each Elemental Skill hit the wearer lands adds a stack of 9% ATK, two at most, and two stacks add 25% Physical DMG", () => {
     expect.hasAssertions();
@@ -62,18 +46,18 @@ describe(createPaleFlameSetModule, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({ attack: expect.closeTo(0.09), physical: 0 });
 
     stepKitSeconds(context, 0.35);
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.18),
       physical: expect.closeTo(0.25),
     });
 
     stepKitSeconds(context, 0.35);
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.18),
       physical: expect.closeTo(0.25),
@@ -87,12 +71,12 @@ describe(createPaleFlameSetModule, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     expect(getBonuses(wearer, kitEffectState).attack).toBeCloseTo(0.09);
 
     stepKitSeconds(context, 0.35);
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     expect(getBonuses(wearer, kitEffectState).attack).toBeCloseTo(0.18);
   });
 
@@ -103,9 +87,9 @@ describe(createPaleFlameSetModule, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     stepKitSeconds(context, 1);
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
 
     stepKitSeconds(context, 6.9);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
@@ -124,13 +108,13 @@ describe(createPaleFlameSetModule, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     stepKitSeconds(context, 1);
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     stepKitSeconds(context, 7.1);
     expect(getBonuses(wearer, kitEffectState).attack).toBe(0);
 
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({ attack: expect.closeTo(0.09), physical: 0 });
   });
 
@@ -145,9 +129,9 @@ describe(createPaleFlameSetModule, () => {
       party: createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]),
     });
 
-    hitEnemy(wearer, AttackTag.NormalAttack, context);
-    hitEnemy(wearer, AttackTag.ElementalBurst, context);
-    hitEnemy(otherWearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalBurst, context);
+    hitKitEnemy(enemy, otherWearer, AttackTag.ElementalSkill, context);
     expect(getBonuses(wearer, kitEffectState).attack).toBe(0);
 
     const benchState: KitEffectState = { effects: [] };
@@ -155,7 +139,7 @@ describe(createPaleFlameSetModule, () => {
       kitEffectState: benchState,
       party: createParty([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID]),
     });
-    hitEnemy(wearer, AttackTag.ElementalSkill, benchContext);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, benchContext);
     expect(getBonuses(wearer, benchState).attack).toBe(0);
   });
 });

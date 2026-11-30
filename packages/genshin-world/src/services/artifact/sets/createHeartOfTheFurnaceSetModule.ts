@@ -11,7 +11,6 @@ import { takeOne } from "@esposter/shared";
 
 const HEART_OF_THE_FURNACE_STELLAR_ID = "heartOfTheFurnaceStellar";
 const HEART_OF_THE_FURNACE_SOURCE = "Heart of the Furnace";
-
 // Heart of the Furnace's four-piece. When its wearer triggers a Stellar
 // Swirl, the wearer gets the first param's ATK for the third param's seconds, and the party's
 // Stellar Swirl DMG is raised by the second param for the same seconds, given once over the party.

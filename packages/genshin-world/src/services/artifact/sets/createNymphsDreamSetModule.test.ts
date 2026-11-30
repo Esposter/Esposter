@@ -4,7 +4,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { NYMPHS_DREAM_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createNymphsDreamSetModule } from "#src/services/artifact/sets/createNymphsDreamSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
@@ -16,8 +15,8 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { emitKitEvent } from "#src/services/kit/emitKitEvent";
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
+import { hitKitEnemy } from "#src/services/kit/hitKitEnemy.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
@@ -41,21 +40,6 @@ const getBonuses = (wearer: Combatant, kitEffectState: KitEffectState) => {
 
 describe(createNymphsDreamSetModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  // An enemy the given combatant's attack of the given kind hits, as the kit sends it
-  const hitEnemy = (striker: Combatant, attackTag: AttackTag, context: ReturnType<typeof createKitTestContext>) => {
-    emitKitEvent(
-      {
-        attackTag,
-        enemy,
-        hit: KIT.plungeCollision,
-        isCritical: false,
-        isDefeated: false,
-        kind: KitEventKind.DamageTaken,
-        striker,
-      },
-      context,
-    );
-  };
 
   test("each hit the wearer's attack lands on an enemy adds a stack, and one, two and three or more stacks raise ATK and Hydro DMG by their tier", () => {
     expect.hasAssertions();
@@ -64,25 +48,25 @@ describe(createNymphsDreamSetModule, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
-    hitEnemy(wearer, AttackTag.NormalAttack, context);
+    hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.07),
       hydro: expect.closeTo(0.04),
     });
 
-    hitEnemy(wearer, AttackTag.ElementalSkill, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.16),
       hydro: expect.closeTo(0.09),
     });
 
-    hitEnemy(wearer, AttackTag.ElementalBurst, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ElementalBurst, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.25),
       hydro: expect.closeTo(0.15),
     });
 
-    hitEnemy(wearer, AttackTag.ChargedAttack, context);
+    hitKitEnemy(enemy, wearer, AttackTag.ChargedAttack, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.25),
       hydro: expect.closeTo(0.15),
@@ -96,9 +80,9 @@ describe(createNymphsDreamSetModule, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
-    hitEnemy(wearer, AttackTag.NormalAttack, context);
+    hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
     stepKitSeconds(context, 4);
-    hitEnemy(wearer, AttackTag.NormalAttack, context);
+    hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
     expect(getBonuses(wearer, kitEffectState).attack).toBeCloseTo(0.07);
 
     stepKitSeconds(context, 4.1);
@@ -118,7 +102,7 @@ describe(createNymphsDreamSetModule, () => {
       party: createParty([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID]),
     });
 
-    hitEnemy(wearer, AttackTag.NormalAttack, context);
+    hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({ attack: 0, hydro: 0 });
   });
 
@@ -132,7 +116,7 @@ describe(createNymphsDreamSetModule, () => {
       party: createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]),
     });
 
-    hitEnemy({ ...wearer, characterId: OTHER_CHARACTER_ID }, AttackTag.NormalAttack, context);
+    hitKitEnemy(enemy, { ...wearer, characterId: OTHER_CHARACTER_ID }, AttackTag.NormalAttack, context);
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({ attack: 0, hydro: 0 });
   });
 });

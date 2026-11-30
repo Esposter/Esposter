@@ -1,7 +1,6 @@
 import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffect } from "#src/models/kit/KitEffect";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
@@ -9,10 +8,10 @@ import { EnemyState } from "#src/models/enemy/EnemyState";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { OCEAN_HUED_CLAM_FOAM_ID } from "#src/services/artifact/constants";
 import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
-import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
-import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
+import { setKitStatusStacks } from "#src/services/kit/effects/setKitStatusStacks";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getKitHealedHp } from "#src/services/kit/getKitHealedHp";
 import { strikeReactionDamage } from "#src/services/kit/strikeReactionDamage";
@@ -24,17 +23,6 @@ const OCEAN_HUED_CLAM_GATHERED_HP_ID = "oceanHuedClamGatheredHp";
 // The radius about the active character that the foam's burst reaches, as gcsim draws the burst about the player
 const OCEAN_HUED_CLAM_FOAM_RADIUS = 6;
 
-const getGatheredHp = (kitEffectState: KitEffectState, characterId: number): number =>
-  findKitStatus(kitEffectState.effects, characterId, OCEAN_HUED_CLAM_GATHERED_HP_ID)?.stacks ?? 0;
-
-const setGatheredHp = (kitEffectState: KitEffectState, characterId: number, gatheredHp: number): void => {
-  addKitStatus(kitEffectState, characterId, {
-    id: OCEAN_HUED_CLAM_GATHERED_HP_ID,
-    secondsRemaining: Number.POSITIVE_INFINITY,
-    stacks: gatheredHp,
-  });
-};
-
 const findSeaDyedFoam = (effects: readonly KitEffect[]): KitField | undefined =>
   effects.find((effect): effect is KitField => effect.kind === "field" && effect.id === OCEAN_HUED_CLAM_FOAM_ID);
 
@@ -43,8 +31,12 @@ const findSeaDyedFoam = (effects: readonly KitEffect[]): KitField | undefined =>
 const createSeaDyedFoamBurst =
   (characterId: number, damageShare: number) =>
   (context: KitContext): void => {
-    const gatheredHp = getGatheredHp(context.kitEffectState, characterId);
-    setGatheredHp(context.kitEffectState, characterId, 0);
+    const gatheredHp = countKitStatusStacks(
+      context.kitEffectState.effects,
+      characterId,
+      OCEAN_HUED_CLAM_GATHERED_HP_ID,
+    );
+    setKitStatusStacks(context.kitEffectState, characterId, OCEAN_HUED_CLAM_GATHERED_HP_ID, 0);
     const owner = context.characterIdCombatantMap.get(characterId);
     for (const enemy of context.enemyMap.values())
       if (
@@ -75,10 +67,14 @@ export const createOceanHuedClamSetModule = (bonus: ArtifactSetBonus): PassiveMo
       if (healedHp <= 0) return;
       const foam = findSeaDyedFoam(kitEffectState.effects);
       if (foam && foam.characterId !== characterId) return;
-      setGatheredHp(
+      setKitStatusStacks(
         kitEffectState,
         characterId,
-        Math.min(maximumHp, getGatheredHp(kitEffectState, characterId) + healedHp),
+        OCEAN_HUED_CLAM_GATHERED_HP_ID,
+        Math.min(
+          maximumHp,
+          countKitStatusStacks(kitEffectState.effects, characterId, OCEAN_HUED_CLAM_GATHERED_HP_ID) + healedHp,
+        ),
       );
       if (foam || !startKitCooldown(kitEffectState, characterId, OCEAN_HUED_CLAM_COOLDOWN_ID, cooldownSeconds)) return;
       castKitField(kitEffectState, characterId, body.position, {

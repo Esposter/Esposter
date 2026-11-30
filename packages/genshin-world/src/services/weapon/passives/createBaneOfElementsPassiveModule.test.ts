@@ -5,8 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { AuraType } from "#src/models/combat/AuraType";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
+import { createEnemyUnder } from "#src/services/enemy/createEnemyUnder.test";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -17,13 +16,6 @@ import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-
-// An enemy under the aura given, or under none
-const createEnemyUnder = (auraType?: AuraType) => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  if (auraType !== undefined) enemy.elementalState.auras.set(auraType, { decayRate: 0, gauge: 1, isImmutable: false });
-  return enemy;
-};
 
 describe(createBaneOfElementsPassiveModule, () => {
   const wielder: Combatant = createWielderCombatant();
@@ -40,8 +32,8 @@ describe(createBaneOfElementsPassiveModule, () => {
 
     const module = createBaneOfElementsPassiveModule([Element.Hydro, Element.Cryo], [0.2]);
 
-    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(AuraType.Hydro), party, [])).toBe(0.2);
-    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(AuraType.Cryo), party, [])).toBe(0.2);
+    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(enemyTables, AuraType.Hydro), party, [])).toBe(0.2);
+    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(enemyTables, AuraType.Cryo), party, [])).toBe(0.2);
   });
 
   test("a bane passive gives nothing to an enemy under neither of its elements", () => {
@@ -49,8 +41,8 @@ describe(createBaneOfElementsPassiveModule, () => {
 
     const module = createBaneOfElementsPassiveModule([Element.Hydro, Element.Cryo], [0.2]);
 
-    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(AuraType.Pyro), party, [])).toBe(0);
-    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(), party, [])).toBe(0);
+    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(enemyTables, AuraType.Pyro), party, [])).toBe(0);
+    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(enemyTables), party, [])).toBe(0);
   });
 
   test("a bane passive takes the bonus of the rank it is at", () => {
@@ -58,6 +50,6 @@ describe(createBaneOfElementsPassiveModule, () => {
 
     const module = createBaneOfElementsPassiveModule([Element.Hydro, Element.Pyro], [0.4]);
 
-    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(AuraType.Pyro), party, [])).toBe(0.4);
+    expect(module.getStrikeDamageBonus?.(strike, createEnemyUnder(enemyTables, AuraType.Pyro), party, [])).toBe(0.4);
   });
 });

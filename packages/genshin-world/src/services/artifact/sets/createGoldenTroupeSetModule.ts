@@ -10,7 +10,6 @@ import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { takeOne } from "@esposter/shared";
 
 const GOLDEN_TROUPE_LINGER_STATUS_ID = "goldenTroupeLinger";
-
 // Golden Troupe. Its two-piece bonus raises the Elemental Skill DMG of its wearer by the table's first param. Its
 // Four-piece bonus raises it by the same again while its wearer is off the field, and for the third param's seconds
 // After it takes the field, as the game's bonus is cleared that long after. The second param is left unread

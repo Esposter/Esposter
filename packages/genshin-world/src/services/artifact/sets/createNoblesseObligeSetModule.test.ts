@@ -1,4 +1,3 @@
-import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -8,6 +7,7 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { NOBLESSE_OBLIGE_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createNoblesseObligeSetModule } from "#src/services/artifact/sets/createNoblesseObligeSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
+import { getBuffSummaries } from "#src/services/artifact/sets/getBuffSummaries.test";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -38,11 +38,7 @@ describe(createNoblesseObligeSetModule, () => {
       createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]) }),
       wearer,
     );
-    expect(
-      kitEffectState.effects
-        .filter((effect): effect is KitBuff => effect.kind === "buff")
-        .map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
-    ).toStrictEqual([
+    expect(getBuffSummaries(kitEffectState.effects)).toStrictEqual([
       { amount: 0.2, attribute: Attribute.AttackPercent, secondsRemaining: 12 },
       { amount: 0.2, attribute: Attribute.AttackPercent, secondsRemaining: 12 },
     ]);

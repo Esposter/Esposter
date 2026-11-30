@@ -6,8 +6,7 @@ import { createLavawalkerSetModule } from "#src/services/artifact/sets/createLav
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
+import { createEnemyUnder } from "#src/services/enemy/createEnemyUnder.test";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
@@ -18,13 +17,6 @@ import { describe, expect, test } from "vitest";
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-// An enemy under the aura given, or under none
-const createEnemyUnder = (auraType?: AuraType) => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  if (auraType !== undefined) enemy.elementalState.auras.set(auraType, { decayRate: 0, gauge: 1, isImmutable: false });
-  return enemy;
-};
-
 describe(createLavawalkerSetModule, () => {
   const wearer = createKitCombatant(TRAVELER_CHARACTER_ID, KIT);
   const strike = createKitStrike(wearer, AttackTag.ElementalSkill);
@@ -33,11 +25,14 @@ describe(createLavawalkerSetModule, () => {
   test("raises the DMG of a strike on an enemy under Pyro by 35% from four pieces", () => {
     expect.hasAssertions();
 
-    const { getStrikeDamageBonus } = createLavawalkerSetModule(
-      getArtifactSetBonus(statTables, LAVAWALKER_ARTIFACT_SET_ID, 4),
-    );
-
-    expect(getStrikeDamageBonus?.(strike, createEnemyUnder(AuraType.Pyro), party, [])).toBeCloseTo(0.35);
+    expect(
+      createLavawalkerSetModule(getArtifactSetBonus(statTables, LAVAWALKER_ARTIFACT_SET_ID, 4)).getStrikeDamageBonus?.(
+        strike,
+        createEnemyUnder(enemyTables, AuraType.Pyro),
+        party,
+        [],
+      ),
+    ).toBeCloseTo(0.35);
   });
 
   test("raises no DMG on an enemy under another element or none", () => {
@@ -47,7 +42,7 @@ describe(createLavawalkerSetModule, () => {
       getArtifactSetBonus(statTables, LAVAWALKER_ARTIFACT_SET_ID, 4),
     );
 
-    expect(getStrikeDamageBonus?.(strike, createEnemyUnder(AuraType.Electro), party, [])).toBe(0);
-    expect(getStrikeDamageBonus?.(strike, createEnemyUnder(), party, [])).toBe(0);
+    expect(getStrikeDamageBonus?.(strike, createEnemyUnder(enemyTables, AuraType.Electro), party, [])).toBe(0);
+    expect(getStrikeDamageBonus?.(strike, createEnemyUnder(enemyTables), party, [])).toBe(0);
   });
 });

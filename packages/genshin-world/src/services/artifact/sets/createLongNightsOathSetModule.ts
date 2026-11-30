@@ -4,18 +4,14 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { createAttackTagDamageSetModule } from "#src/services/artifact/sets/createAttackTagDamageSetModule";
+import { getLongNightsOathTriggerCooldownId } from "#src/services/artifact/sets/getLongNightsOathTriggerCooldownId";
 import { addKitHold } from "#src/services/kit/effects/addKitHold";
 import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
-import { ID_SEPARATOR, takeOne } from "@esposter/shared";
+import { takeOne } from "@esposter/shared";
 
 const RADIANCE_EVERLASTING_ID = "longNightsOathRadianceEverlasting";
-
-// Each attack's own trigger cooldown, so a Plunging Attack's trigger does not hold back a Charged Attack's
-const getTriggerCooldownId = (attackTag: AttackTag): string =>
-  `longNightsOathTriggerCooldown${ID_SEPARATOR}${attackTag}`;
-
 // Long Night's Oath. Its two-piece bonus raises the DMG of its wearer's Plunging Attacks by the table's first param.
 // Its four-piece bonus gives the wearer, while it stands on the field, stacks of Radiance Everlasting after each hit of
 // An enemy by its Plunging Attack, Charged Attack or Elemental Skill, one, two and two, and each attack type triggers
@@ -48,7 +44,10 @@ export const createLongNightsOathSetModule = (bonus: ArtifactSetBonus): PassiveM
       const { characterId } = combatant;
       const { kitEffectState, party } = context;
       if (getActiveCharacterId(party) !== characterId) return;
-      if (!startKitCooldown(kitEffectState, characterId, getTriggerCooldownId(attackTag), cooldownSeconds)) return;
+      if (
+        !startKitCooldown(kitEffectState, characterId, getLongNightsOathTriggerCooldownId(attackTag), cooldownSeconds)
+      )
+        return;
       for (let stackIndex = 0; stackIndex < stacks; stackIndex++)
         addKitHold(kitEffectState, characterId, {
           id: RADIANCE_EVERLASTING_ID,

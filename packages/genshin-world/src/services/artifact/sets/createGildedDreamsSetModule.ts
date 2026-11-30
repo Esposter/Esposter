@@ -9,10 +9,9 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { takeOne } from "@esposter/shared";
 
 const GILDED_DREAMS_COOLDOWN_ID = "gildedDreamsCooldown";
-const GILDED_DREAMS_SOURCE = "Gilded Dreams";
+export const GILDED_DREAMS_SOURCE = "Gilded Dreams";
 // The most other members either count of the buffs counts
 const MAXIMUM_COUNTED_MEMBERS = 3;
-
 // Gilded Dreams. Its four-piece bonus, for the third param's seconds after an Elemental Reaction its wearer's strike
 // Triggers, gives its wearer ATK by the first param for each other member of its element, and Elemental Mastery by the
 // Second param for each other member of another element, each counting up to three members. A reaction triggers it once

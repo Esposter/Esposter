@@ -1,5 +1,4 @@
 import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
@@ -7,7 +6,8 @@ import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
-import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
+import { setKitStatusStacks } from "#src/services/kit/effects/setKitStatusStacks";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
@@ -19,14 +19,6 @@ const HUSK_STACK_GAIN_COOLDOWN_ID = "huskStackGainCooldown";
 const HUSK_OFF_FIELD_CLOCK_ID = "huskOffFieldClock";
 // The most stacks the set gives, as its text says
 const MAXIMUM_STACKS = 4;
-
-const getStacks = (effects: readonly KitEffect[], characterId: number): number =>
-  findKitStatus(effects, characterId, HUSK_STACKS_ID)?.stacks ?? 0;
-
-const setStacks = (kitEffectState: KitEffectState, characterId: number, stacks: number): void => {
-  addKitStatus(kitEffectState, characterId, { id: HUSK_STACKS_ID, secondsRemaining: Number.POSITIVE_INFINITY, stacks });
-};
-
 // Husk of Opulent Dreams. Its four-piece bonus gives its wearer a Curiosity stack, up to four, each raising DEF and Geo
 // DMG by the third and fourth params. A stack comes on each Geo hit the wearer lands while it is the active character,
 // No more than once every first param's seconds, and on each of the second param's seconds the wearer spends off the
@@ -40,16 +32,17 @@ export const createHuskOfOpulentDreamsSetModule = (bonus: ArtifactSetBonus): Pas
   const lossSeconds = takeOne(bonus.params, 4);
   // Each stack gained restarts the seconds a stack lasts without another, as gcsim's loss check does
   const gainStack = (kitEffectState: KitEffectState, characterId: number): void => {
-    setStacks(
+    setKitStatusStacks(
       kitEffectState,
       characterId,
-      Math.min(getStacks(kitEffectState.effects, characterId) + 1, MAXIMUM_STACKS),
+      HUSK_STACKS_ID,
+      Math.min(countKitStatusStacks(kitEffectState.effects, characterId, HUSK_STACKS_ID) + 1, MAXIMUM_STACKS),
     );
     addKitStatus(kitEffectState, characterId, { id: HUSK_STACK_LOSS_ID, secondsRemaining: lossSeconds });
   };
   return {
     getPassiveBonuses: (combatant, _healthShare, _deployedCombatants, effects) => {
-      const stacks = getStacks(effects, combatant.characterId);
+      const stacks = countKitStatusStacks(effects, combatant.characterId, HUSK_STACKS_ID);
       if (stacks === 0) return [];
       return [
         { amount: defensePercentPerStack * stacks, attribute: Attribute.DefensePercent },
@@ -75,8 +68,8 @@ export const createHuskOfOpulentDreamsSetModule = (bonus: ArtifactSetBonus): Pas
         event.effect.characterId === characterId
       ) {
         if (event.effect.id === HUSK_STACK_LOSS_ID) {
-          const stacks = Math.max(getStacks(kitEffectState.effects, characterId) - 1, 0);
-          setStacks(kitEffectState, characterId, stacks);
+          const stacks = Math.max(countKitStatusStacks(kitEffectState.effects, characterId, HUSK_STACKS_ID) - 1, 0);
+          setKitStatusStacks(kitEffectState, characterId, HUSK_STACKS_ID, stacks);
           if (stacks > 0)
             addKitStatus(kitEffectState, characterId, { id: HUSK_STACK_LOSS_ID, secondsRemaining: lossSeconds });
         } else if (event.effect.id === HUSK_OFF_FIELD_CLOCK_ID && !isOnField) {

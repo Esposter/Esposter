@@ -1,7 +1,7 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
+import { setKitStatusStacks } from "#src/services/kit/effects/setKitStatusStacks";
 
 // Adds an amount of a resource to what a character holds, up to its maximum, and returns what it holds then
 export const gainKitResource = (
@@ -13,7 +13,6 @@ export const gainKitResource = (
 ): number => {
   const held = countKitResource(kitEffectState.effects, characterId, id);
   const total = Math.min(held + amount, maximum);
-  if (total !== held)
-    addKitStatus(kitEffectState, characterId, { id, secondsRemaining: Number.POSITIVE_INFINITY, stacks: total });
+  if (total !== held) setKitStatusStacks(kitEffectState, characterId, id, total);
   return total;
 };

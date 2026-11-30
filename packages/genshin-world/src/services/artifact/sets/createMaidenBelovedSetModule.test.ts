@@ -1,4 +1,3 @@
-import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -6,6 +5,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { MAIDEN_BELOVED_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createMaidenBelovedSetModule } from "#src/services/artifact/sets/createMaidenBelovedSetModule";
+import { getBuffSummaries } from "#src/services/artifact/sets/getBuffSummaries.test";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
@@ -30,7 +30,7 @@ describe(createMaidenBelovedSetModule, () => {
 
   test.each([
     ["Elemental Skill", { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed }],
-    ["Elemental Burst", { characterId: TRAVELER_CHARACTER_ID, energyCost: 40, kind: KitEventKind.BurstUsed }],
+    ["Elemental Burst", { characterId: TRAVELER_CHARACTER_ID, energyCost: 0, kind: KitEventKind.BurstUsed }],
   ] as const)(
     "gives every deployed member 20% more healing received for 10 seconds when its wearer uses its %s",
     (_action, event) => {
@@ -38,11 +38,7 @@ describe(createMaidenBelovedSetModule, () => {
 
       const kitEffectState: KitEffectState = { effects: [] };
       module.onKitEvent?.(event, createKitTestContext(wearer, { kitEffectState, party }), wearer);
-      expect(
-        kitEffectState.effects
-          .filter((effect): effect is KitBuff => effect.kind === "buff")
-          .map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
-      ).toStrictEqual([
+      expect(getBuffSummaries(kitEffectState.effects)).toStrictEqual([
         { amount: 0.2, attribute: Attribute.IncomingHealingBonus, secondsRemaining: 10 },
         { amount: 0.2, attribute: Attribute.IncomingHealingBonus, secondsRemaining: 10 },
       ]);

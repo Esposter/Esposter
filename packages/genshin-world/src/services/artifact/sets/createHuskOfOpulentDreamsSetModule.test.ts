@@ -9,7 +9,6 @@ import { Element } from "#src/models/shared/Element";
 import { HUSK_OF_OPULENT_DREAMS_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createHuskOfOpulentDreamsSetModule } from "#src/services/artifact/sets/createHuskOfOpulentDreamsSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -17,6 +16,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createCharacterSwapped } from "#src/services/kit/createCharacterSwapped.test";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSecondsSendingExpiries } from "#src/services/kit/createKitTestContext.test";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
@@ -27,17 +27,13 @@ import { describe, expect, test } from "vitest";
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const createWearer = (characterId = TRAVELER_CHARACTER_ID): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
-  characterId,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: getPassiveKit(KIT, [
-    createHuskOfOpulentDreamsSetModule(getArtifactSetBonus(statTables, HUSK_OF_OPULENT_DREAMS_ARTIFACT_SET_ID, 4)),
-  ]),
-  level: 1,
-});
+const createWearer = (characterId = TRAVELER_CHARACTER_ID): Combatant =>
+  createKitCombatant(
+    characterId,
+    getPassiveKit(KIT, [
+      createHuskOfOpulentDreamsSetModule(getArtifactSetBonus(statTables, HUSK_OF_OPULENT_DREAMS_ARTIFACT_SET_ID, 4)),
+    ]),
+  );
 // The DEF and Geo DMG shares the wearer's kit adds as it stands
 const getBonuses = (wearer: Combatant, kitEffectState: KitEffectState) => {
   const bonuses = wearer.kit.getPassiveBonuses?.(wearer, 1, [], kitEffectState.effects) ?? [];
@@ -49,6 +45,16 @@ const getBonuses = (wearer: Combatant, kitEffectState: KitEffectState) => {
 const swapOff = (wearer: Combatant, context: KitContext, to = OTHER_CHARACTER_ID) => {
   emitKitEvent(createCharacterSwapped(to, wearer.characterId), context);
 };
+// The team the off-field tests play, the given wearer and the other member of it, with the kit state given
+const createTeamContext = (wearer: Combatant, kitEffectState: KitEffectState) =>
+  createKitTestContext(wearer, {
+    characterIdCombatantMap: new Map([
+      [OTHER_CHARACTER_ID, createWearer(OTHER_CHARACTER_ID)],
+      [TRAVELER_CHARACTER_ID, wearer],
+    ]),
+    kitEffectState,
+    party: createParty([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID]),
+  });
 
 describe(createHuskOfOpulentDreamsSetModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -138,14 +144,7 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
 
     const wearer = createWearer();
     const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(wearer, {
-      characterIdCombatantMap: new Map([
-        [OTHER_CHARACTER_ID, createWearer(OTHER_CHARACTER_ID)],
-        [TRAVELER_CHARACTER_ID, wearer],
-      ]),
-      kitEffectState,
-      party: createParty([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID]),
-    });
+    const context = createTeamContext(wearer, kitEffectState);
 
     swapOff(wearer, context);
     for (const stacks of [1, 2, 3, 4, 4]) {
@@ -159,14 +158,7 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
 
     const wearer = createWearer();
     const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(wearer, {
-      characterIdCombatantMap: new Map([
-        [OTHER_CHARACTER_ID, createWearer(OTHER_CHARACTER_ID)],
-        [TRAVELER_CHARACTER_ID, wearer],
-      ]),
-      kitEffectState,
-      party: createParty([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID]),
-    });
+    const context = createTeamContext(wearer, kitEffectState);
 
     emitKitEvent({ characterId: OTHER_CHARACTER_ID, kind: KitEventKind.CharacterSwapped }, context);
     stepKitSecondsSendingExpiries(context, 2.9);

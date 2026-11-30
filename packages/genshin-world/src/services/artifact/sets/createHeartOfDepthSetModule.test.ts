@@ -1,4 +1,3 @@
-import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -6,6 +5,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { HEART_OF_DEPTH_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createHeartOfDepthSetModule } from "#src/services/artifact/sets/createHeartOfDepthSetModule";
+import { getBuffSummaries } from "#src/services/artifact/sets/getBuffSummaries.test";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
@@ -32,11 +32,7 @@ describe(createHeartOfDepthSetModule, () => {
       createKitTestContext(wearer, { kitEffectState }),
       wearer,
     );
-    expect(
-      kitEffectState.effects
-        .filter((effect): effect is KitBuff => effect.kind === "buff")
-        .map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
-    ).toStrictEqual([
+    expect(getBuffSummaries(kitEffectState.effects)).toStrictEqual([
       { amount: 0.3, attribute: Attribute.NormalAttackDamageBonus, secondsRemaining: 15 },
       { amount: 0.3, attribute: Attribute.ChargedAttackDamageBonus, secondsRemaining: 15 },
     ]);

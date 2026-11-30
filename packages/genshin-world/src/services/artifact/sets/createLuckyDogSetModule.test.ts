@@ -1,5 +1,3 @@
-import type { Combatant } from "#src/models/kit/Combatant";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
@@ -8,6 +6,7 @@ import { createLuckyDogSetModule } from "#src/services/artifact/sets/createLucky
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -23,15 +22,9 @@ describe(createLuckyDogSetModule, () => {
   assert.exists(luckyDogSetData);
   const luckyDogSetModule = createLuckyDogSetModule(takeOne(luckyDogSetData.bonuses, 1));
   const PARTY_CHARACTER_IDS = [1, 2];
-  const wearer: Combatant = {
-    ascension: 0,
+  const wearer = createKitCombatant(takeOne(PARTY_CHARACTER_IDS, 0), TRAVELER_KIT, {
     attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 3000 }]),
-    characterId: takeOne(PARTY_CHARACTER_IDS, 0),
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 1,
-  };
+  });
 
   test.each([
     ["Mora its wearer picks up restores 300 HP", takeOne(PARTY_CHARACTER_IDS, 0), 0.6],

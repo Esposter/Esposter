@@ -8,12 +8,12 @@ import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { INSTRUCTOR_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createInstructorSetModule } from "#src/services/artifact/sets/createInstructorSetModule";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -24,24 +24,14 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-const createPartyCombatant = (characterId: number): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
-  characterId,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 1,
-});
-
 describe(createInstructorSetModule, () => {
   const instructorSetData = statTables.artifactSetDataMap.get(INSTRUCTOR_ARTIFACT_SET_ID);
   assert.exists(instructorSetData);
   const instructorSetModule = createInstructorSetModule(takeOne(instructorSetData.bonuses, 1));
   const PARTY_CHARACTER_IDS = [1, 2];
   const party = createParty(PARTY_CHARACTER_IDS);
-  const wearer = createPartyCombatant(takeOne(PARTY_CHARACTER_IDS, 0));
-  const ally = createPartyCombatant(takeOne(PARTY_CHARACTER_IDS, 1));
+  const wearer = createKitCombatant(takeOne(PARTY_CHARACTER_IDS, 0), TRAVELER_KIT);
+  const ally = createKitCombatant(takeOne(PARTY_CHARACTER_IDS, 1), TRAVELER_KIT);
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   const createReactionEvent = (striker: Combatant): KitReactionTriggeredEvent => ({
     enemy,

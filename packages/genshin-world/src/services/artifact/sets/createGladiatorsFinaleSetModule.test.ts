@@ -30,11 +30,12 @@ describe(createGladiatorsFinaleSetModule, () => {
     ?.bonuses.find((b) => b.pieceCount === 4);
   assert.exists(bonus);
   const module = createGladiatorsFinaleSetModule(bonus);
+  const normalAttackBonus = [{ amount: 0.35, attribute: Attribute.NormalAttackDamageBonus }];
 
   test.each([
-    ["a Sword", WeaponType.Sword, [{ amount: 0.35, attribute: Attribute.NormalAttackDamageBonus }]],
-    ["a Claymore", WeaponType.Claymore, [{ amount: 0.35, attribute: Attribute.NormalAttackDamageBonus }]],
-    ["a Polearm", WeaponType.Polearm, [{ amount: 0.35, attribute: Attribute.NormalAttackDamageBonus }]],
+    ["a Sword", WeaponType.Sword, normalAttackBonus],
+    ["a Claymore", WeaponType.Claymore, normalAttackBonus],
+    ["a Polearm", WeaponType.Polearm, normalAttackBonus],
     ["a Bow", WeaponType.Bow, []],
   ])("prices its wearer's Normal Attack DMG at 35% more with %s from four pieces", (_weapon, weaponType, bonuses) => {
     expect.hasAssertions();

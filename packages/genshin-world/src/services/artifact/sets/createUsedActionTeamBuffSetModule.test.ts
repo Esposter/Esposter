@@ -1,4 +1,3 @@
-import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -12,6 +11,7 @@ import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
+import { getBuffs } from "#src/services/weapon/passives/getBuffs.test";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
@@ -36,14 +36,12 @@ describe(createUsedActionTeamBuffSetModule, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     module.onKitEvent?.(event, createKitTestContext(wearer, { kitEffectState, party }), wearer);
     expect(
-      kitEffectState.effects
-        .filter((effect): effect is KitBuff => effect.kind === "buff")
-        .map(({ amount, attribute, characterId, secondsRemaining }) => ({
-          amount,
-          attribute,
-          characterId,
-          secondsRemaining,
-        })),
+      getBuffs(kitEffectState.effects).map(({ amount, attribute, characterId, secondsRemaining }) => ({
+        amount,
+        attribute,
+        characterId,
+        secondsRemaining,
+      })),
     ).toStrictEqual([
       {
         amount: 0.2,

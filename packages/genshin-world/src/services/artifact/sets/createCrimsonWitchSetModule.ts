@@ -1,6 +1,5 @@
 import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
 import type { ReactionType } from "#src/models/combat/ReactionType";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
@@ -10,7 +9,7 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { getOwnReactionDamageBonus } from "#src/services/artifact/sets/getOwnReactionDamageBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
-import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { takeOne } from "@esposter/shared";
 
@@ -18,12 +17,6 @@ const CRIMSON_WITCH_SOURCE = "Crimson Witch";
 const CRIMSON_WITCH_STACKS_ID = "crimsonWitchStacks";
 // The most stacks the four-piece gives, as its text says
 const MAXIMUM_STACKS = 3;
-
-// The stacks the wearer holds. The status they run on is dropped when it runs out, so a lapsed count reads as none, as
-// Gcsim's Cw4pc status does
-const getStacks = (effects: readonly KitEffect[], characterId: number): number =>
-  findKitStatus(effects, characterId, CRIMSON_WITCH_STACKS_ID)?.stacks ?? 0;
-
 // Crimson Witch of Flames' four-piece.
 // Its first param raises the DMG its wearer's own Overloaded, Burning and Burgeon deal.
 // Its second raises the DMG its own Vaporize and Melt deal.
@@ -51,7 +44,10 @@ export const createCrimsonWitchSetModule = (bonus: ArtifactSetBonus): PassiveMod
       if (event.kind !== KitEventKind.SkillUsed) return;
       const { characterId } = combatant;
       if (event.characterId !== characterId || getActiveCharacterId(party) !== characterId) return;
-      const stacks = Math.min(getStacks(kitEffectState.effects, characterId) + 1, MAXIMUM_STACKS);
+      const stacks = Math.min(
+        countKitStatusStacks(kitEffectState.effects, characterId, CRIMSON_WITCH_STACKS_ID) + 1,
+        MAXIMUM_STACKS,
+      );
       addKitStatus(kitEffectState, characterId, {
         id: CRIMSON_WITCH_STACKS_ID,
         secondsRemaining: stackSeconds,
