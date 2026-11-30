@@ -3,10 +3,7 @@ import { PageBuilderDevice } from "#shared/models/pageBuilder/PageBuilderDevice"
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { DEVICE_WIDTH_MAP } from "#shared/services/pageBuilder/constants";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT } from "#shared/services/pageBuilder/constants.test";
-import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
-import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
+import { parseEmail } from "#shared/services/pageBuilder/email/parseEmail.test";
 import PageBuilderCanvas from "#src/components/PageBuilder/Canvas/Index.vue";
 import { TEST_ROOT_TEXT_ID, TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
@@ -16,7 +13,6 @@ import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { noop } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { parseMjmlDocument } from "mjml-blocks";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
 // Enter begins a text edit through the key commands, which set the edit the way this helper does
@@ -113,18 +109,13 @@ describe("pageBuilderCanvas", () => {
       kind: emailKind,
       name: "the email",
       seed: () => {
-        const result = parseMjmlDocument(
+        const email = parseEmail(
           `<mjml><mj-body><mj-section><mj-column><mj-text>a</mj-text></mj-column></mj-section></mj-body></mjml>`,
-          emailRegistry,
-          emailSchemas.bodyChildrenSchema,
-          noteRichText,
-          MAX_EMAIL_NODES,
         );
-        if (!result.success) throw new Error("the test email should parse");
 
         const pageBuilderDocumentStore = usePageBuilderDocumentStore();
         const { setEmailDocument } = pageBuilderDocumentStore;
-        setEmailDocument(TEST_ID, emailKind, result.data);
+        setEmailDocument(TEST_ID, emailKind, email);
       },
     },
   ])("switching to tablet draws $name at tablet width", async ({ kind, seed }) => {

@@ -7,10 +7,7 @@ import type { JsonPatchOperation } from "@esposter/shared";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
 import { createButton } from "#shared/services/pageBuilder/createButton.test";
-import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
-import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
+import { parseEmail } from "#shared/services/pageBuilder/email/parseEmail.test";
 import { webpageDocumentSchema } from "#shared/services/pageBuilder/webpageDocumentSchema";
 import { webpageNodeChildren } from "#shared/services/pageBuilder/webpageNodeChildren";
 import { webpageRegistry } from "#shared/services/pageBuilder/webpageRegistry";
@@ -21,7 +18,6 @@ import { webpageKind } from "#src/services/pageBuilder/webpageKind";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
 import { InvalidOperationError, JsonPatchOperationType, noop, Operation } from "@esposter/shared";
-import { parseMjmlDocument } from "mjml-blocks";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import { applyBlockEdit, moveBlockNode, updateBlockNodeProps } from "vue-block-editor-headless";
@@ -443,21 +439,16 @@ describe(usePageBuilderHistoryStore, () => {
   test("an email edit lands on the email, and undo restores it", () => {
     expect.hasAssertions();
 
-    const result = parseMjmlDocument(
+    const email = parseEmail(
       `<mjml><mj-body><mj-section><mj-column><mj-text></mj-text></mj-column></mj-section></mj-body></mjml>`,
-      emailRegistry,
-      emailSchemas.bodyChildrenSchema,
-      noteRichText,
-      MAX_EMAIL_NODES,
     );
-    if (!result.success) throw new Error("the test email should parse");
 
     const resourceId = v7();
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getDocument, getEmailDocument, setEmailDocument } = pageBuilderDocumentStore;
     const pageBuilderHistoryStore = usePageBuilderHistoryStore();
     const { applyEdit, undo } = pageBuilderHistoryStore;
-    setEmailDocument(resourceId, emailKind, result.data);
+    setEmailDocument(resourceId, emailKind, email);
     applyEdit(resourceId, [{ op: JsonPatchOperationType.Replace, path: "/root/props/title", value: "e" }], "f");
 
     expect(getEmailDocument(resourceId)?.root.props.title).toBe("e");
