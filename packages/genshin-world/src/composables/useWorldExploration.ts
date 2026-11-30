@@ -1,5 +1,5 @@
+import type { PlacedDoing } from "#src/models/exploration/PlacedDoing";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlacedDoing } from "#src/services/exploration/placeExplorationDoings";
 import type { Ref } from "vue";
 
 import { useExplorationAreas } from "#src/composables/useExplorationAreas";

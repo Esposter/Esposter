@@ -39,24 +39,26 @@ describe(claimExpedition, () => {
   const leftAt = Temporal.Instant.fromEpochMilliseconds(0);
   const expeditions: Expedition[] = [{ characterId: CHARACTER_ID, hours: HOURS, leftAt, placeId: PLACE_ID }];
   const returnedAt = leftAt.add({ hours: HOURS });
+  // The claim of the expedition away, over the bag, wallet and names every case shares
+  const claim = (now: Temporal.Instant, claimPlace: ExpeditionPlace = place, passives?: readonly ExpeditionPassive[]) =>
+    claimExpedition(
+      expeditions,
+      CHARACTER_ID,
+      claimPlace,
+      EMPTY_INVENTORY,
+      EMPTY_WALLET,
+      englishNameText,
+      materialDataMap,
+      now,
+      random,
+      itemRooms,
+      passives,
+    );
 
   test("should refuse a claim before the expedition's time is out", () => {
     expect.hasAssertions();
 
-    expect(
-      claimExpedition(
-        expeditions,
-        CHARACTER_ID,
-        place,
-        EMPTY_INVENTORY,
-        EMPTY_WALLET,
-        englishNameText,
-        materialDataMap,
-        returnedAt.subtract({ nanoseconds: 1 }),
-        random,
-        itemRooms,
-      ),
-    ).toBeUndefined();
+    expect(claim(returnedAt.subtract({ nanoseconds: 1 }))).toBeUndefined();
   });
 
   test("should take an item into the bag at a count drawn from its range, named by the game text", () => {
@@ -67,20 +69,7 @@ describe(claimExpedition, () => {
       durations: [{ hours: HOURS, items: [{ itemId: IRON_CHUNK_ITEM_ID, maxCount: 5, minCount: 4 }] }],
     };
 
-    expect(
-      claimExpedition(
-        expeditions,
-        CHARACTER_ID,
-        ironChunkPlace,
-        EMPTY_INVENTORY,
-        EMPTY_WALLET,
-        englishNameText,
-        materialDataMap,
-        returnedAt,
-        random,
-        itemRooms,
-      )?.inventory.items,
-    ).toStrictEqual([
+    expect(claim(returnedAt, ironChunkPlace)?.inventory.items).toStrictEqual([
       {
         definition: {
           category: ItemCategory.Material,
@@ -100,20 +89,7 @@ describe(claimExpedition, () => {
   test("should give a returned expedition's Mora and take the expedition off the list", () => {
     expect.hasAssertions();
 
-    expect(
-      claimExpedition(
-        expeditions,
-        CHARACTER_ID,
-        place,
-        EMPTY_INVENTORY,
-        EMPTY_WALLET,
-        englishNameText,
-        materialDataMap,
-        returnedAt,
-        random,
-        itemRooms,
-      ),
-    ).toStrictEqual({
+    expect(claim(returnedAt)).toStrictEqual({
       expeditions: [],
       inventory: EMPTY_INVENTORY,
       wallet: { ...EMPTY_WALLET, [Currency.Mora]: MORA_COUNT },
@@ -134,20 +110,6 @@ describe(claimExpedition, () => {
     ];
 
     // The 625 Mora with a quarter added, rounded
-    expect(
-      claimExpedition(
-        expeditions,
-        CHARACTER_ID,
-        place,
-        EMPTY_INVENTORY,
-        EMPTY_WALLET,
-        englishNameText,
-        materialDataMap,
-        returnedAt,
-        random,
-        itemRooms,
-        rewardPassives,
-      )?.wallet,
-    ).toStrictEqual({ ...EMPTY_WALLET, [Currency.Mora]: 781 });
+    expect(claim(returnedAt, place, rewardPassives)?.wallet).toStrictEqual({ ...EMPTY_WALLET, [Currency.Mora]: 781 });
   });
 });

@@ -1,11 +1,10 @@
 import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
-import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { StatueOfTheNewMoonLandmark } from "#src/models/world/StatueOfTheNewMoonLandmark";
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
-import { computeExplorationProgress } from "#src/services/exploration/computeExplorationProgress";
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
+import { createStatue } from "#src/services/shared/createStatue.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeExploredDoingIds, () => {
@@ -21,14 +20,7 @@ describe(computeExploredDoingIds, () => {
     reputationRatio: 0,
     total: 146,
   };
-  const statue: StatueLandmark = {
-    areaId: AREA_ID,
-    heightOffset: 0,
-    id: "",
-    kind: LandmarkKind.StatueOfTheSeven,
-    position: { x: 0, z: 0 },
-    rotation: 0,
-  };
+  const statue = { ...createStatue("", 0), areaId: AREA_ID };
 
   test("should name no doing while the area's statue is locked", () => {
     expect.hasAssertions();
@@ -56,15 +48,5 @@ describe(computeExploredDoingIds, () => {
     };
 
     expect(computeExploredDoingIds(area, [newMoonStatue], new Set())).toStrictEqual(new Set([WAYPOINT_ID]));
-  });
-
-  test("a doing repeated adds its weight only once", () => {
-    expect.hasAssertions();
-
-    // The waypoint's ten of the area's 146 reads six percent, however many times its statue is counted
-    expect([
-      computeExplorationProgress(area, computeExploredDoingIds(area, [statue], new Set())),
-      computeExplorationProgress(area, computeExploredDoingIds(area, [statue, statue], new Set())),
-    ]).toStrictEqual([6, 6]);
   });
 });

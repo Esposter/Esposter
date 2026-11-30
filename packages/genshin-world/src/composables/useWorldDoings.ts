@@ -1,5 +1,5 @@
+import type { PlacedDoing } from "#src/models/exploration/PlacedDoing";
 import type { WorldDoingsOptions } from "#src/models/exploration/WorldDoingsOptions";
-import type { PlacedDoing } from "#src/services/exploration/placeExplorationDoings";
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
 import { useWorldChestsStore } from "#src/store/chests";

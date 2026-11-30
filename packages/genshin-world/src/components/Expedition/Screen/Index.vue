@@ -17,7 +17,7 @@ import { claimExpedition } from "#src/services/expedition/claimExpedition";
 import { computeExpeditionHours } from "#src/services/expedition/computeExpeditionHours";
 import { computeExpeditionLimit } from "#src/services/expedition/computeExpeditionLimit";
 import { computeExpeditionPassives } from "#src/services/expedition/computeExpeditionPassives";
-import { recallExpedition } from "#src/services/expedition/recallExpedition";
+import { removeExpedition } from "#src/services/expedition/removeExpedition";
 import { sendExpedition } from "#src/services/expedition/sendExpedition";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { ExpeditionActionKind, ExpeditionScreen, GameScreen } from "genshin-interface";
@@ -207,7 +207,7 @@ const nations = computed<ExpeditionNation[]>(() => [{ hasAlert: false, name: gam
       @close="emit('close')"
       @recall="(placeId) => {
         const expedition = getExpeditionAt(placeId);
-        if (expedition) expeditions = recallExpedition(expeditions, expedition.characterId);
+        if (expedition) expeditions = removeExpedition(expeditions, expedition.characterId);
       }"
       @send="(placeId, characterId, sentHours) => {
         const target = openPlaces.find(({ id }) => id === placeId);

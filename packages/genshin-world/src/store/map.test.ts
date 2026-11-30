@@ -1,4 +1,5 @@
 import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
+import type { PlacedDoing } from "#src/models/exploration/PlacedDoing";
 import type { Quest } from "#src/models/quest/Quest";
 import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
@@ -8,7 +9,6 @@ import type { RegionLandmarks } from "#src/models/world/JumpLandmark";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { StatueOfTheNewMoonLandmark } from "#src/models/world/StatueOfTheNewMoonLandmark";
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
-import type { PlacedDoing } from "#src/services/exploration/placeExplorationDoings";
 
 import { useWorldExploration } from "#src/composables/useWorldExploration";
 import { DomainKind } from "#src/models/domains/DomainKind";

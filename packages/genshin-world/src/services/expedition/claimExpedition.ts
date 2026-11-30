@@ -10,6 +10,7 @@ import type { Wallet } from "#src/models/inventory/Wallet";
 import { Currency } from "#src/models/inventory/Currency";
 import { checkIsExpeditionReturned } from "#src/services/expedition/checkIsExpeditionReturned";
 import { computeExpeditionPassives } from "#src/services/expedition/computeExpeditionPassives";
+import { removeExpedition } from "#src/services/expedition/removeExpedition";
 import { addInventoryItem } from "#src/services/inventory/addInventoryItem";
 import { MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
@@ -60,7 +61,7 @@ export const claimExpedition = (
     }
   }
   return {
-    expeditions: expeditions.filter((expeditionAway) => expeditionAway.characterId !== characterId),
+    expeditions: removeExpedition(expeditions, characterId),
     inventory: claimedInventory,
     wallet: { ...wallet, [Currency.Mora]: wallet[Currency.Mora] + moraCount },
   };

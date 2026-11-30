@@ -2,8 +2,8 @@ import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
-import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeNationExplorationPercentage } from "#src/services/exploration/computeNationExplorationPercentage";
+import { createStatue } from "#src/services/shared/createStatue.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeNationExplorationPercentage, () => {
@@ -24,14 +24,7 @@ describe(computeNationExplorationPercentage, () => {
       total: 300,
     },
   ];
-  const statue: StatueLandmark = {
-    areaId: FIRST_AREA_ID,
-    heightOffset: 0,
-    id: "",
-    kind: LandmarkKind.StatueOfTheSeven,
-    position: { x: 0, z: 0 },
-    rotation: 0,
-  };
+  const statue = { ...createStatue("", 0), areaId: FIRST_AREA_ID };
 
   test("mondstadt's percentage uses summed totals when every ratio is zero", () => {
     expect.hasAssertions();

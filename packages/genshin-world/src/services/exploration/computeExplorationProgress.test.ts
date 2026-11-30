@@ -1,10 +1,9 @@
 import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
-import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
-import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeExplorationProgress } from "#src/services/exploration/computeExplorationProgress";
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
+import { createStatue } from "#src/services/shared/createStatue.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeExplorationProgress, () => {
@@ -60,14 +59,7 @@ describe(computeExplorationProgress, () => {
   test("a doing repeated adds its weight only once", () => {
     expect.hasAssertions();
 
-    const statue: StatueLandmark = {
-      areaId: area.areaId,
-      heightOffset: 0,
-      id: "statue",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 0, z: 0 },
-      rotation: 0,
-    };
+    const statue = { ...createStatue("statue", 0), areaId: area.areaId };
 
     expect(computeExplorationProgress(area, computeExploredDoingIds(area, [statue, statue], new Set()))).toBe(66);
   });
