@@ -9,7 +9,7 @@ Read when adding a colour pair, a style token or a theme, or when anything selec
 
 ## Lengths and motion
 
-- **A length is a whole number of `--ui-step`, and a duration of `--ui-motion-unit`**: a transition names `--ui-motion-short`, `--ui-motion-medium` or `--ui-motion-long`, each a duration on the one eased curve (`pnpm ai:sweep:motion-tokens` finds a transition that does not), and never a time, an easing or a `steps()` of its own, so reduced motion holds it still with the rest. `--ui-motion-instant` is the one zero, for a layout move that must follow its target exactly rather than slide toward it. Motion is never stepped: stepped frames read as frame drops and make every pop-in feel slow (`openspec/specs/architecture/design-language/design.md`, "Motion").
+- **A length is a whole number of `--ui-step`, and a duration of `--ui-motion-unit`**: a transition names `--ui-motion-short`, `--ui-motion-medium` or `--ui-motion-long`, each a duration on the one eased curve and never a time, an easing or a `steps()` of its own, so reduced motion holds it still with the rest. A keyframe loop keeps a curve of its own but counts its duration and delay in `--ui-motion-unit`, so reduced motion stops it too (`pnpm ai:sweep:motion-tokens` finds a transition or a loop that does not). `--ui-motion-instant` is the one zero, for a layout move that must follow its target exactly rather than slide toward it. Motion is never stepped: stepped frames read as frame drops and make every pop-in feel slow (`openspec/specs/architecture/design-language/design.md`, "Motion").
 
 ## Type
 

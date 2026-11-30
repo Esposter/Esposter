@@ -10,7 +10,12 @@ describe(getMotionTokenFindings, () => {
     ["a timing function of its own", "<style>\n.a {\n  transition-timing-function: steps(4);\n}\n</style>", 1],
     ["the motion token", "<style>\n.a {\n  transition: opacity var(--ui-motion-short);\n}\n</style>", 0],
     ["an inline motion token", `<div :style="{ '--transition': 'var(--ui-motion-short)' }" />`, 0],
-    ["a keyframe loop, which is no transition", "<style>\n.a {\n  animation: sweep 2s ease infinite;\n}\n</style>", 0],
+    ["a keyframe loop's own time", "<style>\n.a {\n  animation: sweep 2s ease infinite;\n}\n</style>", 1],
+    [
+      "a keyframe loop in the motion unit, on a curve of its own",
+      "<style>\n.a {\n  animation: sweep calc(var(--ui-motion-unit) * 24) steps(10) infinite;\n}\n</style>",
+      0,
+    ],
     [
       "a word that only contains an easing",
       "<style>\n.a {\n  transition: opacity var(--ui-motion-easing);\n}\n</style>",

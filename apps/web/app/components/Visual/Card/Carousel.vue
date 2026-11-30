@@ -101,7 +101,7 @@ const inactiveCardStyle = computed<CardStyleVariables>(() => ({ scaleY: getInact
   z-index: 100 !important;
   /* Fake grid-gap. */
   padding-right: v-bind(gap);
-  animation: active-card 2s ease both;
+  animation: active-card calc(var(--ui-motion-unit) * 40) ease both;
 }
 
 @keyframes active-card {
@@ -119,7 +119,7 @@ const inactiveCardStyle = computed<CardStyleVariables>(() => ({ scaleY: getInact
 
 .inactive-card {
   z-index: 0;
-  animation: inactive-card 3s ease both;
+  animation: inactive-card calc(var(--ui-motion-unit) * 60) ease both;
 }
 
 @keyframes inactive-card {
@@ -159,7 +159,7 @@ const inactiveCardStyle = computed<CardStyleVariables>(() => ({ scaleY: getInact
 
 .normal-card-even,
 .normal-card-odd {
-  animation: normal-card-sway 2.5s ease both;
+  animation: normal-card-sway calc(var(--ui-motion-unit) * 50) ease both;
 }
 
 @keyframes normal-card-sway {
