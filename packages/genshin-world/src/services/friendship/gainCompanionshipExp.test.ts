@@ -68,7 +68,7 @@ describe(gainCompanionshipExp, () => {
     ]);
   });
 
-  test("a character at the top Friendship Level gains no Companionship EXP", () => {
+  test("a character at Friendship Level 10 gains no Companionship EXP", () => {
     expect.hasAssertions();
 
     const characters = [{ ...CHARACTER, friendshipExp: TOP_EXP, id: SECOND_CHARACTER_ID }];
