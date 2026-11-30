@@ -13,10 +13,7 @@ describe("noteResourceSchema", () => {
               content: [
                 {
                   content: [
-                    {
-                      content: [{ content: [{ text: "note", type: "text" }], type: "paragraph" }],
-                      type: "tableHeader",
-                    },
+                    { content: [{ content: [{ text: " ", type: "text" }], type: "paragraph" }], type: "tableHeader" },
                     { content: [{ type: "paragraph" }], type: "tableHeader" },
                   ],
                   type: "tableRow",

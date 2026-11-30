@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import type { ProgramInvites } from "#shared/models/resource/program/ProgramInvites";
+import type { IssueProgramInvitesResult } from "#shared/models/resource/program/IssueProgramInvitesResult";
 import type { ProgramStatusRow } from "#shared/models/resource/program/ProgramStatusRow";
 import type { VueWrapper } from "@vue/test-utils";
 
@@ -225,7 +225,7 @@ describe("resourceProgramStatus", () => {
   });
 
   // The click's last call is the invite read, so the test holds until it lands rather than ending with it in flight
-  const clickExportWithInvites = async (component: VueWrapper, label: string, invites: ProgramInvites) => {
+  const clickExportWithInvites = async (component: VueWrapper, label: string, invites: IssueProgramInvitesResult) => {
     const { promise: isInviteRead, resolve: onInviteRead } = Promise.withResolvers<void>();
     trpcMsw.program.issueProgramInvites.mutation(() => {
       onInviteRead();

@@ -10,7 +10,6 @@ const attributesSchema = createRecordSchema(
   z.unknown(),
   MAX_RESOURCE_CONTENT_SIZE,
 );
-
 // The recursive structure keeps attrs and future extension fields the editor persists. The document schema below
 // Checks that each node and mark belongs to the writing kit this app actually loads. It mirrors tiptap's
 // `JSONContent` key for key: a node's attrs may be undefined, as `getJSON()` writes them, and every other optional key
@@ -29,7 +28,6 @@ const jsonContentSchema: z.ZodType<JSONContent> = z.lazy(() =>
     type: z.string().max(MAX_RESOURCE_CONTENT_SIZE).exactOptional(),
   }),
 );
-
 // A note's ProseMirror document, refused when the writing kit cannot build it, so a node it does not load never reaches
 // A renderer. A text node of a webpage holds the same document, so both read this one schema
 export const noteDocumentSchema = jsonContentSchema.superRefine((doc, context) => {

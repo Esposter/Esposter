@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import type { SurveyResponseRecords } from "#shared/models/resource/survey/SurveyResponseRecords";
+import type { ReadSurveyResponseRecordsResult } from "#shared/models/resource/survey/ReadSurveyResponseRecordsResult";
 
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { TOPICS_HEADER } from "#shared/services/realtime/constants";
@@ -24,8 +24,8 @@ describe(useReadSurveyResponses, () => {
   const surveyId = v7();
   const readAt = 0;
   const topic = getTopic(TopicKind.Resource, surveyId);
-  const emptyRecords: SurveyResponseRecords = { columns: [], isCountCapped: false, rows: [], totalRows: 0 };
-  const submittedRecords: SurveyResponseRecords = {
+  const emptyRecords: ReadSurveyResponseRecordsResult = { columns: [], isCountCapped: false, rows: [], totalRows: 0 };
+  const submittedRecords: ReadSurveyResponseRecordsResult = {
     columns: [],
     isCountCapped: false,
     rows: [{ responseId: v7() }],

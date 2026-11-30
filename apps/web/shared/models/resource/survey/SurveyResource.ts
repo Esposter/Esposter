@@ -11,7 +11,6 @@ export interface SurveyResource {
   document: SurveyDocument;
   settings: SurveySettings;
 }
-
 // The document's save check: every issue the survey check reports is refused at the field it names. The check walks a
 // Document the schema parsed whole, so it runs only where the schema raised no issue
 const surveyDocumentWithCheckSchema = surveyDocumentSchema.superRefine(
@@ -21,7 +20,6 @@ const surveyDocumentWithCheckSchema = surveyDocumentSchema.superRefine(
   },
   { when: ({ issues }) => issues.length === 0 },
 );
-
 // Strict, so a save still holding the retired model string is refused. The resource's size limit applies to the whole
 // Content on every write, not to this schema
 export const surveyResourceSchema = z.strictObject({

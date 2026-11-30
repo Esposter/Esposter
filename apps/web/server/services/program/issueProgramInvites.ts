@@ -1,6 +1,6 @@
 import type { AuthedContext } from "#server/models/auth/AuthedContext";
+import type { IssueProgramInvitesResult } from "#shared/models/resource/program/IssueProgramInvitesResult";
 import type { ProgramInvite } from "#shared/models/resource/program/ProgramInvite";
-import type { ProgramInvites } from "#shared/models/resource/program/ProgramInvites";
 import type { ColumnValue } from "#shared/models/resource/sheet/column/ColumnValue";
 import type { ResourceInResource } from "@esposter/db-schema";
 
@@ -27,7 +27,7 @@ export const issueProgramInvites = async (
   ctx: AuthedContext,
   program: ResourceInResource,
   scope: ProgramInviteScope,
-): Promise<ProgramInvites> => {
+): Promise<IssueProgramInvitesResult> => {
   const { audience, emailId, keyColumn, surveyId } = await readProgramBinding(program.id);
   // The invite export also sends the bound email, which a program can be bound without
   if (!emailId) throw getDanglingProgramBindingError();

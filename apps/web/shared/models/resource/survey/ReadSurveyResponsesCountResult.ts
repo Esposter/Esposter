@@ -1,4 +1,5 @@
-// The count is capped, and isCapped says the true total is higher — only isCapped renders the "1000+" form
+// The count is capped at DATASET_MAX_COUNTED_ROWS. isCapped says the true total is higher, and only it renders
+// The capped form
 export interface ReadSurveyResponsesCountResult {
   count: number;
   isCapped: boolean;

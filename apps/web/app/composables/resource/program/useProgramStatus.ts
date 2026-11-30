@@ -1,4 +1,4 @@
-import type { ProgramInvites } from "#shared/models/resource/program/ProgramInvites";
+import type { IssueProgramInvitesResult } from "#shared/models/resource/program/IssueProgramInvitesResult";
 import type { ProgramStatusRow } from "#shared/models/resource/program/ProgramStatusRow";
 
 import { MimeType } from "#shared/models/file/MimeType";
@@ -104,7 +104,10 @@ export const useProgramStatus = () => {
   };
   // The owner's invite export, the invites for everyone or the reminders for those still awaiting. It hands over a file
   // Of personalised emails and reports back as notices
-  const exportInviteFiles = (scope: ProgramInviteScope, { emailHtml, invites, unmatchedCount }: ProgramInvites) => {
+  const exportInviteFiles = (
+    scope: ProgramInviteScope,
+    { emailHtml, invites, unmatchedCount }: IssueProgramInvitesResult,
+  ) => {
     const isReminder = scope === ProgramInviteScope.Awaiting;
     // A participant past the audience read's cap has no row to fill, so the file is never sent without them named
     if (unmatchedCount > 0)

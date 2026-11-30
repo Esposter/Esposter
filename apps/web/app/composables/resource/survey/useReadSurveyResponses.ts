@@ -1,4 +1,4 @@
-import type { SurveyResponseRecords } from "#shared/models/resource/survey/SurveyResponseRecords";
+import type { ReadSurveyResponseRecordsResult } from "#shared/models/resource/survey/ReadSurveyResponseRecordsResult";
 import type { SurveySummaryCard } from "#src/models/resource/survey/SurveySummaryCard";
 
 import { getSurveyDocumentResponseSummaryCards } from "#src/services/resource/survey/getSurveyDocumentResponseSummaryCards";
@@ -11,7 +11,7 @@ export const useReadSurveyResponses = (id: string) => {
   const { $trpc } = useNuxtApp();
   const { executeQuery } = useMutation();
   const runScope = useRunScope();
-  const records = ref<SurveyResponseRecords>();
+  const records = ref<ReadSurveyResponseRecordsResult>();
   const summaryCards = ref<SurveySummaryCard[]>([]);
   const error = ref("");
   const summaryError = ref("");

@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import type { SurveyResponseRecords } from "#shared/models/resource/survey/SurveyResponseRecords";
+import type { ReadSurveyResponseRecordsResult } from "#shared/models/resource/survey/ReadSurveyResponseRecordsResult";
 import type { VueWrapper } from "@vue/test-utils";
 import type { SurveyDocument } from "vue-survey-engine-headless";
 
@@ -65,7 +65,7 @@ describe("resourceSurveyResponses", () => {
       },
     ],
   };
-  const records: SurveyResponseRecords = {
+  const records: ReadSurveyResponseRecordsResult = {
     columns: [{ name: "colour", type: ColumnType.String }],
     isCountCapped: false,
     rows: [{ colour: "Teal", responseId }],

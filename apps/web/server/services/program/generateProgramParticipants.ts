@@ -1,5 +1,5 @@
 import type { AuthedContext } from "#server/models/auth/AuthedContext";
-import type { GeneratedProgramParticipants } from "#shared/models/resource/program/GeneratedProgramParticipants";
+import type { GenerateProgramParticipantsResult } from "#shared/models/resource/program/GenerateProgramParticipantsResult";
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { PROGRAM_PARTICIPANT_WRITE_CONCURRENCY } from "#server/services/program/constants";
@@ -21,7 +21,7 @@ import { v7 } from "uuid";
 export const generateProgramParticipants = async (
   ctx: AuthedContext,
   programId: ResourceInResource["id"],
-): Promise<GeneratedProgramParticipants> => {
+): Promise<GenerateProgramParticipantsResult> => {
   const { audience, keyColumn, surveyId } = await readProgramBinding(programId);
   // Every link issued opens the survey, so a survey that is gone would hand the owner links to nowhere. The two reads
   // Are independent, so they overlap

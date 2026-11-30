@@ -1,5 +1,5 @@
 import type { Context } from "#server/trpc/context";
-import type { SurveyResponseRecords } from "#shared/models/resource/survey/SurveyResponseRecords";
+import type { ReadSurveyResponseRecordsResult } from "#shared/models/resource/survey/ReadSurveyResponseRecordsResult";
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { readSurveyResponseDatasetSource } from "#server/services/dataset/surveyResponses/readSurveyResponseDatasetSource";
@@ -10,7 +10,7 @@ import { toSurveyResponseDatasetRow } from "#shared/services/dataset/surveyRespo
 export const readSurveyResponseRecords = async (
   db: Context["db"],
   surveyId: ResourceInResource["id"],
-): Promise<SurveyResponseRecords> => {
+): Promise<ReadSurveyResponseRecordsResult> => {
   const { columns, isCountCapped, surveyResponses, totalRows } = await readSurveyResponseDatasetSource(db, surveyId);
   return {
     columns,

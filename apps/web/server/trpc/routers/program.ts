@@ -1,7 +1,7 @@
-import type { GeneratedProgramParticipants } from "#shared/models/resource/program/GeneratedProgramParticipants";
-import type { ProgramInvites } from "#shared/models/resource/program/ProgramInvites";
+import type { GenerateProgramParticipantsResult } from "#shared/models/resource/program/GenerateProgramParticipantsResult";
+import type { IssueProgramInvitesResult } from "#shared/models/resource/program/IssueProgramInvitesResult";
 import type { ProgramParticipant } from "#shared/models/resource/program/ProgramParticipant";
-import type { ProgramStatus } from "#shared/models/resource/program/ProgramStatus";
+import type { ReadProgramStatusResult } from "#shared/models/resource/program/ReadProgramStatusResult";
 
 import { generateProgramParticipants } from "#server/services/program/generateProgramParticipants";
 import { issueProgramInvites } from "#server/services/program/issueProgramInvites";
@@ -31,7 +31,7 @@ export const programRouter = router({
         scope: McpScope.Resources,
       },
     })
-    .mutation<GeneratedProgramParticipants>(({ ctx }) => generateProgramParticipants(ctx, ctx.resource.id)),
+    .mutation<GenerateProgramParticipantsResult>(({ ctx }) => generateProgramParticipants(ctx, ctx.resource.id)),
   // The invite export issues each participant in scope a new link, the one answer besides generation that carries links
   // Scoped to the still-awaiting for the reminder, so the reminder never re-sends a responder
   issueProgramInvites: getOwnerProcedure(ResourceType.Program, issueProgramInvitesInputSchema, "id")
@@ -39,7 +39,7 @@ export const programRouter = router({
       humanOnly: "Issues participants new links, so every link already sent to them stops working",
       staticReason: "The invite export a person downloads once, whose links no reader shows",
     })
-    .mutation<ProgramInvites>(({ ctx, input }) => issueProgramInvites(ctx, ctx.resource, input.scope)),
+    .mutation<IssueProgramInvitesResult>(({ ctx, input }) => issueProgramInvites(ctx, ctx.resource, input.scope)),
   // Owner-only and deliberately never a dataset — keyValue answers "who hasn't answered yet",
   // Which is blade work, not chart work.
   // Projected down to what the blade renders: the join's publicId is the dataset's identity and nothing on
@@ -52,7 +52,7 @@ export const programRouter = router({
         scope: McpScope.Resources,
       },
     })
-    .query<ProgramStatus>(async ({ ctx }) => {
+    .query<ReadProgramStatusResult>(async ({ ctx }) => {
       const [participants, content] = await readProgramStatusInputs(ctx.db, ctx.resource.id);
       const { isParticipantsPartial, isRespondedPartial, rows } = await readProgramStatusRows(
         ctx.db,

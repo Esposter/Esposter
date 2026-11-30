@@ -1,5 +1,5 @@
+import type { ReadSurveyResponseRecordsResult } from "#shared/models/resource/survey/ReadSurveyResponseRecordsResult";
 import type { ReadSurveyResponsesCountResult } from "#shared/models/resource/survey/ReadSurveyResponsesCountResult";
-import type { SurveyResponseRecords } from "#shared/models/resource/survey/SurveyResponseRecords";
 import type { SurveyResponseInResource } from "@esposter/db-schema";
 
 import { OLD_MODEL_VERSION_ERROR_REASON } from "#server/services/survey/constants";
@@ -82,7 +82,7 @@ export const surveyRouter = router({
         scope: McpScope.Resources,
       },
     })
-    .query<SurveyResponseRecords>(({ ctx }) => readSurveyResponseRecords(ctx.db, ctx.resource.id)),
+    .query<ReadSurveyResponseRecordsResult>(({ ctx }) => readSurveyResponseRecords(ctx.db, ctx.resource.id)),
   readSurveyResponsesCount: getOwnerProcedure(ResourceType.Survey, resourceIdInputSchema, "id")
     .meta({
       mcp: { description: "Count the responses a survey has received. Answers the count.", scope: McpScope.Resources },
