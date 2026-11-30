@@ -31,6 +31,8 @@ import {
   YAKSHAS_MASK_ID,
 } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createHyouka } from "#src/services/gcg/cards/createHyouka.test";
+import { createKabuki } from "#src/services/gcg/cards/createKabuki.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { createTalentCard } from "#src/services/gcg/cards/createTalentCard.test";
 import { divineMaidensDeliverance } from "#src/services/gcg/cards/divineMaidensDeliverance";
@@ -86,22 +88,6 @@ const createSwitchDuel = (): GcgDuel => {
   return duel;
 };
 
-// The skills these suites' characters use, named by the effects the game gives them
-const createKabuki = (): GcgSkill => ({
-  costs: [],
-  effect: "Effect_Damage_Physic_2",
-  energyGain: 1,
-  id: 11_051,
-  kind: GcgSkillKind.NormalAttack,
-});
-const createHyouka = (): GcgSkill => ({
-  costs: [],
-  effect: "Effect_Damage_Ice_3",
-  energyGain: 1,
-  id: 11_052,
-  kind: GcgSkillKind.ElementalSkill,
-});
-
 describe("springSpiritSummoning", () => {
   test("it deals 2 Cryo DMG, then creates an Icy Quill on its side", () => {
     expect.hasAssertions();
@@ -132,8 +118,8 @@ describe("springSpiritSummoning", () => {
 });
 
 describe("icyQuill", () => {
-  const KABUKI = createKabuki();
-  const HYOUKA = createHyouka();
+  const KABUKI = createKabuki(11_051, "Effect_Damage_Physic_2");
+  const HYOUKA = createHyouka(11_052, "Effect_Damage_Ice_3");
 
   test("it deals 1 more Cryo DMG to a Cryo hit, spending a usage", () => {
     expect.hasAssertions();
@@ -581,8 +567,8 @@ describe("lithicSpear", () => {
 });
 
 describe("vermillionHereafter", () => {
-  const KABUKI = createKabuki();
-  const HYOUKA = createHyouka();
+  const KABUKI = createKabuki(11_051, "Effect_Damage_Physic_2");
+  const HYOUKA = createHyouka(11_052, "Effect_Damage_Ice_3");
   const TALENT_CARD = createTalentCard();
   const EVENT_CARD: GcgCard = { ...TALENT_CARD, id: STONE_AND_CONTRACTS_ID, kind: GcgCardKind.Event };
 
@@ -669,7 +655,7 @@ describe("stoneAndContracts", () => {
 });
 
 describe("shatteringIce", () => {
-  const KABUKI = createKabuki();
+  const KABUKI = createKabuki(11_051, "Effect_Damage_Physic_2");
 
   test("it can be played only with two Cryo characters on its side", () => {
     expect.hasAssertions();
@@ -837,8 +823,8 @@ describe("dunyarzad", () => {
 });
 
 describe("rana", () => {
-  const KABUKI = createKabuki();
-  const HYOUKA = createHyouka();
+  const KABUKI = createKabuki(11_051, "Effect_Damage_Physic_2");
+  const HYOUKA = createHyouka(11_052, "Effect_Damage_Ice_3");
 
   test("after an Elemental Skill, it creates a die of the next off-field character's element, once per Round", () => {
     expect.hasAssertions();

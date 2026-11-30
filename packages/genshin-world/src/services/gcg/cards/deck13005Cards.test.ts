@@ -26,6 +26,8 @@ import {
   YOIMIYA_ID,
 } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createHyouka } from "#src/services/gcg/cards/createHyouka.test";
+import { createKabuki } from "#src/services/gcg/cards/createKabuki.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { cryoElementalInfusion } from "#src/services/gcg/cards/cryoElementalInfusion";
 import { frostflakeSekiNoTo } from "#src/services/gcg/cards/frostflakeSekiNoTo";
@@ -53,21 +55,6 @@ const findDamageEffectName = (damageType: Element | GcgDamageKind): string =>
 // A shared damage effect dealing the count given of the damage type given, named the way the game names one
 const createDamageEffect = (damageType: Element | GcgDamageKind, count: number): string =>
   `Effect_Damage_${findDamageEffectName(damageType)}_${count}`;
-// The skills' ids are synthetic
-const createKabuki = (damage: number): GcgSkill => ({
-  costs: [],
-  effect: createDamageEffect(GcgDamageKind.Physical, damage),
-  energyGain: 1,
-  id: 1,
-  kind: GcgSkillKind.NormalAttack,
-});
-const createHyouka = (damage: number): GcgSkill => ({
-  costs: [],
-  effect: createDamageEffect(Element.Cryo, damage),
-  energyGain: 1,
-  id: 2,
-  kind: GcgSkillKind.ElementalSkill,
-});
 // The effect name the skill map keys a character skill's own script under, read off the map
 const findSkillEffectName = (skillModule: GcgSkillModule): string =>
   takeOne([...GcgEffectNameSkillModuleMap].filter(([, mapped]) => mapped === skillModule))[0];
@@ -194,7 +181,7 @@ describe("cryoElementalInfusion", () => {
 describe("kamisatoArtSenho", () => {
   const STARTING_HP = 10;
   const KABUKI_DAMAGE = 2;
-  const KABUKI = createKabuki(KABUKI_DAMAGE);
+  const KABUKI = createKabuki(1, createDamageEffect(GcgDamageKind.Physical, KABUKI_DAMAGE));
   const CRYO_INFUSION_BONUS = 1;
 
   const SENHO_PASSIVE: GcgSkill = {
@@ -278,8 +265,8 @@ describe("the skills whose damage is parsed from their effect name", () => {
   const STARTING_HP = 10;
   const KABUKI_DAMAGE = 2;
   const HYOUKA_DAMAGE = 3;
-  const KABUKI = createKabuki(KABUKI_DAMAGE);
-  const HYOUKA = createHyouka(HYOUKA_DAMAGE);
+  const KABUKI = createKabuki(1, createDamageEffect(GcgDamageKind.Physical, KABUKI_DAMAGE));
+  const HYOUKA = createHyouka(2, createDamageEffect(Element.Cryo, HYOUKA_DAMAGE));
 
   test("kamisato Art: Kabuki deals 2 Physical DMG, with no aura", () => {
     expect.hasAssertions();
@@ -311,8 +298,8 @@ describe("the skills whose damage is parsed from their effect name", () => {
 describe("adventurersBandana", () => {
   const KABUKI_DAMAGE = 2;
   const HYOUKA_DAMAGE = 3;
-  const KABUKI = createKabuki(KABUKI_DAMAGE);
-  const HYOUKA = createHyouka(HYOUKA_DAMAGE);
+  const KABUKI = createKabuki(1, createDamageEffect(GcgDamageKind.Physical, KABUKI_DAMAGE));
+  const HYOUKA = createHyouka(2, createDamageEffect(Element.Cryo, HYOUKA_DAMAGE));
   // The hp a character is wounded to, so a heal has room to land
   const WOUNDED_HP = 5;
   const BANDANA_HEAL = 1;
@@ -357,8 +344,8 @@ describe("aquilaFavonia", () => {
   const STARTING_HP = 10;
   const KABUKI_DAMAGE = 2;
   const HYOUKA_DAMAGE = 3;
-  const KABUKI = createKabuki(KABUKI_DAMAGE);
-  const HYOUKA = createHyouka(HYOUKA_DAMAGE);
+  const KABUKI = createKabuki(1, createDamageEffect(GcgDamageKind.Physical, KABUKI_DAMAGE));
+  const HYOUKA = createHyouka(2, createDamageEffect(Element.Cryo, HYOUKA_DAMAGE));
   const WOUNDED_HP = 5;
   const AQUILA_BONUS = 1;
   const AQUILA_HEAL = 1;
@@ -461,7 +448,7 @@ describe("aquilaFavonia", () => {
 describe("parametricTransformer", () => {
   const HYOUKA_DAMAGE = 3;
   const FLARE_UP_DAMAGE = 2;
-  const HYOUKA = createHyouka(HYOUKA_DAMAGE);
+  const HYOUKA = createHyouka(2, createDamageEffect(Element.Cryo, HYOUKA_DAMAGE));
   const FIREWORK_FLARE_UP: GcgSkill = {
     costs: [],
     effect: createDamageEffect(GcgDamageKind.Physical, FLARE_UP_DAMAGE),
@@ -513,8 +500,8 @@ describe("kantenSenmyouBlessing", () => {
   const STARTING_HP = 10;
   const KABUKI_DAMAGE = 2;
   const HYOUKA_DAMAGE = 3;
-  const KABUKI = createKabuki(KABUKI_DAMAGE);
-  const HYOUKA = createHyouka(HYOUKA_DAMAGE);
+  const KABUKI = createKabuki(1, createDamageEffect(GcgDamageKind.Physical, KABUKI_DAMAGE));
+  const HYOUKA = createHyouka(2, createDamageEffect(Element.Cryo, HYOUKA_DAMAGE));
   const KANTEN_BONUS = 1;
 
   const INFUSED = [createGcgZoneCard(CRYO_ELEMENTAL_INFUSION_ID, cryoElementalInfusion)];
