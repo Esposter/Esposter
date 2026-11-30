@@ -52,8 +52,8 @@ describe(generateImage, () => {
     });
   });
 
-  // Cancelling during a denoiser call stops the generation before the next call, and nothing is decoded. Each call
-  // builds its own sessions, since the shared ones above keep the calls of the test before it
+  // Cancelling during a denoiser call stops the generation before the next call, and nothing is decoded.
+  // Each call builds its own sessions, since the shared ones above keep the calls of the test before it
   const expectCancelledDuringCall = async (cancelAt: number) => {
     const controller = new AbortController();
     let calls = 0;

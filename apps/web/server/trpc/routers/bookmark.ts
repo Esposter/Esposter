@@ -25,8 +25,8 @@ import { Operation } from "@esposter/shared";
 import { and, eq, getTableColumns, isNotNull, isNull, sql } from "drizzle-orm";
 
 export const bookmarkRouter = router({
-  // A page of every bookmark the reader holds, a removed one included as its tombstone, with the fields the read joins
-  // in. Each one says whether its page is reachable, and carries the mark that names it.
+  // A page of every bookmark the reader holds, a removed one included as its tombstone, with the fields the read joins.
+  // Each one says whether its page is reachable, and carries the mark that names it.
   // A resource in the recycle bin is unreachable until it is restored.
   // Its bookmark is still answered, so it is drawn unavailable rather than left out.
   readBookmarks: standardAuthedProcedure
@@ -57,8 +57,8 @@ export const bookmarkRouter = router({
         .orderBy(...getPageOrderBy(boundSort, cursor))
         .limit(limit + 1);
       const page = toPage(userBookmarks, BOOKMARK_PAGE_SORT, cursor, limit);
-      // A resource is reached by its owner or once published, and a room by its members. A target the reader cannot reach
-      // Carries no mark, so the type of a resource they cannot read is not sent to them
+      // A resource is reached by its owner or once published, and a room by its members.
+      // A target the reader cannot reach carries no mark, so a resource type they cannot read is not sent to them
       return {
         ...page,
         items: page.items.map(

@@ -126,8 +126,8 @@ describe("derivedRouter", () => {
     }
   });
 
-  // A removed post is no post to a public read, so its counts are not answered either. This runs after the sequence
-  // above, since it leaves a removed row the sequence would count as a post
+  // A removed post is no post to a public read, so its counts are not answered either.
+  // This runs after the sequence above, since it leaves a removed row the sequence would count as a post
   test("a removed post's counts are not answered", async () => {
     expect.hasAssertions();
 
