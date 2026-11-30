@@ -26,7 +26,6 @@ const emit = defineEmits<{ close: []; enter: [dungeonId: number]; leave: [] }>()
       <GameButton :kind="GameButtonKind.Row" tip="" @click="emit('leave')">
         {{ gameText[GameTextKey.DomainLeave] }}
       </GameButton>
-      <GameButton :kind="GameButtonKind.Row" tip="" @click="emit('close')">{{ gameText[GameTextKey.Back] }}</GameButton>
     </div>
     <div v-else>
       <h2>{{ gameText[GameTextKey.DomainTitle] }}</h2>
@@ -39,7 +38,7 @@ const emit = defineEmits<{ close: []; enter: [dungeonId: number]; leave: [] }>()
           @enter="(dungeonId) => emit('enter', dungeonId)"
         />
       </ul>
-      <GameButton :kind="GameButtonKind.Row" tip="" @click="emit('close')">{{ gameText[GameTextKey.Back] }}</GameButton>
     </div>
+    <GameButton :kind="GameButtonKind.Row" tip="" @click="emit('close')">{{ gameText[GameTextKey.Back] }}</GameButton>
   </GameScreen>
 </template>
