@@ -173,7 +173,7 @@ describe(computeWriteTopics, () => {
 
     await database
       .update(usersToRoomsInMessage)
-      .set({ displayName: "renamed" })
+      .set({ displayName: "" })
       .where(eq(usersToRoomsInMessage.userId, userId))
       .returning();
 
@@ -226,7 +226,7 @@ describe(computeWriteTopics, () => {
     await db
       .insert(resourcesInResource)
       .values({ id: resourceId, name: resourceId, resourceType: ResourceType.Note, userId });
-    await db.insert(bookmarksInApp).values({ path: "a", resourceId, title: "a", userId: bookmarkerId });
+    await db.insert(bookmarksInApp).values({ path: "", resourceId, title: "", userId: bookmarkerId });
     const { database, statements } = recordStatements(db);
 
     await database.delete(resourcesInResource).where(eq(resourcesInResource.id, resourceId)).returning();
@@ -285,7 +285,7 @@ describe(computeWriteTopics, () => {
         .returning(),
       database
         .update(usersToRoomsInMessage)
-        .set({ displayName: "renamed" })
+        .set({ displayName: "" })
         .where(eq(usersToRoomsInMessage.userId, userId))
         .returning(),
     ]);
@@ -309,7 +309,7 @@ describe(computeWriteTopics, () => {
 
     await database
       .update(usersToRoomsInMessage)
-      .set({ displayName: "renamed" })
+      .set({ displayName: "" })
       .where(eq(usersToRoomsInMessage.userId, v7()))
       .returning();
 
@@ -390,7 +390,7 @@ describe(computeWriteTopics, () => {
     await db.insert(appUsersInMessage).values({ id: appUserId });
     await db
       .insert(webhooksInMessage)
-      .values({ creatorId: userId, name: "a", roomId, tokenHash: "a", userId: appUserId });
+      .values({ creatorId: userId, name: "a", roomId, tokenHash: "", userId: appUserId });
     const { database, statements } = recordStatements(db);
 
     await database.delete(appUsersInMessage).where(eq(appUsersInMessage.id, appUserId)).returning();
@@ -413,7 +413,7 @@ describe(computeWriteTopics, () => {
     await db.insert(appUsersInMessage).values({ id: appUserId });
     await db
       .insert(webhooksInMessage)
-      .values({ creatorId: userId, name: "a", roomId, tokenHash: "a", userId: appUserId });
+      .values({ creatorId: userId, name: "a", roomId, tokenHash: "", userId: appUserId });
     const { database, statements } = recordStatements(db);
 
     await database.batch([database.delete(appUsersInMessage).where(eq(appUsersInMessage.id, appUserId)).returning()]);
