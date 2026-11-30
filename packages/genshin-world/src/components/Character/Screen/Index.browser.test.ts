@@ -1,6 +1,6 @@
 import type { CharacterPackReader } from "#src/models/character/CharacterPackReader";
 
-import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth.test";
+import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth";
 import { props, twoSetsProps } from "#src/components/Character/Screen/Index.fixture";
 import CharacterScreenContainer from "#src/components/Character/Screen/Index.vue";
 import CharacterTerms from "#src/components/Character/Terms/Index.vue";

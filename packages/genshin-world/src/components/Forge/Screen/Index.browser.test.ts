@@ -1,6 +1,6 @@
 import type { AchievementEvent } from "#src/models/achievement/AchievementEvent";
 
-import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth.test";
+import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth";
 import { FORGED_WEAPON_RARITY, props, variants, weaponRecipe } from "#src/components/Forge/Screen/Index.fixture";
 import ForgeScreenContainer from "#src/components/Forge/Screen/Index.vue";
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";

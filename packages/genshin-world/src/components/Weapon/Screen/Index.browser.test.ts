@@ -1,7 +1,7 @@
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { Wallet } from "#src/models/inventory/Wallet";
 
-import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth.test";
+import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth";
 import {
   atCapWeapon,
   COPY_ENTRY_ID,
