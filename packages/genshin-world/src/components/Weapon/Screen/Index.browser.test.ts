@@ -1,6 +1,7 @@
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { Wallet } from "#src/models/inventory/Wallet";
 
+import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth.test";
 import {
   atCapWeapon,
   COPY_ENTRY_ID,
@@ -80,10 +81,7 @@ describe("weaponScreen", () => {
 
     const { container } = await render(WeaponScreenContainer, { props });
 
-    const rightmostEdge = Math.max(
-      ...Array.from(container.querySelectorAll("*"), (element) => element.getBoundingClientRect().right),
-    );
-    expect(rightmostEdge).toBeLessThanOrEqual(window.innerWidth);
+    expectWithinWindowWidth(container);
   });
 
   // The tabs the weapon screen offers in the reader's game language: Enhance, Refine, and Ascend at the level cap

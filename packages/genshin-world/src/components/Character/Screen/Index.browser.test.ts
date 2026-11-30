@@ -1,5 +1,6 @@
 import type { CharacterPackReader } from "#src/models/character/CharacterPackReader";
 
+import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth.test";
 import { props, twoSetsProps } from "#src/components/Character/Screen/Index.fixture";
 import CharacterScreenContainer from "#src/components/Character/Screen/Index.vue";
 import CharacterTerms from "#src/components/Character/Terms/Index.vue";
@@ -16,10 +17,7 @@ describe("characterScreen", () => {
 
     const { container } = await render(CharacterScreenContainer, { props });
 
-    const rightmostEdge = Math.max(
-      ...Array.from(container.querySelectorAll("*"), (element) => element.getBoundingClientRect().right),
-    );
-    expect(rightmostEdge).toBeLessThanOrEqual(window.innerWidth);
+    expectWithinWindowWidth(container);
   });
 
   // Two pieces each of two sets: both sets' names draw above their bonuses, not only the first set's name

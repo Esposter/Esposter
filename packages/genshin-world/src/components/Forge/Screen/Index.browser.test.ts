@@ -1,5 +1,6 @@
 import type { AchievementEvent } from "#src/models/achievement/AchievementEvent";
 
+import { expectWithinWindowWidth } from "#parity/expectWithinWindowWidth.test";
 import { FORGED_WEAPON_RARITY, props, variants, weaponRecipe } from "#src/components/Forge/Screen/Index.fixture";
 import ForgeScreenContainer from "#src/components/Forge/Screen/Index.vue";
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
@@ -31,10 +32,7 @@ describe("forgeScreen", () => {
 
     const { container } = await render(ForgeScreenContainer, { props });
 
-    const rightmostEdge = Math.max(
-      ...Array.from(container.querySelectorAll("*"), (element) => element.getBoundingClientRect().right),
-    );
-    expect(rightmostEdge).toBeLessThanOrEqual(window.innerWidth);
+    expectWithinWindowWidth(container);
   });
 
   // The Enhancement Ore past the day's forge points, its refusal line in place of the Start button
