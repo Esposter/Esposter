@@ -17,12 +17,6 @@ const props = defineProps<Props>();
 const percent = (value: number) => `${(value / REEL_BAR_MAX) * 100}%`;
 // The line's words before its count, which the reel that genshin-fishing owns fills and this panel does not draw
 const getChallengeWords = (key: GameTextKey) => getGameTextWords(props.gameText[key]);
-const challengeTextKeys = [
-  GameTextKey.MoonfinChallengeTitle,
-  GameTextKey.MoonfinChallengeCaught,
-  GameTextKey.MoonfinChallengeTensionTime,
-  GameTextKey.AbandonChallenge,
-];
 </script>
 
 <template>
@@ -44,7 +38,15 @@ const challengeTextKeys = [
         />
       </svg>
       <div class="fishing-challenge">
-        <p v-for="textKey in challengeTextKeys" :key="textKey">{{ getChallengeWords(textKey) }}</p>
+        <p
+          v-for="textKey in [
+            GameTextKey.MoonfinChallengeTitle,
+            GameTextKey.MoonfinChallengeCaught,
+            GameTextKey.MoonfinChallengeTensionTime,
+            GameTextKey.AbandonChallenge,
+          ]"
+          :key="textKey"
+        >{{ getChallengeWords(textKey) }}</p>
       </div>
     </template>
   </GameScreen>
