@@ -89,16 +89,15 @@ const profile = useTemplateRef("profile");
 const quitGame = useTemplateRef("quitGame");
 // The World Level dialog opens over the menu from the info icon beside the World Level, and closes back to it; the menu
 // Behind it is inert until it closes, so focus stays in the dialog
+// The info button is inert until the menu is patched, so the focus goes back to it on the tick after the dialog closes
 const isWorldLevelDialogOpen = ref(false);
 // The namecard picker opens over the menu and changes the namecard the profile shows, closing back to the menu
 const isNamecardDialogOpen = ref(false);
 // The birthday is set once from its dialog, which closes back to the menu, and the row shows the date after that
 const isBirthdayDialogOpen = ref(false);
-// The info button is inert until the menu is patched, so the focus goes back to it on the tick after the dialog closes
 // Quit Game opens the quit prompt over the menu, which stays behind it dimmed and inert
 // Cancel closes the prompt back to the menu, and Confirm leaves through the quit event
-// The Quit Game button is inert until the menu is patched, so the focus goes back to it on the tick after the prompt
-// Closes
+// The Quit Game button is inert until the menu is patched, so focus returns to it on the tick after the prompt closes
 const isExitPrompted = ref(false);
 // Back plays the menu's closing before it closes the world, the side bar and the panel fading out as they came in
 const isClosing = ref(false);
