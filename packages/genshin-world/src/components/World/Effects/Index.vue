@@ -81,7 +81,7 @@ useRafFn(() => {
 }
 
 /* Provisional: the spark and the flash are one disc that grows and fades, each with its own size and glow,
-until task 1.1 measures them off the held world attacks capture */
+until the effects change's task 2.4 measures them off the held world attacks capture */
 .spark,
 .flash {
   border-radius: 50%;
@@ -111,8 +111,8 @@ It does not fade: it leaves the screen as it arrives */
   transform: translate(-50%, -50%);
 }
 
-/* Provisional: the number's size, its rise and its fade, until task 1.1 measures them off the held world attacks
-capture. The number is set in the interface's own type */
+/* Provisional: the number's size, its rise and its fade, until the effects change's task 2.4 measures them off the held
+world attacks capture. The number is set in the interface's own type */
 .damage {
   color: #fff;
   font-family: v-bind(GAME_FONT_FAMILY);
