@@ -4,19 +4,19 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4221967 | 4123.0 |
-| genshin-world              | **/*.d.ts                     | 2813639 | 2747.7 |
+| genshin-world              | **/*.js                       | 4223852 | 4124.9 |
+| genshin-world              | **/*.d.ts                     | 2813568 | 2747.6 |
 | @esposter/db               | **/*.js                       |  830259 |  810.8 |
 | genshin-text               | **/*.js                       |  625628 |  611.0 |
 | genshin-engine             | **/*.js                       |  358763 |  350.4 |
 | genshin-interface          | **/*.d.ts                     |  336589 |  328.7 |
-| genshin-world              | index.d.ts                    |  284888 |  278.2 |
-| genshin-world              | style.css                     |  276245 |  269.8 |
+| genshin-world              | index.d.ts                    |  284747 |  278.1 |
+| genshin-world              | style.css                     |  276249 |  269.8 |
 | genshin-interface          | **/*.js                       |  268427 |  262.1 |
-| @esposter/db-schema        | **/*.js                       |  246828 |  241.0 |
+| @esposter/db-schema        | **/*.js                       |  246906 |  241.1 |
 | vue-phaserjs               | **/*.d.ts                     |  240503 |  234.9 |
-| genshin-world              | index.js                      |  234004 |  228.5 |
-| genshin-interface          | style.css                     |  194815 |  190.2 |
+| genshin-world              | index.js                      |  234011 |  228.5 |
+| genshin-interface          | style.css                     |  194907 |  190.3 |
 | genshin-engine             | **/*.d.ts                     |  134363 |  131.2 |
 | @esposter/shared           | **/*.js                       |  133198 |  130.1 |
 | math-expression-compiler   | **/*.js                       |  111976 |  109.4 |
@@ -32,7 +32,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | index.d.ts                    |   55274 |   54.0 |
 | nuxt-security-module       | **/*.js                       |   50992 |   49.8 |
 | vue-block-editor-headless  | **/*.d.ts                     |   48859 |   47.7 |
-| @esposter/db-schema        | index.js                      |   44945 |   43.9 |
+| @esposter/db-schema        | index.js                      |   44983 |   43.9 |
 | math-expression-compiler   | **/*.d.ts                     |   44485 |   43.4 |
 | genshin-engine             | index.js                      |   40066 |   39.1 |
 | genshin-text               | **/*.d.ts                     |   39254 |   38.3 |
@@ -63,8 +63,8 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-phaserjs               | index.js                      |   14816 |   14.5 |
 | genshin-interface          | index.js                      |   14781 |   14.4 |
 | mjml-blocks                | index.d.ts                    |   14642 |   14.3 |
-| genshin-world              | definitions.js                |   14575 |   14.2 |
-| genshin-world              | definitions.d.ts              |   14574 |   14.2 |
+| genshin-world              | definitions.js                |   14582 |   14.2 |
+| genshin-world              | definitions.d.ts              |   14581 |   14.2 |
 | grid-engine-headless       | **/*.js                       |   14219 |   13.9 |
 | nuxt-security-module       | **/*.d.ts                     |   13142 |   12.8 |
 | survey-expression          | index.js                      |   13119 |   12.8 |
@@ -188,4 +188,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 183 files, 13261306 bytes, 12950.5 KiB, 12.65 MiB
+**Total:** 183 files, 13263212 bytes, 12952.4 KiB, 12.65 MiB
