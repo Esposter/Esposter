@@ -45,6 +45,6 @@ export const applyGcgDamage = (
   settleGcgDefeats(duel, standingBefore);
   if (hit && shieldBefore > 0 && hit.shield === 0)
     notifyGcgShieldDepleted(duel, targetSideIndex, hit, rule, applyGcgDamage);
-  for (const sideIndex of duel.sides.keys()) pruneGcgZoneCards(duel, sideIndex);
+  pruneGcgZoneCards(duel);
   return dealt;
 };

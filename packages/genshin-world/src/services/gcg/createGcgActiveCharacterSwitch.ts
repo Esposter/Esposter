@@ -34,5 +34,5 @@ export const createGcgActiveCharacterSwitch =
         ?.onSwitch?.({ characterIndex: attachedIndex, duel, sideIndex }, zoneCard);
       if (damage) applyDamage(duel, sideIndex, damage, duel.rule);
     }
-    for (const prunedSideIndex of duel.sides.keys()) pruneGcgZoneCards(duel, prunedSideIndex);
+    pruneGcgZoneCards(duel);
   };

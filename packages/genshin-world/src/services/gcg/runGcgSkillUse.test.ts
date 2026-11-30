@@ -72,11 +72,7 @@ describe(runGcgSkillUse, () => {
 
   // A duel of the Oceanid deck against the tutorial deck, both sides prepared and rolled.
   // The first side holds the given dice.
-  const openDuel = async (dice: Element[]): Promise<GcgDuel> => {
-    const duel = await openGcgDuel([OCEANID_DECK_ID, TUTORIAL_DECK_ID], SEED);
-    takeOne(duel.sides, 0).dice = dice;
-    return duel;
-  };
+  const openDuel = (dice: Element[]): Promise<GcgDuel> => openGcgDuel([OCEANID_DECK_ID, TUTORIAL_DECK_ID], SEED, dice);
 
   afterEach(() => {
     vi.restoreAllMocks();

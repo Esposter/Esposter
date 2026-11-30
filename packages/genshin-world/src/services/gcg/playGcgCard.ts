@@ -1,20 +1,16 @@
-import type { GcgCard } from "#src/models/gcg/GcgCard";
-import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgPlayChoice } from "#src/models/gcg/GcgPlayChoice";
-import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
-import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
-import { GCG_EQUIPMENT_CARD_KINDS, GCG_SUPPORT_LIMIT } from "#src/services/gcg/constants";
-import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
+import { checkCanPlaceGcgCard } from "#src/services/gcg/checkCanPlaceGcgCard";
 import { listGcgFieldCards } from "#src/services/gcg/effects/listGcgFieldCards";
 import { notifyGcgSummonsDisappeared } from "#src/services/gcg/effects/notifyGcgSummonsDisappeared";
 import { getGcgActingRefusal } from "#src/services/gcg/getGcgActingRefusal";
 import { passGcgTurn } from "#src/services/gcg/passGcgTurn";
 import { payGcgSubjectCost } from "#src/services/gcg/payGcgSubjectCost";
+import { placeGcgCard } from "#src/services/gcg/placeGcgCard";
 import { pruneGcgZoneCards } from "#src/services/gcg/pruneGcgZoneCards";
 import { runGcgSkillUse } from "#src/services/gcg/runGcgSkillUse";
 import { switchGcgActiveCharacter } from "#src/services/gcg/switchGcgActiveCharacter";
@@ -57,32 +53,6 @@ export const playGcgCard = (
   const skill = module.skillOnPlay?.(context, targetIndex);
   if (skill) runGcgSkillUse(context, skill);
   if (module.isCombatAction) passGcgTurn(duel, sideIndex);
-  for (const pruneSideIndex of duel.sides.keys()) pruneGcgZoneCards(duel, pruneSideIndex);
+  pruneGcgZoneCards(duel);
   return GcgActionResult.Done;
-};
-
-// Whether a card's zone has room for it and its target takes it: a support zone of its size, one card of each equipment
-// Kind a character holds, and a target for equipment alone
-const checkCanPlaceGcgCard = (side: GcgSideState, card: GcgCard, targetIndex: number | undefined): boolean => {
-  if (card.kind === GcgCardKind.Support) return side.supports.length < GCG_SUPPORT_LIMIT;
-  if (!checkIsGcgEquipment(card)) return true;
-  const target = targetIndex === undefined ? undefined : side.characters.at(targetIndex);
-  return (
-    target !== undefined &&
-    !target.equipments.some((zoneCard) => side.cards.find(({ id }) => id === zoneCard.cardId)?.kind === card.kind)
-  );
-};
-
-const checkIsGcgEquipment = (card: GcgCard): boolean => GCG_EQUIPMENT_CARD_KINDS.has(card.kind);
-
-// Puts a played card where its kind keeps it: a support in the support zone, equipment on the target, an event nowhere
-const placeGcgCard = (
-  side: GcgSideState,
-  card: GcgCard,
-  targetIndex: number | undefined,
-  module: GcgCardModule,
-): void => {
-  if (card.kind === GcgCardKind.Support) side.supports.push(createGcgZoneCard(card.id, module));
-  else if (checkIsGcgEquipment(card) && targetIndex !== undefined)
-    takeOne(side.characters, targetIndex).equipments.push(createGcgZoneCard(card.id, module));
 };

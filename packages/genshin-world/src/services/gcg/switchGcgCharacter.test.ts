@@ -20,11 +20,7 @@ describe(switchGcgCharacter, () => {
 
   // A duel of two copies of the player's deck, both sides prepared and rolled.
   // The first side to act holds the given dice.
-  const openDuel = async (dice: Element[]): Promise<GcgDuel> => {
-    const duel = await openGcgDuel([PLAYER_DECK_ID, PLAYER_DECK_ID], SEED);
-    takeOne(duel.sides, 0).dice = dice;
-    return duel;
-  };
+  const openDuel = (dice: Element[]): Promise<GcgDuel> => openGcgDuel([PLAYER_DECK_ID, PLAYER_DECK_ID], SEED, dice);
 
   test("should let a switch cost no die under Dawn Winery, and Icicle deal 2 Cryo DMG after it", async () => {
     expect.hasAssertions();

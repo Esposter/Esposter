@@ -7,10 +7,11 @@ import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
-import { findGcgZoneCardOwner } from "#src/services/gcg/effects/findGcgZoneCardOwner";
 import { listGcgFieldCards } from "#src/services/gcg/effects/listGcgFieldCards";
 import { reduceGcgCosts } from "#src/services/gcg/effects/reduceGcgCosts";
 import { surchargeGcgCosts } from "#src/services/gcg/effects/surchargeGcgCosts";
+import { getGcgCardContext } from "#src/services/gcg/getGcgCardContext";
+import { listGcgCostCards } from "#src/services/gcg/listGcgCostCards";
 import { payGcgCost } from "#src/services/gcg/payGcgCost";
 import { takeOne } from "@esposter/shared";
 
@@ -75,19 +76,3 @@ export const payGcgSubjectCost = (
     );
   return GcgActionResult.Done;
 };
-
-// The cards a cost's reductions are read from: the field of the character paying, then every other character's
-// Equipments And statuses, since a side-wide card reduces a cost whoever pays it (a switch's incoming character among
-// Them). A card that Reduces only its own holder's costs checks that the holder is the active character, the one paying
-const listGcgCostCards = (side: GcgSideState, characterIndex: number): GcgZoneCard[] => [
-  ...listGcgFieldCards(side, characterIndex),
-  ...side.characters.flatMap((character, index) =>
-    index === characterIndex ? [] : [...character.equipments, ...character.statuses],
-  ),
-];
-
-// The context a card's reduction is read in, naming the character the card is attached to when it is one's
-const getGcgCardContext = (context: GcgEffectContext, side: GcgSideState, zoneCard: GcgZoneCard): GcgEffectContext => ({
-  ...context,
-  characterIndex: findGcgZoneCardOwner(side.characters, zoneCard),
-});

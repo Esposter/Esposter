@@ -51,6 +51,6 @@ export const runGcgSkillUse = (baseContext: GcgEffectContext, skill: GcgSkill): 
   for (const passive of user?.character.skills ?? [])
     if (passive.kind === GcgSkillKind.Passive)
       GcgEffectNameSkillModuleMap.get(passive.effect)?.afterSkillUsed?.(context);
-  for (const sideIndex of context.duel.sides.keys()) pruneGcgZoneCards(context.duel, sideIndex);
+  pruneGcgZoneCards(context.duel);
   return true;
 };

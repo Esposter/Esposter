@@ -25,6 +25,6 @@ export const applyGcgStandbyPiercing = (
   );
   pierceGcgCharacters(duel, sourceSideIndex, standbyCharacters, value, dealt, skill);
   settleGcgDefeats(duel, standingBefore);
-  for (const sideIndex of duel.sides.keys()) pruneGcgZoneCards(duel, sideIndex);
+  pruneGcgZoneCards(duel);
   return dealt;
 };

@@ -1,34 +1,18 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
-import type { GcgSideState } from "#src/models/gcg/GcgSideState";
-import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
 
+import { checkIsGcgZoneCardSpent } from "#src/services/gcg/checkIsGcgZoneCardSpent";
 import { notifyGcgSummonsDisappeared } from "#src/services/gcg/effects/notifyGcgSummonsDisappeared";
+import { filterGcgSideCards } from "#src/services/gcg/filterGcgSideCards";
 import { takeOne } from "@esposter/shared";
 
 // Takes off a side's field the cards whose usages or rounds have run out, then the cards their modules report as spent.
 // Each summon that goes this way tells the side's supports that it disappeared, once for each summon.
-export const pruneGcgZoneCards = (duel: GcgDuel, sideIndex: number): void => {
-  const side = takeOne(duel.sides, sideIndex);
-  const summonsBefore = [...side.summons];
-  filterGcgSideCards(side, (zoneCard) => !checkIsGcgZoneCardSpent(zoneCard, duel.cardModules));
-  filterGcgSideCards(side, (zoneCard) => !duel.cardModules.get(zoneCard.cardId)?.checkIsSpent?.(side, zoneCard));
-  notifyGcgSummonsDisappeared(duel, sideIndex, summonsBefore);
-};
-
-const filterGcgSideCards = (side: GcgSideState, keep: (zoneCard: GcgZoneCard) => boolean): void => {
-  side.supports = side.supports.filter((zoneCard) => keep(zoneCard));
-  side.summons = side.summons.filter((zoneCard) => keep(zoneCard));
-  side.onstages = side.onstages.filter((zoneCard) => keep(zoneCard));
-  for (const character of side.characters) {
-    character.equipments = character.equipments.filter((zoneCard) => keep(zoneCard));
-    character.statuses = character.statuses.filter((zoneCard) => keep(zoneCard));
+export const pruneGcgZoneCards = (duel: GcgDuel): void => {
+  for (const sideIndex of duel.sides.keys()) {
+    const side = takeOne(duel.sides, sideIndex);
+    const summonsBefore = [...side.summons];
+    filterGcgSideCards(side, (zoneCard) => !checkIsGcgZoneCardSpent(zoneCard, duel.cardModules));
+    filterGcgSideCards(side, (zoneCard) => !duel.cardModules.get(zoneCard.cardId)?.checkIsSpent?.(side, zoneCard));
+    notifyGcgSummonsDisappeared(duel, sideIndex, summonsBefore);
   }
-};
-
-const checkIsGcgZoneCardSpent = (zoneCard: GcgZoneCard, cardModules: GcgDuel["cardModules"]): boolean => {
-  const module = cardModules.get(zoneCard.cardId);
-  return (
-    (module?.initialUsages !== undefined && zoneCard.usages <= 0) ||
-    (module?.initialRounds !== undefined && zoneCard.rounds <= 0)
-  );
 };

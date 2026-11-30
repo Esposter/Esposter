@@ -23,5 +23,5 @@ export const runGcgActionPhase = (duel: GcgDuel): void => {
   for (const { sideIndex, zoneCards } of fieldCards)
     for (const zoneCard of zoneCards)
       GcgCardIdModuleMap.get(zoneCard.cardId)?.onActionPhase?.({ duel, sideIndex }, zoneCard);
-  for (const sideIndex of duel.sides.keys()) pruneGcgZoneCards(duel, sideIndex);
+  pruneGcgZoneCards(duel);
 };

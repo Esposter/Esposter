@@ -21,11 +21,8 @@ describe("the tutorial deck's cards and skills", () => {
 
   // A duel of two copies of the tutorial deck, both sides prepared and rolled.
   // The first side is the one acting, with the given dice on its side.
-  const openTutorialDuel = async (dice: (Element | GcgDieFace)[]): Promise<GcgDuel> => {
-    const duel = await openGcgDuel([TUTORIAL_DECK_ID, TUTORIAL_DECK_ID], SEED);
-    takeOne(duel.sides, 0).dice = dice;
-    return duel;
-  };
+  const openTutorialDuel = (dice: (Element | GcgDieFace)[]): Promise<GcgDuel> =>
+    openGcgDuel([TUTORIAL_DECK_ID, TUTORIAL_DECK_ID], SEED, dice);
 
   test("should let Dawn deal 8 Pyro DMG for its four dice and three energy, and give Diluc Pyro Infusion", async () => {
     expect.hasAssertions();
