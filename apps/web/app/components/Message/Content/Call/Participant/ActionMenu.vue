@@ -28,12 +28,12 @@ const actionItems = computed(() =>
 </script>
 
 <template>
-  <UiPopover :label="`Options for ${participant.name}`" :variant px-0>
+  <UiPopover :label="`Options for ${participant.name}`" :variant width="16rem" px-0>
     <template #trigger>
       <slot name="trigger"><UiIcon :meaning="UiIconMeaning.More" /></slot>
     </template>
     <template #default="{ close }">
-      <div w="[min(16rem,80dvw)]" flex flex-col gap-2>
+      <div flex flex-col gap-2>
         <MessageContentCallParticipantVolumeSlider v-if="isInCall" :participant-id="participant.id" />
         <UiList
           v-if="actionItems.length > 0"

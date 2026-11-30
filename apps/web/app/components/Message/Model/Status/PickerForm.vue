@@ -42,7 +42,7 @@ const save = () => {
 </script>
 
 <template>
-  <div w="[min(20rem,80dvw)]" flex flex-col gap-3>
+  <div flex flex-col gap-3>
     <h2 ui-heading>Set status</h2>
     <!-- Picking the status already chosen saves at once, so setting only a status is one click -->
     <UiList

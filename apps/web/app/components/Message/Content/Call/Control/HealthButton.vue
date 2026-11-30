@@ -28,7 +28,7 @@ const deviceRows = computed(() => [
 </script>
 
 <template>
-  <UiPopover :label="`${connectionStateMetadata.title} - ${connectionQualityMetadata.title}`" px-0>
+  <UiPopover :label="`${connectionStateMetadata.title} - ${connectionQualityMetadata.title}`" width="20rem" px-0>
     <template #trigger>
       <span
         :class="connectionQualityMetadata.icon"
@@ -36,7 +36,7 @@ const deviceRows = computed(() => [
         size-6
       />
     </template>
-    <div w="[min(20rem,80dvw)]" flex flex-col>
+    <div flex flex-col>
       <p text-sm text-muted px-2>Health</p>
       <div v-for="{ icon, label, status, title } of healthRows" :key="label" ui-row>
         <UiItemContent :description="title" :icon :title="label">

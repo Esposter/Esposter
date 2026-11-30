@@ -34,12 +34,12 @@ const isLeaveOpen = ref(false);
       <span text-heading-color truncate>{{ directMessageName }}</span>
     </div>
     <div flex shrink-0 gap-1 items-center>
-      <UiPopover :label="`Participants: ${participants.length}`" :variant="UiButtonVariant.Quiet">
+      <UiPopover :label="`Participants: ${participants.length}`" :variant="UiButtonVariant.Quiet" width="18rem">
         <template #trigger>
           <UiIcon :meaning="UiIconMeaning.Members" />
           {{ participants.length }}
         </template>
-        <div w="[min(18rem,80dvw)]" flex flex-col>
+        <div flex flex-col>
           <p text-muted>Participants</p>
           <MessageContentHeaderDirectMessageParticipant
             v-for="participant of participants"

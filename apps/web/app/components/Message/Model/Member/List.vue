@@ -132,6 +132,7 @@ const getContextMenuItems = (userId: string): Item[] => {
         :anchor="profileAnchor"
         :label="profileMember?.displayName ?? ''"
         :position-area="LEFT_SPAN_BOTTOM_POSITION_AREA"
+        width="18rem"
       >
         <MessageModelUserProfileCard v-if="profileMember" :user="profileMember" @open:dialog="openDialog($event)" />
       </UiPopover>

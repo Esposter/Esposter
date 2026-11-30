@@ -29,7 +29,7 @@ const displayPrice = computed(() => formatNumberLong(price));
 </script>
 
 <template>
-  <div w="[min(20rem,80dvw)]" flex flex-col gap-3>
+  <div flex flex-col gap-3>
     <header flex gap-2 items-center>
       <NuxtImg
         :="omitUndefined({ src: type === Target.Building ? MenuIconMap[id] : UpgradeIconMap[id] })"

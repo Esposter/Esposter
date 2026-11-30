@@ -15,11 +15,11 @@ const { deviceSections, isMenuOpen } = useCallDeviceSettings([
 </script>
 
 <template>
-  <UiPopover v-model:is-open="isMenuOpen" label="Audio Settings" :variant="UiButtonVariant.Quiet" px-0>
+  <UiPopover v-model:is-open="isMenuOpen" label="Audio Settings" :variant="UiButtonVariant.Quiet" width="20rem" px-0>
     <template #trigger>
       <UiIcon :meaning="UiIconMeaning.Dropdown" rotate-180 />
     </template>
-    <div w="[min(20rem,80dvw)]" flex flex-col gap-2>
+    <div flex flex-col gap-2>
       <MessageContentCallDeviceSectionList
         :sections="deviceSections"
         @select="(kind, deviceId) => setActiveDevice(kind, deviceId)"

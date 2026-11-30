@@ -14,13 +14,18 @@ const roomParticipantMap = useCallRoomParticipantMap();
 
 <!-- The room's call from its header: who is in it and leaving it while the reader is, starting one otherwise -->
 <template>
-  <UiPopover v-if="isInCall" :label="`Call participants: ${roomParticipantMap.size}`" :variant="UiButtonVariant.Quiet">
+  <UiPopover
+    v-if="isInCall"
+    :label="`Call participants: ${roomParticipantMap.size}`"
+    :variant="UiButtonVariant.Quiet"
+    width="16rem"
+  >
     <template #trigger>
       <UiIcon text-success :meaning="UiIconMeaning.Call" />
       <span text-success>{{ roomParticipantMap.size }}</span>
     </template>
     <template #default="{ close }">
-      <div w="[min(16rem,80dvw)]" flex flex-col>
+      <div flex flex-col>
         <p text-sm text-muted>In call</p>
         <div v-for="{ id, image, isMuted, name } of roomParticipantMap.values()" :key="id" ui-row>
           <UiItemContent :image="image ?? undefined" :title="name">

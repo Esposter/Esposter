@@ -51,7 +51,7 @@ const open = (id: string) => {
       <span v-if="item.amount" ui-title>{{ item.amount }}</span>
     </template>
   </UiList>
-  <UiPopover v-model:is-open="isOpen" :anchor :label="selectedId" :position-area>
+  <UiPopover v-model:is-open="isOpen" :anchor :label="selectedId" :position-area width="20rem">
     <slot v-if="selectedItem" :item="selectedItem" name="detail" />
   </UiPopover>
 </template>

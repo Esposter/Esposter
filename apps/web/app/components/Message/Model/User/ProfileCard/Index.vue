@@ -49,7 +49,7 @@ if (currentRoomId.value)
 </script>
 
 <template>
-  <div w="[min(18rem,80dvw)]" flex flex-col gap-3>
+  <div flex flex-col gap-3>
     <div flex gap-2 items-start>
       <MessageModelMemberStatusAvatar :id="user.id" :image="user.image" :name="user.displayName" is-large />
       <div flex-1 />

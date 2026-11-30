@@ -20,6 +20,7 @@ if (session.value) await readNotifications();
     :label="unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'"
     :position-area="DOCK_POPOVER_POSITION_AREA"
     :variant="UiButtonVariant.Quiet"
+    width="30rem"
     px-0
     size-10
     relative
@@ -31,7 +32,7 @@ if (session.value) await readNotifications();
       <UiIcon :meaning="UiIconMeaning.Notifications" />
       <UiBadge v-if="unreadCount > 0" :count="unreadCount" right-0 top-0 absolute />
     </template>
-    <div w="[min(30rem,80dvw)]" flex gap-2 items-center>
+    <div flex gap-2 items-center>
       <h2 flex-1 ui-heading>Notifications</h2>
       <UiButton v-if="displayNotifications.length > 0" :variant="UiButtonVariant.Quiet" @click="dismissNotifications()">
         Dismiss all

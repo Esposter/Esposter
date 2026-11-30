@@ -13,6 +13,7 @@ const isOpen = ref(false);
     label="Set status"
     :position-area="STATUS_PICKER_POSITION_AREA"
     :variant="UiButtonVariant.Quiet"
+    width="20rem"
     px-0
   >
     <template #trigger><slot /></template>

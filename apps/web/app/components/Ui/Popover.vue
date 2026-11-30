@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
+import type { CSSProperties } from "vue";
 
 import { POPOVER_POSITION_AREA, POPOVER_POSITION_TRY } from "#src/services/ui/constants";
 import { usePopover } from "@vuetify/v0";
@@ -16,6 +17,8 @@ interface Props {
   label: string;
   positionArea?: string | undefined;
   variant?: UiButtonVariant | undefined;
+  // The width the panel's content is held to, a rem length and never wider than four-fifths of the screen
+  width?: string | undefined;
 }
 // A trigger and the panel it opens: a menu's shape for content that is not a list of actions, such as links grouped
 // Under headings. What a call site passes goes to the trigger, which opens the panel natively through its popover
@@ -32,7 +35,11 @@ defineSlots<{
 }>();
 // Written from outside too, so a shortcut elsewhere on the page can open the panel
 const isOpenModel = defineModel<boolean>("isOpen", { default: false });
-const { anchor, positionArea = POPOVER_POSITION_AREA } = defineProps<Props>();
+const { anchor, positionArea = POPOVER_POSITION_AREA, width } = defineProps<Props>();
+// The padding of the panel's body sits outside the width asked for, so the content keeps exactly that width
+const bodyStyles = computed<CSSProperties>(() =>
+  width === undefined ? {} : { boxSizing: "content-box", width: `min(${width}, 80dvw)` },
+);
 const trigger = useTemplateRef("trigger");
 const content = useTemplateRef("content");
 const triggerElement = computed(() => anchor ?? trigger.value?.element);
@@ -126,7 +133,7 @@ defineExpose({ triggerElement });
     ui-popover-motion
     @keydown.esc.prevent.stop="closeToTrigger()"
   >
-    <div max-h="[70dvh]" p-3 ui-region-body ui-lifted>
+    <div max-h="[70dvh]" p-3 ui-region-body ui-lifted :style="bodyStyles">
       <slot :close="closeToTrigger" />
     </div>
     <footer v-if="$slots.footer" ui-region-footer>
