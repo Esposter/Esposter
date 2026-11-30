@@ -1,5 +1,4 @@
-import { MEBIBYTE } from "#src/services/shared/constants";
-import { KIBIBYTE } from "@esposter/shared";
+import { KIBIBYTE, MEBIBYTE } from "@esposter/shared";
 
 // A byte count in the largest binary unit it reaches, one decimal place past the bytes
 export const formatBytes = (bytes: number): string => {

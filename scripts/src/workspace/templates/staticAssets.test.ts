@@ -1,7 +1,8 @@
 import { UNCOMPRESSED_AUDIO_EXTENSIONS } from "#src/services/hostedAssets/constants";
-import { MEBIBYTE, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
+import { MEBIBYTE } from "@esposter/shared";
 import { statSync } from "node:fs";
 import { extname, join } from "node:path";
 import { describe, expect, test } from "vitest";

@@ -2,7 +2,8 @@
    would otherwise infer */
 import type { GcsimStanceNormalAttack } from "#src/models/genshinAssets/kits/gcsim/GcsimStanceNormalAttack";
 
-import { MEBIBYTE, WORLD_DATA_DIRECTORY } from "#src/services/shared/constants";
+import { WORLD_DATA_DIRECTORY } from "#src/services/shared/constants";
+import { MEBIBYTE } from "@esposter/shared";
 import { CACHE_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 

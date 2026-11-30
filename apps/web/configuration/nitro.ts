@@ -12,7 +12,7 @@ import { readdir, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 
-import { MEGABYTE } from "../../../packages/shared/src/services/app/constants.ts";
+import { MEBIBYTE } from "../../../packages/shared/src/services/app/constants.ts";
 
 // The world package's own folder, found through its manifest, which is there before any build
 const genshinWorldDirectory = getDependencyDirectory("genshin-world/package.json");
@@ -60,7 +60,7 @@ export const nitro: NonNullable<NuxtConfig["nitro"]> = {
       );
       for (const { name, sizes } of directorySizes) {
         const size = sizes.reduce((total, fileSize) => total + fileSize, 0);
-        logger.info(`Σ ${name}: ${(size / MEGABYTE).toFixed(2)} MB (${sizes.length} files)`);
+        logger.info(`Σ ${name}: ${(size / MEBIBYTE).toFixed(2)} MB (${sizes.length} files)`);
       }
     },
   },

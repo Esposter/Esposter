@@ -1,5 +1,4 @@
-import { MEBIBYTE } from "#src/services/shared/constants";
-import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { MEBIBYTE, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 
 // The line a transfer ends with: its file count, its bytes in mebibytes, its duration and its throughput
 export const formatTransferSummary = (fileCount: number, bytes: number, milliseconds: number): string => {

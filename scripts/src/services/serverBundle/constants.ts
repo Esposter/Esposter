@@ -1,4 +1,5 @@
-import { APP_DIRECTORY, MEBIBYTE, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { APP_DIRECTORY, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { MEBIBYTE } from "@esposter/shared";
 import { join } from "node:path";
 
 // The directory the app's build writes its server bundle to, the code a Worker runs

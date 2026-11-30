@@ -3,7 +3,8 @@
 import type { ProvenanceSource } from "#src/models/provenance/ProvenanceSource";
 
 import { GAME_EXECUTABLE_PATH, PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";
-import { MEBIBYTE, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { MEBIBYTE } from "@esposter/shared";
 import { GameLanguage, GameLanguageTagMap } from "genshin-text";
 import { GameDataset } from "genshin-world/definitions";
 import { dirname, join } from "node:path";

@@ -1,5 +1,6 @@
 import { getWorktreeName } from "#src/services/genshinParity/shared/getWorktreeName";
-import { MEBIBYTE, NODE_MODULES_FOLDER, PARITY_FOLDER_NAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { NODE_MODULES_FOLDER, PARITY_FOLDER_NAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { MEBIBYTE } from "@esposter/shared";
 import { DATA_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 

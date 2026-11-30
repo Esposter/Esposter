@@ -8,7 +8,7 @@ export const SITE_DESCRIPTION: string = `${SITE_NAME} is a nice and casual place
 // Every runtime realm that formats or budgets bytes reads them from here, `apps/web`'s nuxt config included: it imports
 // This file by its path, since the barrel there drags the whole runtime graph into config evaluation
 export const KIBIBYTE: number = 2 ** 10;
-export const MEGABYTE: number = KIBIBYTE ** 2;
-export const GIBIBYTE: number = MEGABYTE * KIBIBYTE;
+export const MEBIBYTE: number = KIBIBYTE ** 2;
+export const GIBIBYTE: number = MEBIBYTE * KIBIBYTE;
 // The largest file a request may declare, which upload validation and the presigned upload both hold to
-export const MAX_FILE_REQUEST_SIZE: number = 10 * MEGABYTE;
+export const MAX_FILE_REQUEST_SIZE: number = 10 * MEBIBYTE;

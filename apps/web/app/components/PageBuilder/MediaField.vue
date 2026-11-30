@@ -7,7 +7,7 @@ import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useAlertStore } from "#src/store/alert";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { MimeCategory } from "@esposter/db-schema";
-import { getResultAsync, MAX_FILE_REQUEST_SIZE, MEGABYTE } from "@esposter/shared";
+import { getResultAsync, MAX_FILE_REQUEST_SIZE, MEBIBYTE } from "@esposter/shared";
 
 interface Props {
   // The kind of file the field takes: an image or a video
@@ -43,7 +43,7 @@ const uploadFile = useUploadResourceFile(type, () => resourceId);
           return;
         }
         if (file.size > MAX_FILE_REQUEST_SIZE) {
-          createAlert(`Files over ${MAX_FILE_REQUEST_SIZE / MEGABYTE} MB cannot be uploaded`, 'error');
+          createAlert(`Files over ${MAX_FILE_REQUEST_SIZE / MEBIBYTE} MB cannot be uploaded`, 'error');
           return;
         }
 

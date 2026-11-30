@@ -4,7 +4,7 @@ import type { RoomInMessage } from "@esposter/db-schema";
 import { UiTextFieldType } from "#src/models/ui/UiTextFieldType";
 import { UiRules } from "#src/services/ui/UiRules";
 import { MimeCategories } from "@esposter/db-schema";
-import { MAX_FILE_REQUEST_SIZE, MEGABYTE } from "@esposter/shared";
+import { MAX_FILE_REQUEST_SIZE, MEBIBYTE } from "@esposter/shared";
 
 interface Props {
   room: RoomInMessage;
@@ -22,11 +22,11 @@ const {
   isDirty: isAllowedMimeCategoriesDirty,
   settle: settleAllowedMimeCategories,
 } = useStoredDraft(() => room.allowedMimeCategories);
-const maxFileSizeMegabytes = MAX_FILE_REQUEST_SIZE / MEGABYTE;
+const maxFileSizeMegabytes = MAX_FILE_REQUEST_SIZE / MEBIBYTE;
 const maxFileSizeRules = [UiRules.minValue(1), UiRules.maxValue(maxFileSizeMegabytes)];
 // The text the field shows, which its rules judge, so a size the field refuses is judged on what the reader sees
 const maxFileSizeText = computed(() =>
-  editedMaxFileSizeBytes.value ? String(editedMaxFileSizeBytes.value / MEGABYTE) : "",
+  editedMaxFileSizeBytes.value ? String(editedMaxFileSizeBytes.value / MEBIBYTE) : "",
 );
 const isMaxFileSizeValid = computed(() => maxFileSizeRules.every((rule) => rule(maxFileSizeText.value) === true));
 const save = () => {
@@ -53,7 +53,7 @@ const save = () => {
       label="Maximum file size"
       :rules="maxFileSizeRules"
       :type="UiTextFieldType.Number"
-      @update:model-value="editedMaxFileSizeBytes = $event ? Number($event) * MEGABYTE : 0"
+      @update:model-value="editedMaxFileSizeBytes = $event ? Number($event) * MEBIBYTE : 0"
       @focusout="save()"
       @keydown.enter.prevent="save()"
     />

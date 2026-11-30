@@ -8,7 +8,7 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useRoomStore } from "#src/store/message/room/index";
 import { MimeCategory } from "@esposter/db-schema";
-import { MEGABYTE, omitUndefined } from "@esposter/shared";
+import { MEBIBYTE, omitUndefined } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
@@ -16,7 +16,7 @@ import { assert, describe, expect, test } from "vitest";
 
 describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
   const { trpcMsw } = setupMswTrpc();
-  const maxFileSizeBytes = MEGABYTE;
+  const maxFileSizeBytes = MEBIBYTE;
   const room: RoomInMessage = {
     ...createRoom("name"),
     allowedMimeCategories: [MimeCategory.Audio, MimeCategory.Document, MimeCategory.Image, MimeCategory.Video],
@@ -40,7 +40,7 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
     const input = component.get("input");
-    await input.setValue(String(maxFileSizeBytes / MEGABYTE + 1));
+    await input.setValue(String(maxFileSizeBytes / MEBIBYTE + 1));
     await input.trigger("focusout");
     await component.get(`[role="checkbox"][aria-label="${MimeCategory.Audio}"]`).trigger("click");
     await secondSave;
@@ -79,7 +79,7 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
     const component = await mountSuspended(MessageModelRoomSettingsTypeAttachmentsIndex, {
       props: { room: storedRoom },
     });
-    const enteredMegabytes = String(maxFileSizeBytes / MEGABYTE + 1);
+    const enteredMegabytes = String(maxFileSizeBytes / MEBIBYTE + 1);
     const input = component.get("input");
     await input.setValue(enteredMegabytes);
     await input.trigger("focusout");
@@ -109,12 +109,12 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
     const component = await mountSuspended(MessageModelRoomSettingsTypeAttachmentsIndex, { props: { room } });
     await component.setProps({ room: { ...room, allowedMimeCategories: [MimeCategory.Audio] } });
     const input = component.get("input");
-    await input.setValue(String(maxFileSizeBytes / MEGABYTE + 1));
+    await input.setValue(String(maxFileSizeBytes / MEBIBYTE + 1));
     await input.trigger("focusout");
     await saved;
     await flushPromises();
 
-    expect(inputs).toStrictEqual([{ id: room.id, maxFileSizeBytes: maxFileSizeBytes + MEGABYTE }]);
+    expect(inputs).toStrictEqual([{ id: room.id, maxFileSizeBytes: maxFileSizeBytes + MEBIBYTE }]);
   });
 
   test("does not save a max file size the field refuses", async () => {
@@ -127,7 +127,7 @@ describe("messageModelRoomSettingsTypeAttachmentsIndex", () => {
     });
     const component = await mountSuspended(MessageModelRoomSettingsTypeAttachmentsIndex, { props: { room } });
     const input = component.get("input");
-    await input.setValue(String(maxFileSizeBytes / MEGABYTE / 2));
+    await input.setValue(String(maxFileSizeBytes / MEBIBYTE / 2));
     await input.trigger("focusout");
     await flushPromises();
 

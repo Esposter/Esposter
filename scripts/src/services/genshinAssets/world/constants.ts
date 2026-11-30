@@ -3,7 +3,7 @@
 import type { ProvenanceSource } from "#src/models/provenance/ProvenanceSource";
 
 import { PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";
-import { MEBIBYTE } from "#src/services/shared/constants";
+import { MEBIBYTE } from "@esposter/shared";
 import { join } from "node:path";
 
 // The open world's streams: a tile's StreamGen blob and a city area's are named by their path's hash under this folder,

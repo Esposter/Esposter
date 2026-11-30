@@ -1,8 +1,7 @@
 import type { RealtimeKitPreset } from "#src/models/realtimeKit/RealtimeKitPreset";
 
-import { MEBIBYTE } from "#src/services/shared/constants";
 import { CloudflareEnvironment } from "@esposter/db-schema";
-import { SITE_NAME } from "@esposter/shared";
+import { MEBIBYTE, SITE_NAME } from "@esposter/shared";
 
 // The origin each environment's web Worker is served under. The webhook is subscribed under it, at the route the calls
 // Code answers

@@ -1,7 +1,7 @@
 import type { ConvertBuild } from "#src/models/imageStudio/ConvertBuild";
 
 import { formatPercent } from "#src/services/imageStudio/formatPercent";
-import { MEBIBYTE } from "#src/services/shared/constants";
+import { MEBIBYTE } from "@esposter/shared";
 
 // One build's line in the conversion report: its weight width, its size and its largest differences against PyTorch
 export const formatConvertBuild = (build: ConvertBuild): string =>

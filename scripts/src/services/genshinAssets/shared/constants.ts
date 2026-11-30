@@ -26,7 +26,8 @@ import {
   PUBLISH_DIRECTORY_NAME,
   TOOLS_DIRECTORY,
 } from "#src/services/recreation/animeStudio/constants";
-import { MEBIBYTE, PINNED_TOOL_DOWNLOAD_TIMEOUT_MS, WORLD_DATA_DIRECTORY } from "#src/services/shared/constants";
+import { PINNED_TOOL_DOWNLOAD_TIMEOUT_MS, WORLD_DATA_DIRECTORY } from "#src/services/shared/constants";
+import { MEBIBYTE } from "@esposter/shared";
 import { CACHE_ROOT, WINDOWS_ANIMESTUDIO_DIRECTORY } from "@esposter/shared-node/cache";
 import { MUSIC_NOISE_BAND_CENTRES } from "genshin-engine";
 import { GameDataset } from "genshin-world/definitions";

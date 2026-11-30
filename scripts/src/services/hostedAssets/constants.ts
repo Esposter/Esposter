@@ -1,5 +1,5 @@
-import { MEBIBYTE } from "#src/services/shared/constants";
 import { HOSTED_TEXT_EXTENSIONS } from "@esposter/db-schema";
+import { MEBIBYTE } from "@esposter/shared";
 
 // The largest object a publish stores: one request per object, and a bound on what a preload holds in memory. The owner
 // May change the figure, and a file over it is refused before any object is written

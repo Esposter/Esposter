@@ -1,4 +1,4 @@
-import { KIBIBYTE, MEGABYTE } from "@esposter/shared";
+import { KIBIBYTE, MEBIBYTE } from "@esposter/shared";
 
 export const MESSAGE_DISPLAY_NAME = "Esbabbler";
 // An upload grant is its expiry in milliseconds, a separator and a base64url SHA-256 signature (43 characters) —
@@ -18,4 +18,4 @@ export const MAX_ROOM_EMOJI_SIZE_BYTES = 256 * KIBIBYTE;
 // Back off the listing, because a presigned write url cannot bound what is PUT through it.
 // See openspec/specs/esbabbler/calls/virtual-backgrounds/design.md
 export const MAX_CALL_BACKGROUNDS = 5;
-export const MAX_CALL_BACKGROUND_SIZE_BYTES = 2 * MEGABYTE;
+export const MAX_CALL_BACKGROUND_SIZE_BYTES = 2 * MEBIBYTE;

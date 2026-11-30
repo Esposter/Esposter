@@ -4,8 +4,7 @@ import {
   REVIEW_HEARTBEAT_INTERVAL_MS,
   REVIEW_HEARTBEAT_PROCESS_COUNT,
 } from "#src/services/review/constants";
-import { MEBIBYTE } from "#src/services/shared/constants";
-import { getResult, KIBIBYTE, noop } from "@esposter/shared";
+import { getResult, KIBIBYTE, MEBIBYTE, noop } from "@esposter/shared";
 import { execFileSync } from "@esposter/shared-node/child-process";
 import { statfsSync } from "node:fs";
 import { freemem, totalmem } from "node:os";

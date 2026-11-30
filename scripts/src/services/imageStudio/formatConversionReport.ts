@@ -3,7 +3,7 @@ import type { ConvertReport } from "#src/models/imageStudio/ConvertReport";
 import { MAX_RELATIVE_DIFFERENCE } from "#src/services/imageStudio/constants";
 import { formatConvertBuild } from "#src/services/imageStudio/formatConvertBuild";
 import { formatPercent } from "#src/services/imageStudio/formatPercent";
-import { MEBIBYTE } from "#src/services/shared/constants";
+import { MEBIBYTE } from "@esposter/shared";
 
 // The report a conversion prints: the licence, one line per build with its size and its largest differences, then
 // The build that publishing takes, or the bar no build met

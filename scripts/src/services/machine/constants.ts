@@ -1,5 +1,4 @@
-import { MEBIBYTE } from "#src/services/shared/constants";
-import { KIBIBYTE, SITE_NAME } from "@esposter/shared";
+import { KIBIBYTE, MEBIBYTE, SITE_NAME } from "@esposter/shared";
 import { STATE_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 

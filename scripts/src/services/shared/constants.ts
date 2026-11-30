@@ -3,7 +3,7 @@
 import type { Vector } from "#src/models/shared/Vector";
 
 import { LOCKFILE } from "@esposter/configuration/constants";
-import { KIBIBYTE } from "@esposter/shared";
+import { KIBIBYTE, MEBIBYTE } from "@esposter/shared";
 import { findRepositoryRoot } from "@esposter/shared-node/find-repository-root";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -23,8 +23,6 @@ export const REMOTE_QUEUE_REF: `${typeof REMOTE_NAME}/${typeof QUEUE_BRANCH}` = 
 // App's own code to it
 export const APP_PACKAGE_NAME = "@esposter/web";
 export const NPM_REGISTRY_URL = "https://registry.npmjs.org";
-// A mebibyte, as the fleet's transfer line and the parity pack table both count sizes in
-export const MEBIBYTE: number = KIBIBYTE ** 2;
 // What a spawned `git` or `gh` may print: a paginated slurp of a long-lived pull request's comments, a log of
 // Every commit's body, a listing of every tracked file each run to megabytes, and the default buffer throws
 // ENOBUFS rather than truncating — a failure that reads as the tool being broken from the call site.
