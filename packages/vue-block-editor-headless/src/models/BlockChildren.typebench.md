@@ -7,7 +7,6 @@ Compiler: `tsrs@7.1.0-beta.tsrs6`
 
 | case                      | types | instantiations |
 | ------------------------- | ----- | -------------- |
-| PortReturnForSection      | 16    | 31             |
-| PortReturnOverUnion       | 11    | 8              |
-| RecordPortReturnOverUnion | 5     | 7              |
-| SlotsOfUnion              | 3     | 35             |
+| PortReturnForSection      | 10    | 30             |
+| RecordPortReturnOverUnion | 5     | 18             |
+| SlotsOfUnion              | 8     | 35             |

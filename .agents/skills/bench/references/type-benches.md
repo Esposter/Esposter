@@ -9,7 +9,7 @@ A type bench measures the compiler, not the runtime. `pnpm bench:types` (root or
 - `Foo.typebench.ts` sits beside the type it measures, as `packages/vue-block-editor-headless/src/models/BlockChildren.typebench.ts` does for `BlockChildren.ts`.
 - The imports and fixtures sit at the top, defined or imported. Each case is one `export type <CaseName> = <expression>;` over them. Every other top-level statement is the shared header, and a case refers to no other case.
 - The fixture is `packages/shared/src/util/types/TypeBench.fixture.ts`: four levels of objects, arrays, optional and nullable fields, and a `Date`.
-- A mapped type is read down to a leaf in its case (`DeepOmit<…>["members"][number]["profile"]["links"][number]`). The checker resolves a mapped alias's members lazily, so an alias nothing reads counts only its head: `DeepOmit` measured that way counts a few dozen types, and read to the leaf it counts nearly two orders of magnitude more.
+- A mapped type is read down to a leaf in its case (`DeepOmit<…>["members"][number]["profile"]["links"][number]`). The checker resolves a mapped alias's members lazily, so an alias nothing reads counts only its head: `DeepOmit` measured that way counts a few dozen types, and read to the leaf it counts nearly two orders of magnitude more. A bare reference is refused by `no-restricted-syntax` in `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedTypeBenchSyntaxes.ts`.
 
 ## The run
 
@@ -20,8 +20,8 @@ A type bench measures the compiler, not the runtime. `pnpm bench:types` (root or
 
 ## The result
 
-- `pnpm bench:types` measures every case, the programs side by side, and rewrites each `*.typebench.md`; what a type change did to its counts is the diff. It is a tool for the session optimising a type, and nothing checks the committed counts: no test or CI step compares them, so a result is as current as the last session that ran it.
-- The compiler version is written into each file, so a compiler bump shows in the diff of every result.
+- `pnpm bench:types` measures every case, the programs side by side, and rewrites each `*.typebench.md`; what a type change did to its counts is the diff. It is a tool for the session optimising a type, and no test or CI step compares the committed counts, so a result's counts are as current as the last session that ran it.
+- The compiler version is written into each file, so a compiler bump shows in the diff of every result. `scripts/src/benchTypes/typeBenchResults.test.ts` fails a result whose compiler line names an older `tsrs` than the one installed, so a bump without a regeneration cannot land.
 
 ## Code
 
