@@ -14,5 +14,5 @@ export const getNextAreaWeather = (
     areaWeathers.includes(value),
   );
   if (weightedValues.length === 0) return currentWeather;
-  return drawWeightedValue(weightedValues, random);
+  else return drawWeightedValue(weightedValues, random);
 };

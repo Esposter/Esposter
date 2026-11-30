@@ -33,18 +33,17 @@ const findUnpublishedReferences = (
 
 describe("regionData", () => {
   const REGION_DIRECTORY = join(import.meta.dirname, "../../data/regions");
+  // A region file's provenance sidecar sits beside it in the folder and is no region
+  const readRegionFilenames = async (): Promise<string[]> =>
+    (await readdir(REGION_DIRECTORY)).filter((filename) => /^[^.]+\.json$/u.test(filename));
+  const readRegionFile = async (filename: string): Promise<RegionData> =>
+    regionDataSchema.parse(jsonDateParse(await readFile(join(REGION_DIRECTORY, filename), "utf8")));
 
   test("every region file parses against its schema", async () => {
     expect.hasAssertions();
 
-    // A region file's provenance sidecar sits beside it in the folder and is no region
-    const filenames = (await readdir(REGION_DIRECTORY)).filter((filename) => /^[^.]+\.json$/u.test(filename));
-    const regionIds = await Promise.all(
-      filenames.map(async (filename) => {
-        const regionJson: unknown = jsonDateParse(await readFile(join(REGION_DIRECTORY, filename), "utf8"));
-        return regionDataSchema.parse(regionJson).id;
-      }),
-    );
+    const filenames = await readRegionFilenames();
+    const regionIds = await Promise.all(filenames.map(async (filename) => (await readRegionFile(filename)).id));
 
     expect(regionIds).toStrictEqual(filenames.map((filename) => filename.replace(/\.json$/u, "")));
   });
@@ -52,12 +51,10 @@ describe("regionData", () => {
   test("every region's landmarks file holds its jump landmarks, as its data file does", async () => {
     expect.hasAssertions();
 
-    const filenames = (await readdir(REGION_DIRECTORY)).filter((filename) => /^[^.]+\.json$/u.test(filename));
+    const filenames = await readRegionFilenames();
     await Promise.all(
       filenames.map(async (filename) => {
-        const { landmarks } = regionDataSchema.parse(
-          jsonDateParse(await readFile(join(REGION_DIRECTORY, filename), "utf8")),
-        );
+        const { landmarks } = await readRegionFile(filename);
         const landmarksFile = filename.replace(/\.json$/u, REGION_LANDMARKS_SUFFIX);
         const regionLandmarks = regionLandmarksSchema.parse(
           jsonDateParse(await readFile(join(REGION_DIRECTORY, landmarksFile), "utf8")),
@@ -80,14 +77,8 @@ describe("regionData", () => {
     expect(jumpKinds.has(LandmarkKind.Tree)).toBe(false);
   });
 
-  const readRegions = async (): Promise<RegionData[]> => {
-    const filenames = (await readdir(REGION_DIRECTORY)).filter((filename) => /^[^.]+\.json$/u.test(filename));
-    return Promise.all(
-      filenames.map(async (filename) =>
-        regionDataSchema.parse(jsonDateParse(await readFile(join(REGION_DIRECTORY, filename), "utf8"))),
-      ),
-    );
-  };
+  const readRegions = async (): Promise<RegionData[]> =>
+    Promise.all((await readRegionFilenames()).map((filename) => readRegionFile(filename)));
   const PUBLISHED_REFERENCES = [
     {
       name: "camp member's kind",

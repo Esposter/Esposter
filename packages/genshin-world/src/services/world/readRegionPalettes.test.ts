@@ -2,6 +2,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { readMirroredGameDataObject } from "#scripts/gameData/mirror/readMirroredGameDataObject";
 import mondstadtRegionJson from "#src/data/regions/mondstadt.json";
 import snezhnayaRegionJson from "#src/data/regions/snezhnaya.json";
+import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { BuildingKit } from "#src/models/world/BuildingKit";
 import { regionDataSchema } from "#src/models/world/RegionData";
 import { getGameDataRecord } from "#src/services/data/getGameDataRecord";
@@ -14,7 +15,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 const parseHexColour = (hex: string): number => Number.parseInt(hex.slice(1), 16);
 // The Mondstadt palette the mirror holds, as the publish wrote it
 const readMondstadtPalette = async (): Promise<{ stone: { hex: string }; timber: { hex: string } }> => {
-  const key = "regions/mondstadt/palette";
+  const key = GameDataKeys.regions.mondstadt.palette;
   return jsonDateParse(await readMirroredGameDataObject(getGameDataRecord(key)));
 };
 

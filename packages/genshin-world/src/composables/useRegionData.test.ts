@@ -1,8 +1,8 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { useLoop, useTres } from "@tresjs/core";
 import type { GroundPoint } from "genshin-engine";
 
+import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { useRegionData } from "#src/composables/useRegionData";
 import { ChestKind } from "#src/models/chest/ChestKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";
@@ -45,18 +45,6 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
   weathers: [],
 });
 // A region with nothing in it, so the only read a region makes in this test is its chest record
-const createLoadedRegion = (id: string): LoadedRegion => ({
-  enemyCamps: [],
-  goToPlaces: [],
-  id,
-  landmarks: [],
-  outcropPlaces: [],
-  regionPalettes: {},
-  residents: [],
-  rivers: [],
-  waterfalls: [],
-});
-
 describe(useRegionData, () => {
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };

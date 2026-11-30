@@ -27,7 +27,7 @@ describe(readRegionData, () => {
   test("fetches a region again after its read fails", async () => {
     expect.hasAssertions();
 
-    const networkError = new TypeError("network down");
+    const networkError = new Error(" ");
     const fetchMock = vi
       .fn<typeof fetch>(() => Promise.resolve(Response.json(liyueRegionJson)))
       .mockRejectedValueOnce(networkError);

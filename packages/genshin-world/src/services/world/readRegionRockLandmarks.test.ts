@@ -2,14 +2,16 @@ import type { RockRecord } from "#src/models/world/RockRecord";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { readMirroredGameDataObject } from "#scripts/gameData/mirror/readMirroredGameDataObject";
+import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { getGameDataRecord } from "#src/services/data/getGameDataRecord";
-import { readRegionRockLandmarks, toRockLandmarks } from "#src/services/world/readRegionRockLandmarks";
+import { readRegionRockLandmarks } from "#src/services/world/readRegionRockLandmarks";
+import { toRockLandmarks } from "#src/services/world/toRockLandmarks";
 import { jsonDateParse } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 // Inazuma's rocks record as the publish wrote it, read from the mirror the lock names
 const readInazumaRockRecord = async (): Promise<RockRecord> => {
-  const key = "regions/inazuma/rocks";
+  const key = GameDataKeys.regions.inazuma.rocks;
   return jsonDateParse(await readMirroredGameDataObject(getGameDataRecord(key)));
 };
 
