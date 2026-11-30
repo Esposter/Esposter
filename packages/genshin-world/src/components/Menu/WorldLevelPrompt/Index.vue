@@ -32,8 +32,8 @@ onMounted(() => {
 <template>
   <!-- The Change World Level prompt the World Level dialog's button opens over it: the World Level now and the one the
        change sets, the question when it lowers the World Level, and what the change does. Cancel returns to the dialog,
-       and Confirm changes the World Level. The layout is provisional until a recording that shows its choices is measured,
-       which the roadmap's item for the prompt's frame and choices owes (openspec/changes/genshin-roadmap/tasks.md) -->
+       and Confirm changes the World Level. The layout is provisional, as the References sought item The Change World
+       Level prompt's frame and choices (openspec/changes/genshin-roadmap/tasks.md) has yet to measure the layout -->
   <GameScreen
     class="world-level-prompt"
     role="dialog"
