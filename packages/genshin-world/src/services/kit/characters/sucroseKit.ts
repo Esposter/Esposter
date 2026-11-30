@@ -8,6 +8,7 @@ import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/ElementDamageBonusAttributeMap";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -27,8 +28,6 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sucrose/burst.go
 const BURST_OFFSET_METRES = 5;
 const ABSORB_CHECK_OFFSET_METRES = 4;
-// The field lives a tenth of a second past its last tick, so the step that runs it still has it
-const FIELD_LINGER_SECONDS = 0.1;
 // Sucrose's passives and constellations, as gcsim v2.47.2 (MIT) gives them. A1 raises the Elemental Mastery of the
 // Members of the swirled element by 50 for 8 seconds on a Swirl she triggers, and A4 gives the rest of the team 20% of
 // Her Elemental Mastery for 8 seconds on each skill and burst hit. Constellation 2 lengthens the burst by 2 seconds,
@@ -95,7 +94,7 @@ export const createSucroseKitBehaviour = ({
         const absorbBody = createAheadBody(body, ABSORB_CHECK_OFFSET_METRES);
         const isConstellation2 = combatant.constellationCount >= FORBIDDEN_CREATION_CONSTELLATION;
         const durationSeconds = forbiddenCreationSeconds + (isConstellation2 ? FORBIDDEN_CREATION_EXTRA_SECONDS : 0);
-        const secondsRemaining = durationSeconds + burstLastTickMarginSeconds + FIELD_LINGER_SECONDS;
+        const secondsRemaining = durationSeconds + burstLastTickMarginSeconds + SUMMON_LINGER_SECONDS;
         let absorbedElement: Element | undefined;
         const centre = { x: centreBody.position.x, z: centreBody.position.z };
         castKitField(kitEffectState, combatant.characterId, centre, {

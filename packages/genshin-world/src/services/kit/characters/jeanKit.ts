@@ -9,6 +9,7 @@ import { checkIsLionsFangAfter } from "#src/services/kit/characters/jean/checkIs
 import { LIONS_FANG_AFTER_ID } from "#src/services/kit/characters/jean/constants";
 import { createFieldTick } from "#src/services/kit/characters/jean/createFieldTick";
 import { createLionsFangStep } from "#src/services/kit/characters/jean/createLionsFangStep";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -21,9 +22,6 @@ import { takeOne } from "@esposter/shared";
 // 10 regenerations a second apart and gcsim v2.47.2 (MIT) jean/burst.go every 60 frames
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/jean/burst.go
 const DANDELION_FIELD_TICK_INTERVAL_SECONDS = 1;
-// The field and its damage live a tenth of a second past their end, so the step that runs the last tick and lands the
-// Exiting damage still has them
-const DANDELION_FIELD_LINGER_SECONDS = 0.1;
 // Spiraling Tempest, from one constellation, raises Gale Blade's DMG by 40% once it is held over a second, as the
 // Wiki's Constellation page and gcsim v2.47.2 (MIT) jean/cons.go give it, which gcsim's skill.go checks at 60 frames
 // Held https://genshin-impact.fandom.com/wiki/Spiraling_Tempest
@@ -58,7 +56,7 @@ export const createJeanKitBehaviour = ({
   readSeconds,
 }: KitRecordReader): KitBehaviour => {
   const fieldStartSeconds = readSeconds("dandelionFieldStart");
-  const fieldSeconds = readSeconds("dandelionFieldEnd") + DANDELION_FIELD_LINGER_SECONDS;
+  const fieldSeconds = readSeconds("dandelionFieldEnd") + SUMMON_LINGER_SECONDS;
   const fieldRadius = takeOne(kit.elementalBurst.hits).hitArea.radius;
   const fieldDamageHits = readHits("fieldDamage");
   const activationAttackShare = readParameter("activationAttackShare");

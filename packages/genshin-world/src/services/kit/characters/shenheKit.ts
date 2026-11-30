@@ -10,6 +10,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
@@ -40,8 +41,6 @@ const CONSTELLATION_1 = 1;
 // Constellation 2 adds six seconds to the field, as gcsim (MIT) shenhe/burst.go's burstDuration does at 2
 // Constellations
 const CONSTELLATION_2 = 2;
-// The field lives a tenth of a second past its last tick, so the step that runs it still has it
-const FIELD_LINGER_SECONDS = 0.1;
 const CONSTELLATION_2_FIELD_SECONDS = 6;
 // Constellation 4: each trigger of the Icy Quill gives Shenhe a Skyfrost Mantra stack, up to fifty, for sixty seconds,
 // And her Spring Spirit Summoning consumes them all, each adding 5% DMG to its hits, as gcsim (MIT) shenhe's c4 does
@@ -200,7 +199,7 @@ export const createShenheKitBehaviour = ({
           secondsRemaining:
             burstDurationSeconds +
             burstStartSeconds +
-            FIELD_LINGER_SECONDS +
+            SUMMON_LINGER_SECONDS +
             (combatant.constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_FIELD_SECONDS : 0),
           tickIntervalSeconds: fieldTickIntervalSeconds,
         });

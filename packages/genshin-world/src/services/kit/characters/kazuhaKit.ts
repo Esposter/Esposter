@@ -9,6 +9,7 @@ import { addInfusion } from "#src/services/kit/characters/kazuha/addInfusion";
 import { castConstellation2Field } from "#src/services/kit/characters/kazuha/castConstellation2Field";
 import { CONSTELLATION_2 } from "#src/services/kit/characters/kazuha/constants";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -18,10 +19,8 @@ import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
 
 // The Autumn Whirlwind's absorb check takes the first aura of Pyro, Hydro, Electro or Cryo an enemy within its reach
 // Carries, and each tick after it lands its elemental tick in that element just ahead of its Anemo tick, as
-// Gcsim v2.47.2 (MIT) kazuha/burst.go gives it. The check's field lives a tenth of a second past its last check, so the
-// Step that runs it still has it
+// Gcsim v2.47.2 (MIT) kazuha/burst.go gives it, its field lasting past its last check as a summon's does
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kazuha/burst.go
-const ABSORB_FIELD_LINGER_SECONDS = 0.1;
 
 // Measured: gcsim (MIT) kazuha/cons.go, Chihayaburu's and Kazuha Slash's cooldowns each drop by a tenth from
 // Constellation 1, which the table's 360 and 540 frames become 324 and 486 with
@@ -81,7 +80,7 @@ export const createKazuhaKitBehaviour = ({
                 : [hit],
             );
           },
-          secondsRemaining: absorbCheckLastSeconds + ABSORB_FIELD_LINGER_SECONDS,
+          secondsRemaining: absorbCheckLastSeconds + SUMMON_LINGER_SECONDS,
           tickIntervalSeconds: absorbCheckIntervalSeconds,
         });
         if (combatant.constellationCount >= CONSTELLATION_2)
