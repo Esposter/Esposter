@@ -77,8 +77,7 @@ describe("resourceSheetRowTable", () => {
   test("renders a cell through its column's format", async () => {
     expect.hasAssertions();
 
-    const column = createBooleanColumn(name);
-    column.format = BooleanFormat.YesNo;
+    const column = createBooleanColumn(name, BooleanFormat.YesNo);
     await mountWithDataSource(createDataSource([column], [createRow({ [name]: true })]));
 
     expect(getCellTexts()).toStrictEqual(["Yes"]);
@@ -112,8 +111,7 @@ describe("resourceSheetRowTable", () => {
   test("keeps the row whose displayed text matches the search", async () => {
     expect.hasAssertions();
 
-    const column = createBooleanColumn(name);
-    column.format = BooleanFormat.YesNo;
+    const column = createBooleanColumn(name, BooleanFormat.YesNo);
     const rowStore = await mountWithDataSource(
       createDataSource([column], [createRow({ [name]: true }), createRow({ [name]: false })]),
     );

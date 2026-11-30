@@ -16,11 +16,11 @@ describe("resourceSheetRowDeduplicateDialog", () => {
   test("previews each duplicate's cells in their column's format", async () => {
     expect.hasAssertions();
 
-    const column = createBooleanColumn(name);
-    column.format = BooleanFormat.YesNo;
+    const column = createBooleanColumn(name, BooleanFormat.YesNo);
     setupWithDataSource(createDataSource([column], [createRow({ [name]: true }), createRow({ [name]: true })]));
     const wrapper = await mountSuspended(ResourceSheetRowDeduplicateDialog, { props: { modelValue: true } });
 
-    expect(wrapper.findAll("td").map((cell) => cell.text())).toContain("Yes");
+    // The "#" column is the duplicate's position in the sheet, so the second row is 2, and its cell reads Yes
+    expect(wrapper.findAll("td").map((cell) => cell.text())).toStrictEqual(["2", "Yes"]);
   });
 });
