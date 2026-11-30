@@ -9,6 +9,7 @@ import { WeaponType } from "#src/models/weapon/WeaponType";
 import { createCharacter } from "#src/services/character/createCharacter";
 import { CurrencyItemIdMap, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { buyPaimonsBargainsCharacter } from "#src/services/shop/buyPaimonsBargainsCharacter";
+import { MONTHLY_NOW } from "#src/services/shop/constants.test";
 import { CONSTELLATION_COUNT } from "#src/services/wish/constants";
 import { assert, describe, expect, test } from "vitest";
 
@@ -29,9 +30,6 @@ const createCharacterData = (id: number): CharacterData => ({
 describe(buyPaimonsBargainsCharacter, () => {
   const CHARACTER_ID = 2;
   const CHARACTER_PRICE = 5;
-  const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
-  // Forty days past the epoch, a morning in February, after the month's refresh on its first
-  const NOW = EPOCH.add({ hours: 24 * 40 });
   const characterDataMap = new Map([[CHARACTER_ID, createCharacterData(CHARACTER_ID)]]);
   const good: PaimonsBargainsGood = {
     buyLimit: 1,
@@ -46,11 +44,11 @@ describe(buyPaimonsBargainsCharacter, () => {
   test("a character not held joins the roster at level one and its price is taken", () => {
     expect.hasAssertions();
 
-    const result = buyPaimonsBargainsCharacter(wallet, [], [], good, characterDataMap, NOW);
+    const result = buyPaimonsBargainsCharacter(wallet, [], [], good, characterDataMap, MONTHLY_NOW);
 
     expect(result).toStrictEqual({
       characters: [createCharacter(CHARACTER_ID, characterDataMap)],
-      purchases: [{ count: 1, goodsId: good.goodsId, lastPurchasedAt: NOW }],
+      purchases: [{ count: 1, goodsId: good.goodsId, lastPurchasedAt: MONTHLY_NOW }],
       wallet: { ...wallet, [Currency.MasterlessStarglitter]: CHARACTER_PRICE },
     });
   });
@@ -59,7 +57,7 @@ describe(buyPaimonsBargainsCharacter, () => {
     expect.hasAssertions();
 
     const held: Character = { ...createCharacter(CHARACTER_ID, characterDataMap), constellationCount: 2 };
-    const result = buyPaimonsBargainsCharacter(wallet, [held], [], good, characterDataMap, NOW);
+    const result = buyPaimonsBargainsCharacter(wallet, [held], [], good, characterDataMap, MONTHLY_NOW);
 
     expect(result?.characters).toStrictEqual([{ ...held, stellaFortunaCount: 1 }]);
   });
@@ -72,17 +70,17 @@ describe(buyPaimonsBargainsCharacter, () => {
       constellationCount: CONSTELLATION_COUNT,
     };
 
-    expect(buyPaimonsBargainsCharacter(wallet, [held], [], good, characterDataMap, NOW)).toBeUndefined();
+    expect(buyPaimonsBargainsCharacter(wallet, [held], [], good, characterDataMap, MONTHLY_NOW)).toBeUndefined();
   });
 
   test("a character is refused a second time in the same month", () => {
     expect.hasAssertions();
 
-    const first = buyPaimonsBargainsCharacter(wallet, [], [], good, characterDataMap, NOW);
+    const first = buyPaimonsBargainsCharacter(wallet, [], [], good, characterDataMap, MONTHLY_NOW);
 
     assert.exists(first);
     expect(
-      buyPaimonsBargainsCharacter(first.wallet, first.characters, first.purchases, good, characterDataMap, NOW),
+      buyPaimonsBargainsCharacter(first.wallet, first.characters, first.purchases, good, characterDataMap, MONTHLY_NOW),
     ).toBeUndefined();
   });
 
@@ -91,6 +89,6 @@ describe(buyPaimonsBargainsCharacter, () => {
 
     const poor = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: CHARACTER_PRICE - 1 };
 
-    expect(buyPaimonsBargainsCharacter(poor, [], [], good, characterDataMap, NOW)).toBeUndefined();
+    expect(buyPaimonsBargainsCharacter(poor, [], [], good, characterDataMap, MONTHLY_NOW)).toBeUndefined();
   });
 });

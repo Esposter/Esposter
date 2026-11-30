@@ -5,8 +5,8 @@ import type { Wallet } from "#src/models/inventory/Wallet";
 import type { PaimonsBargainsGood } from "#src/models/shop/PaimonsBargainsRotation";
 import type { ShopPurchase } from "#src/models/shop/ShopPurchase";
 
-import { addInventoryItem } from "#src/services/inventory/addInventoryItem";
 import { checkIsCurrencyOnlyGood } from "#src/services/shop/checkIsCurrencyOnlyGood";
+import { giveShopGood } from "#src/services/shop/giveShopGood";
 import { payShopGoodCosts } from "#src/services/shop/payShopGoodCosts";
 
 // The wallet, bag and purchases after a weapon of Paimon's Bargains is bought at `now`.
@@ -24,7 +24,7 @@ export const buyPaimonsBargainsWeapon = (
   if (!checkIsCurrencyOnlyGood(good)) return undefined;
   const paid = payShopGoodCosts(wallet, inventory, purchases, good, now);
   if (!paid) return undefined;
-  const addition = addInventoryItem(paid.inventory, getWeaponDefinition(good.itemId), good.itemCount, itemRooms);
-  if (addition.overflow > 0) return undefined;
-  return { inventory: addition.inventory, purchases: paid.purchases, wallet: paid.wallet };
+  const given = giveShopGood(paid.wallet, paid.inventory, getWeaponDefinition, good, itemRooms);
+  if (!given) return undefined;
+  return { inventory: given.inventory, purchases: paid.purchases, wallet: given.wallet };
 };

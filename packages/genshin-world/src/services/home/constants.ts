@@ -36,7 +36,7 @@ export const MAX_STORED_HOME_REWARD_CLAIM_COUNT = 256;
 // Hash 200477924, the English "Serenitea Pot". The gadget is the material, and the realm is entered by its use
 export const HOME_POT_GADGET_ID = 220026;
 // Tubby, the realm's steward: the NPC row 13276, named by the name hash 3432976792, who sells from the Realm Depot,
-// Shop 1048, which `VendorShopTypeMap` keys by him
+// Shop 1048, which `VendorShopIdMap` keys by him
 export const HOME_TUBBY_NPC_ID = 13276;
 // Provisional, made up until the PC exports the realm layout: the region a pot set down in the open world is in, which
 // The realm returns the player to, the island's ground and radius, the spawn the player lands at, and the two standing

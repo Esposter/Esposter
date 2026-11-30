@@ -8,7 +8,7 @@ x-touches:
     "packages/genshin-world/src/services/home/**",
     "packages/genshin-world/src/components/World/Realm/**",
     "packages/genshin-world/src/components/World/Session/**",
-    "packages/genshin-world/src/services/shop/VendorShopTypeMap.ts",
+    "packages/genshin-world/src/services/shop/VendorShopIdMap.ts",
     "packages/genshin-text/src/models/GameTextKey.ts",
     "scripts/src/models/genshinAssets/home/**",
     "scripts/src/services/genshinAssets/home/**",

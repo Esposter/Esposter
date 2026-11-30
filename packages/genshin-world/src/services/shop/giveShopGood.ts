@@ -14,7 +14,7 @@ export const giveShopGood = (
   wallet: Wallet,
   inventory: Inventory,
   getGoodItemDefinition: (itemId: number) => ItemDefinition,
-  good: ShopGood,
+  good: Pick<ShopGood, "itemCount" | "itemId">,
   itemRooms: ItemCategoryRoomMap,
 ): { inventory: Inventory; wallet: Wallet } | undefined => {
   const itemCurrency = ShopItemCurrencyMap[good.itemId];

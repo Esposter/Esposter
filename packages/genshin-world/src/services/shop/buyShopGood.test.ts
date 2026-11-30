@@ -8,22 +8,21 @@ import type { ShopPurchase } from "#src/models/shop/ShopPurchase";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
 import { ShopRefresh } from "#src/models/shop/ShopRefresh";
-import { EMPTY_INVENTORY, EMPTY_WALLET, INVENTORY_KIND_LIMIT, MORA_ITEM_ID } from "#src/services/inventory/constants";
+import {
+  CurrencyItemIdMap,
+  EMPTY_INVENTORY,
+  EMPTY_WALLET,
+  INVENTORY_KIND_LIMIT,
+  MORA_ITEM_ID,
+} from "#src/services/inventory/constants";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { buyShopGood } from "#src/services/shop/buyShopGood";
+import { MONTHLY_NOW } from "#src/services/shop/constants.test";
+import { getFishDefinition } from "#src/services/shop/getFishDefinition.test";
 import { getNoItemDefinition } from "#src/services/shop/getNoItemDefinition.test";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
-
-const getFishDefinition = (itemId: number): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id: itemId,
-  name: "Fish",
-  rank: 1,
-  rarity: 1,
-  stackLimit: 99,
-});
 
 // The game's rooms are the same in every case, so a case names only the arguments it varies
 const buy = (
@@ -40,17 +39,16 @@ describe(buyShopGood, () => {
   const ADVENTURE_RANK = 4;
   const STARGLITTER_PRICE = 5;
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
-  // Forty days past the epoch, a morning in February, after the month's refresh on its first and today's at four
-  const NOW = EPOCH.add({ hours: 24 * 40 });
-  const DAILY_REFRESH = NOW.subtract({ hours: 4 });
+  // Today's refresh, four hours before the moment
+  const DAILY_REFRESH = MONTHLY_NOW.subtract({ hours: 4 });
   const fateGood: ShopGood = {
     beginTime: EPOCH.toString(),
     buyLimit: 0,
-    costs: [{ count: STARGLITTER_PRICE, itemId: 221 }],
+    costs: [{ count: STARGLITTER_PRICE, itemId: CurrencyItemIdMap[Currency.MasterlessStarglitter] }],
     endTime: EPOCH.add({ hours: 24 * 365 }).toString(),
     goodsId: 102_003,
     itemCount: 1,
-    itemId: 223,
+    itemId: CurrencyItemIdMap[Currency.IntertwinedFate],
     minPlayerLevel: ADVENTURE_RANK,
     refresh: ShopRefresh.Monthly,
   };
@@ -61,7 +59,6 @@ describe(buyShopGood, () => {
   const GROCERY_NAME = "Ingredient";
   const MORA_PRICE = 3;
   // A Souvenir Shop's goods are paid in its region's Sigil, here Mondstadt's Anemo Sigil, and give Mora or an item
-  const ANEMO_SIGIL_ITEM_ID = 305;
   const SIGIL_PRICE = 2;
   const SIGIL_MORA_COUNT = 5;
   const groceryMaterial: MaterialData = {
@@ -90,7 +87,7 @@ describe(buyShopGood, () => {
     expect.hasAssertions();
 
     const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE * 2 };
-    const result = buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], fateGood, ADVENTURE_RANK, NOW);
+    const result = buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], fateGood, ADVENTURE_RANK, MONTHLY_NOW);
 
     expect(result?.wallet[Currency.MasterlessStarglitter]).toBe(STARGLITTER_PRICE);
     expect(result?.wallet[Currency.IntertwinedFate]).toBe(1);
@@ -103,7 +100,9 @@ describe(buyShopGood, () => {
 
     const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE - 1 };
 
-    expect(buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], fateGood, ADVENTURE_RANK, NOW)).toBeUndefined();
+    expect(
+      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], fateGood, ADVENTURE_RANK, MONTHLY_NOW),
+    ).toBeUndefined();
   });
 
   test("should refuse a good below the Adventure Rank it shows from", () => {
@@ -111,26 +110,30 @@ describe(buyShopGood, () => {
 
     const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE };
 
-    expect(buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], fateGood, ADVENTURE_RANK - 1, NOW)).toBeUndefined();
+    expect(
+      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], fateGood, ADVENTURE_RANK - 1, MONTHLY_NOW),
+    ).toBeUndefined();
   });
 
   test("a purchase past the limit is refused", () => {
     expect.hasAssertions();
 
     const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE * 2 };
-    const boughtThisMonth = [{ count: 1, goodsId: limitedGood.goodsId, lastPurchasedAt: NOW.subtract({ hours: 24 }) }];
+    const boughtThisMonth = [
+      { count: 1, goodsId: limitedGood.goodsId, lastPurchasedAt: MONTHLY_NOW.subtract({ hours: 24 }) },
+    ];
     const boughtLastMonth = [
-      { count: 1, goodsId: limitedGood.goodsId, lastPurchasedAt: NOW.subtract({ hours: 24 * 10 }) },
+      { count: 1, goodsId: limitedGood.goodsId, lastPurchasedAt: MONTHLY_NOW.subtract({ hours: 24 * 10 }) },
     ];
 
     expect(
-      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtThisMonth, limitedGood, ADVENTURE_RANK, NOW),
+      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtThisMonth, limitedGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toBeUndefined();
     expect(
-      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtLastMonth, limitedGood, ADVENTURE_RANK, NOW),
+      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtLastMonth, limitedGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toStrictEqual({
       inventory: EMPTY_INVENTORY,
-      purchases: [{ count: 1, goodsId: limitedGood.goodsId, lastPurchasedAt: NOW }],
+      purchases: [{ count: 1, goodsId: limitedGood.goodsId, lastPurchasedAt: MONTHLY_NOW }],
       wallet: { ...wallet, [Currency.IntertwinedFate]: 1, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE },
     });
   });
@@ -148,14 +151,14 @@ describe(buyShopGood, () => {
     ];
 
     expect(
-      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtBeforeRefresh, dailyGood, ADVENTURE_RANK, NOW),
+      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtBeforeRefresh, dailyGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toStrictEqual({
       inventory: EMPTY_INVENTORY,
-      purchases: [{ count: 1, goodsId: dailyGood.goodsId, lastPurchasedAt: NOW }],
+      purchases: [{ count: 1, goodsId: dailyGood.goodsId, lastPurchasedAt: MONTHLY_NOW }],
       wallet: { ...wallet, [Currency.IntertwinedFate]: 1, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE },
     });
     expect(
-      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtAfterRefresh, dailyGood, ADVENTURE_RANK, NOW),
+      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtAfterRefresh, dailyGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toBeUndefined();
   });
 
@@ -164,10 +167,12 @@ describe(buyShopGood, () => {
 
     const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE * 2 };
     const unrefreshedGood = { ...limitedGood, refresh: ShopRefresh.None };
-    const bought = [{ count: 1, goodsId: unrefreshedGood.goodsId, lastPurchasedAt: NOW.subtract({ hours: 24 * 5 }) }];
+    const bought = [
+      { count: 1, goodsId: unrefreshedGood.goodsId, lastPurchasedAt: MONTHLY_NOW.subtract({ hours: 24 * 5 }) },
+    ];
 
     expect(
-      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, bought, unrefreshedGood, ADVENTURE_RANK, NOW),
+      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, bought, unrefreshedGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toBeUndefined();
     expect(
       buy(
@@ -177,7 +182,7 @@ describe(buyShopGood, () => {
         bought,
         unrefreshedGood,
         ADVENTURE_RANK,
-        NOW.add({ hours: 24 }),
+        MONTHLY_NOW.add({ hours: 24 }),
       ),
     ).toBeUndefined();
   });
@@ -186,18 +191,20 @@ describe(buyShopGood, () => {
     expect.hasAssertions();
 
     const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE };
-    const notYetBegun = { ...fateGood, beginTime: NOW.add({ hours: 1 }).toString() };
-    const ended = { ...fateGood, endTime: NOW.subtract({ hours: 1 }).toString() };
+    const notYetBegun = { ...fateGood, beginTime: MONTHLY_NOW.add({ hours: 1 }).toString() };
+    const ended = { ...fateGood, endTime: MONTHLY_NOW.subtract({ hours: 1 }).toString() };
 
-    expect(buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], notYetBegun, ADVENTURE_RANK, NOW)).toBeUndefined();
-    expect(buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], ended, ADVENTURE_RANK, NOW)).toBeUndefined();
+    expect(
+      buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], notYetBegun, ADVENTURE_RANK, MONTHLY_NOW),
+    ).toBeUndefined();
+    expect(buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], ended, ADVENTURE_RANK, MONTHLY_NOW)).toBeUndefined();
   });
 
   test("buying a grocery ingredient into an empty bag adds it to the bag", () => {
     expect.hasAssertions();
 
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: MORA_PRICE * 2 };
-    const result = buy(wallet, EMPTY_INVENTORY, getGroceryItemDefinition, [], groceryGood, ADVENTURE_RANK, NOW);
+    const result = buy(wallet, EMPTY_INVENTORY, getGroceryItemDefinition, [], groceryGood, ADVENTURE_RANK, MONTHLY_NOW);
 
     expect(result?.wallet[Currency.Mora]).toBe(MORA_PRICE);
     expect(result?.inventory.items).toStrictEqual([
@@ -222,18 +229,26 @@ describe(buyShopGood, () => {
     const wallet = { ...EMPTY_WALLET, [Currency.AnemoSigil]: SIGIL_PRICE * 2 };
     const moraGood: ShopGood = {
       ...groceryGood,
-      costs: [{ count: SIGIL_PRICE, itemId: ANEMO_SIGIL_ITEM_ID }],
+      costs: [{ count: SIGIL_PRICE, itemId: CurrencyItemIdMap[Currency.AnemoSigil] }],
       goodsId: 3002,
       itemCount: SIGIL_MORA_COUNT,
       itemId: MORA_ITEM_ID,
     };
-    const moraResult = buy(wallet, EMPTY_INVENTORY, getGroceryItemDefinition, [], moraGood, ADVENTURE_RANK, NOW);
+    const moraResult = buy(
+      wallet,
+      EMPTY_INVENTORY,
+      getGroceryItemDefinition,
+      [],
+      moraGood,
+      ADVENTURE_RANK,
+      MONTHLY_NOW,
+    );
 
     expect(moraResult?.wallet[Currency.AnemoSigil]).toBe(SIGIL_PRICE);
     expect(moraResult?.wallet[Currency.Mora]).toBe(SIGIL_MORA_COUNT);
     const materialGood: ShopGood = {
       ...groceryGood,
-      costs: [{ count: SIGIL_PRICE, itemId: ANEMO_SIGIL_ITEM_ID }],
+      costs: [{ count: SIGIL_PRICE, itemId: CurrencyItemIdMap[Currency.AnemoSigil] }],
       goodsId: 3003,
     };
     const materialResult = buy(
@@ -243,7 +258,7 @@ describe(buyShopGood, () => {
       [],
       materialGood,
       ADVENTURE_RANK,
-      NOW,
+      MONTHLY_NOW,
     );
 
     expect(materialResult?.wallet[Currency.AnemoSigil]).toBe(SIGIL_PRICE);
@@ -273,7 +288,9 @@ describe(buyShopGood, () => {
       quickSwapItemIds: [],
     };
 
-    expect(buy(wallet, fullBag, getGroceryItemDefinition, [], groceryGood, ADVENTURE_RANK, NOW)).toBeUndefined();
+    expect(
+      buy(wallet, fullBag, getGroceryItemDefinition, [], groceryGood, ADVENTURE_RANK, MONTHLY_NOW),
+    ).toBeUndefined();
   });
   const FISH_ITEM_ID = 9001;
   // A good a player buys with fish from the bag, as a Fishing Association's bait is bought with Medaka
@@ -287,7 +304,15 @@ describe(buyShopGood, () => {
       nextId: 1,
       quickSwapItemIds: [],
     };
-    const result = buy(EMPTY_WALLET, inventory, getGroceryItemDefinition, [], fishPricedGood, ADVENTURE_RANK, NOW);
+    const result = buy(
+      EMPTY_WALLET,
+      inventory,
+      getGroceryItemDefinition,
+      [],
+      fishPricedGood,
+      ADVENTURE_RANK,
+      MONTHLY_NOW,
+    );
 
     expect(result?.inventory.items).toStrictEqual([
       { definition: getGroceryItemDefinition(GROCERY_ITEM_ID), id: 1, quantity: 1 },
@@ -304,7 +329,7 @@ describe(buyShopGood, () => {
     };
 
     expect(
-      buy(EMPTY_WALLET, inventory, getGroceryItemDefinition, [], fishPricedGood, ADVENTURE_RANK, NOW),
+      buy(EMPTY_WALLET, inventory, getGroceryItemDefinition, [], fishPricedGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toBeUndefined();
   });
 
@@ -336,7 +361,15 @@ describe(buyShopGood, () => {
       nextId: 4,
       quickSwapItemIds: [],
     };
-    const result = buy(EMPTY_WALLET, inventory, getGroceryItemDefinition, [], multiFishGood, ADVENTURE_RANK, NOW);
+    const result = buy(
+      EMPTY_WALLET,
+      inventory,
+      getGroceryItemDefinition,
+      [],
+      multiFishGood,
+      ADVENTURE_RANK,
+      MONTHLY_NOW,
+    );
 
     expect(result?.inventory.items).toStrictEqual([
       { definition: getGroceryItemDefinition(GROCERY_ITEM_ID), id: 4, quantity: 1 },
@@ -357,7 +390,7 @@ describe(buyShopGood, () => {
     };
 
     expect(
-      buy(EMPTY_WALLET, inventory, getGroceryItemDefinition, [], multiFishGood, ADVENTURE_RANK, NOW),
+      buy(EMPTY_WALLET, inventory, getGroceryItemDefinition, [], multiFishGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toBeUndefined();
   });
 
@@ -395,7 +428,7 @@ describe(buyShopGood, () => {
     };
 
     expect(
-      buy(EMPTY_WALLET, inventory, getCardShopItemDefinition, [], cardShopGood, ADVENTURE_RANK, NOW),
+      buy(EMPTY_WALLET, inventory, getCardShopItemDefinition, [], cardShopGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toBeUndefined();
   });
 
@@ -407,7 +440,15 @@ describe(buyShopGood, () => {
       nextId: 1,
       quickSwapItemIds: [],
     };
-    const result = buy(EMPTY_WALLET, inventory, getCardShopItemDefinition, [], cardShopGood, ADVENTURE_RANK, NOW);
+    const result = buy(
+      EMPTY_WALLET,
+      inventory,
+      getCardShopItemDefinition,
+      [],
+      cardShopGood,
+      ADVENTURE_RANK,
+      MONTHLY_NOW,
+    );
 
     expect(result?.inventory.items).toStrictEqual([
       { definition: getCardShopItemDefinition(LUCKY_COIN_ITEM_ID), id: 0, quantity: 1 },

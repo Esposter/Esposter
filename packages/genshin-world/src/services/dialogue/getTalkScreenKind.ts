@@ -10,11 +10,9 @@ import { getTalkVendorShopId } from "#src/services/dialogue/getTalkVendorShopId"
 export const getTalkScreenKind = (
   talkId: string,
   residents: readonly Resident[],
-  vendorShopTypeMap?: Partial<Record<string, number>>,
+  vendorShopIdMap?: Partial<Record<string, number>>,
 ): typeof ScreenKind.Dialogue | typeof ScreenKind.Reputation | typeof ScreenKind.Shop => {
   if (residents.some((resident) => resident.keepsReputation && resident.talkId === talkId))
     return ScreenKind.Reputation;
-  return getTalkVendorShopId(talkId, residents, vendorShopTypeMap) === undefined
-    ? ScreenKind.Dialogue
-    : ScreenKind.Shop;
+  return getTalkVendorShopId(talkId, residents, vendorShopIdMap) === undefined ? ScreenKind.Dialogue : ScreenKind.Shop;
 };

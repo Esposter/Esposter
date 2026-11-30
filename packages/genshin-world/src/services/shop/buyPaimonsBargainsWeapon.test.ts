@@ -12,6 +12,7 @@ import {
   WEAPON_START_REFINEMENT,
 } from "#src/services/inventory/constants";
 import { buyPaimonsBargainsWeapon } from "#src/services/shop/buyPaimonsBargainsWeapon";
+import { MONTHLY_NOW } from "#src/services/shop/constants.test";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
@@ -19,9 +20,6 @@ import { assert, describe, expect, test } from "vitest";
 describe(buyPaimonsBargainsWeapon, () => {
   const WEAPON_ID = 13_502;
   const WEAPON_PRICE = 4;
-  const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
-  // Forty days past the epoch, a morning in February, after the month's refresh on its first
-  const NOW = EPOCH.add({ hours: 24 * 40 });
   const definition: ItemDefinition = {
     category: ItemCategory.Weapon,
     id: WEAPON_ID,
@@ -44,7 +42,15 @@ describe(buyPaimonsBargainsWeapon, () => {
   test("a weapon is put in the bag and its price is taken", () => {
     expect.hasAssertions();
 
-    const result = buyPaimonsBargainsWeapon(wallet, EMPTY_INVENTORY, [], good, getWeaponDefinition, NOW, itemRooms);
+    const result = buyPaimonsBargainsWeapon(
+      wallet,
+      EMPTY_INVENTORY,
+      [],
+      good,
+      getWeaponDefinition,
+      MONTHLY_NOW,
+      itemRooms,
+    );
 
     expect(result).toStrictEqual({
       inventory: {
@@ -62,7 +68,7 @@ describe(buyPaimonsBargainsWeapon, () => {
         nextId: 1,
         quickSwapItemIds: [],
       },
-      purchases: [{ count: 1, goodsId: good.goodsId, lastPurchasedAt: NOW }],
+      purchases: [{ count: 1, goodsId: good.goodsId, lastPurchasedAt: MONTHLY_NOW }],
       wallet: { ...wallet, [Currency.MasterlessStarglitter]: WEAPON_PRICE },
     });
   });
@@ -71,7 +77,15 @@ describe(buyPaimonsBargainsWeapon, () => {
     expect.hasAssertions();
 
     const limited = { ...good, buyLimit: 1 };
-    const first = buyPaimonsBargainsWeapon(wallet, EMPTY_INVENTORY, [], limited, getWeaponDefinition, NOW, itemRooms);
+    const first = buyPaimonsBargainsWeapon(
+      wallet,
+      EMPTY_INVENTORY,
+      [],
+      limited,
+      getWeaponDefinition,
+      MONTHLY_NOW,
+      itemRooms,
+    );
 
     assert.exists(first);
     expect(
@@ -81,7 +95,7 @@ describe(buyPaimonsBargainsWeapon, () => {
         first.purchases,
         limited,
         getWeaponDefinition,
-        NOW,
+        MONTHLY_NOW,
         itemRooms,
       ),
     ).toBeUndefined();
@@ -93,7 +107,7 @@ describe(buyPaimonsBargainsWeapon, () => {
     const poor = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: WEAPON_PRICE - 1 };
 
     expect(
-      buyPaimonsBargainsWeapon(poor, EMPTY_INVENTORY, [], good, getWeaponDefinition, NOW, itemRooms),
+      buyPaimonsBargainsWeapon(poor, EMPTY_INVENTORY, [], good, getWeaponDefinition, MONTHLY_NOW, itemRooms),
     ).toBeUndefined();
   });
 });

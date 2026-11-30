@@ -15,7 +15,7 @@ import { HOME_POT_GADGET_ID, HOME_TUBBY_NPC_ID } from "#src/services/home/consta
 import { getOfferingProgress } from "#src/services/offering/getOfferingProgress";
 import { checkIsVendorHourOpen } from "#src/services/shop/checkIsVendorHourOpen";
 import { checkIsVendorShopOpen } from "#src/services/shop/checkIsVendorShopOpen";
-import { VendorShopTypeMap } from "#src/services/shop/VendorShopTypeMap";
+import { VendorShopIdMap } from "#src/services/shop/VendorShopIdMap";
 import { ABYSS_ENTRANCE_INTERACTABLE_ID } from "#src/services/spiralAbyss/constants";
 import { getStatueRegionId } from "#src/services/statue/getStatueRegionId";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
@@ -184,7 +184,7 @@ export const useWorldInteractionDispatch = ({
         standing: { position: characterBody.position, yaw: characterBody.rotation.y },
       });
     else if (interactable?.kind === InteractionKind.Talk && interactable.id === String(HOME_TUBBY_NPC_ID)) {
-      shopId.value = VendorShopTypeMap[String(HOME_TUBBY_NPC_ID)] ?? 0;
+      shopId.value = VendorShopIdMap[String(HOME_TUBBY_NPC_ID)] ?? 0;
       reputationLevel.value = reputation.value.level;
       screenKind.value = ScreenKind.Shop;
     } else if (interactable?.kind === InteractionKind.Activate) {
