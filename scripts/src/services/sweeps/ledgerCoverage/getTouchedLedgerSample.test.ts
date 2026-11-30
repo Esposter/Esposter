@@ -1,7 +1,7 @@
 import type { LedgerCoverage } from "#src/models/sweeps/ledgerCoverage/LedgerCoverage";
 
 import { UnitState } from "#src/models/sweeps/ledgerCoverage/UnitState";
-import { EPOCH_DATE } from "#src/services/sweeps/ledgerCoverage/constants.test";
+import { EPOCH_DATE } from "#src/services/shared/fixtureConstants.test";
 import { getTouchedLedgerSample } from "#src/services/sweeps/ledgerCoverage/getTouchedLedgerSample";
 import { describe, expect, test } from "vitest";
 

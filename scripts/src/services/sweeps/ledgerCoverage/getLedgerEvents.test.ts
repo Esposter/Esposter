@@ -1,7 +1,8 @@
 import { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { FIELD_SEPARATOR, RECORD_SEPARATOR } from "#src/services/shared/constants";
+import { EPOCH_DATE } from "#src/services/shared/fixtureConstants.test";
 import { SWEPT_CELL_SEPARATOR, TRAILER_VALUE_SEPARATOR } from "#src/services/sweeps/ledgerCoverage/constants";
-import { DAY_AFTER_EPOCH_DATE, EPOCH_DATE } from "#src/services/sweeps/ledgerCoverage/constants.test";
+import { DAY_AFTER_EPOCH_DATE } from "#src/services/sweeps/ledgerCoverage/constants.test";
 import { getLedgerEvents } from "#src/services/sweeps/ledgerCoverage/getLedgerEvents";
 import { describe, expect, test } from "vitest";
 

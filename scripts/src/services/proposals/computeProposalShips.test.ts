@@ -1,5 +1,5 @@
 import { computeProposalShips } from "#src/services/proposals/computeProposalShips";
-import { EPOCH_DATE } from "#src/services/proposals/constants.test";
+import { EPOCH_DATE } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeProposalShips, () => {
