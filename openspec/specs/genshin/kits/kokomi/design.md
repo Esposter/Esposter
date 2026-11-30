@@ -38,9 +38,10 @@ flowchart TD
 
 ## Key files
 
-| File                                                              | Role                                                                                                                                          |
-| :---------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/kit/characters/kokomiKit.ts` | `createKokomiKitBehaviour`, Kokomi's kit with Bake-Kurage's ripples and heal field, and Nereid's Ascension with its Ceremonial Garment stance |
+| File                                                              | Role                                                                                                                                                     |
+| :---------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/kit/characters/kokomiKit.ts` | `createKokomiKitBehaviour`, Kokomi's kit with Bake-Kurage's ripples and heal field, and Nereid's Ascension with its Ceremonial Garment stance            |
+| `packages/genshin-world/src/services/kit/characters/kokomi/`      | The garment-free passive and Bake-Kurage refresh helpers, `getPassiveBonuses` and `refreshBakeKurage`, and the duration constant they share with the kit |
 
 ## Sources
 

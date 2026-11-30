@@ -32,6 +32,7 @@ flowchart TD
 | File                                                                 | Role                                                                                                                               |
 | :------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/genshin-world/src/services/kit/characters/kujouSaraKit.ts` | `createKujouSaraKitBehaviour`, Kujou Sara's kit with the Cover and its Ambush, Constellation 2's crowfeather and the Stormclusters |
+| `packages/genshin-world/src/services/kit/characters/kujouSara/`      | `getMarkedElectroCriticalDamage`, the Constellation 6 mark constants it reads                                                      |
 
 ## Sources
 

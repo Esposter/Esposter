@@ -15,12 +15,8 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import {
-  createLaumaKitBehaviour,
-  LAUMA_CHARACTER_ID,
-  LAUMA_PALE_HYMN_BURST_ID,
-  LAUMA_PALE_HYMN_MOON_SONG_ID,
-} from "#src/services/kit/characters/laumaKit";
+import { LAUMA_PALE_HYMN_BURST_ID, LAUMA_PALE_HYMN_MOON_SONG_ID } from "#src/services/kit/characters/lauma/constants";
+import { createLaumaKitBehaviour, LAUMA_CHARACTER_ID } from "#src/services/kit/characters/laumaKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext, stepKitSecondsSendingExpiries } from "#src/services/kit/createKitTestContext.test";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -275,6 +271,20 @@ describe("pale hymn", () => {
       beforeBurst: 0,
       moonSong: 6,
     });
+  });
+
+  test("each Dew spent before her burst waits for it, and the burst's gain gives Moon Song six Pale Hymn for each", () => {
+    expect.hasAssertions();
+    const context = createKitTestContext(createCombatant(0));
+    context.party.verdantDew.count = 1;
+    castEternalRest(context);
+    context.party.verdantDew.count = 1;
+    castEternalRest(context);
+
+    LAUMA_KIT.elementalBurst.onStart?.(context);
+    stepKitSecondsSendingExpiries(context, toKitSeconds(96));
+
+    expect(countPaleHymn(context, LAUMA_PALE_HYMN_MOON_SONG_ID)).toBe(12);
   });
 
   test("a Bloom or Lunar-Bloom reaction spends a Pale Hymn, Moon Song's first, and a reaction of another kind spends none", () => {

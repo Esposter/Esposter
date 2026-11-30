@@ -16,11 +16,8 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import {
-  createKujouSaraKitBehaviour,
-  KUJOU_SARA_C6_MARK_ID,
-  KUJOU_SARA_CHARACTER_ID,
-} from "#src/services/kit/characters/kujouSaraKit";
+import { KUJOU_SARA_C6_MARK_ID } from "#src/services/kit/characters/kujouSara/constants";
+import { createKujouSaraKitBehaviour, KUJOU_SARA_CHARACTER_ID } from "#src/services/kit/characters/kujouSaraKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";

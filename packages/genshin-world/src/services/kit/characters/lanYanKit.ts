@@ -27,8 +27,7 @@ const LUSTROUS_MOONRISE_ELEMENTAL_MASTERY_SHARE = 7.74;
 // Enemy it detects, and its Feathermoon Rings, which play in place of her attacks for 66 frames from that detect. The
 // Rings wait on a stance's attack tags, and the shield on the hook that absorbs an element from the field, so the press
 // Deals nothing until then, as Constellations 1 and 2 and Ascension 1 wait on the same two. Skyfeather Evil-Subduing
-// Charm
-// Is built from Ascension 4 on Lustrous Moonrise, and its Swallow-Wisp Pinion Dance part waits with the press
+// Charm is built from Ascension 4 on Lustrous Moonrise, and its Swallow-Wisp Pinion Dance part waits with the press
 export const createLanYanKitBehaviour = ({ kit }: KitRecordReader): KitBehaviour => ({
   burst: {
     hits: kit.elementalBurst.hits.map(() => ({

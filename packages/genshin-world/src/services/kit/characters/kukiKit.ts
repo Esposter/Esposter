@@ -2,11 +2,11 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
-import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { toLowHealthBurstHits } from "#src/services/kit/characters/kuki/toLowHealthBurstHits";
 import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -42,7 +42,6 @@ const INITIAL_HIT_ELEMENTAL_MASTERY_SHARE = 0.25;
 const BURST_CONSTELLATION = 1;
 // Measured: gcsim (MIT) kuki/burst.go, the burst casts twelve hits rather than seven at half her HP or less
 const BURST_HALF_HEALTH_SHARE = 0.5;
-const BURST_LOW_HEALTH_HIT_COUNT = 12;
 
 export const KUKI_CHARACTER_ID = 10_000_065;
 
@@ -52,26 +51,10 @@ const getPassiveBonuses = (combatant: Combatant, healthShare: number): { amount:
     ? []
     : [{ amount: BREAKING_FREE_HEALING_BONUS, attribute: Attribute.HealingBonus }];
 
-// The burst's hits at half her HP or less: the record's, then each further one a gap on from the last, as gcsim's loop
-// Casts them. The gap is the record's own between its last two hits
-const toLowHealthBurstHits = (hits: KitHit[]): KitHit[] => {
-  const lastHit = hits.at(-1);
-  const previousHit = hits.at(-2);
-  if (!lastHit || !previousHit) return hits;
-  const gapSeconds = lastHit.hitmarkSeconds - previousHit.hitmarkSeconds;
-  return [
-    ...hits,
-    ...Array.from({ length: BURST_LOW_HEALTH_HIT_COUNT - hits.length }, (_value, index) => ({
-      ...lastHit,
-      hitmarkSeconds: lastHit.hitmarkSeconds + (index + 1) * gapSeconds,
-    })),
-  ];
-};
-
 // Kuki's behaviour: Grass Ring of Sanctification's HP drain and its ring with the ring's Ascension 4 bonuses, the
 // Initial hit's share of Elemental Mastery, Gyoei Narukami Kariyama Rite's hits and Breaking Free's Healing Bonus.
-// Constellations 1 and 2 are built. Constellations 4 and 6 are not, as each reads her HP
-// Constellation 4 needs charged and plunging hits as events, which only normal attacks emit
+// Constellations 1 and 2 are built. Constellations 4 and 6 are not, as each reads her HP.
+// Constellation 4 needs charged and plunging hits as events, which only normal attacks emit.
 // Constellation 6 needs a lethal hit held at 1 HP once a minute, which damage taken does not allow
 export const createKukiKitBehaviour = ({
   readHit,

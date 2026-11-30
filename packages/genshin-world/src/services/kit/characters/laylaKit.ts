@@ -2,16 +2,18 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
-import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { checkIsEnemyStrikable } from "#src/services/enemy/checkIsEnemyStrikable";
+import { checkIsLaylaShieldLive } from "#src/services/kit/characters/layla/checkIsLaylaShieldLive";
+import { LAYLA_DAWN_STAR_ID, LAYLA_NIGHT_STAR_TICK_ID } from "#src/services/kit/characters/layla/constants";
+import { findShootingStarTarget } from "#src/services/kit/characters/layla/findShootingStarTarget";
+import { getDawnStarBonus } from "#src/services/kit/characters/layla/getDawnStarBonus";
+import { removeNightStarTick } from "#src/services/kit/characters/layla/removeNightStarTick";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createMaxHealthScaledBonus } from "#src/services/kit/createMaxHealthScaledBonus";
@@ -19,7 +21,6 @@ import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
-import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { gainKitResource } from "#src/services/kit/effects/gainKitResource";
@@ -30,7 +31,6 @@ import { spendKitResource } from "#src/services/kit/effects/spendKitResource";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
-import { computeGroundDistance } from "genshin-engine";
 
 // Measured: gcsim (MIT) layla/burst.go, Starlight Slug's field holds a circle of radius 12 round the body. Each tick
 // Strikes The closest enemy in the circle, which the kit cannot pick, so each tick reaches every enemy in its reach,
@@ -42,8 +42,6 @@ export const LAYLA_CHARACTER_ID = 10_000_074;
 // The resource of the Night Stars her shield and burst strikes add, and the status of the Shooting Stars they fire
 export const LAYLA_NIGHT_STARS_ID = "layla-night-stars";
 export const LAYLA_SHOOTING_STARS_ID = "layla-shooting-stars";
-const LAYLA_NIGHT_STAR_TICK_ID = "layla-night-star-tick";
-export const LAYLA_DAWN_STAR_ID = "layla-dawn-star";
 
 const ASCENSION_4 = 4;
 // Gcsim's a4: a Shooting Star adds 1.5% of Max HP, flat, to its damage from Ascension 4
@@ -62,7 +60,6 @@ const CONSTELLATION_6_NIGHT_STAR_TICK_SHARE = 0.8;
 // Attacks, and it is removed 0.05 seconds after one of them lands
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/layla/cons.go
 const CONSTELLATION_4 = 4;
-const CONSTELLATION_4_MAX_HEALTH_SHARE = 0.05;
 const CONSTELLATION_4_SECONDS = 3;
 const CONSTELLATION_4_REMOVAL_SECONDS = 0.05;
 
@@ -78,37 +75,6 @@ const BURST_NIGHT_STAR_ICD = { id: "layla-night-star-burst-icd", seconds: 0.5 };
 const SHOOTING_STAR_SEARCH_SECONDS = 0.1;
 const SHOOTING_STAR_FIRST_SECONDS = 0.5;
 const SHOOTING_STAR_INTERVAL_SECONDS = 0.45;
-const SHOOTING_STAR_REACH = 10;
-
-// Whether Layla's shield holds on the team, the one her skill sets, which the Night Stars need
-const checkIsLaylaShieldLive = (effects: readonly KitEffect[]): boolean =>
-  effects.some((effect) => checkIsKitShieldLive(effect) && effect.characterId === LAYLA_CHARACTER_ID);
-
-// The enemy a Shooting Star flies at: the closest living one within its reach of the body, or none
-const findShootingStarTarget = ({ body, enemyMap }: KitContext): Enemy | undefined => {
-  let target: Enemy | undefined;
-  let targetDistance = Number.POSITIVE_INFINITY;
-  for (const enemy of enemyMap.values()) {
-    if (!checkIsEnemyStrikable(enemy)) continue;
-    const distance = computeGroundDistance(enemy.position, body.position);
-    if (distance <= SHOOTING_STAR_REACH && distance < targetDistance) {
-      target = enemy;
-      targetDistance = distance;
-    }
-  }
-  return target;
-};
-
-// The flat damage a Normal or Charged Attack adds while its striker carries Dawn Star, priced off Layla's Max HP
-// Her own kit reads it for her strikes, and each member's kit for its own
-const getDawnStarBonus = (
-  layla: Combatant,
-  { attackTag, combatant }: KitStrike,
-  effects: readonly KitEffect[],
-): number =>
-  checkIsNormalOrChargedAttack(attackTag) && checkIsKitStatusActive(effects, combatant.characterId, LAYLA_DAWN_STAR_ID)
-    ? createMaxHealthScaledBonus(CONSTELLATION_4_MAX_HEALTH_SHARE)(layla)
-    : 0;
 
 // Layla's behaviour: Nights of Formal Focus sets her Cryo shield, its health its flat HP plus its share of her Max HP,
 // As It is cast. Starlight Slug casts its field where she stands, each tick striking from there with a flat damage of
@@ -170,7 +136,8 @@ export const createLaylaKitBehaviour = ({
     });
   };
 
-  // The search before the first Shooting Star: one found is fired at after 0.5 seconds, none is searched for again
+  // The search before the first Shooting Star: one found is fired at after 0.5 seconds, and when none is in reach the
+  // Search runs again 0.1 seconds on
   const searchForShootingStar = (context: KitContext, combatant: Combatant) => {
     const target = findShootingStarTarget(context);
     if (target)
@@ -210,7 +177,8 @@ export const createLaylaKitBehaviour = ({
       return;
     }
     spendKitResource(kitEffectState, LAYLA_CHARACTER_ID, LAYLA_SHOOTING_STARS_ID);
-    if (checkIsLaylaShieldLive(kitEffectState.effects)) startNightStarTick(kitEffectState, combatant);
+    if (checkIsLaylaShieldLive(kitEffectState.effects, LAYLA_CHARACTER_ID))
+      startNightStarTick(kitEffectState, combatant);
   };
 
   // A Shooting Star cast where its target stands, its hit landing from there after its travel. From Ascension 4 it adds
@@ -244,7 +212,7 @@ export const createLaylaKitBehaviour = ({
   // It, 1.2 seconds from Constellation 6. When the skill is used and when the Shooting Stars end. The shield's end ends
   // It
   const startNightStarTick = (kitEffectState: KitEffectState, combatant: Combatant) => {
-    removeKitEffects(kitEffectState, (effect) => effect.kind === "field" && effect.id === LAYLA_NIGHT_STAR_TICK_ID);
+    removeNightStarTick(kitEffectState);
     const tickSeconds =
       combatant.constellationCount >= CONSTELLATION_6
         ? NIGHT_STAR_TICK_SECONDS * CONSTELLATION_6_NIGHT_STAR_TICK_SHARE
@@ -257,7 +225,7 @@ export const createLaylaKitBehaviour = ({
         id: LAYLA_NIGHT_STAR_TICK_ID,
         nextTickSeconds: tickSeconds,
         onTick: (context) => {
-          if (checkIsLaylaShieldLive(context.kitEffectState.effects))
+          if (checkIsLaylaShieldLive(context.kitEffectState.effects, LAYLA_CHARACTER_ID))
             addNightStars(context.kitEffectState, combatant, 1, SKILL_NIGHT_STAR_ICD);
         },
         secondsRemaining: Number.POSITIVE_INFINITY,
@@ -285,7 +253,7 @@ export const createLaylaKitBehaviour = ({
                   onStrike: ({ kitEffectState: strikeEffectState }) => {
                     if (isStruck) return;
                     isStruck = true;
-                    if (checkIsLaylaShieldLive(strikeEffectState.effects))
+                    if (checkIsLaylaShieldLive(strikeEffectState.effects, LAYLA_CHARACTER_ID))
                       addNightStars(strikeEffectState, combatant, 1, BURST_NIGHT_STAR_ICD);
                   },
                 },
@@ -310,7 +278,7 @@ export const createLaylaKitBehaviour = ({
       const { kitEffectState } = context;
       // Any member's skill adds two Night Stars while the shield holds, as gcsim subscribes to every skill's use
       if (event.kind === KitEventKind.SkillUsed) {
-        if (checkIsLaylaShieldLive(kitEffectState.effects))
+        if (checkIsLaylaShieldLive(kitEffectState.effects, LAYLA_CHARACTER_ID))
           addNightStars(kitEffectState, combatant, 2, SKILL_NIGHT_STAR_ICD);
       } else if (
         event.kind === KitEventKind.EffectExpired &&
@@ -320,7 +288,7 @@ export const createLaylaKitBehaviour = ({
         // The shield's end clears the Night Stars, unless Shooting Stars are firing, and ends its tick
         if (!checkIsKitStatusActive(kitEffectState.effects, LAYLA_CHARACTER_ID, LAYLA_SHOOTING_STARS_ID))
           spendKitResource(kitEffectState, LAYLA_CHARACTER_ID, LAYLA_NIGHT_STARS_ID);
-        removeKitEffects(kitEffectState, (effect) => effect.kind === "field" && effect.id === LAYLA_NIGHT_STAR_TICK_ID);
+        removeNightStarTick(kitEffectState);
       } else if (
         event.kind === KitEventKind.EnemyHit &&
         checkIsNormalOrChargedAttack(event.attackTag) &&

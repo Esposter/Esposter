@@ -20,10 +20,10 @@ import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { LAYLA_DAWN_STAR_ID } from "#src/services/kit/characters/layla/constants";
 import {
   createLaylaKitBehaviour,
   LAYLA_CHARACTER_ID,
-  LAYLA_DAWN_STAR_ID,
   LAYLA_NIGHT_STARS_ID,
   LAYLA_SHOOTING_STARS_ID,
 } from "#src/services/kit/characters/laylaKit";
@@ -66,6 +66,14 @@ const sendSkillUsed = (context: KitContext) =>
     context,
     context.activeCombatant,
   );
+
+// The skill's cast, then its use sent again 0.31 seconds on
+const castSkillTwice = (context: KitContext) => {
+  LAYLA_KIT.elementalSkill.onStart?.(context);
+  sendSkillUsed(context);
+  stepKitSeconds(context, 0.31);
+  sendSkillUsed(context);
+};
 
 // Steps the team's effects frame by frame, recording the frame each Shooting Star is cast on, from `fromFrame` on
 const stepRecordingCasts = (context: KitContext, frames: number, fromFrame = 0) => {
@@ -122,10 +130,7 @@ describe(createLaylaKitBehaviour, () => {
   // Star's cast from the one enemy in reach
   const castFirstShootingStar = (overrides: Partial<Combatant> = {}, enemy = createEnemyAt(3, 0)) => {
     const context = createLaylaContext({ effects: [] }, overrides, [enemy]);
-    LAYLA_KIT.elementalSkill.onStart?.(context);
-    sendSkillUsed(context);
-    stepKitSeconds(context, 0.31);
-    sendSkillUsed(context);
+    castSkillTwice(context);
     const [cast] = stepRecordingCasts(context, 40);
     if (!cast) throw new Error("the first Shooting Star was not cast");
     return { cast, context, enemy };
@@ -286,10 +291,7 @@ describe(createLaylaKitBehaviour, () => {
   test("four Night Stars fire four Shooting Stars at gcsim's spacing, each travelling the frames its stars allow", () => {
     expect.hasAssertions();
     const context = createLaylaContext({ effects: [] }, {}, [createEnemyAt(3, 0)]);
-    LAYLA_KIT.elementalSkill.onStart?.(context);
-    sendSkillUsed(context);
-    stepKitSeconds(context, 0.31);
-    sendSkillUsed(context);
+    castSkillTwice(context);
 
     const casts = stepRecordingCasts(context, 130);
     expect({
@@ -306,10 +308,7 @@ describe(createLaylaKitBehaviour, () => {
     expect.hasAssertions();
     const near = createEnemyAt(3, 0);
     const context = createLaylaContext({ effects: [] }, {}, [near, createEnemyAt(6, 0), createEnemyAt(12, 0)]);
-    LAYLA_KIT.elementalSkill.onStart?.(context);
-    sendSkillUsed(context);
-    stepKitSeconds(context, 0.31);
-    sendSkillUsed(context);
+    castSkillTwice(context);
 
     const casts = stepRecordingCasts(context, 130);
     expect(casts.map(({ summon }) => summon.body.position)).toStrictEqual([
@@ -324,10 +323,7 @@ describe(createLaylaKitBehaviour, () => {
     expect.hasAssertions();
     const enemy = createEnemyAt(12, 0);
     const context = createLaylaContext({ effects: [] }, {}, [enemy]);
-    LAYLA_KIT.elementalSkill.onStart?.(context);
-    sendSkillUsed(context);
-    stepKitSeconds(context, 0.31);
-    sendSkillUsed(context);
+    castSkillTwice(context);
     stepKitSeconds(context, 0.25);
     enemy.position = { x: 3, z: 0 };
 
@@ -393,10 +389,7 @@ describe(createLaylaKitBehaviour, () => {
       [createEnemyAt(3, 0)],
       createParty([LAYLA_CHARACTER_ID, YELAN_CHARACTER_ID]),
     );
-    LAYLA_KIT.elementalSkill.onStart?.(context);
-    sendSkillUsed(context);
-    stepKitSeconds(context, 0.31);
-    sendSkillUsed(context);
+    castSkillTwice(context);
 
     // The first Shooting Star is cast on the 36th frame, the frame it gives Dawn Star on, before any step runs it down
     const casts = stepRecordingCasts(context, 36);
@@ -420,10 +413,7 @@ describe(createLaylaKitBehaviour, () => {
     const enemy = createEnemyAt(3, 0);
     const context = createLaylaContext({ effects: [] }, { constellationCount: 4 }, [enemy]);
     const holder = context.activeCombatant;
-    LAYLA_KIT.elementalSkill.onStart?.(context);
-    sendSkillUsed(context);
-    stepKitSeconds(context, 0.31);
-    sendSkillUsed(context);
+    castSkillTwice(context);
     stepRecordingCasts(context, 36);
     const bonusOf = (attackTag: AttackTag) =>
       LAYLA_KIT.getStrikeAdditiveBaseDamageBonus?.(

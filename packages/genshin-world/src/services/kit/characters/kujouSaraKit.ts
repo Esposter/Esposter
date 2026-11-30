@@ -2,7 +2,6 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitStatus } from "#src/models/kit/KitStatus";
@@ -11,7 +10,8 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
-import { Element } from "#src/models/shared/Element";
+import { C6_CRITICAL_DAMAGE, KUJOU_SARA_C6_MARK_ID } from "#src/services/kit/characters/kujouSara/constants";
+import { getMarkedElectroCriticalDamage } from "#src/services/kit/characters/kujouSara/getMarkedElectroCriticalDamage";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -20,7 +20,6 @@ import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkill
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
-import { getKitHitElement } from "#src/services/kit/getKitHitElement";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
@@ -45,12 +44,7 @@ const DECORUM_SECONDS = 3;
 const C2_CONSTELLATION = 2;
 const C4_CONSTELLATION = 4;
 const C6_CONSTELLATION = 6;
-// Constellation 6 marks the character the ATK Bonus reaches for six seconds, and gives its Electro DMG and its
-// Lunar-Charged reactions 60% CRIT DMG, as gcsim v2.47.2 (MIT) sara/cons.go gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sara/cons.go
-const C6_CRITICAL_DAMAGE = 0.6;
 const C6_MARK_SECONDS = 6;
-export const KUJOU_SARA_C6_MARK_ID = "sara-c6-mark";
 // Constellation 1 cuts a second off Sara's skill cooldown as a Tengu Juurai hit lands on an enemy, once every three
 // Seconds, as gcsim v2.47.2 (MIT) sara/cons.go gives it, with the burst's and the Ambush's hits calling it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sara/cons.go
@@ -94,13 +88,6 @@ const cutSkillCooldown = ({ kitEffectState, party }: KitContext, { combatant }: 
   if (!startKitCooldown(kitEffectState, combatant.characterId, C1_COOLDOWN_ID, C1_COOLDOWN_SECONDS)) return;
   changeKitSkillCooldown(party, combatant.characterId, -C1_SKILL_COOLDOWN_CUT_SECONDS);
 };
-
-// The CRIT DMG Constellation 6 adds to an Electro strike of a character holding its mark, whichever kit reads it
-const getMarkedElectroCriticalDamage = ({ combatant, hit }: KitStrike, effects: readonly KitEffect[]): number =>
-  getKitHitElement(hit, combatant) === Element.Electro &&
-  checkIsKitStatusActive(effects, combatant.characterId, KUJOU_SARA_C6_MARK_ID)
-    ? C6_CRITICAL_DAMAGE
-    : 0;
 
 export const createKujouSaraKitBehaviour = ({ readHit, readHits, readParameter }: KitRecordReader): KitBehaviour => {
   const atkBonusRatio = readParameter("atkBonusRatio");

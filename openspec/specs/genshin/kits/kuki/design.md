@@ -34,6 +34,7 @@ flowchart TD
 | File                                                            | Role                                                                                                                                                                             |
 | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/genshin-world/src/services/kit/characters/kukiKit.ts` | `createKukiKitBehaviour`, Kuki's kit with her strikes, charged attack and plunges, Grass Ring of Sanctification with its ring and drain, and Gyoei Narukami Kariyama Rite's hits |
+| `packages/genshin-world/src/services/kit/characters/kuki/`      | `toLowHealthBurstHits`, the burst's extra hits below half health                                                                                                                 |
 
 ## Sources
 

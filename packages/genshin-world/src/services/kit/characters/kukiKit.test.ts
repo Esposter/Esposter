@@ -10,6 +10,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createKukiKitBehaviour, KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -94,9 +95,9 @@ describe(createKukiKitBehaviour, () => {
   test("the Grass Ring lasts 12 seconds from its 23rd frame, and 15 from Constellation 2", () => {
     expect.hasAssertions();
 
-    // The 0.1 is the summon linger, which keeps the ring on the field for the step that lands its last tick
-    expect(ringSeconds(1)).toBeCloseTo(23 / 60 + 12 + 0.1);
-    expect(ringSeconds(2)).toBeCloseTo(23 / 60 + 15 + 0.1);
+    // The summon linger keeps the ring on the field for the step that lands its last tick
+    expect(ringSeconds(1)).toBeCloseTo(23 / 60 + 12 + SUMMON_LINGER_SECONDS);
+    expect(ringSeconds(2)).toBeCloseTo(23 / 60 + 15 + SUMMON_LINGER_SECONDS);
   });
 
   test("a second cast replaces the Grass Ring rather than standing beside it, as gcsim keeps one ring for the skill", () => {
@@ -111,9 +112,7 @@ describe(createKukiKitBehaviour, () => {
 
   test("each Grass Ring tick heals the active character 3% of her Max HP and 288.89, and strikes 2 frames after it at 25.24%, from the 113th frame every 90", () => {
     expect.hasAssertions();
-    const ring = castEffects(KUKI_KIT.elementalSkill)
-      .filter((effect): effect is KitField => effect.kind === "field")
-      .find((field) => Number.isFinite(field.tickIntervalSeconds));
+    const ring = ringsOf(castEffects(KUKI_KIT.elementalSkill)).at(0);
     const context = createKitTestContext(createKukiCombatant());
     getPartyMember(context.party, KUKI_CHARACTER_ID).healthShare = 0.5;
     ring?.onTick(context, 0);
@@ -129,9 +128,7 @@ describe(createKukiKitBehaviour, () => {
   test("an Ascension 4 Grass Ring tick heals by 75% of the Elemental Mastery on her at that tick, buffs included", () => {
     expect.hasAssertions();
     const combatant = createKukiCombatant(4, 0, 200);
-    const ring = castEffects(KUKI_KIT.elementalSkill, combatant).find(
-      (effect): effect is KitField => effect.kind === "field" && Number.isFinite(effect.tickIntervalSeconds),
-    );
+    const ring = ringsOf(castEffects(KUKI_KIT.elementalSkill, combatant)).at(0);
     const context = createKitTestContext(combatant);
     getPartyMember(context.party, KUKI_CHARACTER_ID).healthShare = 0.1;
     // The share of her health a tick raises her by
@@ -145,7 +142,7 @@ describe(createKukiKitBehaviour, () => {
       amount: 200,
       attribute: Attribute.ElementalMastery,
       secondsRemaining: 100,
-      source: "test",
+      source: "",
     });
     const secondHeal = healFromTick(1);
 

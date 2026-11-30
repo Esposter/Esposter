@@ -33,6 +33,7 @@ flowchart TD
 | File                                                             | Role                                                                                                                                                                                                |
 | :--------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/genshin-world/src/services/kit/characters/laylaKit.ts` | `createLaylaKitBehaviour`, Layla's kit with her strikes, charged attack, Nights of Formal Focus's hit and shield, and Starlight Slug's field and its strikes; her plunges are not in the record yet |
+| `packages/genshin-world/src/services/kit/characters/layla/`      | The shield check, Dawn Star's flat damage, the Shooting Star target search and the Night Star tick's removal, with their constants                                                                  |
 
 ## Sources
 

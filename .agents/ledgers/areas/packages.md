@@ -528,6 +528,11 @@
 - `packages/genshin-world/src/services/kit/characters/kinich`
 - `packages/genshin-world/src/services/kit/characters/kirara`
 - `packages/genshin-world/src/services/kit/characters/klee`
+- `packages/genshin-world/src/services/kit/characters/kokomi`
+- `packages/genshin-world/src/services/kit/characters/kujouSara`
+- `packages/genshin-world/src/services/kit/characters/kuki`
+- `packages/genshin-world/src/services/kit/characters/lauma`
+- `packages/genshin-world/src/services/kit/characters/layla`
 - `packages/genshin-world/src/services/kit/characters/wriothesley`
 - `packages/genshin-world/src/services/kit/characters/xiangling`
 - `packages/genshin-world/src/services/kit/characters/xianyun`

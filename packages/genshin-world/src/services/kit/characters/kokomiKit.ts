@@ -1,7 +1,6 @@
 import type { KitActionBehaviour } from "#src/models/kit/KitActionBehaviour";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
@@ -11,6 +10,10 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { SKILL_DURATION_SECONDS } from "#src/services/kit/characters/kokomi/constants";
+import { getPassiveBonuses } from "#src/services/kit/characters/kokomi/getPassiveBonuses";
+import { refreshBakeKurage } from "#src/services/kit/characters/kokomi/refreshBakeKurage";
+import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createMaxHealthScaledBonus } from "#src/services/kit/createMaxHealthScaledBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -24,12 +27,8 @@ import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 
-// Measured: gcsim (MIT) kokomi/skill.go, Bake-Kurage's heal lands on the active character while it stands within a
-// Circle of radius 6 whose centre lies 3 metres ahead, every tick. Its 12 seconds are Kurage's Oath's duration on the
-// Genshin Impact wiki (https://genshin-impact.fandom.com/wiki/Kurage%27s_Oath) and proud skill group 5432 index 3 of
-// The game data dump's ProudSkillExcelConfigData.json, 12.0 seconds
+// Bake-Kurage's circle, whose centre lies 3 metres ahead of Kokomi, as gcsim (MIT) kokomi/skill.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kokomi/skill.go
-const SKILL_DURATION_SECONDS = 12;
 const SKILL_CENTRE_METRES = 3;
 const SKILL_RADIUS = 6;
 const ASCENSION_1 = 1;
@@ -49,10 +48,6 @@ const GARMENT_SECONDS = 10;
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kokomi/asc.go
 const ASCENSION_4 = 4;
 const SONG_OF_PEARLS_HEALING_BONUS_SHARE = 0.15;
-// Flawless Strategy, Kokomi's passive she holds from the start, as its text gives it: 25% Healing Bonus, and a CRIT
-// Rate decreased by 100%
-const FLAWLESS_STRATEGY_HEALING_BONUS = 0.25;
-const FLAWLESS_STRATEGY_CRITICAL_RATE = -1;
 // Constellation 6's Hydro DMG Bonus, as the wiki's text gives it: a Normal or Charged Attack's heal on a member at 80%
 // Or more HP, including one at maximum HP, gives Kokomi 40% Hydro DMG for four seconds. The wiki decides where gcsim
 // Differs, and gcsim's kokomi/cons.go starts the bonus from her burst for 480 frames, which this does not copy
@@ -93,23 +88,6 @@ const createGarmentAttackHit = (maxHealthShare: number): KitHitBehaviour => {
           striker.attributes.maxHealth),
     healPartyChance: () => 1,
   };
-};
-
-// Flawless Strategy's Healing Bonus and CRIT Rate, which she holds from the start
-const getPassiveBonuses = (): { amount: number; attribute: Attribute }[] => [
-  { amount: FLAWLESS_STRATEGY_HEALING_BONUS, attribute: Attribute.HealingBonus },
-  { amount: FLAWLESS_STRATEGY_CRITICAL_RATE, attribute: Attribute.CriticalRate },
-];
-
-// Tamakushi Casket, Kokomi's Ascension 1 passive, as its text gives it: Nereid's Ascension refreshes Bake-Kurage on the
-// Field to its full duration. Gcsim's kokomi/asc.go sets it to 12 seconds and a frame instead, which this does not copy
-const refreshBakeKurage = (effects: KitEffect[], characterId: number): void => {
-  for (const effect of effects)
-    if (
-      (effect.kind === "field" || effect.kind === "summon") &&
-      (effect.kind === "summon" ? effect.combatant.characterId : effect.characterId) === characterId
-    )
-      effect.secondsRemaining = SKILL_DURATION_SECONDS;
 };
 
 export const KOKOMI_CHARACTER_ID = 10_000_054;
@@ -197,7 +175,7 @@ export const createKokomiKitBehaviour = ({
         : 0,
     getPassiveBonuses,
     // Constellation 6's Hydro DMG Bonus, on her own Hydro strikes while it lasts
-    getStrikeDamageBonus: ({ combatant, hit }, enemy, party, effects) =>
+    getStrikeDamageBonus: ({ combatant, hit }, _enemy, _party, effects) =>
       checkIsKitStatusActive(effects, combatant.characterId, CONSTELLATION_6_STATUS_ID) &&
       (hit.element ?? combatant.element) === Element.Hydro
         ? CONSTELLATION_6_HYDRO_DAMAGE_BONUS
@@ -209,7 +187,7 @@ export const createKokomiKitBehaviour = ({
         combatant.constellationCount >= CONSTELLATION_6 &&
         event.kind === KitEventKind.HealthChanged &&
         event.sourceCharacterId === combatant.characterId &&
-        (event.attackTag === AttackTag.NormalAttack || event.attackTag === AttackTag.ChargedAttack) &&
+        checkIsNormalOrChargedAttack(event.attackTag) &&
         event.healthShareBefore >= CONSTELLATION_6_HEALTH_SHARE
       )
         addKitStatus(kitEffectState, combatant.characterId, {
