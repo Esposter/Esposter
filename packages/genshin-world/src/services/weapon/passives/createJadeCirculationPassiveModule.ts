@@ -1,25 +1,19 @@
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
+import { checkIsKitStatus } from "#src/services/kit/effects/checkIsKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
+import { checkHasJadeBuffs } from "#src/services/weapon/passives/checkHasJadeBuffs";
+import { checkIsJadeBuff } from "#src/services/weapon/passives/checkIsJadeBuff";
+import { JADE_SOURCE } from "#src/services/weapon/passives/constants";
 import { takeOne } from "@esposter/shared";
 
 const JADE_AWAY_ID = "jadeCirculationAway";
 const JADE_ON_FIELD_ID = "jadeCirculationOnField";
-const JADE_SOURCE = "jadeCirculation";
-
-const checkIsJadeStatus = (effect: KitEffect, characterId: number, id: string): boolean =>
-  effect.kind === "status" && effect.characterId === characterId && effect.id === id;
-
-const checkHasJadeBuffs = (effects: readonly KitEffect[], characterId: number): boolean =>
-  effects.some(
-    (effect) => effect.kind === "buff" && effect.characterId === characterId && effect.source === JADE_SOURCE,
-  );
 
 // Jade Circulation at its rank: off the field for more than the rank's away seconds, its wielder's Max HP and Elemental
 // Mastery rise by the rank's two amounts; they stand until she has been on the field for the rank's on-field seconds.
@@ -33,7 +27,7 @@ export const createJadeCirculationPassiveModule = (params: number[]): PassiveMod
   return {
     onKitEvent: (event, { kitEffectState }, { characterId }) => {
       if (event.kind !== KitEventKind.EffectExpired) return;
-      if (checkIsJadeStatus(event.effect, characterId, JADE_AWAY_ID)) {
+      if (checkIsKitStatus(event.effect, characterId, JADE_AWAY_ID)) {
         buffKitMember(kitEffectState, characterId, {
           amount: maxHealthShare,
           attribute: Attribute.HealthPercent,
@@ -46,15 +40,12 @@ export const createJadeCirculationPassiveModule = (params: number[]): PassiveMod
           secondsRemaining: Number.POSITIVE_INFINITY,
           source: JADE_SOURCE,
         });
-      } else if (checkIsJadeStatus(event.effect, characterId, JADE_ON_FIELD_ID))
-        removeKitEffects(
-          kitEffectState,
-          (effect) => effect.kind === "buff" && effect.characterId === characterId && effect.source === JADE_SOURCE,
-        );
+      } else if (checkIsKitStatus(event.effect, characterId, JADE_ON_FIELD_ID))
+        removeKitEffects(kitEffectState, (effect) => checkIsJadeBuff(effect, characterId));
     },
     onStep: ({ activeCombatant, kitEffectState }, { characterId }) => {
       if (activeCombatant.characterId !== characterId) {
-        removeKitEffects(kitEffectState, (effect) => checkIsJadeStatus(effect, characterId, JADE_ON_FIELD_ID));
+        removeKitEffects(kitEffectState, (effect) => checkIsKitStatus(effect, characterId, JADE_ON_FIELD_ID));
         if (
           !checkHasJadeBuffs(kitEffectState.effects, characterId) &&
           !checkIsKitStatusActive(kitEffectState.effects, characterId, JADE_AWAY_ID)
@@ -62,7 +53,7 @@ export const createJadeCirculationPassiveModule = (params: number[]): PassiveMod
           addKitStatus(kitEffectState, characterId, { id: JADE_AWAY_ID, secondsRemaining: awaySeconds });
         return;
       }
-      removeKitEffects(kitEffectState, (effect) => checkIsJadeStatus(effect, characterId, JADE_AWAY_ID));
+      removeKitEffects(kitEffectState, (effect) => checkIsKitStatus(effect, characterId, JADE_AWAY_ID));
       if (
         checkHasJadeBuffs(kitEffectState.effects, characterId) &&
         !checkIsKitStatusActive(kitEffectState.effects, characterId, JADE_ON_FIELD_ID)

@@ -1,5 +1,6 @@
 import type { Attribute } from "#src/models/character/Attribute";
 import type { AttackArea } from "#src/models/kit/AttackArea";
+import type { KitHitbox } from "#src/models/kit/KitHitbox";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/ElementDamageBonusAttributeMap";
@@ -7,12 +8,21 @@ import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/Elem
 // The area a passive's extra hit reaches about its wielder when the passive names a small AoE. The game's own area is
 // Not in the dump, so this is provisional
 export const SMALL_AOE_AREA: AttackArea = { angle: 2 * Math.PI, height: 5, radius: 2 };
+// The circle the hit strikes about its enemy, as gcsim's 1.6-metre circle does
+export const TEACHINGS_OF_THE_FOREST_HITBOX: KitHitbox = {
+  offset: { x: 0, z: 0 },
+  shape: { kind: "circle", radius: 1.6 },
+};
+// Liyue's region id, which Lithic Axiom: Unity counts its party from
+export const LIYUE_REGION_ID = "liyue";
 // The status ids of the passives whose helpers and suites read their statuses back by id
 export const AZURE_TEARDROP_RISE_ID = "azureTeardropRise";
 export const BOUNDLESS_BLESSING_ID = "boundlessBlessing";
 export const BOUNDLESS_BLESSING_CLOCK_ID = "boundlessBlessingClock";
 export const CHORD_HARMONIC_ID = "harmonic";
 export const PATHFINDERS_LIGHT_ID = "pathfindersLight";
+export const SUCCESSION_ENERGY_ID = "successionEnergy";
+export const SUCCESSION_ID = "succession";
 export const WAVESPLITTER_ID = "wavesplitter";
 // The seven elements' DMG Bonus attributes, which a passive naming all Elemental DMG raises alike
 export const ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES: readonly Attribute[] = Object.values(ElementDamageBonusAttributeMap);
@@ -22,6 +32,7 @@ export const EMBLEM_MAXIMUM_STACKS = 3;
 export const EAGLE_SPEAR_ID = "eagleSpear";
 export const ECHO_OF_A_VOW_SOURCE = "echoOfAVow";
 export const EVERNIGHT_DUET_NORMAL_ATTACK_SOURCE = "evernightDuetElementalSkill";
+export const JADE_SOURCE = "jadeCirculation";
 // The statuses a Dolorous Stroke path raises, and the attack and skill tags whose hits extend each one
 export const IRREPARABLE_ID = "irreparable";
 export const UNFORGIVABLE_ID = "unforgivable";

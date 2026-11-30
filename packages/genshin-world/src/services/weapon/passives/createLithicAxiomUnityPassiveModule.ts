@@ -1,9 +1,8 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { LIYUE_REGION_ID } from "#src/services/weapon/passives/constants";
 import { takeOne } from "@esposter/shared";
-
-const LIYUE_REGION_ID = "liyue";
 
 // Lithic Axiom: Unity at its rank: the wielder's ATK and CRIT Rate each rise by the rank's amount for every member of
 // The deployed team from Liyue, the wielder among them. A team is at most four members, which is the passive's own cap

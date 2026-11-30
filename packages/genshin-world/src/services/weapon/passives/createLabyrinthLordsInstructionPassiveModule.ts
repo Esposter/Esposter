@@ -1,16 +1,16 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitHitbox } from "#src/models/kit/KitHitbox";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
+import { checkIsKitStatus } from "#src/services/kit/effects/checkIsKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { selectNearestEnemy } from "#src/services/kit/selectNearestEnemy";
-import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
+import { SMALL_AOE_AREA, TEACHINGS_OF_THE_FOREST_HITBOX } from "#src/services/weapon/passives/constants";
 import { takeOne } from "@esposter/shared";
 
 const TEACHINGS_OF_THE_FOREST_ID = "teachingsOfTheForest";
@@ -18,8 +18,6 @@ const TEACHINGS_OF_THE_FOREST_COOLDOWN_ID = "teachingsOfTheForestCooldown";
 // The reach about the member on the field within which its hit finds the nearest enemy, as gcsim's 15-metre circle on
 // The player does
 const TEACHINGS_OF_THE_FOREST_REACH = 15;
-// The circle its hit strikes about that enemy, as gcsim's 1.6-metre circle on its target does
-const TEACHINGS_OF_THE_FOREST_HITBOX: KitHitbox = { offset: { x: 0, z: 0 }, shape: { kind: "circle", radius: 1.6 } };
 
 // Labyrinth Lord's Instruction (King's Squire) at its rank: the wielder's Elemental Skill or Burst gives it Teachings
 // Of the Forest for the rank's seconds, once every rank's cooldown, raising its Elemental Mastery by the rank's amount.
@@ -51,8 +49,7 @@ export const createLabyrinthLordsInstructionPassiveModule = (params: number[]): 
       const { characterId } = combatant;
       if (event.kind === KitEventKind.EffectExpired) {
         const { effect } = event;
-        if (effect.kind === "status" && effect.characterId === characterId && effect.id === TEACHINGS_OF_THE_FOREST_ID)
-          strikeNearestEnemy(context, combatant);
+        if (checkIsKitStatus(effect, characterId, TEACHINGS_OF_THE_FOREST_ID)) strikeNearestEnemy(context, combatant);
         return;
       }
       if (

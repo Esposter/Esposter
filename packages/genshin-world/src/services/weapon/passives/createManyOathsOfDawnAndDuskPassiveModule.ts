@@ -5,6 +5,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
+import { checkIsKitStatus } from "#src/services/kit/effects/checkIsKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
@@ -58,10 +59,7 @@ export const createManyOathsOfDawnAndDuskPassiveModule = (params: number[]): Pas
       ) {
         addKitStatus(kitEffectState, characterId, { id: SEAL_WINDOW_ID, secondsRemaining: SEAL_WINDOW_SECONDS });
         scheduleKitTask(kitEffectState, characterId, SEAL_WINDOW_SECONDS, (context) => {
-          removeKitEffects(
-            context.kitEffectState,
-            (effect) => effect.kind === "status" && effect.characterId === characterId && effect.id === SEAL_ID,
-          );
+          removeKitEffects(context.kitEffectState, (effect) => checkIsKitStatus(effect, characterId, SEAL_ID));
         });
       }
     },

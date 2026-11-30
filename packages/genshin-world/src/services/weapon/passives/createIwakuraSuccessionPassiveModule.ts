@@ -6,12 +6,11 @@ import { collectDelayedKitEnergy } from "#src/services/kit/effects/collectDelaye
 import { delayKitEnergy } from "#src/services/kit/effects/delayKitEnergy";
 import { releaseKitHolds } from "#src/services/kit/effects/releaseKitHolds";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
+import { SUCCESSION_ENERGY_ID, SUCCESSION_ID } from "#src/services/weapon/passives/constants";
 import { takeOne } from "@esposter/shared";
 
 const SUCCESSION_COOLDOWN_ID = "successionCooldown";
-const SUCCESSION_ENERGY_ID = "successionEnergy";
 const SUCCESSION_ENERGY_SECONDS = 2;
-const SUCCESSION_ID = "succession";
 
 // Iwakura Succession at its rank: an Elemental Skill its wielder uses gains a seed, once in the cooldown, and the seeds
 // Last the rank's seconds, up to the rank's maximum. A burst consumes every seed and, after two seconds, gives the

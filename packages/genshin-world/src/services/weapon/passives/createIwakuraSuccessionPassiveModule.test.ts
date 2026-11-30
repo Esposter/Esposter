@@ -6,6 +6,7 @@ import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKi
 import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { SUCCESSION_ENERGY_ID, SUCCESSION_ID } from "#src/services/weapon/passives/constants";
 import { createIwakuraSuccessionPassiveModule } from "#src/services/weapon/passives/createIwakuraSuccessionPassiveModule";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
@@ -15,9 +16,8 @@ describe(createIwakuraSuccessionPassiveModule, () => {
   // Iwakura Succession with synthetic params: seeds last twenty-four seconds, two at most, and a seed on a
   // Three-second cooldown, and four Energy a seed
   const iwakuraSuccessionPassiveModule = createIwakuraSuccessionPassiveModule([24, 2, 3, 4]);
-  const SEED_ID = "succession";
   const SKILL_USED = { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed };
-  const BURST_USED = { characterId: TRAVELER_CHARACTER_ID, energyCost: 40, kind: KitEventKind.BurstUsed };
+  const BURST_USED = { characterId: TRAVELER_CHARACTER_ID, energyCost: 0, kind: KitEventKind.BurstUsed };
 
   test("a skill use gains a seed, and a second use inside the cooldown gains none", () => {
     expect.hasAssertions();
@@ -26,7 +26,7 @@ describe(createIwakuraSuccessionPassiveModule, () => {
     iwakuraSuccessionPassiveModule.onKitEvent?.(SKILL_USED, context, wielder);
     iwakuraSuccessionPassiveModule.onKitEvent?.(SKILL_USED, context, wielder);
 
-    expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, SEED_ID)).toBe(1);
+    expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, SUCCESSION_ID)).toBe(1);
   });
 
   test("a seed is gained again after the cooldown, up to the maximum", () => {
@@ -38,7 +38,7 @@ describe(createIwakuraSuccessionPassiveModule, () => {
       stepKitSeconds(context, 4.5);
     }
 
-    expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, SEED_ID)).toBe(2);
+    expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, SUCCESSION_ID)).toBe(2);
   });
 
   test("a burst consumes the seeds, and their energy is given when the status it leaves expires", () => {
@@ -50,14 +50,14 @@ describe(createIwakuraSuccessionPassiveModule, () => {
     iwakuraSuccessionPassiveModule.onKitEvent?.(SKILL_USED, context, wielder);
     iwakuraSuccessionPassiveModule.onKitEvent?.(BURST_USED, context, wielder);
 
-    expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, SEED_ID)).toBe(0);
-    expect(findKitStatus(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, "successionEnergy")?.stacks).toBe(8);
+    expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, SUCCESSION_ID)).toBe(0);
+    expect(findKitStatus(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, SUCCESSION_ENERGY_ID)?.stacks).toBe(8);
 
     iwakuraSuccessionPassiveModule.onKitEvent?.(
       {
         effect: {
           characterId: TRAVELER_CHARACTER_ID,
-          id: "successionEnergy",
+          id: SUCCESSION_ENERGY_ID,
           kind: "status",
           secondsRemaining: 0,
           stacks: 8,

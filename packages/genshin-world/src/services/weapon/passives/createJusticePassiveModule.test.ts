@@ -3,7 +3,6 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -11,15 +10,14 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
-import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { damagePartyMember } from "#src/services/party/damagePartyMember";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createJusticePassiveModule } from "#src/services/weapon/passives/createJusticePassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createJusticePassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -32,13 +30,8 @@ describe(createJusticePassiveModule, () => {
   // Cooldown of four seconds
   const justicePassiveModule = createJusticePassiveModule([0.15, 0.5, 4]);
   const createDamageTaken = (attackTag: AttackTag, isCritical: boolean) => ({
-    attackTag,
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
+    ...createWeaponDamageTaken(wielder, attackTag, enemy),
     isCritical,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
   });
 
   test("normal and charged attacks deal the rank's DMG bonus, and an elemental skill does not", () => {
@@ -77,7 +70,7 @@ describe(createJusticePassiveModule, () => {
       amount: ATTACK_BUFF,
       attribute: Attribute.AttackPercent,
       secondsRemaining: 10,
-      source: "test",
+      source: "",
     });
     damagePartyMember(context.party, TRAVELER_CHARACTER_ID, 0.5);
     justicePassiveModule.onKitEvent?.(createDamageTaken(AttackTag.NormalAttack, true), context, wielder);

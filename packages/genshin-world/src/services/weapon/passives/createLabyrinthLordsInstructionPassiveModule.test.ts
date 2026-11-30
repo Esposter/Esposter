@@ -15,7 +15,7 @@ import { createKitTestContext, stepKitSecondsSendingExpiries } from "#src/servic
 import { endKitSwapEffects } from "#src/services/kit/effects/endKitSwapEffects";
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
+import { SMALL_AOE_AREA, TEACHINGS_OF_THE_FOREST_HITBOX } from "#src/services/weapon/passives/constants";
 import { createLabyrinthLordsInstructionPassiveModule } from "#src/services/weapon/passives/createLabyrinthLordsInstructionPassiveModule";
 import { describe, expect, test } from "vitest";
 
@@ -37,7 +37,7 @@ describe(createLabyrinthLordsInstructionPassiveModule, () => {
     passiveModule.onKitEvent?.({ characterId, kind: KitEventKind.SkillUsed }, context, wielder);
   const useBurst = (context: KitContext) =>
     passiveModule.onKitEvent?.(
-      { characterId: TRAVELER_CHARACTER_ID, energyCost: 60, kind: KitEventKind.BurstUsed },
+      { characterId: TRAVELER_CHARACTER_ID, energyCost: 0, kind: KitEventKind.BurstUsed },
       context,
       wielder,
     );
@@ -86,7 +86,7 @@ describe(createLabyrinthLordsInstructionPassiveModule, () => {
         body: context.body,
         combatant: wielder,
         hit: { hitArea: SMALL_AOE_AREA, hitmarkSeconds: 0, poiseDamage: 0, talentMultiplier: 1 },
-        hitbox: { offset: { x: 0, z: 0 }, shape: { kind: "circle", radius: 1.6 } },
+        hitbox: TEACHINGS_OF_THE_FOREST_HITBOX,
         target: nearest,
       },
     ]);

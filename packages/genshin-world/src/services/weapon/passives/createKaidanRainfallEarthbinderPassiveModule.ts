@@ -10,7 +10,7 @@ const CURSED_PARASOL_ID = "cursedParasol";
 const CURSED_PARASOL_COOLDOWN_ID = "kaidanCursedParasolCooldown";
 
 // Kaidan: Rainfall Earthbinder at its rank: an attack hit its wielder lands inflicts Cursed Parasol on the enemy it
-// Struck for the rank's seconds, once every the rank's cooldown in seconds. The wielder deals the rank's amount more
+// Struck for the rank's seconds, once every rank's cooldown in seconds. The wielder deals the rank's amount more
 // DMG to that enemy while it lasts, and an enemy with it defeated refreshes the cooldown
 export const createKaidanRainfallEarthbinderPassiveModule = (params: number[]): PassiveModule => {
   const seconds = takeOne(params, 0);

@@ -1,13 +1,13 @@
 import { Attribute } from "#src/models/character/Attribute";
+import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createParty } from "#src/services/party/createParty";
 import { getDeployedCombatants } from "#src/services/party/getDeployedCombatants";
+import { LIYUE_REGION_ID } from "#src/services/weapon/passives/constants";
 import { createLithicAxiomUnityPassiveModule } from "#src/services/weapon/passives/createLithicAxiomUnityPassiveModule";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 describe(createLithicAxiomUnityPassiveModule, () => {
-  const LIYUE_REGION_ID = "liyue";
-  const OTHER_CHARACTER_ID = 1;
   // Lithic Axiom: Unity at its first rank: 7% ATK and 3% CRIT Rate for each party member from Liyue
   const passiveModule = createLithicAxiomUnityPassiveModule([0.07, 0.03]);
   // The deployed team of a wielder and one other member, each from the given region
