@@ -5,7 +5,6 @@ import { GUOBA_ATTACK_ID, XIANGLING_ID } from "#src/services/gcg/cards/constants
 import { createGcgTalentCard } from "#src/services/gcg/effects/createGcgTalentCard";
 
 const CROSSFIRE_DAMAGE = 1;
-
 // Crossfire, Xiangling's talent: equipped to her while she is active, and her Guoba Attack is used at once. Each Guoba
 // Attack she then uses also deals 1 Pyro DMG
 export const crossfire: GcgCardModule = {

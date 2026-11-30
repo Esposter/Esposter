@@ -7,7 +7,7 @@ import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
-import { CUILEIN_ANBAR_ID, KEQING_ID } from "#src/services/gcg/cards/constants";
+import { CUILEIN_ANBAR_ID, INSTRUCTORS_CAP_ID, KEQING_ID } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { cuileinAnbar } from "#src/services/gcg/cards/cuileinAnbar";
@@ -33,6 +33,14 @@ const TEST_RULE = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
 // A random source that throws the Cryo face for every die it rolls
 const cryoRandom = (): number => (GCG_DIE_FACES.indexOf(Element.Cryo) + 0.5) / GCG_DIE_FACES.length;
 
+const FLORAL_BRUSH_SKILL: GcgSkill = {
+  costs: [],
+  effect: "Char_Skill_17012",
+  energyGain: 1,
+  id: 17_012,
+  kind: GcgSkillKind.ElementalSkill,
+};
+
 describe("cuileinAnbar", () => {
   const FULL_HP = 10;
   const COLLEI_ID = 1701;
@@ -57,13 +65,6 @@ describe("cuileinAnbar", () => {
 });
 
 describe("floralBrush", () => {
-  const FLORAL_BRUSH_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_17012",
-    energyGain: 1,
-    id: 17_012,
-    kind: GcgSkillKind.ElementalSkill,
-  };
   const FULL_HP = 10;
   const COLLEI_ID = 1701;
   const OPPOSING_CHARACTER_ID = 1203;
@@ -81,13 +82,6 @@ describe("floralBrush", () => {
 });
 
 describe("gamblersEarrings", () => {
-  const FLORAL_BRUSH_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_17012",
-    energyGain: 1,
-    id: 17_012,
-    kind: GcgSkillKind.ElementalSkill,
-  };
   const COLLEI_ID = 1701;
   const OPPOSING_CHARACTER_ID = 1203;
   const OTHER_CHARACTER_ID = 1401;
@@ -156,13 +150,6 @@ describe("gamblersEarrings", () => {
 });
 
 describe("instructorsCap", () => {
-  const FLORAL_BRUSH_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_17012",
-    energyGain: 1,
-    id: 17_012,
-    kind: GcgSkillKind.ElementalSkill,
-  };
   const FULL_HP = 10;
   const COLLEI_ID = 1701;
   const OPPOSING_CHARACTER_ID = 1203;
@@ -173,7 +160,7 @@ describe("instructorsCap", () => {
       createSideState([
         createGcgCharacterState({
           character: { element: Element.Dendro, id: COLLEI_ID },
-          equipments: [createGcgZoneCard(312_005, instructorsCap)],
+          equipments: [createGcgZoneCard(INSTRUCTORS_CAP_ID, instructorsCap)],
         }),
       ]),
       createSideState([
@@ -194,7 +181,7 @@ describe("instructorsCap", () => {
       createSideState([
         createGcgCharacterState({
           character: { element: Element.Dendro, id: COLLEI_ID },
-          equipments: [createGcgZoneCard(312_005, instructorsCap)],
+          equipments: [createGcgZoneCard(INSTRUCTORS_CAP_ID, instructorsCap)],
         }),
       ]),
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: OPPOSING_CHARACTER_ID } })]),
@@ -210,7 +197,7 @@ describe("instructorsCap", () => {
       createSideState([
         createGcgCharacterState({
           character: { element: Element.Dendro, id: COLLEI_ID },
-          equipments: [createGcgZoneCard(312_005, instructorsCap)],
+          equipments: [createGcgZoneCard(INSTRUCTORS_CAP_ID, instructorsCap)],
         }),
       ]),
       createSideState([

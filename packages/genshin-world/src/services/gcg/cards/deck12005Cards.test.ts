@@ -1,4 +1,5 @@
 import type { GcgCard } from "#src/models/gcg/GcgCard";
+import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
@@ -7,7 +8,7 @@ import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
-import { ELECTRO_INFUSION_ID, KEQING_ID, LIGHTNING_STILETTO_ID } from "#src/services/gcg/cards/constants";
+import { ELECTRO_INFUSION_ID, ICICLE_ID, KEQING_ID, LIGHTNING_STILETTO_ID } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { electroInfusion } from "#src/services/gcg/cards/electroInfusion";
@@ -51,7 +52,7 @@ describe("electroInfusion", () => {
   test("converts the Physical DMG its character deals to Electro, and lasts two rounds", () => {
     expect.hasAssertions();
     const context: GcgEffectContext = { duel: createDuel([createSideState([]), createSideState([])]), sideIndex: 0 };
-    const zoneCard = createGcgZoneCard(114_032, electroInfusion);
+    const zoneCard = createGcgZoneCard(ELECTRO_INFUSION_ID, electroInfusion);
 
     expect(zoneCard.rounds).toBe(2);
     expect(
@@ -102,9 +103,7 @@ describe("stellarRestoration", () => {
   };
 
   const NORMAL_SKILL: GcgSkill = { ...TALENT_SKILL, effect: "Char_Skill_14032" };
-
-  test("the skill deals 3 Electro and creates a Lightning Stiletto in hand", () => {
-    expect.hasAssertions();
+  const createKeqingDuel = (): GcgDuel => {
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({ character: { element: Element.Electro, id: OTHER_CHARACTER_ID } }),
@@ -115,6 +114,12 @@ describe("stellarRestoration", () => {
       ]),
     ]);
     takeOne(duel.sides, 0).activeIndex = 1;
+    return duel;
+  };
+
+  test("the skill deals 3 Electro and creates a Lightning Stiletto in hand", () => {
+    expect.hasAssertions();
+    const duel = createKeqingDuel();
 
     expect(stellarRestoration.getDamage?.({ duel, sideIndex: 0 })).toStrictEqual({
       damageType: Element.Electro,
@@ -128,18 +133,9 @@ describe("stellarRestoration", () => {
 
   test("a Lightning Stiletto in hand is discarded, with every copy, and Keqing gains Electro Infusion in its place", () => {
     expect.hasAssertions();
-    const duel = createDuel([
-      createSideState([
-        createGcgCharacterState({ character: { element: Element.Electro, id: OTHER_CHARACTER_ID } }),
-        createGcgCharacterState({ character: { element: Element.Electro, id: KEQING_ID } }),
-      ]),
-      createSideState([
-        createGcgCharacterState({ character: { element: Element.Electro, id: OPPOSING_CHARACTER_ID } }),
-      ]),
-    ]);
+    const duel = createKeqingDuel();
     const side = takeOne(duel.sides, 0);
-    side.activeIndex = 1;
-    side.hand.push(114_031, 114_031);
+    side.hand.push(LIGHTNING_STILETTO_ID, LIGHTNING_STILETTO_ID);
     runGcgSkillUse({ duel, sideIndex: 0 }, NORMAL_SKILL);
 
     expect({
@@ -150,17 +146,8 @@ describe("stellarRestoration", () => {
 
   test("a second grant while Electro Infusion still stands refreshes it, rather than stacking a second copy", () => {
     expect.hasAssertions();
-    const duel = createDuel([
-      createSideState([
-        createGcgCharacterState({ character: { element: Element.Electro, id: OTHER_CHARACTER_ID } }),
-        createGcgCharacterState({ character: { element: Element.Electro, id: KEQING_ID } }),
-      ]),
-      createSideState([
-        createGcgCharacterState({ character: { element: Element.Electro, id: OPPOSING_CHARACTER_ID } }),
-      ]),
-    ]);
+    const duel = createKeqingDuel();
     const side = takeOne(duel.sides, 0);
-    side.activeIndex = 1;
     side.hand.push(LIGHTNING_STILETTO_ID);
     runGcgSkillUse({ duel, sideIndex: 0 }, NORMAL_SKILL);
     takeOne(takeOne(side.characters, 1).statuses, 0).rounds = 1;
@@ -190,12 +177,12 @@ describe("lightningStiletto", () => {
       ]),
     ]);
     const side = takeOne(duel.sides, 0);
-    const icicleZoneCard = createGcgZoneCard(111_031, icicle);
+    const icicleZoneCard = createGcgZoneCard(ICICLE_ID, icicle);
     const card: GcgCard = {
       costs: [],
       descriptionTextId: 2,
       effects: [],
-      id: 114_031,
+      id: LIGHTNING_STILETTO_ID,
       isLocation: false,
       kind: GcgCardKind.Event,
       nameTextId: 1,

@@ -60,6 +60,14 @@ const createSweepingTimeContext = (): GcgEffectContext => ({
   sideIndex: 0,
 });
 
+const createFatalRainscreenSkill = (): GcgSkill => ({
+  costs: [],
+  effect: "Char_Skill_12022",
+  energyGain: 1,
+  id: 12_022,
+  kind: GcgSkillKind.ElementalSkill,
+});
+
 describe("rainSword", () => {
   test("the active character takes one less DMG when it receives at least 3, for two usages", () => {
     expect.hasAssertions();
@@ -86,13 +94,7 @@ describe("rainbowBladework", () => {
     id: 12_021,
     kind: GcgSkillKind.NormalAttack,
   };
-  const ELEMENTAL_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_12022",
-    energyGain: 1,
-    id: 12_022,
-    kind: GcgSkillKind.ElementalSkill,
-  };
+  const ELEMENTAL_SKILL = createFatalRainscreenSkill();
 
   test("after the active character uses a Normal Attack it deals 1 Hydro DMG, for three usages", () => {
     expect.hasAssertions();
@@ -128,13 +130,7 @@ describe("rainbowBladework", () => {
 });
 
 describe("fatalRainscreen", () => {
-  const FATAL_RAINSCREEN_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_12022",
-    energyGain: 1,
-    id: 12_022,
-    kind: GcgSkillKind.ElementalSkill,
-  };
+  const FATAL_RAINSCREEN_SKILL = createFatalRainscreenSkill();
 
   test("the skill deals 2 Hydro DMG, puts Hydro on its character, and creates a Rain Sword onstage", () => {
     expect.hasAssertions();

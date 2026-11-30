@@ -5,7 +5,6 @@ import { checkIsGcgSwitchCost } from "#src/services/gcg/effects/checkIsGcgSwitch
 import { takeOne } from "@esposter/shared";
 
 const DAWN_WINERY_SWITCH_LIMIT = 2;
-
 // Dawn Winery: when its side switches characters, one die of any face less is spent, twice a round
 export const dawnWinery: GcgCardModule = {
   onCostPaid: ({ duel, sideIndex }, subject) => {

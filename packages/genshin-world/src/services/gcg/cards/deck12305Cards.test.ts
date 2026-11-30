@@ -15,6 +15,7 @@ import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
 import { baneOfAllEvil } from "#src/services/gcg/cards/baneOfAllEvil";
 import { conquerorOfEvilGuardianYaksha } from "#src/services/gcg/cards/conquerorOfEvilGuardianYaksha";
 import {
+  BANE_OF_ALL_EVIL_ID,
   DUNYARZAD_ID,
   FROSTFLAKE_SEKI_NO_TO_ID,
   ICY_QUILL_ID,
@@ -22,6 +23,7 @@ import {
   MYSTICAL_ABANDON_ID,
   RANA_ID,
   SHENHE_ID,
+  SPRING_SPIRIT_SUMMONING_ID,
   STONE_AND_CONTRACTS_ID,
   TALISMAN_SPIRIT_ID,
   VERMILLION_HEREAFTER_ID,
@@ -84,6 +86,22 @@ const createSwitchDuel = (): GcgDuel => {
   return duel;
 };
 
+// The skills these suites' characters use, named by the effects the game gives them
+const createKabuki = (): GcgSkill => ({
+  costs: [],
+  effect: "Effect_Damage_Physic_2",
+  energyGain: 1,
+  id: 11_051,
+  kind: GcgSkillKind.NormalAttack,
+});
+const createHyouka = (): GcgSkill => ({
+  costs: [],
+  effect: "Effect_Damage_Ice_3",
+  energyGain: 1,
+  id: 11_052,
+  kind: GcgSkillKind.ElementalSkill,
+});
+
 describe("springSpiritSummoning", () => {
   test("it deals 2 Cryo DMG, then creates an Icy Quill on its side", () => {
     expect.hasAssertions();
@@ -114,20 +132,8 @@ describe("springSpiritSummoning", () => {
 });
 
 describe("icyQuill", () => {
-  const KABUKI: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Physic_2",
-    energyGain: 1,
-    id: 11_051,
-    kind: GcgSkillKind.NormalAttack,
-  };
-  const HYOUKA: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Ice_3",
-    energyGain: 1,
-    id: 11_052,
-    kind: GcgSkillKind.ElementalSkill,
-  };
+  const KABUKI = createKabuki();
+  const HYOUKA = createHyouka();
 
   test("it deals 1 more Cryo DMG to a Cryo hit, spending a usage", () => {
     expect.hasAssertions();
@@ -321,7 +327,7 @@ describe("mysticalAbandon", () => {
     costs: [],
     effect: "Char_Skill_11072",
     energyGain: 1,
-    id: 11_072,
+    id: SPRING_SPIRIT_SUMMONING_ID,
     kind: GcgSkillKind.ElementalSkill,
   };
 
@@ -450,7 +456,7 @@ describe("conquerorOfEvilGuardianYaksha", () => {
     costs: [],
     effect: "Char_Skill_15043",
     energyGain: 2,
-    id: 15_043,
+    id: BANE_OF_ALL_EVIL_ID,
     kind: GcgSkillKind.ElementalBurst,
   };
   const LEMNISCATIC_WIND_CYCLING: GcgSkill = {
@@ -575,22 +581,10 @@ describe("lithicSpear", () => {
 });
 
 describe("vermillionHereafter", () => {
-  const KABUKI: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Physic_2",
-    energyGain: 1,
-    id: 11_051,
-    kind: GcgSkillKind.NormalAttack,
-  };
-  const HYOUKA: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Ice_3",
-    energyGain: 1,
-    id: 11_052,
-    kind: GcgSkillKind.ElementalSkill,
-  };
+  const KABUKI = createKabuki();
+  const HYOUKA = createHyouka();
   const TALENT_CARD = createTalentCard();
-  const EVENT_CARD: GcgCard = { ...TALENT_CARD, id: 331_802, kind: GcgCardKind.Event };
+  const EVENT_CARD: GcgCard = { ...TALENT_CARD, id: STONE_AND_CONTRACTS_ID, kind: GcgCardKind.Event };
 
   test("a Normal Attack spends one die less, once per Round", () => {
     expect.hasAssertions();
@@ -641,7 +635,7 @@ describe("vermillionHereafter", () => {
           ...createGcgCharacterState({ character: { element: Element.Cryo, id: 1104 } }),
           equipments: [createGcgZoneCard(VERMILLION_HEREAFTER_ID, vermillionHereafter)],
         },
-        createGcgCharacterState({ character: { element: Element.Cryo, id: 1504 } }),
+        createGcgCharacterState({ character: { element: Element.Cryo, id: XIAO_ID } }),
       ]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 1202 } })]),
     ]);
@@ -675,13 +669,7 @@ describe("stoneAndContracts", () => {
 });
 
 describe("shatteringIce", () => {
-  const KABUKI: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Physic_2",
-    energyGain: 1,
-    id: 11_051,
-    kind: GcgSkillKind.NormalAttack,
-  };
+  const KABUKI = createKabuki();
 
   test("it can be played only with two Cryo characters on its side", () => {
     expect.hasAssertions();
@@ -849,20 +837,8 @@ describe("dunyarzad", () => {
 });
 
 describe("rana", () => {
-  const KABUKI: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Physic_2",
-    energyGain: 1,
-    id: 11_051,
-    kind: GcgSkillKind.NormalAttack,
-  };
-  const HYOUKA: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Ice_3",
-    energyGain: 1,
-    id: 11_052,
-    kind: GcgSkillKind.ElementalSkill,
-  };
+  const KABUKI = createKabuki();
+  const HYOUKA = createHyouka();
 
   test("after an Elemental Skill, it creates a die of the next off-field character's element, once per Round", () => {
     expect.hasAssertions();
