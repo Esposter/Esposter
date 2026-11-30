@@ -18,8 +18,8 @@
 
 - [x] 2.1 Sample every question: the units `pnpm ai:sweep:sample` prints, read in full, each judged for every question listed beside it, and a `Sampled:` trailer per question naming its defects. Verified by `pnpm ai:sweep:status` listing each ledger's unread units as sampled or open.
 
-- [ ] 2.2 For each question whose sample found a defect, write the find recipe or lint rule for it and sample again; a defect with no mechanical shape is fixed where it was found, and its question stays sampled. Verified by the resample's `Sampled:` record commit, and by each mechanical class that resample found holding its rung.
-- [ ] 2.3 Archive this change once 2.2 is done. Verified by `pnpm exec openspec archive architecture-ledger-refresh --yes` succeeding.
+- [x] 2.2 For each question whose sample found a defect, write the find recipe or lint rule for it and sample again; a defect with no mechanical shape is fixed where it was found, and its question stays sampled. Verified by the resample's `Sampled:` record commit, and by each mechanical class that resample found holding its rung.
+- [x] 2.3 Archive this change once 2.2 is done. Verified by `pnpm exec openspec archive architecture-ledger-refresh --yes` succeeding.
 
 ## 3. Decisions
 
