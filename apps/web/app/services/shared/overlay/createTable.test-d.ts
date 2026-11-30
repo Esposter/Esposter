@@ -9,7 +9,7 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 
 declare const view: KeyedView;
 
-describe("createTable type", () => {
+describe(createTable, () => {
   test("a single primary key types a row's key as one level", () => {
     expect.hasAssertions();
 

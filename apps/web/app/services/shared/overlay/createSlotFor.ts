@@ -9,13 +9,13 @@ import { createSlot } from "#src/services/shared/overlay/createSlot";
 // Key: two tables in a schema share a name only by error, and a slot keyed by one would be overwritten by the other.
 // The slots hold their rows in the held tables the caller passes, so the store that owns that state owns the rows
 export const createSlotFor = (heldTables: { value: HeldTables }): SlotFor => {
-  const slots = new WeakMap<object, ErasedSlot>();
+  const sourceSlotMap = new WeakMap<object, ErasedSlot>();
   return (table) => {
-    const cachedSlot = slots.get(table.source);
+    const cachedSlot = sourceSlotMap.get(table.source);
     if (cachedSlot && checkIsSlotOf(table, cachedSlot)) return cachedSlot;
 
     const slot = createSlot(table, heldTables);
-    slots.set(table.source, slot);
+    sourceSlotMap.set(table.source, slot);
     return slot;
   };
 };

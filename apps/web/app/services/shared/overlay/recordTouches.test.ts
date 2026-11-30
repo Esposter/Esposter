@@ -39,7 +39,7 @@ describe(recordTouches, () => {
       recordTouches(slotFor, (view) => {
         view.set(table, ["b"], writtenRow);
       }),
-    ).toHaveLength(1);
+    ).toStrictEqual([{ key: ["b"], table: "row" }]);
     expect(slotFor(table).list()).toStrictEqual([]);
   });
 

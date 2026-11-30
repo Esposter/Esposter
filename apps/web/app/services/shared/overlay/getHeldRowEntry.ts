@@ -34,7 +34,6 @@ export const getHeldRowEntry =
         `${table.name}.${movedName}`,
         "a patch moves a derived value, which the server alone derives",
       );
-
     // A change that leaves a derived key out keeps the held value, since the server alone derives it
     view.set(table, key, { ...row, ...changedRow });
   };
