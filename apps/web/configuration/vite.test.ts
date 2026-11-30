@@ -1,6 +1,6 @@
 import type { Nuxt, ViteConfig } from "nuxt/schema";
 
-import { vite, viteHooks } from "#configuration/vite";
+import { TOLERATED_BUILD_WARNINGS, vite, viteHooks } from "#configuration/vite";
 import { assert, describe, expect, test, vi } from "vitest";
 
 // Runs the hook's `vite:extend` over a config, as Nuxt does for the app's build folder
@@ -13,19 +13,30 @@ const runViteExtend = async (config: ViteConfig) => {
 };
 
 describe("vite", () => {
-  test.each([
-    ["fails the build on", "INEFFECTIVE_DYNAMIC_IMPORT", "error"],
-    ["passes through", "CIRCULAR_DEPENDENCY", "warn"],
-  ] as const)("%s %s", (_name, code, expectedLevel) => {
+  test.each(TOLERATED_BUILD_WARNINGS)("passes a tolerated %o warning through as a warning", (tolerated) => {
     expect.hasAssertions();
 
     const onLog = vite.build?.rolldownOptions?.onLog;
     assert.exists(onLog);
     const handler = vi.fn<Parameters<typeof onLog>[2]>();
-    const log = { code, message: "" };
+    const log = { message: "", ...tolerated };
     onLog("warn", log, handler);
 
-    expect(handler).toHaveBeenCalledExactlyOnceWith(expectedLevel, log);
+    expect(handler).toHaveBeenCalledExactlyOnceWith("warn", log);
+  });
+
+  test("throws on a warning outside the tolerated list", () => {
+    expect.hasAssertions();
+
+    const onLog = vite.build?.rolldownOptions?.onLog;
+    assert.exists(onLog);
+    const handler = vi.fn<Parameters<typeof onLog>[2]>();
+
+    expect(() => {
+      onLog("warn", { code: "CIRCULAR_DEPENDENCY", message: "a cycle" }, handler);
+    }).toThrowErrorMatchingInlineSnapshot(
+      `[Error: A build warning outside TOLERATED_BUILD_WARNINGS fails the build: [CIRCULAR_DEPENDENCY] a cycle]`,
+    );
   });
 
   test.each([

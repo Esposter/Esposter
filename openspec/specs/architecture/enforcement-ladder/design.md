@@ -8,7 +8,7 @@ A convention that holds only while someone remembers it is a bug with a delay. E
 | :----------------- | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
 | 1. By construction | The wrong version does not typecheck or cannot be expressed                             | Nothing                                                                          |
 | 2. Structural      | One primitive does the job, and every caller goes through it                            | One review of the primitive                                                      |
-| 3. Build           | The bundler fails on a diagnostic the config promotes from a warning to an error        | Nothing per file: every build reads the whole module graph, new modules included |
+| 3. Build           | Every bundler warning fails the build unless the tolerated list names it, with a reason | Nothing per file: every build reads the whole module graph, new modules included |
 | 4. Lint            | A stock rule, a `no-restricted-syntax` selector, or a custom oxlint plugin fails it     | Nothing per file: one pass covers the whole monorepo, and new files are covered  |
 | 5. Test            | A test of the primitive itself, or a sweep script under `scripts/src/sweeps/`, fails it | Upkeep: fixtures and assertions move with the code they pin                      |
 | 6. Remembered      | A rule in the owning skill and the owning spec, read by review and sweeps               | Every reader, on every change, forever                                           |
@@ -25,7 +25,7 @@ flowchart TD
   P -->|yes| T2["2. Structural — one primitive"]
   P -->|no| B{"Does the bundler already diagnose the wrong version?"}
   T2 --> B
-  B -->|yes| T3["3. Build — promote the diagnostic to an error"]
+  B -->|yes| T3["3. Build — fail on any bundler warning the tolerated list does not name"]
   B -->|no| L{"Visible in one file's syntax, with no growing exception list?"}
   T3 --> L
   L -->|yes| T4["4. Lint — stock rule, then a selector, then a plugin"]
@@ -52,12 +52,12 @@ The rungs stack rather than replace each other. A primitive is usually backed by
 
 ## Key files
 
-| File                                                         | Role                                                                       |
-| :----------------------------------------------------------- | :------------------------------------------------------------------------- |
-| `.agents/skills/invariants/SKILL.md`                         | The ladder as the rule a session follows                                   |
-| `.agents/skills/oxlint/references/custom-js-plugins.md`      | When a lint rule earns a custom plugin, and the roster gate                |
-| `.agents/skills/sweeps/references/handing-to-an-enforcer.md` | Turning a repeated finding into an enforcer                                |
-| `apps/web/configuration/vite.ts`                             | The build rung: the bundler diagnostics the web build fails on             |
-| `scripts/src/services/oxlint/selectorBan/syntaxes/`          | The `selector-ban/no-restricted-syntax` lists, each with its fixture suite |
-| `scripts/src/oxlint/`                                        | The custom oxlint plugins                                                  |
-| `scripts/src/sweeps/`                                        | Whole-repo scans for what one file's syntax cannot decide                  |
+| File                                                         | Role                                                                          |
+| :----------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| `.agents/skills/invariants/SKILL.md`                         | The ladder as the rule a session follows                                      |
+| `.agents/skills/oxlint/references/custom-js-plugins.md`      | When a lint rule earns a custom plugin, and the roster gate                   |
+| `.agents/skills/sweeps/references/handing-to-an-enforcer.md` | Turning a repeated finding into an enforcer                                   |
+| `apps/web/configuration/vite.ts`                             | The build rung: the tolerated bundler warnings, and the rule failing the rest |
+| `scripts/src/services/oxlint/selectorBan/syntaxes/`          | The `selector-ban/no-restricted-syntax` lists, each with its fixture suite    |
+| `scripts/src/oxlint/`                                        | The custom oxlint plugins                                                     |
+| `scripts/src/sweeps/`                                        | Whole-repo scans for what one file's syntax cannot decide                     |
