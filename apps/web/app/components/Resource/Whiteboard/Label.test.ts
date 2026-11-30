@@ -1,20 +1,21 @@
 // @vitest-environment happy-dom
 import ResourceWhiteboardLabel from "#src/components/Resource/Whiteboard/Label.vue";
+import { createWhiteboardElement } from "#src/services/whiteboard/createWhiteboardElement";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
 import { mount } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
-import {
-  CornerStyle,
-  DashPattern,
-  PositionedElementType,
-  ShapeKind,
-  SketchLevel,
-  StrokeWidth,
-  TextSize,
-  toElementTextSvg,
-} from "vue-block-editor-headless";
+import { PositionedElementType, ShapeKind, TextSize, toElementTextSvg } from "vue-block-editor-headless";
+
+// A process shape placed the way the whiteboard places one, at the width each case reads
+const createShape = (width: number) =>
+  createWhiteboardElement({ kind: ShapeKind.Process, type: PositionedElementType.Shape }, v7(), {
+    height: 100,
+    width,
+    x: 0,
+    y: 0,
+  });
 
 describe("resourceWhiteboardLabel", () => {
   beforeEach(() => {
@@ -23,23 +24,7 @@ describe("resourceWhiteboardLabel", () => {
 
   test("the editor draws a label's lines where the export breaks them", () => {
     expect.hasAssertions();
-    const shape = {
-      color: "",
-      cornerStyle: CornerStyle.Sharp,
-      dashPattern: DashPattern.Solid,
-      fill: "#ffffff",
-      height: 100,
-      id: v7(),
-      kind: ShapeKind.Process,
-      sketchLevel: SketchLevel.Artist,
-      strokeWidth: StrokeWidth.Medium,
-      text: "a b c d",
-      textSize: TextSize.Small,
-      type: PositionedElementType.Shape,
-      width: 24,
-      x: 0,
-      y: 0,
-    } as const;
+    const shape = { ...createShape(24), text: "a b c d" };
     const editorLines = mount(ResourceWhiteboardLabel, { props: { element: shape } })
       .findAll("tspan")
       .map((tspan) => tspan.text());
@@ -54,23 +39,7 @@ describe("resourceWhiteboardLabel", () => {
 
   test("a label is not drawn while its element's text is edited in place, so the editor is the only copy", async () => {
     expect.hasAssertions();
-    const shape = {
-      color: "",
-      cornerStyle: CornerStyle.Sharp,
-      dashPattern: DashPattern.Solid,
-      fill: "#ffffff",
-      height: 100,
-      id: v7(),
-      kind: ShapeKind.Process,
-      sketchLevel: SketchLevel.Artist,
-      strokeWidth: StrokeWidth.Medium,
-      text: "a",
-      textSize: TextSize.Small,
-      type: PositionedElementType.Shape,
-      width: 100,
-      x: 0,
-      y: 0,
-    } as const;
+    const shape = { ...createShape(100), text: "a" };
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { setTextEditElementId } = whiteboardEditorStore;
     const component = mount(ResourceWhiteboardLabel, { props: { element: shape } });
@@ -85,23 +54,7 @@ describe("resourceWhiteboardLabel", () => {
 
   test("a label is drawn at its element's size, as the export draws it", () => {
     expect.hasAssertions();
-    const shape = {
-      color: "",
-      cornerStyle: CornerStyle.Sharp,
-      dashPattern: DashPattern.Solid,
-      fill: "#ffffff",
-      height: 100,
-      id: v7(),
-      kind: ShapeKind.Process,
-      sketchLevel: SketchLevel.Artist,
-      strokeWidth: StrokeWidth.Medium,
-      text: "a",
-      textSize: TextSize.ExtraLarge,
-      type: PositionedElementType.Shape,
-      width: 100,
-      x: 0,
-      y: 0,
-    } as const;
+    const shape = { ...createShape(100), text: "a", textSize: TextSize.ExtraLarge };
     const label = mount(ResourceWhiteboardLabel, { props: { element: shape } }).get("text");
 
     const exportFontSize = /font-size="(?<size>[^"]*)"/u.exec(toElementTextSvg(shape))?.groups?.size;

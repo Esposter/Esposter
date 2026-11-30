@@ -27,36 +27,6 @@ describe("resourceWhiteboardElementShape", () => {
     setActivePinia(createPinia());
   });
 
-  test("a shape draws the same hand-drawn outline on every render", () => {
-    expect.hasAssertions();
-    const shape = {
-      color: "",
-      cornerStyle: CornerStyle.Sharp,
-      dashPattern: DashPattern.Solid,
-      fill: "#ffffff",
-      height: 80,
-      id: v7(),
-      kind: ShapeKind.Process,
-      sketchLevel: SketchLevel.Artist,
-      strokeWidth: StrokeWidth.Medium,
-      text: "",
-      textSize: TextSize.Small,
-      type: PositionedElementType.Shape,
-      width: 120,
-      x: 0,
-      y: 0,
-    } as const;
-    const renderOutline = () =>
-      mount(ResourceWhiteboardElementShape, { props: { shape } }).find("path").attributes("d");
-
-    const firstOutline = renderOutline();
-    const secondOutline = renderOutline();
-    const exportedOutline = /<path d="(?<outline>[^"]*)"/u.exec(toShapeSvg(shape))?.groups?.outline;
-
-    expect(secondOutline).toBe(firstOutline);
-    expect(firstOutline).toBe(exportedOutline);
-  });
-
   const shape = {
     color: "",
     cornerStyle: CornerStyle.Sharp,
@@ -74,6 +44,22 @@ describe("resourceWhiteboardElementShape", () => {
     x: 0,
     y: 0,
   } as const;
+
+  test("a shape draws the same hand-drawn outline on every render", () => {
+    expect.hasAssertions();
+    const filledShape = { ...shape, fill: "#ffffff", text: "" } as const;
+    const renderOutline = () =>
+      mount(ResourceWhiteboardElementShape, { props: { shape: filledShape } })
+        .find("path")
+        .attributes("d");
+
+    const firstOutline = renderOutline();
+    const secondOutline = renderOutline();
+    const exportedOutline = /<path d="(?<outline>[^"]*)"/u.exec(toShapeSvg(filledShape))?.groups?.outline;
+
+    expect(secondOutline).toBe(firstOutline);
+    expect(firstOutline).toBe(exportedOutline);
+  });
 
   test("a chosen colour draws the outline and the text", () => {
     expect.hasAssertions();
@@ -148,12 +134,13 @@ describe("resourceWhiteboardElementShape", () => {
   test("round corners curve the outline", () => {
     expect.hasAssertions();
 
-    const roundShape = { ...shape, cornerStyle: CornerStyle.Round } as const;
+    // Architect, so the sketch draws no offset and the corners land on the same points every run
+    const roundShape = { ...shape, cornerStyle: CornerStyle.Round, sketchLevel: SketchLevel.Architect } as const;
     const outline = mount(ResourceWhiteboardElementShape, { props: { shape: roundShape } })
       .find("path")
       .attributes("d");
 
-    expect(outline).toContain("Q");
+    expect(outline).toBe("M0 12 Q0 0 12 0 L108 0 Q120 0 120 12 L120 68 Q120 80 108 80 L12 80 Q0 80 0 68 Z");
     expect(outline).toBe(/<path d="(?<outline>[^"]*)"/u.exec(toShapeSvg(roundShape))?.groups?.outline);
   });
 });
