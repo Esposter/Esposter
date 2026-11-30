@@ -1,3 +1,4 @@
+import type { RawCallerFactory } from "#server/models/trpc/RawCallerFactory";
 import type { Context } from "#server/trpc/context";
 import type { ColumnTopic } from "@esposter/db-schema";
 import type { AnyRouter } from "@trpc/server";
@@ -9,9 +10,6 @@ import { getWokenTopics } from "@esposter/db";
 import { MockPublishedTopics } from "@esposter/db-mock";
 import { getResultAsync } from "@esposter/shared";
 import { describe } from "vitest";
-
-// The caller factory the wake check wraps, as tRPC's own `createCallerFactory` answers it
-export type RawCallerFactory = (router: AnyRouter) => (context: Context) => unknown;
 
 // What one call answered: its value or the error it threw, the topics header its response carried, and the publishes it
 // Made
@@ -76,9 +74,9 @@ const readOnlyDatabase = <T extends object>(database: T): T =>
     },
   });
 
-// Asks every read the test answered again, after a write published `published`. A read whose answer changed must be one
-// A topic the write published wakes, by the topics the read watched before the write. A read that tried to write is no
-// Read, so it is dropped rather than compared. The reads are asked one after another: a rerun's refused writes are
+// Asks every read the test answered again, after a write published `published`. A read whose answer changed must be
+// Woken by a topic the write published, by the topics the read watched before the write. A read that tried to write is
+// No read, so it is dropped rather than compared. The reads are asked one after another: a rerun's refused writes are
 // Counted in one shared counter, and its publishes are sliced from one shared record, so two reruns in flight would
 // Count each other's
 const rerunReads = async (published: ColumnTopic[], writePath: string, writeArgs: unknown) =>

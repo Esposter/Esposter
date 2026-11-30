@@ -6,7 +6,7 @@ import { createTopicWatchSignature } from "#server/services/realtime/createTopic
 import { publishTopicsBestEffort } from "#server/services/realtime/publishTopicsBestEffort";
 import { requestObjectReadsStorage } from "#server/services/realtime/requestObjectReadsStorage";
 import { requestBlobsStorage } from "#server/services/storage/requestBlobs";
-import { t } from "#server/trpc/initTrpc";
+import { trpc } from "#server/trpc/trpc";
 import { ROW_VERSIONS_HEADER, TOPICS_HEADER } from "#shared/services/realtime/constants";
 import { formatRowVersionHeaderValue } from "#shared/services/realtime/formatRowVersionHeaderValue";
 import { formatTopicsHeaderValue } from "#shared/services/realtime/formatTopicsHeaderValue";
@@ -18,7 +18,7 @@ import { fitTopicsBudget, MAX_READ_TOPICS, MAX_WRITE_ROW_VERSIONS } from "@espos
 // A query's topics are what its answer was read from, sent back on its response.
 // The writes a procedure makes, a query's included, are published best-effort once it resolves.
 // A procedure that declares a static reason is watched by no topic at all.
-export const inferTopicsMiddleware = t.middleware(async ({ ctx, meta, next, path, type }) => {
+export const inferTopicsMiddleware = trpc.middleware(async ({ ctx, meta, next, path, type }) => {
   if (type === "subscription" || meta?.staticReason !== undefined) return next();
 
   // Taken before the read runs, so a publish that lands after it reaches the watch even when the answer misses it

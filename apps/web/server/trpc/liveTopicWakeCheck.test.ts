@@ -1,6 +1,6 @@
 import type { Meta } from "#server/models/trpc/Meta";
+import type { RawCallerFactory } from "#server/models/trpc/RawCallerFactory";
 import type { Context } from "#server/trpc/context";
-import type { RawCallerFactory } from "#server/trpc/createWakeCheckedCaller.test";
 import type { ColumnTopic } from "@esposter/db-schema";
 import type { WakeRecord } from "@esposter/shared-node/wake-check";
 import type { AnyRouter } from "@trpc/server";

@@ -1,9 +1,10 @@
+import { pluralize } from "@esposter/shared";
 import { checkIsFullRun, getWakeGaps, getWakeRecordDirectory, readWakeRecords } from "@esposter/shared-node/wake-check";
 import { rmSync } from "node:fs";
 
 // Runs once for the whole run: clears the records of an earlier run, then, after every file, reports what the wake
 // Check saw, and fails the run when a watched procedure no suite calls and the run is a full one
-const setup = () => {
+const liveTopicWakeCheckGlobal = () => {
   rmSync(getWakeRecordDirectory(process.cwd()), { force: true, recursive: true });
   return () => {
     const records = readWakeRecords(process.cwd());
@@ -18,7 +19,7 @@ const setup = () => {
     const watched = records[0]?.watched ?? [];
     const uncalled = getWakeGaps(records);
     console.log(
-      `live topic wake check: ${records.length} files, ${counts.writes} writes, ${counts.reruns} reads rerun, ${counts.changed} answers changed; ${watched.length - uncalled.length} of ${watched.length} watched procedures called`,
+      `live topic wake check: ${records.length} ${pluralize("file", records.length)}, ${counts.writes} ${pluralize("write", counts.writes)}, ${counts.reruns} ${pluralize("read", counts.reruns)} rerun, ${counts.changed} ${pluralize("answer", counts.changed)} changed; ${watched.length - uncalled.length} of ${watched.length} watched ${pluralize("procedure", watched.length)} called`,
     );
     if (uncalled.length > 0) {
       const message = `watched procedures no suite calls: ${uncalled.join(", ")}`;
@@ -34,4 +35,4 @@ const setup = () => {
   };
 };
 
-export default setup;
+export default liveTopicWakeCheckGlobal;

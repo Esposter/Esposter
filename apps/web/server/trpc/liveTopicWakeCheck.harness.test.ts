@@ -9,6 +9,7 @@ import { describe, expect, test } from "vitest";
 import { z } from "zod";
 
 describe("live topic wake check", () => {
+  const renamedName = "renamed";
   // The probe the wake check is shown on: a read of a user, and a rename of one that returns the row it changed, so the
   // Recorder names the row by its topic and the read it answers is woken
   const probeRouter = router({
@@ -31,10 +32,10 @@ describe("live topic wake check", () => {
     const { user } = await createMockAuthSession(context.db);
     const caller = createCallerFactory(probeRouter)(context);
     await caller.readUser(user.id);
-    await caller.renameUser({ id: user.id, name: "renamed" });
+    await caller.renameUser({ id: user.id, name: renamedName });
 
     expect(takeWakeFailures()).toStrictEqual([]);
-    await expect(caller.readUser(user.id)).resolves.toMatchObject({ name: "renamed" });
+    await expect(caller.readUser(user.id)).resolves.toMatchObject({ name: renamedName });
   });
 
   test("fails a write whose publish does not wake a read it changes, naming both", async () => {
@@ -59,7 +60,7 @@ describe("live topic wake check", () => {
     });
     const caller = createCallerFactory(missedRouter)(context);
     await caller.readUser(user.id);
-    const input = { id: user.id, name: "renamed", otherId: other.id };
+    const input = { id: user.id, name: renamedName, otherId: other.id };
     await caller.renameBothUsers(input);
 
     const failures = takeWakeFailures();
@@ -86,7 +87,7 @@ describe("live topic wake check", () => {
     });
     const caller = createCallerFactory(missedRouter)(context);
     await caller.readUser(user.id);
-    await caller.renameUserOutsideRecorder({ id: user.id, name: "renamed" });
+    await caller.renameUserOutsideRecorder({ id: user.id, name: renamedName });
 
     expect(takeWakeFailures().map((failure) => failure.split(" changed by ")[0])).toStrictEqual([
       `readUser(${JSON.stringify(user.id)})`,

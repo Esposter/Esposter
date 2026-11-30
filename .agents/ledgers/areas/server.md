@@ -18,7 +18,7 @@
 - `apps/web/server/trpc` — `guards`, `middleware`, `plugins`
 - `apps/web/server/trpc/procedure` — the rest
 - `apps/web/server/trpc/procedure/survey`
-- `apps/web/server/trpc` — `context.ts`, `createMockAuthSession.test.ts`, `createMockCaller.test.ts`, `createMockContext.test.ts`, `createMockDb.test.ts`, `createMockOtherUserCaller.test.ts`, `createMockUser.test.ts`, `createWakeCheckedCaller.test.ts`, `getMockCreateApiKey.test.ts`, `getMockRevokeOtherSessions.test.ts`, `getMockRevokeSession.test.ts`, `getMockSession.test.ts`, `index.ts`, `indexWithWakeCheck.test.ts`, `initTrpc.ts`, `liveTopicWakeCheck.harness.test.ts`, `liveTopicWakeCheck.test.ts`, `liveTopicWakeCheckGlobal.ts`, `optimisticWriteCrossCheck.harness.test.ts`, `optimisticWriteCrossCheck.test.ts`, `rootConfig.ts`
+- `apps/web/server/trpc` — `context.ts`, `createMockAuthSession.test.ts`, `createMockCaller.test.ts`, `createMockContext.test.ts`, `createMockDb.test.ts`, `createMockOtherUserCaller.test.ts`, `createMockUser.test.ts`, `createWakeCheckedCaller.test.ts`, `getMockCreateApiKey.test.ts`, `getMockRevokeOtherSessions.test.ts`, `getMockRevokeSession.test.ts`, `getMockSession.test.ts`, `index.ts`, `indexWithWakeCheck.test.ts`, `liveTopicWakeCheck.harness.test.ts`, `liveTopicWakeCheck.test.ts`, `liveTopicWakeCheckGlobal.ts`, `optimisticWriteCrossCheck.harness.test.ts`, `optimisticWriteCrossCheck.test.ts`, `rootConfig.ts`, `trpc.ts`
 - `apps/web/server/models`
 - `apps/web/server/composables`
 - `apps/web/server/db/migrations`
