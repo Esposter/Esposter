@@ -16,8 +16,8 @@ import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/Charact
 import { LUNAR_CONTRIBUTION_WEIGHTS } from "#src/services/combat/damage/constants";
 import { getLunarDamage } from "#src/services/combat/damage/getLunarDamage";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createSturdyEnemy, STURDY_HEALTH } from "#src/services/enemy/createSturdyEnemy.test";
+import { ENEMY_CAMP_MEMBER, STURDY_HEALTH } from "#src/services/enemy/constants.test";
+import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { IFA_CHARACTER_ID } from "#src/services/kit/characters/ifaKit";

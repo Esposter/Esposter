@@ -16,7 +16,4 @@ export const OTHER_CHARACTER_ID = 1;
 // The third party member a suite deploys beside its wielder and the other member, a character other than both
 export const THIRD_CHARACTER_ID = 3;
 
-// The health of an enemy a suite strikes over and over, so no damage a suite deals runs it out
-export const STURDY_HEALTH = 1e9;
-
 describe.todo("constants");

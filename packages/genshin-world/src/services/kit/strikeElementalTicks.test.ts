@@ -13,12 +13,11 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { getTransformativeDamage } from "#src/services/combat/damage/getTransformativeDamage";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
+import { ENEMY_CAMP_MEMBER, STURDY_HEALTH } from "#src/services/enemy/constants.test";
+import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { STURDY_HEALTH } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
-import { createSturdyEnemy } from "#src/services/kit/createSturdyEnemy.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeElementalTicks } from "#src/services/kit/strikeElementalTicks";
 import { describe, expect, test, vi } from "vitest";

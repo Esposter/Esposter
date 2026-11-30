@@ -11,8 +11,8 @@ import { LUNAR_CONTRIBUTION_WEIGHTS } from "#src/services/combat/damage/constant
 import { getLunarDamage } from "#src/services/combat/damage/getLunarDamage";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createSturdyEnemy, STURDY_HEALTH } from "#src/services/enemy/createSturdyEnemy.test";
+import { ENEMY_CAMP_MEMBER, STURDY_HEALTH } from "#src/services/enemy/constants.test";
+import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";

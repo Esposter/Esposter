@@ -12,4 +12,7 @@ export const ENEMY_CAMP_MEMBER = {
   position: { x: 0, z: 0 },
 } satisfies EnemyCampMember;
 
+// The health of an enemy a suite strikes over and over, so no damage a suite deals runs it out
+export const STURDY_HEALTH = 1e9;
+
 describe.todo("constants");
