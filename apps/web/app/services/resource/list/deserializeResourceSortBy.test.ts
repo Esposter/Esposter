@@ -12,13 +12,15 @@ describe(deserializeResourceSortBy, () => {
     ]);
   });
 
-  test("drops invalid keys, orders, and malformed entries", () => {
+  test.each([
+    ["", []],
+    [" :desc", []],
+    ["name: ", []],
+    ["name", []],
+    [" :asc,name:asc", [{ key: "name", order: SortOrder.Asc }]],
+  ])("drops the invalid keys, orders, and malformed entries of %j", (value, expected) => {
     expect.hasAssertions();
 
-    expect(deserializeResourceSortBy("")).toStrictEqual([]);
-    expect(deserializeResourceSortBy(" :desc")).toStrictEqual([]);
-    expect(deserializeResourceSortBy("name: ")).toStrictEqual([]);
-    expect(deserializeResourceSortBy("name")).toStrictEqual([]);
-    expect(deserializeResourceSortBy(" :asc,name:asc")).toStrictEqual([{ key: "name", order: SortOrder.Asc }]);
+    expect(deserializeResourceSortBy(value)).toStrictEqual(expected);
   });
 });
