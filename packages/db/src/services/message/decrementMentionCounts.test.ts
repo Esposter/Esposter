@@ -22,7 +22,7 @@ describe(decrementMentionCounts, () => {
   const sentAt = new Date(Temporal.Duration.from({ seconds: 1 }).total("milliseconds"));
   const joinedBeforeAt = new Date(0);
   const joinedAfterAt = new Date(Temporal.Duration.from({ seconds: 2 }).total("milliseconds"));
-  const readAfterAt = new Date(Temporal.Duration.from({ seconds: 2 }).total("milliseconds"));
+  const readAfterAt = joinedAfterAt;
   const message = createMention(mentionedUserId, MentionType.User);
 
   const insertMembership = (userId: string, createdAt: Date, lastReadAt: Date | null) =>
