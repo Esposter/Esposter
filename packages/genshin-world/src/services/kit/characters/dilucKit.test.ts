@@ -291,18 +291,22 @@ describe(createDilucKitBehaviour, () => {
 
     const FRAME_SECONDS = 1 / 60;
     const explosionHits: number[] = [];
+    const explosionDistances: number[] = [];
     const tickHits: number[] = [];
     for (let frame = 0; frame < 230; frame++) {
       const strikes: KitStrike[] = [];
       stepKitSummon(phoenix, FRAME_SECONDS, { x: 0, z: 0 }, strikes, context);
       for (const { hit } of strikes)
-        if (hit.hitArea.radius === 9.4) explosionHits.push(frame);
-        else tickHits.push(frame);
+        if (hit.hitArea.radius === 9.4) {
+          explosionHits.push(frame);
+          explosionDistances.push(-phoenix.body.position.z);
+        } else tickHits.push(frame);
     }
-    // Eight ticks, from the 12th frame after the slash's 100th, and the explosion at 202 frames
+    // Eight ticks, from the 12th frame after the slash's 100th, and the explosion at 202 frames, within a frame's
+    // Travel of 24.8 metres
     expect(tickHits).toStrictEqual([112, 124, 136, 148, 160, 172, 184, 196]);
     expect(explosionHits).toStrictEqual([202]);
-    expect(phoenix.body.position.z).toBeLessThan(-24);
+    expect(takeOne(explosionDistances)).toBeCloseTo(24.8, 0);
   });
 
   const OTHER_CHARACTER_ID = 10_000_049;
