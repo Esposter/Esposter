@@ -1,10 +1,11 @@
 import type { SelectorBanList } from "#src/models/oxlint/selectorBan/SelectorBanList";
+import type { DerivedKind } from "@esposter/db-schema";
 
 import { SCRIPT_FILES, TEST_FILE_PATTERNS } from "#src/services/oxlint/selectorBan/constants";
 import derivedColumns from "@esposter/db-schema/derived-columns" with { type: "json" };
 
 interface DerivedColumnEntry {
-  kind: string;
+  kind: DerivedKind;
   name: string;
   reduction?: string;
 }
@@ -12,7 +13,9 @@ interface DerivedColumnEntry {
 // The counts, the ranking and the counters and assigned values the database maintains, read from the generated set so
 // The list is the set's own. A count is moved by the row that changes it, and a counter or an assigned value is written
 // Through its helper, so a `.set` naming one of them writes it by hand
-const DERIVED_COLUMNS: DerivedColumnEntry[] = derivedColumns;
+/* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the generated JSON types each kind as a string, and a
+   guard would need DerivedKind's values, which the root config cannot load before a build, so the cast narrows */
+const DERIVED_COLUMNS = derivedColumns as DerivedColumnEntry[];
 const GUARDED_KEYS = [
   ...new Set(
     DERIVED_COLUMNS.filter(
