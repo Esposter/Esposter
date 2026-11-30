@@ -6,7 +6,7 @@ export interface BladeDefinition {
   icon: string;
   // A blade that draws a table owns its own padding and scroll, so the outlet draws it bare
   isBodyBare?: true;
-  // The route segment for /resources/[id]/[[blade]]: a built-in blade's, or one the type declares
+  // The route segment for /resource-explorer/[id]/[[blade]]: a built-in blade's, or one the type declares
   slug: ResourceBladeSlug | ResourceBladeType;
   title: string;
 }
