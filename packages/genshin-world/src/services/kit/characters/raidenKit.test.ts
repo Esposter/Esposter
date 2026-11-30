@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitDamageTakenEvent } from "#src/models/kit/KitDamageTakenEvent";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitEnergyParticleCollectedEvent } from "#src/models/kit/KitEnergyParticleCollectedEvent";
+import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitStance } from "#src/models/kit/KitStance";
 import type { KitStatus } from "#src/models/kit/KitStatus";
 import type { KitSummon } from "#src/models/kit/KitSummon";
@@ -17,7 +18,12 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { FISCHL_CHARACTER_ID } from "#src/services/kit/characters/fischlKit";
-import { createRaidenKitBehaviour, RAIDEN_CHARACTER_ID } from "#src/services/kit/characters/raidenKit";
+import {
+  createRaidenKitBehaviour,
+  EYE_STATUS_ID,
+  RAIDEN_CHARACTER_ID,
+  RESOLVE_RESOURCE_ID,
+} from "#src/services/kit/characters/raidenKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -38,14 +44,25 @@ const createRaidenCombatant = (): Combatant => ({
   weaponType: WeaponType.Polearm,
 });
 
+// A hit of hers that lands on an enemy, as the team's kit hears it
+const createDamageTaken = (hit: KitHit): KitDamageTakenEvent => ({
+  enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+  hit,
+  isCritical: false,
+  isDefeated: false,
+  kind: KitEventKind.DamageTaken,
+  striker: createRaidenCombatant(),
+});
 // The Resolve stacks she holds among the team's effects
 const readResolveStacks = ({ effects }: KitEffectState): number | undefined =>
-  effects.find((effect): effect is KitStatus => effect.kind === "status" && effect.id === "raiden-resolve")?.stacks;
+  effects.find((effect): effect is KitStatus => effect.kind === "status" && effect.id === RESOLVE_RESOURCE_ID)?.stacks;
 
 // The team's effects once the burst is cast with the Resolve stacks given, and the Musou Isshin stance it takes
 const castBurst = (stacks: number): { kitEffectState: KitEffectState; stance?: KitStance | undefined } => {
   const kitEffectState: KitEffectState = {
-    effects: [{ characterId: RAIDEN_CHARACTER_ID, id: "raiden-resolve", kind: "status", secondsRemaining: 1, stacks }],
+    effects: [
+      { characterId: RAIDEN_CHARACTER_ID, id: RESOLVE_RESOURCE_ID, kind: "status", secondsRemaining: 1, stacks },
+    ],
   };
   RAIDEN_KIT.elementalBurst.onStart?.(createKitTestContext(createRaidenCombatant(), { kitEffectState }));
   return {
@@ -122,14 +139,7 @@ describe(createRaidenKitBehaviour, () => {
     const { kitEffectState, stance } = castBurst(0);
     const combatant = createRaidenCombatant();
     const context = createKitTestContext(combatant, { kitEffectState });
-    const event: KitDamageTakenEvent = {
-      enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-      hit: takeOne(takeOne(stance?.combatant.kit.normalAttacks ?? []).hits),
-      isCritical: false,
-      isDefeated: false,
-      kind: KitEventKind.DamageTaken,
-      striker: createRaidenCombatant(),
-    };
+    const event = createDamageTaken(takeOne(takeOne(stance?.combatant.kit.normalAttacks ?? []).hits));
 
     RAIDEN_KIT.onKitEvent?.(event, context, combatant);
     RAIDEN_KIT.onKitEvent?.(event, context, combatant);
@@ -140,18 +150,11 @@ describe(createRaidenKitBehaviour, () => {
   test("a member holding the eye sets off one coordinated attack in 0.9 seconds", () => {
     expect.hasAssertions();
     const kitEffectState: KitEffectState = {
-      effects: [{ characterId: RAIDEN_CHARACTER_ID, id: "raiden-eye", kind: "status", secondsRemaining: 1 }],
+      effects: [{ characterId: RAIDEN_CHARACTER_ID, id: EYE_STATUS_ID, kind: "status", secondsRemaining: 1 }],
     };
     const combatant = createRaidenCombatant();
     const context = createKitTestContext(combatant, { kitEffectState });
-    const event: KitDamageTakenEvent = {
-      enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-      hit: takeOne(takeOne(RAIDEN_KIT.normalAttacks).hits),
-      isCritical: false,
-      isDefeated: false,
-      kind: KitEventKind.DamageTaken,
-      striker: createRaidenCombatant(),
-    };
+    const event = createDamageTaken(takeOne(takeOne(RAIDEN_KIT.normalAttacks).hits));
 
     RAIDEN_KIT.onKitEvent?.(event, context, combatant);
     RAIDEN_KIT.onKitEvent?.(event, context, combatant);

@@ -1,4 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitEnergyParticleCollectedEvent } from "#src/models/kit/KitEnergyParticleCollectedEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -50,6 +51,13 @@ const readCriticalRateBonus = (constellationCount: number, healthShare: number):
       [],
     ) ?? 0
   );
+};
+
+const barbaraParticle: KitEnergyParticleCollectedEvent = {
+  characterId: BARBARA_CHARACTER_ID,
+  count: 1,
+  energyDropKind: EnergyDropKind.Particle,
+  kind: KitEventKind.EnergyParticleCollected,
 };
 
 describe(createRazorKitBehaviour, () => {
@@ -232,16 +240,7 @@ describe(createRazorKitBehaviour, () => {
     const combatant = createRazorCombatant(0, 1);
     const context = createKitTestContext(combatant);
     const { kitEffectState } = context;
-    RAZOR_KIT.onKitEvent?.(
-      {
-        characterId: BARBARA_CHARACTER_ID,
-        count: 1,
-        energyDropKind: EnergyDropKind.Particle,
-        kind: KitEventKind.EnergyParticleCollected,
-      },
-      context,
-      combatant,
-    );
+    RAZOR_KIT.onKitEvent?.(barbaraParticle, context, combatant);
 
     expect(
       kitEffectState.effects.flatMap((effect) =>
@@ -259,16 +258,7 @@ describe(createRazorKitBehaviour, () => {
       activeCombatant: { ...combatant, characterId: BARBARA_CHARACTER_ID },
     };
     const { kitEffectState } = context;
-    RAZOR_KIT.onKitEvent?.(
-      {
-        characterId: BARBARA_CHARACTER_ID,
-        count: 1,
-        energyDropKind: EnergyDropKind.Particle,
-        kind: KitEventKind.EnergyParticleCollected,
-      },
-      context,
-      combatant,
-    );
+    RAZOR_KIT.onKitEvent?.(barbaraParticle, context, combatant);
 
     expect(kitEffectState.effects).toStrictEqual([]);
   });
@@ -279,16 +269,7 @@ describe(createRazorKitBehaviour, () => {
     const combatant = createRazorCombatant(0, 0);
     const context = createKitTestContext(combatant);
     const { kitEffectState } = context;
-    RAZOR_KIT.onKitEvent?.(
-      {
-        characterId: BARBARA_CHARACTER_ID,
-        count: 1,
-        energyDropKind: EnergyDropKind.Particle,
-        kind: KitEventKind.EnergyParticleCollected,
-      },
-      context,
-      combatant,
-    );
+    RAZOR_KIT.onKitEvent?.(barbaraParticle, context, combatant);
 
     expect(kitEffectState.effects).toStrictEqual([]);
   });

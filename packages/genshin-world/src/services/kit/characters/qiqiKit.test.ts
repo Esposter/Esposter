@@ -1,5 +1,7 @@
+import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitAction } from "#src/models/kit/KitAction";
+import type { KitDamageTakenEvent } from "#src/models/kit/KitDamageTakenEvent";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
@@ -142,6 +144,15 @@ describe(createQiqiKitBehaviour, () => {
     return enemy;
   };
   const travelerCombatant: Combatant = { ...createQiqiCombatant(), characterId: TRAVELER_CHARACTER_ID };
+  // The Traveler's Normal Attack hit on an enemy, as the kit hears it
+  const createTravelerHit = (enemy: Enemy): KitDamageTakenEvent => ({
+    enemy,
+    hit: takeOne(QIQI_KIT.normalAttacks[0]?.hits ?? []),
+    isCritical: false,
+    isDefeated: false,
+    kind: KitEventKind.DamageTaken,
+    striker: travelerCombatant,
+  });
 
   test("four constellations' Talisman cuts the enemy's strike by 20%", () => {
     expect.hasAssertions();
@@ -165,14 +176,7 @@ describe(createQiqiKitBehaviour, () => {
     travelerMember.healthShare = 0.5;
     const takeDamage = (activeCombatant: Combatant): void =>
       QIQI_KIT.onKitEvent?.(
-        {
-          enemy,
-          hit: takeOne(QIQI_KIT.normalAttacks[0]?.hits ?? []),
-          isCritical: false,
-          isDefeated: false,
-          kind: KitEventKind.DamageTaken,
-          striker: travelerCombatant,
-        },
+        createTravelerHit(enemy),
         createKitTestContext(combatant, {
           activeCombatant,
           characterIdCombatantMap: new Map([
@@ -210,18 +214,7 @@ describe(createQiqiKitBehaviour, () => {
     // The share of her health the Traveler's hit on a marked enemy raises her by
     const healFromTalisman = (): number => {
       const healthShare = travelerMember.healthShare;
-      QIQI_KIT.onKitEvent?.(
-        {
-          enemy: createTalismanEnemy(),
-          hit: takeOne(QIQI_KIT.normalAttacks[0]?.hits ?? []),
-          isCritical: false,
-          isDefeated: false,
-          kind: KitEventKind.DamageTaken,
-          striker: travelerCombatant,
-        },
-        context,
-        combatant,
-      );
+      QIQI_KIT.onKitEvent?.(createTravelerHit(createTalismanEnemy()), context, combatant);
       return travelerMember.healthShare - healthShare;
     };
     const firstHeal = healFromTalisman();

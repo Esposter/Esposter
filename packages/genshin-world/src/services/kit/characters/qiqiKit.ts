@@ -10,6 +10,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
+import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -63,7 +64,6 @@ const RITE_OF_RESURRECTION_CONSTELLATION = 6;
 const RITE_OF_RESURRECTION_HEALTH_SHARE = 0.5;
 const RITE_OF_RESURRECTION_COOLDOWN_STATUS_ID = "qiqi-rite-of-resurrection-cooldown";
 const RITE_OF_RESURRECTION_COOLDOWN_SECONDS = 15 * 60;
-
 // A Talisman for the seconds given, cutting the enemy's ATK from four constellations
 const createTalisman = ({ constellationCount }: Combatant, secondsRemaining: number): EnemyStatus => ({
   ...(constellationCount >= DIVINE_SUPPRESSION_CONSTELLATION && {
@@ -73,7 +73,6 @@ const createTalisman = ({ constellationCount }: Combatant, secondsRemaining: num
   id: TALISMAN_STATUS_ID,
   secondsRemaining,
 });
-
 // Whether a Herald of Frost that Qiqi cast stands: her following summon still on the field
 const checkIsHeraldStanding = (characterId: number, effects: readonly KitEffect[]): boolean =>
   effects.some(
@@ -83,14 +82,12 @@ const checkIsHeraldStanding = (characterId: number, effects: readonly KitEffect[
       effect.combatant.characterId === characterId &&
       effect.secondsRemaining > 0,
   );
-
 // Regeneration on hit: a Normal or Charged Attack hit heals every member of the party while Herald of Frost stands
 const regenerationOnHit: KitHitBehaviour = {
   healPartyChance: (striker, effects) => (checkIsHeraldStanding(striker.characterId, effects) ? 1 : 0),
 };
 
 export const QIQI_CHARACTER_ID = 10_000_035;
-
 // Qiqi's behaviour: her Normal and Charged Attack hits regenerate the party while Herald of Frost stands. Herald of
 // Frost casts the Herald, a summon whose swipes follow her, and its continuous regeneration, which snapshots her ATK on
 // Cast and heals the character on the field. Fortune-Preserving Talisman marks each enemy it strikes with the Talisman
@@ -134,7 +131,7 @@ export const createQiqiKitBehaviour = ({
     chargedAttack: { hits: kit.chargedAttack.hits.map(() => regenerationOnHit) },
     getStrikeDamageBonus: ({ attackTag, combatant }, { elementalState: { auras } }) =>
       combatant.constellationCount >= FROZEN_TO_THE_BONE_CONSTELLATION &&
-      (attackTag === AttackTag.NormalAttack || attackTag === AttackTag.ChargedAttack) &&
+      checkIsNormalOrChargedAttack(attackTag) &&
       (auras.has(AuraType.Cryo) || auras.has(AuraType.Freeze))
         ? FROZEN_TO_THE_BONE_DAMAGE_BONUS
         : 0,
@@ -190,7 +187,7 @@ export const createQiqiKitBehaviour = ({
         gainPartyMemberEnergy(party, combatant, ASCETICS_OF_FROST_ENERGY);
       if (
         ascension < A_GLIMPSE_INTO_ARCANUM_ASCENSION ||
-        (attackTag !== AttackTag.NormalAttack && attackTag !== AttackTag.ChargedAttack) ||
+        !checkIsNormalOrChargedAttack(attackTag) ||
         checkHasKitStatus(kitEffectState.effects, characterId, A_GLIMPSE_INTO_ARCANUM_COOLDOWN_STATUS_ID) ||
         random() >= A_GLIMPSE_INTO_ARCANUM_CHANCE ||
         (talisman?.secondsRemaining ?? 0) >= A_GLIMPSE_INTO_ARCANUM_TALISMAN_SECONDS

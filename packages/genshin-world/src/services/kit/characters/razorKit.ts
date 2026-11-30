@@ -39,7 +39,6 @@ const AWAKENING_COOLDOWN_MULTIPLIER = 0.82;
 // https://genshin-impact.fandom.com/wiki/Lupus_Fulguris
 const LUPUS_FULGURIS_CONSTELLATION = 6;
 const LUPUS_FULGURIS_RECHARGE_SECONDS = 10;
-
 // Whether an effect is a buff on Razor from one of his own sources: his Electro Sigils, whose Energy Recharge holds
 // Each sigil's share of it, or the Wolf Within's Electro RES, which marks Lightning Fang standing
 const checkIsRazorBuff = (effect: KitEffect, characterId: number, source: string): effect is KitBuff =>
@@ -64,7 +63,6 @@ const BITE_STATUS: EnemyStatus = {
 };
 const getBiteStatus = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= CONSTELLATION_4 ? BITE_STATUS : undefined;
-
 // Razor's behaviour: Claw and Thunder's press gives him an Electro Sigil, up to three, and its hold clears them into
 // Energy at its hit. Lightning Fang clears them too and casts the Wolf Within, which stands while he stays on the
 // Field, resets the skill's cooldown from Ascension 1 and casts a strike's Soul Companion beside it. Awakening cuts the

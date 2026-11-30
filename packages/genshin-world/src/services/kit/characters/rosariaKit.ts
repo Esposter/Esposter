@@ -35,7 +35,6 @@ const ASCENSION_4 = 4;
 const ASCENSION_4_CRIT_RATE_SHARE = 0.15;
 const ASCENSION_4_CRIT_RATE_MAX = 0.15;
 const ASCENSION_4_SECONDS = 10;
-
 // Regina Probationum, as the dump's Rosaria_PermanentSkill_1 row (promote 1, params 0.12 and 5) and gcsim v2.47.2 (MIT)
 // "rosaria/asc.go" and skill.go give it: from Ascension 1, Ravaging Confession's first hit gives her 12% CRIT Rate for
 // 5 seconds as it strikes an enemy. gcsim assumes the hit lands from behind, as the kit does without her teleport
@@ -44,7 +43,6 @@ const REGINA_PROBATIONUM_ASCENSION = 1;
 const REGINA_PROBATIONUM_CRITICAL_RATE = 0.12;
 const REGINA_PROBATIONUM_SECONDS = 5;
 const REGINA_PROBATIONUM_SOURCE = "rosaria-regina-probationum";
-
 // Constellation 1, as gcsim v2.47.2 (MIT) rosaria/cons.go gives it: a CRIT hit of hers on the field gives her 10%
 // Normal ATK SPD and 10% Normal Attack DMG for 4 seconds
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/rosaria/cons.go
@@ -69,13 +67,6 @@ const CONSTELLATION_6_STATUS: EnemyStatus = {
 };
 
 export const ROSARIA_CHARACTER_ID = 10_000_045;
-
-// Rosaria's behaviour: Rites of Termination places a field where she casts it, ticking from the lance on, each tick a
-// Summon cast where the lance landed, for the table's seconds, longer from Constellation 2. Ascension 4's Crit Rate
-// Share is built on the cast. From Ascension 1 Ravaging Confession's first hit gives her CRIT Rate, as gcsim has the
-// Hit land from behind. The kit does too, since her teleport, which decides whether a hit lands from behind, is
-// Not built. Her Constellations 1, 4 and 6 are built on the kit's own CRIT events, its skill's status and the enemies'
-// Physical RES
 // Ascension 4: the cast's Crit Rate for every other member of the deployed team, from her own Crit Rate as it stands
 const addAscension4CritRate = (combatant: Combatant, kitEffectState: KitEffectState, party: Party): void => {
   const amount = Math.min(
@@ -90,11 +81,15 @@ const addAscension4CritRate = (combatant: Combatant, kitEffectState: KitEffectSt
         secondsRemaining: ASCENSION_4_SECONDS,
       });
 };
-
 // Constellation 6's Physical RES cut, which each of the burst's attacks gives the enemy it strikes
 const getConstellation6Status = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= CONSTELLATION_6 ? CONSTELLATION_6_STATUS : undefined;
-
+// Rosaria's behaviour: Rites of Termination places a field where she casts it, ticking from the lance on, each tick a
+// Summon cast where the lance landed, for the table's seconds, longer from Constellation 2. Ascension 4's Crit Rate
+// Share is built on the cast. From Ascension 1 Ravaging Confession's first hit gives her CRIT Rate, as gcsim has the
+// Hit land from behind. The kit does too, since her teleport, which decides whether a hit lands from behind, is
+// Not built. Her Constellations 1, 4 and 6 are built on the kit's own CRIT events, its skill's status and the enemies'
+// Physical RES
 export const createRosariaKitBehaviour = ({ kit, readHit, readParameter }: KitRecordReader): KitBehaviour => {
   const ritesLanceHit = takeOne(kit.elementalBurst.hits, 1);
   const ritesTickHit = { ...readHit("ritesTick"), enemyStatus: getConstellation6Status };

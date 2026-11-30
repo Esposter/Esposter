@@ -28,15 +28,14 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 // Measured: gcsim (MIT) raiden/skill.go, the Eye reaching the deployed team from a task after the cast, and a member
 // Holding it who deals damage setting off its coordinated attack once every 0.9 seconds across the team
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/raiden/skill.go
-const EYE_STATUS_ID = "raiden-eye";
+export const EYE_STATUS_ID = "raiden-eye";
 const EYE_PENDING_TASK_ID = "raiden-eye-pending";
 const COORDINATED_ATTACK_ICD_SECONDS = 0.9;
 const COORDINATED_ATTACK_ICD_ID = "raiden-eye-icd";
-
 // Measured: gcsim (MIT) raiden/burst.go, the Resolve stacks the burst spends, and Musou Isshin's strikes restoring the
 // Team's energy once a second, five times a cast
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/raiden/burst.go
-const RESOLVE_RESOURCE_ID = "raiden-resolve";
+export const RESOLVE_RESOURCE_ID = "raiden-resolve";
 // Measured: gcsim (MIT) raiden/burst.go, Constellation 1 raising the Resolve another member's burst gives her by 80%
 // For an Electro member's burst and 20% for any other's, and Resolve's cap of 60 stacks
 const RESOLVE_MAX_STACKS = 60;
@@ -47,7 +46,6 @@ const RESTORE_ICD_SECONDS = 1;
 const RESTORE_ICD_ID = "raiden-restore-icd";
 const RESTORE_COUNT_ID = "raiden-restore-count";
 const RESTORE_MAX_COUNT = 5;
-
 // Measured: gcsim (MIT) raiden/asc.go, Ascension 1's 2 Resolve stacks as the party gains particles or orbs, once every
 // 3 seconds
 const ASCENSION_1 = 1;
@@ -73,20 +71,17 @@ const CONSTELLATION_4_SECONDS = 10;
 const CONSTELLATION_4_SOURCE = "raiden-c4";
 const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_COOLDOWN_SECONDS = 1;
-
 // Whether a Musou Isshin stance her character holds stands among the team's effects
 const checkIsMusouIsshinStanding = (effects: readonly KitEffect[], characterId: number): boolean =>
   effects.some(
     (effect) => effect.kind === "stance" && effect.characterId === characterId && effect.secondsRemaining > 0,
   );
-
 // Whether she holds the Eye, or her skill's task is about to give it
 const checkHasEye = (effects: readonly KitEffect[], characterId: number): boolean =>
   checkHasKitStatus(effects, characterId, EYE_STATUS_ID) ||
   effects.some(
     (effect) => effect.kind === "field" && effect.characterId === characterId && effect.id === EYE_PENDING_TASK_ID,
   );
-
 // Ascension 4's Electro DMG Bonus, which a hit reads as it is priced, from her Energy Recharge past 100%
 const getPassiveBonuses = (combatant: Combatant): { amount: number; attribute: Attribute }[] =>
   combatant.ascension < ASCENSION_4
@@ -101,7 +96,6 @@ const getPassiveBonuses = (combatant: Combatant): { amount: number; attribute: A
       ];
 
 export const RAIDEN_CHARACTER_ID = 10_000_052;
-
 // The Raiden Shogun's behaviour: Eye of Stormy Judgment's hit lands from a summon, and the Eye it gives the team sets
 // Off its coordinated attacks. Another member's burst gives her Resolve by its energy cost, and Musou Shinsetsu spends
 // Her resolve stacks into Musou no Hitotachi and every attack of the Musou Isshin stance it takes, whose strikes

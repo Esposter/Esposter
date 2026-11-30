@@ -93,6 +93,10 @@ const createQuillContext = (kitEffectState: KitEffectState, shenhe: Combatant, m
     kitEffectState,
     party: createParty([shenhe.characterId, member.characterId]),
   });
+// An Icy Quill of the given stacks, lasting ten seconds, on a party member
+const addIcyQuill = (kitEffectState: KitEffectState, member: Combatant, stacks: number): void => {
+  addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks });
+};
 // The party strike bonus Shenhe's kit gives a hit of the given element that the striker lands on an enemy
 const priceStrike = (
   context: KitContext,
@@ -260,7 +264,7 @@ describe(createShenheKitBehaviour, () => {
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 5 });
+    addIcyQuill(kitEffectState, member, 5);
 
     expect(
       priceStrike(createQuillContext(kitEffectState, shenhe, member), shenhe, member, Element.Cryo)
@@ -273,7 +277,7 @@ describe(createShenheKitBehaviour, () => {
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 5 });
+    addIcyQuill(kitEffectState, member, 5);
     buffKitMember(kitEffectState, shenhe.characterId, {
       amount: 0.5,
       attribute: Attribute.AttackPercent,
@@ -292,7 +296,7 @@ describe(createShenheKitBehaviour, () => {
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 5 });
+    addIcyQuill(kitEffectState, member, 5);
 
     expect(
       priceStrike(createQuillContext(kitEffectState, shenhe, member), shenhe, member, Element.Hydro),
@@ -315,7 +319,7 @@ describe(createShenheKitBehaviour, () => {
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 2 });
+    addIcyQuill(kitEffectState, member, 2);
     const context = createQuillContext(kitEffectState, shenhe, member);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const hit = (element: Element): KitEnemyHitEvent => ({
@@ -339,7 +343,7 @@ describe(createShenheKitBehaviour, () => {
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 5 });
+    addIcyQuill(kitEffectState, member, 5);
     const context = createQuillContext(kitEffectState, shenhe, member);
 
     for (const attackTag of Object.values(AttackTag))
@@ -354,7 +358,7 @@ describe(createShenheKitBehaviour, () => {
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 5 });
+    addIcyQuill(kitEffectState, member, 5);
     const context = createQuillContext(kitEffectState, shenhe, member);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
 
@@ -368,7 +372,7 @@ describe(createShenheKitBehaviour, () => {
     const shenhe = { ...createShenheWithAttack(), constellationCount: 6 };
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 5 });
+    addIcyQuill(kitEffectState, member, 5);
     const context = createQuillContext(kitEffectState, shenhe, member);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const hit = (attackTag: AttackTag): KitEnemyHitEvent => ({
@@ -392,7 +396,7 @@ describe(createShenheKitBehaviour, () => {
     expect.hasAssertions();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 5 });
+    addIcyQuill(kitEffectState, member, 5);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const hit = {
       attackTag: AttackTag.ElementalSkill,
@@ -414,7 +418,7 @@ describe(createShenheKitBehaviour, () => {
       secondsRemaining: 60,
       stacks: 50,
     });
-    addKitStatus(kitEffectState, member.characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining: 10, stacks: 5 });
+    addIcyQuill(kitEffectState, member, 5);
     emitKitEvent(hit, createQuillContext(kitEffectState, shenhe, member));
     expect(mantra()).toBe(50);
 

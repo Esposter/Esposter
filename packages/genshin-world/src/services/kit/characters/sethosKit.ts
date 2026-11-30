@@ -3,13 +3,11 @@ import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import { AttackTag } from "#src/models/combat/AttackTag";
 
 export const SETHOS_CHARACTER_ID = 10_000_097;
-
 // Measured: gcsim v2.47.2 (MIT) sethos/cons.go, Constellation 1 adds 15% CRIT Rate to the Shadowpiercing Shot, which is
 // The fully-charged Aimed Shot, the kit's charged attack
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sethos/cons.go
 const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_CRITICAL_RATE = 0.15;
-
 // Sethos's behaviour: his Constellation 1 CRIT Rate on the charged attack, as his record builds the rest of the kit,
 // The fully-charged Aimed Shot its charged Attack. The Thundering Roar's energy regeneration is not read yet, and the
 // Buff his burst grants, Dusk Bolts for the Normal attacks, is not built, since a stance has no charged attack for the

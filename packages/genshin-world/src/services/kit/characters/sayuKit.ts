@@ -37,7 +37,6 @@ const ASCENSION_4 = 4;
 const ASCENSION_4_DARUMA_RADIUS = 3.5;
 
 export const SAYU_CHARACTER_ID = 10_000_053;
-
 // Ascension 4 widens each Daruma tick's reach to the radius gcsim strikes within, as the tick hits are otherwise read
 const withAscension4Radius = (hit: KitHit): KitHit => ({
   ...hit,
@@ -58,7 +57,6 @@ const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_COOLDOWN_ID = "sayu-constellation-4-cooldown";
 const CONSTELLATION_4_ENERGY = 1.2;
 const CONSTELLATION_4_SECONDS = 2;
-
 // Constellation 6's flat DMG on each of the Daruma's ticks, from the striker's ATK and Elemental Mastery as it stands
 const getConstellation6DamageBonus = (striker: Combatant): number => {
   if (striker.constellationCount < CONSTELLATION_6) return 0;
@@ -73,7 +71,6 @@ const withConstellation6Damage = (hit: KitHit): KitHit => ({
   ...hit,
   additiveBaseDamageBonus: getConstellation6DamageBonus,
 });
-
 // Constellation 6's heal on each of the Daruma's ticks, from Sayu's Elemental Mastery at the cast
 const getConstellation6TickHeal = (combatant: Combatant): number => {
   if (combatant.constellationCount < CONSTELLATION_6) return 0;
@@ -82,7 +79,6 @@ const getConstellation6TickHeal = (combatant: Combatant): number => {
     CONSTELLATION_6_HEAL_MAX,
   );
 };
-
 // Sayu's behaviour: Yoohoo Art: Mujina Flurry heals the active character as it is cast, and casts Muji-Muji Daruma,
 // Whose ticks strike as a summon and heal as a field. Ascension 1's heal on a Swirl, Ascension 4's wider Daruma,
 // Constellation 1's heal at any HP, Constellation 4's Energy on a Swirl and Constellation 6's Elemental Mastery on the
