@@ -50,11 +50,8 @@ onMounted(async () => {
           :style="{ backgroundImage: url ? `url(${url})` : undefined }"
           class="aria-pressed:ui-selected"
           type="button"
-          flex
           aspect-square
           cursor-pointer
-          items-center
-          justify-center
           bg-cover
           bg-center
           ui-button
