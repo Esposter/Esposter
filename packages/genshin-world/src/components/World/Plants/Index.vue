@@ -122,7 +122,6 @@ if (domeMatrices.length > 0)
       rampTexture,
     }),
   );
-
 // The oak's impostor is baked once from its mesh on the first frame the renderer can draw, then each tree is one card
 const bakeOakImpostor = (webGPURenderer: Renderer): void => {
   const { branchGeometry, leafGeometry } = createTreeGeometry(treeSpeciesOptionsMap[TreeSpecies.GreatOak]);
@@ -153,7 +152,6 @@ const bakeOakImpostor = (webGPURenderer: Renderer): void => {
       createImpostorMaterial({ fade: uniform(1), impostor, instanceMatrix, lightUniforms, rampTexture }),
     );
 };
-
 // Every batch's pass runs each frame, its clip matrix taken from the camera the frame draws with, as the grass's is
 onBeforeRender(() => {
   if (!isWebGPURenderer(renderer)) return;

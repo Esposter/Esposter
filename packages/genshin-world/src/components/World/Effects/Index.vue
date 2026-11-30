@@ -80,8 +80,8 @@ useRafFn(() => {
   position: absolute;
 }
 
-/* Provisional: the spark and the flash are one disc that grows and fades, each with its own size and glow, until task 1.1
-measures them off the held world attacks capture */
+/* Provisional: the spark and the flash are one disc that grows and fades, each with its own size and glow,
+until task 1.1 measures them off the held world attacks capture */
 .spark,
 .flash {
   border-radius: 50%;
@@ -101,8 +101,8 @@ measures them off the held world attacks capture */
   background: radial-gradient(circle, rgb(255 255 255 / 0.8) 0%, transparent 70%);
 }
 
-/* Provisional: the energy drop's size, until the energy drop clip in the roadmap's References sought list is measured. It does not fade: it leaves the screen
-as it arrives */
+/* Provisional: the energy drop's size, until the energy drop clip in the roadmap's References sought list is measured.
+It does not fade: it leaves the screen as it arrives */
 .energyDrop {
   width: 0.75rem;
   height: 0.75rem;
@@ -111,8 +111,8 @@ as it arrives */
   transform: translate(-50%, -50%);
 }
 
-/* Provisional: the number's size, its rise and its fade, until task 1.1 measures them off the held world attacks capture.
-The number is set in the interface's own type */
+/* Provisional: the number's size, its rise and its fade, until task 1.1 measures them off the held world attacks
+capture. The number is set in the interface's own type */
 .damage {
   color: #fff;
   font-family: v-bind(GAME_FONT_FAMILY);

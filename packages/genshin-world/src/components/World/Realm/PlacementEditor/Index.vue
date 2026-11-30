@@ -57,8 +57,8 @@ const notice = computed(() => {
   if (candidate.value === undefined) return undefined;
   const limit = getHomeFurnishingLimit([...areaPlacements.value, candidate.value], area, itemIdFurnishingMap.value);
   if (limit === HomeFurnishingLimit.Count) return gameText[GameTextKey.RetHomeFurnitureArrangeLimit];
-  if (limit === HomeFurnishingLimit.Load) return gameText[GameTextKey.RetHomeFurnitureExceedLimit];
-  return undefined;
+  else if (limit === HomeFurnishingLimit.Load) return gameText[GameTextKey.RetHomeFurnitureExceedLimit];
+  else return undefined;
 });
 </script>
 

@@ -7,7 +7,7 @@ import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
 import type { RockLandmark } from "#src/models/world/RockLandmark";
 import type { TreeImpostor } from "#src/models/world/TreeImpostor";
 import type { TreeSpecies } from "#src/models/world/TreeSpecies";
-import type { LandmarkCollider, LightUniforms, TreeOptions, WindUniforms } from "genshin-engine";
+import type { LandmarkCollider, LightUniforms, TreeGeometry, TreeOptions, WindUniforms } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
 
 import WorldLandmarkBuilding from "#src/components/World/Landmark/Building/Index.vue";
@@ -35,6 +35,7 @@ import {
   createLeafMaterial,
   createObjectFadeNode,
   createToonMaterial,
+  createTreeGeometry,
 } from "genshin-engine";
 import { Group } from "three";
 
@@ -71,6 +72,7 @@ const {
   regionDataMap,
   sceneExportMap,
   surfaces,
+  treeSpeciesOptionsMap,
   windUniforms,
 } = defineProps<Props>();
 // Every landmark of every region in reach, built by its kind's kit, so a region's landmarks appear as its data
@@ -117,19 +119,28 @@ const leafMaterial = createLeafMaterial(
   windUniforms,
   treeMeshMask,
 );
-const treeImpostorMap = new Map<TreeSpecies, TreeImpostor>();
-// Each rock hull's geometry, built once from its boxes and shared by every place the hull stands in, in every load of
-// Every region: it is found by the hull's name, since a region read again makes its boxes anew
-const rockGeometryMap = new Map<string, BufferGeometry>();
-const getRockGeometry = ({ boxes, hull }: RockLandmark): BufferGeometry => {
-  let geometry = rockGeometryMap.get(hull);
+const treeSpeciesImpostorMap = new Map<TreeSpecies, TreeImpostor>();
+// Each species' branch and leaf geometry, built once from its options and shared by every tree of the species
+const treeSpeciesGeometryMap = new Map<TreeSpecies, TreeGeometry>();
+const getTreeGeometry = (species: TreeSpecies): TreeGeometry => {
+  let geometry = treeSpeciesGeometryMap.get(species);
   if (!geometry) {
-    geometry = createBoxesGeometry(boxes);
-    rockGeometryMap.set(hull, geometry);
+    geometry = createTreeGeometry(treeSpeciesOptionsMap[species]);
+    treeSpeciesGeometryMap.set(species, geometry);
   }
   return geometry;
 };
-
+// Each rock hull's geometry, built once from its boxes and shared by every place the hull stands in, in every load of
+// Every region: it is found by the hull's name, since a region read again makes its boxes anew
+const rockHullGeometryMap = new Map<string, BufferGeometry>();
+const getRockGeometry = ({ boxes, hull }: RockLandmark): BufferGeometry => {
+  let geometry = rockHullGeometryMap.get(hull);
+  if (!geometry) {
+    geometry = createBoxesGeometry(boxes);
+    rockHullGeometryMap.set(hull, geometry);
+  }
+  return geometry;
+};
 // Gives the collider the landmarks that arrived since the last sync, whose colliders it builds on the main thread,
 // Timed as the load step `landmark-colliders`. The build is synchronous, so the measure is written as it returns
 const syncLandmarkColliders = (): void => {
@@ -148,8 +159,12 @@ onUnmounted(() => {
   partMaterial.dispose();
   barkMaterial.dispose();
   leafMaterial.dispose();
-  for (const geometry of rockGeometryMap.values()) geometry.dispose();
-  for (const { geometry, impostor, material } of treeImpostorMap.values()) {
+  for (const geometry of rockHullGeometryMap.values()) geometry.dispose();
+  for (const { branchGeometry, leafGeometry } of treeSpeciesGeometryMap.values()) {
+    branchGeometry.dispose();
+    leafGeometry.dispose();
+  }
+  for (const { geometry, impostor, material } of treeSpeciesImpostorMap.values()) {
     geometry.dispose();
     material.dispose();
     impostor.albedoTarget.dispose();
@@ -175,8 +190,8 @@ onUnmounted(() => {
         :light-uniforms
         :ramp-texture
         :surfaces
-        :tree-impostor-map
-        :tree-species-options-map
+        :tree-geometry="getTreeGeometry(landmark.species)"
+        :tree-species-impostor-map
       />
       <WorldLandmarkStatue
         v-else-if="landmark.kind === LandmarkKind.StatueOfTheSeven"

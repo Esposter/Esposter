@@ -3,14 +3,10 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyKind } from "#src/models/enemy/EnemyKind";
 import type { ElementalSight } from "#src/models/sight/ElementalSight";
 import type { SightNameTag } from "#src/models/sight/SightNameTag";
-import type { Camera } from "three";
+import type { Camera, Vector3 } from "three";
 
-import { EnemyState } from "#src/models/enemy/EnemyState";
-import { checkIsInSightReach } from "#src/services/elementalSight/checkIsInSightReach";
-import { ENEMY_CAPSULE_HEIGHT } from "#src/services/enemy/constants";
-import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
+import { selectSightNameTags } from "#src/services/elementalSight/selectSightNameTags";
 import { useRafFn } from "@vueuse/core";
-import { Vector3 } from "three";
 
 interface Props {
   elementalSight: ElementalSight;
@@ -31,25 +27,22 @@ interface Props {
 
 const { elementalSight, enemyKindMap, enemyMap, getCamera, getGroundHeight, nameText, origin } = defineProps<Props>();
 const nameTags = shallowRef<SightNameTag[]>([]);
-const point = new Vector3();
-// Each living enemy within the sight's reach that has a name is projected through the camera where it stands, its head
-// Lifted by its capsule, and the tags are handed on only when there are some or there were, so a sight that is off
-// Re-renders nothing
+// The tags are handed on only when there are some or there were, so a sight that is off re-renders nothing
 useRafFn(() => {
   const camera = getCamera();
   if (!camera || !elementalSight.isOn) {
     if (nameTags.value.length > 0) nameTags.value = [];
     return;
   }
-  nameTags.value = [...enemyMap].flatMap(([key, { enemyKindId, position, state }]) => {
-    const name = nameText?.[String(getEnemyKind(enemyKindMap, enemyKindId).nameTextId)] ?? "";
-    if (state === EnemyState.Dead || !name || !checkIsInSightReach(elementalSight, position)) return [];
-    point
-      .set(position.x - origin.x, getGroundHeight(position.x, position.z) + ENEMY_CAPSULE_HEIGHT, position.z - origin.z)
-      .project(camera);
-    if (Math.abs(point.z) > 1) return [];
-    return [{ key, left: ((point.x + 1) / 2) * 100, name, top: ((1 - point.y) / 2) * 100 }];
-  });
+  nameTags.value = selectSightNameTags(
+    elementalSight,
+    enemyMap,
+    enemyKindMap,
+    nameText,
+    camera,
+    getGroundHeight,
+    origin,
+  );
 });
 </script>
 
@@ -74,7 +67,8 @@ useRafFn(() => {
   pointer-events: none;
 }
 
-/* Provisional: the tag's type size and its lift above the enemy's head, until the Elemental Sight clip in the roadmap's References sought list measures them */
+/* Provisional: the tag's type size and its lift above the enemy's head,
+until the Elemental Sight clip in the roadmap's References sought list measures them */
 .sight-name-tag {
   position: absolute;
   transform: translate(-50%, -100%);

@@ -105,10 +105,10 @@ const {
 const emit = defineEmits<{
   clearKitEffects: [];
   drown: [];
-  partyHealthChanged: [change: PartyHealthChange];
-  reactionTriggered: [enemy: Enemy, reactions: Reaction[]];
   strikeOre: [body: KitBody, hit: OreHit];
   strikePuzzle: [body: KitBody, hit: PuzzleHit];
+  triggerHealthChange: [change: PartyHealthChange];
+  triggerReaction: [enemy: Enemy, reactions: Reaction[]];
 }>();
 const { party } = kitContext;
 const { camera, renderer } = useTres();
@@ -217,8 +217,8 @@ const fixedStepLoop = createFixedStepLoop(FIXED_STEP_SECONDS, () => {
       landedHits,
       strikeOre: (kitBody, oreHit) => emit("strikeOre", kitBody, oreHit),
       strikePuzzle: (kitBody, puzzleHit) => emit("strikePuzzle", kitBody, puzzleHit),
-      triggerHealthChange: (change) => emit("partyHealthChanged", change),
-      triggerReaction: (enemy, reactions) => emit("reactionTriggered", enemy, reactions),
+      triggerHealthChange: (change) => emit("triggerHealthChange", change),
+      triggerReaction: (enemy, reactions) => emit("triggerReaction", enemy, reactions),
     },
   );
 });

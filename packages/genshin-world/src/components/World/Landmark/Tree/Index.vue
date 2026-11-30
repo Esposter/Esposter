@@ -3,14 +3,14 @@ import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
 import type { TreeImpostor } from "#src/models/world/TreeImpostor";
 import type { TreeLandmark } from "#src/models/world/TreeLandmark";
 import type { TreeSpecies } from "#src/models/world/TreeSpecies";
-import type { LightUniforms, ToonNodeMaterial, TreeOptions } from "genshin-engine";
+import type { LightUniforms, ToonNodeMaterial, TreeGeometry } from "genshin-engine";
 import type { DataTexture } from "three";
 
 import { OAK_BARK_PART, OAK_LEAF_PART } from "#src/services/windrise/constants";
 import { getWindrisePartColor } from "#src/services/windrise/getWindrisePartColor";
 import { createTreeImpostor } from "#src/services/world/createTreeImpostor";
 import { isWebGPURenderer, useLoop, useTres } from "@tresjs/core";
-import { computeImpostorFade, createTreeGeometry, setObjectFade } from "genshin-engine";
+import { computeImpostorFade, setObjectFade } from "genshin-engine";
 import { Group, Mesh, Vector3 } from "three";
 
 interface Props {
@@ -24,10 +24,10 @@ interface Props {
   rampTexture: DataTexture;
   // The families' surfaces, the oak's painting the impostor the tree bakes
   surfaces: WindriseSurfaces;
+  // The species' branch and leaf geometry, built once for the species and shared by every tree of it
+  treeGeometry: TreeGeometry;
   // Each species' impostor, baked by the first tree of the species to draw and drawn by every tree of it
-  treeImpostorMap: Map<TreeSpecies, TreeImpostor>;
-  // Each species as the tree kit's parameters, which the tree is grown by
-  treeSpeciesOptionsMap: Record<TreeSpecies, TreeOptions>;
+  treeSpeciesImpostorMap: Map<TreeSpecies, TreeImpostor>;
 }
 
 const {
@@ -38,13 +38,13 @@ const {
   lightUniforms,
   rampTexture,
   surfaces,
-  treeImpostorMap,
-  treeSpeciesOptionsMap,
+  treeGeometry,
+  treeSpeciesImpostorMap,
 } = defineProps<Props>();
 const { camera, renderer } = useTres();
 const { onBeforeRender } = useLoop();
 const { heightOffset, position, rotation, species } = landmark;
-const { branchGeometry, leafGeometry } = createTreeGeometry(treeSpeciesOptionsMap[species]);
+const { branchGeometry, leafGeometry } = treeGeometry;
 const branchMesh = new Mesh(branchGeometry, barkMaterial);
 const leafMesh = new Mesh(leafGeometry, leafMaterial);
 const treeGroup = new Group();
@@ -67,7 +67,7 @@ onBeforeRender(() => {
   if (!activeCamera || !isWebGPURenderer(renderer)) return;
   if (!impostorMesh) {
     const treeImpostor =
-      treeImpostorMap.get(species) ??
+      treeSpeciesImpostorMap.get(species) ??
       createTreeImpostor(
         renderer,
         branchGeometry,
@@ -77,7 +77,7 @@ onBeforeRender(() => {
         lightUniforms,
         rampTexture,
       );
-    treeImpostorMap.set(species, treeImpostor);
+    treeSpeciesImpostorMap.set(species, treeImpostor);
     impostorHeight = treeImpostor.impostor.height;
     impostorMesh = new Mesh(treeImpostor.geometry, treeImpostor.material);
     impostorMesh.castShadow = true;
@@ -89,11 +89,6 @@ onBeforeRender(() => {
   for (const mesh of [branchMesh, leafMesh, impostorMesh]) setObjectFade(mesh, fade);
   branchMesh.visible = leafMesh.visible = fade < 1;
   impostorMesh.visible = fade > 0;
-});
-
-onUnmounted(() => {
-  branchGeometry.dispose();
-  leafGeometry.dispose();
 });
 </script>
 

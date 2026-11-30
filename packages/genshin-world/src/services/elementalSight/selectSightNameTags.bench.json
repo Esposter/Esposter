@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "filepath": "src/services/elementalSight/selectSightNameTags.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 0.21260399999991933,
+              "name": "select",
+              "p99": 0.32919422000133636,
+              "rme": 23.19182399160706,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "selectSightNameTags > 345 enemies"
+        },
+        {
+          "benchmarks": [
+            {
+              "mean": 21.35449179999996,
+              "name": "select",
+              "p99": 130.00826874999993,
+              "rme": 142.821471804013,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "selectSightNameTags > 3450 enemies"
+        }
+      ]
+    }
+  ]
+}
