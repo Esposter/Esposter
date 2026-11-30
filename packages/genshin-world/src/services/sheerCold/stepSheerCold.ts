@@ -12,10 +12,11 @@ import {
 } from "#src/services/sheerCold/constants";
 
 // One step of the gauge over its seconds, written into `sheerCold` in place so a quiet step allocates nothing, and
-// Returning the damage it deals. Heat near the character drains it wherever it stands; otherwise the subzero Climate
-// Fills it, faster while swimming or in a snowstorm and less under an anti-cold, which stops it at none, and outside
-// The Climate it drains at the rate of leaving an area. Full at the step's end, it returns the intervals it has stayed
-// Full for, carrying the time short of the next over, and clears that time otherwise
+// Returning the damage intervals it deals, which the caller turns into damage. Heat near the character drains it
+// Wherever it stands; otherwise the subzero Climate Fills it, faster while swimming or in a snowstorm and less under
+// An anti-cold, which stops it at none, and outside The Climate it drains at the rate of leaving an area. Full at the
+// Step's end, it returns the intervals it has stayed Full for, carrying the time short of the next over, and clears
+// That time otherwise
 export const stepSheerCold = (
   sheerCold: SheerCold,
   { antiColdRatio, isHeated, isInCold, isSnowstorm, isSwimming }: SheerColdStep,
