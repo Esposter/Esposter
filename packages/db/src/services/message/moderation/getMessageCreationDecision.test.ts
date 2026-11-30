@@ -73,7 +73,6 @@ describe(getMessageCreationDecision, () => {
     expect.hasAssertions();
 
     await expect(getMessageCreationDecision(db, memberUserId, roomId)).resolves.toStrictEqual({
-      lastMessageAt: null,
       rejection: { type: MessageCreationRejectionType.MissingPermission },
     });
   });
@@ -110,7 +109,6 @@ describe(getMessageCreationDecision, () => {
       .where(eq(usersToRoomsInMessage.userId, memberUserId));
 
     await expect(getMessageCreationDecision(db, memberUserId, roomId)).resolves.toStrictEqual({
-      lastMessageAt: null,
       rejection: { type: MessageCreationRejectionType.Timeout },
     });
   });
@@ -121,7 +119,6 @@ describe(getMessageCreationDecision, () => {
     await db.update(roomsInMessage).set({ isReadOnly: true }).where(eq(roomsInMessage.id, roomId));
 
     await expect(getMessageCreationDecision(db, memberUserId, roomId)).resolves.toStrictEqual({
-      lastMessageAt: null,
       rejection: { type: MessageCreationRejectionType.MissingPermission },
     });
   });

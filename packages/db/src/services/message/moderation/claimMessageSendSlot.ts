@@ -20,8 +20,9 @@ export const claimMessageSendSlot = async (
   now: Date,
 ): Promise<MessageCreationRejection | undefined> => {
   for (;;) {
-    const { lastMessageAt, rejection } = await getMessageCreationDecision(db, userId, roomId, message);
-    if (rejection) return rejection;
+    const decision = await getMessageCreationDecision(db, userId, roomId, message);
+    if (decision.rejection) return decision.rejection;
+    const { lastMessageAt } = decision;
 
     const claimed = await db
       .update(usersToRoomsInMessage)

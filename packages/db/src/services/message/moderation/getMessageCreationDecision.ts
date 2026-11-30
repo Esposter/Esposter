@@ -60,17 +60,16 @@ export const getMessageCreationDecision = async (
     getOrCreate(permissionPromiseMap, permission, () => checkHasPermission(db, userId, roomId, permission));
   // A timeout outranks every permission — a moderator who times themselves out stays timed out
   if (member.timeoutUntil && member.timeoutUntil > new Date())
-    return { lastMessageAt, rejection: { type: MessageCreationRejectionType.Timeout } };
+    return { rejection: { type: MessageCreationRejectionType.Timeout } };
   // A direct message has no roles to grant anything: its two members are the only ones, and blocking is what it has
   // Instead
   else if (room.type !== RoomType.DirectMessage && !(await checkHasRoomPermission(RoomPermission.SendMessages)))
-    return { lastMessageAt, rejection: { type: MessageCreationRejectionType.MissingPermission } };
+    return { rejection: { type: MessageCreationRejectionType.MissingPermission } };
   else if (room.isReadOnly && !(await checkHasRoomPermission(RoomPermission.ManageMessages)))
-    return { lastMessageAt, rejection: { type: MessageCreationRejectionType.ReadOnly } };
+    return { rejection: { type: MessageCreationRejectionType.ReadOnly } };
   else if (room.slowmodeMs && lastMessageAt && !(await checkHasRoomPermission(RoomPermission.ManageMessages))) {
     const elapsedMs = Date.now() - lastMessageAt.getTime();
-    if (elapsedMs < room.slowmodeMs)
-      return { lastMessageAt, rejection: { type: MessageCreationRejectionType.Slowmode } };
+    if (elapsedMs < room.slowmodeMs) return { rejection: { type: MessageCreationRejectionType.Slowmode } };
   }
 
   if (!message || !filter?.words.length) return { lastMessageAt };
@@ -78,5 +77,5 @@ export const getMessageCreationDecision = async (
   const normalizedMessage = message.toLowerCase();
   if (!filter.words.some((word) => normalizedMessage.includes(word.toLowerCase()))) return { lastMessageAt };
   else if (await checkHasRoomPermission(RoomPermission.ManageMessages)) return { lastMessageAt };
-  else return { lastMessageAt, rejection: { filter, type: MessageCreationRejectionType.WordFilter } };
+  else return { rejection: { filter, type: MessageCreationRejectionType.WordFilter } };
 };
