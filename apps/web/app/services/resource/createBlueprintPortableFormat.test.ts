@@ -1,6 +1,5 @@
 // @vitest-environment nuxt
 import { MimeType } from "#shared/models/file/MimeType";
-import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { showOpenFilePicker } from "#src/services/file/showOpenFilePicker";
@@ -11,7 +10,7 @@ import { useAlertStore } from "#src/store/alert";
 import { useBlueprintStore } from "#src/store/resource/blueprint/index";
 import { useResourceStore } from "#src/store/resource/index";
 import { ResourceType } from "@esposter/db-schema";
-import { downloadFile } from "@esposter/shared";
+import { downloadFile, MAX_FILE_REQUEST_SIZE } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";

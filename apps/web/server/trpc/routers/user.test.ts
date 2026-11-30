@@ -24,7 +24,6 @@ import { friendRequestRouter } from "#server/trpc/routers/friendRequest";
 import { roomRouter } from "#server/trpc/routers/room/index";
 import { userRouter } from "#server/trpc/routers/user";
 import { MimeType } from "#shared/models/file/MimeType";
-import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { MAX_CALL_BACKGROUND_SIZE_BYTES, MAX_CALL_BACKGROUNDS } from "#shared/services/message/constants";
 import { TEST_ORIGIN } from "#shared/services/pageBuilder/constants.test";
 import { userSettingsTable } from "#src/services/message/user/settings/constants";
@@ -47,7 +46,7 @@ import {
   userStatusesInMessage,
   WRITE_PRESIGNED_URL_DURATION_MS,
 } from "@esposter/db-schema";
-import { InvalidOperationError, NotFoundError, Operation, takeOne } from "@esposter/shared";
+import { InvalidOperationError, MAX_FILE_REQUEST_SIZE, NotFoundError, Operation, takeOne } from "@esposter/shared";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";

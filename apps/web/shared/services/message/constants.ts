@@ -1,4 +1,4 @@
-import { KIBIBYTE, MEGABYTE } from "#shared/services/app/constants";
+import { KIBIBYTE, MEGABYTE } from "@esposter/shared";
 
 export const MESSAGE_DISPLAY_NAME = "Esbabbler";
 // An upload grant is its expiry in milliseconds, a separator and a base64url SHA-256 signature (43 characters) —

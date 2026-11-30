@@ -2,7 +2,7 @@ import { OUTSIDE_PATH } from "#src/services/format/constants.test";
 import { formatSource } from "#src/services/format/formatSource";
 import { OXFMT_BINARY_RELATIVE_PATH } from "#src/services/shared/constants";
 import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
-import { KIBIBYTE } from "@esposter/configuration/constants";
+import { KIBIBYTE } from "@esposter/shared";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { beforeEach, describe, expect, test } from "vitest";

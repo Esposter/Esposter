@@ -28,7 +28,6 @@ export const TEST_TIMINGS_PATH = ".vitest/timings.json";
 // Where each shard's own record goes, under its shard number, before CI merges them into `TEST_TIMINGS_PATH`
 export const TEST_SHARD_TIMINGS_DIRECTORY = ".vitest/timings";
 
-export const KIBIBYTE: number = 2 ** 10;
 // Shared by the SFC build and the SFC test run, so a component cannot compile against one set of ambient
 // Imports and be tested against another.
 export const VUE_AUTO_IMPORTS = ["pinia", "vue"] as const;

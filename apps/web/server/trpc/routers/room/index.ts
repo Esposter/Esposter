@@ -49,7 +49,6 @@ import { readMembersInputSchema, readMembersPageSort } from "#shared/models/db/r
 import { readRoomInputSchema } from "#shared/models/db/room/ReadRoomInput";
 import { readRoomsInputSchema } from "#shared/models/db/room/ReadRoomsInput";
 import { readUsersByIdsInputSchema } from "#shared/models/db/room/ReadUsersByIdsInput";
-import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
 import {
   applyCounterDelta,
@@ -83,7 +82,7 @@ import {
   UserToRoomInMessageRelations,
   WRITE_PRESIGNED_URL_DURATION_MS,
 } from "@esposter/db-schema";
-import { getResultAsync, MAX_READ_LIMIT, noop, Operation, takeOne } from "@esposter/shared";
+import { getResultAsync, MAX_FILE_REQUEST_SIZE, MAX_READ_LIMIT, noop, Operation, takeOne } from "@esposter/shared";
 import { mergeRouters } from "@trpc/server/unstable-core-do-not-import";
 import { and, count, desc, eq, getColumns, inArray, ne, not, or, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";

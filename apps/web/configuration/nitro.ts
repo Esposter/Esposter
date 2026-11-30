@@ -6,12 +6,13 @@ import { TEMPORAL_POLYFILL_BASE_URL } from "#configuration/constants";
 import { getCloudflareEnvironment } from "#configuration/getCloudflareEnvironment";
 import { getDependencyDirectory } from "#configuration/getDependencyDirectory";
 import { getEnvironmentWrangler } from "#configuration/wrangler";
-import { MEGABYTE } from "#shared/services/app/constants";
 import { GENSHIN_REGION_DATA_BASE_URL } from "#shared/services/genshin/constants";
 import { PDF_CMAP_BASE_URL, PDF_STANDARD_FONT_DATA_BASE_URL, PDF_WASM_BASE_URL } from "#src/services/pdf/constants";
 import { readdir, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+
+import { MEGABYTE } from "../../../packages/shared/src/services/app/constants.ts";
 
 // The world package's own folder, found through its manifest, which is there before any build
 const genshinWorldDirectory = getDependencyDirectory("genshin-world/package.json");

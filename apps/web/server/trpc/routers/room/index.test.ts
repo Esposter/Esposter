@@ -31,7 +31,6 @@ import { roomRouter } from "#server/trpc/routers/room/index";
 import { webhookRouter } from "#server/trpc/routers/webhook";
 import { PageMarkType } from "#shared/models/app/PageMarkType";
 import { MimeType } from "#shared/models/file/MimeType";
-import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { TEST_ORIGIN } from "#shared/services/pageBuilder/constants.test";
 import { INVITE_MAX_USES_OPTIONS } from "#shared/services/room/invite/constants";
 import { InviteExpireAfterMinutesMap } from "#shared/services/room/invite/InviteExpireAfterMinutesMap";
@@ -61,7 +60,14 @@ import {
   webhooksInMessage,
   WRITE_PRESIGNED_URL_DURATION_MS,
 } from "@esposter/db-schema";
-import { chunk, InvalidOperationError, NotFoundError, Operation, takeOne } from "@esposter/shared";
+import {
+  chunk,
+  InvalidOperationError,
+  MAX_FILE_REQUEST_SIZE,
+  NotFoundError,
+  Operation,
+  takeOne,
+} from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";

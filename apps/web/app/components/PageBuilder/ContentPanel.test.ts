@@ -10,7 +10,6 @@ import type { MjmlColumnNode } from "mjml-blocks";
 import { ButtonTarget } from "#shared/models/pageBuilder/ButtonTarget";
 import { EmailNodeType } from "#shared/models/pageBuilder/EmailNodeType";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
-import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { NO_SURVEY_ID, PLACEHOLDER_MEDIA_URL } from "#shared/services/pageBuilder/constants";
 import {
   createTestImageNode,
@@ -43,6 +42,7 @@ import { useAlertStore } from "#src/store/alert";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { createEmptyPage, ResourceType } from "@esposter/db-schema";
+import { MAX_FILE_REQUEST_SIZE } from "@esposter/shared";
 import { mockNuxtImport, mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises, mount } from "@vue/test-utils";
 import { MjmlNodeType } from "mjml-blocks";

@@ -1,6 +1,7 @@
 /* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this template
    literal would otherwise infer */
-import { AGENT_DIRECTORY, KIBIBYTE } from "@esposter/configuration/constants";
+import { AGENT_DIRECTORY } from "@esposter/configuration/constants";
+import { KIBIBYTE } from "@esposter/shared";
 
 /**
  * Where every ledger lives, relative to the repository root: the coverage sweep rewrites them, the prose scan sets them

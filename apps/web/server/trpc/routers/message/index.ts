@@ -57,7 +57,6 @@ import { updateMessageInputSchema } from "#shared/models/db/message/UpdateMessag
 import { votePollInputSchema } from "#shared/models/db/message/VotePollInput";
 import { zonedCreateMessageInputSchema } from "#shared/models/db/message/ZonedCreateMessageInput";
 import { MessageOperation } from "#shared/models/message/MessageOperation";
-import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { getResolvedDisplayName } from "#shared/services/room/getResolvedDisplayName";
 import {
   claimMessageSendSlot,
@@ -77,7 +76,7 @@ import {
   roomIdSchema,
   StorageBucket,
 } from "@esposter/db-schema";
-import { getResultAsync, noop, Operation, takeOne } from "@esposter/shared";
+import { getResultAsync, MAX_FILE_REQUEST_SIZE, noop, Operation, takeOne } from "@esposter/shared";
 import { TRPCError } from "@trpc/server";
 import { mergeRouters } from "@trpc/server/unstable-core-do-not-import";
 

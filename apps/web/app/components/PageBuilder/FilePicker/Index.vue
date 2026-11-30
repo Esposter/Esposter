@@ -3,8 +3,8 @@ import type { FileAssetsResourceType } from "#shared/models/resource/FileAssetsR
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 import type { MimeCategory } from "@esposter/db-schema";
 
-import { KIBIBYTE } from "#shared/services/app/constants";
 import { getMimeCategory } from "@esposter/db-schema";
+import { KIBIBYTE } from "@esposter/shared";
 
 interface Props {
   // The kind of file the picker lists, read off the type each file's upload declared

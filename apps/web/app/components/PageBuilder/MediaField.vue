@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import type { FileAssetsResourceType } from "#shared/models/resource/FileAssetsResourceType";
 
-import { MAX_FILE_REQUEST_SIZE, MEGABYTE } from "#shared/services/app/constants";
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
 import { WEBPAGE_VIDEO_MIME_TYPES } from "#shared/services/pageBuilder/constants";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useAlertStore } from "#src/store/alert";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { MimeCategory } from "@esposter/db-schema";
-import { getResultAsync } from "@esposter/shared";
+import { getResultAsync, MAX_FILE_REQUEST_SIZE, MEGABYTE } from "@esposter/shared";
 
 interface Props {
   // The kind of file the field takes: an image or a video

@@ -1,7 +1,6 @@
 import type { MessageFilePresignedUrlEntity } from "#shared/models/message/file/MessageFilePresignedUrlEntity";
 import type { ComposerTarget } from "#src/models/message/ComposerTarget";
 
-import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { generateImageThumbnail } from "#src/services/file/generateImageThumbnail";
 import { uploadFilesToPresignedUrls } from "#src/services/file/uploadFilesToPresignedUrls";
 import { uploadFileToUrl } from "#src/services/file/uploadFileToUrl";
@@ -11,7 +10,7 @@ import { useAlertStore } from "#src/store/alert";
 import { useUploadFileStore } from "#src/store/message/input/uploadFile";
 import { useRoomStore } from "#src/store/message/room/index";
 import { FILE_MAX_LENGTH, getMimeCategory } from "@esposter/db-schema";
-import { getResultAsync, noop, takeOne, withFinalizerAsync } from "@esposter/shared";
+import { getResultAsync, MAX_FILE_REQUEST_SIZE, noop, takeOne, withFinalizerAsync } from "@esposter/shared";
 
 // The composer the files are being attached to, passed in rather than read from the current room: the thread
 // Pane's composer accepts its own attachments, and both are on screen at once

@@ -1,7 +1,6 @@
 // @vitest-environment nuxt
 import type { RoomInMessage, UpdateRoomInput } from "@esposter/db-schema";
 
-import { MEGABYTE } from "#shared/services/app/constants";
 import MessageModelRoomSettingsTypeAttachmentsIndex from "#src/components/Message/Model/Room/Settings/Type/Attachments/Index.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
@@ -9,7 +8,7 @@ import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useAlertStore } from "#src/store/alert";
 import { useRoomStore } from "#src/store/message/room/index";
 import { MimeCategory } from "@esposter/db-schema";
-import { omitUndefined } from "@esposter/shared";
+import { MEGABYTE, omitUndefined } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";

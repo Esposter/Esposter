@@ -2,7 +2,8 @@
    would otherwise infer */
 import type { Vector } from "#src/models/shared/Vector";
 
-import { KIBIBYTE, LOCKFILE } from "@esposter/configuration/constants";
+import { LOCKFILE } from "@esposter/configuration/constants";
+import { KIBIBYTE } from "@esposter/shared";
 import { findRepositoryRoot } from "@esposter/shared-node/find-repository-root";
 import { homedir } from "node:os";
 import { join } from "node:path";

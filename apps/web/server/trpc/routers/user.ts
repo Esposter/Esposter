@@ -42,7 +42,6 @@ import { upsertStatusInputSchema } from "#shared/models/db/user/UpsertStatusInpu
 import { userStatusIdsInputSchema } from "#shared/models/db/user/UserStatusIdsInput";
 import { updateUserSettingsInputSchema } from "#shared/models/db/userSettings/UpdateUserSettingsInput";
 import { callBackgroundSlotSchema } from "#shared/models/message/call/CallBackgroundSlot";
-import { MAX_FILE_REQUEST_SIZE } from "#shared/services/app/constants";
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
 import { MAX_CALL_BACKGROUND_SIZE_BYTES } from "#shared/services/message/constants";
 import {
@@ -74,7 +73,7 @@ import {
   userStatusesInMessage,
   VoiceInputMode,
 } from "@esposter/db-schema";
-import { getResultAsync, noop, Operation } from "@esposter/shared";
+import { getResultAsync, MAX_FILE_REQUEST_SIZE, noop, Operation } from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
 
 export const userRouter = router({

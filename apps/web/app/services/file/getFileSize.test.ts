@@ -1,5 +1,5 @@
-import { KIBIBYTE } from "#shared/services/app/constants";
 import { getFileSize } from "#src/services/file/getFileSize";
+import { KIBIBYTE } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(getFileSize, () => {
