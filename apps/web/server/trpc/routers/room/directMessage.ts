@@ -4,7 +4,7 @@ import type { Page, PublicUser, RoomInMessage, UserToRoomInMessage } from "@espo
 
 import { getInsertSelectMetadata } from "#server/services/db/getInsertSelectMetadata";
 import { createSystemRoomMessage } from "#server/services/message/createSystemRoomMessage";
-import { getRoomDisplayNameMap } from "#server/services/message/getRoomDisplayNameMap";
+import { getRoomActorName } from "#server/services/message/getRoomDisplayNameMap";
 import { announceRoomMemberDeparture } from "#server/services/room/announceRoomMemberDeparture";
 import { announceRoomMembersJoined } from "#server/services/room/announceRoomMembersJoined";
 import { assertIsMember } from "#server/services/room/assertIsMember";
@@ -166,8 +166,7 @@ export const directMessageRouter = router({
     requireMutation(updatedRoomRows[0], Operation.Update, DerivedDatabaseEntityType.DirectMessage, roomId);
 
     await announceRoomMembersJoined(ctx.db, roomId, addedUsers);
-    const actorDisplayNames = await getRoomDisplayNameMap(ctx.db, roomId, [actorUser.id]);
-    const actorName = actorDisplayNames.get(actorUser.id) ?? actorUser.name;
+    const actorName = await getRoomActorName(ctx.db, roomId, actorUser);
     await Promise.all(
       addedUsers.map((targetUser) =>
         createSystemRoomMessage(roomId, actorUser.id, `${targetUser.name} was added by ${actorName}.`).match(
@@ -255,8 +254,7 @@ export const directMessageRouter = router({
     if (updatedRoom.userId !== room.userId)
       await notifyOnlineRoomMembers(roomId, { data: updatedRoom, type: "updateRoom" });
     const targetName = getResolvedDisplayName(removedUserToRoom.displayName, targetUser.name);
-    const actorDisplayNames = await getRoomDisplayNameMap(ctx.db, roomId, [actorUser.id]);
-    const actorName = actorDisplayNames.get(actorUser.id) ?? actorUser.name;
+    const actorName = await getRoomActorName(ctx.db, roomId, actorUser);
     await createSystemRoomMessage(
       roomId,
       actorUser.id,
