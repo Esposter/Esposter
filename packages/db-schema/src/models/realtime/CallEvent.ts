@@ -1,4 +1,5 @@
 import { callParticipantRowSchema } from "#src/models/message/call/CallParticipantRow";
+import { JoinCallPayloadType } from "#src/models/realtime/JoinCallPayloadType";
 import { RealtimeEventType } from "#src/models/realtime/RealtimeEventType";
 import { callSessionIdSchema } from "#src/models/shared/CallSessionId";
 import { CALL_AUTH_TOKEN_MAX_LENGTH } from "#src/services/message/constants";
@@ -10,30 +11,31 @@ import { z } from "zod";
 const callSessionId = callSessionIdSchema.shape.callSessionId;
 
 const joinCallPayloadSchema = z.union([
-  z.object({ callSessionId, participant: callParticipantRowSchema, type: z.literal("join") }),
+  z.object({ callSessionId, participant: callParticipantRowSchema, type: z.literal(JoinCallPayloadType.Join) }),
   // A revoke that narrows a connection replaces it, and hands only the connection's own user the token to rejoin with
   z.object({
     authToken: z.string().min(1).max(CALL_AUTH_TOKEN_MAX_LENGTH),
     callSessionId,
     canPublishMicrophone: z.boolean(),
-    type: z.literal("rejoin"),
+    type: z.literal(JoinCallPayloadType.Rejoin),
   }),
 ]);
 const joinCallEventSchema = z.object({ data: joinCallPayloadSchema, type: z.literal(RealtimeEventType.JoinCall) });
+const callParticipantDataSchema = z.object({ callSessionId, participant: callParticipantRowSchema });
 const leaveCallEventSchema = z.object({
-  data: z.object({ callSessionId, participant: callParticipantRowSchema }),
+  data: callParticipantDataSchema,
   type: z.literal(RealtimeEventType.LeaveCall),
 });
 const videoChangedEventSchema = z.object({
-  data: z.object({ callSessionId, participant: callParticipantRowSchema }),
+  data: callParticipantDataSchema,
   type: z.literal(RealtimeEventType.VideoChanged),
 });
 const handRaisedChangedEventSchema = z.object({
-  data: z.object({ callSessionId, participant: callParticipantRowSchema }),
+  data: callParticipantDataSchema,
   type: z.literal(RealtimeEventType.HandRaisedChanged),
 });
 const muteChangedEventSchema = z.object({
-  data: z.object({ callSessionId, participant: callParticipantRowSchema }),
+  data: callParticipantDataSchema,
   type: z.literal(RealtimeEventType.MuteChanged),
 });
 const knockCallEventSchema = z.object({

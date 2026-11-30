@@ -24,6 +24,8 @@ export const AchievementName = mergeObjectsStrict(
   TableAchievementName,
   WebpageAchievementName,
 );
+export const AchievementNames = Object.values(AchievementName);
+
 export type AchievementName =
   | ClickerAchievementName
   | DungeonsAchievementName

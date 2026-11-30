@@ -1,7 +1,10 @@
 import { TopicKind } from "#src/models/realtime/TopicKind";
-import { StorageBuckets } from "#src/models/storage/StorageBucket";
-import { BLOB_KEY_MAX_LENGTH, MAX_TABLE_COLUMNS, TOPIC_ID_MAX_LENGTH } from "#src/services/realtime/constants";
-import { getStorageBucketBindingName } from "#src/services/storage/getStorageBucketBindingName";
+import {
+  BLOB_KEY_MAX_LENGTH,
+  blobBindingNames,
+  MAX_TABLE_COLUMNS,
+  TOPIC_ID_MAX_LENGTH,
+} from "#src/services/realtime/constants";
 import { z } from "zod";
 
 // A blob a storage bucket holds, named `<bucket binding>:<key>` (the live queries design). A listing names the
@@ -38,10 +41,6 @@ const scopeTopicSchema = z
   ])
   .refine((topic) => !topic.slice(0, topic.indexOf(":")).includes("."));
 
-// The bucket part of a blob topic is a binding a storage bucket names, derived from the buckets rather than listed here
-export const blobBindingNames = new Set(
-  StorageBuckets.map((storageBucket) => getStorageBucketBindingName(storageBucket)),
-);
 const blobTopicSchema = z
   .templateLiteral([z.string().min(1), ":", z.string().max(BLOB_KEY_MAX_LENGTH)])
   .refine((topic) => blobBindingNames.has(topic.slice(0, topic.indexOf(":"))));

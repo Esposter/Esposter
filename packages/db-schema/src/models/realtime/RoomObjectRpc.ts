@@ -1,44 +1,18 @@
-import type { Filter } from "#src/models/message/filter/Filter";
 import type { PageCursor } from "#src/models/pagination/PageCursor";
+import type { CreateRoomMessageInput } from "#src/models/realtime/CreateRoomMessageInput";
+import type { CreateWebhookRoomMessageInput } from "#src/models/realtime/CreateWebhookRoomMessageInput";
+import type { RoomActor } from "#src/models/realtime/RoomActor";
 import type { RoomEvent } from "#src/models/realtime/RoomEvent";
 import type { RoomMessage } from "#src/models/realtime/RoomMessage";
 import type { RoomReaction } from "#src/models/realtime/RoomReaction";
+import type { RoomReactionKey } from "#src/models/realtime/RoomReactionKey";
+import type { RoomSearchInput } from "#src/models/realtime/RoomSearchInput";
+import type { RoomSearchResult } from "#src/models/realtime/RoomSearchResult";
 import type { RoomThread } from "#src/models/realtime/RoomThread";
+import type { ScheduledRoomMessage } from "#src/models/realtime/ScheduledRoomMessage";
 import type { UserEvent } from "#src/models/realtime/UserEvent";
 import type { FileEntity } from "#src/models/streams/FileEntity";
-import type { scheduledMessagesInRoom } from "#src/objects/room/schema";
 import type { UserStatusInMessage } from "#src/schema/message/userStatusesInMessage";
-
-// The mentions a message names are read from its text by the object, so no sender can write a message whose mentions
-// Disagree with its text
-export interface CreateRoomMessageInput {
-  files?: FileEntity[] | undefined;
-  isForward?: boolean;
-  linkPreviewResponse?: RoomMessage["linkPreviewResponse"];
-  message: string;
-  replyToId?: number | undefined;
-  type: RoomMessage["type"];
-}
-
-export interface CreateWebhookRoomMessageInput {
-  appUserId: string;
-  // The avatar the push names. The message keeps it in place of its identity's own image when a push names one
-  // The incoming webhook's avatar override, or "" for the identity's own image
-  appUserImage: string;
-  // The id the push was accepted under. A delivery can be made more than once, and every one of them writes this
-  // Message
-  deliveryId: string;
-  files?: FileEntity[];
-  message: string;
-  replyToId?: number;
-  senderName?: string | undefined;
-}
-
-// Who a write is done as. The device, when named, is the one whose own socket is not sent the write's echo
-export interface RoomActor {
-  deviceId?: string;
-  userId: string;
-}
 
 // The RPC surface of a RoomObject, the one contract its class in the realtime Worker and the web Worker's stubs share.
 // Every method trusts the actor it names: the caller authorises against D1 first. Reads return live rows only, so a
@@ -137,29 +111,3 @@ export interface RoomObjectRpc {
   // An option id votes, and no option id withdraws the actor's vote
   votePoll: (input: { id: number; optionId?: string | undefined }, actor: RoomActor) => null | RoomMessage;
 }
-
-// A reaction's key in its room: the message it is on and its emoji. Reactions are paged by this key, in its order
-export interface RoomReactionKey {
-  emojiTag: string;
-  messageId: number;
-}
-
-// A match with the rank its room gave it when the search had text, which is the key a search with text is paged by
-export type RoomSearchHit = { rank: null | number } & RoomMessage;
-
-export interface RoomSearchInput {
-  cursor: PageCursor;
-  filters: Filter[];
-  // Only a search's first page asks for the count, so the matches are counted once per search
-  isCounted: boolean;
-  limit: number;
-  query: string;
-}
-
-export interface RoomSearchResult {
-  // Zero unless the input asked for it
-  count: number;
-  messages: RoomSearchHit[];
-}
-
-export type ScheduledRoomMessage = typeof scheduledMessagesInRoom.$inferSelect;

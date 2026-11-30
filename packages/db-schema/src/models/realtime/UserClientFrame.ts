@@ -1,4 +1,5 @@
 import { columnTopicSchema, topicSchema } from "#src/models/realtime/Topic";
+import { UserClientFrameType } from "#src/models/realtime/UserClientFrameType";
 import { MAX_FRAME_TOPICS, MAX_READ_TOPICS } from "#src/services/realtime/constants";
 import { z } from "zod";
 
@@ -15,11 +16,11 @@ const watchFrameSchema = z.object({
     signature: z.string().max(64),
     topics: z.array(columnTopicSchema).min(1).max(MAX_READ_TOPICS),
   }),
-  type: z.literal("watch"),
+  type: z.literal(UserClientFrameType.Watch),
 });
 const unwatchFrameSchema = z.object({
   data: z.object({ topics: z.array(topicSchema).min(1).max(MAX_FRAME_TOPICS) }),
-  type: z.literal("unwatch"),
+  type: z.literal(UserClientFrameType.Unwatch),
 });
 
 const userClientFrameSchemas = [watchFrameSchema, unwatchFrameSchema] as const;

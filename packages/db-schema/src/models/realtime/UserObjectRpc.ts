@@ -1,33 +1,18 @@
 import type { UserAchievementInAchievementWithRelations } from "#src/models/achievement/UserAchievementInAchievementWithRelations";
 import type { PageCursor } from "#src/models/pagination/PageCursor";
+import type { ScheduledMessageInUser } from "#src/models/realtime/ScheduledMessageInUser";
+import type { ScheduledReminder } from "#src/models/realtime/ScheduledReminder";
+import type { ScheduledReminderInput } from "#src/models/realtime/ScheduledReminderInput";
+import type { SentMessageInUser } from "#src/models/realtime/SentMessageInUser";
+import type { SentMessageInUserInput } from "#src/models/realtime/SentMessageInUserInput";
 import type { Topic } from "#src/models/realtime/Topic";
 import type { UserEvent } from "#src/models/realtime/UserEvent";
 import type { ReconcileTodoRemindersInput } from "#src/models/todoReminder/ReconcileTodoRemindersInput";
-import type { remindersInUser, scheduledMessagesInUser, sentMessagesInUser } from "#src/objects/user/schema";
 import type { UserInAuth } from "#src/schema/auth/usersInAuth";
 import type { RoomInMessage } from "#src/schema/message/roomsInMessage";
 import type { UserStatusInMessage } from "#src/schema/message/userStatusesInMessage";
 import type { UserToRoomInMessage } from "#src/schema/message/usersToRoomsInMessage";
-import type { Except, SetNonNullable } from "type-fest";
-
-// A scheduled message the person's index names: its id is the scheduled message's, and its body is read from its room
-export type ScheduledMessageInUser = { id: string } & Pick<
-  typeof scheduledMessagesInUser.$inferSelect,
-  "roomId" | "runAt"
->;
-
-// A reminder a person set for themselves, held until its alarm sends it. Its deep link is the room it was set in
-export type ScheduledReminder = typeof remindersInUser.$inferSelect;
-
-// What a write names of a reminder: every column but its version, which the database raises, and its tombstone, which
-// Only A cancel or a send sets
-export type ScheduledReminderInput = Except<ScheduledReminder, "deletedAt" | "version">;
-
-// A message the person sent, as their index holds it
-export type SentMessageInUser = typeof sentMessagesInUser.$inferSelect;
-
-// What a write names of a sent message: every column but its version, which the database raises
-export type SentMessageInUserInput = Except<SentMessageInUser, "version">;
+import type { SetNonNullable } from "type-fest";
 
 // The RPC surface of a User object, the one contract its class in the realtime Worker and the web Worker's
 // Callers share. A personal event is sent by the write that raised it, and reaches every tab the person has open

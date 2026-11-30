@@ -6,7 +6,7 @@ import { publicUserSchema } from "#src/models/user/PublicUser";
 import { selectUserInAuthSchema } from "#src/schema/auth/usersInAuth";
 import { selectRoomInMessageSchema } from "#src/schema/message/roomsInMessage";
 import { selectUserToRoomInMessageSchema } from "#src/schema/message/usersToRoomsInMessage";
-import { AchievementName } from "#src/services/achievement/AchievementName";
+import { AchievementNames } from "#src/services/achievement/AchievementName";
 import { createUniqueArraySchema } from "@esposter/shared";
 import { z } from "zod";
 
@@ -14,7 +14,7 @@ import { z } from "zod";
 // Emitter named, without the device that caused it, and a room-list event names the room it concerns by its id
 const updateAchievementEventSchema = z.object({
   data: createUniqueArraySchema(userAchievementInAchievementWithRelationsSchema, "achievementId").max(
-    Object.values(AchievementName).length,
+    AchievementNames.length,
   ),
   type: z.literal(RealtimeEventType.UpdateAchievement),
 });

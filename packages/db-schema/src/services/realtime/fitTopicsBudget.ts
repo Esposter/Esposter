@@ -1,7 +1,7 @@
 import type { ColumnTopic, Topic } from "#src/models/realtime/Topic";
 
-import { blobBindingNames } from "#src/models/realtime/Topic";
 import { TopicKind } from "#src/models/realtime/TopicKind";
+import { blobBindingNames } from "#src/services/realtime/constants";
 import { getBlobTopic } from "#src/services/realtime/getBlobTopic";
 import { getKindTableTopic } from "#src/services/realtime/getKindTableTopic";
 import { getTableTopic } from "#src/services/realtime/getTableTopic";
