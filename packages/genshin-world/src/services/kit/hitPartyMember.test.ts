@@ -1,4 +1,3 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitShield } from "#src/models/kit/KitShield";
 
@@ -7,6 +6,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { hitPartyMember } from "#src/services/kit/hitPartyMember";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -20,15 +20,9 @@ describe(hitPartyMember, () => {
   const MAX_HEALTH = 1000;
   const CHARACTER_ID = 1;
   const SOURCE_CHARACTER_ID = 2;
-  const combatant: Combatant = {
-    ascension: 0,
+  const combatant = createKitCombatant(CHARACTER_ID, TRAVELER_KIT, {
     attributes: computeCharacterAttributes([{ attribute: Attribute.Health, value: MAX_HEALTH }]),
-    characterId: CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 1,
-  };
+  });
   const characterIdCombatantMap = new Map([[CHARACTER_ID, combatant]]);
 
   test("should lose the share of max HP the shields do not absorb", () => {
