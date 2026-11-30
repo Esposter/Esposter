@@ -50,11 +50,12 @@ describe("messageModelMessageInputScheduledMessageJobDialog", () => {
     });
     const scheduledMessageJobDialogStore = useScheduledMessageJobDialogStore();
     const { isOpen } = storeToRefs(scheduledMessageJobDialogStore);
-    await scheduleText();
+    const component = await scheduleText();
     await waitForSynchronizedFunctions();
 
     expect(sendCount).toBe(1);
     expect(isOpen.value).toBe(true);
+    expect(component.get("textarea").element.value).toBe(text);
   });
 
   // The schedule the server keeps empties the text it was sent with. Text the reader typed while the server had it is
