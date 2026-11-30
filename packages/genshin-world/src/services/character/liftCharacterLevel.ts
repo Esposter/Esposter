@@ -12,9 +12,12 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // A level no lift names, or a bag short of the items, is refused before anything is taken.
 export const liftCharacterLevel = (
   character: Character,
-  { inventory, lifts }: { inventory: Inventory; lifts: ReadonlyMap<number, MasterlessLevelLift> },
+  {
+    inventory,
+    masterlessLevelLiftMap,
+  }: { inventory: Inventory; masterlessLevelLiftMap: ReadonlyMap<number, MasterlessLevelLift> },
 ): { character: Character; inventory: Inventory } => {
-  const lift = lifts.get(character.level);
+  const lift = masterlessLevelLiftMap.get(character.level);
   if (!lift)
     throw new InvalidOperationError(Operation.Update, liftCharacterLevel.name, `level ${character.level} lift`);
   if (!checkIsLiftHeld(inventory, lift))

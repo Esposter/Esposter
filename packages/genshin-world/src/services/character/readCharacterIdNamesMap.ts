@@ -11,6 +11,7 @@ export const readCharacterIdNamesMap = async (gameDataBaseUrl: string): Promise<
     readGameData(gameDataBaseUrl, "stats/characters", z.array(characterDataSchema)),
     ...CHARACTER_PACK_MODEL_NAME_LANGUAGES.map((language) => NameTextLoaderMap[language](gameDataBaseUrl)),
   ]);
+  // A language need not name a character, so a text id it lacks adds no name in that language
   return new Map(
     characters.map(({ id, nameTextId }) => [id, nameTexts.flatMap((nameText) => nameText[nameTextId] ?? [])]),
   );

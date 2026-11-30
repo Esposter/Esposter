@@ -7,12 +7,12 @@ import { describe, expect, test } from "vitest";
 // A weapon that grows its base ATK and the one attribute given beside it
 const growing = (attribute: Attribute): Pick<WeaponData, "growAttributes"> => ({
   growAttributes: [
-    { attribute: Attribute.BaseAttack, base: 42, curve: "weaponAttack" },
-    { attribute, base: 0.1, curve: "weaponSecondary" },
+    { attribute: Attribute.BaseAttack, base: 0, curve: "" },
+    { attribute, base: 0, curve: "" },
   ],
 });
 
-describe("getSecondaryAttribute", () => {
+describe(getSecondaryAttribute, () => {
   // The attribute a weapon grows beside its base ATK is its secondary, whatever kind it is
   test("a weapon's secondary is the attribute it grows beside its base ATK", () => {
     expect.hasAssertions();
@@ -24,7 +24,7 @@ describe("getSecondaryAttribute", () => {
   test("a weapon that grows only its base ATK has no secondary", () => {
     expect.hasAssertions();
 
-    const baseOnly = { growAttributes: [{ attribute: Attribute.BaseAttack, base: 42, curve: "weaponAttack" }] };
+    const baseOnly = { growAttributes: [{ attribute: Attribute.BaseAttack, base: 0, curve: "" }] };
 
     expect(getSecondaryAttribute(baseOnly)).toBeUndefined();
   });

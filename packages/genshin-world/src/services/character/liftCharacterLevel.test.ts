@@ -1,40 +1,16 @@
-import type { Character } from "#src/models/character/Character";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { CombatTalent } from "#src/models/character/CombatTalent";
 import { MASTERLESS_STELLA_FORTUNA_ID } from "#src/services/character/constants";
+import { createMaterialDefinition } from "#src/services/character/createMaterialDefinition.test";
+import { createTestCharacter } from "#src/services/character/createTestCharacter.test";
 import { liftCharacterLevel } from "#src/services/character/liftCharacterLevel";
 import { readStatTables } from "#src/services/character/readStatTables";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
-const { masterlessLevelLiftMap: lifts } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
+const { masterlessLevelLiftMap } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(liftCharacterLevel, () => {
-  const CHARACTER: Character = {
-    artifacts: [],
-    ascension: 6,
-    constellationCount: 0,
-    friendshipExp: 0,
-    id: 1,
-    level: 90,
-    stellaFortunaCount: 0,
-    talentLevels: {
-      [CombatTalent.ElementalBurst]: 1,
-      [CombatTalent.ElementalSkill]: 1,
-      [CombatTalent.NormalAttack]: 1,
-    },
-    weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 },
-  };
-  const MASTERLESS_STELLA_FORTUNA: ItemDefinition = {
-    category: ItemCategory.Material,
-    id: MASTERLESS_STELLA_FORTUNA_ID,
-    name: "",
-    rank: 1,
-    rarity: 1,
-    stackLimit: 99,
-  };
+  const CHARACTER = createTestCharacter({ ascension: 6, level: 90 });
+  const MASTERLESS_STELLA_FORTUNA = createMaterialDefinition(MASTERLESS_STELLA_FORTUNA_ID);
 
   test("masterless Stella Fortuna lifts a character from level 90 to 95", () => {
     expect.hasAssertions();
@@ -45,7 +21,7 @@ describe(liftCharacterLevel, () => {
           nextId: 1,
           quickSwapItemIds: [],
         },
-        lifts,
+        masterlessLevelLiftMap,
       }),
     ).toStrictEqual({
       character: { ...CHARACTER, level: 95 },
@@ -63,7 +39,7 @@ describe(liftCharacterLevel, () => {
           nextId: 1,
           quickSwapItemIds: [],
         },
-        lifts,
+        masterlessLevelLiftMap,
       }),
     ).toStrictEqual({
       character: { ...character, level: 100 },

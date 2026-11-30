@@ -1,42 +1,24 @@
 import type { Character } from "#src/models/character/Character";
 import type { TalentUpgrade } from "#src/models/character/TalentUpgrade";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { TalentUpgradeRefusal } from "#src/models/character/TalentUpgradeRefusal";
 import { Currency } from "#src/models/inventory/Currency";
+import {
+  TALENT_UPGRADE_INVENTORY,
+  TALENT_UPGRADE_MATERIAL,
+  TALENT_UPGRADE_WALLET,
+} from "#src/services/character/constants.test";
+import { createTestCharacter } from "#src/services/character/createTestCharacter.test";
 import { getTalentUpgradeRefusal } from "#src/services/character/getTalentUpgradeRefusal";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 describe(getTalentUpgradeRefusal, () => {
-  const CHARACTER: Character = {
-    artifacts: [],
-    ascension: 2,
-    constellationCount: 0,
-    friendshipExp: 0,
-    id: 1,
-    level: 20,
-    stellaFortunaCount: 0,
-    talentLevels: {
-      [CombatTalent.ElementalBurst]: 1,
-      [CombatTalent.ElementalSkill]: 1,
-      [CombatTalent.NormalAttack]: 1,
-    },
-    weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 },
-  };
-  const MATERIAL: ItemDefinition = {
-    category: ItemCategory.Material,
-    id: 104_323,
-    name: "",
-    rank: 1,
-    rarity: 1,
-    stackLimit: 99,
-  };
-  const UPGRADES: TalentUpgrade[] = [{ coinCost: 500, costItems: [{ count: 3, id: MATERIAL.id }], level: 2, phase: 2 }];
-  const INVENTORY = { items: [{ definition: MATERIAL, id: 0, quantity: 5 }], nextId: 1, quickSwapItemIds: [] };
-  const WALLET = { ...EMPTY_WALLET, [Currency.Mora]: 500 };
+  const CHARACTER = createTestCharacter({ ascension: 2, level: 20 });
+  const UPGRADES: TalentUpgrade[] = [
+    { coinCost: 500, costItems: [{ count: 3, id: TALENT_UPGRADE_MATERIAL.id }], level: 2, phase: 2 },
+  ];
 
   test("a talent at its last level cannot be upgraded", () => {
     expect.hasAssertions();
@@ -48,8 +30,8 @@ describe(getTalentUpgradeRefusal, () => {
 
     expect(
       getTalentUpgradeRefusal(lastLevelCharacter, CombatTalent.NormalAttack, UPGRADES, {
-        inventory: INVENTORY,
-        wallet: WALLET,
+        inventory: TALENT_UPGRADE_INVENTORY,
+        wallet: TALENT_UPGRADE_WALLET,
       }),
     ).toStrictEqual(TalentUpgradeRefusal.LastLevel);
   });
@@ -59,8 +41,8 @@ describe(getTalentUpgradeRefusal, () => {
 
     expect(
       getTalentUpgradeRefusal({ ...CHARACTER, ascension: 1 }, CombatTalent.NormalAttack, UPGRADES, {
-        inventory: INVENTORY,
-        wallet: WALLET,
+        inventory: TALENT_UPGRADE_INVENTORY,
+        wallet: TALENT_UPGRADE_WALLET,
       }),
     ).toStrictEqual(TalentUpgradeRefusal.Phase);
   });
@@ -70,7 +52,7 @@ describe(getTalentUpgradeRefusal, () => {
 
     expect(
       getTalentUpgradeRefusal(CHARACTER, CombatTalent.NormalAttack, UPGRADES, {
-        inventory: INVENTORY,
+        inventory: TALENT_UPGRADE_INVENTORY,
         wallet: { ...EMPTY_WALLET, [Currency.Mora]: 499 },
       }),
     ).toStrictEqual(TalentUpgradeRefusal.Mora);
@@ -81,8 +63,12 @@ describe(getTalentUpgradeRefusal, () => {
 
     expect(
       getTalentUpgradeRefusal(CHARACTER, CombatTalent.NormalAttack, UPGRADES, {
-        inventory: { items: [{ definition: MATERIAL, id: 0, quantity: 2 }], nextId: 1, quickSwapItemIds: [] },
-        wallet: WALLET,
+        inventory: {
+          items: [{ definition: TALENT_UPGRADE_MATERIAL, id: 0, quantity: 2 }],
+          nextId: 1,
+          quickSwapItemIds: [],
+        },
+        wallet: TALENT_UPGRADE_WALLET,
       }),
     ).toStrictEqual(TalentUpgradeRefusal.Materials);
   });
@@ -94,8 +80,8 @@ describe(getTalentUpgradeRefusal, () => {
       {
         coinCost: 500,
         costItems: [
-          { count: 3, id: MATERIAL.id },
-          { count: 3, id: MATERIAL.id },
+          { count: 3, id: TALENT_UPGRADE_MATERIAL.id },
+          { count: 3, id: TALENT_UPGRADE_MATERIAL.id },
         ],
         level: 2,
         phase: 2,
@@ -103,7 +89,10 @@ describe(getTalentUpgradeRefusal, () => {
     ];
 
     expect(
-      getTalentUpgradeRefusal(CHARACTER, CombatTalent.NormalAttack, upgrades, { inventory: INVENTORY, wallet: WALLET }),
+      getTalentUpgradeRefusal(CHARACTER, CombatTalent.NormalAttack, upgrades, {
+        inventory: TALENT_UPGRADE_INVENTORY,
+        wallet: TALENT_UPGRADE_WALLET,
+      }),
     ).toStrictEqual(TalentUpgradeRefusal.Materials);
   });
 
@@ -111,7 +100,10 @@ describe(getTalentUpgradeRefusal, () => {
     expect.hasAssertions();
 
     expect(
-      getTalentUpgradeRefusal(CHARACTER, CombatTalent.NormalAttack, UPGRADES, { inventory: INVENTORY, wallet: WALLET }),
+      getTalentUpgradeRefusal(CHARACTER, CombatTalent.NormalAttack, UPGRADES, {
+        inventory: TALENT_UPGRADE_INVENTORY,
+        wallet: TALENT_UPGRADE_WALLET,
+      }),
     ).toBeUndefined();
   });
 });

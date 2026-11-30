@@ -3,6 +3,7 @@ import type { CharacterMaterialOptions, ToonNodeMaterial } from "genshin-engine"
 import type { BufferGeometry, SkinnedMesh } from "three";
 
 import { CHARACTER_MODEL_PATH } from "#src/services/character/constants";
+import { decodeCharacterTextures } from "#src/services/character/decodeCharacterTextures";
 import { getCharacterColourTextureIndices } from "#src/services/character/getCharacterColourTextureIndices";
 import { getCharacterMaterialTextureIndices } from "#src/services/character/getCharacterMaterialTextureIndices";
 import { getCharacterPmxUnitMetres } from "#src/services/character/getCharacterPmxUnitMetres";
@@ -33,7 +34,10 @@ export const readCharacterMesh = (
   }: { characterId: number; gameDataBaseUrl: string } & Pick<CharacterMaterialOptions, "lightUniforms" | "rampTexture">,
 ): ReturnType<typeof getResultAsync<SkinnedMesh<BufferGeometry, ToonNodeMaterial[]>>> =>
   getResultAsync(async () => {
-    const modelBlob = await characterPackReader.readFile(CHARACTER_MODEL_PATH);
+    const [modelBlob, unitMetres] = await Promise.all([
+      characterPackReader.readFile(CHARACTER_MODEL_PATH),
+      getCharacterPmxUnitMetres(gameDataBaseUrl, characterId),
+    ]);
     if (modelBlob === undefined)
       throw new InvalidOperationError(Operation.Read, CHARACTER_MODEL_PATH, "is no file of the pack");
     const pmxModel = parsePmx(await modelBlob.arrayBuffer());
@@ -59,16 +63,8 @@ export const readCharacterMesh = (
       console.warn(`The model draws untextured the textures its release lacks: ${missingTexturePaths.join(", ")}`);
     // A toon is flipped and read without sRGB, so a texture drawn both as a colour and as a toon is decoded once each
     // Way Rather than shared, where the one decoded as a toon would draw its colour flipped and unconverted
-    const colourTextures = await Promise.all(
-      blobs.map((blob, textureIndex) =>
-        blob && colourTextureIndices.has(textureIndex) ? createPmxTexture(blob) : Promise.resolve(undefined),
-      ),
-    );
-    const toonTextures = await Promise.all(
-      blobs.map((blob, textureIndex) =>
-        blob && toonTextureIndices.has(textureIndex) ? createPmxToonTexture(blob) : Promise.resolve(undefined),
-      ),
-    );
+    const colourTextures = await decodeCharacterTextures(blobs, colourTextureIndices, createPmxTexture);
+    const toonTextures = await decodeCharacterTextures(blobs, toonTextureIndices, createPmxToonTexture);
     const transparentTextureIndices = new Set(
       [...new Set(pmxModel.materials.map(({ textureIndex }) => textureIndex))].filter((textureIndex) => {
         const image = colourTextures[textureIndex]?.image;
@@ -86,5 +82,5 @@ export const readCharacterMesh = (
         toonTexture: pmxMaterial.isToonShared ? undefined : toonTextures[pmxMaterial.toonIndex],
       }),
     );
-    return createPmxMesh(pmxModel, materials, await getCharacterPmxUnitMetres(gameDataBaseUrl, characterId));
+    return createPmxMesh(pmxModel, materials, unitMetres);
   });

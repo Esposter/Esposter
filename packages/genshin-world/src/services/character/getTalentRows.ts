@@ -14,12 +14,12 @@ import { getTalentUpgradeRefusal } from "#src/services/character/getTalentUpgrad
 // Its last level
 export const getTalentRows = (
   character: Character,
-  talentGroupIds: Record<CombatTalent, number>,
+  talentGroupIdMap: Record<CombatTalent, number>,
   talentUpgradeMap: TalentUpgradeMap,
   { inventory, wallet }: { inventory: Inventory; wallet: Wallet },
 ): TalentRow[] =>
   COMBAT_TALENT_ORDER.map((talent) => {
-    const upgrades = talentUpgradeMap[talentGroupIds[talent]] ?? [];
+    const upgrades = talentUpgradeMap[talentGroupIdMap[talent]] ?? [];
     return {
       level: character.talentLevels[talent],
       refusal: getTalentUpgradeRefusal(character, talent, upgrades, { inventory, wallet }),

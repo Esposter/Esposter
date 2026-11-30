@@ -3,7 +3,7 @@ import type { HostedAssetDownloadFile } from "hosted-assets";
 
 import { getCharacterPackCacheUrl } from "#src/services/character/getCharacterPackCacheUrl";
 
-// Each file of the index with the url the cache keeps it under and the bytes it comes to, which the preload plans by
+// Each file of the index with the url the cache keeps it under and the bytes it comes to, which the preload totals
 export const getCharacterPackDownloadFiles = (
   { avatars }: CharacterPackIndex,
   gameDataBaseUrl: string,

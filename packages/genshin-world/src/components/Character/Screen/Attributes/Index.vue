@@ -126,7 +126,10 @@ const isLiftable = computed(() => {
     }"
     @lift="() => {
       if (!isLiftable) return;
-      const lifted = liftCharacterLevel(character, { inventory, lifts: statTables.masterlessLevelLiftMap });
+      const lifted = liftCharacterLevel(character, {
+        inventory,
+        masterlessLevelLiftMap: statTables.masterlessLevelLiftMap,
+      });
       characters = replaceCharacterInRoster(characters, lifted.character);
       inventory = lifted.inventory;
     }"

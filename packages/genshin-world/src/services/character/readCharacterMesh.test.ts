@@ -81,13 +81,14 @@ describe(readCharacterMesh, () => {
           toonIndex: 0,
         },
       ],
-      textures: ["ramp.bmp", "body.png"],
+      textures: ["a", "b"],
     } as PmxModel);
     const result = await readCharacterMesh(characterPackReader, meshOptions);
 
     result.match(noop, (error) => {
       throw error;
     });
+
     expect(createPmxMesh).toHaveBeenCalledTimes(1);
     expect(createPmxTexture).toHaveBeenCalledTimes(2);
     expect(createPmxToonTexture).toHaveBeenCalledTimes(1);
