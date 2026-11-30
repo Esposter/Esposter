@@ -6,9 +6,14 @@ import { ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
 // The call backgrounds' folder, whose files stay urls: the call rasterises only a `.svg` url, and the picker names one
 // Unquoted inside `url()`, which an inlined data url's quotes break
 const CALL_BACKGROUNDS_REGEX = /(?:^|[/\\])message[/\\]room[/\\]call[/\\]backgrounds[/\\]/u;
+interface BuildLog {
+  code?: string;
+  message: string;
+  plugin?: string;
+}
 // The bundler's warnings the web build lets through. A warning matches an entry by each field the entry names, and
 // Every other warning fails the build, so each entry says why its warning is information rather than a finding
-export const TOLERATED_BUILD_WARNINGS: readonly { code?: string; message?: string; plugin?: string }[] = [
+export const TOLERATED_BUILD_WARNINGS: readonly Partial<BuildLog>[] = [
   // Rolldown's timing summary: how much of the build its JavaScript plugins took, printed on every build
   { code: "PLUGIN_TIMINGS" },
   // Vite's notice for a chunk over 500 kB has no code. No build budget reads the web app's chunks
@@ -18,7 +23,7 @@ export const TOLERATED_BUILD_WARNINGS: readonly { code?: string; message?: strin
   // Emitted once either way
   { message: "is being imported multiple times", plugin: "unocss:global:build:scan" },
 ];
-const isToleratedBuildWarning = (log: { code?: string; message: string; plugin?: string }) =>
+const isToleratedBuildWarning = (log: BuildLog) =>
   TOLERATED_BUILD_WARNINGS.some(
     (tolerated) =>
       (tolerated.code === undefined || tolerated.code === log.code) &&
