@@ -20,6 +20,7 @@ describe(createDanceOfWingsUnboundPassiveModule, () => {
   const skillUsed = { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed };
   const wielder = createWielderCombatant();
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const stellarSwirlReaction = { combatant: wielder, enemy, reactionType: StellarReactionType.StellarSwirl };
   // Beyond the Chrysalis at its first rank: CRIT DMG 56%, Stellar Swirl DMG 36%, 5 Energy every four seconds, for ten
   // Seconds
   const passiveModule = createDanceOfWingsUnboundPassiveModule([0.56, 0.36, 5, 10, 4]);
@@ -40,13 +41,9 @@ describe(createDanceOfWingsUnboundPassiveModule, () => {
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
 
-    expect(
-      passiveModule.getPartyReactionBonus?.(
-        wielder,
-        { combatant: wielder, enemy, reactionType: StellarReactionType.StellarSwirl },
-        context,
-      ),
-    ).toStrictEqual({ damageBonus: 0.36 });
+    expect(passiveModule.getPartyReactionBonus?.(wielder, stellarSwirlReaction, context)).toStrictEqual({
+      damageBonus: 0.36,
+    });
     expect(
       passiveModule.getPartyReactionBonus?.(
         wielder,
@@ -77,12 +74,6 @@ describe(createDanceOfWingsUnboundPassiveModule, () => {
     passiveModule.onKitEvent?.(createCharacterSwapped(OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID), context, wielder);
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
 
-    expect(
-      passiveModule.getPartyReactionBonus?.(
-        wielder,
-        { combatant: wielder, enemy, reactionType: StellarReactionType.StellarSwirl },
-        context,
-      ),
-    ).toStrictEqual({});
+    expect(passiveModule.getPartyReactionBonus?.(wielder, stellarSwirlReaction, context)).toStrictEqual({});
   });
 });

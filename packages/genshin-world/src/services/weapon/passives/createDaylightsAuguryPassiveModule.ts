@@ -5,21 +5,12 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitHold } from "#src/services/kit/effects/addKitHold";
 import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
+import { checkIsStackingHit } from "#src/services/weapon/passives/checkIsStackingHit";
 import { getStackShare } from "#src/services/weapon/passives/getStackShare";
 import { takeOne } from "@esposter/shared";
 
 const ASHEN_NIGHTSTAR_ID = "ashenNightstar";
 const ASHEN_NIGHTSTAR_MAXIMUM_STACKS = 4;
-
-const STACKING_ATTACK_TAGS = new Set<AttackTag>([
-  AttackTag.ChargedAttack,
-  AttackTag.ElementalBurst,
-  AttackTag.ElementalSkill,
-  AttackTag.NormalAttack,
-]);
-const checkIsStackingHit = (attackTag: AttackTag | undefined): boolean =>
-  attackTag !== undefined && STACKING_ATTACK_TAGS.has(attackTag);
-
 // Daylight's Augury at its rank: its wielder's Elemental Skill and Burst DMG rise by the rank's percentage, and each
 // Normal, charged, Elemental Skill or Elemental Burst hit it deals gains a stack of Ashen Nightstar for the
 // Rank's seconds. Each stack runs its own seconds, and its ATK rises by the rank's share on the ladder of one to four

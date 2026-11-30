@@ -3,21 +3,19 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { createDaylightsAuguryPassiveModule } from "#src/services/weapon/passives/createDaylightsAuguryPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createDaylightsAuguryPassiveModule, () => {
   // Daylight's Augury with synthetic params: 15% Elemental Skill and Burst DMG, a stack for each hit of a normal,
@@ -26,15 +24,6 @@ describe(createDaylightsAuguryPassiveModule, () => {
   const daylightsAuguryPassiveModule = createDaylightsAuguryPassiveModule([0.15, 3, 0.05, 0.1, 0.15, 0.2]);
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   const wielder: Combatant = createWielderCombatant();
-  const createDamageTaken = (attackTag: AttackTag) => ({
-    attackTag,
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  });
 
   test("an Elemental Skill and an Elemental Burst the wielder deals are raised by the rank's percentage, and a normal attack is not", () => {
     expect.hasAssertions();
@@ -77,13 +66,17 @@ describe(createDaylightsAuguryPassiveModule, () => {
       AttackTag.ElementalSkill,
       AttackTag.ElementalBurst,
     ])
-      daylightsAuguryPassiveModule.onKitEvent?.(createDamageTaken(attackTag), context, wielder);
+      daylightsAuguryPassiveModule.onKitEvent?.(createWeaponDamageTaken(wielder, attackTag, enemy), context, wielder);
 
     expect(
       daylightsAuguryPassiveModule.getPassiveBonuses?.(wielder, 1, [], context.kitEffectState.effects),
     ).toStrictEqual([{ amount: 0.2, attribute: Attribute.AttackPercent }]);
 
-    daylightsAuguryPassiveModule.onKitEvent?.(createDamageTaken(AttackTag.NormalAttack), context, wielder);
+    daylightsAuguryPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
 
     expect(
       daylightsAuguryPassiveModule.getPassiveBonuses?.(wielder, 1, [], context.kitEffectState.effects),
@@ -94,7 +87,11 @@ describe(createDaylightsAuguryPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    daylightsAuguryPassiveModule.onKitEvent?.(createDamageTaken(AttackTag.NormalAttack), context, wielder);
+    daylightsAuguryPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
 
     expect(
       daylightsAuguryPassiveModule.getPassiveBonuses?.(wielder, 1, [], context.kitEffectState.effects),

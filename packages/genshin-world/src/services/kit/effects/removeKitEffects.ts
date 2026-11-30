@@ -8,5 +8,6 @@ export const removeKitEffects = (
   kitEffectState: KitEffectState,
   checkIsRemoved: (effect: KitEffect) => boolean,
 ): void => {
+  if (!kitEffectState.effects.some((effect) => checkIsRemoved(effect))) return;
   kitEffectState.effects = kitEffectState.effects.filter((effect) => !checkIsRemoved(effect));
 };

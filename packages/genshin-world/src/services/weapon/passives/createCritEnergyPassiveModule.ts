@@ -7,7 +7,6 @@ import { createCooldownProcPassiveModule } from "#src/services/weapon/passives/c
 const CRIT_ENERGY_COOLDOWN_ID = "critEnergyCooldown";
 // The energy a proc regenerates for the wielder, as the passive's text gives it
 const CRIT_ENERGY = 6;
-
 // Windfall at its rank: a CRIT hit its wielder deals has the rank's chance of regenerating energy for the wielder, and
 // A proc holds off the next for the rank's cooldown in seconds
 export const createCritEnergyPassiveModule = (params: number[]): PassiveModule =>

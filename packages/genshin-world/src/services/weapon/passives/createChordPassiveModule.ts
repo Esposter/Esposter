@@ -12,7 +12,6 @@ import { takeOne } from "@esposter/shared";
 const CHORD_HARMONIC_MAXIMUM = 5;
 const CHORD_HARMONIC_SECONDS = 30;
 const CHORD_HARMONIC_COOLDOWN_SECONDS = 0.5;
-
 // The Flute's Chord at its rank: a normal or charged attack hit gains a harmonic, a maximum of one every half second,
 // And five harmonics, which last thirty seconds from the last gained, deal the rank's multiplier of ATK to the
 // Surrounding enemies and clear the count. The area is provisional, the text naming only the surrounding opponents

@@ -5,7 +5,6 @@ import { createAttackStackPassiveModule } from "#src/services/weapon/passives/cr
 import { takeOne } from "@esposter/shared";
 
 const COURAGE_COOLDOWN_SECONDS = 0.5;
-
 // Courage at its rank: each normal or charged attack hit raises its wielder's ATK by the rank's percentage per stack,
 // Up to four stacks for six seconds, a stack at most once every half a second
 export const createCouragePassiveModule = (params: number[]): PassiveModule =>

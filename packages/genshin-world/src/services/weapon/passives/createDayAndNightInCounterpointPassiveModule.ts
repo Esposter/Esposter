@@ -13,7 +13,6 @@ const HARMONIC_PLAYS_ID = "harmonicMovementPlays";
 const CONTRAPUNTAL_COOLDOWN_ID = "harmonicContrapuntalCooldown";
 const HARMONIC_MOVEMENT_SOURCE = "harmonicMovement";
 const CONTRAPUNTAL_SOURCE = "harmonicContrapuntal";
-
 // Day and Night in Counterpoint (Forged by the Golden Melody) at its rank: every ten seconds its wielder plays a
 // Harmonic Movement of the next type in turn, the rank's ATK, Elemental Mastery and Stellar Glimmer DMG, each lasting
 // The rank's seconds, and the clock runs whether or not the wielder is on the field. A Stellar Glimmer reaction the

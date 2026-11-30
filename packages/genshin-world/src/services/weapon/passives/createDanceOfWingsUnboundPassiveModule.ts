@@ -18,7 +18,6 @@ const WINDS_OF_PLENTY_COOLDOWN_ID = "windsOfPlentyCooldown";
 const WINDS_OF_DEVOTION_SOURCE = "windsOfDevotion";
 // The three effects, in the order a use of the skill or burst gives them
 const EFFECT_COUNT = 3;
-
 // Dance of Wings Unbound (Beyond the Chrysalis) at its rank: each Elemental Skill or Burst its wielder uses gives it
 // One of three effects in turn, the Winds of Devotion's CRIT DMG, the Winds of Defiance's Stellar Swirl DMG and the
 // Winds of Plenty's Energy, which holds off the next Energy for the rank's cooldown. Its effects end and its sequence

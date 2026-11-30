@@ -5,7 +5,6 @@ import { takeOne } from "@esposter/shared";
 
 // The stacks the other party members give the wielder at most, of both kinds together
 const CANDLE_MAXIMUM_STACKS = 3;
-
 // A Candle Woven From the Night at its rank: each other party member gives the wielder a stack of Elemental Mastery
 // When it is of the wielder's Elemental Type, and a stack of ATK by the rank's percentage when it is not, up to three
 // Stacks in all, the Elemental Mastery ones taken first

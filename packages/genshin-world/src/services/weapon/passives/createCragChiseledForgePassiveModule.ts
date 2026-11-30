@@ -8,7 +8,6 @@ import { takeOne } from "@esposter/shared";
 
 const CRAG_CHISELED_FORGE_MAXIMUM_STACKS = 2;
 const CRAG_CHISELED_FORGE_SOURCE = "cragChiseledForge";
-
 // Crag-Chiseled Forge at its rank: each Elemental Burst its wielder uses, which spends its Energy, raises its Elemental
 // Mastery by the rank's amount for the rank's seconds, up to two stacks. Each stack runs on its own timer, as Press the
 // Advantage's do, and a burst at the cap adds none. The Energy decrease is read as the wielder's own burst, the spend

@@ -1,6 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 import type { Party } from "#src/models/party/Party";
@@ -8,19 +7,15 @@ import type { Party } from "#src/models/party/Party";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsKitHexerei } from "#src/services/kit/countKitHexereiMembers";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
-import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
+import { checkHasPathfindersLight } from "#src/services/weapon/passives/checkHasPathfindersLight";
+import { PATHFINDERS_LIGHT_ID } from "#src/services/weapon/passives/constants";
 import { takeOne } from "@esposter/shared";
 
-const PATHFINDERS_LIGHT_ID = "pathfindersLight";
 const GUIDES_CONTENTMENT_COOLDOWN_ID = "guidesContentmentCooldown";
-
-const checkHasPathfindersLight = (effects: readonly KitEffect[], characterId: number): boolean =>
-  checkIsKitStatusActive(effects, characterId, PATHFINDERS_LIGHT_ID);
-
 // Crown of the Final Scion (Angelos' Heptades) at its rank. Its ATK line is the table's. A shield its wielder casts
 // Gives it Pathfinder's Light for the rank's seconds: the member on the field deals the rank's DMG Bonus more for each
 // Step of the wielder's ATK, up to its cap, and a Hexerei member off the field the Hexerei share of it, as gcsim's

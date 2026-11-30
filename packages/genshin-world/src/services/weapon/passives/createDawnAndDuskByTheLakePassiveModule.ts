@@ -11,7 +11,6 @@ const SKILL_DAMAGE_ID = "dawnAndDuskSkillDamage";
 const MAX_HEALTH_ID = "dawnAndDuskMaxHealth";
 const SKILL_DAMAGE_MAXIMUM_STACKS = 3;
 const MAX_HEALTH_MAXIMUM_STACKS = 2;
-
 // Dawn and Dusk by the Lake (Splendor of Tranquil Waters) at its rank: each change of the wielder's own current HP
 // Stacks its Elemental Skill DMG by the rank's percentage, up to three, and each change of another member's HP stacks
 // Its Max HP by the rank's percentage, up to two. A kind's stacks share one duration of the rank's seconds, which each
