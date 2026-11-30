@@ -1,8 +1,7 @@
 import { checkBarrel } from "#src/services/precheck/checkBarrel";
-import { PRECHECK_FIX_FINDING } from "#src/services/precheck/constants";
 import { ExportsGeneration } from "@esposter/configuration";
 import { generateExports } from "@esposter/configuration/generate-exports";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test, vi } from "vitest";
 
@@ -21,7 +20,7 @@ describe(checkBarrel, () => {
 
   // The source barrel lists the component barrel as one line, so a component added or removed shows only in the
   // Component barrel, which has to be checked on its own
-  test("names the component barrel's missing and extra lines, not only the source barrel's", () => {
+  test("regenerates a stale component barrel, not only a stale source barrel", () => {
     expect.hasAssertions();
 
     const packageRoot = join(repositoryRoot, PACKAGE_DIRECTORY);
@@ -36,14 +35,14 @@ describe(checkBarrel, () => {
     writeFileSync(join(componentsDirectory, "Bar.vue"), "<template />");
     rmSync(join(componentsDirectory, "Foo.vue"));
 
-    expect(checkBarrel(PACKAGE_DIRECTORY, false).findings).toStrictEqual([
-      `${PACKAGE_DIRECTORY}/src/components/index.ts missing export { default as Bar } from "./Bar.vue";`,
-      `${PACKAGE_DIRECTORY}/src/components/index.ts extra export { default as Foo } from "./Foo.vue";`,
-      PRECHECK_FIX_FINDING,
-    ]);
+    checkBarrel(PACKAGE_DIRECTORY);
+
+    expect(readFileSync(join(componentsDirectory, "index.ts"), "utf8")).toBe(
+      'export { default as Bar } from "./Bar.vue";\n',
+    );
   });
 
-  // A component under a lazy directory is left out of the component barrel as its source is, so a committed barrel that
+  // A component under a lazy directory is left out of the component barrel as its source is, so a current barrel that
   // Holds none of its lines is current, and the precheck reads that directory as lazy rather than as missing lines
   test("expects no component barrel line for a component under a lazy directory", () => {
     expect.hasAssertions();
@@ -58,6 +57,6 @@ describe(checkBarrel, () => {
     writeFileSync(join(componentsDirectory, "Lazy", "Index.vue"), "<template />");
     generateExports(packageRoot, ExportsGeneration.Vue, ["components/Lazy"]);
 
-    expect(checkBarrel(PACKAGE_WITH_LAZY_COMPONENTS, false).findings).toStrictEqual([]);
+    expect(checkBarrel(PACKAGE_WITH_LAZY_COMPONENTS).regenerated).toStrictEqual([]);
   });
 });

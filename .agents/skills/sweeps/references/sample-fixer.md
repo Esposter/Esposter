@@ -24,7 +24,7 @@ A JSON file of units, each `{ "unit": …, "judgements": [...] }`: one unit and 
 
    A unit whose findings were all refuted still gets its trailers: they ride the next commit, or a trailer-only `git commit --allow-empty` record commit (`references/one-pass.md`).
 
-6. Before landing, typecheck every package whose types or templates you changed, with its own typecheck script, and build a workspace package whose barrel you changed (`pnpm -C <package> build`); without that build the land precheck fails with "missing export". Format and lint the touched files and run only the touched tests (`running-checks` skill).
+6. Before landing, typecheck every package whose types or templates you changed, with its own typecheck script,. The land's precheck regenerates a stale barrel itself. Format and lint the touched files and run only the touched tests (`running-checks` skill).
 7. Land with `pnpm ai:land` every three to five commits, and remove the worktree once everything has landed (`review-queue` skill).
 
 ## Output
