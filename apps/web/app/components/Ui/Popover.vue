@@ -38,7 +38,7 @@ const isOpenModel = defineModel<boolean>("isOpen", { default: false });
 const { anchor, positionArea = POPOVER_POSITION_AREA, width } = defineProps<Props>();
 // The padding of the panel's body sits outside the width asked for, so the content keeps exactly that width
 const bodyStyles = computed<CSSProperties>(() =>
-  width === undefined ? {} : { boxSizing: "content-box", width: `min(${width}, 80dvw)` },
+  width === undefined ? {} : { boxSizing: "content-box", width: `min(${width}, var(--ui-panel-max-width))` },
 );
 const trigger = useTemplateRef("trigger");
 const content = useTemplateRef("content");

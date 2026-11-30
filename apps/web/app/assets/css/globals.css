@@ -21,6 +21,9 @@
   /* Where the dock takes room from the page, set on the app root by breakpoint and zero on a page with no dock */
   --dock-inset-block-end: 0rem;
   --dock-inset-inline-start: 0rem;
+  /* The widest a panel's content may be, a share of the screen: a popover and a menu both hold to it, so neither spills */
+  /* Off a narrow screen */
+  --ui-panel-max-width: 80dvw;
   /* Motion, eased rather than stepped: a duration is a whole number of units on one decelerating curve, so a change */
   /* Moves at once and settles into place. Short for a small thing popping out of what it hangs off, medium for a */
   /* Panel and for anything leaving, long for a dialog or a toast arriving. Instant is the one zero, for a layout move */

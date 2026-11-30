@@ -30,7 +30,7 @@ const items = computed<UiListItem<string>[]>(() =>
      built once -->
 <template>
   <Transition name="service-menu">
-    <nav v-if="isOpen" w="[min(16rem,80dvw)]" p-2 inset-y-0 left-0 absolute z-2 of-y-auto ui-lifted>
+    <nav v-if="isOpen" w="[min(16rem,var(--ui-panel-max-width))]" p-2 inset-y-0 left-0 absolute z-2 of-y-auto ui-lifted>
       <UiList :items label="Resource menu" @select="isOpen = false" />
     </nav>
   </Transition>
