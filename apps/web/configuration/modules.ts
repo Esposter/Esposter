@@ -56,10 +56,10 @@ export const nonVitestModules: NonNullable<NuxtConfig["modules"]> = [
   UNPLUGIN_PWA_NUXT_MODULE_PATH,
 ];
 // Allowlist instead of subtract: add a module to the Vitest branch only when a test needs it (then re-run).
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14055 — `@vizejs/nuxt` gives a component's module the id
-// `<file>.vue?vue&vize`, so `nuxt:component-name-plugin` and unhead's `useSeoMeta` transform skip it. The held minor
-// Still gives that id: its fix is in the release after it (pull request 14065), which the hold on the family keeps
-// Out until vize#14148 is fixed. The Vize module joins this branch once that release is taken, and the app's
+// @TODO: https://github.com/ubugeeei-prod/vize/issues/14148 — the Vize module joins this branch once the hold lifts
+// `@vizejs/nuxt` gives a component's module the id `<file>.vue?vue&vize`, so `nuxt:component-name-plugin` and unhead's
+// `useSeoMeta` transform skip it. The held minor still gives that id. Its fix (vize#14055, pull request 14065) is in
+// 0.816.0, which the hold keeps out until vize#14148 is fixed. Once that release is taken, the app's
 // `typescript` dev dependency goes with `@vue/compiler-sfc`
 export const modules: NonNullable<NuxtConfig["modules"]> = process.env.VITEST
   ? ["@nuxt/image", "@nuxt/scripts", "@nuxt/test-utils/module", "@pinia/nuxt", "@vueuse/nuxt", trpcNuxtModule]
