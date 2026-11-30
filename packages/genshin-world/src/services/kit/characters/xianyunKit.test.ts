@@ -20,16 +20,16 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const createXianyunCombatant = (constellationCount: number): Combatant =>
   createKitCombatant(XIANYUN_CHARACTER_ID, XIANYUN_KIT, { constellationCount, level: 90 });
 
-const CONSTELLATION_2_BUFF = {
-  amount: 0.2,
-  attribute: Attribute.AttackPercent,
-  characterId: XIANYUN_CHARACTER_ID,
-  kind: "buff",
-  secondsRemaining: 15,
-  source: "xianyun-constellation-2",
-};
-
 describe(createXianyunKitBehaviour, () => {
+  const CONSTELLATION_2_BUFF = {
+    amount: 0.2,
+    attribute: Attribute.AttackPercent,
+    characterId: XIANYUN_CHARACTER_ID,
+    kind: "buff",
+    secondsRemaining: 15,
+    source: "xianyun-constellation-2",
+  };
+
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
     const multipliers = [

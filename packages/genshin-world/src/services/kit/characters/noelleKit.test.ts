@@ -52,17 +52,6 @@ const createSweepingTimeEffects = (defence: number): KitEffect[] => [
     secondsRemaining: 15 + 80 / 60,
   },
 ];
-// A drain that takes Noelle under 30% HP, from her own hand, which the Devotion passive reads
-const DRAIN_ON_NOELLE: KitEvent = {
-  bondOfLifeShare: 0,
-  characterId: NOELLE_CHARACTER_ID,
-  healthShare: -0.5,
-  healthShareBefore: 0.5,
-  isFallRefused: false,
-  kind: KitEventKind.HealthChanged,
-  overflowHealthShare: 0,
-  sourceCharacterId: NOELLE_CHARACTER_ID,
-};
 
 // An enemy a striker's team defeats with a strike, as Noelle's kit hears it
 const defeatEnemy = (combatant: Combatant, context: KitContext, striker: Combatant = combatant) =>
@@ -73,6 +62,18 @@ const defeatEnemy = (combatant: Combatant, context: KitContext, striker: Combata
   );
 
 describe(createNoelleKitBehaviour, () => {
+  // A drain that takes Noelle under 30% HP, from her own hand, which the Devotion passive reads
+  const DRAIN_ON_NOELLE: KitEvent = {
+    bondOfLifeShare: 0,
+    characterId: NOELLE_CHARACTER_ID,
+    healthShare: -0.5,
+    healthShareBefore: 0.5,
+    isFallRefused: false,
+    kind: KitEventKind.HealthChanged,
+    overflowHealthShare: 0,
+    sourceCharacterId: NOELLE_CHARACTER_ID,
+  };
+
   const DEFENSE = 800;
   const createNoelleCombatant = (): Combatant => ({
     ascension: 0,

@@ -26,57 +26,57 @@ import { describe, expect, test } from "vitest";
 const BAIZHU_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, BAIZHU_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 // A member on the field beside Baizhu
-const ACTIVE_CHARACTER_ID = 10_000_050;
-const MAX_HEALTH = 10_000;
-// Baizhu at the constellation count given, with the fields a test overrides
-const createBaizhuCombatant = (constellationCount = 0, overrides: Partial<Combatant> = {}): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
-  characterId: BAIZHU_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: BAIZHU_KIT,
-  level: 90,
-  weaponType: WeaponType.Catalyst,
-  ...overrides,
-});
-// The effects an action's start adds to the team's, which its owner holds
-const castAction = (action: KitAction): KitEffectState => {
-  const kitEffectState: KitEffectState = { effects: [] };
-  action.onStart?.(createKitTestContext(createBaizhuCombatant(), { kitEffectState }));
-  return kitEffectState;
-};
-
-// The DMG Bonus Baizhu's first strike, a Dendro hit, takes from Baizhu at the ascension while the character on the
-// Field stands at the share of their HP
-const getDendroStrikeDamageBonus = (ascension: number, activeHealthShare: number): number | undefined => {
-  const combatant = createBaizhuCombatant(0, { ascension, element: Element.Dendro });
-  const party = createParty([ACTIVE_CHARACTER_ID, BAIZHU_CHARACTER_ID]);
-  getPartyMember(party, ACTIVE_CHARACTER_ID).healthShare = activeHealthShare;
-  const hit = takeOne(takeOne(BAIZHU_KIT.normalAttacks).hits);
-  return BAIZHU_KIT.getStrikeDamageBonus?.(
-    { body: createKitTestContext(combatant).body, combatant, hit },
-    createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-    party,
-    [],
-  );
-};
-
-// Baizhu stands in the team beside his teammate, the active member, whose hits are the ones the kit reads
-const createSpliceTeam = (constellationCount: number) => {
-  const baizhu = createBaizhuCombatant(constellationCount);
-  const teammate = { ...baizhu, characterId: ACTIVE_CHARACTER_ID };
-  const context = createKitTestContext(teammate, {
-    characterIdCombatantMap: new Map<number, Combatant>([
-      [ACTIVE_CHARACTER_ID, teammate],
-      [BAIZHU_CHARACTER_ID, baizhu],
-    ]),
-    party: createParty([ACTIVE_CHARACTER_ID, BAIZHU_CHARACTER_ID]),
-  });
-  return { baizhu, context, teammate };
-};
-
 describe(createBaizhuKitBehaviour, () => {
+  const ACTIVE_CHARACTER_ID = 10_000_050;
+  const MAX_HEALTH = 10_000;
+  // Baizhu at the constellation count given, with the fields a test overrides
+  const createBaizhuCombatant = (constellationCount = 0, overrides: Partial<Combatant> = {}): Combatant => ({
+    ascension: 0,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
+    characterId: BAIZHU_CHARACTER_ID,
+    constellationCount,
+    elementalResonances: [],
+    kit: BAIZHU_KIT,
+    level: 90,
+    weaponType: WeaponType.Catalyst,
+    ...overrides,
+  });
+  // The effects an action's start adds to the team's, which its owner holds
+  const castAction = (action: KitAction): KitEffectState => {
+    const kitEffectState: KitEffectState = { effects: [] };
+    action.onStart?.(createKitTestContext(createBaizhuCombatant(), { kitEffectState }));
+    return kitEffectState;
+  };
+
+  // The DMG Bonus Baizhu's first strike, a Dendro hit, takes from Baizhu at the ascension while the character on the
+  // Field stands at the share of their HP
+  const getDendroStrikeDamageBonus = (ascension: number, activeHealthShare: number): number | undefined => {
+    const combatant = createBaizhuCombatant(0, { ascension, element: Element.Dendro });
+    const party = createParty([ACTIVE_CHARACTER_ID, BAIZHU_CHARACTER_ID]);
+    getPartyMember(party, ACTIVE_CHARACTER_ID).healthShare = activeHealthShare;
+    const hit = takeOne(takeOne(BAIZHU_KIT.normalAttacks).hits);
+    return BAIZHU_KIT.getStrikeDamageBonus?.(
+      { body: createKitTestContext(combatant).body, combatant, hit },
+      createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+      party,
+      [],
+    );
+  };
+
+  // Baizhu stands in the team beside his teammate, the active member, whose hits are the ones the kit reads
+  const createSpliceTeam = (constellationCount: number) => {
+    const baizhu = createBaizhuCombatant(constellationCount);
+    const teammate = { ...baizhu, characterId: ACTIVE_CHARACTER_ID };
+    const context = createKitTestContext(teammate, {
+      characterIdCombatantMap: new Map<number, Combatant>([
+        [ACTIVE_CHARACTER_ID, teammate],
+        [BAIZHU_CHARACTER_ID, baizhu],
+      ]),
+      party: createParty([ACTIVE_CHARACTER_ID, BAIZHU_CHARACTER_ID]),
+    });
+    return { baizhu, context, teammate };
+  };
+
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
     const combatant = createBaizhuCombatant(4);
@@ -153,9 +153,7 @@ describe(createBaizhuKitBehaviour, () => {
     );
     expect(shield?.health).toBeCloseTo(0.008 * MAX_HEALTH + 77.03752, 6);
   });
-});
 
-describe(createBaizhuKitBehaviour, () => {
   test("five Fortunes Forever takes effect at its ascension phase", () => {
     expect.hasAssertions();
 
@@ -173,9 +171,7 @@ describe(createBaizhuKitBehaviour, () => {
 
     expect(getDendroStrikeDamageBonus(1, 0.49)).toBe(0);
   });
-});
 
-describe(createBaizhuKitBehaviour, () => {
   // Gossamer Sprite: Splice is priced once the hit the active member takes reaches Baizhu's kit as an event, which is
   // How the party's kits read them, so a test sends the event as the party's kit does
   const BAIZHU_ENEMY = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");

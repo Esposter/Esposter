@@ -35,18 +35,6 @@ import { describe, expect, test, vi } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const ATTACK = 1000;
-
-const createCombatant = (onKitEvent: Kit["onKitEvent"], attack = ATTACK): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.Attack, value: attack }]),
-  characterId: TRAVELER_CHARACTER_ID,
-  constellationCount: 0,
-  element: Element.Anemo,
-  elementalResonances: [],
-  kit: { ...TRAVELER_KIT, onKitEvent },
-  level: 90,
-});
 
 // The kit events of one kind the mock saw, in the order it saw them
 const readKitEvents = (onKitEvent: Mock<NonNullable<Kit["onKitEvent"]>>, kind: KitEventKind): KitEvent[] =>
@@ -64,23 +52,36 @@ const strikeWithHit = (
   strikeKitEnemies(strikes, context);
 };
 
-// Strikes a hit into the enemies given, and returns the enemies the team's kits saw it damage, in the order
-// It struck them
-const strikeEnemies = (hit: KitHit, enemies: Enemy[]) => {
-  const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
-  const combatant = createCombatant(onKitEvent);
-  const context = createKitTestContext(combatant, {
-    enemyMap: new Map(enemies.map((enemy) => [enemy.id, enemy])),
-    enemyTables,
-  });
-  strikeKitEnemies([{ body: context.body, combatant, hit }], context);
-  return onKitEvent.mock.calls
-    .map(([event]) => event)
-    .filter((event) => event.kind === KitEventKind.DamageTaken)
-    .map(({ enemy }) => enemy);
-};
-
 describe(strikeKitEnemies, () => {
+  const ATTACK = 1000;
+
+  const createCombatant = (onKitEvent: Kit["onKitEvent"], attack = ATTACK): Combatant => ({
+    ascension: 0,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.Attack, value: attack }]),
+    characterId: TRAVELER_CHARACTER_ID,
+    constellationCount: 0,
+    element: Element.Anemo,
+    elementalResonances: [],
+    kit: { ...TRAVELER_KIT, onKitEvent },
+    level: 90,
+  });
+
+  // Strikes a hit into the enemies given, and returns the enemies the team's kits saw it damage, in the order
+  // It struck them
+  const strikeEnemies = (hit: KitHit, enemies: Enemy[]) => {
+    const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
+    const combatant = createCombatant(onKitEvent);
+    const context = createKitTestContext(combatant, {
+      enemyMap: new Map(enemies.map((enemy) => [enemy.id, enemy])),
+      enemyTables,
+    });
+    strikeKitEnemies([{ body: context.body, combatant, hit }], context);
+    return onKitEvent.mock.calls
+      .map(([event]) => event)
+      .filter((event) => event.kind === KitEventKind.DamageTaken)
+      .map(({ enemy }) => enemy);
+  };
+
   const KIT_HIT = takeOne(takeOne(TRAVELER_KIT.normalAttacks).hits);
   const enemyKind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);
   const { defense } = computeEnemyStats(enemyTables.enemyLevelCurves, enemyKind, ENEMY_CAMP_MEMBER.level);

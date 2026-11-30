@@ -53,14 +53,14 @@ const readCriticalRateBonus = (constellationCount: number, healthShare: number):
   );
 };
 
-const barbaraParticle: KitEnergyParticleCollectedEvent = {
-  characterId: BARBARA_CHARACTER_ID,
-  count: 1,
-  energyDropKind: EnergyDropKind.Particle,
-  kind: KitEventKind.EnergyParticleCollected,
-};
-
 describe(createRazorKitBehaviour, () => {
+  const barbaraParticle: KitEnergyParticleCollectedEvent = {
+    characterId: BARBARA_CHARACTER_ID,
+    count: 1,
+    energyDropKind: EnergyDropKind.Particle,
+    kind: KitEventKind.EnergyParticleCollected,
+  };
+
   test("reads each talent multiplier from his proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
     const multipliers = [

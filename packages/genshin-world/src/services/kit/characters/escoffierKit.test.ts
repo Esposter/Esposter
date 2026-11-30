@@ -28,15 +28,6 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const createEscoffierCombatant = (ascension: number): Combatant =>
   createKitCombatant(ESCOFFIER_CHARACTER_ID, ESCOFFIER_KIT, { ascension, level: 90 });
 
-const SCORING_CUTS_HEAL_FIELD_ID = "escoffier-scoring-cuts-heal";
-
-// The ids of the fields Scoring Cuts leaves going, at the ascension
-const castScoringCutsFieldIds = (ascension: number): (string | undefined)[] => {
-  const context = createKitTestContext(createEscoffierCombatant(ascension));
-  ESCOFFIER_KIT.elementalBurst.onStart?.(context);
-  return context.kitEffectState.effects.flatMap((effect) => (effect.kind === "field" ? [effect.id] : []));
-};
-
 // The RES Low-Temperature Cooking's first Frosty Parfait tick shreds from the enemy it hits, as the team stands
 const getShred = (ascension: number, deployedElements: (Element | undefined)[]): number | undefined => {
   const combatant = { ...createEscoffierCombatant(ascension), deployedElements };
@@ -73,6 +64,15 @@ const readOwnCriticalDamageBonus = (context: KitContext, element: Element): numb
   ) ?? 0;
 
 describe(createEscoffierKitBehaviour, () => {
+  const SCORING_CUTS_HEAL_FIELD_ID = "escoffier-scoring-cuts-heal";
+
+  // The ids of the fields Scoring Cuts leaves going, at the ascension
+  const castScoringCutsFieldIds = (ascension: number): (string | undefined)[] => {
+    const context = createKitTestContext(createEscoffierCombatant(ascension));
+    ESCOFFIER_KIT.elementalBurst.onStart?.(context);
+    return context.kitEffectState.effects.flatMap((effect) => (effect.kind === "field" ? [effect.id] : []));
+  };
+
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
     const multipliers = [

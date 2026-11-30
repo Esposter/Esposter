@@ -37,12 +37,6 @@ const createGrimheartState = (stacks: number): KitEffectState => {
   return kitEffectState;
 };
 
-const GRIMHEART_STACK_ID_PREFIX = "eula-grimheart-stack";
-
-const countGrimheartStacks = (kitEffectState: KitEffectState): number =>
-  kitEffectState.effects.filter((effect) => effect.kind === "status" && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX))
-    .length;
-
 // Icetide Vortex's hold, with the stacks it finds, as Eula at the ascension stood
 const castHold = (ascension: number, stacks: number): KitEffectState => {
   const kitEffectState = createGrimheartState(stacks);
@@ -50,13 +44,6 @@ const castHold = (ascension: number, stacks: number): KitEffectState => {
   if (!hold?.action.onStart) throw new Error("Icetide Vortex's hold has no start");
   hold.action.onStart(createKitTestContext({ ...createEulaCombatant(), ascension }, { kitEffectState }));
   return kitEffectState;
-};
-
-// Glacial Illumination cast with the stacks found, as Eula at the ascension stood, and the stacks it leaves her
-const castBurstStacks = (ascension: number, stacks: number): number => {
-  const kitEffectState = createGrimheartState(stacks);
-  EULA_KIT.elementalBurst.onStart?.(createKitTestContext({ ...createEulaCombatant(), ascension }, { kitEffectState }));
-  return countGrimheartStacks(kitEffectState);
 };
 
 // The seconds left on Icetide Vortex's cooldown once Glacial Illumination is cast, as Eula at the ascension stood with
@@ -71,6 +58,22 @@ const castBurstSkillCooldown = (ascension: number): number => {
 };
 
 describe(createEulaKitBehaviour, () => {
+  const GRIMHEART_STACK_ID_PREFIX = "eula-grimheart-stack";
+
+  const countGrimheartStacks = (kitEffectState: KitEffectState): number =>
+    kitEffectState.effects.filter(
+      (effect) => effect.kind === "status" && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
+    ).length;
+
+  // Glacial Illumination cast with the stacks found, as Eula at the ascension stood, and the stacks it leaves her
+  const castBurstStacks = (ascension: number, stacks: number): number => {
+    const kitEffectState = createGrimheartState(stacks);
+    EULA_KIT.elementalBurst.onStart?.(
+      createKitTestContext({ ...createEulaCombatant(), ascension }, { kitEffectState }),
+    );
+    return countGrimheartStacks(kitEffectState);
+  };
+
   test("a press's strike gains a Grimheart stack, and the hold spends the stacks into one Icewhirl each", () => {
     expect.hasAssertions();
     const kitEffectState: KitEffectState = { effects: [] };

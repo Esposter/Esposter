@@ -50,16 +50,6 @@ const findField = (kitEffectState: KitEffectState): KitField | undefined =>
 const findStatuses = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "status");
 const findBuffs = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "buff");
 
-// A health change Nilou's kit reads, which the tests shape by the character and element that takes it
-const HEALTH_CHANGED = {
-  bondOfLifeShare: 0,
-  healthShare: -0.1,
-  healthShareBefore: 0.5,
-  isFallRefused: false,
-  kind: KitEventKind.HealthChanged,
-  overflowHealthShare: 0,
-};
-
 // The team Nilou leads on the field, its members in the order given, and the context its effects run in
 const createTeamContext = (combatant: Combatant, members: Combatant[]): KitContext => {
   const combatants = [combatant, ...members];
@@ -88,6 +78,16 @@ const landThirdStep = (context: KitContext): void => {
 const takeThirdStepHit = (kitEffectState: KitEffectState): KitHit => takeOne(takeThirdStep(kitEffectState).hits);
 
 describe(createNilouKitBehaviour, () => {
+  // A health change Nilou's kit reads, which the tests shape by the character and element that takes it
+  const HEALTH_CHANGED = {
+    bondOfLifeShare: 0,
+    healthShare: -0.1,
+    healthShareBefore: 0.5,
+    isFallRefused: false,
+    kind: KitEventKind.HealthChanged,
+    overflowHealthShare: 0,
+  };
+
   // The conversion bonuses a constellation count gives, each as its attribute and its amount rounded to a thousandth
   const getConversionBonusPairs = (constellationCount: number): [Attribute, number][] =>
     (NILOU_KIT.getConversionBonuses?.(createNilouCombatant(constellationCount), 1) ?? []).map(
