@@ -26,9 +26,9 @@ describe(derived, () => {
       ),
     });
 
-    expect(
-      getDerivedDeclarations(posts).map(({ inputs, kind, name, prediction }) => ({ inputs, kind, name, prediction })),
-    ).toStrictEqual([{ inputs: ["postId", "value"], kind: "Aggregate", name: "likeCount", prediction: "Predicted" }]);
+    expect(getDerivedDeclarations(posts).map(({ inputs, kind, name }) => ({ inputs, kind, name }))).toStrictEqual([
+      { inputs: ["postId", "value"], kind: "Aggregate", name: "likeCount" },
+    ]);
   });
 
   test("a declaration naming a missing input fails the schema build", () => {

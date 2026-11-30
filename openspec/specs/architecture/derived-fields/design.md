@@ -8,7 +8,7 @@ A derived column is declared where it is defined. A declaration helper wraps the
 
 ```mermaid
 flowchart LR
-  D["Column declaration<br/>kind, inputs, prediction"] --> T["Table build<br/>collects declarations"]
+  D["Column declaration<br/>kind, with the inputs and prediction its kind names"] --> T["Table build<br/>collects declarations"]
   T --> G["Generated set<br/>held to a fresh generation"]
   T --> R["Row types and overlay<br/>derived keys readonly"]
   T --> TR["Trigger template<br/>aggregates in the store"]
@@ -69,7 +69,7 @@ sequenceDiagram
 
 ## Declarations
 
-A declaration names the column's kind, its inputs and its prediction. The five kinds are:
+A declaration names the column's kind, and the kind decides what else it names. An aggregate names its contributor, its relation, a value column where its reduction is a sum or a max, and its prediction. A function or an inherited value names its inputs and its prediction. A counter or an assigned value names nothing more: it reads no columns, and its write's own entry carries the step or the value, so there is no prediction for the declaration to name. The five kinds are:
 
 - **Aggregate**, a reduction over the rows that contribute to a target: `Count`, `Sum` or `Max`. Its relation is `Foreign`, where one column names the single target, or `Ancestors`, where a JSON array names every target.
 - **Function**, a pure function of columns on the same row.
@@ -90,7 +90,7 @@ A value is `Predicted` when the client may move it at once and `AnswerOnly` when
 - **A max across stores names no relation.** The room object's messages are another store's rows, and the store holds one room, so every contributing row moves the same row. Its only input is the value column.
 - **One helper for each counter step, not per-site arithmetic.** A step written at each site is the arithmetic the derived fields replace, and a site that forgets the version raise leaves a stale version for the read to order against.
 - **Reconcile over a two-phase commit.** The room's messages and the member rows sit in different databases, so no transaction covers both. A reconcile recounts from the source, which converges whatever order the failure took.
-- **Answer-only is the default.** A value is predicted only where its write states the change and the screen showing it is held by the viewer. Each answer-only value's declaration records why.
+- **Answer-only is the default.** A value is predicted only where its write states the change and the screen showing it is held by the viewer. Each answer-only declaration records why, except a counter or an assigned value, which is answer-only by its kind.
 - **The client predicts the same difference the trigger computes, and the answer replaces it.** The predictor is the one in TypeScript beside the overlay, and the server trigger is the one in SQL. The two compute the same difference, and the answer that names the server's value always has the last word.
 - **Each write answers with the rows its batch read, not a list built from the declarations.** A vote or a comment names the posts it changed, and the read of those rows at the end of its batch is the answer. The declarations build no answer, so a new write declares the rows it answers with.
 
@@ -213,7 +213,7 @@ Every other column is a plain input, and its reason is one of these:
 | :------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------- |
 | `packages/db-schema/src/sqliteTable.ts`                                         | collects each column's declaration onto its table                                                         |
 | `packages/db-schema/src/services/derived/derived.ts`                            | the declaration helper, wrapping a column's builder                                                       |
-| `packages/db-schema/src/services/derived/constants.ts`                          | the answer-only counter declaration the six counters share                                                |
+| `packages/db-schema/src/services/derived/constants.ts`                          | the keys the declaration, table and brand are stored under                                                |
 | `packages/db-schema/src/services/derived/createDerivedTriggerSql.ts`            | the trigger template each aggregate relation is written from                                              |
 | `packages/db-schema/src/models/derived/DerivedRow.ts`                           | a row with each derived key readonly                                                                      |
 | `packages/db-schema/src/models/derived/DerivedDraft.ts`                         | a draft without the derived keys                                                                          |
@@ -282,6 +282,6 @@ Every other column is a plain input, and its reason is one of these:
 - The committed set is read by the check in the `scripts` suite, and by the lint selector that refuses a `.set` naming a derived key. The overlay reads each table's collected declarations instead.
 - A declaration names its kind, and a kind's required attributes are checked when the declaration is built. A declaration missing one of them fails the schema build, not a later write.
 - The set holds each declaration with its table's database name. `pnpm -C scripts derived:gen` regenerates it, and the check holds the committed file to a fresh generation over every store.
-- Six counters share one declaration, `ANSWER_ONLY_COUNTER_DECLARATION`, since they are an integer with a zero default. A helper that returned the column would name the derived key symbol in its inferred type, which declaration emit refuses (TS4023), so the constant is shared instead. The counters with another builder keep their own declaration.
+- A counter or an assigned value declares only its kind, spelled at each site as `derived({ kind: DerivedKind.Counter }, …)`. A helper that wrapped the column for them would name the derived key symbol in its inferred type, which declaration emit refuses (TS4023), so no shared declaration object or helper stands in for the spelling.
 - A row's inputs are checked when its table is built, against the table's own columns. An aggregate's contributor is a table name, so its inputs are checked by the generation step, which resolves every contributor across the stores and fails naming the missing input.
 - The pending mark is held in the room object's memory. An eviction clears it, and the next failed write then queues one more recount, which reads the same messages and writes the same values.

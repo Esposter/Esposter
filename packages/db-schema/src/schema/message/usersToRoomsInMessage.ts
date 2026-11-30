@@ -1,11 +1,11 @@
 import type { DerivedRow } from "#src/models/derived/DerivedRow";
 
+import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { NotificationType, notificationTypeSchema } from "#src/models/message/NotificationType";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
 import { messageSchema } from "#src/schema/message/messageSchema";
 import { roomCategoriesInMessage } from "#src/schema/message/roomCategoriesInMessage";
 import { roomsInMessage } from "#src/schema/message/roomsInMessage";
-import { ANSWER_ONLY_COUNTER_DECLARATION } from "#src/services/derived/constants";
 import { derived } from "#src/services/derived/derived";
 import { DISPLAY_NAME_MAX_LENGTH } from "#src/services/room/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
@@ -30,7 +30,7 @@ export const usersToRoomsInMessage = sqliteTable(
     isHidden: integer({ mode: "boolean" }).notNull().default(false),
     lastMessageAt: integer({ mode: "timestamp_ms" }),
     lastReadAt: integer({ mode: "timestamp_ms" }),
-    mentionCount: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull().default(0)),
+    mentionCount: derived({ kind: DerivedKind.Counter }, integer().notNull().default(0)),
     notificationType: createEnumColumn(NotificationType).notNull().default(NotificationType.DirectMessage),
     roomId: text()
       .notNull()

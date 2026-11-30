@@ -1,7 +1,6 @@
 import type { DerivedRow } from "#src/models/derived/DerivedRow";
 
 import { DerivedKind } from "#src/models/derived/DerivedKind";
-import { DerivedPrediction } from "#src/models/derived/DerivedPrediction";
 import { SnapshotChannel } from "#src/models/resource/SnapshotChannel";
 import { SnapshotReason } from "#src/models/resource/SnapshotReason";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
@@ -28,10 +27,7 @@ export const resourceVersionsInResource = sqliteTable(
     baseHash: text().notNull().default(""),
     hash: text().notNull(),
     // The size of the owner's document, which is what the history shows them
-    plaintextBytes: derived(
-      { inputs: [], kind: DerivedKind.Assigned, prediction: DerivedPrediction.AnswerOnly },
-      integer().notNull(),
-    ),
+    plaintextBytes: derived({ kind: DerivedKind.Assigned }, integer().notNull()),
     resourceId: text()
       .notNull()
       .references(() => resourcesInResource.id, { onDelete: "cascade" }),
@@ -41,10 +37,7 @@ export const resourceVersionsInResource = sqliteTable(
     // The bytes the object cost to store, which is what the ledger charged — zero for a version whose content
     // The store already held. Never derivable from the plaintext size — conflating the two makes the storage
     // Meter say something an owner cannot account for
-    storedBytes: derived(
-      { inputs: [], kind: DerivedKind.Assigned, prediction: DerivedPrediction.AnswerOnly },
-      integer().notNull(),
-    ),
+    storedBytes: derived({ kind: DerivedKind.Assigned }, integer().notNull()),
     summary: text().notNull().default(""),
     version: integer().notNull(),
   },

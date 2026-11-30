@@ -1,6 +1,6 @@
+import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { authSchema } from "#src/schema/auth/authSchema";
 import { usersInAuth } from "#src/schema/auth/usersInAuth";
-import { ANSWER_ONLY_COUNTER_DECLARATION } from "#src/services/derived/constants";
 import { derived } from "#src/services/derived/derived";
 import { sqliteTable } from "#src/sqliteTable";
 import { index, integer, text } from "drizzle-orm/sqlite-core";
@@ -31,8 +31,8 @@ export const apiKeysInAuth = sqliteTable(
       .references(() => usersInAuth.id, { onDelete: "cascade" }),
     refillAmount: integer(),
     refillInterval: integer(),
-    remaining: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer()),
-    requestCount: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().default(0)),
+    remaining: derived({ kind: DerivedKind.Counter }, integer()),
+    requestCount: derived({ kind: DerivedKind.Counter }, integer().default(0)),
     start: text(),
   },
   {

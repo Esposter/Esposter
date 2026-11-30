@@ -11,10 +11,7 @@ import { describe, expect, test } from "vitest";
 describe(getHeldRowEntry, () => {
   const counterTable = createTable(
     sqliteTable("counter", {
-      count: derived(
-        { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
-        integer().notNull().default(0),
-      ),
+      count: derived({ kind: DerivedKind.Counter }, integer().notNull().default(0)),
       id: text().primaryKey(),
     }),
   );
@@ -25,10 +22,7 @@ describe(getHeldRowEntry, () => {
         text({ mode: "json" }).$type<string[]>().notNull().default([]),
       ),
       id: text().primaryKey(),
-      lastAt: derived(
-        { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },
-        integer({ mode: "timestamp_ms" }).notNull(),
-      ),
+      lastAt: derived({ kind: DerivedKind.Counter }, integer({ mode: "timestamp_ms" }).notNull()),
       parentId: text(),
     }),
   );

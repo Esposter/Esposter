@@ -1,8 +1,8 @@
 import type { DerivedRow } from "#src/models/derived/DerivedRow";
 
+import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
-import { ANSWER_ONLY_COUNTER_DECLARATION } from "#src/services/derived/constants";
 import { derived } from "#src/services/derived/derived";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { sqliteTable } from "#src/sqliteTable";
@@ -15,7 +15,7 @@ import { z } from "zod";
 export const resourceViewsInResource = sqliteTable(
   "resourceViews",
   {
-    count: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull().default(0)),
+    count: derived({ kind: DerivedKind.Counter }, integer().notNull().default(0)),
     id: text()
       .primaryKey()
       .$defaultFn(() => v7()),

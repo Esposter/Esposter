@@ -1,36 +1,31 @@
 [
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "amount",
     "table": "achievement_userAchievements"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "remaining",
     "table": "auth_apiKeys"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "requestCount",
     "table": "auth_apiKeys"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "storageBytesUsed",
     "table": "auth_users"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "uses",
     "table": "message_invites"
   },
@@ -47,9 +42,8 @@
     "table": "message_rooms"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "mentionCount",
     "table": "message_usersToRooms"
   },
@@ -123,58 +117,50 @@
     "table": "resource_resourceActivities"
   },
   {
-    "inputs": [],
     "kind": "Assigned",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "publishedContentVersion",
     "table": "resource_resourcePublications"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "publishVersion",
     "table": "resource_resourcePublications"
   },
   {
-    "inputs": [],
     "kind": "Assigned",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "contentSize",
     "table": "resource_resources"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "contentVersion",
     "table": "resource_resources"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "revisionVersion",
     "table": "resource_resources"
   },
   {
-    "inputs": [],
     "kind": "Assigned",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "plaintextBytes",
     "table": "resource_resourceVersions"
   },
   {
-    "inputs": [],
     "kind": "Assigned",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "storedBytes",
     "table": "resource_resourceVersions"
   },
   {
-    "inputs": [],
     "kind": "Counter",
-    "prediction": "AnswerOnly",
+    "inputs": [],
     "name": "count",
     "table": "resource_resourceViews"
   }

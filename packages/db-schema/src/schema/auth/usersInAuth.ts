@@ -1,8 +1,8 @@
 import type { DerivedRow } from "#src/models/derived/DerivedRow";
 
+import { DerivedKind } from "#src/models/derived/DerivedKind";
 import { StorageTier } from "#src/models/user/StorageTier";
 import { authSchema } from "#src/schema/auth/authSchema";
-import { ANSWER_ONLY_COUNTER_DECLARATION } from "#src/services/derived/constants";
 import { derived } from "#src/services/derived/derived";
 import { URL_MAX_LENGTH } from "#src/services/shared/constants";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
@@ -32,7 +32,7 @@ export const usersInAuth = sqliteTable(
     // Increment has a row that can later give it back. Stored rather than recomputed: There is no per-user blob prefix
     // Or size index, so recomputing means enumerating every directory. A JS number is safe here: a 10 GiB quota is
     // ~1e10, far under the 2^53 integer ceiling.
-    storageBytesUsed: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull().default(0)),
+    storageBytesUsed: derived({ kind: DerivedKind.Counter }, integer().notNull().default(0)),
     storageTier: createEnumColumn(StorageTier).notNull().default(StorageTier.Free),
   },
   {

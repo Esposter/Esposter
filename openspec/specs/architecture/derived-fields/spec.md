@@ -8,13 +8,19 @@ Defines how each server-derived value is declared, kept right by the database an
 
 ### Requirement: Every server-derived column declares its kind beside its definition
 
-A column whose value the server derives SHALL carry one declaration on its own line, naming its kind, its inputs and its prediction, so that no derived value is defined in any other place.
+A column whose value the server derives SHALL carry one declaration on its own line, naming its kind and, where its kind takes them, its inputs and its prediction, so that no derived value is defined in any other place.
 
 #### Scenario: A column declared derived reports its kind and inputs
 
 - **GIVEN** a table with a column declared as a derived aggregate
 - **WHEN** the table is built
 - **THEN** the table reports the column's kind, its inputs and its prediction
+
+#### Scenario: A counter or an assigned value declares only its kind
+
+- **GIVEN** a table with a column declared as a counter or an assigned value
+- **WHEN** the table is built
+- **THEN** the table reports the column with no inputs, and its declaration states no prediction
 
 #### Scenario: A declaration naming a missing input fails the schema build
 
