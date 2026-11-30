@@ -22,11 +22,7 @@ A run seeds the local D1 files the dev server reads, and nothing it does reaches
 
 1. **The local database is seeded by `pnpm dev`**, which runs the seed after building the packages and before the server starts. The seed migrates the local core D1 database and writes the dataset into it, and a rerun converges on the same rows; `pnpm -C scripts dev:seed` runs it alone against a server already up.
 
-2. **Start the dev server** on the port the reference names, in the background:
-
-   ```bash
-   cd apps/web && nohup pnpm dev --port 3001 > "<scratch>/dev.log" 2>&1   # run_in_background
-   ```
+2. **Start the dev server** on the port the reference names, in the background, with the launch line `references/dev-server.md` gives.
 
 3. **Sign the browser in once, then browse with the same context.** `context.request` shares the browser context's cookie jar, so the one POST leaves the session cookie for every later navigation:
 
