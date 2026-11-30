@@ -4,11 +4,11 @@ The room word filter does more than block: each filter carries a configurable ac
 
 ## How it works
 
-`getMessageCreationRejection` (the shared gate in `@esposter/db`) runs on every message-producing path. It is free of side effects: on a match by a member who cannot manage messages it hands back the matched filter rather than applying it, and the caller that rejects the message is the one that spends the consequence — `assertCanCreateMessage` in the app. Warn and Timeout call `executeAutomodAction`, which records a moderation-log row attributed to a reserved **AutoMod** actor id; the app's wrapper additionally pushes the same admin action event a manual warn or timeout would, so the targeted client reacts identically. Timeout additionally **extends** `timeoutUntil` on the member: the write keeps the later of the existing and the new date, so an automod timeout can never shorten a longer one a moderator already applied, and a null existing value counts as no timeout, so it simply becomes the new date.
+`getMessageCreationDecision` (the shared gate in `@esposter/db`) runs on every message-producing path. It is free of side effects: on a match by a member who cannot manage messages it hands back the matched filter rather than applying it, and the caller that rejects the message is the one that spends the consequence — `assertCanCreateMessage` in the app. Warn and Timeout call `executeAutomodAction`, which records a moderation-log row attributed to a reserved **AutoMod** actor id; the app's wrapper additionally pushes the same admin action event a manual warn or timeout would, so the targeted client reacts identically. Timeout additionally **extends** `timeoutUntil` on the member: the write keeps the later of the existing and the new date, so an automod timeout can never shorten a longer one a moderator already applied, and a null existing value counts as no timeout, so it simply becomes the new date.
 
 ```mermaid
 flowchart TD
-  CM["createMessage"] --> WF["getMessageCreationRejection"]
+  CM["createMessage"] --> WF["getMessageCreationDecision"]
   WF -->|no match or moderator| OK["allow"]
   WF -->|match| A{"filter.action"}
   A -->|Reject| ERR["reject the message"]
@@ -36,7 +36,7 @@ Automod adds no procedure of its own — it is a caller of the moderation intern
 | File                                                                            | Role                                                          |
 | :------------------------------------------------------------------------------ | :------------------------------------------------------------ |
 | `packages/db-schema/src/schema/message/roomFiltersInMessage.ts`                 | `action` + `timeoutDurationMs` + value set                    |
-| `packages/db/src/services/message/moderation/getMessageCreationRejection.ts`    | the shared gate — returns the matched filter, applies nothing |
+| `packages/db/src/services/message/moderation/getMessageCreationDecision.ts`     | the shared gate — returns the matched filter, applies nothing |
 | `packages/db/src/services/message/moderation/executeAutomodAction.ts`           | timeout + moderation-log core                                 |
 | `apps/web/server/services/message/moderation/executeAutomodAction.ts`           | app wrapper — adds the admin action push                      |
 | `packages/db/src/services/message/moderation/writeModerationLogEntry.ts`        | shared audit-log writer                                       |

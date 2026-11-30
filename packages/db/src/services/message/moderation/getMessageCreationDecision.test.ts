@@ -1,7 +1,7 @@
 import type { Database } from "@esposter/db-schema";
 
 import { createUser } from "#src/services/message/createUser.test";
-import { getMessageCreationRejection } from "#src/services/message/moderation/getMessageCreationRejection";
+import { getMessageCreationDecision } from "#src/services/message/moderation/getMessageCreationDecision";
 import { createMockDb } from "@esposter/db-mock";
 import {
   MessageCreationRejectionType,
@@ -17,7 +17,7 @@ import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
-describe(getMessageCreationRejection, () => {
+describe(getMessageCreationDecision, () => {
   let db: Database;
   const name = "name";
   const roomId = v7();
@@ -72,27 +72,32 @@ describe(getMessageCreationRejection, () => {
   test("rejects a member whose roles do not grant SendMessages", async () => {
     expect.hasAssertions();
 
-    await expect(getMessageCreationRejection(db, memberUserId, roomId)).resolves.toStrictEqual({
-      type: MessageCreationRejectionType.MissingPermission,
+    await expect(getMessageCreationDecision(db, memberUserId, roomId)).resolves.toStrictEqual({
+      lastMessageAt: null,
+      rejection: { type: MessageCreationRejectionType.MissingPermission },
     });
   });
 
   test("passes a direct message participant, who holds no role", async () => {
     expect.hasAssertions();
 
-    await expect(getMessageCreationRejection(db, memberUserId, directMessageRoomId)).resolves.toBeUndefined();
+    await expect(getMessageCreationDecision(db, memberUserId, directMessageRoomId)).resolves.toStrictEqual({
+      lastMessageAt: null,
+    });
   });
 
   test("passes the owner, who holds every permission", async () => {
     expect.hasAssertions();
 
-    await expect(getMessageCreationRejection(db, ownerUserId, roomId)).resolves.toBeUndefined();
+    await expect(getMessageCreationDecision(db, ownerUserId, roomId)).resolves.toStrictEqual({ lastMessageAt: null });
   });
 
   test("passes a member whose role grants Administrator", async () => {
     expect.hasAssertions();
 
-    await expect(getMessageCreationRejection(db, administratorUserId, roomId)).resolves.toBeUndefined();
+    await expect(getMessageCreationDecision(db, administratorUserId, roomId)).resolves.toStrictEqual({
+      lastMessageAt: null,
+    });
   });
 
   test("reports a timeout ahead of a missing permission", async () => {
@@ -104,8 +109,9 @@ describe(getMessageCreationRejection, () => {
       .set({ timeoutUntil: new Date(1) })
       .where(eq(usersToRoomsInMessage.userId, memberUserId));
 
-    await expect(getMessageCreationRejection(db, memberUserId, roomId)).resolves.toStrictEqual({
-      type: MessageCreationRejectionType.Timeout,
+    await expect(getMessageCreationDecision(db, memberUserId, roomId)).resolves.toStrictEqual({
+      lastMessageAt: null,
+      rejection: { type: MessageCreationRejectionType.Timeout },
     });
   });
 
@@ -114,8 +120,9 @@ describe(getMessageCreationRejection, () => {
 
     await db.update(roomsInMessage).set({ isReadOnly: true }).where(eq(roomsInMessage.id, roomId));
 
-    await expect(getMessageCreationRejection(db, memberUserId, roomId)).resolves.toStrictEqual({
-      type: MessageCreationRejectionType.MissingPermission,
+    await expect(getMessageCreationDecision(db, memberUserId, roomId)).resolves.toStrictEqual({
+      lastMessageAt: null,
+      rejection: { type: MessageCreationRejectionType.MissingPermission },
     });
   });
 });

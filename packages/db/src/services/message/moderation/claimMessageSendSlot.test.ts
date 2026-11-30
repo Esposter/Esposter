@@ -18,20 +18,20 @@ import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 // A racing send of the same member's lands between the gate's decision and the claim, as a real write to the member's
-// Clock, so the claim this send makes against the clock it read loses
+// Clock, so the claim this send makes against the clock the gate decided on loses
 const { racingSend } = vi.hoisted(() => ({
   racingSend: { remaining: 0, write: (): Promise<unknown> => Promise.resolve() },
 }));
-vi.mock(import("#src/services/message/moderation/getMessageCreationRejection"), async (importOriginal) => {
+vi.mock(import("#src/services/message/moderation/getMessageCreationDecision"), async (importOriginal) => {
   const original = await importOriginal();
   return {
-    getMessageCreationRejection: async (...args: Parameters<typeof original.getMessageCreationRejection>) => {
-      const rejection = await original.getMessageCreationRejection(...args);
+    getMessageCreationDecision: async (...args: Parameters<typeof original.getMessageCreationDecision>) => {
+      const decision = await original.getMessageCreationDecision(...args);
       if (racingSend.remaining > 0) {
         racingSend.remaining -= 1;
         await racingSend.write();
       }
-      return rejection;
+      return decision;
     },
   };
 });

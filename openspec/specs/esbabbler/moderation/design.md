@@ -49,7 +49,7 @@ Kick, ban and soft ban all tombstone a membership row, and a removed membership 
 
 ### Word filter
 
-Rooms can define filtered words (`room.filter` router, `roomFiltersInMessage`). The word filter is the last rule in `getMessageCreationRejection`, the shared gate every message-producing path decides with — after the timeout, the sender's `SendMessages` permission, the read-only check and slowmode. It reports the match; the caller (`assertCanCreateMessage`) applies the configured action and rejects. The action writes the room's moderation log, which the moderators' log reads, and the message write it runs inside is rejected; the log's write is published with the procedure's writes all the same. Every rule rejects with the sentence it owns, from one map beside that caller — the sender is shown the message text, so a bare code would tell them neither what stopped the send nor whether waiting helps. Slowmode is the one that answers yes to that second question, which is why it alone rejects as a rate limit.
+Rooms can define filtered words (`room.filter` router, `roomFiltersInMessage`). The word filter is the last rule in `getMessageCreationDecision`, the shared gate every message-producing path decides with — after the timeout, the sender's `SendMessages` permission, the read-only check and slowmode. It reports the match; the caller (`assertCanCreateMessage`) applies the configured action and rejects. The action writes the room's moderation log, which the moderators' log reads, and the message write it runs inside is rejected; the log's write is published with the procedure's writes all the same. Every rule rejects with the sentence it owns, from one map beside that caller — the sender is shown the message text, so a bare code would tell them neither what stopped the send nor whether waiting helps. Slowmode is the one that answers yes to that second question, which is why it alone rejects as a rate limit.
 
 ## Data model
 
@@ -84,7 +84,7 @@ The **Bans** tab searches by the banned user's name, over the join that already 
 | `apps/web/shared/models/db/moderation/ExecuteAdminActionInput.ts`                  | discriminated union input                                                                 |
 | `apps/web/shared/models/db/moderation/UnparameterizedAdminActionType.ts`           | the actions that take nothing past their target                                           |
 | `apps/web/app/composables/message/moderation/useAdminActionMap.ts`                 | client-side per-action handlers                                                           |
-| `packages/db/src/services/message/moderation/getMessageCreationRejection.ts`       | shared message-creation gate                                                              |
+| `packages/db/src/services/message/moderation/getMessageCreationDecision.ts`        | shared message-creation gate                                                              |
 | `apps/web/server/services/message/moderation/assertCanCreateMessage.ts`            | tRPC face — applies + rejects                                                             |
 | `apps/web/server/services/message/moderation/MessageCreationRejectionReasonMap.ts` | what each rule tells the sender                                                           |
 | `apps/web/server/trpc/routers/room/filter.ts`                                      | word filter CRUD                                                                          |

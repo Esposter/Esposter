@@ -1,4 +1,4 @@
-import type { MessageCreationRejection } from "#src/models/message/moderation/MessageCreationRejection";
+import type { MessageCreationDecision } from "#src/models/message/moderation/MessageCreationDecision";
 import type { Database } from "@esposter/db-schema";
 
 import { checkHasPermission } from "#src/services/room/rbac/checkHasPermission";
@@ -25,12 +25,12 @@ import { getOrCreate } from "@esposter/shared";
 // **This decision is free of side effects.** The word-filter arm hands back the filter it matched instead of
 // Applying it, because a caller may need to re-run the decision for a message it has already stored — and an
 // Automod action applied twice for one message is two timeouts and two audit rows.
-export const getMessageCreationRejection = async (
+export const getMessageCreationDecision = async (
   db: Database,
   userId: string,
   roomId: string,
   message?: string,
-): Promise<MessageCreationRejection | undefined> => {
+): Promise<MessageCreationDecision> => {
   const [room, member, filter] = await Promise.all([
     db.query.roomsInMessage.findFirst({
       columns: { isReadOnly: true, slowmodeMs: true, type: true },
@@ -49,29 +49,34 @@ export const getMessageCreationRejection = async (
         })
       : undefined,
   ]);
-  if (!room || !member) return { type: MessageCreationRejectionType.NotAMember };
+  if (!room || !member) return { rejection: { type: MessageCreationRejectionType.NotAMember } };
+  // The sender's slowmode clock goes back out with the decision, so the claim that writes the send guards on the value
+  // These rules decided on, and reads nothing of its own
+  const { lastMessageAt } = member;
   // A rule asks whether the sender holds a permission only when it engages, and however many rules ask about the
   // Same one, storage answers once — the promise is what is memoized, so concurrent askers share the one lookup
   const permissionPromiseMap = new Map<RoomPermission, Promise<boolean>>();
   const checkHasRoomPermission = (permission: RoomPermission): Promise<boolean> =>
     getOrCreate(permissionPromiseMap, permission, () => checkHasPermission(db, userId, roomId, permission));
   // A timeout outranks every permission — a moderator who times themselves out stays timed out
-  if (member.timeoutUntil && member.timeoutUntil > new Date()) return { type: MessageCreationRejectionType.Timeout };
+  if (member.timeoutUntil && member.timeoutUntil > new Date())
+    return { lastMessageAt, rejection: { type: MessageCreationRejectionType.Timeout } };
   // A direct message has no roles to grant anything: its two members are the only ones, and blocking is what it has
   // Instead
   else if (room.type !== RoomType.DirectMessage && !(await checkHasRoomPermission(RoomPermission.SendMessages)))
-    return { type: MessageCreationRejectionType.MissingPermission };
+    return { lastMessageAt, rejection: { type: MessageCreationRejectionType.MissingPermission } };
   else if (room.isReadOnly && !(await checkHasRoomPermission(RoomPermission.ManageMessages)))
-    return { type: MessageCreationRejectionType.ReadOnly };
-  else if (room.slowmodeMs && member.lastMessageAt && !(await checkHasRoomPermission(RoomPermission.ManageMessages))) {
-    const elapsedMs = Date.now() - member.lastMessageAt.getTime();
-    if (elapsedMs < room.slowmodeMs) return { type: MessageCreationRejectionType.Slowmode };
+    return { lastMessageAt, rejection: { type: MessageCreationRejectionType.ReadOnly } };
+  else if (room.slowmodeMs && lastMessageAt && !(await checkHasRoomPermission(RoomPermission.ManageMessages))) {
+    const elapsedMs = Date.now() - lastMessageAt.getTime();
+    if (elapsedMs < room.slowmodeMs)
+      return { lastMessageAt, rejection: { type: MessageCreationRejectionType.Slowmode } };
   }
 
-  if (!message || !filter?.words.length) return undefined;
+  if (!message || !filter?.words.length) return { lastMessageAt };
 
   const normalizedMessage = message.toLowerCase();
-  if (!filter.words.some((word) => normalizedMessage.includes(word.toLowerCase()))) return undefined;
-  else if (await checkHasRoomPermission(RoomPermission.ManageMessages)) return undefined;
-  else return { filter, type: MessageCreationRejectionType.WordFilter };
+  if (!filter.words.some((word) => normalizedMessage.includes(word.toLowerCase()))) return { lastMessageAt };
+  else if (await checkHasRoomPermission(RoomPermission.ManageMessages)) return { lastMessageAt };
+  else return { lastMessageAt, rejection: { filter, type: MessageCreationRejectionType.WordFilter } };
 };

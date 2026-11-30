@@ -81,18 +81,18 @@ tRPC procedure builders in `server/trpc/procedure/room/`:
 
 ## Key files
 
-| File                                                                         | Role                                                                                                                   |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `packages/db-schema/src/schema/message/roomRolesInMessage.ts`                | `RoomPermission` const + roles table                                                                                   |
-| `packages/db-schema/src/schema/message/usersToRoomRolesInMessage.ts`         | Assignment table                                                                                                       |
-| `packages/db/src/services/room/rbac/`                                        | `getPermissions` + `checkHasPermission`                                                                                |
-| `apps/web/server/services/room/rbac/`                                        | Server helpers + re-export shims                                                                                       |
-| `apps/web/shared/services/room/rbac/checkIsManageable.ts`                    | Hierarchy predicate shared w/ client                                                                                   |
-| `apps/web/server/trpc/procedure/room/getPermissionsProcedure.ts`             | Permission middleware builder                                                                                          |
-| `apps/web/server/trpc/routers/role.ts`                                       | Role CRUD + `readMemberRoles`                                                                                          |
-| `apps/web/app/store/message/room/role.ts`                                    | The role store on the overlay: role, assignment and override rows held and read at their versions, each write an entry |
-| `packages/db/src/services/message/moderation/getMessageCreationRejection.ts` | The message gate, where `SendMessages` is checked                                                                      |
-| `packages/db/src/services/message/mention/getSenderClassifiedMentions.ts`    | Broadcast mentions held to `MentionEveryone`                                                                           |
+| File                                                                        | Role                                                                                                                   |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `packages/db-schema/src/schema/message/roomRolesInMessage.ts`               | `RoomPermission` const + roles table                                                                                   |
+| `packages/db-schema/src/schema/message/usersToRoomRolesInMessage.ts`        | Assignment table                                                                                                       |
+| `packages/db/src/services/room/rbac/`                                       | `getPermissions` + `checkHasPermission`                                                                                |
+| `apps/web/server/services/room/rbac/`                                       | Server helpers + re-export shims                                                                                       |
+| `apps/web/shared/services/room/rbac/checkIsManageable.ts`                   | Hierarchy predicate shared w/ client                                                                                   |
+| `apps/web/server/trpc/procedure/room/getPermissionsProcedure.ts`            | Permission middleware builder                                                                                          |
+| `apps/web/server/trpc/routers/role.ts`                                      | Role CRUD + `readMemberRoles`                                                                                          |
+| `apps/web/app/store/message/room/role.ts`                                   | The role store on the overlay: role, assignment and override rows held and read at their versions, each write an entry |
+| `packages/db/src/services/message/moderation/getMessageCreationDecision.ts` | The message gate, where `SendMessages` is checked                                                                      |
+| `packages/db/src/services/message/mention/getSenderClassifiedMentions.ts`   | Broadcast mentions held to `MentionEveryone`                                                                           |
 
 ## Notes
 

@@ -3,14 +3,15 @@
 import type { MessageCreationRejection } from "#src/models/message/moderation/MessageCreationRejection";
 import type { Database } from "@esposter/db-schema";
 
-import { getMessageCreationRejection } from "#src/services/message/moderation/getMessageCreationRejection";
-import { getLiveMembershipRelationalWhere, getLiveRowWhere, usersToRoomsInMessage } from "@esposter/db-schema";
+import { getMessageCreationDecision } from "#src/services/message/moderation/getMessageCreationDecision";
+import { getLiveRowWhere, usersToRoomsInMessage } from "@esposter/db-schema";
 import { and, eq, isNull } from "drizzle-orm";
 
-// Every send takes this before its message is written: the gate decides on the sender's slowmode clock, and the send
-// Claims that clock in one write guarded on the value read before the gate. A claim lost to a racing send decides again
-// On the clock that won, so slowmode refuses it when the room has slowmode and a room without it takes the send. Each
-// Loss means another send landed, so it ends. The live send and the scheduled send both claim here
+// Every send takes this before its message is written. The gate decides on the sender's slowmode clock and returns that
+// Clock with its decision, so the claim writes `lastMessageAt = now` guarded on the value the gate decided on. A claim
+// Lost to a racing send decides again on the clock that won, so slowmode refuses it when the room has slowmode and a
+// Room without it takes the send. Each loss means another send landed, so the loop decides again. The live send and the
+// Scheduled send both claim here
 export const claimMessageSendSlot = async (
   db: Database,
   userId: string,
@@ -19,11 +20,7 @@ export const claimMessageSendSlot = async (
   now: Date,
 ): Promise<MessageCreationRejection | undefined> => {
   for (;;) {
-    const member = await db.query.usersToRoomsInMessage.findFirst({
-      columns: { lastMessageAt: true },
-      where: getLiveMembershipRelationalWhere(roomId, userId),
-    });
-    const rejection = await getMessageCreationRejection(db, userId, roomId, message);
+    const { lastMessageAt, rejection } = await getMessageCreationDecision(db, userId, roomId, message);
     if (rejection) return rejection;
 
     const claimed = await db
@@ -34,8 +31,8 @@ export const claimMessageSendSlot = async (
           eq(usersToRoomsInMessage.roomId, roomId),
           eq(usersToRoomsInMessage.userId, userId),
           getLiveRowWhere(usersToRoomsInMessage),
-          member?.lastMessageAt
-            ? eq(usersToRoomsInMessage.lastMessageAt, member.lastMessageAt)
+          lastMessageAt
+            ? eq(usersToRoomsInMessage.lastMessageAt, lastMessageAt)
             : isNull(usersToRoomsInMessage.lastMessageAt),
         ),
       )
