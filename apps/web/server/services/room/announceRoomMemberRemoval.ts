@@ -4,6 +4,7 @@ import type { UserToRoomInMessage } from "@esposter/db-schema";
 
 import { createSystemRoomMessage } from "#server/services/message/createSystemRoomMessage";
 import { announceRoomMemberDeparture } from "#server/services/room/announceRoomMemberDeparture";
+import { getResolvedDisplayName } from "#shared/services/room/getResolvedDisplayName";
 import { getResultAsync, noop } from "@esposter/shared";
 
 // A removal a member did not choose is still a departure, so it owes the room exactly what a leave does: the
@@ -25,9 +26,10 @@ export const announceRoomMemberRemoval = async (
       where: { id: { eq: userId } },
     });
     if (removedUser)
-      await createSystemRoomMessage(roomId, actorUserId, `${removedUser.name} was ${action} from the room.`).match(
-        noop,
-        console.error,
-      );
+      await createSystemRoomMessage(
+        roomId,
+        actorUserId,
+        `${getResolvedDisplayName(removedMember.displayName, removedUser.name)} was ${action} from the room.`,
+      ).match(noop, console.error);
   }).match(noop, console.error);
 };

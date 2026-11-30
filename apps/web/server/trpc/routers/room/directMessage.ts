@@ -4,6 +4,7 @@ import type { Page, PublicUser, RoomInMessage, UserToRoomInMessage } from "@espo
 
 import { getInsertSelectMetadata } from "#server/services/db/getInsertSelectMetadata";
 import { createSystemRoomMessage } from "#server/services/message/createSystemRoomMessage";
+import { getRoomDisplayNameMap } from "#server/services/message/getRoomDisplayNameMap";
 import { announceRoomMemberDeparture } from "#server/services/room/announceRoomMemberDeparture";
 import { announceRoomMembersJoined } from "#server/services/room/announceRoomMembersJoined";
 import { assertIsMember } from "#server/services/room/assertIsMember";
@@ -30,6 +31,7 @@ import { createDirectMessageParticipantsInputSchema } from "#shared/models/db/ro
 import { deleteDirectMessageParticipantInputSchema } from "#shared/models/db/room/DeleteDirectMessageParticipantInput";
 import { hideDirectMessageInputSchema } from "#shared/models/db/room/HideDirectMessageInput";
 import { DIRECT_MESSAGE_SORT, readDirectMessagesInputSchema } from "#shared/models/db/room/ReadDirectMessagesInput";
+import { getResolvedDisplayName } from "#shared/services/room/getResolvedDisplayName";
 import { checkIsRoomOwner } from "#shared/services/room/rbac/checkIsRoomOwner";
 import { createPageSort, getPageOrderBy, getPageWhere, getRowsPerStatement, inJsonArray, toPage } from "@esposter/db";
 import {
@@ -164,9 +166,11 @@ export const directMessageRouter = router({
     requireMutation(updatedRoomRows[0], Operation.Update, DerivedDatabaseEntityType.DirectMessage, roomId);
 
     await announceRoomMembersJoined(ctx.db, roomId, addedUsers);
+    const actorDisplayNames = await getRoomDisplayNameMap(ctx.db, roomId, [actorUser.id]);
+    const actorName = actorDisplayNames.get(actorUser.id) ?? actorUser.name;
     await Promise.all(
       addedUsers.map((targetUser) =>
-        createSystemRoomMessage(roomId, actorUser.id, `${targetUser.name} was added by ${actorUser.name}.`).match(
+        createSystemRoomMessage(roomId, actorUser.id, `${targetUser.name} was added by ${actorName}.`).match(
           noop,
           console.error,
         ),
@@ -250,12 +254,13 @@ export const directMessageRouter = router({
     // Them
     if (updatedRoom.userId !== room.userId)
       await notifyOnlineRoomMembers(roomId, { data: updatedRoom, type: "updateRoom" });
+    const targetName = getResolvedDisplayName(removedUserToRoom.displayName, targetUser.name);
+    const actorDisplayNames = await getRoomDisplayNameMap(ctx.db, roomId, [actorUser.id]);
+    const actorName = actorDisplayNames.get(actorUser.id) ?? actorUser.name;
     await createSystemRoomMessage(
       roomId,
       actorUser.id,
-      userId === actorUser.id
-        ? `${targetUser.name} left the group.`
-        : `${targetUser.name} was removed by ${actorUser.name}.`,
+      userId === actorUser.id ? `${targetName} left the group.` : `${targetName} was removed by ${actorName}.`,
     ).match(noop, console.error);
     // The answer is the membership the removal tombstoned, as a member's row reads it: the removed member's own
     // Settings stay Private to them

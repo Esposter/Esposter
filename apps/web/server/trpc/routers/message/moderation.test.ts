@@ -182,6 +182,25 @@ describe("moderationRouter", () => {
     );
   });
 
+  // The removed member is named the way the room names them, so a display name saved in the room stands in for the
+  // Account's name
+  test(`executeAdminAction ${AdminActionType.KickFromRoom} names the removed member by their room display name`, async () => {
+    expect.hasAssertions();
+
+    const member = await createMember();
+    const displayName = "Ally";
+    await mockContext.db
+      .update(usersToRoomsInMessage)
+      .set({ displayName })
+      .where(and(eq(usersToRoomsInMessage.roomId, roomId), eq(usersToRoomsInMessage.userId, member.id)));
+    await moderationCaller.executeAdminAction({ roomId, targetUserId: member.id, type: AdminActionType.KickFromRoom });
+
+    expect(roomObject.createMessage).toHaveBeenLastCalledWith(
+      { message: `${displayName} was kicked from the room.`, type: MessageType.System },
+      { userId: getMockSession().user.id },
+    );
+  });
+
   // Moderating yourself is not a hierarchy question, and the comparison cannot answer it — an owner outranks
   // Themselves under every rule it knows
   test("fails executeAdminAction aimed at the actor", async () => {

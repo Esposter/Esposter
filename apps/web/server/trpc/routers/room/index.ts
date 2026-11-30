@@ -50,6 +50,7 @@ import { readRoomInputSchema } from "#shared/models/db/room/ReadRoomInput";
 import { readRoomsInputSchema } from "#shared/models/db/room/ReadRoomsInput";
 import { readUsersByIdsInputSchema } from "#shared/models/db/room/ReadUsersByIdsInput";
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
+import { getResolvedDisplayName } from "#shared/services/room/getResolvedDisplayName";
 import {
   applyCounterDelta,
   createPageSort,
@@ -228,10 +229,11 @@ export const baseRoomRouter = router({
           where: { id: { eq: userId } },
         });
         if (leavingMember)
-          await createSystemRoomMessage(userToRoom.roomId, userId, `${leavingMember.name} left the room.`).match(
-            noop,
-            console.error,
-          );
+          await createSystemRoomMessage(
+            userToRoom.roomId,
+            userId,
+            `${getResolvedDisplayName(userToRoom.displayName, leavingMember.name)} left the room.`,
+          ).match(noop, console.error);
       }).match(noop, console.error);
 
       return userToRoom;
