@@ -1,6 +1,7 @@
 import type { RegionData } from "#src/models/world/RegionData";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import {
@@ -70,9 +71,7 @@ describe("regionData", () => {
   test("tree in a region", async () => {
     expect.hasAssertions();
 
-    const { landmarks } = regionDataSchema.parse(
-      jsonDateParse(await readFile(join(REGION_DIRECTORY, "mondstadt.json"), "utf8")),
-    );
+    const { landmarks } = await readRegionDataFile("mondstadt");
     const jumpKinds = new Set(
       landmarks.filter(({ kind }) => JUMP_LANDMARK_KINDS.includes(kind)).map(({ kind }) => kind),
     );
