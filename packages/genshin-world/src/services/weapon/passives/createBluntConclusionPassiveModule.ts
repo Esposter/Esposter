@@ -2,6 +2,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
@@ -29,8 +30,7 @@ export const createBluntConclusionPassiveModule = (params: number[]): PassiveMod
         return;
       }
       if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
+        !checkIsOwnDamageTaken(event, combatant) ||
         !checkIsNormalOrChargedAttack(event.attackTag) ||
         !checkIsKitStatusActive(context.kitEffectState.effects, combatant.characterId, BLUNT_CONCLUSION_STATUS_ID)
       )

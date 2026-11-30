@@ -11,6 +11,7 @@ import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKi
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { BOUNDLESS_BLESSING_ID, ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES } from "#src/services/weapon/passives/constants";
 import { createBoundlessBlessingPassiveModule } from "#src/services/weapon/passives/createBoundlessBlessingPassiveModule";
+import { createHealthChanged } from "#src/services/weapon/passives/createHealthChanged.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
@@ -96,19 +97,7 @@ describe(createBoundlessBlessingPassiveModule, () => {
       wielder,
     );
     stepKitSeconds(context, 4.5);
-    boundlessBlessingPassiveModule.onKitEvent?.(
-      {
-        bondOfLifeShare: 0,
-        characterId: TRAVELER_CHARACTER_ID,
-        healthShare: 0,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-      },
-      context,
-      wielder,
-    );
+    boundlessBlessingPassiveModule.onKitEvent?.(createHealthChanged({}), context, wielder);
 
     expect(getStacks(context.kitEffectState.effects)).toBeUndefined();
   });

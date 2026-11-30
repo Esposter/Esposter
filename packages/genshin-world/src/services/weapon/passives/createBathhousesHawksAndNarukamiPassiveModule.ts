@@ -4,6 +4,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { checkIsReactionNamed } from "#src/services/weapon/passives/checkIsReactionNamed";
 import { takeOne } from "@esposter/shared";
@@ -23,32 +24,25 @@ export const createBathhousesHawksAndNarukamiPassiveModule = (params: number[]):
   return {
     onKitEvent: (event, { kitEffectState }, combatant) => {
       const { characterId } = combatant;
+      const buffElementalMastery = (amount: number, secondsRemaining: number, source: string): void => {
+        buffKitMember(kitEffectState, characterId, {
+          amount,
+          attribute: Attribute.ElementalMastery,
+          secondsRemaining,
+          source,
+        });
+      };
       if (
         event.kind === KitEventKind.ReactionTriggered &&
         event.striker.characterId === characterId &&
         checkIsReactionNamed(event.reactions, SWIRL_REACTIONS)
       )
-        buffKitMember(kitEffectState, characterId, {
-          amount: swirlMastery,
-          attribute: Attribute.ElementalMastery,
-          secondsRemaining: swirlSeconds,
-          source: "bathhousesSwirl",
-        });
-      else if (event.kind === KitEventKind.DamageTaken && event.striker.characterId === characterId)
+        buffElementalMastery(swirlMastery, swirlSeconds, "bathhousesSwirl");
+      else if (checkIsOwnDamageTaken(event, combatant))
         if (event.attackTag === AttackTag.ElementalSkill)
-          buffKitMember(kitEffectState, characterId, {
-            amount: skillMastery,
-            attribute: Attribute.ElementalMastery,
-            secondsRemaining: skillSeconds,
-            source: "bathhousesSkill",
-          });
+          buffElementalMastery(skillMastery, skillSeconds, "bathhousesSkill");
         else if (event.attackTag === AttackTag.ElementalBurst)
-          buffKitMember(kitEffectState, characterId, {
-            amount: burstMastery,
-            attribute: Attribute.ElementalMastery,
-            secondsRemaining: burstSeconds,
-            source: "bathhousesBurst",
-          });
+          buffElementalMastery(burstMastery, burstSeconds, "bathhousesBurst");
     },
   };
 };

@@ -4,6 +4,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
@@ -18,10 +19,10 @@ const LOSE_STACK_COOLDOWN_ID = "aquaRemembranceLoseStackCooldown";
 const GAIN_STACK_COOLDOWN_ID = "aquaRemembranceGainStackCooldown";
 const VAPORIZE_REACTIONS = [{ reactionType: ReactionType.Vaporize }];
 
-// Aqua Remembrance at its rank: its Max HP is a static line. Once every the rank's cooldown, its wielder's Elemental
+// Aqua Remembrance at its rank: its Max HP is a static line. Once every cooldown of the rank, its wielder's Elemental
 // Skill gives four Scorching Summer stacks for the rank's seconds, each raising its Normal Attack DMG by the
-// Rank's amount. A Normal Attack hit loses a stack, and a Vaporize the wielder triggers gains one, each once every the
-// Rank's cooldown in seconds, up to the rank's stacks
+// Rank's amount. A Normal Attack hit loses a stack, and a Vaporize the wielder triggers gains one, each once every
+// Cooldown of the rank in seconds, up to the rank's stacks
 export const createAquaRemembrancePassiveModule = (params: number[]): PassiveModule => {
   const cooldownSeconds = takeOne(params, 1);
   const seconds = takeOne(params, 2);
@@ -53,8 +54,7 @@ export const createAquaRemembrancePassiveModule = (params: number[]): PassiveMod
             stacks: maximumStacks,
           });
       } else if (
-        event.kind === KitEventKind.DamageTaken &&
-        event.striker.characterId === characterId &&
+        checkIsOwnDamageTaken(event, combatant) &&
         event.attackTag === AttackTag.NormalAttack &&
         checkIsKitStatusActive(kitEffectState.effects, characterId, SCORCHING_SUMMER_ID) &&
         startKitCooldown(kitEffectState, characterId, LOSE_STACK_COOLDOWN_ID, loseCooldownSeconds)

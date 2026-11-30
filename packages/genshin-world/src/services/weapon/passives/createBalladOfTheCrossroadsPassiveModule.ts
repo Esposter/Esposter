@@ -1,7 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { ReactionType } from "#src/models/combat/ReactionType";
+import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -13,16 +13,12 @@ import { takeOne } from "@esposter/shared";
 
 const BALLAD_COOLDOWN_ID = "balladOfTheCrossroadsCooldown";
 const SACRED_WINE_ID = "bountifulSeaSacredWine";
-const LUNAR_REACTIONS = [
-  { reactionType: ReactionType.LunarCharged },
-  { reactionType: ReactionType.LunarBloom },
-  { reactionType: ReactionType.LunarCrystallize },
-];
+const LUNAR_REACTIONS = Object.values(LunarReactionType).map((reactionType) => ({ reactionType }));
 
 // Ballad of the Crossroads at its rank: a Lunar reaction the wielder triggers restores it the rank's Energy and gives
 // The Sacred Wine effect for the rank's seconds, which raises its Max HP by the rank's percentage and the CRIT DMG of
-// The Lunar reaction DMG it deals by the rank's amount. The whole effect is triggered at most once every the rank's
-// Cooldown in seconds
+// The Lunar reaction DMG it deals by the rank's amount. The whole effect is triggered at most once every
+// Cooldown of the rank in seconds
 export const createBalladOfTheCrossroadsPassiveModule = (params: number[]): PassiveModule => {
   const healthPercentage = takeOne(params, 0);
   const criticalDamageBonus = takeOne(params, 1);

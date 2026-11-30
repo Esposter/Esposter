@@ -3,7 +3,7 @@ import type { KitDamageTakenEvent } from "#src/models/kit/KitDamageTakenEvent";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
@@ -45,7 +45,7 @@ export const createAttackInstancePassiveModule = ({
       return masteryShare * strike.combatant.attributes.attributeTotalMap[Attribute.ElementalMastery];
     },
     onKitEvent: (event, { kitEffectState }, combatant) => {
-      if (event.kind !== KitEventKind.DamageTaken || event.striker.characterId !== combatant.characterId) return;
+      if (!checkIsOwnDamageTaken(event, combatant)) return;
       const { characterId } = combatant;
       const status = findKitStatus(kitEffectState.effects, characterId, id);
       if (status !== undefined && checkIsKitStatusActive(kitEffectState.effects, characterId, id)) {

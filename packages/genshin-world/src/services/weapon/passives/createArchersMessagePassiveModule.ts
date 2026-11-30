@@ -1,7 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
 import { queueCooldownHit } from "#src/services/weapon/passives/queueCooldownHit";
 import { takeOne } from "@esposter/shared";
@@ -16,8 +16,7 @@ export const createArchersMessagePassiveModule = (params: number[]): PassiveModu
   return {
     onKitEvent: (event, context, combatant) => {
       if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
+        !checkIsOwnDamageTaken(event, combatant) ||
         event.attackTag !== AttackTag.ChargedAttack ||
         !event.hit.weakPoint
       )

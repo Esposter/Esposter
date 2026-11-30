@@ -4,17 +4,14 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { createBaneOfTheSoftPassiveModule } from "#src/services/weapon/passives/createBaneOfTheSoftPassiveModule";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createBaneOfTheSoftPassiveModule, () => {
@@ -31,7 +28,7 @@ describe(createBaneOfTheSoftPassiveModule, () => {
   test("a strike on a slime is raised by the rank's percentage", () => {
     expect.hasAssertions();
 
-    const enemy = { ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), enemyKindId: EnemyKindId.AnemoSlime };
+    const enemy = { ...createWeaponEnemy(), enemyKindId: EnemyKindId.AnemoSlime };
 
     expect(baneOfTheSoftPassiveModule.getStrikeDamageBonus?.(strike, enemy, party, [])).toBe(0.2);
   });
@@ -39,7 +36,7 @@ describe(createBaneOfTheSoftPassiveModule, () => {
   test("a strike on another kind of enemy is not raised", () => {
     expect.hasAssertions();
 
-    const enemy = { ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), enemyKindId: EnemyKindId.HilichurlFighter };
+    const enemy = { ...createWeaponEnemy(), enemyKindId: EnemyKindId.HilichurlFighter };
 
     expect(baneOfTheSoftPassiveModule.getStrikeDamageBonus?.(strike, enemy, party, [])).toBe(0);
   });

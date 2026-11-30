@@ -10,6 +10,7 @@ export const SMALL_AOE_AREA: AttackArea = { angle: 2 * Math.PI, height: 5, radiu
 // The status ids of the passives whose helpers and suites read their statuses back by id
 export const AZURE_TEARDROP_RISE_ID = "azureTeardropRise";
 export const BOUNDLESS_BLESSING_ID = "boundlessBlessing";
+export const BOUNDLESS_BLESSING_CLOCK_ID = "boundlessBlessingClock";
 export const CHORD_HARMONIC_ID = "harmonic";
 export const PATHFINDERS_LIGHT_ID = "pathfindersLight";
 export const WAVESPLITTER_ID = "wavesplitter";

@@ -1,7 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { takeOne } from "@esposter/shared";
 
@@ -15,12 +15,7 @@ export const createAstralWhispersPassiveModule = (params: number[]): PassiveModu
   const attackPercentage = takeOne(params, 1);
   return {
     onKitEvent: (event, { activeCombatant, kitEffectState }, combatant) => {
-      if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
-        activeCombatant.characterId === combatant.characterId
-      )
-        return;
+      if (!checkIsOwnDamageTaken(event, combatant) || activeCombatant.characterId === combatant.characterId) return;
       buffKitMember(kitEffectState, combatant.characterId, {
         amount: attackPercentage,
         attribute: Attribute.AttackPercent,

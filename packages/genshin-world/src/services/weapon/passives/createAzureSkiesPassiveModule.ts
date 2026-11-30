@@ -1,9 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
-import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
-import { addPassiveStack } from "#src/services/kit/effects/addPassiveStack";
+import { createAttackStackPassiveModule } from "#src/services/weapon/passives/createAttackStackPassiveModule";
 import { takeOne } from "@esposter/shared";
 
 const AZURE_SKIES_ID = "azureSkies";
@@ -17,19 +15,15 @@ export const createAzureSkiesPassiveModule = (params: number[]): PassiveModule =
   const cooldownSeconds = takeOne(params, 1);
   const normalAttackDamageBonus = takeOne(params, 2);
   const chargedAttackDamageBonus = takeOne(params, 3);
-  return {
-    onKitEvent: (event, { kitEffectState }, combatant) => {
-      if (!checkIsOwnDamageTaken(event, combatant) || !checkIsNormalOrChargedAttack(event.attackTag)) return;
-      addPassiveStack(kitEffectState, combatant.characterId, {
-        cooldownSeconds,
-        id: AZURE_SKIES_ID,
-        maximumStacks: AZURE_SKIES_MAXIMUM_STACKS,
-        perStackBonuses: [
-          { amount: normalAttackDamageBonus, attribute: Attribute.NormalAttackDamageBonus },
-          { amount: chargedAttackDamageBonus, attribute: Attribute.ChargedAttackDamageBonus },
-        ],
-        seconds,
-      });
+  return createAttackStackPassiveModule(
+    {
+      cooldownSeconds,
+      id: AZURE_SKIES_ID,
+      perStackBonuses: [
+        { amount: normalAttackDamageBonus, attribute: Attribute.NormalAttackDamageBonus },
+        { amount: chargedAttackDamageBonus, attribute: Attribute.ChargedAttackDamageBonus },
+      ],
     },
-  };
+    { maximumStacks: AZURE_SKIES_MAXIMUM_STACKS, seconds },
+  );
 };
