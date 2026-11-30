@@ -15,7 +15,7 @@ export const sentMessagesInUser = sqliteTable(
   },
   (table) => [
     primaryKey({ columns: [table.roomId, table.messageId] }),
-    index("sentMessagesInUserCreatedAtIndex").on(table.createdAt, table.roomId, table.messageId),
+    index("sentMessagesInUser_createdAt_roomId_messageId_index").on(table.createdAt, table.roomId, table.messageId),
   ],
 );
 
@@ -40,7 +40,7 @@ export const scheduledMessagesInUser = sqliteTable(
     ...createVersionSchema(),
   },
   (table) => [
-    index("scheduledMessagesInUserRunAtScheduledIdIndex").on(table.runAt, table.scheduledId),
+    index("scheduledMessagesInUser_runAt_scheduledId_index").on(table.runAt, table.scheduledId),
     createTombstoneIndex("scheduledMessagesInUser", table.deletedAt),
   ],
 );
@@ -59,7 +59,7 @@ export const remindersInUser = sqliteTable(
     ...createVersionSchema(),
   },
   (table) => [
-    index("remindersInUserRunAtIdIndex").on(table.runAt, table.id),
+    index("remindersInUser_runAt_id_index").on(table.runAt, table.id),
     createTombstoneIndex("remindersInUser", table.deletedAt),
   ],
 );
@@ -76,6 +76,6 @@ export const todoRemindersInUser = sqliteTable(
   },
   (table) => [
     primaryKey({ columns: [table.resourceId, table.itemId] }),
-    index("todoRemindersInUserDueAtIndex").on(table.dueAt),
+    index("todoRemindersInUser_dueAt_index").on(table.dueAt),
   ],
 );

@@ -50,13 +50,13 @@ export const messagesInRoom = sqliteTable(
   // The newest-first search without text reads by time, then id, so its keyset is served by the same pair.
   // The pinned messages are the live rows that are pinned, so the index holds only those, in id order
   (table) => [
-    index("messagesCreatedAtIndex").on(table.createdAt, table.id),
-    index("messagesPinnedIdIndex")
+    index("messages_createdAt_id_index").on(table.createdAt, table.id),
+    index("messages_id_deletedAt_isPinned_index")
       .on(table.id)
       .where(sql`${table.deletedAt} IS NULL AND ${table.isPinned} = 1`),
-    index("messagesReplyToIdIndex").on(table.replyToId, table.id),
-    index("messagesUserIdIndex").on(table.userId, table.id),
-    uniqueIndex("messagesWebhookDeliveryIdIndex").on(table.webhookDeliveryId),
+    index("messages_replyToId_id_index").on(table.replyToId, table.id),
+    index("messages_userId_id_index").on(table.userId, table.id),
+    uniqueIndex("messages_webhookDeliveryId_unique").on(table.webhookDeliveryId),
   ],
 );
 
@@ -117,7 +117,7 @@ export const scheduledMessagesInRoom = sqliteTable(
     ...createVersionSchema(),
   },
   (table) => [
-    index("scheduledMessagesRunAtIndex").on(table.runAt),
+    index("scheduledMessages_runAt_index").on(table.runAt),
     createTombstoneIndex("scheduledMessages", table.deletedAt),
   ],
 );

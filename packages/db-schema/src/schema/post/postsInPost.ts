@@ -102,7 +102,7 @@ export const postsInPost = sqliteTable(
       index("posts_userId_likeCount_index").on(userId, sql`"likeCount" DESC`, sql`"id" DESC`),
       // The thread a post is in is its first ancestor, which every post beneath it shares. Deleting a post reads that
       // Thread's rows rather than every post, so the index is on the expression the subtree reads, not on a column
-      index("posts_firstAncestorId_index").on(sql`json_extract("ancestorIds", '$[0]')`),
+      index("posts_ancestorIds_index").on(sql`json_extract("ancestorIds", '$[0]')`),
       // A removal leaves its subtree as tombstones, which the nightly purge reads through this index
       createTombstoneIndex("posts", deletedAt),
     ],

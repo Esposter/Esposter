@@ -26,7 +26,7 @@ export const resourceLinksInResource = sqliteTable(
     extraConfig: ({ resourceLinkType, sourceId, targetId }) => [
       primaryKey({ columns: [sourceId, resourceLinkType, targetId] }),
       // The reverse lookup: everything using one target in one role
-      index("resourceLinks_target_index").on(targetId, resourceLinkType),
+      index("resourceLinks_targetId_resourceLinkType_index").on(targetId, resourceLinkType),
     ],
     schema: resourceSchema,
   },

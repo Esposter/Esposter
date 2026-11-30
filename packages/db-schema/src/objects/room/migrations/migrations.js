@@ -7,6 +7,7 @@ import m0005 from "#src/objects/room/migrations/20261115072720_room_created_at_i
 import m0006 from "#src/objects/room/migrations/20261115083142_room_edited_at_and_unindexed_messages/migration.sql";
 import m0007 from "#src/objects/room/migrations/20261119213722_room_row_version/migration.sql";
 import m0008 from "#src/objects/room/migrations/20261120051327_room_scheduled_tombstones/migration.sql";
+import m0009 from "#src/objects/room/migrations/20261130064643_room_index_names/migration.sql";
 
 export default {
   migrations: {
@@ -19,5 +20,6 @@ export default {
     "20261115083142_room_edited_at_and_unindexed_messages": m0006,
     "20261119213722_room_row_version": m0007,
     "20261120051327_room_scheduled_tombstones": m0008,
+    "20261130064643_room_index_names": m0009,
   },
 };
