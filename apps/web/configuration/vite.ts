@@ -3,14 +3,18 @@ import type { NuxtConfig } from "nuxt/schema";
 
 import { ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
 
-// The call backgrounds' folder, whose files stay urls: the call rasterises only a `.svg` url, and the picker names one
-// Unquoted inside `url()`, which an inlined data url's quotes break
-const CALL_BACKGROUNDS_REGEX = /(?:^|[/\\])message[/\\]room[/\\]call[/\\]backgrounds[/\\]/u;
 interface BuildLog {
   code?: string;
   message: string;
   plugin?: string;
 }
+type OnLog = NonNullable<
+  NonNullable<NonNullable<NonNullable<NuxtConfig["vite"]>["build"]>["rolldownOptions"]>["onLog"]
+>;
+
+// The call backgrounds' folder, whose files stay urls: the call rasterises only a `.svg` url, and the picker names one
+// Unquoted inside `url()`, which an inlined data url's quotes break
+const CALL_BACKGROUNDS_REGEX = /(?:^|[/\\])message[/\\]room[/\\]call[/\\]backgrounds[/\\]/u;
 // The bundler's warnings the web build lets through. A warning matches an entry by each field the entry names, and
 // Every other warning fails the build, so each entry says why its warning is information rather than a finding
 export const TOLERATED_BUILD_WARNINGS: readonly Partial<BuildLog>[] = [
@@ -30,9 +34,6 @@ const isToleratedBuildWarning = (log: BuildLog) =>
       (tolerated.plugin === undefined || tolerated.plugin === log.plugin) &&
       (tolerated.message === undefined || log.message.includes(tolerated.message)),
   );
-type OnLog = NonNullable<
-  NonNullable<NonNullable<NonNullable<NuxtConfig["vite"]>["build"]>["rolldownOptions"]>["onLog"]
->;
 // Each environment's bundler reports through its own `onLog`, and Nuxt hands `build.rolldownOptions` to the client
 // Alone, so the one rule is given to the server environment as well. It throws rather than printing an error, since
 // Vite's logger prints an error and carries on, and the build would then finish and ship
