@@ -34,6 +34,8 @@ export const GAME_CANVAS_RECT: CanvasRect = {
   position: [0, 0],
   size: [0, 0],
 };
+// The hand-drawn cross a close or cancel button draws in its 24 by 24 box
+export const CROSS_PATH = "M6 6 18 18M18 6 6 18";
 // The white the game's opening is drawn on, a step under full white: the PC client's screens read 253 on the user's own
 // Recording and on a 2023 one alike, where a phone's and an older build's read 255
 export const GAME_WHITE = "#fdfdfd";

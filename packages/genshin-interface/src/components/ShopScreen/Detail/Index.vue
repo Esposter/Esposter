@@ -3,6 +3,7 @@ import type { ShopGoodCell } from "#src/models/ShopGoodCell";
 
 import GameButton from "#src/components/GameButton/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
+import { CROSS_PATH } from "#src/services/constants";
 
 interface Props {
   // The Buy button's label
@@ -50,7 +51,7 @@ const emit = defineEmits<{ buy: [good: ShopGoodCell, count: number]; close: [] }
     <p class="amount-value">{{ pickedCount }}</p>
     <GameButton class="cancel" :aria-label="closeLabel" :kind="GameButtonKind.Row" tip="" @click="emit('close')">
       <svg class="cross" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 6 18 18M18 6 6 18" />
+        <path :d="CROSS_PATH" />
       </svg>
     </GameButton>
     <GameButton

@@ -70,7 +70,7 @@ const emit = defineEmits<{ action: []; close: [] }>();
 </template>
 
 <style scoped>
-/* Every measure is a pixel of the reference's 1920 by 864 still, which a unit of the 1080 high frame is 1.25 of */
+/* Every measure is a pixel of the reference's 1920 by 864 still, each of which is 1.25 units of the 1080 high frame */
 .weapon-menu {
   --reference-pixel: calc(var(--unit) * 1.25);
   position: absolute;

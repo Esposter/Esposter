@@ -112,7 +112,8 @@ const lines = computed(() => [
   opacity: 1;
 }
 
-/* The item's own art ships nowhere, so its icon is a plain tile until the game's icon is recorded */
+/* The item's own art ships nowhere, so its icon is a plain tile until the game's icon is extracted, as the roadmap's
+   Statue's Worship popup item lists */
 .icon {
   flex: none;
   width: calc(var(--unit) * 65);

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import DiscButton from "#src/components/DiscButton/Index.vue";
 import ScreenTitle from "#src/components/ScreenTitle/Index.vue";
+import { CROSS_PATH } from "#src/services/constants";
 
 interface Props {
   // The close button's name for assistive tech, the game's "Back" line
@@ -24,7 +25,7 @@ const emit = defineEmits<{ close: [] }>();
     </p>
     <DiscButton class="close" :label="closeLabel" :size="56" @click="emit('close')">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M6 6 18 18M18 6 6 18" />
+        <path :d="CROSS_PATH" />
       </svg>
     </DiscButton>
   </header>

@@ -3,7 +3,7 @@ import type { Component } from "vue";
 
 import "@fontsource/signika/600.css";
 import GameScreen from "#src/components/GameScreen/Index.vue";
-import { InteractionState } from "#src/models/InteractionState";
+import { InteractionStates } from "#src/models/InteractionState";
 import { assertSettledRender } from "#src/services/assertSettledRender";
 import { FIXTURE_IMAGE_NAME } from "#src/services/constants";
 import { createVisualComparisonRecord } from "#src/services/createVisualComparisonRecord";
@@ -72,10 +72,7 @@ describe("genshin-interface components", () => {
           render: () =>
             h(
               GameScreen,
-              {
-                interactionState: Object.values(InteractionState).find((state) => state === interactionState),
-                style: STAGE_STYLE,
-              },
+              { interactionState: InteractionStates.find((state) => state === interactionState), style: STAGE_STYLE },
               () => h(component, componentProps, slot ? () => slot : undefined),
             ),
         }),

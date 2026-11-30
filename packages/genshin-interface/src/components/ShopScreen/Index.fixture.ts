@@ -1,6 +1,5 @@
-// The Stardust Exchange tab of Paimon's Bargains, with a good picked and its count at two, the words the public clip
-// Shows its layout is measured from that clip's frames; the detail's panel colour is an estimate, since the clip dims
-// It
+// The Stardust Exchange tab of Paimon's Bargains, its layout measured from the public clip's frames. No good is picked
+// Here, so the detail is not drawn, and its panel colour is an estimate, since the clip dims it
 export const props = {
   balances: [
     { id: "primogem", isTopUp: true, name: "Primogems", quantity: 865 },
