@@ -11,6 +11,7 @@ import { COLLEI_CHARACTER_ID, createColleiKitBehaviour } from "#src/services/kit
 import { JEAN_CHARACTER_ID } from "#src/services/kit/characters/jeanKit";
 import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { tickBurstFieldAfterMove } from "#src/services/kit/tickBurstFieldAfterMove.test";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
@@ -132,14 +133,11 @@ describe(createColleiKitBehaviour, () => {
 
   test("each leap lands where the kitty was cast, whatever the body does after", () => {
     expect.hasAssertions();
-    const context = createKitTestContext(createColleiCombatant());
-    COLLEI_KIT.elementalBurst.onStart?.(context);
-    const field = context.kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
-    context.body.position.x = 1;
-    field?.onTick(context, 0);
-    const tickSummon = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
 
-    expect(tickSummon?.body.position).toStrictEqual({ x: 0, z: 0 });
+    expect(tickBurstFieldAfterMove(COLLEI_KIT.elementalBurst, createColleiCombatant())?.body.position).toStrictEqual({
+      x: 0,
+      z: 0,
+    });
   });
 
   test("a Constellation 1 Collei gains 20% Energy Recharge while she is off the field, and none on it", () => {

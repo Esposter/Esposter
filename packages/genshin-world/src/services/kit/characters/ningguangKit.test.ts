@@ -17,6 +17,7 @@ import { createNingguangKitBehaviour, NINGGUANG_CHARACTER_ID } from "#src/servic
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
+import { stepKitTestEffectsForSeconds } from "#src/services/kit/effects/stepKitTestEffectsForSeconds.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -35,12 +36,6 @@ const createNingguangCombatant = (ascension: number, constellationCount: number)
   kit: NINGGUANG_KIT,
   level: 90,
 });
-
-// Runs the team's effects on at the world's fixed step for the given seconds, as the world steps them
-const stepEffects = (seconds: number, context: KitContext): KitStrike[] =>
-  Array.from({ length: Math.round(seconds / FIXED_STEP_SECONDS) }, () =>
-    stepKitTestEffects(FIXED_STEP_SECONDS, context),
-  ).flat();
 
 // Runs the team's effects and Ningguang's own step on at the world's fixed step for the given seconds, as the world
 // Steps them
@@ -75,7 +70,7 @@ describe(createNingguangKitBehaviour, () => {
     // The multipliers of the hits an action's start casts, as they land on an enemy over the 3 seconds after it
     const landStartedHits = (action: KitAction): number[] => {
       action.onStart?.(context);
-      const strikes = stepEffects(3, context);
+      const strikes = stepKitTestEffectsForSeconds(3, context);
       landStrikes(strikes, context);
       return strikes.map(({ hit }) => hit.talentMultiplier);
     };
@@ -104,15 +99,15 @@ describe(createNingguangKitBehaviour, () => {
     // The Star Jades a charged attack fires, past its own gem
     const fireStarJades = (): number => {
       NINGGUANG_KIT.chargedAttack.onStart?.(context);
-      return stepEffects(2, context).length - 1;
+      return stepKitTestEffectsForSeconds(2, context).length - 1;
     };
     for (let index = 0; index < 4; index++) {
       takeOne(NINGGUANG_KIT.normalAttacks).onStart?.(context);
-      landStrikes(stepEffects(1, context), context);
+      landStrikes(stepKitTestEffectsForSeconds(1, context), context);
     }
     const firedCount = fireStarJades();
     takeOne(NINGGUANG_KIT.normalAttacks).onStart?.(context);
-    landStrikes(stepEffects(1, context), context);
+    landStrikes(stepKitTestEffectsForSeconds(1, context), context);
     // The swap emits Ningguang's leaving, as stepActiveKit does on a swap
     NINGGUANG_KIT.onKitEvent?.(
       {
@@ -123,7 +118,7 @@ describe(createNingguangKitBehaviour, () => {
       { ...context, activeCombatant: travelerCombatant },
       combatant,
     );
-    stepEffects(1, { ...context, activeCombatant: travelerCombatant });
+    stepKitTestEffectsForSeconds(1, { ...context, activeCombatant: travelerCombatant });
 
     expect([firedCount, fireStarJades()]).toStrictEqual([3, 0]);
   });
@@ -132,14 +127,14 @@ describe(createNingguangKitBehaviour, () => {
     expect.hasAssertions();
     const context = createKitTestContext(createNingguangCombatant(1, 0));
     takeOne(NINGGUANG_KIT.normalAttacks).onStart?.(context);
-    const missedStrikes = stepEffects(1, context);
+    const missedStrikes = stepKitTestEffectsForSeconds(1, context);
     const missedMultiplier = NINGGUANG_KIT.getChargedAttackStaminaMultiplier?.(context);
     takeOne(NINGGUANG_KIT.normalAttacks).onStart?.(context);
-    landStrikes(stepEffects(1, context), context);
+    landStrikes(stepKitTestEffectsForSeconds(1, context), context);
     NINGGUANG_KIT.chargedAttack.onStart?.(context);
 
     expect([missedStrikes.length, missedMultiplier]).toStrictEqual([2, 1]);
-    expect(stepEffects(2, context)).toHaveLength(1 + 1);
+    expect(stepKitTestEffectsForSeconds(2, context)).toHaveLength(1 + 1);
   });
 
   test.each([
@@ -152,7 +147,7 @@ describe(createNingguangKitBehaviour, () => {
       const context = createKitTestContext(createNingguangCombatant(ascension, 0));
       const emptyMultiplier = NINGGUANG_KIT.getChargedAttackStaminaMultiplier?.(context);
       takeOne(NINGGUANG_KIT.normalAttacks).onStart?.(context);
-      landStrikes(stepEffects(1, context), context);
+      landStrikes(stepKitTestEffectsForSeconds(1, context), context);
 
       expect(NINGGUANG_KIT.getChargedAttackStaminaMultiplier?.(context)).toBe(multiplier);
       expect(emptyMultiplier).toBe(1);
@@ -165,9 +160,9 @@ describe(createNingguangKitBehaviour, () => {
     const burstingCombatant: Combatant = { ...castingCombatant, level: 80 };
     const context = createKitTestContext(castingCombatant);
     NINGGUANG_KIT.elementalSkill.onStart?.(context);
-    stepEffects(1, context);
+    stepKitTestEffectsForSeconds(1, context);
     NINGGUANG_KIT.elementalBurst.onStart?.({ ...context, activeCombatant: burstingCombatant });
-    const levels = stepEffects(3, context).map(({ combatant }) => combatant.level);
+    const levels = stepKitTestEffectsForSeconds(3, context).map(({ combatant }) => combatant.level);
 
     expect(levels).toStrictEqual([80, 80, 80, 80, 80, 80, 90, 90, 90, 90, 90, 90]);
     expect(context.kitEffectState.effects).toStrictEqual([]);
@@ -185,10 +180,10 @@ describe(createNingguangKitBehaviour, () => {
       // The cooldown a cast leaves a second on: set as the skill starts, as the kit's step sets it, then the screen
       // Cast
       const cast = (waitSeconds: number): number => {
-        stepEffects(waitSeconds, context);
+        stepKitTestEffectsForSeconds(waitSeconds, context);
         partyMember.skillCooldownSeconds = NINGGUANG_KIT.skillCooldownSeconds;
         NINGGUANG_KIT.elementalSkill.onStart?.(context);
-        stepEffects(1, context);
+        stepKitTestEffectsForSeconds(1, context);
         return partyMember.skillCooldownSeconds;
       };
       const cooldowns = [cast(0), cast(0), cast(0), cast(6)];
@@ -201,11 +196,11 @@ describe(createNingguangKitBehaviour, () => {
     expect.hasAssertions();
     const context = createKitTestContext(createNingguangCombatant(0, 6));
     NINGGUANG_KIT.elementalBurst.onStart?.(context);
-    stepEffects(3, context);
+    stepKitTestEffectsForSeconds(3, context);
     takeOne(NINGGUANG_KIT.normalAttacks).onStart?.(context);
-    landStrikes(stepEffects(1, context), context);
+    landStrikes(stepKitTestEffectsForSeconds(1, context), context);
     NINGGUANG_KIT.chargedAttack.onStart?.(context);
-    const chargedAttackStrikes = stepEffects(2, context);
+    const chargedAttackStrikes = stepKitTestEffectsForSeconds(2, context);
 
     expect(chargedAttackStrikes).toHaveLength(1 + 7);
   });

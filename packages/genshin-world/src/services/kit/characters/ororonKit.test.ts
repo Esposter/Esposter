@@ -18,6 +18,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createOroronKitBehaviour, ORORON_CHARACTER_ID } from "#src/services/kit/characters/ororonKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { tickBurstFieldAfterMove } from "#src/services/kit/tickBurstFieldAfterMove.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
@@ -155,13 +156,10 @@ describe(createOroronKitBehaviour, () => {
 
   test("each soundwave tick lands from where the burst was cast, whatever the body does after", () => {
     expect.hasAssertions();
-    const context = createKitTestContext(createOroronCombatant());
-    ORORON_KIT.elementalBurst.onStart?.(context);
-    const field = context.kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
-    context.body.position.x = 1;
-    field?.onTick(context, 0);
-    const tickSummon = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
 
-    expect(tickSummon?.body.position).toStrictEqual({ x: 0, z: 0 });
+    expect(tickBurstFieldAfterMove(ORORON_KIT.elementalBurst, createOroronCombatant())?.body.position).toStrictEqual({
+      x: 0,
+      z: 0,
+    });
   });
 });

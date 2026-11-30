@@ -1,19 +1,17 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBuff } from "#src/models/kit/KitBuff";
-import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createXiaoKitBehaviour, XIAO_CHARACTER_ID } from "#src/services/kit/characters/xiaoKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { endKitSwapEffects } from "#src/services/kit/effects/endKitSwapEffects";
 import { getKitInfusion } from "#src/services/kit/effects/getKitInfusion";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
+import { stepKitTestEffectsForSeconds } from "#src/services/kit/effects/stepKitTestEffectsForSeconds.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createParty } from "#src/services/party/createParty";
@@ -30,18 +28,12 @@ const createXiaoCombatant = (ascension: number): Combatant =>
     level: 90,
   });
 
-// Runs the team's effects on at the world's fixed step for the given seconds, as the world steps them
-const stepEffects = (seconds: number, context: KitContext): KitStrike[] =>
-  Array.from({ length: Math.round(seconds / FIXED_STEP_SECONDS) }, () =>
-    stepKitTestEffects(FIXED_STEP_SECONDS, context),
-  ).flat();
-
 describe(createXiaoKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
     const context = createKitTestContext(createXiaoCombatant(0));
     XIAO_KIT.elementalSkill.onStart?.(context);
-    const dashStrikes = stepEffects(0.2, context);
+    const dashStrikes = stepKitTestEffectsForSeconds(0.2, context);
     XIAO_KIT.elementalBurst.onStart?.(context);
     const multipliers = [
       ...XIAO_KIT.normalAttacks.flatMap((action) => action.hits.map(({ talentMultiplier }) => talentMultiplier)),
@@ -70,9 +62,9 @@ describe(createXiaoKitBehaviour, () => {
       const context = createKitTestContext(createXiaoCombatant(ascension));
       XIAO_KIT.elementalBurst.onStart?.(context);
       // Tamer of Demons gives its last 5% at 12 seconds, and the burst stands until 57 frames past 15
-      stepEffects(13, context);
+      stepKitTestEffectsForSeconds(13, context);
       const buff = context.kitEffectState.effects.find((effect): effect is KitBuff => effect.kind === "buff");
-      stepEffects(3, context);
+      stepKitTestEffectsForSeconds(3, context);
 
       expect(buff?.amount).toBe(tamerOfDemonsBonus);
       expect(getPartyMember(context.party, XIAO_CHARACTER_ID).healthShare).toBeCloseTo(0.97 ** 14, 10);
@@ -88,10 +80,10 @@ describe(createXiaoKitBehaviour, () => {
     const context = createKitTestContext(combatant, { party });
     XIAO_KIT.elementalBurst.onStart?.(context);
     // Xiao's HP drains at 1.95 and 2.95 seconds, and he leaves the field before the third
-    stepEffects(3, context);
+    stepKitTestEffectsForSeconds(3, context);
     // The swap ends what Xiao's leaving ends, as stepActiveKit does on a swap
     endKitSwapEffects(context.kitEffectState.effects, XIAO_CHARACTER_ID);
-    stepEffects(13, { ...context, activeCombatant: travelerCombatant });
+    stepKitTestEffectsForSeconds(13, { ...context, activeCombatant: travelerCombatant });
 
     expect(getPartyMember(party, XIAO_CHARACTER_ID).healthShare).toBeCloseTo(0.97 ** 2, 10);
     expect(context.kitEffectState.effects).toStrictEqual([]);
@@ -101,7 +93,7 @@ describe(createXiaoKitBehaviour, () => {
     expect.hasAssertions();
     const context = createKitTestContext(createXiaoCombatant(1));
     XIAO_KIT.elementalBurst.onStart?.(context);
-    stepEffects(1, context);
+    stepKitTestEffectsForSeconds(1, context);
 
     expect(context.kitEffectState.effects.some((effect) => effect.kind === "infusion")).toBe(true);
   });
