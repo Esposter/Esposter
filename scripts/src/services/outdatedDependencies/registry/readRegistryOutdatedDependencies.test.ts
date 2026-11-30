@@ -41,7 +41,7 @@ describe(readRegistryOutdatedDependencies, () => {
 
     const { outdatedDependencies } = await readRegistryOutdatedDependencies(entries);
 
-    expect(readLatestVersion).toHaveBeenCalledWith("a", "rc");
+    expect(readLatestVersion).toHaveBeenCalledExactlyOnceWith("a", "rc");
     expect(outdatedDependencies).toStrictEqual([
       { current: "1.0.0-rc.0", dependencyType: "rc", dependents: ["catalog"], latest: "1.0.0-rc.1", packageName: "a" },
     ]);
@@ -57,7 +57,7 @@ describe(readRegistryOutdatedDependencies, () => {
 
     const { outdatedDependencies } = await readRegistryOutdatedDependencies(entries);
 
-    expect(readLatestVersion).toHaveBeenCalledWith("b", "a");
+    expect(readLatestVersion).toHaveBeenCalledExactlyOnceWith("b", "a");
     expect(outdatedDependencies).toStrictEqual([
       { current: "0.0.0", dependencyType: "a", dependents: ["catalog"], latest: "0.0.1", packageName: "a" },
     ]);
