@@ -6,6 +6,7 @@ import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currency } from "#src/models/inventory/Currency";
+import { RARITY_MINOR_AFFIX_GROUPS } from "#src/services/artifact/constants.test";
 import { enhanceCharacterArtifact } from "#src/services/artifact/enhanceCharacterArtifact";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { describe, expect, test } from "vitest";
@@ -21,11 +22,7 @@ describe(enhanceCharacterArtifact, () => {
     baseExperience: 40,
     levelExperiences: [LEVEL_EXPERIENCE, LEVEL_EXPERIENCE, LEVEL_EXPERIENCE],
     maxLevel: 3,
-    minorAffixGroups: [
-      { attribute: Attribute.Attack, values: [1, 2] },
-      { attribute: Attribute.Health, values: [10, 20] },
-      { attribute: Attribute.CriticalRate, values: [3, 4] },
-    ],
+    minorAffixGroups: RARITY_MINOR_AFFIX_GROUPS,
     rarity: RARITY,
   };
   const artifactRarityDataMap = new Map([[RARITY, rarityData]]);

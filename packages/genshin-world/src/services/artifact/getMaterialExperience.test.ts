@@ -9,14 +9,14 @@ describe(getMaterialExperience, () => {
   test("sums each enhancement material's EXP from the game's table, times its count", () => {
     expect.hasAssertions();
 
-    const unction = artifactExpMaterialMap.get(105_002);
-    const essence = artifactExpMaterialMap.get(105_003);
-    assert(unction !== undefined && essence !== undefined);
+    const sanctifyingUnction = artifactExpMaterialMap.get(105_002);
+    const sanctifyingEssence = artifactExpMaterialMap.get(105_003);
+    assert(sanctifyingUnction !== undefined && sanctifyingEssence !== undefined);
     expect(
       getMaterialExperience(artifactExpMaterialMap, [
         { count: 2, id: 105_002 },
         { count: 1, id: 105_003 },
       ]),
-    ).toBe(unction.experience * 2 + essence.experience);
+    ).toBe(sanctifyingUnction.experience * 2 + sanctifyingEssence.experience);
   });
 });

@@ -12,7 +12,7 @@ export const getFodderEnhancement = (
   artifactRarityDataMap: ReadonlyMap<number, ArtifactRarityData>,
 ): { experience: number; mora: number } => {
   if (fodder.isLocked)
-    throw new InvalidOperationError(Operation.Update, "getFodderEnhancement", "a locked artifact is never fodder");
+    throw new InvalidOperationError(Operation.Update, getFodderEnhancement.name, "a locked artifact is never fodder");
   const { baseExperience } = getArtifactRarityData(artifactRarityDataMap, fodder.rarity);
   return { experience: baseExperience + Math.floor(fodder.experience * FODDER_RECOVERY_RATE), mora: baseExperience };
 };

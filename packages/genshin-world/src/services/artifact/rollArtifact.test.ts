@@ -2,6 +2,7 @@ import type { ArtifactRarityData } from "#src/models/artifact/ArtifactRarityData
 
 import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
+import { RARITY_MINOR_AFFIX_GROUPS } from "#src/services/artifact/constants.test";
 import { rollArtifact } from "#src/services/artifact/rollArtifact";
 import { describe, expect, test } from "vitest";
 
@@ -14,11 +15,7 @@ describe(rollArtifact, () => {
     baseExperience: 100,
     levelExperiences: [50, 50],
     maxLevel: 2,
-    minorAffixGroups: [
-      { attribute: Attribute.Attack, values: [1, 2] },
-      { attribute: Attribute.Health, values: [10, 20] },
-      { attribute: Attribute.CriticalRate, values: [3, 4] },
-    ],
+    minorAffixGroups: RARITY_MINOR_AFFIX_GROUPS,
     rarity: RARITY,
   };
   const mainAffixPool = { attributes: [Attribute.Attack], slot: ArtifactSlot.PlumeOfDeath };
