@@ -4,18 +4,18 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4223852 | 4124.9 |
-| genshin-world              | **/*.d.ts                     | 2813568 | 2747.6 |
+| genshin-world              | **/*.js                       | 4224109 | 4125.1 |
+| genshin-world              | **/*.d.ts                     | 2813626 | 2747.7 |
 | @esposter/db               | **/*.js                       |  830259 |  810.8 |
 | genshin-text               | **/*.js                       |  625628 |  611.0 |
 | genshin-engine             | **/*.js                       |  358763 |  350.4 |
 | genshin-interface          | **/*.d.ts                     |  336589 |  328.7 |
-| genshin-world              | index.d.ts                    |  284747 |  278.1 |
-| genshin-world              | style.css                     |  276249 |  269.8 |
+| genshin-world              | index.d.ts                    |  284848 |  278.2 |
+| genshin-world              | style.css                     |  276248 |  269.8 |
 | genshin-interface          | **/*.js                       |  268427 |  262.1 |
-| @esposter/db-schema        | **/*.js                       |  246906 |  241.1 |
+| @esposter/db-schema        | **/*.js                       |  249388 |  243.5 |
 | vue-phaserjs               | **/*.d.ts                     |  240503 |  234.9 |
-| genshin-world              | index.js                      |  234011 |  228.5 |
+| genshin-world              | index.js                      |  234112 |  228.6 |
 | genshin-interface          | style.css                     |  194907 |  190.3 |
 | genshin-engine             | **/*.d.ts                     |  134363 |  131.2 |
 | @esposter/shared           | **/*.js                       |  133198 |  130.1 |
@@ -188,4 +188,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 183 files, 13263212 bytes, 12952.4 KiB, 12.65 MiB
+**Total:** 183 files, 13266210 bytes, 12955.3 KiB, 12.65 MiB
