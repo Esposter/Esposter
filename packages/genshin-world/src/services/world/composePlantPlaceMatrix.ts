@@ -4,8 +4,6 @@ import type { Matrix4 } from "three";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { Vector3 } from "three";
 
-type WindrisePlace = WindrisePlant["places"][number];
-
 const point = new Vector3();
 const scale = new Vector3();
 
@@ -13,7 +11,7 @@ const scale = new Vector3();
 // Turn, and scaled by its own scale times the factor its stand-in's geometry is drawn at
 export const composePlantPlaceMatrix = (
   matrix: Matrix4,
-  { position: { x, z }, rotation, scale: [scaleX = 1, scaleY = 1, scaleZ = 1] }: WindrisePlace,
+  { position: { x, z }, rotation, scale: [scaleX = 1, scaleY = 1, scaleZ = 1] }: WindrisePlant["places"][number],
   getGroundHeight: (x: number, z: number) => number,
   factor: Vector3,
 ): Matrix4 =>

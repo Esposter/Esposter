@@ -1,30 +1,10 @@
-import type { TerrainPieceDomain } from "#src/models/world/TerrainPieceDomain";
+import type { TerrainPiece } from "#src/models/world/TerrainPiece";
 
+import { getTerrainBlendShare } from "#src/services/world/getTerrainBlendShare";
 import { getTerrainPieceBounds } from "#src/services/world/getTerrainPieceBounds";
 import { getTerrainPieceSignedDistance } from "#src/services/world/getTerrainPieceSignedDistance";
+import { getTerrainSeamShare } from "#src/services/world/getTerrainSeamShare";
 import { fileByCell } from "genshin-engine/terrainWorker";
-
-// A piece's share of the ground at a signed distance from its outline, given the share its neighbours take there. The
-// Share is smoothstepped from none a blend's width outside the outline to all of it at the outline, when no neighbour's
-// Band reaches the point, so an outer edge holds the piece's own surface to its outline and blends outward. Where the
-// Neighbours take their full share, it is all of it only a blend's width inside, so a seam's band is centred on
-// The seam. Between, the ramp widens continuously with the neighbours' share, so the height has no step where a
-// Neighbour's band begins
-const getTerrainBlendShare = (signedDistance: number, blendWidth: number, neighbourShare: number): number => {
-  const t = Math.min(Math.max((signedDistance + blendWidth) / (blendWidth * (1 + neighbourShare)), 0), 1);
-  return t * t * (3 - 2 * t);
-};
-
-// The share a piece takes across a seam whose other side is full: the centred band, all of it a blend's width inside
-// And none a blend's width outside. Each piece's share here is what its neighbours take from the point
-const getTerrainSeamShare = (signedDistance: number, blendWidth: number): number =>
-  getTerrainBlendShare(signedDistance, blendWidth, 1);
-
-// A piece of a region's ground: its domain and the surface it is over that domain, its own alone
-export interface TerrainPiece {
-  domain: TerrainPieceDomain;
-  getHeight: (x: number, z: number) => number;
-}
 
 // The height of a region's pieces laid over a base. Inside a piece's domain the ground is that piece's surface alone,
 // And where no piece stands it is the base's. A piece's share is set by `getTerrainBlendShare`: an outer edge no other
@@ -38,20 +18,30 @@ export const createTerrainPiecesHeight = (
   blendWidth: number,
 ): ((x: number, z: number) => number) => {
   const getPieces = fileByCell(pieces, ({ domain }) => getTerrainPieceBounds(domain, blendWidth));
+  // A point reads each piece in its cell at most once, so one slot per piece holds every read a sample makes
+  const signedDistances = new Float64Array(pieces.length);
+  const seamShares = new Float64Array(pieces.length);
   return (x, z) => {
     // Each piece's distance is read once here, and the seam shares are totalled first
     // Then each piece's own is removed from the total, leaving its neighbours' shares
-    const reads = getPieces(x, z).map((piece) => {
-      const signedDistance = getTerrainPieceSignedDistance(piece.domain, x, z);
-      return { piece, seamShare: getTerrainSeamShare(signedDistance, blendWidth), signedDistance };
-    });
+    const cellPieces = getPieces(x, z);
     let seamShareTotal = 0;
-    for (const { seamShare } of reads) seamShareTotal += seamShare;
+    let index = 0;
+    for (const piece of cellPieces) {
+      const signedDistance = getTerrainPieceSignedDistance(piece.domain, x, z);
+      const seamShare = getTerrainSeamShare(signedDistance, blendWidth);
+      signedDistances[index] = signedDistance;
+      seamShares[index] = seamShare;
+      seamShareTotal += seamShare;
+      index++;
+    }
     let share = 0;
     let weighted = 0;
-    for (const { piece, seamShare, signedDistance } of reads) {
-      const neighbourShare = Math.min(Math.max(seamShareTotal - seamShare, 0), 1);
-      const pieceShare = getTerrainBlendShare(signedDistance, blendWidth, neighbourShare);
+    index = 0;
+    for (const piece of cellPieces) {
+      const neighbourShare = Math.min(Math.max(seamShareTotal - (seamShares[index] ?? 0), 0), 1);
+      const pieceShare = getTerrainBlendShare(signedDistances[index] ?? 0, blendWidth, neighbourShare);
+      index++;
       if (pieceShare === 0) continue;
       share += pieceShare;
       weighted += pieceShare * piece.getHeight(x, z);

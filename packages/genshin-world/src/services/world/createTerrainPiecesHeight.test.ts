@@ -1,28 +1,21 @@
-import type { GroundPoint, TerrainBounds } from "genshin-engine";
-
+import { createOutline } from "#src/services/world/createOutline.test";
 import { createTerrainPiecesHeight } from "#src/services/world/createTerrainPiecesHeight";
 import { describe, expect, test } from "vitest";
 
-const createOutline = ({ maxX, maxZ, minX, minZ }: TerrainBounds): GroundPoint[] => [
-  { x: minX, z: minZ },
-  { x: maxX, z: minZ },
-  { x: maxX, z: maxZ },
-  { x: minX, z: maxZ },
-];
 describe(createTerrainPiecesHeight, () => {
   const BASE = 24;
   const BLEND_WIDTH = 6;
+  const SQUARE_BOUNDS = { maxX: 200, maxZ: 200, minX: 0, minZ: 0 };
   const getBase = () => BASE;
 
   test("a point inside one piece's outline is that piece's surface, not the sum of the pieces laid over each other", () => {
     expect.hasAssertions();
 
-    const first = { maxX: 200, maxZ: 200, minX: 0, minZ: 0 };
     const second = { maxX: 350, maxZ: 200, minX: 150, minZ: 0 };
     const getHeight = createTerrainPiecesHeight(
       getBase,
       [
-        { domain: { outline: createOutline(first) }, getHeight: (x) => 50 + 0.1 * x },
+        { domain: { outline: createOutline(SQUARE_BOUNDS) }, getHeight: (x) => 50 + 0.1 * x },
         { domain: { outline: createOutline(second) }, getHeight: () => 250 },
       ],
       BLEND_WIDTH,
@@ -37,7 +30,7 @@ describe(createTerrainPiecesHeight, () => {
 
     const getHeight = createTerrainPiecesHeight(
       getBase,
-      [{ domain: { outline: createOutline({ maxX: 200, maxZ: 200, minX: 0, minZ: 0 }) }, getHeight: () => 50 }],
+      [{ domain: { outline: createOutline(SQUARE_BOUNDS) }, getHeight: () => 50 }],
       BLEND_WIDTH,
     );
 
@@ -53,7 +46,7 @@ describe(createTerrainPiecesHeight, () => {
 
     const getHeight = createTerrainPiecesHeight(
       getBase,
-      [{ domain: { outline: createOutline({ maxX: 200, maxZ: 200, minX: 0, minZ: 0 }) }, getHeight: () => 50 }],
+      [{ domain: { outline: createOutline(SQUARE_BOUNDS) }, getHeight: () => 50 }],
       BLEND_WIDTH,
     );
 
@@ -66,7 +59,7 @@ describe(createTerrainPiecesHeight, () => {
     const getHeight = createTerrainPiecesHeight(
       getBase,
       [
-        { domain: { outline: createOutline({ maxX: 200, maxZ: 200, minX: 0, minZ: 0 }) }, getHeight: () => 50 },
+        { domain: { outline: createOutline(SQUARE_BOUNDS) }, getHeight: () => 50 },
         { domain: { outline: createOutline({ maxX: 400, maxZ: 200, minX: 202, minZ: 0 }) }, getHeight: () => 90 },
       ],
       BLEND_WIDTH,
@@ -81,7 +74,7 @@ describe(createTerrainPiecesHeight, () => {
   test("the height is continuous across the seam of two quarters of one outline", () => {
     expect.hasAssertions();
 
-    const outline = createOutline({ maxX: 200, maxZ: 200, minX: 0, minZ: 0 });
+    const outline = createOutline(SQUARE_BOUNDS);
     const getHeight = createTerrainPiecesHeight(
       getBase,
       [

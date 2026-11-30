@@ -6,6 +6,7 @@ import { gameDataLockKeys } from "#src/services/data/gameDataLockKeys";
 import { readGameData } from "#src/services/data/readGameData";
 import { createWindriseTerrainOptions } from "#src/services/windrise/createWindriseTerrainOptions";
 import { readWindriseData } from "#src/services/windrise/readWindriseData";
+import { createOutline } from "#src/services/world/createOutline.test";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
 import { readCatalogue } from "#src/services/world/readCatalogue";
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
@@ -20,14 +21,6 @@ const laidGrounds = await Promise.all(
     toLaidGround(key, await readGameData(GAME_DATA_LOCAL_BASE_URL, key, regionGroundSchema), regions),
   ),
 );
-
-// A square outline of a piece's area, as the catalogue draws one
-const createSquare = (minX: number, minZ: number, maxX: number, maxZ: number) => [
-  { x: minX, z: minZ },
-  { x: maxX, z: minZ },
-  { x: maxX, z: maxZ },
-  { x: minX, z: maxZ },
-];
 
 describe(createWorldHeight, () => {
   // Four made-up quarters of a disc split at the origin, each with its own base, a hill or two and a feature, one cliff
@@ -86,8 +79,14 @@ describe(createWorldHeight, () => {
     const getGroundHeight = createWorldHeight(
       [{ base: 24, features: [], hills: [] }],
       [
-        { domain: { outline: createSquare(0, 0, 200, 200) }, ground: { base: 50, features: [], hills: [] } },
-        { domain: { outline: createSquare(150, 0, 350, 200) }, ground: { base: 250, features: [], hills: [] } },
+        {
+          domain: { outline: createOutline({ maxX: 200, maxZ: 200, minX: 0, minZ: 0 }) },
+          ground: { base: 50, features: [], hills: [] },
+        },
+        {
+          domain: { outline: createOutline({ maxX: 350, maxZ: 200, minX: 150, minZ: 0 }) },
+          ground: { base: 250, features: [], hills: [] },
+        },
       ],
     );
 
