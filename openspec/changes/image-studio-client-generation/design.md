@@ -92,7 +92,7 @@ One LoRA fills the slots directly, and its strength is the scale input, so movin
 
 A LoRA whose rank exceeds 48, or several whose summed rank does, loses its smallest components in that truncation. The design accepts this loss, and the LoRA panel says so when it happens.
 
-A layer's own rank is bounded at 128. A layer over it is refused, its keys listed as skipped, rather than truncated, and a file none of whose layers fits is refused as not fitting the slots. The truncation's cost grows with the cube of the rank: on the development machine one layer took 0.29 s at rank 128, 1.1 s at 256 and 11.5 s at 512, and a LoRA pays that once for each slot it touches, so a file at 512 would hold the page for minutes. 128 is two and a half times the slot rank and the largest power-of-two bound whose layers combine in under a second. The bound is per layer: several LoRAs that each stay under it can still sum past it on one slot, and that sum is truncated as above, at the same cubic cost.
+A layer's own rank is bounded at 128. A layer over it is refused, its keys listed as skipped, rather than truncated, and a file none of whose layers fits is refused as not fitting the slots. The truncation's cost grows with the cube of the rank: on the development machine one layer took 0.29 s at rank 128, 1.1 s at 256 and 11.5 s at 512, and a LoRA pays that once for each slot it touches, so a file at 512 would hold the page for minutes. 128 is nearly three times the slot rank and the largest power-of-two bound whose layers combine in under a second. The bound is per layer: several LoRAs that each stay under it can still sum past it on one slot, and that sum is truncated as above, at the same cubic cost.
 
 ### The weights
 
