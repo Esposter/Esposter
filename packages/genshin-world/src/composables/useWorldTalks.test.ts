@@ -7,6 +7,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { useWorldTalks } from "#src/composables/useWorldTalks";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { TALK } from "#src/services/dialogue/constants.test";
 import { GCG_OPEN_ADVENTURE_RANK } from "#src/services/gcg/constants";
 import { readGcgLevels } from "#src/services/gcg/readGcgLevels";
 import { GCG_TUTORIAL_QUEST_ID } from "#src/services/quest/constants";
@@ -99,7 +100,7 @@ describe(useWorldTalks, () => {
 
     const closeScreen = vi.fn<() => void>();
     const questEvents: QuestEvent[] = [];
-    const standingTalks: Talk[] = [{ id: TALK_ID, lines: [], npcIds: [], startLineId: "" }];
+    const standingTalks: Talk[] = [{ ...TALK, id: TALK_ID, npcIds: [] }];
     const talks = useSeatedTalks(1, { closeScreen, standingTalks });
     const worldSessionStore = useWorldSessionStore();
     worldSessionStore.events.on("questEvent", (questEvent) => {
