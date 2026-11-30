@@ -26,9 +26,9 @@ const stubHostedFiles = (hostedFiles: Record<string, string>) => {
 describe(createCharacterPackReader, () => {
   const gameDataBaseUrl = "http://a.test";
   const sha256 = "0".repeat(64);
-  const modelUrl = `http://a.test/characterPacks/1/folder/model.pmx?sha256=${sha256}`;
-  const textureUrl = `http://a.test/characterPacks/1/folder/tex.png?sha256=${sha256}`;
-  const termsUrl = `http://a.test/characterPacks/1/terms.txt?sha256=${sha256}`;
+  const modelUrl = `${gameDataBaseUrl}/characterPacks/1/folder/model.pmx?sha256=${sha256}`;
+  const textureUrl = `${gameDataBaseUrl}/characterPacks/1/folder/tex.png?sha256=${sha256}`;
+  const termsUrl = `${gameDataBaseUrl}/characterPacks/1/terms.txt?sha256=${sha256}`;
   const modelText = "model";
   const textureText = "texture";
   const termsText = "terms";

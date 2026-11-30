@@ -3,7 +3,7 @@ import { Group, SkinnedMesh } from "three";
 import { describe, expect, test } from "vitest";
 
 describe(createSkinnedMeshFinder, () => {
-  test("finds a skinned mesh a model attaches to the body after the first look", () => {
+  test("finds a skinned mesh the body takes directly after the first look", () => {
     expect.hasAssertions();
 
     const body = new Group();
@@ -46,16 +46,18 @@ describe(createSkinnedMeshFinder, () => {
     expect(skinnedMeshFinder.find()).toBeUndefined();
   });
 
-  test("finds none once the model is taken away from the body", () => {
+  test("finds none once the model holding a skinned mesh is taken away from the body", () => {
     expect.hasAssertions();
 
     const body = new Group();
+    const model = new Group();
     const skinnedMesh = new SkinnedMesh();
-    body.add(skinnedMesh);
+    model.add(skinnedMesh);
+    body.add(model);
     const skinnedMeshFinder = createSkinnedMeshFinder(body);
     expect(skinnedMeshFinder.find()).toBe(skinnedMesh);
 
-    body.remove(skinnedMesh);
+    body.remove(model);
     expect(skinnedMeshFinder.find()).toBeUndefined();
   });
 });

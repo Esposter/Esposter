@@ -1,30 +1,15 @@
-import type { Character } from "#src/models/character/Character";
 import type { CharacterAscensionPhase } from "#src/models/character/CharacterAscensionPhase";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
-import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currency } from "#src/models/inventory/Currency";
 import { ascendCharacter } from "#src/services/character/ascendCharacter";
+import { createTestCharacter } from "#src/services/character/createTestCharacter.test";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 describe(ascendCharacter, () => {
-  const CHARACTER: Character = {
-    artifacts: [],
-    ascension: 0,
-    constellationCount: 0,
-    friendshipExp: 0,
-    id: 1,
-    level: 20,
-    stellaFortunaCount: 0,
-    talentLevels: {
-      [CombatTalent.ElementalBurst]: 1,
-      [CombatTalent.ElementalSkill]: 1,
-      [CombatTalent.NormalAttack]: 1,
-    },
-    weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 },
-  };
+  const CHARACTER = createTestCharacter({ level: 20 });
   const PHASES: CharacterAscensionPhase[] = [
     { attributeLines: [], coinCost: 0, costItems: [], maxLevel: 20, requiredPlayerLevel: 0 },
     {
