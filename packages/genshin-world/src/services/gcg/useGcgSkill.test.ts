@@ -1,5 +1,3 @@
-import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
-import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
@@ -8,6 +6,7 @@ import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { MINTY_MEAT_ROLLS_ID, PYRO_SCORPION_ID, SWEEPING_TIME_ID } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { mintyMeatRolls } from "#src/services/gcg/cards/mintyMeatRolls";
 import { BURNING_ASSAULT_SKILL, pyroScorpion } from "#src/services/gcg/cards/spiritOfOmenPyroScorpion";
 import { sweepingTime } from "#src/services/gcg/cards/sweepingTime";
@@ -16,25 +15,6 @@ import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
 import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
-
-const createSideState = (character: GcgCharacterState, dice: Element[]): GcgSideState => ({
-  activeIndex: 0,
-  cards: [],
-  characters: [character],
-  deckCardIds: [],
-  dice,
-  drawPile: [],
-  hand: [],
-  hasDeclaredEnd: false,
-  hasPrepared: true,
-  hasRolled: true,
-  isReplacementPending: false,
-  onstages: [],
-  summons: [],
-  supports: [],
-  usedCardIds: [],
-  usedSkillIds: [],
-});
 
 const createPyroCharacter = (skills: GcgSkill[]) =>
   createGcgCharacterState({ character: { descriptionTextId: 1002, element: Element.Pyro, nameTextId: 1001, skills } });
@@ -60,8 +40,8 @@ describe(useGcgSkill, () => {
   test("should pay the skill's dice, gain its energy, and pass the turn to the other side", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState(createPyroCharacter([normalAttack]), [Element.Pyro, Element.Hydro]);
-    const duel = createDuel([attacker, createSideState(createPyroCharacter([]), [])]);
+    const attacker = createSideState([createPyroCharacter([normalAttack])], [Element.Pyro, Element.Hydro]);
+    const duel = createDuel([attacker, createSideState([createPyroCharacter([])], [])]);
     const result = useGcgSkill(duel, 0, NORMAL_ATTACK_ID, [0]);
 
     expect({
@@ -77,8 +57,8 @@ describe(useGcgSkill, () => {
 
     const character = createPyroCharacter([normalAttack]);
     character.isFrozen = true;
-    const attacker = createSideState(character, [Element.Pyro]);
-    const duel = createDuel([attacker, createSideState(createPyroCharacter([]), [])]);
+    const attacker = createSideState([character], [Element.Pyro]);
+    const duel = createDuel([attacker, createSideState([createPyroCharacter([])], [])]);
 
     expect({ dice: attacker.dice, result: useGcgSkill(duel, 0, NORMAL_ATTACK_ID, [0]) }).toStrictEqual({
       dice: [Element.Pyro],
@@ -91,8 +71,8 @@ describe(useGcgSkill, () => {
 
     const character = createPyroCharacter([burst]);
     character.energy = 1;
-    const attacker = createSideState(character, []);
-    const duel = createDuel([attacker, createSideState(createPyroCharacter([]), [])]);
+    const attacker = createSideState([character], []);
+    const duel = createDuel([attacker, createSideState([createPyroCharacter([])], [])]);
 
     expect(useGcgSkill(duel, 0, BURST_ID, [])).toBe(GcgActionResult.EnergyShort);
   });
@@ -104,8 +84,8 @@ describe(useGcgSkill, () => {
     const active = createPyroCharacter([unalignedAttack]);
     const minty = createGcgZoneCard(MINTY_MEAT_ROLLS_ID, mintyMeatRolls);
     const standby = { ...createPyroCharacter([]), statuses: [minty] };
-    const attacker = { ...createSideState(active, [Element.Pyro]), characters: [active, standby] };
-    const duel = createDuel([attacker, createSideState(createPyroCharacter([]), [])]);
+    const attacker = { ...createSideState([active], [Element.Pyro]), characters: [active, standby] };
+    const duel = createDuel([attacker, createSideState([createPyroCharacter([])], [])]);
     const usagesBefore = minty.usages;
 
     const result = useGcgSkill(duel, 0, NORMAL_ATTACK_ID, [0]);
@@ -127,8 +107,8 @@ describe(useGcgSkill, () => {
     const active = createPyroCharacter([geoAttack]);
     const sweeping = createGcgZoneCard(SWEEPING_TIME_ID, sweepingTime);
     const standby = { ...createPyroCharacter([]), statuses: [sweeping] };
-    const attacker = { ...createSideState(active, [Element.Geo]), characters: [active, standby] };
-    const duel = createDuel([attacker, createSideState(createPyroCharacter([]), [])]);
+    const attacker = { ...createSideState([active], [Element.Geo]), characters: [active, standby] };
+    const duel = createDuel([attacker, createSideState([createPyroCharacter([])], [])]);
 
     const result = useGcgSkill(duel, 0, NORMAL_ATTACK_ID, [0]);
 
@@ -144,8 +124,8 @@ describe(useGcgSkill, () => {
 
     const character = createPyroCharacter([]);
     character.equipments = [createGcgZoneCard(PYRO_SCORPION_ID, pyroScorpion)];
-    const attacker = createSideState(character, [Element.Pyro, Element.Pyro]);
-    const defender = createSideState(createPyroCharacter([]), []);
+    const attacker = createSideState([character], [Element.Pyro, Element.Pyro]);
+    const defender = createSideState([createPyroCharacter([])], []);
     const duel = createDuel([attacker, defender]);
 
     const result = useGcgSkill(duel, 0, BURNING_ASSAULT_SKILL.id, [0, 1]);

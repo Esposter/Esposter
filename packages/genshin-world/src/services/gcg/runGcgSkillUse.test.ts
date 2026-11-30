@@ -1,30 +1,40 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
-import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
-import type { GcgRule } from "#src/models/gcg/GcgRule";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
-import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { XIAO_ID, YAKSHAS_MASK_ID } from "#src/services/gcg/cards/constants";
+import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
-import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
 import { yakshasMask } from "#src/services/gcg/cards/yakshasMask";
 import { GCG_ROUND_LIMIT } from "#src/services/gcg/constants";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
 import { endGcgRound } from "#src/services/gcg/endGcgRound";
 import { openGcgDuel } from "#src/services/gcg/openGcgDuel.test";
-import { readGcgStandardRule } from "#src/services/gcg/readGcgStandardRule";
 import { runGcgSkillUse } from "#src/services/gcg/runGcgSkillUse";
 import { switchGcgActiveCharacter } from "#src/services/gcg/switchGcgActiveCharacter";
 import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { takeOne } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
+// The duel of the skill tests that price no reaction: the rule draws two cards and holds ten, with no reactions
+const createDuelWithoutReactions = (
+  sides: [GcgSideState, GcgSideState] = [
+    createSideState([createGcgCharacterState()]),
+    createSideState([createGcgCharacterState()]),
+  ],
+): GcgDuel => ({ ...createDuel(sides), rule: { drawCount: 2, handCardLimit: 10, reactions: [] } });
+
+const createMaskedXiao = () =>
+  createGcgCharacterState({ character: { id: XIAO_ID }, statuses: [createGcgZoneCard(YAKSHAS_MASK_ID, yakshasMask)] });
+
+// Xiao with Yaksha's Mask: a Physical hit of 2 is dealt as 3 Anemo, and a Plunging Attack's hit 2 more
+const readHp = (duel: GcgDuel) => takeOne(duel.sides, 1).characters.map(({ hp }) => hp);
 
 describe(runGcgSkillUse, () => {
   const SEED = 9;
@@ -35,6 +45,30 @@ describe(runGcgSkillUse, () => {
   const DILUC_INDEX = 0;
   // Diluc at 10 HP, less the skill's 3 Pyro DMG and no more: the Pyronado it creates hears only the skills after it
   const DILUC_HP_AFTER_PYRONADO = 7;
+  const SKILL_ID = 990_101;
+  const SUPPORT_ID = 990_201;
+  const DAMAGE_SKILL: GcgSkill = {
+    costs: [],
+    effect: "Effect_Damage_Fire_2",
+    energyGain: 0,
+    id: SKILL_ID,
+    kind: GcgSkillKind.ElementalSkill,
+  };
+  const CHONGYUN_ID = 1104;
+  const KABUKI: GcgSkill = {
+    costs: [],
+    effect: "Effect_Damage_Physic_2",
+    energyGain: 1,
+    id: 11_051,
+    kind: GcgSkillKind.NormalAttack,
+  };
+  const ELEMENTAL_SKILL: GcgSkill = {
+    costs: [],
+    effect: "Effect_Damage_Physic_2",
+    energyGain: 1,
+    id: 11_052,
+    kind: GcgSkillKind.ElementalSkill,
+  };
 
   // A duel of the Oceanid deck against the tutorial deck, both sides prepared and rolled.
   // The first side holds the given dice.
@@ -43,6 +77,10 @@ describe(runGcgSkillUse, () => {
     takeOne(duel.sides, 0).dice = dice;
     return duel;
   };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
   test("should not make the Pyronado a skill creates deal its own damage on the same use", async () => {
     expect.hasAssertions();
@@ -58,57 +96,6 @@ describe(runGcgSkillUse, () => {
       result,
     }).toStrictEqual({ defenderHp: DILUC_HP_AFTER_PYRONADO, onstages: [113_022], result: GcgActionResult.Done });
   });
-});
-
-const createSide = (characters: GcgCharacterState[] = [createGcgCharacterState()], activeIndex = 0): GcgSideState => ({
-  activeIndex,
-  cards: [],
-  characters,
-  deckCardIds: [],
-  dice: [],
-  drawPile: [],
-  hand: [],
-  hasDeclaredEnd: false,
-  hasPrepared: true,
-  hasRolled: true,
-  isReplacementPending: false,
-  onstages: [],
-  summons: [],
-  supports: [],
-  usedCardIds: [],
-  usedSkillIds: [],
-});
-
-const createDuel = (
-  sides: [GcgSideState, GcgSideState] = [createSide(), createSide()],
-  rule: GcgRule = { drawCount: 2, handCardLimit: 10, reactions: [] },
-): GcgDuel => ({
-  actingSideIndex: 0,
-  cardModules: GcgCardIdModuleMap,
-  firstSideIndex: 0,
-  nextFirstSideIndex: 0,
-  phase: GcgPhase.Action,
-  random: () => 0,
-  round: 1,
-  rule,
-  sides,
-  skillModules: GcgEffectNameSkillModuleMap,
-});
-
-describe(runGcgSkillUse, () => {
-  const SKILL_ID = 990_101;
-  const SUPPORT_ID = 990_201;
-  const DAMAGE_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Fire_2",
-    energyGain: 0,
-    id: SKILL_ID,
-    kind: GcgSkillKind.ElementalSkill,
-  };
-
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
 
   test("should let a card on the opposing side hear the skill, with its own side in the context", () => {
     expect.hasAssertions();
@@ -116,7 +103,7 @@ describe(runGcgSkillUse, () => {
     vi.spyOn(GcgCardIdModuleMap, "get").mockImplementation((cardId) =>
       cardId === SUPPORT_ID ? { onAnySkillUsed } : undefined,
     );
-    const duel = createDuel();
+    const duel = createDuelWithoutReactions();
     const supportZoneCard = { cardId: SUPPORT_ID, counter: 0, rounds: 0, usages: 0 };
     takeOne(duel.sides, 1).supports.push(supportZoneCard);
 
@@ -141,48 +128,20 @@ describe(runGcgSkillUse, () => {
           }
         : undefined,
     );
-    const duel = createDuel();
+    const duel = createDuelWithoutReactions();
     takeOne(duel.sides, 1).supports.push({ cardId: SUPPORT_ID, counter: 0, rounds: 0, usages: 1 });
 
     expect(runGcgSkillUse({ duel, sideIndex: 0 }, DAMAGE_SKILL)).toBe(true);
     expect(takeOne(duel.sides, 1).supports).toStrictEqual([]);
   });
-});
-
-const PLUNGE_RULE = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
-const createMaskedXiao = () =>
-  createGcgCharacterState({ character: { id: XIAO_ID }, statuses: [createGcgZoneCard(YAKSHAS_MASK_ID, yakshasMask)] });
-
-// Xiao with Yaksha's Mask: a Physical hit of 2 is dealt as 3 Anemo, and a Plunging Attack's hit 2 more
-const readHp = (duel: GcgDuel) => takeOne(duel.sides, 1).characters.map(({ hp }) => hp);
-
-describe(runGcgSkillUse, () => {
-  const CHONGYUN_ID = 1104;
-  const KABUKI: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Physic_2",
-    energyGain: 1,
-    id: 11_051,
-    kind: GcgSkillKind.NormalAttack,
-  };
-  const ELEMENTAL_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Physic_2",
-    energyGain: 1,
-    id: 11_052,
-    kind: GcgSkillKind.ElementalSkill,
-  };
 
   test("a Normal Attack by a character switched in this Round is a Plunging Attack, which the mask adds 2 DMG to", () => {
     expect.hasAssertions();
 
-    const duel = createDuel(
-      [
-        createSide([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
-        createSide([createGcgCharacterState({ character: { id: 1202 } })]),
-      ],
-      PLUNGE_RULE,
-    );
+    const duel = createDuel([
+      createSideState([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
+      createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
+    ]);
 
     switchGcgActiveCharacter(duel, 0, 1);
     runGcgSkillUse({ duel, sideIndex: 0 }, KABUKI);
@@ -193,13 +152,11 @@ describe(runGcgSkillUse, () => {
   test("a Normal Attack by a character who was not switched in is no Plunging Attack", () => {
     expect.hasAssertions();
 
-    const duel = createDuel(
-      [
-        createSide([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()], 1),
-        createSide([createGcgCharacterState({ character: { id: 1202 } })]),
-      ],
-      PLUNGE_RULE,
-    );
+    const duel = createDuel([
+      createSideState([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
+      createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
+    ]);
+    takeOne(duel.sides, 0).activeIndex = 1;
 
     runGcgSkillUse({ duel, sideIndex: 0 }, KABUKI);
 
@@ -209,13 +166,10 @@ describe(runGcgSkillUse, () => {
   test("the first skill after a switch spends the switch, so a Normal Attack after an Elemental Skill is no Plunging Attack", () => {
     expect.hasAssertions();
 
-    const duel = createDuel(
-      [
-        createSide([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
-        createSide([createGcgCharacterState({ character: { id: 1202 } })]),
-      ],
-      PLUNGE_RULE,
-    );
+    const duel = createDuel([
+      createSideState([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
+      createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
+    ]);
 
     switchGcgActiveCharacter(duel, 0, 1);
     runGcgSkillUse({ duel, sideIndex: 0 }, ELEMENTAL_SKILL);
@@ -227,17 +181,14 @@ describe(runGcgSkillUse, () => {
   test("a switch's arming ends with the Round, so the next Round's first Normal Attack is no Plunging Attack", () => {
     expect.hasAssertions();
 
-    const duel = createDuel(
-      [
-        createSide([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
-        createSide([createGcgCharacterState({ character: { id: 1202 } })]),
-      ],
-      PLUNGE_RULE,
-    );
+    const duel = createDuel([
+      createSideState([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
+      createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
+    ]);
 
     switchGcgActiveCharacter(duel, 0, 1);
     duel.round = GCG_ROUND_LIMIT;
-    endGcgRound(duel, PLUNGE_RULE);
+    endGcgRound(duel, duel.rule);
 
     expect(takeOne(takeOne(duel.sides, 0).characters, 1).isSwitchedIn).toBe(false);
   });

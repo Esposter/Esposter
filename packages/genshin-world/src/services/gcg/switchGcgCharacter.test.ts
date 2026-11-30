@@ -1,21 +1,15 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { Element } from "#src/models/shared/Element";
 import { DAWN_WINERY_ID, ICICLE_ID, LEAVE_IT_TO_ME_ID } from "#src/services/gcg/cards/constants";
 import { dawnWinery } from "#src/services/gcg/cards/dawnWinery";
 import { icicle } from "#src/services/gcg/cards/icicle";
 import { leaveItToMe } from "#src/services/gcg/cards/leaveItToMe";
-import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
-import { prepareGcgSide } from "#src/services/gcg/prepareGcgSide";
-import { readGcgDeck } from "#src/services/gcg/readGcgDeck";
-import { readGcgStandardRule } from "#src/services/gcg/readGcgStandardRule";
-import { rerollGcgDice } from "#src/services/gcg/rerollGcgDice";
+import { openGcgDuel } from "#src/services/gcg/openGcgDuel.test";
 import { switchGcgCharacter } from "#src/services/gcg/switchGcgCharacter";
 import { takeOne } from "@esposter/shared";
-import { createSeededRandom } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 describe(switchGcgCharacter, () => {
@@ -27,11 +21,7 @@ describe(switchGcgCharacter, () => {
   // A duel of two copies of the player's deck, both sides prepared and rolled.
   // The first side to act holds the given dice.
   const openDuel = async (dice: Element[]): Promise<GcgDuel> => {
-    const random = createSeededRandom(SEED);
-    const deck = await readGcgDeck(GAME_DATA_LOCAL_BASE_URL, PLAYER_DECK_ID);
-    const duel = createGcgDuel([deck, deck], random, await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL));
-    for (const sideIndex of [0, 1]) prepareGcgSide(duel, sideIndex, [], 0);
-    for (const sideIndex of [0, 1]) rerollGcgDice(duel, sideIndex, []);
+    const duel = await openGcgDuel([PLAYER_DECK_ID, PLAYER_DECK_ID], SEED);
     takeOne(duel.sides, 0).dice = dice;
     return duel;
   };
