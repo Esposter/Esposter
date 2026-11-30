@@ -5,7 +5,7 @@ import type { MailEntry } from "#src/models/mail/MailEntry";
 import type { MailSave } from "#src/models/mail/MailSave";
 import type { GameText } from "genshin-text";
 
-import MailScreenConfirm from "#src/components/Mail/Screen/Confirm/Index.vue";
+import MailScreenDeleteRead from "#src/components/Mail/Screen/DeleteRead/Index.vue";
 import MailScreenDetail from "#src/components/Mail/Screen/Detail/Index.vue";
 import MailScreenEntry from "#src/components/Mail/Screen/Entry/Index.vue";
 import { MailMark } from "#src/models/mail/MailMark";
@@ -64,8 +64,6 @@ const selectedMail = ref<MailSave>();
 const getEntryKey = ({ mail }: MailEntry): string => [mail.id, mail.deliveredAt].join(ID_SEPARATOR);
 const checkIsSelected = (mail: MailSave): boolean =>
   selectedMail.value !== undefined && checkIsSameHeldMail(mail, selectedMail.value);
-// Delete Read asks first, and the screen's owner hears of it only once the player confirms
-const isConfirmingDeleteRead = ref(false);
 // Delete on a Gift Mail Box mail asks first, the same way, and closes when the player picks another mail or tab
 const isConfirmingDeleteGift = ref(false);
 // The Mailbox tab lists the mails outside the Gift Mail Box, and the Gift Mail Box tab the mails inside it
@@ -163,20 +161,7 @@ const selectTab = (isGift: boolean) => {
       <p class="empty-title">{{ gameText[GameTextKey.MailNoMail] }}</p>
       <p>{{ gameText[GameTextKey.MailNoMailDescription] }}</p>
     </div>
-    <MailScreenConfirm
-      v-if="isConfirmingDeleteRead"
-      aria-modal="true"
-      :aria-label="gameText[GameTextKey.MailDeleteRead]"
-      :cancel-label="gameText[GameTextKey.Cancel]"
-      :confirm-label="gameText[GameTextKey.Confirm]"
-      :text="gameText[GameTextKey.MailDeleteReadConfirm]"
-      title=""
-      @cancel="isConfirmingDeleteRead = false"
-      @confirm="() => {
-        isConfirmingDeleteRead = false;
-        emit('deleteRead');
-      }"
-    />
+    <MailScreenDeleteRead :game-text :has-deletable-mail @delete-read="emit('deleteRead')" />
     <MailScreenDetail
       v-if="selectedEntry"
       v-model:is-confirming-delete-gift="isConfirmingDeleteGift"
@@ -201,18 +186,6 @@ const selectTab = (isGift: boolean) => {
         <path :d="MailMarkPathMap[MailMark.ClaimAllArrow]" />
       </svg>
       {{ gameText[GameTextKey.MailClaimAll] }}
-    </GameButton>
-    <GameButton
-      class="delete-read pill-disc"
-      :disabled="!hasDeletableMail"
-      :kind="GameButtonKind.Pill"
-      tip=""
-      @click="isConfirmingDeleteRead = true"
-    >
-      <svg class="mark mark-trash" viewBox="0 0 22 28" aria-hidden="true">
-        <path :d="MailMarkPathMap[MailMark.Trash]" />
-      </svg>
-      {{ gameText[GameTextKey.MailDeleteRead] }}
     </GameButton>
   </GameScreen>
 </template>
@@ -290,15 +263,6 @@ const selectTab = (isGift: boolean) => {
   width: calc(var(--unit) * 24);
   height: calc(var(--unit) * 26);
   fill: rgb(225 194 66);
-}
-
-.mark-trash {
-  z-index: 1;
-  top: calc(var(--unit) * 14);
-  left: calc(var(--unit) * 18);
-  width: calc(var(--unit) * 22);
-  height: calc(var(--unit) * 28);
-  fill: rgb(212 89 98);
 }
 
 .mailbox-tab,
@@ -380,20 +344,11 @@ const selectTab = (isGift: boolean) => {
   font-weight: 600;
 }
 
-.mail-screen .claim-all,
-.mail-screen .delete-read {
-  top: calc(var(--unit) * 996);
-  width: calc(var(--unit) * 215);
-}
-
 .mail-screen .claim-all {
+  top: calc(var(--unit) * 996);
   left: calc(var(--unit) * 106);
+  width: calc(var(--unit) * 215);
   padding-left: calc(var(--unit) * 63);
-}
-
-.mail-screen .delete-read {
-  left: calc(var(--unit) * 352);
-  padding-left: calc(var(--unit) * 50);
 }
 </style>
 

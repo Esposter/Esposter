@@ -15,7 +15,6 @@ interface Props {
 const metres = defineModel<number>("metres", { required: true });
 defineProps<Props>();
 const zoomTrack = useTemplateRef("zoomTrack");
-const zoomThumbY = computed(() => MAP_ZOOM_TRACK_TOP + computeZoomShare(metres.value) * MAP_ZOOM_TRACK_HEIGHT);
 // Whether the slider is being dragged. It is not drawn, so it is a plain variable rather than state
 let isSlidingZoom = false;
 const setZoomAtPointer = (clientY: number) => {
@@ -54,7 +53,7 @@ const onZoomPointerUp = () => {
     <path class="zoom-sign" d="M 28 20 V 36 M 20 28 H 36" />
     <path class="zoom-stop" d="M 28 241.5 L 39.5 253 L 28 264.5 L 16.5 253 Z" />
     <path class="zoom-sign" d="M 20 253 H 36" />
-    <g :transform="`translate(28 ${zoomThumbY})`">
+    <g :transform="`translate(28 ${MAP_ZOOM_TRACK_TOP + computeZoomShare(metres) * MAP_ZOOM_TRACK_HEIGHT})`">
       <path class="zoom-thumb" d="M 0 -12.5 L 12.5 0 L 0 12.5 L -12.5 0 Z" />
       <path class="zoom-star" d="M 0 -6 Q 0.9 -0.9 6 0 Q 0.9 0.9 0 6 Q -0.9 0.9 -6 0 Q -0.9 -0.9 0 -6 Z" />
     </g>

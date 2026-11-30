@@ -13,15 +13,11 @@ interface Props {
   markRadius: number;
 }
 
-const { landmark, markRadius } = defineProps<Props>();
+const { landmark } = defineProps<Props>();
 const emit = defineEmits<{ select: [] }>();
 // A class with a traced pin is drawn as that pin, its box's centre on the landmark's place and its pixels at the mark's
 // Scale
 const pinPath = computed(() => MapPinPathMap[landmark.kind]);
-const pinTransform = computed(
-  () =>
-    `translate(${landmark.position.x} ${landmark.position.z}) scale(${markRadius / MAP_MARK_RADIUS_PIXELS}) translate(${-MAP_PIN_CENTRE.x} ${-MAP_PIN_CENTRE.y})`,
-);
 </script>
 
 <template>
@@ -30,7 +26,9 @@ const pinTransform = computed(
     :class="['mark', 'mark-pin', { 'mark-statue': landmark.kind === LandmarkKind.StatueOfTheSeven }]"
     fill-rule="evenodd"
     :d="pinPath"
-    :transform="pinTransform"
+    :transform="
+      `translate(${landmark.position.x} ${landmark.position.z}) scale(${markRadius / MAP_MARK_RADIUS_PIXELS}) translate(${-MAP_PIN_CENTRE.x} ${-MAP_PIN_CENTRE.y})`
+    "
     @click="emit('select')"
   />
   <circle
