@@ -1,7 +1,7 @@
 import { Element } from "#src/models/shared/Element";
 import { WeatherKind } from "genshin-engine";
 
-// The most dishes one batch of Auto Cook makes at once, and the most units of one processing a queue holds
+// The most dishes one batch of Auto Cook makes at once
 export const COOKING_BATCH_LIMIT = 99;
 // The milliseconds between two collects while the processing screen is open, each moving the units done by now into the
 // Bag
@@ -10,7 +10,7 @@ export const PROCESSING_COLLECT_INTERVAL_MS = 1000;
 export const PERCENT_TOTAL = 100;
 // The one character the game refuses to cook at all, so no dish is made with her
 export const RAIDEN_SHOGUN_AVATAR_ID = 10000052;
-// Pyro lights a campfire, and the other elements, and rain in the open, put it out
+// Pyro lights a campfire, Anemo, Cryo, Electro, Geo and Hydro put it out, and so do rain and thunderstorms in the open
 export const CAMPFIRE_LIGHTING_ELEMENT = Element.Pyro;
 export const CAMPFIRE_PUTTING_OUT_ELEMENTS: Element[] = [
   Element.Anemo,
@@ -31,6 +31,6 @@ export const COOKING_STOVE_INTERACTABLE_ID = "cookingStove";
 // The stove's second row, which opens its processing screen beside the cooking one
 export const COOKING_PROCESSING_INTERACTABLE_ID = "cookingProcessing";
 // Provisional: the seconds the pointer takes to cross the indicator's bar from one end to the other, measured off one
-// PC clip of the cooking screen from February 2026 and extrapolated from partial sweeps.
-// Whether it swings back or loops is not yet seen
+// PC clip of the cooking screen from February 2026 and extrapolated from partial sweeps, the Cooking pointer sweep item
+// Of the genshin roadmap settles it, and whether it swings back or loops is not yet seen
 export const COOKING_POINTER_SWEEP_SECONDS = 3;

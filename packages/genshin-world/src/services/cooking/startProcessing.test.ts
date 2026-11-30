@@ -1,19 +1,9 @@
 import type { ProcessingRecipe } from "#src/models/cooking/ProcessingRecipe";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
+import { createMaterialDefinition } from "#src/services/cooking/createMaterialDefinition.test";
 import { startProcessing } from "#src/services/cooking/startProcessing";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
-
-const createDefinition = (id: number): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit: 99,
-});
 
 describe(startProcessing, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
@@ -31,7 +21,7 @@ describe(startProcessing, () => {
     result: { count: 1, id: 110_001 },
   };
   const createInventory = (ingredientCount: number) => ({
-    items: [{ definition: createDefinition(INGREDIENT_ID), id: 1, quantity: ingredientCount }],
+    items: [{ definition: createMaterialDefinition(INGREDIENT_ID), id: 1, quantity: ingredientCount }],
     nextId: 2,
     quickSwapItemIds: [],
   });

@@ -1,36 +1,16 @@
-import type { ProcessingRecipe } from "#src/models/cooking/ProcessingRecipe";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
-
 import { collectProcessing } from "#src/services/cooking/collectProcessing";
+import { createMaterialDefinition } from "#src/services/cooking/createMaterialDefinition.test";
+import { createProcessingRecipe } from "#src/services/cooking/createProcessingRecipe.test";
 import { EMPTY_INVENTORY } from "#src/services/inventory/constants";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { itemRooms } from "#src/store/itemRooms.fixture";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
-
-const createDefinition = (id: number, stackLimit = 99): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit,
-});
 
 describe(collectProcessing, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const UNIT_SECONDS = 60;
   const RESULT_ID = 110_001;
-  const recipe: ProcessingRecipe = {
-    costTime: UNIT_SECONDS,
-    id: 1001,
-    ingredients: [{ count: 2, id: 100_017 }],
-    isDefaultUnlocked: true,
-    nameTextId: "1",
-    queueSize: 99,
-    rankLevel: 1,
-    result: { count: 1, id: RESULT_ID },
-  };
+  const recipe = createProcessingRecipe();
 
   test("should take in the units done by now and leave the rest queued from where they stopped", () => {
     expect.hasAssertions();
@@ -42,7 +22,7 @@ describe(collectProcessing, () => {
         inventory: EMPTY_INVENTORY,
         itemRooms,
         now: EPOCH.add({ seconds: 2 * UNIT_SECONDS + UNIT_SECONDS / 2 }),
-        resultDefinition: createDefinition(RESULT_ID),
+        resultDefinition: createMaterialDefinition(RESULT_ID),
       },
     );
 
@@ -59,7 +39,7 @@ describe(collectProcessing, () => {
       inventory: EMPTY_INVENTORY,
       itemRooms,
       now: EPOCH.add({ seconds: UNIT_SECONDS - 1 }),
-      resultDefinition: createDefinition(RESULT_ID),
+      resultDefinition: createMaterialDefinition(RESULT_ID),
     });
 
     expect(result).toStrictEqual({ inventory: EMPTY_INVENTORY, job });
@@ -75,7 +55,7 @@ describe(collectProcessing, () => {
         inventory: EMPTY_INVENTORY,
         itemRooms,
         now: EPOCH.add({ seconds: UNIT_SECONDS }),
-        resultDefinition: createDefinition(RESULT_ID),
+        resultDefinition: createMaterialDefinition(RESULT_ID),
       },
     );
 
@@ -87,7 +67,7 @@ describe(collectProcessing, () => {
     expect.hasAssertions();
 
     const fullInventory = {
-      items: [{ definition: createDefinition(RESULT_ID, 1), id: 1, quantity: 1 }],
+      items: [{ definition: createMaterialDefinition(RESULT_ID, 1), id: 1, quantity: 1 }],
       nextId: 2,
       quickSwapItemIds: [],
     };
@@ -96,7 +76,7 @@ describe(collectProcessing, () => {
       inventory: fullInventory,
       itemRooms,
       now: EPOCH.add({ seconds: UNIT_SECONDS }),
-      resultDefinition: createDefinition(RESULT_ID, 1),
+      resultDefinition: createMaterialDefinition(RESULT_ID, 1),
     });
 
     expect(result).toStrictEqual({ inventory: fullInventory, job });
@@ -105,7 +85,7 @@ describe(collectProcessing, () => {
   test("should take in the done units the bag has room for and hold the first it has none for with those behind it", () => {
     expect.hasAssertions();
 
-    const definition = createDefinition(RESULT_ID, 3);
+    const definition = createMaterialDefinition(RESULT_ID, 3);
     const result = collectProcessing(
       recipe,
       { count: 3, startedAt: EPOCH },

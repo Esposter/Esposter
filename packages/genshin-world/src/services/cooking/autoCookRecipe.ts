@@ -6,8 +6,7 @@ import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoom
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { CookingQuality } from "#src/models/cooking/CookingQuality";
-import { checkCanCookWith } from "#src/services/cooking/checkCanCookWith";
-import { checkIsCookingRecipeOpen } from "#src/services/cooking/checkIsCookingRecipeOpen";
+import { checkCanAutoCook } from "#src/services/cooking/checkCanAutoCook";
 import { computeCookableCount } from "#src/services/cooking/computeCookableCount";
 import { pickDishItemId } from "#src/services/cooking/pickDishItemId";
 import { rollCookingTalentExtra } from "#src/services/cooking/rollCookingTalentExtra";
@@ -39,13 +38,7 @@ export const autoCookRecipe = (
   },
 ): Inventory | undefined => {
   const count = computeCookableCount(recipe, inventory);
-  if (
-    !checkIsCookingRecipeOpen(recipe, progress) ||
-    !checkCanCookWith(avatarId) ||
-    (progress.proficiencies[recipe.id] ?? 0) < recipe.maxProficiency ||
-    count < 1
-  )
-    return undefined;
+  if (!checkCanAutoCook(recipe, progress, avatarId) || count < 1) return undefined;
   const itemIds = Array.from({ length: count }, () => {
     const itemId = pickDishItemId(recipe, CookingQuality.Delicious, avatarId, random());
     const extra = rollCookingTalentExtra(talent, recipe, CookingQuality.Delicious, random);

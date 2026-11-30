@@ -1,17 +1,19 @@
 import type { CookingRecipe } from "#src/models/cooking/CookingRecipe";
 import type { CookingTalent } from "#src/models/cooking/CookingTalent";
 import type { CookingZones } from "#src/models/cooking/CookingZones";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { CookingFoodType } from "#src/models/cooking/CookingFoodType";
-import { CookingQuality } from "#src/models/cooking/CookingQuality";
 import { CookingTalentEffect } from "#src/models/cooking/CookingTalentEffect";
 import { RAIDEN_SHOGUN_AVATAR_ID } from "#src/services/cooking/constants";
 import { cookRecipeByHand } from "#src/services/cooking/cookRecipeByHand";
+import { createCookingRecipe } from "#src/services/cooking/createCookingRecipe.test";
+import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
+import { createIngredientInventory } from "#src/services/cooking/createIngredientInventory.test";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { itemRooms } from "#src/store/itemRooms.fixture";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
+
+const createRecipe = (overrides: Partial<CookingRecipe> = {}) => createCookingRecipe({ specialties: [], ...overrides });
 
 describe(cookRecipeByHand, () => {
   const AVATAR_ID = 10_001;
@@ -22,42 +24,11 @@ describe(cookRecipeByHand, () => {
   const DELICIOUS_STOP = 0.5;
   const REGULAR_STOP = 0.35;
   const zones: CookingZones = { delicious: [0.4, 0.6], regular: [0.3, 0.7] };
-  const createDefinition = (id: number, stackLimit = DISH_STACK_LIMIT): ItemDefinition => ({
-    category: ItemCategory.Food,
-    id,
-    name: "",
-    rank: 0,
-    rarity: 0,
-    stackLimit,
-  });
-  const createRecipe = (overrides: Partial<CookingRecipe> = {}): CookingRecipe => ({
-    foodType: CookingFoodType.Heal,
-    id: 1001,
-    ingredients: [{ count: 1, id: INGREDIENT_ID }],
-    isDefaultUnlocked: true,
-    maxProficiency: 2,
-    nameTextId: "1",
-    qteParam: [0.5, 0.4],
-    rankLevel: 1,
-    resultItemIds: {
-      [CookingQuality.Delicious]: DELICIOUS_ITEM_ID,
-      [CookingQuality.Regular]: REGULAR_ITEM_ID,
-      [CookingQuality.Suspicious]: 108_011,
-    },
-    specialties: [],
-    unlockItemIds: [],
-    ...overrides,
-  });
-  const createInventory = (ingredientCount: number) => ({
-    items: [{ definition: createDefinition(INGREDIENT_ID), id: 1, quantity: ingredientCount }],
-    nextId: 2,
-    quickSwapItemIds: [],
-  });
   const cook = (recipe: CookingRecipe, stopPosition: number, avatarId = AVATAR_ID, ingredientCount = 1) =>
     cookRecipeByHand(recipe, {
       avatarId,
-      getDefinition: (itemId) => createDefinition(itemId),
-      inventory: createInventory(ingredientCount),
+      getDefinition: (itemId) => createFoodDefinition(itemId),
+      inventory: createIngredientInventory(ingredientCount),
       itemRooms,
       progress: { learnedRecipeIds: [], proficiencies: {} },
       random: () => 0.5,
@@ -80,8 +51,8 @@ describe(cookRecipeByHand, () => {
   }) =>
     cookRecipeByHand(recipe, {
       avatarId: AVATAR_ID,
-      getDefinition: (itemId) => createDefinition(itemId, stackLimit),
-      inventory: createInventory(1),
+      getDefinition: (itemId) => createFoodDefinition(itemId, stackLimit),
+      inventory: createIngredientInventory(1),
       itemRooms,
       progress: { learnedRecipeIds: [], proficiencies: {} },
       random: () => roll,
@@ -115,8 +86,8 @@ describe(cookRecipeByHand, () => {
     const recipe = createRecipe({ maxProficiency: 2 });
     const result = cookRecipeByHand(recipe, {
       avatarId: AVATAR_ID,
-      getDefinition: (itemId) => createDefinition(itemId),
-      inventory: createInventory(1),
+      getDefinition: (itemId) => createFoodDefinition(itemId),
+      inventory: createIngredientInventory(1),
       itemRooms,
       progress: { learnedRecipeIds: [], proficiencies: { [recipe.id]: 2 } },
       random: () => 0.5,

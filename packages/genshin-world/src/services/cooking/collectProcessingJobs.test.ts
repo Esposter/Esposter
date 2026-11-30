@@ -1,37 +1,17 @@
-import type { ProcessingRecipe } from "#src/models/cooking/ProcessingRecipe";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
-
 import { collectProcessingJobs } from "#src/services/cooking/collectProcessingJobs";
+import { createMaterialDefinition } from "#src/services/cooking/createMaterialDefinition.test";
+import { createProcessingRecipe } from "#src/services/cooking/createProcessingRecipe.test";
 import { EMPTY_INVENTORY } from "#src/services/inventory/constants";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { itemRooms } from "#src/store/itemRooms.fixture";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
-
-const createDefinition = (id: number, stackLimit = 99): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit,
-});
 
 describe(collectProcessingJobs, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const UNIT_SECONDS = 60;
   const PROCESSING_ID = 1001;
   const RESULT_ID = 110_001;
-  const recipe: ProcessingRecipe = {
-    costTime: UNIT_SECONDS,
-    id: PROCESSING_ID,
-    ingredients: [{ count: 2, id: 100_017 }],
-    isDefaultUnlocked: true,
-    nameTextId: "1",
-    queueSize: 99,
-    rankLevel: 1,
-    result: { count: 1, id: RESULT_ID },
-  };
+  const recipe = createProcessingRecipe();
 
   test("queues with no unit done are returned as the same jobs", () => {
     expect.hasAssertions();
@@ -39,7 +19,7 @@ describe(collectProcessingJobs, () => {
     const jobs = { [PROCESSING_ID]: { count: 3, startedAt: EPOCH } };
 
     const result = collectProcessingJobs([recipe], jobs, {
-      getResultDefinition: () => createDefinition(RESULT_ID),
+      getResultDefinition: () => createMaterialDefinition(RESULT_ID),
       inventory: EMPTY_INVENTORY,
       itemRooms,
       now: EPOCH.add({ seconds: UNIT_SECONDS / 2 }),
@@ -55,7 +35,7 @@ describe(collectProcessingJobs, () => {
       [recipe],
       { [PROCESSING_ID]: { count: 3, startedAt: EPOCH } },
       {
-        getResultDefinition: () => createDefinition(RESULT_ID),
+        getResultDefinition: () => createMaterialDefinition(RESULT_ID),
         inventory: EMPTY_INVENTORY,
         itemRooms,
         now: EPOCH.add({ seconds: 2 * UNIT_SECONDS }),
@@ -70,7 +50,7 @@ describe(collectProcessingJobs, () => {
     expect.hasAssertions();
 
     const fullInventory = {
-      items: [{ definition: createDefinition(RESULT_ID, 1), id: 1, quantity: 1 }],
+      items: [{ definition: createMaterialDefinition(RESULT_ID, 1), id: 1, quantity: 1 }],
       nextId: 2,
       quickSwapItemIds: [],
     };
@@ -80,7 +60,7 @@ describe(collectProcessingJobs, () => {
       [recipe],
       { [PROCESSING_ID]: job },
       {
-        getResultDefinition: () => createDefinition(RESULT_ID, 1),
+        getResultDefinition: () => createMaterialDefinition(RESULT_ID, 1),
         inventory: fullInventory,
         itemRooms,
         now: EPOCH.add({ seconds: UNIT_SECONDS }),
