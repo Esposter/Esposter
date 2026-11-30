@@ -9,10 +9,11 @@ import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createNeuvilletteKitBehaviour, NEUVILLETTE_CHARACTER_ID } from "#src/services/kit/characters/neuvilletteKit";
+import { YOIMIYA_CHARACTER_ID } from "#src/services/kit/characters/yoimiyaKit";
 import { SOURCEWATER_DROPLET_FIELD_ID } from "#src/services/kit/constants";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { InvalidOperationError, Operation } from "@esposter/shared";
+import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const NEUVILLETTE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NEUVILLETTE_CHARACTER_ID);
@@ -71,7 +72,7 @@ describe(createNeuvilletteKitBehaviour, () => {
       burstHitmarkFrames: NEUVILLETTE_KIT.elementalBurst.hits.map(({ hitmarkSeconds }) =>
         Math.round(hitmarkSeconds * 60),
       ),
-      normalAttackElements: NEUVILLETTE_KIT.normalAttacks.map(({ hits }) => hits[0]?.element),
+      normalAttackElements: NEUVILLETTE_KIT.normalAttacks.map(({ hits }) => takeOne(hits, 0).element),
       skillHitmarkFrames: NEUVILLETTE_KIT.elementalSkill.hits.map(({ hitmarkSeconds }) =>
         Math.round(hitmarkSeconds * 60),
       ),
@@ -192,7 +193,7 @@ describe("constellation 4's droplet on a heal", () => {
   test("spawns no droplet while another member is on the field", () => {
     expect.hasAssertions();
     const combatant = createNeuvilletteCombatant(4);
-    const otherCombatant = { ...createNeuvilletteCombatant(0), characterId: 10_000_049 };
+    const otherCombatant = { ...createNeuvilletteCombatant(0), characterId: YOIMIYA_CHARACTER_ID };
     const context = { ...createKitTestContext(combatant), activeCombatant: otherCombatant };
     createNeuvilletteKitBehaviour({ kit: NEUVILLETTE_KIT, readHits: () => [] }).onKitEvent?.(
       createHealEvent(),

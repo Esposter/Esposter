@@ -1,8 +1,6 @@
-import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitStrike } from "#src/models/kit/KitStrike";
@@ -10,6 +8,9 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
+import { SHRAPNEL_STATUS_ID } from "#src/services/kit/characters/navia/constants";
+import { countShrapnel } from "#src/services/kit/characters/navia/countShrapnel";
+import { createConstellation4Shred } from "#src/services/kit/characters/navia/createConstellation4Shred";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -25,37 +26,26 @@ import { takeOne } from "@esposter/shared";
 // Measured: gcsim v2.47.2 (MIT) navia/skill.go, Surging Blade's circle centred ahead of the body
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/navia/skill.go
 const SURGING_BLADE_AHEAD_METRES = 3.6;
-
 // Measured: gcsim v2.47.2 (MIT) navia/asc.go, each Pyro, Electro, Cryo or Hydro party member adds 20% ATK to Navia, two
 // At most
 const ASCENSION_4 = 4;
 const ASCENSION_4_ATK_PER_MEMBER = 0.2;
 const ASCENSION_4_MAXIMUM_STACKS = 2;
 const ASCENSION_4_ELEMENTS: readonly Element[] = [Element.Pyro, Element.Electro, Element.Cryo, Element.Hydro];
-
 // Measured: gcsim v2.47.2 (MIT) navia/skill.go and burst.go, Crystal Shrapnel gained by a cannon hit at most once each
 // Cooldown, six at most, and Ceremonial Crystalshot clears them all but the excess a Constellation keeps
 const SHRAPNEL_MAX = 6;
 const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_KEPT_SHRAPNEL = 3;
-const SHRAPNEL_STATUS_ID = "navia-crystal-shrapnel";
-const BURST_SHRAPNEL_ICD_STATUS_ID = "navia-burst-shrapnel-icd";
-const ARKHE_ICD_STATUS_ID = "navia-arkhe-icd";
-
-// Measured: gcsim v2.47.2 (MIT) navia/cons.go, Constellation 4's Geo RES cut of 20% for eight seconds on each enemy a
-// Burst hit strikes, the blast and the cannon's shots alike
+export const BURST_SHRAPNEL_ICD_STATUS_ID = "navia-burst-shrapnel-icd";
+export const ARKHE_ICD_STATUS_ID = "navia-arkhe-icd";
 const CONSTELLATION_4 = 4;
-const CONSTELLATION_4_GEO_RESISTANCE_REDUCTION = 0.2;
-const CONSTELLATION_4_SECONDS = 8;
-const CONSTELLATION_4_STATUS_ID = "navia-c4-shred";
-
 // Measured: gcsim v2.47.2 (MIT) navia/cons.go, each Shrapnel a shot spends gives Navia 3 Energy and cuts her burst's
 // Cooldown by one second, up to three of them
 const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_MAXIMUM_SHRAPNEL = 3;
 const CONSTELLATION_1_ENERGY_PER_SHRAPNEL = 3;
 const CONSTELLATION_1_BURST_SECONDS_PER_SHRAPNEL = 1;
-
 // Measured: gcsim v2.47.2 (MIT) navia/cons.go, Constellation 2's CRIT Rate of 12% for each shrapnel the press consumes,
 // Three at most, and one Cannon Fire Support shot 30 frames after the blade strikes an enemy, three metres round the
 // Point of its hit. Gcsim draws that point uniformly over the disk of 1.2 metres about the enemy, from its random
@@ -66,7 +56,6 @@ const CONSTELLATION_2_MAXIMUM_SHRAPNEL = 3;
 const CONSTELLATION_2_CANNON_OFFSET_METRES = 1.2;
 const CONSTELLATION_2_CANNON_RADIUS_METRES = 3;
 const CONSTELLATION_2_CANNON_HITMARK_FRAMES = 30;
-
 // Undisclosed Distribution Channels, as the dump's Navia_PermanentSkill_1 row and gcsim v2.47.2 (MIT) navia/asc.go give
 // It: from Ascension 1, for 4 seconds after a shot fires, her normal attacks, charged attack and plunges deal Geo DMG
 // And 40% more of it. Gcsim adds only the DMG Bonus, as her attacks are Geo there already
@@ -75,22 +64,7 @@ const UNDISCLOSED_DISTRIBUTION_CHANNELS_ASCENSION = 1;
 const UNDISCLOSED_DISTRIBUTION_CHANNELS_DAMAGE_BONUS = 0.4;
 const UNDISCLOSED_DISTRIBUTION_CHANNELS_SECONDS = 4;
 
-const countShrapnel = (kitEffectState: KitEffectState, characterId: number): number =>
-  findKitStatus(kitEffectState.effects, characterId, SHRAPNEL_STATUS_ID)?.stacks ?? 0;
-
-// Constellation 4's Geo RES cut, given the enemy's striker, from its Constellation count
-const createConstellation4Shred = (combatant: Combatant): EnemyStatus | undefined =>
-  combatant.constellationCount < CONSTELLATION_4
-    ? undefined
-    : {
-        damageTakenBonus: 0,
-        id: CONSTELLATION_4_STATUS_ID,
-        resistanceReduction: { [Element.Geo]: CONSTELLATION_4_GEO_RESISTANCE_REDUCTION },
-        secondsRemaining: CONSTELLATION_4_SECONDS,
-      };
-
 export const NAVIA_CHARACTER_ID = 10_000_091;
-
 // Navia's behaviour: Rosula Shardshot's press and hold each spend her Crystal Shrapnel and fire Surging Blade off its
 // Cooldown, and As the Sunlit Sky's Singing Salute casts Cannon Fire Support, the blast and the cannon's hits gaining
 // Crystal Shrapnel. From Ascension 1 a shot infuses her attacks with Geo and raises their DMG. From Ascension 4 each
@@ -105,7 +79,6 @@ export const createNaviaKitBehaviour = ({ readHits, readParameter }: KitRecordRe
   const burstShrapnelIcdSeconds = readParameter("crystalShrapnelGainCooldownSeconds");
   // Surging Blade's hit after a press's shot and after a hold's
   const surgingBladeHits = readHits("surgingBlades");
-
   // A cannon hit gains a Crystal Shrapnel, at most once each cooldown of the burst's shrapnel group
   const onCannonStrike = ({ kitEffectState }: KitContext, { combatant }: KitStrike): void => {
     const { characterId } = combatant;
@@ -118,7 +91,10 @@ export const createNaviaKitBehaviour = ({ readHits, readParameter }: KitRecordRe
         stacks: stacks + 1,
       });
   };
-  const cannonHitBehaviour = { enemyStatus: createConstellation4Shred, onStrike: onCannonStrike };
+  const cannonHitBehaviour = {
+    enemyStatus: (combatant: Combatant) => createConstellation4Shred(combatant, CONSTELLATION_4),
+    onStrike: onCannonStrike,
+  };
   const cannonHits = readHits("cannonFireSupportShots", cannonHitBehaviour);
   // The cannon shot Constellation 2 fires: a cannon hit of the burst's, on a circle of its own radius and hitmark
   const constellation2CannonHit: KitHit = {
@@ -157,7 +133,6 @@ export const createNaviaKitBehaviour = ({ readHits, readParameter }: KitRecordRe
       },
     };
   };
-
   // A shot fired spends the team's Crystal Shrapnel, keeping the excess past three for Constellation 6 as gcsim's shot
   // Does, and fires the Surging Blade, unless its ICD still holds, which the kit sets on the shot and never clears
   // Early

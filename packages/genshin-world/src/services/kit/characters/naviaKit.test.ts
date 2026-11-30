@@ -15,7 +15,13 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { createNaviaKitBehaviour, NAVIA_CHARACTER_ID } from "#src/services/kit/characters/naviaKit";
+import { CONSTELLATION_4_STATUS_ID, SHRAPNEL_STATUS_ID } from "#src/services/kit/characters/navia/constants";
+import {
+  ARKHE_ICD_STATUS_ID,
+  BURST_SHRAPNEL_ICD_STATUS_ID,
+  createNaviaKitBehaviour,
+  NAVIA_CHARACTER_ID,
+} from "#src/services/kit/characters/naviaKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -49,6 +55,8 @@ const endCooldown = (kitEffectState: KitEffectState, id: string): void => {
 };
 const countSummons = (kitEffectState: KitEffectState): number =>
   kitEffectState.effects.filter((effect) => effect.kind === "summon").length;
+const readShrapnel = (kitEffectState: KitEffectState): number =>
+  getStatus(kitEffectState, SHRAPNEL_STATUS_ID)?.stacks ?? 0;
 
 const getBlastHit = (): KitHit => takeOne(NAVIA_KIT.elementalBurst.hits);
 const getCannonSummon = (kitEffectState: KitEffectState): KitSummon =>
@@ -80,9 +88,6 @@ describe(createNaviaKitBehaviour, () => {
   const shrapnelAfterShot = (constellationCount: number): number =>
     readShrapnel(pressAfterShrapnel(constellationCount, 5));
 
-  const readShrapnel = (kitEffectState: KitEffectState): number =>
-    getStatus(kitEffectState, SHRAPNEL_STATUS_ID)?.stacks ?? 0;
-
   // Strikes the given number of blasts, each gaining a Crystal Shrapnel with its burst cooldown ended after it
   const gainShrapnel = (kitEffectState: KitEffectState, combatant: Combatant, shrapnelStacks: number): void => {
     for (let strike = 0; strike < shrapnelStacks; strike++) {
@@ -113,9 +118,6 @@ describe(createNaviaKitBehaviour, () => {
     );
 
   const kitBody = createKitBody({ x: 0, z: 0 });
-  const SHRAPNEL_STATUS_ID = "navia-crystal-shrapnel";
-  const BURST_SHRAPNEL_ICD_STATUS_ID = "navia-burst-shrapnel-icd";
-  const ARKHE_ICD_STATUS_ID = "navia-arkhe-icd";
 
   // The team's Energy and burst cooldown after a press that spends the shrapnel the given cannon hits gain
   const readAfterPress = (constellationCount: number, shrapnelStacks: number) => {
@@ -280,7 +282,7 @@ describe(createNaviaKitBehaviour, () => {
       base: undefined,
       constellation4: {
         damageTakenBonus: 0,
-        id: "navia-c4-shred",
+        id: CONSTELLATION_4_STATUS_ID,
         resistanceReduction: { Rock: 0.2 },
         secondsRemaining: 8,
       },

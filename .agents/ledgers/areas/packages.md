@@ -470,7 +470,7 @@
 - `packages/genshin-world/src/services/kit/characters` — `ayakaKit.test.ts`, `ayakaKit.ts`, `ayatoKit.test.ts`, `ayatoKit.ts`, `baizhuKit.test.ts`, `baizhuKit.ts`, `barbaraKit.test.ts`, `barbaraKit.ts`, `beidouKit.test.ts`, `beidouKit.ts`, `bennettKit.test.ts`, `bennettKit.ts`
 - `packages/genshin-world/src/services/kit/characters` — `candaceKit.test.ts`, `candaceKit.ts`, `charlotteKit.test.ts`, `charlotteKit.ts`, `chascaKit.test.ts`, `chascaKit.ts`, `chevreuseKit.test.ts`
 - `packages/genshin-world/src/services/kit/characters` — `chevreuseKit.ts`, `chioriKit.test.ts`, `chioriKit.ts`, `chongyunKit.test.ts`, `chongyunKit.ts`, `citlaliKit.test.ts`, `citlaliKit.ts`, `clorindeKit.test.ts`, `clorindeKit.ts`
-- `packages/genshin-world/src/services/kit/characters` — `colleiKit.test.ts`, `colleiKit.ts`, `columbinaBenediction.test.ts`, `columbinaBenediction.ts`, `columbinaKit.test.ts`, `columbinaKit.ts`, `cynoKit.test.ts`
+- `packages/genshin-world/src/services/kit/characters` — `colleiKit.test.ts`, `colleiKit.ts`, `columbinaBenediction.test.ts`, `columbinaBenediction.ts`, `columbinaKit.test.ts`, `columbinaKit.ts`, `createEquitableJudgementLength.test.ts`, `createEquitableJudgementLength.ts`, `cynoKit.test.ts`
 - `packages/genshin-world/src/services/kit/characters` — `cynoKit.ts`, `dahliaKit.test.ts`, `dahliaKit.ts`, `dehyaKit.test.ts`, `dehyaKit.ts`, `dilucKit.test.ts`
 - `packages/genshin-world/src/services/kit/characters` — `dilucKit.ts`, `dionaKit.test.ts`, `dionaKit.ts`, `doriKit.test.ts`, `doriKit.ts`, `durinKit.test.ts`, `durinKit.ts`, `emilieKit.test.ts`, `emilieKit.ts`, `escoffierKit.test.ts`, `escoffierKit.ts`, `eulaKit.test.ts`, `eulaKit.ts`, `faruzanKit.test.ts`, `faruzanKit.ts`, `fischlKit.test.ts`, `fischlKit.ts`, `flinsKit.test.ts`
 - `packages/genshin-world/src/services/kit/characters` — `flinsKit.ts`, `freminetKit.test.ts`, `freminetKit.ts`, `furinaKit.test.ts`, `furinaKit.ts`, `gamingKit.test.ts`, `gamingKit.ts`, `ganyuKit.test.ts`, `ganyuKit.ts`, `gorouKit.test.ts`, `gorouKit.ts`, `heizouKit.test.ts`, `heizouKit.ts`
@@ -479,7 +479,7 @@
 - `packages/genshin-world/src/services/kit/characters` — `kaeyaKit.test.ts`, `kaeyaKit.ts`, `kavehKit.test.ts`, `kavehKit.ts`, `kazuhaKit.test.ts`, `kazuhaKit.ts`, `keqingKit.test.ts`, `keqingKit.ts`, `kinichKit.test.ts`, `kinichKit.ts`, `kiraraKit.test.ts`, `kiraraKit.ts`, `kitModules.test.ts`, `kleeKit.test.ts`, `kleeKit.ts`, `kokomiKit.test.ts`
 - `packages/genshin-world/src/services/kit/characters` — `kokomiKit.ts`, `kujouSaraKit.test.ts`, `kujouSaraKit.ts`, `kukiKit.test.ts`, `kukiKit.ts`, `lanYanKit.test.ts`, `lanYanKit.ts`, `laumaKit.test.ts`, `laumaKit.ts`, `laylaKit.test.ts`, `laylaKit.ts`, `linneaKit.test.ts`, `linneaKit.ts`
 - `packages/genshin-world/src/services/kit/characters` — `lisaKit.test.ts`, `lisaKit.ts`, `lohenKit.test.ts`, `lohenKit.ts`, `lynetteKit.test.ts`, `lynetteKit.ts`, `lyneyKit.test.ts`, `lyneyKit.ts`, `mavuikaKit.test.ts`, `mavuikaKit.ts`, `mikaKit.test.ts`, `mikaKit.ts`, `mizukiKit.test.ts`, `mizukiKit.ts`, `monaKit.test.ts`, `monaKit.ts`, `mualaniKit.test.ts`, `mualaniKit.ts`, `nahidaKit.test.ts`
-- `packages/genshin-world/src/services/kit/characters` — `nahidaKit.ts`, `naviaKit.test.ts`, `naviaKit.ts`, `neferKit.test.ts`, `neferKit.ts`, `neuvilletteEquitableJudgement.test.ts`, `neuvilletteEquitableJudgement.ts`, `neuvilletteKit.test.ts`, `neuvilletteKit.ts`, `nicoleKit.test.ts`, `nicoleKit.ts`
+- `packages/genshin-world/src/services/kit/characters` — `nahidaKit.ts`, `naviaKit.test.ts`, `naviaKit.ts`, `neferKit.test.ts`, `neferKit.ts`, `neuvilletteKit.test.ts`, `neuvilletteKit.ts`, `nicoleKit.test.ts`, `nicoleKit.ts`
 - `packages/genshin-world/src/services/kit/characters` — `nilouKit.test.ts`, `nilouKit.ts`, `ningguangKit.test.ts`, `ningguangKit.ts`, `noelleKit.test.ts`, `noelleKit.ts`, `odetteKit.test.ts`, `odetteKit.ts`, `ororonKit.test.ts`, `ororonKit.ts`, `pruneKit.test.ts`, `pruneKit.ts`
 - `packages/genshin-world/src/services/kit/characters` — `qiqiKit.test.ts`, `qiqiKit.ts`, `raidenKit.test.ts`, `raidenKit.ts`, `razorKit.test.ts`, `razorKit.ts`, `rosariaKit.test.ts`, `rosariaKit.ts`, `sandroneKit.ts`, `sayuKit.test.ts`, `sayuKit.ts`, `sethosKit.test.ts`, `sethosKit.ts`, `shenheKit.test.ts`
 - `packages/genshin-world/src/services/kit/characters` — `shenheKit.ts`, `sigewinneKit.test.ts`, `sigewinneKit.ts`, `skirkKit.test.ts`, `skirkKit.ts`, `sucroseKit.test.ts`, `sucroseKit.ts`, `tartagliaKit.test.ts`, `tartagliaKit.ts`, `thomaKit.test.ts`, `thomaKit.ts`, `tighnariKit.test.ts`, `tighnariKit.ts`, `varesaKit.test.ts`, `varesaKit.ts`, `varkaKit.test.ts`, `varkaKit.ts`, `ventiKit.test.ts`
@@ -501,6 +501,10 @@
 - `packages/genshin-world/src/services/kit/characters/jean`
 - `packages/genshin-world/src/services/kit/characters/mizuki`
 - `packages/genshin-world/src/services/kit/characters/mona`
+- `packages/genshin-world/src/services/kit/characters/nahida`
+- `packages/genshin-world/src/services/kit/characters/navia`
+- `packages/genshin-world/src/services/kit/characters/neuvillette`
+- `packages/genshin-world/src/services/kit/characters/nicole`
 - `packages/genshin-world/src/services/kit/characters/nilou`
 - `packages/genshin-world/src/services/kit/characters/ningguang`
 - `packages/genshin-world/src/services/kit/characters/noelle`

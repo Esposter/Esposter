@@ -11,11 +11,8 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import {
-  createNahidaKitBehaviour,
-  NAHIDA_CHARACTER_ID,
-  SEEDS_OF_SKANDHA_STATUS_ID,
-} from "#src/services/kit/characters/nahidaKit";
+import { SEEDS_OF_SKANDHA_STATUS_ID } from "#src/services/kit/characters/nahida/constants";
+import { createNahidaKitBehaviour, NAHIDA_CHARACTER_ID } from "#src/services/kit/characters/nahidaKit";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";

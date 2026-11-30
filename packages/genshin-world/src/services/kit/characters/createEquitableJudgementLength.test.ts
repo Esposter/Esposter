@@ -6,7 +6,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
-import { createEquitableJudgementLength } from "#src/services/kit/characters/neuvilletteEquitableJudgement";
+import { createEquitableJudgementLength } from "#src/services/kit/characters/createEquitableJudgementLength";
 import { NEUVILLETTE_CHARACTER_ID } from "#src/services/kit/characters/neuvilletteKit";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { castSourcewaterDroplet } from "#src/services/kit/effects/castSourcewaterDroplet";

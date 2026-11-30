@@ -16,7 +16,6 @@ const PHANTASM_PERFORMANCES_PER_SHADOW_DANCE = 3;
 // The Verdant Dew a Shadow Dance starts with is the wiki's "Two initial charges".
 // The record's charges are the most it holds.
 const INITIAL_VERDANT_DEW = 2;
-
 // Nefer's behaviour: Senet Strategy: Dance of a Thousand Nights enters Shadow Dance for her record's seconds, with two
 // Verdant Dew held of at most her record's charges, where her Charged Attack is Phantasm Performance, a stance of its
 // Own seven hits. Each Phantasm Performance starts only with a Verdant Dew held, spends one as it starts, and the third

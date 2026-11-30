@@ -1,7 +1,19 @@
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitHit } from "#src/models/kit/KitHit";
 
+import {
+  DECIDED_FRAMES,
+  DRAIN_FRAMES,
+  DRAIN_HEALTH_SHARE,
+  DRAIN_HEALTH_SHARE_FLOOR,
+  DROPLET_HEAL_FRAMES,
+  DROPLET_HEAL_HEALTH_SHARE,
+  END_LAG_FRAMES,
+  INITIAL_LEGAL_EVALUATION_FRAMES,
+  JUDGEMENT_FRAMES,
+  LEGAL_EVALUATION_REDUCTION_FRAMES,
+  MAX_PICKED_UP_DROPLETS,
+} from "#src/services/kit/characters/neuvillette/constants";
 import { checkIsInSourcewaterPickupArea } from "#src/services/kit/checkIsInSourcewaterPickupArea";
 import { absorbSourcewaterDroplets } from "#src/services/kit/effects/absorbSourcewaterDroplets";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
@@ -12,32 +24,10 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
 import { takeOne } from "@esposter/shared";
 
-// Measured: gcsim v2.47.2 (MIT) neuvillette/charge.go, ChargeAttack and chargeJudgementTick. The charge's legal
-// Evaluation starts three frames in and runs 209 frames less 57, 111 or 209 for the one, two or three Sourcewater
-// Droplets it picks up. The judgement then lasts 173 frames, its eight waves landing 6, 28, 53, 78, 103, 128, 153 and
-// 173 frames after it starts, its HP drains take 8% of Max HP at 40 frames and every 30 after while HP is above half,
-// And each droplet picked up heals 16% of Max HP five frames later
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/neuvillette/charge.go
-const DECIDED_FRAMES = 3;
-const INITIAL_LEGAL_EVALUATION_FRAMES = 209;
-const LEGAL_EVALUATION_REDUCTION_FRAMES = [0, 57, 111, 209];
-const JUDGEMENT_FRAMES = 173;
-// The end lag of the action the charge is cancelled into is not known here.
-// So the default end lag gcsim gives an action is used.
-const END_LAG_FRAMES = 51;
-const MAX_PICKED_UP_DROPLETS = 3;
-const DROPLET_HEAL_FRAMES = 5;
-const DROPLET_HEAL_HEALTH_SHARE = 0.16;
-const DRAIN_FRAMES = [40, 70, 100, 130, 160];
-const DRAIN_HEALTH_SHARE = 0.08;
-const DRAIN_HEALTH_SHARE_FLOOR = 0.5;
-
-type DecideLength = NonNullable<KitAction["decideLength"]>;
-
 // Decides the judgement's length as it starts, once its legal evaluation has picked up the droplets: it queues the
 // Waves, the drains and the droplets' heals from that moment, and returns the frames the charge lasts. The waves are
 // Read as the named list of the judgement's hits, whose hitmarks run from the start of the judgement
-const decideEquitableJudgement = (context: KitContext, waves: KitHit[]): number => {
+export const decideEquitableJudgement = (context: KitContext, waves: KitHit[]): number => {
   const { activeCombatant, body, characterIdCombatantMap, kitEffectState, party } = context;
   const { characterId } = activeCombatant;
   const maxHealth = getKitMaxHealth(activeCombatant, kitEffectState.effects, party, characterIdCombatantMap);
@@ -68,9 +58,3 @@ const decideEquitableJudgement = (context: KitContext, waves: KitHit[]): number 
     });
   return (DECIDED_FRAMES + legalEvaluationFrames + JUDGEMENT_FRAMES + END_LAG_FRAMES) / KIT_FRAMES_PER_SECOND;
 };
-
-// Equitable Judgment's length, decided once its legal evaluation has run over the waves its kit read as it was built
-export const createEquitableJudgementLength = (waves: KitHit[]): DecideLength => ({
-  atSeconds: DECIDED_FRAMES / KIT_FRAMES_PER_SECOND,
-  decide: (context) => decideEquitableJudgement(context, waves),
-});
