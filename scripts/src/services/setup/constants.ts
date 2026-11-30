@@ -5,7 +5,7 @@ import type { SetupTool } from "#src/models/setup/SetupTool";
 
 import { GENSHIN_FLEET_AREA } from "#src/services/fleet/constants";
 import { resolveVkd3dCompiler, VKD3D_COMPILER_NAME } from "#src/services/genshinAssets/materials/constants";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { NODE_MODULES_FOLDER, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -88,7 +88,7 @@ export const SETUP_LOGINS: readonly SetupLogin[] = [
 export const HOOKS_PATH_KEY = "core.hooksPath";
 export const HOOKS_PATH = ".githooks";
 // The file pnpm writes into the root's `node_modules` once an install has finished
-export const DEPENDENCIES_MARKER_PATH: string = join(REPOSITORY_ROOT, "node_modules", ".modules.yaml");
+export const DEPENDENCIES_MARKER_PATH: string = join(REPOSITORY_ROOT, NODE_MODULES_FOLDER, ".modules.yaml");
 // The hosted game data's lock check, as the arguments a spawn takes and as the command a person reads
 export const DATA_VERIFY_ARGS: readonly string[] = ["-C", "scripts", "genshin:data", "verify"];
 export const DATA_VERIFY_COMMAND: string = ["pnpm", ...DATA_VERIFY_ARGS].join(" ");

@@ -1,5 +1,5 @@
 import { getWorktreeName } from "#src/services/genshinParity/shared/getWorktreeName";
-import { MEBIBYTE, PARITY_FOLDER_NAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { MEBIBYTE, NODE_MODULES_FOLDER, PARITY_FOLDER_NAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { DATA_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
@@ -64,7 +64,7 @@ export const PARITY_BUILD_DIRECTORY_NAME = "parity-build";
 export const PARITY_CONFIG_PATH = "parity/vite.config.ts";
 // Vite's own entry, run by node from the world package's install, so neither a shell nor a package manager stands
 // Between the tool and the build
-export const VITE_BIN_PATH: string = join(GENSHIN_WORLD_DIRECTORY, "node_modules", "vite", "bin", "vite.js");
+export const VITE_BIN_PATH: string = join(GENSHIN_WORLD_DIRECTORY, NODE_MODULES_FOLDER, "vite", "bin", "vite.js");
 // The browser keeps this many resource timings, so a page with more requests than that drops the rest from its load
 // Bench; the parity page raises it before its first request
 export const RESOURCE_TIMING_BUFFER_SIZE = 4096;

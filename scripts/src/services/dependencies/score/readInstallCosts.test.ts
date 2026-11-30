@@ -1,6 +1,7 @@
 import type { InstalledPackage } from "#src/models/dependencies/score/InstalledPackage";
 
 import { readInstallCosts } from "#src/services/dependencies/score/readInstallCosts";
+import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -19,7 +20,7 @@ describe(readInstallCosts, () => {
 
   // Each package sits in one node_modules beside the others, as pnpm's hoisted layout puts them
   const installPackage = (name: string, dependencies: Record<string, string> = {}): InstalledPackage => {
-    const packageDirectory = join(directory, "node_modules", name);
+    const packageDirectory = join(directory, NODE_MODULES_FOLDER, name);
     mkdirSync(packageDirectory, { recursive: true });
     const manifest = { dependencies, name, version: "1.0.0" };
     writeFileSync(join(packageDirectory, "package.json"), JSON.stringify(manifest));

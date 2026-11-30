@@ -1,3 +1,4 @@
+import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { readLinkedDirectories } from "#src/services/sweeps/staleNames/readLinkedDirectories";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -23,7 +24,7 @@ describe(readLinkedDirectories, () => {
   test("reads the packages a node_modules links, not a file in it or in a scope", () => {
     expect.hasAssertions();
 
-    const modulesDirectory = join(directory, "node_modules");
+    const modulesDirectory = join(directory, NODE_MODULES_FOLDER);
     const pnpmDirectory = join(modulesDirectory, ".pnpm");
     const packageStoreDirectory = join(pnpmDirectory, TEST_FILENAME);
     const scopeStoreDirectory = join(pnpmDirectory, SCOPE_NAME);
@@ -45,7 +46,7 @@ describe(readLinkedDirectories, () => {
   test("drops a self-referential link instead of throwing", () => {
     expect.hasAssertions();
 
-    const modulesDirectory = join(directory, "node_modules");
+    const modulesDirectory = join(directory, NODE_MODULES_FOLDER);
     mkdirSync(modulesDirectory, { recursive: true });
     symlinkSync(join(modulesDirectory, TEST_FILENAME), join(modulesDirectory, TEST_FILENAME));
 

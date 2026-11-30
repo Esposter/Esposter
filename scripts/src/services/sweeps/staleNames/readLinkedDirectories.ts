@@ -1,3 +1,4 @@
+import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
 import { checkIsDirectoryEntry } from "#src/services/sweeps/staleNames/checkIsDirectoryEntry";
 import { existsSync, readdirSync, realpathSync } from "node:fs";
 import { join, sep } from "node:path";
@@ -21,5 +22,5 @@ export const readLinkedDirectories = (modulesDirectory: string): string[] => {
         .map((scopedEntry) => join(entryPath, scopedEntry.name));
     })
     .map((linkPath) => realpathSync(linkPath))
-    .filter((directory) => directory.split(sep).includes("node_modules"));
+    .filter((directory) => directory.split(sep).includes(NODE_MODULES_FOLDER));
 };

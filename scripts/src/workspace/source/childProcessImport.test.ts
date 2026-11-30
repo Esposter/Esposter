@@ -1,4 +1,4 @@
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { OXLINT_BINARY_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -17,7 +17,6 @@ interface OxlintDiagnostic {
  * it, and it is linted with the repo's own config, so the test reads the entries as they are rather than a copy of
  * them. */
 describe("childProcessImport", () => {
-  const OXLINT_BIN = join(REPOSITORY_ROOT, "node_modules", "oxlint", "bin", "oxlint");
   const OXLINT_CONFIG = join(REPOSITORY_ROOT, "oxlint.config.ts");
   const PROBE_FILENAME = "probe.ts";
   const RESTRICTED_IMPORT_CODE = "eslint(no-restricted-imports)";
@@ -41,7 +40,7 @@ describe("childProcessImport", () => {
     const { status, stderr, stdout } = spawnSync(
       process.execPath,
       [
-        OXLINT_BIN,
+        OXLINT_BINARY_PATH,
         "--config",
         OXLINT_CONFIG,
         "--format=json",

@@ -1,4 +1,4 @@
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { NODE_MODULES_FOLDER, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { getContainingModulesDirectory } from "#src/services/shared/getContainingModulesDirectory";
 import { getPackageJsonPaths } from "#src/services/shared/getPackageJsonPaths";
 import { walkRealDirectories } from "#src/services/shared/walkRealDirectories";
@@ -12,7 +12,7 @@ import { dirname, join } from "node:path";
 // Virtual store keeps them beside it under its own `links` folder, which the workspace reaches only through its links
 export const readStorePackageDirectories = (): string[] => {
   const roots = getPackageJsonPaths(REPOSITORY_ROOT).flatMap((packageJsonPath) =>
-    readLinkedDirectories(join(dirname(packageJsonPath), "node_modules")),
+    readLinkedDirectories(join(dirname(packageJsonPath), NODE_MODULES_FOLDER)),
   );
   return walkRealDirectories(
     roots,
