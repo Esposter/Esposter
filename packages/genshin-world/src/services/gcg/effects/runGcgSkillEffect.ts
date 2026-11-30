@@ -4,7 +4,8 @@ import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
-import { applyGcgDamage, applyGcgStandbyPiercing } from "#src/services/gcg/applyGcgDamage";
+import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
+import { applyGcgStandbyPiercing } from "#src/services/gcg/applyGcgStandbyPiercing";
 import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
 import { takeOne } from "@esposter/shared";
 

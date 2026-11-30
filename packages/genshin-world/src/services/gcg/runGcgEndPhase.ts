@@ -1,6 +1,7 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
-import { applyGcgDamage, applyGcgStandbyPiercing } from "#src/services/gcg/applyGcgDamage";
+import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
+import { applyGcgStandbyPiercing } from "#src/services/gcg/applyGcgStandbyPiercing";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
 import { findGcgZoneCardOwner } from "#src/services/gcg/effects/findGcgZoneCardOwner";
 import { listGcgFieldCards } from "#src/services/gcg/effects/listGcgFieldCards";

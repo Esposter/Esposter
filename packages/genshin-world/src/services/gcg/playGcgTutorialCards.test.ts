@@ -1,19 +1,13 @@
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { Element } from "#src/models/shared/Element";
-import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
+import { openGcgDuel } from "#src/services/gcg/openGcgDuel.test";
 import { playGcgCard } from "#src/services/gcg/playGcgCard";
-import { prepareGcgSide } from "#src/services/gcg/prepareGcgSide";
-import { readGcgDeck } from "#src/services/gcg/readGcgDeck";
-import { readGcgStandardRule } from "#src/services/gcg/readGcgStandardRule";
-import { rerollGcgDice } from "#src/services/gcg/rerollGcgDice";
 import { switchGcgCharacter } from "#src/services/gcg/switchGcgCharacter";
 import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { takeOne } from "@esposter/shared";
-import { createSeededRandom } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 describe("the tutorial deck's cards and skills", () => {
@@ -28,11 +22,7 @@ describe("the tutorial deck's cards and skills", () => {
   // A duel of two copies of the tutorial deck, both sides prepared and rolled.
   // The first side is the one acting, with the given dice on its side.
   const openTutorialDuel = async (dice: (Element | GcgDieFace)[]): Promise<GcgDuel> => {
-    const random = createSeededRandom(SEED);
-    const deck = await readGcgDeck(GAME_DATA_LOCAL_BASE_URL, TUTORIAL_DECK_ID);
-    const duel = createGcgDuel([deck, deck], random, await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL));
-    for (const sideIndex of [0, 1]) prepareGcgSide(duel, sideIndex, [], 0);
-    for (const sideIndex of [0, 1]) rerollGcgDice(duel, sideIndex, []);
+    const duel = await openGcgDuel([TUTORIAL_DECK_ID, TUTORIAL_DECK_ID], SEED);
     takeOne(duel.sides, 0).dice = dice;
     return duel;
   };

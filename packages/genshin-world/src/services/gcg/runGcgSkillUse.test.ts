@@ -16,18 +16,14 @@ import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNa
 import { yakshasMask } from "#src/services/gcg/cards/yakshasMask";
 import { GCG_ROUND_LIMIT } from "#src/services/gcg/constants";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
-import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
 import { endGcgRound } from "#src/services/gcg/endGcgRound";
-import { prepareGcgSide } from "#src/services/gcg/prepareGcgSide";
-import { readGcgDeck } from "#src/services/gcg/readGcgDeck";
+import { openGcgDuel } from "#src/services/gcg/openGcgDuel.test";
 import { readGcgStandardRule } from "#src/services/gcg/readGcgStandardRule";
-import { rerollGcgDice } from "#src/services/gcg/rerollGcgDice";
 import { runGcgSkillUse } from "#src/services/gcg/runGcgSkillUse";
 import { switchGcgActiveCharacter } from "#src/services/gcg/switchGcgActiveCharacter";
 import { useGcgSkill } from "#src/services/gcg/useGcgSkill";
 import { takeOne } from "@esposter/shared";
-import { createSeededRandom } from "genshin-engine";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(runGcgSkillUse, () => {
@@ -43,17 +39,7 @@ describe(runGcgSkillUse, () => {
   // A duel of the Oceanid deck against the tutorial deck, both sides prepared and rolled.
   // The first side holds the given dice.
   const openDuel = async (dice: Element[]): Promise<GcgDuel> => {
-    const random = createSeededRandom(SEED);
-    const duel = createGcgDuel(
-      [
-        await readGcgDeck(GAME_DATA_LOCAL_BASE_URL, OCEANID_DECK_ID),
-        await readGcgDeck(GAME_DATA_LOCAL_BASE_URL, TUTORIAL_DECK_ID),
-      ],
-      random,
-      await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL),
-    );
-    for (const sideIndex of [0, 1]) prepareGcgSide(duel, sideIndex, [], 0);
-    for (const sideIndex of [0, 1]) rerollGcgDice(duel, sideIndex, []);
+    const duel = await openGcgDuel([OCEANID_DECK_ID, TUTORIAL_DECK_ID], SEED);
     takeOne(duel.sides, 0).dice = dice;
     return duel;
   };

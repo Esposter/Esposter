@@ -10,7 +10,8 @@ import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
-import { applyGcgDamage, applyGcgStandbyPiercing } from "#src/services/gcg/applyGcgDamage";
+import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
+import { applyGcgStandbyPiercing } from "#src/services/gcg/applyGcgStandbyPiercing";
 import { beaconOfTheReedSea } from "#src/services/gcg/cards/beaconOfTheReedSea";
 import {
   ARATAKI_ITTO_ID,

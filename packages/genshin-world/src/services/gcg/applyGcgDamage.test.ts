@@ -1,3 +1,5 @@
+import type { GcgDuel } from "#src/models/gcg/GcgDuel";
+
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { GcgAura } from "#src/models/gcg/GcgAura";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
@@ -15,26 +17,36 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const TEST_RULE = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
+const createMeltDuel = (): GcgDuel =>
+  createDuel([
+    createSideState([createGcgCharacterState({ character: { element: Element.Pyro } })]),
+    createSideState([createGcgCharacterState({ aura: Element.Cryo, character: { element: Element.Cryo } })]),
+  ]);
+const createSuperconductDuel = (): GcgDuel =>
+  createDuel([
+    createSideState([createGcgCharacterState({ character: { element: Element.Electro } })]),
+    createSideState([
+      createGcgCharacterState({ aura: Element.Cryo, character: { element: Element.Cryo } }),
+      createGcgCharacterState({ character: { element: Element.Hydro } }),
+    ]),
+  ]);
 
 describe(applyGcgDamage, () => {
   const FULL_HP = 10;
-  const PYRO_VALUE = 1;
-  const ELEMENT_VALUE = 1;
+  const DAMAGE_VALUE = 1;
+  const LOW_HP = 1;
   const SHIELD_POINTS = 2;
 
   test("should consume a Cryo aura under a Pyro hit and add the Melt damage in its place", () => {
     expect.hasAssertions();
 
-    const duel = createDuel([
-      createSideState([createGcgCharacterState({ character: { element: Element.Pyro } })]),
-      createSideState([createGcgCharacterState({ aura: Element.Cryo, character: { element: Element.Cryo } })]),
-    ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    const duel = createMeltDuel();
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect({
       aura: takeOne(takeOne(duel.sides, 1).characters, 0)?.aura,
       hp: takeOne(takeOne(duel.sides, 1).characters, 0)?.hp,
-    }).toStrictEqual({ aura: GcgAura.None, hp: FULL_HP - PYRO_VALUE - 2 });
+    }).toStrictEqual({ aura: GcgAura.None, hp: FULL_HP - DAMAGE_VALUE - 2 });
   });
 
   test("should apply a Pyro aura on a hit that reacts with nothing, and leave none for an Anemo hit", () => {
@@ -44,9 +56,9 @@ describe(applyGcgDamage, () => {
       createSideState([createGcgCharacterState({ character: { element: Element.Pyro } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro } })]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Anemo, value: ELEMENT_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Anemo, value: DAMAGE_VALUE }, TEST_RULE);
     const auraAfterAnemo = takeOne(takeOne(duel.sides, 1).characters, 0)?.aura;
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect({ auraAfterAnemo, auraAfterPyro: takeOne(takeOne(duel.sides, 1).characters, 0)?.aura }).toStrictEqual({
       auraAfterAnemo: GcgAura.None,
@@ -61,10 +73,10 @@ describe(applyGcgDamage, () => {
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo } })]),
       createSideState([createGcgCharacterState({ aura: Element.Hydro, character: { element: Element.Hydro } })]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Cryo, value: ELEMENT_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Cryo, value: DAMAGE_VALUE }, TEST_RULE);
     const frozenHp = takeOne(takeOne(duel.sides, 1).characters, 0)?.hp;
     const isFrozenAfterFreeze = takeOne(takeOne(duel.sides, 1).characters, 0)?.isFrozen;
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect({
       frozenHp,
@@ -72,8 +84,8 @@ describe(applyGcgDamage, () => {
       isFrozenAfterFreeze,
       isFrozenAfterPyro: takeOne(takeOne(duel.sides, 1).characters, 0)?.isFrozen,
     }).toStrictEqual({
-      frozenHp: FULL_HP - ELEMENT_VALUE - 1,
-      hpAfterPyro: FULL_HP - ELEMENT_VALUE - 1 - PYRO_VALUE - 2,
+      frozenHp: FULL_HP - DAMAGE_VALUE - 1,
+      hpAfterPyro: FULL_HP - DAMAGE_VALUE - 1 - DAMAGE_VALUE - 2,
       isFrozenAfterFreeze: true,
       isFrozenAfterPyro: false,
     });
@@ -88,12 +100,12 @@ describe(applyGcgDamage, () => {
       createSideState([createGcgCharacterState({ character: { element: Element.Pyro } })]),
       createSideState([target]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: GcgDamageKind.Piercing, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: GcgDamageKind.Piercing, value: DAMAGE_VALUE }, TEST_RULE);
     const shieldAfterPiercing = target.shield;
     applyGcgDamage(duel, 0, { damageType: GcgDamageKind.Physical, value: SHIELD_POINTS + 1 }, TEST_RULE);
 
     expect({ hp: target.hp, shieldAfterPhysical: target.shield, shieldAfterPiercing }).toStrictEqual({
-      hp: FULL_HP - PYRO_VALUE - 1,
+      hp: FULL_HP - DAMAGE_VALUE - 1,
       shieldAfterPhysical: 0,
       shieldAfterPiercing: SHIELD_POINTS,
     });
@@ -109,29 +121,23 @@ describe(applyGcgDamage, () => {
         createGcgCharacterState({ character: { element: Element.Hydro } }),
       ]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect({
       activeIndex: takeOne(duel.sides, 1).activeIndex,
       hp: takeOne(takeOne(duel.sides, 1).characters, 0)?.hp,
       switchedIn: takeOne(takeOne(duel.sides, 1).characters, 1).isSwitchedIn,
-    }).toStrictEqual({ activeIndex: 1, hp: FULL_HP - PYRO_VALUE - 2, switchedIn: true });
+    }).toStrictEqual({ activeIndex: 1, hp: FULL_HP - DAMAGE_VALUE - 2, switchedIn: true });
   });
 
   test("should pierce the other opposing characters for one under Superconduct", () => {
     expect.hasAssertions();
 
-    const duel = createDuel([
-      createSideState([createGcgCharacterState({ character: { element: Element.Electro } })]),
-      createSideState([
-        createGcgCharacterState({ aura: Element.Cryo, character: { element: Element.Cryo } }),
-        createGcgCharacterState({ character: { element: Element.Hydro } }),
-      ]),
-    ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Electro, value: ELEMENT_VALUE }, TEST_RULE);
+    const duel = createSuperconductDuel();
+    applyGcgDamage(duel, 0, { damageType: Element.Electro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect(takeOne(duel.sides, 1).characters.map(({ hp }) => hp)).toStrictEqual([
-      FULL_HP - ELEMENT_VALUE - 1,
+      FULL_HP - DAMAGE_VALUE - 1,
       FULL_HP - 1,
     ]);
   });
@@ -144,7 +150,7 @@ describe(applyGcgDamage, () => {
     const duel = createDuel([createSideState([attacker]), createSideState([target])]);
     for (let hit = 0; hit < 3; hit++) {
       target.aura = Element.Pyro;
-      applyGcgDamage(duel, 0, { damageType: Element.Geo, value: ELEMENT_VALUE }, TEST_RULE);
+      applyGcgDamage(duel, 0, { damageType: Element.Geo, value: DAMAGE_VALUE }, TEST_RULE);
     }
 
     expect(attacker.shield).toBe(SHIELD_POINTS);
@@ -154,17 +160,17 @@ describe(applyGcgDamage, () => {
     expect.hasAssertions();
 
     const defeated = createGcgCharacterState({ character: { element: Element.Hydro } });
-    defeated.hp = ELEMENT_VALUE;
+    defeated.hp = LOW_HP;
     const standing = createGcgCharacterState({ character: { element: Element.Cryo } });
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Pyro } })]),
       createSideState([defeated, standing]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
     const isReplacementPending = takeOne(duel.sides, 1).isReplacementPending;
     const phaseWithStanding = duel.phase;
     standing.hp = 0;
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect({
       isReplacementPending,
@@ -189,12 +195,12 @@ describe(applyGcgDamage, () => {
       attacker,
       createSideState([createGcgCharacterState({ aura: Element.Dendro, character: { element: Element.Hydro } })]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
     const usagesAfterOne = attacker.summons.map(({ usages }) => usages);
     takeOne(takeOne(duel.sides, 1).characters, 0).aura = Element.Dendro;
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
     takeOne(takeOne(duel.sides, 1).characters, 0).aura = Element.Dendro;
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect({
       cardIds: attacker.summons.map(({ cardId }) => cardId),
@@ -211,11 +217,11 @@ describe(applyGcgDamage, () => {
       attacker,
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro } })]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Hydro, value: ELEMENT_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Hydro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect(attacker.onstages.map(({ cardId }) => cardId)).toStrictEqual([]);
     takeOne(takeOne(duel.sides, 1).characters, 0).aura = Element.Dendro;
-    applyGcgDamage(duel, 0, { damageType: Element.Hydro, value: ELEMENT_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Hydro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect(attacker.onstages).toStrictEqual([{ cardId: GCG_DENDRO_CORE_ID, counter: 0, rounds: 0, usages: 1 }]);
   });
@@ -228,20 +234,17 @@ describe(applyGcgDamage, () => {
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo } })]),
     ]);
 
-    expect(applyGcgDamage(duel, 0, { damageType: GcgDamageKind.Physical, value: PYRO_VALUE }, TEST_RULE)).toStrictEqual(
-      [{ damageType: GcgDamageKind.Physical }],
-    );
+    expect(
+      applyGcgDamage(duel, 0, { damageType: GcgDamageKind.Physical, value: DAMAGE_VALUE }, TEST_RULE),
+    ).toStrictEqual([{ damageType: GcgDamageKind.Physical }]);
   });
 
   test("should report an elemental hit with the element it deals and the reaction it triggers", () => {
     expect.hasAssertions();
 
-    const duel = createDuel([
-      createSideState([createGcgCharacterState({ character: { element: Element.Pyro } })]),
-      createSideState([createGcgCharacterState({ aura: Element.Cryo, character: { element: Element.Cryo } })]),
-    ]);
+    const duel = createMeltDuel();
 
-    expect(applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE)).toStrictEqual([
+    expect(applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE)).toStrictEqual([
       { damageType: Element.Pyro, reaction: GcgReactionKind.Melt },
     ]);
   });
@@ -249,15 +252,9 @@ describe(applyGcgDamage, () => {
   test("should report the piercing a Superconduct reaction deals to each other standing character", () => {
     expect.hasAssertions();
 
-    const duel = createDuel([
-      createSideState([createGcgCharacterState({ character: { element: Element.Electro } })]),
-      createSideState([
-        createGcgCharacterState({ aura: Element.Cryo, character: { element: Element.Cryo } }),
-        createGcgCharacterState({ character: { element: Element.Hydro } }),
-      ]),
-    ]);
+    const duel = createSuperconductDuel();
 
-    expect(applyGcgDamage(duel, 0, { damageType: Element.Electro, value: ELEMENT_VALUE }, TEST_RULE)).toStrictEqual([
+    expect(applyGcgDamage(duel, 0, { damageType: Element.Electro, value: DAMAGE_VALUE }, TEST_RULE)).toStrictEqual([
       { damageType: Element.Electro, reaction: GcgReactionKind.Superconduct },
       { damageType: GcgDamageKind.Piercing },
     ]);
@@ -272,12 +269,12 @@ describe(applyGcgDamage, () => {
       attacker,
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro } })]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect({
       hpAfterFirst: takeOne(takeOne(duel.sides, 1).characters, 0)?.hp,
       usagesAfterFirst: attacker.onstages.map(({ usages }) => usages),
-    }).toStrictEqual({ hpAfterFirst: FULL_HP - PYRO_VALUE - 2, usagesAfterFirst: [] });
+    }).toStrictEqual({ hpAfterFirst: FULL_HP - DAMAGE_VALUE - 2, usagesAfterFirst: [] });
   });
 
   test("should add Catalyzing Field's one to Dendro damage, and leave Pyro damage alone", () => {
@@ -289,17 +286,17 @@ describe(applyGcgDamage, () => {
       attacker,
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro } })]),
     ]);
-    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Pyro, value: DAMAGE_VALUE }, TEST_RULE);
     const usagesAfterPyro = attacker.onstages.map(({ usages }) => usages);
     takeOne(takeOne(duel.sides, 1).characters, 0).aura = GcgAura.None;
-    applyGcgDamage(duel, 0, { damageType: Element.Dendro, value: PYRO_VALUE }, TEST_RULE);
+    applyGcgDamage(duel, 0, { damageType: Element.Dendro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect({
       hpAfterDendro: takeOne(takeOne(duel.sides, 1).characters, 0)?.hp,
       usagesAfterDendro: attacker.onstages.map(({ usages }) => usages),
       usagesAfterPyro,
     }).toStrictEqual({
-      hpAfterDendro: FULL_HP - PYRO_VALUE - 1 - PYRO_VALUE,
+      hpAfterDendro: FULL_HP - DAMAGE_VALUE - 1 - DAMAGE_VALUE,
       usagesAfterDendro: [1],
       usagesAfterPyro: [2],
     });

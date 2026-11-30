@@ -1,15 +1,7 @@
-import type { GcgDuel } from "#src/models/gcg/GcgDuel";
-
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Element } from "#src/models/shared/Element";
 import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
-import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
-import { prepareGcgSide } from "#src/services/gcg/prepareGcgSide";
-import { readGcgDeck } from "#src/services/gcg/readGcgDeck";
-import { readGcgStandardRule } from "#src/services/gcg/readGcgStandardRule";
-import { rerollGcgDice } from "#src/services/gcg/rerollGcgDice";
+import { openGcgDuel } from "#src/services/gcg/openGcgDuel.test";
 import { takeOne } from "@esposter/shared";
-import { createSeededRandom } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 describe("the Electro Slime's Elemental Lifeform", () => {
@@ -23,17 +15,7 @@ describe("the Electro Slime's Elemental Lifeform", () => {
   test("should have Electro applied from the battle's start, and take no Electro DMG", async () => {
     expect.hasAssertions();
 
-    const random = createSeededRandom(SEED);
-    const duel: GcgDuel = createGcgDuel(
-      [
-        await readGcgDeck(GAME_DATA_LOCAL_BASE_URL, MONSTER_DECK_ID),
-        await readGcgDeck(GAME_DATA_LOCAL_BASE_URL, TUTORIAL_DECK_ID),
-      ],
-      random,
-      await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL),
-    );
-    for (const sideIndex of [0, 1]) prepareGcgSide(duel, sideIndex, [], 0);
-    for (const sideIndex of [0, 1]) rerollGcgDice(duel, sideIndex, []);
+    const duel = await openGcgDuel([MONSTER_DECK_ID, TUTORIAL_DECK_ID], SEED);
     takeOne(duel.sides, 0).activeIndex = ELECTRO_SLIME_INDEX;
     const slime = takeOne(takeOne(duel.sides, 0).characters, ELECTRO_SLIME_INDEX);
     const startingAura = slime.aura;
