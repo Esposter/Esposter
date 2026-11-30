@@ -20,7 +20,9 @@ const buildFileRule = (cacheControl: string) => ({
 export const routeRules: NonNullable<NuxtConfig["routeRules"]> = {
   // Nitro stamps the build folder `/**` immutable, and Cloudflare joins every `_headers` rule a path matches, so the
   // Build list would carry that year beside its own lifetime. The folder's rules name its files instead: a placeholder
-  // Matches one path segment, so `builds/:file` is the list alone and the hashed files are the rules beside it
+  // Matches one path segment, so `builds/:file` is the list alone and the hashed files are the rules beside it. A
+  // Placeholder beside a `**` rule is what h3's rule compiler cannot pre-merge, so it prints that it falls back to
+  // Matching these at request time: the accepted cost of headers that do not join, and no defect
   "/_nuxt/:file": buildFileRule(IMMUTABLE_CACHE_CONTROL),
   "/_nuxt/**": { headers: false },
   "/_nuxt/builds/:file": buildFileRule("public, max-age=0, must-revalidate"),
