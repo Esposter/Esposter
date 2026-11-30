@@ -162,12 +162,12 @@ interface Props {
   // Where the hosted game data is read from, which each region's palettes are read from as it comes within reach
   gameDataBaseUrl: string;
   getAntiColdRatio: () => number;
-  // Where the locomotion phase of the character on the field is read, which the Sheer Cold gauge reads its swimming off
-  getPhase: () => LocomotionPhase | undefined;
-  // Where the maximum health of the character on the field is read, which the Sheer Cold gauge's damage is a share of
-  getMaxHealth: () => number | undefined;
   // The world's ground at a point in its own coordinates, which everything placed in the world stands on
   getGroundHeight: (x: number, z: number) => number;
+  // Where the maximum health of the character on the field is read, which the Sheer Cold gauge's damage is a share of
+  getMaxHealth: () => number | undefined;
+  // Where the locomotion phase of the character on the field is read, which the Sheer Cold gauge reads its swimming off
+  getPhase: () => LocomotionPhase | undefined;
   // The world's clock, which each defeat and each camp's load is read against
   getWorldNow: () => Temporal.Instant;
   // The bends the character leaves as it walks through the grass, which the grass parts round
