@@ -241,6 +241,7 @@
 - `packages/genshin-world/parity/models`, `packages/genshin-world/parity/references`, `packages/genshin-world/parity/surfaceStatistics`
 - `packages/genshin-world/parity/witness`
 - `packages/genshin-world/parity` — `NuxtImgStub.ts`, `NuxtTimeStub.ts`, `benchLoad.ts`, `benchScene.ts`, `countSceneKinds.ts`, `englishNameText.ts`, `expectWithinWindowWidth.ts`, `getSceneCamera.ts`, `getSceneFog.ts`, `getScenePieces.ts`, `getSceneSky.ts`, `getSceneWhiteBalance.ts`, `getScreenBoxStyle.ts`, `index.html`, `main.ts`, `mountRegionData.ts`, `pauseAnimations.ts`, `pendingScreens.ts`, `recordError.ts`, `regionDataPlugin.ts`, `renderMusic.ts`, `screenNamesPlugin.ts`, `screens.test.ts`, `screens.ts`, `screens.visual.ts`, `setSceneCloudColors.ts`, `setSceneCloudCover.ts`, `setSceneCloudHeights.ts`, `setSceneCloudLayer.ts`, `setSceneLights.ts`, `setupBrowser.ts`, `vite-env.d.ts`, `vite.config.ts`
+- `packages/genshin-world/parity` — `constants.ts`
 - `packages/genshin-interface/src/components/CookingScreen`, `packages/genshin-interface/src/components/CraftingScreen`, `packages/genshin-interface/src/components/DialogueScreen`, `packages/genshin-interface/src/components/DiscButton`, `packages/genshin-interface/src/components/ExpeditionScreen`
 - `packages/genshin-interface/src/components/ForgeScreen`, `packages/genshin-interface/src/components/GameButton`, `packages/genshin-interface/src/components/GameRect`, `packages/genshin-interface/src/components/GameScreen`, `packages/genshin-interface/src/components/InteractionPrompts`
 - `packages/genshin-interface/src/components/InventoryScreen`
@@ -487,6 +488,15 @@
 - `packages/genshin-world/src/services/kit` — `stepActiveKit.bench.ts`, `stepActiveKit.test.ts`, `stepActiveKit.ts`, `stepDeployedKits.test.ts`, `stepDeployedKits.ts`, `stepKit.test.ts`, `stepKit.ts`, `strikeElementalTicks.test.ts`, `strikeElementalTicks.ts`
 - `packages/genshin-world/src/services/kit` — `strikeEnemy.test.ts`, `strikeEnemy.ts`, `strikeKitDendroCores.test.ts`, `strikeKitDendroCores.ts`, `strikeKitEnemies.test.ts`, `strikeKitEnemies.ts`, `strikeLunarCharged.test.ts`, `strikeLunarCharged.ts`, `strikeLunarChargedCloud.test.ts`, `strikeLunarChargedCloud.ts`, `strikeLunarReaction.ts`, `strikeMoondriftHarmonyHits.test.ts`, `strikeMoondriftHarmonyHits.ts`
 - `packages/genshin-world/src/services/kit` — `strikePartyMember.test.ts`, `strikePartyMember.ts`, `strikeReactionContributors.ts`, `strikeReactionDamage.ts`, `strikeStellarReaction.test.ts`, `strikeStellarReaction.ts`, `sumKitBonuses.ts`, `tagKitHits.test.ts`, `tagKitHits.ts`, `tickEnemyStatuses.test.ts`, `tickEnemyStatuses.ts`, `travelerKit.test.ts`, `travelerKit.ts`, `triggerKitNightsoulBurst.test.ts`, `triggerKitNightsoulBurst.ts`
+- `packages/genshin-world/src/services/kit` — `withMoonsignBenediction.test.ts`
+- `packages/genshin-world/src/services/kit/characters/diluc`
+- `packages/genshin-world/src/services/kit/characters/diona`
+- `packages/genshin-world/src/services/kit/characters/durin`
+- `packages/genshin-world/src/services/kit/characters/emilie`
+- `packages/genshin-world/src/services/kit/characters/escoffier`
+- `packages/genshin-world/src/services/kit/characters/eula`
+- `packages/genshin-world/src/services/kit/characters/faruzan`
+- `packages/genshin-world/src/services/kit/characters/fischl`
 - `packages/genshin-world/src/services/leyLine`
 - `packages/genshin-world/src/services` — `liyue`, `mail`
 - `packages/genshin-world/src/services/map` — `MapPinPathMap.ts`, `checkIsWeeklyBossEntrance.ts`, `computeAreaLabels.test.ts`, `computeAreaLabels.ts`, `computeFilledAreaIds.ts`, `computeJumpLandmarkTextKey.test.ts`, `computeJumpLandmarkTextKey.ts`, `computeJumpPose.test.ts`, `computeJumpPose.ts`, `computeMapFrameTransform.test.ts`, `computeMapFrameTransform.ts`, `computeNavigationMark.test.ts`, `computeNavigationMark.ts`, `computeStandingPose.ts`, `computeUnlockedJumpLandmarks.test.ts`, `computeUnlockedJumpLandmarks.ts`, `computeWheelZoomMetres.test.ts`, `computeWheelZoomMetres.ts`, `computeZoomMetresAtShare.test.ts`, `computeZoomMetresAtShare.ts`, `computeZoomShare.test.ts`, `computeZoomShare.ts`, `constants.ts`, `findAreaAt.test.ts`, `findAreaAt.ts`, `findAreaNameAt.test.ts`, `findAreaNameAt.ts`, `findLandmarkArea.test.ts`, `findLandmarkArea.ts`, `findNearestLandmark.test.ts`, `findNearestLandmark.ts`, `findNearestTeleportWaypoint.test.ts`, `findNearestTeleportWaypoint.ts`, `findPointedLandmark.test.ts`, `findPointedLandmark.ts`, `projectMapPoint.test.ts`, `projectMapPoint.ts`, `readMapSubareaLabels.test.ts`, `readMapSubareaLabels.ts`, `unprojectMapPoint.test.ts`
