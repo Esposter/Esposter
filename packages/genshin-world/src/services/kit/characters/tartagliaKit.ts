@@ -9,6 +9,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
+import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -16,9 +17,10 @@ import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
+import { IMPETUOUS_WINDS_SKILL_COOLDOWN_MULTIPLIER } from "#src/services/party/constants";
 import { endPartyMemberSkillCooldown } from "#src/services/party/endPartyMemberSkillCooldown";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
-import { getImpetuousWindsSkillCooldownMultiplier } from "#src/services/party/getImpetuousWindsSkillCooldownMultiplier";
+import { getImpetuousWindsMultiplier } from "#src/services/party/getImpetuousWindsMultiplier";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 
 // Riptide on an enemy, and the strikes it sets off: Riptide Flash, a fully charged aimed shot's three hits round an
@@ -30,7 +32,6 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 const RIPTIDE_STATUS_ID = "tartaglia-riptide";
 const RIPTIDE_FLASH_COOLDOWN_STATUS_ID = "tartaglia-riptide-flash-cooldown";
 const RIPTIDE_SLASH_COOLDOWN_STATUS_ID = "tartaglia-riptide-slash-cooldown";
-
 // Never Ending, from Ascension 1: Riptide lasts 8 seconds longer
 const NEVER_ENDING_ASCENSION = 1;
 const NEVER_ENDING_SECONDS = 8;
@@ -52,7 +53,6 @@ const HYDROSPOUT_INTERVAL_SECONDS = 3.9;
 // Ends
 const HAVOC_ANNIHILATION_CONSTELLATION = 6;
 const HAVOC_ANNIHILATION_STATUS_ID = "tartaglia-havoc-annihilation";
-
 // A strike Riptide sets off on an enemy, landing round it from Tartaglia as he stands, dealt as the kind of attack
 // Given, or as none
 const strikeRiptide = (
@@ -66,7 +66,6 @@ const strikeRiptide = (
 };
 
 export const TARTAGLIA_CHARACTER_ID = 10_000_033;
-
 // Tartaglia's behaviour: Foul Legacy: Raging Tide's change into the Melee Stance, ending on a press back, at its
 // Longest or as he leaves the field, its cooldown following the seconds it held, and Havoc: Obliteration's Flash of
 // Havoc in the Ranged Stance, landing on the enemy he turned to and giving energy back, or Light of Obliteration in the
@@ -170,7 +169,7 @@ export const createTartagliaKitBehaviour = ({
             ? longestStanceCooldownSeconds
             : stanceCooldownSeconds + Math.floor(effect.elapsedSeconds)) *
           (constellationCount >= TIDE_WITHHOLDER_CONSTELLATION ? TIDE_WITHHOLDER_COOLDOWN_MULTIPLIER : 1) *
-          getImpetuousWindsSkillCooldownMultiplier(combatant.elementalResonances);
+          getImpetuousWindsMultiplier(combatant.elementalResonances, IMPETUOUS_WINDS_SKILL_COOLDOWN_MULTIPLIER);
         return;
       }
 
@@ -202,8 +201,7 @@ export const createTartagliaKitBehaviour = ({
         }
 
         const isAimedShot = !meleeStance && attackTag === AttackTag.ChargedAttack && hit.element === Element.Hydro;
-        const isMeleeAttack =
-          meleeStance !== undefined && (attackTag === AttackTag.NormalAttack || attackTag === AttackTag.ChargedAttack);
+        const isMeleeAttack = meleeStance !== undefined && checkIsNormalOrChargedAttack(attackTag);
         // A fully charged aimed shot sets off Riptide Flash on Riptide the enemy held before it
         if (isAimedShot && hasRiptide && !checkHasEnemyStatus(RIPTIDE_FLASH_COOLDOWN_STATUS_ID)) {
           addEnemyStatus(enemy, {

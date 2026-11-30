@@ -10,6 +10,7 @@ import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { ASCENDANT_GLEAM_STATUS_ID } from "#src/services/party/constants";
 import { createParty } from "#src/services/party/createParty";
@@ -23,16 +24,8 @@ const createCombatant = (
   kit: Kit,
   element?: Element,
   attributeLines: AttributeLine[] = [],
-): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes(attributeLines),
-  characterId,
-  constellationCount: 0,
-  element,
-  elementalResonances: [],
-  kit,
-  level: 90,
-});
+): Combatant =>
+  createKitCombatant(characterId, kit, { attributes: computeCharacterAttributes(attributeLines), element, level: 90 });
 
 describe(getPartyMoonsign, () => {
   const PARTY_CHARACTER_IDS = [1, 2, 3, 4];

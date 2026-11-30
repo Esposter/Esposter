@@ -2,8 +2,8 @@ import type { Combatant } from "#src/models/kit/Combatant";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createParty } from "#src/services/party/createParty";
@@ -12,16 +12,8 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 import { describe, expect, test } from "vitest";
 
 const DILUC_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, DILUC_CHARACTER_ID);
-const createCombatant = (characterId: number, element?: Element): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
-  characterId,
-  constellationCount: 0,
-  element,
-  elementalResonances: [],
-  kit: DILUC_KIT,
-  level: 90,
-});
+const createCombatant = (characterId: number, element?: Element): Combatant =>
+  createKitCombatant(characterId, DILUC_KIT, { element, level: 90 });
 
 describe(getDeployedCombatants, () => {
   const pyro = createCombatant(1, Element.Pyro);

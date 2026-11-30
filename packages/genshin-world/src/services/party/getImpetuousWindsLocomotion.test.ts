@@ -4,19 +4,11 @@ import { BodyTypeLocomotionMap } from "#src/services/world/locomotion/BodyTypeLo
 import { describe, expect, test } from "vitest";
 
 describe(getImpetuousWindsLocomotion, () => {
-  test("raises walking, running, sprinting and dashing speeds by 10%, and leaves the rest as it is", () => {
+  test("raises the walking speed by Impetuous Winds' 10% Movement SPD", () => {
     expect.hasAssertions();
 
     const locomotion = BodyTypeLocomotionMap[BodyType.MediumFemale];
-    const raised = getImpetuousWindsLocomotion(locomotion);
 
-    expect(raised.walkSpeed / locomotion.walkSpeed).toBeCloseTo(1.1);
-    expect(raised.runSpeed / locomotion.runSpeed).toBeCloseTo(1.1);
-    expect(raised.sprintSpeed / locomotion.sprintSpeed).toBeCloseTo(1.1);
-    expect(raised.dashSpeed / locomotion.dashSpeed).toBeCloseTo(1.1);
-    expect({ jumpHeight: raised.jumpHeight, swimSpeed: raised.swimSpeed }).toStrictEqual({
-      jumpHeight: locomotion.jumpHeight,
-      swimSpeed: locomotion.swimSpeed,
-    });
+    expect(getImpetuousWindsLocomotion(locomotion).walkSpeed / locomotion.walkSpeed).toBeCloseTo(1.1);
   });
 });

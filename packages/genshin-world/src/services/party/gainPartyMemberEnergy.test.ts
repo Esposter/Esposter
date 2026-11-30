@@ -5,6 +5,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
@@ -13,16 +14,12 @@ import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-const createCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.EnergyRecharge, value: 0.1 }]),
-  characterId: TRAVELER_CHARACTER_ID,
-  constellationCount: 0,
-  element: Element.Anemo,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 90,
-});
+const createCombatant = (): Combatant =>
+  createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.EnergyRecharge, value: 0.1 }]),
+    element: Element.Anemo,
+    level: 90,
+  });
 
 describe(gainPartyMemberEnergy, () => {
   test("gives a passive's flat energy grant unraised by the member's energy recharge", () => {

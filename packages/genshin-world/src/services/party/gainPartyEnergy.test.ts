@@ -6,6 +6,7 @@ import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { gainPartyEnergy } from "#src/services/party/gainPartyEnergy";
@@ -14,16 +15,11 @@ import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-const createCombatant = (characterId: number, element: Element): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.EnergyRecharge, value: 1 }]),
-  characterId,
-  constellationCount: 0,
-  element,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 1,
-});
+const createCombatant = (characterId: number, element: Element): Combatant =>
+  createKitCombatant(characterId, TRAVELER_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.EnergyRecharge, value: 1 }]),
+    element,
+  });
 
 describe(gainPartyEnergy, () => {
   const PARTICLE_COUNT = 2;

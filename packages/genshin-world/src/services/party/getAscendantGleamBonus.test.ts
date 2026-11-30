@@ -6,22 +6,19 @@ import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { getAscendantGleamBonus } from "#src/services/party/getAscendantGleamBonus";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-const createCombatant = (element: Element, attributeLines: AttributeLine[]): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes(attributeLines),
-  characterId: TRAVELER_CHARACTER_ID,
-  constellationCount: 0,
-  element,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 90,
-});
+const createCombatant = (element: Element, attributeLines: AttributeLine[]): Combatant =>
+  createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, {
+    attributes: computeCharacterAttributes(attributeLines),
+    element,
+    level: 90,
+  });
 
 describe(getAscendantGleamBonus, () => {
   test.each([

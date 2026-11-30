@@ -28,9 +28,10 @@ import { getSkillReadySeconds } from "#src/services/kit/getSkillReadySeconds";
 import { hitPartyMember } from "#src/services/kit/hitPartyMember";
 import { strikePartyMember } from "#src/services/kit/strikePartyMember";
 import { checkIsPartyDown } from "#src/services/party/checkIsPartyDown";
+import { IMPETUOUS_WINDS_STAMINA_CONSUMPTION_MULTIPLIER } from "#src/services/party/constants";
 import { getDeployedElements } from "#src/services/party/getDeployedElements";
 import { getElementalResonances } from "#src/services/party/getElementalResonances";
-import { getImpetuousWindsStaminaConsumptionMultiplier } from "#src/services/party/getImpetuousWindsStaminaConsumptionMultiplier";
+import { getImpetuousWindsMultiplier } from "#src/services/party/getImpetuousWindsMultiplier";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { reviveParty } from "#src/services/party/reviveParty";
 import { chargePartyMember } from "#src/services/wildlife/chargePartyMember";
@@ -120,7 +121,10 @@ export const useWorldCombat = ({
   // The party's stamina pool, which the character on the field spends from and the kit restores to, held across swaps.
   // Impetuous Winds cuts every spend from it, the body's and the kit's, read from the field's resonances at each spend
   const stamina = createStamina(staminaMaximum.value, () =>
-    getImpetuousWindsStaminaConsumptionMultiplier(activeCombatant.value?.elementalResonances ?? []),
+    getImpetuousWindsMultiplier(
+      activeCombatant.value?.elementalResonances ?? [],
+      IMPETUOUS_WINDS_STAMINA_CONSUMPTION_MULTIPLIER,
+    ),
   );
   // A level reached raises the pool's maximum, and a pool full at the old maximum stays full at the new one
   watch(staminaMaximum, (maximum) => {

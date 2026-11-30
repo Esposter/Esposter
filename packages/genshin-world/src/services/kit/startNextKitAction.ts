@@ -19,7 +19,8 @@ import { getKitFieldCooldownMultiplier } from "#src/services/kit/effects/getKitF
 import { spendKitChargeSkip } from "#src/services/kit/effects/spendKitChargeSkip";
 import { getSkillReadySeconds } from "#src/services/kit/getSkillReadySeconds";
 import { startKitAction } from "#src/services/kit/startKitAction";
-import { getImpetuousWindsSkillCooldownMultiplier } from "#src/services/party/getImpetuousWindsSkillCooldownMultiplier";
+import { IMPETUOUS_WINDS_SKILL_COOLDOWN_MULTIPLIER } from "#src/services/party/constants";
+import { getImpetuousWindsMultiplier } from "#src/services/party/getImpetuousWindsMultiplier";
 import { takeOne } from "@esposter/shared";
 
 // The action the presses ask for once none is playing: a charged attack once a strike held past its hold has ended, a
@@ -118,7 +119,10 @@ export const startNextKitAction = (
         cooldownSeconds *
         (kit.getSkillCooldownMultiplier?.(context) ?? 1) *
         getKitFieldCooldownMultiplier(context.kitEffectState.effects, context.body.position) *
-        getImpetuousWindsSkillCooldownMultiplier(context.activeCombatant.elementalResonances);
+        getImpetuousWindsMultiplier(
+          context.activeCombatant.elementalResonances,
+          IMPETUOUS_WINDS_SKILL_COOLDOWN_MULTIPLIER,
+        );
       kitState.skillChainCount = kit.elementalSkillChain ? 1 : 0;
       kitState.skillChainSeconds = 0;
       return startKitAction(kitState, skillAction, landedHits, context);
