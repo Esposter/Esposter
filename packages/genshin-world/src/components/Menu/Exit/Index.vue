@@ -62,7 +62,8 @@ onMounted(() => {
 }
 
 /* The menu behind the prompt is drawn by the game and not by the page, so the dim is solved from the frame's own margin
-   round the panel (its mean over the 2026 frame at 29 seconds, `yt-kIDee7nyD0w`), which the page's black draws at 66% */
+   round the panel (its mean over the 2026 frame at 29 seconds, `yt-kIDee7nyD0w`), which the page's black draws at
+   66% */
 .exit .backdrop {
   position: absolute;
   inset: 0;
@@ -164,15 +165,16 @@ onMounted(() => {
   margin: 0;
   font-size: calc(var(--reference-pixel) * 36);
   line-height: calc(var(--reference-pixel) * 40);
-  /* The game's face sets the line 488 pixels wide at this cap height, where the open face sets 463, so it is spaced out */
+  /* The game's face sets the line 488 pixels wide at this cap height, where the open face sets 463, so it is spaced
+     out */
   letter-spacing: calc(var(--reference-pixel) * 0.85);
   text-align: center;
   /* The question's common dark core in the 2026 frame at 29 seconds (`yt-kIDee7nyD0w`), sampled over its letters */
   color: #4f5159;
 }
 
-/* A choice is placed 370 by 63 pixels, its top 474 down the panel: Cancel 66 pixels in from the panel's left, Confirm 475
-   in, each a mirror of the other across the panel's centre. Its look is the Choice kind's */
+/* A choice is placed 370 by 63 pixels, its top 474 down the panel: Cancel 66 pixels in from the panel's left, Confirm
+   475 in, each a mirror of the other across the panel's centre. Its look is the Choice kind's */
 .exit .choice {
   position: absolute;
   top: calc(var(--reference-pixel) * 474);
@@ -196,8 +198,8 @@ onMounted(() => {
   line-height: calc(var(--reference-pixel) * 63);
 }
 
-/* The mark sits in the choice's disc, which the Choice kind draws: 40 pixels across, 10 in from the pill's left and centred on
-   its height */
+/* The mark sits in the choice's disc, which the Choice kind draws: 40 pixels across, 10 in from the pill's left and
+   centred on its height */
 .icon {
   position: absolute;
   top: 50%;

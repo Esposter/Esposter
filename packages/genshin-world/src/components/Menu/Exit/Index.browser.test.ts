@@ -16,27 +16,17 @@ describe("menuExit", () => {
       .toBeInTheDocument();
   });
 
-  test("cancel returns to the menu", async () => {
+  test.each([
+    { button: GameTextKey.Cancel, fired: "onClose", kept: "onQuit" },
+    { button: GameTextKey.Confirm, fired: "onQuit", kept: "onClose" },
+  ] as const)("$button fires $fired and not $kept", async ({ button, fired, kept }) => {
     expect.hasAssertions();
 
-    const onClose = vi.fn<() => void>();
-    const onQuit = vi.fn<() => void>();
-    await render(MenuExit, { attrs: { onClose, onQuit }, props });
-    await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Cancel] }).click();
+    const handlers = { onClose: vi.fn<() => void>(), onQuit: vi.fn<() => void>() };
+    await render(MenuExit, { attrs: handlers, props });
+    await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[button] }).click();
 
-    expect(onClose).toHaveBeenCalledExactlyOnceWith();
-    expect(onQuit).not.toHaveBeenCalled();
-  });
-
-  test("confirm leaves for the app's home", async () => {
-    expect.hasAssertions();
-
-    const onClose = vi.fn<() => void>();
-    const onQuit = vi.fn<() => void>();
-    await render(MenuExit, { attrs: { onClose, onQuit }, props });
-    await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Confirm] }).click();
-
-    expect(onQuit).toHaveBeenCalledExactlyOnceWith();
-    expect(onClose).not.toHaveBeenCalled();
+    expect(handlers[fired]).toHaveBeenCalledExactlyOnceWith();
+    expect(handlers[kept]).not.toHaveBeenCalled();
   });
 });
