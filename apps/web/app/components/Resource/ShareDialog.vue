@@ -7,6 +7,7 @@ import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { UiDialogSize } from "#src/models/ui/UiDialogSize";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { getShareMessage } from "#src/services/resource/getShareMessage";
+import { readAllResourcePages } from "#src/services/resource/readAllResourcePages";
 import { useNotificationStore } from "#src/store/notification";
 import { MESSAGE_MAX_LENGTH, NotificationSeverity } from "@esposter/db-schema";
 import { getResultAsync, MAX_READ_LIMIT, RoutePath } from "@esposter/shared";
@@ -28,20 +29,9 @@ const {
   error: roomsError,
   isPending: isLoadingRooms,
   refresh: refreshRooms,
-} = useQuery(
-  async () => {
-    const roomPages = [];
-    let cursor: string | undefined;
-    do {
-      // oxlint-disable-next-line no-await-in-loop -- Pagination: the next page's cursor is the last page's nextCursor
-      const page = await $trpc.room.readRooms.query({ cursor, limit: MAX_READ_LIMIT });
-      roomPages.push(...page.items);
-      cursor = page.nextCursor || undefined;
-    } while (cursor);
-    return roomPages;
-  },
-  { isInlineError: true },
-);
+} = useQuery(() => readAllResourcePages((cursor) => $trpc.room.readRooms.query({ cursor, limit: MAX_READ_LIMIT })), {
+  isInlineError: true,
+});
 const roomItems = computed<UiSelectItem<string>[]>(() =>
   (rooms.value ?? []).map(({ id, image, name }) => ({ image: image ?? "", title: name, value: id })),
 );
