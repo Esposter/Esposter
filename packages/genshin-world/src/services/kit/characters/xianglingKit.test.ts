@@ -8,6 +8,7 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { JEAN_CHARACTER_ID } from "#src/services/kit/characters/jeanKit";
 import { createXianglingKitBehaviour, XIANGLING_CHARACTER_ID } from "#src/services/kit/characters/xianglingKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
@@ -17,15 +18,13 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const XIANGLING_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XIANGLING_CHARACTER_ID);
-const createXianglingCombatant = (ascension: number, constellationCount: number): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 200 }]),
-  characterId: XIANGLING_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: XIANGLING_KIT,
-  level: 90,
-});
+const createXianglingCombatant = (ascension: number, constellationCount: number): Combatant =>
+  createKitCombatant(XIANGLING_CHARACTER_ID, XIANGLING_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 200 }]),
+    constellationCount,
+    level: 90,
+  });
 
 describe(createXianglingKitBehaviour, () => {
   test("reads each talent multiplier from her proud skill groups, to the wiki's two decimal places", () => {

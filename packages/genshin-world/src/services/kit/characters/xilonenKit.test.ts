@@ -5,8 +5,10 @@ import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
+import { JEAN_CHARACTER_ID } from "#src/services/kit/characters/jeanKit";
 import { createXilonenKitBehaviour, XILONEN_CHARACTER_ID } from "#src/services/kit/characters/xilonenKit";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitState } from "#src/services/kit/createKitState";
 import { createKitTestContext, sprintKitSeconds, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
@@ -19,19 +21,13 @@ import { describe, expect, test } from "vitest";
 const XILONEN_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XILONEN_CHARACTER_ID);
 const toFrames = (seconds: number) => Math.round(seconds * 60);
 
-const createXilonenCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: XILONEN_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: XILONEN_KIT,
-  level: 90,
-});
+const createXilonenCombatant = (): Combatant =>
+  createKitCombatant(XILONEN_CHARACTER_ID, XILONEN_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+  });
 
 describe(createXilonenKitBehaviour, () => {
-  const JEAN_CHARACTER_ID = 10_000_003;
-
   test("reads her strikes and charged attack from her proud attack group", () => {
     expect.hasAssertions();
     const multipliers = [

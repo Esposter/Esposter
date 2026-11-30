@@ -9,6 +9,7 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createXiaoKitBehaviour, XIAO_CHARACTER_ID } from "#src/services/kit/characters/xiaoKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { endKitSwapEffects } from "#src/services/kit/effects/endKitSwapEffects";
 import { getKitInfusion } from "#src/services/kit/effects/getKitInfusion";
@@ -22,15 +23,12 @@ import { describe, expect, test } from "vitest";
 
 const XIAO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XIAO_CHARACTER_ID);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const createXiaoCombatant = (ascension: number): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: XIAO_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: XIAO_KIT,
-  level: 90,
-});
+const createXiaoCombatant = (ascension: number): Combatant =>
+  createKitCombatant(XIAO_CHARACTER_ID, XIAO_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+  });
 
 // Runs the team's effects on at the world's fixed step for the given seconds, as the world steps them
 const stepEffects = (seconds: number, context: KitContext): KitStrike[] =>

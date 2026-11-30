@@ -12,13 +12,13 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { ICEFANG_RUSH_ID, PROSECUTION_EDICT_ID } from "#src/services/kit/characters/wriothesley/constants";
 import {
   createWriothesleyKitBehaviour,
-  ICEFANG_RUSH_ID,
   PARTICLE_DELAY_ID,
-  PROSECUTION_EDICT_ID,
   WRIOTHESLEY_CHARACTER_ID,
 } from "#src/services/kit/characters/wriothesleyKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { endKitSwapEffects } from "#src/services/kit/effects/endKitSwapEffects";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
@@ -30,15 +30,12 @@ import { assert, describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const WRIOTHESLEY_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, WRIOTHESLEY_CHARACTER_ID);
 
-const createWriothesleyCombatant = (ascension = 0): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: WRIOTHESLEY_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: WRIOTHESLEY_KIT,
-  level: 90,
-});
+const createWriothesleyCombatant = (ascension = 0): Combatant =>
+  createKitCombatant(WRIOTHESLEY_CHARACTER_ID, WRIOTHESLEY_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+  });
 
 // The status of an id Wriothesley holds among the team's effects
 const findWriothesleyStatus = (context: KitContext, id: string): KitStatus | undefined =>

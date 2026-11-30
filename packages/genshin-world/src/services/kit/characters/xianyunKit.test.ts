@@ -7,6 +7,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createXianyunKitBehaviour, XIANYUN_CHARACTER_ID } from "#src/services/kit/characters/xianyunKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -16,15 +17,17 @@ import { assert, describe, expect, test } from "vitest";
 
 const XIANYUN_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XIANYUN_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createXianyunCombatant = (constellationCount: number): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
+const createXianyunCombatant = (constellationCount: number): Combatant =>
+  createKitCombatant(XIANYUN_CHARACTER_ID, XIANYUN_KIT, { constellationCount, level: 90 });
+
+const CONSTELLATION_2_BUFF = {
+  amount: 0.2,
+  attribute: Attribute.AttackPercent,
   characterId: XIANYUN_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: XIANYUN_KIT,
-  level: 90,
-});
+  kind: "buff",
+  secondsRemaining: 15,
+  source: "xianyun-constellation-2",
+};
 
 describe(createXianyunKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
@@ -109,16 +112,7 @@ describe(createXianyunKitBehaviour, () => {
       castKitAction(XIANYUN_KIT.elementalSkill, createXianyunCombatant(2)).effects.filter(
         ({ kind }) => kind === "buff",
       ),
-    ).toStrictEqual([
-      {
-        amount: 0.2,
-        attribute: Attribute.AttackPercent,
-        characterId: XIANYUN_CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 15,
-        source: "xianyun-constellation-2",
-      },
-    ]);
+    ).toStrictEqual([CONSTELLATION_2_BUFF]);
   });
 
   test("a Constellation 1 White Clouds at Dawn gives Xianyun no ATK", () => {
@@ -140,16 +134,7 @@ describe(createXianyunKitBehaviour, () => {
       ({ kind }) => kind === "buff",
     );
 
-    expect(buffs).toStrictEqual([
-      {
-        amount: 0.2,
-        attribute: Attribute.AttackPercent,
-        characterId: XIANYUN_CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 15,
-        source: "xianyun-constellation-2",
-      },
-    ]);
+    expect(buffs).toStrictEqual([CONSTELLATION_2_BUFF]);
   });
 
   test("constellation 4's Driftcloud Wave heal reads Xianyun's ATK with the buffs on her as they stand at the hit, as gcsim's TotalAtk does", () => {

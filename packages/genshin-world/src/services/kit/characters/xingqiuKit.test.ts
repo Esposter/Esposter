@@ -14,6 +14,7 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { TALENT_START_LEVELS, TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createXingqiuKitBehaviour, XINGQIU_CHARACTER_ID } from "#src/services/kit/characters/xingqiuKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
@@ -33,29 +34,33 @@ const startNormalAttack = (action: KitAction, isFirstStrike: boolean, context: K
 // Frame
 const stepKitFrames = (frames: number, context: KitContext): KitStrike[] =>
   Array.from({ length: frames }, () => stepKitTestEffects(1 / KIT_FRAMES_PER_SECOND, context)).flat();
-const createXingqiuCombatant = (ascension: number, constellationCount: number): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([
-    { attribute: Attribute.BaseAttack, value: 200 },
-    { attribute: Attribute.BaseHealth, value: 10_000 },
-  ]),
-  characterId: XINGQIU_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: XINGQIU_KIT,
-  level: 90,
-});
+const createXingqiuCombatant = (ascension: number, constellationCount: number): Combatant =>
+  createKitCombatant(XINGQIU_CHARACTER_ID, XINGQIU_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([
+      { attribute: Attribute.BaseAttack, value: 200 },
+      { attribute: Attribute.BaseHealth, value: 10_000 },
+    ]),
+    constellationCount,
+    level: 90,
+  });
 
 // The Traveler, standing on the field while Xingqiu's effects run
-const createTravelerCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: TRAVELER_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 90,
-});
+const createTravelerCombatant = (): Combatant =>
+  createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+  });
+
+// Xingqiu bursts at no constellation with the Traveler on the field, the context striking as the Traveler
+const startBurstWithTraveler = () => {
+  const combatant = createXingqiuCombatant(0, 0);
+  const party = createParty([XINGQIU_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
+  const kitEffectState: KitEffectState = { effects: [] };
+  const context = createKitTestContext(createTravelerCombatant(), { kitEffectState, party });
+  XINGQIU_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState, party }));
+  return { combatant, context };
+};
 
 // The multipliers of the Fatal Rainscreen strikes a kit lands at the given constellations, with Raincutter standing
 // For Evilsoother to raise them
@@ -104,12 +109,7 @@ describe(createXingqiuKitBehaviour, () => {
 
   test("a string's first strike casts its wave 7 frames after it starts", () => {
     expect.hasAssertions();
-    const combatant = createXingqiuCombatant(0, 0);
-    const travelerCombatant = createTravelerCombatant();
-    const party = createParty([XINGQIU_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
-    const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(travelerCombatant, { kitEffectState, party });
-    XINGQIU_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState, party }));
+    const { combatant, context } = startBurstWithTraveler();
     startNormalAttack(takeOne(TRAVELER_KIT.normalAttacks), true, context, combatant);
     // The Rain Swords' Hydro ticks carry no talent multiplier, so only a wave's swords count
     const swordsBeforeLanding = stepKitFrames(24, context).filter(({ hit }) => hit.talentMultiplier > 0);
@@ -121,12 +121,7 @@ describe(createXingqiuKitBehaviour, () => {
 
   test("a later strike's wave is cast as it starts", () => {
     expect.hasAssertions();
-    const combatant = createXingqiuCombatant(0, 0);
-    const travelerCombatant = createTravelerCombatant();
-    const party = createParty([XINGQIU_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
-    const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(travelerCombatant, { kitEffectState, party });
-    XINGQIU_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState, party }));
+    const { combatant, context } = startBurstWithTraveler();
     startNormalAttack(takeOne(TRAVELER_KIT.normalAttacks), false, context, combatant);
     const swords = stepKitFrames(24, context).filter(({ hit }) => hit.talentMultiplier > 0);
 

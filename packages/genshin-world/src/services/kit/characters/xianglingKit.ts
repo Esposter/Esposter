@@ -1,19 +1,15 @@
 import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
-import type { GroundPoint } from "genshin-engine";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
-import { FIXED_STEP_SECONDS } from "#src/services/constants";
-import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
+import { castChiliPepper } from "#src/services/kit/characters/xiangling/castChiliPepper";
+import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
-import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
-import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 
 // Guoba stands 1.3 metres ahead of the body, as gcsim v2.47.2 (MIT) xiangling/guoba.go places it
@@ -28,11 +24,6 @@ const CROSSFIRE_ASCENSION = 1;
 // Provisional: no source gives the Pepper's pickup reach, so the body on the field picks it up within a metre of it.
 // https://genshin-impact.fandom.com/wiki/Beware,_It%27s_Super_Hot!
 const BEWARE_ITS_SUPER_HOT_ASCENSION = 4;
-const CHILI_PEPPER_SECONDS = 10;
-const CHILI_PEPPER_PICKUP_RADIUS = 1;
-const CHILI_PEPPER_ATTACK_SHARE = 0.1;
-const CHILI_PEPPER_BUFF_SECONDS = 10;
-const CHILI_PEPPER_SOURCE = "Chili Pepper";
 // Crispy Outside, Tender Inside, from one constellation, takes 15% off the Pyro RES of each enemy Guoba strikes for 6
 // Seconds, as the wiki's constellation page and gcsim v2.47.2 (MIT) xiangling/cons.go give it
 // https://genshin-impact.fandom.com/wiki/Crispy_Outside,_Tender_Inside
@@ -58,31 +49,6 @@ const SLOWBAKE_DURATION_MULTIPLIER = 1.4;
 const CONDENSED_PYRONADO_CONSTELLATION = 6;
 const CONDENSED_PYRONADO_PYRO_DAMAGE_BONUS = 0.15;
 const CONDENSED_PYRONADO_SOURCE = "Condensed Pyronado";
-
-// Guoba's chili pepper, cast where Guoba disappears for its seconds, which the body on the field picks up by standing
-// Within its reach: the character on the field gains its ATK, as a flat share of its base ATK, and the pepper is gone
-const castChiliPepper = (
-  kitEffectState: KitEffectState,
-  owner: Combatant,
-  centre: GroundPoint,
-  guobaSeconds: number,
-): void => {
-  const chiliPepper = castKitField(kitEffectState, owner.characterId, centre, {
-    nextTickSeconds: guobaSeconds,
-    onTick: ({ activeCombatant, kitEffectState: tickKitEffectState }) => {
-      buffKitMember(tickKitEffectState, activeCombatant.characterId, {
-        amount: CHILI_PEPPER_ATTACK_SHARE * activeCombatant.attributes.attributeTotalMap[Attribute.BaseAttack],
-        attribute: Attribute.Attack,
-        secondsRemaining: CHILI_PEPPER_BUFF_SECONDS,
-        source: CHILI_PEPPER_SOURCE,
-      });
-      removeKitEffects(tickKitEffectState, (effect) => effect === chiliPepper);
-    },
-    radius: CHILI_PEPPER_PICKUP_RADIUS,
-    secondsRemaining: guobaSeconds + CHILI_PEPPER_SECONDS,
-    tickIntervalSeconds: FIXED_STEP_SECONDS,
-  });
-};
 
 export const XIANGLING_CHARACTER_ID = 10_000_023;
 
@@ -153,21 +119,17 @@ export const createXianglingKitBehaviour = ({
       },
     ],
     skill: {
-      onStart: ({ activeCombatant: combatant, body: { facing, height, position }, kitEffectState }) => {
-        // Ahead of a body at its facing lies the bearing -sin and -cos of that facing, as computeFacingAngle reads it
-        const guobaPosition = {
-          x: position.x - Math.sin(facing) * GUOBA_OFFSET,
-          z: position.z - Math.cos(facing) * GUOBA_OFFSET,
-        };
+      onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
+        const guoba = createAheadBody(body, GUOBA_OFFSET);
         castKitSummon(
           kitEffectState,
-          { facing, height, position: guobaPosition },
+          guoba,
           combatant,
           combatant.ascension >= CROSSFIRE_ASCENSION ? crossfireGuobaBreaths : guobaBreaths,
           { attackTag: AttackTag.ElementalSkill, secondsRemaining: guobaSeconds },
         );
         if (combatant.ascension < BEWARE_ITS_SUPER_HOT_ASCENSION) return;
-        castChiliPepper(kitEffectState, combatant, { x: guobaPosition.x, z: guobaPosition.z }, guobaSeconds);
+        castChiliPepper(kitEffectState, combatant, guoba.position, guobaSeconds);
       },
     },
   };

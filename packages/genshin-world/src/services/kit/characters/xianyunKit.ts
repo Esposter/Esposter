@@ -1,11 +1,14 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 import type { KitVariantBehaviour } from "#src/models/kit/KitVariantBehaviour";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { checkIsCooldownFreePressActive } from "#src/services/kit/characters/xianyun/checkIsCooldownFreePressActive";
+import { XIANYUN_CONSTELLATION_6_ID, XIANYUN_SKYLADDER_STATE_ID } from "#src/services/kit/characters/xianyun/constants";
+import { countSkyladderPresses } from "#src/services/kit/characters/xianyun/countSkyladderPresses";
+import { startSkyladderPress } from "#src/services/kit/characters/xianyun/startSkyladderPress";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -20,13 +23,9 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 
 export const XIANYUN_CHARACTER_ID = 10_000_093;
-// The Cloud Transmogrification state her Skyladder presses set, holding the presses made in it as its stacks
-export const XIANYUN_SKYLADDER_STATE_ID = "xianyun-cloud-transmogrification";
 // The status a Driftcloud Wave leaves for its hit, holding the presses it was made after as its stacks
 export const XIANYUN_DRIFTCLOUD_ID = "xianyun-driftcloud";
 export const XIANYUN_CONSTELLATION_4_ICD_ID = "xianyun-constellation-4-icd";
-// Constellation 6's presses that cost no cooldown, held as its stacks
-export const XIANYUN_CONSTELLATION_6_ID = "xianyun-constellation-6";
 
 const CONSTELLATION_1 = 1;
 const CONSTELLATION_2 = 2;
@@ -38,26 +37,12 @@ const CONSTELLATION_4_ICD_SECONDS = 5;
 const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_PRESSES = 8;
 const CONSTELLATION_6_SECONDS = 16;
-// The Cloud Transmogrification state each press sets, in frames, by the press that sets it: the first, second and third
-const SKYLADDER_STATE_FRAMES = [220, 238, 179];
 // The frames the Driftcloud Wave's status holds for, the longest of its three leaps, which covers every hit of them
 const DRIFTCLOUD_FRAMES = 76;
 // Constellation 4's heal as a share of Xianyun's ATK, by the presses made in the state, from one press to three
 const CONSTELLATION_4_HEAL_SHARES = [0.5, 0.8, 1.5];
 // Constellation 6's CRIT DMG by the presses made in the state, from one press to three
 const CONSTELLATION_6_CRIT_DAMAGE = [0.15, 0.35, 0.7];
-
-const countSkyladderPresses = (kitEffectState: KitEffectState, characterId: number): number =>
-  countKitResource(kitEffectState.effects, characterId, XIANYUN_SKYLADDER_STATE_ID);
-
-// A press of Skyladder sets the state for its own length, holding the presses made in it, one at a time
-const startSkyladderPress = (kitEffectState: KitEffectState, characterId: number, press: number): void => {
-  addKitStatus(kitEffectState, characterId, {
-    id: XIANYUN_SKYLADDER_STATE_ID,
-    secondsRemaining: toKitSeconds(takeOne(SKYLADDER_STATE_FRAMES, press - 1)),
-    stacks: press,
-  });
-};
 
 // Constellation 4: a Driftcloud Wave's hit heals each deployed member by a share of Xianyun's ATK for the presses it
 // Was made after, once every five seconds, from her ATK with the buffs on her as they stand at the hit
@@ -93,10 +78,6 @@ const createDriftcloudVariant = (presses: number): KitVariantBehaviour => ({
     });
   },
 });
-
-// Constellation 6: whether the presses that cost no cooldown last, so a press starts whatever the cooldown is
-const checkIsCooldownFreePressActive = (context: KitContext): boolean =>
-  countKitResource(context.kitEffectState.effects, context.activeCombatant.characterId, XIANYUN_CONSTELLATION_6_ID) > 0;
 
 // Xianyun's behaviour covers her Skyladder presses and their state, the Driftcloud Wave with its heal and CRIT DMG, and
 // Constellations 1, 2, 4 and 6. Starwicker, the Burst's heals, her airborne buff and her passives are not built

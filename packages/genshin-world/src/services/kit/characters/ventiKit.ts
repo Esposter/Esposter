@@ -7,6 +7,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
@@ -77,13 +78,8 @@ export const createVentiKitBehaviour = ({ readHits, readParameter, readSeconds }
     // The Stormeye is a summon cast ahead of where Venti faces, landing its ticks from there. From Ascension 4, a task
     // Runs as the Stormeye's seconds end, giving Venti his energy up to what his burst costs
     burst: {
-      onStart: ({ activeCombatant: combatant, body: { facing, height, position }, kitEffectState }) => {
-        // Ahead of a body at its facing lies the bearing -sin and -cos of that facing, as computeFacingAngle reads it
-        const stormeyePosition = {
-          x: position.x - Math.sin(facing) * STORMEYE_OFFSET,
-          z: position.z - Math.cos(facing) * STORMEYE_OFFSET,
-        };
-        castKitSummon(kitEffectState, { facing, height, position: stormeyePosition }, combatant, stormeyeHits, {
+      onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
+        castKitSummon(kitEffectState, createAheadBody(body, STORMEYE_OFFSET), combatant, stormeyeHits, {
           attackTag: AttackTag.ElementalBurst,
         });
         if (combatant.ascension < STORMEYE_PASSIVE_ASCENSION) return;

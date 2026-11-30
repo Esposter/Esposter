@@ -44,8 +44,8 @@ export const ENEMY_STRIKE_TALENT_MULTIPLIER = 1;
 // Provisional: the gauge an enemy's elemental strike applies, one of the 1, 1.5, 2 and 4 units the Elemental Gauge
 // Theory page says most enemy attacks apply, until each attack's own gauge is authored
 export const ENEMY_STRIKE_GAUGE = 1;
-// A summon lives this many seconds past its last hitmark, so the step that lands its last hit still has it on the field
-// However its clock and its seconds left round
+// A summon lives this many seconds past its last hitmark, and a field this many past its last tick, so the step that
+// Lands the last hit or runs the last tick still has it on the field however its clock and its seconds left round
 export const SUMMON_LINGER_SECONDS = 0.1;
 // A field's radius when it holds every body, as a field that rings the character on the field wherever it moves, or one
 // That only runs its ticks on a schedule, does

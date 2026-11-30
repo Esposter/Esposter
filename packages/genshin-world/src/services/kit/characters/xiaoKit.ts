@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -102,8 +103,7 @@ export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }:
           sourceCharacterId: characterId,
         });
       },
-      // The field lives a tenth of a second past its last drain, so the step that runs it still has it
-      secondsRemaining: lastDrainSeconds + 0.1,
+      secondsRemaining: lastDrainSeconds + SUMMON_LINGER_SECONDS,
       tickIntervalSeconds: drainIntervalSeconds,
     });
     if (combatant.ascension >= TAMER_OF_DEMONS_ASCENSION)
@@ -119,8 +119,7 @@ export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }:
             source: TAMER_OF_DEMONS_SOURCE,
           });
         },
-        // The field lives a tenth of a second past its last tick, so the step that runs it still has it
-        secondsRemaining: TAMER_OF_DEMONS_INTERVAL_SECONDS * (TAMER_OF_DEMONS_MAX_STACKS - 1) + 0.1,
+        secondsRemaining: TAMER_OF_DEMONS_INTERVAL_SECONDS * (TAMER_OF_DEMONS_MAX_STACKS - 1) + SUMMON_LINGER_SECONDS,
         tickIntervalSeconds: TAMER_OF_DEMONS_INTERVAL_SECONDS,
       });
   };

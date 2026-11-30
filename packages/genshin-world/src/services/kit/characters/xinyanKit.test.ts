@@ -15,6 +15,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createXinyanKitBehaviour, XINYAN_CHARACTER_ID } from "#src/services/kit/characters/xinyanKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -23,16 +24,13 @@ import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const XINYAN_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XINYAN_CHARACTER_ID);
-const createXinyanCombatant = (ascension = 0): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseDefense, value: 800 }]),
-  characterId: XINYAN_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: XINYAN_KIT,
-  level: 90,
-  weaponType: WeaponType.Claymore,
-});
+const createXinyanCombatant = (ascension = 0): Combatant =>
+  createKitCombatant(XINYAN_CHARACTER_ID, XINYAN_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseDefense, value: 800 }]),
+    level: 90,
+    weaponType: WeaponType.Claymore,
+  });
 
 describe(createXinyanKitBehaviour, () => {
   const skillHit = takeOne(XINYAN_KIT.elementalSkill.hits);

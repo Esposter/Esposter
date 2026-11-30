@@ -12,6 +12,10 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { checkIsRaincutter } from "#src/services/kit/characters/xingqiu/checkIsRaincutter";
+import { checkIsRainSwords } from "#src/services/kit/characters/xingqiu/checkIsRainSwords";
+import { RAINCUTTER_ID } from "#src/services/kit/characters/xingqiu/constants";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
@@ -25,7 +29,6 @@ import { takeOne } from "@esposter/shared";
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/xingqiu/burst.go
 const SWORD_RAIN_INTERVAL_SECONDS = 1;
 const SWORD_RAIN_WAVE_SIZES = [2, 3];
-const RAINCUTTER_ID = "xingqiu-raincutter";
 // The first strike of a string casts its wave 7 frames on from its start, as gcsim v2.47.2 (MIT) xingqiu/xingqiu.go
 // Delays its animation, and a later strike's wave is cast as it starts
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/xingqiu/xingqiu.go
@@ -66,15 +69,6 @@ const HENCE_CALL_THEM_MY_OWN_VERSES_CONSTELLATION = 6;
 const HENCE_CALL_THEM_MY_OWN_VERSES_SWORD_COUNT = 5;
 const HENCE_CALL_THEM_MY_OWN_VERSES_WAVE_SIZES = [2, 3, HENCE_CALL_THEM_MY_OWN_VERSES_SWORD_COUNT];
 const HENCE_CALL_THEM_MY_OWN_VERSES_ENERGY = 3;
-
-// Whether an effect is a character's Rain Swords: its summon that follows the body on the field
-const checkIsRainSwords = (effect: KitEffect, characterId: number): effect is KitSummon =>
-  effect.kind === "summon" && effect.isFollowing === true && effect.combatant.characterId === characterId;
-
-// Whether an effect is a character's Raincutter: its summon, from which the normal attacks of the character on the
-// Field set off a wave
-const checkIsRaincutter = (effect: KitEffect, characterId: number): effect is KitSummon =>
-  effect.kind === "summon" && effect.id === RAINCUTTER_ID && effect.combatant.characterId === characterId;
 
 export const XINGQIU_CHARACTER_ID = 10_000_025;
 
@@ -190,7 +184,7 @@ export const createXingqiuKitBehaviour = ({
       Array.from({ length: swordCount }, () => swordHit),
       {
         attackTag: AttackTag.ElementalBurst,
-        secondsRemaining: Math.max(raincutter.secondsRemaining, swordHit.hitmarkSeconds + 0.1),
+        secondsRemaining: Math.max(raincutter.secondsRemaining, swordHit.hitmarkSeconds + SUMMON_LINGER_SECONDS),
       },
     );
     if (swordCount < HENCE_CALL_THEM_MY_OWN_VERSES_SWORD_COUNT) return;

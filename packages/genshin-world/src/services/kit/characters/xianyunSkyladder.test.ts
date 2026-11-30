@@ -5,13 +5,12 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { XIANYUN_CONSTELLATION_6_ID, XIANYUN_SKYLADDER_STATE_ID } from "#src/services/kit/characters/xianyun/constants";
 import {
   createXianyunKitBehaviour,
   XIANYUN_CHARACTER_ID,
   XIANYUN_CONSTELLATION_4_ICD_ID,
-  XIANYUN_CONSTELLATION_6_ID,
   XIANYUN_DRIFTCLOUD_ID,
-  XIANYUN_SKYLADDER_STATE_ID,
 } from "#src/services/kit/characters/xianyunKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";

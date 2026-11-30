@@ -4,28 +4,25 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitHealthChangedEvent } from "#src/models/kit/KitHealthChangedEvent";
 import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
 
-import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsEnhanced } from "#src/services/kit/characters/wriothesley/checkIsEnhanced";
+import { ICEFANG_RUSH_ID, PROSECUTION_EDICT_ID } from "#src/services/kit/characters/wriothesley/constants";
+import { setProsecutionEdictStacks } from "#src/services/kit/characters/wriothesley/setProsecutionEdictStacks";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
-import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { collectDelayedKitEnergy } from "#src/services/kit/effects/collectDelayedKitEnergy";
 import { delayKitEnergy } from "#src/services/kit/effects/delayKitEnergy";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
-import { getPartyMember } from "#src/services/party/getPartyMember";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 
 export const WRIOTHESLEY_CHARACTER_ID = 10_000_086;
 
 // Icefang Rush's ten seconds and a frame, as gcsim v2.47.2 (MIT) gives the status.
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/wriothesley/skill.go
-export const ICEFANG_RUSH_ID = "wriothesley-icefang-rush";
 const ICEFANG_RUSH_SECONDS = toKitSeconds(10 * 60 + 1);
-// The enhancement holds only while his HP is above half of his Max HP, as skill.go's skillBuffActive reads it
-const ENHANCEMENT_HEALTH_SHARE = 0.5;
 
 // Chilling Penalty drains 4.5% of his Max HP from an enhanced strike, once every 6 frames
 // As skill.go's chillingPenalty and skillLoseHPICD give it
@@ -45,33 +42,11 @@ const PARTICLE_ENERGY = 1;
 // Some, While Icefang Rush holds and he is on the field, adds a stack up to five, and each stack raises his ATK by 6%
 // For as long As the skill does. Recasting the skill resets the stacks
 const ASCENSION_4 = 4;
-export const PROSECUTION_EDICT_ID = "wriothesley-prosecution-edict";
 const PROSECUTION_EDICT_MAX_STACKS = 5;
-const PROSECUTION_EDICT_ATTACK_SHARE = 0.06;
 // Constellation 2 raises Darkgold Wolfbite's DMG by 40% for each Prosecution Edict stack while Icefang Rush holds, as
 // `gcsim` v2.47.2 (MIT) internal/characters/wriothesley/cons.go's c2 gives it, at the burst's snapshot
 const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_DAMAGE_BONUS_PER_STACK = 0.4;
-
-// Whether Icefang Rush holds on him and his strikes are enhanced, which needs his HP above half
-const checkIsEnhanced = ({ kitEffectState: { effects }, party }: KitContext, characterId: number): boolean =>
-  checkIsKitStatusActive(effects, characterId, ICEFANG_RUSH_ID) &&
-  getPartyMember(party, characterId).healthShare > ENHANCEMENT_HEALTH_SHARE;
-
-// Sets the stacks Prosecution Edict holds and the ATK share its buff gives for them.
-// Both last as long as the edict does.
-const setProsecutionEdictStacks = (context: KitContext, characterId: number, stacks: number): void => {
-  const edict = findKitStatus(context.kitEffectState.effects, characterId, PROSECUTION_EDICT_ID);
-  if (!edict) return;
-  const { secondsRemaining } = edict;
-  addKitStatus(context.kitEffectState, characterId, { id: PROSECUTION_EDICT_ID, secondsRemaining, stacks });
-  buffKitMember(context.kitEffectState, characterId, {
-    amount: PROSECUTION_EDICT_ATTACK_SHARE * stacks,
-    attribute: Attribute.AttackPercent,
-    secondsRemaining,
-    source: PROSECUTION_EDICT_ID,
-  });
-};
 
 // Starts Icefang Rush, and from Ascension 4 starts Prosecution Edict over with no stacks.
 // As gcsim's resetA4 does on a cast.

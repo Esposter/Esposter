@@ -6,6 +6,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createWandererKitBehaviour, WANDERER_CHARACTER_ID } from "#src/services/kit/characters/wandererKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
@@ -13,16 +14,12 @@ import { describe, expect, test } from "vitest";
 const WANDERER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, WANDERER_CHARACTER_ID);
 
 describe(createWandererKitBehaviour, () => {
-  const createWandererCombatant = (): Combatant => ({
-    ascension: 0,
-    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
-    characterId: WANDERER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: WANDERER_KIT,
-    level: 90,
-    weaponType: WeaponType.Sword,
-  });
+  const createWandererCombatant = (): Combatant =>
+    createKitCombatant(WANDERER_CHARACTER_ID, WANDERER_KIT, {
+      attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
+      level: 90,
+      weaponType: WeaponType.Sword,
+    });
 
   const MAX_HEALTH = 10_000;
 

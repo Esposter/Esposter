@@ -1,11 +1,12 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitEffect } from "#src/models/kit/KitEffect";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { exitNightsoulBlessing } from "#src/services/kit/characters/xilonen/exitNightsoulBlessing";
+import { removeBladeRollerStance } from "#src/services/kit/characters/xilonen/removeBladeRollerStance";
 import { NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
@@ -14,10 +15,8 @@ import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { drainKitSprintNightsoulPoints } from "#src/services/kit/effects/drainKitSprintNightsoulPoints";
 import { enterKitNightsoulBlessing } from "#src/services/kit/effects/enterKitNightsoulBlessing";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
-import { exitKitNightsoulBlessing } from "#src/services/kit/effects/exitKitNightsoulBlessing";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { getKitDefense } from "#src/services/kit/effects/getKitDefense";
-import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 
 export const XILONEN_CHARACTER_ID = 10_000_103;
@@ -45,17 +44,6 @@ const CONSTELLATION_4_ATTACK_TAGS = new Set<AttackTag>([
   AttackTag.NormalAttack,
   AttackTag.PlungingAttack,
 ]);
-
-// Removes the Blade Roller stance the Blessing entered, which ends with the Blessing however the Blessing ends
-const removeBladeRollerStance = (kitEffectState: KitEffectState, characterId: number): void => {
-  removeKitEffects(kitEffectState, (effect) => effect.kind === "stance" && effect.characterId === characterId);
-};
-
-// Leaves the Blessing and the Blade Roller stance with it, as gcsim's exit does
-const exitNightsoulBlessing = (kitEffectState: KitEffectState, characterId: number): void => {
-  exitKitNightsoulBlessing(kitEffectState, characterId);
-  removeBladeRollerStance(kitEffectState, characterId);
-};
 
 // The seconds the Blessing lasts, which Constellation 1 lengthens
 const getNightsoulSeconds = ({ constellationCount }: Combatant): number =>
