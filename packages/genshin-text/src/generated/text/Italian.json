@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Ricerca obiettivi...",
   "UI_ACHIEVEMENT_TITLE": "Obiettivi",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Seleziona personaggio",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "Se ritirerai questi personaggi, non riceverai nessuna ricompensa\nVuoi davvero abbandonare la spedizione?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Ritira",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Riscatta ricompense",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Ricompense",

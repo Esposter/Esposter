@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Başarımları Ara...",
   "UI_ACHIEVEMENT_TITLE": "Başarımlar",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Karakter Seç",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "Eğer bu karakterleri geri çağırırsan, hiçbir ödül kazanamazsın\nYine de geri çağır?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Geri Çağır",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Ödülleri Al",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Ödüller",

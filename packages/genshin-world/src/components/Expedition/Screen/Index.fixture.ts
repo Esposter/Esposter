@@ -14,6 +14,7 @@ import { LISA_CHARACTER_ID } from "#src/services/kit/characters/lisaKit";
 import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
 import { SUCROSE_CHARACTER_ID } from "#src/services/kit/characters/sucroseKit";
 import { XINGQIU_CHARACTER_ID } from "#src/services/kit/characters/xingqiuKit";
+import { itemRooms } from "#src/store/itemRooms.fixture";
 import { createSeededRandom } from "genshin-engine";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 
@@ -45,8 +46,9 @@ export const props = {
   expeditions: [{ characterId: KAEYA_CHARACTER_ID, hours: 12, leftAt: now.subtract({ hours: 1 }), placeId: 0 }],
   gameText: ENGLISH_GAME_TEXT,
   hours: 4,
-  inventory: { items: [], nextId: 1 },
+  inventory: { items: [], nextId: 1, quickSwapItemIds: [] },
   isPicking: false,
+  itemRooms,
   materialDataMap: await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL),
   nameText: englishNameText,
   now,

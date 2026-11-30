@@ -11,6 +11,7 @@ import type { Wallet } from "#src/models/inventory/Wallet";
 import type { ExpeditionCharacter, ExpeditionNation, ExpeditionPin, ExpeditionPlaceDetail } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
+import MailScreenConfirm from "#src/components/Mail/Screen/Confirm/Index.vue";
 import { checkIsExpeditionPlaceOpen } from "#src/services/expedition/checkIsExpeditionPlaceOpen";
 import { checkIsExpeditionReturned } from "#src/services/expedition/checkIsExpeditionReturned";
 import { claimExpedition } from "#src/services/expedition/claimExpedition";
@@ -156,14 +157,27 @@ const pickerCharacters = computed<ExpeditionCharacter[]>(() =>
   })),
 );
 const nations = computed<ExpeditionNation[]>(() => [{ hasAlert: false, name: gameText[GameTextKey.Mondstadt] }]);
+// The place whose expedition a recall press asks about first, held until the dialog's confirm recalls it or its
+// Cancel keeps it
+const recallPlaceId = ref<number>();
+// The dialog's confirm takes the expedition away and forfeits its reward, so the removal runs from the dialog
+// And not from the press
+const confirmRecall = (): void => {
+  const recalledPlace = places.find(({ id }) => id === recallPlaceId.value);
+  const expedition = recalledPlace && getExpeditionAt(recalledPlace.id);
+  // An expedition that came back while the dialog was open is claimed, not recalled
+  if (recalledPlace && expedition && getActionKind(recalledPlace, expedition) === ExpeditionActionKind.Recall)
+    expeditions.value = removeExpedition(expeditions.value, expedition.characterId);
+  recallPlaceId.value = undefined;
+};
 </script>
 
 <template>
   <!-- The expedition screen opened over the world by Katheryne's talk: the places open to Mondstadt's map as pins with
        the expedition away from each, the picked place's panel and its action, and the character picker a send opens -->
   <GameScreen role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.ExpeditionTitle]">
-    <!-- A send takes the character picked on the place's duration, a recall takes the expedition away, and a claim
-         takes its reward into the bag and the wallet when the bag takes every item whole -->
+    <!-- A send takes the character picked on the place's duration, a recall asks first and then takes the expedition
+         away, and a claim takes its reward into the bag and the wallet when the bag takes every item whole -->
     <ExpeditionScreen
       v-model:nation="nation"
       v-model:is-picking="isPicking"
@@ -204,10 +218,7 @@ const nations = computed<ExpeditionNation[]>(() => [{ hasAlert: false, name: gam
       }"
       @update:hours="(durationHours) => (hours = durationHours)"
       @close="emit('close')"
-      @recall="(placeId) => {
-        const expedition = getExpeditionAt(placeId);
-        if (expedition) expeditions = removeExpedition(expeditions, expedition.characterId);
-      }"
+      @recall="(placeId) => (recallPlaceId = placeId)"
       @send="(placeId, characterId, sentHours) => {
         const target = openPlaces.find(({ id }) => id === placeId);
         if (!target) return;
@@ -217,6 +228,17 @@ const nations = computed<ExpeditionNation[]>(() => [{ hasAlert: false, name: gam
         });
         if (sent) expeditions = sent;
       }"
+    />
+    <MailScreenConfirm
+      v-if="recallPlaceId !== undefined"
+      aria-modal="true"
+      :aria-label="gameText[GameTextKey.ExpeditionRecall]"
+      :cancel-label="gameText[GameTextKey.Cancel]"
+      :confirm-label="gameText[GameTextKey.Confirm]"
+      :text="gameText[GameTextKey.ExpeditionRecallConfirm]"
+      title=""
+      @cancel="recallPlaceId = undefined"
+      @confirm="confirmRecall()"
     />
   </GameScreen>
 </template>

@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Suche nach Errungenschaften ...",
   "UI_ACHIEVEMENT_TITLE": "Errungenschaften",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Figur wählen",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "Rufst du Figuren zurück, erhältst du keinerlei Belohnung.\nWillst du die Entsendung wirklich abbrechen?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Zurückrufen",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Belohnung einsammeln",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Belohnungen",

@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "ค้นหาความสำเร็จ...",
   "UI_ACHIEVEMENT_TITLE": "ความสำเร็จ",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "เลือกตัวละคร",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "ตัวละครที่เรียกกลับจะไม่ได้รับรางวัลใด ๆ\nยืนยันที่จะยกเลิกการสำรวจหรือไม่?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "เรียกกลับ",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "รับรางวัล",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "รางวัล",

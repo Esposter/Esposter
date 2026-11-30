@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Mencari Achievement ....",
   "UI_ACHIEVEMENT_TITLE": "Achievement",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Pilih Karakter",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "Jika kamu memanggil kembali Karakter dalam investigasi, kamu tidak akan mendapat hadiah\nYakin ingin meninggalkan investigasi?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Panggil Kembali",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Ambil Hadiah",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Hadiah",

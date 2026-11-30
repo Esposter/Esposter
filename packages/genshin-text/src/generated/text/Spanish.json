@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Buscar logros...",
   "UI_ACHIEVEMENT_TITLE": "Logros",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Seleccionar personaje",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "Si retiras al personaje, no obtendrás ninguna recompensa.\n¿Quieres abandonar la expedición?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Retirar",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Recoger recompensa",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Recompensa",

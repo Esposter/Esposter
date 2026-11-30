@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Ищем достижения...",
   "UI_ACHIEVEMENT_TITLE": "Достижения",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Выбрать персонажа",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "Если вы отзовёте этих персонажей, то не получите наград.\nВы хотите покинуть эту экспедицию?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Отозвать",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Собрать награды",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Награды",

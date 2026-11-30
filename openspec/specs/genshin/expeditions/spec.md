@@ -144,6 +144,13 @@ Recalling an expedition SHALL take its character off the list and give no reward
 - **THEN** its character is taken off the list
 - **AND** no reward is given (`packages/genshin-world/src/services/expedition/removeExpedition.ts`'s `removeExpedition` returns the list alone)
 
+#### Scenario: An early recall asks first
+
+- **GIVEN** an expedition away
+- **WHEN** it is recalled
+- **THEN** the game's prompt asks whether to abandon the expedition, and the expedition stays on the list until the prompt's Confirm is pressed
+- **AND** a cancelled recall keeps the expedition on the list
+
 ### Requirement: Each reward item's count is drawn between its least and most
 
 Each reward item's count SHALL be drawn between its least and its most by the game's random source.

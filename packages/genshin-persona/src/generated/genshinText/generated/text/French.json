@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Recherche de succès...",
   "UI_ACHIEVEMENT_TITLE": "Succès",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Sélectionner un personnage",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "Vous n'obtiendrez aucune récompense si vous rappelez les membres envoyés.\nSouhaitez-vous abandonner l'expédition ?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Rappeler",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Récupérer les récompenses",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Récompenses",

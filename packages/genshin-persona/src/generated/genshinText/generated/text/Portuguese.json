@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Procurar por Conquistas...",
   "UI_ACHIEVEMENT_TITLE": "Conquista",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Escolha o Personagem",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "Se você chamar esses personagens de volta, você não receberá nenhuma recompensa\nQuer realmente abandonar esta expedição?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Recuar",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Resgatar recompensas",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Recompensa",

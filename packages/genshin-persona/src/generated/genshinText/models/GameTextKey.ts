@@ -302,6 +302,7 @@ export const GameTextKey = {
   ExpeditionLimit: "UI_EXPLORE_LINELEFT",
   ExpeditionNoBonus: "COOKING_QTE_NO_BONUS_DESC",
   ExpeditionRecall: "UI_ACTIVITY_EXPEDITION_RECALL",
+  ExpeditionRecallConfirm: "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM",
   ExpeditionRewards: "UI_ACTIVITY_EXPEDITION_REWARD1",
   ExpeditionSelectCharacter: "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR",
   ExpeditionTitle: "UI_EXPLORE_PAGETITLE",

@@ -241,6 +241,7 @@
   "UI_ACHIEVEMENT_SEARCH": "Search for Achievements...",
   "UI_ACHIEVEMENT_TITLE": "Achievements",
   "UI_ACTIVITY_EXPEDITION_CHOOSE_CHAR": "Select Character",
+  "UI_ACTIVITY_EXPEDITION_QUIT_CONFIRM": "If you recall these characters, you will not receive any rewards\nReally abandon this expedition?",
   "UI_ACTIVITY_EXPEDITION_RECALL": "Recall",
   "UI_ACTIVITY_EXPEDITION_RECEIVE_REWARD": "Claim Rewards",
   "UI_ACTIVITY_EXPEDITION_REWARD1": "Rewards",
