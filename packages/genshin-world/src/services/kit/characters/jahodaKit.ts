@@ -2,17 +2,24 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitHitbox } from "#src/models/kit/KitHitbox";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
-import type { Party } from "#src/models/party/Party";
+import type { Element } from "#src/models/shared/Element";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
-import { Element } from "#src/models/shared/Element";
+import {
+  FLASK_ABSORBED_STATUS_PREFIX,
+  FLASK_GAUGE_STATUS_ID,
+  MEOWBALL_FIELD_ID,
+} from "#src/services/kit/characters/jahoda/constants";
+import { findLowestHealthCharacterId } from "#src/services/kit/characters/jahoda/findLowestHealthCharacterId";
+import { readFlaskElement } from "#src/services/kit/characters/jahoda/readFlaskElement";
+import { readFlaskGauge } from "#src/services/kit/characters/jahoda/readFlaskGauge";
+import { removeMeowballs } from "#src/services/kit/characters/jahoda/removeMeowballs";
 import {
   getJahodaConstellationFourEnergy,
   getJahodaElementEffects,
@@ -53,8 +60,6 @@ const BURST_ADDITIONAL_HEAL_HEALTH_SHARE = 0.7;
 const JAHODA_ROBOT_COUNT = 2;
 const ROBOT_STRIKE_TARGET_COUNT = 3;
 const DRAIN_FIELD_ID = "jahoda-drain";
-const FLASK_GAUGE_STATUS_ID = "jahoda-flask-gauge";
-const FLASK_ABSORBED_STATUS_PREFIX = "jahoda-flask-absorbed-";
 // The drain timer outlives its one tick, so it ticks as the pursuit runs out
 const PURSUIT_TICK_EXTRA_SECONDS = 0.1;
 // Measured: gcsim (MIT, v2.47.2) jahoda/cons.go, Constellation 6: a full flask's drain at Ascendant Gleam gives each
@@ -64,7 +69,6 @@ const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_CRITICAL_RATE = 0.05;
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.4;
 const CONSTELLATION_6_SECONDS = 20;
-const MEOWBALL_FIELD_ID = "jahoda-meowball";
 const MEOWBALL_ENERGY_ICD_STATUS_ID = "jahoda-meowball-energy-icd";
 // A full flask's drain gives ten Meowballs, one for each tenth of its gauge, as gcsim (MIT, v2.47.2) jahoda/skill.go
 // Does
@@ -74,40 +78,6 @@ const MEOWBALL_ENERGY = 2;
 const MEOWBALL_ENERGY_ICD_SECONDS = 3.5;
 
 export const JAHODA_CHARACTER_ID = 10_000_124;
-
-const readFlaskGauge = (kitEffectState: KitEffectState, characterId: number): number =>
-  kitEffectState.effects.reduce(
-    (gauge, effect) =>
-      effect.kind === "status" && effect.characterId === characterId && effect.id === FLASK_GAUGE_STATUS_ID
-        ? (effect.stacks ?? 0)
-        : gauge,
-    0,
-  );
-const readFlaskElement = (kitEffectState: KitEffectState, characterId: number): Element | undefined =>
-  Object.values(Element).find((element) =>
-    kitEffectState.effects.some(
-      (effect) =>
-        effect.kind === "status" &&
-        effect.characterId === characterId &&
-        effect.id === `${FLASK_ABSORBED_STATUS_PREFIX}${element}`,
-    ),
-  );
-
-// Ends the Meowballs still running, as gcsim's Skill and drain end their ticks
-const removeMeowballs = (kitEffectState: KitEffectState): void => {
-  removeKitEffects(kitEffectState, (effect) => effect.kind === "field" && effect.id === MEOWBALL_FIELD_ID);
-};
-
-// The deployed member with the lowest share of its health that still stands, as gcsim's lowest-HP pick finds it
-const findLowestHealthCharacterId = (party: Party): number | undefined => {
-  let lowest: { characterId: number; healthShare: number } | undefined;
-  for (const characterId of getDeployedCharacterIds(party)) {
-    const { healthShare } = getPartyMember(party, characterId);
-    if (healthShare > 0 && (lowest === undefined || healthShare < lowest.healthShare))
-      lowest = { characterId, healthShare };
-  }
-  return lowest?.characterId;
-};
 
 // Jahoda's behaviour: Savvy Strategy's press starts the pursuit, which follows the body and on each tick fills the
 // Flask from the enemies its circle holds an aura of, draining it once the gauge is full or the pursuit runs out, and

@@ -29,6 +29,7 @@ import { stepKit } from "#src/services/kit/stepKit";
 import { createParty } from "#src/services/party/createParty";
 import { createPartyMember } from "#src/services/party/createPartyMember";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 import { createStamina, LocomotionState, STAMINA_MAX } from "genshin-engine";
 import { describe, expect, test } from "vitest";
@@ -57,6 +58,8 @@ const createJeanStruckEvent = (): KitPartyMemberStruckEvent => ({
 describe(createJeanKitBehaviour, () => {
   const MAX_HEALTH = 10_000;
   const BASE_ATTACK = 200;
+  // A point well outside Dandelion Breeze's field, which takes the character out of it
+  const OUTSIDE_FIELD_POSITION = { x: 100, z: 0 };
   const createJeanCombatant = (ascension: number, constellationCount: number): Combatant => ({
     ascension,
     attributes: computeCharacterAttributes([
@@ -96,7 +99,7 @@ describe(createJeanKitBehaviour, () => {
     JEAN_KIT.elementalBurst.onStart?.(context);
 
     // The activation, at 40 frames, heals by 251.2% of Jean's ATK plus 1540, and lands the entering damage of 78.4%
-    const enteringStrikes = stepKitTestEffects(40 / 60, context);
+    const enteringStrikes = stepKitTestEffects(toKitSeconds(40), context);
     const activationHealthShare = 0.1 + (1540.3248 + 2.512 * BASE_ATTACK) / MAX_HEALTH;
 
     expect(partyMember.healthShare).toBeCloseTo(activationHealthShare, 4);
@@ -125,7 +128,7 @@ describe(createJeanKitBehaviour, () => {
     expect.hasAssertions();
     const context = createKitTestContext(createJeanCombatant(ascension, 0));
     JEAN_KIT.elementalBurst.onStart?.(context);
-    stepKitEffects(40 / 60, context);
+    stepKitEffects(toKitSeconds(40), context);
 
     expect(getPartyMember(context.party, JEAN_CHARACTER_ID).energy).toBe(energy);
   });
@@ -311,7 +314,7 @@ describe(createJeanKitBehaviour, () => {
     const context = createKitTestContext(combatant);
     JEAN_KIT.elementalBurst.onStart?.(context);
     stepKitTestEffects(FIXED_STEP_SECONDS, context);
-    context.body = { ...context.body, position: { x: 100, z: 0 } };
+    context.body = { ...context.body, position: OUTSIDE_FIELD_POSITION };
     stepKitTestEffects(FIXED_STEP_SECONDS, context);
     const reductions = [getDamageReduction(combatant, context)];
     for (let strike = 0; strike < 3; strike++) {
@@ -328,7 +331,7 @@ describe(createJeanKitBehaviour, () => {
     const context = createKitTestContext(combatant);
     JEAN_KIT.elementalBurst.onStart?.(context);
     stepKitTestEffects(FIXED_STEP_SECONDS, context);
-    context.body = { ...context.body, position: { x: 100, z: 0 } };
+    context.body = { ...context.body, position: OUTSIDE_FIELD_POSITION };
     stepKitTestEffects(FIXED_STEP_SECONDS, context);
     stepKitSeconds(context, 9.9);
     const beforeLapse = getDamageReduction(combatant, context);
@@ -344,7 +347,7 @@ describe(createJeanKitBehaviour, () => {
     JEAN_KIT.elementalBurst.onStart?.(context);
     stepKitTestEffects(FIXED_STEP_SECONDS, context);
     const insideReduction = getDamageReduction(combatant, context);
-    context.body = { ...context.body, position: { x: 100, z: 0 } };
+    context.body = { ...context.body, position: OUTSIDE_FIELD_POSITION };
     stepKitTestEffects(FIXED_STEP_SECONDS, context);
 
     expect([insideReduction, getDamageReduction(combatant, context)]).toStrictEqual([0, 0]);

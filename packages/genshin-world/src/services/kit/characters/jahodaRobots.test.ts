@@ -6,6 +6,7 @@ import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { applyElement } from "#src/services/combat/aura/applyElement";
+import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -26,8 +27,22 @@ const createEnemyAt = (x: number, z: number, element?: Element) => {
   return enemy;
 };
 
+// Each strike the steps land, with the frame it lands on, over the frames given. A hook runs before each frame's step
+const readStrikes = (
+  context: KitContext,
+  frameCount: number,
+  beforeFrame: (frame: number) => void = () => undefined,
+) => {
+  const strikes: { element?: Element | undefined; frame: number; targetId?: string | undefined }[] = [];
+  for (let frame = 1; frame <= frameCount; frame++) {
+    beforeFrame(frame);
+    for (const strike of stepKitTestEffects(FIXED_STEP_SECONDS, context))
+      strikes.push({ element: strike.hit.element, frame, targetId: strike.target?.id });
+  }
+  return strikes;
+};
+
 describe(startJahodaRobots, () => {
-  const FRAME_SECONDS = 1 / 60;
   const BURST_SECONDS = 790 / 60;
   // Jahoda's robot timings as gcsim's burst.go gives them, in frames: the first check 6, a robot's spacing 41, the
   // Checks every 46 and the first strike 41 after an absorb, then every 140. Her strike is 0.172664 of her ATK, as her
@@ -35,11 +50,11 @@ describe(startJahodaRobots, () => {
   const SETTINGS = {
     absorbArea: { angle: 2 * Math.PI, height: 5, radius: 5 },
     absorbEnergy: 0,
-    absorbFirstSeconds: 6 * FRAME_SECONDS,
-    absorbIntervalSeconds: 46 * FRAME_SECONDS,
-    absorbSpacingSeconds: 41 * FRAME_SECONDS,
+    absorbFirstSeconds: 6 * FIXED_STEP_SECONDS,
+    absorbIntervalSeconds: 46 * FIXED_STEP_SECONDS,
+    absorbSpacingSeconds: 41 * FIXED_STEP_SECONDS,
     robotCount: 2,
-    strikeFirstSeconds: 41 * FRAME_SECONDS,
+    strikeFirstSeconds: 41 * FIXED_STEP_SECONDS,
     strikeHit: {
       gauge: 1,
       hitArea: { angle: 2 * Math.PI, height: 2, radius: 1.2 },
@@ -47,7 +62,7 @@ describe(startJahodaRobots, () => {
       poiseDamage: 0,
       talentMultiplier: 0.172664,
     },
-    strikeIntervalSeconds: 140 * FRAME_SECONDS,
+    strikeIntervalSeconds: 140 * FIXED_STEP_SECONDS,
     strikeTargetCount: 3,
   };
   const COMBATANT: Combatant = {
@@ -61,20 +76,6 @@ describe(startJahodaRobots, () => {
   };
   const createRobotContext = (enemies: ReturnType<typeof createEnemyAt>[]): KitContext =>
     createKitTestContext(COMBATANT, { enemyMap: new Map(enemies.map((enemy) => [enemy.id, enemy])) });
-  // Each strike the steps land, with the frame it lands on, over the frames given. A hook runs before each frame's step
-  const readStrikes = (
-    context: KitContext,
-    frameCount: number,
-    beforeFrame: (frame: number) => void = () => undefined,
-  ) => {
-    const strikes: { element?: Element | undefined; frame: number; targetId?: string | undefined }[] = [];
-    for (let frame = 1; frame <= frameCount; frame++) {
-      beforeFrame(frame);
-      for (const strike of stepKitTestEffects(FRAME_SECONDS, context))
-        strikes.push({ element: strike.hit.element, frame, targetId: strike.target?.id });
-    }
-    return strikes;
-  };
 
   test("a robot absorbs the aura its circle holds at its first check, then strikes 41 frames later and every 140 after", () => {
     expect.hasAssertions();
@@ -129,7 +130,7 @@ describe(startJahodaRobots, () => {
     const { characterId } = COMBATANT;
     const before = getPartyMember(context.party, characterId).energy;
     startJahodaRobots(context, COMBATANT, BURST_SECONDS, { ...SETTINGS, absorbEnergy: 4, robotCount: 1 });
-    for (let frame = 0; frame < 10; frame++) stepKitTestEffects(FRAME_SECONDS, context);
+    for (let frame = 0; frame < 10; frame++) stepKitTestEffects(FIXED_STEP_SECONDS, context);
     expect(getPartyMember(context.party, characterId).energy).toBe(before + 4);
   });
 });

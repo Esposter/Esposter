@@ -1,46 +1,13 @@
-import type { AttackArea } from "#src/models/kit/AttackArea";
+import type { JahodaRobotSettings } from "#src/models/kit/characters/jahoda/JahodaRobotSettings";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitHit } from "#src/models/kit/KitHit";
-import type { Element } from "#src/models/shared/Element";
 
+import { strikeNearest } from "#src/services/kit/characters/jahoda/strikeNearest";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { schedulePeriodicKitTask } from "#src/services/kit/effects/schedulePeriodicKitTask";
 import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
-import { getNearestLivingEnemies } from "#src/services/kit/getNearestLivingEnemies";
-import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
-
-// The robots' timings and the strike they deal, as the record gives them. A robot checks its circle for an aura from
-// Its first check, then every interval while it finds none, and the next robot checks a spacing after the one before.
-// Once a robot absorbs an element it strikes the nearest enemies from the first strike after the absorb, then every
-// Strike interval, until the burst's seconds end
-interface JahodaRobotSettings {
-  absorbArea: AttackArea;
-  // The energy each absorb gives her, from Constellation 4
-  absorbEnergy: number;
-  absorbFirstSeconds: number;
-  absorbIntervalSeconds: number;
-  absorbSpacingSeconds: number;
-  robotCount: number;
-  strikeFirstSeconds: number;
-  strikeHit: KitHit;
-  strikeIntervalSeconds: number;
-  strikeTargetCount: number;
-}
-
-// The nearest live enemies to the body, up to the count, each struck once with the element the robot absorbed
-const strikeNearest = (
-  context: KitContext,
-  combatant: Combatant,
-  element: Element,
-  { strikeHit, strikeTargetCount }: JahodaRobotSettings,
-): void => {
-  const { body, enemyMap } = context;
-  const nearest = getNearestLivingEnemies(enemyMap.values(), body.position, strikeTargetCount);
-  for (const enemy of nearest) queueKitPassiveHit(context, combatant, { ...strikeHit, element }, enemy);
-};
 
 // Starts each robot's checks for an aura at the burst's cast, which the burst's seconds end. A robot checks until it
 // Absorbs one, the one its circle holds with the highest priority, and never checks again after

@@ -5,7 +5,7 @@ import {
 } from "#src/services/kit/characters/jahodaAscension";
 import { describe, expect, test } from "vitest";
 
-describe("jahoda's Ascension 1", () => {
+describe("jahoda's Ascension 1 and Constellation 2", () => {
   const NO_EFFECTS = { damageMultiplier: 1, extraRobots: 0, healMultiplier: 1, intervalMultiplier: 1 };
 
   test("a passive takes effect at its ascension phase", () => {
@@ -45,10 +45,6 @@ describe("jahoda's Ascension 1", () => {
     expect.hasAssertions();
     expect(getJahodaElementEffects(1, 0, false, [Element.Anemo, Element.Geo, undefined])).toStrictEqual(NO_EFFECTS);
   });
-});
-
-describe("jahoda's Constellation 2", () => {
-  const NO_EFFECTS = { damageMultiplier: 1, extraRobots: 0, healMultiplier: 1, intervalMultiplier: 1 };
 
   test("at Ascendant Gleam, the team's second-highest element's effect joins Ascension 1's", () => {
     expect.hasAssertions();

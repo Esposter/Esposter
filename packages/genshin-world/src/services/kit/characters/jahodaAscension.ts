@@ -1,4 +1,9 @@
-import { Element } from "#src/models/shared/Element";
+import type { JahodaElementEffects } from "#src/models/kit/characters/jahoda/JahodaElementEffects";
+import type { Element } from "#src/models/shared/Element";
+
+import { NO_ELEMENT_EFFECTS } from "#src/services/kit/characters/jahoda/constants";
+import { getElementEffects } from "#src/services/kit/characters/jahoda/getElementEffects";
+import { getMostCommonElement } from "#src/services/kit/characters/jahoda/getMostCommonElement";
 
 // Measured: gcsim (MIT, v2.47.2) jahoda/asc.go and cons.go. Ascension 1 reads the team's most common element of the
 // Four, the first of them in gcsim's order on a tie, and its effect: Pyro scales the robots' damage, Hydro the heals,
@@ -15,59 +20,7 @@ export const JAHODA_ASCENSION_4_SOURCE = "jahoda-ascension-4";
 const JAHODA_CONSTELLATION_2 = 2;
 const JAHODA_CONSTELLATION_4 = 4;
 export const JAHODA_CONSTELLATION_6_SOURCE = "jahoda-constellation-6";
-const ASCENSION_1_ELEMENT_PRIORITY: readonly Element[] = [Element.Pyro, Element.Hydro, Element.Electro, Element.Cryo];
-const ASCENSION_1_DAMAGE_MULTIPLIER = 1.3;
-const ASCENSION_1_HEAL_MULTIPLIER = 1.2;
-const ASCENSION_1_EXTRA_ROBOTS = 1;
-const ASCENSION_1_INTERVAL_MULTIPLIER = 0.9;
 const CONSTELLATION_4_ENERGY = 4;
-
-interface JahodaElementEffects {
-  damageMultiplier: number;
-  extraRobots: number;
-  healMultiplier: number;
-  intervalMultiplier: number;
-}
-
-const NO_ELEMENT_EFFECTS: JahodaElementEffects = {
-  damageMultiplier: 1,
-  extraRobots: 0,
-  healMultiplier: 1,
-  intervalMultiplier: 1,
-};
-
-const getElementEffects = (element: Element | undefined): JahodaElementEffects => {
-  switch (element) {
-    case Element.Cryo:
-      return { ...NO_ELEMENT_EFFECTS, intervalMultiplier: ASCENSION_1_INTERVAL_MULTIPLIER };
-    case Element.Electro:
-      return { ...NO_ELEMENT_EFFECTS, extraRobots: ASCENSION_1_EXTRA_ROBOTS };
-    case Element.Hydro:
-      return { ...NO_ELEMENT_EFFECTS, healMultiplier: ASCENSION_1_HEAL_MULTIPLIER };
-    case Element.Pyro:
-      return { ...NO_ELEMENT_EFFECTS, damageMultiplier: ASCENSION_1_DAMAGE_MULTIPLIER };
-    default:
-      return NO_ELEMENT_EFFECTS;
-  }
-};
-
-// The team's most common element of the four, leaving out the one given, the first of them in gcsim's order on a tie
-const getMostCommonElement = (
-  deployedElements: readonly (Element | undefined)[],
-  leftOutElement?: Element,
-): Element | undefined => {
-  let mostCommonElement: Element | undefined;
-  let mostCommonCount = 0;
-  for (const element of ASCENSION_1_ELEMENT_PRIORITY) {
-    if (element === leftOutElement) continue;
-    const count = deployedElements.filter((deployedElement) => deployedElement === element).length;
-    if (count > mostCommonCount) {
-      mostCommonCount = count;
-      mostCommonElement = element;
-    }
-  }
-  return mostCommonElement;
-};
 
 // The effects the team's elements give her robots and heals. Ascension 1 gives the most common element its effect, and
 // At Ascendant Gleam Constellation 2 gives the second most common one its effect too. The two are different elements,

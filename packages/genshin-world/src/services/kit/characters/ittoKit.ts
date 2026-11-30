@@ -1,6 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
@@ -8,6 +7,8 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { addBloodlineDamage } from "#src/services/kit/characters/itto/addBloodlineDamage";
+import { checkIsRagingOniKing } from "#src/services/kit/characters/itto/checkIsRagingOniKing";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
@@ -53,7 +54,6 @@ const USHI_DAMAGED_COOLDOWN_SECONDS = 2;
 // Hit adds 35% of Itto's DEF to its DMG
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/asc.go
 const ASCENSION_4 = 4;
-const BLOODLINE_DEFENSE_SHARE = 0.35;
 // Royal Descent's 0.1 Normal ATK SPD, as gcsim v2.47.2 (MIT) itto/burst.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/burst.go
 const BURST_NORMAL_ATTACK_SPEED_BONUS = 0.1;
@@ -84,20 +84,6 @@ const CONSTELLATION_4_SOURCE = "itto-constellation-4";
 const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.7;
 
-// Bloodline of the Crimson Oni: each slash of the Arataki Kesagiri adds its DEF share, from Ascension 4
-const addBloodlineDamage = (striker: Combatant): number =>
-  striker.ascension < ASCENSION_4 ? 0 : BLOODLINE_DEFENSE_SHARE * striker.attributes.defense;
-
-// Whether Itto is the Raging Oni King: his burst's Geo conversion is on him
-const checkIsRagingOniKing = (effects: readonly KitEffect[], characterId: number): boolean =>
-  effects.some(
-    (effect) =>
-      effect.kind === "infusion" &&
-      effect.characterId === characterId &&
-      effect.element === Element.Geo &&
-      effect.isConverted === true,
-  );
-
 export const ITTO_CHARACTER_ID = 10_000_057;
 
 // Itto's behaviour: his normal attacks and Ushi give him Superlative Superstrength, whose stacks turn his charged
@@ -122,7 +108,8 @@ export const createIttoKitBehaviour = ({
   // Reads its own seconds, which one behaviour given every action of the list cannot
   const kesagiris = readActions("kesagiris");
   for (const kesagiri of kesagiris) {
-    for (const hit of kesagiri.hits) hit.additiveBaseDamageBonus = addBloodlineDamage;
+    for (const hit of kesagiri.hits)
+      hit.additiveBaseDamageBonus = (striker) => (striker.ascension < ASCENSION_4 ? 0 : addBloodlineDamage(striker));
     kesagiri.onStart = ({ activeCombatant: combatant, kitEffectState }) => {
       const stance = findKitStance(kitEffectState.effects, combatant.characterId);
       if (stance) stance.secondsRemaining = kesagiri.seconds;

@@ -27,7 +27,7 @@ import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 const JAHODA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, JAHODA_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
@@ -60,9 +60,8 @@ describe(createJahodaKitBehaviour, () => {
   const MOONSIGN_BENEDICTION = { lunarReactionTypes: [LunarReactionType.LunarCharged] };
 
   // A team of Jahoda and a partner. Jahoda's kit holds a Moonsign Benediction, as a Moonsign character's kit does.
-  // Its partner's does too when the team is to be at Ascendant Gleam. One enemy holding an aura stands at the origin.
-  // Jahoda's pursuit is returned, so a test can run its ticks until the flask drains
-  const createConstellation6Context = (constellationCount: number, isPartnerMoonsign: boolean) => {
+  // Its partner's does too when the team is to be at Ascendant Gleam. One enemy holding an aura stands at the origin
+  const createMoonsignTeamContext = (constellationCount: number, isPartnerMoonsign: boolean) => {
     const combatant: Combatant = {
       ...createJahodaCombatant(),
       constellationCount,
@@ -84,6 +83,12 @@ describe(createJahodaKitBehaviour, () => {
       enemyTables,
       party: createParty([combatant.characterId, partner.characterId]),
     });
+    return { context, partner };
+  };
+
+  // Jahoda's pursuit is returned, so a test can run its ticks until the flask drains
+  const createConstellation6Context = (constellationCount: number, isPartnerMoonsign: boolean) => {
+    const { context, partner } = createMoonsignTeamContext(constellationCount, isPartnerMoonsign);
     JAHODA_KIT.elementalSkill.onStart?.(context);
     const [pursuit] = context.kitEffectState.effects;
     if (pursuit?.kind !== "field") throw new Error("The press casts no pursuit");
@@ -126,38 +131,12 @@ describe(createJahodaKitBehaviour, () => {
     return context;
   };
 
-  // Jahoda's burst cast at Ascendant Gleam, with an enemy holding an aura at the origin for the robots to
-  // Absorb and strike
-  const createRobotBurstContext = () => {
-    const combatant: Combatant = {
-      ...createJahodaCombatant(),
-      kit: { ...JAHODA_KIT, moonsignBenediction: MOONSIGN_BENEDICTION },
-    };
-    const partner: Combatant = {
-      ...createJahodaCombatant(),
-      characterId: MOONSIGN_PARTNER_CHARACTER_ID,
-      kit: { ...JAHODA_KIT, moonsignBenediction: MOONSIGN_BENEDICTION },
-    };
-    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    applyElement(enemy.elementalState, Element.Pyro, 1, { auraDecayRateScale: 1 });
-    const context = createKitTestContext(combatant, {
-      characterIdCombatantMap: new Map([
-        [combatant.characterId, combatant],
-        [partner.characterId, partner],
-      ]),
-      enemyMap: new Map([[enemy.id, enemy]]),
-      party: createParty([combatant.characterId, partner.characterId]),
-    });
-    JAHODA_KIT.elementalBurst?.onStart?.(context);
-    return context;
-  };
-
   // The frames, counted from the cast, on which a member's health share rises, over the burst's frames
   const readHealedFrames = (context: ReturnType<typeof createBurstHealContext>, characterId: number): number[] => {
     const healedFrames: number[] = [];
     let healthShare = getPartyMember(context.party, characterId).healthShare;
     for (let frame = 1; frame <= 800; frame++) {
-      stepKitEffects(1 / 60, context);
+      stepKitEffects(FIXED_STEP_SECONDS, context);
       const nextHealthShare = getPartyMember(context.party, characterId).healthShare;
       if (nextHealthShare > healthShare) healedFrames.push(frame);
       healthShare = nextHealthShare;
@@ -200,7 +179,8 @@ describe(createJahodaKitBehaviour, () => {
     const context = createKitTestContext(createJahodaCombatant(), { kitEffectState });
     JAHODA_KIT.elementalSkill.onStart?.(context);
     expect(kitEffectState.effects.map(({ kind }) => kind)).toStrictEqual(["field", "status", "field"]);
-    const drain = takeOne(JAHODA_KIT.elementalSkillChain?.followUps ?? []);
+    assert.exists(JAHODA_KIT.elementalSkillChain);
+    const drain = takeOne(JAHODA_KIT.elementalSkillChain.followUps);
     drain.onStart?.(context);
     expect(kitEffectState.effects).toHaveLength(1);
     const [summon] = kitEffectState.effects;
@@ -269,7 +249,7 @@ describe(createJahodaKitBehaviour, () => {
     const stepUntil = (untilFrame: number): number => {
       let raised = 0;
       for (; frame < untilFrame; frame++) {
-        stepKitEffects(1 / 60, context);
+        stepKitEffects(FIXED_STEP_SECONDS, context);
         const nextHealthShare = getPartyMember(context.party, JAHODA_CHARACTER_ID).healthShare;
         raised += nextHealthShare - healthShare;
         healthShare = nextHealthShare;
@@ -305,7 +285,7 @@ describe(createJahodaKitBehaviour, () => {
   test("at Ascension 4, a heal tick above 70% of her health gives the active character Elemental Mastery for six seconds", () => {
     expect.hasAssertions();
     const context = createBurstHealContext(0.9, 0.4, 4);
-    for (let frame = 0; frame < 12; frame++) stepKitEffects(1 / 60, context);
+    for (let frame = 0; frame < 12; frame++) stepKitEffects(FIXED_STEP_SECONDS, context);
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([
       {
         amount: 100,
@@ -321,22 +301,23 @@ describe(createJahodaKitBehaviour, () => {
   test("below Ascension 4, a heal tick gives no Elemental Mastery", () => {
     expect.hasAssertions();
     const context = createBurstHealContext(0.9, 0.4, 3);
-    for (let frame = 0; frame < 12; frame++) stepKitEffects(1 / 60, context);
+    for (let frame = 0; frame < 12; frame++) stepKitEffects(FIXED_STEP_SECONDS, context);
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([]);
   });
 
   test("at Ascension 4, at 70% of her health or below, a heal tick gives no Elemental Mastery", () => {
     expect.hasAssertions();
     const context = createBurstHealContext(0.5, 0.4, 4);
-    for (let frame = 0; frame < 12; frame++) stepKitEffects(1 / 60, context);
+    for (let frame = 0; frame < 12; frame++) stepKitEffects(FIXED_STEP_SECONDS, context);
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([]);
   });
 
   test("at Ascendant Gleam, each robot strike counts Hidden Aces' robot internal cooldown", () => {
     expect.hasAssertions();
-    const context = createRobotBurstContext();
+    const { context } = createMoonsignTeamContext(0, true);
+    JAHODA_KIT.elementalBurst?.onStart?.(context);
     const strikes = [];
-    for (let frame = 0; frame < 300; frame++) strikes.push(...stepKitTestEffects(1 / 60, context));
+    for (let frame = 0; frame < 300; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
     expect(strikes.map(({ hit }) => hit.internalCooldownTag)).toStrictEqual(
       Array.from({ length: 4 }, () => InternalCooldownTag.JahodaRobotStrike),
     );
@@ -348,7 +329,7 @@ describe(createJahodaKitBehaviour, () => {
     fillFlaskUntilDrained(pursuit, context);
     const meowballs: { element?: Element | undefined; frame: number }[] = [];
     for (let frame = 1; frame <= 1300; frame++)
-      for (const { hit, hitbox } of stepKitTestEffects(1 / 60, context))
+      for (const { hit, hitbox } of stepKitTestEffects(FIXED_STEP_SECONDS, context))
         if (hitbox !== undefined) meowballs.push({ element: hit.element, frame });
     expect(meowballs.map(({ frame }) => frame)).toStrictEqual([129, 245, 361, 477, 593, 709, 825, 941, 1057, 1173]);
     expect(new Set(meowballs.map(({ element }) => element))).toStrictEqual(new Set<Element>([Element.Pyro]));
@@ -359,7 +340,7 @@ describe(createJahodaKitBehaviour, () => {
     const { context, pursuit } = createConstellation6Context(0, false);
     fillFlaskUntilDrained(pursuit, context);
     const strikes = [];
-    for (let frame = 0; frame < 1300; frame++) strikes.push(...stepKitTestEffects(1 / 60, context));
+    for (let frame = 0; frame < 1300; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
     expect(strikes.filter(({ hitbox }) => hitbox !== undefined)).toHaveLength(0);
   });
 
@@ -381,14 +362,14 @@ describe(createJahodaKitBehaviour, () => {
     const { context, pursuit } = createConstellation6Context(0, true);
     fillFlaskUntilDrained(pursuit, context);
     const strikes = [];
-    for (let frame = 0; frame < 400; frame++) strikes.push(...stepKitTestEffects(1 / 60, context));
+    for (let frame = 0; frame < 400; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
     JAHODA_KIT.elementalSkill.onStart?.(context);
     const secondPursuit = context.kitEffectState.effects.find(
       (effect) => effect.kind === "field" && effect.id === PURSUIT_FIELD_ID,
     );
     if (secondPursuit?.kind !== "field") throw new Error("The second press casts no pursuit");
     fillFlaskUntilDrained(secondPursuit, context);
-    for (let frame = 0; frame < 1300; frame++) strikes.push(...stepKitTestEffects(1 / 60, context));
+    for (let frame = 0; frame < 1300; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
     // The first run strikes three times before the second drain, which stops it, and the second run strikes ten times
     expect(strikes.filter(({ hitbox }) => hitbox !== undefined)).toHaveLength(13);
   });
@@ -402,10 +383,12 @@ describe(createJahodaKitBehaviour, () => {
     for (const enemy of context.enemyMap.values()) enemy.position = { x: 100, z: 0 };
     const meowballFrames: number[] = [];
     for (let frame = 1; frame <= 400; frame++)
-      if (stepKitTestEffects(1 / 60, context).some(({ hitbox }) => hitbox !== undefined)) meowballFrames.push(frame);
+      if (stepKitTestEffects(FIXED_STEP_SECONDS, context).some(({ hitbox }) => hitbox !== undefined))
+        meowballFrames.push(frame);
     JAHODA_KIT.elementalSkill.onStart?.(context);
     for (let frame = 401; frame <= 1300; frame++)
-      if (stepKitTestEffects(1 / 60, context).some(({ hitbox }) => hitbox !== undefined)) meowballFrames.push(frame);
+      if (stepKitTestEffects(FIXED_STEP_SECONDS, context).some(({ hitbox }) => hitbox !== undefined))
+        meowballFrames.push(frame);
     // The three Meowballs that fall before the press, and none after it
     expect(meowballFrames).toStrictEqual([129, 245, 361]);
   });
