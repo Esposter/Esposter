@@ -1,10 +1,9 @@
-import { participantTokenInputSchema } from "#shared/models/db/survey/ParticipantTokenInput";
-import { surveyResponseModelSchema } from "#shared/models/db/survey/SurveyResponseModel";
+import type { z } from "zod";
+
+import { surveyResponseSaveInputSchema } from "#shared/models/db/survey/SurveyResponseSaveInput";
 import { selectSurveyResponseInResourceSchema } from "@esposter/db-schema";
-import { z } from "zod";
 
 export const createSurveyResponseInputSchema = selectSurveyResponseInResourceSchema
   .pick({ id: true, pageNumber: true, resourceId: true })
-  // Whether this save leaves the response in progress, false for the one that submits it
-  .extend({ isDraft: z.boolean(), model: surveyResponseModelSchema, participantToken: participantTokenInputSchema });
+  .extend(surveyResponseSaveInputSchema.shape);
 export type CreateSurveyResponseInput = z.infer<typeof createSurveyResponseInputSchema>;
