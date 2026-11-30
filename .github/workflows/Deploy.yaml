@@ -110,6 +110,14 @@ jobs:
         env:
           PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
 
+      # Each Worker's deploy is checked without uploading, so one wrangler would refuse — an asset over Cloudflare's 25 MiB
+      # cap, a bundle over its limit — stops the deploy before the migrations move the schema under the Workers running
+      - name: 🧪 Dry-run the Workers' deploys
+        run: |
+          pnpm -C apps/realtime exec wrangler deploy --dry-run
+          pnpm -C apps/jobs exec wrangler deploy --dry-run
+          pnpm -C apps/web exec wrangler deploy --dry-run
+
       # Reads the install the jobs build left, which holds `@esposter/db-schema` and its drizzle-kit, so it follows that
       # build
       - name: 🗄️ Apply the D1 migrations
