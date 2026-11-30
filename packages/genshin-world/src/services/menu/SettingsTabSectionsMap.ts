@@ -1,8 +1,5 @@
-import type { SettingRange } from "#src/models/menu/SettingRange";
-import type { SettingsRow } from "#src/models/menu/SettingsRow";
 import type { SettingsSection } from "#src/models/menu/SettingsSection";
 import type { SettingsTab } from "#src/models/menu/SettingsTab";
-import type { GameText } from "genshin-text";
 
 import { RangeSetting } from "#src/models/menu/RangeSetting";
 import { SettingsRowKind } from "#src/models/menu/SettingsRowKind";
@@ -10,42 +7,14 @@ import { SettingsTab as Tab } from "#src/models/menu/SettingsTab";
 import { ToggleSetting } from "#src/models/menu/ToggleSetting";
 import { VolumeSetting } from "#src/models/menu/VolumeSetting";
 import { CAMERA_DISTANCE_RANGE, CAMERA_SENSITIVITY_RANGE, VOLUME_RANGE } from "#src/services/menu/constants";
+import { getChoice } from "#src/services/menu/getChoice";
+import { getKey } from "#src/services/menu/getKey";
+import { getRange } from "#src/services/menu/getRange";
+import { getToggle } from "#src/services/menu/getToggle";
+import { getUnbackedSlider } from "#src/services/menu/getUnbackedSlider";
+import { getVolume } from "#src/services/menu/getVolume";
 import { fillGameTextValues, GameLanguage, GameTextKey, getLanguageDisplayName } from "genshin-text";
 
-const getChoiceRow = (labelKey: GameTextKey, getValue: (gameText: GameText) => string): SettingsRow => ({
-  getValue,
-  kind: SettingsRowKind.Choice,
-  labelKey,
-});
-const getChoice = (labelKey: GameTextKey, valueKey: GameTextKey): SettingsRow =>
-  getChoiceRow(labelKey, (gameText) => gameText[valueKey]);
-// A key the world does not rebind, drawn as its key cap
-const getKey = (labelKey: GameTextKey, key: string): SettingsRow => getChoiceRow(labelKey, () => key);
-const getRange = (labelKey: GameTextKey, setting: RangeSetting, range: SettingRange): SettingsRow => ({
-  kind: SettingsRowKind.Range,
-  labelKey,
-  range,
-  setting,
-});
-// A switch the world flips between On and Off, drawn with the words its setting holds
-const getToggle = (labelKey: GameTextKey, setting: ToggleSetting): SettingsRow => ({
-  kind: SettingsRowKind.Toggle,
-  labelKey,
-  setting,
-});
-const getVolume = (labelKey: GameTextKey, setting: VolumeSetting): SettingsRow => ({
-  kind: SettingsRowKind.Volume,
-  labelKey,
-  range: VOLUME_RANGE,
-  setting,
-});
-// A slider the world does not back, drawn at the value the English PC client's settings show it at
-const getUnbackedSlider = (labelKey: GameTextKey, range: SettingRange, value: number): SettingsRow => ({
-  kind: SettingsRowKind.Slider,
-  labelKey,
-  range,
-  value,
-});
 // The rows of each tab built, in the game's order under its headings, with the values the English PC client's settings
 // Show in `yt-5EmJX_RyuY8-menu-settings`: the Controls tab at 13 seconds, its Key Bindings at 30, the Graphics tab at
 // 144.5 seconds and scrolled to its end at 170, the Audio tab at 178, and the Language tab at 190. The world backs the
@@ -152,14 +121,14 @@ export const SettingsTabSectionsMap: Readonly<Partial<Record<SettingsTab, Settin
         getKey(GameTextKey.MoveBackward, "S"),
         getKey(GameTextKey.MoveLeft, "A"),
         getKey(GameTextKey.MoveRight, "D"),
-        getKey(GameTextKey.SwitchToWalkRun, "Left Ctrl"),
-        getKey(GameTextKey.NormalAttack, "Left Click"),
+        getChoice(GameTextKey.SwitchToWalkRun, GameTextKey.KeyCodeLeftControl),
+        getChoice(GameTextKey.NormalAttack, GameTextKey.KeyCodeMouse0),
         getKey(GameTextKey.ElementalSkill, "E"),
         getKey(GameTextKey.ElementalBurst, "Q"),
-        getKey(GameTextKey.Sprint, "Left Shift"),
-        getKey(GameTextKey.Sprint, "Right Click"),
+        getChoice(GameTextKey.Sprint, GameTextKey.KeyCodeLeftShift),
+        getChoice(GameTextKey.Sprint, GameTextKey.KeyCodeMouse1),
         getKey(GameTextKey.SwitchAimingMode, "R"),
-        getKey(GameTextKey.JumpOrMoveUpward, "Space"),
+        getChoice(GameTextKey.JumpOrMoveUpward, GameTextKey.KeyCodeSpace),
       ],
     },
   ],

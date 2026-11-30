@@ -10,36 +10,12 @@ import {
   MONDSTADT_DORMER_SINK,
   MONDSTADT_DORMER_WIDTH,
   MONDSTADT_EAVE_OVERHANG,
-  MONDSTADT_TIMBER_PROUD,
   MONDSTADT_TIMBER_THICKNESS,
 } from "#src/services/mondstadt/constants";
+import { createBox } from "#src/services/mondstadt/createBox";
+import { getTimberSpan } from "#src/services/mondstadt/getTimberSpan";
 import { mergeGeometryParts } from "genshin-engine";
-import { BoxGeometry, ExtrudeGeometry, Shape, Vector2 } from "three";
-
-// A box between two corners, non-indexed so that every part of one material merges into one geometry
-const createBox = (
-  minX: number,
-  minY: number,
-  minZ: number,
-  maxX: number,
-  maxY: number,
-  maxZ: number,
-): BufferGeometry => {
-  const box = new BoxGeometry(maxX - minX, maxY - minY, maxZ - minZ).translate(
-    (minX + maxX) / 2,
-    (minY + maxY) / 2,
-    (minZ + maxZ) / 2,
-  );
-  const part = box.toNonIndexed();
-  box.dispose();
-  return part;
-};
-
-// The span of a timber member on one side of a wall: its inner face sits in the plaster and its outer face stands proud
-const getTimberSpan = (sign: number, halfExtent: number): [number, number] =>
-  sign < 0
-    ? [-halfExtent - MONDSTADT_TIMBER_PROUD, -halfExtent + MONDSTADT_TIMBER_THICKNESS]
-    : [halfExtent - MONDSTADT_TIMBER_THICKNESS, halfExtent + MONDSTADT_TIMBER_PROUD];
+import { ExtrudeGeometry, Shape, Vector2 } from "three";
 
 // A Mondstadt house as four materials: a stone ground floor, storeys of plaster in a timber frame that overhang the one
 // Below, and a steep gable with dormers and a chimney. Each storey's jetty is measured from the storey beneath it
@@ -79,7 +55,6 @@ export const createMondstadtBuildingGeometries = ({
     }
     storeyBottom = storeyTop;
   }
-
   // The roof's ridge runs along the width, so its gable ends face the short sides of the footprint
   const roofBase = storeyBottom;
   const eaveHalfDepth = storeyHalfDepth + MONDSTADT_EAVE_OVERHANG;

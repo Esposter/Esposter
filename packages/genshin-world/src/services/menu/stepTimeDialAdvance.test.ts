@@ -1,4 +1,5 @@
 import { stepTimeDialAdvance } from "#src/services/menu/stepTimeDialAdvance";
+import { takeOne } from "@esposter/shared";
 import { MINUTES_PER_DAY } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
@@ -10,7 +11,7 @@ describe(stepTimeDialAdvance, () => {
     const advance = pointerAngles
       .slice(1)
       .reduce(
-        (advanceMinutes, angle, index) => stepTimeDialAdvance(advanceMinutes, pointerAngles[index] ?? 0, angle),
+        (advanceMinutes, angle, index) => stepTimeDialAdvance(advanceMinutes, takeOne(pointerAngles, index), angle),
         0,
       );
 

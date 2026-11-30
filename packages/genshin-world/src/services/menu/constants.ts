@@ -1,9 +1,10 @@
 import type { GenshinSettings } from "#src/models/menu/GenshinSettings";
 import type { MenuEntryIcon } from "#src/models/menu/MenuEntryIcon";
 import type { MenuFrameIcon } from "#src/models/menu/MenuFrameIcon";
+import type { PaimonMenuLinkEntry } from "#src/models/menu/PaimonMenuLinkEntry";
+import type { PaimonMenuScreenEntry } from "#src/models/menu/PaimonMenuScreenEntry";
 import type { SettingRange } from "#src/models/menu/SettingRange";
 import type { SettingsTab } from "#src/models/menu/SettingsTab";
-import type { TitledScreenKind } from "#src/models/screen/TitledScreenKind";
 
 import { MenuEntryIcon as EntryIcon } from "#src/models/menu/MenuEntryIcon";
 import { MenuFrameIcon as FrameIcon } from "#src/models/menu/MenuFrameIcon";
@@ -12,17 +13,6 @@ import { TimeDialOrnamentPosition } from "#src/models/menu/TimeDialOrnamentPosit
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { FOLLOW_CAMERA_DEFAULT_SETTINGS, MINUTES_PER_DAY, QualityTier } from "genshin-engine";
 import { GameLanguage, GameTextKey } from "genshin-text";
-
-// A Paimon menu entry that opens a web page, labelled by its game text
-interface PaimonMenuLinkEntry {
-  icon: MenuEntryIcon;
-  labelKey: GameTextKey;
-}
-// A Paimon menu entry that opens a screen, its icon drawn from the table it sits in
-interface PaimonMenuScreenEntry<Icon> {
-  icon: Icon;
-  screenKind: TitledScreenKind;
-}
 
 // The Paimon menu's contents in the game's order, as the English PC client's menu draws them. The Training Guide is not
 // Among them, since no still of the menu the references hold shows it. Which of them carry a red dot is the host's
@@ -43,7 +33,6 @@ export const PAIMON_MENU_CONTENTS: readonly PaimonMenuScreenEntry<MenuEntryIcon>
   { icon: EntryIcon.Wish, screenKind: ScreenKind.Wish },
   { icon: EntryIcon.CoOp, screenKind: ScreenKind.CoOp },
 ];
-// The two ornaments the time dial's frame carries, at its top and at its bottom
 export const TIME_DIAL_ORNAMENT_POSITIONS: readonly TimeDialOrnamentPosition[] = [
   TimeDialOrnamentPosition.Top,
   TimeDialOrnamentPosition.Bottom,
@@ -97,7 +86,6 @@ export const SETTINGS_TABS: readonly SettingsTab[] = [
 export const SETTINGS_DIMMED_TABS: readonly SettingsTab[] = [Tab.Resources, Tab.Other];
 // The width of a list screen's list column in units, the rows and series panels laid across it
 export const LIST_SCREEN_WIDTH = 666;
-
 // The levels a volume row's slider runs between, from its lowest to its highest
 export const VOLUME_LEVEL_MINIMUM = 1;
 export const VOLUME_LEVEL_MAXIMUM = 10;

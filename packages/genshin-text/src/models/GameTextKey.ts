@@ -471,6 +471,12 @@ export const GameTextKey = {
   // The touch layout's jump button, which a screen reader says in place of its glyph
   Jump: "UI_BEYOND_UIEDITOR_INSPECTOR_JUMP",
   JumpOrMoveUpward: "CONTROL_JUMP_OR_SKILL4",
+  // The game's own key caps, drawn by the settings' key bindings rows
+  KeyCodeLeftControl: "KeyCode_LeftControl",
+  KeyCodeLeftShift: "KeyCode_LeftShift",
+  KeyCodeMouse0: "KeyCode_Mouse0",
+  KeyCodeMouse1: "KeyCode_Mouse1",
+  KeyCodeSpace: "KeyCode_Space",
   // A level as the game writes one, its number in place of `{0}`
   LevelFormat: "UI_COMMON_LEVEL_FORMAT",
   // A level's badge word, its number set on the line beneath, as the Reputation reward page's badges show it. Two of
