@@ -11,7 +11,7 @@ export const parseVersionTag = (tag: string): undefined | VersionTag => {
     ? undefined
     : {
         prefix: groups.prefix ?? "",
-        release: parseNumbers(groups.release.replaceAll(".", ","), "release"),
+        release: parseNumbers(groups.release, "release", undefined, "."),
         suffix: groups.suffix ?? "",
       };
 };

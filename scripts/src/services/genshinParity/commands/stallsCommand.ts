@@ -28,7 +28,7 @@ export const stallsCommand: SubCommandsDef[string] = defineCommand({
     name: "stalls",
   },
   run: async ({ args }) => {
-    const [width = 0, height = 0] = parseNumbers(args.size.replace(SIZE_SEPARATOR, ","), "size", 2);
+    const [width = 0, height = 0] = parseNumbers(args.size, "size", 2, SIZE_SEPARATOR);
     console.log(
       await measureStalls({ height, scale: Number(args.scale), screen: args.screen, trace: args.trace, width }),
     );

@@ -8,11 +8,18 @@ describe(parseNumbers, () => {
     expect(parseNumbers("0,-1.5", "at", 2)).toStrictEqual([0, -1.5]);
   });
 
+  test("parses numbers split on the separator given", () => {
+    expect.hasAssertions();
+
+    expect(parseNumbers("26.4", "prefix", undefined, ".")).toStrictEqual([26, 4]);
+    expect(parseNumbers("12  3", "counts", 2, /\s+/u)).toStrictEqual([12, 3]);
+  });
+
   test("rejects a count other than the one given", () => {
     expect.hasAssertions();
 
     expect(() => parseNumbers("0", "at", 2)).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: at, 0 is not 2 comma-separated numbers]`,
+      `[InvalidOperationError: Invalid operation: Read, name: at, 0 is not 2 numbers split by ,]`,
     );
   });
 

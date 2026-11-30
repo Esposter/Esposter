@@ -8,7 +8,7 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
  * or the highest stable version overall when there is no `prefix`.
  */
 export const getLatestVersionForPrefix = (versions: string[], prefix?: string): string => {
-  const segments = prefix === undefined ? [] : parseNumbers(prefix.replaceAll(".", ","), "prefix");
+  const segments = prefix === undefined ? [] : parseNumbers(prefix, "prefix", undefined, ".");
   const matching = versions
     .filter((version) => {
       const { major, minor, patch, prerelease } = getVersionParts(version);

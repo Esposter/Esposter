@@ -1,11 +1,16 @@
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
-// A command line's comma-separated numbers, the argument named rejected rather than read as something it never said:
-// An empty or non-numeric entry, which `Number` reads as 0 or NaN, and a count other than the one given
-export const parseNumbers = (value: string, name: string, count?: number): number[] => {
-  const entries = value.split(",");
+// A command line's numbers, split on a comma unless a separator says otherwise. Each is rejected, not read as
+// Something it never said: an empty or non-numeric entry, which `Number` reads as 0 or NaN, or a wrong count
+export const parseNumbers = (
+  value: string,
+  name: string,
+  count?: number,
+  separator: RegExp | string = ",",
+): number[] => {
+  const entries = value.split(separator);
   if (count !== undefined && entries.length !== count)
-    throw new InvalidOperationError(Operation.Read, name, `${value} is not ${count} comma-separated numbers`);
+    throw new InvalidOperationError(Operation.Read, name, `${value} is not ${count} numbers split by ${separator}`);
   return entries.map((entry) => {
     const number = Number(entry);
     if (entry.trim() === "" || !Number.isFinite(number))
