@@ -87,6 +87,6 @@ export const locomotionTopic: ReferenceTopic = {
     },
   ],
   openQuestions: [
-    "The glide's forward speed and its sink, the glider's height, the plunge's speed, the step, the steepest walkable slope, the capsule's radius, the wading depth's share of the body's height and the slide down ground too steep to stand on, which the glide and locomotion clip in the roadmap's References sought list is owed for, as no field holds it, each a best estimate until the motion pass of the glide and locomotion clip in the roadmap's References sought list reads it",
+    "The glide's forward speed and its sink, the glider's height, the plunge's speed, the step, the steepest walkable slope, the capsule's radius, the wading depth's share of the body's height and the slide down ground too steep to stand on, which the glide and locomotion clip in the roadmap's References sought list is owed for, as no field holds it, each a best estimate until the motion pass reads it",
   ],
 };
