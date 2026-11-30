@@ -5,6 +5,10 @@ description: Apply when building or reviewing a paginated list, an infinite-scro
 
 # Pagination, Search & Offline List Cache
 
+## Settled — do not re-propose
+
+- **A lint rule or scan for a one-page read of a cursor procedure.** A read with no `cursor` input is an infinite list's first page through `readItems`, a deliberate cap (a recent-N list, a five-row search with a See all link) or a picker's first page, and no syntax or per-function `nextCursor` check separates them. The 12 hits a per-function check raised were 8 infinite-list first pages, 3 deliberate caps and 1 mention suggestion list with no cap, which a member past the page still reaches by typing their name. A whole-list picker is held to `readAllResourcePages` by review, the one primitive for it.
+
 ## The Server and the Wire — one keyset primitive
 
 Every read takes `createPageInputSchema(sort)`, or `createSortedPageInputSchema` where it offers named orders, over a `PageSort` it declares beside its input, and answers `Page` (`{ items, nextCursor }`, plus `count` on a first page whose surface shows a total); the server pages with `createPageSort`, `getPageWhere`, `getPageOrderBy` and `toPage`, and a read merging several sources with `toMergedPage`. The wire, the cursor and why no client chooses an order are `openspec/specs/architecture/pagination/design.md`.
