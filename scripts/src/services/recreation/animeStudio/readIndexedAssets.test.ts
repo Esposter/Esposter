@@ -1,9 +1,7 @@
+import { setupIndexFixture } from "#src/services/genshinAssets/shared/setupIndexFixture.test";
 import { parseIndexLine } from "#src/services/recreation/animeStudio/parseIndexLine";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(parseIndexLine, () => {
   const options = { indexCommand: "tool map", indexPath: "index.tsv" };
@@ -36,24 +34,13 @@ describe(readIndexedAssets, () => {
     "Orphan\tMesh\t\t-1\t0",
     "Level_Ndkl_Prop_Deer_A_03\tMesh\t00/00000891.blk\t42\t1",
   ];
-  let directory = "";
-  let indexPath = "";
-
-  beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), "index-"));
-    indexPath = join(directory, "index.tsv");
-    await writeFile(indexPath, `${FIXTURE_LINES.join("\n")}\n`);
-  });
-
-  afterAll(async () => {
-    await rm(directory, { force: true, recursive: true });
-  });
+  const getIndexPath = setupIndexFixture("index-", FIXTURE_LINES);
 
   test("keeps only the rows the predicate keeps, in file order", async () => {
     expect.hasAssertions();
 
     await expect(
-      readIndexedAssets(({ type }) => type === "Mesh", { indexCommand: "tool map", indexPath }),
+      readIndexedAssets(({ type }) => type === "Mesh", { indexCommand: "tool map", indexPath: getIndexPath() }),
     ).resolves.toStrictEqual([
       { block: "00/00000891.blk", name: "Level_Ndkl_Prop_Deer_A_03", offset: 1, pathId: "42", type: "Mesh" },
     ]);
