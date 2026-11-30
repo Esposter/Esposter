@@ -1,5 +1,6 @@
 import { compareVersionBase } from "#src/services/shared/compareVersionBase";
 import { getVersionParts } from "#src/services/shared/getVersionParts";
+import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 /**
@@ -7,7 +8,7 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
  * or the highest stable version overall when there is no `prefix`.
  */
 export const getLatestVersionForPrefix = (versions: string[], prefix?: string): string => {
-  const segments = prefix?.split(".").map(Number) ?? [];
+  const segments = prefix === undefined ? [] : parseNumbers(prefix.replaceAll(".", ","), "prefix");
   const matching = versions
     .filter((version) => {
       const { major, minor, patch, prerelease } = getVersionParts(version);

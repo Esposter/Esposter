@@ -5,6 +5,7 @@ import type { CookingRecipe, CookingSpecialty } from "genshin-world";
 
 import { COOK_BONUS_REPLACE_TYPE } from "#src/services/genshinAssets/cooking/constants";
 import { toResultQuality } from "#src/services/genshinAssets/cooking/toResultQuality";
+import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { cookingFoodTypeSchema, CookingQuality } from "genshin-world/definitions";
 
@@ -48,7 +49,7 @@ export const toCookingRecipe = (
         itemId: specialItemId,
       };
     });
-  const [qteCentre, qteWidth] = row.qteParam.split(",").map(Number);
+  const [qteCentre, qteWidth] = parseNumbers(row.qteParam, String(row.id));
   if (qteCentre === undefined || qteWidth === undefined)
     throw new InvalidOperationError(Operation.Read, String(row.id), "has no zone parameters");
   return {

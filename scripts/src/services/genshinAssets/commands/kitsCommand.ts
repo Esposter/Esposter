@@ -6,6 +6,7 @@ import { compareKits } from "#src/services/genshinAssets/kits/compareKits";
 import { GCSIM_CACHE_DIRECTORY, GCSIM_TAG, WIKI_CACHE_DIRECTORY } from "#src/services/genshinAssets/kits/constants";
 import { readKitInputs } from "#src/services/genshinAssets/kits/readKitInputs";
 import { dryRunArgs } from "#src/services/shared/dryRunArgs";
+import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { defineCommand } from "citty";
 import { GameDataset } from "genshin-world/definitions";
 
@@ -37,7 +38,7 @@ export const kitsCommand: SubCommandsDef[string] = defineCommand({
     name: "kits",
   },
   run: async ({ args }) => {
-    const characterIds = args.only?.split(",").map(Number);
+    const characterIds = args.only ? parseNumbers(args.only, "only") : undefined;
     if (args.compare) {
       const inputs = await readKitInputs({
         characterIds,
