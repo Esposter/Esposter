@@ -4,11 +4,11 @@ import type { Item } from "#src/models/shared/Item";
 import type { RoomInMessage } from "@esposter/db-schema";
 
 import { checkIsMemberManageable } from "#shared/services/room/rbac/checkIsMemberManageable";
-import { NO_ROLE_POSITION } from "#shared/services/room/rbac/constants";
 import { MemberDialogType } from "#src/models/message/user/MemberDialogType";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { AdminActionIconMap } from "#src/services/message/moderation/AdminActionIconMap";
 import { checkIsRoomOwnerOf } from "#src/services/message/room/checkIsRoomOwnerOf";
+import { getMemberTopPosition } from "#src/services/message/room/getMemberTopPosition";
 import { useClipboardStore } from "#src/store/clipboard";
 import { useModerationNoteStore } from "#src/store/message/moderation/note";
 import { useDirectMessageStore } from "#src/store/message/room/directMessage";
@@ -76,7 +76,7 @@ export const useMemberActionItems = (
     const roomIdValue = toValue(roomId);
     const userId = toValue(user).id;
     if (roomIdValue && checkIsMemberRolesRead(roomIdValue, userId))
-      return Math.max(NO_ROLE_POSITION, ...getMemberRoles(roomIdValue, userId).map(({ position }) => position));
+      return getMemberTopPosition(getMemberRoles(roomIdValue, userId));
     else return undefined;
   });
   // The owner is the one member no moderator may act on, and the server says so too — offering the actions here

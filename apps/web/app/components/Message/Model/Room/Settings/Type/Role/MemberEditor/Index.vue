@@ -2,9 +2,9 @@
 import type { RoomInMessage } from "@esposter/db-schema";
 
 import { checkIsMemberManageable } from "#shared/services/room/rbac/checkIsMemberManageable";
-import { NO_ROLE_POSITION } from "#shared/services/room/rbac/constants";
 import { PermissionOverrideState } from "#src/models/message/room/role/PermissionOverrideState";
 import { checkIsRoomOwnerOf } from "#src/services/message/room/checkIsRoomOwnerOf";
+import { getMemberTopPosition } from "#src/services/message/room/getMemberTopPosition";
 import { RoomPermissionCategoryItems } from "#src/services/message/room/role/RoomPermissionCategoryItems";
 import { useRoleStore } from "#src/store/message/room/role";
 import { useUserStore } from "#src/store/message/user/index";
@@ -34,7 +34,7 @@ const isManageable = computed(() => {
   const myPermissions = getMyPermissions(roomId);
   if (!myPermissions) return false;
 
-  const topPosition = Math.max(NO_ROLE_POSITION, ...getMemberRoles(roomId, userId).map(({ position }) => position));
+  const topPosition = getMemberTopPosition(getMemberRoles(roomId, userId));
   const isOwner = checkIsRoomOwnerOf(roomId, userId);
   return checkIsMemberManageable(
     { isOwner: myPermissions.isRoomOwner, topPosition: myPermissions.topRolePosition },
