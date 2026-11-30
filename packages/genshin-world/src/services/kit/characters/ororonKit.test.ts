@@ -140,7 +140,7 @@ describe(createOroronKitBehaviour, () => {
     const normalAttackEvent: KitDamageTakenEvent = {
       attackTag: AttackTag.NormalAttack,
       enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-      hit: takeOne(ORORON_KIT.normalAttacks[0]?.hits ?? []),
+      hit: takeOne(takeOne(ORORON_KIT.normalAttacks).hits),
       isCritical: false,
       isDefeated: false,
       kind: KitEventKind.DamageTaken,

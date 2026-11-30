@@ -16,12 +16,8 @@ import { STELLAR_VORTEX_LEVEL_TWO_STACKS } from "#src/services/combat/damage/con
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import {
-  createOdetteKitBehaviour,
-  DANCE_DOUBLE_ID,
-  ODETTE_CHARACTER_ID,
-  STELLAR_VORTEX_ID,
-} from "#src/services/kit/characters/odetteKit";
+import { STELLAR_VORTEX_ID } from "#src/services/kit/characters/odette/constants";
+import { createOdetteKitBehaviour, DANCE_DOUBLE_ID, ODETTE_CHARACTER_ID } from "#src/services/kit/characters/odetteKit";
 import { STELLAR_VORTEX_MAX_STACKS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { castKitAction, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
@@ -49,6 +45,16 @@ const findDanceDoubles = (kitEffectState: KitEffectState) =>
 const toHitFrames = ({ hits }: KitSummon) => hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));
 
 describe(createOdetteKitBehaviour, () => {
+  // A context whose body stands off an enemy struck at the origin, which a vortex that runs out or explodes strikes
+  const createStruckContext = () => {
+    const struckEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x: 0, z: 0 } }, "");
+    const context = createKitTestContext(combatant, {
+      body: createKitBody({ x: 3, z: 4 }),
+      enemyMap: new Map([[struckEnemy.id, struckEnemy]]),
+      enemyTables,
+    });
+    return { context, struckEnemy };
+  };
   // The frames her record gives: each spawn and first tick of the Dance Double, its status's duration, its attacks'
   // Intervals and the Stellar Vortex's lifetime, all counted from the cast that starts them
   const SKILL_SPAWN_FRAMES = readFrame("danceDoubleSkillSpawn");
@@ -138,12 +144,7 @@ describe(createOdetteKitBehaviour, () => {
 
   test("three more Stellar Swirls explode a vortex at once", () => {
     expect.hasAssertions();
-    const struckEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x: 0, z: 0 } }, "");
-    const context = createKitTestContext(combatant, {
-      body: createKitBody({ x: 3, z: 4 }),
-      enemyMap: new Map([[struckEnemy.id, struckEnemy]]),
-      enemyTables,
-    });
+    const { context, struckEnemy } = createStruckContext();
 
     for (let swirl = 0; swirl < STELLAR_VORTEX_LEVEL_TWO_STACKS; swirl++) triggerStellarSwirl(context);
     for (let swirl = 0; swirl < 2; swirl++) triggerStellarSwirl(context);
@@ -158,12 +159,7 @@ describe(createOdetteKitBehaviour, () => {
 
   test("a Stellar Vortex that runs out explodes at the stacks it has", () => {
     expect.hasAssertions();
-    const struckEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x: 0, z: 0 } }, "");
-    const context = createKitTestContext(combatant, {
-      body: createKitBody({ x: 3, z: 4 }),
-      enemyMap: new Map([[struckEnemy.id, struckEnemy]]),
-      enemyTables,
-    });
+    const { context, struckEnemy } = createStruckContext();
     const vortex = createKitSummon(context.body, combatant, [], { id: STELLAR_VORTEX_ID, stacks: 1 });
 
     kit.onKitEvent?.({ effect: vortex, kind: KitEventKind.EffectExpired }, context, combatant);

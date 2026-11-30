@@ -7,10 +7,8 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { selectNearestEnemy } from "#src/services/kit/selectNearestEnemy";
 
 export const PRUNE_CHARACTER_ID = 10_000_132;
-
 // The metres from Prune within which the Witchlure Bell's detection area finds the enemy its DoT ticks on
 const WITCHLURE_BELL_DETECTION_RADIUS = 10;
-
 // Prune's behaviour: her burst's Witchlure Bell, a DoT that ticks while its status lasts on the enemy nearest her
 // Within its detection area. Her skill's Clang Clang convert state and her passives wait on their hooks
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/prune/burst.go

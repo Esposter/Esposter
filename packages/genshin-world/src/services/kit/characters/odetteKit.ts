@@ -1,15 +1,15 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitBody } from "#src/models/kit/KitBody";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
-import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsStellarVortex } from "#src/services/kit/characters/odette/checkIsStellarVortex";
+import { STELLAR_VORTEX_ID } from "#src/services/kit/characters/odette/constants";
 import { STELLAR_VORTEX_MAX_STACKS } from "#src/services/kit/constants";
 import { detonateStellarVortex } from "#src/services/kit/detonateStellarVortex";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -19,13 +19,9 @@ import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 export const ODETTE_CHARACTER_ID = 10_000_150;
 
 export const DANCE_DOUBLE_ID = "danceDouble";
-export const STELLAR_VORTEX_ID = "stellarVortex";
 // The Dance Double's two attacks by their index in the order they alternate in: Plume, then Wing, then Plume again
 const PLUME = 0;
 const WING = 1;
-
-const checkIsStellarVortex = (effect: KitEffect): effect is KitSummon =>
-  effect.kind === "summon" && effect.id === STELLAR_VORTEX_ID;
 
 // Odette's behaviour: her Dance Double, which her skill and her burst each summon, alternating Plume and Wing on the
 // Intervals gcsim gives them. A Stellar Swirl leaves a Stellar Vortex, one at a time. Her Polestar Field on a
@@ -52,7 +48,6 @@ export const createOdetteKitBehaviour = ({ kit, readHit, readSeconds }: KitRecor
     spawnSeconds: readSeconds("danceDoubleBurstSpawn"),
   };
   const stellarVortexSeconds = readSeconds("stellarVortex");
-
   // The Dance Double's hits from its summon, alternating from the attack given on each attack's interval, while its
   // Status runs
   const createDanceDoubleHits = (

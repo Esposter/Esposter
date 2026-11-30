@@ -11,3 +11,4 @@ export const ElementResistanceAttributeMap: Readonly<Record<Element, Attribute>>
   [Element.Hydro]: Attribute.HydroResistance,
   [Element.Pyro]: Attribute.PyroResistance,
 };
+export const ElementResistanceAttributes: readonly Attribute[] = Object.values(ElementResistanceAttributeMap);

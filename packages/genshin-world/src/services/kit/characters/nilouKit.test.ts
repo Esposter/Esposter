@@ -23,6 +23,11 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { ALHAITHAM_CHARACTER_ID } from "#src/services/kit/characters/alhaithamKit";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
+import {
+  CONSTELLATION_2_DENDRO_STATUS_ID,
+  CONSTELLATION_2_HYDRO_STATUS_ID,
+  CONSTELLATION_4_BURST_STATUS_ID,
+} from "#src/services/kit/characters/nilou/constants";
 import { createNilouKitBehaviour, NILOU_CHARACTER_ID } from "#src/services/kit/characters/nilouKit";
 import { YELAN_CHARACTER_ID } from "#src/services/kit/characters/yelanKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
@@ -33,7 +38,7 @@ import { GOLDEN_CHALICE_BOUNTY_STATUS_ID } from "#src/services/party/constants";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const NILOU_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NILOU_CHARACTER_ID);
@@ -44,6 +49,16 @@ const findField = (kitEffectState: KitEffectState): KitField | undefined =>
 // The statuses and buffs the team's effects hold, in the order they were added
 const findStatuses = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "status");
 const findBuffs = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "buff");
+
+// A health change Nilou's kit reads, which the tests shape by the character and element that takes it
+const HEALTH_CHANGED = {
+  bondOfLifeShare: 0,
+  healthShare: -0.1,
+  healthShareBefore: 0.5,
+  isFallRefused: false,
+  kind: KitEventKind.HealthChanged,
+  overflowHealthShare: 0,
+};
 
 // The team Nilou leads on the field, its members in the order given, and the context its effects run in
 const createTeamContext = (combatant: Combatant, members: Combatant[]): KitContext => {
@@ -56,17 +71,21 @@ const createTeamContext = (combatant: Combatant, members: Combatant[]): KitConte
 };
 
 // Pirouette's third step lands: Nilou's cast, the sword dance's third step and the field that follows it ticks
+// The sword dance's third step in the stance on the team, which the stance must hold once it is entered
+const takeThirdStep = (kitEffectState: KitEffectState): KitAction => {
+  const stance = findStance(kitEffectState);
+  assert.exists(stance);
+  return takeOne(stance.combatant.kit.normalAttacks.slice(2));
+};
 const landThirdStep = (context: KitContext): void => {
   NILOU_KIT.elementalSkill.onStart?.(context);
-  const thirdStep = takeOne((findStance(context.kitEffectState)?.combatant.kit.normalAttacks ?? []).slice(2));
-  thirdStep.onStart?.(context);
+  takeThirdStep(context.kitEffectState).onStart?.(context);
   findField(context.kitEffectState)?.onTick(context, 0);
 };
 
 // The hit the sword dance's third step holds in the stance on the team: Pirouette's copy of the illusion's hit, which
 // Constellation 4 is set on, or Lunar Prayer's own once Lunar Prayer has taken the stance
-const takeThirdStepHit = (kitEffectState: KitEffectState): KitHit =>
-  takeOne(takeOne((findStance(kitEffectState)?.combatant.kit.normalAttacks ?? []).slice(2)).hits);
+const takeThirdStepHit = (kitEffectState: KitEffectState): KitHit => takeOne(takeThirdStep(kitEffectState).hits);
 
 describe(createNilouKitBehaviour, () => {
   // The conversion bonuses a constellation count gives, each as its attribute and its amount rounded to a thousandth
@@ -100,6 +119,24 @@ describe(createNilouKitBehaviour, () => {
     characterId,
     element,
   });
+  // The team the Golden Chalice's Bounty sets on: Alhaitham on Dendro and Yelan on Hydro, besides Nilou
+  const createBountyTeamContext = (combatant: Combatant): KitContext =>
+    createTeamContext(combatant, [
+      createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro),
+      createMember(YELAN_CHARACTER_ID, Element.Hydro),
+    ]);
+  // Alhaitham on Dendro strikes the enemy with Hydro, as a member under the Bounty does
+  const strikeWithHydro = (context: KitContext, combatant: Combatant, enemy: Enemy): void =>
+    NILOU_KIT.onKitEvent?.(
+      {
+        element: Element.Hydro,
+        enemy,
+        kind: KitEventKind.EnemyHit,
+        striker: createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro),
+      },
+      context,
+      combatant,
+    );
 
   const MAX_HEALTH = 10_000;
   // Health past every energy threshold, so that no hit in these tests drops an enemy's energy
@@ -187,8 +224,7 @@ describe(createNilouKitBehaviour, () => {
     const combatant = createNilouCombatant();
     const kitEffectState = castAction(NILOU_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
-    const thirdStep = takeOne((findStance(kitEffectState)?.combatant.kit.normalAttacks ?? []).slice(2));
-    thirdStep.onStart?.(context);
+    takeThirdStep(kitEffectState).onStart?.(context);
     const endField = findField(kitEffectState);
     endField?.onTick(context, 0);
 
@@ -242,7 +278,7 @@ describe(createNilouKitBehaviour, () => {
     const combatant = createNilouCombatant();
     const kitEffectState = castAction(NILOU_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
-    takeOne((findStance(kitEffectState)?.combatant.kit.normalAttacks ?? []).slice(2)).onStart?.(context);
+    takeThirdStep(kitEffectState).onStart?.(context);
     NILOU_KIT.onKitEvent?.(
       { characterId: KUKI_CHARACTER_ID, kind: KitEventKind.CharacterSwapped, previousCharacterId: NILOU_CHARACTER_ID },
       context,
@@ -255,10 +291,7 @@ describe(createNilouKitBehaviour, () => {
   test("the third dance step gives a Dendro and Hydro team the Bounty for 30 seconds, from Ascension 1", () => {
     expect.hasAssertions();
     const combatant = createNilouCombatant(0, 1);
-    const context = createTeamContext(combatant, [
-      createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro),
-      createMember(YELAN_CHARACTER_ID, Element.Hydro),
-    ]);
+    const context = createBountyTeamContext(combatant);
     landThirdStep(context);
 
     expect(findStatuses(context.kitEffectState)).toStrictEqual(
@@ -294,22 +327,10 @@ describe(createNilouKitBehaviour, () => {
   test("a Dendro hit on a member under the Bounty gives every member 100 Elemental Mastery for 10 seconds", () => {
     expect.hasAssertions();
     const combatant = createNilouCombatant(0, 1);
-    const context = createTeamContext(combatant, [
-      createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro),
-      createMember(YELAN_CHARACTER_ID, Element.Hydro),
-    ]);
+    const context = createBountyTeamContext(combatant);
     landThirdStep(context);
     NILOU_KIT.onKitEvent?.(
-      {
-        bondOfLifeShare: 0,
-        characterId: ALHAITHAM_CHARACTER_ID,
-        element: Element.Dendro,
-        healthShare: -0.1,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-      },
+      { ...HEALTH_CHANGED, characterId: ALHAITHAM_CHARACTER_ID, element: Element.Dendro },
       context,
       combatant,
     );
@@ -332,25 +353,8 @@ describe(createNilouKitBehaviour, () => {
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     landThirdStep(context);
     const healthChanges: KitEvent[] = [
-      {
-        bondOfLifeShare: 0,
-        characterId: ALHAITHAM_CHARACTER_ID,
-        element: Element.Hydro,
-        healthShare: -0.1,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-      },
-      {
-        bondOfLifeShare: 0,
-        characterId: ALHAITHAM_CHARACTER_ID,
-        healthShare: -0.1,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-      },
+      { ...HEALTH_CHANGED, characterId: ALHAITHAM_CHARACTER_ID, element: Element.Hydro },
+      { ...HEALTH_CHANGED, characterId: ALHAITHAM_CHARACTER_ID },
     ];
     for (const healthChange of healthChanges) NILOU_KIT.onKitEvent?.(healthChange, context, combatant);
 
@@ -362,16 +366,7 @@ describe(createNilouKitBehaviour, () => {
     const combatant = createNilouCombatant(0, 1);
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     NILOU_KIT.onKitEvent?.(
-      {
-        bondOfLifeShare: 0,
-        characterId: ALHAITHAM_CHARACTER_ID,
-        element: Element.Dendro,
-        healthShare: -0.1,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-      },
+      { ...HEALTH_CHANGED, characterId: ALHAITHAM_CHARACTER_ID, element: Element.Dendro },
       context,
       combatant,
     );
@@ -414,21 +409,12 @@ describe(createNilouKitBehaviour, () => {
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     landThirdStep(context);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    NILOU_KIT.onKitEvent?.(
-      {
-        element: Element.Hydro,
-        enemy,
-        kind: KitEventKind.EnemyHit,
-        striker: createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro),
-      },
-      context,
-      combatant,
-    );
+    strikeWithHydro(context, combatant, enemy);
 
     expect(enemy.statuses).toStrictEqual([
       {
         damageTakenBonus: 0,
-        id: "nilou-c2-hydro",
+        id: CONSTELLATION_2_HYDRO_STATUS_ID,
         resistanceReduction: { [Element.Hydro]: 0.35 },
         secondsRemaining: 10,
       },
@@ -452,7 +438,7 @@ describe(createNilouKitBehaviour, () => {
 
     const dendroStatus = {
       damageTakenBonus: 0,
-      id: "nilou-c2-dendro",
+      id: CONSTELLATION_2_DENDRO_STATUS_ID,
       resistanceReduction: { [Element.Dendro]: 0.35 },
       secondsRemaining: 10,
     };
@@ -465,16 +451,7 @@ describe(createNilouKitBehaviour, () => {
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     landThirdStep(context);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    NILOU_KIT.onKitEvent?.(
-      {
-        element: Element.Hydro,
-        enemy,
-        kind: KitEventKind.EnemyHit,
-        striker: createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro),
-      },
-      context,
-      combatant,
-    );
+    strikeWithHydro(context, combatant, enemy);
     NILOU_KIT.onKitEvent?.(
       {
         enemy,
@@ -500,7 +477,9 @@ describe(createNilouKitBehaviour, () => {
       energy: getPartyMember(context.party, NILOU_CHARACTER_ID).energy,
       energyAtConstellation3: getPartyMember(constellation3Context.party, NILOU_CHARACTER_ID).energy,
     }).toStrictEqual({
-      burstStatuses: [{ characterId: NILOU_CHARACTER_ID, id: "nilou-c4-burst", kind: "status", secondsRemaining: 8 }],
+      burstStatuses: [
+        { characterId: NILOU_CHARACTER_ID, id: CONSTELLATION_4_BURST_STATUS_ID, kind: "status", secondsRemaining: 8 },
+      ],
       burstStatusesAtConstellation3: [],
       energy: 15,
       energyAtConstellation3: 0,

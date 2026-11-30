@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffect } from "#src/models/kit/KitEffect";
+import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitInfusion } from "#src/models/kit/KitInfusion";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -13,7 +14,8 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
+import { DEVOTION_COOLDOWN_STATUS_ID, SWEEPING_TIME_SOURCE } from "#src/services/kit/characters/noelle/constants";
+import { createNoelleKitBehaviour, NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -32,6 +34,35 @@ const getSweepingTimeBuff = (context: KitContext): KitBuff =>
   takeOne(context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff"));
 const getSweepingTimeInfusion = (context: KitContext): KitInfusion =>
   takeOne(context.kitEffectState.effects.filter((effect): effect is KitInfusion => effect.kind === "infusion"));
+// The ATK share and the Geo infusion Sweeping Time leaves on her, the share read off the DEF it is given
+const createSweepingTimeEffects = (defence: number): KitEffect[] => [
+  {
+    amount: 0.4 * defence,
+    attribute: Attribute.Attack,
+    characterId: NOELLE_CHARACTER_ID,
+    kind: "buff",
+    secondsRemaining: 15 + 80 / 60,
+    source: SWEEPING_TIME_SOURCE,
+  },
+  {
+    characterId: NOELLE_CHARACTER_ID,
+    element: Element.Geo,
+    isConverted: true,
+    kind: "infusion",
+    secondsRemaining: 15 + 80 / 60,
+  },
+];
+// A drain that takes Noelle under 30% HP, from her own hand, which the Devotion passive reads
+const DRAIN_ON_NOELLE: KitEvent = {
+  bondOfLifeShare: 0,
+  characterId: NOELLE_CHARACTER_ID,
+  healthShare: -0.5,
+  healthShareBefore: 0.5,
+  isFallRefused: false,
+  kind: KitEventKind.HealthChanged,
+  overflowHealthShare: 0,
+  sourceCharacterId: NOELLE_CHARACTER_ID,
+};
 
 // An enemy a striker's team defeats with a strike, as Noelle's kit hears it
 const defeatEnemy = (combatant: Combatant, context: KitContext, striker: Combatant = combatant) =>
@@ -41,7 +72,7 @@ const defeatEnemy = (combatant: Combatant, context: KitContext, striker: Combata
     combatant,
   );
 
-describe("noelle kit", () => {
+describe(createNoelleKitBehaviour, () => {
   const DEFENSE = 800;
   const createNoelleCombatant = (): Combatant => ({
     ascension: 0,
@@ -55,6 +86,12 @@ describe("noelle kit", () => {
     kit: NOELLE_KIT,
     level: 90,
   });
+  // Noelle at a constellation count with her burst started, as its Sweeping Time stands on her
+  const startSweepingTime = (constellationCount: number): KitContext => {
+    const context = createKitTestContext({ ...createNoelleCombatant(), constellationCount });
+    NOELLE_KIT.elementalBurst.onStart?.(context);
+    return context;
+  };
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
@@ -96,23 +133,7 @@ describe("noelle kit", () => {
     const combatant = createNoelleCombatant();
     const context = createKitTestContext(combatant);
     NOELLE_KIT.elementalBurst.onStart?.(context);
-    expect(context.kitEffectState.effects).toStrictEqual([
-      {
-        amount: 0.4 * combatant.attributes.defense,
-        attribute: Attribute.Attack,
-        characterId: NOELLE_CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 15 + 80 / 60,
-        source: "noelle-sweeping-time",
-      },
-      {
-        characterId: NOELLE_CHARACTER_ID,
-        element: Element.Geo,
-        isConverted: true,
-        kind: "infusion",
-        secondsRemaining: 15 + 80 / 60,
-      },
-    ]);
+    expect(context.kitEffectState.effects).toStrictEqual(createSweepingTimeEffects(combatant.attributes.defense));
   });
 
   test("its Breastplate's shield reads her DEF as buffed at the cast", () => {
@@ -163,21 +184,7 @@ describe("noelle kit", () => {
         kind: "buff",
         secondsRemaining: 1,
       },
-      {
-        amount: 0.4 * (DEFENSE + 100),
-        attribute: Attribute.Attack,
-        characterId: NOELLE_CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 15 + 80 / 60,
-        source: "noelle-sweeping-time",
-      },
-      {
-        characterId: NOELLE_CHARACTER_ID,
-        element: Element.Geo,
-        isConverted: true,
-        kind: "infusion",
-        secondsRemaining: 15 + 80 / 60,
-      },
+      ...createSweepingTimeEffects(DEFENSE + 100),
     ]);
   });
 
@@ -287,22 +294,9 @@ describe("noelle kit", () => {
     // Seconds
     const shieldedContext = createKitTestContext({ ...createNoelleCombatant(), ascension: 1 });
     getPartyMember(shieldedContext.party, NOELLE_CHARACTER_ID).healthShare = 0.2;
-    NOELLE_KIT.onKitEvent?.(
-      {
-        bondOfLifeShare: 0,
-        characterId: NOELLE_CHARACTER_ID,
-        healthShare: -0.5,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-        sourceCharacterId: NOELLE_CHARACTER_ID,
-      },
-      shieldedContext,
-      shieldedContext.activeCombatant,
-    );
+    NOELLE_KIT.onKitEvent?.(DRAIN_ON_NOELLE, shieldedContext, shieldedContext.activeCombatant);
     expect(shieldedContext.kitEffectState.effects).toStrictEqual([
-      { characterId: NOELLE_CHARACTER_ID, id: "noelle-devotion-cooldown", kind: "status", secondsRemaining: 60 },
+      { characterId: NOELLE_CHARACTER_ID, id: DEVOTION_COOLDOWN_STATUS_ID, kind: "status", secondsRemaining: 60 },
       {
         characterId: NOELLE_CHARACTER_ID,
         element: Element.Cryo,
@@ -327,24 +321,26 @@ describe("noelle kit", () => {
     expect(getPartyMember(party, NOELLE_CHARACTER_ID).skillCooldownSeconds).toBe(4);
   });
 
+  test("ascension 4 counts a charged attack once, however many of its hits strike", () => {
+    expect.hasAssertions();
+    const party = createParty([NOELLE_CHARACTER_ID]);
+    const combatant = { ...createNoelleCombatant(), ascension: 4 };
+    const context = createKitTestContext(combatant, { party });
+    getPartyMember(party, NOELLE_CHARACTER_ID).skillCooldownSeconds = 5;
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+    for (let attack = 0; attack < 4; attack++) {
+      NOELLE_KIT.chargedAttack.onStart?.(context);
+      for (const hit of NOELLE_KIT.chargedAttack.hits)
+        hit.onStrike?.(context, { body: context.body, combatant, hit }, enemy);
+    }
+    expect(getPartyMember(party, NOELLE_CHARACTER_ID).skillCooldownSeconds).toBe(4);
+  });
+
   test("a passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
     const context = createKitTestContext(createNoelleCombatant());
     getPartyMember(context.party, NOELLE_CHARACTER_ID).healthShare = 0.2;
-    NOELLE_KIT.onKitEvent?.(
-      {
-        bondOfLifeShare: 0,
-        characterId: NOELLE_CHARACTER_ID,
-        healthShare: -0.5,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-        sourceCharacterId: NOELLE_CHARACTER_ID,
-      },
-      context,
-      context.activeCombatant,
-    );
+    NOELLE_KIT.onKitEvent?.(DRAIN_ON_NOELLE, context, context.activeCombatant);
     expect(context.kitEffectState.effects).toStrictEqual([]);
 
     const party = createParty([NOELLE_CHARACTER_ID]);
@@ -430,12 +426,10 @@ describe("noelle kit", () => {
 
   test("constellation 6 adds a second to Sweeping Time for each enemy Noelle defeats during it, 10 seconds in all", () => {
     expect.hasAssertions();
-    const combatant: Combatant = { ...createNoelleCombatant(), constellationCount: 6 };
-    const context = createKitTestContext(combatant);
-    NOELLE_KIT.elementalBurst.onStart?.(context);
+    const context = startSweepingTime(6);
     const startSeconds = getSweepingTimeBuff(context).secondsRemaining;
 
-    for (let defeat = 0; defeat < 12; defeat++) defeatEnemy(combatant, context);
+    for (let defeat = 0; defeat < 12; defeat++) defeatEnemy(context.activeCombatant, context);
 
     expect(getSweepingTimeBuff(context).secondsRemaining).toBeCloseTo(startSeconds + 10);
     expect(getSweepingTimeInfusion(context).secondsRemaining).toBeCloseTo(startSeconds + 10);
@@ -443,12 +437,10 @@ describe("noelle kit", () => {
 
   test("constellation 6 adds nothing for an enemy another character defeats", () => {
     expect.hasAssertions();
-    const combatant: Combatant = { ...createNoelleCombatant(), constellationCount: 6 };
-    const context = createKitTestContext(combatant);
-    NOELLE_KIT.elementalBurst.onStart?.(context);
+    const context = startSweepingTime(6);
     const startSeconds = getSweepingTimeBuff(context).secondsRemaining;
 
-    defeatEnemy(combatant, context, { ...combatant, characterId: OTHER_CHARACTER_ID });
+    defeatEnemy(context.activeCombatant, context, { ...context.activeCombatant, characterId: OTHER_CHARACTER_ID });
 
     expect(getSweepingTimeBuff(context).secondsRemaining).toBe(startSeconds);
   });
