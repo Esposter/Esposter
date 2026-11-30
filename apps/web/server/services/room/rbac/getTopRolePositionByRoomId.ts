@@ -1,6 +1,6 @@
 import type { Context } from "#server/trpc/context";
 
-import { NO_ROLE_POSITION } from "#server/services/room/rbac/constants";
+import { NO_ROLE_POSITION } from "#shared/services/room/rbac/constants";
 import { inJsonArray } from "@esposter/db";
 import { getLiveRowWhere, roomRolesInMessage, usersToRoomRolesInMessage } from "@esposter/db-schema";
 import { and, eq, max } from "drizzle-orm";

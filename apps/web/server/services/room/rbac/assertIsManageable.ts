@@ -1,9 +1,9 @@
 import type { Context } from "#server/trpc/context";
 
-import { checkIsRoomOwner } from "#server/services/room/rbac/checkIsRoomOwner";
 import { getTopRolePosition } from "#server/services/room/rbac/getTopRolePosition";
 import { readRoomOwner } from "#server/services/room/rbac/readRoomOwner";
 import { checkIsMemberManageable } from "#shared/services/room/rbac/checkIsMemberManageable";
+import { checkIsRoomOwner } from "#shared/services/room/rbac/checkIsRoomOwner";
 import { TRPCError } from "@trpc/server";
 
 // Both sides are resolved against one read of the room, because ownership is what decides the comparison for

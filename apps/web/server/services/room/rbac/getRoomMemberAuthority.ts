@@ -1,9 +1,9 @@
 import type { Context } from "#server/trpc/context";
 import type { RoomMemberAuthority } from "#shared/models/room/RoomMemberAuthority";
 
-import { checkIsRoomOwner } from "#server/services/room/rbac/checkIsRoomOwner";
 import { getTopRolePosition } from "#server/services/room/rbac/getTopRolePosition";
 import { readRoomOwner } from "#server/services/room/rbac/readRoomOwner";
+import { checkIsRoomOwner } from "#shared/services/room/rbac/checkIsRoomOwner";
 
 export const getRoomMemberAuthority = async (
   db: Context["db"],

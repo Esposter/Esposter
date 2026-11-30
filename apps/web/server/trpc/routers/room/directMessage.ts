@@ -19,7 +19,6 @@ import { getReviveMembershipConflict } from "#server/services/room/getReviveMemb
 import { getRoomMembershipRemoval } from "#server/services/room/getRoomMembershipRemoval";
 import { getRoomMembershipWhere } from "#server/services/room/getRoomMembershipWhere";
 import { notifyOnlineRoomMembers } from "#server/services/room/notifyOnlineRoomMembers";
-import { checkIsRoomOwner } from "#server/services/room/rbac/checkIsRoomOwner";
 import { getInvalidOperationError } from "#server/trpc/guards/getInvalidOperationError";
 import { requireEntity } from "#server/trpc/guards/requireEntity";
 import { requireMutation } from "#server/trpc/guards/requireMutation";
@@ -31,6 +30,7 @@ import { createDirectMessageParticipantsInputSchema } from "#shared/models/db/ro
 import { deleteDirectMessageParticipantInputSchema } from "#shared/models/db/room/DeleteDirectMessageParticipantInput";
 import { hideDirectMessageInputSchema } from "#shared/models/db/room/HideDirectMessageInput";
 import { DIRECT_MESSAGE_SORT, readDirectMessagesInputSchema } from "#shared/models/db/room/ReadDirectMessagesInput";
+import { checkIsRoomOwner } from "#shared/services/room/rbac/checkIsRoomOwner";
 import { createPageSort, getPageOrderBy, getPageWhere, getRowsPerStatement, inJsonArray, toPage } from "@esposter/db";
 import {
   DatabaseEntityType,

@@ -4,10 +4,11 @@ import type { Item } from "#src/models/shared/Item";
 import type { RoomInMessage } from "@esposter/db-schema";
 
 import { checkIsMemberManageable } from "#shared/services/room/rbac/checkIsMemberManageable";
+import { NO_ROLE_POSITION } from "#shared/services/room/rbac/constants";
 import { MemberDialogType } from "#src/models/message/user/MemberDialogType";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { AdminActionIconMap } from "#src/services/message/moderation/AdminActionIconMap";
-import { checkIsRoomOwner } from "#src/services/message/room/checkIsRoomOwner";
+import { checkIsRoomOwnerOf } from "#src/services/message/room/checkIsRoomOwnerOf";
 import { useClipboardStore } from "#src/store/clipboard";
 import { useModerationNoteStore } from "#src/store/message/moderation/note";
 import { useDirectMessageStore } from "#src/store/message/room/directMessage";
@@ -75,7 +76,7 @@ export const useMemberActionItems = (
     const roomIdValue = toValue(roomId);
     const userId = toValue(user).id;
     if (roomIdValue && checkIsMemberRolesRead(roomIdValue, userId))
-      return Math.max(-1, ...getMemberRoles(roomIdValue, userId).map(({ position }) => position));
+      return Math.max(NO_ROLE_POSITION, ...getMemberRoles(roomIdValue, userId).map(({ position }) => position));
     else return undefined;
   });
   // The owner is the one member no moderator may act on, and the server says so too — offering the actions here
@@ -87,7 +88,7 @@ export const useMemberActionItems = (
     const permissions = getMyPermissions(roomIdValue);
     if (!permissions || targetTopPosition.value === undefined) return undefined;
 
-    const isTargetOwner = checkIsRoomOwner(roomIdValue, toValue(user).id);
+    const isTargetOwner = checkIsRoomOwnerOf(roomIdValue, toValue(user).id);
     const actor = { isOwner: permissions.isRoomOwner, topPosition: permissions.topRolePosition };
     const target = { isOwner: isTargetOwner, topPosition: targetTopPosition.value };
     return checkIsMemberManageable(actor, target) ? permissions : undefined;

@@ -12,7 +12,6 @@ import { assertCanGrantPermissions } from "#server/services/room/rbac/assertCanG
 import { assertCanManageMemberRole } from "#server/services/room/rbac/assertCanManageMemberRole";
 import { assertCanManageRole } from "#server/services/room/rbac/assertCanManageRole";
 import { assertIsManageable } from "#server/services/room/rbac/assertIsManageable";
-import { checkIsRoomOwner } from "#server/services/room/rbac/checkIsRoomOwner";
 import { getRoomMemberAuthority } from "#server/services/room/rbac/getRoomMemberAuthority";
 import { getTopRolePositionByRoomId } from "#server/services/room/rbac/getTopRolePositionByRoomId";
 import { readRoleWithAuthority } from "#server/services/room/rbac/readRoleWithAuthority";
@@ -35,6 +34,7 @@ import { readMyPermissionsInputSchema } from "#shared/models/db/role/ReadMyPermi
 import { readRolesInputSchema } from "#shared/models/db/role/ReadRolesInput";
 import { updateRoleInputSchema } from "#shared/models/db/role/UpdateRoleInput";
 import { upsertMemberPermissionOverrideInputSchema } from "#shared/models/db/role/UpsertMemberPermissionOverrideInput";
+import { checkIsRoomOwner } from "#shared/services/room/rbac/checkIsRoomOwner";
 import { getPermissionsByRoomId, inJsonArray } from "@esposter/db";
 import {
   DatabaseEntityType,
