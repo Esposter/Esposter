@@ -2,7 +2,7 @@ import { VolumeSetting } from "#src/models/menu/VolumeSetting";
 import { getStoredChannelGain } from "#src/services/menu/getStoredChannelGain";
 
 // Provisional: the game's own Oculus sound is not in the game data this recreation reads, so a short chime is
-// Synthesised until the minimap clip in the roadmap's References sought list gives the game's sound.
+// Synthesised until the Oculus sound clip in the roadmap's References sought list gives the game's sound.
 // Then it replaces the chime.
 let audioContext: AudioContext | undefined;
 
