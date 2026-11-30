@@ -1,4 +1,11 @@
+import type { Vector3Tuple } from "three";
+
 import { MmdBoneName } from "genshin-engine";
+
+// The fallback colour of a region the material holds none for: white
+export const WHITE: Vector3Tuple = [1, 1, 1];
+// The fallback colour of an outline the material holds none for: black
+export const BLACK: Vector3Tuple = [0, 0, 0];
 
 // The export component holding the Traveler's game model, which the scene draws in place of the pack's, in development
 export const AVATAR_COMPONENT = "playergirl";

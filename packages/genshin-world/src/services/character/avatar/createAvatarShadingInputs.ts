@@ -1,94 +1,27 @@
 import type { AvatarMaterial } from "#src/models/avatar/AvatarMaterial";
 import type { AVATAR_TEXTURE_SLOTS } from "#src/services/character/avatar/constants";
-import type {
-  CharacterMaterialKind,
-  CharacterShadingInputs,
-  OutlineWidthKnots,
-  ShadingRegionColours,
-} from "genshin-engine";
-import type { Texture, Vector3Tuple, Vector4Tuple } from "three";
+import type { CharacterMaterialKind, CharacterShadingInputs } from "genshin-engine";
+import type { Texture, Vector3Tuple } from "three";
 
+import { BLACK, WHITE } from "#src/services/character/avatar/constants";
+import { readColour } from "#src/services/character/avatar/readColour";
+import { readOutlineOffset } from "#src/services/character/avatar/readOutlineOffset";
+import { readOutlineWidthKnots } from "#src/services/character/avatar/readOutlineWidthKnots";
+import { readRegionColors } from "#src/services/character/avatar/readRegionColors";
+import { readRegionFloats } from "#src/services/character/avatar/readRegionFloats";
+import { readSwitch } from "#src/services/character/avatar/readSwitch";
 import { omitUndefined } from "@esposter/shared";
-import { createFaceDraw, UNIT_OUTLINE_WIDTH_KNOTS } from "genshin-engine";
-
-type AvatarTextureSlot = (typeof AVATAR_TEXTURE_SLOTS)[number]["slot"];
-
-// A switch the material holds as a float, one or zero, or none where it holds no such switch
-const readSwitch = (nameFloatMap: ReadonlyMap<string, number>, name: string): boolean | undefined => {
-  const value = nameFloatMap.get(name);
-  return value === undefined ? undefined : value === 1;
-};
-
-// A colour the material holds, as the three components the shading reads, or none where it holds no such colour
-const WHITE: Vector3Tuple = [1, 1, 1];
-const BLACK: Vector3Tuple = [0, 0, 0];
-const readColour = (colors: Readonly<Record<string, Vector4Tuple>>, name: string): undefined | Vector3Tuple => {
-  const colour = colors[name];
-  return colour && [colour[0], colour[1], colour[2]];
-};
-
-// An outline's width knots, the first three of the four the game gives, or none where the material holds no such knots
-const readKnots = (colors: Readonly<Record<string, Vector4Tuple>>, name: string): undefined | Vector3Tuple => {
-  const knots = colors[name];
-  return knots && [knots[0], knots[1], knots[2]];
-};
-
-// An outline's width knots as one value, or none where the material names neither. A material that names one of the two
-// Keeps the unit knots for the other
-const readOutlineWidthKnots = (colors: Readonly<Record<string, Vector4Tuple>>): OutlineWidthKnots | undefined => {
-  const depths = readKnots(colors, "_OutlineWidthAdjustZs");
-  const scales = readKnots(colors, "_OutlineWidthAdjustScales");
-  if (!depths && !scales) return undefined;
-  return { depths: depths ?? UNIT_OUTLINE_WIDTH_KNOTS.depths, scales: scales ?? UNIT_OUTLINE_WIDTH_KNOTS.scales };
-};
-
-// An outline's offset along the view ray, "_MaxOutlineZOffset" times 0.01, with the block-B flag the vertex's blue is
-// Read through (Exact on the form: the flag below a half takes the blue less a half, and the flag at one or above takes
-// One)
-const readOutlineOffset = (
-  nameFloatMap: ReadonlyMap<string, number>,
-): { blockBChannel: number; size: number } | undefined => {
-  const size = nameFloatMap.get("_MaxOutlineZOffset");
-  return size === undefined
-    ? undefined
-    : { blockBChannel: nameFloatMap.get("_OutlineOffsetBlockBChannel") ?? 0, size: size * 0.01 };
-};
-
-// A value for each region, read by the name the game gives it: the region one's by the bare name and the later regions'
-// By its number after it
-const readRegionValues = <T>(
-  name: string,
-  readValue: (valueName: string) => T,
-): Record<keyof ShadingRegionColours, T> => ({
-  five: readValue(`${name}5`),
-  four: readValue(`${name}4`),
-  one: readValue(name),
-  three: readValue(`${name}3`),
-  two: readValue(`${name}2`),
-});
-
-// A material's colours for each region, the fallback where the material holds none
-const readRegionColors = (
-  colors: Readonly<Record<string, Vector4Tuple>>,
-  name: string,
-  fallback: Vector3Tuple = WHITE,
-): ShadingRegionColours => readRegionValues(name, (valueName) => readColour(colors, valueName) ?? fallback);
-
-// A material's floats for each region, zero where the material holds none
-const readRegionFloats = (
-  nameFloatMap: ReadonlyMap<string, number>,
-  name: string,
-): Record<keyof ShadingRegionColours, number> =>
-  readRegionValues(name, (valueName) => nameFloatMap.get(valueName) ?? 0);
+import { createFaceDraw } from "genshin-engine";
 
 // A material's shading inputs as the game's own values give them, the values by property name and the textures by the
-// Slot they are read from. An input the material does not hold is left out, so the shading takes its default for it
+// Slot they are read from. A top-level input the material does not hold is left out, so the shading takes its default
+// For it, and a region's value is never left out: each region takes the explicit fallback written beside it
 export const createAvatarShadingInputs = (
   { colors, floats }: AvatarMaterial,
   kind: CharacterMaterialKind,
-  slotTextureMap: ReadonlyMap<AvatarTextureSlot, Texture>,
+  slotTextureMap: ReadonlyMap<(typeof AVATAR_TEXTURE_SLOTS)[number]["slot"], Texture>,
 ): Partial<CharacterShadingInputs> => {
-  const color: Vector3Tuple = readColour(colors, "_Color") ?? [1, 1, 1];
+  const color: Vector3Tuple = readColour(colors, "_Color") ?? WHITE;
   const nameFloatMap = new Map(Object.entries(floats));
   // A key left undefined would override the shading's default with nothing, so only the keys the material holds stay
   const shadingInputs: Partial<CharacterShadingInputs> = omitUndefined({

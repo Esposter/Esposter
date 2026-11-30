@@ -6,7 +6,7 @@ describe(createAvatarShadingInputs, () => {
   // Every region at white, the shading's own default for a region a material holds no colour for
   const WHITE_REGIONS = { five: [1, 1, 1], four: [1, 1, 1], one: [1, 1, 1], three: [1, 1, 1], two: [1, 1, 1] };
 
-  test("leaves out each value the material does not hold, so the shading keeps its default for it", () => {
+  test("leaves out each top-level value the material does not hold, and fills each region with its fallback", () => {
     expect.hasAssertions();
 
     const inputs = createAvatarShadingInputs(
