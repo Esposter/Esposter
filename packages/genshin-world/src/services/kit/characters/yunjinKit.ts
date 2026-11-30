@@ -13,6 +13,7 @@ import { BANNER_SECONDS, BANNER_STACKS, BANNER_STATUS_ID } from "#src/services/k
 import { getBannerIncrease } from "#src/services/kit/characters/yunjin/getBannerIncrease";
 import { spendBannerStack } from "#src/services/kit/characters/yunjin/spendBannerStack";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
+import { CONSTELLATION_1 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
@@ -32,7 +33,6 @@ const ASCENSION_1_COUNTER_WINDOW_SECONDS = 0.5;
 const ASCENSION_1_COUNTER_WINDOW_ID = "yunjin-ascension-1-counter-window";
 // Opening Flourish's cooldown is cut by 18%, which gcsim (MIT) yunjin/skill.go gives as 443 frames for its 9 seconds,
 // Rounded up https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yunjin/skill.go
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_SKILL_COOLDOWN_MULTIPLIER = 0.82;
 // Once the banner is unleashed, every deployed member's Normal Attack DMG rises 15% for 12 seconds, as gcsim (MIT)
 // "yunjin/cons.go" gives it
