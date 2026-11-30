@@ -3,9 +3,8 @@ import type { Except } from "type-fest";
 
 import { ProposalSignal, ProposalSignals } from "#src/models/proposals/ProposalSignal";
 import { checkIsProgramOf } from "#src/services/proposals/checkIsProgramOf";
-import { parseKeyFilePaths } from "#src/services/shared/parseKeyFilePaths";
+import { parseKeyFilePaths, SECTION_SPLIT_REGEX } from "#src/services/shared/parseKeyFilePaths";
 
-const SECTION_HEADING_REGEX = /^## /mu;
 // A sibling change's design, or its folder: `](../<id>/design.md)` or `](../<id>/)`
 const PROPOSAL_LINK_REGEX = /\]\(\.\.\/(?<id>[\w-]+)\/(?:design\.md)?(?:#[^)]*)?\)/gu;
 const MANIFEST_FILENAME = "package.json";
@@ -22,7 +21,7 @@ export const computeProposalSummary = (
   text: string,
   openIds: ReadonlySet<string>,
 ): Except<ProposalSummary, "phase" | "waiting"> => {
-  const [lead = ""] = text.split(SECTION_HEADING_REGEX);
+  const [lead = ""] = text.split(SECTION_SPLIT_REGEX);
   const parsedKeyFilePaths = parseKeyFilePaths(text);
   const keyFilePaths = parsedKeyFilePaths ?? [];
   const signals = ProposalSignals.filter((signal) =>
