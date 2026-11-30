@@ -8,6 +8,7 @@ Mock the **smallest seam that makes the behaviour under test reachable**, and ne
 
 - **Prefer driving state over mocking a getter** — a store's derived state usually has a real input to set (set the route param the store derives its state from). `vi.spyOn(store, "prop", "get")` breaks `storeToRefs`, which reads the underlying ref rather than the spied accessor.
 - **Mock a module only for what the environment genuinely cannot do** — a canvas downscale, a network PUT, a clock. If a fake is only saving setup lines, build the real input instead.
+- **The dungeons store is replaced by its fake, never imported.** It imports Phaser, which cannot initialise under the test environment, so a suite mocks `#src/store/dungeons/index` with its colocated `index.test` module.
 - **A live update is faked at the socket seam.** A typed event reaches a store only through the socket `openRealtimeSocket` opens, so a test fakes that module with its colocated double (`apps/web/app/services/realtime/openRealtimeSocket.test.ts`) and hands a frame to the `onFrame` the code under test passed it, rather than faking the connection store or the event handler.
 
 ## Handler arguments the test does not read

@@ -20,9 +20,6 @@ import { ok } from "neverthrow";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-// The dungeons store imports Phaser, which cannot initialise under the test environment
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- A partial fake: the typed module would load Phaser and its
-   full store type */
 vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
 
 // Sound plays through Phaser's scene, which is not run here
@@ -31,8 +28,10 @@ vi.mock("#src/services/dungeons/sound/getDungeonsSoundEffect", () => ({
 }));
 
 // The fade is Phaser's, and the test calls the listener that runs once it completes
+const { fadeIn } = vi.hoisted(() => ({ fadeIn: vi.fn<() => void>() }));
+
 vi.mock("phaser", () => ({ Cameras: { Scene2D: { Events: {} } } }));
-vi.mock("vue-phaserjs", () => ({ useCameraStore: () => ({ fadeIn: () => undefined, fadeOut: () => undefined }) }));
+vi.mock("vue-phaserjs", () => ({ useCameraStore: () => ({ fadeIn, fadeOut: () => undefined }) }));
 
 const getDoorObject = (x: number, y: number, teleportTarget: TeleportTarget) =>
   createTiledObject(x, y, [{ name: TeleportObjectProperty.Target, type: "class", value: teleportTarget }]);
@@ -90,5 +89,20 @@ describe(doorInteractionEffect, () => {
         .map(({ position }) => position),
     );
     expect(playerPositionAfterStep).toStrictEqual(ok({ x: 4, y: 7 }));
+  });
+
+  test("a door whose target is missing from its tilemap still fades the scene back in", async () => {
+    expect.hasAssertions();
+
+    const dungeonsStore = useDungeonsStore();
+    const { save } = storeToRefs(dungeonsStore);
+    save.value.player.position = { x: 6, y: 21 };
+    save.value.player.direction = Direction.Up;
+    vi.spyOn(console, "error").mockReturnValue(undefined);
+    await doorInteractionEffect(scene, [getDoorObject(6, 20, { id: "2", tilemapKey: TilemapKey.HomeBuilding1 })]);
+    const [, onFadeOutComplete] = takeOne(once.mock.calls, 0);
+    await onFadeOutComplete();
+
+    expect(fadeIn).toHaveBeenCalledWith(scene);
   });
 });

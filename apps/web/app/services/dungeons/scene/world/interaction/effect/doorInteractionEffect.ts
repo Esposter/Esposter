@@ -11,7 +11,7 @@ import { getTiledObjectProperty } from "#src/services/dungeons/tilemap/getTiledO
 import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
 import { usePlayerStore } from "#src/store/dungeons/player";
 import { useWorldSceneStore } from "#src/store/dungeons/world/scene";
-import { getResultAsync, noop } from "@esposter/shared";
+import { getResultAsync, noop, withFinalizerAsync } from "@esposter/shared";
 import { Cameras } from "phaser";
 import { useCameraStore } from "vue-phaserjs";
 
@@ -31,18 +31,22 @@ export const doorInteractionEffect: Effect = (scene, teleportObjects) => {
   const { player } = storeToRefs(playerStore);
   fadeOut(scene);
   getDungeonsSoundEffect(scene, DungeonsKeys.SoundOpenDoor).play();
-  // Phaser's emitter drops the promise an async listener returns, so getResultAsync logs a failed teleport instead
   scene.cameras.main.once(Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () =>
-    getResultAsync(async () => {
-      const { id, tilemapKey } = teleportTargetTiledObjectProperty.value;
-      const doorPosition = getDoorPosition(scene, tilemapKey, id);
-      const playerPosition = getPositionAfterDirectionMovement(doorPosition, player.value.direction);
-      await switchToTilemap(tilemapKey, playerPosition);
-      // The position events a teleport emits are what the player's encounter check listens to
-      phaserEventEmitter.emit("playerTeleport", playerPosition);
-
-      fadeIn(scene);
-    }).match(noop, console.error),
+    getResultAsync(() =>
+      withFinalizerAsync(
+        async () => {
+          const { id, tilemapKey } = teleportTargetTiledObjectProperty.value;
+          const doorPosition = getDoorPosition(scene, tilemapKey, id);
+          const playerPosition = getPositionAfterDirectionMovement(doorPosition, player.value.direction);
+          await switchToTilemap(tilemapKey, playerPosition);
+          // The position events a teleport emits are what the player's encounter check listens to
+          phaserEventEmitter.emit("playerTeleport", playerPosition);
+        },
+        () => {
+          fadeIn(scene);
+        },
+      ),
+    ).match(noop, console.error),
   );
   return true;
 };
