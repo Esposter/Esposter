@@ -58,11 +58,6 @@ const isConfirming = ref(false);
   padding-left: calc(var(--unit) * 50);
 }
 
-.mark {
-  position: absolute;
-  overflow: visible;
-}
-
 .mark-trash {
   z-index: 1;
   top: calc(var(--unit) * 14);
@@ -74,3 +69,5 @@ const isConfirming = ref(false);
 </style>
 
 <style scoped src="../../../../styles/mailScreen.css"></style>
+
+<style scoped src="../../../../styles/tracedMark.css"></style>

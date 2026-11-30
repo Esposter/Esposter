@@ -14,7 +14,6 @@ import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-te
 interface Props {
   gameText: GameText;
 }
-
 // Back closes the dialog without setting anything, and Confirm sets the picked date once
 const { gameText } = defineProps<Props>();
 const emit = defineEmits<{ close: []; confirm: [birthday: TravelerBirthdaySave] }>();

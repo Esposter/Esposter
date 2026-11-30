@@ -14,16 +14,13 @@ import { ConfirmDialog, GameButton, GameButtonKind, ItemTile, OrnamentDivider } 
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
-  // The held mails that are the Traveler's birthday mails, which the Gift Mail Box keeps once claimed
   birthdayMailIds: ReadonlySet<number>;
   // The selected mail with its row, which its title, sender, date, text and items are read from
   entry: MailEntry;
   gameText: GameText;
   // The materials' rows by their item id, which an item's name and rarity are read from
   materialDataMap: ReadonlyMap<number, MaterialData>;
-  // The name texts of the items, in the reader's language, by their text id
   names: Readonly<Record<string, string>>;
-  // The mails' words in the reader's language, by the game's text id
   textMap: Readonly<Record<string, string>>;
 }
 
@@ -143,6 +140,8 @@ const itemTiles = computed(() =>
 
 <style scoped src="../../../../styles/mailScreen.css"></style>
 
+<style scoped src="../../../../styles/tracedMark.css"></style>
+
 <style scoped>
 /* The selected mail on the right: its title, a hairline with its diamonds, its sender and date, its text, its items */
 .detail {
@@ -211,13 +210,8 @@ const itemTiles = computed(() =>
   height: calc(var(--unit) * 84);
 }
 
-/* The traced marks inside the bottom row's disc and pill, placed from each one's own corner at the reference's pixels: the
-   star 6 and 10 in from the disc's corner, the Claim arrow 17 and 17 in from the pill's */
-.mark {
-  position: absolute;
-  overflow: visible;
-}
-
+/* The traced marks inside the bottom row's disc and pill, placed from each one's own corner at the reference's pixels:
+   the star 6 and 10 in from the disc's corner, the Claim arrow 17 and 17 in from the pill's */
 .pin .mark-star {
   top: calc(var(--unit) * 10);
   left: calc(var(--unit) * 6);

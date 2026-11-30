@@ -47,6 +47,7 @@ describe("mailScreen", () => {
     [CONTENT_TEXT_ID]: "a",
     [SENDER_TEXT_ID]: "Mailing System",
   };
+  const birthdayMailName = `${textMap[BIRTHDAY_TITLE_ID]} ${textMap[SENDER_TEXT_ID]}`;
   const props = {
     birthdayMailIds: new Set([BIRTHDAY_MAIL_ID]),
     gameText: ENGLISH_GAME_TEXT,
@@ -72,6 +73,7 @@ describe("mailScreen", () => {
     mails: [{ ...createMail(true), isRead: true }],
   };
   const unclaimedMailProps = { ...props, mails: [createMail(false)] };
+  const pinnedMailProps = { ...props, mails: [{ ...createMail(false), isPinned: true }] };
 
   // The held mail listed by its title, and the claim pressed on the selected mail gives that held mail back
   test("should claim the selected mail when its claim is pressed", async () => {
@@ -82,7 +84,7 @@ describe("mailScreen", () => {
 
     await page
       .getByRole("tab", {
-        name: `Best Wishes on Your Birthday Mailing System ${fillGameTextValues(ENGLISH_GAME_TEXT[GameTextKey.MailExpiresInDay], 364)}`,
+        name: `${birthdayMailName} ${fillGameTextValues(ENGLISH_GAME_TEXT[GameTextKey.MailExpiresInDay], 364)}`,
       })
       .click();
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailClaim] }).click();
@@ -145,22 +147,14 @@ describe("mailScreen", () => {
 
     await render(MailScreen, { props: claimedMailProps });
 
-    await expect
-      .element(
-        page.getByRole("tab", {
-          name: `Best Wishes on Your Birthday Mailing System ${ENGLISH_GAME_TEXT[GameTextKey.MailGiftBox]}`,
-        }),
-      )
-      .not.toBeInTheDocument();
+    const birthdayMailTab = page.getByRole("tab", {
+      name: `${birthdayMailName} ${ENGLISH_GAME_TEXT[GameTextKey.MailGiftBox]}`,
+    });
+
+    await expect.element(birthdayMailTab).not.toBeInTheDocument();
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailGiftBox] }).click();
 
-    await expect
-      .element(
-        page.getByRole("tab", {
-          name: `Best Wishes on Your Birthday Mailing System ${ENGLISH_GAME_TEXT[GameTextKey.MailGiftBox]}`,
-        }),
-      )
-      .toBeVisible();
+    await expect.element(birthdayMailTab).toBeVisible();
   });
 
   // The date line gives the date the mail was received, which NuxtTime formats in the reader's locale
@@ -212,11 +206,36 @@ describe("mailScreen", () => {
     expect(onDeleteGift).not.toHaveBeenCalled();
   });
 
+  // A warning stays with the mail it was opened on, so it closes once that mail leaves and the detail moves to another
+  test("a gift mail's warning closes once its mail leaves the list", async () => {
+    expect.hasAssertions();
+
+    const otherGiftMail = { ...createMail(true), deliveredAt: new Date(1).toISOString() };
+    const onDeleteGift = vi.fn<(held: MailSave) => void>();
+    const { rerender } = await render(MailScreen, {
+      attrs: { onDeleteGift },
+      props: { ...props, mails: [{ ...createMail(true), isPinned: true }, otherGiftMail] },
+    });
+
+    await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailGiftBox] }).click();
+    await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailDelete] }).click();
+    await expect
+      .element(page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Cancel] }))
+      .toBeVisible();
+
+    await rerender({ mails: [otherGiftMail] });
+
+    await expect
+      .element(page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Cancel] }))
+      .not.toBeInTheDocument();
+    expect(onDeleteGift).not.toHaveBeenCalled();
+  });
+
   // A pinned mail offers to delete its pin in place of pinning it again
   test("should offer to delete the pin of a pinned mail", async () => {
     expect.hasAssertions();
 
-    await render(MailScreen, { props: { ...props, mails: [{ ...createMail(false), isPinned: true }] } });
+    await render(MailScreen, { props: pinnedMailProps });
 
     await expect
       .element(page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailCancelStar] }))
@@ -224,13 +243,12 @@ describe("mailScreen", () => {
   });
 
   // Every mark on the Mailbox is an inline vector, with no picture loaded for it
-  test("a mark is a vector in the screen", async () => {
+  test.each(MAIL_MARK_CLASSES)("the %s mark is a vector in the screen", async (markClass) => {
     expect.hasAssertions();
 
-    await render(MailScreen, { props: { ...props, mails: [{ ...createMail(false), isPinned: true }] } });
+    await render(MailScreen, { props: pinnedMailProps });
 
     expect(document.querySelectorAll(".mail-screen img")).toHaveLength(0);
-    for (const markClass of MAIL_MARK_CLASSES)
-      expect(document.querySelector(`.mail-screen svg.${markClass} > path[d]`)).not.toBeNull();
+    expect(document.querySelector(`.mail-screen svg.${markClass} > path[d]`)).not.toBeNull();
   });
 });

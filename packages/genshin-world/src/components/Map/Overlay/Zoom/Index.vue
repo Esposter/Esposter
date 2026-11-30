@@ -9,7 +9,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   gameText: GameText;
 }
-
 // The drawn metres across the map's width, which the slider sets and the map is drawn at
 const metres = defineModel<number>("metres", { required: true });
 defineProps<Props>();
@@ -60,8 +59,8 @@ const onZoomPointerUp = () => {
 </template>
 
 <style scoped>
-/* The slider stands on the sea at the map's left edge, which the English map draws at this near-black, read off the frame
-   beside the track */
+/* The slider stands on the sea at the map's left edge, which the English map draws at this near-black, read off the
+   frame beside the track */
 .zoom {
   position: absolute;
   top: calc(var(--unit) * 400);

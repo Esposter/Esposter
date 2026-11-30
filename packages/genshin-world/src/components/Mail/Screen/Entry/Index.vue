@@ -13,7 +13,6 @@ import { GAME_INK, GAME_ROW_HOVER, GAME_ROW_PRESS } from "genshin-interface/cons
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
-  // The held mails that are the Traveler's birthday mails, which the Gift Mail Box keeps once claimed
   birthdayMailIds: ReadonlySet<number>;
   gameText: GameText;
   // Whether this mail is the one the screen shows, which its tab is then marked as
@@ -24,7 +23,6 @@ interface Props {
   now: Temporal.Instant;
   // The mail's row, which its text ids, items and expiry are read from
   row: Mail;
-  // The mails' words in the reader's language, by the game's text id
   textMap: Readonly<Record<string, string>>;
 }
 
@@ -82,9 +80,9 @@ const statusText = computed(() => {
   margin-left: calc(var(--unit) * 10);
 }
 
-/* Lit as a row is, a tint over its own box behind its words, the selected cream too: on a pointer's hover only, so a tap
-   leaves none, and on focus or the forced hover; pressed at once. Provisional, as the interface hover clip in the roadmap's References sought list has yet to show an entry under the
-   pointer */
+/* Lit as a row is, a tint over its own box behind its words, the selected cream too: on a pointer's hover only, so a
+   tap leaves none, and on focus or the forced hover; pressed at once. Provisional, as the interface hover clip in the
+   roadmap's References sought list has yet to show an entry under the pointer */
 @media (hover: hover) {
   .entry:enabled:hover {
     background-image: linear-gradient(v-bind(GAME_ROW_HOVER), v-bind(GAME_ROW_HOVER));
@@ -108,13 +106,8 @@ const statusText = computed(() => {
   background: rgb(40 46 60 / 0.55);
 }
 
-/* The sender's person mark sits 26 pixels before the sender's words, and the pinned row's star at the row's right, each in its
-   measured fill, at the reference's pixel in a row that starts at 99 (the selected one) or 109 (the others) */
-.mark {
-  position: absolute;
-  overflow: visible;
-}
-
+/* The sender's person mark sits 26 pixels before the sender's words, and the pinned row's star at the row's right, each
+   in its measured fill, at the reference's pixel in a row that starts at 99 (the selected one) or 109 (the others) */
 .mark-sender {
   top: calc(var(--unit) * 61);
   left: calc(var(--unit) * 113);
@@ -199,3 +192,5 @@ const statusText = computed(() => {
   text-align: center;
 }
 </style>
+
+<style scoped src="../../../../styles/tracedMark.css"></style>

@@ -53,9 +53,7 @@ interface Props {
   // The wallet, whose Original Resin the top bar counts as it regenerates to the moment the map opens
   wallet: Wallet;
 }
-
-// The drawn metres across the map's width, which the wheel and the slider change from the page's zoom, and the offset
-// The map is dragged to from the player
+// The drawn metres across the map's width, which the wheel and the slider change from the page's zoom
 const metres = defineModel<number>("metres", { required: true });
 const { camera, catalogue, explorationAreas, gameText, landmarks, nameText, recordedDoingIds, subareaLabels } =
   defineProps<Props>();
@@ -90,8 +88,10 @@ const progressSegmentsMap = computed(
       }),
     ),
 );
+// The catalogue's labels read no pan, so a drag reruns only the projection of each label
+const catalogueAreaLabels = computed(() => computeAreaLabels(catalogue, landmarks));
 const areaLabels = computed(() =>
-  computeAreaLabels(catalogue, landmarks).map(({ id, name, x, z }) => {
+  catalogueAreaLabels.value.map(({ id, name, x, z }) => {
     const projectedPoint = projectMapPoint({ x, z }, centre.value);
     return {
       id,

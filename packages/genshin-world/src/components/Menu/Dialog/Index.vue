@@ -5,7 +5,6 @@ interface Props {
   // The dialog's title, which heads its panel and names it to a screen reader
   title: string;
 }
-
 // The default slot is the body, which the panel scrolls with; the footer slot is the row drawn under it, in the same
 // Panel
 defineSlots<{ default: () => VNode; footer?: () => VNode }>();

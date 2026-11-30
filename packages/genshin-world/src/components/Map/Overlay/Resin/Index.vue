@@ -9,11 +9,9 @@ import { GameTextKey } from "genshin-text";
 
 interface Props {
   gameText: GameText;
-  // The world's clock as the map shows it, which the Original Resin the top bar counts is read at
   now: Temporal.Instant;
   // The Original Resin constants of the game, whose cap the top bar counts to
   resinParam: ResinParam;
-  // The wallet, whose Original Resin the top bar counts as it regenerates to the moment the map opens
   wallet: Wallet;
 }
 
@@ -29,8 +27,9 @@ const originalResin = computed(() => regenerateOriginalResin(wallet, now, resinP
 </template>
 
 <style scoped>
-/* Provisional: the resin counter's place, left of the close button, and its type, until the map top bar clip in the roadmap's References sought list measures them. It sits in a dark pill as the reference's top bar does, its middle level with the
-   close button's */
+/* Provisional: the resin counter's place, left of the close button, and its type, until the map top bar clip in the
+   roadmap's References sought list measures them. It sits in a dark pill as the reference's top bar does, its middle
+   level with the close button's */
 .resin {
   position: absolute;
   top: calc(var(--unit) * 26);

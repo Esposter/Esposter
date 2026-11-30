@@ -24,9 +24,9 @@ defineProps<Props>();
 </template>
 
 <style scoped>
-/* Provisional: the domains switch at the bottom left, measured off `map-overlay-jueyun` at 1080 high: a pill 90 units across
-   and 46 high, 28 units in from the left and 1008 down, its words 134 units from the left. It is drawn off; the filter
-   it names is not built yet */
+/* Provisional: the domains switch at the bottom left, measured off `map-overlay-jueyun` at 1080 high: a pill 90 units
+   across and 46 high, 28 units in from the left and 1008 down, its words 134 units from the left. It is drawn off; the
+   filter it names is not built yet */
 .domains-only {
   position: absolute;
   top: calc(var(--unit) * 1008);

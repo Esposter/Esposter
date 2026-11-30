@@ -21,7 +21,6 @@ interface Props {
   catalogue: Catalogue;
   gameText: GameText;
 }
-
 // The landmark chosen on the map or in the list, whose panel names its area and jumps there on its Teleport Button
 // Alone. Its close button clears it, which hides the panel
 const landmark = defineModel<PlaceLandmark | undefined>("landmark");
@@ -84,8 +83,9 @@ const chosenArea = computed(() => landmark.value && findLandmarkArea(catalogue, 
   font-weight: normal;
 }
 
-/* Its cross is stroked in the text's colour, and lit as a Disc is: hovered or focused, a navy disc behind it, and pressed,
-   the disc cream with the cross ink. Provisional, as the map hover clip in the roadmap's References sought list has yet to show the close lit */
+/* Its cross is stroked in the text's colour, and lit as a Disc is: hovered or focused, a navy disc behind it, and
+   pressed, the disc cream with the cross ink. Provisional, as the map hover clip in the roadmap's References sought
+   list has yet to show the close lit */
 .teleport-close {
   display: grid;
   width: calc(var(--unit) * 36);

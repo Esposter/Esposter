@@ -73,12 +73,17 @@ const visibleEntries = computed(() =>
 const selectedEntry = computed(
   () => visibleEntries.value.find(({ mail }) => checkIsSelected(mail)) ?? visibleEntries.value[0],
 );
+watch(
+  () => selectedEntry.value && getEntryKey(selectedEntry.value),
+  () => {
+    isConfirmingDeleteGift.value = false;
+  },
+);
 const hasClaimable = computed(() => sortedEntries.value.some(({ mail, row }) => checkIsClaimable(mail, row)));
 const hasDeletableMail = computed(() => deleteReadMails(mails, mailRows, birthdayMailIds).length < mails.length);
 const mailGlyph = MenuFrameGlyphMap[MenuFrameIcon.Mail];
 const selectTab = (isGift: boolean) => {
   isGiftBoxTab.value = isGift;
-  isConfirmingDeleteGift.value = false;
 };
 </script>
 
@@ -151,7 +156,6 @@ const selectTab = (isGift: boolean) => {
         :text-map
         @select="(mail) => {
           selectedMail = mail;
-          isConfirmingDeleteGift = false;
           emit('read', mail);
         }"
       />
@@ -190,8 +194,8 @@ const selectTab = (isGift: boolean) => {
 </template>
 
 <style scoped>
-/* Measured off the English PC client's Mailbox at 1080 high, the screen's own pixels: the window is pillarboxed 96 pixels
-   Each side, so the screen's left edge is the reference's x of 96 and a unit is a pixel of the reference */
+/* Measured off the English PC client's Mailbox at 1080 high, the screen's own pixels: the window is pillarboxed 96
+   pixels Each side, so the screen's left edge is the reference's x of 96 and a unit is a pixel of the reference */
 .mail-screen {
   color: #fff;
 }
@@ -215,13 +219,9 @@ const selectTab = (isGift: boolean) => {
   fill: #d8c9a3;
 }
 
-/* The traced marks, each in its measured fill and placed at its reference pixel: the screen's left edge is the reference's x of
-   96, so a mark's left is its x less 96, and a mark inside a pill is placed from the pill's own corner */
-.mark {
-  position: absolute;
-  overflow: visible;
-}
-
+/* The traced marks, each in its measured fill and placed at its reference pixel: the screen's left edge is the
+   reference's x of 96, so a mark's left is its x less 96, and a mark inside a pill is placed from the pill's own
+   corner */
 .mark-pin {
   top: 0;
   left: calc(var(--unit) * 113);
@@ -283,7 +283,8 @@ const selectTab = (isGift: boolean) => {
   left: calc(var(--unit) * 1077);
 }
 
-/* The count of the mails held, out of the mailbox's capacity, on the header's line beside the Gift Mail Box tab's place */
+/* The count of the mails held, out of the mailbox's capacity, on the header's line beside the Gift Mail Box tab's
+   place */
 .mail-count {
   position: absolute;
   top: calc(var(--unit) * 28);
@@ -352,3 +353,5 @@ const selectTab = (isGift: boolean) => {
 </style>
 
 <style scoped src="../../../styles/mailScreen.css"></style>
+
+<style scoped src="../../../styles/tracedMark.css"></style>

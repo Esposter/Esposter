@@ -21,8 +21,8 @@ defineProps<Props>();
 </template>
 
 <style scoped>
-/* Provisional: the region tag's place, bottom right, and its sizes, measured off the captured PC waypoint clip's frame at
-   1080 high (the name 134 units off the right edge and 51 off the bottom); its words are the client's own */
+/* Provisional: the region tag's place, bottom right, and its sizes, measured off the captured PC waypoint clip's frame
+   at 1080 high (the name 134 units off the right edge and 51 off the bottom); its words are the client's own */
 .region-tag {
   position: absolute;
   right: calc(var(--unit) * 134);
