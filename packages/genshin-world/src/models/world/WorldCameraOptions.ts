@@ -7,7 +7,7 @@ import type { Ref } from "vue";
 // The world is paused, and the floating origin its position is offset by
 export interface WorldCameraOptions {
   canvas: Readonly<Ref<null | TresCanvasInstance>>;
+  checkIsPaused: () => boolean;
   getCameraPose: () => undefined | WorldCameraPose;
-  getIsPaused: () => boolean;
   origin: Vector3;
 }

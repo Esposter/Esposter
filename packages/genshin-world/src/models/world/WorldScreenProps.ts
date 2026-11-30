@@ -18,7 +18,6 @@ export interface WorldScreenProps {
   devRegistry?: DevRegistry | undefined;
   // Where the host serves the game's own tables and words, each object fetched by the hash the lock names
   gameDataBaseUrl: string;
-  // The game's words in the reader's language
   gameText: GameText;
   // The game's minute of the day the clock is held at, as a reference of the game's shows it
   heldMinutes?: number | undefined;

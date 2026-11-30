@@ -905,8 +905,8 @@ const isTouch = useMediaQuery("(pointer: coarse)");
 // The camera the world is drawn through, where it stands and the rotation a reference holds it at
 const { cameraRotation, getCamera, readCameraPosition } = useWorldCamera({
   canvas,
+  checkIsPaused: () => isPaused,
   getCameraPose: () => cameraPose,
-  getIsPaused: () => isPaused,
   origin,
 });
 const { hudFrame, mapCamera } = useWorldHudFrame({
@@ -1109,7 +1109,7 @@ useWorldSaveSync({
         :character-locomotion="locomotion"
         :get-character
         :get-anti-cold-ratio
-        :character-pack-readers
+        :character-id-pack-reader-map
         :create-terrain-worker
         :dev-registry
         :kit-effect-state="kitContext.kitEffectState"
@@ -1395,7 +1395,7 @@ useWorldSaveSync({
             <CharacterScene :element :tab />
           </template>
           <template #default="{ characterId }">
-            <CharacterTerms :key="characterId" :character-id :character-pack-readers />
+            <CharacterTerms :key="characterId" :character-id :character-id-pack-reader-map />
           </template>
         </CharacterScreen>
       </template>
@@ -1497,7 +1497,7 @@ useWorldSaveSync({
       <template #[ScreenKind.PartySetup]>
         <PartyScreen
           :character-data-map="statTables.characterDataMap"
-          :character-pack-readers
+          :character-id-pack-reader-map
           :characters
           :game-text
           :name-text

@@ -5,5 +5,5 @@ import type { CharacterPackReader } from "#src/models/character/CharacterPackRea
 // From its own model. A character the index lists no pack for is not offered, though it may still be held
 export const getSelectableCharacterIds = (
   characters: readonly Pick<Character, "id">[],
-  characterPackReaders: ReadonlyMap<number, CharacterPackReader>,
-): number[] => characters.filter(({ id }) => characterPackReaders.has(id)).map(({ id }) => id);
+  characterIdPackReaderMap: ReadonlyMap<number, CharacterPackReader>,
+): number[] => characters.filter(({ id }) => characterIdPackReaderMap.has(id)).map(({ id }) => id);

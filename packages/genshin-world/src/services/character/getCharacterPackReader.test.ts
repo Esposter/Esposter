@@ -12,7 +12,7 @@ describe(getCharacterPackReader, () => {
     key: "",
     readFile: () => Promise.resolve(undefined),
   };
-  const characterPackReaders = new Map([
+  const characterIdPackReaderMap = new Map([
     [characterId, characterPackReader],
     [TRAVELER_CHARACTER_ID, travelerPackReader],
   ]);
@@ -21,13 +21,13 @@ describe(getCharacterPackReader, () => {
   test("listed character draws its own pack", () => {
     expect.hasAssertions();
 
-    expect(getCharacterPackReader(characterPackReaders, characterId, noneUnreadable)).toBe(characterPackReader);
+    expect(getCharacterPackReader(characterIdPackReaderMap, characterId, noneUnreadable)).toBe(characterPackReader);
   });
 
   test("character outside the index loads the Traveler", () => {
     expect.hasAssertions();
 
-    expect(getCharacterPackReader(characterPackReaders, 2, noneUnreadable)).toBe(travelerPackReader);
+    expect(getCharacterPackReader(characterIdPackReaderMap, 2, noneUnreadable)).toBe(travelerPackReader);
   });
 
   test("unreadable model draws the Traveler", () => {
@@ -36,7 +36,9 @@ describe(getCharacterPackReader, () => {
     const unreadableCharacterIds = new Set([characterId]);
     const unreadableWithTravelerIds = new Set([characterId, TRAVELER_CHARACTER_ID]);
 
-    expect(getCharacterPackReader(characterPackReaders, characterId, unreadableCharacterIds)).toBe(travelerPackReader);
-    expect(getCharacterPackReader(characterPackReaders, characterId, unreadableWithTravelerIds)).toBeUndefined();
+    expect(getCharacterPackReader(characterIdPackReaderMap, characterId, unreadableCharacterIds)).toBe(
+      travelerPackReader,
+    );
+    expect(getCharacterPackReader(characterIdPackReaderMap, characterId, unreadableWithTravelerIds)).toBeUndefined();
   });
 });

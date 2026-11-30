@@ -19,7 +19,7 @@ const LEVEL_CAP = 90;
 export const props = {
   characterDataMap,
   // Each team member has a pack, so Quick Setup may offer every one of them
-  characterPackReaders: new Map(
+  characterIdPackReaderMap: new Map(
     TEAM_CHARACTER_IDS.map(
       (characterId) => [characterId, { characterId, key: "", readFile: () => Promise.resolve(undefined) }] as const,
     ),

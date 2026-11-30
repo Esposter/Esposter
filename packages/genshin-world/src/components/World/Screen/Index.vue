@@ -143,7 +143,7 @@ getResultAsync(() =>
     artifactRarities,
     tipText,
     tips,
-    characterPackReaders,
+    characterIdPackReaderMap,
     itemRooms,
     resinParam,
   ]) => {
@@ -152,7 +152,7 @@ getResultAsync(() =>
       artifactMainAffixPools,
       artifactRarityDataMap: createArtifactRarityDataMap(artifactRarities),
       catalogue,
-      characterPackReaders,
+      characterIdPackReaderMap,
       characterTalentKits: talentTables.characterTalentKits,
       craftingBenchPlace,
       enemyTables,

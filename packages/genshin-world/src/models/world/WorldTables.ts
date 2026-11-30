@@ -38,7 +38,7 @@ export interface WorldTables {
   catalogue: Catalogue;
   // The reader of each published character pack, by the id of the character it is of.
   // The world draws each character's model from its reader, and the Character screen its terms
-  characterPackReaders: ReadonlyMap<number, CharacterPackReader>;
+  characterIdPackReaderMap: ReadonlyMap<number, CharacterPackReader>;
   // Each character's kit as the game's tables hold it, the proud skill group of each combat talent, which the Talents
   // Tab reads a talent's upgrades by
   characterTalentKits: CharacterTalentKit[];

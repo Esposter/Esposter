@@ -21,7 +21,7 @@ interface Props {
   characterDataMap: ReadonlyMap<number, CharacterData>;
   // The readers of the published character packs by the character each is of. Quick Setup offers only the characters
   // That have one, since a party member with none is drawn as the Traveler
-  characterPackReaders: ReadonlyMap<number, CharacterPackReader>;
+  characterIdPackReaderMap: ReadonlyMap<number, CharacterPackReader>;
   // The characters the player holds, in the order they are listed, which Quick Setup picks from
   characters: Character[];
   gameText: GameText;
@@ -82,7 +82,9 @@ const stepTeam = (step: number) => {
       @deploy="deployPartyTeam(party, teamIndex)"
       @next="stepTeam(1)"
       @previous="stepTeam(-1)"
-      @quick-setup="quickSetupPartyTeam(party, teamIndex, getSelectableCharacterIds(characters, characterPackReaders))"
+      @quick-setup="
+        quickSetupPartyTeam(party, teamIndex, getSelectableCharacterIds(characters, characterIdPackReaderMap))
+      "
     />
   </GameScreen>
 </template>

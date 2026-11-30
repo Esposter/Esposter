@@ -8,13 +8,13 @@ interface Props {
   // The character the screen shows, whose pack's terms are shown beside it
   characterId: number;
   // The readers of the published character packs by the character each is of
-  characterPackReaders: ReadonlyMap<number, CharacterPackReader>;
+  characterIdPackReaderMap: ReadonlyMap<number, CharacterPackReader>;
 }
 
-const { characterId, characterPackReaders } = defineProps<Props>();
+const { characterId, characterIdPackReaderMap } = defineProps<Props>();
 const terms = ref("");
 const isFailed = ref(false);
-const characterPackReader = getCharacterPackReader(characterPackReaders, characterId, new Set());
+const characterPackReader = getCharacterPackReader(characterIdPackReaderMap, characterId, new Set());
 // The terms are the character's own pack's, the Traveler's when the index lists none for the character, so with no
 // Reader at all it shows none
 if (characterPackReader)

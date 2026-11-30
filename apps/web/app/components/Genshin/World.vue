@@ -11,13 +11,10 @@ import { WorldScreen } from "genshin-world";
 import TerrainTileWorker from "genshin-world/terrainTileWorker?worker";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the world's session is held back, its tables read all the same, until the door of the opening is opened
   isHeld: boolean;
-  // Whether something covers the world, which then keeps loading but draws no frames until it is shown
   isPaused: boolean;
-  // The reader's game language, whose names the world loads
   language: GameLanguage;
   // The player's save the world starts from, and the server's clock minus this machine's, which its timers are read by
   save: GenshinSave;

@@ -136,11 +136,11 @@ interface Props {
   // What the character is drawn on, which the screen's controller moves in the world's own coordinates, so it is placed
   // Among everything in the world
   characterBody?: Object3D | undefined;
-  // How the character on the field moves, by the capsule and speeds of its body type
-  characterLocomotion?: Locomotion | undefined;
   // The readers of the published character packs by the character each is of.
   // The character on the field is drawn on the body from them.
-  characterPackReaders: ReadonlyMap<number, CharacterPackReader>;
+  characterIdPackReaderMap: ReadonlyMap<number, CharacterPackReader>;
+  // How the character on the field moves, by the capsule and speeds of its body type
+  characterLocomotion?: Locomotion | undefined;
   createTerrainWorker: () => Worker;
   // The development registry the look registers its variables with, given in development alone
   devRegistry?: DevRegistry | undefined;
@@ -223,8 +223,8 @@ const {
   bountyTrailEnds,
   catalogue,
   characterBody,
+  characterIdPackReaderMap,
   characterLocomotion,
-  characterPackReaders,
   devRegistry,
   elementalSight,
   enemyMap,
@@ -398,7 +398,7 @@ const unreadableCharacterIds = shallowRef<ReadonlySet<number>>(new Set());
 // The reader of the pack that draws the character on the field: the Traveler's for a character the index lists no pack
 // For or whose model has failed to read
 const characterPackReader = computed(() =>
-  getCharacterPackReader(characterPackReaders, activeCharacterId, unreadableCharacterIds.value),
+  getCharacterPackReader(characterIdPackReaderMap, activeCharacterId, unreadableCharacterIds.value),
 );
 // The tiles the terrain draws, which it writes each frame and what reads the ground compares against what it last read
 const terrainDraws = createTerrainSelection(TILE_SELECTION_CAPACITY);
@@ -428,7 +428,7 @@ const { isTemporalAntialiasingOn, postPipeline } = usePostChain({
 });
 // The terrain's ready event settles the ground, and the world is ready once the regions in reach have arrived too
 const settleTerrain = useSceneReady({
-  getIsPaused: () => isPaused,
+  checkIsPaused: () => isPaused,
   isRegionDataSettled,
   onReady: () => emit("ready"),
   postPipeline,

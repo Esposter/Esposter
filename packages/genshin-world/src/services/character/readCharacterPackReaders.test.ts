@@ -23,9 +23,9 @@ describe(readCharacterPackReaders, () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await readCharacterPackIndex(gameDataBaseUrl);
-    const characterPackReaders = await readCharacterPackReaders(gameDataBaseUrl);
+    const characterIdPackReaderMap = await readCharacterPackReaders(gameDataBaseUrl);
 
-    expect([...characterPackReaders.keys()]).toStrictEqual([1]);
+    expect([...characterIdPackReaderMap.keys()]).toStrictEqual([1]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

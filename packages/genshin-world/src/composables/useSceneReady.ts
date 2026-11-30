@@ -8,7 +8,7 @@ import { whenever } from "@vueuse/core";
 
 interface SceneReadyOptions {
   // Whether the world is paused under a cover, its canvas drawing only the frames it is asked for
-  getIsPaused: () => boolean;
+  checkIsPaused: () => boolean;
   // Whether the regions in reach of the view have arrived, with their grounds
   isRegionDataSettled: Ref<boolean>;
   onReady: () => void;
@@ -18,7 +18,7 @@ interface SceneReadyOptions {
 // The world is ready once the ground of its first view and the regions in reach of it have arrived, so what shows it
 // Never shows the bare water under a ground still streaming in. The settle function is handed back for the terrain's
 // Ready event to call
-export const useSceneReady = ({ getIsPaused, isRegionDataSettled, onReady, postPipeline }: SceneReadyOptions) => {
+export const useSceneReady = ({ checkIsPaused, isRegionDataSettled, onReady, postPipeline }: SceneReadyOptions) => {
   const { advance } = useTres();
   const isTerrainSettled = ref(false);
   whenever(
@@ -32,7 +32,7 @@ export const useSceneReady = ({ getIsPaused, isRegionDataSettled, onReady, postP
         const compiled = postPipeline.value.compileAsync();
         // The compile waits on the next frame, and a world paused under the opening draws only the frames it is asked
         // For, so a paused world asks for that frame; a running world draws it anyway, and its canvas refuses `advance`
-        if (getIsPaused()) advance();
+        if (checkIsPaused()) advance();
         await measureLoadStep("compile", compiled);
       }).match(noop, (error) => {
         console.error("The Windrise post pipeline failed to compile", error);

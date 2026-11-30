@@ -48,7 +48,7 @@ describe("characterScreen", () => {
       props,
       slots: {
         default: ({ characterId }: { characterId: number }) =>
-          h(CharacterTerms, { characterId, characterPackReaders: new Map([[characterId, characterPackReader]]) }),
+          h(CharacterTerms, { characterId, characterIdPackReaderMap: new Map([[characterId, characterPackReader]]) }),
       },
     });
 

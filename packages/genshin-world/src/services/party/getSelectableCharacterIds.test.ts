@@ -7,7 +7,7 @@ import { describe, expect, test } from "vitest";
 describe(getSelectableCharacterIds, () => {
   const packedCharacterId = TRAVELER_CHARACTER_ID;
   const unpackedCharacterId = TRAVELER_CHARACTER_ID + 1;
-  const characterPackReaders: ReadonlyMap<number, CharacterPackReader> = new Map([
+  const characterIdPackReaderMap: ReadonlyMap<number, CharacterPackReader> = new Map([
     [packedCharacterId, { characterId: packedCharacterId, key: "", readFile: () => Promise.resolve(undefined) }],
   ]);
 
@@ -15,7 +15,7 @@ describe(getSelectableCharacterIds, () => {
     expect.hasAssertions();
 
     expect(
-      getSelectableCharacterIds([{ id: unpackedCharacterId }, { id: packedCharacterId }], characterPackReaders),
+      getSelectableCharacterIds([{ id: unpackedCharacterId }, { id: packedCharacterId }], characterIdPackReaderMap),
     ).toStrictEqual([packedCharacterId]);
   });
 });

@@ -11,14 +11,17 @@ const terrainResidualClearingSchema = z.object({
 }) satisfies z.ZodType<TerrainResidualClearing>;
 // The grid a residual is drawn over, read bilinearly: its corner, the distance between its nodes in metres, its node
 // Counts along x and z, the weights at its nodes from none to one, and the clearings it is kept out of
-const terrainResidualFadeSchema = z.object({
-  cellSize: z.number().positive(),
-  clearings: z.array(terrainResidualClearingSchema),
-  origin: z.array(z.number()).length(2),
-  size: z.array(z.int().positive()).length(2),
-  weights: z.array(z.number().min(0).max(1)),
-}) satisfies z.ZodType<TerrainResidualFade>;
-
+const terrainResidualFadeSchema = z
+  .object({
+    cellSize: z.number().positive(),
+    clearings: z.array(terrainResidualClearingSchema),
+    origin: z.array(z.number()).length(2),
+    size: z.array(z.int().positive()).length(2),
+    weights: z.array(z.number().min(0).max(1)),
+  })
+  .refine(
+    ({ size, weights }) => weights.length === size.reduce((nodeCount, count) => nodeCount * count, 1),
+  ) satisfies z.ZodType<TerrainResidualFade>;
 // The fine ground the features leave: the first octave's amplitude and scale in metres, the octave count and seed, and
 // The fade that draws it, which is absent where the residual is drawn whole
 export const terrainResidualSchema = z.object({
