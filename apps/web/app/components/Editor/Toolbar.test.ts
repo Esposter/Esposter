@@ -75,7 +75,7 @@ describe("editorToolbar", () => {
     expect(component.findAll('[data-toolbar-item="shape"]')).toHaveLength(1);
   });
 
-  test("a variant a key puts in hand is the one its slot draws once another tool is in hand", async () => {
+  test("a variant in hand at mount is the one its slot keeps drawing once another tool is in hand", async () => {
     expect.hasAssertions();
 
     const variants = [UiIconMeaning.Arrow, UiIconMeaning.Pen, UiIconMeaning.Hand].map((meaning, index) => ({
