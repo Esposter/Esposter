@@ -64,23 +64,8 @@ const progress = defineModel<ForgeProgress>("progress", { required: true });
 const recipeId = defineModel<number>("recipeId", { required: true });
 const tab = defineModel<ForgeTab>("tab", { required: true });
 const wallet = defineModel<Wallet>("wallet", { required: true });
-const {
-  adventureRank,
-  adventureRankTables,
-  completedMainQuestIds,
-  dailyPointCap,
-  definitions,
-  forgeQueuePlayerLevels,
-  gameText,
-  isInRealm,
-  itemRooms,
-  now,
-  partyCharacterIds,
-  random,
-  recipes,
-  resinParam,
-  weapons,
-} = defineProps<Props>();
+const { adventureRank, dailyPointCap, definitions, forgeQueuePlayerLevels, gameText, now, recipes, weapons } =
+  defineProps<Props>();
 const emit = defineEmits<{ achievementEvents: [achievementEvents: AchievementEvent[]]; close: [] }>();
 // A recipe is named by the item it yields first: a weapon by its weapon, and the rest by their item
 const getRecipeName = ({ results }: ForgeRecipe) => {

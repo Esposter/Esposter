@@ -65,16 +65,13 @@ const {
   characterExpeditionPassives,
   characters,
   completedQuestIds,
-  downCharacterIds,
   expeditionLimitAdds,
   gameText,
-  itemRooms,
   materialDataMap,
   nameText,
   now,
   pinPositions,
   places,
-  random,
   unlockedStatuePointIds,
 } = defineProps<Props>();
 const emit = defineEmits<{ close: [] }>();
