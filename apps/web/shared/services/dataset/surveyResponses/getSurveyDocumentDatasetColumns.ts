@@ -3,7 +3,7 @@ import type { SurveyDocument } from "vue-survey-engine-headless";
 
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { getColumnType } from "#shared/services/dataset/surveyResponses/getColumnType";
-import { checkIsBlankText, normalizeString } from "@esposter/shared";
+import { normalizeString } from "@esposter/shared";
 import { checkIsSurveyAnsweringNode, flattenSurveyQuestions } from "vue-survey-engine-headless";
 
 // A dynamic panel is one question, so its one column is the answer of the whole panel rather than one per
@@ -14,11 +14,8 @@ export const getSurveyDocumentDatasetColumns = (document: SurveyDocument): Datas
     .filter((question) => checkIsSurveyAnsweringNode(question))
     .map((question) => {
       const { name, title } = question.props;
-      return {
-        name,
-        type: getColumnType(question),
-        ...(!checkIsBlankText(title) && { title: normalizeString(title) }),
-      };
+      const normalizedTitle = normalizeString(title);
+      return { name, type: getColumnType(question), ...(normalizedTitle && { title: normalizedTitle }) };
     }),
   ...document.root.props.calculatedValues
     .filter(({ includeIntoResult }) => includeIntoResult)
