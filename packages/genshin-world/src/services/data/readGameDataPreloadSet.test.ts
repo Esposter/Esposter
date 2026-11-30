@@ -19,9 +19,10 @@ describe(readGameDataPreloadSet, () => {
     );
 
     const { files } = await readGameDataPreloadSet(gameDataBaseUrl);
-    const urls = new Set(files.map(({ url }) => url));
+    const lockUrls = [...Object.values(gameDataLock.objects), ...Object.values(gameDataLock.indexes)].map((object) =>
+      getHostedAssetUrl(gameDataBaseUrl, object),
+    );
 
-    for (const object of [...Object.values(gameDataLock.objects), ...Object.values(gameDataLock.indexes)])
-      expect(urls.has(getHostedAssetUrl(gameDataBaseUrl, object))).toBe(true);
+    expect(new Set(files.map(({ url }) => url))).toStrictEqual(new Set(lockUrls));
   });
 });
