@@ -20,7 +20,7 @@ describe("resourceTodoListPrintSheet", () => {
       new TodoListItem({ name: "a" }),
     ];
     sort.value = TodoListSort.Alphabetical;
-    const wrapper = await mountSuspended(ResourceTodoListPrintSheet, { attachTo: document.body });
+    await mountSuspended(ResourceTodoListPrintSheet, { attachTo: document.body });
     const sheet = document.body.querySelector(".todo-list-print-sheet");
 
     expect(
@@ -29,7 +29,5 @@ describe("resourceTodoListPrintSheet", () => {
       ),
     ).toStrictEqual(["○ a", "○ b", "○ c", "● d"]);
     expect(sheet?.textContent.includes(notes)).toBe(false);
-
-    wrapper.unmount();
   });
 });
