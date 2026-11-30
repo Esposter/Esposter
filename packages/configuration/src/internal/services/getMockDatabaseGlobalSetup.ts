@@ -5,7 +5,6 @@ const MOCK_DATABASE_PACKAGE_NAME = MOCK_DATABASE_GLOBAL_SETUP_SPECIFIER.slice(
   0,
   MOCK_DATABASE_GLOBAL_SETUP_SPECIFIER.lastIndexOf("/"),
 );
-
 // A project that depends on the mock database builds its migrated template once before its workers start, so no file
 // Builds one of its own. Read the dependency from the project's manifest rather than maintaining a consumer roster.
 export const getMockDatabaseGlobalSetup = (projectDirectory: string): string[] => {
