@@ -12,11 +12,13 @@ export const useImageStudioLoras = () => {
   const loras = shallowRef<ImageStudioLora[]>([]);
   const refusal = ref("");
   const isTruncated = computed(() => checkLoraCombinationTruncated(loras.value));
-  // The files are added in the order they were picked, so each waits for the one before it
-  const add = async (files: File[]) => {
+  // A pick waits for the picks before it, so the LoRAs keep the order they were picked in even while an earlier pick's
+  // Files are still being read
+  let adding: Promise<void> = Promise.resolve();
+  const addFiles = async (files: File[]) => {
     const refusals: string[] = [];
     for (const file of files)
-      // oxlint-disable-next-line no-await-in-loop -- Order is the contract: the LoRAs keep the order they were picked
+      // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: a LoRA file is read whole, one at a time
       await getResultAsync(() => readLoraFile(file)).match(
         ({ layers, skipped }) => {
           loras.value = [
@@ -29,6 +31,14 @@ export const useImageStudioLoras = () => {
         },
       );
     refusal.value = refusals.join(" ");
+  };
+  const add = async (files: File[]) => {
+    const earlier = adding;
+    adding = (async () => {
+      await earlier;
+      await addFiles(files);
+    })();
+    await adding;
   };
 
   const setStrength = (index: number, strength: number) => {

@@ -1,14 +1,11 @@
 import type { ImageStudioGenerateSettings } from "#src/models/imageStudio/ImageStudioGenerateSettings";
 import type { ImageStudioLora } from "#src/models/imageStudio/ImageStudioLora";
 
-import { showSaveFilePicker } from "#src/services/file/showSaveFilePicker";
+import { MimeType } from "#shared/models/file/MimeType";
+import { cancelGeneration } from "#src/services/imageStudio/cancelGeneration";
 import { encodeImageStudioPng } from "#src/services/imageStudio/encodeImageStudioPng";
 import { getImageStudioClient } from "#src/services/imageStudio/getImageStudioClient";
-import { getResultAsync, noop } from "@esposter/shared";
-
-const cancelGeneration = () => {
-  getImageStudioClient().cancel();
-};
+import { getResultAsync } from "@esposter/shared";
 
 // The finished image is encoded once, with its settings written into it, so the preview and the saved file are one PNG
 export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) => {
@@ -23,6 +20,7 @@ export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) =
     previewUrl.value = "";
   };
   onUnmounted(revokePreview);
+  const exportFile = useExportFile();
 
   const generate = async (settings: ImageStudioGenerateSettings) => {
     const loraSnapshot = loras.value;
@@ -75,12 +73,7 @@ export const useImageStudioGeneration = (loras: ShallowRef<ImageStudioLora[]>) =
     const png = generatedPng.value;
     if (png === undefined) return;
 
-    await getResultAsync(async () => {
-      const handle = await showSaveFilePicker({ suggestedName: "image-studio.png" });
-      const writable = await handle.createWritable();
-      await writable.write(png);
-      await writable.close();
-    }).match(noop, console.error);
+    await exportFile(() => Promise.resolve(png), "image-studio.png", MimeType.Png, ".png");
   };
 
   return {
