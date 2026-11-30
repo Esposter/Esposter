@@ -53,6 +53,10 @@ const stepGravitySecond = (field: KitField | undefined, context: KitContext): vo
   if (field) field.onStep?.(context, field, 1);
 };
 
+// The field a skill's press put into the effects, if it put one there
+const findField = (kitEffectState: KitEffectState): KitField | undefined =>
+  kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+
 // The team's buffs that still run, other than her HP buff, as the attribute, the amount and whose they are
 const readTeamBuffs = (kitEffectState: KitEffectState) =>
   kitEffectState.effects
@@ -66,6 +70,9 @@ describe(createColumbinaKitBehaviour, () => {
   const OTHER_CHARACTER_ID = 10_000_052;
   const kitBody = createKitBody({ x: 0, z: 0 });
   const c6Enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  // Columbina alone in her party, the team the Moondew Cleanse tests read
+  const createSoloContext = (columbina = createColumbinaCombatant()) =>
+    createKitTestContext(columbina, { party: createParty([COLUMBINA_CHARACTER_ID]) });
   // Columbina and another member at the given constellation, with her burst's window just started
   const createBurstContext = (constellationCount: number) => {
     const columbina = { ...createColumbinaCombatant(), constellationCount };
@@ -150,7 +157,7 @@ describe(createColumbinaKitBehaviour, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(ascendedCombatant, { kitEffectState });
     COLUMBINA_KIT.elementalSkill.onStart?.(context);
-    const [field] = kitEffectState.effects as KitField[];
+    const field = findField(kitEffectState);
     for (let second = 0; second < ripples * GRAVITY_SECONDS_PER_RIPPLE; second++)
       feedGravitySecond(field, context, ascendedCombatant, LunarReactionType.LunarCharged);
     return readLunacyCriticalRate(ascendedCombatant, kitEffectState.effects);
@@ -161,7 +168,7 @@ describe(createColumbinaKitBehaviour, () => {
     const pressed: Combatant = { ...combatant, ascension, constellationCount };
     const context = createKitTestContext(pressed, { kitEffectState });
     COLUMBINA_KIT.elementalSkill.onStart?.(context);
-    const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+    const field = findField(kitEffectState);
     return { context, field, pressed };
   };
   // The effects a skill's press adds, as the kit's effects hold them
@@ -174,7 +181,7 @@ describe(createColumbinaKitBehaviour, () => {
   const getTickRadius = (characterIds: number[]): number | undefined => {
     const kitEffectState: KitEffectState = { effects: [] };
     startEffects(kitEffectState);
-    const [field] = kitEffectState.effects as KitField[];
+    const field = findField(kitEffectState);
     const characterIdCombatantMap = new Map(
       characterIds.map((characterId): [number, Combatant] => [
         characterId,
@@ -224,7 +231,7 @@ describe(createColumbinaKitBehaviour, () => {
     expect.hasAssertions();
     const kitEffectState: KitEffectState = { effects: [] };
     startEffects(kitEffectState);
-    const [field] = kitEffectState.effects as KitField[];
+    const field = findField(kitEffectState);
     expect(field?.kind).toBe("field");
     expect(Math.round((field?.secondsRemaining ?? 0) * 60)).toBe(25 * 60 + 21);
     expect(Math.round((field?.nextTickSeconds ?? 0) * 60)).toBe(138);
@@ -234,7 +241,7 @@ describe(createColumbinaKitBehaviour, () => {
     expect.hasAssertions();
     const kitEffectState: KitEffectState = { effects: [] };
     startEffects(kitEffectState);
-    const [field] = kitEffectState.effects as KitField[];
+    const field = findField(kitEffectState);
     if (field) field.secondsRemaining = 3;
     startEffects(kitEffectState);
     expect(kitEffectState.effects).toHaveLength(1);
@@ -245,7 +252,7 @@ describe(createColumbinaKitBehaviour, () => {
     expect.hasAssertions();
     const kitEffectState: KitEffectState = { effects: [] };
     startEffects(kitEffectState);
-    const [field] = kitEffectState.effects as KitField[];
+    const field = findField(kitEffectState);
     const context = createKitTestContext(combatant, { kitEffectState });
     // The body moves off the press's spot, so a tick reading the body rather than the centre would land off it
     context.body.position.x = 1;
@@ -302,7 +309,7 @@ describe(createColumbinaKitBehaviour, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(ascendedCombatant, { kitEffectState });
     COLUMBINA_KIT.elementalSkill.onStart?.(context);
-    const [field] = kitEffectState.effects as KitField[];
+    const field = findField(kitEffectState);
     for (let tick = 0; tick < 3; tick++) field?.onTick(context, 0);
 
     expect(readLunacyCriticalRate(ascendedCombatant, kitEffectState.effects)).toBe(0);
@@ -447,7 +454,7 @@ describe(createColumbinaKitBehaviour, () => {
       party: createParty([COLUMBINA_CHARACTER_ID, ...MOONSIGN_CHARACTER_IDS]),
     });
     COLUMBINA_KIT.elementalSkill.onStart?.(context);
-    const [field] = kitEffectState.effects as KitField[];
+    const field = findField(kitEffectState);
     const teamBuffs = readTeamBuffs(kitEffectState);
 
     expect(teamBuffs).toStrictEqual([
@@ -596,7 +603,7 @@ describe(createColumbinaKitBehaviour, () => {
   test("a charged attack variant, Moondew Cleanse, stands for a charged attack with Dew to spend, and without Dew it is her normal charged attack", () => {
     expect.hasAssertions();
 
-    const context = createKitTestContext(createColumbinaCombatant(), { party: createParty([COLUMBINA_CHARACTER_ID]) });
+    const context = createSoloContext();
     expect(COLUMBINA_KIT.chargedAttackVariant?.checkIsActive(context)).toBe(false);
 
     context.party.moonridgeDew = 1;
@@ -606,7 +613,7 @@ describe(createColumbinaKitBehaviour, () => {
   test("a charged attack variant, Moondew Cleanse, spends no stamina, and her normal charged attack spends the table's", () => {
     expect.hasAssertions();
 
-    const context = createKitTestContext(createColumbinaCombatant(), { party: createParty([COLUMBINA_CHARACTER_ID]) });
+    const context = createSoloContext();
     const readSpentStamina = (): number =>
       COLUMBINA_KIT.chargedAttackStamina * (COLUMBINA_KIT.getChargedAttackStaminaMultiplier?.(context) ?? 1);
     expect(readSpentStamina()).toStrictEqual(COLUMBINA_KIT.chargedAttackStamina);
@@ -618,7 +625,7 @@ describe(createColumbinaKitBehaviour, () => {
   test("a charged attack variant, Moondew Cleanse, spends one Dew, from the verdant first", () => {
     expect.hasAssertions();
 
-    const context = createKitTestContext(createColumbinaCombatant(), { party: createParty([COLUMBINA_CHARACTER_ID]) });
+    const context = createSoloContext();
     context.party.verdantDew.count = 1;
     context.party.moonridgeDew = 2;
     COLUMBINA_KIT.chargedAttackVariant?.action.onStart?.(context);
@@ -631,7 +638,7 @@ describe(createColumbinaKitBehaviour, () => {
     expect.hasAssertions();
 
     const columbina = createColumbinaCombatant();
-    const context = createKitTestContext(columbina, { party: createParty([COLUMBINA_CHARACTER_ID]) });
+    const context = createSoloContext(columbina);
     const readDefenceIgnored = (hit: KitHit) =>
       COLUMBINA_KIT.getStrikeDefenceIgnored?.(
         { attackTag: AttackTag.ChargedAttack, body: kitBody, combatant: columbina, hit },

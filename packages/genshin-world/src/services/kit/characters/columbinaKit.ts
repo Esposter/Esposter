@@ -48,7 +48,7 @@ const COLUMBINA_SKILL_FIELD_ID = "columbina-gravity-interference";
 // Own reach of four stands below it
 const ASCENDANT_GLEAM_SKILL_DOT_RADIUS = 6;
 // Measured: gcsim (MIT) columbina/asc.go, Ascension 1's CRIT Rate of 5% for each Lunacy stack, up to three, which each
-// Gravity Interference tick gains (skill.go) and which restarts every stack's 10 seconds
+// Gravity Ripple gains (skill.go) and which restarts every stack's 10 seconds
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/columbina/asc.go
 const ASCENSION_1 = 1;
 const LUNACY_ID = "columbina-lunacy";
@@ -126,7 +126,6 @@ const MOONDEW_CLEANSE_DEFENCE_IGNORED = 1;
 const MOONDEW_CLEANSE_STAMINA_MULTIPLIER = 0;
 // Moondew Cleanse stands while the party holds a Dew to spend, the check both its variant and its stamina cut read
 const checkIsMoondewCleanse = ({ party }: KitContext): boolean => countDew(party) > 0;
-
 // Gains the party a Moonridge Dew for a Lunar-Bloom in the burst's window, as gcsim's a4OnLunarBloom does. The window
 // Counts the gains it has taken and runs from the first, and the gains come no faster than the cooldown lets them
 const gainMoonridgeDew = (context: KitContext): void => {
@@ -147,7 +146,7 @@ const gainMoonridgeDew = (context: KitContext): void => {
     id: MOONRIDGE_DEW_ICD_ID,
     secondsRemaining: MOONRIDGE_DEW_ICD_SECONDS,
   });
-  // Like gcsim, the window counts the gain even while the party holds its most
+  // Like gcsim, the window counts the gain even while the party holds its most Moonridge Dew
   party.moonridgeDew = Math.min(party.moonridgeDew + 1, MOONRIDGE_DEW_MAXIMUM_COUNT);
 };
 const CONSTELLATION_6 = 6;
@@ -168,7 +167,6 @@ const CONSTELLATION_6_BUFFS = new Map<ReactionType, { elements: Set<Element>; id
     { elements: new Set<Element>([Element.Geo, Element.Hydro]), id: "columbina-c6-lunar-crystallize" },
   ],
 ]);
-
 // Gaining Lunacy restarts the stacks the character holds, so they run out together as gcsim's do, then adds one up to
 // Three
 const gainLunacy = (kitEffectState: KitEffectState, characterId: number): void => {
@@ -178,7 +176,6 @@ const gainLunacy = (kitEffectState: KitEffectState, characterId: number): void =
   for (const id of heldIds) addKitStatus(kitEffectState, characterId, { id, secondsRemaining: LUNACY_SECONDS });
   addKitHold(kitEffectState, characterId, { id: LUNACY_ID, maximum: LUNACY_MAX_STACKS, seconds: LUNACY_SECONDS });
 };
-
 // The gravity a Gravity Interference field builds from the team's Lunar reactions, by the reaction each one builds, and
 // The Lunar reaction the field last read, which the gravity is built as for the seconds left of its window
 interface Gravity {
@@ -203,7 +200,6 @@ const getGravityRate = (combatant: Combatant): number =>
 
 const getTotalGravity = (gravity: Gravity): number =>
   GRAVITY_REACTION_TYPES.reduce((total, reactionType) => total + gravity.amounts[reactionType], 0);
-
 // The gravity built over a step: ten a second, scaled by Constellation 2, for the seconds of the window the step covers
 const accrueGravity = (gravity: Gravity, stepSeconds: number, rate: number): void => {
   if (gravity.lastReactionType !== undefined)
@@ -211,7 +207,6 @@ const accrueGravity = (gravity: Gravity, stepSeconds: number, rate: number): voi
       Math.max(0, Math.min(stepSeconds, gravity.windowSeconds)) * GRAVITY_PER_SECOND * (1 + rate);
   gravity.windowSeconds = Math.max(0, gravity.windowSeconds - stepSeconds);
 };
-
 // The reaction a Gravity Ripple fires: the one with the most gravity, or with none built, the one the team's elements
 // Favour
 const pickGravityReaction = (gravity: Gravity, { characterIdCombatantMap, party }: KitContext): LunarReactionType => {
@@ -234,7 +229,6 @@ const pickGravityReaction = (gravity: Gravity, { characterIdCombatantMap, party 
     }
   return reactionType;
 };
-
 // Constellation 1's energy for Lunar-Charged, and its Rainsea shield on Lunar-Crystallize, which Columbina casts on
 // Herself
 const applyConstellation1 = (context: KitContext, combatant: Combatant, reactionType: LunarReactionType): void => {
@@ -249,7 +243,6 @@ const applyConstellation1 = (context: KitContext, combatant: Combatant, reaction
       secondsRemaining: CONSTELLATION_1_SHIELD_SECONDS,
     });
 };
-
 // Constellation 2's HP for Columbina, and with the Moonsign at Ascendant Gleam, the reaction's stat on the active
 // Member alone, which the reaction's stat replaces from the team's other members
 const applyConstellation2 = (context: KitContext, combatant: Combatant, reactionType: LunarReactionType): void => {
@@ -279,7 +272,6 @@ const applyConstellation2 = (context: KitContext, combatant: Combatant, reaction
     source,
   });
 };
-
 // A Gravity Ripple fires on the reaction its gravity picks, clearing the gravity if it is the one that clears it. Its
 // Hit is not built, as the record holds none of the ripple's multipliers or hitmarks, but Ascension 1's Lunacy and the
 // Constellations' effects run on it
@@ -295,7 +287,6 @@ const fireGravityRipple = (
   if (combatant.constellationCount >= CONSTELLATION_1) applyConstellation1(context, combatant, reactionType);
   if (combatant.constellationCount >= CONSTELLATION_2) applyConstellation2(context, combatant, reactionType);
 };
-
 // Constellation 6's CRIT DMG on a strike, from each buff its striker holds that covers the hit's element, one buff each
 const getConstellation6CriticalDamage = (strike: KitStrike, effects: readonly KitEffect[]): number => {
   const element = getKitHitElement(strike.hit, strike.combatant);
@@ -306,7 +297,6 @@ const getConstellation6CriticalDamage = (strike: KitStrike, effects: readonly Ki
       criticalDamage += CONSTELLATION_6_CRITICAL_DAMAGE;
   return criticalDamage;
 };
-
 // Columbina's behaviour: her skill's DoT, a field that follows her body and ticks its hit round its centre from the
 // Press's hit for the table's duration, which a press while it runs restarts. Its tick reaches further while her team
 // Is at Ascendant Gleam. Her Moonsign Benediction counts her toward that level, and its Base DMG bonus is the curve of
@@ -338,7 +328,6 @@ export const createColumbinaKitBehaviour = ({
     getMoonsignLevel(characterIdCombatantMap, party) === MoonsignLevel.AscendantGleam
       ? { ...skillDotHit, hitArea: { ...skillDotHit.hitArea, radius: ASCENDANT_GLEAM_SKILL_DOT_RADIUS } }
       : skillDotHit;
-
   // The DoT's field follows her body, and each tick deals its hit round the field's centre, priced by her as she
   // Cast it. The field also builds gravity from the team's Lunar reactions, which a Gravity Ripple fires once it
   // Reaches its maximum
