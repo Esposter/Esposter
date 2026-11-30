@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
+import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { getSurveyChoiceListEditorOptions } from "#src/services/resource/survey/getSurveyChoiceListEditorOptions";
 import { useAlertStore } from "#src/store/alert";
 import { v7 } from "uuid";
@@ -25,6 +26,7 @@ const editor = useSurveyListEditor(
   getSurveyChoiceListEditorOptions(surveyImageChoiceSchema),
 );
 const { addItems, updateItem } = editor;
+const { checkIsPending, executeMutation } = useMutation();
 </script>
 
 <template>
@@ -49,12 +51,17 @@ const { addItems, updateItem } = editor;
       -->
       <UiFileField
         :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
+        :is-pending="checkIsPending(row.id)"
         :label="`Replace image of choice ${index + 1}`"
         :model-value="[]"
         @update:model-value="(files) =>
-          uploadPicked(files, (imageLink) => {
-            if (!updateItem(row.id, { imageLink })) createAlert('The image could not be applied.', 'error');
-          })"
+          executeMutation(
+            () =>
+              uploadPicked(files, (imageLink) => {
+                if (!updateItem(row.id, { imageLink })) createAlert('The image could not be applied.', 'error');
+              }),
+            { awaitedBecause: AwaitedReason.ServerDecidedOutcome, key: row.id },
+          )"
       />
     </template>
     <template #add>
@@ -64,11 +71,14 @@ const { addItems, updateItem } = editor;
       -->
       <UiFileField
         :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
+        :is-pending="checkIsPending('add')"
         label="Add a choice from an image"
         :model-value="[]"
-        @update:model-value="
-          (files) => uploadPicked(files, (imageLink) => addItems([{ imageLink, text: '', value: v7() }]))
-        "
+        @update:model-value="(files) =>
+          executeMutation(() => uploadPicked(files, (imageLink) => addItems([{ imageLink, text: '', value: v7() }])), {
+            awaitedBecause: AwaitedReason.ServerDecidedOutcome,
+            key: 'add',
+          })"
       />
     </template>
   </ResourceSurveyCreatorListEditor>

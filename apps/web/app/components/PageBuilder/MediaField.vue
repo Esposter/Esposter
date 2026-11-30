@@ -3,11 +3,12 @@ import type { FileAssetsResourceType } from "#shared/models/resource/FileAssetsR
 
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
 import { WEBPAGE_VIDEO_MIME_TYPES } from "#shared/services/pageBuilder/constants";
+import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useAlertStore } from "#src/store/alert";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { MimeCategory } from "@esposter/db-schema";
-import { getResultAsync, MAX_FILE_REQUEST_SIZE, MEBIBYTE } from "@esposter/shared";
+import { MAX_FILE_REQUEST_SIZE, MEBIBYTE } from "@esposter/shared";
 
 interface Props {
   // The kind of file the field takes: an image or a video
@@ -27,12 +28,14 @@ const { getSelectedNodeId } = pageBuilderCanvasStore;
 const alertStore = useAlertStore();
 const { createAlert } = alertStore;
 const uploadFile = useUploadResourceFile(type, () => resourceId);
+const { checkIsPending, executeMutation } = useMutation();
 </script>
 
 <template>
   <div flex flex-col gap-2>
     <UiFileField
       :accept="acceptedMimetypes.join(',')"
+      :is-pending="checkIsPending('upload')"
       :label="`Upload ${category.toLowerCase()}`"
       :model-value="[]"
       @update:model-value="async (files) => {
@@ -48,8 +51,12 @@ const uploadFile = useUploadResourceFile(type, () => resourceId);
         }
 
         const pickedNodeId = getSelectedNodeId(resourceId);
-        const uploadResult = await getResultAsync(() => uploadFile(file));
-        uploadResult.match((src) => emit('update', src, pickedNodeId), createErrorAlert);
+        await executeMutation(() => uploadFile(file), {
+          awaitedBecause: AwaitedReason.ServerDecidedOutcome,
+          key: 'upload',
+          onError: createErrorAlert,
+          onSuccess: (src) => emit('update', src, pickedNodeId),
+        });
       }"
     />
     <PageBuilderFilePicker

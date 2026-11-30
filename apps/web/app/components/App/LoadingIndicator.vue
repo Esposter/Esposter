@@ -4,6 +4,7 @@ const { isLoading, progress } = useLoadingIndicator();
 </script>
 
 <template>
+  <!-- oxlint-disable-next-line vue/no-restricted-syntax -- the page-load line runs over the dock on purpose -->
   <UiLoadingLine
     v-if="isLoading"
     label="Loading the page"

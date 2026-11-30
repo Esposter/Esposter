@@ -12,6 +12,7 @@ const { isDockSteppedAside } = storeToRefs(layoutStore);
      keyboard is up for the page's composer. The places are shown by a class, never the `hidden` attribute, whose reset
      rule is important and outranks every breakpoint's display -->
 <template>
+  <!-- oxlint-disable-next-line vue/no-restricted-syntax -- the rail the dock inset is measured from -->
   <nav
     aria-label="Dock"
     :class="isDockSteppedAside ? 'hidden md:flex' : 'flex'"

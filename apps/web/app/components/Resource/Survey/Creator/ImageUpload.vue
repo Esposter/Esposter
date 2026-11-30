@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
+import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { SurveyNodeType } from "vue-survey-engine-headless";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 
 const { pointer } = defineProps<Props>();
 const { node, updateNodeProps, uploadPicked } = useSurveyPointerNode(() => pointer);
+const { checkIsPending, executeMutation } = useMutation();
 // The picture the node at the pointer holds, which is empty for a node that is not an image
 const imageLink = computed(() => {
   const picture = node.value;
@@ -23,9 +25,14 @@ const imageLink = computed(() => {
     -->
     <UiFileField
       :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
+      :is-pending="checkIsPending('imageLink')"
       :label="imageLink ? 'Replace image' : 'Upload image'"
       :model-value="[]"
-      @update:model-value="(files) => uploadPicked(files, (url) => updateNodeProps({ imageLink: url }))"
+      @update:model-value="(files) =>
+        executeMutation(() => uploadPicked(files, (url) => updateNodeProps({ imageLink: url })), {
+          awaitedBecause: AwaitedReason.ServerDecidedOutcome,
+          key: 'imageLink',
+        })"
     />
     <UiButton v-if="imageLink" @click="updateNodeProps({ imageLink: '' })">Remove image</UiButton>
   </div>
