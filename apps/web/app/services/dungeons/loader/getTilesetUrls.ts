@@ -3,7 +3,7 @@ import { getDungeonsUrl } from "#src/services/dungeons/loader/getDungeonsUrl";
 import { trimFileExtension } from "#src/util/file/trimFileExtension";
 import { getFilename } from "@esposter/shared";
 
-// Each tileset's Tiled definition, keyed by the tileset's name, which is its file's name without the extension
+// The url of each tileset's Tiled definition, keyed by the tileset's name: its file's name without the extension
 export const getTilesetUrls = (origin: string): Record<string, string> =>
   Object.fromEntries(
     Object.values(DungeonsKeys)
