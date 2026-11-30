@@ -28,9 +28,9 @@ useFocusWhenActive(input, () => isFocused);
       field-sizing-content
       @focus="emit('focus')"
       @blur="emit('blur')"
-      @keydown.enter.prevent="navigateNext"
-      @keydown.space.prevent="navigateNext"
-      @keydown.tab.prevent="navigateNext"
+      @keydown.enter.prevent="navigateNext()"
+      @keydown.space.prevent="navigateNext()"
+      @keydown.tab.prevent="navigateNext()"
       @keydown.delete="!editedCommandType && emit('delete')"
       @keydown.right.exact="(event) => {
         if (checkIsCaretAtEnd(event.target)) {

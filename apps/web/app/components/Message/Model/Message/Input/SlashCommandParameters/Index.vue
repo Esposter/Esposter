@@ -56,7 +56,7 @@ const deleteLastParameter = () => {
         :key="pendingSlashCommand.type"
         :command-type="pendingSlashCommand.type"
         :is-focused="focusedIndex === COMMAND_INPUT_INDEX || undefined"
-        @navigate:next="commandNavigateNext"
+        @navigate:next="(commandType) => commandNavigateNext(commandType)"
         @delete="collapseToText()"
         @focus="focus(COMMAND_INPUT_INDEX)"
         @blur="blur(COMMAND_INPUT_INDEX)"
