@@ -6,7 +6,7 @@ import type { TaskUpdateStatus } from "./TaskUpdateStatus";
 export type TaskCall =
   | {
       id: string;
-      status?: TaskUpdateStatus | CommissionTask["status"] | undefined;
+      status?: CommissionTask["status"] | TaskUpdateStatus | undefined;
       subject?: string | undefined;
       tool: typeof TaskTool.TaskUpdate;
     }

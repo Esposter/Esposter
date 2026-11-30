@@ -13,7 +13,7 @@ describe(press, () => {
         throw new Error("compact refused");
       },
     ],
-  ])("%s is a toast naming the failure", async (_, action) => {
+  ])("%s is a toast naming the failure", async (_description, action) => {
     expect.hasAssertions();
 
     const toast = vi.fn<(text: string) => void>();

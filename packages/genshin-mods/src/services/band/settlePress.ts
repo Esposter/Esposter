@@ -10,9 +10,6 @@ export async function settlePress(
   failure = "The action failed",
 ): Promise<void> {
   // A synchronous throw from the action is a rejection too, so the toast shows it
-  try {
-    await action();
-  } catch (error) {
-    $.ui.toast(`${failure}: ${String(error)}.`);
-  }
+  const [outcome] = await Promise.allSettled([Promise.try(action)]);
+  if (outcome.status === "rejected") $.ui.toast(`${failure}: ${String(outcome.reason)}.`);
 }
