@@ -12,9 +12,3 @@
   letter-spacing: calc(var(--unit) * 0.8);
   text-align: start;
 }
-
-.confirm-text {
-  margin: 0 0 calc(var(--unit) * 12);
-  font-size: calc(var(--unit) * 24);
-  white-space: pre-line;
-}

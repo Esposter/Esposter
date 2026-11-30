@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { GameText } from "genshin-text";
 
-import MailScreenConfirm from "#src/components/Mail/Screen/Confirm/Index.vue";
 import { MailMark } from "#src/models/mail/MailMark";
 import { MailMarkPathMap } from "#src/services/mail/MailMarkPathMap";
-import { GameButton, GameButtonKind } from "genshin-interface";
+import { ConfirmDialog, GameButton, GameButtonKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
@@ -22,7 +21,7 @@ const isConfirming = ref(false);
 <template>
   <!-- The Delete Read pill and the dialog its press asks first, which sits over the screen and emits the delete once the
     player confirms. The pill is disabled while no read mail is there to delete -->
-  <MailScreenConfirm
+  <ConfirmDialog
     v-if="isConfirming"
     aria-modal="true"
     :aria-label="gameText[GameTextKey.MailDeleteRead]"

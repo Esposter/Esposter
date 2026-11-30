@@ -50,10 +50,6 @@
     },
     "./package.json": "./package.json",
     "./style.css": "./dist/style.css",
-    "./styles/confirmDialog.css": {
-      "source": "./src/styles/confirmDialog.css",
-      "default": "./dist/styles/confirmDialog.css"
-    },
     "./styles/creamPill.css": {
       "source": "./src/styles/creamPill.css",
       "default": "./dist/styles/creamPill.css"
@@ -83,7 +79,6 @@
       "./save": "./dist/save.js",
       "./package.json": "./package.json",
       "./style.css": "./dist/style.css",
-      "./styles/confirmDialog.css": "./dist/styles/confirmDialog.css",
       "./styles/creamPill.css": "./dist/styles/creamPill.css",
       "./styles/creamPillButton.css": "./dist/styles/creamPillButton.css",
       "./styles/ringButton.css": "./dist/styles/ringButton.css",

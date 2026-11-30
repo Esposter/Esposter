@@ -1,4 +1,4 @@
-/* The confirm dialog the inventory and the mail screens share, each screen sets its own title and text */
+/* The confirm dialog the game's screens share, each screen sets its own title and text */
 .confirm {
   position: absolute;
   top: 50%;

@@ -11,7 +11,6 @@ import type { Wallet } from "#src/models/inventory/Wallet";
 import type { ExpeditionCharacter, ExpeditionNation, ExpeditionPin, ExpeditionPlaceDetail } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
-import MailScreenConfirm from "#src/components/Mail/Screen/Confirm/Index.vue";
 import { checkIsExpeditionPlaceOpen } from "#src/services/expedition/checkIsExpeditionPlaceOpen";
 import { checkIsExpeditionReturned } from "#src/services/expedition/checkIsExpeditionReturned";
 import { claimExpedition } from "#src/services/expedition/claimExpedition";
@@ -21,7 +20,7 @@ import { computeExpeditionPassives } from "#src/services/expedition/computeExped
 import { removeExpedition } from "#src/services/expedition/removeExpedition";
 import { sendExpedition } from "#src/services/expedition/sendExpedition";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
-import { ExpeditionActionKind, ExpeditionScreen, GameScreen } from "genshin-interface";
+import { ConfirmDialog, ExpeditionActionKind, ExpeditionScreen, GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
@@ -229,7 +228,7 @@ const confirmRecall = (): void => {
         if (sent) expeditions = sent;
       }"
     />
-    <MailScreenConfirm
+    <ConfirmDialog
       v-if="recallPlaceId !== undefined"
       aria-modal="true"
       :aria-label="gameText[GameTextKey.ExpeditionRecall]"

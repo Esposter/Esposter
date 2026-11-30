@@ -4,14 +4,13 @@ import type { MailEntry } from "#src/models/mail/MailEntry";
 import type { MailSave } from "#src/models/mail/MailSave";
 import type { GameText } from "genshin-text";
 
-import MailScreenConfirm from "#src/components/Mail/Screen/Confirm/Index.vue";
 import { MailMark } from "#src/models/mail/MailMark";
 import { CurrencyGameTextKeyMap } from "#src/services/inventory/CurrencyGameTextKeyMap";
 import { getWalletCurrency } from "#src/services/inventory/getWalletCurrency";
 import { toItemDefinition } from "#src/services/inventory/toItemDefinition";
 import { checkIsGiftBoxed } from "#src/services/mail/checkIsGiftBoxed";
 import { MailMarkPathMap } from "#src/services/mail/MailMarkPathMap";
-import { GameButton, GameButtonKind, ItemTile, OrnamentDivider } from "genshin-interface";
+import { ConfirmDialog, GameButton, GameButtonKind, ItemTile, OrnamentDivider } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
@@ -125,9 +124,9 @@ const itemTiles = computed(() =>
     >
       {{ gameText[GameTextKey.MailDelete] }}
     </GameButton>
-    <MailScreenConfirm
+    <ConfirmDialog
       v-if="isConfirmingDeleteGift"
-      is-gift
+      is-inline
       :aria-label="gameText[GameTextKey.MailGiftDeleteWarningTitle]"
       :cancel-label="gameText[GameTextKey.Cancel]"
       :confirm-label="gameText[GameTextKey.MailDelete]"
