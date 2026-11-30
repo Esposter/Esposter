@@ -21,7 +21,6 @@ export const ACTION_BUTTON_BACKGROUND = "rgb(0 27 61 / 0.16)";
 export const STAMINA_METER_LOW_SHARE = 0.125;
 // The stamina each section of the meter holds, the arc cut at each multiple of it short of the pool
 export const STAMINA_METER_SECTION = 100;
-
 // The top right's shortcuts the world backs, in the game's order from the left, each the key that opens its screen and
 // The Paimon menu's icon for it, which is the same art: the game's Events stands before them, and joins once its screen
 // Is more than a placeholder
@@ -35,7 +34,6 @@ export const HUD_SHORTCUTS: readonly { icon: MenuEntryIcon; inputAction: InputAc
   { icon: MenuEntryIcon.Inventory, inputAction: InputAction.OpenInventory, labelKey: GameTextKey.Inventory },
   { icon: MenuEntryIcon.Character, inputAction: InputAction.OpenCharacter, labelKey: GameTextKey.Character },
 ];
-
 // Paimon's emblem on the HUD button, traced by `genshin:parity trace` from the English PC client's world HUD
 // (`hud-world-keys`, the 90 pixel box at 16, 2 of the 1080 high still, enlarged four times), its paths in that
 // Enlargement's pixels: a layer a tone from the bottom, each tone's pixels told apart by the nearest of the still's own

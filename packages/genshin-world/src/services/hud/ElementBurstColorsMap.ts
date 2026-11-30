@@ -1,6 +1,7 @@
 import type { BurstColors } from "#src/models/hud/BurstColors";
 
 import { Element } from "#src/models/Element";
+import { ElementSightColorMap } from "#src/services/elementalSight/ElementSightColorMap";
 
 // The burst button's tones for each element. Measured on `world-pickup.mkv`: the Anemo fill's bright tone, solved as
 // The one colour at a third that turns the backdrop under the mobile client's burst into its fill both over green grass
@@ -11,11 +12,11 @@ import { Element } from "#src/models/Element";
 // Elements, each charged disc the game's own hue for the element (`ElementSightColorMap`), which the Geo disc matches,
 // And each bright tone that hue at 1.3 times, as the measured bright tones stand to their charged discs
 export const ElementBurstColorsMap: Readonly<Record<Element, BurstColors>> = {
-  [Element.Anemo]: { bright: "#50ffe1", charged: "#33ccb3" },
+  [Element.Anemo]: { bright: "#50ffe1", charged: ElementSightColorMap[Element.Anemo] },
   [Element.Cryo]: { bright: "#abf6ff", charged: "#80c0dc" },
-  [Element.Dendro]: { bright: "#a0ea3b", charged: "#7bb42d" },
-  [Element.Electro]: { bright: "#ff9aff", charged: "#d376f0" },
+  [Element.Dendro]: { bright: "#a0ea3b", charged: ElementSightColorMap[Element.Dendro] },
+  [Element.Electro]: { bright: "#ff9aff", charged: ElementSightColorMap[Element.Electro] },
   [Element.Geo]: { bright: "#fec325", charged: "#dd9c1a" },
-  [Element.Hydro]: { bright: "#2494ff", charged: "#1c72fd" },
-  [Element.Pyro]: { bright: "#ff4026", charged: "#e2311d" },
+  [Element.Hydro]: { bright: "#2494ff", charged: ElementSightColorMap[Element.Hydro] },
+  [Element.Pyro]: { bright: "#ff4026", charged: ElementSightColorMap[Element.Pyro] },
 };
