@@ -7,14 +7,13 @@ import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
-import { CONSTELLATION_2, GLACIAL_HEART_HOLD_ID, GLACIAL_WALTZ_ID } from "#src/services/kit/characters/kaeya/constants";
+import { CONSTELLATION_2, GLACIAL_WALTZ_ID } from "#src/services/kit/characters/kaeya/constants";
 import { extendGlacialWaltz } from "#src/services/kit/characters/kaeya/extendGlacialWaltz";
 import { spendGlacialHeartParticle } from "#src/services/kit/characters/kaeya/spendGlacialHeartParticle";
 import { startGlacialHeartParticles } from "#src/services/kit/characters/kaeya/startGlacialHeartParticles";
 import { collectKitEnergyDrops } from "#src/services/kit/collectKitEnergyDrops";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
-import { checkIsKitHold } from "#src/services/kit/effects/checkIsKitHold";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
@@ -104,15 +103,13 @@ export const createKaeyaKitBehaviour = ({ kit, readHits, readSeconds }: KitRecor
           event.attackTag === AttackTag.ElementalSkill &&
           combatant.ascension >= ASCENSION_4 &&
           event.reactions.some(({ reactionType }) => reactionType === ReactionType.Frozen) &&
-          kitEffectState.effects.some((effect) => checkIsKitHold(effect, combatant.characterId, GLACIAL_HEART_HOLD_ID))
-        ) {
-          spendGlacialHeartParticle(kitEffectState, combatant.characterId);
+          spendGlacialHeartParticle(kitEffectState, combatant.characterId)
+        )
           collectKitEnergyDrops(
             [{ count: 1, element: Element.Cryo, energyDropKind: EnergyDropKind.Particle }],
             undefined,
             context,
           );
-        }
         return;
       }
       if (event.kind === KitEventKind.EnemyDefeated) {
