@@ -71,25 +71,19 @@ const propRowsMap = computed(
     ),
 );
 // A change to a condition's rows is rebuilt into its text from the rows its saved text reads, so the text stays the one
-// Source. The change returns the rows and the join it leaves
+// Source. The change returns the rows, and the join is the one the saved text reads unless the change names another
 const rewriteCondition = (
   prop: SurveyConditionProp,
-  change: (
-    rows: SurveyConditionRow[],
-    join: SurveyConditionJoin,
-  ) => { join: SurveyConditionJoin; rows: SurveyConditionRow[] },
+  change: (rows: SurveyConditionRow[]) => SurveyConditionRow[],
+  join?: SurveyConditionJoin,
 ): void => {
   const parsedRows = getRows(prop);
   if (parsedRows === undefined) return;
 
-  const next = change(parsedRows.rows, parsedRows.join);
-  writeCondition(prop, buildSurveyCondition(next.rows, next.join));
+  writeCondition(prop, buildSurveyCondition(change(parsedRows.rows), join ?? parsedRows.join));
 };
 const editRow = (prop: SurveyConditionProp, index: number, change: Partial<SurveyConditionRow>): void =>
-  rewriteCondition(prop, (rows, join) => ({
-    join,
-    rows: rows.map((row, rowIndex) => (rowIndex === index ? { ...row, ...change } : row)),
-  }));
+  rewriteCondition(prop, (rows) => rows.map((row, rowIndex) => (rowIndex === index ? { ...row, ...change } : row)));
 // A removal is asked for first: the condition it asks about is held until its confirm answers
 const removingRow = ref<{ index: number; prop: SurveyConditionProp }>();
 const isRemoveOpen = ref(false);
@@ -153,15 +147,15 @@ const getOperatorItems = (questionName: string) =>
           :items="SURVEY_CONDITION_JOIN_ITEMS"
           label="Join"
           :model-value="propRowsMap.get(prop)?.join ?? SurveyConditionJoin.And"
-          @update:model-value="(newJoin) => rewriteCondition(prop, (rows) => ({ join: newJoin, rows }))"
+          @update:model-value="(newJoin) => rewriteCondition(prop, (rows) => rows, newJoin)"
         />
         <UiButton
           :disabled="answers.length === 0"
           @click="() =>
-            rewriteCondition(prop, (rows, join) => ({
-              join,
-              rows: [...rows, { operator: SurveyConditionOperator.Equals, questionName: answers[0]?.name ?? '', value: '' }],
-            }))"
+            rewriteCondition(prop, (rows) => [
+              ...rows,
+              { operator: SurveyConditionOperator.Equals, questionName: answers[0]?.name ?? '', value: '' },
+            ])"
         >Add a condition</UiButton>
       </div>
       <p v-else text-muted>{{ SURVEY_CONDITION_ADVANCED_MESSAGE }}</p>
@@ -178,7 +172,7 @@ const getOperatorItems = (questionName: string) =>
         if (removingRow === undefined) return;
 
         const { index, prop } = removingRow;
-        rewriteCondition(prop, (rows, join) => ({ join, rows: rows.filter((_row, rowIndex) => rowIndex !== index) }));
+        rewriteCondition(prop, (rows) => rows.filter((_row, rowIndex) => rowIndex !== index));
       }"
       confirm-label="Remove"
       title="Remove condition"
