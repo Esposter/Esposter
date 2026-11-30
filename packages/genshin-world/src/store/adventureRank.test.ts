@@ -90,6 +90,7 @@ describe(useWorldAdventureRankStore, () => {
     await nextTick();
 
     const finalWorldLevel = adventureRank.worldLevel;
+
     expect(finalWorldLevel).toBeGreaterThan(startingWorldLevel);
     expect(worldLevelUps.mock.calls).toStrictEqual(
       Array.from({ length: finalWorldLevel - startingWorldLevel }, (_value, index) => [startingWorldLevel + index + 1]),

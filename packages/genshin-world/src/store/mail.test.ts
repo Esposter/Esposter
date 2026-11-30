@@ -9,10 +9,11 @@ import type { readMailText } from "#src/services/mail/readMailText";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
 import { CurrencyItemIdMap } from "#src/services/inventory/constants";
+import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldMailStore } from "#src/store/mail";
 import { startTestWorldSession } from "#src/store/session.fixture";
 import { noop } from "@esposter/shared";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 type BirthdayMailRows = Awaited<ReturnType<typeof readBirthdayMailRows>>;
 
@@ -74,6 +75,10 @@ describe(useWorldMailStore, () => {
     return { held, worldMailStore, worldSessionStore };
   };
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   test("a claim pays the mail's items into the session's wallet and marks the mail claimed", () => {
     expect.hasAssertions();
 
@@ -125,12 +130,8 @@ describe(useWorldMailStore, () => {
     expect.hasAssertions();
 
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
-    let deliverBirthdayMailRows: (rows: BirthdayMailRows) => void = noop;
-    readBirthdayMailRowsMock.mockReturnValueOnce(
-      new Promise<BirthdayMailRows>((resolve) => {
-        deliverBirthdayMailRows = resolve;
-      }),
-    );
+    const birthdayMailRowsRead = Promise.withResolvers<BirthdayMailRows>();
+    readBirthdayMailRowsMock.mockReturnValueOnce(birthdayMailRowsRead.promise);
     readMailRowsMock.mockResolvedValueOnce(new Map());
     readMailMaxCountMock.mockResolvedValueOnce(100);
     readMailTextMock.mockResolvedValueOnce({});
@@ -140,13 +141,11 @@ describe(useWorldMailStore, () => {
     // The Session page stops the session before the mailbox, as it unmounts
     worldSessionStore.stop();
     worldMailStore.stop();
-    deliverBirthdayMailRows([]);
-    await new Promise((resolve) => {
-      setTimeout(resolve, 0);
-    });
+    birthdayMailRowsRead.resolve([]);
+    await flushReads();
 
     const { calls } = consoleError.mock;
-    consoleError.mockRestore();
+
     expect({ errors: calls, mailData: worldMailStore.mailData, mails: worldMailStore.mails }).toStrictEqual({
       errors: [],
       mailData: undefined,
@@ -158,12 +157,8 @@ describe(useWorldMailStore, () => {
     expect.hasAssertions();
 
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
-    let failBirthdayMailRows: (error: Error) => void = noop;
-    readBirthdayMailRowsMock.mockReturnValueOnce(
-      new Promise<BirthdayMailRows>((_resolve, reject) => {
-        failBirthdayMailRows = reject;
-      }),
-    );
+    const birthdayMailRowsRead = Promise.withResolvers<BirthdayMailRows>();
+    readBirthdayMailRowsMock.mockReturnValueOnce(birthdayMailRowsRead.promise);
     readMailRowsMock.mockResolvedValueOnce(new Map());
     readMailMaxCountMock.mockResolvedValueOnce(100);
     readMailTextMock.mockResolvedValueOnce({});
@@ -172,13 +167,11 @@ describe(useWorldMailStore, () => {
     worldMailStore.start([], undefined);
     worldSessionStore.stop();
     worldMailStore.stop();
-    failBirthdayMailRows(new Error("birthday mail read failed"));
-    await new Promise((resolve) => {
-      setTimeout(resolve, 0);
-    });
+    birthdayMailRowsRead.reject(new Error(" "));
+    await flushReads();
 
     const { calls } = consoleError.mock;
-    consoleError.mockRestore();
+
     expect(calls).toStrictEqual([]);
   });
 });

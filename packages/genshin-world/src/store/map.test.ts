@@ -26,6 +26,7 @@ import { findPointedLandmark } from "#src/services/map/findPointedLandmark";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
 import { REPUTATION_WEEKLY_CLAIM_LIMIT } from "#src/services/reputation/constants";
 import { readMondstadtReputation } from "#src/services/reputation/readMondstadtReputation";
+import { flushReads } from "#src/services/shared/flushReads.test";
 import { LandmarkIdStatuePointIdMap } from "#src/services/statue/LandmarkIdStatuePointIdMap";
 import { readOpenWorldTransPointRewards } from "#src/services/transPoint/readOpenWorldTransPointRewards";
 import { readOpenWorldTransPointUnlocks } from "#src/services/transPoint/readOpenWorldTransPointUnlocks";
@@ -48,12 +49,6 @@ vi.mock(import("#src/services/transPoint/readOpenWorldTransPointRewards"));
 vi.mock(import("#src/services/transPoint/readOpenWorldTransPointUnlocks"));
 vi.mock(import("#src/services/world/readRegionData"));
 vi.mock(import("#src/services/world/readRegionLandmarks"));
-
-// The reads the composable makes are in the background, so they settle on the next turn of the event loop
-const waitForReads = () =>
-  new Promise((resolve) => {
-    setTimeout(resolve, 0);
-  });
 
 const createQuest = (questId: number): Quest => ({
   descriptionTextId: "description",
@@ -198,6 +193,7 @@ describe(useWorldMapStore, () => {
       },
     ],
   };
+  const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "First Region" }] };
   // The composable under test, given the landmarks already unlocked, with the Reputation and the wallet it pays into
   const createWorldMap = (
     savedUnlockedLandmarkIds: ReadonlySet<string> = new Set<string>(),
@@ -215,10 +211,9 @@ describe(useWorldMapStore, () => {
     const gainWorldAdventureExp = vi
       .spyOn(worldAdventureRankStore, "gainWorldAdventureExp")
       .mockImplementation(() => {});
-    const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "First Region" }] };
     const worldReputationStore = useWorldReputationStore();
     const worldMapStore = useWorldMapStore();
-    worldReputationStore.start({ reputation: { exp: 0, level: 1 }, requestClaimedAts: savedRequestClaimedAts });
+    worldReputationStore.start({ reputation: startingReputation, requestClaimedAts: savedRequestClaimedAts });
     worldMapStore.start(catalogue, "region-data", savedUnlockedLandmarkIds);
     useWorldExploration({ catalogue, placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
     const { jumpLandmarks, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } = storeToRefs(worldMapStore);
@@ -240,7 +235,7 @@ describe(useWorldMapStore, () => {
     expect.hasAssertions();
 
     const { activateLandmark, reputation, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(statue.id);
 
@@ -254,7 +249,7 @@ describe(useWorldMapStore, () => {
     // The statue is activated once, passing the threshold, and again: the second settle finds the percentage already
     // Held
     const { activateLandmark, reputation, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(statue.id);
     activateLandmark(statue.id);
@@ -267,7 +262,7 @@ describe(useWorldMapStore, () => {
     expect.hasAssertions();
 
     const { events, reputation, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     events.emit("finishQuest", requestQuest, startedProgress, requestFinishedProgress);
     events.emit("finishQuest", requestQuest, requestFinishedProgress, requestFinishedProgress);
@@ -283,7 +278,7 @@ describe(useWorldMapStore, () => {
       undefined,
       Array.from({ length: REPUTATION_WEEKLY_CLAIM_LIMIT }, () => epoch),
     );
-    await waitForReads();
+    await flushReads();
 
     events.emit("finishQuest", requestQuest, startedProgress, requestFinishedProgress);
     events.emit("finishQuest", requestQuest, requestFinishedProgress, requestFinishedProgress);
@@ -296,7 +291,7 @@ describe(useWorldMapStore, () => {
     expect.hasAssertions();
 
     const { events, reputation, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     events.emit("finishQuest", reputationQuest, startedProgress, requestFinishedProgress);
     events.emit("finishQuest", reputationQuest, requestFinishedProgress, requestFinishedProgress);
@@ -311,7 +306,7 @@ describe(useWorldMapStore, () => {
     expect(QuestIds).toContain(QuestId.ReputationParent70123);
 
     const { events, reputation, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
     const parentQuest = createQuest(REPUTATION_PARENT_ID);
 
     events.emit("finishQuest", parentQuest, startedProgress, requestFinishedProgress);
@@ -328,13 +323,14 @@ describe(useWorldMapStore, () => {
     const reputationRead = Promise.withResolvers<ReputationCity>();
     vi.mocked(readMondstadtReputation).mockReturnValue(reputationRead.promise);
     const { events, reputation, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     events.emit("finishQuest", requestQuest, startedProgress, requestFinishedProgress);
+
     expect(reputation.value).toStrictEqual(startingReputation);
 
     reputationRead.resolve(reputationCity);
-    await waitForReads();
+    await flushReads();
 
     expect(reputation.value).toStrictEqual(requestedReputation);
     expect(wallet.value).toStrictEqual(requestedWallet);
@@ -357,7 +353,7 @@ describe(useWorldMapStore, () => {
     regionRead.resolve(regionLandmarks);
     explorationAreasRead.resolve(explorationAreas);
     reputationRead.resolve(reputationCity);
-    await waitForReads();
+    await flushReads();
 
     expect(reputation.value).toStrictEqual(rewardedReputation);
     expect(wallet.value).toStrictEqual(rewardedWallet);
@@ -370,13 +366,14 @@ describe(useWorldMapStore, () => {
     const reputationRead = Promise.withResolvers<ReputationCity>();
     vi.mocked(readMondstadtReputation).mockReturnValue(reputationRead.promise);
     const { activateLandmark, reputation, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(statue.id);
+
     expect(reputation.value).toStrictEqual(startingReputation);
 
     reputationRead.resolve(reputationCity);
-    await waitForReads();
+    await flushReads();
 
     expect(reputation.value).toStrictEqual(rewardedReputation);
     expect(wallet.value).toStrictEqual(rewardedWallet);
@@ -386,7 +383,7 @@ describe(useWorldMapStore, () => {
     expect.hasAssertions();
 
     const { jumpLandmarks, lockedJumpLandmarks } = createWorldMap(new Set([statue.id]));
-    await waitForReads();
+    await flushReads();
 
     // The statue is loaded and in reach of the origin, so the pointer would take it were it still locked
     expect(jumpLandmarks.value).toStrictEqual([statue, waypoint, domainEntrance]);
@@ -397,7 +394,7 @@ describe(useWorldMapStore, () => {
     expect.hasAssertions();
 
     const { activateLandmark, unlockedLandmarks } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(waypoint.id);
 
@@ -432,7 +429,7 @@ describe(useWorldMapStore, () => {
     events.on("questEvent", (questEvent) => {
       questEvents.push(questEvent);
     });
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(waypoint.id);
 
@@ -440,15 +437,16 @@ describe(useWorldMapStore, () => {
       (questProgress, questEvent) => advanceQuest(quest, questProgress, questEvent),
       { objectiveCounts: [], stepIndex: 0 },
     );
+
     expect(progress).toStrictEqual({ objectiveCounts: [], stepIndex: 1 });
   });
 
   test("a quest event does not unlock a waypoint outright", async () => {
     expect.hasAssertions();
 
-    // No quest step unlocks a waypoint outright, so an Interact on the point a step names leaves it locked until F
+    // No quest step unlocks a waypoint outright, so an Interact on the point a step names leaves it locked.
     const { events, lockedJumpLandmarks, unlockedLandmarkIds } = createWorldMap(new Set());
-    await waitForReads();
+    await flushReads();
 
     events.emit("questEvent", { kind: QuestObjectiveKind.Interact, targetId: String(TRANS_POINT_ID) });
 
@@ -460,7 +458,8 @@ describe(useWorldMapStore, () => {
     expect.hasAssertions();
 
     const { activateLandmark, lockedJumpLandmarks, unlockedLandmarkIds } = createWorldMap();
-    await waitForReads();
+    await flushReads();
+
     expect(lockedJumpLandmarks.value).toContainEqual(domainEntrance);
 
     activateLandmark(domainEntrance.id);
@@ -473,7 +472,7 @@ describe(useWorldMapStore, () => {
     expect.hasAssertions();
 
     const { unlockedLandmarks } = createWorldMap(new Set([waypoint.id]));
-    await waitForReads();
+    await flushReads();
 
     expect(unlockedLandmarks.value).toStrictEqual([waypoint]);
   });
@@ -493,7 +492,7 @@ describe(useWorldMapStore, () => {
     };
     vi.mocked(readRegionLandmarks).mockResolvedValue({ landmarks: [newMoonStatue] });
     const { activateLandmark, unlockedLandmarks } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(newMoonStatue.id);
 
@@ -509,7 +508,7 @@ describe(useWorldMapStore, () => {
     const { lockedJumpLandmarks } = createWorldMap(new Set());
     const worldQuestsStore = useWorldQuestsStore();
     worldQuestsStore.quests = [createInteractQuest(TRANS_POINT_ID)];
-    await waitForReads();
+    await flushReads();
 
     expect(lockedJumpLandmarks.value.map(({ id }) => id)).not.toContain(waypoint.id);
 
@@ -523,7 +522,7 @@ describe(useWorldMapStore, () => {
 
     // The player is defeated beside the locked waypoint, with only the statue unlocked, which the revive takes instead
     const { unlockedLandmarks } = createWorldMap(new Set([statue.id]));
-    await waitForReads();
+    await flushReads();
 
     expect(findNearestLandmark(unlockedLandmarks.value, waypoint.position)).toStrictEqual(statue);
   });
@@ -535,10 +534,10 @@ describe(useWorldMapStore, () => {
       { adventureExp: TRANS_POINT_ADVENTURE_EXP, pointId: TRANS_POINT_ID, primogems: TRANS_POINT_PRIMOGEMS },
     ]);
     const { activateLandmark, gainWorldAdventureExp, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(waypoint.id);
-    await waitForReads();
+    await flushReads();
 
     expect(wallet.value).toStrictEqual({ ...EMPTY_WALLET, [Currency.Primogem]: TRANS_POINT_PRIMOGEMS });
     expect(gainWorldAdventureExp).toHaveBeenCalledExactlyOnceWith(TRANS_POINT_ADVENTURE_EXP);
@@ -551,10 +550,10 @@ describe(useWorldMapStore, () => {
       { adventureExp: TRANS_POINT_ADVENTURE_EXP, pointId: TRANS_POINT_ID, primogems: TRANS_POINT_PRIMOGEMS },
     ]);
     const { activateLandmark, gainWorldAdventureExp, wallet } = createWorldMap(new Set([waypoint.id]));
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(waypoint.id);
-    await waitForReads();
+    await flushReads();
 
     expect(wallet.value).toStrictEqual(EMPTY_WALLET);
     expect(gainWorldAdventureExp).not.toHaveBeenCalled();
@@ -569,10 +568,10 @@ describe(useWorldMapStore, () => {
       { adventureExp: TRANS_POINT_ADVENTURE_EXP, pointId: statuePointId, primogems: TRANS_POINT_PRIMOGEMS },
     ]);
     const { activateLandmark, gainWorldAdventureExp, wallet } = createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(LandmarkIdStatuePointId.WindriseStatueOfTheSeven);
-    await waitForReads();
+    await flushReads();
 
     expect(wallet.value).toStrictEqual({ ...EMPTY_WALLET, [Currency.Primogem]: TRANS_POINT_PRIMOGEMS });
     expect(gainWorldAdventureExp).toHaveBeenCalledExactlyOnceWith(TRANS_POINT_ADVENTURE_EXP);
@@ -583,7 +582,7 @@ describe(useWorldMapStore, () => {
     const domainEntryUnlocked = vi.fn<(entryId: number) => void>();
     const { activateLandmark, events } = createWorldMap(new Set());
     events.on("domainEntryUnlocked", domainEntryUnlocked);
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(domainEntrance.id);
     activateLandmark(domainEntrance.id);
@@ -596,7 +595,7 @@ describe(useWorldMapStore, () => {
     const domainEntryUnlocked = vi.fn<(entryId: number) => void>();
     const { activateLandmark, events } = createWorldMap(new Set());
     events.on("domainEntryUnlocked", domainEntryUnlocked);
-    await waitForReads();
+    await flushReads();
 
     activateLandmark(waypoint.id);
 
@@ -609,7 +608,7 @@ describe(useWorldMapStore, () => {
     // The start reads the jump list from each region's landmarks file. A region's whole data file is read only once the
     // Player is in reach of it, which the start does not reach
     createWorldMap();
-    await waitForReads();
+    await flushReads();
 
     expect(readRegionLandmarks).toHaveBeenCalledWith("region-data", REGION_ID);
     expect(readRegionData).not.toHaveBeenCalled();
@@ -626,17 +625,16 @@ describe(useWorldMapStore, () => {
       { gameDataBaseUrl: "game-data", getWorldNow: () => epoch },
       { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
     );
-    const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "First Region" }] };
     const worldMapStore = useWorldMapStore();
     worldMapStore.start(catalogue, "region-data", new Set());
     worldMapStore.stop();
     worldMapStore.start(catalogue, "region-data", new Set());
-    await waitForReads();
+    await flushReads();
     const { isJumpLandmarksLoaded, jumpLandmarks } = storeToRefs(worldMapStore);
     const loadedLandmarkCount = jumpLandmarks.value.length;
 
     staleRegionRead.resolve(regionLandmarks);
-    await waitForReads();
+    await flushReads();
 
     expect(isJumpLandmarksLoaded.value).toBe(true);
     expect(jumpLandmarks.value).toHaveLength(loadedLandmarkCount);

@@ -36,6 +36,7 @@ describe(useWorldArchiveStore, () => {
     expect.hasAssertions();
 
     const { worldArchiveStore } = setUpArchive();
+
     expect(worldArchiveStore.takeBook(BOOK.materialId)).toBe(false);
 
     worldArchiveStore.archiveData = {

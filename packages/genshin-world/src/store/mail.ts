@@ -21,8 +21,8 @@ import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
 
 // The mailbox's rows and texts, read as the world starts, with the Traveler's birthday mail delivered and the expired
-// Mails Removed as the clock stands then. A claim takes a mail's items into the bag and wallet once, and a claim the
-// Bag cannot Take whole leaves the mail held and says so. The session starts it after the session store and stops it as
+// Mails removed as the clock stands then. A claim takes a mail's items into the bag and wallet once, and a claim the
+// Bag cannot take whole leaves the mail held and says so. The session starts it after the session store and stops it as
 // It unmounts
 export const useWorldMailStore = defineStore("world/mail", () => {
   const worldSessionStore = useWorldSessionStore();

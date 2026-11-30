@@ -2,11 +2,15 @@ import type { Character } from "#src/models/character/Character";
 import type { Kit } from "#src/models/kit/Kit";
 
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { createParty } from "#src/services/party/createParty";
+import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldPartyStore } from "#src/store/party";
 import { startTestWorldSession } from "#src/store/session.fixture";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
+
+vi.mock(import("#src/services/kit/readCharacterKits"));
 
 const charactersOf = (...ids: number[]) => ids.map((id) => ({ id }) as Character);
 
@@ -45,11 +49,13 @@ describe(useWorldPartyStore, () => {
     });
   });
 
-  test("a deployed character whose kit is held needs no read", () => {
+  test("a deployed character whose kit is held needs no read", async () => {
     expect.hasAssertions();
 
     const { worldPartyStore } = startRoster([FIRST_CHARACTER_ID]);
+    await flushReads();
 
+    expect(readCharacterKits).not.toHaveBeenCalled();
     expect([...worldPartyStore.characterIdKitMap.keys()]).toStrictEqual([FIRST_CHARACTER_ID]);
   });
 

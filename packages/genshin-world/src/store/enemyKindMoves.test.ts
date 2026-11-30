@@ -41,7 +41,7 @@ describe(useWorldEnemyKindMovesStore, () => {
 
     const loadMoves = vi
       .fn<() => Promise<readonly BossMove[]>>()
-      .mockRejectedValueOnce(new Error("load failed"))
+      .mockRejectedValueOnce(new Error(" "))
       .mockResolvedValue(MOVES);
     EnemyKindMovesLoaderMap[KIND] = loadMoves;
     const worldEnemyKindMovesStore = useWorldEnemyKindMovesStore();
@@ -49,10 +49,12 @@ describe(useWorldEnemyKindMovesStore, () => {
     const failed = nextWrite(() => worldEnemyKindMovesStore.enemyKindMovesFailureMap[KIND]);
     worldEnemyKindMovesStore.loadEnemyKindMoves([KIND]);
     await failed;
+
     expect(worldEnemyKindMovesStore.enemyKindMovesFailureMap[KIND]).toBe(1);
 
     // The failure is a write the camps watch, and the kind is no longer held as requested, so the next camp asks again
     const loaded = nextWrite(() => worldEnemyKindMovesStore.enemyKindMovesMap[KIND]);
+
     expect(worldEnemyKindMovesStore.loadEnemyKindMoves([KIND])).toBe(true);
     await loaded;
 
@@ -63,7 +65,7 @@ describe(useWorldEnemyKindMovesStore, () => {
   test("a boss whose moves keep failing stays unspawned", async () => {
     expect.hasAssertions();
 
-    const loadMoves = vi.fn<() => Promise<readonly BossMove[]>>().mockRejectedValue(new Error("load failed"));
+    const loadMoves = vi.fn<() => Promise<readonly BossMove[]>>().mockRejectedValue(new Error(" "));
     EnemyKindMovesLoaderMap[KIND] = loadMoves;
     const worldEnemyKindMovesStore = useWorldEnemyKindMovesStore();
     // One attempt: a request, waiting on the failure it writes

@@ -3,6 +3,7 @@ import { MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { startTestWorldGround } from "#src/store/ground.fixture";
 import { useWorldPickupsStore } from "#src/store/pickups";
 import { startTestWorldSession } from "#src/store/session.fixture";
+import { ID_SEPARATOR } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { describe, expect, test, vi } from "vitest";
 
@@ -30,7 +31,7 @@ describe(useWorldPickupsStore, () => {
       ids: worldPickupsStore.worldDrops.map(({ id }) => id),
       positions: worldPickupsStore.pickUpInteractables.map(({ kind, position }) => [kind, position.y]),
     }).toStrictEqual({
-      ids: ["wolf|0", "wolf|1"],
+      ids: [`${SOURCE.id}${ID_SEPARATOR}0`, `${SOURCE.id}${ID_SEPARATOR}1`],
       positions: [
         [InteractionKind.PickUp, GROUND_HEIGHT],
         [InteractionKind.PickUp, GROUND_HEIGHT],
@@ -64,6 +65,6 @@ describe(useWorldPickupsStore, () => {
     worldPickupsStore.stop();
     worldPickupsStore.placeWorldDrops(SOURCE, [{ count: 1, itemId: MORA_ITEM_ID }]);
 
-    expect(worldPickupsStore.worldDrops.map(({ id }) => id)).toStrictEqual(["wolf|0"]);
+    expect(worldPickupsStore.worldDrops.map(({ id }) => id)).toStrictEqual([`${SOURCE.id}${ID_SEPARATOR}0`]);
   });
 });

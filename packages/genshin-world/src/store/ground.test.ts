@@ -30,6 +30,7 @@ describe(useWorldGroundStore, () => {
     expect.hasAssertions();
 
     const { regionGrounds, worldGroundStore } = setUpGround();
+
     expect(worldGroundStore.getGroundHeight(0, 0)).toBe(BASE_HEIGHT);
 
     regionGrounds.value = [
@@ -53,7 +54,7 @@ describe(useWorldGroundStore, () => {
     expect(worldGroundStore.getGroundHeight(0, 0)).toBe(HOME_REALM_GROUND_HEIGHT);
   });
 
-  test("a ground read before the session starts it is refused", () => {
+  test("a ground read after the store stops is refused", () => {
     expect.hasAssertions();
 
     const { worldGroundStore } = setUpGround();
