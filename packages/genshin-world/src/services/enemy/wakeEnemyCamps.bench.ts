@@ -37,9 +37,10 @@ describe(wakeEnemyCamps, () => {
   // Each call measures the cost a frame pays after the step that alerted its camps.
   // The population is safe to share across iterations.
   test.for(BENCH_ENEMY_COUNTS)("%i enemies", async (count, { bench }) => {
-    const enemies = createEnemyPopulation(count);
+    const enemyMap = new Map(createEnemyPopulation(count).map((enemy, index) => [String(index), enemy]));
+    const engagedCampIds = new Set<string>();
     await bench("wake", () => {
-      wakeEnemyCamps(enemies);
+      wakeEnemyCamps(enemyMap, engagedCampIds);
     }).run(BENCHMARK_RUN_OPTIONS);
   });
 });

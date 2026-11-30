@@ -1,4 +1,4 @@
-import type { ChestLockSource } from "#src/models/chest/ChestLockSource";
+import type { useEnemyCampLocks } from "#src/composables/useEnemyCampLocks";
 import type { CombatState } from "#src/models/combat/CombatState";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyCamp } from "#src/models/enemy/EnemyCamp";
@@ -17,7 +17,6 @@ import { EnemyType } from "#src/models/enemy/EnemyType";
 import { advanceElementalState } from "#src/services/combat/aura/advanceElementalState";
 import { checkIsEnemyKindId } from "#src/services/enemy/checkIsEnemyKindId";
 import { checkIsEnemyShieldBroken } from "#src/services/enemy/checkIsEnemyShieldBroken";
-import { computeCampLockSources } from "#src/services/enemy/computeCampLockSources";
 import { computeEnemyDrops } from "#src/services/enemy/computeEnemyDrops";
 import { computeEnemyRespawnTime } from "#src/services/enemy/computeEnemyRespawnTime";
 import { ENEMY_DEATH_SECONDS, ENEMY_STEP_SECONDS } from "#src/services/enemy/constants";
@@ -54,7 +53,7 @@ export const useEnemySimulation = ({
   spawnKeyDefeatedAtMap,
   target,
 }: {
-  campLocks: { update: (campLocks: ChestLockSource[]) => void };
+  campLocks: Pick<ReturnType<typeof useEnemyCampLocks>, "update">;
   enemyMap: Map<string, Enemy>;
   enemyTables: MaybeRefOrGetter<EnemyTables>;
   getCampEnemyTypes: (members: EnemyCamp["members"]) => EnemyType[];
@@ -79,7 +78,8 @@ export const useEnemySimulation = ({
   const brokenShieldEnemies = new WeakSet<Enemy>();
   const worldEnemyKindMovesStore = useWorldEnemyKindMovesStore();
   const { enemyKindMovesMap } = storeToRefs(worldEnemyKindMovesStore);
-  const getCampLocks = (): ChestLockSource[] => computeCampLockSources(getEnemyCamps(), enemyMap);
+  // The camps a step finds engaged, one set the steps reuse
+  const engagedCampIds = new Set<string>();
   return createFixedStepLoop(ENEMY_STEP_SECONDS, () => {
     let isAnyDefeated = false;
     for (const enemy of enemyMap.values()) {
@@ -134,7 +134,7 @@ export const useEnemySimulation = ({
     const combatEvent = stepCombat(combat, enemyMap.values(), ENEMY_STEP_SECONDS);
     if (combatEvent === CombatEvent.Enter) onEnterCombat();
     else if (combatEvent === CombatEvent.Leave) onLeaveCombat();
-    wakeEnemyCamps([...enemyMap.values()]);
-    campLocks.update(getCampLocks());
+    wakeEnemyCamps(enemyMap, engagedCampIds);
+    campLocks.update(getEnemyCamps(), enemyMap);
   });
 };

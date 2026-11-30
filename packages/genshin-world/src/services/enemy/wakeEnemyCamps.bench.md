@@ -9,20 +9,20 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: d2e6a42eb7
-- Node: v26.13.0
-- OS: win32 10.0.19045 (x64)
-- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
-- RAM: 31.9 GiB
+- Commit: 9d26fcbe8e
+- Node: v26.13.1
+- OS: darwin 27.0.0 (arm64)
+- CPU: Apple M1 × 8
+- RAM: 16.0 GiB
 
 ## wakeEnemyCamps > 345 enemies
 
 | task | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ---- | ------- | --------- | ------- | -------- | ------- |
-| wake | 1.00×   | 0.0404    | ±19.64% | 0.0597   | 10      |
+| wake | 1.00×   | 0.0519    | ±29.00% | 0.0970   | 10      |
 
 ## wakeEnemyCamps > 3450 enemies
 
 | task | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ---- | ------- | --------- | ------- | -------- | ------- |
-| wake | 1.00×   | 0.4538    | ±13.29% | 0.6008   | 10      |
+| wake | 1.00×   | 0.5399    | ±29.17% | 0.8461   | 10      |

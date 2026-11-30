@@ -17,7 +17,10 @@ describe(wakeEnemyCamps, () => {
     const campMate = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const otherCampEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, " ");
     setEnemyState(engagedEnemy, EnemyState.Chase);
-    wakeEnemyCamps([engagedEnemy, campMate, otherCampEnemy]);
+    wakeEnemyCamps(
+      new Map([engagedEnemy, campMate, otherCampEnemy].map((enemy, index) => [String(index), enemy])),
+      new Set(),
+    );
 
     expect([engagedEnemy.state, campMate.state, otherCampEnemy.state]).toStrictEqual([
       EnemyState.Chase,
@@ -37,7 +40,14 @@ describe(wakeEnemyCamps, () => {
     setEnemyState(engagedFirstCamp, EnemyState.Chase);
     setEnemyState(engagedSecondCamp, EnemyState.Windup);
     setEnemyState(returningSecondCamp, EnemyState.Return);
-    wakeEnemyCamps([engagedFirstCamp, idleFirstCamp, engagedSecondCamp, idleSecondCamp, returningSecondCamp]);
+    wakeEnemyCamps(
+      new Map(
+        [engagedFirstCamp, idleFirstCamp, engagedSecondCamp, idleSecondCamp, returningSecondCamp].map(
+          (enemy, index) => [String(index), enemy],
+        ),
+      ),
+      new Set(),
+    );
 
     expect([
       engagedFirstCamp.state,
