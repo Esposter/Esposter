@@ -13,7 +13,7 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { LISA_CHARACTER_ID } from "#src/services/kit/characters/lisaKit";
+import { createLisaKitBehaviour, LISA_CHARACTER_ID } from "#src/services/kit/characters/lisaKit";
 import { createKitState } from "#src/services/kit/createKitState";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
@@ -77,7 +77,16 @@ const readDischargeEnemyStatuses = (ascension: number) => {
   return summon.hits.map((hit) => hit.enemyStatus?.(combatant, combatant.attributes.maxHealth));
 };
 
-describe("lisa kit", () => {
+// A party with Lisa on it and her hold started at the given constellation, its regenerated Energy at zero
+const startHold = (constellationCount: number) => {
+  const party = createParty([LISA_CHARACTER_ID]);
+  const combatant: Combatant = { ...createLisaCombatant(), constellationCount };
+  const context = createKitTestContext(combatant, { party });
+  takeOne(LISA_KIT.elementalSkillHolds ?? []).action.onStart?.(context);
+  return { combatant, context, party };
+};
+
+describe(createLisaKitBehaviour, () => {
   const OTHER_CHARACTER_ID = 10_000_999;
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
@@ -90,10 +99,17 @@ describe("lisa kit", () => {
       takeOne(LISA_KIT.highPlunge.hits).talentMultiplier,
       takeOne(LISA_KIT.elementalSkill.hits).talentMultiplier,
     ];
-    const expectedMultipliers = [0.396, 0.3592, 0.428, 0.5496, 1.7712, 0.5683, 1.1363, 1.4193, 0.8];
-    expect(multipliers).toHaveLength(expectedMultipliers.length);
-    for (const [index, expectedMultiplier] of expectedMultipliers.entries())
-      expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
+    expect(multipliers).toStrictEqual([
+      expect.closeTo(0.396, 2),
+      expect.closeTo(0.3592, 2),
+      expect.closeTo(0.428, 2),
+      expect.closeTo(0.5496, 2),
+      expect.closeTo(1.7712, 2),
+      expect.closeTo(0.5683, 2),
+      expect.closeTo(1.1363, 2),
+      expect.closeTo(1.4193, 2),
+      expect.closeTo(0.8, 2),
+    ]);
   });
 
   test("its Lightning Rose discharges thirty times for 15 seconds from its first, then ends", () => {
@@ -248,10 +264,7 @@ describe("lisa kit", () => {
 
   test("constellation 1 regenerates 2 Energy for each opponent Violet Arc's hold hits", () => {
     expect.hasAssertions();
-    const party = createParty([LISA_CHARACTER_ID]);
-    const combatant: Combatant = { ...createLisaCombatant(), constellationCount: 1 };
-    const context = createKitTestContext(combatant, { party });
-    takeOne(LISA_KIT.elementalSkillHolds ?? []).action.onStart?.(context);
+    const { combatant, context, party } = startHold(1);
 
     strikeHoldEnemies(combatant, context, 3);
 
@@ -260,10 +273,7 @@ describe("lisa kit", () => {
 
   test("constellation 1 holds the Energy a hold regenerates to 10, so the hits past five give none", () => {
     expect.hasAssertions();
-    const party = createParty([LISA_CHARACTER_ID]);
-    const combatant: Combatant = { ...createLisaCombatant(), constellationCount: 1 };
-    const context = createKitTestContext(combatant, { party });
-    takeOne(LISA_KIT.elementalSkillHolds ?? []).action.onStart?.(context);
+    const { combatant, context, party } = startHold(1);
 
     strikeHoldEnemies(combatant, context, 7);
 
@@ -272,10 +282,7 @@ describe("lisa kit", () => {
 
   test("constellation 1 regenerates again on the next hold, which starts its own count", () => {
     expect.hasAssertions();
-    const party = createParty([LISA_CHARACTER_ID]);
-    const combatant: Combatant = { ...createLisaCombatant(), constellationCount: 1 };
-    const context = createKitTestContext(combatant, { party });
-    takeOne(LISA_KIT.elementalSkillHolds ?? []).action.onStart?.(context);
+    const { combatant, context, party } = startHold(1);
     strikeHoldEnemies(combatant, context, 5);
     takeOne(LISA_KIT.elementalSkillHolds ?? []).action.onStart?.(context);
 
@@ -286,10 +293,7 @@ describe("lisa kit", () => {
 
   test("constellation 1 regenerates no Energy below Constellation 1", () => {
     expect.hasAssertions();
-    const party = createParty([LISA_CHARACTER_ID]);
-    const combatant: Combatant = { ...createLisaCombatant(), constellationCount: 0 };
-    const context = createKitTestContext(combatant, { party });
-    takeOne(LISA_KIT.elementalSkillHolds ?? []).action.onStart?.(context);
+    const { combatant, context, party } = startHold(0);
 
     strikeHoldEnemies(combatant, context, 3);
 

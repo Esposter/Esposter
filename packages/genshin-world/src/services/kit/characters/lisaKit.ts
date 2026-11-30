@@ -22,14 +22,12 @@ const CONDUCTIVE_STACK: EnemyStatus = {
   secondsRemaining: Infinity,
   stacks: 1,
 };
-
 // Measured: gcsim v2.47.2 (MIT) lisa/asc.go, from Ascension 4 each opponent Lightning Rose hits has its DEF decreased
 // By its record's defense reduction for the record's seconds, as the dump's Lisa passive text gives them. Each
 // Discharge refreshes the status rather than stacking it
 const LIGHTNING_ROSE_ASCENSION = 4;
 
 export const LISA_CHARACTER_ID = 10_000_006;
-
 // Measured: gcsim v2.47.2 (MIT) lisa/cons.go. Constellation 6: when Lisa takes the field, each opponent within 5 metres
 // Of her gains three stacks of Conductive, once every 5 seconds
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lisa/cons.go
@@ -44,7 +42,6 @@ const CONSTELLATION_6_STACKS = 3;
 const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_ENERGY = 2;
 const CONSTELLATION_1_MAX_ENERGY = 10;
-
 // Lisa's behaviour: Violet Arc's press gives each enemy it strikes a stack of Conductive, as her charged attack does
 // From Ascension 1, and its hold strikes each enemy at the multiplier and poise of its stacks, consuming them.
 // Lightning Rose is a summon whose discharges land from her body, and from Ascension 4 each discharge lowers the DEF of

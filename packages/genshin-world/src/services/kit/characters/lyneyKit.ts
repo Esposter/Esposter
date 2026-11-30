@@ -16,7 +16,6 @@ export const LYNEY_CHARACTER_ID = 10_000_084;
 const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_STATUS_ID = "lyney-c4-pyro-resistance";
 const ASCENSION_4 = 4;
-
 // The DMG bonus Ascension 4 adds to a strike of his that lands on an enemy affected by Pyro, a Burning enemy included,
 // As gcsim v2.47.2 (MIT) lyney/asc.go gives it: the record's base, and its per-other-Pyro amount up to its cap
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lyney/asc.go
@@ -35,7 +34,6 @@ const getAscension4DamageBonus = (
   const otherPyroCount = Math.max(countDeployedElements(combatant.deployedElements, [Element.Pyro]) - 1, 0);
   return Math.min(damageBonus + otherPyroCount * damageBonusPerOtherPyro, damageBonusCap);
 };
-
 // Lyney's behaviour: the Prop Arrow, the charged attack a full hold takes, and Wondrous Trick: Miracle Parade each cast
 // A Grin-Malkin Hat as they start, a summon where he stands whose Pyrotechnic Strike lands on its own clock as the hat
 // Expires. The tap-released Physical aimed shot and the Pyro shot at a partial hold, Bewildering Lights' Prop Surplus

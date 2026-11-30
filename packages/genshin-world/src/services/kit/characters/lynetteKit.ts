@@ -20,7 +20,6 @@ const SYNERGY_SECONDS = 10;
 const CONSTELLATION_4 = 4;
 
 export const LYNETTE_CHARACTER_ID = 10_000_083;
-
 // Lynette's behaviour: Magic Trick: Astonishing Shift casts the Bogglecat Box ahead of the body, which strikes round
 // Its place on each tick, wherever the body stands. Not built yet: Hold E, its Shadowsign and release strike, which
 // Hold for as long as the press is held, and its aligned attack, whose Surging Blade lands only off a ten-second

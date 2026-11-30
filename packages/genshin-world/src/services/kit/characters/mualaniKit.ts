@@ -4,7 +4,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { createNightsoulBlessingStart } from "#src/services/kit/createNightsoulBlessingStart";
 
 export const MUALANI_CHARACTER_ID = 10_000_102;
-
 // Mualani's behaviour: her skill's press enters the Nightsoul Blessing with its points, which drain ten a second.
 // A press while she is in it leaves the blessing, as gcsim's Skill does.
 // Not built: the blessing's Sharky's Bite, so the press has no hit.

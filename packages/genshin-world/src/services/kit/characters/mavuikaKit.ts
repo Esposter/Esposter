@@ -9,7 +9,6 @@ import { generateKitNightsoulPoints } from "#src/services/kit/effects/generateKi
 export const MAVUIKA_CHARACTER_ID = 10_000_106;
 
 const CONSTELLATION_1 = 1;
-
 // Mavuika's behaviour: her skill's press enters the Nightsoul Blessing with her points at their maximum, and a press
 // While in it refills them, as gcsim's enterNightsoulOrRegenerate does. Not built: the blessing's Ring of Searing
 // Radiance, the drain's pause while her burst lasts and its extra drain on the bike and in the charged attack, Sunfell

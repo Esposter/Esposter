@@ -7,11 +7,8 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
-import {
-  createMizukiKitBehaviour,
-  DREAMDRIFTER_STATUS_ID,
-  MIZUKI_CHARACTER_ID,
-} from "#src/services/kit/characters/mizukiKit";
+import { DREAMDRIFTER_STATUS_ID } from "#src/services/kit/characters/mizuki/constants";
+import { createMizukiKitBehaviour, MIZUKI_CHARACTER_ID } from "#src/services/kit/characters/mizukiKit";
 import { YOIMIYA_CHARACTER_ID } from "#src/services/kit/characters/yoimiyaKit";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -31,10 +28,8 @@ const createMizukiCombatant = (): Combatant => ({
 });
 
 // The summon her skill's press casts, which carries the clouds that have not yet landed or been cancelled
-const readCloudSummon = ({ kitEffectState }: KitContext): KitSummon | undefined => {
-  const summon = kitEffectState.effects.find((effect) => effect.kind === "summon");
-  return summon?.kind === "summon" ? summon : undefined;
-};
+const readCloudSummon = ({ kitEffectState }: KitContext): KitSummon | undefined =>
+  kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
 
 const readCloudFrames = (context: KitContext): number[] =>
   (readCloudSummon(context)?.hits ?? []).map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));

@@ -5,18 +5,12 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
-import { GameDataset } from "#src/models/data/GameDataset";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { kitRecordSchema } from "#src/models/kit/record/KitRecord";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
-import { COMBAT_TALENT_ORDER, TALENT_START_LEVELS } from "#src/services/character/constants";
-import { readCharacterTalentKits } from "#src/services/character/readCharacterTalentKits";
-import { readGameDataEntry } from "#src/services/data/readGameDataEntry";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { buildKit } from "#src/services/kit/buildKit";
 import {
   createNahidaKitBehaviour,
   NAHIDA_CHARACTER_ID,
@@ -24,28 +18,13 @@ import {
 } from "#src/services/kit/characters/nahidaKit";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
-import { readTalentMultipliers } from "#src/services/kit/readTalentMultipliers";
+import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test, vi } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createNahidaKit = async (): Promise<Kit> => {
-  const [record, talentMultiplierMap, characterTalentKits] = await Promise.all([
-    readGameDataEntry(GAME_DATA_LOCAL_BASE_URL, GameDataset.Kits, String(NAHIDA_CHARACTER_ID), kitRecordSchema),
-    readTalentMultipliers(GAME_DATA_LOCAL_BASE_URL, [NAHIDA_CHARACTER_ID]),
-    readCharacterTalentKits(GAME_DATA_LOCAL_BASE_URL),
-  ]);
-  const talentGroupIds = characterTalentKits.find(
-    ({ characterId }) => characterId === NAHIDA_CHARACTER_ID,
-  )?.talentGroupIds;
-  if (!talentGroupIds) throw new Error("Nahida has no talent groups");
-  const talentLevelMap = Object.fromEntries(
-    COMBAT_TALENT_ORDER.map((talent) => [talentGroupIds[talent], TALENT_START_LEVELS[talent]]),
-  );
-  return buildKit(record, talentMultiplierMap, talentLevelMap, createNahidaKitBehaviour);
-};
-const KIT = await createNahidaKit();
+const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NAHIDA_CHARACTER_ID);
 const createCombatant = (characterId: number, element: Element, elementMastery = 0, kit: Kit = KIT): Combatant => ({
   ascension: 0,
   attributes: computeCharacterAttributes([{ attribute: Attribute.ElementalMastery, value: elementMastery }]),
@@ -64,19 +43,16 @@ const getField = (effects: readonly { kind: string }[]) =>
   effects.find((effect): effect is KitField => effect.kind === "field");
 
 describe(createNahidaKitBehaviour, () => {
-  // The kit the four original tests read, the same kit the new ones build
-  const NAHIDA_KIT = KIT;
-
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from her proud skill groups", () => {
     expect.hasAssertions();
     const multipliers = [
-      ...NAHIDA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
-      ...NAHIDA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
-      NAHIDA_KIT.plungeCollision.talentMultiplier,
-      ...NAHIDA_KIT.lowPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
-      ...NAHIDA_KIT.highPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
-      ...NAHIDA_KIT.elementalSkill.hits.map(({ talentMultiplier }) => talentMultiplier),
-      ...(NAHIDA_KIT.elementalSkillHolds ?? []).flatMap(({ action }) =>
+      ...KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
+      ...KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
+      KIT.plungeCollision.talentMultiplier,
+      ...KIT.lowPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
+      ...KIT.highPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
+      ...KIT.elementalSkill.hits.map(({ talentMultiplier }) => talentMultiplier),
+      ...(KIT.elementalSkillHolds ?? []).flatMap(({ action }) =>
         action.hits.map(({ talentMultiplier }) => talentMultiplier),
       ),
     ];
@@ -88,10 +64,10 @@ describe(createNahidaKitBehaviour, () => {
   test("the charged attack costs 50 stamina, her burst costs 50 energy and cools for 13.5 seconds, and her skill cools for 5 seconds", () => {
     expect.hasAssertions();
     expect({
-      burstCooldownSeconds: NAHIDA_KIT.burstCooldownSeconds,
-      burstEnergyCost: NAHIDA_KIT.burstEnergyCost,
-      chargedAttackStamina: NAHIDA_KIT.chargedAttackStamina,
-      skillCooldownSeconds: NAHIDA_KIT.skillCooldownSeconds,
+      burstCooldownSeconds: KIT.burstCooldownSeconds,
+      burstEnergyCost: KIT.burstEnergyCost,
+      chargedAttackStamina: KIT.chargedAttackStamina,
+      skillCooldownSeconds: KIT.skillCooldownSeconds,
     }).toStrictEqual({
       burstCooldownSeconds: 13.5,
       burstEnergyCost: 50,
@@ -103,7 +79,7 @@ describe(createNahidaKitBehaviour, () => {
   test("her four strikes hit at their hitmarks and cancel at their default frames", () => {
     expect.hasAssertions();
     expect(
-      NAHIDA_KIT.normalAttacks.map(({ hits, seconds }) => ({
+      KIT.normalAttacks.map(({ hits, seconds }) => ({
         hitmarkFrames: Math.round((hits[0]?.hitmarkSeconds ?? 0) * 60),
         seconds: Math.round(seconds * 60),
       })),
@@ -117,12 +93,12 @@ describe(createNahidaKitBehaviour, () => {
 
   test("all Schemes to Know's press hits at 13 frames, and its full hold at 332 frames with a six-second cooldown", () => {
     expect.hasAssertions();
-    const hold = NAHIDA_KIT.elementalSkillHolds?.[0];
+    const hold = KIT.elementalSkillHolds?.[0];
     expect({
       holdCooldownSeconds: hold?.cooldownSeconds,
       holdHitmarkFrames: Math.round((hold?.action.hits[0]?.hitmarkSeconds ?? 0) * 60),
       minimumHeldSeconds: hold?.minimumHeldSeconds,
-      pressHitmarkFrames: Math.round((NAHIDA_KIT.elementalSkill.hits[0]?.hitmarkSeconds ?? 0) * 60),
+      pressHitmarkFrames: Math.round((KIT.elementalSkill.hits[0]?.hitmarkSeconds ?? 0) * 60),
     }).toStrictEqual({ holdCooldownSeconds: 6, holdHitmarkFrames: 332, minimumHeldSeconds: 5, pressHitmarkFrames: 13 });
   });
 });

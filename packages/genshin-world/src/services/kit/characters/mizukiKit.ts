@@ -1,6 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
@@ -10,6 +9,8 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { Element } from "#src/models/shared/Element";
+import { checkCanStartAttack } from "#src/services/kit/characters/mizuki/checkCanStartAttack";
+import { DREAMDRIFTER_STATUS_ID } from "#src/services/kit/characters/mizuki/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -18,10 +19,6 @@ import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMu
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
 
 export const MIZUKI_CHARACTER_ID = 10_000_109;
-
-// The Dreamdrifter state her press starts lasts the seconds its record's dreamDrifterBaseDuration gives, as gcsim (MIT)
-// "mizuki/skill.go" gives it, and its id is gcsim's dreamDrifterStateKey
-export const DREAMDRIFTER_STATUS_ID = "dreamdrifter-state";
 // The summon her press casts for its clouds, the name it is found by among the team's effects
 const DREAMDRIFTER_CLOUDS_ID = "dreamdrifter-clouds";
 // Constellation 2's DMG Bonus, for each point of her Elemental Mastery, on a party member's Pyro, Hydro, Cryo or
@@ -35,13 +32,6 @@ const CONSTELLATION_2_ELEMENTS: ReadonlySet<Element> = new Set([
   Element.Hydro,
   Element.Pyro,
 ]);
-
-// While the state lasts she starts no attack, plunge or charged attack, as gcsim's ActionReady allows only her swap,
-// Dash and burst. Each of her attacks and plunges, and the collision her plunge strikes, carries the check as its own
-// Gate
-const checkCanStartAttack = ({ activeCombatant, kitEffectState }: KitContext): boolean =>
-  !checkIsKitStatusActive(kitEffectState.effects, activeCombatant.characterId, DREAMDRIFTER_STATUS_ID);
-
 // The DMG Bonus a party member's strike gets from Constellation 2 while Mizuki is in the state, read as the strike is
 // Priced, Where gcsim refreshes it every half second; the kit reads her live Elemental Mastery instead
 const getConstellation2DamageBonus = (
@@ -58,7 +48,6 @@ const getConstellation2DamageBonus = (
     ? elementalMasteryMultiplier(member, CONSTELLATION_2_DAMAGE_BONUS_PER_ELEMENTAL_MASTERY)
     : 0;
 };
-
 // Mizuki's behaviour: her skill's press enters the Dreamdrifter state for five seconds.
 // A press in it cancels the state, as gcsim's Skill does.
 // While the state lasts its clouds launch at 18 frames and every 45 frames after.
@@ -92,7 +81,6 @@ export const createMizukiKitBehaviour = ({ kit, readHit, readSeconds }: KitRecor
     launchSeconds += cloudHitIntervalSeconds
   )
     cloudHitmarkSeconds.push(launchSeconds + cloudTravelSeconds);
-
   // Ends the state as gcsim's cancel does: the clouds not yet launched stop, and those in flight still land
   const endDreamdrifterState = (kitEffectState: KitEffectState, characterId: number) => {
     removeKitEffects(

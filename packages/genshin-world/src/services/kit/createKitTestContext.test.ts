@@ -61,7 +61,7 @@ export const stepKitSeconds = (context: KitContext, seconds: number) => {
     stepKitEffects(FIXED_STEP_SECONDS, context);
 };
 
-const SPRINT_INPUT: KitInput = {
+export const SPRINT_INPUT: KitInput = {
   height: 0,
   isAttackHeld: false,
   isAttackPressed: false,

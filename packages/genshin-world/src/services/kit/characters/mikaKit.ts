@@ -6,7 +6,6 @@ import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMember
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 
 export const MIKA_CHARACTER_ID = 10_000_080;
-
 // Mika's behaviour: Skyfeather Song's initial heal on the character on the field, which gcsim makes depend on ping and
 // The kit takes at its constant frame. The Rimestar Shard, Eagleplume's heals on each party member's normal attack and
 // The team's ATK SPD bonus are not built, nor are his passives or constellations

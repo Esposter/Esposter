@@ -3,7 +3,6 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
-import type { KitInput } from "#src/models/kit/KitInput";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -14,13 +13,15 @@ import { TransformativeReactionType } from "#src/models/combat/TransformativeRea
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
+import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { MONA_CHARACTER_ID } from "#src/services/kit/characters/monaKit";
+import { OMEN_STATUS_ID } from "#src/services/kit/characters/mona/constants";
+import { createMonaKitBehaviour, MONA_CHARACTER_ID } from "#src/services/kit/characters/monaKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitState } from "#src/services/kit/createKitState";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, SPRINT_INPUT } from "#src/services/kit/createKitTestContext.test";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
@@ -31,7 +32,7 @@ import { strikeEnemy } from "#src/services/kit/strikeEnemy";
 import { createParty } from "#src/services/party/createParty";
 import { createPartyMember } from "#src/services/party/createPartyMember";
 import { takeOne } from "@esposter/shared";
-import { createStamina, LocomotionState, STAMINA_MAX } from "genshin-engine";
+import { createStamina, STAMINA_MAX } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
@@ -55,7 +56,7 @@ const createMonaCombatant = (): Combatant => ({
 
 const createOmenedEnemy = (): Enemy => ({
   ...createSturdyEnemy(),
-  statuses: [{ damageTakenBonus: 0, id: "mona-omen", secondsRemaining: 10 }],
+  statuses: [{ damageTakenBonus: 0, id: OMEN_STATUS_ID, secondsRemaining: 10 }],
 });
 
 // The Electro-Charged DMG bonus the party reads for a reaction of another member's, with Mona on the team
@@ -81,19 +82,10 @@ const createConstellation6Fixture = (constellationCount = 6) => {
   const partyMember = createPartyMember();
   const stamina = createStamina(STAMINA_MAX);
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  const sprint: KitInput = {
-    height: 0,
-    isAttackHeld: false,
-    isAttackPressed: false,
-    isBurstPressed: false,
-    isSkillHeld: false,
-    isSkillPressed: false,
-    locomotionState: LocomotionState.Sprint,
-  };
   const sprintFor = (seconds: number) => {
     for (let step = 0; step < Math.round(seconds * 60); step++) {
-      stepKit(kitState, MONA_KIT, sprint, partyMember, stamina, 1 / 60, [], context);
-      stepKitEffects(1 / 60, context);
+      stepKit(kitState, MONA_KIT, SPRINT_INPUT, partyMember, stamina, FIXED_STEP_SECONDS, [], context);
+      stepKitEffects(FIXED_STEP_SECONDS, context);
     }
   };
   const waitFor = (seconds: number) => stepKitTestEffects(seconds, context);
@@ -112,7 +104,28 @@ const createConstellation6Fixture = (constellationCount = 6) => {
   return { getBonus, landChargedAttack, sprintFor, waitFor };
 };
 
-describe("mona kit", () => {
+// The context of a team holding Mona and the other member, with the given combatant on the field
+const createTeamContext = (mona: Combatant, other: Combatant, activeCombatant = mona) =>
+  createKitTestContext(activeCombatant, {
+    characterIdCombatantMap: new Map([
+      [MONA_CHARACTER_ID, mona],
+      [other.characterId, other],
+    ]),
+    kitEffectState: { effects: [] },
+    party: createParty([MONA_CHARACTER_ID, other.characterId]),
+  });
+// Mona's context after 2.17 seconds of sprint at the fixed step, past the first 2 seconds, at the given ascension
+const createSprintedContext = (ascension: number) => {
+  const context = createKitTestContext({ ...createMonaCombatant(), ascension });
+  const kitState = createKitState();
+  const partyMember = createPartyMember();
+  const stamina = createStamina(STAMINA_MAX);
+  for (let step = 0; step < 130; step++)
+    stepKit(kitState, MONA_KIT, SPRINT_INPUT, partyMember, stamina, FIXED_STEP_SECONDS, [], context);
+  return context;
+};
+
+describe(createMonaKitBehaviour, () => {
   const OTHER_CHARACTER_ID = 10_000_052;
   const HEXEREI_CHARACTER_ID = 10_000_029;
   const kitBody = createKitBody({ x: 0, z: 0 });
@@ -186,10 +199,16 @@ describe("mona kit", () => {
       takeOne(MONA_KIT.lowPlunge.hits).talentMultiplier,
       takeOne(MONA_KIT.highPlunge.hits).talentMultiplier,
     ];
-    const expectedMultipliers = [0.376, 0.36, 0.448, 0.5616, 1.4972, 0.5683, 1.1363, 1.4193];
-    expect(multipliers).toHaveLength(expectedMultipliers.length);
-    for (const [index, expectedMultiplier] of expectedMultipliers.entries())
-      expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
+    expect(multipliers).toStrictEqual([
+      expect.closeTo(0.376, 2),
+      expect.closeTo(0.36, 2),
+      expect.closeTo(0.448, 2),
+      expect.closeTo(0.5616, 2),
+      expect.closeTo(1.4972, 2),
+      expect.closeTo(0.5683, 2),
+      expect.closeTo(1.1363, 2),
+      expect.closeTo(1.4193, 2),
+    ]);
   });
 
   test("its Mirror Reflection lands four ticks and then its explosion, and ends with the explosion", () => {
@@ -219,28 +238,8 @@ describe("mona kit", () => {
 
   test("ascension 1 casts a phantom for every 2 seconds of sprint, which explodes at half of Mirror Reflection's", () => {
     expect.hasAssertions();
-    const sprint: KitInput = {
-      height: 0,
-      isAttackHeld: false,
-      isAttackPressed: false,
-      isBurstPressed: false,
-      isSkillHeld: false,
-      isSkillPressed: false,
-      locomotionState: LocomotionState.Sprint,
-    };
-    const sprintFor = (ascension: number) => {
-      const context = createKitTestContext({ ...createMonaCombatant(), ascension });
-      const kitState = createKitState();
-      const partyMember = createPartyMember();
-      const stamina = createStamina(STAMINA_MAX);
-      // 2.17 seconds of sprint at the fixed step, past the first 2 seconds
-      for (let step = 0; step < 130; step++)
-        stepKit(kitState, MONA_KIT, sprint, partyMember, stamina, 1 / 60, [], context);
-      return context;
-    };
-
-    expect(sprintFor(0).kitEffectState.effects).toStrictEqual([]);
-    const context = sprintFor(1);
+    expect(createSprintedContext(0).kitEffectState.effects).toStrictEqual([]);
+    const context = createSprintedContext(1);
     expect(context.kitEffectState.effects.map(({ kind }) => kind)).toStrictEqual(["summon"]);
 
     // The phantom's explosion lands once its 2 seconds run out, at 0.5 of the explosion's multiplier of 1.328
@@ -271,7 +270,7 @@ describe("mona kit", () => {
     strikeKitBubble(kitEffectState, enemy, combatant, poiseHit);
 
     // The Omen's 4 seconds and 42% DMG taken, from the burst at index 3 and 9 of the burst group
-    expect(enemy.statuses).toStrictEqual([{ damageTakenBonus: 0.42, id: "mona-omen", secondsRemaining: 4 }]);
+    expect(enemy.statuses).toStrictEqual([{ damageTakenBonus: 0.42, id: OMEN_STATUS_ID, secondsRemaining: 4 }]);
     const strikes = stepKitTestEffects(0.5, createKitTestContext(combatant, { kitEffectState }));
     expect(strikes.map(({ target }) => target)).toStrictEqual([enemy]);
     expect(strikes.map(({ hit }) => hit.talentMultiplier)).toStrictEqual([expect.closeTo(4.424, 3)]);
@@ -344,15 +343,7 @@ describe("mona kit", () => {
     expect.hasAssertions();
     const mona = { ...createMonaCombatant(), constellationCount: 1 };
     const other = createOther();
-    const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(mona, {
-      characterIdCombatantMap: new Map([
-        [MONA_CHARACTER_ID, mona],
-        [OTHER_CHARACTER_ID, other],
-      ]),
-      kitEffectState,
-      party: createParty([MONA_CHARACTER_ID, OTHER_CHARACTER_ID]),
-    });
+    const context = createTeamContext(mona, other);
     const readBonus = (reactionType: ReactionType) =>
       MONA_KIT.getPartyReactionBonus?.(
         mona,
@@ -385,14 +376,7 @@ describe("mona kit", () => {
     const other = createOther();
     const readAfterHit = (constellationCount: number, enemy: Enemy) => {
       const mona = { ...createMonaCombatant(), constellationCount };
-      const context = createKitTestContext(mona, {
-        characterIdCombatantMap: new Map([
-          [MONA_CHARACTER_ID, mona],
-          [OTHER_CHARACTER_ID, other],
-        ]),
-        kitEffectState: { effects: [] },
-        party: createParty([MONA_CHARACTER_ID, OTHER_CHARACTER_ID]),
-      });
+      const context = createTeamContext(mona, other);
       MONA_KIT.onKitEvent?.(
         { element: Element.Electro, enemy, kind: KitEventKind.EnemyHit, striker: other },
         context,
@@ -412,14 +396,7 @@ describe("mona kit", () => {
     const mona = { ...createMonaCombatant(), constellationCount: 1 };
     const readWithActive = (active: Combatant, teamMemberId: number) => {
       const other = createOther(teamMemberId);
-      const context = createKitTestContext(active, {
-        characterIdCombatantMap: new Map([
-          [MONA_CHARACTER_ID, mona],
-          [teamMemberId, other],
-        ]),
-        kitEffectState: { effects: [] },
-        party: createParty([MONA_CHARACTER_ID, teamMemberId]),
-      });
+      const context = createTeamContext(mona, other, active);
       MONA_KIT.onKitEvent?.(
         { element: Element.Electro, enemy: createOmenedEnemy(), kind: KitEventKind.EnemyHit, striker: other },
         context,
@@ -439,15 +416,7 @@ describe("mona kit", () => {
     expect.hasAssertions();
     const mona = { ...createMonaCombatant(), constellationCount: 1 };
     const other = createOther();
-    const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(mona, {
-      characterIdCombatantMap: new Map([
-        [MONA_CHARACTER_ID, mona],
-        [OTHER_CHARACTER_ID, other],
-      ]),
-      kitEffectState,
-      party: createParty([MONA_CHARACTER_ID, OTHER_CHARACTER_ID]),
-    });
+    const context = createTeamContext(mona, other);
     const readBonus = (element: Element) =>
       MONA_KIT.getPartyReactionBonus?.(
         mona,
