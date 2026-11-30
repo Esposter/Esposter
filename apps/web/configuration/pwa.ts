@@ -16,7 +16,10 @@ export const pwa: NonNullable<NuxtConfig["pwa"]> = {
   // Engine loads its files by URL when it opens, so they are left out of the list (`vite.ts` names them there)
   buildSW: {
     globIgnores: [`_nuxt/${ENGINE_ASSETS_DIRECTORY}/**`],
+    // The worker bundles the shared clock and the permission bitfield, whose BigInt literals Vite PWA's classic default
+    // Target (chrome56, safari11, firefox60) cannot hold, so ES2020 is the lowest target for it
     swSrc: fileURLToPath(new URL("../service-worker/sw.ts", import.meta.url)),
+    target: "es2020",
   },
   manifest: {
     background_color: manifestPalette[UiToken.Background],
