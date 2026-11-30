@@ -12,12 +12,6 @@ import {
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 
-// Diluc's behaviour: Dawn infuses his attacks with Pyro, lengthened and joined by a Pyro DMG Bonus from Ascension 4,
-// And launches its phoenix at the slash, a summon a metre ahead of him that travels forward, strikes on each of its
-// Ticks and explodes at the end of its path
-// Constellation 2 is built for a hit on Diluc that costs him HP, an enemy's strike, a drown or a wildlife's charge, and
-// For an enemy's strike on him that a shield takes, whoever owns the shield, as gcsim's OnPlayerHit fires on a
-// Shielded hit. The damageless hits of his teammates are not built
 // Constellation 4 reads each press against the one before it. The status a press leaves runs two seconds, so a press
 // That finds it running came within two seconds of the last one. A follow-up that does not is the one the bonus lands
 // On, and its status carries the bonus for the same two seconds. Constellation 6 arms the next two normal attacks on

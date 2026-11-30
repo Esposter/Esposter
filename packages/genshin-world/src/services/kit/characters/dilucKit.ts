@@ -7,7 +7,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
 import { addSearingEmberStack } from "#src/services/kit/characters/diluc/addSearingEmberStack";
 import { checkIsConstellation6Buffed } from "#src/services/kit/characters/diluc/checkIsConstellation6Buffed";
-import { CONSTELLATION_6 } from "#src/services/kit/characters/diluc/constants";
+import { CONSTELLATION_6, CONSTELLATION_6_BONUS } from "#src/services/kit/characters/diluc/constants";
 import { createNormalAttackStart } from "#src/services/kit/characters/diluc/createNormalAttackStart";
 import { createSearingOnslaughtPress } from "#src/services/kit/characters/diluc/createSearingOnslaughtPress";
 import { getConstellation4DamageBonus } from "#src/services/kit/characters/diluc/getConstellation4DamageBonus";
@@ -35,8 +35,6 @@ const DAWN_METRES_PER_SECOND = 14;
 const DAWN_TICK_COUNT = 8;
 const DAWN_EXPLOSION_SECONDS = 1.7;
 
-const CONSTELLATION_6_BONUS = 0.3;
-
 export const DILUC_CHARACTER_ID = 10_000_016;
 // Constellation 1, Conviction: Diluc's strikes deal 15% more DMG to an enemy whose HP is above half, as the wiki's
 // Constellation page gives it
@@ -48,6 +46,9 @@ const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_INTERVAL_SECONDS = 1.5;
 const CONSTELLATION_2_INTERVAL_STATUS_ID = "diluc-constellation-2-interval";
 
+// Diluc's behaviour: Dawn infuses his attacks with Pyro, lengthened and joined by a Pyro DMG Bonus from Ascension 4,
+// And launches its phoenix at the slash, a summon a metre ahead of him that travels forward, strikes on each of its
+// Ticks and explodes at the end of its path
 export const createDilucKitBehaviour = ({
   kit,
   readArea,

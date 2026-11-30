@@ -13,6 +13,7 @@ export const CONSTELLATION_4_STATUS_ID = "diluc-constellation-4-press";
 export const CONSTELLATION_6 = 6;
 export const CONSTELLATION_6_SECONDS = 6;
 export const CONSTELLATION_6_ATTACKS = 2;
+export const CONSTELLATION_6_BONUS = 0.3;
 export const CONSTELLATION_6_ARMED_STATUS_ID = "diluc-constellation-6-armed";
 export const CONSTELLATION_6_ATTACK_STATUS_ID = "diluc-constellation-6-attack";
 
