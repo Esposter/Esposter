@@ -1,6 +1,7 @@
 import type { ItemEntityType } from "@esposter/shared";
 
 import { AppNotificationType } from "#src/models/notification/AppNotificationType";
+import { userIdSchema } from "#src/models/shared/UserId";
 import { z } from "zod";
 
 export interface TodoReminderNotificationData extends ItemEntityType<typeof AppNotificationType.TodoReminder> {
@@ -10,8 +11,8 @@ export interface TodoReminderNotificationData extends ItemEntityType<typeof AppN
 }
 
 export const todoReminderNotificationDataSchema = z.object({
+  ...userIdSchema.shape,
   itemName: z.string(),
   resourceId: z.string(),
   type: z.literal(AppNotificationType.TodoReminder).readonly(),
-  userId: z.string(),
 }) satisfies z.ZodType<TodoReminderNotificationData>;

@@ -1,6 +1,8 @@
 import type { ItemEntityType } from "@esposter/shared";
 
 import { AppNotificationType } from "#src/models/notification/AppNotificationType";
+import { sessionIdSchema } from "#src/models/shared/SessionId";
+import { userIdSchema } from "#src/models/shared/UserId";
 import { z } from "zod";
 
 // The one notification whose copy is composed by its publisher rather than resolved at delivery. A resource
@@ -20,10 +22,10 @@ export interface ResourceOperationNotificationData extends ItemEntityType<
 }
 
 export const resourceOperationNotificationDataSchema = z.object({
+  ...userIdSchema.shape,
   body: z.string().optional(),
-  excludedSessionId: z.string().optional(),
+  excludedSessionId: sessionIdSchema.shape.sessionId.optional(),
   path: z.string(),
   title: z.string(),
   type: z.literal(AppNotificationType.ResourceOperation).readonly(),
-  userId: z.string(),
 }) satisfies z.ZodType<ResourceOperationNotificationData>;
