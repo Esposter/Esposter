@@ -4,6 +4,7 @@ import type { VueWrapper } from "@vue/test-utils";
 import type { Mock } from "vitest";
 
 import ImageStudio from "#src/components/ImageStudio/Index.vue";
+import { useAlertStore } from "#src/store/alert";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -163,6 +164,24 @@ describe("imageStudio", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  test("a model that fails to load says why", async () => {
+    expect.hasAssertions();
+
+    // Every file is held, so the page loads the model without downloading it, and the load rejects
+    load.mockRejectedValueOnce(new Error(" "));
+    await Promise.all(
+      [urlOf("decoder.onnx"), urlOf("denoiser.onnx"), urlOf("textEncoder.onnx"), urlOf("tokenizer.json")].map((url) =>
+        cache.put(url, new Response()),
+      ),
+    );
+    await mountImageStudio();
+
+    const alertStore = useAlertStore();
+    const { alerts } = storeToRefs(alertStore);
+
+    expect(alerts.value.map(({ text, type }) => ({ text, type }))).toStrictEqual([{ text: " ", type: "error" }]);
+  });
+
   test("the confirmation dialog states the download's cost", async () => {
     expect.hasAssertions();
 
@@ -229,9 +248,7 @@ describe("imageStudio", () => {
       urlOf("textEncoder.onnx"),
       urlOf("tokenizer.json"),
     ]);
-    await Promise.all(
-      [urlOf("decoder.onnx"), urlOf("denoiser.onnx")].map((url) => cache.put(url, new Response("held"))),
-    );
+    await Promise.all([urlOf("decoder.onnx"), urlOf("denoiser.onnx")].map((url) => cache.put(url, new Response())));
     const component = await mountImageStudio();
     await startDownload(component);
 

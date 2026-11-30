@@ -7,6 +7,7 @@ import { imageStudioLock } from "#src/services/imageStudio/imageStudioLock";
 import { readFreeStorageBytes } from "#src/services/imageStudio/readFreeStorageBytes";
 import { readImageStudioPlan } from "#src/services/imageStudio/readImageStudioPlan";
 import { readImageStudioSessionFiles } from "#src/services/imageStudio/readImageStudioSessionFiles";
+import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { getResultAsync } from "@esposter/shared";
 import { getHostedAssetPreloadSet, HostedAssetPreloadStatus, useHostedAssetsPreload } from "hosted-assets";
 
@@ -33,14 +34,14 @@ const { downloadProgress, preload, status } = useHostedAssetsPreload(
     if (sessionFiles)
       getResultAsync(() => getImageStudioClient().load(sessionFiles)).match(() => {
         isModelLoaded.value = true;
-      }, console.error);
+      }, createErrorAlert);
   },
 );
 
 const refreshPlan = () =>
   getResultAsync(() => readImageStudioPlan(preloadSet)).match((plan) => {
     pendingBytes.value = plan.pendingBytes;
-  }, console.error);
+  }, createErrorAlert);
 
 const download = async () => {
   isConfirmOpen.value = false;
@@ -70,8 +71,8 @@ onMounted(async () => {
   isWebGpuSupported.value = await checkWebGpuSupport();
   if (!isWebGpuSupported.value) return;
 
-  await refreshPlan();
-  freeBytes.value = await readFreeStorageBytes();
+  const [, storageBytes] = await Promise.all([refreshPlan(), readFreeStorageBytes()]);
+  freeBytes.value = storageBytes;
   // A visit that holds every file loads the model from the cache, which fetches nothing
   if (pendingBytes.value === 0 && sessionFiles) await preload();
 });

@@ -3,6 +3,7 @@ import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { UiDialogSize } from "#src/models/ui/UiDialogSize";
 import { formatBytes } from "#src/services/imageStudio/formatBytes";
+import { pluralize } from "@esposter/shared";
 
 interface Props {
   // The room left on this device; a browser that gives no estimate reads as unbounded, so the download is not blocked
@@ -28,7 +29,7 @@ const hasRoom = computed(() => freeBytes >= pendingBytes);
     title="Download the image model?"
   >
     <p>
-      {{ formatBytes(pendingBytes) }} to download, about {{ minutes }} {{ minutes === 1 ? "minute" : "minutes" }} at your
+      {{ formatBytes(pendingBytes) }} to download, about {{ minutes }} {{ pluralize("minute", minutes) }} at your
       connection's speed. It stays on this device, so a later visit loads it without downloading it again.
     </p>
     <UiAlert v-if="!hasRoom" status="error">
