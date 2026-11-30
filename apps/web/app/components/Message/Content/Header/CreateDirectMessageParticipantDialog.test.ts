@@ -2,6 +2,7 @@
 import type { CreateDirectMessageParticipantsInput } from "#shared/models/db/room/CreateDirectMessageParticipantsInput";
 
 import MessageContentHeaderCreateDirectMessageParticipantDialog from "#src/components/Message/Content/Header/CreateDirectMessageParticipantDialog.vue";
+import MessageModelRoomDirectMessageFriendPicker from "#src/components/Message/Model/Room/DirectMessage/FriendPicker.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createFriend } from "#src/services/message/user/createFriend.test";
 import { createUser } from "#src/services/message/user/createUser.test";
@@ -13,6 +14,17 @@ import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test } from "vitest";
+
+// Mounts the dialog over a room, picks the first friend the picker offers, and submits the add
+const submitAdd = async (roomId: string) => {
+  const component = await mountSuspended(MessageContentHeaderCreateDirectMessageParticipantDialog, {
+    attachTo: document.body,
+    props: { modelValue: true, roomId },
+  });
+  await takeOne(component.findAll('[role="option"]'), 0).trigger("click");
+  await component.get('button[type="submit"]').trigger("click");
+  return component;
+};
 
 describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -44,12 +56,7 @@ describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
       return [];
     });
     const roomId = v7();
-    const component = await mountSuspended(MessageContentHeaderCreateDirectMessageParticipantDialog, {
-      attachTo: document.body,
-      props: { modelValue: true, roomId },
-    });
-    await takeOne(component.findAll('[role="option"]'), 0).trigger("click");
-    await component.get('button[type="submit"]').trigger("click");
+    await submitAdd(roomId);
     const sentInput = await requestedInput;
     await flushPromises();
 
@@ -64,12 +71,7 @@ describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
       onRequested();
       throw TEST_TRPC_ERROR;
     });
-    const component = await mountSuspended(MessageContentHeaderCreateDirectMessageParticipantDialog, {
-      attachTo: document.body,
-      props: { modelValue: true, roomId: v7() },
-    });
-    await takeOne(component.findAll('[role="option"]'), 0).trigger("click");
-    await component.get('button[type="submit"]').trigger("click");
+    const component = await submitAdd(v7());
     await requested;
     await flushPromises();
 
@@ -94,5 +96,8 @@ describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
     const component = await submitRefusedAdd();
 
     expect(component.emitted("update:modelValue")).toBeUndefined();
+    expect(component.findComponent(MessageModelRoomDirectMessageFriendPicker).props("modelValue")).toStrictEqual([
+      friend.id,
+    ]);
   });
 });

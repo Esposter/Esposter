@@ -11,7 +11,7 @@ import { useCallStore } from "#src/store/message/room/call/index";
 import { useRoomStore } from "#src/store/message/room/index";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { useMessageLayoutStore } from "#src/store/message/ui/layout";
-import { NotificationType } from "@esposter/db-schema";
+import { NotificationType, NotificationTypes } from "@esposter/db-schema";
 
 interface Props {
   isToolsInHeader: boolean;
@@ -69,7 +69,7 @@ const items = computed<Item[]>(() => [
     onClick: () => openRightDrawer(RightDrawer.Pinned),
     title: "Pinned Messages",
   },
-  ...Object.values(NotificationType).map<Item>((type, index) => ({
+  ...NotificationTypes.map<Item>((type, index) => ({
     isGroupStart: index === 0,
     isSelected: type === (myUserToRoom.value?.notificationType ?? NotificationType.DirectMessage),
     meaning: NotificationTypeMeaningMap[type],

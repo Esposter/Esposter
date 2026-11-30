@@ -12,7 +12,7 @@ import { createUserToRoom } from "#src/services/message/room/createUserToRoom.te
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { setRouteId } from "#src/util/router/setRouteId.test";
-import { NotificationType } from "@esposter/db-schema";
+import { NotificationType, NotificationTypes } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -30,7 +30,7 @@ describe("messageContentHeaderOverflowMenu", () => {
 
     expect(items.map(({ title }) => title)).toStrictEqual([
       "Pinned Messages",
-      ...Object.values(NotificationType).map((type) => NotificationTypeLabelMap[type]),
+      ...NotificationTypes.map((type) => NotificationTypeLabelMap[type]),
     ]);
   });
 
@@ -46,7 +46,7 @@ describe("messageContentHeaderOverflowMenu", () => {
       { isChecked: false, isGroupStart: undefined, title: RightDrawerToggleMap[RightDrawer.Search].title },
       { isChecked: false, isGroupStart: undefined, title: RightDrawerToggleMap[RightDrawer.Member].title },
       { isChecked: undefined, isGroupStart: true, title: "Pinned Messages" },
-      ...Object.values(NotificationType).map((type, index) => ({
+      ...NotificationTypes.map((type, index) => ({
         isChecked: undefined,
         isGroupStart: index === 0,
         title: NotificationTypeLabelMap[type],

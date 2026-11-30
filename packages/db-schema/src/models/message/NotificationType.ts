@@ -4,3 +4,4 @@ export const NotificationType = { All: "All", DirectMessage: "DirectMessage", Ne
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType];
 
 export const notificationTypeSchema = z.enum(NotificationType) satisfies z.ZodType<NotificationType>;
+export const NotificationTypes = Object.values(NotificationType);
