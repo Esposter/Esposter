@@ -1,22 +1,14 @@
 import type { ChangedCondition } from "#src/models/realtime/ChangedCondition";
-import type { ReferencingColumn } from "#src/models/realtime/ReferencingColumn";
-import type { ReferencingKey } from "#src/models/realtime/ReferencingKey";
+import type { IncomingKey } from "#src/models/realtime/IncomingKey";
 import type { Database } from "@esposter/db-schema";
 import type { SQL, Table } from "drizzle-orm";
 
+import { getClosureCondition } from "#src/services/realtime/getClosureCondition";
+import { getKeyCondition } from "#src/services/realtime/getKeyCondition";
 import { tableNameReferencingKeysMap } from "#src/services/realtime/tableNameReferencingKeysMap";
 import { walkCascade } from "#src/services/realtime/walkCascade";
 import { getOrCreate, takeOne } from "@esposter/shared";
 import { getTableName, or, sql } from "drizzle-orm";
-
-// A cascading key from a table a delete removes rows from, into the table that holds it
-interface IncomingKey {
-  key: ReferencingKey;
-  parent: Table;
-}
-
-// The condition a table's rows must meet to be removed by a delete, or undefined when none of them is
-type RemovalCondition = SQL | undefined;
 
 // The condition over each table a delete removes rows from, as a subquery over the delete's own WHERE and its parents'
 // Conditions. A child's rows are those whose key holds a referenced value of a removed parent row, so a condition reads
@@ -38,9 +30,10 @@ export const getRemovalConditions = (database: Database, table: Table, where: SQ
         getOrCreate(tableNameChangedKeysMap, getTableName(key.table), () => []).push({ key, parent });
     }
 
-  const tableNameRemovalConditionMap = new Map<string, RemovalCondition>();
+  const tableNameRemovalConditionMap = new Map<string, SQL | undefined>();
   const visiting = new Set<string>();
-  const conditionOf = (target: Table): RemovalCondition => {
+  // The condition a table's rows must meet to be removed by a delete, or undefined when none of them is
+  const conditionOf = (target: Table): SQL | undefined => {
     const name = getTableName(target);
     if (tableNameRemovalConditionMap.has(name)) return tableNameRemovalConditionMap.get(name);
     if (visiting.has(name)) return undefined;
@@ -69,58 +62,3 @@ export const getRemovalConditions = (database: Database, table: Table, where: SQ
   }));
   return { changedConditions, conditionOf, removedTables };
 };
-
-// The rows of a child table whose key columns hold the referenced columns of a removed parent row
-const getKeyCondition = (
-  database: Database,
-  key: ReferencingKey,
-  parent: Table,
-  parentCondition: RemovalCondition,
-): RemovalCondition => {
-  if (parentCondition === undefined) return undefined;
-  const parentKeys = database.select(getReferencedFields(key.columns)).from(parent).where(parentCondition);
-  return sql`(${sql.join(getChildColumns(key.columns), sql`, `)}) in ${parentKeys}`;
-};
-
-// The rows of a self-referencing table: the seed's rows, and every row whose self-reference names a row already in the
-// Closure, which is the recursive subquery that names the removed rows of a reply tree at any depth
-const getClosureCondition = (
-  database: Database,
-  table: Table,
-  key: ReferencingKey,
-  seed: RemovalCondition,
-): RemovalCondition => {
-  if (seed === undefined) return undefined;
-  const removedKeys = sql.join(
-    key.columns.map((_column, index) => sql.raw(getRemovedKeyName(index))),
-    sql`, `,
-  );
-  const seedKeys = database.select(getReferencedFields(key.columns)).from(table).where(seed);
-  const closure = sql.join(
-    [
-      sql`with recursive closure(${removedKeys}) as (`,
-      seedKeys.getSQL(),
-      sql` union select `,
-      sql.join(getParentColumns(key.columns), sql`, `),
-      sql` from ${table} inner join closure on `,
-      sql.join(
-        key.columns.map(({ childColumn }, index) => sql`${childColumn} = closure.${sql.raw(getRemovedKeyName(index))}`),
-        sql` and `,
-      ),
-      sql`) select ${removedKeys} from closure`,
-    ],
-    sql``,
-  );
-  return sql`(${sql.join(getParentColumns(key.columns), sql`, `)}) in (${closure})`;
-};
-
-const getChildColumns = (columns: ReferencingColumn[]) => columns.map(({ childColumn }) => childColumn);
-
-const getParentColumns = (columns: ReferencingColumn[]) => columns.map(({ referencedColumn }) => referencedColumn);
-
-// The name a removed row's referenced value takes, by its position in a self-reference's key
-const getRemovedKeyName = (index: number) => `removedKey${index}`;
-
-// The referenced columns a subquery selects, each under the name its position takes
-const getReferencedFields = (columns: ReferencingColumn[]) =>
-  Object.fromEntries(columns.map(({ referencedColumn }, index) => [getRemovedKeyName(index), referencedColumn]));

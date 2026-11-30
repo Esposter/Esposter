@@ -1,11 +1,12 @@
 import type { Recorder } from "#src/models/realtime/Recorder";
 import type { Database } from "@esposter/db-schema";
 
+import { answerReturned } from "#src/services/realtime/answerReturned";
 import { batchStatements } from "#src/services/realtime/batchStatements";
 import { checkIsStatement } from "#src/services/realtime/checkIsStatement";
 import { getBeforeReads } from "#src/services/realtime/getBeforeReads";
 import { getBeforeRows } from "#src/services/realtime/getBeforeRows";
-import { answerReturned, widenUnreturnedWrite } from "#src/services/realtime/widenReturning";
+import { widenUnreturnedWrite } from "#src/services/realtime/widenUnreturnedWrite";
 import { noop } from "@esposter/shared";
 
 // `batch` runs the statements it is handed without awaiting them, so each one is recorded when the batch is made. A

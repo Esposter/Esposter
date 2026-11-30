@@ -1,47 +1,15 @@
-import type { RecordedRows } from "#src/models/realtime/RecordedRows";
 import type { Recorder } from "#src/models/realtime/Recorder";
-import type { BeforeRead } from "#src/services/realtime/getBeforeReads";
 import type { SQLWrapper } from "drizzle-orm";
 
-import { batchStatements } from "#src/services/realtime/batchStatements";
+import { answerReturned, statementAnswerMap } from "#src/services/realtime/answerReturned";
 import { checkIsStatement } from "#src/services/realtime/checkIsStatement";
+import { SYNC_EXECUTE_METHODS } from "#src/services/realtime/constants";
 import { getBeforeReads } from "#src/services/realtime/getBeforeReads";
-import { getBeforeRows } from "#src/services/realtime/getBeforeRows";
 import { getWriteTable } from "#src/services/realtime/getWriteTable";
-import {
-  answerReturned,
-  statementAnswerMap,
-  widenReturning,
-  widenUnreturnedWrite,
-} from "#src/services/realtime/widenReturning";
+import { runStatement } from "#src/services/realtime/runStatement";
+import { widenReturning } from "#src/services/realtime/widenReturning";
+import { widenUnreturnedWrite } from "#src/services/realtime/widenUnreturnedWrite";
 import { checkIsRecord, getResultAsync } from "@esposter/shared";
-
-// A write that asks for no RETURNING is widened to name its rows, and it runs through `run`, the method its
-// Caller awaited. Whatever holds that method holds the write too. D1's `run` answers the rows a RETURNING statement
-// Names as `results`
-const runWidenedWrite = async (statement: PromiseLike<unknown> & SQLWrapper): Promise<unknown> => {
-  const run: unknown = await Reflect.apply(Reflect.get(statement, "run", statement), statement, []);
-  return checkIsRecord(run) ? run.results : undefined;
-};
-
-// Runs a statement with the reads it needs before it, and returns what it resolved to with the rows of those reads. The
-// Statement awaited alone is run as it is, so its own `then` runs it
-const runStatement = async (
-  recorder: Recorder,
-  executed: ReturnType<typeof widenUnreturnedWrite>,
-  reads: BeforeRead[],
-): Promise<{ before: RecordedRows[]; result: unknown }> => {
-  if (reads.length === 0)
-    return {
-      before: [],
-      result: executed.answer ? await runWidenedWrite(executed.statement) : await executed.statement,
-    };
-  const results = await batchStatements(recorder.database, [...reads.map(({ select }) => select), executed.statement]);
-  return { before: getBeforeRows(reads, results, 0), result: results[reads.length] };
-};
-
-// The methods a synchronous statement runs by: a query's rows (`all`, `get`) or its write (`run`)
-const SYNC_EXECUTE_METHODS = new Set(["all", "get", "run"]);
 
 // A query that records itself when it is awaited. `then` is where a query runs from, so the record is made there, and
 // The rows it resolves to are handed to the record before the awaiting caller sees them. A write that needs reads
