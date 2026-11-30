@@ -3,6 +3,7 @@ import type { Context } from "#server/trpc/context";
 import type { StorageBucket, UserInAuth } from "@esposter/db-schema";
 
 import { epochMsSql } from "#server/services/db/epochMsSql";
+import { excluded } from "#server/services/db/excluded";
 import { getForbiddenError } from "#server/trpc/guards/getForbiddenError";
 import { getNotFoundError } from "#server/trpc/guards/getNotFoundError";
 import {
@@ -102,8 +103,8 @@ export const reserveStorageBytes = async (
       // The create notification corrects the counter by the difference and a release hands back what the row holds
       .onConflictDoUpdate({
         set: {
-          declaredBytes: sql`excluded.${sql.identifier(storageLedgerInStorage.declaredBytes.name)}`,
-          expiresAt: sql`excluded.${sql.identifier(storageLedgerInStorage.expiresAt.name)}`,
+          declaredBytes: excluded(storageLedgerInStorage.declaredBytes),
+          expiresAt: excluded(storageLedgerInStorage.expiresAt),
           reconciledAt: null,
         },
         target: [storageLedgerInStorage.storageBucket, storageLedgerInStorage.blobName],

@@ -1,4 +1,4 @@
-import { excluded } from "#server/services/room/excluded";
+import { excluded } from "#server/services/db/excluded";
 import { getScopeKeys } from "@esposter/db";
 import { usersToRoomsInMessage } from "@esposter/db-schema";
 import { getTableColumns, isNotNull } from "drizzle-orm";

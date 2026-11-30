@@ -35,6 +35,7 @@ import { readRolesInputSchema } from "#shared/models/db/role/ReadRolesInput";
 import { updateRoleInputSchema } from "#shared/models/db/role/UpdateRoleInput";
 import { upsertMemberPermissionOverrideInputSchema } from "#shared/models/db/role/UpsertMemberPermissionOverrideInput";
 import { checkIsRoomOwner } from "#shared/services/room/rbac/checkIsRoomOwner";
+import { NO_ROLE_POSITION } from "#shared/services/room/rbac/constants";
 import { getPermissionsByRoomId, inJsonArray } from "@esposter/db";
 import {
   DatabaseEntityType,
@@ -221,7 +222,7 @@ export const roleRouter = router({
         ),
         permissions: permissionsMap.get(roomId) ?? 0n,
         roomId,
-        topRolePosition: topRolePositionMap.get(roomId) ?? -1,
+        topRolePosition: topRolePositionMap.get(roomId) ?? NO_ROLE_POSITION,
       }));
     }),
   // Tombstoned roles come back too, so a client holding a role learns its deletion from the read

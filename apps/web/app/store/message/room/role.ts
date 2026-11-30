@@ -17,6 +17,7 @@ import type {
 import type { Except } from "type-fest";
 
 import { checkIsManageable as baseCheckIsManageable } from "#shared/services/room/rbac/checkIsManageable";
+import { NO_ROLE_POSITION } from "#shared/services/room/rbac/constants";
 import { notifyMemberRoleChange } from "#src/services/message/member/notifyMemberRoleChange";
 import { comparePositionDescending } from "#src/services/message/role/comparePositionDescending";
 import { roomMemberPermissionTable, roomRoleTable, userToRoomRoleTable } from "#src/services/message/role/constants";
@@ -99,7 +100,11 @@ export const useRoleStore = defineStore("message/room/role", () => {
     data: myPermissions,
     getData: getMyPermissions,
     setData: setMyPermissions,
-  } = useDataMap(() => roomStore.scopedRoomId, { isRoomOwner: false, permissions: 0n, topRolePosition: -1 });
+  } = useDataMap(() => roomStore.scopedRoomId, {
+    isRoomOwner: false,
+    permissions: 0n,
+    topRolePosition: NO_ROLE_POSITION,
+  });
   const { data: selectedMemberId } = useDataMap(() => roomStore.scopedRoomId, "");
   const selectMember = (id: string) => {
     selectedMemberId.value = id;
