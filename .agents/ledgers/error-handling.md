@@ -432,7 +432,7 @@ git grep -n 'no-floating-promises' -- apps packages scripts
 ```
 
 A claim holds when every external call on the floated path (a process, a file, a socket, a network or a device
-call) sits inside a settlement, `Promise.allSettled` over `Promise.try` tasks or `getResultAsync(...).match`. A `match` handler's own code is
+call) sits inside a settlement, `Promise.allSettled` or `getResultAsync(...).match`. A `match` handler's own code is
 not on that path, since a throw there is a bug rather than a settlement gap. A shared wrapper's claim is checked at
 its call sites, so each `runDetached(` is a candidate too: `git grep -n 'runDetached(' -- packages`.
 

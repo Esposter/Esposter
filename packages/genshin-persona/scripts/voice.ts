@@ -132,7 +132,7 @@ const queue = createReplyQueue(async (request: SpeechRequest, checkIsSuperseded:
   const lines = readSpokenLines(request);
   const isSpoken = request.type === VoiceRequestType.Speak && lines.length > 0;
   const player = isSpoken ? createAudioPlayer() : undefined;
-  const [outcome] = await Promise.allSettled([Promise.try(() => speak(request, lines, player, checkIsSuperseded))]);
+  const [outcome] = await Promise.allSettled([speak(request, lines, player, checkIsSuperseded)]);
   await player?.close();
   if (outcome?.status === "fulfilled") return outcome.value;
 

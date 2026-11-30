@@ -23,7 +23,7 @@ export const verifyHostedAssetProduct = async (product: HostedAssetProduct, lock
     );
   const environments = Object.values(CloudflareEnvironment);
   const settled = await Promise.allSettled(
-    environments.map((environment) => Promise.try(() => verifyHostedAssets(HostedAssetOriginMap[environment], lock))),
+    environments.map((environment) => verifyHostedAssets(HostedAssetOriginMap[environment], lock)),
   );
   const failures: string[] = [];
   for (const [index, result] of settled.entries()) {

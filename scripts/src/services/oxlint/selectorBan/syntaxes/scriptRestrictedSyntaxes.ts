@@ -11,10 +11,6 @@ const MAP_TYPE_NAME_REGEX = "/^(Map|ReadonlyMap|Record)$/";
 // That makes it a boolean-returning one are each written once.
 const CALLABLE_NAME_REGEX = "/^(is|has)[A-Z]/";
 const BOOLEAN_RETURN_TYPE = ":matches(TSBooleanKeyword, TSTypePredicate)";
-// The settle primitive, and a call to it that is not already a `Promise.try` or an async callee's own invocation
-const SETTLED_CALL = "CallExpression[callee.object.name='Promise'][callee.property.name='allSettled']";
-const UNWRAPPED_CALL =
-  "CallExpression:not([callee.object.name='Promise'][callee.property.name='try']):not([callee.async=true])";
 // Every TypeScript keyword type, by node type. A selector that matches them by a `[type=…]` attribute has no node type,
 // So oxlint runs it on every node of the repository; naming each keyword keeps the selector typed to its own nodes.
 const TYPE_KEYWORD_NODE_TYPES = [
@@ -66,20 +62,6 @@ export const SCRIPT_RESTRICTED_SYNTAXES: SelectorBanList = {
       message:
         "`try`/`catch`/`finally` is banned — use `getResult`/`getResultAsync` (+ `withFinalizer`/`withFinalizerAsync` for cleanup) and `.match` on the Result. See the error-handling skill.",
       selector: "TryStatement",
-    },
-    {
-      // `allSettled` evaluates its tasks before it is called, so a task that throws synchronously escapes the settle
-      // Entirely and no outcome is read. `Promise.try` turns that throw into a rejection, which is the shape a caller
-      // That cannot import `@esposter/shared` writes instead of `getResultAsync`. An async function never throws
-      // Synchronously, so an async callee or an async arrow's body is not matched
-      message:
-        "Wrap an `allSettled` task in `Promise.try(() => …)` — a task that throws synchronously escapes the settle before it runs. See the error-handling skill (references/no-shared-import.md).",
-      selector: [
-        `${SETTLED_CALL} > ArrayExpression > ${UNWRAPPED_CALL}`,
-        `${SETTLED_CALL} > ArrayExpression > ChainExpression > ${UNWRAPPED_CALL}`,
-        `${SETTLED_CALL} CallExpression[callee.property.name='map'] > ArrowFunctionExpression:not([async=true]) > ${UNWRAPPED_CALL}`,
-        `${SETTLED_CALL} CallExpression[callee.property.name='map'] > ArrowFunctionExpression:not([async=true]) > BlockStatement > ReturnStatement > ${UNWRAPPED_CALL}`,
-      ].join(", "),
     },
     {
       // A value set's key is a name in code, so it takes the code's casing whatever the value it stands for is spelled

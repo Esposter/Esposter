@@ -26,7 +26,7 @@ export const pickCharacterByLore = async (
   const cardedRoster = await readCardedRoster(roster);
   const recentPicks = pruneStalePickRecords(readPickRecords(), today.toString());
   const request = getLorePickRequest(cardedRoster, today, getMoment(), recentPicks);
-  const [result] = await Promise.allSettled([Promise.try(() => client.systemOne(request))]);
+  const [result] = await Promise.allSettled([client.systemOne(request)]);
   if (result?.status !== "fulfilled") return { failure: String(result?.reason) };
 
   const { answers } = result.value;
