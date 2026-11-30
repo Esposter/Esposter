@@ -10,8 +10,9 @@ import { userToRoomTable } from "#src/services/message/userToRoom/constants";
 export const getUserToRoomAssignedEntry =
   (userId: string, roomId: string, assigned: Pick<UserToRoomInMessage, "mentionCount">): Entry =>
   (view) => {
-    const userToRoom = view.get(userToRoomTable, getMemberRowKey(userId, roomId));
+    const key = getMemberRowKey(userId, roomId);
+    const userToRoom = view.get(userToRoomTable, key);
     if (!userToRoom) return;
 
-    view.set(userToRoomTable, getMemberRowKey(userId, roomId), { ...userToRoom, ...assigned });
+    view.set(userToRoomTable, key, { ...userToRoom, ...assigned });
   };
