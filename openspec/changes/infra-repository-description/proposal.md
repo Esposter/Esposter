@@ -2,14 +2,14 @@
 
 ## Why
 
-`packages/shared` declares `SITE_DESCRIPTION` as the one sentence the site describes itself by, and `apps/web` reads it for its manifest and its site config. `apps/infra` still writes its own sentence into the GitHub repository's `description`, in `apps/infra/src/github/repository.ts`, so the product's description lives in two places and they already differ.
+`apps/web/configuration/constants.ts` declares `SITE_DESCRIPTION` as the one sentence the site describes itself by, and `apps/web` reads it for its manifest, its site config and its page heads. It sits in the web app because a `packages/shared` export needs two packages naming it. `apps/infra` still writes its own sentence into the GitHub repository's `description`, in `apps/infra/src/github/repository.ts`, so the product's description lives in two places and they already differ.
 
 The two strings are not the same:
 
 - GitHub: "A nice and casual place for posting random things."
 - `SITE_DESCRIPTION`: "Esposter is a nice and casual place for posting random things."
 
-Making the GitHub description read `SITE_DESCRIPTION` would be a one-line import, since `apps/infra` already depends on `@esposter/shared`. It would also change the live repository description on the next Pulumi apply, so which wording the repository shows is the owner's call, not the code's.
+Making the GitHub description read `SITE_DESCRIPTION` would move the constant into `@esposter/shared`, which `apps/infra` already depends on, and import it there. It would also change the live repository description on the next Pulumi apply, so which wording the repository shows is the owner's call, not the code's.
 
 ## What changes
 

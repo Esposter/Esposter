@@ -6,7 +6,7 @@ Which sentence the GitHub repository's `description` shows. The code cannot sett
 
 ## Options
 
-- **Import the shared description.** `apps/infra/src/github/repository.ts` sets `description: SITE_DESCRIPTION`, imported from `@esposter/shared`, so the repository and the site describe the product with one sentence. Rejected alternative: keeping the literal, which leaves two sentences that already disagree. Chosen if the owner wants "Esposter is …" on GitHub.
+- **Import the shared description.** `SITE_DESCRIPTION` moves from `apps/web/configuration/constants.ts` back into `@esposter/shared`, which then has two readers, and `apps/infra/src/github/repository.ts` sets `description: SITE_DESCRIPTION` from there, so the repository and the site describe the product with one sentence. Rejected alternative: keeping the literal, which leaves two sentences that already disagree. Chosen if the owner wants "Esposter is …" on GitHub.
 - **Keep the GitHub sentence and say so.** The literal stays in `repository.ts`, with a comment that the repository's description is deliberately not `SITE_DESCRIPTION`, so the next review does not flag it again. Chosen if the owner wants GitHub's shorter sentence.
 
 ## Cost of each
