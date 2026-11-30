@@ -39,7 +39,7 @@ export const emailLayout: Layout = {
     },
     {
       condition: { modes: [EmailView.Design] },
-      id: "blocks",
+      id: PAGE_BUILDER_PANEL_ID_MAP.Blocks,
       regionId: EMAIL_BLOCKS_REGION_ID,
       selectionKindContentKeyMap: {},
       wildcardContentKey: EmailContentKey.Palette,
@@ -67,14 +67,14 @@ export const emailLayout: Layout = {
     },
     {
       condition: { modes: [EmailView.Design], selectionKinds: [PAGE_BUILDER_SELECTION_KIND_MAP.Node] },
-      id: "content",
+      id: PAGE_BUILDER_PANEL_ID_MAP.Content,
       regionId: PAGE_BUILDER_REGION_ID_MAP.Inspector,
       selectionKindContentKeyMap: {},
       wildcardContentKey: EmailContentKey.Content,
     },
     {
       condition: { modes: [EmailView.Design], selectionKinds: [PAGE_BUILDER_SELECTION_KIND_MAP.Node] },
-      id: "style",
+      id: PAGE_BUILDER_PANEL_ID_MAP.Style,
       regionId: PAGE_BUILDER_REGION_ID_MAP.Inspector,
       selectionKindContentKeyMap: {},
       wildcardContentKey: EmailContentKey.Style,

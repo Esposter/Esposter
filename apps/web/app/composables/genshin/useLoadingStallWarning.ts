@@ -23,9 +23,11 @@ export const useLoadingStallWarning = (isDoorOpened: Ref<boolean>, readSteps: ()
     () => {
       const { isLoaded, isOpeningShown, isPacksHeld, isReady, isSaveLoaded } = readSteps();
       if (!isOpeningShown) return;
-      const steps: [string, boolean][] = [["save", isSaveLoaded]];
-      if (isPacksHeld && isSaveLoaded) steps.push(["world chunk", isLoaded], ["world ready", isReady]);
-      for (const [step, isStepDone] of steps) if (!isStepDone) warnStall(step);
+      if (!isSaveLoaded) warnStall("save");
+      if (isPacksHeld && isSaveLoaded) {
+        if (!isLoaded) warnStall("world chunk");
+        if (!isReady) warnStall("world ready");
+      }
     },
     stallWarningMs,
     { immediate: false },

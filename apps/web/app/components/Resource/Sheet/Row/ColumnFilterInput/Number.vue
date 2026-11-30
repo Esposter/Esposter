@@ -13,8 +13,7 @@ const modelValue = defineModel<NumberRangeColumnFilter | undefined>({ required: 
 defineProps<Props>();
 // A number range is one filter while either bound is set, and none once both are cleared
 const setNumberRange = (minimum: string, maximum: string) => {
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a number input's value is never whitespace
-  modelValue.value = minimum !== "" || maximum !== "" ? { maximum, minimum, type: ColumnType.Number } : undefined;
+  modelValue.value = minimum || maximum ? { maximum, minimum, type: ColumnType.Number } : undefined;
 };
 const minimumValue = computed({
   get: () => modelValue.value?.minimum ?? "",

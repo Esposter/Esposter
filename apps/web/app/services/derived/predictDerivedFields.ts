@@ -2,15 +2,14 @@ import type { DerivedFieldPrediction } from "#src/models/derived/DerivedFieldPre
 import type { ReadHeldDerived } from "#src/models/derived/ReadHeldDerived";
 import type { RecordedWrite } from "#src/models/shared/overlay/RecordedWrite";
 
-import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
+import { POST_DERIVED_DECLARATIONS, POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { getDeclaredValues } from "#src/services/derived/getDeclaredValues";
 import { getDifferences } from "#src/services/derived/getDifferences";
 import { getPredictedAggregates } from "#src/services/derived/getPredictedAggregates";
 import { getRemovedSubtree } from "#src/services/derived/getRemovedSubtree";
 import { getStartValues } from "#src/services/derived/getStartValues";
-import { getDerivedDeclarations, postsInPost } from "@esposter/db-schema";
 
-const aggregates = getPredictedAggregates(POST_DERIVED_TABLE, getDerivedDeclarations(postsInPost));
+const aggregates = getPredictedAggregates(POST_DERIVED_TABLE, POST_DERIVED_DECLARATIONS);
 
 // The predictions the writes give: each row a write creates starts its own aggregates at zero, and each target a
 // Contributing row names moves by the difference the write makes to that row. The predictions a write states for its

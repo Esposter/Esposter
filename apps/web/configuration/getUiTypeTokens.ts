@@ -3,11 +3,7 @@
 // Above the body is a heading, in the heading face, weight and colour. The lede is the heading's size set as body text,
 // And sets no colour, so it reads the text colour it sits in and `text-muted` can quiet it: the line under a heading or
 // A card's title, larger than the body
-export const getUiTypeTokens = (
-  size: string,
-  fontFamily = "var(--ui-font-heading)",
-  fontWeight = "var(--ui-weight-heading)",
-) => ({
+export const getUiTypeTokens = (size: string, fontFamily: string, fontWeight: string) => ({
   "font-family": fontFamily,
   "font-size": `var(--ui-text-${size})`,
   "font-weight": fontWeight,
