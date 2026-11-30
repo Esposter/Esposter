@@ -1,6 +1,5 @@
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
-import { GcgReactionKind } from "#src/models/gcg/GcgReactionKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element, Elements } from "#src/models/shared/Element";
 
@@ -39,26 +38,6 @@ export const GCG_AURA_ELEMENTS: Element[] = [
   Element.Electro,
   Element.Hydro,
   Element.Pyro,
-];
-// The element pair each reaction is made of, as the standard rule lists them, in either order
-export const GCG_REACTION_PAIRS: [Element, Element, GcgReactionKind][] = [
-  [Element.Cryo, Element.Pyro, GcgReactionKind.Melt],
-  [Element.Hydro, Element.Pyro, GcgReactionKind.Vaporize],
-  [Element.Electro, Element.Pyro, GcgReactionKind.Overloaded],
-  [Element.Electro, Element.Cryo, GcgReactionKind.Superconduct],
-  [Element.Electro, Element.Hydro, GcgReactionKind.ElectroCharged],
-  [Element.Cryo, Element.Hydro, GcgReactionKind.Frozen],
-  [Element.Anemo, Element.Cryo, GcgReactionKind.Swirl],
-  [Element.Anemo, Element.Hydro, GcgReactionKind.Swirl],
-  [Element.Anemo, Element.Pyro, GcgReactionKind.Swirl],
-  [Element.Anemo, Element.Electro, GcgReactionKind.Swirl],
-  [Element.Geo, Element.Cryo, GcgReactionKind.Crystallize],
-  [Element.Geo, Element.Hydro, GcgReactionKind.Crystallize],
-  [Element.Geo, Element.Pyro, GcgReactionKind.Crystallize],
-  [Element.Geo, Element.Electro, GcgReactionKind.Crystallize],
-  [Element.Pyro, Element.Dendro, GcgReactionKind.Burning],
-  [Element.Hydro, Element.Dendro, GcgReactionKind.Bloom],
-  [Element.Electro, Element.Dendro, GcgReactionKind.Quicken],
 ];
 // The name of a shared damage effect, its element or Physic and its damage: Effect_Damage_Fire_3 names Fire and 3
 export const GCG_EFFECT_DAMAGE_REGEX = /^Effect_Damage_(?<element>\w+)_(?<count>\d+)$/u;
