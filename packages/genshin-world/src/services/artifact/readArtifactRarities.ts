@@ -4,7 +4,6 @@ import { artifactRarityDataSchema } from "#src/models/artifact/ArtifactRarityDat
 import { readGameData } from "#src/services/data/readGameData";
 import { z } from "zod";
 
-// The rarity data each star count of artifact shares, which the scripts' stat tables publish. Fetched by its key from
-// The hosted game data and checked against its shape as it arrives
+// The rarity data each star count of artifact shares, which the scripts' stat tables publish.
 export const readArtifactRarities = (gameDataBaseUrl: string): Promise<ArtifactRarityData[]> =>
   readGameData(gameDataBaseUrl, "stats/artifactRarities", z.array(artifactRarityDataSchema));

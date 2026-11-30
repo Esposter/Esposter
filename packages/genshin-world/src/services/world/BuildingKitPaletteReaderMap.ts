@@ -10,10 +10,11 @@ import { NOD_KRAI_IRON_COLOR } from "#src/services/nod-krai/constants";
 import { SUMERU_TERRACE_COLOR } from "#src/services/sumeru/constants";
 import { createPaletteReader } from "#src/services/world/createPaletteReader";
 
-// The reader of each kit's palette: its record fetched by its key from the hosted game data and checked against its
-// Schema as it arrives, given as the bare palette the kit is coloured with and keyed by its kit at the caller. A field
-// The palette leaves out, as a publish does when it samples none of the kit's textures, reads as the kit's own
-// Constant, so the kit keeps that colour. Snezhnaya's kit has no record, so it has no reader
+// The reader of each kit's palette: its record, given as the bare palette the kit is coloured with.
+// It is keyed by its kit at the caller.
+// A field the palette leaves out reads as the kit's own constant.
+// A publish does that when it samples none of the kit's textures, so the kit keeps that colour.
+// Snezhnaya's kit has no record, so it has no reader
 export const BuildingKitPaletteReaderMap: {
   [K in keyof RegionPaletteMap]: (gameDataBaseUrl: string) => Promise<RegionPaletteMap[K]>;
 } = {

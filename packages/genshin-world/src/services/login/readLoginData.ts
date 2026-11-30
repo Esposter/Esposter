@@ -19,7 +19,6 @@ import { loginWalkwaySchema } from "#src/models/login/LoginWalkway";
 import { readGameData } from "#src/services/data/readGameData";
 
 // The login's records as the login's fits, its parity loops and the authored age rating publish them
-// Each fetched by its key from the hosted game data and checked against its schema as it arrives
 export const readLoginData = async (gameDataBaseUrl: string): Promise<LoginData> => {
   const [
     ageRating,

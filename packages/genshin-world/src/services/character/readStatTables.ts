@@ -4,8 +4,7 @@ import { parseStatTables } from "#src/services/character/parseStatTables";
 import { readGameData } from "#src/services/data/readGameData";
 import { z } from "zod";
 
-// The game's stat tables, as `pnpm -C scripts genshin:assets stats` writes them from its own, each fetched by its key
-// From the hosted game data and checked against its schema as it arrives
+// The game's stat tables, as `pnpm -C scripts genshin:assets stats` writes them from its own
 export const readStatTables = async (gameDataBaseUrl: string): Promise<StatTables> => {
   const [
     artifactExpMaterials,

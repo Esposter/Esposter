@@ -60,7 +60,6 @@ const trialTemplateSchema = z.object({
   talentLevel: z.int().positive(),
 }) satisfies z.ZodType<TrialTemplate>;
 
-// Each table fetched by its key from the hosted game data and checked against its shape as it arrives
 export const readCharacterTrials = async (gameDataBaseUrl: string): Promise<CharacterTrialTables> => {
   const [avatars, builds, reliquaries, rewards, stages, templates] = await Promise.all([
     readGameData(gameDataBaseUrl, "characterTrials/avatars", z.record(z.string(), trialAvatarSchema)),

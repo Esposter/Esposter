@@ -14,10 +14,9 @@ import { readWindriseBaseGrounds } from "#src/services/windrise/readWindriseBase
 import { createUniqueArraySchema } from "@esposter/shared";
 import { z } from "zod";
 
-// Windrise's records, its ground among them, each fetched by its key from the hosted game data and checked against its
-// Schema as it arrives. Its ground is its record or its quarters, as the lock holds them, and the regions' grounds laid
-// Over Windrise's are read with each region as it comes within reach. The Plants are read as their record, whose plant
-// Names are unique
+// Windrise's records, its ground among them. Its ground is its record or its quarters, as the lock holds them.
+// The regions' grounds laid over Windrise's are read with each region as it comes within reach.
+// The Plants are read as their record, whose plant names are unique
 export const readWindriseData = async (gameDataBaseUrl: string): Promise<WindriseData> => {
   const [baseGrounds, groundLayers, oak, paving, plantsRecord, statue, surfaces, water] = await Promise.all([
     readWindriseBaseGrounds(gameDataLockKeys, (key) => readGameData(gameDataBaseUrl, key, regionGroundSchema)),

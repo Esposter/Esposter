@@ -10,8 +10,7 @@ import { createUniqueArraySchema, InvalidOperationError, Operation } from "@espo
 
 // The kinds the world places, read from the game's monster table, and the drop family each kind's defeat drops from.
 // The level curves their stats grow along, and the poise each transformative reaction deals.
-// They are built by `pnpm -C scripts genshin:assets enemies`, each fetched by its key from the hosted game data.
-// Each is checked against its schema as it arrives
+// They are built by `pnpm -C scripts genshin:assets enemies`.
 export const readEnemyTables = async (gameDataBaseUrl: string): Promise<EnemyTables> => {
   const [enemyKinds, enemyDropFamilies, enemyDropFamilyKinds, enemyLevelCurves, reactionPoises] = await Promise.all([
     readGameData(gameDataBaseUrl, "enemies/kinds", createUniqueArraySchema(enemyKindSchema, "id")),
