@@ -1,0 +1,2 @@
+DROP INDEX `roomEmojis_roomId_name_unique`;--> statement-breakpoint
+CREATE UNIQUE INDEX `roomEmojis_roomId_name_deletedAt_unique` ON `message_roomEmojis` (`roomId`,`name`) WHERE "message_roomEmojis"."deletedAt" IS NULL;

@@ -37,7 +37,7 @@ export const roomEmojisInMessage = sqliteTable(
       ),
       // One shortcode names at most one live emoji in a room, which is what makes `:name:` resolvable at all.
       // A deleted emoji is a tombstone outside the index, so its name is free again for a new emoji.
-      uniqueIndex("roomEmojis_roomId_name_unique")
+      uniqueIndex("roomEmojis_roomId_name_deletedAt_unique")
         .on(roomId, name)
         .where(sql`${deletedAt} IS NULL`),
       createTombstoneIndex("roomEmojis", deletedAt),
