@@ -23,6 +23,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createIneffaKitBehaviour, INEFFA_CHARACTER_ID } from "#src/services/kit/characters/ineffaKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import {
   castKitAction,
   createKitTestContext,
@@ -38,16 +39,12 @@ import { describe, expect, test } from "vitest";
 
 const INEFFA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, INEFFA_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createIneffaCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseDefense, value: 1000 }]),
-  characterId: INEFFA_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: INEFFA_KIT,
-  level: 90,
-  weaponType: WeaponType.Polearm,
-});
+const createIneffaCombatant = (): Combatant =>
+  createKitCombatant(INEFFA_CHARACTER_ID, INEFFA_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseDefense, value: 1000 }]),
+    level: 90,
+    weaponType: WeaponType.Polearm,
+  });
 
 // The energy Ineffa holds after the same reactions land on her party the given number of times
 const readEnergyAfterReactions = (constellationCount: number, reactions: Reaction[], times: number): number => {
@@ -355,9 +352,7 @@ describe(createIneffaKitBehaviour, () => {
       readEnergyAfterReactions(4, [{ element: Element.Electro, reactionType: ReactionType.Superconduct }], 1),
     ).toBe(0);
   });
-});
 
-describe("panoramic Permutation Protocol", () => {
   const PERMUTATION_SOURCE = "ineffa-permutation";
   const OTHER_CHARACTER_ID = 10_000_001;
 
@@ -375,7 +370,7 @@ describe("panoramic Permutation Protocol", () => {
     );
   };
 
-  test("a passive takes effect at its ascension phase", () => {
+  test("panoramic Permutation Protocol's passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
 
     expect(castBurstBuffs(4, 1000)).toStrictEqual([
@@ -390,13 +385,13 @@ describe("panoramic Permutation Protocol", () => {
     ]);
   });
 
-  test("a passive does not take effect below its ascension phase", () => {
+  test("panoramic Permutation Protocol's passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
 
     expect(castBurstBuffs(3, 1000)).toStrictEqual([]);
   });
 
-  test("the permutation moves to the active member on a swap and leaves the one it left", () => {
+  test("panoramic Permutation Protocol's permutation moves to the active member on a swap and leaves the one it left", () => {
     expect.hasAssertions();
 
     const combatant = {

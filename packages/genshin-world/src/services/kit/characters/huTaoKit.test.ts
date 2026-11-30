@@ -18,7 +18,9 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { CONSTELLATION_6_SOURCE } from "#src/services/kit/characters/huTao/constants";
 import { createHuTaoKitBehaviour, HU_TAO_CHARACTER_ID } from "#src/services/kit/characters/huTaoKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { hitPartyMember } from "#src/services/kit/hitPartyMember";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -31,16 +33,12 @@ import { describe, expect, test } from "vitest";
 
 const HU_TAO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, HU_TAO_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createHuTaoCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: HU_TAO_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: HU_TAO_KIT,
-  level: 90,
-  weaponType: WeaponType.Polearm,
-});
+const createHuTaoCombatant = (): Combatant =>
+  createKitCombatant(HU_TAO_CHARACTER_ID, HU_TAO_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+    weaponType: WeaponType.Polearm,
+  });
 
 // A party with Hu Tao on the field at the given share of her Max HP
 const createHuTaoParty = (healthShare: number) => {
@@ -98,8 +96,44 @@ const getParamitaChargedAttackHit = (combatant: Combatant): KitHit => {
   if (!hit) throw new Error("Guide to Afterlife held no charged attack hit");
   return hit;
 };
+// Hu Tao's share of her Max HP in the context's party
+const getHealthShare = (context: KitContext) => getPartyMember(context.party, HU_TAO_CHARACTER_ID).healthShare;
+// A context with Hu Tao on the field at the given share of her HP
+const createSpiritSootherContext = (healthShare: number) =>
+  createKitTestContext(createHuTaoCombatant(), { party: createHuTaoParty(healthShare) });
+// One enemy struck by the given hit of Spirit Soother
+const strikeSpiritSootherEnemy = (context: KitContext, hit: KitStrike["hit"] | undefined) => {
+  if (!hit?.onStrike) throw new Error("Spirit Soother's hit has no strike to land");
+  hit.onStrike(
+    context,
+    { body: context.body, combatant: context.activeCombatant, hit },
+    createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+  );
+};
 
 describe(createHuTaoKitBehaviour, () => {
+  const TEAMMATE_CHARACTER_ID = 1;
+  const BLOOD_BLOSSOM_STATUS_ID = "hu-tao-blood-blossom";
+  const BLOOD_BLOSSOM: EnemyStatus = {
+    damageTakenBonus: 0,
+    id: BLOOD_BLOSSOM_STATUS_ID,
+    nextTickSeconds: 1,
+    secondsRemaining: 10,
+    tickIntervalSeconds: 1,
+  };
+  const CONSTELLATION_6_CRITICAL_RATE_BUFF: KitBuff = {
+    amount: 1,
+    attribute: Attribute.CriticalRate,
+    characterId: HU_TAO_CHARACTER_ID,
+    kind: "buff",
+    secondsRemaining: 10,
+    source: CONSTELLATION_6_SOURCE,
+  };
+  // Spirit Soother's heal shares of Max HP at her first level, as gcsim v2.47.2 (MIT) hutao's proud skill group 4639
+  // Gives the share above half of her HP, and the larger one at or under it
+  const SPIRIT_SOOTHER_REGEN_SHARE = 0.062625;
+  const SPIRIT_SOOTHER_LOW_REGEN_SHARE = 0.0835;
+
   test("guide to Afterlife holds the Paramita stance, its Pyro infusion and an ATK share of her Max HP", () => {
     expect.hasAssertions();
     const combatant = createHuTaoCombatant();
@@ -192,10 +226,6 @@ describe(createHuTaoKitBehaviour, () => {
 
     expect(HU_TAO_KIT.getChargedAttackStaminaMultiplier?.(createKitTestContext(combatant, { kitEffectState }))).toBe(1);
   });
-});
-
-describe("flutter By", () => {
-  const TEAMMATE_CHARACTER_ID = 1;
 
   // Guide to Afterlife's Paramita stance, which its end gives the allies Flutter By's CRIT Rate from, then ends
   const endParamitaStance = (ascension: number) => {
@@ -212,7 +242,7 @@ describe("flutter By", () => {
     return getCriticalRateBuffs(kitEffectState);
   };
 
-  test("a passive takes effect at its ascension phase", () => {
+  test("flutter By's passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
 
     expect(endParamitaStance(1)).toStrictEqual([
@@ -227,15 +257,13 @@ describe("flutter By", () => {
     ]);
   });
 
-  test("a passive does not take effect below its ascension phase", () => {
+  test("flutter By's passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
 
     expect(endParamitaStance(0)).toStrictEqual([]);
   });
-});
 
-describe("sanguine Rouge", () => {
-  test("a passive takes effect at its ascension phase", () => {
+  test("sanguine Rouge's passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
     const combatant = { ...createHuTaoCombatant(), ascension: 4 };
 
@@ -244,34 +272,12 @@ describe("sanguine Rouge", () => {
     ]);
   });
 
-  test("a passive does not take effect below its ascension phase", () => {
+  test("sanguine Rouge's passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
     const combatant = { ...createHuTaoCombatant(), ascension: 3 };
 
     expect(HU_TAO_KIT.getPassiveBonuses?.(combatant, 0.5, [], [])).toStrictEqual([]);
   });
-});
-
-// Hu Tao's share of her Max HP in the context's party
-const getHealthShare = (context: KitContext) => getPartyMember(context.party, HU_TAO_CHARACTER_ID).healthShare;
-// A context with Hu Tao on the field at the given share of her HP
-const createSpiritSootherContext = (healthShare: number) =>
-  createKitTestContext(createHuTaoCombatant(), { party: createHuTaoParty(healthShare) });
-// One enemy struck by the given hit of Spirit Soother
-const strikeSpiritSootherEnemy = (context: KitContext, hit: KitStrike["hit"] | undefined) => {
-  if (!hit?.onStrike) throw new Error("Spirit Soother's hit has no strike to land");
-  hit.onStrike(
-    context,
-    { body: context.body, combatant: context.activeCombatant, hit },
-    createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-  );
-};
-
-describe("spirit Soother", () => {
-  // Spirit Soother's heal shares of Max HP at her first level, as gcsim v2.47.2 (MIT) hutao's proud skill group 4639
-  // Gives the share above half of her HP, and the larger one at or under it
-  const SPIRIT_SOOTHER_REGEN_SHARE = 0.062625;
-  const SPIRIT_SOOTHER_LOW_REGEN_SHARE = 0.0835;
 
   test("the Spirit Soother heals Hu Tao above half HP", () => {
     expect.hasAssertions();
@@ -348,10 +354,8 @@ describe("spirit Soother", () => {
       },
     ]);
   });
-});
 
-describe("constellation 2", () => {
-  test("blood Blossom's tick adds 10% of the Max HP Hu Tao had when it was applied, not the Max HP she has as it ticks", () => {
+  test("at constellation 2, blood Blossom's tick adds 10% of the Max HP Hu Tao had when it was applied, not the Max HP she has as it ticks", () => {
     expect.hasAssertions();
     const combatant = { ...createHuTaoCombatant(), constellationCount: 2 };
     const healthBuff: KitBuff = {
@@ -371,7 +375,6 @@ describe("constellation 2", () => {
     );
     const bloodBlossom = takeOne(enemy.statuses);
 
-    // Each tick falls due one interval on, which a step of that many seconds reaches
     const tickState: KitEffectState = { effects: [] };
     const tickContext = createKitTestContext(combatant, {
       enemyMap: new Map([[enemy.id, enemy]]),
@@ -387,18 +390,18 @@ describe("constellation 2", () => {
     ]);
   });
 
-  test("spirit Soother also applies Blood Blossom to each enemy its hit strikes", () => {
+  test("at constellation 2, spirit Soother also applies Blood Blossom to each enemy its hit strikes", () => {
     expect.hasAssertions();
     const combatant = { ...createHuTaoCombatant(), constellationCount: 2 };
 
     expect(
       HU_TAO_KIT.elementalBurst.hits.map((hit) => hit.enemyStatus?.(combatant, combatant.attributes.maxHealth)?.id),
-    ).toStrictEqual(["hu-tao-blood-blossom"]);
+    ).toStrictEqual([BLOOD_BLOSSOM_STATUS_ID]);
     expect(
       HU_TAO_KIT.elementalBurstVariant?.action.hits.map(
         (hit) => hit.enemyStatus?.(combatant, combatant.attributes.maxHealth)?.id,
       ),
-    ).toStrictEqual(["hu-tao-blood-blossom"]);
+    ).toStrictEqual([BLOOD_BLOSSOM_STATUS_ID]);
   });
 
   test("below constellation 2, Spirit Soother applies no Blood Blossom", () => {
@@ -409,17 +412,6 @@ describe("constellation 2", () => {
       HU_TAO_KIT.elementalBurst.hits.map((hit) => hit.enemyStatus?.(combatant, combatant.attributes.maxHealth)),
     ).toStrictEqual([undefined]);
   });
-});
-
-describe("constellation 4 and 6", () => {
-  const TEAMMATE_CHARACTER_ID = 1;
-  const BLOOD_BLOSSOM: EnemyStatus = {
-    damageTakenBonus: 0,
-    id: "hu-tao-blood-blossom",
-    nextTickSeconds: 1,
-    secondsRemaining: 10,
-    tickIntervalSeconds: 1,
-  };
 
   // The CRIT Rate buffs on the party after an enemy with the given statuses is defeated at a constellation
   const defeatEnemy = (constellationCount: number, statuses: EnemyStatus[]) => {
@@ -449,13 +441,13 @@ describe("constellation 4 and 6", () => {
     ]);
   });
 
-  test("defeating an enemy that Blood Blossom did not mark gives no CRIT Rate", () => {
+  test("at constellation 4, defeating an enemy that Blood Blossom did not mark gives no CRIT Rate", () => {
     expect.hasAssertions();
 
     expect(defeatEnemy(4, [])).toStrictEqual([]);
   });
 
-  test("defeating an enemy whose Blood Blossom has run out gives no CRIT Rate", () => {
+  test("at constellation 4, defeating an enemy whose Blood Blossom has run out gives no CRIT Rate", () => {
     expect.hasAssertions();
 
     expect(defeatEnemy(4, [{ ...BLOOD_BLOSSOM, secondsRemaining: 0 }])).toStrictEqual([]);
@@ -470,25 +462,16 @@ describe("constellation 4 and 6", () => {
   test("at constellation 6, a drop to 25% HP or less sets Hu Tao's CRIT Rate to 100%", () => {
     expect.hasAssertions();
 
-    expect(drainHuTao(6, 0.25)).toStrictEqual([
-      {
-        amount: 1,
-        attribute: Attribute.CriticalRate,
-        characterId: HU_TAO_CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 10,
-        source: "hu-tao-c6",
-      },
-    ]);
+    expect(drainHuTao(6, 0.25)).toStrictEqual([CONSTELLATION_6_CRITICAL_RATE_BUFF]);
   });
 
-  test("above 25% HP, a drop gives Hu Tao no CRIT Rate", () => {
+  test("at constellation 6, above 25% HP, a drop gives Hu Tao no CRIT Rate", () => {
     expect.hasAssertions();
 
     expect(drainHuTao(6, 0.5)).toStrictEqual([]);
   });
 
-  test("a second drop to 25% HP within 60 seconds gives Hu Tao no more CRIT Rate", () => {
+  test("at constellation 6, a second drop to 25% HP within 60 seconds gives Hu Tao no more CRIT Rate", () => {
     expect.hasAssertions();
 
     expect(drainHuTao(6, 0.2, 2)).toHaveLength(1);
@@ -506,7 +489,7 @@ describe("constellation 4 and 6", () => {
     expect(takeLethalHits(6, 1)).toStrictEqual([1 / createHuTaoCombatant().attributes.maxHealth]);
   });
 
-  test("a second damage that would take Hu Tao to none within a minute takes her down", () => {
+  test("at constellation 6, a second damage that would take Hu Tao to none within a minute takes her down", () => {
     expect.hasAssertions();
 
     expect(takeLethalHits(6, 2)).toStrictEqual([1 / createHuTaoCombatant().attributes.maxHealth, 0]);
@@ -526,15 +509,6 @@ describe("constellation 4 and 6", () => {
     const context = createKitTestContext(combatant, { kitEffectState, party: createHuTaoParty(1) });
     HU_TAO_KIT.onKitEvent?.({ characterId: HU_TAO_CHARACTER_ID, kind: KitEventKind.FallRefused }, context, combatant);
 
-    expect(getCriticalRateBuffs(kitEffectState)).toStrictEqual([
-      {
-        amount: 1,
-        attribute: Attribute.CriticalRate,
-        characterId: HU_TAO_CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 10,
-        source: "hu-tao-c6",
-      },
-    ]);
+    expect(getCriticalRateBuffs(kitEffectState)).toStrictEqual([CONSTELLATION_6_CRITICAL_RATE_BUFF]);
   });
 });

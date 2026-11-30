@@ -16,12 +16,10 @@ import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import {
-  createIllugaKitBehaviour,
-  ILLUGA_CHARACTER_ID,
-  LIGHTKEEPERS_OATH_STATUS_ID,
-} from "#src/services/kit/characters/illugaKit";
+import { LIGHTKEEPERS_OATH_STATUS_ID } from "#src/services/kit/characters/illuga/constants";
+import { createIllugaKitBehaviour, ILLUGA_CHARACTER_ID } from "#src/services/kit/characters/illugaKit";
 import { HAUNTED_NIGHT_STATUS_ID, NIGHTINGALE_SONG_STATUS_ID } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -74,19 +72,23 @@ const priceStrike = (context: KitContext, illuga: Combatant, striker: Combatant,
     context.characterIdCombatantMap,
   );
 
+// The Traveler holds Lightkeeper's Oath for 20 seconds, as Torchforger's Covenant gives it
+const giveTravelerLightkeepersOath = (context: KitContext) => {
+  addKitStatus(context.kitEffectState, TRAVELER_CHARACTER_ID, {
+    id: LIGHTKEEPERS_OATH_STATUS_ID,
+    secondsRemaining: 20,
+  });
+};
+
 describe(createIllugaKitBehaviour, () => {
   const MAX_HEALTH = 10_000;
 
-  const createIllugaCombatant = (): Combatant => ({
-    ascension: 0,
-    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
-    characterId: ILLUGA_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: ILLUGA_KIT,
-    level: 90,
-    weaponType: WeaponType.Polearm,
-  });
+  const createIllugaCombatant = (): Combatant =>
+    createKitCombatant(ILLUGA_CHARACTER_ID, ILLUGA_KIT, {
+      attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
+      level: 90,
+      weaponType: WeaponType.Polearm,
+    });
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
@@ -178,10 +180,7 @@ describe(createIllugaKitBehaviour, () => {
     expect.hasAssertions();
     const illuga = createIllugaCombatant();
     const { context, traveler } = createTeamContext(illuga);
-    addKitStatus(context.kitEffectState, TRAVELER_CHARACTER_ID, {
-      id: LIGHTKEEPERS_OATH_STATUS_ID,
-      secondsRemaining: 20,
-    });
+    giveTravelerLightkeepersOath(context);
 
     expect(priceStrike(context, illuga, traveler, Element.Geo)).toStrictEqual({
       criticalDamageBonus: 0.1,
@@ -264,10 +263,7 @@ describe(createIllugaKitBehaviour, () => {
     expect.hasAssertions();
     const illuga = createIllugaCombatant();
     const { context, traveler } = createTeamContext(illuga);
-    addKitStatus(context.kitEffectState, TRAVELER_CHARACTER_ID, {
-      id: LIGHTKEEPERS_OATH_STATUS_ID,
-      secondsRemaining: 20,
-    });
+    giveTravelerLightkeepersOath(context);
     const elementalMastery = () =>
       context.kitEffectState.effects.find(
         (effect): effect is KitBuff =>

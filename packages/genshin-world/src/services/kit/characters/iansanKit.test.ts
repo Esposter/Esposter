@@ -8,13 +8,10 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { DAMAGE_BONUS_ATTRIBUTES } from "#src/services/combat/damage/constants";
-import {
-  CONSTELLATION_6_SOURCE,
-  createIansanKitBehaviour,
-  IANSAN_CHARACTER_ID,
-  IANSAN_WARMING_UP_ID,
-} from "#src/services/kit/characters/iansanKit";
+import { CONSTELLATION_6_SOURCE, IANSAN_WARMING_UP_ID } from "#src/services/kit/characters/iansan/constants";
+import { createIansanKitBehaviour, IANSAN_CHARACTER_ID } from "#src/services/kit/characters/iansanKit";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -30,24 +27,23 @@ import { describe, expect, test } from "vitest";
 
 const IANSAN_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, IANSAN_CHARACTER_ID);
 
-const createIansanCombatant = (constellationCount = 0): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: IANSAN_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: IANSAN_KIT,
-  level: 90,
-});
+const createIansanCombatant = (constellationCount = 0): Combatant =>
+  createKitCombatant(IANSAN_CHARACTER_ID, IANSAN_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    constellationCount,
+    level: 90,
+  });
 
 const countIansanPoints = (context: KitContext) =>
   countKitResource(context.kitEffectState.effects, IANSAN_CHARACTER_ID, NIGHTSOUL_POINTS_ID);
 
+// The Stormflight's first strike, which gives Precise Movement from Ascension 1
+const strikeStormflight = (context: KitContext) =>
+  IANSAN_KIT.chargedAttackVariant?.action.hits[0]?.onStrike?.(context, {} as KitStrike, {} as Enemy);
 // Iansan's burst lands on a blessing of the points given, with no drain, so only the burst and her Ascension 1 move it
 const landIansanBurst = (combatant: Combatant, points = 20) => {
   const context = createKitTestContext(combatant);
-  if (combatant.ascension >= 1)
-    IANSAN_KIT.chargedAttackVariant?.action.hits[0]?.onStrike?.(context, {} as KitStrike, {} as Enemy);
+  if (combatant.ascension >= 1) strikeStormflight(context);
   enterKitNightsoulBlessing(context.kitEffectState, IANSAN_CHARACTER_ID, { points, secondsRemaining: 16 });
   IANSAN_KIT.elementalBurst.onStart?.(context);
   return context;
@@ -154,7 +150,7 @@ describe(createIansanKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = { ...createIansanCombatant(), ascension: 1 };
     const context = createKitTestContext(combatant);
-    IANSAN_KIT.chargedAttackVariant?.action.hits[0]?.onStrike?.(context, {} as KitStrike, {} as Enemy);
+    strikeStormflight(context);
     expect(IANSAN_KIT.getPassiveBonuses?.(combatant, 1, [], context.kitEffectState.effects)).toStrictEqual([
       { amount: 0.2, attribute: Attribute.AttackPercent },
     ]);
@@ -168,7 +164,7 @@ describe(createIansanKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = createIansanCombatant();
     const context = createKitTestContext(combatant);
-    IANSAN_KIT.chargedAttackVariant?.action.hits[0]?.onStrike?.(context, {} as KitStrike, {} as Enemy);
+    strikeStormflight(context);
     expect(IANSAN_KIT.getPassiveBonuses?.(combatant, 1, [], context.kitEffectState.effects)).toStrictEqual([]);
   });
 
@@ -178,7 +174,7 @@ describe(createIansanKitBehaviour, () => {
     const context = createKitTestContext(combatant);
     IANSAN_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 1);
-    IANSAN_KIT.chargedAttackVariant?.action.hits[0]?.onStrike?.(context, {} as KitStrike, {} as Enemy);
+    strikeStormflight(context);
     // Her 54 points drain out at nine seconds, and Precise Movement, which lasts to 16 seconds, goes with them
     stepKitSeconds(context, 7);
     expect(IANSAN_KIT.getPassiveBonuses?.(combatant, 1, [], context.kitEffectState.effects)).toHaveLength(1);
@@ -318,7 +314,7 @@ describe(createIansanKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = { ...createIansanCombatant(), ascension: 1 };
     const context = createKitTestContext(combatant);
-    IANSAN_KIT.chargedAttackVariant?.action.hits[0]?.onStrike?.(context, {} as KitStrike, {} as Enemy);
+    strikeStormflight(context);
     IANSAN_KIT.elementalBurst.onStart?.(context);
     stepKitSeconds(context, 6);
     expect(checkHasKitStatus(context.kitEffectState.effects, IANSAN_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
@@ -339,7 +335,7 @@ describe(createIansanKitBehaviour, () => {
     );
     // The skill re-enters at 4 seconds and a strike brings Precise Movement back, so only the restore is missing
     IANSAN_KIT.elementalSkill.onStart?.(context);
-    IANSAN_KIT.chargedAttackVariant?.action.hits[0]?.onStrike?.(context, {} as KitStrike, {} as Enemy);
+    strikeStormflight(context);
     stepKitSeconds(context, 1.2);
     // Past the 5-second tick, which with the restore would give 4 points armed by the drain: only the drain shows
     expect(countIansanPoints(context)).toBeCloseTo(54 - 6 * 1.2);

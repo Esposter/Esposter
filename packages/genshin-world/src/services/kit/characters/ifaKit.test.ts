@@ -15,6 +15,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { IANSAN_CHARACTER_ID } from "#src/services/kit/characters/iansanKit";
 import { createIfaKitBehaviour, IFA_CHARACTER_ID } from "#src/services/kit/characters/ifaKit";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { enterKitNightsoulBlessing } from "#src/services/kit/effects/enterKitNightsoulBlessing";
@@ -27,16 +28,14 @@ import { describe, expect, test } from "vitest";
 const IFA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, IFA_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
-const createIfaCombatant = (constellationCount = 0, ascension = 0): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: IFA_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: IFA_KIT,
-  level: 90,
-  weaponType: WeaponType.Catalyst,
-});
+const createIfaCombatant = (constellationCount = 0, ascension = 0): Combatant =>
+  createKitCombatant(IFA_CHARACTER_ID, IFA_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    constellationCount,
+    level: 90,
+    weaponType: WeaponType.Catalyst,
+  });
 
 // The DMG Bonus Ifa's party reaction hook adds to a reaction of the given type, read with her points in the given
 // Context
@@ -46,6 +45,18 @@ const partyDamageBonusOf = (combatant: Combatant, reactionType: KitReaction["rea
     { combatant, element: Element.Electro, enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), reactionType },
     context,
   )?.damageBonus ?? 0;
+
+// Ifa and Iansan each enter a blessing with the points given, which do not drain
+const enterPartyBlessings = (context: KitContext, points: number) => {
+  enterKitNightsoulBlessing(context.kitEffectState, IFA_CHARACTER_ID, {
+    points,
+    secondsRemaining: Number.POSITIVE_INFINITY,
+  });
+  enterKitNightsoulBlessing(context.kitEffectState, IANSAN_CHARACTER_ID, {
+    points,
+    secondsRemaining: Number.POSITIVE_INFINITY,
+  });
+};
 
 describe(createIfaKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
@@ -161,14 +172,7 @@ describe(createIfaKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = createIfaCombatant(0, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
-    enterKitNightsoulBlessing(context.kitEffectState, IFA_CHARACTER_ID, {
-      points: 40,
-      secondsRemaining: Number.POSITIVE_INFINITY,
-    });
-    enterKitNightsoulBlessing(context.kitEffectState, IANSAN_CHARACTER_ID, {
-      points: 40,
-      secondsRemaining: Number.POSITIVE_INFINITY,
-    });
+    enterPartyBlessings(context, 40);
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(1.2);
   });
 
@@ -198,14 +202,7 @@ describe(createIfaKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = createIfaCombatant(2, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
-    enterKitNightsoulBlessing(context.kitEffectState, IFA_CHARACTER_ID, {
-      points: 40,
-      secondsRemaining: Number.POSITIVE_INFINITY,
-    });
-    enterKitNightsoulBlessing(context.kitEffectState, IANSAN_CHARACTER_ID, {
-      points: 40,
-      secondsRemaining: Number.POSITIVE_INFINITY,
-    });
+    enterPartyBlessings(context, 40);
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(2.1);
     expect(partyDamageBonusOf(combatant, LunarReactionType.LunarCharged, context)).toBeCloseTo(0.28);
   });
@@ -214,14 +211,7 @@ describe(createIfaKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = createIfaCombatant(2, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
-    enterKitNightsoulBlessing(context.kitEffectState, IFA_CHARACTER_ID, {
-      points: 100,
-      secondsRemaining: Number.POSITIVE_INFINITY,
-    });
-    enterKitNightsoulBlessing(context.kitEffectState, IANSAN_CHARACTER_ID, {
-      points: 100,
-      secondsRemaining: Number.POSITIVE_INFINITY,
-    });
+    enterPartyBlessings(context, 100);
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(3);
   });
 
@@ -229,14 +219,7 @@ describe(createIfaKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = createIfaCombatant(1, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
-    enterKitNightsoulBlessing(context.kitEffectState, IFA_CHARACTER_ID, {
-      points: 40,
-      secondsRemaining: Number.POSITIVE_INFINITY,
-    });
-    enterKitNightsoulBlessing(context.kitEffectState, IANSAN_CHARACTER_ID, {
-      points: 40,
-      secondsRemaining: Number.POSITIVE_INFINITY,
-    });
+    enterPartyBlessings(context, 40);
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(1.2);
   });
 });
