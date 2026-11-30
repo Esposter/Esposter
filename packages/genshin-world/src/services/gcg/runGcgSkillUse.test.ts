@@ -55,6 +55,7 @@ describe(runGcgSkillUse, () => {
     kind: GcgSkillKind.ElementalSkill,
   };
   const CHONGYUN_ID = 1104;
+  const OPPONENT_ID = 1202;
   const KABUKI: GcgSkill = {
     costs: [],
     effect: "Effect_Damage_Physic_2",
@@ -136,7 +137,7 @@ describe(runGcgSkillUse, () => {
 
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
-      createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
+      createSideState([createGcgCharacterState({ character: { id: OPPONENT_ID } })]),
     ]);
 
     switchGcgActiveCharacter(duel, 0, 1);
@@ -150,7 +151,7 @@ describe(runGcgSkillUse, () => {
 
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
-      createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
+      createSideState([createGcgCharacterState({ character: { id: OPPONENT_ID } })]),
     ]);
     takeOne(duel.sides, 0).activeIndex = 1;
 
@@ -164,7 +165,7 @@ describe(runGcgSkillUse, () => {
 
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
-      createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
+      createSideState([createGcgCharacterState({ character: { id: OPPONENT_ID } })]),
     ]);
 
     switchGcgActiveCharacter(duel, 0, 1);
@@ -179,7 +180,7 @@ describe(runGcgSkillUse, () => {
 
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { id: CHONGYUN_ID } }), createMaskedXiao()]),
-      createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
+      createSideState([createGcgCharacterState({ character: { id: OPPONENT_ID } })]),
     ]);
 
     switchGcgActiveCharacter(duel, 0, 1);
