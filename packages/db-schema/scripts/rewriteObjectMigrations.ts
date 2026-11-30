@@ -1,3 +1,4 @@
+import { OBJECT_NAMES } from "#src/internal/services/constants";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -5,10 +6,8 @@ import { join } from "node:path";
 // This package's `#src` map cannot resolve those, so this rewrites them to the map's specifiers.
 // Each barrel is then the object's own source, which `db:gen` formats from the repository root, where the formatter's
 // Configuration is found.
-const OBJECTS = ["call", "room", "user"];
-
 await Promise.all(
-  OBJECTS.map(async (object) => {
+  OBJECT_NAMES.map(async (object) => {
     const barrelPath = join(import.meta.dirname, "..", "src", "objects", object, "migrations", "migrations.js");
     const source = await readFile(barrelPath, "utf8");
     await writeFile(
