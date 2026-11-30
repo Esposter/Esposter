@@ -1,17 +1,12 @@
 import type { MessageEvents } from "#shared/models/message/events/MessageEvents";
 import type { ClientMessage } from "#src/models/message/ClientMessage";
+import type { OpenRead } from "#src/models/message/OpenRead";
 import type { Versioned } from "#src/models/shared/overlay/Versioned";
 
 import { updateMessageCopy } from "#src/services/message/updateMessageCopy";
 import { withFinalizerAsync } from "@esposter/shared";
 
 type MessageUpdate = MessageEvents["updateMessage"][0][0];
-
-interface OpenRead {
-  deletedIds: Set<ClientMessage["id"]>;
-  roomId: ClientMessage["roomId"];
-  updates: MessageUpdate[];
-}
 
 // A read of a room's messages answers with the rows as they were when it ran, so a delete or an edit the room sends
 // While it is in flight is recorded here and taken into the answer as it lands: a deleted message stays out, and an
