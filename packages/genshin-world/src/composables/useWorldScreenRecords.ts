@@ -2,17 +2,13 @@ import type { ScreenKind } from "#src/models/screen/ScreenKind";
 import type { ScreenRecordKey } from "#src/models/screen/ScreenRecordKey";
 import type { ScreenRecords } from "#src/models/screen/ScreenRecords";
 
+import { holdRecord } from "#src/services/screen/holdRecord";
 import { ScreenRecordKeysMap } from "#src/services/screen/ScreenRecordKeysMap";
 import { ScreenRecordLoaderMap } from "#src/services/screen/ScreenRecordLoaderMap";
 import { useWorldScreenStore } from "#src/store/screen";
 import { getResultAsync } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { shallowReactive, watch } from "vue";
-
-// Holds a read record under its key, its value typed by that key
-const holdRecord = <K extends ScreenRecordKey>(records: Partial<ScreenRecords>, key: K, record: ScreenRecords[K]) => {
-  records[key] = record;
-};
 
 // The records a screen reads, read the first time its screen opens and held after, so the world's first frame reads
 // None of them. A record that fails to read is logged and its screen closed, since a screen left open without its

@@ -34,7 +34,6 @@ export const useWorldTalks = ({
   getCardGameExp: () => number;
   getResidents: () => Resident[];
   getResidentSpot: (residentId: string) => ResidentSpot | undefined;
-  // The world's names by text id, which name a resident's row
 }) => {
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight } = worldGroundStore;

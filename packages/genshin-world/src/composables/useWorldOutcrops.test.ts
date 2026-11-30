@@ -1,4 +1,3 @@
-import type { Character } from "#src/models/character/Character";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
 import type { OutcropKindRule } from "#src/models/leyLine/OutcropKindRule";
@@ -6,15 +5,15 @@ import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { Ref } from "vue";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { createTestCharacter } from "#src/composables/createTestCharacter.test";
+import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { useEnemySpawns } from "#src/composables/useEnemySpawns";
 import { useWorldOutcrops } from "#src/composables/useWorldOutcrops";
-import { CombatTalent } from "#src/models/character/CombatTalent";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { Currency } from "#src/models/inventory/Currency";
 import { OutcropKind } from "#src/models/leyLine/OutcropKind";
 import { OutcropStage } from "#src/models/leyLine/OutcropStage";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
-import { regionDataSchema } from "#src/models/world/RegionData";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
@@ -31,10 +30,8 @@ import { startTestWorldGround } from "#src/store/ground.fixture";
 import { startTestWorldParty } from "#src/store/party.fixture";
 import { startTestWorldSession } from "#src/store/session.fixture";
 import { useWorldStatuesStore } from "#src/store/statues";
-import { jsonDateParse, takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
+import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, test } from "vitest";
 import { nextTick, ref } from "vue";
@@ -45,20 +42,7 @@ const regionCityIds = await readRegionCityIds(GAME_DATA_LOCAL_BASE_URL);
 
 // A region's fitted ley line blossom places, as its region data file holds them
 const readOutcropPlaces = async (regionId: string): Promise<OutcropPlacement[]> =>
-  regionDataSchema.parse(
-    jsonDateParse(await readFile(join(import.meta.dirname, "../data/regions", `${regionId}.json`), "utf8")),
-  ).outcropPlaces;
-const createCharacter = (id: number): Character => ({
-  artifacts: [],
-  ascension: 0,
-  constellationCount: 0,
-  friendshipExp: 0,
-  id,
-  level: 1,
-  stellaFortunaCount: 0,
-  talentLevels: { [CombatTalent.ElementalBurst]: 1, [CombatTalent.ElementalSkill]: 1, [CombatTalent.NormalAttack]: 1 },
-  weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 },
-});
+  (await readRegionDataFile(regionId)).outcropPlaces;
 
 describe(useWorldOutcrops, () => {
   const CHARACTER_ID = 1;
@@ -107,7 +91,7 @@ describe(useWorldOutcrops, () => {
     const worldFriendshipStore = startTestWorldFriendship(FRIENDSHIP_LEVELS);
     const { characters } = storeToRefs(
       startTestWorldParty({
-        characters: [createCharacter(CHARACTER_ID), createCharacter(BENCHED_CHARACTER_ID)],
+        characters: [createTestCharacter(CHARACTER_ID), createTestCharacter(BENCHED_CHARACTER_ID)],
         party: createParty([CHARACTER_ID]),
       }),
     );

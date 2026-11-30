@@ -4,9 +4,9 @@ import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { Resident } from "#src/models/world/Resident";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { useWorldTalks } from "#src/composables/useWorldTalks";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
-import { regionDataSchema } from "#src/models/world/RegionData";
 import { GCG_OPEN_ADVENTURE_RANK } from "#src/services/gcg/constants";
 import { readGcgLevels } from "#src/services/gcg/readGcgLevels";
 import { GCG_TUTORIAL_QUEST_ID } from "#src/services/quest/constants";
@@ -18,9 +18,6 @@ import { finishTestMainQuests } from "#src/store/quests.fixture";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useWorldSessionStore } from "#src/store/session";
 import { startTestWorldSession } from "#src/store/session.fixture";
-import { jsonDateParse } from "@esposter/shared";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/gcg/readGcgLevels"));
@@ -35,9 +32,7 @@ const useMondstadtTalks = async (adventureRank: number) => {
   );
   vi.mocked(readGcgLevels).mockResolvedValue(await readRealGcgLevels(GAME_DATA_LOCAL_BASE_URL));
   vi.mocked(readStandingTalks).mockResolvedValue([]);
-  const { residents } = regionDataSchema.parse(
-    jsonDateParse(await readFile(join(import.meta.dirname, "../data/regions/mondstadt.json"), "utf8")),
-  );
+  const { residents } = await readRegionDataFile("mondstadt");
   startTestWorldSession({ gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL });
   startTestAdventureRank(adventureRank);
   finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
@@ -98,15 +93,13 @@ describe(useWorldTalks, () => {
   const MARJORIE_DUEL_GAME_ID = 1021;
   const ELLIN_TALK_ID = "6970401";
   const ELLIN_DUEL_GAME_ID = 1031;
-  // The Adventure Rank the game opens the card game's duels at
-  const DUEL_ADVENTURE_RANK = 32;
 
   test("a talk that ends is a talk-to for the quests in progress and returns to the world", async () => {
     expect.hasAssertions();
 
     const closeScreen = vi.fn<() => void>();
     const questEvents: QuestEvent[] = [];
-    const standingTalks: Talk[] = [{ id: TALK_ID, lines: [], npcIds: [], startLineId: "line" }];
+    const standingTalks: Talk[] = [{ id: TALK_ID, lines: [], npcIds: [], startLineId: "" }];
     const talks = useSeatedTalks(1, { closeScreen, standingTalks });
     const worldSessionStore = useWorldSessionStore();
     worldSessionStore.events.on("questEvent", (questEvent) => {
@@ -141,7 +134,7 @@ describe(useWorldTalks, () => {
   test("marjorie's and ellin's duels are not offered below adventure rank 32", async () => {
     expect.hasAssertions();
 
-    const talks = await useMondstadtTalks(DUEL_ADVENTURE_RANK - 1);
+    const talks = await useMondstadtTalks(GCG_OPEN_ADVENTURE_RANK - 1);
 
     expect([talks.getTalkDuelGameId(MARJORIE_TALK_ID), talks.getTalkDuelGameId(ELLIN_TALK_ID)]).toStrictEqual([
       undefined,
@@ -152,7 +145,7 @@ describe(useWorldTalks, () => {
   test("marjorie's and ellin's duels are offered from adventure rank 32", async () => {
     expect.hasAssertions();
 
-    const talks = await useMondstadtTalks(DUEL_ADVENTURE_RANK);
+    const talks = await useMondstadtTalks(GCG_OPEN_ADVENTURE_RANK);
 
     expect([talks.getTalkDuelGameId(MARJORIE_TALK_ID), talks.getTalkDuelGameId(ELLIN_TALK_ID)]).toStrictEqual([
       MARJORIE_DUEL_GAME_ID,

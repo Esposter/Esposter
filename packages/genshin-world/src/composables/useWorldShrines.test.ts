@@ -1,11 +1,10 @@
 import type { Inventory } from "#src/models/inventory/Inventory";
-import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { ShrineKeySource } from "#src/models/puzzle/ShrineKeySource";
 import type { GameText } from "genshin-text";
 
+import { createMaterialData } from "#src/composables/createMaterialData.test";
 import { useWorldShrines } from "#src/composables/useWorldShrines";
 import { ChestKind } from "#src/models/chest/ChestKind";
-import { MaterialType } from "#src/models/inventory/MaterialType";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { addInventoryItem } from "#src/services/inventory/addInventoryItem";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
@@ -19,15 +18,6 @@ import { InteractionKind } from "genshin-interface";
 import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
-
-const createMaterialData = (id: number): MaterialData => ({
-  id,
-  materialType: MaterialType.Consume,
-  nameTextId: "1",
-  rank: 1,
-  rarity: 1,
-  stackLimit: 99,
-});
 
 describe(useWorldShrines, () => {
   // Made-up keys, since no record is copied into a test: one of the shrine's region and one of another region

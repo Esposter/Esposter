@@ -8,7 +8,7 @@ import { assert, describe, expect, test, vi } from "vitest";
 import { effectScope, nextTick } from "vue";
 
 describe(useWorldSave, () => {
-  const PRIMOGEMS = 160;
+  const PRIMOGEMS = 1;
   const savedState = readGenshinSave(EMPTY_GENSHIN_SAVE, {}, new Map(), new Map(), new Map());
 
   test("emits one grant for every change made in one tick", async () => {

@@ -44,7 +44,6 @@ interface AbyssPendingChoice {
   choices: AbyssBenedictionChoice[];
   floor: AbyssFloor;
 }
-
 // The Spiral Abyss on the world: its periods, floors, enemy kinds, Benedictions and rewards read once, a chamber
 // Entered in the arena beside the entrance, and the bonus lines the chamber's Benediction gives the party. The arena's
 // Camp is fought on the domain's mechanism. A clear is settled into the progress of its cycle, its rewards paid and its
@@ -96,7 +95,6 @@ export const useWorldSpiralAbyss = ({
     const camp = abyssArena.value?.camp;
     return camp ? [camp] : [];
   });
-
   // The entrance opened: its tables are read the first time it opens and held after, and the period covering the
   // Instant it Opened gives the entry its blessing and the floors it offers. A read that fails is logged, and the next
   // Open reads again. An open while the read is on its way starts no second read, and the read's period is the one its
@@ -172,7 +170,6 @@ export const useWorldSpiralAbyss = ({
     abyssPendingChoice.value = undefined;
     startAbyssChamber(pending.floor, pending.chamber, towerBuffId);
   };
-
   // A chamber over, cleared or failed. A clear is settled into its cycle's progress with its first-time rewards paid,
   // And carries The party into the next chamber. A clear whose rewards the bag cannot take, or whose rewards have not
   // Read, is not recorded, And the console names it. Either way the arena and the Benediction's lines end
@@ -230,7 +227,6 @@ export const useWorldSpiralAbyss = ({
       endAbyssChamber(arena);
     else abyssArena.value = arena;
   };
-
   // A defeat of the camp in play counts toward its half, and the chamber settles when its last enemy falls
   events.on("defeatEnemy", (enemy) => {
     const arena = abyssArena.value;
@@ -250,7 +246,6 @@ export const useWorldSpiralAbyss = ({
       seconds,
     );
   });
-
   // The arena's clock, stepped each frame and when the party falls. The clock counts only while the world is open, and
   // A Party down ends the chamber without its stars
   const stepAbyss = ({ deltaMilliseconds, isPartyDown, isPlaying }: WorldChallengeStep) => {

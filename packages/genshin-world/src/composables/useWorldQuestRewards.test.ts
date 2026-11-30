@@ -1,17 +1,16 @@
 import type { Character } from "#src/models/character/Character";
-import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Quest } from "#src/models/quest/Quest";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { createMaterialData } from "#src/composables/createMaterialData.test";
+import { createTestCharacter } from "#src/composables/createTestCharacter.test";
 import { useWorldQuestRewards } from "#src/composables/useWorldQuestRewards";
-import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currency } from "#src/models/inventory/Currency";
-import { MaterialType } from "#src/models/inventory/MaterialType";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
-import { CHARACTER_EXP_ITEM_ID, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
+import { CHARACTER_EXP_ITEM_ID, EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { createParty } from "#src/services/party/createParty";
 import { useWorldAdventureRankStore } from "#src/store/adventureRank";
 import { startTestWorldParty } from "#src/store/party.fixture";
@@ -26,14 +25,8 @@ describe(useWorldQuestRewards, () => {
   // EXP and the Character EXP one level at level one takes
   const ITEM_ID = 900_001;
   const MAX_LEVEL = 20;
-  const MATERIAL_DATA: MaterialData = {
-    id: ITEM_ID,
-    materialType: MaterialType.Consume,
-    nameTextId: "1",
-    rank: 1,
-    rarity: 1,
-    stackLimit: 99,
-  };
+  const MATERIAL_DATA = createMaterialData(ITEM_ID);
+  const CHARACTER = createTestCharacter(1);
   const QUEST: Quest = {
     descriptionTextId: "",
     id: "1",
@@ -42,7 +35,7 @@ describe(useWorldQuestRewards, () => {
     offerTalkIds: [],
     parentQuestIds: [],
     rewards: [
-      { count: 2, itemId: 202 },
+      { count: 2, itemId: MORA_ITEM_ID },
       { count: 3, itemId: ITEM_ID },
       { count: 40, itemId: ADVENTURE_EXP_ITEM_ID },
       { count: characterExpToNext[0] ?? 0, itemId: CHARACTER_EXP_ITEM_ID },
@@ -52,21 +45,6 @@ describe(useWorldQuestRewards, () => {
     titleTextId: "",
   };
   const PROGRESS: QuestProgress = { objectiveCounts: [], stepIndex: 0 };
-  const CHARACTER: Character = {
-    artifacts: [],
-    ascension: 0,
-    constellationCount: 0,
-    friendshipExp: 0,
-    id: 1,
-    level: 1,
-    stellaFortunaCount: 0,
-    talentLevels: {
-      [CombatTalent.ElementalBurst]: 1,
-      [CombatTalent.ElementalSkill]: 1,
-      [CombatTalent.NormalAttack]: 1,
-    },
-    weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 },
-  };
   const BENCHED_CHARACTER: Character = { ...CHARACTER, id: 2 };
 
   test("finishing a quest grants its rewards", () => {

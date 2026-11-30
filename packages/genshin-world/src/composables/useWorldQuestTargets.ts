@@ -24,7 +24,7 @@ export const useWorldQuestTargets = ({ mapCamera, windrise }: WorldQuestTargetsO
   // `go-to`
   watch(mapCamera, (newCamera, oldCamera) => {
     if (!windrise.value) return;
-    for (const questEvent of getEnteredGoToEvents([...windrise.value.regionDataMap.values()], oldCamera, newCamera))
+    for (const questEvent of getEnteredGoToEvents(windrise.value.regionDataMap.values(), oldCamera, newCamera))
       events.emit("questEvent", questEvent);
   });
   // How far each quest in progress's objective stands from the character's ground point, in metres, which the quest
