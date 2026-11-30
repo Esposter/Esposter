@@ -133,7 +133,7 @@ The room object keeps one pending mark in memory. A failed mention count write r
 
 The job calls the room object's `reconcileDerivedCounts`. It clears the mark before it reads, then recounts each member's mention count and the room's last message time from the room's messages. A recount writes the values its messages give, so a redelivery writes the same values again.
 
-A reconcile recounts a whole room's mention counts, so its cost is bounded by the room's members, and a burst of failures costs one recount.
+A reconcile recounts a whole room's mention counts, and reads only the messages a member could still count: those written from the earliest point any live member's count can move from, which is the later of that member's join and last read. Its cost is therefore bounded by the room's unread history rather than its whole history, and a burst of failures costs one recount.
 
 ## Client
 

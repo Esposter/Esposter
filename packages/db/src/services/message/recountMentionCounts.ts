@@ -14,14 +14,25 @@ import { and, eq } from "drizzle-orm";
 export const recountMentionCounts = async (
   db: Database,
   {
-    messages,
+    readMessages,
     roomId,
-  }: { messages: Pick<RoomMessage, "createdAt" | "editedAt" | "message" | "type" | "userId">[]; roomId: string },
+  }: {
+    readMessages: (since: Date) => Pick<RoomMessage, "createdAt" | "editedAt" | "message" | "type" | "userId">[];
+    roomId: string;
+  },
 ): Promise<UserToRoomInMessage[]> => {
   const members = await db
     .select()
     .from(usersToRoomsInMessage)
     .where(and(eq(usersToRoomsInMessage.roomId, roomId), getLiveRowWhere(usersToRoomsInMessage)));
+  if (members.length === 0) return [];
+
+  // A member counts a message only from the later of their join and their last read, so a message written before the
+  // Earliest of those points for any member counts for no one, and is not read
+  const since = members
+    .map(({ createdAt, lastReadAt }) => (lastReadAt !== null && lastReadAt > createdAt ? lastReadAt : createdAt))
+    .reduce((oldest, countableFrom) => (countableFrom < oldest ? countableFrom : oldest));
+  const messages = readMessages(since);
   const reachedByMessage = await Promise.all(
     messages
       .filter(({ type }) => type === MessageType.Message)

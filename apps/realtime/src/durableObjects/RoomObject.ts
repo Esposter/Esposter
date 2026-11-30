@@ -83,7 +83,22 @@ import {
 } from "@esposter/db-schema";
 import roomMigrations from "@esposter/db-schema/objects/room/migrations/migrations";
 import { chunk, getResultAsync, getSearchExpression, noop, NotFoundError, pluralize } from "@esposter/shared";
-import { and, asc, count, eq, getTableColumns, gt, inArray, isNotNull, isNull, lte, max, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  eq,
+  getTableColumns,
+  gt,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lte,
+  max,
+  or,
+  sql,
+} from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
 // The columns a message is read by.
@@ -492,8 +507,20 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   async reconcileDerivedCounts(): Promise<void> {
     this.#reconcileQueuedAt = null;
     const now = new Date();
-    const messages = this.db.select().from(messagesInRoom).where(getLiveRowWhere(messagesInRoom)).all();
-    const writtenRows = await recountMentionCounts(this.#core, { messages, roomId: this.#roomId });
+    const writtenRows = await recountMentionCounts(this.#core, {
+      readMessages: (since) =>
+        this.db
+          .select()
+          .from(messagesInRoom)
+          .where(
+            and(
+              getLiveRowWhere(messagesInRoom),
+              or(gte(messagesInRoom.createdAt, since), gte(messagesInRoom.editedAt, since)),
+            ),
+          )
+          .all(),
+      roomId: this.#roomId,
+    });
     await Promise.all(
       writtenRows.map((writtenRow) => this.#notifyUser(writtenRow.userId, (user) => user.updateUserToRoom(writtenRow))),
     );

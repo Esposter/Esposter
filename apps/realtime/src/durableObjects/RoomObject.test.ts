@@ -860,6 +860,31 @@ describe(RoomObject, () => {
     expect(room?.lastMessageAt).toStrictEqual(new Date(ROOM_ACTIVITY_DELAY_MS));
   });
 
+  // A reconcile reads only from the earliest point a member can count from, so a message written before every member's
+  // Last read counts only through an edit that moves it past that read
+  test("a reconcile counts an edit made after the members' last read, and not a message written before it", async () => {
+    expect.hasAssertions();
+
+    const { object } = createRoomObject();
+    const message = await sendMessage(object, mentioning(otherUserId));
+    await sendMessage(object, mentioning(otherUserId));
+    vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS));
+    await mockDatabase.db
+      .update(usersToRoomsInMessage)
+      .set({ lastReadAt: new Date(ROOM_ACTIVITY_DELAY_MS) })
+      .where(eq(usersToRoomsInMessage.roomId, roomId));
+    vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS * 2));
+    await object.updateMessage({ id: message.id, message: mentioning(otherUserId) }, actor);
+    await mockDatabase.db
+      .update(usersToRoomsInMessage)
+      .set({ mentionCount: 7 })
+      .where(and(eq(usersToRoomsInMessage.roomId, roomId), eq(usersToRoomsInMessage.userId, otherUserId)));
+
+    await object.reconcileDerivedCounts();
+
+    await expect(readMentionCount(otherUserId)).resolves.toBe(1);
+  });
+
   test("a scheduled reply follows its thread for its sender and for the root's author", async () => {
     expect.hasAssertions();
 
