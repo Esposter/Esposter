@@ -24,7 +24,7 @@ interface Props {
   // Whether the world behind the screen is blurred and washed as the game blurs it behind a full-screen menu, the
   // Screen's own pieces never blurred. Off unless a screen opts in, so every other screen draws what is behind it as it
   // Is
-  isWorldBlurred?: boolean | undefined;
+  isWorldBlurred?: true | undefined;
 }
 
 defineProps<Props>();
