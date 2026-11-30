@@ -36,8 +36,8 @@ const isToleratedBuildWarning = (log: BuildLog) =>
       (tolerated.message === undefined || log.message.includes(tolerated.message)),
   );
 // Each environment's bundler reports through its own `onLog`, and Nuxt hands `build.rolldownOptions` to the client
-// Alone, so the one rule is given to the server environment as well. It throws rather than printing an error, since
-// Vite's logger prints an error and carries on, and the build would then finish and ship
+// Alone, so the one rule is given to the SSR and Nitro environments as well. It throws rather than printing an error,
+// Since Vite's logger prints an error and carries on, and the build would then finish and ship
 const failOnUntoleratedWarning: OnLog = (level, log, handler) => {
   if (level === "warn" && !isToleratedBuildWarning(log))
     throw new Error(
@@ -60,7 +60,11 @@ export const vite: NonNullable<NuxtConfig["vite"]> = {
     // Fallback serves a `require`d `.json` file as CommonJS source, so juice's `require("./package.json")` under mjml
     // Throws "Unexpected token ':'" and every page answers 500. mjml is pre-bundled into ESM for the Nitro environment,
     // And kept off the externals so that bundle is the one loaded
-    nitro: { optimizeDeps: { include: ["mjml"] }, resolve: { noExternal: ["mjml"] } },
+    nitro: {
+      build: { rolldownOptions: { onLog: failOnUntoleratedWarning } },
+      optimizeDeps: { include: ["mjml"] },
+      resolve: { noExternal: ["mjml"] },
+    },
     ssr: { build: { rolldownOptions: { onLog: failOnUntoleratedWarning } } },
   },
   ...(process.env.APP_ENV === undefined ? {} : { mode: process.env.APP_ENV }),
