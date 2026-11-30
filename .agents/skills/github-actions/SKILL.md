@@ -45,7 +45,7 @@ Don't append `|| true` to a command the tool already makes idempotent (`referenc
 
 ## A `workflow_run` deploy runs only a push to this repository
 
-A job that checks out `workflow_run.head_sha` and holds secrets is the "pwn request" shape Scorecard's Dangerous-Workflow check reports (alert 38). It is safe only while the triggering workflow runs nothing from a fork, which nothing in the file says, so the job's `if` states it: `workflow_run.event == 'push'` and `workflow_run.head_repository.full_name == github.repository`. The checkout of the tested commit stays, since the branch's tip may have moved on, and the alert stays open on that pattern until it is dismissed as a false positive with this reason (`openspec/specs/architecture/monorepo-tooling/design.md`, "CI job shape").
+A job on `workflow_run` that checks out the tested commit and holds secrets states `workflow_run.event == 'push'` and the same-repository check in its `if` (`references/workflow-run-deploys.md`).
 
 ## A comment keeps what the owning page does not say
 
@@ -68,3 +68,4 @@ A workflow comment keeps only what the owning page and the step itself leave uns
 - `references/schedules.md` — when adding or changing a `schedule`.
 - `references/exit-codes.md` — when a step's command can fail and a `|| true` is about to be written.
 - `references/step-comments.md` — when writing or reviewing a comment in a workflow or composite action.
+- `references/workflow-run-deploys.md` — when a job runs on `workflow_run` and checks out the tested commit or holds secrets.
