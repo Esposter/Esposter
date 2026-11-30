@@ -1,3 +1,4 @@
+import { SITE_DESCRIPTION } from "@esposter/shared";
 import * as github from "@pulumi/github";
 
 // Single source of truth: GitHub topics mirror the root package.json keywords. Keep both lists curated to valid
@@ -22,10 +23,7 @@ export const repository: github.Repository = new github.Repository(
     // It is disabled here.
     // The Delete Merged Branch workflow cleans up head branches, and excludes `main` and `ai/queue`.
     deleteBranchOnMerge: false,
-    // Deliberately not SITE_DESCRIPTION: the owner picks the sentence GitHub shows.
-    // The open change infra-repository-description holds that decision.
-    // Importing SITE_DESCRIPTION would change the live description on the next apply.
-    description: "A nice and casual place for posting random things.",
+    description: SITE_DESCRIPTION,
     hasDiscussions: true,
     hasIssues: true,
     hasProjects: true,

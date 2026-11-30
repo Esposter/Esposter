@@ -1,13 +1,13 @@
 import type { NuxtConfig } from "nuxt/schema";
 
-import { DEFAULT_UI_STYLE, ENGINE_ASSETS_DIRECTORY, SITE_DESCRIPTION } from "#configuration/constants";
+import { DEFAULT_UI_STYLE, ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
 import { UiPaletteMap } from "#configuration/UiPaletteMap";
 import { PWA_PUBLIC_FOLDER_PATH } from "#shared/services/app/constants";
 import { ThemeMode } from "#src/models/ui/ThemeMode";
 import { UiToken } from "#src/models/ui/UiToken";
 import { fileURLToPath } from "node:url";
 
-import { SITE_NAME } from "../../../packages/shared/src/services/app/constants.ts";
+import { SITE_DESCRIPTION, SITE_NAME } from "../../../packages/shared/src/services/app/constants.ts";
 
 // A manifest holds one colour of each, so an install's splash and title bar take the default style's light palette: the
 // Page's ground behind the splash and the panel the address bar takes, as the theme colour meta tag does (`NuxtSEO`)

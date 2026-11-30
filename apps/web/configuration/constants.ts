@@ -1,7 +1,5 @@
 import { UiStyle } from "#src/models/ui/UiStyle";
 
-import { SITE_NAME } from "../../../packages/shared/src/services/app/constants.ts";
-
 // Where Nitro serves the Temporal polyfill from its own install and where the document head loads it. Two configs
 // Name the one path, and a head script pointed anywhere else is a 404 only a browser without Temporal ever sees
 export const TEMPORAL_POLYFILL_BASE_URL = "polyfills/temporal";
@@ -24,6 +22,3 @@ export const CLOUDFLARE_INSIGHTS_URL = "https://cloudflareinsights.com";
 // Image that failed before hydration. The security config allows this exact string by its hash, and its test reads the
 // Module's components for the string, so an upgrade that rewords it fails the test rather than the page
 export const NUXT_IMAGE_ERROR_HANDLER = "this.setAttribute('data-error', 1)";
-
-// What the site says it is: the site config, the manifest and the page heads read this one sentence
-export const SITE_DESCRIPTION = `${SITE_NAME} is a nice and casual place for posting random things.`;

@@ -1,5 +1,9 @@
 # Repository description from the shared site description
 
+## Decision
+
+The import option, chosen 2026-11-30: one sentence for the product, declared once. The repository's shorter sentence was a second definition that had already drifted from the site's.
+
 ## Decision needed
 
 Which sentence the GitHub repository's `description` shows. The code cannot settle it, because the two candidates differ in content, not only in how they are written.
