@@ -43,4 +43,14 @@ describe(getRenovateRules, () => {
       `[InvalidOperationError: Invalid operation: Read, name: renovate.json, matchPackageNames pattern a?b]`,
     );
   });
+
+  test("rejects an escaped character", () => {
+    expect.hasAssertions();
+
+    expect(() =>
+      getRenovateRules(JSON.stringify({ packageRules: [{ matchPackageNames: [String.raw`a\b`] }] })),
+    ).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: renovate.json, matchPackageNames pattern a\\b]`,
+    );
+  });
 });

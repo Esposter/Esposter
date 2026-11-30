@@ -1,7 +1,6 @@
 import type { RenovateRule } from "#src/models/outdatedDependencies/renovate/RenovateRule";
 import type { DependencyEntry } from "#src/models/outdatedDependencies/shared/DependencyEntry";
 import type { HeldDependency } from "#src/models/outdatedDependencies/shared/HeldDependency";
-import type { OutdatedDependencyCheck } from "#src/models/outdatedDependencies/shared/OutdatedDependencyCheck";
 import type { RegistryCheckError } from "#src/models/shared/RegistryCheckError";
 import type { Packument } from "#src/models/updateNode/Packument";
 
@@ -16,7 +15,7 @@ export const readWithinRangeBumps = async (
   held: HeldDependency[],
   catalogEntries: DependencyEntry[],
   rules: RenovateRule[],
-): Promise<OutdatedDependencyCheck> => {
+) => {
   const specifierMap = new Map(catalogEntries.map(({ packageName, specifier }) => [packageName, specifier]));
   const errors: RegistryCheckError[] = [];
   const candidates = held.flatMap(({ dependency }) => {

@@ -2,6 +2,7 @@ import type { DependencyEntry } from "#src/models/outdatedDependencies/shared/De
 
 import { DependencyGroup } from "#src/models/outdatedDependencies/shared/DependencyGroup";
 import { readGitHubActionRelease } from "#src/services/outdatedDependencies/githubActions/readGitHubActionRelease";
+import { DIGEST_DEPENDENCY_TYPE } from "#src/services/outdatedDependencies/registry/constants";
 import { readLatestVersion } from "#src/services/outdatedDependencies/registry/readLatestVersion";
 import { readRegistryOutdatedDependencies } from "#src/services/outdatedDependencies/registry/readRegistryOutdatedDependencies";
 import { describe, expect, test, vi } from "vitest";
@@ -91,7 +92,7 @@ describe(readRegistryOutdatedDependencies, () => {
     expect(outdatedDependencies).toStrictEqual([
       {
         current: "0.0.0@0000000",
-        dependencyType: "digest",
+        dependencyType: DIGEST_DEPENDENCY_TYPE,
         dependents: ["github-actions"],
         latest: "0.0.0@1111111",
         packageName: "a",

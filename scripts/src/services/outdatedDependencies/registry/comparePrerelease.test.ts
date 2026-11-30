@@ -2,27 +2,14 @@ import { comparePrerelease } from "#src/services/outdatedDependencies/registry/c
 import { describe, expect, test } from "vitest";
 
 describe(comparePrerelease, () => {
-  test("treats two missing prereleases as equal", () => {
+  test.each([
+    ["treats two missing prereleases as equal", "", "", 0],
+    ["ranks a missing left prerelease (stable) above a present one", "", "0", 1],
+    ["ranks a missing right prerelease (stable) above a present one", "0", "", -1],
+    ["compares present prereleases numerically", "9", "10", -1],
+  ])("%s", (_title, left, right, expected) => {
     expect.hasAssertions();
 
-    expect(comparePrerelease("", "")).toBe(0);
-  });
-
-  test("ranks a missing left prerelease (stable) above a present one", () => {
-    expect.hasAssertions();
-
-    expect(comparePrerelease("", "0")).toBe(1);
-  });
-
-  test("ranks a missing right prerelease (stable) above a present one", () => {
-    expect.hasAssertions();
-
-    expect(comparePrerelease("0", "")).toBe(-1);
-  });
-
-  test("compares present prereleases numerically", () => {
-    expect.hasAssertions();
-
-    expect(Math.sign(comparePrerelease("0", "1"))).toBe(-1);
+    expect(comparePrerelease(left, right)).toBe(expected);
   });
 });

@@ -8,7 +8,7 @@ import { readNpmRelease } from "#src/services/outdatedDependencies/registry/read
 // A catalog entry reaches the registry only when a `renovate.json` rule follows a dist-tag for it; every other
 // One is checked against the lockfile. An npm entry names its own manifest as the dependent, so the label here
 // Is what it falls back to.
-export const GroupMetadataMap: Record<DependencyGroup, GroupMetadata> = {
+export const GroupMetadataMap = {
   [DependencyGroup.Catalog]: { dependencyType: "", dependent: DependencyGroup.Catalog, readRelease: readNpmRelease },
   [DependencyGroup.ConfigDependencies]: {
     dependencyType: "config",
@@ -46,4 +46,4 @@ export const GroupMetadataMap: Record<DependencyGroup, GroupMetadata> = {
     dependent: DependencyGroup.PackageManager,
     readRelease: readNpmRelease,
   },
-};
+} as const satisfies Record<DependencyGroup, GroupMetadata>;

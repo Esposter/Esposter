@@ -4,7 +4,7 @@ import type { DependencyGroup } from "#src/models/outdatedDependencies/shared/De
 // A key and its specifier, either quoted or bare. A comment line is no entry, so a key never opens with `#`
 const ENTRY_REGEX = /^[ ]{2}['"]?(?<packageName>[^'":\n#][^'":\n]*)['"]?:\s*['"]?(?<specifier>[^'"\n]+)['"]?$/gmu;
 
-export const parseWorkspaceEntries = (group: DependencyGroup, section: string): DependencyEntry[] => {
+export const parseWorkspaceEntries = (group: DependencyGroup, section: string) => {
   const entries: DependencyEntry[] = [];
 
   for (const { groups } of section.matchAll(ENTRY_REGEX)) {

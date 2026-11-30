@@ -8,9 +8,9 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Than silently holding nothing — the two readers of one policy must agree on what it names. Every character
 // Minimatch gives a meaning is named here rather than the star alone, since none of them is legal in a package
 // Name, so a brace list or a `?` can only be a pattern the report would read as a name matching no dependency.
-const PATTERN_REGEX = /[!*?()[\]{}]|^\//u;
+const PATTERN_REGEX = /[!*?()[\]{}\\]|^\//u;
 
-export const getRenovateRules = (renovateJson: string): RenovateRule[] => {
+export const getRenovateRules = (renovateJson: string) => {
   const { packageRules = [] } = parseMachineJson<{ packageRules?: Partial<RenovateRule>[] }>(renovateJson);
   const rules = packageRules.filter((rule): rule is RenovateRule => rule.matchPackageNames !== undefined);
   for (const { matchPackageNames } of rules)

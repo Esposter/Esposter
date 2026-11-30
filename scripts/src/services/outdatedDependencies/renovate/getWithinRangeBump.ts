@@ -12,7 +12,7 @@ export const getWithinRangeBump = (
   specifier: string,
   rule: RenovateRule,
   versions: string[],
-): OutdatedDependency | undefined => {
+) => {
   const { allowedVersions } = rule;
   // A disabled package has no line to bump within, and a rule with no cap bounds none
   if (rule.enabled === false || allowedVersions === undefined) return undefined;

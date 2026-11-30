@@ -1,6 +1,5 @@
 import type { DependencyEntry } from "#src/models/outdatedDependencies/shared/DependencyEntry";
 import type { OutdatedDependency } from "#src/models/outdatedDependencies/shared/OutdatedDependency";
-import type { OutdatedDependencyCheck } from "#src/models/outdatedDependencies/shared/OutdatedDependencyCheck";
 import type { RegistryCheckError } from "#src/models/shared/RegistryCheckError";
 
 import { getSpecifierBase } from "#src/services/outdatedDependencies/getSpecifierBase";
@@ -17,7 +16,7 @@ import { getResultAsync } from "@esposter/shared";
 export const readRegistryOutdatedDependencies = async (
   entries: DependencyEntry[],
   concurrency: number = REGISTRY_CONCURRENCY,
-): Promise<OutdatedDependencyCheck> => {
+) => {
   // Keyed by the entry object itself, because a package name is not an identity: two manifests declaring the
   // Same engine under different constraints are two entries, and so is a package that is both a config
   // Dependency and an engine. Keyed by name, the last result written wins and is then emitted once per entry
@@ -57,7 +56,6 @@ export const readRegistryOutdatedDependencies = async (
       },
     );
   });
-
   // Each level is read once here rather than once per comparison the sort makes, which parses both versions
   const outdatedDependencies = entries.flatMap((entry) => {
     const dependency = outdatedDependencyMap.get(entry);
