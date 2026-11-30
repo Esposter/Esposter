@@ -1,7 +1,7 @@
 import { linkFormatterDependencies } from "#src/services/format/linkFormatterDependencies.test";
 import { HOOKS_PATH } from "#src/services/setup/constants";
 import { OXFMT_CONFIGURATION_FILE, REPOSITORY_ROOT, VITE_CONFIGURATION_FILE } from "#src/services/shared/constants";
-import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { execFileSync } from "@esposter/shared-node/child-process";
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

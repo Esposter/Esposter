@@ -1,5 +1,5 @@
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { readDeletedPaths } from "#src/services/sweeps/readDeletedPaths";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

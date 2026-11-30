@@ -1,7 +1,7 @@
 import { OUTSIDE_PATH } from "#src/services/format/constants.test";
 import { formatSource } from "#src/services/format/formatSource";
-import { setupTemporaryRoot } from "#src/services/format/setupTemporaryRoot.test";
 import { OXFMT_BINARY_RELATIVE_PATH } from "#src/services/shared/constants";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { KIBIBYTE } from "@esposter/configuration/constants";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -13,7 +13,7 @@ describe(formatSource, () => {
   const BOUND_MILLISECONDS = Temporal.Duration.from({ seconds: 1 }).total("milliseconds");
   const SLOWER_THAN_BOUND_MILLISECONDS = Temporal.Duration.from({ seconds: 3 }).total("milliseconds");
 
-  const getRoot = setupTemporaryRoot();
+  const getRoot = setupTemporaryRoot("format-");
   let root: string;
 
   beforeEach(() => {
