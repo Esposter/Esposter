@@ -44,7 +44,6 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
   subregion: "",
   weathers: [],
 });
-// A region with nothing in it, so the only read a region makes in this test is its chest record
 describe(useRegionData, () => {
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };

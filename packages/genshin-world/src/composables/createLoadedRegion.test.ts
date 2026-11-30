@@ -2,6 +2,7 @@ import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 
 import { describe } from "vitest";
 
+// A region with nothing in it, so a suite's only reads of it are the records the suite sets up
 export const createLoadedRegion = (id: string): LoadedRegion => ({
   enemyCamps: [],
   goToPlaces: [],
