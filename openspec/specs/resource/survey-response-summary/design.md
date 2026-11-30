@@ -65,6 +65,7 @@ A response's answer becomes one cell through `toDatasetColumnValue`. A flat list
 | `packages/vue-survey-engine-headless/src/services/flattenSurveyQuestions.ts`            | The questions in the order a respondent meets them                                 |
 | `packages/vue-survey-engine-headless/src/services/runner/checkIsSurveyAnsweringNode.ts` | Excludes the descriptive elements that collect no answer, shared with the runner   |
 | `apps/web/shared/services/dataset/surveyResponses/getSurveyDocumentDatasetColumns.ts`   | The dataset's columns, read from the typed document                                |
+| `apps/web/shared/services/dataset/surveyResponses/getColumnType.ts`                     | A question's column type: boolean, number, date or string                          |
 | `apps/web/shared/services/dataset/surveyResponses/toDatasetColumnValue.ts`              | A flat or non-flat answer as one cell                                              |
 
 ## Sources

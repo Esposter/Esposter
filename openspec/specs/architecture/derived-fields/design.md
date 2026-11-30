@@ -236,7 +236,7 @@ Every other column is a plain input, and its reason is one of these:
 | `packages/db/src/services/derived/applyCounterDelta.ts`                         | the set entry that steps a counter, floored where declared                                                |
 | `packages/db/src/services/derived/applyAssignedValue.ts`                        | the set entry that writes an assigned value                                                               |
 | `packages/db/src/services/message/incrementMentionCounts.ts`                    | steps each member's mention count through the counter helper                                              |
-| `packages/db/src/services/message/recountMentionCounts.ts`                      | recounts the mention counts and last message time from the messages of a room                             |
+| `packages/db/src/services/message/recountMentionCounts.ts`                      | recounts the mention count of each member from the messages of a room                                     |
 | `packages/db/src/services/storage/reconcileStorageLedgerEntry.ts`               | repairs a storage ledger entry, its step through the counter helper                                       |
 | `apps/web/server/db/migrations/core/20261129062655_derived_triggers`            | the one recompute of each count                                                                           |
 | `apps/web/server/db/migrations/core/20261129063529_posts_ranking_stored`        | the derived triggers and the stored ranking, with the keep-aside rebuild                                  |

@@ -77,7 +77,7 @@ A fix job that crashes leaves its issue open and whole, which is correct: the se
 
 A fixer's or a settler's commit lands on `ai/queue` with nothing else to stop a red, so before committing each session runs the checks `REVIEW_SESSION_CHECKS` names, and a fix they refuse is not made. The reasons for those checks are beside the constant.
 
-Those checks include the app's typecheck, which grows to 14 GB of a runner's 16, so the fix and settle jobs give the runner a 32 GB swap file before the install and the checks run (`.github/actions/add-swap`), and a session runs its checks one at a time. Without the swap the runner was shut down mid-check, and the settle job, which starts on the oldest issue, never got past an issue that touched the app, so no issue behind it was settled either.
+Those checks include the app's typecheck, which grows to 14 GB of a runner's 16, so every job of the review gives the runner a 32 GB swap file before the install and the checks run (`.github/actions/add-swap`, which `.github/actions/prepare-review-queue` runs for each job), and a session runs its checks one at a time. Without the swap the runner was shut down mid-check, and the settle job, which starts on the oldest issue, never got past an issue that touched the app, so no issue behind it was settled either.
 
 ### The settle job
 
@@ -182,7 +182,7 @@ Each job runs with a committer identity that is the repository's own automation 
 | `scripts/src/services/review/getDataBlock.ts`                     | the one fence each prompt puts the code under review, its findings and its issue body in, as data                |
 | `scripts/src/services/review/runSettler.ts`                       | the settler session and its answer, which must settle every finding                                              |
 | `scripts/src/services/review/startRunnerResourceHeartbeat.ts`     | the minute-by-minute log line of the runner's free memory and disk and its heaviest processes                    |
-| `.github/actions/add-swap/action.yaml`                            | the swap file the fix and settle jobs add, so the app's typecheck slows rather than ends the runner              |
+| `.github/actions/add-swap/action.yaml`                            | the swap file every review job adds, so the app's typecheck slows rather than ends the runner                    |
 | `scripts/src/services/review/checkIsHeldByLiveRun.ts`             | whether a fixer may still be on an issue: its run's review job or its own fix job has not completed              |
 | `scripts/src/services/review/checkIsBacklogOwed.ts`               | whether the run stopped for the deadline alone, and so dispatches the next run                                   |
 | `scripts/src/services/review/readReviewWindows.ts`                | plans every window owed, each with its base, end, commits and batches                                            |

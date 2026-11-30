@@ -23,7 +23,7 @@ flowchart TD
 
 The root author's auto-follow is the one follow a member does not perform themselves, so it is the one that could undo a decision they did make. `unfollowThread` therefore **records** the unfollow — it sets `isUnfollowed` on the row rather than deleting it — because a deleted row reads exactly like a member who was never followed, and auto-follow would re-subscribe them on the next third-party reply with no way to make the unfollow stick.
 
-Which follows may clear that tombstone is decided by whose action the follow is, the `isSelfInitiated` argument to `createThreadFollow`:
+Which follows may clear that tombstone is decided by whose action the follow is, the `isSelfInitiated` field of the argument to `createThreadFollow`:
 
 | Follow                           | Self-initiated | Effect on a recorded unfollow |
 | :------------------------------- | :------------- | :---------------------------- |
