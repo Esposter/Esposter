@@ -7,7 +7,6 @@ import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
-import type { KitInput } from "#src/models/kit/KitInput";
 import type { KitStatus } from "#src/models/kit/KitStatus";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -29,6 +28,7 @@ import { readOreHit } from "#src/services/gathering/readOreHit";
 import { readReactionOreHit } from "#src/services/gathering/readReactionOreHit";
 import { BEIDOU_CHARACTER_ID } from "#src/services/kit/characters/beidouKit";
 import { FISCHL_CHARACTER_ID } from "#src/services/kit/characters/fischlKit";
+import { IDLE_KIT_INPUT } from "#src/services/kit/constants.test";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitState } from "#src/services/kit/createKitState";
@@ -95,22 +95,13 @@ const createControls = (stamina = createStamina(STAMINA_MAX)): ActiveKitControls
 
 describe(stepActiveKit, () => {
   const TRAVELER_KIT = takeOne([...characterIdKitMap.values()]);
-  const IDLE_INPUT: KitInput = {
-    height: 0,
-    isAttackHeld: false,
-    isAttackPressed: false,
-    isBurstPressed: false,
-    isSkillHeld: false,
-    isSkillPressed: false,
-    locomotionState: LocomotionState.Idle,
-  };
 
   test("plays no action while the character on the field has no combatant", () => {
     expect.hasAssertions();
     const kitState = createKitState();
     stepActiveKit(
       kitState,
-      { ...IDLE_INPUT, isAttackPressed: true },
+      { ...IDLE_KIT_INPUT, isAttackPressed: true },
       0.1,
       {
         ...createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]),
@@ -126,7 +117,7 @@ describe(stepActiveKit, () => {
     expect.hasAssertions();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     const controls = createControls();
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, controls);
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, controls);
 
     expect(context.stamina).toBe(controls.characterController.stamina);
   });
@@ -137,9 +128,9 @@ describe(stepActiveKit, () => {
     stamina.value = 50;
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     const controls = createControls(stamina);
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, controls);
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, controls);
     context.stamina.restore(15);
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, controls);
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, controls);
 
     expect([context.stamina.value, stamina.value]).toStrictEqual([65, 65]);
   });
@@ -149,7 +140,7 @@ describe(stepActiveKit, () => {
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     stepActiveKit(
       createKitState(),
-      { ...IDLE_INPUT, locomotionState: LocomotionState.Dash },
+      { ...IDLE_KIT_INPUT, locomotionState: LocomotionState.Dash },
       0.1,
       context,
       createControls(),
@@ -169,8 +160,8 @@ describe(stepActiveKit, () => {
     });
     const kitState = createKitState();
     const controls = createControls();
-    stepActiveKit(kitState, { ...IDLE_INPUT, isAttackPressed: true }, 0.1, context, controls);
-    stepActiveKit(kitState, IDLE_INPUT, 1, context, controls);
+    stepActiveKit(kitState, { ...IDLE_KIT_INPUT, isAttackPressed: true }, 0.1, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, 1, context, controls);
 
     expect(onKitEvent.mock.calls.map(([event]) => event)).toStrictEqual([
       {
@@ -188,7 +179,7 @@ describe(stepActiveKit, () => {
     expect.hasAssertions();
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })]);
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, createControls());
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, createControls());
 
     expect(onKitEvent.mock.calls.map(([event]) => event)).toStrictEqual([
       { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.CharacterSwapped, previousCharacterId: undefined },
@@ -201,7 +192,7 @@ describe(stepActiveKit, () => {
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })]);
     getPartyMember(context.party, TRAVELER_CHARACTER_ID).energy = TRAVELER_KIT.burstEnergyCost;
     const controls = createControls();
-    stepActiveKit(createKitState(), { ...IDLE_INPUT, isBurstPressed: true }, 0.1, context, controls);
+    stepActiveKit(createKitState(), { ...IDLE_KIT_INPUT, isBurstPressed: true }, 0.1, context, controls);
 
     expect(onKitEvent.mock.calls.map(([event]) => event)).toStrictEqual([
       { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.CharacterSwapped, previousCharacterId: undefined },
@@ -213,7 +204,7 @@ describe(stepActiveKit, () => {
     expect.hasAssertions();
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })]);
-    stepActiveKit(createKitState(), { ...IDLE_INPUT, isSkillPressed: true }, 0.1, context, createControls());
+    stepActiveKit(createKitState(), { ...IDLE_KIT_INPUT, isSkillPressed: true }, 0.1, context, createControls());
 
     expect(onKitEvent.mock.calls.map(([event]) => event)).toStrictEqual([
       { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.CharacterSwapped, previousCharacterId: undefined },
@@ -230,7 +221,7 @@ describe(stepActiveKit, () => {
       onKitEvent,
     };
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, kit)]);
-    stepActiveKit(createKitState(), { ...IDLE_INPUT, isSkillPressed: true }, 0.1, context, createControls());
+    stepActiveKit(createKitState(), { ...IDLE_KIT_INPUT, isSkillPressed: true }, 0.1, context, createControls());
 
     expect(onKitEvent.mock.calls.map(([event]) => event)).toStrictEqual([
       { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.CharacterSwapped, previousCharacterId: undefined },
@@ -246,9 +237,9 @@ describe(stepActiveKit, () => {
     const controls = createControls();
     // A single press starts a normal attack, and the attack held past the press starts a charged one as that attack
     // Ends
-    stepActiveKit(kitState, { ...IDLE_INPUT, isAttackHeld: true, isAttackPressed: true }, 0.1, context, controls);
-    stepActiveKit(kitState, { ...IDLE_INPUT, isAttackHeld: true }, 2, context, controls);
-    stepActiveKit(kitState, IDLE_INPUT, 1, context, controls);
+    stepActiveKit(kitState, { ...IDLE_KIT_INPUT, isAttackHeld: true, isAttackPressed: true }, 0.1, context, controls);
+    stepActiveKit(kitState, { ...IDLE_KIT_INPUT, isAttackHeld: true }, 2, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, 1, context, controls);
 
     expect(
       onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.ChargedAttackLanded),
@@ -270,7 +261,7 @@ describe(stepActiveKit, () => {
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, kit)]);
     getPartyMember(context.party, TRAVELER_CHARACTER_ID).energy = kit.burstEnergyCost;
     const controls = createControls();
-    stepActiveKit(createKitState(), { ...IDLE_INPUT, isBurstPressed: true }, 0.1, context, controls);
+    stepActiveKit(createKitState(), { ...IDLE_KIT_INPUT, isBurstPressed: true }, 0.1, context, controls);
     const { position } = controls.characterController;
     const castX = position.x;
     position.x += 10;
@@ -285,8 +276,8 @@ describe(stepActiveKit, () => {
     damagePartyMember(context.party, TRAVELER_CHARACTER_ID, 0.25);
     const kitState = createKitState();
     const controls = createControls();
-    stepActiveKit(kitState, IDLE_INPUT, 0.1, context, controls);
-    stepActiveKit(kitState, IDLE_INPUT, 0.1, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, 0.1, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, 0.1, context, controls);
 
     expect(onKitEvent.mock.calls.map(([event]) => event)).toStrictEqual([
       { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.CharacterSwapped, previousCharacterId: undefined },
@@ -312,7 +303,7 @@ describe(stepActiveKit, () => {
     const context = createContext([combatant], { effects: [summon] });
     damagePartyMember(context.party, TRAVELER_CHARACTER_ID, 1);
     reviveParty(context.party);
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, createControls());
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, createControls());
 
     expect(summon.secondsRemaining).toBe(0);
   });
@@ -327,7 +318,7 @@ describe(stepActiveKit, () => {
     damagePartyMember(context.party, TRAVELER_CHARACTER_ID, 1, {
       fallRefusal: { healthShare: 0.1, refuses: () => true },
     });
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, createControls());
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, createControls());
 
     expect(onKitEvent.mock.calls.map(([event]) => event)).toStrictEqual([
       {
@@ -360,7 +351,7 @@ describe(stepActiveKit, () => {
     });
     const kitState = createKitState();
     const controls = createControls();
-    stepActiveKit(kitState, { ...IDLE_INPUT, isAttackPressed: true }, 0.1, context, controls);
+    stepActiveKit(kitState, { ...IDLE_KIT_INPUT, isAttackPressed: true }, 0.1, context, controls);
 
     expect(kitState.action).toBe(stanceAttack);
   });
@@ -407,7 +398,7 @@ describe(stepActiveKit, () => {
       ],
       fieldCharacterId: FISCHL_CHARACTER_ID,
     });
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, createControls());
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, createControls());
 
     expect(context.kitEffectState.effects).toStrictEqual([keptBuff]);
   });
@@ -422,8 +413,8 @@ describe(stepActiveKit, () => {
     damagePartyMember(context.party, BEIDOU_CHARACTER_ID, 1);
     const kitState = createKitState();
     const controls = createControls();
-    stepActiveKit(kitState, IDLE_INPUT, 0.1, context, controls);
-    stepActiveKit(kitState, IDLE_INPUT, 0.1, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, 0.1, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, 0.1, context, controls);
 
     expect(context.kitEffectState.effects).toStrictEqual([]);
   });
@@ -456,13 +447,13 @@ describe(stepActiveKit, () => {
       );
     const kitState = createKitState();
     const controls = createControls();
-    stepActiveKit(kitState, { ...IDLE_INPUT, isAttackPressed: true }, lateAttack.seconds, context, controls);
-    stepActiveKit(kitState, IDLE_INPUT, lateAttack.seconds, context, controls);
+    stepActiveKit(kitState, { ...IDLE_KIT_INPUT, isAttackPressed: true }, lateAttack.seconds, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, lateAttack.seconds, context, controls);
 
     expect(kitState.action).toBeUndefined();
     expect(readLandings()).toStrictEqual([]);
 
-    stepActiveKit(kitState, IDLE_INPUT, lateAttack.seconds, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, lateAttack.seconds, context, controls);
 
     expect(readLandings()).toStrictEqual([
       { action: lateAttack, kind: KitEventKind.NormalAttackLanded },
@@ -481,10 +472,10 @@ describe(stepActiveKit, () => {
     const context = createStrikeContext([lateCombatant, createKitCombatant(FISCHL_CHARACTER_ID, TRAVELER_KIT)]);
     const kitState = createKitState();
     const controls = createControls();
-    stepActiveKit(kitState, { ...IDLE_INPUT, isAttackPressed: true }, lateAttack.seconds, context, controls);
-    stepActiveKit(kitState, IDLE_INPUT, lateAttack.seconds, context, controls);
+    stepActiveKit(kitState, { ...IDLE_KIT_INPUT, isAttackPressed: true }, lateAttack.seconds, context, controls);
+    stepActiveKit(kitState, IDLE_KIT_INPUT, lateAttack.seconds, context, controls);
     context.party.activeIndex = 1;
-    stepActiveKit(createKitState(), IDLE_INPUT, lateAttack.seconds, context, controls);
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, lateAttack.seconds, context, controls);
 
     expect(
       onKitEvent.mock.calls.flatMap(([event]) =>
@@ -498,10 +489,10 @@ describe(stepActiveKit, () => {
     const controls = createControls();
     controls.characterController.position.set(4, 0, -2);
     const skillContext = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
-    stepActiveKit(createKitState(), { ...IDLE_INPUT, isSkillPressed: true }, 0.1, skillContext, controls);
+    stepActiveKit(createKitState(), { ...IDLE_KIT_INPUT, isSkillPressed: true }, 0.1, skillContext, controls);
     const burstContext = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     getPartyMember(burstContext.party, TRAVELER_CHARACTER_ID).energy = TRAVELER_KIT.burstEnergyCost;
-    stepActiveKit(createKitState(), { ...IDLE_INPUT, isBurstPressed: true }, 0.1, burstContext, controls);
+    stepActiveKit(createKitState(), { ...IDLE_KIT_INPUT, isBurstPressed: true }, 0.1, burstContext, controls);
 
     const casterFlash = {
       kind: WorldEffectKind.Flash,
@@ -518,7 +509,7 @@ describe(stepActiveKit, () => {
     const enemy = takeOne([...context.enemyMap.values()]);
     enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const hit = { ...takeOne(TRAVELER_KIT.elementalSkill.hits, 0), element: Element.Electro };
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, { ...createControls(), landedHits: [hit] });
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, { ...createControls(), landedHits: [hit] });
 
     expect(context.worldEffects.filter(({ kind }) => kind === WorldEffectKind.Flash)).toStrictEqual([
       {
@@ -538,7 +529,11 @@ describe(stepActiveKit, () => {
     enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const hit = { ...takeOne(TRAVELER_KIT.elementalSkill.hits, 0), element: Element.Electro };
     const strikeOre = vi.fn<ActiveKitControls["strikeOre"]>();
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, { ...createControls(), landedHits: [hit], strikeOre });
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, {
+      ...createControls(),
+      landedHits: [hit],
+      strikeOre,
+    });
 
     expect(strikeOre.mock.calls).toStrictEqual([
       [context.body, readOreHit(combatant, hit)],
@@ -556,7 +551,11 @@ describe(stepActiveKit, () => {
     const context = createStrikeContext([combatant]);
     const hit = takeOne(TRAVELER_KIT.elementalSkill.hits, 0);
     const strikePuzzle = vi.fn<ActiveKitControls["strikePuzzle"]>();
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, { ...createControls(), landedHits: [hit], strikePuzzle });
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, {
+      ...createControls(),
+      landedHits: [hit],
+      strikePuzzle,
+    });
 
     expect(strikePuzzle.mock.calls).toStrictEqual([[context.body, readPuzzleHit(combatant, hit)]]);
   });
@@ -567,9 +566,9 @@ describe(stepActiveKit, () => {
     const enemy = takeOne([...context.enemyMap.values()]);
     const kitState = createKitState();
     const controls = createControls();
-    stepActiveKit(kitState, { ...IDLE_INPUT, isAttackPressed: true }, 0.1, context, controls);
+    stepActiveKit(kitState, { ...IDLE_KIT_INPUT, isAttackPressed: true }, 0.1, context, controls);
     const startedTarget = context.primaryTarget;
-    for (let step = 0; step < 30; step++) stepActiveKit(kitState, IDLE_INPUT, 0.1, context, controls);
+    for (let step = 0; step < 30; step++) stepActiveKit(kitState, IDLE_KIT_INPUT, 0.1, context, controls);
 
     expect([startedTarget, context.primaryTarget]).toStrictEqual([enemy, enemy]);
   });
@@ -593,7 +592,7 @@ describe(stepActiveKit, () => {
     const enemy = takeOne([...context.enemyMap.values()]);
     context.primaryTarget = enemy;
     leave(context, enemy);
-    stepActiveKit(createKitState(), IDLE_INPUT, 0.1, context, createControls());
+    stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, createControls());
 
     expect(context.primaryTarget).toBeUndefined();
   });

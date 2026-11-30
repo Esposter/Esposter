@@ -57,8 +57,7 @@ import { takeOne } from "@esposter/shared";
 // Rolling for its Energy, the ores an Overloaded's explosion reached are struck, and the changes to the members' HP are
 // Sent last. A character whose combatant is not built yet, its talent multipliers still in flight, plays nothing until
 // They arrive. The body, the field's last position and every list the step fills are the context's and the controls'
-// Own, written in place and Emptied by their length, so a step where nothing lands allocates nothing once the field
-// Has a position
+// Own, written in place and emptied by their length, so the lists allocate nothing once the field has a position
 export const stepActiveKit = (
   kitState: KitState,
   input: KitInput,
@@ -162,7 +161,6 @@ export const stepActiveKit = (
       body.facing = characterController.facing;
     }
   }
-
   // A burst is sent to the team's kits as it starts, ahead of its own start, as gcsim announces a burst before it plays
   const isBurst =
     action !== undefined && (action === kit.elementalBurst || action === kit.elementalBurstVariant?.action);

@@ -1,7 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { Kit } from "#src/models/kit/Kit";
 import type { KitAction } from "#src/models/kit/KitAction";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
+import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitInput } from "#src/models/kit/KitInput";
 import type { Stamina } from "genshin-engine";
@@ -13,6 +13,8 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { BENNETT_CHARACTER_ID } from "#src/services/kit/characters/bennettKit";
 import { CHARGED_ATTACK_HOLD_SECONDS, STRIKE_TARGETING_AREA } from "#src/services/kit/constants";
+import { IDLE_KIT_INPUT } from "#src/services/kit/constants.test";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitState } from "#src/services/kit/createKitState";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { completeKitSkillCharge } from "#src/services/kit/effects/completeKitSkillCharge";
@@ -29,46 +31,31 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 const BENNETT_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, BENNETT_CHARACTER_ID);
 
 describe(stepKit, () => {
-  const TRAVELER_COMBATANT: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 90,
-  };
+  const TRAVELER_COMBATANT = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: 90 });
 
   const STEP_SECONDS = 0.1;
   // The steps the first strike takes to end, counted after the step that starts it
   const STRIKE_STEP_COUNT = Math.ceil(takeOne(TRAVELER_KIT.normalAttacks, 0).seconds / STEP_SECONDS);
-  const IDLE_INPUT: KitInput = {
-    height: 0,
-    isAttackHeld: false,
-    isAttackPressed: false,
-    isBurstPressed: false,
-    isSkillHeld: false,
-    isSkillPressed: false,
-    locomotionState: LocomotionState.Idle,
-  };
+  const FIRST_HIT = takeOne(takeOne(TRAVELER_KIT.normalAttacks, 0).hits, 0);
+  const FIRST_HIT_SECONDS = FIRST_HIT.hitmarkSeconds;
 
   // One character's kit, its party member and the stamina it spends, stepped by its input at the fixed step
-  const createFixture = (kit: Kit = TRAVELER_KIT) => {
+  const createFixture = (kit: Kit = TRAVELER_KIT, context: Partial<KitContext> = {}) => {
     const kitState = createKitState();
     const landedHits: KitHit[] = [];
     const partyMember = createPartyMember();
     const stamina = createStamina(STAMINA_MAX);
-    const step = (input: Partial<KitInput> = {}) => {
+    const step = (input: Partial<KitInput> = {}, stepSeconds = STEP_SECONDS) => {
       landedHits.length = 0;
       return stepKit(
         kitState,
         kit,
-        { ...IDLE_INPUT, ...input },
+        { ...IDLE_KIT_INPUT, ...input },
         partyMember,
         stamina,
-        STEP_SECONDS,
+        stepSeconds,
         landedHits,
-        createKitTestContext(TRAVELER_COMBATANT),
+        createKitTestContext(TRAVELER_COMBATANT, context),
       );
     };
     return { kitState, landedHits, partyMember, stamina, step };
@@ -79,11 +66,11 @@ describe(stepKit, () => {
 
     const { step } = createFixture();
 
-    expect(step({ isAttackPressed: true })).toBe(TRAVELER_KIT.normalAttacks[0]);
+    expect(step({ isAttackPressed: true })).toBe(takeOne(TRAVELER_KIT.normalAttacks, 0));
     for (let index = 0; index < STRIKE_STEP_COUNT - 1; index++) step();
 
     expect(step()).toBeUndefined();
-    expect(step({ isAttackPressed: true })).toBe(TRAVELER_KIT.normalAttacks[1]);
+    expect(step({ isAttackPressed: true })).toBe(takeOne(TRAVELER_KIT.normalAttacks, 1));
   });
 
   test("starts the string again once its window has closed", () => {
@@ -95,7 +82,7 @@ describe(stepKit, () => {
     for (let index = 0; index < 4; index++) step();
     for (let index = 0; index < 10; index++) step();
 
-    expect(step({ isAttackPressed: true })).toBe(TRAVELER_KIT.normalAttacks[0]);
+    expect(step({ isAttackPressed: true })).toBe(takeOne(TRAVELER_KIT.normalAttacks, 0));
   });
 
   test("plays a press queued during a strike as the strike ends", () => {
@@ -108,7 +95,7 @@ describe(stepKit, () => {
     step({ isAttackPressed: true });
     for (let index = 0; index < STRIKE_STEP_COUNT - 3; index++) step();
 
-    expect(step()).toBe(TRAVELER_KIT.normalAttacks[1]);
+    expect(step()).toBe(takeOne(TRAVELER_KIT.normalAttacks, 1));
   });
 
   test("holds a charged attack after a strike, spending its stamina, and gives none with less", () => {
@@ -264,7 +251,7 @@ describe(stepKit, () => {
     stepKit(
       createKitState(),
       kit,
-      { ...IDLE_INPUT, isSkillPressed: true },
+      { ...IDLE_KIT_INPUT, isSkillPressed: true },
       partyMember,
       createStamina(STAMINA_MAX),
       STEP_SECONDS,
@@ -287,7 +274,7 @@ describe(stepKit, () => {
       stepKit(
         createKitState(),
         kit,
-        { ...IDLE_INPUT, isSkillPressed: true },
+        { ...IDLE_KIT_INPUT, isSkillPressed: true },
         partyMember,
         createStamina(STAMINA_MAX),
         STEP_SECONDS,
@@ -357,7 +344,7 @@ describe(stepKit, () => {
     startNextKitAction(
       { ...createKitState(), attackHeldSeconds: CHARGED_ATTACK_HOLD_SECONDS },
       kit,
-      { ...IDLE_INPUT, isAttackHeld: true },
+      { ...IDLE_KIT_INPUT, isAttackHeld: true },
       createPartyMember(),
       stamina,
       true,
@@ -396,7 +383,7 @@ describe(stepKit, () => {
     const started = startNextKitAction(
       kitState,
       kit,
-      { ...IDLE_INPUT, isAttackPressed: true },
+      { ...IDLE_KIT_INPUT, isAttackPressed: true },
       createPartyMember(),
       createStamina(STAMINA_MAX),
       false,
@@ -514,148 +501,98 @@ describe(stepKit, () => {
     expect(skillFixture.kitState.action).toBe(TRAVELER_KIT.elementalSkill);
   });
 
-  test("plays a normal attack faster by the Normal ATK SPD its character's attributes raise", () => {
+  test.each([
+    [
+      "its character's attributes raise",
+      createKitTestContext({
+        ...TRAVELER_COMBATANT,
+        attributes: computeCharacterAttributes([{ attribute: Attribute.NormalAttackSpeed, value: 0.2 }]),
+      }),
+    ],
+    [
+      "a buff its character carries",
+      createKitTestContext(TRAVELER_COMBATANT, {
+        kitEffectState: {
+          effects: [
+            {
+              amount: 0.2,
+              attribute: Attribute.NormalAttackSpeed,
+              characterId: TRAVELER_CHARACTER_ID,
+              kind: "buff",
+              secondsRemaining: 1,
+            },
+          ],
+        },
+      }),
+    ],
+  ])("plays a normal attack faster by the Normal ATK SPD %s", (_source, context) => {
     expect.hasAssertions();
     const kitState = createKitState();
-    const combatant = {
-      ...TRAVELER_COMBATANT,
-      attributes: computeCharacterAttributes([{ attribute: Attribute.NormalAttackSpeed, value: 0.2 }]),
-    };
-    const context = createKitTestContext(combatant);
     const stepWith = (input: KitInput, stepSeconds: number): void => {
       stepKit(kitState, TRAVELER_KIT, input, createPartyMember(), createStamina(STAMINA_MAX), stepSeconds, [], context);
     };
 
-    stepWith({ ...IDLE_INPUT, isAttackPressed: true }, 0);
-    stepWith(IDLE_INPUT, 0.1);
+    stepWith({ ...IDLE_KIT_INPUT, isAttackPressed: true }, 0);
+    stepWith(IDLE_KIT_INPUT, 0.1);
 
     expect(kitState.actionSeconds).toBeCloseTo(0.1 * 1.2);
   });
 
-  test("plays a normal attack faster by a Normal ATK SPD buff its character carries", () => {
-    expect.hasAssertions();
-    const kitState = createKitState();
-    const context = createKitTestContext(TRAVELER_COMBATANT, {
-      kitEffectState: {
-        effects: [
-          {
-            amount: 0.2,
-            attribute: Attribute.NormalAttackSpeed,
-            characterId: TRAVELER_CHARACTER_ID,
-            kind: "buff",
-            secondsRemaining: 1,
+  test.each<[string, (normalAttackSpeedBonus: number) => { context: Partial<KitContext>; kit: Kit }]>([
+    [
+      "its character's infusion raises",
+      (normalAttackSpeedBonus) => ({
+        context: {
+          kitEffectState: {
+            effects: [
+              {
+                characterId: TRAVELER_CHARACTER_ID,
+                element: Element.Cryo,
+                kind: "infusion",
+                normalAttackSpeedBonus,
+                secondsRemaining: 1,
+              },
+            ],
           },
-        ],
-      },
-    });
-    const stepWith = (input: KitInput, stepSeconds: number): void => {
-      stepKit(kitState, TRAVELER_KIT, input, createPartyMember(), createStamina(STAMINA_MAX), stepSeconds, [], context);
-    };
-
-    stepWith({ ...IDLE_INPUT, isAttackPressed: true }, 0);
-    stepWith(IDLE_INPUT, 0.1);
-
-    expect(kitState.actionSeconds).toBeCloseTo(0.1 * 1.2);
-  });
-
-  test("plays a normal attack faster by the Normal ATK SPD its character's infusion raises", () => {
+        },
+        kit: TRAVELER_KIT,
+      }),
+    ],
+    [
+      "the kit's own hook adds to its infusion's",
+      (normalAttackSpeedBonus) => ({
+        context: {},
+        kit: { ...TRAVELER_KIT, getNormalAttackSpeedBonus: () => normalAttackSpeedBonus },
+      }),
+    ],
+  ])("plays a normal attack faster by the Normal ATK SPD %s", (_source, bonusFor) => {
     expect.hasAssertions();
-    const [firstHit] = TRAVELER_KIT.normalAttacks[0]?.hits ?? [];
-    const hitmarkSeconds = firstHit?.hitmarkSeconds ?? 0;
     // The hits a strike has landed once the seconds given have passed, under the Normal ATK SPD bonus given
     const landStrike = (normalAttackSpeedBonus: number): KitHit[] => {
-      const kitState = createKitState();
-      const landedHits: KitHit[] = [];
-      const kitEffectState: KitEffectState = {
-        effects: [
-          {
-            characterId: TRAVELER_CHARACTER_ID,
-            element: Element.Cryo,
-            kind: "infusion",
-            normalAttackSpeedBonus,
-            secondsRemaining: 1,
-          },
-        ],
-      };
-      const step = (isAttackPressed: boolean, stepSeconds: number): void => {
-        stepKit(
-          kitState,
-          TRAVELER_KIT,
-          { ...IDLE_INPUT, isAttackPressed },
-          createPartyMember(),
-          createStamina(STAMINA_MAX),
-          stepSeconds,
-          landedHits,
-          createKitTestContext(TRAVELER_COMBATANT, { kitEffectState }),
-        );
-      };
-      step(true, 0);
-      step(false, hitmarkSeconds / 1.04);
+      const { context, kit } = bonusFor(normalAttackSpeedBonus);
+      const { landedHits, step } = createFixture(kit, context);
+      step({ isAttackPressed: true }, 0);
+      step({}, FIRST_HIT_SECONDS / 1.04);
       return landedHits;
     };
 
     expect(landStrike(0)).toStrictEqual([]);
-    expect(landStrike(0.08)).toStrictEqual([firstHit]);
-  });
-
-  test("plays a normal attack faster by the Normal ATK SPD the kit's own hook adds to its infusion's", () => {
-    expect.hasAssertions();
-    const [firstHit] = TRAVELER_KIT.normalAttacks[0]?.hits ?? [];
-    const hitmarkSeconds = firstHit?.hitmarkSeconds ?? 0;
-    // The hits a strike has landed once the seconds given have passed, under the Normal ATK SPD the kit's hook gives
-    const landStrike = (normalAttackSpeedBonus: number): KitHit[] => {
-      const kit: Kit = { ...TRAVELER_KIT, getNormalAttackSpeedBonus: () => normalAttackSpeedBonus };
-      const kitState = createKitState();
-      const landedHits: KitHit[] = [];
-      const step = (isAttackPressed: boolean, stepSeconds: number): void => {
-        stepKit(
-          kitState,
-          kit,
-          { ...IDLE_INPUT, isAttackPressed },
-          createPartyMember(),
-          createStamina(STAMINA_MAX),
-          stepSeconds,
-          landedHits,
-          createKitTestContext(TRAVELER_COMBATANT),
-        );
-      };
-      step(true, 0);
-      step(false, hitmarkSeconds / 1.04);
-      return landedHits;
-    };
-
-    expect(landStrike(0)).toStrictEqual([]);
-    expect(landStrike(0.08)).toStrictEqual([firstHit]);
+    expect(landStrike(0.08)).toStrictEqual([FIRST_HIT]);
   });
 
   test("lands an extra hit the kit's hook gives on a normal attack's hit, after that hit", () => {
     expect.hasAssertions();
-    const [firstHit] = TRAVELER_KIT.normalAttacks[0]?.hits ?? [];
-    const hitmarkSeconds = firstHit?.hitmarkSeconds ?? 0;
     const extraHit = TRAVELER_KIT.plungeCollision;
     const kit: Kit = {
       ...TRAVELER_KIT,
-      getNormalAttackExtraHit: (_context, hit) => (hit === firstHit ? extraHit : undefined),
+      getNormalAttackExtraHit: (_context, hit) => (hit === FIRST_HIT ? extraHit : undefined),
     };
-    const kitState = createKitState();
-    const landedHits: KitHit[] = [];
-    const step = (isAttackPressed: boolean, stepSeconds: number): void => {
-      stepKit(
-        kitState,
-        kit,
-        { ...IDLE_INPUT, isAttackPressed },
-        createPartyMember(),
-        createStamina(STAMINA_MAX),
-        stepSeconds,
-        landedHits,
-        createKitTestContext(TRAVELER_COMBATANT),
-      );
-    };
+    const { landedHits, step } = createFixture(kit);
 
-    step(true, 0);
-    step(false, hitmarkSeconds);
+    step({ isAttackPressed: true }, 0);
+    step({}, FIRST_HIT_SECONDS);
 
-    expect(landedHits).toStrictEqual([firstHit, extraHit]);
+    expect(landedHits).toStrictEqual([FIRST_HIT, extraHit]);
   });
 
   test("hands the extra-hit hook the normal attack's place in its chain, the first attack's being 0 and the next's 1", () => {
@@ -668,24 +605,11 @@ describe(stepKit, () => {
         return undefined;
       },
     };
-    const kitState = createKitState();
-    const landedHits: KitHit[] = [];
-    const step = (isAttackPressed: boolean, stepSeconds: number): void => {
-      stepKit(
-        kitState,
-        kit,
-        { ...IDLE_INPUT, isAttackPressed },
-        createPartyMember(),
-        createStamina(STAMINA_MAX),
-        stepSeconds,
-        landedHits,
-        createKitTestContext(TRAVELER_COMBATANT),
-      );
-    };
+    const { kitState, step } = createFixture(kit);
     // Plays a normal attack out, as a press starts it and the steps with no press run it
     const playOutAttack = (): void => {
-      step(true, 0);
-      for (let index = 0; index < 200 && kitState.action; index++) step(false, 0.05);
+      step({ isAttackPressed: true }, 0);
+      for (let index = 0; index < 200 && kitState.action; index++) step({}, 0.05);
     };
 
     playOutAttack();
@@ -740,7 +664,7 @@ describe(stepKit, () => {
       stepKit(
         kitState,
         BENNETT_KIT,
-        { ...IDLE_INPUT, isSkillHeld: true },
+        { ...IDLE_KIT_INPUT, isSkillHeld: true },
         partyMember,
         stamina,
         STEP_SECONDS,
@@ -749,7 +673,7 @@ describe(stepKit, () => {
       );
       if (stepIndex === completeAt) completeKitSkillCharge(context.kitEffectState, BENNETT_CHARACTER_ID);
     }
-    return stepKit(kitState, BENNETT_KIT, IDLE_INPUT, partyMember, stamina, STEP_SECONDS, [], context);
+    return stepKit(kitState, BENNETT_KIT, IDLE_KIT_INPUT, partyMember, stamina, STEP_SECONDS, [], context);
   };
 
   test("a held skill whose charge a kit completes mid-hold releases at its highest level, however short it was held", () => {

@@ -9,7 +9,6 @@ import { AuraType } from "#src/models/combat/AuraType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { getTransformativeDamage } from "#src/services/combat/damage/getTransformativeDamage";
@@ -17,6 +16,7 @@ import { ENEMY_CAMP_MEMBER, STURDY_HEALTH } from "#src/services/enemy/constants.
 import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeElementalTicks } from "#src/services/kit/strikeElementalTicks";
@@ -36,15 +36,7 @@ describe(strikeElementalTicks, () => {
     reactionType: TransformativeReactionType.Burning,
     spreadGauge: 1,
   };
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: LEVEL,
-  };
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: LEVEL });
   const kind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);
   const tickDamage = getTransformativeDamage(
     TransformativeReactionType.ElectroCharged,

@@ -2,8 +2,8 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { Kit } from "#src/models/kit/Kit";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepDeployedKits } from "#src/services/kit/stepDeployedKits";
@@ -19,15 +19,8 @@ describe(stepDeployedKits, () => {
   test("steps the kit of each deployed member with the step's seconds, on the field or off it, and none outside the team", () => {
     expect.hasAssertions();
     const onStep = vi.fn<NonNullable<Kit["onStep"]>>();
-    const createCombatant = (characterId: number): Combatant => ({
-      ascension: 0,
-      attributes: computeCharacterAttributes([]),
-      characterId,
-      constellationCount: 0,
-      elementalResonances: [],
-      kit: { ...TRAVELER_KIT, onStep },
-      level: 90,
-    });
+    const createCombatant = (characterId: number): Combatant =>
+      createKitCombatant(characterId, { ...TRAVELER_KIT, onStep }, { level: 90 });
     const context = createKitTestContext(createCombatant(TRAVELER_CHARACTER_ID), {
       characterIdCombatantMap: new Map([
         [OFF_FIELD_CHARACTER_ID, createCombatant(OFF_FIELD_CHARACTER_ID)],
@@ -48,19 +41,8 @@ describe(stepDeployedKits, () => {
   test("gives each deployed member's kit the field body's movement across the step, with the step's seconds", () => {
     expect.hasAssertions();
     const onStep = vi.fn<NonNullable<Kit["onStep"]>>();
-    const combatant: Combatant = {
-      ascension: 0,
-      attributes: computeCharacterAttributes([]),
-      characterId: TRAVELER_CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
-      kit: { ...TRAVELER_KIT, onStep },
-      level: 90,
-    };
-    const context = createKitTestContext(combatant, {
-      characterIdCombatantMap: new Map([[TRAVELER_CHARACTER_ID, combatant]]),
-      party: createParty([TRAVELER_CHARACTER_ID]),
-    });
+    const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onStep }, { level: 90 });
+    const context = createKitTestContext(combatant);
 
     stepDeployedKits(context, 0.1, 2.5);
 

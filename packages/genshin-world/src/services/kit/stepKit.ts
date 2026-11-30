@@ -9,6 +9,7 @@ import type { Stamina } from "genshin-engine";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { checkCanStartKitAction } from "#src/services/kit/checkCanStartKitAction";
+import { checkIsQueuedMovementStartState } from "#src/services/kit/checkIsQueuedMovementStartState";
 import { checkLandsKitHit } from "#src/services/kit/checkLandsKitHit";
 import {
   AIRBORNE_LOCOMOTION_STATES,
@@ -22,28 +23,12 @@ import { clearKitSkillCharge } from "#src/services/kit/effects/clearKitSkillChar
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { getKitInfusion } from "#src/services/kit/effects/getKitInfusion";
 import { endKitAction } from "#src/services/kit/endKitAction";
+import { getEnteredMovementAction } from "#src/services/kit/getEnteredMovementAction";
 import { landKitHits } from "#src/services/kit/landKitHits";
 import { queueKitHits } from "#src/services/kit/queueKitHits";
 import { startKitAction } from "#src/services/kit/startKitAction";
 import { startNextKitAction } from "#src/services/kit/startNextKitAction";
 import { LocomotionState } from "genshin-engine";
-
-// The kit's action for the dash or the jump the body enters on this step, if it enters one
-const getEnteredMovementAction = (
-  kit: Kit,
-  previousState: LocomotionState,
-  state: LocomotionState,
-): KitAction | undefined => {
-  if (state === previousState) return undefined;
-  if (state === LocomotionState.Dash) return kit.dash;
-  if (state === LocomotionState.Jump) return kit.jump;
-  return undefined;
-};
-
-// Whether a queued dash or jump may start in the state the body is in as its action ends: on foot, or in a state
-// A movement continues in, which a glide is not
-const checkIsQueuedMovementStartState = (state: LocomotionState): boolean =>
-  ON_FOOT_LOCOMOTION_STATES.includes(state) || MOVEMENT_LOCOMOTION_STATES.includes(state);
 
 // One fixed step of a character's kit, written in place. A plunge strikes its collision every interval it falls and
 // Lands its low or high plunge by the drop. Otherwise the action playing moves on its hitmarks, a normal attack faster

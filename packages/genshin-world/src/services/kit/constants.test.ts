@@ -1,7 +1,10 @@
+import type { KitInput } from "#src/models/kit/KitInput";
+
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
 import { RAIDEN_CHARACTER_ID } from "#src/services/kit/characters/raidenKit";
 import { XIANGLING_CHARACTER_ID } from "#src/services/kit/characters/xianglingKit";
+import { LocomotionState } from "genshin-engine";
 import { describe } from "vitest";
 
 // The party the bench drives, the kit framework's proof kits, Raiden on the field first
@@ -15,5 +18,15 @@ export const PROOF_PARTY_CHARACTER_IDS = [
 export const OTHER_CHARACTER_ID = 1;
 // The third party member a suite deploys beside its wielder and the other member, a character other than both
 export const THIRD_CHARACTER_ID = 3;
+// The input of a kit at rest: no button held or pressed, and the character standing idle on the ground
+export const IDLE_KIT_INPUT: KitInput = {
+  height: 0,
+  isAttackHeld: false,
+  isAttackPressed: false,
+  isBurstPressed: false,
+  isSkillHeld: false,
+  isSkillPressed: false,
+  locomotionState: LocomotionState.Idle,
+};
 
 describe.todo("constants");
