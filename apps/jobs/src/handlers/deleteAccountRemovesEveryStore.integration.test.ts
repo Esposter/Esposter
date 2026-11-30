@@ -132,7 +132,7 @@ describe(deleteAccountHandler, () => {
 
     const userId = v7();
     const otherUserId = v7();
-    const hash = v7();
+    const hash = "a".repeat(64);
     const ownedRoomId = v7();
     const memberRoomId = v7();
     const ownedResourceId = v7();

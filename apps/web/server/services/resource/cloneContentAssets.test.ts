@@ -79,14 +79,16 @@ describe(cloneContentAssets, () => {
       await db
         .insert(resourceVersionsInResource)
         .values({
-          hash: "",
+          hash: "a".repeat(64),
           plaintextBytes: 0,
           resourceId: sourceResourceId,
           snapshotChannel: SnapshotChannel.Published,
           storedBytes: 0,
           version: publishVersion,
         });
-      await db.insert(resourcePublicationsInResource).values({ publishVersion, resourceId: sourceResourceId });
+      await db
+        .insert(resourcePublicationsInResource)
+        .values({ publishedContentVersion: 0, publishVersion, resourceId: sourceResourceId });
       await db
         .insert(resourceVersionAssetsInResource)
         .values(

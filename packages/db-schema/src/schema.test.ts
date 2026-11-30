@@ -60,6 +60,8 @@ describe("schema", () => {
       posts_commentCount_check: "post_posts"."commentCount" >= 0
       resources_name_length_check: LENGTH(TRIM("resource_resources"."name")) BETWEEN 1 AND 100
       resourceVersionAssets_assetHash_check: LENGTH("resource_resourceVersionAssets"."assetHash") = 64 AND "resource_resourceVersionAssets"."assetHash" NOT GLOB '*[^0-9a-f]*'
+      resourceVersions_baseHash_check: "resource_resourceVersions"."baseHash" = '' OR (LENGTH("resource_resourceVersions"."baseHash") = 64 AND "resource_resourceVersions"."baseHash" NOT GLOB '*[^0-9a-f]*')
+      resourceVersions_hash_check: LENGTH("resource_resourceVersions"."hash") = 64 AND "resource_resourceVersions"."hash" NOT GLOB '*[^0-9a-f]*'
       resourceVersions_plaintextBytes_check: "resource_resourceVersions"."plaintextBytes" >= 0
       resourceVersions_storedBytes_check: "resource_resourceVersions"."storedBytes" >= 0
       resourceViews_count_check: "resource_resourceViews"."count" >= 0

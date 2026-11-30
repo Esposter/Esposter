@@ -1,7 +1,7 @@
 import { SnapshotChannel } from "#src/models/resource/SnapshotChannel";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourceVersionsInResource } from "#src/schema/resource/resourceVersionsInResource";
-import { createAssetHashCheckSql } from "#src/services/resource/createAssetHashCheckSql";
+import { createContentHashCheckSql } from "#src/services/resource/createContentHashCheckSql";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
 import { sqliteTable } from "#src/sqliteTable";
 import { check, foreignKey, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
@@ -32,7 +32,7 @@ export const resourceVersionAssetsInResource = sqliteTable(
           resourceVersionsInResource.version,
         ],
       }).onDelete("cascade"),
-      check("resourceVersionAssets_assetHash_check", createAssetHashCheckSql(assetHash)),
+      check("resourceVersionAssets_assetHash_check", createContentHashCheckSql(assetHash)),
     ],
     schema: resourceSchema,
   },

@@ -7,9 +7,11 @@ import { SnapshotReason } from "#src/models/resource/SnapshotReason";
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
 import { derived } from "#src/services/derived/derived";
+import { createContentHashCheckSql } from "#src/services/resource/createContentHashCheckSql";
 import { createEnumColumn } from "#src/services/shared/createEnumColumn";
 import { createMinimumCheckSql } from "#src/services/shared/createMinimumCheckSql";
 import { sqliteTable } from "#src/sqliteTable";
+import { sql } from "drizzle-orm";
 import { check, integer, primaryKey, text } from "drizzle-orm/sqlite-core";
 
 // One retained version of a resource's content, keyed by the resource, the channel and the version number. The
@@ -47,10 +49,12 @@ export const resourceVersionsInResource = sqliteTable(
     version: integer().notNull(),
   },
   {
-    extraConfig: ({ plaintextBytes, resourceId, snapshotChannel, storedBytes, version }) => [
+    extraConfig: ({ baseHash, hash, plaintextBytes, resourceId, snapshotChannel, storedBytes, version }) => [
       // Also the index every read takes: the listing walks a channel by version, the anchor read is the
       // Newest keyframe in one, and collection filters one resource's rows by hash
       primaryKey({ columns: [resourceId, snapshotChannel, version] }),
+      check("resourceVersions_baseHash_check", sql`${baseHash} = '' OR (${createContentHashCheckSql(baseHash)})`),
+      check("resourceVersions_hash_check", createContentHashCheckSql(hash)),
       check("resourceVersions_plaintextBytes_check", createMinimumCheckSql(plaintextBytes, 0)),
       check("resourceVersions_storedBytes_check", createMinimumCheckSql(storedBytes, 0)),
     ],

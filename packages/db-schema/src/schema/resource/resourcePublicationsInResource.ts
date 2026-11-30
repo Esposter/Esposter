@@ -19,11 +19,10 @@ export const resourcePublicationsInResource = sqliteTable(
       .notNull()
       .$defaultFn(() => new Date()),
     // The working copy's contentVersion at the moment this publish was taken, which is what turns "has the draft
-    // Moved since I published?" from a guess off two timestamps into a comparison. Zero on a row written before
-    // The column existed, which compares as "the draft has moved" — the safe direction to be wrong in
+    // Moved since I published?" from a guess off two timestamps into a comparison. Every publish writes it
     publishedContentVersion: derived(
       { inputs: [], kind: DerivedKind.Assigned, prediction: DerivedPrediction.AnswerOnly },
-      integer().notNull().default(0),
+      integer().notNull(),
     ),
     publishVersion: derived(
       { inputs: [], kind: DerivedKind.Counter, prediction: DerivedPrediction.AnswerOnly },

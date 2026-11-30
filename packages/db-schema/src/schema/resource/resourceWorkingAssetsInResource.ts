@@ -1,6 +1,6 @@
 import { resourceSchema } from "#src/schema/resource/resourceSchema";
 import { resourcesInResource } from "#src/schema/resource/resourcesInResource";
-import { createAssetHashCheckSql } from "#src/services/resource/createAssetHashCheckSql";
+import { createContentHashCheckSql } from "#src/services/resource/createContentHashCheckSql";
 import { sqliteTable } from "#src/sqliteTable";
 import { check, primaryKey, text } from "drizzle-orm/sqlite-core";
 
@@ -19,7 +19,7 @@ export const resourceWorkingAssetsInResource = sqliteTable(
   {
     extraConfig: ({ assetHash, resourceId }) => [
       primaryKey({ columns: [resourceId, assetHash] }),
-      check("resourceWorkingAssets_assetHash_check", createAssetHashCheckSql(assetHash)),
+      check("resourceWorkingAssets_assetHash_check", createContentHashCheckSql(assetHash)),
     ],
     schema: resourceSchema,
   },

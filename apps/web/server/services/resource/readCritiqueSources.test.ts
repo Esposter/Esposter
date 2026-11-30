@@ -47,9 +47,10 @@ describe(readCritiqueSources, () => {
       { id: unpublishedSurveyId, name: "name", resourceType: ResourceType.Survey, userId },
       { id: otherUsersSurveyId, name: "name", resourceType: ResourceType.Survey, userId: otherUserId },
     ]);
-    await db
-      .insert(resourcePublicationsInResource)
-      .values([{ resourceId: publishedSurveyId }, { resourceId: otherUsersSurveyId }]);
+    await db.insert(resourcePublicationsInResource).values([
+      { publishedContentVersion: 0, resourceId: publishedSurveyId },
+      { publishedContentVersion: 0, resourceId: otherUsersSurveyId },
+    ]);
     const document: WebpageDocument = {
       content: [createTestSurveyInviteNode(TEST_ID, publishedSurveyId)],
       root: TEST_ROOT,
