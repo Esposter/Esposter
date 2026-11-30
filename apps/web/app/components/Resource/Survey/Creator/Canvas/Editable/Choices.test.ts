@@ -77,6 +77,27 @@ describe("resourceSurveyCreatorCanvasEditableChoices", () => {
     expect(document.value).toStrictEqual(createSurvey([{ text: "first", value: 1 }]));
   });
 
+  test("a choice restored later with the value an added row held opens closed", async () => {
+    expect.hasAssertions();
+
+    loadChoiceQuestion([{ text: "first", value: 1 }]);
+    const component = await mountSuspended(ResourceSurveyCreatorCanvas);
+    await findChoice(component, 1).trigger("click");
+    await component.get('input[aria-label="Choice 1"]').trigger("keydown", { key: "Enter" });
+    await flushPromises();
+    await component.get('input[aria-label="Choice 2"]').trigger("focusout");
+    await flushPromises();
+    useSurveyCreatorCommands().updateNodeProps("/content/0/props/children/0", {
+      choices: [
+        { text: "first", value: 1 },
+        { text: "", value: 2 },
+      ],
+    });
+    await flushPromises();
+
+    expect(component.find('input[aria-label="Choice 2"]').exists()).toBe(false);
+  });
+
   test("the last choice cannot be removed", async () => {
     expect.hasAssertions();
 

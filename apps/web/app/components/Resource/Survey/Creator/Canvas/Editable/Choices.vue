@@ -51,13 +51,17 @@ const getNextValue = (currentChoices: SurveyChoice[]) => {
   return value;
 };
 // Enter in the last choice adds an empty one after it, which opens for typing
-const submitChoice = (index: number, text: string) => {
+const submitChoice = async (index: number, text: string) => {
   const currentChoices = readChoices();
   if (checkIsBlankText(text) || index !== currentChoices.length - 1) return;
 
   const value = getNextValue(currentChoices);
   addedValue.value = value;
   writeChoices([...currentChoices, { text: "", value }]);
+  // The row reads its opening only as it mounts, so the value is released once the row has mounted, and a choice
+  // Restored later with the same value opens closed
+  await nextTick();
+  addedValue.value = undefined;
 };
 // Alt with the up or down arrow moves the choice one place, read out through the live region.
 // The key stops at the choice, so the element does not move with it, and the focus goes back to the key's target once
