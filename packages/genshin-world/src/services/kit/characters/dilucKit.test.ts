@@ -60,39 +60,68 @@ const getAttributeBonus = (kitEffectState: KitEffectState, attribute: Attribute)
     0,
   );
 
-describe(createDilucKitBehaviour, () => {
-  const DILUC_COMBATANT: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: DILUC_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: DILUC_KIT,
-    level: 90,
-  };
+const createCombatant = (ascension: number): Combatant => ({
+  ascension,
+  attributes: computeCharacterAttributes([]),
+  characterId: DILUC_CHARACTER_ID,
+  constellationCount: 0,
+  elementalResonances: [],
+  kit: DILUC_KIT,
+  level: 90,
+});
 
-  const createCombatant = (ascension: number): Combatant => ({
-    ascension,
-    attributes: computeCharacterAttributes([]),
-    characterId: DILUC_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: DILUC_KIT,
-    level: 90,
-  });
-
-  // The strike-damage bonus a Diluc strike takes on an enemy at the given share of its HP, with the constellations held
-  const getDamageBonus = (constellationCount: number, healthShare: number): number | undefined => {
-    const combatant = { ...createCombatant(0), constellationCount };
-    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    return DILUC_KIT.getStrikeDamageBonus?.(
-      { body: createKitTestContext(combatant).body, combatant, hit: takeOne(takeOne(DILUC_KIT.normalAttacks).hits) },
-      { ...enemy, health: healthShare * enemy.maxHealth },
+// The combatant on the field in a context, with the damage bonus its strikes take on an enemy at 40% of its HP
+const createStrikeFixture = (combatant: Combatant) => {
+  const kitEffectState: KitEffectState = { effects: [] };
+  const context = createKitTestContext(combatant, { kitEffectState });
+  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const getBonus = (attackTag: AttackTag) =>
+    DILUC_KIT.getStrikeDamageBonus?.(
+      { attackTag, body: context.body, combatant, hit: takeOne(takeOne(DILUC_KIT.normalAttacks).hits) },
+      { ...enemy, health: enemy.maxHealth * 0.4 },
       createParty([DILUC_CHARACTER_ID]),
-      [],
+      kitEffectState.effects,
     );
+  const wait = (seconds: number) => {
+    stepKitEffects(seconds, context);
   };
+  return { context, getBonus, wait };
+};
 
+// The strike-damage bonus a Diluc strike takes on an enemy at the given share of its HP, with the constellations held
+const getDamageBonus = (constellationCount: number, healthShare: number): number | undefined => {
+  const combatant = { ...createCombatant(0), constellationCount };
+  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  return DILUC_KIT.getStrikeDamageBonus?.(
+    { body: createKitTestContext(combatant).body, combatant, hit: takeOne(takeOne(DILUC_KIT.normalAttacks).hits) },
+    { ...enemy, health: healthShare * enemy.maxHealth },
+    createParty([DILUC_CHARACTER_ID]),
+    [],
+  );
+};
+
+// Constellation 4's bonus is read at the damage hook against an enemy under half its HP, where Constellation 1's does
+// Not add
+const createConstellation4Fixture = (constellationCount = 4) => {
+  const combatant = { ...createCombatant(0), constellationCount };
+  const { context, getBonus, wait } = createStrikeFixture(combatant);
+  const presses = [DILUC_KIT.elementalSkill, ...(DILUC_KIT.elementalSkillChain?.followUps ?? [])];
+  const press = (index: number) => presses[index]?.onStart?.(context);
+  return { getBonus, press, wait };
+};
+
+// Constellation 6's two normal attacks are read at the damage hook and the speed bonus, as each attack of the combo
+// Starts
+const createConstellation6Fixture = (constellationCount = 6) => {
+  const combatant = { ...createCombatant(0), constellationCount };
+  const { context, getBonus, wait } = createStrikeFixture(combatant);
+  const press = () => DILUC_KIT.elementalSkill.onStart?.(context);
+  const attack = (index: number) => DILUC_KIT.normalAttacks[index]?.onStart?.(context);
+  const getSpeedBonus = () => DILUC_KIT.getNormalAttackSpeedBonus?.(context);
+  return { attack, getBonus, getSpeedBonus, press, wait };
+};
+
+describe(createDilucKitBehaviour, () => {
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
 
@@ -176,7 +205,7 @@ describe(createDilucKitBehaviour, () => {
     isSkillPressed: false,
     locomotionState: LocomotionState.Idle,
   };
-  const createFixture = (combatant: Combatant = DILUC_COMBATANT) => {
+  const createFixture = (combatant: Combatant = createCombatant(0)) => {
     const kitState: KitState = createKitState();
     const partyMember = createPartyMember();
     const stamina = createStamina(STAMINA_MAX);
@@ -233,7 +262,7 @@ describe(createDilucKitBehaviour, () => {
 
   test("constellation 6 keeps the normal attack string through searing onslaught, so the next normal attack continues it", () => {
     expect.hasAssertions();
-    const { playOut, step } = createFixture({ ...DILUC_COMBATANT, constellationCount: 6 });
+    const { playOut, step } = createFixture({ ...createCombatant(0), constellationCount: 6 });
     expect(step(false, true)).toBe(DILUC_KIT.normalAttacks[0]);
     playOut();
     expect(step(true)).toBe(DILUC_KIT.elementalSkill);
@@ -271,8 +300,8 @@ describe(createDilucKitBehaviour, () => {
         else tickHits.push(frame);
     }
     // Eight ticks, from the 12th frame after the slash's 100th, and the explosion at 202 frames
-    expect(tickHits).toHaveLength(8);
-    expect(explosionHits).toHaveLength(1);
+    expect(tickHits).toStrictEqual([112, 124, 136, 148, 160, 172, 184, 196]);
+    expect(explosionHits).toStrictEqual([202]);
     expect(phoenix.body.position.z).toBeLessThan(-24);
   });
 
@@ -370,28 +399,6 @@ describe(createDilucKitBehaviour, () => {
     expect(getAttributeBonus(kitEffectState, Attribute.AttackPercent)).toBe(0);
   });
 
-  // Constellation 4's bonus is read at the damage hook against an enemy under half its HP, where Constellation 1's does
-  // Not add
-  const createConstellation4Fixture = (constellationCount = 4) => {
-    const combatant = { ...createCombatant(0), constellationCount };
-    const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(combatant, { kitEffectState });
-    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    const presses = [DILUC_KIT.elementalSkill, ...(DILUC_KIT.elementalSkillChain?.followUps ?? [])];
-    const press = (index: number) => presses[index]?.onStart?.(context);
-    const wait = (seconds: number) => {
-      stepKitEffects(seconds, context);
-    };
-    const getBonus = (attackTag: AttackTag) =>
-      DILUC_KIT.getStrikeDamageBonus?.(
-        { attackTag, body: context.body, combatant, hit: takeOne(takeOne(DILUC_KIT.normalAttacks).hits) },
-        { ...enemy, health: enemy.maxHealth * 0.4 },
-        createParty([DILUC_CHARACTER_ID]),
-        kitEffectState.effects,
-      );
-    return { getBonus, press, wait };
-  };
-
   test("constellation 4 adds 40% to a searing onslaught press that comes two seconds after the one before it, for two seconds", () => {
     expect.hasAssertions();
     const { getBonus, press, wait } = createConstellation4Fixture();
@@ -449,29 +456,6 @@ describe(createDilucKitBehaviour, () => {
     press(1);
     expect(getBonus(AttackTag.ElementalSkill)).toBe(0);
   });
-
-  // Constellation 6's two normal attacks are read at the damage hook and the speed bonus, as each attack of the combo
-  // Starts
-  const createConstellation6Fixture = (constellationCount = 6) => {
-    const combatant = { ...createCombatant(0), constellationCount };
-    const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(combatant, { kitEffectState });
-    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    const press = () => DILUC_KIT.elementalSkill.onStart?.(context);
-    const attack = (index: number) => DILUC_KIT.normalAttacks[index]?.onStart?.(context);
-    const wait = (seconds: number) => {
-      stepKitEffects(seconds, context);
-    };
-    const getBonus = (attackTag: AttackTag) =>
-      DILUC_KIT.getStrikeDamageBonus?.(
-        { attackTag, body: context.body, combatant, hit: takeOne(takeOne(DILUC_KIT.normalAttacks).hits) },
-        { ...enemy, health: enemy.maxHealth * 0.4 },
-        createParty([DILUC_CHARACTER_ID]),
-        kitEffectState.effects,
-      );
-    const getSpeedBonus = () => DILUC_KIT.getNormalAttackSpeedBonus?.(context);
-    return { attack, getBonus, getSpeedBonus, press, wait };
-  };
 
   test("constellation 6 adds 30% DMG and ATK SPD to the next two normal attacks after a searing onslaught press", () => {
     expect.hasAssertions();

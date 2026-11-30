@@ -59,41 +59,40 @@ const JUDICATION_DAMAGE_STATUS_ID = "cyno-judication-damage";
 const CONSTELLATION_2 = 2;
 const CONSTELLATION_4 = 4;
 const CONSTELLATION_6 = 6;
-const C2_STATUS_ID = "cyno-c2";
-const C2_ICD_STATUS_ID = "cyno-c2-icd";
-const C2_SECONDS = 4;
-const C2_ICD_SECONDS = 0.1;
-const C2_STACKS_MAX = 5;
-const C2_ELECTRO_DAMAGE_BONUS_PER_STACK = 0.1;
-const C4_STATUS_ID = "cyno-c4";
-const C4_STACKS_MAX = 5;
-const C4_ENERGY = 3;
-const C6_STATUS_ID = "cyno-c6";
-const C6_ICD_STATUS_ID = "cyno-c6-icd";
-const C6_SECONDS = 8;
-const C6_ICD_SECONDS = 0.4;
-const C6_STACKS_PER_TRIGGER = 4;
-const C6_STACKS_MAX = 8;
-
+const CONSTELLATION_2_STATUS_ID = "cyno-c2";
+const CONSTELLATION_2_ICD_STATUS_ID = "cyno-c2-icd";
+const CONSTELLATION_2_SECONDS = 4;
+const CONSTELLATION_2_ICD_SECONDS = 0.1;
+const CONSTELLATION_2_STACKS_MAX = 5;
+const CONSTELLATION_2_ELECTRO_DAMAGE_BONUS_PER_STACK = 0.1;
+const CONSTELLATION_4_STATUS_ID = "cyno-c4";
+const CONSTELLATION_4_STACKS_MAX = 5;
+const CONSTELLATION_4_ENERGY = 3;
+const CONSTELLATION_6_STATUS_ID = "cyno-c6";
+const CONSTELLATION_6_ICD_STATUS_ID = "cyno-c6-icd";
+const CONSTELLATION_6_SECONDS = 8;
+const CONSTELLATION_6_ICD_SECONDS = 0.4;
+const CONSTELLATION_6_STACKS_PER_TRIGGER = 4;
+const CONSTELLATION_6_STACKS_MAX = 8;
 // A share of his Elemental Mastery taken as flat DMG from Ascension 4
 const createElementalMasteryShareBonus =
   (share: number) =>
   (combatant: Combatant): number =>
     combatant.ascension >= ASCENSION_4 ? elementalMasteryMultiplier(combatant, share) : 0;
-
 // Pactsworn's normal attacks take 150% of his Elemental Mastery as flat DMG from Ascension 4
 const getPactswornNormalAttackBonus = createElementalMasteryShareBonus(
   ELEMENTAL_MASTERY_SHARE_ASCENSION_4_NORMAL_ATTACK,
 );
-
 // A Duststalker Bolt takes 250% of his Elemental Mastery as flat DMG from Ascension 4
 const getDuststalkerBoltBonus = createElementalMasteryShareBonus(ELEMENTAL_MASTERY_SHARE_ASCENSION_4_BOLT);
-
 // Day of the Jackal's stacks are set to four at the burst and raised by four at each Judication, to eight at most
 const addDayOfTheJackal = (kitEffectState: KitEffectState, characterId: number, stacks: number): void => {
-  addKitStatus(kitEffectState, characterId, { id: C6_STATUS_ID, secondsRemaining: C6_SECONDS, stacks });
+  addKitStatus(kitEffectState, characterId, {
+    id: CONSTELLATION_6_STATUS_ID,
+    secondsRemaining: CONSTELLATION_6_SECONDS,
+    stacks,
+  });
 };
-
 // The Judication field a character holds
 const findJudicationField = (effects: readonly KitEffect[], characterId: number): KitField | undefined =>
   effects.find(
@@ -104,7 +103,6 @@ const checkIsC4Reaction = ({ element, reactionType }: Reaction): boolean =>
   ELECTRO_REACTION_TYPES.has(reactionType) || (reactionType === ReactionType.Swirl && element === Element.Electro);
 
 export const CYNO_CHARACTER_ID = 10_000_071;
-
 // Constellation 1, Ordinance: Unceasing Vigil: for 10 seconds after Sacred Rite: Wolf's Swiftness, his normal attack
 // Speed rises by 20%, as the wiki's constellation page gives it, and each Judication under Endseer restores those 10
 // Seconds
@@ -112,7 +110,6 @@ const CONSTELLATION_1 = 1;
 const WOLF_SWIFTNESS_NORMAL_ATTACK_SPEED_BONUS = 0.2;
 const WOLF_SWIFTNESS_NORMAL_ATTACK_SPEED_SECONDS = 10;
 const WOLF_SWIFTNESS_NORMAL_ATTACK_SPEED_STATUS_ID = "cyno-wolf-swiftness-attack-speed";
-
 // Cyno's behaviour: each normal attack's strike stacks Constellation 2's Electro DMG and, in Pactsworn, spends
 // Constellation 6's Day of the Jackal on a Duststalker Bolt. Sacred Rite: Wolf's Swiftness sets Pactsworn Pathclearer
 // On him as a stance for the burst's seconds, its strikes taking Ascension 4's share of his Elemental Mastery and its
@@ -147,26 +144,30 @@ export const createCynoKitBehaviour = ({
     const { characterId, constellationCount } = combatant;
     if (
       constellationCount >= CONSTELLATION_2 &&
-      startKitCooldown(kitEffectState, characterId, C2_ICD_STATUS_ID, C2_ICD_SECONDS)
+      startKitCooldown(kitEffectState, characterId, CONSTELLATION_2_ICD_STATUS_ID, CONSTELLATION_2_ICD_SECONDS)
     ) {
       const stacks = Math.min(
-        C2_STACKS_MAX,
-        (findKitStatus(kitEffectState.effects, characterId, C2_STATUS_ID)?.stacks ?? 0) + 1,
+        CONSTELLATION_2_STACKS_MAX,
+        (findKitStatus(kitEffectState.effects, characterId, CONSTELLATION_2_STATUS_ID)?.stacks ?? 0) + 1,
       );
-      addKitStatus(kitEffectState, characterId, { id: C2_STATUS_ID, secondsRemaining: C2_SECONDS, stacks });
+      addKitStatus(kitEffectState, characterId, {
+        id: CONSTELLATION_2_STATUS_ID,
+        secondsRemaining: CONSTELLATION_2_SECONDS,
+        stacks,
+      });
       buffKitMember(kitEffectState, characterId, {
-        amount: C2_ELECTRO_DAMAGE_BONUS_PER_STACK * stacks,
+        amount: CONSTELLATION_2_ELECTRO_DAMAGE_BONUS_PER_STACK * stacks,
         attribute: Attribute.ElectroDamageBonus,
-        secondsRemaining: C2_SECONDS,
-        source: C2_STATUS_ID,
+        secondsRemaining: CONSTELLATION_2_SECONDS,
+        source: CONSTELLATION_2_STATUS_ID,
       });
     }
     if (constellationCount >= CONSTELLATION_6 && findKitStance(kitEffectState.effects, characterId)) {
-      const day = findKitStatus(kitEffectState.effects, characterId, C6_STATUS_ID);
+      const day = findKitStatus(kitEffectState.effects, characterId, CONSTELLATION_6_STATUS_ID);
       if (
         day &&
         (day.stacks ?? 0) > 0 &&
-        startKitCooldown(kitEffectState, characterId, C6_ICD_STATUS_ID, C6_ICD_SECONDS)
+        startKitCooldown(kitEffectState, characterId, CONSTELLATION_6_ICD_STATUS_ID, CONSTELLATION_6_ICD_SECONDS)
       ) {
         day.stacks = (day.stacks ?? 0) - 1;
         castKitSummon(kitEffectState, body, combatant, [duststalkerBolt], { attackTag: AttackTag.ElementalSkill });
@@ -239,8 +240,9 @@ export const createCynoKitBehaviour = ({
             kitEffectState,
             characterId,
             Math.min(
-              C6_STACKS_MAX,
-              (findKitStatus(kitEffectState.effects, characterId, C6_STATUS_ID)?.stacks ?? 0) + C6_STACKS_PER_TRIGGER,
+              CONSTELLATION_6_STACKS_MAX,
+              (findKitStatus(kitEffectState.effects, characterId, CONSTELLATION_6_STATUS_ID)?.stacks ?? 0) +
+                CONSTELLATION_6_STACKS_PER_TRIGGER,
             ),
           );
         castKitSummon(kitEffectState, body, combatant, mortuaryRiteDuststalkerBolts, {
@@ -273,9 +275,13 @@ export const createCynoKitBehaviour = ({
           stacks: 0,
         });
         if (constellationCount >= CONSTELLATION_4)
-          addKitStatus(kitEffectState, characterId, { id: C4_STATUS_ID, secondsRemaining: burstSeconds, stacks: 0 });
+          addKitStatus(kitEffectState, characterId, {
+            id: CONSTELLATION_4_STATUS_ID,
+            secondsRemaining: burstSeconds,
+            stacks: 0,
+          });
         if (constellationCount >= CONSTELLATION_6)
-          addDayOfTheJackal(kitEffectState, characterId, C6_STACKS_PER_TRIGGER);
+          addDayOfTheJackal(kitEffectState, characterId, CONSTELLATION_6_STACKS_PER_TRIGGER);
         if (ascension >= ASCENSION_1) castJudication(kitEffectState, body, characterId);
       },
     },
@@ -318,12 +324,12 @@ export const createCynoKitBehaviour = ({
       if (event.kind !== KitEventKind.ReactionTriggered) return;
       // Constellation 4's energy: a reaction a normal attack or any Pactsworn hit of Cyno's sets off restores 3 energy
       // To each other member of the deployed team, up to five times a burst
-      const counter = findKitStatus(kitEffectState.effects, characterId, C4_STATUS_ID);
+      const counter = findKitStatus(kitEffectState.effects, characterId, CONSTELLATION_4_STATUS_ID);
       if (
         combatant.constellationCount < CONSTELLATION_4 ||
         event.striker.characterId !== characterId ||
         !counter ||
-        (counter.stacks ?? 0) >= C4_STACKS_MAX ||
+        (counter.stacks ?? 0) >= CONSTELLATION_4_STACKS_MAX ||
         !findKitStance(kitEffectState.effects, characterId) ||
         !event.reactions.some((reaction) => checkIsC4Reaction(reaction))
       )
@@ -332,7 +338,7 @@ export const createCynoKitBehaviour = ({
       for (const memberId of getDeployedCharacterIds(party)) {
         if (memberId === characterId) continue;
         const member = characterIdCombatantMap.get(memberId);
-        if (member) gainPartyMemberEnergy(party, member, C4_ENERGY);
+        if (member) gainPartyMemberEnergy(party, member, CONSTELLATION_4_ENERGY);
       }
     },
   };

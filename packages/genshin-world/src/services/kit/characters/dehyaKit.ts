@@ -8,7 +8,6 @@ import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 
 export const DEHYA_CHARACTER_ID = 10_000_079;
-
 // Stalwart and True, from Ascension 4: a drain that takes Dehya under 40% of her HP heals her 20% of her Max HP at once
 // And 6% on each of five ticks, every 2 seconds for 10, and it can be triggered once every 20 seconds, as gcsim (MIT)
 // Does https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/dehya/asc.go
@@ -20,7 +19,6 @@ const STALWART_AND_TRUE_INITIAL_HEAL_SHARE = 0.2;
 const STALWART_AND_TRUE_TICK_HEAL_SHARE = 0.06;
 const STALWART_AND_TRUE_TICK_INTERVAL_SECONDS = 2;
 const STALWART_AND_TRUE_TICK_COUNT = 5;
-
 // Dehya's behaviour: none of her own, since her strikes, charged attack, plunges and Molten Inferno's initial hit are
 // Her record's alone. Stalwart and True is built as her drain's hook. Not built: the Sanctum Molten Inferno leaves,
 // With its DoT and Redmane's Blood's mitigation, Ranging Flame's reposition, the burst's Flame-Mane's Fists and

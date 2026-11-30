@@ -1,4 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitField } from "#src/models/kit/KitField";
@@ -35,14 +36,17 @@ const createDahliaCombatant = (constellationCount = 0): Combatant => ({
   weaponType: WeaponType.Sword,
 });
 
+// Radiant Psalter's burst started, returning the field its task is held in
+const startRadiantPsalterBurst = (context: KitContext) => {
+  DAHLIA_KIT.elementalBurst.onStart?.(context);
+  return takeOne(context.kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
+};
 // The shield Radiant Psalter places once its task runs, read off the field its task is held in
 const castRadiantPsalterShield = (constellationCount: number): KitShield => {
   const combatant = createDahliaCombatant(constellationCount);
   const kitEffectState: KitEffectState = { effects: [] };
   const context = createKitTestContext(combatant, { kitEffectState });
-  DAHLIA_KIT.elementalBurst.onStart?.(context);
-  const field = takeOne(kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
-  field.onTick(context, 0);
+  startRadiantPsalterBurst(context).onTick(context, 0);
   return takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield"));
 };
 
@@ -114,8 +118,7 @@ describe(createDahliaKitBehaviour, () => {
     const combatant = createDahliaCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
-    DAHLIA_KIT.elementalBurst.onStart?.(context);
-    const field = takeOne(kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
+    const field = startRadiantPsalterBurst(context);
     expect(field.nextTickSeconds).toBeCloseTo(31 / 60);
 
     field.onTick(context, 0);
@@ -131,9 +134,7 @@ const startFavonianFavor = (constellationCount: number) => {
   const party = createParty([DAHLIA_CHARACTER_ID]);
   const kitEffectState: KitEffectState = { effects: [] };
   const context = createKitTestContext(combatant, { kitEffectState, party });
-  DAHLIA_KIT.elementalBurst.onStart?.(context);
-  const field = takeOne(kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
-  field.onTick(context, 0);
+  startRadiantPsalterBurst(context).onTick(context, 0);
   return { combatant, context, party };
 };
 

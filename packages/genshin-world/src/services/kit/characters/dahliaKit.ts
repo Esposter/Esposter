@@ -13,7 +13,6 @@ import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 
 export const DAHLIA_CHARACTER_ID = 10_000_115;
-
 // Constellation 1, Infallible Procession: each Benison stack Dahlia gains returns 2.5 Energy, as the wiki's
 // Constellation page gives it
 const CONSTELLATION_1 = 1;
@@ -32,7 +31,6 @@ const FAVONIAN_FAVOR_STATUS_ID = "dahlia-favonian-favor";
 const BENISON_GENERATED_STATUS_ID = "dahlia-benison-generated";
 const BENISON_HITS_STATUS_ID = "dahlia-benison-hits";
 const BENISON_HIT_ICD_STATUS_ID = "dahlia-benison-hit-icd";
-
 // Dahlia's behaviour: Radiant Psalter places her Hydro shield for the seconds its Favonian Favor holds. Immersive
 // Ordinance's Hydro particles, which gcsim gives on an internal cooldown, wait on the particle hook. Her Benison stacks
 // Are counted, and a broken shield is made again from them. That regeneration is not built yet; its two delays are in

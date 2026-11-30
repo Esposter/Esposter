@@ -13,6 +13,7 @@ import { createKitTestContext } from "#src/services/kit/createKitTestContext.tes
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const DEHYA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, DEHYA_CHARACTER_ID);
@@ -51,14 +52,14 @@ const drainDehya = (ascension: number): { context: KitContext; partyMember: Part
 };
 
 describe(createDehyaKitBehaviour, () => {
-  test("reads the strikes', charged attack's, plunges' and skill's multipliers from her proud skill groups", () => {
+  test("reads the strikes', plunges' and skill's multipliers from her proud skill groups", () => {
     expect.hasAssertions();
     const multipliers = [
       ...DEHYA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       DEHYA_KIT.plungeCollision.talentMultiplier,
-      DEHYA_KIT.lowPlunge.hits[0]?.talentMultiplier,
-      DEHYA_KIT.highPlunge.hits[0]?.talentMultiplier,
-      DEHYA_KIT.elementalSkill.hits[0]?.talentMultiplier,
+      takeOne(DEHYA_KIT.lowPlunge.hits).talentMultiplier,
+      takeOne(DEHYA_KIT.highPlunge.hits).talentMultiplier,
+      takeOne(DEHYA_KIT.elementalSkill.hits).talentMultiplier,
     ];
     expect(multipliers).toStrictEqual([0.621178, 0.617102, 0.766312, 0.952914, 0.745878, 1.49144, 1.862889, 1.1288]);
   });
@@ -76,7 +77,7 @@ describe(createDehyaKitBehaviour, () => {
     expect.hasAssertions();
     const { elementalSkill } = DEHYA_KIT;
     expect({
-      hitmarkFrames: Math.round((elementalSkill.hits[0]?.hitmarkSeconds ?? 0) * 60),
+      hitmarkFrames: Math.round(takeOne(elementalSkill.hits).hitmarkSeconds * 60),
       seconds: Math.round(elementalSkill.seconds * 60),
     }).toStrictEqual({ hitmarkFrames: 20, seconds: 39 });
   });
@@ -84,7 +85,7 @@ describe(createDehyaKitBehaviour, () => {
   test("her four strikes land their hitmarks at 22, 26, 26 and 41 frames", () => {
     expect.hasAssertions();
     expect(
-      DEHYA_KIT.normalAttacks.map(({ hits }: KitAction) => Math.round((hits[0]?.hitmarkSeconds ?? 0) * 60)),
+      DEHYA_KIT.normalAttacks.map(({ hits }: KitAction) => Math.round(takeOne(hits).hitmarkSeconds * 60)),
     ).toStrictEqual([22, 26, 26, 41]);
   });
 
@@ -92,8 +93,8 @@ describe(createDehyaKitBehaviour, () => {
     expect.hasAssertions();
     expect({
       collisionFrames: Math.round(DEHYA_KIT.plungeCollision.hitmarkSeconds * 60),
-      highFrames: Math.round((DEHYA_KIT.highPlunge.hits[0]?.hitmarkSeconds ?? 0) * 60),
-      lowFrames: Math.round((DEHYA_KIT.lowPlunge.hits[0]?.hitmarkSeconds ?? 0) * 60),
+      highFrames: Math.round(takeOne(DEHYA_KIT.highPlunge.hits).hitmarkSeconds * 60),
+      lowFrames: Math.round(takeOne(DEHYA_KIT.lowPlunge.hits).hitmarkSeconds * 60),
     }).toStrictEqual({ collisionFrames: 32, highFrames: 41, lowFrames: 38 });
   });
 
