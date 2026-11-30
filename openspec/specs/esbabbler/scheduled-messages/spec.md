@@ -47,7 +47,7 @@ A scheduled message SHALL be posted to its room at the time the creator set, as 
 - **GIVEN** a scheduled message whose room has become read-only by the time it is due
 - **WHEN** the set time arrives
 - **THEN** the message is not posted
-- **AND** the job is retried later rather than dropped
+- **AND** the job is dropped, never retried, since a message is never sent on a check that did not pass
 
 ### Requirement: A scheduled message is posted at most once
 
