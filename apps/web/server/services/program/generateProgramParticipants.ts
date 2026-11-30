@@ -3,6 +3,7 @@ import type { GeneratedProgramParticipants } from "#shared/models/resource/progr
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { PROGRAM_PARTICIPANT_WRITE_CONCURRENCY } from "#server/services/program/constants";
+import { getAudienceKeyValue } from "#server/services/program/getAudienceKeyValue";
 import { getDanglingProgramBindingError } from "#server/services/program/getDanglingProgramBindingError";
 import { readProgramAudienceDataset } from "#server/services/program/readProgramAudienceDataset";
 import { readProgramBinding } from "#server/services/program/readProgramBinding";
@@ -10,12 +11,8 @@ import { readProgramParticipantEntities } from "#server/services/program/readPro
 import { readOwnedResource } from "#server/services/resource/readOwnedResource";
 import { getDatasetTruncation } from "#shared/services/dataset/getDatasetTruncation";
 import { getRowsPerStatement } from "@esposter/db";
-import {
-  PROGRAM_PARTICIPANT_KEY_VALUE_MAX_LENGTH,
-  programParticipantsInResource,
-  ResourceType,
-} from "@esposter/db-schema";
-import { chunk, generateSecretToken, hashSecretToken, normalizeString, settleAll } from "@esposter/shared";
+import { programParticipantsInResource, ResourceType } from "@esposter/db-schema";
+import { chunk, generateSecretToken, hashSecretToken, settleAll } from "@esposter/shared";
 import { v7 } from "uuid";
 
 // Idempotent by the audience key value: re-running after the audience grows issues only the missing participants and
@@ -41,13 +38,8 @@ export const generateProgramParticipants = async (
   // One credential per distinct key value — the same recipient twice in the audience is one participant
   const newKeyValues = new Set<string>();
   for (const row of rows) {
-    const cell = row[keyColumn];
-    // A cell is normalised as the regenerate input is, so a padded cell and its bare key are one participant
-    const keyValue = typeof cell === "string" ? normalizeString(cell) : "";
-    // A cell longer than any identifier is not a key, so it is left out rather than issued a credential no later
-    // Request could name
-    if (keyValue && keyValue.length <= PROGRAM_PARTICIPANT_KEY_VALUE_MAX_LENGTH && !existingKeyValues.has(keyValue))
-      newKeyValues.add(keyValue);
+    const keyValue = getAudienceKeyValue(row[keyColumn]);
+    if (keyValue && !existingKeyValues.has(keyValue)) newKeyValues.add(keyValue);
   }
   // Only the hash is stored. The credential leaves in this run's answer alone, and no later read can return it again
   const issuedParticipants = await Promise.all(

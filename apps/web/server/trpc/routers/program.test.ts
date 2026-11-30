@@ -479,6 +479,21 @@ describe("programRouter", () => {
     expect(sortByKeyValue(invites).map(({ row }) => row[AUDIENCE_KEY_COLUMN])).toStrictEqual(["a", "b"]);
   });
 
+  // A key cell is read trimmed where a participant is issued, so the invite must match the padded cell to the same key
+  test("invites a participant whose audience key cell is padded", async () => {
+    expect.hasAssertions();
+
+    const { program } = await createInviteProgram(true, ["  a"]);
+    await caller.generateProgramParticipants({ id: program.id });
+    const { invites, unmatchedCount } = await caller.issueProgramInvites({
+      id: program.id,
+      scope: ProgramInviteScope.All,
+    });
+
+    expect(unmatchedCount).toBe(0);
+    expect(invites.map(({ keyValue: inviteKeyValue }) => inviteKeyValue)).toStrictEqual(["a"]);
+  });
+
   test("reminders carry only the participants still awaiting a response", async () => {
     expect.hasAssertions();
 

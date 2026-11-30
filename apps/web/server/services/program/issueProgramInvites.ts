@@ -5,6 +5,7 @@ import type { ColumnValue } from "#shared/models/resource/sheet/column/ColumnVal
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { compileEmailContent } from "#server/services/emailEditor/compileEmailContent";
+import { getAudienceKeyValue } from "#server/services/program/getAudienceKeyValue";
 import { getDanglingProgramBindingError } from "#server/services/program/getDanglingProgramBindingError";
 import { readProgramAudienceDataset } from "#server/services/program/readProgramAudienceDataset";
 import { readProgramBinding } from "#server/services/program/readProgramBinding";
@@ -17,7 +18,7 @@ import { getInvalidOperationError } from "#server/trpc/guards/getInvalidOperatio
 import { emailEditorSchema } from "#shared/models/emailEditor/data/EmailEditor";
 import { ProgramInviteScope } from "#shared/models/resource/program/ProgramInviteScope";
 import { DatabaseEntityType, ResourceType } from "@esposter/db-schema";
-import { checkIsBlankText, Operation, RoutePath } from "@esposter/shared";
+import { Operation, RoutePath } from "@esposter/shared";
 
 // The invite export: the bound email as compiled, and one invite per participant the scope selects, each issued a new
 // Link. A link cannot be read back once issued, so the export issues the links it carries, and the links already sent
@@ -59,10 +60,9 @@ export const issueProgramInvites = async (
   );
   const keyValueRowMap = new Map<string, Record<string, ColumnValue>>();
   for (const row of audienceDataset.rows) {
-    const keyValue = row[keyColumn];
+    const keyValue = getAudienceKeyValue(row[keyColumn]);
     // The first row a key names is the one its invite carries, so a later row with the same key is left out
-    if (typeof keyValue === "string" && !checkIsBlankText(keyValue) && !keyValueRowMap.has(keyValue))
-      keyValueRowMap.set(keyValue, row);
+    if (keyValue && !keyValueRowMap.has(keyValue)) keyValueRowMap.set(keyValue, row);
   }
   const scopedParticipants = participants.filter(
     ({ keyValue }) => scope !== ProgramInviteScope.Awaiting || !respondedKeyValues.has(keyValue),
