@@ -1,4 +1,3 @@
-// @vitest-environment nuxt
 import { useImageStudioLoras } from "#src/composables/imageStudio/useImageStudioLoras";
 import { readLoraFile } from "#src/services/imageStudio/readLoraFile";
 import { describe, expect, test, vi } from "vitest";
