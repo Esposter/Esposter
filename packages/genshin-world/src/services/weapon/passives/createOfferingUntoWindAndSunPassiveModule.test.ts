@@ -1,6 +1,4 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -15,6 +13,7 @@ import { getPassiveKit } from "#src/services/kit/getPassiveKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { createOfferingUntoWindAndSunPassiveModule } from "#src/services/weapon/passives/createOfferingUntoWindAndSunPassiveModule";
+import { priceWielderStrike } from "#src/services/weapon/passives/priceWielderStrike.test";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
@@ -35,18 +34,6 @@ describe(createOfferingUntoWindAndSunPassiveModule, () => {
       ]),
       party: createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]),
     });
-  // The DMG Bonus a strike by the given member takes from the wielder's weapon: its own hook for the wielder's strike,
-  // And the party hook it lends the others
-  const priceStrike = (context: KitContext, striker: Combatant): number => {
-    const strike: KitStrike = { body: context.body, combatant: striker, hit: TRAVELER_KIT.plungeCollision };
-    const { characterIdCombatantMap, kitEffectState, party } = context;
-    if (striker === wielder)
-      return wielder.kit.getStrikeDamageBonus?.(strike, enemy, party, kitEffectState.effects) ?? 0;
-    return (
-      wielder.kit.getPartyStrikeBonus?.(wielder, strike, enemy, party, kitEffectState.effects, characterIdCombatantMap)
-        ?.damageBonus ?? 0
-    );
-  };
 
   test.each([
     ["the wielder on the field", 0, wielder, 0.28],
@@ -59,7 +46,7 @@ describe(createOfferingUntoWindAndSunPassiveModule, () => {
     castKitShield(context, TRAVELER_CHARACTER_ID, { health: 1, secondsRemaining: 10 });
     context.party.activeIndex = activeIndex;
 
-    expect(priceStrike(context, striker)).toBe(damageBonus);
+    expect(priceWielderStrike(context, wielder, striker, enemy)).toBe(damageBonus);
   });
 
   test.each([
@@ -73,7 +60,7 @@ describe(createOfferingUntoWindAndSunPassiveModule, () => {
     castKitShield(context, casterCharacterId, { health: 1, secondsRemaining: 10 });
     context.party.activeIndex = 0;
 
-    expect(priceStrike(context, wielder)).toBe(0);
+    expect(priceWielderStrike(context, wielder, wielder, enemy)).toBe(0);
   });
 
   test("its Mirror of Night ends after 15 seconds, and a shield within 14 seconds of its start does not renew it", () => {
@@ -84,10 +71,10 @@ describe(createOfferingUntoWindAndSunPassiveModule, () => {
     stepKitSeconds(context, 10);
     castKitShield(context, TRAVELER_CHARACTER_ID, { health: 1, secondsRemaining: 10 });
     stepKitSeconds(context, 4.9);
-    const damageBonusBeforeEnd = priceStrike(context, wielder);
+    const damageBonusBeforeEnd = priceWielderStrike(context, wielder, wielder, enemy);
     stepKitSeconds(context, 0.2);
 
     expect(damageBonusBeforeEnd).toBe(0.28);
-    expect(priceStrike(context, wielder)).toBe(0);
+    expect(priceWielderStrike(context, wielder, wielder, enemy)).toBe(0);
   });
 });

@@ -1,7 +1,6 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { Kit } from "#src/models/kit/Kit";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -13,6 +12,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { FISCHL_CHARACTER_ID } from "#src/services/kit/characters/fischlKit";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
@@ -21,20 +21,16 @@ import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createCrownOfTheFinalScionPassiveModule } from "#src/services/weapon/passives/createCrownOfTheFinalScionPassiveModule";
+import { priceWielderStrike } from "#src/services/weapon/passives/priceWielderStrike.test";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
-const createCombatant = (characterId: number, kit: Kit, attack = 0): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: attack }]),
-  characterId,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit,
-  level: 1,
-});
+const createCombatant = (characterId: number, kit: Kit, attack = 0): Combatant =>
+  createKitCombatant(characterId, kit, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: attack }]),
+  });
 
 const castShield = (context: KitContext, characterId = TRAVELER_CHARACTER_ID) =>
   castKitShield(context, characterId, { health: 1, secondsRemaining: 10 });
@@ -63,18 +59,6 @@ describe(createCrownOfTheFinalScionPassiveModule, () => {
     getPartyMember(context.party, TRAVELER_CHARACTER_ID).energy = 0;
     return { context, wielder };
   };
-  // The DMG Bonus a strike by the given member takes from the wielder's weapon: its own hook for the wielder's strike,
-  // And the party hook it lends the others
-  const priceStrike = (context: KitContext, wielder: Combatant, striker: Combatant): number => {
-    const strike: KitStrike = { body: context.body, combatant: striker, hit: TRAVELER_KIT.plungeCollision };
-    const { characterIdCombatantMap, kitEffectState, party } = context;
-    if (striker === wielder)
-      return wielder.kit.getStrikeDamageBonus?.(strike, enemy, party, kitEffectState.effects) ?? 0;
-    return (
-      wielder.kit.getPartyStrikeBonus?.(wielder, strike, enemy, party, kitEffectState.effects, characterIdCombatantMap)
-        ?.damageBonus ?? 0
-    );
-  };
 
   test.each([
     [2000, 0.2],
@@ -84,11 +68,11 @@ describe(createCrownOfTheFinalScionPassiveModule, () => {
 
     const { context, wielder } = createContext(attack);
     castShield(context);
-    const wielderDamageBonus = priceStrike(context, wielder, wielder);
+    const wielderDamageBonus = priceWielderStrike(context, wielder, wielder, enemy);
     context.party.activeIndex = 1;
 
     expect(wielderDamageBonus).toBeCloseTo(damageBonus);
-    expect(priceStrike(context, wielder, other)).toBeCloseTo(damageBonus);
+    expect(priceWielderStrike(context, wielder, other, enemy)).toBeCloseTo(damageBonus);
   });
 
   test("an off-field Hexerei member gains half of it, and another off-field member none", () => {
@@ -97,8 +81,8 @@ describe(createCrownOfTheFinalScionPassiveModule, () => {
     const { context, wielder } = createContext(2000);
     castShield(context);
 
-    expect(priceStrike(context, wielder, hexerei)).toBeCloseTo(0.1);
-    expect(priceStrike(context, wielder, other)).toBe(0);
+    expect(priceWielderStrike(context, wielder, hexerei, enemy)).toBeCloseTo(0.1);
+    expect(priceWielderStrike(context, wielder, other, enemy)).toBe(0);
   });
 
   test("its Pathfinder's Light ends after 20 seconds", () => {
@@ -107,11 +91,11 @@ describe(createCrownOfTheFinalScionPassiveModule, () => {
     const { context, wielder } = createContext(2000);
     castShield(context);
     stepKitSeconds(context, 19.9);
-    const damageBonusBeforeEnd = priceStrike(context, wielder, wielder);
+    const damageBonusBeforeEnd = priceWielderStrike(context, wielder, wielder, enemy);
     stepKitSeconds(context, 0.2);
 
     expect(damageBonusBeforeEnd).toBeCloseTo(0.2);
-    expect(priceStrike(context, wielder, wielder)).toBe(0);
+    expect(priceWielderStrike(context, wielder, wielder, enemy)).toBe(0);
   });
 
   test("a shield another member casts gives nothing", () => {
@@ -120,7 +104,7 @@ describe(createCrownOfTheFinalScionPassiveModule, () => {
     const { context, wielder } = createContext(2000);
     castShield(context, OTHER_CHARACTER_ID);
 
-    expect(priceStrike(context, wielder, wielder)).toBe(0);
+    expect(priceWielderStrike(context, wielder, wielder, enemy)).toBe(0);
     expect(readEnergy(context)).toBe(0);
   });
 
