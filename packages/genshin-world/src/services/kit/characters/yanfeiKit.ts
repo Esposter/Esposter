@@ -1,6 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
@@ -11,6 +10,11 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { checkIsDoneDealActive } from "#src/services/kit/characters/yanfei/checkIsDoneDealActive";
+import { checkIsSealStatus } from "#src/services/kit/characters/yanfei/checkIsSealStatus";
+import { DONE_DEAL_STATUS_ID } from "#src/services/kit/characters/yanfei/constants";
+import { countSeals } from "#src/services/kit/characters/yanfei/countSeals";
+import { setSeals } from "#src/services/kit/characters/yanfei/setSeals";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -40,16 +44,9 @@ const SUPREME_AMNESTY_CONSTELLATION = 4;
 const SUPREME_AMNESTY_HEALTH_SHARE = 0.45;
 const SUPREME_AMNESTY_SECONDS = 15;
 const BURST_SEAL_INTERVAL_SECONDS = 1;
-const DONE_DEAL_STATUS_ID = "yanfei-done-deal";
-// Scarlet Seals last 10 seconds from the last one gained, and Yanfei holds three of them, four from Constellation 6, as
-// Gcsim (MIT) yanfei/yanfei.go gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yanfei/yanfei.go
-const SEAL_SECONDS = 10;
 const MAX_SEALS = 3;
 const MAX_SEALS_CONSTELLATION = 6;
 const MAX_SEALS_WITH_CONSTELLATION = 4;
-// A seal is a status of its own slot, as a status of one id restarts rather than stacks, so the count is the slots held
-const SEAL_STATUS_IDS = ["yanfei-seal-0", "yanfei-seal-1", "yanfei-seal-2", "yanfei-seal-3"];
 // Ascension 1 gives 5% Pyro DMG Bonus per seal consumed for 6 seconds, which a charged attack dispels, as gcsim (MIT)
 // `yanfei/asc.go` gives it
 const SEAL_PYRO_BONUS_ASCENSION = 1;
@@ -70,30 +67,13 @@ const BLAZING_EYE_HIT: Except<KitHit, "hitmarkSeconds"> = {
   talentMultiplier: 0.8,
 };
 
-const checkIsSealStatus = (effect: KitEffect, characterId: number): boolean =>
-  effect.kind === "status" && effect.characterId === characterId && SEAL_STATUS_IDS.includes(effect.id);
-
-const countSeals = (kitEffectState: KitEffectState, characterId: number): number =>
-  kitEffectState.effects.filter((effect) => checkIsSealStatus(effect, characterId)).length;
-
 const getMaximumSeals = (combatant: Combatant): number =>
   combatant.constellationCount >= MAX_SEALS_CONSTELLATION ? MAX_SEALS_WITH_CONSTELLATION : MAX_SEALS;
-
-// Sets the seals Yanfei holds to the count given, each restarting its slot, so every seal runs out together
-const setSeals = (kitEffectState: KitEffectState, characterId: number, count: number): void => {
-  for (const id of SEAL_STATUS_IDS.slice(0, count))
-    addKitStatus(kitEffectState, characterId, { id, secondsRemaining: SEAL_SECONDS });
-};
 
 const gainSeals = (kitEffectState: KitEffectState, combatant: Combatant, gained: number): void => {
   const count = Math.min(countSeals(kitEffectState, combatant.characterId) + gained, getMaximumSeals(combatant));
   setSeals(kitEffectState, combatant.characterId, count);
 };
-
-const checkIsDoneDealActive = (kitEffectState: KitEffectState, characterId: number): boolean =>
-  kitEffectState.effects.some(
-    (effect) => effect.kind === "status" && effect.characterId === characterId && effect.id === DONE_DEAL_STATUS_ID,
-  );
 
 export const YANFEI_CHARACTER_ID = 10_000_048;
 

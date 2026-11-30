@@ -1,20 +1,18 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitStrike } from "#src/models/kit/KitStrike";
-import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { SESSHOU_SAKURA_ID } from "#src/services/kit/characters/yaeMiko/constants";
+import { findStandingTotems } from "#src/services/kit/characters/yaeMiko/findStandingTotems";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
-
-const SESSHOU_SAKURA_ID = "yae-sesshou-sakura";
 
 // Measured: gcsim v2.47.2 (MIT) yaemiko/kitsune.go, the totems stand at most three, and a fourth pops the oldest
 const MAXIMUM_TOTEMS = 3;
@@ -28,7 +26,7 @@ const THE_SHRINES_SACRED_SHADE_ASCENSION = 1;
 const ENLIGHTENED_BLESSING_ASCENSION = 4;
 const ENLIGHTENED_BLESSING_DAMAGE_PER_ELEMENTAL_MASTERY = 0.0015;
 // Measured: gcsim (MIT) yaemiko/kitsune.go and cons.go, Constellation 6's DEF ignored on each Sesshou Sakura strike,
-// Which its its c6DefIgnore gives 0.6, where the comment there says 45%, and the kit reads the code's value
+// Which its c6DefIgnore gives 0.6, where the comment there says 45%, and the kit reads the code's value
 const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_DEFENCE_IGNORED = 0.6;
 // Constellation 4, as gcsim (MIT) yaemiko/cons.go gives it: her Elemental Burst DMG rises 100%, and each lightning a
@@ -39,16 +37,6 @@ const CONSTELLATION_4_BURST_DAMAGE_BONUS = 1;
 const CONSTELLATION_4_ELECTRO_DAMAGE_BONUS = 0.2;
 const CONSTELLATION_4_ELECTRO_DAMAGE_SECONDS = 5;
 const CONSTELLATION_4_ELECTRO_DAMAGE_SOURCE = "yae-constellation-4";
-
-// A character's totems still standing, oldest first, as the effects are kept in the order they were added
-const findStandingTotems = (effects: KitEffect[], characterId: number): KitSummon[] =>
-  effects.filter(
-    (effect): effect is KitSummon =>
-      effect.kind === "summon" &&
-      effect.id === SESSHOU_SAKURA_ID &&
-      effect.combatant.characterId === characterId &&
-      effect.secondsRemaining > 0,
-  );
 
 export const YAE_MIKO_CHARACTER_ID = 10_000_058;
 

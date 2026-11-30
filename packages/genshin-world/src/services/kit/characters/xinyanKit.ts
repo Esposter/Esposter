@@ -3,7 +3,6 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
@@ -11,6 +10,9 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { SHIELD_LEVEL_ONE, SHIELD_LEVEL_STATUS_ID } from "#src/services/kit/characters/xinyan/constants";
+import { findShieldLevel } from "#src/services/kit/characters/xinyan/findShieldLevel";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -32,15 +34,11 @@ const SKILL_HIT_WINDOW_SECONDS = 0.5;
 const LEAD_IN_ENEMY_COUNT = 2;
 const RAVE_ENEMY_COUNT = 3;
 const ASCENSION_SHIELD_REQUIREMENT_ASCENSION = 1;
-const SHIELD_LEVEL_ONE = 1;
 const SHIELD_LEVEL_TWO = 2;
 const SHIELD_LEVEL_THREE = 3;
 // Rave's DoT strikes every 2 seconds while the shield stands at level 3, from the second after it is set
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/xinyan/skill.go
 const SHIELD_DOT_INTERVAL_SECONDS = 2;
-// The field lives a tenth of a second past its last tick, so the step that runs it still has it
-const FIELD_LINGER_SECONDS = 0.1;
-const SHIELD_LEVEL_STATUS_ID = "xinyan-shield-level";
 const HIT_COUNT_STATUS_ID = "xinyan-sweeping-fervor-hits";
 const SHIELD_DOT_FIELD_ID = "xinyan-shield-dot";
 // "...Now That's Rock 'N' Roll!", as the dump's Xinyan_PermanentSkill_2 row (promote 4) and gcsim v2.47.2 (MIT)
@@ -77,13 +75,6 @@ const getRequiredShieldLevel = (hitCount: number, ascension: number): number => 
   if (hitCount >= RAVE_ENEMY_COUNT - reduction) return SHIELD_LEVEL_THREE;
   if (hitCount >= LEAD_IN_ENEMY_COUNT - reduction) return SHIELD_LEVEL_TWO;
   return SHIELD_LEVEL_ONE;
-};
-
-// The shield a character holds on the team and the level it stands at, zero without a live one. The level is a status
-// Beside the shield, lasting as long as it, so a shield that breaks or runs out takes its level with it
-const findShieldLevel = (effects: readonly KitEffect[], characterId: number): number => {
-  if (!effects.some((effect) => checkIsKitShieldLive(effect) && effect.characterId === characterId)) return 0;
-  return findKitStatus(effects, characterId, SHIELD_LEVEL_STATUS_ID)?.stacks ?? SHIELD_LEVEL_ONE;
 };
 
 export const XINYAN_CHARACTER_ID = 10_000_044;
@@ -155,7 +146,7 @@ export const createXinyanKitBehaviour = ({
           isFollowing: true,
         });
       },
-      secondsRemaining: shieldSeconds + FIELD_LINGER_SECONDS,
+      secondsRemaining: shieldSeconds + SUMMON_LINGER_SECONDS,
       tickIntervalSeconds: SHIELD_DOT_INTERVAL_SECONDS,
     });
   };
@@ -169,7 +160,7 @@ export const createXinyanKitBehaviour = ({
           buffKitMember(kitEffectState, combatant.characterId, {
             amount: RIFF_CRITICAL_RATE_BONUS,
             attribute: Attribute.CriticalRate,
-            secondsRemaining: riffInitialHitmarkSeconds + FIELD_LINGER_SECONDS,
+            secondsRemaining: riffInitialHitmarkSeconds + SUMMON_LINGER_SECONDS,
             source: RIFF_CRITICAL_RATE_SOURCE,
           });
         const hasShieldOnBurst = combatant.constellationCount >= SHIELD_ON_BURST_CONSTELLATION;
@@ -201,10 +192,10 @@ export const createXinyanKitBehaviour = ({
           // Each level
           onStrike: (context, { body, combatant }) => {
             const { kitEffectState } = context;
-            const hitCount = findKitStatus(kitEffectState.effects, combatant.characterId, HIT_COUNT_STATUS_ID);
-            if (!hitCount) return;
-            hitCount.stacks = (hitCount.stacks ?? 0) + 1;
-            const requiredLevel = getRequiredShieldLevel(hitCount.stacks, combatant.ascension);
+            const hitStatus = findKitStatus(kitEffectState.effects, combatant.characterId, HIT_COUNT_STATUS_ID);
+            if (!hitStatus) return;
+            hitStatus.stacks = (hitStatus.stacks ?? 0) + 1;
+            const requiredLevel = getRequiredShieldLevel(hitStatus.stacks, combatant.ascension);
             if (requiredLevel > findShieldLevel(kitEffectState.effects, combatant.characterId))
               setShield(context, combatant, body, requiredLevel);
           },

@@ -14,6 +14,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createYaoyaoKitBehaviour, YAOYAO_CHARACTER_ID } from "#src/services/kit/characters/yaoyaoKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSecondsStriking } from "#src/services/kit/createKitTestContext.test";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -84,16 +85,12 @@ describe(createYaoyaoKitBehaviour, () => {
   const BURST_DURATION_FRAMES = readFrame("burstDuration");
   const readJumpingYueguiSpawnFrame = (index: number): number => takeOne(JUMPING_YUEGUI_SPAWN_FRAMES, index);
 
-  const createYaoyaoCombatant = (): Combatant => ({
-    ascension: 0,
-    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
-    characterId: YAOYAO_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: YAOYAO_KIT,
-    level: 90,
-    weaponType: WeaponType.Polearm,
-  });
+  const createYaoyaoCombatant = (): Combatant =>
+    createKitCombatant(YAOYAO_CHARACTER_ID, YAOYAO_KIT, {
+      attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
+      level: 90,
+      weaponType: WeaponType.Polearm,
+    });
 
   // Yaoyao alone on the field at the given share of her Max HP, standing at the origin facing along the negative z axis
   const createYaoyaoContext = (
@@ -313,9 +310,10 @@ describe(createYaoyaoKitBehaviour, () => {
     const buff = context.kitEffectState.effects.find(
       (effect) => effect.kind === "buff" && effect.attribute === Attribute.DendroDamageBonus,
     );
-    expect(buff?.kind === "buff" ? [buff.amount, buff.characterId] : undefined).toStrictEqual([
+    expect(buff?.kind === "buff" ? [buff.amount, buff.characterId, buff.secondsRemaining] : undefined).toStrictEqual([
       0.15,
       YAOYAO_CHARACTER_ID,
+      8,
     ]);
   });
 

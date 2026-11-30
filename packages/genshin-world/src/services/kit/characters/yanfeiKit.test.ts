@@ -17,6 +17,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createYanfeiKitBehaviour, YANFEI_CHARACTER_ID } from "#src/services/kit/characters/yanfeiKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitSummon } from "#src/services/kit/effects/stepKitSummon";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -26,16 +27,13 @@ import { describe, expect, test } from "vitest";
 
 const YANFEI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, YANFEI_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createYanfeiCombatant = (constellationCount = 0): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: YANFEI_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: YANFEI_KIT,
-  level: 90,
-  weaponType: WeaponType.Catalyst,
-});
+const createYanfeiCombatant = (constellationCount = 0): Combatant =>
+  createKitCombatant(YANFEI_CHARACTER_ID, YANFEI_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    constellationCount,
+    level: 90,
+    weaponType: WeaponType.Catalyst,
+  });
 // The hits of the summons a charged attack of Yanfei's at the ascension casts once its hit lands the CRIT hits given on
 // An enemy, the charged attack's own first, as [element, talent multiplier, attack tag, radius]
 const landCriticalChargedAttack = (ascension: number, criticalHitCount = 1) => {

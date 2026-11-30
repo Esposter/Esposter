@@ -12,6 +12,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createYaeMikoKitBehaviour, YAE_MIKO_CHARACTER_ID } from "#src/services/kit/characters/yaeMikoKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -26,16 +27,12 @@ const getTotemLevels = (effects: KitEffect[]): number[] =>
     .filter((effect): effect is KitSummon => effect.kind === "summon" && effect.id === "yae-sesshou-sakura")
     .map((totem) => takeOne(totem.hits).talentMultiplier);
 
-const createYaeMikoCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: YAE_MIKO_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: YAE_MIKO_KIT,
-  level: 90,
-  weaponType: WeaponType.Catalyst,
-});
+const createYaeMikoCombatant = (): Combatant =>
+  createKitCombatant(YAE_MIKO_CHARACTER_ID, YAE_MIKO_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+    weaponType: WeaponType.Catalyst,
+  });
 
 // Yae Miko at the ascension with the Elemental Mastery given
 const createAscendedYaeMikoCombatant = (ascension: number, elementalMastery = 0): Combatant => ({
@@ -56,12 +53,17 @@ const castBurstSkillCooldown = (ascension: number): number => {
   YAE_MIKO_KIT.elementalBurst.onStart?.(context);
   return getPartyMember(party, YAE_MIKO_CHARACTER_ID).skillCooldownSeconds;
 };
-// The DMG Bonus a strike of a totem cast by Yae Miko at the ascension with 100 Elemental Mastery takes
-const getTotemStrikeDamageBonus = (ascension: number): number | undefined => {
-  const combatant = createAscendedYaeMikoCombatant(ascension, 100);
+// The totem an Elemental Skill casts for a combatant, and the state it is cast into
+const castTotem = (combatant: Combatant): { kitEffectState: KitEffectState; totem: KitSummon } => {
   const kitEffectState: KitEffectState = { effects: [] };
   YAE_MIKO_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
   const totem = takeOne(kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"));
+  return { kitEffectState, totem };
+};
+// The DMG Bonus a strike of a totem cast by Yae Miko at the ascension with 100 Elemental Mastery takes
+const getTotemStrikeDamageBonus = (ascension: number): number | undefined => {
+  const combatant = createAscendedYaeMikoCombatant(ascension, 100);
+  const { totem } = castTotem(combatant);
   return YAE_MIKO_KIT.getStrikeDamageBonus?.(
     { attackTag: totem.attackTag, body: totem.body, combatant, hit: takeOne(totem.hits) },
     createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
@@ -150,9 +152,7 @@ describe("constellation 6", () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const party = createParty([YAE_MIKO_CHARACTER_ID]);
     const combatant = { ...createYaeMikoCombatant(), constellationCount: 6 };
-    const kitEffectState: KitEffectState = { effects: [] };
-    YAE_MIKO_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    const totem = takeOne(kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"));
+    const { kitEffectState, totem } = castTotem(combatant);
     const strike = { attackTag: totem.attackTag, body: totem.body, combatant, hit: takeOne(totem.hits) };
 
     expect(YAE_MIKO_KIT.getStrikeDefenceIgnored?.(strike, enemy, party, kitEffectState.effects)).toBe(0.6);

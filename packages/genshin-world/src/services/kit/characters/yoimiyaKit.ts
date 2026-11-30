@@ -1,5 +1,4 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
@@ -7,6 +6,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
+import { addAscension1PyroDamageBonus } from "#src/services/kit/characters/yoimiya/addAscension1PyroDamageBonus";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -15,7 +15,6 @@ import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkill
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
-import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 
 // Ryuukin Saxifrage's first enemy struck carries Aurous Blaze, as gcsim v2.47.2 (MIT) yoimiya/burst.go marks it, while
@@ -32,29 +31,6 @@ export const YOIMIYA_CHARACTER_ID = 10_000_049;
 // The count starting again once that lapses. Gcsim's Ascension 4 ATK share is defined there but never called, so it is
 // Not built https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yoimiya/asc.go
 const ASCENSION_1 = 1;
-const ASCENSION_1_STATUS_ID = "yoimiya-a1";
-const ASCENSION_1_STACK_CAP = 10;
-const ASCENSION_1_PYRO_DAMAGE_BONUS_PER_STACK = 0.02;
-const ASCENSION_1_SECONDS = 3;
-
-// Adds a Blazing Arrow to Ascension 1's count, which restarts with its status, and sets the Pyro DMG Bonus it gives
-const addAscension1PyroDamageBonus = (kitEffectState: KitEffectState, characterId: number): void => {
-  const stacks = Math.min(
-    ASCENSION_1_STACK_CAP,
-    (findKitStatus(kitEffectState.effects, characterId, ASCENSION_1_STATUS_ID)?.stacks ?? 0) + 1,
-  );
-  addKitStatus(kitEffectState, characterId, {
-    id: ASCENSION_1_STATUS_ID,
-    secondsRemaining: ASCENSION_1_SECONDS,
-    stacks,
-  });
-  buffKitMember(kitEffectState, characterId, {
-    amount: stacks * ASCENSION_1_PYRO_DAMAGE_BONUS_PER_STACK,
-    attribute: Attribute.PyroDamageBonus,
-    secondsRemaining: ASCENSION_1_SECONDS,
-    source: ASCENSION_1_STATUS_ID,
-  });
-};
 
 const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_ATTACK_BONUS = 0.2;

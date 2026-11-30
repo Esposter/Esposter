@@ -5,6 +5,7 @@ import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitStrike } from "#src/models/kit/KitStrike";
+import type { RadishHeal } from "#src/models/kit/RadishHeal";
 import type { GroundPoint } from "genshin-engine";
 
 import { Attribute } from "#src/models/character/Attribute";
@@ -127,14 +128,6 @@ const pickRadishTarget = (context: KitContext, yueguiCentre: GroundPoint): Groun
     : undefined;
   return enemy?.position ?? body.position;
 };
-
-// A radish's heal: its share of the thrower's Max HP and its flat amount, given to the active character, or to each
-// Member of the deployed team when it heals the team
-interface RadishHeal {
-  flat: number;
-  healsTeam: boolean;
-  maxHealthShare: number;
-}
 
 // Ascension 4's heal chain runs on the active character each interval for its seconds, a newer radish heal replacing it
 const startA4Heal = (context: KitContext, combatant: Combatant): void => {

@@ -7,6 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -24,8 +25,6 @@ import { takeOne } from "@esposter/shared";
 // Gcsim's ticker starts from the hit's status
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yelan/burst.go
 const EXQUISITE_THROW_WAVE_SECONDS = 1;
-// The field lives a tenth of a second past its seconds, so the step that runs its last wave still has it
-const FIELD_LINGER_SECONDS = 0.1;
 const DEPTH_CLARION_DICE_ID = "yelan-depth-clarion";
 // Breakthrough Barb: each Lingering Lifeline strike on an enemy rolls for it at 34%, and a standing Barb is held as one
 // Resource up to one, as gcsim's skill callback sets the breakthrough state, which her fully charged arrow spends
@@ -112,7 +111,7 @@ export const createYelanKitBehaviour = ({ kit, readHits, readParameter }: KitRec
           onTick: (tickContext) => {
             castExquisiteThrowVolley(tickContext, { facing, height, position }, combatant);
           },
-          secondsRemaining: burstHitmarkSeconds + depthClarionDiceSeconds + FIELD_LINGER_SECONDS,
+          secondsRemaining: burstHitmarkSeconds + depthClarionDiceSeconds + SUMMON_LINGER_SECONDS,
           tickIntervalSeconds: EXQUISITE_THROW_WAVE_SECONDS,
         });
         if (combatant.ascension >= ASCENSION_4)

@@ -16,6 +16,8 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createYelanKitBehaviour, YELAN_CHARACTER_ID } from "#src/services/kit/characters/yelanKit";
+import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
@@ -42,16 +44,12 @@ const stepYelanSeconds = (context: KitContext, seconds: number): void => {
     stepDeployedKits(context, FIXED_STEP_SECONDS);
   }
 };
-const createYelanCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: YELAN_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: YELAN_KIT,
-  level: 90,
-  weaponType: WeaponType.Bow,
-});
+const createYelanCombatant = (): Combatant =>
+  createKitCombatant(YELAN_CHARACTER_ID, YELAN_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+    weaponType: WeaponType.Bow,
+  });
 
 // Yelan's passive bonuses at an ascension, on a team of her (Hydro) and members of the given elements
 const readPassiveBonuses = (
@@ -114,7 +112,7 @@ describe(createYelanKitBehaviour, () => {
     expect(field?.secondsRemaining).toBeCloseTo(
       toKitSeconds(takeOne(yelanRecord.burst.hits).hitmarkFrames) +
         readRecordParameter("depthClarionDiceSeconds") +
-        0.1,
+        SUMMON_LINGER_SECONDS,
     );
     expect(field?.tickIntervalSeconds).toBe(1);
     const { burstEnergyCost } = yelanRecord;

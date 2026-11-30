@@ -520,6 +520,14 @@
 - `packages/genshin-world/src/services/kit/characters/kinich`
 - `packages/genshin-world/src/services/kit/characters/kirara`
 - `packages/genshin-world/src/services/kit/characters/klee`
+- `packages/genshin-world/src/services/kit/characters/wriothesley`
+- `packages/genshin-world/src/services/kit/characters/xiangling`
+- `packages/genshin-world/src/services/kit/characters/xianyun`
+- `packages/genshin-world/src/services/kit/characters/xilonen`
+- `packages/genshin-world/src/services/kit/characters/xingqiu`
+- `packages/genshin-world/src/services/kit/characters/xinyan`
+- `packages/genshin-world/src/services/kit/characters/yaeMiko`
+- `packages/genshin-world/src/services/kit/characters/yanfei`
 - `packages/genshin-world/src/services/kit/characters/yunjin`
 - `packages/genshin-world/src/services/kit/characters/zhongli`
 - `packages/genshin-world/src/services/kit/characters/zibai`

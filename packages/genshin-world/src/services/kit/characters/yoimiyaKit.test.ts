@@ -15,6 +15,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createYoimiyaKitBehaviour, YOIMIYA_CHARACTER_ID } from "#src/services/kit/characters/yoimiyaKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, readBuffTuples } from "#src/services/kit/createKitTestContext.test";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -23,16 +24,13 @@ import { describe, expect, test } from "vitest";
 
 const YOIMIYA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, YOIMIYA_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createYoimiyaCombatant = (ascension = 0): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: YOIMIYA_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: YOIMIYA_KIT,
-  level: 90,
-  weaponType: WeaponType.Bow,
-});
+const createYoimiyaCombatant = (ascension = 0): Combatant =>
+  createKitCombatant(YOIMIYA_CHARACTER_ID, YOIMIYA_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+    weaponType: WeaponType.Bow,
+  });
 
 // The damage an enemy took from a hit a combatant dealt as a kind of attack, if it was dealt as one
 const createDamageTakenEvent = (
@@ -132,11 +130,26 @@ describe(createYoimiyaKitBehaviour, () => {
     ]);
   });
 
-  test("a passive takes effect at its ascension phase", () => {
+  // Two Blazing Arrows that strike an enemy while Niwabi Fire-Dance stands count two at Ascension 1, for a 2% Pyro DMG
+  // Bonus each, and raise no count below it
+  test.each([
+    [
+      1,
+      [
+        {
+          amount: 0.04,
+          attribute: Attribute.PyroDamageBonus,
+          characterId: YOIMIYA_CHARACTER_ID,
+          kind: "buff",
+          secondsRemaining: 3,
+          source: "yoimiya-a1",
+        },
+      ],
+    ],
+    [0, []],
+  ])("a passive at Ascension %i gives the buffs its phase reads", (ascension, expectedBuffs) => {
     expect.hasAssertions();
-    // Ascension 1: two Blazing Arrows that strike an enemy while Niwabi Fire-Dance stands count two, 2% Pyro DMG Bonus
-    // Each
-    const combatant = createYoimiyaCombatant(1);
+    const combatant = createYoimiyaCombatant(ascension);
     const kitEffectState: KitEffectState = { effects: [] };
     YOIMIYA_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
     const arrow = createDamageTakenEvent(
@@ -149,35 +162,7 @@ describe(createYoimiyaKitBehaviour, () => {
     YOIMIYA_KIT.onKitEvent?.(arrow, context, combatant);
     YOIMIYA_KIT.onKitEvent?.(arrow, context, combatant);
 
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual([
-      {
-        amount: 0.04,
-        attribute: Attribute.PyroDamageBonus,
-        characterId: YOIMIYA_CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 3,
-        source: "yoimiya-a1",
-      },
-    ]);
-  });
-
-  test("a passive does not take effect below its ascension phase", () => {
-    expect.hasAssertions();
-    // Below Ascension 1 the same two Blazing Arrows raise no count
-    const combatant = createYoimiyaCombatant(0);
-    const kitEffectState: KitEffectState = { effects: [] };
-    YOIMIYA_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    const arrow = createDamageTakenEvent(
-      createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-      takeOne(YOIMIYA_KIT.normalAttacks[0]?.hits ?? []),
-      combatant,
-      AttackTag.NormalAttack,
-    );
-    const context = createKitTestContext(combatant, { kitEffectState });
-    YOIMIYA_KIT.onKitEvent?.(arrow, context, combatant);
-    YOIMIYA_KIT.onKitEvent?.(arrow, context, combatant);
-
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual([]);
+    expect(kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual(expectedBuffs);
   });
 
   test("a Constellation 1 switch lengthens the Aurous Blaze it marks by 4 seconds", () => {
