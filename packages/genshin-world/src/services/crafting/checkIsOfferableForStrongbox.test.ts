@@ -13,7 +13,7 @@ describe(checkIsOfferableForStrongbox, () => {
   const PIECE_ITEM_ID = 100_000;
   const PIECE: ReliquaryPieceEntry = {
     itemId: PIECE_ITEM_ID,
-    nameTextId: "TEST_PIECE",
+    nameTextId: "nameTextId",
     rank: 10,
     rarity: STRONGBOX_RARITY,
     setId: 10_030,
@@ -22,7 +22,7 @@ describe(checkIsOfferableForStrongbox, () => {
   };
   const definition = getDroppedItemDefinition(
     PIECE_ITEM_ID,
-    { TEST_PIECE: "Test Piece" },
+    { nameTextId: "" },
     new Map(),
     new Map(),
     new Map([[PIECE_ITEM_ID, PIECE]]),

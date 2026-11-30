@@ -3,6 +3,7 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { CraftingRecipeKind } from "#src/models/crafting/CraftingRecipeKind";
+import { CONDENSED_RESIN_ITEM_ID, ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { learnCraftingRecipe } from "#src/services/crafting/learnCraftingRecipe";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
@@ -23,12 +24,12 @@ describe(learnCraftingRecipe, () => {
     combineType: 6,
     id: 22_007,
     kind: CraftingRecipeKind.CondensedResin,
-    materials: [{ count: 60, id: 106 }],
+    materials: [{ count: 60, id: ORIGINAL_RESIN_ITEM_ID }],
     mora: 100,
     nameTextId: "1",
     playerLevel: 10,
     resultCount: 1,
-    resultItemId: 220_007,
+    resultItemId: CONDENSED_RESIN_ITEM_ID,
     unlockItemIds: [INSTRUCTION_ID],
   };
   const instruction = createDefinition(INSTRUCTION_ID);

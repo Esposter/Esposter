@@ -1,6 +1,4 @@
 import type { Artifact } from "#src/models/artifact/Artifact";
-import type { ArtifactMainAffixPool } from "#src/models/artifact/ArtifactMainAffixPool";
-import type { ArtifactRarityData } from "#src/models/artifact/ArtifactRarityData";
 import type { ArtifactDropTables } from "#src/models/chest/ArtifactDropTables";
 import type { CraftingStrongboxData } from "#src/models/crafting/CraftingStrongboxData";
 import type { Inventory } from "#src/models/inventory/Inventory";
@@ -8,8 +6,9 @@ import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import type { ReliquaryPieceData } from "#src/models/reliquary/ReliquaryPieceData";
 import type { ReliquaryPieceEntry } from "#src/models/reliquary/ReliquaryPieceEntry";
 
-import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
+import { ArtifactSlot, ArtifactSlots } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
+import { MAIN_AFFIX_POOLS, RARITY, RARITY_DATA } from "#src/services/crafting/constants.test";
 import { craftStrongbox } from "#src/services/crafting/craftStrongbox";
 import { rollStrongboxArtifact } from "#src/services/crafting/rollStrongboxArtifact";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
@@ -22,9 +21,7 @@ const RANDOM = (): number => 0.5;
 describe(craftStrongbox, () => {
   // Made-up set of five-star pieces, one per slot with three starting minor affixes, and the strongbox that holds them
   const SET_ID = 10_030;
-  const RARITY = 5;
-  const SLOTS = Object.values(ArtifactSlot);
-  const PIECES: ReliquaryPieceData[] = SLOTS.map((slot, slotIndex) => ({
+  const PIECES: ReliquaryPieceData[] = ArtifactSlots.map((slot, slotIndex) => ({
     itemId: 100_000 + slotIndex,
     nameTextId: "TEST_PIECE",
     rank: 10,
@@ -42,27 +39,6 @@ describe(craftStrongbox, () => {
     pieceItemIds: PIECES.map((piece) => piece.itemId),
     rarity: RARITY,
   };
-  const RARITY_DATA: ArtifactRarityData = {
-    affixLevels: [],
-    baseExperience: 1,
-    levelExperiences: [100],
-    maxLevel: 0,
-    minorAffixGroups: [
-      { attribute: Attribute.Attack, values: [10] },
-      { attribute: Attribute.Defense, values: [20] },
-      { attribute: Attribute.ElementalMastery, values: [30] },
-      { attribute: Attribute.EnergyRecharge, values: [40] },
-      { attribute: Attribute.CriticalRate, values: [50] },
-    ],
-    rarity: RARITY,
-  };
-  const MAIN_AFFIX_POOLS: ArtifactMainAffixPool[] = [
-    { attributes: [Attribute.CriticalRate], slot: ArtifactSlot.CircletOfLogos },
-    { attributes: [Attribute.Health], slot: ArtifactSlot.FlowerOfLife },
-    { attributes: [Attribute.PhysicalDamageBonus], slot: ArtifactSlot.GobletOfEonothem },
-    { attributes: [Attribute.Attack], slot: ArtifactSlot.PlumeOfDeath },
-    { attributes: [Attribute.ElementalMastery], slot: ArtifactSlot.SandsOfEon },
-  ];
   const TABLES: ArtifactDropTables = {
     artifactMainAffixPools: MAIN_AFFIX_POOLS,
     artifactRarityDataMap: new Map([[RARITY, RARITY_DATA]]),

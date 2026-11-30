@@ -12,13 +12,14 @@ export const rollStrongboxArtifact = (
   random: () => number,
   { artifactMainAffixPools, artifactRarityDataMap, reliquarySets }: ArtifactDropTables,
 ): DroppedItem => {
-  const set = reliquarySets.find((candidate) => candidate.id === strongbox.id);
-  if (set === undefined) throw new InvalidOperationError(Operation.Read, String(strongbox.id), "has no reliquary set");
-  const pieces = set.pieces.filter(
+  const reliquarySet = reliquarySets.find((candidate) => candidate.id === strongbox.id);
+  if (reliquarySet === undefined)
+    throw new InvalidOperationError(Operation.Read, String(strongbox.id), "has no reliquary set");
+  const pieces = reliquarySet.pieces.filter(
     (piece) => piece.rarity === strongbox.rarity && strongbox.pieceItemIds.includes(piece.itemId),
   );
   if (pieces.length === 0)
     throw new InvalidOperationError(Operation.Read, String(strongbox.id), "holds no piece of its set");
   const piece = takeRandom(pieces, random);
-  return rollPieceArtifact(set.id, piece, random, { artifactMainAffixPools, artifactRarityDataMap });
+  return rollPieceArtifact(reliquarySet.id, piece, random, { artifactMainAffixPools, artifactRarityDataMap });
 };

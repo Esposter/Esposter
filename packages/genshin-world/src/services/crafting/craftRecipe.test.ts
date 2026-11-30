@@ -6,7 +6,7 @@ import type { Wallet } from "#src/models/inventory/Wallet";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { CraftingRecipeKind } from "#src/models/crafting/CraftingRecipeKind";
 import { Currency } from "#src/models/inventory/Currency";
-import { ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
+import { CONDENSED_RESIN_ITEM_ID, ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { craftRecipe } from "#src/services/crafting/craftRecipe";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
@@ -31,12 +31,11 @@ describe(craftRecipe, () => {
   const MATERIAL_ID = 112_002;
   const RESULT_ID = 112_004;
   const CRYSTAL_CORE_ID = 100_085;
-  const CONDENSED_RESIN_ID = 220_007;
   const INSTRUCTION_ID = 221_007;
   const CONDENSED_RESIN_STACK_LIMIT = 5;
   const materialDefinition = createDefinition(MATERIAL_ID);
   const resultDefinition = createDefinition(RESULT_ID);
-  const condensedResinDefinition = createDefinition(CONDENSED_RESIN_ID, CONDENSED_RESIN_STACK_LIMIT);
+  const condensedResinDefinition = createDefinition(CONDENSED_RESIN_ITEM_ID, CONDENSED_RESIN_STACK_LIMIT);
   const tierRecipe: CraftingRecipe = {
     combineType: 1,
     id: 11_002,
@@ -61,7 +60,7 @@ describe(craftRecipe, () => {
     nameTextId: "1",
     playerLevel: ADVENTURE_RANK,
     resultCount: 1,
-    resultItemId: CONDENSED_RESIN_ID,
+    resultItemId: CONDENSED_RESIN_ITEM_ID,
     unlockItemIds: [INSTRUCTION_ID],
   };
   const learnedProgress = { learnedRecipeIds: [condensedResinRecipe.id] };

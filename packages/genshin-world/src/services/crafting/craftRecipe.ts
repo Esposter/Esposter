@@ -11,7 +11,7 @@ import { checkIsRecipeOpen } from "#src/services/crafting/checkIsRecipeOpen";
 import { computeCraftableCount } from "#src/services/crafting/computeCraftableCount";
 import { ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { addInventoryItem } from "#src/services/inventory/addInventoryItem";
-import { takeInventoryItems } from "#src/services/inventory/takeInventoryItems";
+import { takeItemCounts } from "#src/services/inventory/takeItemCounts";
 import { spendOriginalResin } from "#src/services/originalResin/spendOriginalResin";
 
 // The bag and wallet after `count` times a recipe is crafted at `now` by a player of this Adventure Rank: its Original
@@ -50,9 +50,11 @@ export const craftRecipe = (
   const resinCount = recipe.materials.find(({ id }) => id === ORIGINAL_RESIN_ITEM_ID)?.count ?? 0;
   const spentWallet = spendOriginalResin(wallet, resinCount * count, now, resinParam);
   if (!spentWallet) return undefined;
-  const items = recipe.materials
-    .filter(({ id }) => id !== ORIGINAL_RESIN_ITEM_ID)
-    .reduce((bagItems, material) => takeInventoryItems(bagItems, material.id, material.count * count), inventory.items);
+  const items = takeItemCounts(
+    inventory.items,
+    recipe.materials.filter(({ id }) => id !== ORIGINAL_RESIN_ITEM_ID),
+    count,
+  );
   const addition = addInventoryItem({ ...inventory, items }, resultDefinition, recipe.resultCount * count, itemRooms);
   if (addition.overflow > 0) return undefined;
   return {

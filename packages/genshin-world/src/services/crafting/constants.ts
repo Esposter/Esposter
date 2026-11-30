@@ -11,15 +11,12 @@ export const COMBINE_TYPE_CHARACTER_TALENT_MATERIAL = 3;
 export const COMBINE_TYPE_POTION: readonly number[] = [4, 12];
 // The id of the bench's row in the prompts, which holds the one bench the world offers
 export const CRAFTING_BENCH_INTERACTABLE_ID = "craftingBench";
-
 // The Adventure Rank the Mystic Offering opens at, from the wiki's Mystic Offering page, which the dump's tables for it
 // Do not hold
 export const MYSTIC_OFFERING_ADVENTURE_RANK = 45;
-
 // The bench's conversions are listed under tabs of their own, each the id of its combine type past this offset: the
 // Craft tabs run to the highest combine type the bench names, twelve, so the two sections never share a tab
 export const CONVERSION_TAB_ID_OFFSET = 100;
-
 // The id of the bench's Mystic Offering tab, listed after the recipe tabs: the conversions' tabs run to the offset plus
 // Twelve, so this id is past both sections and no tab takes it
 export const MYSTIC_OFFERING_TAB_ID = CONVERSION_TAB_ID_OFFSET * 2;

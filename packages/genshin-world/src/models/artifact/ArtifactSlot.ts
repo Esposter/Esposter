@@ -7,3 +7,4 @@ export const ArtifactSlot = {
   SandsOfEon: "EQUIP_SHOES",
 } as const;
 export type ArtifactSlot = (typeof ArtifactSlot)[keyof typeof ArtifactSlot];
+export const ArtifactSlots: readonly ArtifactSlot[] = Object.values(ArtifactSlot);
