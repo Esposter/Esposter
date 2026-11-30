@@ -133,7 +133,7 @@ const capacity = computed(() => {
 });
 // The open tab's entries, a weapon's level as the game writes one and an artifact's as its plus, a stack's count, and
 // On Precious Items the wish's currencies the player holds ahead of the bag's own
-const cells = computed((): InventoryCell[] => {
+const displayCells = computed((): InventoryCell[] => {
   const bagUseContext: InventoryUseContext = {
     blueprintMap,
     cookingProgress,
@@ -212,8 +212,8 @@ const {
   toggleDestroy,
 } = useInventoryDestroy({
   category,
-  cells,
   chosenIds,
+  displayCells,
   gameText: () => gameText,
   inventory: () => inventory,
   itemRooms: () => itemRooms,
@@ -244,7 +244,7 @@ const currencies = computed(() =>
       :back-label="gameText[GameTextKey.Back]"
       :cancel-label="gameText[GameTextKey.Cancel]"
       :capacity
-      :cells
+      :cells="displayCells"
       :currencies
       :destroy-button-label="gameText[GameTextKey.InventoryDestroyButton]"
       :destroy-cannot-label="gameText[GameTextKey.InventoryDestroyCannot]"

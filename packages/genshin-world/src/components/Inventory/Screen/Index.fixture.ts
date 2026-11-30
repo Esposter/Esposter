@@ -3,7 +3,8 @@ import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import { englishNameText } from "#parity/englishNameText";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { createForgeProgress } from "#src/services/forging/createForgeProgress";
-import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
+import { readItemCategoryRoomMap } from "#src/services/inventory/readItemCategoryRoomMap";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { toHomeProgress } from "#src/services/save/toHomeProgress";
@@ -60,7 +61,8 @@ export const props = {
   initialSelectedId: String(EYE_OF_PERCEPTION_INDEX),
   initialSort: InventorySort.Quality,
   instructionRecipeMap: new Map(),
-  inventory: { items: weapons, nextId: WEAPON_COUNT },
+  inventory: { ...EMPTY_INVENTORY, items: weapons, nextId: WEAPON_COUNT },
+  itemRooms: await readItemCategoryRoomMap(GAME_DATA_LOCAL_BASE_URL),
   materialDataMap: await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL),
   names: englishNameText,
   wallet: EMPTY_WALLET,

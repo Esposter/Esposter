@@ -20,10 +20,10 @@ import { computed, ref, toValue } from "vue";
 interface Options {
   // The open tab's category, which its quick selects are offered for
   category: Ref<ItemCategory>;
-  // The open tab's cells, whose destroyable entries a quick select chooses by their rarity
-  cells: ComputedRef<InventoryCell[]>;
   // The entries ticked for a destroy, by id, across the bag's tabs until the mode is left
   chosenIds: Ref<string[]>;
+  // The open tab's cells, whose destroyable entries a quick select chooses by their rarity
+  displayCells: ComputedRef<InventoryCell[]>;
   gameText: MaybeRefOrGetter<GameText>;
   // The bag's items, which the destroy mode counts, names and destroys
   inventory: MaybeRefOrGetter<Inventory>;
@@ -41,8 +41,8 @@ interface Options {
 // The bag's destroy mode: the entries chosen for it, the destruction they make and its confirmation
 export const useInventoryDestroy = ({
   category,
-  cells,
   chosenIds,
+  displayCells,
   gameText,
   inventory,
   itemRooms,
@@ -94,7 +94,9 @@ export const useInventoryDestroy = ({
   };
   // Chooses every entry of the rarity the bag may destroy on the open tab, and keeps what is already chosen
   const quickSelect = (rarity: number) => {
-    const rarityIds = cells.value.filter((cell) => cell.isDestroyable && cell.rarity === rarity).map(({ id }) => id);
+    const rarityIds = displayCells.value
+      .filter((cell) => cell.isDestroyable && cell.rarity === rarity)
+      .map(({ id }) => id);
     chosenIds.value = [...new Set([...chosenIds.value, ...rarityIds])];
   };
   // The destruction the chosen entries make, undefined where the bag cannot take what they return whole
