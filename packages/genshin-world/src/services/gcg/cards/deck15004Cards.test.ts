@@ -525,7 +525,7 @@ describe("kingsSquire", () => {
       attacker,
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
     ]);
-    const pay = (dice: Element[]): boolean => {
+    const pay = (dice: Element[]): GcgActionResult => {
       attacker.dice = dice;
       return payGcgSubjectCost(
         { duel, sideIndex: 0 },
@@ -536,7 +536,10 @@ describe("kingsSquire", () => {
       );
     };
 
-    expect({ first: pay([Element.Pyro]), second: pay([Element.Pyro]) }).toStrictEqual({ first: true, second: false });
+    expect({ first: pay([Element.Pyro]), second: pay([Element.Pyro]) }).toStrictEqual({
+      first: GcgActionResult.Done,
+      second: GcgActionResult.Unpayable,
+    });
   });
 });
 
@@ -711,7 +714,7 @@ describe("sumeruCity", () => {
       attacker,
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
     ]);
-    const pay = (dice: Element[]): boolean => {
+    const pay = (dice: Element[]): GcgActionResult => {
       attacker.dice = dice;
       return payGcgSubjectCost(
         { duel, sideIndex: 0 },
@@ -723,8 +726,8 @@ describe("sumeruCity", () => {
     };
 
     expect({ first: pay([Element.Pyro, Element.Pyro]), second: pay([Element.Pyro, Element.Pyro]) }).toStrictEqual({
-      first: true,
-      second: false,
+      first: GcgActionResult.Done,
+      second: GcgActionResult.Unpayable,
     });
   });
 });

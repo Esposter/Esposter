@@ -240,9 +240,13 @@ describe("chainsOfWardingThunder", () => {
     takeOne(duel.sides, 0).summons = [createGcgZoneCard(CHAINS_OF_WARDING_THUNDER_ID, chainsOfWardingThunder)];
     const switchCost: GcgCost[] = [{ count: 1, kind: GcgCostKind.Unaligned }];
 
-    expect(payGcgSubjectCost({ duel, sideIndex: 1 }, 0, { switchTo: 1 }, switchCost, [0])).toBe(false);
-    expect(payGcgSubjectCost({ duel, sideIndex: 1 }, 0, { switchTo: 1 }, switchCost, [0, 1])).toBe(true);
-    expect(payGcgSubjectCost({ duel, sideIndex: 1 }, 0, { switchTo: 1 }, switchCost, [0])).toBe(true);
+    expect(payGcgSubjectCost({ duel, sideIndex: 1 }, 0, { switchTo: 1 }, switchCost, [0])).toBe(
+      GcgActionResult.Unpayable,
+    );
+    expect(payGcgSubjectCost({ duel, sideIndex: 1 }, 0, { switchTo: 1 }, switchCost, [0, 1])).toBe(
+      GcgActionResult.Done,
+    );
+    expect(payGcgSubjectCost({ duel, sideIndex: 1 }, 0, { switchTo: 1 }, switchCost, [0])).toBe(GcgActionResult.Done);
   });
 
   test("a skill's cost is not surcharged", () => {
@@ -260,7 +264,9 @@ describe("chainsOfWardingThunder", () => {
     takeOne(duel.sides, 0).summons = [createGcgZoneCard(CHAINS_OF_WARDING_THUNDER_ID, chainsOfWardingThunder)];
     const skillCost: GcgCost[] = [{ count: 1, kind: GcgCostKind.Unaligned }];
 
-    expect(payGcgSubjectCost({ duel, sideIndex: 1 }, 0, { skill: ELEMENTAL_SKILL }, skillCost, [0])).toBe(true);
+    expect(payGcgSubjectCost({ duel, sideIndex: 1 }, 0, { skill: ELEMENTAL_SKILL }, skillCost, [0])).toBe(
+      GcgActionResult.Done,
+    );
   });
 
   test("at each End Phase it deals 1 Electro to the opposing active character, and is spent after two End Phases", () => {
@@ -829,12 +835,16 @@ describe("shimenawasReminiscence", () => {
     ]);
     const costs: GcgCost[] = [{ count: 3, element: Element.Electro, kind: GcgCostKind.Dice }];
 
-    expect(payGcgSubjectCost({ duel, sideIndex: 0 }, 0, { skill: TENGU_STORMCALL }, costs, [0, 1])).toBe(true);
+    expect(payGcgSubjectCost({ duel, sideIndex: 0 }, 0, { skill: TENGU_STORMCALL }, costs, [0, 1])).toBe(
+      GcgActionResult.Done,
+    );
     expect(takeOne(duel.sides, 0).usedCardIds).toStrictEqual([SHIMENAWAS_REMINISCENCE_ID]);
 
     takeOne(duel.sides, 0).dice = [Element.Electro, Element.Electro];
 
-    expect(payGcgSubjectCost({ duel, sideIndex: 0 }, 0, { skill: TENGU_STORMCALL }, costs, [0, 1])).toBe(false);
+    expect(payGcgSubjectCost({ duel, sideIndex: 0 }, 0, { skill: TENGU_STORMCALL }, costs, [0, 1])).toBe(
+      GcgActionResult.Unpayable,
+    );
   });
 
   test.each([
@@ -875,7 +885,9 @@ describe("shimenawasReminiscence", () => {
     ]);
     const costs: GcgCost[] = [{ count: 3, element: Element.Electro, kind: GcgCostKind.Dice }];
 
-    expect(payGcgSubjectCost({ duel, sideIndex: 0 }, 0, { skill: TENGU_STORMCALL }, costs, [0, 1])).toBe(true);
+    expect(payGcgSubjectCost({ duel, sideIndex: 0 }, 0, { skill: TENGU_STORMCALL }, costs, [0, 1])).toBe(
+      GcgActionResult.Done,
+    );
     expect(takeOne(duel.sides, 0).usedCardIds).toStrictEqual([SHIMENAWAS_REMINISCENCE_ID]);
   });
 });
@@ -890,7 +902,7 @@ describe("chinjuForest", () => {
     const duel = createChinjuDuel([Element.Pyro, Element.Hydro]);
 
     expect(payGcgSubjectCost({ duel, sideIndex: 0 }, 0, { skill: SARA_NORMAL_ATTACK }, NORMAL_ATTACK_COSTS, [0])).toBe(
-      true,
+      GcgActionResult.Done,
     );
     expect(takeOne(duel.sides, 0).supports[0]?.usages).toBe(3);
   });
@@ -901,7 +913,7 @@ describe("chinjuForest", () => {
     const duel = createChinjuDuel([Element.Pyro]);
 
     expect(payGcgSubjectCost({ duel, sideIndex: 0 }, 0, { skill: SARA_NORMAL_ATTACK }, NORMAL_ATTACK_COSTS, [0])).toBe(
-      false,
+      GcgActionResult.Unpayable,
     );
     expect(takeOne(duel.sides, 0).supports[0]?.usages).toBe(4);
   });

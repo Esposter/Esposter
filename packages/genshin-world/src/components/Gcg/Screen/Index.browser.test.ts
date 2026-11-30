@@ -3,8 +3,10 @@ import type { GcgPlayChoice } from "#src/models/gcg/GcgPlayChoice";
 
 import { props as screenFixtureProps } from "#src/components/Gcg/Screen/Index.fixture";
 import GcgScreen from "#src/components/Gcg/Screen/Index.vue";
+import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
+import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GCG_OPPONENT_SIDE_INDEX, GCG_PLAYER_SIDE_INDEX, GCG_TOSS_UP_CARD_ID } from "#src/services/gcg/constants";
 import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
@@ -97,5 +99,34 @@ describe("gcgScreen", () => {
     await page.getByRole("button", { name: ENGLISH_GAME_TEXT[GameTextKey.GcgConfirm] }).click();
 
     expect(onLeave).toHaveBeenCalledExactlyOnceWith(won);
+  });
+
+  // The game's notice for the reason, worded by its text id, stands over the board until the player's next action
+  test("a refused action's reason is shown on the board", async () => {
+    expect.hasAssertions();
+
+    await render(GcgScreen, { props: { ...screenFixtureProps, refusal: GcgActionResult.Unpayable } });
+
+    await expect.element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.GcgActionRefusedDice])).toBeInTheDocument();
+  });
+
+  // A die is read by its face's name, an Omni die by Omni's, and a skill coin by the card game's word for its kind
+  test("a die and a skill coin are named to a screen reader", async () => {
+    expect.hasAssertions();
+
+    const [playerSide, opponentSide] = duel.sides;
+    await render(GcgScreen, {
+      props: {
+        ...screenFixtureProps,
+        duel: { ...duel, sides: [{ ...playerSide, dice: [GcgDieFace.Omni] }, opponentSide] },
+      },
+    });
+
+    await expect
+      .element(page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.ElementNameOmni] }))
+      .toBeInTheDocument();
+    await expect
+      .element(page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.GcgSkillTagNormalAttack] }))
+      .toBeInTheDocument();
   });
 });

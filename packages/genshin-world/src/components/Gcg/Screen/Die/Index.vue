@@ -10,6 +10,8 @@ interface Props {
   // The face the die shows: one of the seven elements, or Omni
   face: ElementModel | GcgDieFace;
   isSelected: boolean;
+  // The face's name in the game's words, which a screen reader reads the die by
+  label: string;
 }
 
 defineProps<Props>();
@@ -19,7 +21,14 @@ const emit = defineEmits<{ select: [] }>();
 <template>
   <!-- A die of a side's dice: a hexagon in its element's colour, lifted and brightened while it is chosen to be
     paid or rerolled -->
-  <button class="die" :class="{ selected: isSelected }" :data-face="face" type="button" @click="emit('select')" />
+  <button
+    :aria-label="label"
+    class="die"
+    :class="{ selected: isSelected }"
+    :data-face="face"
+    type="button"
+    @click="emit('select')"
+  />
 </template>
 
 <style scoped src="../../../../styles/gcgElements.css"></style>

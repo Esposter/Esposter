@@ -9,6 +9,8 @@ interface Props {
   costs: GcgCost[];
   // Whether the skill cannot be used at this moment
   isDisabled: boolean;
+  // The skill's kind in the card game's words, which a screen reader reads the coin by
+  label: string;
 }
 
 const { costs } = defineProps<Props>();
@@ -18,7 +20,7 @@ const diceCost = computed(() => countGcgDiceCost(costs));
 
 <template>
   <!-- A skill coin of the active character, its dice cost in a token beneath it -->
-  <button class="skill" :disabled="isDisabled" type="button" @click="emit('select')">
+  <button :aria-label="label" class="skill" :disabled="isDisabled" type="button" @click="emit('select')">
     <span class="skill-cost">{{ diceCost }}</span>
   </button>
 </template>

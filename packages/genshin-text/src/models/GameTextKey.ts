@@ -287,6 +287,8 @@ export const GameTextKey = {
   ElementNameElectro: "3010705315",
   ElementNameGeo: "1050918667",
   ElementNameHydro: "2763885419",
+  // The card game's Omni die face, which counts as any element and has none of its own
+  ElementNameOmni: "157787992",
   ElementNamePyro: "570858331",
   // The enemies' level on a domain's entry screen, filled with the level
   EnemyLevel: "669745132",
@@ -359,7 +361,16 @@ export const GameTextKey = {
   // The game's own name, as its window's title says it
   GameTitle: "LANGUAGE_WINDOWS_TITLENAME",
   GcgActionPhase: "UI_GCG_PHASE_ACTION",
+  // The card game's notices for an action the duel refuses, each the reason the game gives for it
+  GcgActionRefusedCharacterFrozen: "UI_GCG_ACTION_FAILED_CHAR_FROZON",
+  GcgActionRefusedDice: "UI_GCG_ACTION_FAILED_DICE_NOT_ENOUGH",
+  GcgActionRefusedEnergy: "UI_GCG_ACTION_FAILED_ENERGY_NOT_ENOUGH",
+  GcgActionRefusedNotAllowed: "RetGcgOpNotAllow",
+  GcgActionRefusedNotYourTurn: "UI_GCG_ACTION_FAILED_NOT_MY_TURN",
+  GcgActionRefusedPhase: "RetGcgOpNotMatchPhase",
   GcgChallenge: "191219274",
+  // The prompt to choose a character to take the field once the active one is defeated
+  GcgChooseActiveCharacter: "UI_GCG_PHASE_CHOOSE_CHAR_DEAD",
   GcgConcede: "UI_GCG_CONFIG_SURRENDER",
   GcgConfirm: "UI_GCG_ACTION_OK",
   GcgCost: "UI_GCG_CARDDECK_CARDFACE_COST",
@@ -372,6 +383,12 @@ export const GameTextKey = {
   GcgRollPhase: "UI_GCG_PHASE_THROW",
   GcgRoundTitle: "UI_GCG_PHASE_ROUND_TITLE",
   GcgShield: "GCG_SKILL_EFFECT_SHIELD",
+  // The card game's word for each kind of skill, by its skill tag table
+  GcgSkillTagElementalBurst: "2453877364",
+  GcgSkillTagElementalSkill: "3477257188",
+  GcgSkillTagNormalAttack: "1653327868",
+  GcgSkillTagPassive: "1313860164",
+  GcgSkillTagTechnique: "2900869796",
   GcgStartingHand: "UI_GCG_PHASE_SWITCH_HAND",
   GcgVictory: "UI_GCG_RESULT_WIN",
   GenesisCrystal: "2722599324",

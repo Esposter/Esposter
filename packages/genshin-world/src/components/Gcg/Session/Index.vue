@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
+import type { GcgActionRefusalGameTextKeyMap } from "#src/services/gcg/GcgActionRefusalGameTextKeyMap";
 import type { GameLanguage, GameText } from "genshin-text";
 
 import GcgScreen from "#src/components/Gcg/Screen/Index.vue";
+import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { advanceGcgOpponent } from "#src/services/gcg/advanceGcgOpponent";
 import { GCG_OPPONENT_SIDE_INDEX, GCG_PLAYER_SIDE_INDEX } from "#src/services/gcg/constants";
 import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
@@ -34,6 +36,8 @@ const { gameDataBaseUrl, gameId, language } = defineProps<Props>();
 const emit = defineEmits<{ leave: [won: boolean] }>();
 const duel = ref<GcgDuel>();
 const textMap = shallowRef<Readonly<Record<string, string>>>({});
+// Why the duel refused the player's last action, kept until the player's next one
+const refusal = ref<keyof typeof GcgActionRefusalGameTextKeyMap>();
 // Sets a duel up from its game: both decks and the rule read, the duel opened with the player's first, and the opponent
 // Brought through its preparation before the player is asked for its own
 const createSessionDuel = async (): Promise<GcgDuel> => {
@@ -66,11 +70,13 @@ getResultAsync(() => GcgTextLoaderMap[language](gameDataBaseUrl)).match(
     console.error(error);
   },
 );
-// A player's action on the duel, then the opponent's turns the scripted policy takes until the player is asked again
-const playerAction = (action: (currentDuel: GcgDuel) => unknown) => {
+// A player's action on the duel, its refusal kept for the board, then the opponent's turns the scripted policy takes
+// Until the player is asked again
+const playerAction = (action: (currentDuel: GcgDuel) => GcgActionResult) => {
   const duelValue = duel.value;
   if (!duelValue) return;
-  action(duelValue);
+  const result = action(duelValue);
+  refusal.value = result === GcgActionResult.Done ? undefined : result;
   advanceGcgOpponent(duelValue, GCG_OPPONENT_SIDE_INDEX);
 };
 </script>
@@ -86,6 +92,7 @@ const playerAction = (action: (currentDuel: GcgDuel) => unknown) => {
     :duel
     :game-text
     :player-side-index="GCG_PLAYER_SIDE_INDEX"
+    :refusal
     :text-map
     @declare-round-end="
       playerAction((currentDuel) => declareGcgRoundEnd(currentDuel, GCG_PLAYER_SIDE_INDEX, currentDuel.rule))

@@ -30,16 +30,14 @@ export const switchGcgCharacter = (
   const next = side.characters.at(characterIndex);
   const active = side.characters.at(side.activeIndex);
   if (!next || next.hp <= 0 || characterIndex === side.activeIndex || !active) return GcgActionResult.Unavailable;
-  if (
-    !payGcgSubjectCost(
-      { duel, sideIndex },
-      side.activeIndex,
-      { card: undefined, skill: undefined, switchTo: characterIndex },
-      [{ count: GCG_SWITCH_DICE_COUNT, kind: GcgCostKind.Unaligned }],
-      paidDiceIndices,
-    )
-  )
-    return GcgActionResult.Unpayable;
+  const payment = payGcgSubjectCost(
+    { duel, sideIndex },
+    side.activeIndex,
+    { card: undefined, skill: undefined, switchTo: characterIndex },
+    [{ count: GCG_SWITCH_DICE_COUNT, kind: GcgCostKind.Unaligned }],
+    paidDiceIndices,
+  );
+  if (payment !== GcgActionResult.Done) return payment;
   const isFast =
     active.character.skills.some(
       ({ effect, kind }) =>

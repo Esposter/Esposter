@@ -18,9 +18,10 @@ import { useGcgSelection } from "#src/composables/useGcgSelection";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GCG_SKILL_KIND_DISPLAY_ORDER } from "#src/services/gcg/constants";
 import { listGcgActiveSkills } from "#src/services/gcg/effects/listGcgActiveSkills";
+import { GcgActionRefusalGameTextKeyMap } from "#src/services/gcg/GcgActionRefusalGameTextKeyMap";
 import { GcgPhaseGameTextKeyMap } from "#src/services/gcg/GcgPhaseGameTextKeyMap";
 import { takeOne } from "@esposter/shared";
-import { GameScreen } from "genshin-interface";
+import { GameScreen, ToastNotice } from "genshin-interface";
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
@@ -33,6 +34,8 @@ interface Props {
   gameText: GameText;
   // The side the player steers
   playerSideIndex: number;
+  // Why the duel refused the player's last action, shown on the board until the next one, and none while it took it
+  refusal?: keyof typeof GcgActionRefusalGameTextKeyMap | undefined;
   // The names of the duel's characters and cards in the reader's language, by their game text ids
   textMap: Readonly<Record<string, string>>;
 }
@@ -126,6 +129,7 @@ const battleLabel = computed(() =>
     />
     <GcgScreenDiceColumn
       :dice="playerSide.dice"
+      :game-text
       :paid-dice-indices
       :selected-die-indices
       @select="(dieIndex) => selectDie(dieIndex)"
@@ -147,7 +151,13 @@ const battleLabel = computed(() =>
       @declare-round-end="emit('declareRoundEnd')"
     />
     <GcgScreenRoundControlsSynchro :game-text :is-action-locked :is-tuning @toggle-tuning="toggleTuning()" />
-    <GcgScreenSkillRow :is-disabled="isActionLocked" :skills="activeSkills" @select="(skillId) => useSkill(skillId)" />
+    <GcgScreenSkillRow
+      :game-text
+      :is-disabled="isActionLocked"
+      :skills="activeSkills"
+      @select="(skillId) => useSkill(skillId)"
+    />
+    <ToastNotice v-if="refusal" class="refusal">{{ gameText[GcgActionRefusalGameTextKeyMap[refusal]] }}</ToastNotice>
     <GcgScreenConfirm
       :game-text
       :is-choosing-reroll
@@ -184,5 +194,14 @@ const battleLabel = computed(() =>
 .player-row {
   top: calc(var(--unit) * 632);
   left: 0;
+}
+
+/* The refusal's notice is the game's notice card, centred over the band between the two rows: provisional, until the
+   Roadmap's References sought finds gcg-refusal-notice.png to place it */
+.refusal {
+  position: absolute;
+  top: calc(var(--unit) * 487);
+  left: 50%;
+  translate: -50% 0;
 }
 </style>

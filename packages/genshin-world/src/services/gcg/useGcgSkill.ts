@@ -28,10 +28,14 @@ export const useGcgSkill = (
   const skill = user.character.skills.find(({ id }) => id === skillId) ?? findGcgTechnique(user, skillId);
   if (!skill || skill.kind === GcgSkillKind.Passive || !checkIsGcgSkillRunnable(skill.effect))
     return GcgActionResult.Unavailable;
-  if (
-    !payGcgSubjectCost({ duel, sideIndex }, side.activeIndex, { card: undefined, skill }, skill.costs, paidDiceIndices)
-  )
-    return GcgActionResult.Unpayable;
+  const payment = payGcgSubjectCost(
+    { duel, sideIndex },
+    side.activeIndex,
+    { card: undefined, skill },
+    skill.costs,
+    paidDiceIndices,
+  );
+  if (payment !== GcgActionResult.Done) return payment;
   runGcgSkillUse({ duel, sideIndex }, skill);
   user.energy = Math.min(user.character.maxEnergy, user.energy + skill.energyGain);
   passGcgTurn(duel, sideIndex);

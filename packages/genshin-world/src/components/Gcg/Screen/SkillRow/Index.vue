@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
+import type { GameText } from "genshin-text";
 
 import GcgScreenSkill from "#src/components/Gcg/Screen/Skill/Index.vue";
+import { GcgSkillKindGameTextKeyMap } from "#src/services/gcg/GcgSkillKindGameTextKeyMap";
 
 interface Props {
+  gameText: GameText;
   // Whether the skills cannot be used at this moment
   isDisabled: boolean;
   // The active character's skills in the order the board shows them
@@ -22,6 +25,7 @@ const emit = defineEmits<{ select: [skillId: number] }>();
       :key="skill.id"
       :costs="skill.costs"
       :is-disabled
+      :label="gameText[GcgSkillKindGameTextKeyMap[skill.kind]]"
       @select="emit('select', skill.id)"
     />
   </div>

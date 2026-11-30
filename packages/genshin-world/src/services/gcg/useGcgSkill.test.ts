@@ -94,7 +94,7 @@ describe(useGcgSkill, () => {
     const attacker = createSideState(character, []);
     const duel = createDuel([attacker, createSideState(createPyroCharacter([]), [])]);
 
-    expect(useGcgSkill(duel, 0, BURST_ID, [])).toBe(GcgActionResult.Unpayable);
+    expect(useGcgSkill(duel, 0, BURST_ID, [])).toBe(GcgActionResult.EnergyShort);
   });
 
   test("should leave a standby character's status out of its active character's Normal Attack cost", () => {

@@ -4,6 +4,7 @@ import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
 
+import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
 import { findGcgZoneCardOwner } from "#src/services/gcg/effects/findGcgZoneCardOwner";
@@ -16,19 +17,20 @@ import { takeOne } from "@esposter/shared";
 // Pays the costs of a skill a character uses or a card played: the field's reductions are taken off the costs first.
 // They are taken in the order the field lists them.
 // Then the dice chosen pay what is left, and the energy the skill's own costs name is spent.
-// A refused payment leaves the dice and energy as they were, and a paid one tells each reduction that applied.
+// A refused payment leaves the dice and energy as they were and says which fell short, and a paid one tells each
+// Reduction that applied.
 export const payGcgSubjectCost = (
   context: GcgEffectContext,
   characterIndex: number,
   subject: Pick<GcgCostSubject, "card" | "skill" | "switchTo">,
   costs: GcgCost[],
   paidDiceIndices: number[],
-): boolean => {
+): GcgActionResult => {
   const side: GcgSideState = takeOne(context.duel.sides, context.sideIndex);
   const character = side.characters.at(characterIndex);
-  if (!character) return false;
+  if (!character) return GcgActionResult.Unavailable;
   const energyCost = costs.reduce((total, cost) => (cost.kind === GcgCostKind.Energy ? total + cost.count : total), 0);
-  if (character.energy < energyCost) return false;
+  if (character.energy < energyCost) return GcgActionResult.EnergyShort;
   let reducedCosts = costs;
   const appliedReductions: GcgZoneCard[] = [];
   for (const zoneCard of listGcgCostCards(side, characterIndex)) {
@@ -55,7 +57,7 @@ export const payGcgSubjectCost = (
     reducedCosts = surchargeGcgCosts(reducedCosts, count);
     surchargeCards.push(zoneCard);
   }
-  if (!payGcgCost(side, character.character.element, reducedCosts, paidDiceIndices)) return false;
+  if (!payGcgCost(side, character.character.element, reducedCosts, paidDiceIndices)) return GcgActionResult.Unpayable;
   character.energy -= energyCost;
   for (const zoneCard of appliedReductions) {
     const module = GcgCardIdModuleMap.get(zoneCard.cardId);
@@ -71,7 +73,7 @@ export const payGcgSubjectCost = (
       { ...subject, costs: reducedCosts, element: character.character.element },
       zoneCard,
     );
-  return true;
+  return GcgActionResult.Done;
 };
 
 // The cards a cost's reductions are read from: the field of the character paying, then every other character's

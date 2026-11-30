@@ -42,8 +42,8 @@ export const playGcgCard = (
   if (!card || !module || !checkCanPlaceGcgCard(side, card, targetIndex)) return GcgActionResult.Unavailable;
   const context: GcgEffectContext = { duel, sideIndex };
   if (module.canPlay && !module.canPlay(context, targetIndex)) return GcgActionResult.Unavailable;
-  if (!payGcgSubjectCost(context, side.activeIndex, { card, skill: undefined }, card.costs, paidDiceIndices))
-    return GcgActionResult.Unpayable;
+  const payment = payGcgSubjectCost(context, side.activeIndex, { card, skill: undefined }, card.costs, paidDiceIndices);
+  if (payment !== GcgActionResult.Done) return payment;
   side.hand = side.hand.filter((_cardId, index) => index !== handIndex);
   placeGcgCard(side, card, targetIndex, module);
   const summonsBeforePlay = duel.sides.map(({ summons }) => [...summons]);
