@@ -1,8 +1,12 @@
 import { setupPluginSuite } from "#src/services/oxlint/shared/setupPluginSuite.test";
 import { describe } from "vitest";
 
-describe("pinia/never-export-initialized-store", () => {
-  const RULE = "pinia/never-export-initialized-store";
+describe("pinia", () => {
+  const DUPLICATE_ID_RULE = "pinia/no-duplicate-store-ids";
+  const NAMING_RULE = "pinia/prefer-use-store-naming-convention";
+  const NEVER_EXPORT_RULE = "pinia/never-export-initialized-store";
+  const RETURN_GLOBAL_RULE = "pinia/no-return-global-properties";
+  const STORE_TO_REFS_RULE = "pinia/no-store-to-refs-in-store";
   const FIXTURES = [
     {
       name: "exportsStoreDefinition",
@@ -30,19 +34,12 @@ describe("pinia/never-export-initialized-store", () => {
       source: `export const useDStore = defineStore("definesStoreElsewhere", () => {});`,
       violations: 0,
     },
-    // An export default has no declarator to bind the store to, so the rule must not read a declarator's id
+    // An export default has no declarator to bind or name the store, so neither rule may read a declarator's id
     {
       name: "exportsDefaultStoreDefinition",
       source: `export default defineStore("exportsDefaultStoreDefinition", () => {});`,
       violations: 0,
     },
-  ];
-  setupPluginSuite({ fixtures: FIXTURES, plugin: "pinia", rules: [RULE] });
-});
-
-describe("pinia/no-duplicate-store-ids", () => {
-  const RULE = "pinia/no-duplicate-store-ids";
-  const FIXTURES = [
     {
       name: "distinctStoreIds",
       source: `export const useEStore = defineStore("distinctStoreIdsE", () => {});\nexport const useFStore = defineStore("distinctStoreIdsF", () => {});`,
@@ -53,13 +50,6 @@ describe("pinia/no-duplicate-store-ids", () => {
       source: `export const useGStore = defineStore("repeatsStoreIdInFile", () => {});\nexport const useHStore = defineStore("repeatsStoreIdInFile", () => {});`,
       violations: 1,
     },
-  ];
-  setupPluginSuite({ fixtures: FIXTURES, plugin: "pinia", rules: [RULE] });
-});
-
-describe("pinia/no-return-global-properties", () => {
-  const RULE = "pinia/no-return-global-properties";
-  const FIXTURES = [
     {
       name: "returnsOwnState",
       source: `export const useIStore = defineStore("returnsOwnState", () => {\n  const count = ref(0);\n  return { count };\n});`,
@@ -139,13 +129,6 @@ describe("pinia/no-return-global-properties", () => {
       source: `export const useWStore2 = defineStore("blockVarRouteStillReports", () => {\n  if (cond) {\n    var route = useRoute();\n  }\n  return { route };\n});`,
       violations: 1,
     },
-  ];
-  setupPluginSuite({ fixtures: FIXTURES, plugin: "pinia", rules: [RULE] });
-});
-
-describe("pinia/no-store-to-refs-in-store", () => {
-  const RULE = "pinia/no-store-to-refs-in-store";
-  const FIXTURES = [
     { name: "storeToRefsOutsideStore", source: `export const { a } = storeToRefs(useMStore());`, violations: 0 },
     {
       name: "storeWithoutStoreToRefs",
@@ -157,13 +140,6 @@ describe("pinia/no-store-to-refs-in-store", () => {
       source: `export const useOStore = defineStore("storeToRefsInStore", () => {\n  const { a } = storeToRefs(useMStore());\n  return { a };\n});`,
       violations: 1,
     },
-  ];
-  setupPluginSuite({ fixtures: FIXTURES, plugin: "pinia", rules: [RULE] });
-});
-
-describe("pinia/prefer-use-store-naming-convention", () => {
-  const RULE = "pinia/prefer-use-store-naming-convention";
-  const FIXTURES = [
     // The store of upstream issue #10, which has no return value: correctly named, and the rule does not throw
     {
       name: "definesStoreWithoutReturnValue",
@@ -181,12 +157,10 @@ describe("pinia/prefer-use-store-naming-convention", () => {
       source: `export const user = defineStore("bindsUseWordStore", () => {});`,
       violations: 1,
     },
-    // An export default has no declarator to name, so the rule must not read a declarator's id
-    {
-      name: "exportsDefaultStoreDefinition",
-      source: `export default defineStore("exportsDefaultStoreDefinition", () => {});`,
-      violations: 0,
-    },
   ];
-  setupPluginSuite({ fixtures: FIXTURES, plugin: "pinia", rules: [RULE] });
+  setupPluginSuite({
+    fixtures: FIXTURES,
+    plugin: "pinia",
+    rules: [NEVER_EXPORT_RULE, DUPLICATE_ID_RULE, RETURN_GLOBAL_RULE, STORE_TO_REFS_RULE, NAMING_RULE],
+  });
 });

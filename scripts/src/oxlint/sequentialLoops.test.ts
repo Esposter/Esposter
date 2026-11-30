@@ -1,8 +1,10 @@
 import { setupPluginSuite } from "#src/services/oxlint/shared/setupPluginSuite.test";
 import { describe } from "vitest";
 
-describe("sequential-loops/no-async-self-call", () => {
-  const RULE = "sequential-loops/no-async-self-call";
+describe("sequentialLoops", () => {
+  const LOOP = "export const a = async (b: string[]) => {\n  for (const c of b) {\n";
+  const LOOP_SHAPE_RULE = "sequential-loops/require-loop-shape";
+  const SELF_CALL_RULE = "sequential-loops/no-async-self-call";
   const FIXTURES = [
     {
       name: "pagesByCallingItself",
@@ -43,14 +45,6 @@ describe("sequential-loops/no-async-self-call", () => {
       violations: 0,
     },
     { name: "callsAnotherFunction", source: "export const a = async () => {\n  await b();\n};", violations: 0 },
-  ];
-  setupPluginSuite({ fixtures: FIXTURES, plugin: "sequentialLoops", rules: [RULE] });
-});
-
-describe("sequential-loops/require-loop-shape", () => {
-  const RULE = "sequential-loops/require-loop-shape";
-  const LOOP = "export const a = async (b: string[]) => {\n  for (const c of b) {\n";
-  const FIXTURES = [
     {
       name: "namesShape",
       source: `${LOOP}    // oxlint-disable-next-line no-await-in-loop -- Retry: the next attempt exists because this one failed\n    await f(c);\n  }\n};`,
@@ -84,5 +78,5 @@ describe("sequential-loops/require-loop-shape", () => {
       violations: 0,
     },
   ];
-  setupPluginSuite({ fixtures: FIXTURES, plugin: "sequentialLoops", rules: [RULE] });
+  setupPluginSuite({ fixtures: FIXTURES, plugin: "sequentialLoops", rules: [SELF_CALL_RULE, LOOP_SHAPE_RULE] });
 });

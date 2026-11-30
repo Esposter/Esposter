@@ -7,18 +7,11 @@ describe("propsInterface", () => {
   const NAME = "Props";
   const EXPORTED_TYPE_RULE = "props-interface/no-exported-type";
   const PROPS_NAME_RULE = "props-interface/require-props-name";
+  const UNREAD_DESTRUCTURE_RULE = "props-interface/no-unread-destructure";
   const FIXTURES = [
     // `require-props-name` — the file path spells everything a longer name would repeat.
-    {
-      name: "namedAfterComponent",
-      source: `interface X { a: string }\nconst { a } = defineProps<X>();`,
-      violations: 1,
-    },
-    {
-      name: "namedProps",
-      source: `interface ${NAME} { a: string }\nconst { a } = defineProps<${NAME}>();`,
-      violations: 0,
-    },
+    { name: "namedAfterComponent", source: `interface X { a: string }\ndefineProps<X>();`, violations: 1 },
+    { name: "namedProps", source: `interface ${NAME} { a: string }\ndefineProps<${NAME}>();`, violations: 0 },
     // A type alias is the same declaration for this purpose — an intersection cannot be written as an interface.
     { name: "aliasNamedAfterComponent", source: `type X = A & B;\ndefineProps<X>();`, violations: 1 },
     { name: "aliasNamedProps", source: `type ${NAME} = A & B;\ndefineProps<${NAME}>();`, violations: 0 },
@@ -63,19 +56,6 @@ describe("propsInterface", () => {
     // Only type declarations move out; an SFC still exports whatever its own compiler output needs to.
     { name: "exportedConst", source: `export const a = 1;`, violations: 0 },
     { name: "localInterface", source: `interface ${NAME} { a: string }`, violations: 0 },
-  ];
-  setupPluginSuite({
-    extension: ".vue",
-    fixtures: FIXTURES,
-    plugin: "propsInterface",
-    rules: [EXPORTED_TYPE_RULE, PROPS_NAME_RULE],
-    wrapSource,
-  });
-});
-
-describe("props-interface/no-unread-destructure", () => {
-  const UNREAD_DESTRUCTURE_RULE = "props-interface/no-unread-destructure";
-  const UNREAD_FIXTURES = [
     // A prop the script reads stays destructured, since that is how a reactive prop reaches the script.
     {
       name: "readInComputed",
@@ -200,9 +180,9 @@ describe("props-interface/no-unread-destructure", () => {
   ];
   setupPluginSuite({
     extension: ".vue",
-    fixtures: UNREAD_FIXTURES,
+    fixtures: FIXTURES,
     plugin: "propsInterface",
-    rules: [UNREAD_DESTRUCTURE_RULE],
+    rules: [EXPORTED_TYPE_RULE, PROPS_NAME_RULE, UNREAD_DESTRUCTURE_RULE],
     wrapSource,
   });
 });
