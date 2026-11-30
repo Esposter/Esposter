@@ -29,6 +29,7 @@ import { useNotificationStore } from "#src/store/notification";
 import { useOverlayStore } from "#src/store/overlay";
 import { useResourceStore } from "#src/store/resource/index";
 import { useSheetHistoryStore } from "#src/store/resource/sheet/history/index";
+import { setRouteId } from "#src/util/router/setRouteId.test";
 import { NotificationSeverity, ResourceType } from "@esposter/db-schema";
 import { ASSET_HASH_REGEX, noop, takeOne, waitForSynchronizedFunctions, withFinalizerAsync } from "@esposter/shared";
 import { TRPCError } from "@trpc/server";
@@ -52,10 +53,6 @@ const createResource = (id: string, type: ResourceType = ResourceType.Sheet) =>
   createResourceListItem({ id, resourceType: type });
 // The unpublished answer the read carries, which is what a publishable type's test overrides
 type ReadResourceResult = { favorite: null; publication: null } & ReturnType<typeof createResource>;
-// The route is what the store loads from, so switching resources in a test is switching the route
-const setRouteId = (id: string) => {
-  Object.assign(useRouter().currentRoute.value.params, { id });
-};
 // A document over the request limit, so every save of it takes the delta or the staged path
 const createLargeSheetResource = (name: string) => {
   const content = createDefaultSheetResource();
