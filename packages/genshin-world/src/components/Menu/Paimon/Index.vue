@@ -96,21 +96,11 @@ const isNamecardDialogOpen = ref(false);
 // The birthday is set once from its dialog, which closes back to the menu, and the row shows the date after that
 const isBirthdayDialogOpen = ref(false);
 // The info button is inert until the menu is patched, so the focus goes back to it on the tick after the dialog closes
-const closeWorldLevelDialog = async () => {
-  isWorldLevelDialogOpen.value = false;
-  await nextTick();
-  profile.value?.focusWorldLevelInfo();
-};
 // Quit Game opens the quit prompt over the menu, which stays behind it dimmed and inert
 // Cancel closes the prompt back to the menu, and Confirm leaves through the quit event
-const isExitPrompted = ref(false);
 // The Quit Game button is inert until the menu is patched, so the focus goes back to it on the tick after the prompt
 // Closes
-const closeExitPrompt = async () => {
-  isExitPrompted.value = false;
-  await nextTick();
-  quitGame.value?.focusQuitGame();
-};
+const isExitPrompted = ref(false);
 // Back plays the menu's closing before it closes the world, the side bar and the panel fading out as they came in
 const isClosing = ref(false);
 let closeTimeout: ReturnType<typeof setTimeout> | undefined;
@@ -206,9 +196,17 @@ onBeforeUnmount(() => {
       :world-level
       :world-level-changed-at
       @close-birthday="isBirthdayDialogOpen = false"
-      @close-exit="closeExitPrompt()"
+      @close-exit="async () => {
+        isExitPrompted = false;
+        await $nextTick();
+        quitGame?.focusQuitGame();
+      }"
       @close-namecard="isNamecardDialogOpen = false"
-      @close-world-level="closeWorldLevelDialog()"
+      @close-world-level="async () => {
+        isWorldLevelDialogOpen = false;
+        await $nextTick();
+        profile?.focusWorldLevelInfo();
+      }"
       @pick-namecard="(itemId) => {
         isNamecardDialogOpen = false;
         emit('pickNamecard', itemId);

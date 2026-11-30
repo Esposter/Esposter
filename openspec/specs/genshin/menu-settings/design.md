@@ -53,8 +53,12 @@ flowchart TD
 | :-------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------ |
 | `packages/genshin-world/src/components/Menu/Settings/Index.vue`             | The close, the open tab's headings and rows over the world, and the one list open at a time                         |
 | `packages/genshin-world/src/components/Menu/Settings/Tabs/Index.vue`        | The tabs down the left, each drawn as a Row, the open one held selected                                             |
-| `packages/genshin-world/src/components/Menu/Settings/Row/Index.vue`         | One settings row: its label and value, with the Track, Choice or Options its kind draws                             |
-| `packages/genshin-world/src/components/Menu/Settings/Row/Choice/Index.vue`  | A row's button for a choice, an action or a toggle                                                                  |
+| `packages/genshin-world/src/components/Menu/Settings/Row/Index.vue`         | One settings row: its label and value, with the Track, Toggle, List, Action, Choice or Options its kind draws       |
+| `packages/genshin-world/src/components/Menu/Settings/Row/Button/Index.vue`  | The button every row draws: its star pair, its value, and the caret or an action's go mark                          |
+| `packages/genshin-world/src/components/Menu/Settings/Row/Action/Index.vue`  | A row's button for an action, drawn with the go mark                                                                |
+| `packages/genshin-world/src/components/Menu/Settings/Row/Toggle/Index.vue`  | A row's button for a toggle, which flips its setting on a click                                                     |
+| `packages/genshin-world/src/components/Menu/Settings/Row/List/Index.vue`    | A Graphics Quality or Game Language row's button, which opens its list                                              |
+| `packages/genshin-world/src/components/Menu/Settings/Row/Choice/Index.vue`  | A row's button for a choice, which shows the value the setting holds                                                |
 | `packages/genshin-world/src/components/Menu/Settings/Row/Options/Index.vue` | The list a Graphics Quality or Game Language row opens under it, the chosen option marked                           |
 | `packages/genshin-world/src/components/Menu/Settings/Row/Slider/Index.vue`  | A volume or range row's value, held to its range and steps, or a slider the world does not back, drawn at its value |
 | `packages/genshin-world/src/components/Menu/Settings/Row/Track/Index.vue`   | The track a row shows, its number and slider, read from its own kind                                                |

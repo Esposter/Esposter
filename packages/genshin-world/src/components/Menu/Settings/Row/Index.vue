@@ -5,8 +5,11 @@ import type { SettingsRow } from "#src/models/menu/SettingsRow";
 import type { SettingsTab } from "#src/models/menu/SettingsTab";
 import type { GameText } from "genshin-text";
 
+import MenuSettingsRowAction from "#src/components/Menu/Settings/Row/Action/Index.vue";
 import MenuSettingsRowChoice from "#src/components/Menu/Settings/Row/Choice/Index.vue";
+import MenuSettingsRowList from "#src/components/Menu/Settings/Row/List/Index.vue";
 import MenuSettingsRowOptions from "#src/components/Menu/Settings/Row/Options/Index.vue";
+import MenuSettingsRowToggle from "#src/components/Menu/Settings/Row/Toggle/Index.vue";
 import MenuSettingsRowTrack from "#src/components/Menu/Settings/Row/Track/Index.vue";
 import { SettingsRowKind } from "#src/models/menu/SettingsRowKind";
 
@@ -22,7 +25,6 @@ interface Props {
   // The tab the row is on, under which the Audio tab draws a volume's speaker
   tab: SettingsTab;
 }
-
 // The settings the row shows and changes, which the host keeps on this device
 const settings = defineModel<GenshinSettings>("settings", { required: true });
 // The kind of the list that is open, which this row's own list is when the kind is its own
@@ -44,14 +46,22 @@ defineProps<Props>();
       :row
       :tab
     />
-    <MenuSettingsRowChoice
-      v-else
+    <MenuSettingsRowToggle
+      v-else-if="row.kind === SettingsRowKind.Toggle"
+      v-model:settings="settings"
+      :game-text
+      :row
+    />
+    <MenuSettingsRowList
+      v-else-if="row.kind === SettingsRowKind.Quality || row.kind === SettingsRowKind.Language"
       v-model:opened-list="openedList"
       v-model:settings="settings"
       :game-text
       :quality-value
       :row
     />
+    <MenuSettingsRowAction v-else-if="row.kind === SettingsRowKind.Action" :game-text :row />
+    <MenuSettingsRowChoice v-else v-model:settings="settings" :game-text :row />
   </div>
   <MenuSettingsRowOptions v-if="openedList === row.kind" :label="gameText[row.labelKey]" :options />
 </template>
