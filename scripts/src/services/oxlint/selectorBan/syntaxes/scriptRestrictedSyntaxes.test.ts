@@ -597,6 +597,56 @@ describe("scriptRestrictedSyntaxes", () => {
         source: `export const a = new TextEncoder().encode("a");`,
         violations: 0,
       },
+      // A task called eagerly throws before `allSettled` runs, so it needs `Promise.try`; a settled promise, a wrapped
+      // Task and an async callee cannot throw synchronously
+      {
+        filePath: "allSettledCall.ts",
+        name: "allSettledCall",
+        source: "export const a = () => Promise.allSettled([readA()]);",
+        violations: 1,
+      },
+      {
+        filePath: "allSettledTry.ts",
+        name: "allSettledTry",
+        source: "export const a = () => Promise.allSettled([Promise.try(readA)]);",
+        violations: 0,
+      },
+      {
+        filePath: "allSettledAsyncCallee.ts",
+        name: "allSettledAsyncCallee",
+        source: "export const a = () => Promise.allSettled([(async () => readA())()]);",
+        violations: 0,
+      },
+      {
+        filePath: "allSettledPromise.ts",
+        name: "allSettledPromise",
+        source: "export const a = (b: Promise<unknown>) => Promise.allSettled([b]);",
+        violations: 0,
+      },
+      {
+        filePath: "allSettledChain.ts",
+        name: "allSettledChain",
+        source: "export const a = (b?: () => void) => Promise.allSettled([b?.()]);",
+        violations: 1,
+      },
+      {
+        filePath: "allSettledMap.ts",
+        name: "allSettledMap",
+        source: "export const a = (b: string[]) => Promise.allSettled(b.map((c) => readA(c)));",
+        violations: 1,
+      },
+      {
+        filePath: "allSettledSpreadMap.ts",
+        name: "allSettledSpreadMap",
+        source: "export const a = (b: string[]) => Promise.allSettled([...b.map((c) => readA(c))]);",
+        violations: 1,
+      },
+      {
+        filePath: "allSettledAsyncMap.ts",
+        name: "allSettledAsyncMap",
+        source: "export const a = (b: string[]) => Promise.allSettled(b.map(async (c) => readA(c)));",
+        violations: 0,
+      },
     ],
   });
 });

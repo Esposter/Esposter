@@ -34,7 +34,7 @@ export const buildAssetMap = async (shardCount?: number): Promise<void> => {
     shardCount ?? (await computeMemoryBoundedShardCount()),
   );
   const indices = shards.map((_shard, index) => index);
-  const settled = await Promise.allSettled(shards.map((files, index) => mapShard(files, index)));
+  const settled = await Promise.allSettled(shards.map((files, index) => Promise.try(() => mapShard(files, index))));
   const failures = settled.flatMap((result) =>
     result.status === "rejected"
       ? [result.reason instanceof Error ? result.reason.message : String(result.reason)]

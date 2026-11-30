@@ -106,7 +106,7 @@ export const useCursorPaginationOperationData = <TItem>(
       boundCursorPaginationData.value = data;
       boundIsLoaded.value = true;
       // Absorbs onComplete errors so data already set above is never lost
-      await Promise.allSettled([onComplete?.(data)]);
+      await Promise.allSettled([Promise.try(() => onComplete?.(data))]);
     };
     // One read of the first page: `apply` lands its rows, then its topics are watched. A read issued against data
     // A reset has retired answers a partition that no longer holds that data, so it lands nothing and watches nothing

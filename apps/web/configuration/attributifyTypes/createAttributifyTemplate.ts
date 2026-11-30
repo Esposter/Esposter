@@ -31,13 +31,15 @@ export const createAttributifyTemplate = (directory: string, generatorPromise: P
       const paths = [...dirtyPaths];
       dirtyPaths.clear();
       const [outcome] = await Promise.allSettled([
-        Promise.all(
-          paths.map(async (path) => {
-            const tokens = new Set<string>();
-            const text = await readContents(path);
-            await generator.applyExtractors(text, relative(sourceDirectory, path), tokens);
-            return { path, tokens };
-          }),
+        Promise.try(() =>
+          Promise.all(
+            paths.map(async (path) => {
+              const tokens = new Set<string>();
+              const text = await readContents(path);
+              await generator.applyExtractors(text, relative(sourceDirectory, path), tokens);
+              return { path, tokens };
+            }),
+          ),
         ),
       ]);
       // A failed read indexes none of the batch, so every path is queued again for the next call to read

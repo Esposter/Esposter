@@ -302,8 +302,8 @@ describe("surveyRouter", () => {
     const newResource = await createResponseSurvey();
     const newSurveyResponse = await createSurveyResponse(caller, newResource.id, { a: 0 });
     const settledSaves = await Promise.allSettled([
-      updateSurveyResponse(newSurveyResponse, 1),
-      updateSurveyResponse(newSurveyResponse, 2),
+      Promise.try(() => updateSurveyResponse(newSurveyResponse, 1)),
+      Promise.try(() => updateSurveyResponse(newSurveyResponse, 2)),
     ]);
     const landedSaves = settledSaves.filter((settledSave) => settledSave.status === "fulfilled");
     const storedSurveyResponse = await caller.readSurveyResponse({

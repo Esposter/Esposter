@@ -252,8 +252,8 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       .all()
       .flatMap(({ userId }) => (userId === null ? [] : [userId]));
     const results = await Promise.allSettled([
-      ...senderIds.map((senderId) => this.#getUser(senderId).removeSentMessagesInRoom(this.#roomId)),
-      ...memberIds.map((memberId) => this.#getUser(memberId).removeRoomScheduledItems(this.#roomId)),
+      ...senderIds.map((senderId) => Promise.try(() => this.#getUser(senderId).removeSentMessagesInRoom(this.#roomId))),
+      ...memberIds.map((memberId) => Promise.try(() => this.#getUser(memberId).removeRoomScheduledItems(this.#roomId))),
     ]);
     const failures = results.flatMap((result) => (result.status === "rejected" ? [result.reason] : []));
     if (failures.length > 0)
@@ -379,7 +379,7 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   async notifyOnlineMembers(event: UserEvent): Promise<void> {
     const onlineMembers = this.db.select().from(onlineMembersInRoom).all();
     const results = await Promise.allSettled(
-      onlineMembers.map(({ userId }) => this.#getUser(userId).broadcastEvent(event)),
+      onlineMembers.map(({ userId }) => Promise.try(() => this.#getUser(userId).broadcastEvent(event))),
     );
     for (const result of results) if (result.status === "rejected") console.error(result.reason);
   }
@@ -1093,7 +1093,7 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
 
     const onlineMembers = this.db.select().from(onlineMembersInRoom).all();
     const results = await Promise.allSettled(
-      onlineMembers.map(({ userId }) => this.#getUser(userId).roomActivity(updatedRoom)),
+      onlineMembers.map(({ userId }) => Promise.try(() => this.#getUser(userId).roomActivity(updatedRoom))),
     );
     for (const result of results) if (result.status === "rejected") console.error(result.reason);
   }

@@ -24,7 +24,7 @@ export const createRouteRulesPlugin = (routeRules: Record<string, SecurityRules>
     let routesResolved: Promise<void> | undefined;
     nitroApp.hooks.hook("request", () => {
       routesResolved ??= (async () => {
-        const [resolution] = await Promise.allSettled([resolveRouteRules()]);
+        const [resolution] = await Promise.allSettled([Promise.try(() => resolveRouteRules())]);
         if (resolution.status === "rejected") setSecurityRouteMatcherFailure(resolution.reason);
       })();
       return routesResolved;

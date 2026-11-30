@@ -47,7 +47,7 @@ export const createVoiceSynthesizer = async (
       const [nextRung, ...rungsBelowNext] = rungsBelow;
       if (!nextRung) return { model: await loadRung(rung), rung, rungsBelow };
 
-      const [outcome] = await Promise.allSettled([loadRung(rung)]);
+      const [outcome] = await Promise.allSettled([Promise.try(loadRung, rung)]);
       if (outcome?.status === "fulfilled") return { model: outcome.value, rung, rungsBelow };
 
       onFallback?.(`${rung.name} did not load the engine: ${String(outcome?.reason)}`);
@@ -73,7 +73,7 @@ export const createVoiceSynthesizer = async (
 
     onFallback?.(`${loaded.rung.name} ${failure}; the engine moves one rung down`);
     // A provider that lost its device may not release what it held; the rung below loads either way
-    await Promise.allSettled([loaded.model.dispose()]);
+    await Promise.allSettled([Promise.try(() => loaded.model.dispose())]);
     loaded = await load(nextRung, rungsBelowNext);
     return true;
   };
@@ -86,12 +86,16 @@ export const createVoiceSynthesizer = async (
     synthesize: async (text, speaker) => {
       const inputs = await processor(text);
       for (;;) {
+        // Read per attempt: a step down replaces `loaded`, and the retry generates on the rung below
+        const { model } = loaded;
         const [outcome] = await Promise.allSettled([
-          loaded.model.generate({
-            ...inputs,
-            ...speaker,
-            max_new_tokens: Math.max(MIN_SPEECH_TOKEN_CEILING, text.length * MAX_SPEECH_TOKENS_PER_CHARACTER),
-          }),
+          Promise.try(() =>
+            model.generate({
+              ...inputs,
+              ...speaker,
+              max_new_tokens: Math.max(MIN_SPEECH_TOKEN_CEILING, text.length * MAX_SPEECH_TOKENS_PER_CHARACTER),
+            }),
+          ),
         ]);
         if (outcome?.status === "rejected") {
           const reason = String(outcome.reason);

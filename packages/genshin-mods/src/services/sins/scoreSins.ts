@@ -34,18 +34,20 @@ export async function scoreSins($: EngineInterface, text: string, typeSafeKey: s
   await update($, sinSessionAtom, () => session);
   const home = await readHome($);
   const [outcome] = await Promise.allSettled([
-    $.process.run(["node", "--input-type=module", "-e", SINS_SCRIPT], {
-      stdin: JSON.stringify({
-        apiUrl: SINS_API_URL,
-        key,
-        maxBytes: SINS_API_MAX_BYTES,
-        questions: getSinQuestions(),
-        session,
-        state: veilText(text),
-        storePath: `${home}/.claude/genshin-mods/sins.sqlite`,
+    Promise.try(() =>
+      $.process.run(["node", "--input-type=module", "-e", SINS_SCRIPT], {
+        stdin: JSON.stringify({
+          apiUrl: SINS_API_URL,
+          key,
+          maxBytes: SINS_API_MAX_BYTES,
+          questions: getSinQuestions(),
+          session,
+          state: veilText(text),
+          storePath: `${home}/.claude/genshin-mods/sins.sqlite`,
+        }),
+        timeoutMs: SINS_TIMEOUT_MS,
       }),
-      timeoutMs: SINS_TIMEOUT_MS,
-    }),
+    ),
   ]);
   const result =
     outcome.status === "fulfilled" && outcome.value.exitCode === 0

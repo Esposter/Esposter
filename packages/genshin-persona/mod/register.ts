@@ -37,9 +37,11 @@ const refresh = async ($: EngineInterface) => {
   const sessionId = await $.session.id();
   // A script the node process cannot start leaves the state as it was, as one that prints nothing does
   const [statusRun] = await Promise.allSettled([
-    $.process.run(["node", `${$.plugin.root}/scripts/status.mjs`], {
-      stdin: JSON.stringify({ session_id: sessionId }),
-    }),
+    Promise.try(() =>
+      $.process.run(["node", `${$.plugin.root}/scripts/status.mjs`], {
+        stdin: JSON.stringify({ session_id: sessionId }),
+      }),
+    ),
   ]);
   if (statusRun.status === "rejected") return;
   const [statusOutcome] = await Promise.allSettled([
@@ -53,7 +55,11 @@ const refresh = async ($: EngineInterface) => {
   if (previous.name === character.name && previous.displayName === character.displayName) return;
 
   const [spinnerRun] = await Promise.allSettled([
-    $.process.run(["node", `${$.plugin.root}/scripts/spinner.mjs`, character.name], { timeoutMs: SPINNER_TIMEOUT_MS }),
+    Promise.try(() =>
+      $.process.run(["node", `${$.plugin.root}/scripts/spinner.mjs`, character.name], {
+        timeoutMs: SPINNER_TIMEOUT_MS,
+      }),
+    ),
   ]);
   if (spinnerRun.status === "rejected") return;
   const [spinnerOutcome] = await Promise.allSettled([
