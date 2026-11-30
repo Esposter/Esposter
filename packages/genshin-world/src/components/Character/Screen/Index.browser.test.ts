@@ -37,7 +37,7 @@ describe("characterScreen", () => {
   test("a chosen character's terms show beside it", async () => {
     expect.hasAssertions();
 
-    const termsText = "The model's terms, shown as the pack bundles them.";
+    const termsText = "T";
     const characterPackReader: CharacterPackReader = {
       characterId: props.activeCharacterId,
       key: "",

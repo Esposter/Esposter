@@ -15,6 +15,7 @@ import { readTalentTables } from "#src/services/character/readTalentTables";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { readReliquarySets } from "#src/services/reliquary/readReliquarySets";
+import { CONSTELLATION_COUNT } from "#src/services/wish/constants";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { CharacterMenuTab } from "genshin-interface";
@@ -39,8 +40,6 @@ const XILONEN_TALENT_LEVELS: TalentLevels = {
   [CombatTalent.NormalAttack]: 10,
 };
 const XILONEN_ASCENSION = 6;
-// All six of Xilonen's constellations activated, as the recording's Constellation tab shows them lit
-const XILONEN_CONSTELLATION_COUNT = 6;
 // The Scroll of the Hero of Cinder City, whose two- and four-piece bonuses the recording shows lit, worn as five
 // Five-star pieces. Each main and roll is read off the game's tables at the level given: Sands and Goblet hold their
 // Defense main at +17 and +19, which with the Defense rolls on Plume and Circlet sum Xilonen's Defense to the
@@ -151,7 +150,7 @@ const ROSTER_IDS = [
 const roster: Character[] = ROSTER_IDS.map((id) => ({
   artifacts: id === XILONEN_ID ? XILONEN_ARTIFACTS : [],
   ascension: id === XILONEN_ID ? XILONEN_ASCENSION : 0,
-  constellationCount: id === XILONEN_ID ? XILONEN_CONSTELLATION_COUNT : 0,
+  constellationCount: id === XILONEN_ID ? CONSTELLATION_COUNT : 0,
   friendshipExp: 0,
   id,
   level: id === XILONEN_ID ? XILONEN_MAX_LEVEL : 1,

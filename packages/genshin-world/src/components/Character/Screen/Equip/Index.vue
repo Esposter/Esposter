@@ -8,6 +8,7 @@ import type { GameText } from "genshin-text";
 
 import { equipBagArtifact } from "#src/services/artifact/equipBagArtifact";
 import { getBagArtifactsForSlot } from "#src/services/artifact/getBagArtifactsForSlot";
+import { toArtifactPickerOption } from "#src/services/artifact/toArtifactPickerOption";
 import { replaceCharacterInRoster } from "#src/services/character/replaceCharacterInRoster";
 import { ArtifactPicker } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
@@ -32,12 +33,7 @@ const { artifactSlot } = defineProps<Props>();
 const emit = defineEmits<{ close: [] }>();
 // The bag's artifacts for the slot, in the picker's options
 const equipOptions = computed(() =>
-  getBagArtifactsForSlot(inventory.value, artifactSlot).map(({ artifact, definition, id }) => ({
-    caption: `+${artifact.level}`,
-    id: String(id),
-    name: definition.name,
-    rarity: artifact.rarity,
-  })),
+  getBagArtifactsForSlot(inventory.value, artifactSlot).map((bagArtifact) => toArtifactPickerOption(bagArtifact)),
 );
 </script>
 

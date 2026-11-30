@@ -9,6 +9,7 @@ import type { ReliquaryPieceEntry } from "#src/models/reliquary/ReliquaryPieceEn
 
 import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
+import { ARTIFACT_SLOT_ORDER } from "#src/services/character/constants";
 import { WORLD_RANDOM_SEED } from "#src/services/constants";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { getDroppedItemDefinition } from "#src/services/inventory/getDroppedItemDefinition";
@@ -18,7 +19,7 @@ import { ENGLISH_GAME_TEXT } from "genshin-text";
 // Made-up set and strongbox: one five-star piece per slot, each with three starting minor affixes
 const SET_ID = 10_030;
 const RARITY = 5;
-const SLOTS = Object.values(ArtifactSlot);
+const SLOTS = ARTIFACT_SLOT_ORDER;
 const PIECES: ReliquaryPieceData[] = SLOTS.map((slot, slotIndex) => ({
   itemId: 100_000 + slotIndex,
   nameTextId: "TEST_PIECE",

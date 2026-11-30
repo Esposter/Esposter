@@ -15,6 +15,7 @@ import { getAutoAddFodders } from "#src/services/artifact/getAutoAddFodders";
 import { getEnhancementMoraCost } from "#src/services/artifact/getEnhancementMoraCost";
 import { getMaterialExperience } from "#src/services/artifact/getMaterialExperience";
 import { takeFodderArtifacts } from "#src/services/artifact/takeFodderArtifacts";
+import { toArtifactPickerOption } from "#src/services/artifact/toArtifactPickerOption";
 import { replaceCharacterInRoster } from "#src/services/character/replaceCharacterInRoster";
 import { takeItemCounts } from "#src/services/inventory/takeItemCounts";
 import { ArtifactEnhancePicker } from "genshin-interface";
@@ -55,13 +56,7 @@ const enhanceFodderOptions = computed(() =>
         firstFodder.artifact.rarity - secondFodder.artifact.rarity ||
         firstFodder.artifact.level - secondFodder.artifact.level,
     )
-    .map(({ artifact, definition, id }) => ({
-      caption: `+${artifact.level}`,
-      id: String(id),
-      isSelected: enhanceFodderIds.value.includes(id),
-      name: definition.name,
-      rarity: artifact.rarity,
-    })),
+    .map((fodder) => ({ ...toArtifactPickerOption(fodder), isSelected: enhanceFodderIds.value.includes(fodder.id) })),
 );
 const enhanceMaterialOptions = computed(() =>
   inventory.value.items
