@@ -99,10 +99,12 @@ describe(useAutoSearch, () => {
     const { isPending } = useAutoSearch(searchQuery, { reset: noop, search: () => Promise.resolve() });
     searchQuery.value = searchQueryValue;
     await flushPromises();
+
     expect(isPending.value).toBe(false);
 
     searchQuery.value = `${searchQueryValue}b`;
     await flushPromises();
+
     expect(isPending.value).toBe(true);
 
     await vi.advanceTimersByTimeAsync(AUTO_SEARCH_THROTTLE_MS);
@@ -118,6 +120,7 @@ describe(useAutoSearch, () => {
     const { isError } = useAutoSearch(searchQuery, { reset: noop, search: () => Promise.reject(new Error(" ")) });
     searchQuery.value = searchQueryValue;
     await flushPromises();
+
     expect(isError.value).toBe(true);
 
     searchQuery.value = "";

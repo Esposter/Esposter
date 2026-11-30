@@ -20,6 +20,7 @@ describe(countShopCost, () => {
     expect.hasAssertions();
 
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: MORA_HELD };
+
     expect(countShopCost(inventoryWithFish, wallet, MORA_ITEM_ID)).toBe(MORA_HELD);
   });
 
@@ -27,6 +28,7 @@ describe(countShopCost, () => {
     expect.hasAssertions();
 
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: MORA_HELD };
+
     expect(countShopCost(inventoryWithFish, wallet, FISH_ITEM_ID)).toBe(FISH_HELD);
   });
 

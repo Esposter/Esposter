@@ -28,6 +28,7 @@ describe(openHydrationCheckSession, () => {
 
     assert.exists(firstCookie);
     assert.exists(secondCookie);
+
     await expect(readCookieSession(firstCookie)).resolves.toBeNull();
     expect((await readCookieSession(secondCookie))?.user.id).toBe(HYDRATION_CHECK_USER_ID);
     expect((await db.select().from(usersInAuth)).map(({ id }) => id)).toStrictEqual([HYDRATION_CHECK_USER_ID]);

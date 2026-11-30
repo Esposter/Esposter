@@ -9,6 +9,7 @@ interface OxlintConfiguration {
   overrides: { rules?: Record<string, unknown> }[];
   rules: Record<string, unknown>;
 }
+
 /**
  * A custom rule that is written but never switched on fails the way the oxlint skill warns a mis-scoped glob does:
  * to zero hits, with CI green. Two links have to hold for one to run — each of its rules enabled at the root or in an

@@ -77,6 +77,7 @@ describe("shopScreen", () => {
   // Its discount reaches, each cost's count and the currency it is paid in
   test("a good is offered at its shop's costs", async () => {
     expect.hasAssertions();
+
     const MORA_COST = 60;
     const DISCOUNTED_MORA_COST = 50;
     const DISCOUNT_LEVEL = 4;

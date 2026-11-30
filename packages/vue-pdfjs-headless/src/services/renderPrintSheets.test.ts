@@ -29,6 +29,7 @@ describe(renderPrintSheets, () => {
     window.document.body.append(printRoot);
 
     expect(getComputedStyle(printRoot).display).toBe("none");
+
     printRoot.remove();
   });
 
@@ -57,6 +58,7 @@ describe(renderPrintSheets, () => {
     const printRoot = await renderPrintSheets(createDocument(PDF_PRINT_BATCH_SIZE + 1), () => false);
 
     assert(printRoot);
+
     expect(printRoot.querySelectorAll("img")).toHaveLength(PDF_PRINT_BATCH_SIZE + 1);
   });
 });

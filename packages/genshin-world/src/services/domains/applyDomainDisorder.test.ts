@@ -16,6 +16,7 @@ describe(applyDomainDisorder, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     applyDomainDisorder(kitEffectState, createParty([CHARACTER_ID]), FIRE, SECONDS);
+
     expect(kitEffectState.effects).toStrictEqual([
       {
         amount: 0.75,
@@ -38,6 +39,7 @@ describe(applyDomainDisorder, () => {
       "LevelBuff_LoopDungeon_ShockReactionTriggerImpact",
       SECONDS,
     );
+
     expect(kitEffectState.effects).toStrictEqual([]);
   });
 });

@@ -70,9 +70,13 @@ describe("messageModelMessageLinkPreviewContainer", () => {
     const removeButton = component.get('[aria-label="Remove embeds"]');
 
     expect(removeButton.classes()).toContain(hiddenClass);
+
     await component.trigger("mouseenter");
+
     expect(removeButton.classes()).not.toContain(hiddenClass);
+
     await component.trigger("mouseleave");
+
     expect(removeButton.classes()).toContain(hiddenClass);
   });
 });

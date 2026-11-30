@@ -21,6 +21,7 @@ describe(selectNearestEnemy, () => {
 
   test("takes the standing enemy nearest the point within the radius", () => {
     expect.hasAssertions();
+
     const nearest = createEnemyAt(1.5);
 
     expect(selectNearestEnemy(ORIGIN, [createEnemyAt(3), nearest], RADIUS)).toBe(nearest);
@@ -28,6 +29,7 @@ describe(selectNearestEnemy, () => {
 
   test("takes an enemy up to the radius and its edge, and none beyond", () => {
     expect.hasAssertions();
+
     const withinEdge = createEnemyAt(RADIUS + ENEMY_CAPSULE_RADIUS - 0.1);
 
     expect(selectNearestEnemy(ORIGIN, [withinEdge], RADIUS)).toBe(withinEdge);
@@ -36,6 +38,7 @@ describe(selectNearestEnemy, () => {
 
   test("skips a dead or returning enemy however near it stands", () => {
     expect.hasAssertions();
+
     const standing = createEnemyAt(3);
 
     expect(

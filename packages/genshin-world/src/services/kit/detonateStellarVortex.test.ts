@@ -58,6 +58,7 @@ describe(detonateStellarVortex, () => {
 
   test("a Stellar Vortex explodes at a coefficient of 2 for its first two stacks", () => {
     expect.hasAssertions();
+
     const enemy = explode(2, 3);
 
     expect(enemy.maxHealth - enemy.health).toBeCloseTo(getExpectedDamage(2, enemy), 6);
@@ -65,6 +66,7 @@ describe(detonateStellarVortex, () => {
 
   test("a Stellar Vortex explodes at a coefficient of 3 from its third stack", () => {
     expect.hasAssertions();
+
     const enemy = explode(3, 3);
 
     expect(enemy.maxHealth - enemy.health).toBeCloseTo(getExpectedDamage(3, enemy), 6);
@@ -72,6 +74,7 @@ describe(detonateStellarVortex, () => {
 
   test("a vortex's explosion reaches only the enemies within its radius, which its third stack widens", () => {
     expect.hasAssertions();
+
     const outside = explode(2, 7);
     const widened = explode(3, 7);
 

@@ -218,7 +218,9 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her skill's hit lands at 9 frames as Pyro, cooling for 16 seconds", () => {
     expect.hasAssertions();
+
     const [skillHit] = NICOLE_KIT.elementalSkill.hits;
+
     expect(skillHit?.element).toBe(Element.Pyro);
     expect(Math.round(takeOne(NICOLE_KIT.elementalSkill.hits).hitmarkSeconds * 60)).toBe(9);
     expect(NICOLE_KIT.skillCooldownSeconds).toBe(16);
@@ -226,14 +228,18 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her skill shields the team at 2.21184 of her attack plus 1386.6697 at level 1, from 8 frames in", () => {
     expect.hasAssertions();
+
     const nicole = createNicoleCombatant(1000);
     const context = createKitTestContext(nicole);
     NICOLE_KIT.elementalSkill.onStart?.(context);
 
     stepKitSeconds(context, 7 / 60);
+
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "shield")).toStrictEqual([]);
+
     stepKitSeconds(context, 1 / 60);
     const shields = context.kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield");
+
     expect(shields.map(({ characterId, element, health }) => ({ characterId, element, health }))).toStrictEqual([
       {
         characterId: NICOLE_CHARACTER_ID,
@@ -245,10 +251,12 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her skill's shield reads her attack with the buffs on her as they stand 8 frames in", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNicoleCombatant(1000));
     castSkillWithBuff(context);
 
     const shields = context.kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield");
+
     expect(shields.map(({ health }) => health)).toStrictEqual([2.21184 * 2000 + 1386.6697]);
   });
 
@@ -257,11 +265,13 @@ describe(createNicoleKitBehaviour, () => {
     { attack: 10_000, expected: 330, name: "a team member gets the cap as ATK when 8.25% of her attack passes it" },
   ])("her skill's team buff: $name", ({ attack, expected }) => {
     expect.hasAssertions();
+
     const { context } = createTeamScene(attack);
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
 
     const buffs = context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+
     expect(buffs.map(({ amount, attribute, characterId }) => ({ amount, attribute, characterId }))).toStrictEqual([
       { amount: expected, attribute: Attribute.Attack, characterId: NICOLE_CHARACTER_ID },
       { amount: expected, attribute: Attribute.Attack, characterId: TRAVELER_CHARACTER_ID },
@@ -270,6 +280,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her skill's team buff reads her attack with the buffs on her as they stand at its snapshot", () => {
     expect.hasAssertions();
+
     const { context, nicole } = createTeamScene(1000);
     castSkillWithBuff(context);
 
@@ -281,7 +292,9 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her burst's hit lands at 108 frames as Pyro, costing 60 energy and cooling for 15 seconds", () => {
     expect.hasAssertions();
+
     const burstHit = takeOne(NICOLE_KIT.elementalBurst.hits);
+
     expect(burstHit.element).toBe(Element.Pyro);
     expect(Math.round(burstHit.hitmarkSeconds * 60)).toBe(108);
     expect(NICOLE_KIT.burstEnergyCost).toBe(60);
@@ -290,6 +303,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her burst's projection of a physical hit is dealt as her own element", () => {
     expect.hasAssertions();
+
     const onKitEvent = createPhysicalProjectionScene();
 
     expect(
@@ -299,6 +313,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her burst's projection lands 30 frames after the hit that starts it", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, nicole } = createProjectionScene(onKitEvent);
     NICOLE_KIT.elementalBurst.onStart?.(context);
@@ -306,13 +321,17 @@ describe(createNicoleKitBehaviour, () => {
     emitKitEvent(createEnemyHit(enemy, nicole), context);
 
     stepKitSeconds(context, 29 / 60);
+
     expect(countDamageTaken(onKitEvent)).toBe(0);
+
     stepKitSeconds(context, 1 / 60);
+
     expect(countDamageTaken(onKitEvent)).toBe(1);
   });
 
   test("her burst makes no projection for a hit before its status starts 109 frames in", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, nicole } = createProjectionScene(onKitEvent);
     NICOLE_KIT.elementalBurst.onStart?.(context);
@@ -320,11 +339,13 @@ describe(createNicoleKitBehaviour, () => {
     emitKitEvent(createEnemyHit(enemy, nicole), context);
 
     stepKitSeconds(context, 1);
+
     expect(countDamageTaken(onKitEvent)).toBe(0);
   });
 
   test("her burst holds its projections to one each 3 seconds", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, nicole } = createProjectionScene(onKitEvent);
     NICOLE_KIT.elementalBurst.onStart?.(context);
@@ -334,11 +355,13 @@ describe(createNicoleKitBehaviour, () => {
     emitKitEvent(createEnemyHit(enemy, nicole), context);
 
     stepKitSeconds(context, 91 / 60);
+
     expect(countDamageTaken(onKitEvent)).toBe(1);
   });
 
   test("her burst's projections stop at four", () => {
     expect.hasAssertions();
+
     const HIT_COUNT = 5;
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, nicole } = createProjectionScene(onKitEvent);
@@ -354,6 +377,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her burst projects a physical hit of the active character too", () => {
     expect.hasAssertions();
+
     const onKitEvent = createPhysicalProjectionScene();
 
     expect(countDamageTaken(onKitEvent)).toBe(1);
@@ -361,6 +385,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her burst makes no projection for a hit by a character other than her active one", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, traveler } = createProjectionScene(onKitEvent);
     NICOLE_KIT.elementalBurst.onStart?.(context);
@@ -368,11 +393,13 @@ describe(createNicoleKitBehaviour, () => {
     emitKitEvent(createEnemyHit(enemy, traveler), context);
 
     stepKitSeconds(context, 1);
+
     expect(countDamageTaken(onKitEvent)).toBe(0);
   });
 
   test("her burst's Hexerei projection prices her attack with the buffs on her as they stand at its tick", () => {
     expect.hasAssertions();
+
     const nicole = createNicoleCombatant(1000);
     const klee: Combatant = { ...createNicoleCombatant(1000), characterId: KLEE_CHARACTER_ID, kit: KLEE_KIT };
     // A test enemy that outlives its projections, so each one finds it standing
@@ -419,15 +446,19 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her first ascension gives the character swapped in ATK 300 three seconds on, for as long as her skill's buff stands", () => {
     expect.hasAssertions();
+
     const { context } = createSkillCastScene({ ascension: 1 });
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
 
     stepKitSeconds(context, 179 / 60);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(1);
+
     stepKitSeconds(context, 1 / 60);
     const buffs = getBuffs(context, TRAVELER_CHARACTER_ID);
     const skill = takeOne(buffs, 0);
     const ascension = takeOne(buffs, 1);
+
     expect({ amount: ascension.amount, attribute: ascension.attribute, kind: ascension.kind }).toStrictEqual({
       amount: 300,
       attribute: Attribute.Attack,
@@ -438,27 +469,32 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her first ascension gives nothing to a team below the first ascension", () => {
     expect.hasAssertions();
+
     const { context } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>());
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
 
     stepKitSeconds(context, 3);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(1);
   });
 
   test("her first ascension gives a Hexerei swapped in its ATK at once", () => {
     expect.hasAssertions();
+
     const { context } = createSkillCastScene({ ascension: 1 });
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
     emitSwap(context, NICOLE_CHARACTER_ID, TRAVELER_CHARACTER_ID);
 
     stepKitSeconds(context, 1 / 60);
+
     expect(getBuffs(context, NICOLE_CHARACTER_ID)).toHaveLength(2);
   });
 
   test("a swap made before an earlier swap's upgrade lands cancels that upgrade", () => {
     expect.hasAssertions();
+
     const { context } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), { ascension: 1 });
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
@@ -467,37 +503,45 @@ describe(createNicoleKitBehaviour, () => {
     emitSwap(context, NICOLE_CHARACTER_ID, TRAVELER_CHARACTER_ID);
 
     stepKitSeconds(context, 3);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(1);
   });
 
   test("a swap away takes the ascension buff off the character it leaves before her sixth constellation", () => {
     expect.hasAssertions();
+
     const { context } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), { ascension: 1 });
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
     stepKitSeconds(context, 3);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(2);
 
     emitSwap(context, NICOLE_CHARACTER_ID, TRAVELER_CHARACTER_ID);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(1);
   });
 
   test("her skill's cast takes off every ascension buff before its own land", () => {
     expect.hasAssertions();
+
     const { context } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), { ascension: 1 });
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
     stepKitSeconds(context, 3);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(2);
 
     NICOLE_KIT.elementalSkill.onStart?.(context);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(0);
   });
 
   test("her fourth ascension gives her an ATK buff of eight seconds on each elemental hit of the active character", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), { ascension: 4 });
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
@@ -517,6 +561,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her fourth ascension gives her nothing on a physical hit", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), { ascension: 4 });
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
@@ -527,28 +572,35 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her first constellation projects each hit of the active character at six times, 30 frames on", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, nicole } = createProjectionScene(onKitEvent, { constellationCount: 1 });
     emitKitEvent(createEnemyHit(enemy, nicole), context);
 
     stepKitSeconds(context, 29 / 60);
+
     expect(getDamageTakenMultipliers(onKitEvent)).toStrictEqual([]);
+
     stepKitSeconds(context, 1 / 60);
+
     expect(getDamageTakenMultipliers(onKitEvent)).toStrictEqual([6]);
   });
 
   test("her first constellation projects a physical hit of the active character too", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, nicole } = createProjectionScene(onKitEvent, { constellationCount: 1 });
     emitKitEvent({ ...createEnemyHit(enemy, nicole), element: undefined }, context);
 
     stepKitSeconds(context, 30 / 60);
+
     expect(getDamageTakenMultipliers(onKitEvent)).toStrictEqual([6]);
   });
 
   test("her first constellation's projections cool for six seconds", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, nicole } = createProjectionScene(onKitEvent, { constellationCount: 1 });
     emitKitEvent(createEnemyHit(enemy, nicole), context);
@@ -558,36 +610,43 @@ describe(createNicoleKitBehaviour, () => {
     emitKitEvent(createEnemyHit(enemy, nicole), context);
 
     stepKitSeconds(context, 30 / 60);
+
     expect(getDamageTakenMultipliers(onKitEvent)).toStrictEqual([6, 6]);
   });
 
   test("her first constellation projects only the active character's hits", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, traveler } = createProjectionScene(onKitEvent, { constellationCount: 1 });
     emitKitEvent(createEnemyHit(enemy, traveler), context);
 
     stepKitSeconds(context, 1);
+
     expect(getDamageTakenMultipliers(onKitEvent)).toStrictEqual([]);
   });
 
   test("her first constellation gives no projection below it", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const { context, enemy, nicole } = createProjectionScene(onKitEvent);
     emitKitEvent(createEnemyHit(enemy, nicole), context);
 
     stepKitSeconds(context, 1);
+
     expect(getDamageTakenMultipliers(onKitEvent)).toStrictEqual([]);
   });
 
   test("her second constellation gives each deployed member ATK 300 from her skill's snapshot", () => {
     expect.hasAssertions();
+
     const { context } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), { constellationCount: 2 });
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
 
     const constellation = takeOne(getBuffs(context, TRAVELER_CHARACTER_ID), 1);
+
     expect({
       amount: constellation.amount,
       attribute: constellation.attribute,
@@ -597,6 +656,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her second constellation gives nothing below it", () => {
     expect.hasAssertions();
+
     const { context } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), { constellationCount: 1 });
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
@@ -606,21 +666,26 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her next skill's cast takes off the team's second-constellation buff", () => {
     expect.hasAssertions();
+
     const { context } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), { constellationCount: 2 });
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(2);
 
     NICOLE_KIT.elementalSkill.onStart?.(context);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID)).toHaveLength(0);
   });
 
   test("her second constellation lowers an enemy's Hydro RES by a quarter within 10 metres while an upgraded buff stands", () => {
     expect.hasAssertions();
+
     const { context, enemy } = createSkillCastScene({ ascension: 1, constellationCount: 2 });
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
 
     stepKitSeconds(context, 3.5);
+
     expect(enemy.statuses.map(({ resistanceReduction }) => resistanceReduction)).toStrictEqual([
       { [Element.Hydro]: 0.25 },
     ]);
@@ -628,6 +693,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her second constellation's RES reduction reaches no enemy beyond 10 metres of the team", () => {
     expect.hasAssertions();
+
     const { context, enemy } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), {
       ascension: 1,
       constellationCount: 2,
@@ -638,14 +704,17 @@ describe(createNicoleKitBehaviour, () => {
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
 
     stepKitSeconds(context, 3.5);
+
     expect(enemy.statuses).toStrictEqual([]);
   });
 
   test("her second constellation lowers no RES without an upgraded character", () => {
     expect.hasAssertions();
+
     const { context, enemy } = createSkillCastScene({ ascension: 1, constellationCount: 2 });
 
     stepKitSeconds(context, 3.5);
+
     expect(enemy.statuses).toStrictEqual([]);
   });
 
@@ -654,6 +723,7 @@ describe(createNicoleKitBehaviour, () => {
     { constellationCount: 3, name: "nothing below the fourth constellation", ratio: 0 },
   ])("her fourth constellation's strike bonus: $name", ({ constellationCount, ratio }) => {
     expect.hasAssertions();
+
     const { context, enemy, nicole, traveler } = createSwappedInScene(
       { ascension: 1, constellationCount },
       TRAVELER_CHARACTER_ID,
@@ -673,6 +743,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her fourth constellation's bonus on a teammate's strike reads her attack with the buffs on her as they stand", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole, traveler } = createSwappedInScene(
       { ascension: 1, constellationCount: 4 },
       TRAVELER_CHARACTER_ID,
@@ -698,6 +769,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her fourth constellation's bonus takes one of eight stacks on each hit its character lands", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole, traveler } = createSwappedInScene(
       { ascension: 1, constellationCount: 4 },
       TRAVELER_CHARACTER_ID,
@@ -706,15 +778,19 @@ describe(createNicoleKitBehaviour, () => {
     const strike = createTravelerStrike(context, traveler, AttackTag.NormalAttack);
 
     emitEnemyHits(context, enemy, traveler, AttackTag.NormalAttack, 7);
+
     expect(getPartyStrikeBonus("additiveBaseDamageBonus", context, nicole, strike, enemy)).toBe(
       0.7 * getAttackWithBuffs(context, nicole),
     );
+
     emitEnemyHits(context, enemy, traveler, AttackTag.NormalAttack, 1);
+
     expect(getPartyStrikeBonus("additiveBaseDamageBonus", context, nicole, strike, enemy)).toBe(0);
   });
 
   test("her fourth constellation's bonus neither reaches nor takes a stack from a hit with no attack tag", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole, traveler } = createSwappedInScene(
       { ascension: 1, constellationCount: 4 },
       TRAVELER_CHARACTER_ID,
@@ -738,6 +814,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her fourth constellation waits 16 seconds before an upgraded character gets eight stacks again", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole, traveler } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), {
       ascension: 1,
       constellationCount: 4,
@@ -753,6 +830,7 @@ describe(createNicoleKitBehaviour, () => {
     stepKitSeconds(context, 7);
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
     stepKitSeconds(context, 3);
+
     expect(getPartyStrikeBonus("additiveBaseDamageBonus", context, nicole, strike, enemy)).toBe(0);
 
     // Her skill is cast again past the cooldown, and the next upgrade gives eight stacks
@@ -761,6 +839,7 @@ describe(createNicoleKitBehaviour, () => {
     stepKitSeconds(context, 8 / 60);
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
     stepKitSeconds(context, 3);
+
     expect(getPartyStrikeBonus("additiveBaseDamageBonus", context, nicole, strike, enemy)).toBe(
       0.7 * getAttackWithBuffs(context, nicole),
     );
@@ -768,6 +847,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her fourth constellation gives her own strikes 0.7 of her attack too", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole } = createSwappedInScene(
       { ascension: 1, constellationCount: 4 },
       NICOLE_CHARACTER_ID,
@@ -793,6 +873,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her sixth constellation ignores 40% of an upgraded character's defence on its hits, and none before the upgrade", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole, traveler } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), {
       ascension: 1,
       constellationCount: 6,
@@ -800,15 +881,18 @@ describe(createNicoleKitBehaviour, () => {
     const strike = createTravelerStrike(context, traveler, AttackTag.NormalAttack);
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
+
     expect(getPartyStrikeBonus("defenseIgnored", context, nicole, strike, enemy)).toBe(0);
 
     emitSwap(context, TRAVELER_CHARACTER_ID, NICOLE_CHARACTER_ID);
     stepKitSeconds(context, 3);
+
     expect(getPartyStrikeBonus("defenseIgnored", context, nicole, strike, enemy)).toBe(0.4);
   });
 
   test("her sixth constellation ignores 40% of defence on her own upgraded hits", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole } = createSwappedInScene(
       { ascension: 1, constellationCount: 6 },
       NICOLE_CHARACTER_ID,
@@ -828,6 +912,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her sixth constellation holds her fourth ascension's buff on herself as long as her skill's buff stands", () => {
     expect.hasAssertions();
+
     const { context, enemy, nicole } = createProjectionScene(vi.fn<NonNullable<Kit["onKitEvent"]>>(), {
       ascension: 4,
       constellationCount: 6,
@@ -846,6 +931,7 @@ describe(createNicoleKitBehaviour, () => {
 
   test("her sixth constellation upgrades each other member for as long as her skill's buff stands when she is upgraded", () => {
     expect.hasAssertions();
+
     const { context } = createSwappedInScene(
       { ascension: 1, constellationCount: 6 },
       NICOLE_CHARACTER_ID,
@@ -857,11 +943,13 @@ describe(createNicoleKitBehaviour, () => {
     const upgrade = buffs.find(({ source }) => source === ASCENSION_1_SOURCE);
     assert.exists(skill);
     assert.exists(upgrade);
+
     expect(upgrade.secondsRemaining).toBeCloseTo(skill.secondsRemaining);
   });
 
   test("her sixth constellation keeps the ascension buff on the character she swaps away from", () => {
     expect.hasAssertions();
+
     const { context } = createSwappedInScene(
       { ascension: 1, constellationCount: 6 },
       TRAVELER_CHARACTER_ID,
@@ -869,6 +957,7 @@ describe(createNicoleKitBehaviour, () => {
     );
 
     emitSwap(context, NICOLE_CHARACTER_ID, TRAVELER_CHARACTER_ID);
+
     expect(getBuffs(context, TRAVELER_CHARACTER_ID).map(({ source }) => source)).toStrictEqual([
       SKILL_BUFF_SOURCE,
       CONSTELLATION_2_SOURCE,

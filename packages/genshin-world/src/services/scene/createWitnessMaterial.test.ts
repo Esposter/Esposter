@@ -30,6 +30,7 @@ describe(createWitnessMaterial, () => {
       new Map([[DIFFUSE_NAME, new Texture()]]),
       createMaterialFactory,
     );
+
     expect({
       alphaTest: material.alphaTest,
       hasMaskNode: material.maskNode !== null,

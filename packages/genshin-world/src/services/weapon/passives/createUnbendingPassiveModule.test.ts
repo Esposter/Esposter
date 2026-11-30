@@ -41,6 +41,7 @@ describe(createUnbendingPassiveModule, () => {
     expect.hasAssertions();
 
     const party = createParty([TRAVELER_CHARACTER_ID]);
+
     expect(
       unbendingPassiveModule.getStrikeDamageBonus?.(
         createKitStrike(wielder, AttackTag.ChargedAttack),
@@ -51,6 +52,7 @@ describe(createUnbendingPassiveModule, () => {
     ).toBe(0);
 
     damagePartyMember(party, TRAVELER_CHARACTER_ID, 0.6);
+
     expect(
       unbendingPassiveModule.getStrikeDamageBonus?.(createKitStrike(wielder, AttackTag.NormalAttack), enemy, party, []),
     ).toBe(0);

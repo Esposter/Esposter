@@ -19,6 +19,7 @@ describe(createSkillAndBurstDamagePassiveModule, () => {
     expect.hasAssertions();
 
     const party = createParty([TRAVELER_CHARACTER_ID]);
+
     expect(
       skillAndBurstDamagePassiveModule.getStrikeDamageBonus?.(
         createKitStrike(wielder, AttackTag.ElementalSkill),
@@ -41,6 +42,7 @@ describe(createSkillAndBurstDamagePassiveModule, () => {
     expect.hasAssertions();
 
     const party = createParty([TRAVELER_CHARACTER_ID]);
+
     expect(
       skillAndBurstDamagePassiveModule.getStrikeDamageBonus?.(
         createKitStrike(wielder, AttackTag.NormalAttack),

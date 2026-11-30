@@ -45,6 +45,7 @@ describe(removeAccountFromMemberRooms, () => {
     });
 
     assert.exists(removedMembership);
+
     expect(removedMembership.deletedAt).not.toBeNull();
     expect(roomObjectCalls).toStrictEqual([
       { args: [userId], method: "removeMember", objectId: room.id },

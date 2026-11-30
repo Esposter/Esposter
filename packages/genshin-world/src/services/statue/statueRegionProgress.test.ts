@@ -12,6 +12,7 @@ describe(toStatueRegionProgress, () => {
 
   test("a region's saved Oculi are held against the one Oculus its levels take, and saved back as the count held", () => {
     expect.hasAssertions();
+
     const saved = { claimedLevel: 0, heldCount: 3, level: 1 };
     const progress = toStatueRegionProgress(saved, levels);
 
@@ -21,6 +22,7 @@ describe(toStatueRegionProgress, () => {
 
   test("a region's progress is saved with the level claimed beside the level reached", () => {
     expect.hasAssertions();
+
     const progress = toStatueRegionProgress({ claimedLevel: 0, heldCount: 0, level: 2 }, levels);
 
     expect(toStatueRegionProgressSave(progress, 1)).toStrictEqual({ claimedLevel: 1, heldCount: 0, level: 2 });

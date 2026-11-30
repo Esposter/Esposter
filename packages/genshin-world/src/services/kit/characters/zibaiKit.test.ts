@@ -86,6 +86,7 @@ describe(createZibaiKitBehaviour, () => {
 
   test("her skill enters Lunar Phase Shift, where her normal attacks and charged attack are Geo, for a stance with its own four normal attacks", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createZibaiCombatant());
 
     ZIBAI_KIT.elementalSkill.onStart?.(context);
@@ -101,6 +102,7 @@ describe(createZibaiKitBehaviour, () => {
 
   test("her fourth normal attack's extra instance of Geo DMG lands only at Ascendant Gleam", () => {
     expect.hasAssertions();
+
     const zibai = createZibaiCombatant();
     const context = createKitTestContext(zibai);
     ZIBAI_KIT.elementalSkill.onStart?.(context);
@@ -124,11 +126,13 @@ describe(createZibaiKitBehaviour, () => {
       ]),
       party: createParty([ZIBAI_CHARACTER_ID, TRAVELER_CHARACTER_ID]),
     });
+
     expect(countLandedHits(gleamContext)).toBe(2);
   });
 
   test("her Lunar Phase Shift gains 10 Radiance a second, and 5 for a normal attack's hit once every half second, up to 100", () => {
     expect.hasAssertions();
+
     const combatant = createZibaiCombatant();
     const context = createKitTestContext(combatant);
     const radiance = () =>
@@ -140,17 +144,25 @@ describe(createZibaiKitBehaviour, () => {
 
     ZIBAI_KIT.elementalSkill.onStart?.(context);
     ZIBAI_KIT.onStep?.(context, combatant, 2);
+
     expect(radiance()).toBe(20);
+
     ZIBAI_KIT.onKitEvent?.(normalAttackLanded, context, combatant);
+
     expect(radiance()).toBe(25);
+
     ZIBAI_KIT.onKitEvent?.(normalAttackLanded, context, combatant);
+
     expect(radiance()).toBe(25);
+
     ZIBAI_KIT.onStep?.(context, combatant, 10);
+
     expect(radiance()).toBe(100);
   });
 
   test("spirit steed's stride spends 70 radiance, and the fourth stride ends lunar phase shift", () => {
     expect.hasAssertions();
+
     const combatant = createZibaiCombatant();
     const context = createKitTestContext(combatant);
     const checkIsShiftActive = (): boolean =>
@@ -163,18 +175,24 @@ describe(createZibaiKitBehaviour, () => {
     ZIBAI_KIT.elementalSkill.onStart?.(context);
     ZIBAI_KIT.onStep?.(context, combatant, 8);
     playStride();
+
     expect(countKitResource(context.kitEffectState.effects, ZIBAI_CHARACTER_ID, PHASE_SHIFT_RADIANCE_STATUS_ID)).toBe(
       10,
     );
+
     playStride();
     playStride();
+
     expect(checkIsShiftActive()).toBe(true);
+
     playStride();
+
     expect(checkIsShiftActive()).toBe(false);
   });
 
   test("spirit steed's stride starts only with 70 radiance held", () => {
     expect.hasAssertions();
+
     const combatant = createZibaiCombatant();
     const context = createKitTestContext(combatant);
     const stride = () =>
@@ -182,14 +200,17 @@ describe(createZibaiKitBehaviour, () => {
 
     ZIBAI_KIT.elementalSkill.onStart?.(context);
     ZIBAI_KIT.onStep?.(context, combatant, 6);
+
     expect(stride()?.canStart?.(context)).toBe(false);
 
     ZIBAI_KIT.onStep?.(context, combatant, 2);
+
     expect(stride()?.canStart?.(context)).toBe(true);
   });
 
   test("spirit steed's stride starts 8 seconds into a shift, the cooldown its cast left running notwithstanding", () => {
     expect.hasAssertions();
+
     const combatant = createZibaiCombatant();
     const context = createKitTestContext(combatant);
     const partyMember = createPartyMember();
@@ -199,6 +220,7 @@ describe(createZibaiKitBehaviour, () => {
     const stanceKit = () => findKitStance(context.kitEffectState.effects, ZIBAI_CHARACTER_ID)?.combatant.kit;
 
     expect(press(ZIBAI_KIT)).toBe(ZIBAI_KIT.elementalSkill);
+
     ZIBAI_KIT.elementalSkill.onStart?.(context);
     ZIBAI_KIT.onStep?.(context, combatant, 8);
 

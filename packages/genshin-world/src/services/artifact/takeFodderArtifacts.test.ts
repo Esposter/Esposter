@@ -8,6 +8,7 @@ describe(takeFodderArtifacts, () => {
     expect.hasAssertions();
 
     const kept = createArtifact();
+
     expect(
       takeFodderArtifacts(
         {

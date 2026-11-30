@@ -70,6 +70,7 @@ describe("gcgScreen", () => {
     await page.getByRole("button", { name: ENGLISH_GAME_TEXT[GameTextKey.GcgConfirm] }).click();
 
     const expectedChoice: GcgPlayChoice = { rerollDiceIndices: [[1, 3], [4]] };
+
     expect(onPlayCard).toHaveBeenCalledExactlyOnceWith(0, undefined, [0], expectedChoice);
   });
 

@@ -69,6 +69,7 @@ const readPassiveBonuses = (
 describe(createYelanKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...YELAN_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(YELAN_KIT.chargedAttack.hits).talentMultiplier,
@@ -77,11 +78,13 @@ describe(createYelanKitBehaviour, () => {
       takeOne(YELAN_KIT.highPlunge.hits).talentMultiplier,
     ];
     const expectedMultipliers = [0.40678, 0.39044, 0.516, 0.32508, 1.24, 0.568288, 1.136335, 1.419344];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("the fully charged arrow lands at its record's hitmark, with its animation", () => {
     expect.hasAssertions();
+
     const arrowHitmark = Math.round(takeOne(YELAN_KIT.chargedAttack.hits).hitmarkSeconds * 60);
 
     expect(arrowHitmark).toBe(takeOne(yelanRecord.chargedAttack.hits).hitmarkFrames);
@@ -90,6 +93,7 @@ describe(createYelanKitBehaviour, () => {
 
   test("lingering Lifeline's damage is a share of the caster's Max HP, on its record's hitmark and cooldown", () => {
     expect.hasAssertions();
+
     const lifelineHit = takeOne(YELAN_KIT.elementalSkill.hits);
 
     expect(lifelineHit.talentMultiplier).toBe(0);
@@ -102,6 +106,7 @@ describe(createYelanKitBehaviour, () => {
 
   test("depth-Clarion Dice lasts its record's seconds from its hit, costs its record's energy and waves each second of it", () => {
     expect.hasAssertions();
+
     const field = castKitAction(YELAN_KIT.elementalBurst, createYelanCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
@@ -115,8 +120,10 @@ describe(createYelanKitBehaviour, () => {
         SUMMON_LINGER_SECONDS,
     );
     expect(field?.tickIntervalSeconds).toBe(1);
+
     const { burstEnergyCost } = yelanRecord;
     assert(burstEnergyCost !== undefined);
+
     expect(YELAN_KIT.burstEnergyCost).toBe(toParameter(burstEnergyCost));
     expect(throws?.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60))).toStrictEqual(
       readHits("exquisiteThrow").map(({ hitmarkFrames }) => hitmarkFrames),
@@ -125,6 +132,7 @@ describe(createYelanKitBehaviour, () => {
 
   test("a Lingering Lifeline hit throws Exquisite Throws only while Depth-Clarion Dice's field stands", () => {
     expect.hasAssertions();
+
     const lifelineHit = takeOne(YELAN_KIT.elementalSkill.hits);
     const strike = (effects: KitEffect[]): KitEffect[] => {
       const combatant = createYelanCombatant();
@@ -147,6 +155,7 @@ describe(createYelanKitBehaviour, () => {
 
   test("yelan's Breakthrough Barb is rolled on each Lingering Lifeline hit", () => {
     expect.hasAssertions();
+
     const lifelineHit = takeOne(YELAN_KIT.elementalSkill.hits);
     const rollStrike = (random: number): number => {
       const combatant = createYelanCombatant();
@@ -177,6 +186,7 @@ describe(createYelanKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase: the active character's DMG rises each second", () => {
     expect.hasAssertions();
+
     const combatant = { ...createYelanCombatant(), ascension: 4 };
     const kitEffectState = castKitAction(YELAN_KIT.elementalBurst, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -201,6 +211,7 @@ describe(createYelanKitBehaviour, () => {
 
   test("a passive does not take effect below its ascension phase: no DMG bonus at Ascension 3", () => {
     expect.hasAssertions();
+
     const combatant = { ...createYelanCombatant(), ascension: 3 };
     const kitEffectState = castKitAction(YELAN_KIT.elementalBurst, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });

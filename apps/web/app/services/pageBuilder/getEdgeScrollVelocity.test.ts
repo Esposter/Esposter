@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 describe(getEdgeScrollVelocity, () => {
   test("a drag at the edge scrolls", () => {
     expect.hasAssertions();
+
     const frameRect = { height: 500, top: 100 };
 
     expect(getEdgeScrollVelocity(frameRect.top + DRAG_AUTOSCROLL_EDGE / 2, frameRect)).toBe(-DRAG_AUTOSCROLL_SPEED / 2);

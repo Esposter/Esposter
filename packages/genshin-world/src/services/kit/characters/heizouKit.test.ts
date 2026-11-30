@@ -38,6 +38,7 @@ const createHeizouEnemy = () => createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, 
 describe(createHeizouKitBehaviour, () => {
   test("the strikes, the fourth's three hits, the charged attack and the plunges read their table indexes at talent level 1", () => {
     expect.hasAssertions();
+
     const normalAttackMultipliers = HEIZOU_KIT.normalAttacks.map(({ hits }) =>
       hits.map(({ talentMultiplier }) => talentMultiplier),
     );
@@ -58,6 +59,7 @@ describe(createHeizouKitBehaviour, () => {
 
   test("the full hold from three seconds reads its first hit as one total of the skill's base, four Declension stacks and the Conviction bonus, and the skill's own hit stays at the base", () => {
     expect.hasAssertions();
+
     const [hold] = HEIZOU_KIT.elementalSkillHolds ?? [];
 
     expect(hold?.minimumHeldSeconds).toBe(3);
@@ -67,6 +69,7 @@ describe(createHeizouKitBehaviour, () => {
 
   test("every hit of his deals Anemo, 2U from the skill, 1U from the rest and none from the plunge collision", () => {
     expect.hasAssertions();
+
     const oneUnitHits: KitHit[] = [
       ...HEIZOU_KIT.normalAttacks.flatMap(({ hits }) => hits),
       ...HEIZOU_KIT.chargedAttack.hits,
@@ -86,6 +89,7 @@ describe(createHeizouKitBehaviour, () => {
 
   test("the burst's Windmuster Iris explodes 40 frames on where an enemy the burst tags stands, in the first aura it holds, for 4 at most", () => {
     expect.hasAssertions();
+
     const combatant = createHeizouCombatant();
     const context = createKitTestContext(combatant);
     HEIZOU_KIT.elementalBurst.onStart?.(context);
@@ -141,6 +145,7 @@ describe("penetrative reasoning", () => {
 
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = { ...createHeizouCombatant(), ascension: 4 };
     const context = createKitTestContext(combatant, {
       party: createParty([HEIZOU_CHARACTER_ID, TEAMMATE_CHARACTER_ID]),
@@ -166,6 +171,7 @@ describe("penetrative reasoning", () => {
 
   test("a passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = { ...createHeizouCombatant(), ascension: 3 };
     const context = createKitTestContext(combatant, {
       party: createParty([HEIZOU_CHARACTER_ID, TEAMMATE_CHARACTER_ID]),

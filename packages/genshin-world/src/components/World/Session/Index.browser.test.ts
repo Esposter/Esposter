@@ -103,6 +103,7 @@ describe("worldSession", () => {
       const refusal = genshinSaveSchema.safeParse(refusedSave);
 
       assert.exists(refusal.error);
+
       expect(mounted).toStrictEqual({ ok: true });
       expect(saved).toStrictEqual({ error: z.prettifyError(refusal.error), ok: false });
     },

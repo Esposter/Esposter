@@ -28,7 +28,9 @@ describe(absorbKitShield, () => {
 
   test("absorbs damage up to its health and gives back the rest, and is spent when its health runs out", () => {
     expect.hasAssertions();
+
     const effects: KitShield[] = [{ characterId: CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 }];
+
     expect(absorbKitShield(effects, combatant, 40, undefined)).toBe(0);
     expect(absorbKitShield(effects, combatant, 80, undefined)).toBe(20);
     expect(effects).toStrictEqual([{ characterId: CHARACTER_ID, health: 0, kind: "shield", secondsRemaining: 0 }]);
@@ -36,9 +38,11 @@ describe(absorbKitShield, () => {
 
   test("takes a strike on the character on the field from a shield another character cast", () => {
     expect.hasAssertions();
+
     const effects: KitShield[] = [
       { characterId: OTHER_CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 },
     ];
+
     expect(absorbKitShield(effects, combatant, 40, undefined)).toBe(0);
     expect(effects).toStrictEqual([
       { characterId: OTHER_CHARACTER_ID, health: 60, kind: "shield", secondsRemaining: 12 },
@@ -47,10 +51,12 @@ describe(absorbKitShield, () => {
 
   test("every live shield takes the strike at once, and the character loses the least any of them passes on", () => {
     expect.hasAssertions();
+
     const effects: KitShield[] = [
       { characterId: OTHER_CHARACTER_ID, health: 30, kind: "shield", secondsRemaining: 12 },
       { characterId: CHARACTER_ID, health: 20, kind: "shield", secondsRemaining: 12 },
     ];
+
     expect(absorbKitShield(effects, combatant, 80, undefined)).toBe(50);
     expect(effects).toStrictEqual([
       { characterId: OTHER_CHARACTER_ID, health: 0, kind: "shield", secondsRemaining: 0 },
@@ -60,6 +66,7 @@ describe(absorbKitShield, () => {
 
   test("a recast by the caster while another character is on the field replaces only her shield, and the strike still reaches the shields left", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = {
       effects: [
         { characterId: CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 },

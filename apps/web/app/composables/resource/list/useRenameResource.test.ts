@@ -49,6 +49,7 @@ describe(useRenameResource, () => {
     await isCalled;
     await flushPromises();
     const heldRow = getHeldRow(resource.value.id);
+
     expect(heldRow?.name).toBe(newName);
     expect(heldRow?.version).toBe(1);
     // Called once, not called with nothing: the mutation hands the refresh the settled rename, which it ignores
@@ -68,6 +69,7 @@ describe(useRenameResource, () => {
 
     await isCalled;
     await flushPromises();
+
     expect(getHeldRow(resource.value.id)?.name).toBe(name);
     expect(refresh).toHaveBeenCalledExactlyOnceWith();
   });

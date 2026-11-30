@@ -43,6 +43,7 @@ describe("routes/assets/[bucket]/[...key]", () => {
     const response = await assetRoute(createEvent(StorageBucket.PublicUserAssets, key));
 
     const { value } = await response.getReader().read();
+
     expect(new TextDecoder().decode(value)).toBe(body);
   });
 });

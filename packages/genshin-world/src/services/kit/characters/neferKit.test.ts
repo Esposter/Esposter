@@ -59,6 +59,7 @@ describe(createNeferKitBehaviour, () => {
 
   test("her skill enters Shadow Dance, where her charged attack is Phantasm Performance, a stance with its own seven hits, for a positive time", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNeferCombatant());
 
     NEFER_KIT.elementalSkill.onStart?.(context);
@@ -71,6 +72,7 @@ describe(createNeferKitBehaviour, () => {
 
   test("her Shadow Dance starts with two Verdant Dew", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNeferCombatant());
 
     NEFER_KIT.elementalSkill.onStart?.(context);
@@ -80,6 +82,7 @@ describe(createNeferKitBehaviour, () => {
 
   test("each Phantasm Performance spends a Verdant Dew, and the third ends Shadow Dance", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNeferCombatant());
     const verdantDew = () =>
       countKitResource(context.kitEffectState.effects, NEFER_CHARACTER_ID, VERDANT_DEW_STATUS_ID);
@@ -90,16 +93,22 @@ describe(createNeferKitBehaviour, () => {
 
     NEFER_KIT.elementalSkill.onStart?.(context);
     playPhantasmPerformance();
+
     expect(verdantDew()).toBe(1);
+
     playPhantasmPerformance();
+
     expect(verdantDew()).toBe(0);
     expect(checkIsShadowDanceActive()).toBe(true);
+
     playPhantasmPerformance();
+
     expect(checkIsShadowDanceActive()).toBe(false);
   });
 
   test("a phantasm performance starts only with a verdant dew held", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNeferCombatant());
     NEFER_KIT.elementalSkill.onStart?.(context);
     const performance = findKitStance(context.kitEffectState.effects, NEFER_CHARACTER_ID)?.combatant.kit.chargedAttack;

@@ -77,7 +77,9 @@ describe(createPackage, () => {
       "./package.json": "./package.json",
     });
     expect(manifest.sideEffects).toBe(false);
+
     assert.exists(manifest.scripts);
+
     expect(Object.keys(manifest.scripts)).toStrictEqual(["build", "test", "typecheck"]);
   });
 
@@ -89,6 +91,7 @@ describe(createPackage, () => {
       { description: "A demo library.", kind: PackageKind.Library, name: "demo-library", register: false },
       root,
     );
+
     expect(readRowCells(root, AGENTS_FILE, "packages/demo-library")).toStrictEqual([
       ["`packages/demo-library`", "`demo-library`", "A demo library."],
     ]);

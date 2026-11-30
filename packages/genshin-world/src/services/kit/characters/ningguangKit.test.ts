@@ -66,6 +66,7 @@ const landStrikes = (strikes: KitStrike[], context: KitContext): void => {
 describe(createNingguangKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNingguangCombatant(0, 0));
     // The multipliers of the hits an action's start casts, as they land on an enemy over the 3 seconds after it
     const landStartedHits = (action: KitAction): number[] => {
@@ -84,13 +85,16 @@ describe(createNingguangKitBehaviour, () => {
       takeOne(landStartedHits(NINGGUANG_KIT.elementalBurst)),
     ];
     const expectedMultipliers = [0.28, 0.28, 1.7408, 0.496, 0.5683, 1.1363, 1.4193, 2.304, 0.8696];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
 
   test("each strike gives a Star Jade up to three, a charged attack fires them, and leaving the field loses them", () => {
     expect.hasAssertions();
+
     const combatant = createNingguangCombatant(0, 0);
     const travelerCombatant: Combatant = { ...combatant, characterId: TRAVELER_CHARACTER_ID, kit: TRAVELER_KIT };
     const context = createKitTestContext(combatant, {
@@ -125,6 +129,7 @@ describe(createNingguangKitBehaviour, () => {
 
   test("a strike gives one Star Jade as its two gems strike, and none as they strike nothing", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNingguangCombatant(1, 0));
     takeOne(NINGGUANG_KIT.normalAttacks).onStart?.(context);
     const missedStrikes = stepKitTestEffectsForSeconds(1, context);
@@ -144,6 +149,7 @@ describe(createNingguangKitBehaviour, () => {
     "at Ascension %i, a charged attack holding a Star Jade spends %i times its stamina, and all of it holding none",
     (ascension, multiplier) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createNingguangCombatant(ascension, 0));
       const emptyMultiplier = NINGGUANG_KIT.getChargedAttackStaminaMultiplier?.(context);
       takeOne(NINGGUANG_KIT.normalAttacks).onStart?.(context);
@@ -156,6 +162,7 @@ describe(createNingguangKitBehaviour, () => {
 
   test("starshatter shatters a standing Jade Screen into six more gems, priced as Ningguang stood when she cast it", () => {
     expect.hasAssertions();
+
     const castingCombatant = createNingguangCombatant(0, 0);
     const burstingCombatant: Combatant = { ...castingCombatant, level: 80 };
     const context = createKitTestContext(castingCombatant);
@@ -175,6 +182,7 @@ describe(createNingguangKitBehaviour, () => {
     "at %i constellations, Jade Screen cast over a standing one a second apart, then 6 seconds on, leaves cooldowns %j",
     (constellationCount, expectedCooldowns) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createNingguangCombatant(0, constellationCount));
       const partyMember = getPartyMember(context.party, NINGGUANG_CHARACTER_ID);
       // The cooldown a cast leaves a second on: set as the skill starts, as the kit's step sets it, then the screen
@@ -194,6 +202,7 @@ describe(createNingguangKitBehaviour, () => {
 
   test("at six constellations, Starshatter gives seven Star Jades, which a strike adds none to and a charged attack fires", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNingguangCombatant(0, 6));
     NINGGUANG_KIT.elementalBurst.onStart?.(context);
     stepKitTestEffectsForSeconds(3, context);
@@ -207,6 +216,7 @@ describe(createNingguangKitBehaviour, () => {
 
   test("at four constellations, the active member's elemental RES rises by 10% while a Jade Screen stands, and lapses when it ends", () => {
     expect.hasAssertions();
+
     const combatant = createNingguangCombatant(0, 4);
     const context = createKitTestContext(combatant);
     NINGGUANG_KIT.elementalSkill.onStart?.(context);
@@ -221,6 +231,7 @@ describe(createNingguangKitBehaviour, () => {
 
   test("below four constellations, a standing Jade Screen gives no elemental RES", () => {
     expect.hasAssertions();
+
     const combatant = createNingguangCombatant(0, 3);
     const context = createKitTestContext(combatant);
     NINGGUANG_KIT.elementalSkill.onStart?.(context);

@@ -35,6 +35,7 @@ describe(collectProcessingJobs, () => {
 
   test("queues with no unit done are returned as the same jobs", () => {
     expect.hasAssertions();
+
     const jobs = { [PROCESSING_ID]: { count: 3, startedAt: EPOCH } };
 
     const result = collectProcessingJobs([recipe], jobs, {

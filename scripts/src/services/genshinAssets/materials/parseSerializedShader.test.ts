@@ -137,6 +137,7 @@ describe(parseSerializedShader, () => {
     ]);
 
     const passes = parseSerializedShader(shader).subShaders[0]?.passes ?? [];
+
     expect(passes.map(({ name }) => name)).toStrictEqual(["DEFERRED", "FORWARD"]);
   });
 
@@ -177,6 +178,7 @@ describe(parseSerializedShader, () => {
       uint8List(blob),
     ]);
     const subShaders = parseSerializedShader(shader).subShaders;
+
     expect(subShaders.map(({ passes }) => passes.map(({ name }) => name))).toStrictEqual([["DEFERRED"]]);
   });
 
@@ -228,6 +230,7 @@ describe(parseSerializedShader, () => {
 
     // Every render state value of the fixture is a zero with no driving name
     const zeroValue = { name: "", value: 0 };
+
     expect(parseSerializedShader(shader)).toStrictEqual({
       name: "miHoYo/Test",
       subShaders: [

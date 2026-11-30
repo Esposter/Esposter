@@ -122,8 +122,11 @@ describe(exportUserDataHandler, () => {
     await runUnit(() => exportUserDataHandler({ dataExportId }));
 
     const row = await readExportRow(dataExportId);
+
     expect(row.dataExportStatus).toBe(DataExportStatus.Ready);
+
     assert.exists(row.readyAt);
+
     // Seven days, stated in milliseconds here rather than through the retention constant, so the test holds the number
     expect(row.expiresAt).toStrictEqual(
       new Date(row.readyAt.getTime() + Temporal.Duration.from({ days: 7 }).total("milliseconds")),

@@ -74,6 +74,7 @@ const castBurst = (stacks: number): { kitEffectState: KitEffectState; stance?: K
 describe(createRaidenKitBehaviour, () => {
   test("the burst spends resolve's stacks into musou no hitotachi and each musou isshin strike", () => {
     expect.hasAssertions();
+
     const { kitEffectState, stance } = castBurst(1);
     const summon = kitEffectState.effects.find((effect) => effect.kind === "summon");
     if (summon?.kind !== "summon") throw new Error("the burst casts no Musou no Hitotachi");
@@ -85,6 +86,7 @@ describe(createRaidenKitBehaviour, () => {
 
   test("another member's burst gives her resolve by its energy cost, constellation 1 raising an electro member's", () => {
     expect.hasAssertions();
+
     const electroMember: Combatant = {
       ...createRaidenCombatant(),
       characterId: FISCHL_CHARACTER_ID,
@@ -119,6 +121,7 @@ describe(createRaidenKitBehaviour, () => {
 
   test("from ascension 1 the party's particles give her 2 resolve stacks once every 3 seconds", () => {
     expect.hasAssertions();
+
     const combatant = { ...createRaidenCombatant(), ascension: 1 };
     const context = createKitTestContext(combatant);
     const event: KitEnergyParticleCollectedEvent = {
@@ -136,6 +139,7 @@ describe(createRaidenKitBehaviour, () => {
 
   test("musou isshin's strikes restore the team's energy once a second", () => {
     expect.hasAssertions();
+
     const { kitEffectState, stance } = castBurst(0);
     const combatant = createRaidenCombatant();
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -149,6 +153,7 @@ describe(createRaidenKitBehaviour, () => {
 
   test("a member holding the eye sets off one coordinated attack in 0.9 seconds", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = {
       effects: [{ characterId: RAIDEN_CHARACTER_ID, id: EYE_STATUS_ID, kind: "status", secondsRemaining: 1 }],
     };
@@ -166,6 +171,7 @@ describe(createRaidenKitBehaviour, () => {
 describe("constellation 2", () => {
   test("her strikes ignore 60% of an enemy's DEF while Musou Isshin stands, and none outside it", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const party = createParty([RAIDEN_CHARACTER_ID]);
     const combatant = { ...createRaidenCombatant(), constellationCount: 2 };

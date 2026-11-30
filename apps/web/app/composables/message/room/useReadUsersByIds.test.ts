@@ -22,6 +22,7 @@ describe(useReadUsersByIds, () => {
     const userStore = useUserStore();
     const { userMap } = storeToRefs(userStore);
     const { getRoomMemberMap } = userStore;
+
     expect(getRoomMemberMap(roomId)?.has(user.id)).not.toBe(true);
     expect(userMap.value.get(user.id)?.name).toBe(user.name);
   });

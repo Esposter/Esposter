@@ -42,7 +42,9 @@ describe(createBloodstainedChivalrySetModule, () => {
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ChargedAttack), enemy, party, kitEffectState.effects),
     ).toBe(0);
+
     onKitEvent?.({ enemy, kind: KitEventKind.EnemyDefeated, striker: wearer }, context, wearer);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ChargedAttack), enemy, party, kitEffectState.effects),
     ).toBe(0.5);
@@ -62,7 +64,9 @@ describe(createBloodstainedChivalrySetModule, () => {
     );
 
     expect(getChargedAttackStaminaMultiplier?.(context)).toBe(1);
+
     onKitEvent?.({ enemy, kind: KitEventKind.EnemyDefeated, striker: wearer }, context, wearer);
+
     expect(getChargedAttackStaminaMultiplier?.(context)).toBe(0);
   });
 
@@ -82,6 +86,7 @@ describe(createBloodstainedChivalrySetModule, () => {
     );
 
     onKitEvent?.({ enemy, kind: KitEventKind.EnemyDefeated, striker: wearer }, wearerContext, wearer);
+
     expect(getChargedAttackStaminaMultiplier?.(wearerContext)).toBe(0);
     expect(getChargedAttackStaminaMultiplier?.(teammateContext)).toBe(1);
   });
@@ -97,6 +102,7 @@ describe(createBloodstainedChivalrySetModule, () => {
     const benchContext = createKitTestContext(wearer, { kitEffectState: benchKitEffectState, party: benchParty });
 
     onKitEvent?.({ enemy, kind: KitEventKind.EnemyDefeated, striker: wearer }, benchContext, wearer);
+
     expect(
       getStrikeDamageBonus?.(
         createKitStrike(wearer, AttackTag.ChargedAttack),
@@ -112,10 +118,15 @@ describe(createBloodstainedChivalrySetModule, () => {
     const charged = createKitStrike(wearer, AttackTag.ChargedAttack);
 
     onKitEvent?.({ enemy, kind: KitEventKind.EnemyDefeated, striker: undefined }, context, wearer);
+
     expect(getStrikeDamageBonus?.(charged, enemy, party, kitEffectState.effects)).toBe(0);
+
     onKitEvent?.({ enemy, kind: KitEventKind.EnemyDefeated, striker: wearer }, context, wearer);
+
     expect(getStrikeDamageBonus?.(charged, enemy, party, kitEffectState.effects)).toBe(0.5);
+
     onKitEvent?.(createCharacterSwapped(OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID), context, wearer);
+
     expect(getStrikeDamageBonus?.(charged, enemy, party, kitEffectState.effects)).toBe(0.5);
   });
 });

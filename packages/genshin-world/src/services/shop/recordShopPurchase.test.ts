@@ -12,10 +12,12 @@ describe(recordShopPurchase, () => {
 
   test("a good bought before its refresh starts its count again at one", () => {
     expect.hasAssertions();
+
     const refreshTime = computeShopRefreshTime(ShopRefresh.Daily, DAILY_NOW);
     const purchases = [
       { count: 2, goodsId: DAILY_LIMITED_GOOD.goodsId, lastPurchasedAt: refreshTime.subtract({ seconds: 1 }) },
     ];
+
     expect(recordShopPurchase(purchases, DAILY_LIMITED_GOOD, DAILY_NOW)).toStrictEqual([
       { count: 1, goodsId: DAILY_LIMITED_GOOD.goodsId, lastPurchasedAt: DAILY_NOW },
     ]);

@@ -22,6 +22,7 @@ describe("resourceTodoListSteps", () => {
     field.element.dispatchEvent(event);
 
     expect(event.defaultPrevented).toBe(true);
+
     const emittedNames = wrapper
       .emitted<[TodoListStep[]]>("update:modelValue")
       ?.map(([steps]) => steps.map((step) => step.name));

@@ -42,6 +42,7 @@ describe("resourceSurveyCreatorPreviewRun", () => {
     await import("#src/components/Resource/Survey/Field/Rating.vue");
     await import("#src/components/Resource/Survey/Field/Text.vue");
   });
+
   const { server } = setupMswTrpc();
 
   test("completing a preview shows its answers as a table", async () => {
@@ -135,6 +136,7 @@ describe("resourceSurveyCreatorPreviewRun", () => {
     await flushPromises();
 
     assert.exists(component.find('[role="alert"]').element);
+
     expect(component.get('[role="alert"]').text()).toBe(SURVEY_REQUIRED_MESSAGE);
     expect(component.find("table").exists()).toBe(false);
   });

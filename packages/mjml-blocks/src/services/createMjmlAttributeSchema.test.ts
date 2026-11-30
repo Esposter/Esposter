@@ -39,6 +39,7 @@ describe(createMjmlAttributeSchema, () => {
     expect.hasAssertions();
 
     const schema = createMjmlAttributeSchema(sample.grammar, sample.attribute);
+
     expect(schema.safeParse(sample.value).success).toBe(
       !(await checkIsRefusedByMjml(sample.tag, sample.attribute, sample.value)),
     );

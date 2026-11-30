@@ -61,6 +61,7 @@ describe(createDionaKitBehaviour, () => {
 
   test("the hold's shield is the tap's shield times the hold's bonus", () => {
     expect.hasAssertions();
+
     if (!holdAction) throw new Error("Icy Paws has no hold");
 
     const tapShield = castShield(DIONA_KIT.elementalSkill);
@@ -71,6 +72,7 @@ describe(createDionaKitBehaviour, () => {
 
   test("constellation 2 raises the shield by 15%", () => {
     expect.hasAssertions();
+
     const tapShield = castShield(DIONA_KIT.elementalSkill, createDionaCombatant(0));
     const constellationShield = castShield(DIONA_KIT.elementalSkill, createDionaCombatant(2));
 
@@ -79,6 +81,7 @@ describe(createDionaKitBehaviour, () => {
 
   test("drunkards' Farce: a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const statuses = readSignatureMixEnemyStatuses(4);
 
     expect(statuses.length).toBeGreaterThan(1);
@@ -115,6 +118,7 @@ describe(createDionaKitBehaviour, () => {
 
   test("cat's Tail Closing Time: each member gains Elemental Mastery above half its HP and Incoming Healing Bonus at or below it", () => {
     expect.hasAssertions();
+
     const effects = readTickEffects(6);
 
     expect(readBuffs(effects, DIONA_CHARACTER_ID)).toStrictEqual([
@@ -130,6 +134,7 @@ describe(createDionaKitBehaviour, () => {
 
   test("cat's Tail Closing Time: a team below constellation 6 gains no buff", () => {
     expect.hasAssertions();
+
     const effects = readTickEffects(5);
 
     expect(

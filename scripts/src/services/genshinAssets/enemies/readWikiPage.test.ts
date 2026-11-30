@@ -20,6 +20,7 @@ describe(readWikiPage, () => {
 
   test("a page the wiki answers with no revision is refused and not cached", async () => {
     expect.hasAssertions();
+
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       Response.json({ query: { pages: [{ ns: 0, pageid: 1, revisions: [], title: "Slimes" }] } }),
     );

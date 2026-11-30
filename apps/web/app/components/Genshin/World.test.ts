@@ -71,6 +71,7 @@ describe("genshinWorld", () => {
     await flushPromises();
 
     const worldScreen = component.findComponent(WorldScreen);
+
     expect(worldScreen.exists()).toBe(true);
     expect(worldScreen.props("sceneExportBaseUrl")).toBe("");
     expect(worldScreen.props("isTuning")).toBe(false);

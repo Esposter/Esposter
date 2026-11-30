@@ -110,6 +110,7 @@ describe(createStamina, () => {
     "restores %i stamina to a pool holding %i, never above its maximum, and without the multiplier",
     (amount, value, expected) => {
       expect.hasAssertions();
+
       const stamina = createStamina(STAMINA_MAX, () => 2);
       stamina.value = value;
       stamina.restore(amount);

@@ -935,7 +935,9 @@ describe(useResourceStore, () => {
     const refresh = reloadResource();
 
     expect(isReloadPending.value).toBe(true);
+
     await refresh;
+
     expect(isReloadPending.value).toBe(false);
   });
 

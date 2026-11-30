@@ -34,6 +34,7 @@ describe(checkWildlifeStepHit, () => {
       position: { x: 0, z: WILDLIFE_ESCAPE_RADIUS + 1 },
     });
     checkWildlifeStepHit(wildlife, TARGET, STEP_SECONDS);
+
     expect(wildlife).toStrictEqual({
       ...EXPECTED_ANIMAL,
       home: { x: 0, z: WILDLIFE_ESCAPE_RADIUS + 1 },
@@ -48,6 +49,7 @@ describe(checkWildlifeStepHit, () => {
 
     const wildlife = createWildlife({ id: "id", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: 1 } });
     checkWildlifeStepHit(wildlife, TARGET, STEP_SECONDS);
+
     expect(wildlife).toStrictEqual({
       ...EXPECTED_ANIMAL,
       home: { x: 0, z: 1 },
@@ -64,6 +66,7 @@ describe(checkWildlifeStepHit, () => {
     const wildlife = createNearWildlife();
     checkWildlifeStepHit(wildlife, TARGET, STEP_SECONDS);
     checkWildlifeStepHit(wildlife, undefined, STEP_SECONDS);
+
     expect(wildlife.position).toStrictEqual({ x: 0, z: 1 + WILDLIFE_FLEE_SPEED * STEP_SECONDS * 2 });
   });
 
@@ -73,6 +76,7 @@ describe(checkWildlifeStepHit, () => {
     const wildlife = createNearWildlife();
     checkWildlifeStepHit(wildlife, TARGET, STEP_SECONDS);
     checkWildlifeStepHit(wildlife, undefined, WILDLIFE_ESCAPE_SECONDS);
+
     expect(wildlife.state).toBe(WildlifeState.Idle);
   });
 
@@ -82,6 +86,7 @@ describe(checkWildlifeStepHit, () => {
     const wildlife = createNearWildlife();
     strikeWildlife(wildlife);
     checkWildlifeStepHit(wildlife, TARGET, WILDLIFE_ESCAPE_SECONDS);
+
     expect(wildlife).toStrictEqual({
       ...EXPECTED_ANIMAL,
       home: { x: 0, z: 1 },
@@ -97,6 +102,7 @@ describe(checkWildlifeStepHit, () => {
     const wildlife = createNearWildlife();
     checkWildlifeStepHit(wildlife, TARGET, STEP_SECONDS);
     checkWildlifeStepHit(wildlife, TARGET, WILDLIFE_ESCAPE_SECONDS);
+
     expect(wildlife.state).toBe(WildlifeState.Fleeing);
     expect(wildlife.stateSeconds).toBe(0);
   });

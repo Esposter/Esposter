@@ -44,6 +44,7 @@ describe(changeKitMemberHealth, () => {
 
   test("heals a member by the HP raised by the source's Healing Bonus and its own Incoming Healing Bonus", () => {
     expect.hasAssertions();
+
     const party = createParty([SOURCE_ID, MEMBER_ID]);
     getPartyMember(party, MEMBER_ID).healthShare = 0.5;
     changeKitMemberHealth(
@@ -68,6 +69,7 @@ describe(changeKitMemberHealth, () => {
 
   test("drains a member by the HP as it is", () => {
     expect.hasAssertions();
+
     const party = createParty([SOURCE_ID, MEMBER_ID]);
     changeKitMemberHealth(
       createKitTestContext(source, { characterIdCombatantMap, kitEffectState: { effects }, party }),
@@ -91,6 +93,7 @@ describe(changeKitMemberHealth, () => {
 
   test("a member's HP share is taken of its buffed Max HP", () => {
     expect.hasAssertions();
+
     const party = createParty([SOURCE_ID, MEMBER_ID]);
     const healthBuffEffects: KitEffect[] = [
       ...effects,

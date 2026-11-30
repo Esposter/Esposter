@@ -26,6 +26,7 @@ describe(useForwardStore, () => {
     setRouteId(destinationRoomId);
 
     expect(messageInput.value).toBe("");
+
     setRouteId(sourceRoomId);
 
     expect(messageInput.value).toBe(composedMessage);

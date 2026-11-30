@@ -63,6 +63,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...QIQI_KIT.normalAttacks.flatMap((action) => action.hits.map((hit) => hit.talentMultiplier)),
       ...QIQI_KIT.chargedAttack.hits.map((hit) => hit.talentMultiplier),
@@ -75,11 +76,13 @@ describe(createQiqiKitBehaviour, () => {
       0.37754, 0.38872, 0.24166, 0.24166, 0.24682, 0.24682, 0.63038, 0.64328, 0.64328, 0.639324, 1.278377, 1.596762,
       2.848,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("the press's initial damage lands at 32 frames, and its swipes at the nine frames gcsim gives", () => {
     expect.hasAssertions();
+
     const { summon } = castHerald();
     const [initialHit, ...swipeHits] = summon?.hits ?? [];
 
@@ -97,6 +100,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("the regeneration ticks every 4.5 seconds from the press's hitmark, for the skill's 15 seconds", () => {
     expect.hasAssertions();
+
     const { field } = castHerald();
 
     expect(field?.nextTickSeconds).toBeCloseTo(32 / 60);
@@ -107,6 +111,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("a normal or charged attack hit regenerates the party only while Herald of Frost stands", () => {
     expect.hasAssertions();
+
     const [hit] = takeOne(QIQI_KIT.normalAttacks).hits;
     const combatant = createQiqiCombatant();
     const { summon } = castHerald();
@@ -156,6 +161,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("four constellations' Talisman cuts the enemy's strike by 20%", () => {
     expect.hasAssertions();
+
     const combatant = createQiqiCombatant();
     const strikeDamage = computeEnemyStrikeDamage(enemyTables, createTalismanEnemy(), combatant);
     const suppressedStrikeDamage = computeEnemyStrikeDamage(
@@ -169,6 +175,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("damage the character on the field deals an enemy holding the Talisman heals it, once a second for each enemy", () => {
     expect.hasAssertions();
+
     const combatant = createQiqiCombatant();
     const enemy = createTalismanEnemy();
     const party = createParty([QIQI_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
@@ -199,6 +206,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("a Talisman heal reads Qiqi's ATK with the buffs on her as they stand at that heal", () => {
     expect.hasAssertions();
+
     const combatant = createQiqiCombatant();
     const party = createParty([QIQI_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
     const context = createKitTestContext(combatant, {
@@ -232,6 +240,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("ascension 4's Normal Attack hit gives the enemy a Talisman, once in 30 seconds", () => {
     expect.hasAssertions();
+
     const combatant = createQiqiCombatant(4);
     const context = createKitTestContext(combatant);
     const enemies = [
@@ -261,6 +270,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("one constellation's Herald hit on an enemy holding the Talisman gives Qiqi 2 energy", () => {
     expect.hasAssertions();
+
     const combatant = createQiqiCombatant(0, 1);
     const context = createKitTestContext(combatant);
     QIQI_KIT.elementalSkill.onStart?.(context);
@@ -283,6 +293,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("two constellations raise her Normal and Charged Attack DMG by 15% against an enemy with Cryo on it", () => {
     expect.hasAssertions();
+
     const combatant = createQiqiCombatant(0, 2);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const party = createParty([QIQI_CHARACTER_ID]);
@@ -307,6 +318,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("six constellations' burst revives the fallen at 50% of their Max HP, once in 15 minutes", () => {
     expect.hasAssertions();
+
     const combatant = createQiqiCombatant(0, 6);
     const party = createParty([QIQI_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
     const travelerMember = getPartyMember(party, TRAVELER_CHARACTER_ID);
@@ -327,6 +339,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     // Ascension 1: a reaction the character on the field triggers gives it 20% Healing Bonus for 8 seconds
     const combatant = createQiqiCombatant(1);
     const context = createKitTestContext(combatant);
@@ -340,6 +353,7 @@ describe(createQiqiKitBehaviour, () => {
       context,
       combatant,
     );
+
     expect(context.kitEffectState.effects).toStrictEqual([
       {
         amount: 0.2,
@@ -353,6 +367,7 @@ describe(createQiqiKitBehaviour, () => {
 
   test("a passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = createQiqiCombatant(0);
     const context = createKitTestContext(combatant);
     QIQI_KIT.onKitEvent?.(
@@ -365,6 +380,7 @@ describe(createQiqiKitBehaviour, () => {
       context,
       combatant,
     );
+
     expect(context.kitEffectState.effects).toStrictEqual([]);
   });
 });

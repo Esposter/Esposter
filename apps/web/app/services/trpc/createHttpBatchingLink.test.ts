@@ -51,6 +51,7 @@ describe(createHttpBatchingLink, () => {
     const secondRead = await $trpc.derived.readFields.query({ keys: [secondPostId], table: "post_posts" });
 
     expect(secondRead).toStrictEqual(serveCounts([secondPostId]));
+
     heldRead.resolve();
     await firstRead;
   });

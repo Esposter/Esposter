@@ -17,6 +17,7 @@ const terrainOptions: TerrainOptions = {
 // Fine ones of, and never the size of the world, which nothing here bounds
 const BENCH_EYE_HEIGHTS = [2, 300];
 const selection = createTerrainSelection(1024);
+
 // Near the origin against thousands of metres out, so `vs base` shows the world's size costs nothing
 describe(selectTerrainTiles, () => {
   test.for(BENCH_EYE_HEIGHTS)("eye %i m up", async (height, { bench }) => {

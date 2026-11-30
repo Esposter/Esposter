@@ -72,6 +72,7 @@ describe(resetIndexedDb, () => {
       vi.advanceTimersByTimeAsync(RESET_DATABASE_TIMEOUT_MS),
     ]);
     otherTabDatabase.close();
+
     await expect(queuedOpen).resolves.toBeDefined();
   });
 });

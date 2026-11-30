@@ -71,6 +71,7 @@ const createFatalRainscreenSkill = (): GcgSkill => ({
 describe("rainSword", () => {
   test("the active character takes one less DMG when it receives at least 3, for two usages", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = {
       duel: createDuel([createSideState([createGcgCharacterState({ character: { id: 1202 } })]), createSideState([])]),
       sideIndex: 0,
@@ -98,6 +99,7 @@ describe("rainbowBladework", () => {
 
   test("after the active character uses a Normal Attack it deals 1 Hydro DMG, for three usages", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = {
       duel: createDuel([createSideState([createGcgCharacterState({ character: { id: 1202 } })]), createSideState([])]),
       sideIndex: 0,
@@ -109,6 +111,7 @@ describe("rainbowBladework", () => {
       value: 1,
     });
     expect(zoneCard.usages).toBe(2);
+
     rainbowBladework.onSkillUsed?.(context, NORMAL_ATTACK, zoneCard, []);
     rainbowBladework.onSkillUsed?.(context, NORMAL_ATTACK, zoneCard, []);
 
@@ -118,6 +121,7 @@ describe("rainbowBladework", () => {
 
   test("an elemental skill does not trigger it, and spends no usage", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = {
       duel: createDuel([createSideState([createGcgCharacterState({ character: { id: 1202 } })]), createSideState([])]),
       sideIndex: 0,
@@ -134,6 +138,7 @@ describe("fatalRainscreen", () => {
 
   test("the skill deals 2 Hydro DMG, puts Hydro on its character, and creates a Rain Sword onstage", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { id: 1202 } })]),
       createSideState([createGcgCharacterState({ character: { id: 1203 } })]),
@@ -155,6 +160,7 @@ describe("fatalRainscreen", () => {
     "hydro Application on its character holding %s leaves the aura %s and Frozen %s, and deals no reaction DMG",
     (aura, expectedAura, isFrozen) => {
       expect.hasAssertions();
+
       const duel = createDuel([
         createSideState([{ ...createGcgCharacterState({ character: { id: 1202 } }), aura }]),
         createSideState([
@@ -163,6 +169,7 @@ describe("fatalRainscreen", () => {
         ]),
       ]);
       runGcgSkillUse({ duel, sideIndex: 0 }, FATAL_RAINSCREEN_SKILL);
+
       expect(
         takeOne(duel.sides, 0).characters.map((character) => ({
           aura: character.aura,
@@ -178,6 +185,7 @@ describe("fatalRainscreen", () => {
 describe("raincutter", () => {
   test("the skill deals 2 Hydro DMG, puts Hydro on its character, and creates a Rainbow Bladework onstage", () => {
     expect.hasAssertions();
+
     const RAINCUTTER_SKILL: GcgSkill = {
       costs: [],
       effect: "Char_Skill_12023",
@@ -200,6 +208,7 @@ describe("raincutter", () => {
 describe("fullPlate", () => {
   test("while its active character holds a shield, the Physical DMG it takes is halved, rounded up", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createShieldedDuel(2), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(FULL_PLATE_ID, fullPlate);
 
@@ -209,6 +218,7 @@ describe("fullPlate", () => {
 
   test("without a shield on its active character, no DMG is halved", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createShieldedDuel(0), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(FULL_PLATE_ID, fullPlate);
 
@@ -217,6 +227,7 @@ describe("fullPlate", () => {
 
   test("it stays on the field while its shield holds, and a hit that consumes the shield takes it off", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([{ ...createGcgCharacterState({ character: { id: 1602 } }), shield: 2 }]),
       createSideState([createGcgCharacterState({ character: { id: 1203 } })]),
@@ -225,6 +236,7 @@ describe("fullPlate", () => {
     applyGcgDamage(duel, 1, { damageType: GcgDamageKind.Physical, value: 2 }, TEST_RULE);
 
     expect(takeOne(duel.sides, 0).onstages.map(({ cardId }) => cardId)).toStrictEqual([FULL_PLATE_ID]);
+
     applyGcgDamage(duel, 1, { damageType: GcgDamageKind.Physical, value: 4 }, TEST_RULE);
 
     expect(takeOne(duel.sides, 0).onstages).toStrictEqual([]);
@@ -234,6 +246,7 @@ describe("fullPlate", () => {
 describe("breastplate", () => {
   test("the skill deals 1 Geo DMG, grants its character 2 Shield points, and creates a Full Plate onstage", () => {
     expect.hasAssertions();
+
     const BREASTPLATE_SKILL: GcgSkill = {
       costs: [],
       effect: "Char_Skill_16022",
@@ -256,6 +269,7 @@ describe("breastplate", () => {
 describe("stonehide", () => {
   test("the character takes one less DMG, for three usages", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createStonehideDuel(), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(STONEHIDE_ID, stonehide);
 
@@ -265,6 +279,7 @@ describe("stonehide", () => {
 
   test("a Geo DMG it decreases spends a second usage", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createStonehideDuel(), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(STONEHIDE_ID, stonehide);
 
@@ -274,6 +289,7 @@ describe("stonehide", () => {
 
   test("a hit of no DMG is not decreased and spends nothing", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createStonehideDuel(), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(STONEHIDE_ID, stonehide);
 
@@ -285,6 +301,7 @@ describe("stonehide", () => {
 describe("stoneForce", () => {
   test("the character's Physical DMG is converted to Geo, and its first DMG of the round is one more", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(STONE_FORCE_ID, stoneForce);
     const context: GcgEffectContext = { duel: createStoneForceDuel([zoneCard]), sideIndex: 0 };
 
@@ -298,6 +315,7 @@ describe("stoneForce", () => {
 
   test("it stays while its character holds a Stonehide, and a hit that spends the Stonehide takes it off with it", () => {
     expect.hasAssertions();
+
     const duel = createStoneForceDuel([
       { ...createGcgZoneCard(STONEHIDE_ID, stonehide), usages: 2 },
       createGcgZoneCard(STONE_FORCE_ID, stoneForce),
@@ -307,6 +325,7 @@ describe("stoneForce", () => {
     expect(takeOne(duel.sides, 0).characters.map(({ statuses }) => statuses.map(({ cardId }) => cardId))).toStrictEqual(
       [[STONEHIDE_ID, STONE_FORCE_ID]],
     );
+
     applyGcgDamage(duel, 1, { damageType: GcgDamageKind.Physical, value: 2 }, TEST_RULE);
 
     expect(takeOne(duel.sides, 0).characters.map(({ statuses }) => statuses)).toStrictEqual([[]]);
@@ -316,6 +335,7 @@ describe("stoneForce", () => {
 describe("infusedStonehide", () => {
   test("when the battle begins its character gains Stonehide and Stone Force", () => {
     expect.hasAssertions();
+
     const INFUSED_STONEHIDE_PASSIVE: GcgSkill = {
       costs: [],
       effect: "Char_Skill_26014",
@@ -327,6 +347,7 @@ describe("infusedStonehide", () => {
       ...createGcgCharacterState({ character: { id: 2601 } }).character,
       skills: [INFUSED_STONEHIDE_PASSIVE],
     };
+
     expect(listGcgStartingStatuses(character).map(({ cardId }) => cardId)).toStrictEqual([
       STONEHIDE_ID,
       STONE_FORCE_ID,
@@ -352,6 +373,7 @@ describe("sweepingTime", () => {
 
   test("a Normal Attack deals 2 more DMG, and the character's Physical DMG is converted to Geo", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(SWEEPING_TIME_ID, sweepingTime);
     const context: GcgEffectContext = { ...createSweepingTimeContext(), skill: NORMAL_ATTACK };
 
@@ -362,6 +384,7 @@ describe("sweepingTime", () => {
 
   test("an elemental skill gets no bonus, and only its Physical DMG is converted", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(SWEEPING_TIME_ID, sweepingTime);
     const context: GcgEffectContext = { ...createSweepingTimeContext(), skill: ELEMENTAL_SKILL };
 
@@ -376,6 +399,7 @@ describe("sweepingTime", () => {
 
   test("the first Normal Attack of the round spends one Geo die less, and a later one does not", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(SWEEPING_TIME_ID, sweepingTime);
     const context = createSweepingTimeContext();
     const subject: GcgCostSubject = {
@@ -383,7 +407,9 @@ describe("sweepingTime", () => {
       element: Element.Geo,
       skill: NORMAL_ATTACK,
     };
+
     expect(sweepingTime.reduceCost?.(context, subject, zoneCard)).toStrictEqual({ count: 1, element: Element.Geo });
+
     sweepingTime.onCostPaid?.(context, subject, zoneCard);
 
     expect(sweepingTime.reduceCost?.(context, subject, zoneCard)).toBeUndefined();
@@ -391,12 +417,14 @@ describe("sweepingTime", () => {
 
   test("an elemental skill does not spend the Normal Attack's reduction", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(SWEEPING_TIME_ID, sweepingTime);
     const subject: GcgCostSubject = {
       costs: [{ count: 2, element: Element.Geo, kind: GcgCostKind.Dice }],
       element: Element.Geo,
       skill: ELEMENTAL_SKILL,
     };
+
     expect(sweepingTime.reduceCost?.(createSweepingTimeContext(), subject, zoneCard)).toBeUndefined();
   });
 });
@@ -412,6 +440,7 @@ describe("sweepingTimeSkill", () => {
 
   test("the skill deals 4 Geo DMG, and its character gains Sweeping Time", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { id: 1602 } })]),
       createSideState([createGcgCharacterState({ character: { id: 1203 } })]),
@@ -426,6 +455,7 @@ describe("sweepingTimeSkill", () => {
 
   test("using the skill again refreshes the status rather than stacking a second one", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { id: 1602 } })]),
       createSideState([createGcgCharacterState({ character: { id: 1203 } })]),
@@ -433,6 +463,7 @@ describe("sweepingTimeSkill", () => {
     runGcgSkillUse({ duel, sideIndex: 0 }, SWEEPING_TIME_SKILL);
     takeOne(takeOne(takeOne(duel.sides, 0).characters, 0).statuses, 0).rounds = 1;
     runGcgSkillUse({ duel, sideIndex: 0 }, SWEEPING_TIME_SKILL);
+
     expect(
       takeOne(duel.sides, 0).characters.map(({ statuses }) =>
         statuses.map(({ cardId, rounds }) => ({ cardId, rounds })),

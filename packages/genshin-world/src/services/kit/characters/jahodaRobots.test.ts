@@ -83,6 +83,7 @@ describe(startJahodaRobots, () => {
     const context = createRobotContext([createEnemyAt(2, 0, Element.Pyro)]);
     startJahodaRobots(context, COMBATANT, BURST_SECONDS, { ...SETTINGS, robotCount: 1 });
     const strikes = readStrikes(context, 800);
+
     expect(strikes.map(({ frame }) => frame)).toStrictEqual([47, 187, 327, 467, 607, 747]);
     expect(strikes.map(({ element }) => element)).toStrictEqual(Array.from({ length: 6 }, () => Element.Pyro));
   });
@@ -97,6 +98,7 @@ describe(startJahodaRobots, () => {
     const strikes = readStrikes(context, 800, (frame) => {
       if (frame === 30) applyElement(enemy.elementalState, Element.Hydro, 1, { auraDecayRateScale: 1 });
     });
+
     expect(strikes.map(({ frame }) => frame)).toStrictEqual([93, 233, 373, 513, 653]);
     expect(strikes.map(({ element }) => element)).toStrictEqual(Array.from({ length: 5 }, () => Element.Hydro));
   });
@@ -111,6 +113,7 @@ describe(startJahodaRobots, () => {
     const context = createRobotContext([farthest, third, second, nearest]);
     startJahodaRobots(context, COMBATANT, BURST_SECONDS, { ...SETTINGS, robotCount: 1 });
     const firstStrike = readStrikes(context, 47).filter(({ frame }) => frame === 47);
+
     expect(firstStrike.map(({ targetId }) => targetId)).toStrictEqual([nearest.id, second.id, third.id]);
   });
 
@@ -120,6 +123,7 @@ describe(startJahodaRobots, () => {
     const context = createRobotContext([createEnemyAt(2, 0, Element.Pyro)]);
     startJahodaRobots(context, COMBATANT, BURST_SECONDS, SETTINGS);
     const strikeFrames = readStrikes(context, 800).map(({ frame }) => frame);
+
     expect(strikeFrames).toStrictEqual([47, 88, 187, 228, 327, 368, 467, 508, 607, 648, 747, 788]);
   });
 
@@ -131,6 +135,7 @@ describe(startJahodaRobots, () => {
     const before = getPartyMember(context.party, characterId).energy;
     startJahodaRobots(context, COMBATANT, BURST_SECONDS, { ...SETTINGS, absorbEnergy: 4, robotCount: 1 });
     for (let frame = 0; frame < 10; frame++) stepKitTestEffects(FIXED_STEP_SECONDS, context);
+
     expect(getPartyMember(context.party, characterId).energy).toBe(before + 4);
   });
 });

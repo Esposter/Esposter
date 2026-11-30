@@ -15,6 +15,7 @@ describe(startKitHauntedNight, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     startKitHauntedNight(kitEffectState, CHARACTER_ID, { secondsRemaining: 20, stacks: 21 });
+
     expect(findKitStatus(kitEffectState.effects, CHARACTER_ID, HAUNTED_NIGHT_STATUS_ID)?.secondsRemaining).toBe(20);
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTINGALE_SONG_STATUS_ID)).toBe(21);
     expect(findKitStatus(kitEffectState.effects, CHARACTER_ID, NIGHTINGALE_SONG_STATUS_ID)?.secondsRemaining).toBe(20);
@@ -26,6 +27,7 @@ describe(startKitHauntedNight, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     startKitHauntedNight(kitEffectState, CHARACTER_ID, { secondsRemaining: 20, stacks: 21 });
     startKitHauntedNight(kitEffectState, CHARACTER_ID, { secondsRemaining: 15, stacks: 21 });
+
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTINGALE_SONG_STATUS_ID)).toBe(42);
     expect(findKitStatus(kitEffectState.effects, CHARACTER_ID, HAUNTED_NIGHT_STATUS_ID)?.secondsRemaining).toBe(15);
     expect(findKitStatus(kitEffectState.effects, CHARACTER_ID, NIGHTINGALE_SONG_STATUS_ID)?.secondsRemaining).toBe(15);
@@ -37,6 +39,7 @@ describe(startKitHauntedNight, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     startKitHauntedNight(kitEffectState, OTHER_CHARACTER_ID, { secondsRemaining: 20, stacks: 21 });
     startKitHauntedNight(kitEffectState, CHARACTER_ID, { secondsRemaining: 20, stacks: 21 });
+
     expect(countKitResource(kitEffectState.effects, OTHER_CHARACTER_ID, NIGHTINGALE_SONG_STATUS_ID)).toBe(21);
     expect(findKitStatus(kitEffectState.effects, OTHER_CHARACTER_ID, HAUNTED_NIGHT_STATUS_ID)?.secondsRemaining).toBe(
       20,

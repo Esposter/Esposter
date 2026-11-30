@@ -27,6 +27,7 @@ describe(stepKitSummon, () => {
 
   test("marks each hit a summon lands as a gadget's", () => {
     expect.hasAssertions();
+
     const summon: KitSummon = {
       body: { facing: 0, height: 0, position: { x: 0, z: 0 } },
       combatant: COMBATANT,
@@ -45,6 +46,7 @@ describe(stepKitSummon, () => {
 
   test("lands a hit at its cast in its first step, and only then", () => {
     expect.hasAssertions();
+
     const summon: KitSummon = {
       body: createKitBody({ x: 0, z: 0 }),
       combatant: COMBATANT,
@@ -65,6 +67,7 @@ describe(stepKitSummon, () => {
 
   test("lands a following summon's hits from where the body on the field stands on each step", () => {
     expect.hasAssertions();
+
     const summon: KitSummon = {
       body: createKitBody({ x: 0, z: 0 }),
       combatant: COMBATANT,
@@ -91,6 +94,7 @@ describe(stepKitSummon, () => {
 
   test("lands a hit whose hitmark is the cast on the first step only", () => {
     expect.hasAssertions();
+
     const summon: KitSummon = {
       body: createKitBody({ x: 0, z: 0 }),
       combatant: COMBATANT,

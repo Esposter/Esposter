@@ -9,6 +9,7 @@ import { describe, expect, test } from "vitest";
 describe(toEnemyWikiPageTitles, () => {
   test("the drops modules, the drops template and every kind's English name, a boss's among them, are the pages to read", () => {
     expect.hasAssertions();
+
     const englishTextMap = new Map([
       ["1", "Hilichurls"],
       ["2", "Hilichurl Fighter"],

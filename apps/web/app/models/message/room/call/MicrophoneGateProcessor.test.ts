@@ -39,6 +39,7 @@ describe(MicrophoneGateProcessor, () => {
 
   test("a block above the voice-activity threshold is written at the microphone volume, boost included", () => {
     expect.hasAssertions();
+
     const processor = new MicrophoneGateProcessor();
     postSettings(processor, { ...settings, microphoneVolumePercentage: 150 });
 
@@ -47,6 +48,7 @@ describe(MicrophoneGateProcessor, () => {
 
   test("a block below the voice-activity threshold is written as silence", () => {
     expect.hasAssertions();
+
     const processor = new MicrophoneGateProcessor();
     postSettings(processor, settings);
 
@@ -55,16 +57,20 @@ describe(MicrophoneGateProcessor, () => {
 
   test("a push-to-talk gate writes a loud block only while its key is held", () => {
     expect.hasAssertions();
+
     const processor = new MicrophoneGateProcessor();
     postSettings(processor, { ...settings, isPushToTalk: true });
+
     expect(processBlock(processor, loudSample)).toStrictEqual(new Float32Array(renderQuantum));
 
     postSettings(processor, { ...settings, isPushToTalk: true, isPushToTalkKeyHeld: true });
+
     expect(processBlock(processor, loudSample)).toStrictEqual(new Float32Array(renderQuantum).fill(loudSample));
   });
 
   test("nothing is written before the page's settings arrive, so no unfiltered audio can pass", () => {
     expect.hasAssertions();
+
     const processor = new MicrophoneGateProcessor();
 
     expect(processBlock(processor, loudSample)).toStrictEqual(new Float32Array(renderQuantum));

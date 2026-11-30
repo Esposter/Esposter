@@ -50,12 +50,14 @@ const createParticipants = (
     roomId: participantRoomId,
   },
 ];
+
 describe(useDirectMessageStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const roomId = v7();
   const first = createUser({ name: "a" });
   const second = createUser({ name: "b" });
   const third = createUser({ name: "c" });
+
   beforeEach(() => {
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
     // A join or a removal re-reads the room's member totals too, which no test here judges

@@ -64,6 +64,7 @@ describe(handleQueueBatch, () => {
     await handleQueueBatch(createBatch(messages, queueName), environment);
 
     expect(handlerSpy).toHaveBeenCalledTimes(2);
+
     for (const message of messages) {
       expect(message.ack).toHaveBeenCalledExactlyOnceWith();
       expect(message.retry).not.toHaveBeenCalled();
@@ -109,9 +110,11 @@ describe(handleQueueBatch, () => {
 
     expect(handlerSpy).not.toHaveBeenCalled();
     expect(QueueJobMessagesMap.get(QueueJob.DeleteAccount)).toStrictEqual([{ attempt: 1, userId }]);
+
     const quarantined = await getBucket(StorageBucket.UserAssets).get(
       `${QUARANTINE_PREFIX}${deleteAccountQueueName}/${poisonMessage.id}.json`,
     );
+
     await expect(quarantined?.text()).resolves.toBe(JSON.stringify(poisonBody));
     expect(poisonMessage.ack).toHaveBeenCalledExactlyOnceWith();
     expect(transientMessage.ack).toHaveBeenCalledExactlyOnceWith();

@@ -44,6 +44,7 @@ describe(chunkBlobNamesByMessageSize, () => {
     const chunks = chunkBlobNamesByMessageSize(blobNames);
 
     expect(chunks).toStrictEqual([[multiByteBlobName], [multiByteBlobName]]);
+
     expectChunksWithinByteBudget(chunks);
   });
 
@@ -54,6 +55,7 @@ describe(chunkBlobNamesByMessageSize, () => {
     const chunks = chunkBlobNamesByMessageSize(blobNames);
 
     expect(chunks).toStrictEqual([[escapedBlobName], [escapedBlobName]]);
+
     expectChunksWithinByteBudget(chunks);
   });
 

@@ -8,6 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(startKitCooldown, () => {
   test("starts a cooldown unless one is still running, and again once it has run out, before the step drops it", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const start = (): boolean => startKitCooldown(kitEffectState, TRAVELER_CHARACTER_ID, "", 1);
 

@@ -5,7 +5,9 @@ import { describe, expect, test } from "vitest";
 describe(buildMapPointSlices, () => {
   test("keys each region's places by dataset and region, and reports each region in order", () => {
     expect.hasAssertions();
+
     const place = { id: "chest-1", kind: "Common", position: { x: 11.5, z: -22.25 } };
+
     expect(
       buildMapPointSlices(
         GameDataset.Chests,

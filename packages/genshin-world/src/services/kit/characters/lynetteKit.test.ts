@@ -38,6 +38,7 @@ describe(createLynetteKitBehaviour, () => {
 
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...LYNETTE_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...LYNETTE_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -46,6 +47,7 @@ describe(createLynetteKitBehaviour, () => {
       ...LYNETTE_KIT.highPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
       ...LYNETTE_KIT.elementalSkill.hits.map(({ talentMultiplier }) => talentMultiplier),
     ];
+
     expect(multipliers).toStrictEqual([
       0.430817, 0.376121, 0.27864, 0.215929, 0.631541, 0.44204, 0.61404, 0.639324, 1.278377, 1.596762, 2.68,
     ]);
@@ -68,7 +70,9 @@ describe(createLynetteKitBehaviour, () => {
 
   test("magic trick: astonishing shift's bogglecat box ticks every 59 frames from 122", () => {
     expect.hasAssertions();
+
     const field = castBurst().effects.find((effect): effect is KitField => effect.kind === "field");
+
     expect({ nextTickSeconds: field?.nextTickSeconds, tickIntervalSeconds: field?.tickIntervalSeconds }).toStrictEqual({
       nextTickSeconds: 122 / 60,
       tickIntervalSeconds: 59 / 60,

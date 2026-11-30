@@ -44,6 +44,7 @@ describe(sanitizeHtml, () => {
         expect(element.attrs.every(({ name }) => ALLOWED_ATTRIBUTE_NAMES.has(name))).toBe(true);
         expect(element.attrs.some(({ value }) => /javascript:|vbscript:/iu.test(value))).toBe(false);
       }
+
       expect(sanitizeHtml(output)).toBe(output);
     },
   );

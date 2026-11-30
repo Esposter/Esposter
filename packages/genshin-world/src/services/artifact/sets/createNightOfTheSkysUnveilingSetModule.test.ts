@@ -43,6 +43,7 @@ const createWearer = (characterId = TRAVELER_CHARACTER_ID) =>
       ),
     ]),
   );
+
 describe(createNightOfTheSkysUnveilingSetModule, () => {
   const FOURTH_CHARACTER_ID = 4;
   // A Moonsign character's kit, which counts toward the team's Moonsign level
@@ -77,12 +78,15 @@ describe(createNightOfTheSkysUnveilingSetModule, () => {
     );
 
     trigger(other, [LunarReactionType.LunarCharged]);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.CriticalRate)).toStrictEqual([expect.closeTo(0.15)]);
 
     stepKitSeconds(context, 3);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.CriticalRate)).toStrictEqual([expect.closeTo(0.15)]);
 
     stepKitSeconds(context, 1);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.CriticalRate)).toStrictEqual([]);
   });
 
@@ -128,6 +132,7 @@ describe(createNightOfTheSkysUnveilingSetModule, () => {
     expect(teamReactionDamageBonus(other, TransformativeReactionType.Overloaded)).toBe(0);
 
     stepKitSeconds(context, 4);
+
     expect(teamReactionDamageBonus(other, LunarReactionType.LunarBloom)).toBe(0);
   });
 
@@ -162,6 +167,7 @@ describe(createNightOfTheSkysUnveilingSetModule, () => {
       kitEffectState,
       party: createParty([TRAVELER_CHARACTER_ID, THIRD_CHARACTER_ID]),
     });
+
     expect(
       getDeployedReactionBonuses(
         { combatant: firstWearer, element: undefined, enemy, reactionType: LunarReactionType.LunarBloom },

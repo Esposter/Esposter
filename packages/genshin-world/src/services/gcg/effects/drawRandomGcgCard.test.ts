@@ -32,6 +32,7 @@ describe(drawRandomGcgCard, () => {
 
   test("should draw a random card of the kind from the draw pile into the hand, and take it out of the pile", () => {
     expect.hasAssertions();
+
     const side = createSide(
       [
         createCard(ARTIFACT_ID, GcgCardKind.Artifact),
@@ -50,6 +51,7 @@ describe(drawRandomGcgCard, () => {
 
   test("should draw no card when the draw pile holds none of the kind", () => {
     expect.hasAssertions();
+
     const side = createSide([createCard(ACTION_ID, GcgCardKind.Event)], [ACTION_ID]);
     drawRandomGcgCard(side, GcgCardKind.Artifact, () => 0, HAND_CARD_LIMIT);
 
@@ -58,6 +60,7 @@ describe(drawRandomGcgCard, () => {
 
   test("should draw only a card the filter accepts", () => {
     expect.hasAssertions();
+
     const side = createSide(
       [createCard(ARTIFACT_ID, GcgCardKind.Artifact), createCard(OTHER_ARTIFACT_ID, GcgCardKind.Artifact)],
       [ARTIFACT_ID, OTHER_ARTIFACT_ID],

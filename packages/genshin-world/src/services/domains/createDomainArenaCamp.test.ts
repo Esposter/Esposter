@@ -12,6 +12,7 @@ describe(createDomainArenaCamp, () => {
       { count: 1, name: "" },
     ];
     const camp = createDomainArenaCamp("starfell-valley", "domain-13-1-0", { x: 0, z: 0 }, wave, 60, () => 0);
+
     expect(
       camp.members.map(({ enemyKindId, id, level: memberLevel }) => ({ enemyKindId, id, level: memberLevel })),
     ).toStrictEqual(
@@ -34,6 +35,7 @@ describe(createDomainArenaCamp, () => {
       60,
       () => 0,
     );
+
     expect(camp.members.map(({ enemyKindId }) => enemyKindId)).toStrictEqual([EnemyKindId.StormterrorDvalin]);
   });
 });

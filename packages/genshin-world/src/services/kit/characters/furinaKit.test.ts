@@ -57,6 +57,7 @@ describe(createFurinaKitBehaviour, () => {
 
   test("the charged attack turns her to Pneuma, handing Salon Solitaire's members to the Singer", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createFurinaCombatant());
     const { kitEffectState } = context;
     FURINA_KIT.elementalSkill.onStart?.(context);
@@ -72,6 +73,7 @@ describe(createFurinaKitBehaviour, () => {
 
   test("a Salon member's attack drains each member above half HP and strikes a tenth harder for each one drained", () => {
     expect.hasAssertions();
+
     const furina = createFurinaCombatant();
     const teammate = createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID });
     const lowTeammate = createFurinaCombatant({ characterId: LOW_TEAMMATE_CHARACTER_ID });
@@ -105,6 +107,7 @@ describe(createFurinaKitBehaviour, () => {
 
   test("the Salon drains no one and strikes nothing with no enemy in reach", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createFurinaCombatant(), { enemyMap: new Map([["", createEnemyAt(100)]]) });
     FURINA_KIT.elementalSkill.onStart?.(context);
     stepFrames(300, context);
@@ -114,6 +117,7 @@ describe(createFurinaKitBehaviour, () => {
 
   test("the burst's Fanfare gains a point for each 1% of HP changed and gives every member its DMG Bonus, a change within the debounce landing as it closes", () => {
     expect.hasAssertions();
+
     const furina = createFurinaCombatant();
     const teammate = createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID });
     const context = createKitTestContext(furina, {
@@ -159,6 +163,7 @@ describe(createFurinaKitBehaviour, () => {
   // On the field is under four seconds old
   test("the Ascension 1 passive, Endless Waltz, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const furina = createFurinaCombatant({ ascension: 1 });
     const teammate = createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID });
     const party = createParty([FURINA_CHARACTER_ID, TEAMMATE_CHARACTER_ID]);
@@ -191,6 +196,7 @@ describe(createFurinaKitBehaviour, () => {
 
   test("the Ascension 1 passive, Endless Waltz, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const furina = createFurinaCombatant({ ascension: 0 });
     const teammate = createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID });
     const party = createParty([FURINA_CHARACTER_ID, TEAMMATE_CHARACTER_ID]);
@@ -223,6 +229,7 @@ describe(createFurinaKitBehaviour, () => {
 
   test("a strike that lands opens the Arkhe's hit as a normal attack, once within each Arkhe's cooldown", () => {
     expect.hasAssertions();
+
     const combatant = createFurinaCombatant();
     const context = createKitTestContext(combatant);
     const { kitEffectState } = context;

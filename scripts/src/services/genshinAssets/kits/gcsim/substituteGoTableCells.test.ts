@@ -54,6 +54,7 @@ describe("readGcsimCitedCandidates table cells", () => {
 
   test("a table cell read at the action's counter is cited by the line of its row", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("normalAttacks.1.hits.0.area"),
@@ -61,6 +62,7 @@ describe("readGcsimCitedCandidates table cells", () => {
         createCharacter(TABLE_GO),
         TALENT_GROUP_ID_MAP,
       ).get("normalAttacks.1.hits.0.area") ?? [];
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: "internal/characters/aino/attack.go", line: 5, source: KitSource.Gcsim },
@@ -71,6 +73,7 @@ describe("readGcsimCitedCandidates table cells", () => {
 
   test("the counter selects the row, so the first action's row is the one cited", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("normalAttacks.0.hits.0.area"),
@@ -78,6 +81,7 @@ describe("readGcsimCitedCandidates table cells", () => {
         createCharacter(TABLE_GO),
         TALENT_GROUP_ID_MAP,
       ).get("normalAttacks.0.hits.0.area") ?? [];
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: "internal/characters/aino/attack.go", line: 4, source: KitSource.Gcsim },
@@ -88,6 +92,7 @@ describe("readGcsimCitedCandidates table cells", () => {
 
   test("an index that is neither a literal nor the counter gives no area, so nothing is guessed", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("normalAttacks.1.hits.0.area"),
@@ -95,6 +100,7 @@ describe("readGcsimCitedCandidates table cells", () => {
         createCharacter(UNEVALUABLE_GO),
         TALENT_GROUP_ID_MAP,
       ).get("normalAttacks.1.hits.0.area") ?? [];
+
     expect(candidates).toStrictEqual([]);
   });
 });

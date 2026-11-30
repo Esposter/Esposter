@@ -133,6 +133,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 2 follows a normal attack's last hit with its Charged Attack's hit at the attack's hitmark, at a 20% chance", () => {
     expect.hasAssertions();
+
     const combatant = { ...createMonaCombatant(), constellationCount: 2 };
     const attack = takeOne(MONA_KIT.normalAttacks);
     const lastHit = takeOne(attack.hits.slice(-1));
@@ -147,6 +148,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 2 adds no follow-up at a roll of 20% or more, or on a hit that is not the attack's own last hit", () => {
     expect.hasAssertions();
+
     const combatant = { ...createMonaCombatant(), constellationCount: 2 };
     const attack = takeOne(MONA_KIT.normalAttacks);
     const chainIndex = MONA_KIT.normalAttacks.indexOf(attack);
@@ -164,6 +166,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 2 follows up at most once in 5 seconds, and again after them", () => {
     expect.hasAssertions();
+
     const combatant = { ...createMonaCombatant(), constellationCount: 2 };
     const attack = takeOne(MONA_KIT.normalAttacks);
     const chainIndex = MONA_KIT.normalAttacks.indexOf(attack);
@@ -179,6 +182,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 2 adds no follow-up below Constellation 2", () => {
     expect.hasAssertions();
+
     const attack = takeOne(MONA_KIT.normalAttacks);
 
     expect(
@@ -192,6 +196,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...MONA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(MONA_KIT.chargedAttack.hits).talentMultiplier,
@@ -199,6 +204,7 @@ describe(createMonaKitBehaviour, () => {
       takeOne(MONA_KIT.lowPlunge.hits).talentMultiplier,
       takeOne(MONA_KIT.highPlunge.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       expect.closeTo(0.376, 2),
       expect.closeTo(0.36, 2),
@@ -213,22 +219,26 @@ describe(createMonaKitBehaviour, () => {
 
   test("its Mirror Reflection lands four ticks and then its explosion, and ends with the explosion", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createMonaCombatant(), { kitEffectState });
     MONA_KIT.elementalSkill.onStart?.(context);
 
     // A single step past the explosion at 329 frames lands every hit of the summon, and the summon then ends
     const strikes = stepKitTestEffects(6, context);
+
     expect(strikes.map(({ hit }) => hit.talentMultiplier)).toStrictEqual([0.32, 0.32, 0.32, 0.32, 1.328]);
     expect(kitEffectState.effects).toStrictEqual([]);
   });
 
   test("ascension 4 adds 20% of its Energy Recharge to its Hydro DMG Bonus as its hits are priced", () => {
     expect.hasAssertions();
+
     const combatant = createMonaCombatant();
     const energyRecharge = combatant.attributes.attributeTotalMap[Attribute.EnergyRecharge];
     const party = createParty([MONA_CHARACTER_ID]);
     const pricedAsCharacter = getBuffedCombatant({ ...combatant, ascension: 4 }, [], party, new Map());
+
     expect(pricedAsCharacter.attributes.attributeTotalMap[Attribute.HydroDamageBonus]).toBeCloseTo(
       0.2 * energyRecharge,
       5,
@@ -239,16 +249,20 @@ describe(createMonaKitBehaviour, () => {
   test("ascension 1 casts a phantom for every 2 seconds of sprint, which explodes at half of Mirror Reflection's", () => {
     expect.hasAssertions();
     expect(createSprintedContext(0).kitEffectState.effects).toStrictEqual([]);
+
     const context = createSprintedContext(1);
+
     expect(context.kitEffectState.effects.map(({ kind }) => kind)).toStrictEqual(["summon"]);
 
     // The phantom's explosion lands once its 2 seconds run out, at 0.5 of the explosion's multiplier of 1.328
     const strikes = stepKitTestEffects(2, context);
+
     expect(strikes.map(({ hit }) => hit.talentMultiplier)).toStrictEqual([expect.closeTo(0.664, 3)]);
   });
 
   test("holds each enemy its Stellaris Phantasm strikes in a bubble, with no Omen on it until the bubble bursts", () => {
     expect.hasAssertions();
+
     const combatant = createMonaCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const enemy = createSturdyEnemy();
@@ -260,6 +274,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("bursts its bubble on a hit with poise damage, the Omen running from the burst and the explosion on that enemy alone", () => {
     expect.hasAssertions();
+
     const combatant = createMonaCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const enemy = createSturdyEnemy();
@@ -271,7 +286,9 @@ describe(createMonaKitBehaviour, () => {
 
     // The Omen's 4 seconds and 42% DMG taken, from the burst at index 3 and 9 of the burst group
     expect(enemy.statuses).toStrictEqual([{ damageTakenBonus: 0.42, id: OMEN_STATUS_ID, secondsRemaining: 4 }]);
+
     const strikes = stepKitTestEffects(0.5, createKitTestContext(combatant, { kitEffectState }));
+
     expect(strikes.map(({ target }) => target)).toStrictEqual([enemy]);
     expect(strikes.map(({ hit }) => hit.talentMultiplier)).toStrictEqual([expect.closeTo(4.424, 3)]);
     expect(kitEffectState.effects).toStrictEqual([]);
@@ -279,6 +296,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("bursts its bubble when its 8 seconds run out, and the Omen runs from then", () => {
     expect.hasAssertions();
+
     const combatant = createMonaCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const enemy = createSturdyEnemy();
@@ -287,60 +305,83 @@ describe(createMonaKitBehaviour, () => {
 
     expect(stepKitTestEffects(7.9, context)).toStrictEqual([]);
     expect(enemy.statuses).toStrictEqual([]);
+
     const strikes = stepKitTestEffects(0.2, context);
+
     expect(strikes.map(({ target }) => target)).toStrictEqual([enemy]);
     expect(enemy.statuses.map(({ secondsRemaining }) => secondsRemaining)).toStrictEqual([4]);
   });
 
   test("constellation 6 adds 60% to her next charged attack for each second of sprint, up to three seconds", () => {
     expect.hasAssertions();
+
     const { getBonus, sprintFor } = createConstellation6Fixture();
     sprintFor(1.5);
+
     expect(getBonus(AttackTag.ChargedAttack)).toBeCloseTo(0.6);
+
     sprintFor(2);
+
     expect(getBonus(AttackTag.ChargedAttack)).toBeCloseTo(1.8);
+
     sprintFor(2);
+
     expect(getBonus(AttackTag.ChargedAttack)).toBeCloseTo(1.8);
   });
 
   test("constellation 6's bonus lasts eight seconds from its last stack", () => {
     expect.hasAssertions();
+
     const { getBonus, sprintFor, waitFor } = createConstellation6Fixture();
     sprintFor(1.5);
     waitFor(6);
+
     expect(getBonus(AttackTag.ChargedAttack)).toBeCloseTo(0.6);
+
     waitFor(2);
+
     expect(getBonus(AttackTag.ChargedAttack)).toBe(0);
   });
 
   test("constellation 6's charged attack resets the stacks once it has struck", () => {
     expect.hasAssertions();
+
     const { getBonus, landChargedAttack, sprintFor } = createConstellation6Fixture();
     sprintFor(2.5);
+
     expect(getBonus(AttackTag.ChargedAttack)).toBeCloseTo(1.2);
+
     landChargedAttack();
+
     expect(getBonus(AttackTag.ChargedAttack)).toBe(0);
   });
 
   test("constellation 6 adds nothing to a normal attack, and a new sprint keeps the stacks the bonus still holds", () => {
     expect.hasAssertions();
+
     const { getBonus, sprintFor, waitFor } = createConstellation6Fixture();
     sprintFor(2.5);
+
     expect(getBonus(AttackTag.NormalAttack)).toBe(0);
+
     waitFor(0.5);
     sprintFor(0.5);
+
     expect(getBonus(AttackTag.ChargedAttack)).toBeCloseTo(1.2);
   });
 
   test("constellation 5 adds nothing to her charged attack after sprinting", () => {
     expect.hasAssertions();
+
     const { getBonus, sprintFor } = createConstellation6Fixture(5);
     sprintFor(2);
+
     expect(getBonus(AttackTag.ChargedAttack)).toBe(0);
   });
 
   test("constellation 1 gives a party member's Electro-Charged, Vaporize, Lunar-Charged and Lunar-Crystallize 15% DMG for 8 seconds after it hits an Omen", () => {
     expect.hasAssertions();
+
     const mona = { ...createMonaCombatant(), constellationCount: 1 };
     const other = createOther();
     const context = createTeamContext(mona, other);
@@ -373,6 +414,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 1 adds nothing below Constellation 1, or from a hit on an enemy without an Omen", () => {
     expect.hasAssertions();
+
     const other = createOther();
     const readAfterHit = (constellationCount: number, enemy: Enemy) => {
       const mona = { ...createMonaCombatant(), constellationCount };
@@ -393,6 +435,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 1's bonus is multiplied by 160% for a member off the field while Mona is Hexerei with a second Hexerei member", () => {
     expect.hasAssertions();
+
     const mona = { ...createMonaCombatant(), constellationCount: 1 };
     const readWithActive = (active: Combatant, teamMemberId: number) => {
       const other = createOther(teamMemberId);
@@ -414,6 +457,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 1 gives a party member's Hydro Swirl 15% DMG for 8 seconds after it hits an Omen, and no other Swirl", () => {
     expect.hasAssertions();
+
     const mona = { ...createMonaCombatant(), constellationCount: 1 };
     const other = createOther();
     const context = createTeamContext(mona, other);
@@ -439,6 +483,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 4 gives 15% CRIT Rate to a party member's strike on an enemy under an Omen, and nothing below it or on another enemy", () => {
     expect.hasAssertions();
+
     const party = createParty([MONA_CHARACTER_ID, OTHER_CHARACTER_ID]);
     const other = createOther();
     const hit = takeOne(MONA_KIT.elementalBurst.hits);
@@ -461,6 +506,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 4 gives 15% CRIT Rate to a Lunar-Charged or Lunar-Crystallize reaction on an enemy under an Omen, and nothing below it or on another enemy", () => {
     expect.hasAssertions();
+
     const other = createOther();
     const context = createKitTestContext(other, { party: createParty([MONA_CHARACTER_ID, OTHER_CHARACTER_ID]) });
     const readRate = (constellationCount: number, enemy: Enemy, reactionType: ReactionType) =>
@@ -481,6 +527,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 4 gives 15% CRIT DMG to a Hexerei member's Lunar-Charged reaction on an Omen while the team is Hexerei", () => {
     expect.hasAssertions();
+
     const mona = { ...createMonaCombatant(), constellationCount: 4 };
     const omened = createOmenedEnemy();
     const context = createKitTestContext(mona, { party: createParty([MONA_CHARACTER_ID, HEXEREI_CHARACTER_ID]) });
@@ -499,6 +546,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 4 counts a bubble holding the enemy as an Omen, for Mona's own strikes too", () => {
     expect.hasAssertions();
+
     const mona = { ...createMonaCombatant(), constellationCount: 4 };
     const party = createParty([MONA_CHARACTER_ID]);
     const hit = takeOne(MONA_KIT.elementalBurst.hits);
@@ -516,6 +564,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 4 gives 15% CRIT DMG to a Hexerei strike on an Omen while Mona is Hexerei with a second Hexerei member", () => {
     expect.hasAssertions();
+
     const mona = { ...createMonaCombatant(), constellationCount: 4 };
     const hexerei = createOther(HEXEREI_CHARACTER_ID);
     const hit = takeOne(MONA_KIT.elementalBurst.hits);
@@ -537,6 +586,7 @@ describe(createMonaKitBehaviour, () => {
 
   test("constellation 4 gives no CRIT DMG to a Hexerei strike while a second Hexerei character is owned but not deployed", () => {
     expect.hasAssertions();
+
     const mona = { ...createMonaCombatant(), constellationCount: 4 };
     const party = createParty([MONA_CHARACTER_ID, OTHER_CHARACTER_ID]);
     party.characterIdMemberMap.set(HEXEREI_CHARACTER_ID, createPartyMember());

@@ -18,6 +18,7 @@ import { assert, describe, expect, test } from "vitest";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
+
 describe(createAdventurerSetModule, () => {
   const adventurerSetData = statTables.artifactSetDataMap.get(ADVENTURER_ARTIFACT_SET_ID);
   assert.exists(adventurerSetData);

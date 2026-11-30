@@ -42,7 +42,9 @@ describe("hudScreen", () => {
     });
 
     await expect.element(page.elementLocator(stickGroup)).toHaveStyle({ opacity: "1" });
+
     const { width, x } = stickGroup.getBoundingClientRect();
+
     expect(x + width / 2).toBeCloseTo(landingX, 0);
 
     await cdp().send("Input.dispatchMouseEvent", {
@@ -74,8 +76,10 @@ describe("hudScreen", () => {
     });
 
     await expect.element(page.elementLocator(stickGroup)).toHaveStyle({ opacity: "1" });
+
     const [backSize = 0] = props.interfaceRects[HudInterfaceRectName.MoveJoystickGroup].size;
     const { width, x } = stickGroup.getBoundingClientRect();
+
     expect(x + width / 2).toBeCloseTo(TOUCH_STICK_CLEARANCE_X * (width / backSize), 0);
 
     await cdp().send("Input.dispatchMouseEvent", {

@@ -42,6 +42,7 @@ describe("pdfViewerSidebar", () => {
       },
     );
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     localStorage.clear();
@@ -54,6 +55,7 @@ describe("pdfViewerSidebar", () => {
       expect.hasAssertions();
 
       const component = mountSidebar([]);
+
       expect(component.text()).toContain("This PDF has no outline");
 
       await chooseTab(component, "Thumbnails");

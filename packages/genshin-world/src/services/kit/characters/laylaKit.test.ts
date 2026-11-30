@@ -138,6 +138,7 @@ describe(createLaylaKitBehaviour, () => {
 
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...LAYLA_KIT.normalAttacks.map(({ hits }) => hits[0]?.talentMultiplier),
       ...LAYLA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -146,6 +147,7 @@ describe(createLaylaKitBehaviour, () => {
       LAYLA_KIT.highPlunge.hits[0]?.talentMultiplier,
       LAYLA_KIT.elementalSkill.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.512173, 0.484834, 0.729736, 0.4773, 0.52546, 0.639324, 1.278377, 1.596762, 0.128,
     ]);
@@ -168,9 +170,11 @@ describe(createLaylaKitBehaviour, () => {
 
   test("nights of Formal Focus sets a shield of its flat share and its Max HP share for 12 seconds", () => {
     expect.hasAssertions();
+
     const shield = castAction(LAYLA_KIT.elementalSkill).effects.find(
       (effect): effect is KitShield => effect.kind === "shield",
     );
+
     expect({ health: shield?.health, secondsRemaining: shield?.secondsRemaining }).toStrictEqual({
       health: 1040.007 + 0.108 * MAX_HEALTH,
       secondsRemaining: 12,
@@ -179,6 +183,7 @@ describe(createLaylaKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     LAYLA_KIT.elementalSkill.onStart?.(
       createKitTestContext({ ...createLaylaCombatant(), constellationCount: 1 }, { kitEffectState }),
@@ -193,6 +198,7 @@ describe(createLaylaKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     LAYLA_KIT.elementalSkill.onStart?.(
       createKitTestContext({ ...createLaylaCombatant(), constellationCount: 0 }, { kitEffectState }),
@@ -207,9 +213,11 @@ describe(createLaylaKitBehaviour, () => {
 
   test("starlight Slug's field ticks first at 36 frames and every 90 frames after, for 12 seconds", () => {
     expect.hasAssertions();
+
     const field = castAction(LAYLA_KIT.elementalBurst).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
+
     expect({
       nextTickFrames: Math.round((field?.nextTickSeconds ?? 0) * 60),
       radius: field?.radius,
@@ -219,36 +227,48 @@ describe(createLaylaKitBehaviour, () => {
 
   test("the shield's tick adds a Night Star every 1.5 seconds while the shield lasts", () => {
     expect.hasAssertions();
+
     const context = createLaylaContext();
     LAYLA_KIT.elementalSkill.onStart?.(context);
 
     stepKitSeconds(context, 1.6);
+
     expect(countNightStars(context.kitEffectState)).toBe(1);
+
     stepKitSeconds(context, 1.5);
+
     expect(countNightStars(context.kitEffectState)).toBe(2);
   });
 
   test("the Night Stars clear when the shield runs out, and no tick adds one after", () => {
     expect.hasAssertions();
+
     // The enemy lets the four stars the tick builds fire, so the stars left after they do build again on the restarted
     // Tick
     const context = createLaylaContext({ effects: [] }, {}, [createEnemyAt(3, 0)]);
     LAYLA_KIT.elementalSkill.onStart?.(context);
 
     stepKitSecondsSendingExpiries(context, 11.5);
+
     expect(countNightStars(context.kitEffectState)).toBe(2);
+
     stepKitSecondsSendingExpiries(context, 1.5);
+
     expect(countNightStars(context.kitEffectState)).toBe(0);
+
     stepKitSecondsSendingExpiries(context, 3);
+
     expect(countNightStars(context.kitEffectState)).toBe(0);
   });
 
   test("the Night Stars outlast the shield while Shooting Stars wait for an enemy", () => {
     expect.hasAssertions();
+
     const context = createLaylaContext();
     LAYLA_KIT.elementalSkill.onStart?.(context);
 
     stepKitSeconds(context, 13);
+
     expect({
       isShooting: checkIsKitStatusActive(context.kitEffectState.effects, LAYLA_CHARACTER_ID, LAYLA_SHOOTING_STARS_ID),
       nightStars: countNightStars(context.kitEffectState),
@@ -257,18 +277,22 @@ describe(createLaylaKitBehaviour, () => {
 
   test("a skill used while the shield lasts adds two Night Stars, and none without a shield", () => {
     expect.hasAssertions();
+
     const unshielded = createLaylaContext();
     sendSkillUsed(unshielded);
+
     expect(countNightStars(unshielded.kitEffectState)).toBe(0);
 
     const shielded = createLaylaContext();
     LAYLA_KIT.elementalSkill.onStart?.(shielded);
     sendSkillUsed(shielded);
+
     expect(countNightStars(shielded.kitEffectState)).toBe(2);
   });
 
   test("starlight Slug's first enemy hit in each tick adds a Night Star while the shield lasts", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(0, 0);
     const context = createLaylaContext({ effects: [] }, {}, [enemy]);
     LAYLA_KIT.elementalSkill.onStart?.(context);
@@ -285,15 +309,18 @@ describe(createLaylaKitBehaviour, () => {
       strike?.onStrike?.(context, { body: context.body, combatant: starlightSlug.combatant, hit: strike }, enemy);
     strikeEnemy();
     strikeEnemy();
+
     expect(countNightStars(context.kitEffectState)).toBe(1);
   });
 
   test("four Night Stars fire four Shooting Stars at gcsim's spacing, each travelling the frames its stars allow", () => {
     expect.hasAssertions();
+
     const context = createLaylaContext({ effects: [] }, {}, [createEnemyAt(3, 0)]);
     castSkillTwice(context);
 
     const casts = stepRecordingCasts(context, 130);
+
     expect({
       frames: casts.map(({ frame }) => frame),
       travelFrames: casts.map(({ hit }) => Math.round(hit.hitmarkSeconds * 60)),
@@ -306,11 +333,13 @@ describe(createLaylaKitBehaviour, () => {
 
   test("each Shooting Star flies at the nearest enemy within 10 metres", () => {
     expect.hasAssertions();
+
     const near = createEnemyAt(3, 0);
     const context = createLaylaContext({ effects: [] }, {}, [near, createEnemyAt(6, 0), createEnemyAt(12, 0)]);
     castSkillTwice(context);
 
     const casts = stepRecordingCasts(context, 130);
+
     expect(casts.map(({ summon }) => summon.body.position)).toStrictEqual([
       { x: 3, z: 0 },
       { x: 3, z: 0 },
@@ -321,6 +350,7 @@ describe(createLaylaKitBehaviour, () => {
 
   test("no Shooting Star fires until an enemy is within 10 metres, and the first waits half a second for it", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(12, 0);
     const context = createLaylaContext({ effects: [] }, {}, [enemy]);
     castSkillTwice(context);
@@ -328,43 +358,53 @@ describe(createLaylaKitBehaviour, () => {
     enemy.position = { x: 3, z: 0 };
 
     const [firstCast] = stepRecordingCasts(context, 60, 15);
+
     // The search finds the enemy at 0.3 seconds, and the first Shooting Star is cast 0.5 seconds on from there
     expect(firstCast?.frame).toBe(48);
   });
 
   test("a passive takes effect at its ascension phase: Ascension 4 adds 1.5% of her Max HP to each Shooting Star", () => {
     expect.hasAssertions();
+
     const { cast } = castFirstShootingStar({ ascension: 4 });
+
     expect(cast.hit.additiveBaseDamageBonus?.(cast.summon.combatant)).toBeCloseTo(0.015 * MAX_HEALTH);
   });
 
   test("does not take effect below its ascension phase: Ascension 3 adds nothing to a Shooting Star", () => {
     expect.hasAssertions();
+
     const { cast } = castFirstShootingStar({ ascension: 3 });
+
     expect(cast.hit.additiveBaseDamageBonus?.(cast.summon.combatant) ?? 0).toBe(0);
   });
 
   test("a passive takes effect at its constellation: Constellation 2 gives her 1 Energy on a Shooting Star's first hit", () => {
     expect.hasAssertions();
+
     const { cast, context, enemy } = castFirstShootingStar({ constellationCount: 2 });
     const { energy } = getPartyMember(context.party, LAYLA_CHARACTER_ID);
     const strike = () =>
       cast.hit.onStrike?.(context, { body: context.body, combatant: cast.summon.combatant, hit: cast.hit }, enemy);
     strike();
     strike();
+
     expect(getPartyMember(context.party, LAYLA_CHARACTER_ID).energy - energy).toBe(1);
   });
 
   test("does not take effect below its constellation: Constellation 1 gives no Energy on a Shooting Star's hit", () => {
     expect.hasAssertions();
+
     const { cast, context, enemy } = castFirstShootingStar({ constellationCount: 1 });
     const { energy } = getPartyMember(context.party, LAYLA_CHARACTER_ID);
     cast.hit.onStrike?.(context, { body: context.body, combatant: cast.summon.combatant, hit: cast.hit }, enemy);
+
     expect(getPartyMember(context.party, LAYLA_CHARACTER_ID).energy - energy).toBe(0);
   });
 
   test("starlight Slug's damage is priced from the Max HP of the striker it hits, with its buffs on", () => {
     expect.hasAssertions();
+
     const kitEffectState = castAction(LAYLA_KIT.elementalBurst);
     const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
     field?.onTick(createKitTestContext(createLaylaCombatant(), { kitEffectState }), 0);
@@ -383,6 +423,7 @@ describe(createLaylaKitBehaviour, () => {
 
   test("the first Shooting Star gives each deployed member Dawn Star for 3 seconds", () => {
     expect.hasAssertions();
+
     const context = createLaylaContext(
       { effects: [] },
       { constellationCount: 4 },
@@ -393,6 +434,7 @@ describe(createLaylaKitBehaviour, () => {
 
     // The first Shooting Star is cast on the 36th frame, the frame it gives Dawn Star on, before any step runs it down
     const casts = stepRecordingCasts(context, 36);
+
     expect({
       castFrames: casts.map(({ frame }) => frame),
       dawnStars: findDawnStars(context.kitEffectState).map(({ characterId, secondsRemaining }) => ({
@@ -410,6 +452,7 @@ describe(createLaylaKitBehaviour, () => {
 
   test("dawn Star adds 5 percent of Layla's Max HP to a holder's Normal Attack until it lands, then ends 0.05 seconds later", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(3, 0);
     const context = createLaylaContext({ effects: [] }, { constellationCount: 4 }, [enemy]);
     const holder = context.activeCombatant;
@@ -434,8 +477,11 @@ describe(createLaylaKitBehaviour, () => {
     );
     // The removal is scheduled 0.05 seconds on from the hit, so it has not run at 0.04 seconds and has at 0.05
     stepKitSeconds(context, 0.04);
+
     expect(findDawnStars(context.kitEffectState)).toHaveLength(1);
+
     stepKitSeconds(context, 0.01);
+
     expect(findDawnStars(context.kitEffectState)).toStrictEqual([]);
   });
 });

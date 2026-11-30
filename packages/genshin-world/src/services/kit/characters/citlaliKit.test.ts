@@ -127,14 +127,20 @@ describe(createCitlaliKitBehaviour, () => {
 
   test("the skill's press enters the Nightsoul Blessing with its points plus 24, which last twenty seconds", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCitlaliCombatant());
     CITLALI_KIT.elementalSkill.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, CITLALI_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(24);
+
     stepKitSeconds(context, 19.5);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, CITLALI_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       true,
     );
+
     stepKitSeconds(context, 0.6);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, CITLALI_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       false,
     );
@@ -142,13 +148,16 @@ describe(createCitlaliKitBehaviour, () => {
 
   test("the burst gains 24 Nightsoul points", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCitlaliCombatant());
     CITLALI_KIT.elementalBurst.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, CITLALI_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(24);
   });
 
   test("the burst's 24 points raise a Nightsoul generation event, which the team's fields hear", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCitlaliCombatant());
     const heard: KitEvent[] = [];
     castKitField(
@@ -166,6 +175,7 @@ describe(createCitlaliKitBehaviour, () => {
       },
     );
     CITLALI_KIT.elementalBurst.onStart?.(context);
+
     expect(heard).toStrictEqual([
       { characterId: CITLALI_CHARACTER_ID, kind: KitEventKind.NightsoulPointsGained, points: 24 },
     ]);
@@ -173,31 +183,41 @@ describe(createCitlaliKitBehaviour, () => {
 
   test("opal Fire takes effect at 50 points in the Blessing, not below: the skill's 24 and a burst's 24 leave it off, and the next burst starts it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCitlaliCombatant());
     CITLALI_KIT.elementalSkill.onStart?.(context);
     CITLALI_KIT.elementalBurst.onStart?.(context);
     stepFrames(context, 60);
+
     expect(countPoints(context)).toBe(48);
+
     CITLALI_KIT.elementalBurst.onStart?.(context);
     stepFrames(context, 60);
+
     expect(countPoints(context)).toBeCloseTo(64);
   });
 
   test("opal Fire takes no effect outside the Blessing: points past 50 from bursts alone start no Itzpapa strike", () => {
     expect.hasAssertions();
+
     const enemy = createSturdyEnemy(3);
     const context = createKitTestContext(createCitlaliCombatant(), { enemyMap: new Map([["0", enemy]]), enemyTables });
     for (let burst = 0; burst < 3; burst++) CITLALI_KIT.elementalBurst.onStart?.(context);
     stepFrames(context, 118);
+
     expect(enemy.health).toBe(ENEMY_HEALTH);
   });
 
   test("opal Fire drains eight points a second and ends once none is left, while the Blessing lasts on", () => {
     expect.hasAssertions();
+
     const context = createOpalFireContext([]);
     stepFrames(context, 60);
+
     expect(countPoints(context)).toBeCloseTo(64);
+
     stepFrames(context, 540);
+
     expect(countPoints(context)).toBe(0);
     expect(checkHasKitStatus(context.kitEffectState.effects, CITLALI_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       true,
@@ -206,33 +226,47 @@ describe(createCitlaliKitBehaviour, () => {
 
   test("itzpapa's Frostfall Storm strikes the enemies within 6 metres every 59 frames, the first 59 frames after Opal Fire takes effect", () => {
     expect.hasAssertions();
+
     const near = createSturdyEnemy(3);
     const far = createSturdyEnemy(8);
     const context = createOpalFireContext([near, far]);
     stepFrames(context, 58);
+
     expect(near.health).toBe(ENEMY_HEALTH);
+
     stepFrames(context, 1);
     const afterFirstStorm = near.health;
+
     expect(afterFirstStorm).toBeLessThan(ENEMY_HEALTH);
     expect(far.health).toBe(ENEMY_HEALTH);
+
     stepFrames(context, 58);
+
     expect(near.health).toBe(afterFirstStorm);
+
     stepFrames(context, 1);
+
     expect(near.health).toBeLessThan(afterFirstStorm);
   });
 
   test("frostfall Storm's damage lands on every hit, but its Cryo gauge applies only on the first of two hits within its 1.5-second cooldown", () => {
     expect.hasAssertions();
+
     const enemy = createSturdyEnemy(3);
     const context = createOpalFireContext([enemy]);
     stepFrames(context, 59);
+
     expect(enemy.elementalState.auras.has(AuraType.Cryo)).toBe(true);
+
     enemy.elementalState.auras.delete(AuraType.Cryo);
     const afterFirstStorm = enemy.health;
     stepFrames(context, 59);
+
     expect(enemy.health).toBeLessThan(afterFirstStorm);
     expect(enemy.elementalState.auras.has(AuraType.Cryo)).toBe(false);
+
     stepFrames(context, 59);
+
     expect(enemy.elementalState.auras.has(AuraType.Cryo)).toBe(true);
   });
 });

@@ -87,8 +87,11 @@ describe(exportWhiteboard, () => {
     // The rasterizer is given the SVG the SVG export writes, at the size of the export's bounds
     const [svgBlob] = vi.mocked(rasterizeSvg).mock.lastCall ?? [];
     assert.instanceOf(svgBlob, Blob);
+
     await expect(svgBlob.text()).resolves.toBe(toPositionedSvg(positionedDocument, () => ""));
+
     const { height, width } = getExportBounds(positionedDocument);
+
     expect(rasterizeSvg).toHaveBeenCalledExactlyOnceWith(svgBlob, width, height);
     expect(downloadFile).toHaveBeenCalledExactlyOnceWith(`${resourceName}.png`, png, MimeType.Png);
   });
@@ -145,8 +148,10 @@ describe(exportWhiteboard, () => {
     // Left out
     const [svgBlob] = vi.mocked(rasterizeSvg).mock.lastCall ?? [];
     assert.instanceOf(svgBlob, Blob);
+
     await expect(svgBlob.text()).resolves.toBe(toPositionedSvg(positionedDocument, () => ""));
     expect(downloadFile).toHaveBeenCalledExactlyOnceWith(`${resourceName}.png`, png, MimeType.Png);
+
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
 

@@ -31,7 +31,9 @@ describe(liftCharacterLevel, () => {
 
   test("masterless Stella Fortuna lifts a character from level 95 to 100", () => {
     expect.hasAssertions();
+
     const character = { ...CHARACTER, level: 95 };
+
     expect(
       liftCharacterLevel(character, {
         inventory: {

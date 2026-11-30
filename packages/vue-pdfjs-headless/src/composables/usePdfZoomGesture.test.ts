@@ -34,6 +34,7 @@ describe(usePdfZoomGesture, () => {
     expect(viewer.currentScale).toBe(2);
     // The point between the pointers is 200 across, so the content under it stays there at the doubled scale
     expect(container.scrollLeft).toBe(200);
+
     scope.stop();
   });
 
@@ -52,6 +53,7 @@ describe(usePdfZoomGesture, () => {
 
     expect(viewer.currentScale).toBeCloseTo(Math.E);
     expect(wheel.defaultPrevented).toBe(true);
+
     scope.stop();
   });
 
@@ -70,6 +72,7 @@ describe(usePdfZoomGesture, () => {
     );
 
     expect(viewer.currentScale).toBe(PDF_MAX_SCALE);
+
     scope.stop();
   });
 
@@ -84,6 +87,7 @@ describe(usePdfZoomGesture, () => {
     dispatchPointer(container, "pointermove", 1, 300, 100);
 
     expect(viewer.currentScale).toBe(1);
+
     scope.stop();
   });
 
@@ -109,6 +113,7 @@ describe(usePdfZoomGesture, () => {
     );
 
     expect(viewer.currentScale).toBeCloseTo(Math.E);
+
     scope.stop();
   });
 
@@ -120,6 +125,7 @@ describe(usePdfZoomGesture, () => {
     container.dispatchEvent(new Event("wheel", { cancelable: true }));
 
     expect(viewer.currentScale).toBe(1);
+
     scope.stop();
   });
 

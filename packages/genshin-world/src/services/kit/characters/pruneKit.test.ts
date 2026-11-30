@@ -54,6 +54,7 @@ describe(createPruneKitBehaviour, () => {
 
   test("the bell's first tick lands its DoT on the enemy nearest Prune within 10 metres", () => {
     expect.hasAssertions();
+
     const nearest = createEnemyAt(3);
 
     expect(

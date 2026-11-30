@@ -27,6 +27,7 @@ const toFrames = (seconds: number) => Math.round(seconds * 60);
 describe(createArlecchinoKitBehaviour, () => {
   test("reads her six strikes, charged attack and plunges from her proud attack group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...ARLECCHINO_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       takeOne(ARLECCHINO_KIT.chargedAttack.hits).talentMultiplier,
@@ -38,6 +39,7 @@ describe(createArlecchinoKitBehaviour, () => {
     const expectedMultipliers = [
       0.475, 0.5211, 0.6539, 0.3715, 0.3715, 0.6998, 0.8538, 0.9082, 0.6393, 1.2784, 1.5968,
     ].map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 3));
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -117,6 +119,7 @@ describe(createArlecchinoKitBehaviour, () => {
   // Phase
   test("the utility passive, The Balemoon Alone May Know, holds from ascension 0, having no phase to reach", () => {
     expect.hasAssertions();
+
     const combatant = createArlecchinoCombatant(0);
 
     expect(
@@ -128,13 +131,17 @@ describe(createArlecchinoKitBehaviour, () => {
 
   test("her burst resets her skill's cooldown 107 frames after it starts", () => {
     expect.hasAssertions();
+
     const combatant = createArlecchinoCombatant(0);
     const context = createKitTestContext(combatant);
     getPartyMember(context.party, ARLECCHINO_CHARACTER_ID).skillCooldownSeconds = 20;
     ARLECCHINO_KIT.elementalBurst.onStart?.(context);
     stepKitSeconds(context, toKitSeconds(106));
+
     expect(getPartyMember(context.party, ARLECCHINO_CHARACTER_ID).skillCooldownSeconds).toBe(20);
+
     stepKitSeconds(context, toKitSeconds(2));
+
     expect(getPartyMember(context.party, ARLECCHINO_CHARACTER_ID).skillCooldownSeconds).toBe(0);
   });
 });

@@ -220,6 +220,7 @@ describe(applyGcgDamage, () => {
     applyGcgDamage(duel, 0, { damageType: Element.Hydro, value: DAMAGE_VALUE }, TEST_RULE);
 
     expect(attacker.onstages.map(({ cardId }) => cardId)).toStrictEqual([]);
+
     takeOne(takeOne(duel.sides, 1).characters, 0).aura = Element.Dendro;
     applyGcgDamage(duel, 0, { damageType: Element.Hydro, value: DAMAGE_VALUE }, TEST_RULE);
 

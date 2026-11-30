@@ -27,6 +27,7 @@ describe(useBookmarkStore, () => {
   afterEach(() => {
     vi.useRealTimers();
   });
+
   setupSession(userId);
   // A bookmark row as the server answers it, at the version its write left it
   const createBookmarkRow = (version: number, deletedAt: Date | null = null): BookmarkInApp => ({

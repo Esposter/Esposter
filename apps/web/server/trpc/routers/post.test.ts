@@ -217,6 +217,7 @@ describe("postRouter", () => {
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new NotFoundError(DatabaseEntityType.Post, newPost.id).message}]`,
     );
+
     const replies = await mockContext.db.select().from(postsInPost).where(eq(postsInPost.parentId, newPost.id));
 
     expect(replies).toStrictEqual([]);
@@ -231,6 +232,7 @@ describe("postRouter", () => {
     const page = await postCaller.readPosts({});
 
     const { deletedAt, description: pageDescription, id, title: pageTitle } = takeOne(page.items);
+
     expect({ deletedAt: deletedAt instanceof Date, description: pageDescription, id, title: pageTitle }).toStrictEqual({
       deletedAt: true,
       description: "",
@@ -378,11 +380,13 @@ describe("postRouter", () => {
     await postCaller.createComment({ description, id: v7(), parentId: newComment.id });
     const repliesCaller = createCallerFactory(postRouter)(mockContext);
     const repliesBefore = await repliesCaller.readPosts({ parentId: newComment.id });
+
     expect(repliesBefore.items).toHaveLength(1);
 
     await postCaller.deleteComment(newComment.id);
 
     const repliesAfter = await repliesCaller.readPosts({ parentId: newComment.id });
+
     expect(repliesAfter.items).toHaveLength(1);
     expect(repliesAfter.items.every(({ deletedAt }) => deletedAt !== null)).toBe(true);
   });

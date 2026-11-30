@@ -192,6 +192,7 @@ describe(getWeaponPassiveKit, () => {
 
   test("forwards the team's effects to a weapon passive's strike damage bonus, as the kit's own bonus reads them", () => {
     expect.hasAssertions();
+
     const weaponKit = getWeaponPassiveKit(
       KIT,
       { ascension: 0, experience: 0, id: 11302, level: 1, refinement: 1 },

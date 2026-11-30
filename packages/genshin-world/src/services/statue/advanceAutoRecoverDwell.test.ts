@@ -12,9 +12,11 @@ describe(advanceAutoRecoverDwell, () => {
     expect.hasAssertions();
 
     const first = advanceAutoRecoverDwell(UNSTARTED, true, FRAME_SECONDS);
+
     expect(first.isDue).toBe(false);
 
     const second = advanceAutoRecoverDwell(first.dwell, true, AUTO_RECOVER_DWELL_SECONDS - FRAME_SECONDS);
+
     expect(second.isDue).toBe(true);
     expect(advanceAutoRecoverDwell(second.dwell, true, FRAME_SECONDS).isDue).toBe(false);
   });
@@ -27,6 +29,7 @@ describe(advanceAutoRecoverDwell, () => {
       false,
       FRAME_SECONDS,
     );
+
     expect(reached.dwell).toStrictEqual(UNSTARTED);
     expect(advanceAutoRecoverDwell(reached.dwell, true, AUTO_RECOVER_DWELL_SECONDS).isDue).toBe(true);
   });

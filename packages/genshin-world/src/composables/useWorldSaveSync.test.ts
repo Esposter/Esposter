@@ -35,6 +35,7 @@ describe(useWorldSaveSync, () => {
 
   test("a held character survives a reload", () => {
     expect.hasAssertions();
+
     const savedState = readGenshinSave(HELD_SAVE, {}, new Map(), new Map(), new Map());
     const characters = shallowRef(savedState.characters);
     const characterCopyCountMap = shallowRef(savedState.characterCopyCountMap);
@@ -56,6 +57,7 @@ describe(useWorldSaveSync, () => {
 
     assert.exists(emitSave.mock.lastCall);
     const [emittedSave] = emitSave.mock.lastCall;
+
     expect(readGenshinSave(emittedSave, {}, new Map(), new Map(), new Map())).toStrictEqual(savedState);
   });
 });

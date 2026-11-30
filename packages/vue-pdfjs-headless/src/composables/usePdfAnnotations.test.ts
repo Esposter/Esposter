@@ -99,6 +99,7 @@ describe("usePdfAnnotations", () => {
     await flushPromises();
 
     expect(state.comments.value).toBeUndefined();
+
     isCommentsWanted.value = true;
     await flushPromises();
 
@@ -118,6 +119,7 @@ describe("usePdfAnnotations", () => {
     await flushPromises();
 
     expect(state.comments.value).toBeUndefined();
+
     lateComments.resolve([createTextAnnotation("First")]);
     await flushPromises();
 

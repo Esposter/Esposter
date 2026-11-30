@@ -13,6 +13,7 @@ describe(checkIsChestLocked, () => {
     expect.hasAssertions();
 
     const camp: ChestLockSource = { isDone: false, positions: [NEAR_POSITION] };
+
     expect(checkIsChestLocked(CHEST_POSITION, [camp], REACH)).toBe(true);
   });
 
@@ -20,6 +21,7 @@ describe(checkIsChestLocked, () => {
     expect.hasAssertions();
 
     const clearedCamp: ChestLockSource = { isDone: true, positions: [NEAR_POSITION] };
+
     expect(checkIsChestLocked(CHEST_POSITION, [clearedCamp], REACH)).toBe(false);
   });
 
@@ -27,6 +29,7 @@ describe(checkIsChestLocked, () => {
     expect.hasAssertions();
 
     const camp: ChestLockSource = { isDone: false, positions: [FAR_POSITION] };
+
     expect(checkIsChestLocked(CHEST_POSITION, [camp], REACH)).toBe(false);
   });
 });

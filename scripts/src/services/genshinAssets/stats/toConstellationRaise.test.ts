@@ -20,6 +20,7 @@ describe(toConstellationRaise, () => {
     expect.hasAssertions();
 
     const descriptionText = "Increases the Level of Soumetsu by 3.";
+
     expect(
       toConstellationRaise([SCRAMBLED_ACTION], {
         descriptionText,

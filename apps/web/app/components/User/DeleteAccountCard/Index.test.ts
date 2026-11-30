@@ -55,6 +55,7 @@ describe("userDeleteAccountCard", () => {
     await flushPromises();
 
     expect(getConfirmButton().disabled).toBe(true);
+
     getConfirmButton().click();
     await flushPromises();
 

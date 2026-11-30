@@ -92,7 +92,9 @@ describe(readCharacterMesh, () => {
     expect(createPmxMesh).toHaveBeenCalledTimes(1);
     expect(createPmxTexture).toHaveBeenCalledTimes(2);
     expect(createPmxToonTexture).toHaveBeenCalledTimes(1);
+
     const materialOptions = vi.mocked(createCharacterMaterial).mock.calls.map(([options]) => options);
+
     expect(materialOptions[0]?.texture).toBe(colourTexture);
     expect(materialOptions[1]?.toonTexture).toBe(toonTexture);
     expect(materialOptions[2]?.texture).toBe(colourTexture);

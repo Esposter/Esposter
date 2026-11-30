@@ -91,6 +91,7 @@ describe(publishHostedAssets, () => {
     });
 
     const plannedLock = getPlannedLock(result);
+
     expect(Object.keys(plannedLock.objects)).toStrictEqual([WEAPONS_KEY]);
     expect(Object.keys(plannedLock.indexes)).toStrictEqual([PROFILE_KEY]);
     expect(result).toStrictEqual({
@@ -268,6 +269,7 @@ describe(publishHostedAssets, () => {
 
     // Nothing was published before, so the lock it would leave is the plan's own
     const plan = planHostedAssetPublication(publication);
+
     expect(result).toStrictEqual({
       nextLock: plan.lock,
       outcome: HostedAssetPublishOutcome.DryRun,
@@ -398,6 +400,7 @@ describe(publishHostedAssets, () => {
     });
 
     const stored = bucketClientMap[CloudflareEnvironment.Production].store.get(`${filesScope}/${sha256}.tsx`);
+
     expect(stored?.contentEncoding).toBe("br");
     expect(stored?.contentType).toBe(HOSTED_ASSET_CONTENT_TYPES[".tsx"]);
     await expect(
@@ -430,6 +433,7 @@ describe(publishHostedAssets, () => {
     const stored = bucketClientMap[CloudflareEnvironment.Production].store.get(
       `${GameDataset.LoginRecordings}/${sha256}.ogg`,
     );
+
     expect(stored?.contentEncoding).toBeUndefined();
     expect(stored?.contentType).toBe(HOSTED_ASSET_CONTENT_TYPES[".ogg"]);
   });

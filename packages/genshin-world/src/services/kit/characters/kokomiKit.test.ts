@@ -124,6 +124,7 @@ describe(createKokomiKitBehaviour, () => {
 
   test("nereid's ascension's garment gives Kokomi's normal attacks a share of her Max HP to their damage, for ten seconds", () => {
     expect.hasAssertions();
+
     const combatant = createKokomiCombatant();
     const context = createKitTestContext(combatant);
 
@@ -138,6 +139,7 @@ describe(createKokomiKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKokomiCombatant(), constellationCount: 4 };
     const kitEffectState: KitEffectState = { effects: [] };
     KOKOMI_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -147,6 +149,7 @@ describe(createKokomiKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKokomiCombatant(), constellationCount: 3 };
     const kitEffectState: KitEffectState = { effects: [] };
     KOKOMI_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -158,6 +161,7 @@ describe(createKokomiKitBehaviour, () => {
 describe("flawless Strategy", () => {
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKokomiCombatant(), ascension: 0 };
 
     expect(KOKOMI_KIT.getPassiveBonuses?.(combatant, 1, [], [])).toStrictEqual([

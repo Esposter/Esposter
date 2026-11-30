@@ -41,6 +41,7 @@ describe(useResourceWrite, () => {
     useResourceWrite(refresh.announce).writeOptimistic(write, { entry });
 
     await Promise.all([invalidation.isCalled, refresh.isCalled]);
+
     expect(invalidation.announce).toHaveBeenCalledExactlyOnceWith();
     expect(refresh.announce).toHaveBeenCalledExactlyOnceWith();
   });
@@ -60,6 +61,7 @@ describe(useResourceWrite, () => {
 
     await refresh.isCalled;
     await flushPromises();
+
     expect(displayNotifications.value.map(({ severity }) => severity)).toStrictEqual([NotificationSeverity.Error]);
   });
 });

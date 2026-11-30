@@ -105,6 +105,7 @@ describe(pullWish, () => {
       const { pity: nextPity, result } = pullWish(createBanner(BannerKind.Beginners), currentPity, () => 0.03);
 
       expect(result).toStrictEqual({ isCapturingRadiance: false, item: fourStar });
+
       currentPity = nextPity;
     }
 

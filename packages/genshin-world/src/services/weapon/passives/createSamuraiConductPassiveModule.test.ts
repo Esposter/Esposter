@@ -23,6 +23,7 @@ describe(createSamuraiConductPassiveModule, () => {
     expect.hasAssertions();
 
     const party = createParty([TRAVELER_CHARACTER_ID]);
+
     expect(
       samuraiConductPassiveModule.getStrikeDamageBonus?.(
         createKitStrike(wielder, AttackTag.ElementalSkill),

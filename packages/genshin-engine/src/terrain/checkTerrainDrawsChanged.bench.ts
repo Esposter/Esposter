@@ -18,6 +18,7 @@ const terrainOptions: TerrainOptions = {
 const BENCH_EYE_HEIGHTS = [2, 300];
 const center = { x: 0, y: 0, z: 0 };
 const HALF_SIZE = 80;
+
 // The same draws against draws with their last tile gone, which lies outside the square, so `vs base` shows what a
 // Frame something did change costs: the full comparison, with nothing found to stop it early
 describe(checkTerrainDrawsChanged, () => {

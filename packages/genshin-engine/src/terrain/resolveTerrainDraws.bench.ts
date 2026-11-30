@@ -19,6 +19,7 @@ const terrainOptions: TerrainOptions = {
 const BENCH_EYE_HEIGHTS = [2, 300];
 const draws = createTerrainSelection(1024);
 const checkCoarsestLoaded = (key: number) => getTerrainTileLevel(key) === terrainOptions.levelCount - 1;
+
 // Every tile arrived against only the coarsest level, where each falls back to its root ancestor, so `vs base` shows
 // What streaming costs
 describe(resolveTerrainDraws, () => {

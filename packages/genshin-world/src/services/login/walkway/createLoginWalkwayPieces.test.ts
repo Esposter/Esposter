@@ -19,6 +19,7 @@ describe(createLoginWalkwayPieces, () => {
 
     expect(min.y).toBeCloseTo(walkway.bottom);
     expect(max.y).toBeCloseTo(Math.max(...walkway.pieces.flatMap(({ raised }) => raised.map(({ top }) => top))));
+
     for (const { depth, geometry } of pieces) {
       geometry.computeBoundingBox();
       const { max: pieceMax, min: pieceMin } = geometry.boundingBox ?? new Box3();

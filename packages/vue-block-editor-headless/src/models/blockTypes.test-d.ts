@@ -49,6 +49,7 @@ describe("blockTypes type", () => {
       slots: {},
       type: "section",
     };
+
     expectTypeOf(definition).toEqualTypeOf<BlockTypeDefinition<SectionNode>>();
   });
 
@@ -61,6 +62,7 @@ describe("blockTypes type", () => {
       slots: { children: ["image"] },
       type: "section",
     };
+
     expectTypeOf(definition).toEqualTypeOf<BlockTypeDefinition<SectionNode>>();
   });
 

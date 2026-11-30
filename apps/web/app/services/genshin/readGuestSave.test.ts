@@ -15,6 +15,7 @@ describe(readGuestSave, () => {
 
     const saveToLocalStorage = useSaveToLocalStorage();
     saveToLocalStorage(LocalStorageKey.GenshinSave, genshinSaveSchema, EMPTY_GENSHIN_SAVE);
+
     expect(readGuestSave()).toStrictEqual(EMPTY_GENSHIN_SAVE);
   });
 });

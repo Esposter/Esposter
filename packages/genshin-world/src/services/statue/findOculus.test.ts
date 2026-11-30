@@ -11,6 +11,7 @@ describe(findOculus, () => {
 
   test("touching an Oculus collects it and gives Adventure EXP", () => {
     expect.hasAssertions();
+
     const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 0, levels: LEVELS };
 
     expect(findOculus(new Set(), OCULUS_ID, progress)).toStrictEqual({
@@ -22,6 +23,7 @@ describe(findOculus, () => {
 
   test("a found Oculus is held until the Worship Statue offers it", () => {
     expect.hasAssertions();
+
     const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 1, levels: LEVELS };
 
     const { foundOculusIds, progress: nextProgress } = findOculus(new Set(), OCULUS_ID, progress);
@@ -32,6 +34,7 @@ describe(findOculus, () => {
 
   test("an Oculus found in an unstarted region is held until the region starts", () => {
     expect.hasAssertions();
+
     const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 0, levels: LEVELS };
 
     const { foundOculusIds, progress: nextProgress } = findOculus(new Set(), OCULUS_ID, progress);
@@ -42,6 +45,7 @@ describe(findOculus, () => {
 
   test("a collected Oculus does not come back", () => {
     expect.hasAssertions();
+
     const foundOculusIds = new Set([OCULUS_ID]);
     const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 1, levels: LEVELS };
 

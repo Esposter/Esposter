@@ -239,6 +239,7 @@ describe(getNamedHitKitCandidates, () => {
 
   test("takes no call by its place where one of its key's calls has no delay", () => {
     expect.hasAssertions();
+
     // Jean's burst makes two calls of one key: its entering damage in a loop over a parameter with no delay, and its
     // Exit at 640
     const namedHitCandidateMap: NamedHitCandidateMap = new Map([
@@ -266,6 +267,7 @@ describe(getNamedHitKitCandidates, () => {
 
   test("takes the call landing at its hitmark where one of its key's calls has no delay", () => {
     expect.hasAssertions();
+
     // The same two calls, with hit 1's hitmark at the exit's 640, so that hit takes the call landing there and
     // Hit 0 none
     const namedHitCandidateMap: NamedHitCandidateMap = new Map([

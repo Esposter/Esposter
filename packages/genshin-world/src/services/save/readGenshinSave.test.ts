@@ -269,6 +269,7 @@ describe(readGenshinSave, () => {
 
   test("a claimed rank reward stays claimed after a reload", () => {
     expect.hasAssertions();
+
     const save = { ...EMPTY_GENSHIN_SAVE, adventureRankRewardsClaimed: [2, 3] };
 
     expect(toGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map()))).toStrictEqual(save);
@@ -289,13 +290,16 @@ describe(readGenshinSave, () => {
 
   test("the tips shown and the tips waiting return after a visit", () => {
     expect.hasAssertions();
+
     const saved = visit({ ...EMPTY_GENSHIN_SAVE, tips: { queued: [1002], shown: [1001] } });
+
     expect(saved.shownTipIds).toStrictEqual(new Set([1001]));
     expect(saved.queuedTipIds).toStrictEqual([1002]);
   });
 
   test("the deployed team and member on field return after a visit", () => {
     expect.hasAssertions();
+
     const { party } = visit({ ...EMPTY_GENSHIN_SAVE, party: PARTY_SAVE });
 
     expect({ activeIndex: party.activeIndex, deployedTeamIndex: party.deployedTeamIndex }).toStrictEqual({
@@ -306,6 +310,7 @@ describe(readGenshinSave, () => {
 
   test("a save's cooking reads back as the progress and queues it holds", () => {
     expect.hasAssertions();
+
     const { cookingProgress, processingJobs } = readGenshinSave(
       { ...EMPTY_GENSHIN_SAVE, cooking: COOKING_SAVE },
       NAMES,
@@ -325,6 +330,7 @@ describe(readGenshinSave, () => {
 
   test("a new player starts with no region started and no Oculus found", () => {
     expect.hasAssertions();
+
     const { foundOculusIds, regionStatueProgressMap } = readGenshinSave(
       EMPTY_GENSHIN_SAVE,
       NAMES,
@@ -346,6 +352,7 @@ describe(readGenshinSave, () => {
 
   test("a boss's defeat, its Trounce Blossom and the last teleports survive a reload", () => {
     expect.hasAssertions();
+
     const bossSave: GenshinSave = {
       ...EMPTY_GENSHIN_SAVE,
       bossDefeats: { boss: Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 4 }).toString() },
@@ -359,6 +366,7 @@ describe(readGenshinSave, () => {
         },
       },
     };
+
     expect(toGenshinSave(readGenshinSave(bossSave, NAMES, WEAPON_DATA_MAP, new Map(), new Map()))).toStrictEqual(
       bossSave,
     );
@@ -366,6 +374,7 @@ describe(readGenshinSave, () => {
 
   test("the fish caught from a stock that are not yet back survive a reload", () => {
     expect.hasAssertions();
+
     const fishingSave: GenshinSave = {
       ...EMPTY_GENSHIN_SAVE,
       fishingCatchAts: {
@@ -374,6 +383,7 @@ describe(readGenshinSave, () => {
         ],
       },
     };
+
     expect(toGenshinSave(readGenshinSave(fishingSave, NAMES, WEAPON_DATA_MAP, new Map(), new Map()))).toStrictEqual(
       fishingSave,
     );
@@ -390,6 +400,7 @@ describe(readGenshinSave, () => {
   // The day's four as the player was dealt them after the daily reset, the first of them already claimed
   test("the day's four survive a reload before the daily reset", () => {
     expect.hasAssertions();
+
     const save: GenshinSave = {
       ...EMPTY_GENSHIN_SAVE,
       commissionDay: {
@@ -409,6 +420,7 @@ describe(readGenshinSave, () => {
 
   test("opened entries and counts survive a reload", () => {
     expect.hasAssertions();
+
     const save: GenshinSave = {
       ...EMPTY_GENSHIN_SAVE,
       archive: {
@@ -422,6 +434,7 @@ describe(readGenshinSave, () => {
 
   test("a held character survives a reload", () => {
     expect.hasAssertions();
+
     const { characterCopyCountMap, characters } = readGenshinSave(
       HELD_SAVE,
       NAMES,
@@ -439,6 +452,7 @@ describe(readGenshinSave, () => {
 
   test("companionship EXP is restored on the character it was earned by", () => {
     expect.hasAssertions();
+
     const { characters } = readGenshinSave(
       { ...HELD_SAVE, companionshipExp: { [CHARACTER_ID]: COMPANIONSHIP_EXP } },
       NAMES,
@@ -452,6 +466,7 @@ describe(readGenshinSave, () => {
 
   test("a character missing from the roster keeps its saved Companionship EXP", () => {
     expect.hasAssertions();
+
     const save = { ...EMPTY_GENSHIN_SAVE, companionshipExp: { [CHARACTER_ID]: COMPANIONSHIP_EXP } };
 
     expect(toGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map()))).toStrictEqual(save);
@@ -508,6 +523,7 @@ describe(readGenshinSave, () => {
 
   test("a limited good's purchase survives a reload", () => {
     expect.hasAssertions();
+
     const save: GenshinSave = {
       ...EMPTY_GENSHIN_SAVE,
       shopPurchases: [{ count: 2, goodsId: 7, lastPurchasedAt: Temporal.Instant.fromEpochMilliseconds(0).toString() }],
@@ -518,6 +534,7 @@ describe(readGenshinSave, () => {
 
   test("a bounty taken and the week's bounty and request claims survive a reload", () => {
     expect.hasAssertions();
+
     const save: GenshinSave = {
       ...EMPTY_GENSHIN_SAVE,
       reputationBountyClaimedAts: [Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 5 }).toString()],

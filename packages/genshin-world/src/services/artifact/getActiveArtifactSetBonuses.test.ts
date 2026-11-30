@@ -56,6 +56,7 @@ describe(getActiveArtifactSetBonuses, () => {
       createArtifact({ slot: ArtifactSlot.GobletOfEonothem }),
       createArtifact({ slot: ArtifactSlot.PlumeOfDeath }),
     ];
+
     expect(getActiveArtifactSetBonuses(fourPieces, artifactSetDataMap)).toStrictEqual([
       twoPieceBonus,
       {

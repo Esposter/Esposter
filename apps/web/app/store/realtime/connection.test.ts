@@ -238,6 +238,7 @@ describe(useConnectionStore, () => {
     for (const read of reads) watchTopics(read, refetch);
 
     expect(readSentFrames()).toStrictEqual(reads.map((read) => watchFrame(read)));
+
     MockPublishedTopics.length = 0;
     await createCallerFactory(friendRouter)({
       ...context,

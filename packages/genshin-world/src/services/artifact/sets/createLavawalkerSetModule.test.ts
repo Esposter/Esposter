@@ -17,6 +17,7 @@ import { describe, expect, test } from "vitest";
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
+
 describe(createLavawalkerSetModule, () => {
   const wearer = createKitCombatant(TRAVELER_CHARACTER_ID, KIT);
   const strike = createKitStrike(wearer, AttackTag.ElementalSkill);

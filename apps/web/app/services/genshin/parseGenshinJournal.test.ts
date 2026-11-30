@@ -10,6 +10,7 @@ describe(parseGenshinJournal, () => {
     expect.hasAssertions();
 
     const journalJson = JSON.stringify({ save: EMPTY_GENSHIN_SAVE, sessionId: SESSION_ID });
+
     expect(parseGenshinJournal(journalJson)).toStrictEqual({ save: EMPTY_GENSHIN_SAVE, sessionId: SESSION_ID });
   });
 

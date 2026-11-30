@@ -94,6 +94,7 @@ const strikeOf = (combatant: Combatant, hit: KitHit, attackTag: AttackTag): KitS
 describe(createYunjinKitBehaviour, () => {
   test("reads each talent multiplier from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...YUNJIN_KIT.normalAttacks.flatMap((action) => action.hits.map((hit) => hit.talentMultiplier)),
       takeOne(YUNJIN_KIT.chargedAttack.hits).talentMultiplier,
@@ -105,11 +106,13 @@ describe(createYunjinKitBehaviour, () => {
     const expectedMultipliers = [
       0.40506, 0.40248, 0.22962, 0.2752, 0.23994, 0.2881, 0.67338, 1.2169, 0.639324, 1.278377, 1.596762, 2.44,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("opening Flourish's tap and charges scale with her DEF, not her ATK", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const tap = takeOne(YUNJIN_KIT.elementalSkill.hits);
     const [level1, level2] = YUNJIN_KIT.elementalSkillHolds ?? [];
@@ -126,6 +129,7 @@ describe(createYunjinKitBehaviour, () => {
 
   test("the skill's hitmarks and hold thresholds, and the cooldowns and costs her table gives", () => {
     expect.hasAssertions();
+
     const [level1, level2] = YUNJIN_KIT.elementalSkillHolds ?? [];
 
     expect(Math.round(takeOne(YUNJIN_KIT.elementalSkill.hits).hitmarkSeconds * 60)).toBe(13);
@@ -144,6 +148,7 @@ describe(createYunjinKitBehaviour, () => {
 
   test("opening Flourish's shield is her Max HP's share and flat HP, lasting until its hit", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const [shield] = castStart(YUNJIN_KIT.elementalSkill, combatant).effects as KitShield[];
 
@@ -155,6 +160,7 @@ describe(createYunjinKitBehaviour, () => {
 
   test("the burst's initial hit is a circle of 6 metres round the body, with its 200 poise", () => {
     expect.hasAssertions();
+
     const hit: KitHit = takeOne(YUNJIN_KIT.elementalBurst.hits);
 
     expect(hit.hitArea.radius).toBe(6);
@@ -227,15 +233,19 @@ describe("ascension 1's counter window", () => {
 
   test("a strike on her while her skill is held opens the window", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(ascension1Combatant, { isSkillHeld: true });
 
     expect(YUNJIN_KIT.jumpsSkillHoldToTop?.(context)).toBe(false);
+
     strikeYunjin(context, ascension1Combatant);
+
     expect(YUNJIN_KIT.jumpsSkillHoldToTop?.(context)).toBe(true);
   });
 
   test("a release within the window plays the top hold level, however short the hold was", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(ascension1Combatant, { isSkillHeld: true });
     strikeYunjin(context, ascension1Combatant);
 
@@ -244,6 +254,7 @@ describe("ascension 1's counter window", () => {
 
   test("a release after the window closed does not, and plays the level its held seconds reach", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(ascension1Combatant, { isSkillHeld: true });
     strikeYunjin(context, ascension1Combatant);
 
@@ -252,6 +263,7 @@ describe("ascension 1's counter window", () => {
 
   test("a strike on her outside a hold opens nothing", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(ascension1Combatant);
     strikeYunjin(context, ascension1Combatant);
 
@@ -260,6 +272,7 @@ describe("ascension 1's counter window", () => {
 
   test("a strike on her during a hold opens nothing below Ascension 1", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const context = createKitTestContext(combatant, { isSkillHeld: true });
     strikeYunjin(context, combatant);
@@ -304,6 +317,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("the burst puts the banner up, so a normal attack's hit gains the increase", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const kitEffectState = castStart(YUNJIN_KIT.elementalBurst, combatant);
 
@@ -314,6 +328,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("the increase is the burst's DEF share of her buffed DEF", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const kitEffectState = castStart(YUNJIN_KIT.elementalBurst, combatant);
     buffKitMember(kitEffectState, YUNJIN_CHARACTER_ID, {
@@ -336,19 +351,24 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("the increase ends twelve seconds after the banner's hit", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const context = createKitTestContext(combatant);
     YUNJIN_KIT.elementalBurst.onStart?.(context);
     const normalAttack = strikeOf(combatant, NORMAL_ATTACK_HIT, AttackTag.NormalAttack);
 
     stepKitSeconds(context, BURST_HIT_SECONDS + 11);
+
     expect(getIncrease(normalAttack, context.kitEffectState)).toBeGreaterThan(0);
+
     stepKitSeconds(context, 1.1);
+
     expect(getIncrease(normalAttack, context.kitEffectState)).toBe(0);
   });
 
   test("a charged attack or a skill gets no increase", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const kitEffectState = castStart(YUNJIN_KIT.elementalBurst, combatant);
 
@@ -363,6 +383,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("each enemy her normal attack damages spends one of the banner's 30 stacks", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const context = createKitTestContext(combatant);
     YUNJIN_KIT.elementalBurst.onStart?.(context);
@@ -378,13 +399,17 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
     };
 
     for (let spent = 0; spent < 29; spent++) YUNJIN_KIT.onKitEvent?.(damageTaken, context, combatant);
+
     expect(getIncrease(normalAttack, context.kitEffectState)).toBeGreaterThan(0);
+
     YUNJIN_KIT.onKitEvent?.(damageTaken, context, combatant);
+
     expect(getIncrease(normalAttack, context.kitEffectState)).toBe(0);
   });
 
   test("a teammate's normal attack takes the banner's increase while it stands", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const teammate = createTeammate(OTHER_CHARACTER_ID);
     const characterIdCombatantMap = new Map([
@@ -401,6 +426,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("each enemy a teammate's normal attack damages spends one of the banner's 30 stacks", () => {
     expect.hasAssertions();
+
     const combatant = createYunjinCombatant();
     const teammate = createTeammate(OTHER_CHARACTER_ID);
     const characterIdCombatantMap = new Map([
@@ -420,13 +446,17 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
     };
 
     for (let spent = 0; spent < 29; spent++) YUNJIN_KIT.onKitEvent?.(damageTaken, context, combatant);
+
     expect(getPartyIncrease(teammate, characterIdCombatantMap, context.kitEffectState)).toBeGreaterThan(0);
+
     YUNJIN_KIT.onKitEvent?.(damageTaken, context, combatant);
+
     expect(getPartyIncrease(teammate, characterIdCombatantMap, context.kitEffectState)).toBe(0);
   });
 
   test("constellations 1, 2 and 6 give no increase, which stays 0.3216 of her DEF", () => {
     expect.hasAssertions();
+
     for (const constellationCount of [1, 2, 6]) {
       const combatant = { ...createYunjinCombatant(), constellationCount };
       const kitEffectState = castStart(YUNJIN_KIT.elementalBurst, combatant);
@@ -465,6 +495,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("with one Elemental Type on the team, however many members draw it, Ascension 4 adds 2.5% of her DEF", () => {
     expect.hasAssertions();
+
     const team = createYunjinTeam(4, [Element.Geo]);
 
     expect(getTeamIncrease(team)).toBeCloseTo((0.3216 + 0.025) * team.combatant.attributes.defense);
@@ -472,6 +503,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("with two Elemental Types on the team, Ascension 4 adds 5% of her DEF", () => {
     expect.hasAssertions();
+
     const team = createYunjinTeam(4, [Element.Pyro]);
 
     expect(getTeamIncrease(team)).toBeCloseTo((0.3216 + 0.05) * team.combatant.attributes.defense);
@@ -479,6 +511,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("with three Elemental Types on the team, Ascension 4 adds 7.5% of her DEF", () => {
     expect.hasAssertions();
+
     const team = createYunjinTeam(4, [Element.Pyro, Element.Hydro]);
 
     expect(getTeamIncrease(team)).toBeCloseTo((0.3216 + 0.075) * team.combatant.attributes.defense);
@@ -486,6 +519,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("with four Elemental Types on the team, Ascension 4 adds 11.5% of her DEF to the banner's increase", () => {
     expect.hasAssertions();
+
     const team = createYunjinTeam(4, [Element.Pyro, Element.Hydro, Element.Electro]);
 
     expect(getTeamIncrease(team)).toBeCloseTo((0.3216 + 0.115) * team.combatant.attributes.defense);
@@ -493,6 +527,7 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
 
   test("below Ascension 4, the team's Elemental Types add nothing to the banner's increase", () => {
     expect.hasAssertions();
+
     const team = createYunjinTeam(3, [Element.Pyro, Element.Hydro, Element.Electro]);
 
     expect(getTeamIncrease(team)).toBeCloseTo(0.3216 * team.combatant.attributes.defense);

@@ -28,6 +28,7 @@ describe("resourceWhiteboardEditorPropertiesArrow", () => {
       .findAll("button")
       .map((button) => button.text())
       .filter((text) => text.startsWith("Detach"));
+
     expect(detachLabels).toStrictEqual(["Detach start"]);
 
     const detachStartButton = wrapper.findAll("button").find((button) => button.text() === "Detach start");

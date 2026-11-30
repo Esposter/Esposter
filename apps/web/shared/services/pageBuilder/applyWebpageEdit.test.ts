@@ -40,6 +40,7 @@ describe(applyBlockEdit, () => {
     ]).match(
       ({ document: edited }) => {
         const expected = createTestTextDocument(MAX_WEBPAGE_NODES);
+
         expect(edited.content[editedIndex]?.props).toStrictEqual({
           ...expected.content[editedIndex]?.props,
           content: TEST_EDIT_CONTENT,

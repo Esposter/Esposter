@@ -29,6 +29,7 @@ const createXianglingCombatant = (ascension: number, constellationCount: number)
 describe(createXianglingKitBehaviour, () => {
   test("reads each talent multiplier from her proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXianglingCombatant(0, 0));
     XIANGLING_KIT.elementalSkill.onStart?.(context);
     XIANGLING_KIT.elementalBurst.onStart?.(context);
@@ -47,7 +48,9 @@ describe(createXianglingKitBehaviour, () => {
       0.4205, 0.4214, 0.2606, 0.2606, 0.141, 0.141, 0.141, 0.141, 0.7104, 1.2169, 0.6393, 1.2784, 1.5968, 1.1128, 1.12,
       0.72, 0.88, 1.096,
     ];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
@@ -69,6 +72,7 @@ describe(createXianglingKitBehaviour, () => {
     "at Ascension %i with %i constellations, Guoba breathes four times 1.3 metres ahead, reaching %f metres and giving %j",
     (ascension, constellationCount, radius, status) => {
       expect.hasAssertions();
+
       const combatant = createXianglingCombatant(ascension, constellationCount);
       const kitEffectState: KitEffectState = { effects: [] };
       const context = createKitTestContext(combatant, { kitEffectState });
@@ -90,6 +94,7 @@ describe(createXianglingKitBehaviour, () => {
     "at Ascension %i, Guoba breathes two seconds after the cast and then every 1.5 seconds",
     (ascension) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createXianglingCombatant(ascension, 0));
       XIANGLING_KIT.elementalSkill.onStart?.(context);
       const breaths = stepKitTestEffects(8, context);
@@ -115,6 +120,7 @@ describe(createXianglingKitBehaviour, () => {
     ],
   ])("at Ascension %i, the body on the field picks up Guoba's chili pepper for %j", (ascension, effects) => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createXianglingCombatant(ascension, 0), { kitEffectState });
     XIANGLING_KIT.elementalSkill.onStart?.(context);
@@ -133,6 +139,7 @@ describe(createXianglingKitBehaviour, () => {
     "with %i constellations, the Pyronado lands %i ticks from wherever the body on the field stands",
     (constellationCount, tickCount) => {
       expect.hasAssertions();
+
       const kitEffectState: KitEffectState = { effects: [] };
       const context = createKitTestContext(createXianglingCombatant(0, constellationCount), { kitEffectState });
       const movedBody = { x: 3, z: 4 };
@@ -154,6 +161,7 @@ describe(createXianglingKitBehaviour, () => {
     "with %i constellations, her strikes leave %i Implode explosions 2 seconds past the fifth's hit",
     (constellationCount, explosionCount) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createXianglingCombatant(0, constellationCount));
       for (const strike of XIANGLING_KIT.normalAttacks) strike.onStart?.(context);
       const explosions = stepKitTestEffects(3, context);
@@ -181,6 +189,7 @@ describe(createXianglingKitBehaviour, () => {
     "with %i constellations, the Pyronado gives each member of the team the Pyro DMG Bonuses %j",
     (constellationCount, buffs) => {
       expect.hasAssertions();
+
       const kitEffectState: KitEffectState = { effects: [] };
       const context = createKitTestContext(createXianglingCombatant(0, constellationCount), {
         kitEffectState,

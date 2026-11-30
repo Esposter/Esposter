@@ -20,6 +20,7 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 describe(collectKitEnergyDrops, () => {
   test("gives the team a drop's energy, then sends its kits the drop as the member on the field collected it", () => {
     expect.hasAssertions();
+
     const energies: number[] = [];
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>((_event, { party }) => {
       energies.push(getPartyMember(party, TRAVELER_CHARACTER_ID).energy);

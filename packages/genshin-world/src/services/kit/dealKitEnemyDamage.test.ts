@@ -59,51 +59,64 @@ describe(dealKitEnemyDamage, () => {
 
   test("elemental damage a party member deals sets off the team's Nightsoul burst while a Natlan member is in the party, and the kits hear it", () => {
     expect.hasAssertions();
+
     const { bursts, context, striker } = createNatlanTeam();
     const enemy = createSturdyEnemy();
     dealKitEnemyDamage(enemy, { damage: 100, poiseDamage: 0 }, true, striker, context);
+
     expect(bursts).toStrictEqual([{ enemy, kind: KitEventKind.NightsoulBurst, striker }]);
   });
 
   test("damage that is not elemental, a physical hit's, sets off no Nightsoul burst", () => {
     expect.hasAssertions();
+
     const { bursts, context, striker } = createNatlanTeam();
     dealKitEnemyDamage(createSturdyEnemy(), { damage: 100, poiseDamage: 0 }, false, striker, context);
+
     expect(bursts).toStrictEqual([]);
   });
 
   test("elemental damage that deals no health sets off no Nightsoul burst", () => {
     expect.hasAssertions();
+
     const { bursts, context, striker } = createNatlanTeam();
     dealKitEnemyDamage(createSturdyEnemy(), { damage: 0, poiseDamage: 0 }, true, striker, context);
+
     expect(bursts).toStrictEqual([]);
   });
 
   test("elemental damage a shield takes whole sets off the team's Nightsoul burst", () => {
     expect.hasAssertions();
+
     const { bursts, context, striker } = createNatlanTeam();
     const enemy = { ...createSturdyEnemy(), shield: { health: 2, maxHealth: 2 } };
     dealKitEnemyDamage(enemy, { damage: 1, poiseDamage: 0 }, true, striker, context);
+
     expect(bursts).toStrictEqual([{ enemy, kind: KitEventKind.NightsoulBurst, striker }]);
   });
 
   test("elemental damage on an enemy already Dead sets off no Nightsoul burst", () => {
     expect.hasAssertions();
+
     const { bursts, context, striker } = createNatlanTeam();
     const enemy = { ...createSturdyEnemy(), health: 0, state: EnemyState.Dead };
     dealKitEnemyDamage(enemy, { damage: 100, poiseDamage: 0 }, true, striker, context);
+
     expect(bursts).toStrictEqual([]);
   });
 
   test("damage no party member dealt sets off no Nightsoul burst", () => {
     expect.hasAssertions();
+
     const { bursts, context } = createNatlanTeam();
     dealKitEnemyDamage(createSturdyEnemy(), { damage: 100, poiseDamage: 0 }, true, undefined, context);
+
     expect(bursts).toStrictEqual([]);
   });
 
   test("a defeated enemy's energy drops fly to the party", () => {
     expect.hasAssertions();
+
     const { context, striker } = createNatlanTeam();
     const enemy = { ...createSturdyEnemy(), position: { x: 3, z: -4 } };
     dealKitEnemyDamage(enemy, { damage: STURDY_HEALTH, poiseDamage: 0 }, false, striker, context);

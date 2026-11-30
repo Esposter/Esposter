@@ -66,6 +66,7 @@ describe("resourceSurveyCreatorCanvasAdorner", () => {
     await flushPromises();
 
     const names = document.value.content[0]?.props.children.map(({ props }) => ("name" in props ? props.name : ""));
+
     expect(names).toStrictEqual(["first", "first1", "second"]);
     expect(selectedPointer.value).toBe("/content/0/props/children/1");
   });

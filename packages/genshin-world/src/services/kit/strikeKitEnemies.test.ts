@@ -127,6 +127,7 @@ describe(strikeKitEnemies, () => {
 
   test("sends the team's kits an enemy hit that carries the attack tag of the strike that landed it", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -196,6 +197,7 @@ describe(strikeKitEnemies, () => {
 
   test("prices the striker with its buffs on before the kit's strike hooks read it", () => {
     expect.hasAssertions();
+
     const getStrikeDamageBonus = vi.fn<NonNullable<Kit["getStrikeDamageBonus"]>>(() => 0);
     const combatant = createCombatant(vi.fn<NonNullable<Kit["onKitEvent"]>>());
     const hookCombatant: Combatant = { ...combatant, kit: { ...combatant.kit, getStrikeDamageBonus } };
@@ -223,6 +225,7 @@ describe(strikeKitEnemies, () => {
 
   test("gives a hit's onStrike the enemy each strike lands on, a targeted hit's and an area hit's alike", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(vi.fn<NonNullable<Kit["onKitEvent"]>>());
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const targetedOnStrike = vi.fn<NonNullable<KitHit["onStrike"]>>();
@@ -240,6 +243,7 @@ describe(strikeKitEnemies, () => {
 
   test("lands a hitbox strike on its target and on the enemies its hitbox reaches of it, and no others", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent);
     const hitbox: KitHitbox = { offset: { x: -2.5, z: 2.5 }, shape: { kind: "circle", radius: 4.5 } };
@@ -263,6 +267,7 @@ describe(strikeKitEnemies, () => {
 
   test("a missed strike shows no spark", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(undefined);
     const hitbox: KitHitbox = { offset: { x: -2.5, z: 2.5 }, shape: { kind: "circle", radius: 4.5 } };
     const target = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "target", position: { x: 0, z: 0 } }, "");
@@ -276,6 +281,7 @@ describe(strikeKitEnemies, () => {
 
   test("sends the team's kits an enemy hit with no element for a hit that deals none", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -288,6 +294,7 @@ describe(strikeKitEnemies, () => {
 
   test("sends the team's kits a weak-point hit for a hit that lands on a weak point", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -300,6 +307,7 @@ describe(strikeKitEnemies, () => {
 
   test("sends the team's kits no defeat for a hit that leaves its enemy standing", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent, 0);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -310,6 +318,7 @@ describe(strikeKitEnemies, () => {
 
   test("sends the team's kits a defeat for a hit that takes its enemy's health to nothing", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -323,6 +332,7 @@ describe(strikeKitEnemies, () => {
 
   test("sends the team's kits one defeat for a Stellar Swirl that takes an enemy the hit left standing to nothing", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant: Combatant = {
       ...createCombatant(onKitEvent, 0),
@@ -346,6 +356,7 @@ describe(strikeKitEnemies, () => {
 
   test("an aimed hit on an enemy with weak points takes one, which the team's kits see", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const enemy = { ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), enemyFamily: EnemyFamily.Automatons };
     const combatant = createCombatant(onKitEvent);
@@ -363,6 +374,7 @@ describe(strikeKitEnemies, () => {
 
   test("an aimed hit on an enemy with no weak points takes none", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const combatant = createCombatant(onKitEvent);
@@ -374,6 +386,7 @@ describe(strikeKitEnemies, () => {
 
   test("a hit that is not aimed takes no weak point, even on an enemy that has them", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const enemy = { ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), enemyFamily: EnemyFamily.Automatons };
     const combatant = createCombatant(onKitEvent);
@@ -385,6 +398,7 @@ describe(strikeKitEnemies, () => {
 
   test("a strike's CRIT Rate hook raises its roll, so a roll above the base rate lands a critical hit", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = {
       ...createCombatant(onKitEvent),
@@ -408,6 +422,7 @@ describe(strikeKitEnemies, () => {
 
   test("a strike takes the CRIT DMG an effect gives its striker's element, and a strike of another element takes none", () => {
     expect.hasAssertions();
+
     const combatant = {
       ...createCombatant(undefined),
       attributes: computeCharacterAttributes([
@@ -443,6 +458,7 @@ describe(strikeKitEnemies, () => {
 
   test("a summon's strike takes its attack tag's DMG Bonus on a hit that carries no tag", () => {
     expect.hasAssertions();
+
     const untaggedHit: KitHit = { ...KIT_HIT, attackTag: undefined };
     const damageOf = (normalAttackDamageBonus: number): number => {
       const combatant = {
@@ -471,6 +487,7 @@ describe(strikeKitEnemies, () => {
 
   test("a strike's flat base damage hook adds to the hit, which can defeat an enemy it would not otherwise", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = {
       ...createCombatant(onKitEvent),
@@ -490,6 +507,7 @@ describe(strikeKitEnemies, () => {
 
   test("a deployed member's party strike bonus adds to another member's strike", () => {
     expect.hasAssertions();
+
     const member = createMember(() => ({ damageBonus: 1 }));
 
     expect(
@@ -499,6 +517,7 @@ describe(strikeKitEnemies, () => {
 
   test("a deployed member's party strike bonus CRIT DMG adds to another member's critical strike", () => {
     expect.hasAssertions();
+
     const member = createMember(() => ({ criticalDamageBonus: 1 }));
     // A Critical Rate above zero, so the roll of 0 lands a critical hit
     const striker = {
@@ -516,6 +535,7 @@ describe(strikeKitEnemies, () => {
 
   test("a member's party strike bonus does not add to its own strike, which its own hooks already price", () => {
     expect.hasAssertions();
+
     const striker = createCombatant(undefined);
     const bonusedStriker = { ...striker, kit: { ...TRAVELER_KIT, getPartyStrikeBonus: () => ({ damageBonus: 1 }) } };
 
@@ -526,6 +546,7 @@ describe(strikeKitEnemies, () => {
 
   test("a party strike bonus of a member not deployed adds to no strike", () => {
     expect.hasAssertions();
+
     const member = createMember(() => ({ damageBonus: 1 }));
 
     expect(takeStrikeHealth(createCombatant(undefined), [member], [TRAVELER_CHARACTER_ID])).toBe(
@@ -535,6 +556,7 @@ describe(strikeKitEnemies, () => {
 
   test("a deployed member's party defence ignore lowers the enemy's defence against another member's strike", () => {
     expect.hasAssertions();
+
     const member = createMember(() => ({ defenseIgnored: 0.5 }));
 
     expect(
@@ -544,6 +566,7 @@ describe(strikeKitEnemies, () => {
 
   test("a strike's own defence ignore hook lowers the enemy's defence against its own strike", () => {
     expect.hasAssertions();
+
     const striker = createCombatant(undefined);
     const ignoringStriker = { ...striker, kit: { ...TRAVELER_KIT, getStrikeDefenceIgnored: () => 0.5 } };
 
@@ -552,6 +575,7 @@ describe(strikeKitEnemies, () => {
 
   test("the party strike bonus is handed the member whose kit gives it", () => {
     expect.hasAssertions();
+
     const getPartyStrikeBonus = vi.fn<NonNullable<Kit["getPartyStrikeBonus"]>>(() => ({}));
     const member = createMember(getPartyStrikeBonus);
     takeStrikeHealth(createCombatant(undefined), [member], [TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
@@ -561,9 +585,11 @@ describe(strikeKitEnemies, () => {
 
   test("the party strike bonus is handed the team's built combatants, to read a member's buffed attributes from", () => {
     expect.hasAssertions();
+
     const getPartyStrikeBonus = vi.fn<NonNullable<Kit["getPartyStrikeBonus"]>>(() => ({}));
     const member = createMember(getPartyStrikeBonus);
     takeStrikeHealth(createCombatant(undefined), [member], [TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
+
     expect(
       getPartyStrikeBonus.mock.calls.map((callArguments) => callArguments[5].get(OTHER_CHARACTER_ID)),
     ).toStrictEqual([member]);
@@ -573,6 +599,7 @@ describe(strikeKitEnemies, () => {
 
   test("a single-target hit strikes only the enemy at its index among those its area reaches", () => {
     expect.hasAssertions();
+
     const firstEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "first-enemy" }, "");
     const secondEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "second-enemy" }, "");
 
@@ -583,6 +610,7 @@ describe(strikeKitEnemies, () => {
 
   test("a single-target hit wraps its index over the enemies its area reaches, as gcsim's shells take them in turn", () => {
     expect.hasAssertions();
+
     const firstEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "first-enemy" }, "");
     const secondEnemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id: "second-enemy" }, "");
 
@@ -593,6 +621,7 @@ describe(strikeKitEnemies, () => {
 
   test("a single-target hit strikes no enemy when its area reaches none", () => {
     expect.hasAssertions();
+
     const farEnemy = createEnemy(
       enemyTables,
       [],

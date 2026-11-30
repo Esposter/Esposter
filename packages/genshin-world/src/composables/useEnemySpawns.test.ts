@@ -80,8 +80,10 @@ describe(useEnemySpawns, () => {
 
     expect(loadBossMoves).toHaveBeenCalledExactlyOnceWith();
     expect(enemyMap.size).toBe(0);
+
     bossMovesLoad.resolve(bossMoves);
     await flushReads();
+
     expect(enemyMap.size).toBe(1);
     expect(worldEnemyKindMovesStore.enemyKindMovesMap[BOSS_KIND_ID]).toBe(bossMoves);
   });

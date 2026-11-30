@@ -134,6 +134,7 @@ describe(solveStoneLight, () => {
     const { light } = solveStoneLight(drawSamples([-0.3, 0, 0.8]));
 
     expect(Math.min(...light.heightFade)).toBeGreaterThanOrEqual(0);
+
     for (const [knot, color] of light.ramp.entries())
       for (const [channel, value] of color.entries())
         expect(value).toBeGreaterThanOrEqual(light.ramp[knot - 1]?.[channel] ?? 0);

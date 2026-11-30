@@ -66,6 +66,7 @@ describe(purgeExpiredResources, () => {
     await purgeExpiredResources();
 
     const purgedIds = vi.mocked(purgeResourceAndBroadcast).mock.calls.map((call) => call[1].id);
+
     expect(purgedIds).toStrictEqual([expiredResource.id]);
   });
 
@@ -79,10 +80,12 @@ describe(purgeExpiredResources, () => {
     );
 
     await expect(purgeExpiredResources()).resolves.toBeUndefined();
+
     const purgedIds = vi
       .mocked(purgeResourceAndBroadcast)
       .mock.calls.map((call) => call[1].id)
       .toSorted();
+
     expect(purgedIds).toStrictEqual([failingResource.id, laterResource.id].toSorted());
   });
 });

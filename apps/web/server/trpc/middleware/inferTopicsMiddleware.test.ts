@@ -278,6 +278,7 @@ describe("inferTopicsMiddleware", () => {
 
     const context = await createMockContext();
     const { user } = await createMockAuthSession(context.db);
+
     await expect(
       createTestCaller(context).renameThenFail({ id: user.id, name: "refused" }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: Rename refused]`);
@@ -290,6 +291,7 @@ describe("inferTopicsMiddleware", () => {
     expect.hasAssertions();
 
     const key = "inferred/failed-write";
+
     await expect(
       createTestCaller(await createMockContext()).putBlobThenFail(key),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: Write refused]`);

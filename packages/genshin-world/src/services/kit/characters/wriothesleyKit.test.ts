@@ -75,6 +75,7 @@ const createSelfDrain = (): KitHealthChangedEvent => ({
 describe(createWriothesleyKitBehaviour, () => {
   test("reads the strikes', charged attack's and plunges' multipliers from his proud skill group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...WRIOTHESLEY_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       WRIOTHESLEY_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -82,6 +83,7 @@ describe(createWriothesleyKitBehaviour, () => {
       WRIOTHESLEY_KIT.lowPlunge.hits[0]?.talentMultiplier,
       WRIOTHESLEY_KIT.highPlunge.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.533596, 0.517987, 0.672228, 0.379041, 0.379041, 0.90742, 1.5296, 0.568288, 1.136335, 1.419344,
     ]);
@@ -126,8 +128,10 @@ describe(createWriothesleyKitBehaviour, () => {
 
   test("icefang rush lasts ten seconds and ends when he swaps off", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createWriothesleyCombatant());
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
+
     expect(findWriothesleyStatus(context, ICEFANG_RUSH_ID)).toStrictEqual({
       characterId: WRIOTHESLEY_CHARACTER_ID,
       id: ICEFANG_RUSH_ID,
@@ -135,43 +139,57 @@ describe(createWriothesleyKitBehaviour, () => {
       kind: "status",
       secondsRemaining: toKitSeconds(10 * 60 + 1),
     });
+
     endKitSwapEffects(context.kitEffectState.effects, WRIOTHESLEY_CHARACTER_ID);
+
     expect(findWriothesleyStatus(context, ICEFANG_RUSH_ID)?.secondsRemaining).toBe(0);
   });
 
   test("a normal attack drains 4.5% of his Max HP as Chilling Penalty while Icefang Rush holds, once per 6 frames", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createWriothesleyCombatant());
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
     strikeNormalAttack(context, 0);
     strikeNormalAttack(context, 1);
+
     expect(readHealthShare(context)).toBeCloseTo(0.955);
+
     stepKitSeconds(context, toKitSeconds(5));
     strikeNormalAttack(context, 2);
+
     expect(readHealthShare(context)).toBeCloseTo(0.955);
+
     stepKitSeconds(context, toKitSeconds(2));
     strikeNormalAttack(context, 3);
+
     expect(readHealthShare(context)).toBeCloseTo(0.91);
   });
 
   test("his normal attacks drain nothing while Icefang Rush is off or his HP is at half or less", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createWriothesleyCombatant());
     strikeNormalAttack(context, 0);
+
     expect(readHealthShare(context)).toBe(1);
+
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
     getPartyMember(context.party, WRIOTHESLEY_CHARACTER_ID).healthShare = 0.5;
     strikeNormalAttack(context, 0);
+
     expect(readHealthShare(context)).toBe(0.5);
   });
 
   test("his enhanced normal attacks give one Cryo particle every two seconds, collected 100 frames after it is given", () => {
     expect.hasAssertions();
+
     const combatant = createWriothesleyCombatant();
     const context = createKitTestContext(combatant);
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
     strikeNormalAttack(context, 0);
     const particle = findWriothesleyStatus(context, PARTICLE_DELAY_ID);
+
     expect(particle).toStrictEqual({
       characterId: WRIOTHESLEY_CHARACTER_ID,
       id: PARTICLE_DELAY_ID,
@@ -179,26 +197,33 @@ describe(createWriothesleyKitBehaviour, () => {
       secondsRemaining: toKitSeconds(100),
       stacks: 1,
     });
+
     stepKitSeconds(context, 1);
     strikeNormalAttack(context, 1);
+
     expect(findWriothesleyStatus(context, PARTICLE_DELAY_ID)?.stacks).toBe(1);
+
     assert(particle);
     WRIOTHESLEY_KIT.onKitEvent?.({ effect: particle, kind: KitEventKind.EffectExpired }, context, combatant);
+
     expect(getPartyMember(context.party, WRIOTHESLEY_CHARACTER_ID).energy).toBe(1);
   });
 
   test("from Ascension 4, each self-drain adds a Prosecution Edict stack, up to five, each raising his ATK 6%", () => {
     expect.hasAssertions();
+
     const combatant = createWriothesleyCombatant(4);
     const context = createKitTestContext(combatant);
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
     for (let drain = 0; drain < 6; drain++) WRIOTHESLEY_KIT.onKitEvent?.(createSelfDrain(), context, combatant);
+
     expect(findWriothesleyStatus(context, PROSECUTION_EDICT_ID)?.stacks).toBe(5);
     expect(readProsecutionEdictAttackShare(context)).toBeCloseTo(0.3);
   });
 
   test("a heal that restores no HP adds no Prosecution Edict stack", () => {
     expect.hasAssertions();
+
     const combatant = createWriothesleyCombatant(4);
     const context = createKitTestContext(combatant);
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
@@ -215,25 +240,30 @@ describe(createWriothesleyKitBehaviour, () => {
       context,
       combatant,
     );
+
     expect(findWriothesleyStatus(context, PROSECUTION_EDICT_ID)?.stacks).toBe(0);
   });
 
   test("below Ascension 4, a self-drain gives no Prosecution Edict", () => {
     expect.hasAssertions();
+
     const combatant = createWriothesleyCombatant(3);
     const context = createKitTestContext(combatant);
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
     WRIOTHESLEY_KIT.onKitEvent?.(createSelfDrain(), context, combatant);
+
     expect(findWriothesleyStatus(context, PROSECUTION_EDICT_ID)).toBeUndefined();
   });
 
   test("recasting Icefang Rush resets Prosecution Edict's stacks and its ATK", () => {
     expect.hasAssertions();
+
     const combatant = createWriothesleyCombatant(4);
     const context = createKitTestContext(combatant);
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
     WRIOTHESLEY_KIT.onKitEvent?.(createSelfDrain(), context, combatant);
     WRIOTHESLEY_KIT.elementalSkill.onStart?.(context);
+
     expect(findWriothesleyStatus(context, PROSECUTION_EDICT_ID)?.stacks).toBe(0);
     expect(readProsecutionEdictAttackShare(context)).toBe(0);
   });

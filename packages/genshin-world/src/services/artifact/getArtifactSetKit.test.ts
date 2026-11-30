@@ -245,6 +245,7 @@ describe(getArtifactSetKit, () => {
 
   test("a weapon passive triggers on wildlife, an artifact set does not", () => {
     expect.hasAssertions();
+
     receivedKinds.length = 0;
     // The weapon's passives ride on the kit the sets are added to, so they hear the hit through it
     const weaponPassive = vi.fn<NonNullable<Kit["onKitEvent"]>>();

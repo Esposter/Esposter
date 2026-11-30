@@ -100,6 +100,7 @@ describe(createDerivedTriggerSql, () => {
     const userId = await insertUser();
     const postId = await insertPost(userId);
     await mockDatabase.db.insert(likesInPost).values({ deletedAt: new Date(0), postId, userId, value: 1 });
+
     await expect(readCounts(postId)).resolves.toStrictEqual({ commentCount: 0, likeCount: 0 });
 
     await mockDatabase.db.update(likesInPost).set({ deletedAt: null }).where(eq(likesInPost.postId, postId));
@@ -112,6 +113,7 @@ describe(createDerivedTriggerSql, () => {
 
     const { replyId, rootId, userId } = await insertRootAndReply();
     const nestedReplyId = await insertPost(userId, { ancestorIds: [rootId, replyId], parentId: replyId });
+
     await expect(readCounts(rootId)).resolves.toStrictEqual({ commentCount: 2, likeCount: 0 });
 
     await mockDatabase.db
@@ -201,6 +203,7 @@ describe(createDerivedTriggerSql, () => {
         .from(postsInPost)
         .where(eq(postsInPost.id, postId)),
     );
+
     expect(ranking).toBeCloseTo(getPostRanking(1, createdAt), 9);
   });
 
@@ -220,7 +223,9 @@ describe(createDerivedTriggerSql, () => {
     const stored = await mockDatabase.db
       .select({ createdAt: postsInPost.createdAt, likeCount: postsInPost.likeCount, ranking: postsInPost.ranking })
       .from(postsInPost);
+
     expect(stored).toHaveLength(grid.length);
+
     for (const row of stored) expect(row.ranking).toBeCloseTo(getPostRanking(row.likeCount, row.createdAt), 9);
   });
 
@@ -262,7 +267,9 @@ describe(createDerivedTriggerSql, () => {
         .from(postsInPost)
         .where(eq(postsInPost.id, postId)),
     );
+
     expect(likeCount).toBe(1);
+
     await database.dispose();
     await rm(beforeMigrationsDirectory, { force: true, recursive: true });
   });

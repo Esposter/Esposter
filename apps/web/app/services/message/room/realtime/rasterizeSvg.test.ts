@@ -25,6 +25,7 @@ describe(rasterizeSvg, () => {
     vi.spyOn(URL, "createObjectURL").mockReturnValue(BLOB_URL);
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(noop);
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();

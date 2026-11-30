@@ -33,6 +33,7 @@ describe(getDirectMessageDisplayNames, () => {
     const details = plan.map((row) => (row as { detail: string }).detail);
 
     const scanRegex = new RegExp(`^SCAN (?:${getTableName(roomsInMessage)}|participantMembership)\\b`, "u");
+
     expect(details.filter((detail) => scanRegex.test(detail))).toStrictEqual([]);
   });
 

@@ -54,6 +54,7 @@ const drainDehya = (ascension: number): { context: KitContext; partyMember: Part
 describe(createDehyaKitBehaviour, () => {
   test("reads the strikes', plunges' and skill's multipliers from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...DEHYA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       DEHYA_KIT.plungeCollision.talentMultiplier,
@@ -61,6 +62,7 @@ describe(createDehyaKitBehaviour, () => {
       takeOne(DEHYA_KIT.highPlunge.hits).talentMultiplier,
       takeOne(DEHYA_KIT.elementalSkill.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([0.621178, 0.617102, 0.766312, 0.952914, 0.745878, 1.49144, 1.862889, 1.1288]);
   });
 
@@ -75,7 +77,9 @@ describe(createDehyaKitBehaviour, () => {
 
   test("molten inferno strikes on its press at 20 frames, with its animation at 39 frames", () => {
     expect.hasAssertions();
+
     const { elementalSkill } = DEHYA_KIT;
+
     expect({
       hitmarkFrames: Math.round(takeOne(elementalSkill.hits).hitmarkSeconds * 60),
       seconds: Math.round(elementalSkill.seconds * 60),
@@ -100,10 +104,12 @@ describe(createDehyaKitBehaviour, () => {
 
   test("the Ascension 4 passive, Stalwart and True, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const { context, partyMember } = drainDehya(4);
 
     // Her 20% at once, then 6% on each of five ticks, every 2 seconds for 10
     expect(partyMember.healthShare).toBeCloseTo(0.55, 5);
+
     stepKitEffects(10, context);
 
     expect(partyMember.healthShare).toBeCloseTo(0.85, 5);
@@ -111,6 +117,7 @@ describe(createDehyaKitBehaviour, () => {
 
   test("the Ascension 4 passive, Stalwart and True, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const { context, partyMember } = drainDehya(3);
 
     stepKitEffects(10, context);

@@ -23,6 +23,7 @@ const stubHostedFiles = (hostedFiles: Record<string, string>) => {
     }),
   );
 };
+
 describe(createCharacterPackReader, () => {
   const gameDataBaseUrl = "http://a.test";
   const sha256 = "0".repeat(64);

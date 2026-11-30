@@ -12,6 +12,7 @@ describe(checkIsGatheringPlaceStanding, () => {
 
   test("a picked point is gone until its respawn, and stands from the moment it comes back", () => {
     expect.hasAssertions();
+
     const pickedAt = epoch;
     const respawnAt = epoch.add({ hours: 46 });
 

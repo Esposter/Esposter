@@ -44,6 +44,7 @@ describe(priceReactionContributors, () => {
 
   test("a Lunar contributor's CRIT Rate and CRIT DMG take the party reaction bonus that reads its share", () => {
     expect.hasAssertions();
+
     const contributor = createContributor({
       ...TRAVELER_KIT,
       getPartyReactionBonus: () => ({ criticalDamageBonus: 0.5, criticalRateBonus: 1 }),
@@ -56,6 +57,7 @@ describe(priceReactionContributors, () => {
 
   test("a Lunar contributor's damage is multiplied by its Elevation last", () => {
     expect.hasAssertions();
+
     const contributor = createContributor({
       ...TRAVELER_KIT,
       getPartyReactionBonus: () => ({ criticalDamageBonus: 0.5, criticalRateBonus: 1, elevationBonus: 0.2 }),
@@ -70,6 +72,7 @@ describe(priceReactionContributors, () => {
 
   test("a Lunar contributor with no party reaction bonus rolls its own CRIT only", () => {
     expect.hasAssertions();
+
     const contributor = createContributor();
     const context = createKitTestContext(contributor, { random: () => ROLL });
 
@@ -78,6 +81,7 @@ describe(priceReactionContributors, () => {
 
   test("a Stellar contributor takes none of the party reaction bonus's CRIT", () => {
     expect.hasAssertions();
+
     const contributor = createContributor({
       ...TRAVELER_KIT,
       getPartyReactionBonus: () => ({ criticalDamageBonus: 0.5, criticalRateBonus: 1 }),

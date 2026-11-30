@@ -8,6 +8,7 @@ describe(equipCharacterArtifact, () => {
     expect.hasAssertions();
 
     const artifact = createArtifact();
+
     expect(equipCharacterArtifact(createCharacter([]), artifact)).toStrictEqual({
       character: createCharacter([artifact]),
       displaced: undefined,
@@ -19,6 +20,7 @@ describe(equipCharacterArtifact, () => {
 
     const worn = createArtifact({ level: 4 });
     const replacement = createArtifact({ level: 8 });
+
     expect(equipCharacterArtifact(createCharacter([worn]), replacement)).toStrictEqual({
       character: createCharacter([replacement]),
       displaced: worn,

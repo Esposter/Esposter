@@ -94,6 +94,7 @@ describe("resourceWhiteboardEditor", () => {
     const { readResource } = useReadOpenResource();
     await readResource();
   });
+
   // Registered after setupMswTrpc, so it runs before the harness checks for late requests.
   // An edit the autosave still holds is written here, and its write awaited.
   // The editor writes a held edit when it unmounts.

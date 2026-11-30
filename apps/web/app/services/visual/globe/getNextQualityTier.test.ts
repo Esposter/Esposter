@@ -3,6 +3,7 @@ import { GlobeConfiguration } from "#src/services/visual/GlobeConfiguration";
 import { describe, expect, test } from "vitest";
 
 const { qualityTiers, sampleCount, targetFps } = GlobeConfiguration;
+
 describe(getNextQualityTier, () => {
   const slowFrame = 1000 / (targetFps - 10);
   const fastFrame = 1000 / (targetFps + 10);

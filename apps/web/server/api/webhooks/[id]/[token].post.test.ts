@@ -127,7 +127,9 @@ describe("api/webhooks/[id]/[token]", () => {
 
     expect(event.res.status).toBe(202);
     expect(send).toHaveBeenCalledTimes(1);
+
     const [job] = takeOne(send.mock.calls);
+
     expect(job.webhook).toStrictEqual({ roomId, userId });
     expect(JSON.stringify(job)).not.toContain(storedToken);
   });

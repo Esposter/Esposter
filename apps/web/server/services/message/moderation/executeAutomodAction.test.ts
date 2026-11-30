@@ -103,6 +103,7 @@ describe(executeAutomodAction, () => {
     });
 
     const writeTopics = (await computeWriteTopics(recorded.statements)).map(({ topic }) => topic);
+
     expect(writeTopics).toContain(getScopeTopic(getTableName(moderationLogsInMessage), "roomId", roomId));
   });
 

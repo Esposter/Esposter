@@ -16,6 +16,7 @@ describe(createWorkerTimers, () => {
 
   test("hands out ids from 1 and posts each request to the worker", () => {
     expect.hasAssertions();
+
     const worker = createFakeWorker();
     const workerTimers = createWorkerTimers(worker);
 
@@ -27,6 +28,7 @@ describe(createWorkerTimers, () => {
 
   test("calls an interval back with its arguments on every fire until it is cleared", () => {
     expect.hasAssertions();
+
     const worker = createFakeWorker();
     const workerTimers = createWorkerTimers(worker);
     const callback = vi.fn<(argument: string) => void>();
@@ -34,16 +36,19 @@ describe(createWorkerTimers, () => {
 
     fireTimer(worker, id);
     fireTimer(worker, id);
+
     expect(callback).toHaveBeenCalledTimes(2);
     expect(callback).toHaveBeenLastCalledWith("argument");
 
     workerTimers.clearInterval(id);
     fireTimer(worker, id);
+
     expect(callback).toHaveBeenCalledTimes(2);
   });
 
   test("forgets a timeout as it fires, so a late fire calls nothing back", () => {
     expect.hasAssertions();
+
     const worker = createFakeWorker();
     const workerTimers = createWorkerTimers(worker);
     const callback = vi.fn<() => void>();
@@ -51,11 +56,13 @@ describe(createWorkerTimers, () => {
 
     fireTimer(worker, id);
     fireTimer(worker, id);
+
     expect(callback).toHaveBeenCalledExactlyOnceWith();
   });
 
   test("a cleared timeout never calls back, and clearing it again posts nothing", () => {
     expect.hasAssertions();
+
     const worker = createFakeWorker();
     const workerTimers = createWorkerTimers(worker);
     const callback = vi.fn<() => void>();
@@ -72,6 +79,7 @@ describe(createWorkerTimers, () => {
 
   test("clearing an id that is not pending does nothing, and does not throw", () => {
     expect.hasAssertions();
+
     const worker = createFakeWorker();
     const workerTimers = createWorkerTimers(worker);
 
@@ -84,6 +92,7 @@ describe(createWorkerTimers, () => {
 
   test("a timeout with no delay fires at once, and a cleared id is not reused", () => {
     expect.hasAssertions();
+
     const worker = createFakeWorker();
     const workerTimers = createWorkerTimers(worker);
     const cleared = workerTimers.setTimeout(vi.fn<() => void>());
@@ -93,7 +102,9 @@ describe(createWorkerTimers, () => {
 
     expect(id).not.toBe(cleared);
     expect(worker.postMessage).toHaveBeenLastCalledWith({ delayMs: 0, id, method: TimerMethod.SetTimeout });
+
     fireTimer(worker, id);
+
     expect(callback).toHaveBeenCalledExactlyOnceWith();
   });
 });

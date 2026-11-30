@@ -555,6 +555,7 @@ describe(computeReadTopics, () => {
       );
 
     const topics = await getReadTopicNames(statements);
+
     expect(topics).toContain(`${getTableName(usersToRoomsInMessage)}:*`);
     expect(topics.some((topic) => topic.startsWith(`${getTableName(usersToRoomsInMessage)}:userId=`))).toBe(false);
   });

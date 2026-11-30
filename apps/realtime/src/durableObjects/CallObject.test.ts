@@ -148,6 +148,7 @@ describe(CallObject, () => {
       readFrames(bystanderSocket),
       [...(await callObject.readParticipantMap()).values()],
     ]);
+
     expect(memberViews).not.toContain(joiner.sessionId);
   });
 
@@ -164,6 +165,7 @@ describe(CallObject, () => {
     const [, init] = fetchMock.mock.calls[0] ?? [];
 
     assert.exists(join);
+
     expect(JSON.stringify(init?.body)).toContain(join.participantId);
     expect(JSON.stringify(init?.body)).not.toContain(joiner.sessionId);
   });
@@ -202,6 +204,7 @@ describe(CallObject, () => {
 
     assert.exists(first);
     assert.exists(second);
+
     expect(second.participantId).toBe(first.participantId);
     expect([...(await callObject.readParticipantMap()).keys()]).toStrictEqual([first.participantId]);
   });
@@ -393,6 +396,7 @@ describe(CallObject, () => {
     const leave = await callObject.closeSession(revoked.sessionId);
 
     const appUrl = `${REALTIMEKIT_API_ORIGIN}/accounts/${CLOUDFLARE_ACCOUNT_ID}/realtime/kit/${credentials.appId}`;
+
     expect(revokedSocket.close).toHaveBeenCalledExactlyOnceWith(1008, "Session revoked");
     expect(readFrames(remainerSocket)).toStrictEqual([
       {
@@ -621,6 +625,7 @@ describe(CallObject, () => {
     await callObject.leaveCall({ callSessionId, sessionId: member.sessionId });
 
     assert.exists(memberJoin);
+
     expect((await callObject.readAccess({ sessionId: knocker.sessionId })).isKnocking).toBe(false);
     expect(readFrames(knockerSocket)).toStrictEqual([
       {
@@ -688,6 +693,7 @@ describe(CallObject, () => {
 
     const appUrl = `${REALTIMEKIT_API_ORIGIN}/accounts/${CLOUDFLARE_ACCOUNT_ID}/realtime/kit/${credentials.appId}`;
     const meetingUrl = `${appUrl}/meetings/${meetingId}`;
+
     expect(fetchMock.mock.calls.map(([input]) => input)).toStrictEqual([
       `${meetingUrl}/participants`,
       `${meetingUrl}/active-session/kick`,

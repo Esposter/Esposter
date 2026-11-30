@@ -138,6 +138,7 @@ describe(usePhaserStore, () => {
     const { game } = storeToRefs(phaserStore);
     const testGame = getTestGame();
     game.value = testGame;
+
     expect(game.value).toBe(testGame);
 
     game.value = undefined;

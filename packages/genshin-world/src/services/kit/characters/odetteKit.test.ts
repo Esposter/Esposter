@@ -135,6 +135,7 @@ describe(createOdetteKitBehaviour, () => {
 
   test("a standing vortex takes each further Stellar Swirl as a stack, and the third levels it up", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(combatant, { body: createKitBody({ x: 3, z: 4 }) });
 
     for (let swirl = 0; swirl < STELLAR_VORTEX_LEVEL_TWO_STACKS; swirl++) triggerStellarSwirl(context);
@@ -144,6 +145,7 @@ describe(createOdetteKitBehaviour, () => {
 
   test("three more Stellar Swirls explode a vortex at once", () => {
     expect.hasAssertions();
+
     const { context, struckEnemy } = createStruckContext();
 
     for (let swirl = 0; swirl < STELLAR_VORTEX_LEVEL_TWO_STACKS; swirl++) triggerStellarSwirl(context);
@@ -159,6 +161,7 @@ describe(createOdetteKitBehaviour, () => {
 
   test("a Stellar Vortex that runs out explodes at the stacks it has", () => {
     expect.hasAssertions();
+
     const { context, struckEnemy } = createStruckContext();
     const vortex = createKitSummon(context.body, combatant, [], { id: STELLAR_VORTEX_ID, stacks: 1 });
 
@@ -195,6 +198,7 @@ describe(createOdetteKitBehaviour, () => {
 
   test("a Coda recast restarts the Dance Double on a Plume at its recast's first tick, on the status it has", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(kit.elementalSkill, combatant);
     stepKitSeconds(createKitTestContext(combatant, { kitEffectState }), RECAST_STEP_FRAMES / 60);
 
@@ -223,6 +227,7 @@ describe(createOdetteKitBehaviour, () => {
 
   test("a burst while a Dance Double stands takes up its next attack, Wing once the Plume has landed, and ends the one standing", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(kit.elementalSkill, combatant);
     stepKitSeconds(createKitTestContext(combatant, { kitEffectState }), 160 / 60);
 

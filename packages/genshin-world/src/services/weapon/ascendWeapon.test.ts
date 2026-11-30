@@ -37,7 +37,9 @@ describe(ascendWeapon, () => {
 
   test("takes the next phase's Mora and items and moves the weapon into it", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 20, refinement: 1 };
+
     expect(
       ascendWeapon(weapon, UPGRADABLE_WEAPON_DATA, {
         adventureRank: 15,
@@ -53,7 +55,9 @@ describe(ascendWeapon, () => {
 
   test("keeps the bag's equipped gadget when it takes the phase's items", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 20, refinement: 1 };
+
     expect(
       ascendWeapon(weapon, UPGRADABLE_WEAPON_DATA, {
         adventureRank: 15,
@@ -75,7 +79,9 @@ describe(ascendWeapon, () => {
 
   test("refuses an Adventure Rank below the phase's requirement", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 20, refinement: 1 };
+
     expect(() =>
       ascendWeapon(weapon, UPGRADABLE_WEAPON_DATA, {
         adventureRank: 14,
@@ -89,7 +95,9 @@ describe(ascendWeapon, () => {
 
   test("refuses a weapon below its phase's cap", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 19, refinement: 1 };
+
     expect(() =>
       ascendWeapon(weapon, UPGRADABLE_WEAPON_DATA, {
         adventureRank: 15,
@@ -101,7 +109,9 @@ describe(ascendWeapon, () => {
 
   test("refuses a bag short of the phase's materials", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 20, refinement: 1 };
+
     expect(() =>
       ascendWeapon(weapon, UPGRADABLE_WEAPON_DATA, {
         adventureRank: 15,
@@ -115,9 +125,11 @@ describe(ascendWeapon, () => {
 
   test("a character and a weapon at their cap pay the same phase cost through one rule", () => {
     expect.hasAssertions();
+
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 500 };
     const inventory = { items: [{ definition: MATERIAL, id: 0, quantity: 3 }], nextId: 1, quickSwapItemIds: [] };
     const weapon = { ascension: 0, experience: 0, id: 1, level: 20, refinement: 1 };
+
     expect(
       ascendCharacter(CHARACTER, {
         adventureRank: 15,
@@ -135,7 +147,9 @@ describe(ascendWeapon, () => {
       wallet: EMPTY_WALLET,
       weapon: { ascension: 1, experience: 0, id: 1, level: 20, refinement: 1 },
     });
+
     const shortInventory = { items: [{ definition: MATERIAL, id: 0, quantity: 2 }], nextId: 1, quickSwapItemIds: [] };
+
     expect(
       ascendCharacter(CHARACTER, {
         adventureRank: 15,

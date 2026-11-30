@@ -68,6 +68,7 @@ describe(createEquitableJudgementLength, () => {
 
     const context = createKitTestContext(wielder);
     createEquitableJudgementLength(waves).decide(context);
+
     expect(getLandingFrames(context, 383)).toStrictEqual([215, 237, 262, 287, 312, 337, 362, 382]);
   });
 
@@ -86,8 +87,11 @@ describe(createEquitableJudgementLength, () => {
     castSourcewaterDroplet(context.kitEffectState, NEUVILLETTE_CHARACTER_ID, { x: 0, z: -1 });
     createEquitableJudgementLength([]).decide(context);
     stepKitSeconds(context, 4 * FIXED_STEP_SECONDS);
+
     expect(getHealthShare()).toBe(0.5);
+
     stepKitSeconds(context, FIXED_STEP_SECONDS);
+
     expect(getHealthShare()).toBeCloseTo(0.66, 9);
   });
 });

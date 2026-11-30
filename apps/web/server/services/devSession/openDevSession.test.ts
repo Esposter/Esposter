@@ -38,6 +38,7 @@ describe(openDevSession, () => {
     // A request carries the cookie the way the response's Set-Cookie encodes it, with the value URI-encoded
     const headers = new Headers({ cookie: `${cookie.name}=${encodeURIComponent(cookie.value)}` });
     const readSessionPayload = await readSession(headers);
+
     expect(readSessionPayload?.user.id).toBe(DRIVEN_USER_ID);
   });
 
@@ -50,7 +51,9 @@ describe(openDevSession, () => {
     const cookie = await openDevSession(await auth.$context);
 
     expect(cookie).toBeUndefined();
+
     const sessionRows = await db.select().from(sessionsInAuth);
+
     expect(sessionRows).toStrictEqual([]);
   });
 
@@ -64,7 +67,9 @@ describe(openDevSession, () => {
     const cookie = await openDevSession(await auth.$context);
 
     expect(cookie).toBeUndefined();
+
     const sessionRows = await db.select().from(sessionsInAuth);
+
     expect(sessionRows).toStrictEqual([]);
   });
 
@@ -76,7 +81,9 @@ describe(openDevSession, () => {
     const cookie = await openDevSession(await auth.$context);
 
     expect(cookie).toBeUndefined();
+
     const sessionRows = await db.select().from(sessionsInAuth);
+
     expect(sessionRows).toStrictEqual([]);
   });
 });

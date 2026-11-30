@@ -8,6 +8,7 @@ describe(checkIsChallenged, () => {
     expect.hasAssertions();
 
     const options = { ...OPTIONS, exclude: ["/b"], include: ["/a", "/b/private"] };
+
     expect(checkIsChallenged("/b/private/page", options)).toBe(true);
   });
 
@@ -15,6 +16,7 @@ describe(checkIsChallenged, () => {
     expect.hasAssertions();
 
     const options = { ...OPTIONS, exclude: ["/b"], include: ["/a", "/b/private"] };
+
     expect(checkIsChallenged("/b/public", options)).toBe(false);
   });
 

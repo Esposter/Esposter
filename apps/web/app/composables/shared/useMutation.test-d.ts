@@ -10,6 +10,7 @@ describe("useMutation type", () => {
     expect.hasAssertions();
 
     const reasoned = { awaitedBecause: AwaitedReason.ServerIssuedValue, key: "" };
+
     expectTypeOf<ReturnType<typeof useMutation>["executeBackgroundMutation"]>().toBeCallableWith(mutate, { key: "" });
     // @ts-expect-error A background write waits for nothing, so it cannot name a reason to wait
     expectTypeOf<ReturnType<typeof useMutation>["executeBackgroundMutation"]>().toBeCallableWith(mutate, reasoned);
@@ -20,6 +21,7 @@ describe("useMutation type", () => {
     expect.hasAssertions();
 
     const unreasoned = { key: "" };
+
     expectTypeOf<ReturnType<typeof useMutation>["executeMutation"]>().toBeCallableWith(mutate, {
       awaitedBecause: AwaitedReason.ServerIssuedValue,
       key: "",

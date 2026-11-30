@@ -41,6 +41,7 @@ describe(withInstallLock, () => {
     const release = await taking;
 
     expect(onWaiting).toHaveBeenCalledExactlyOnceWith();
+
     release();
   });
 

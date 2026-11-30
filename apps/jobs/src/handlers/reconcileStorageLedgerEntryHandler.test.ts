@@ -106,7 +106,9 @@ describe(reconcileStorageLedgerEntryHandler, () => {
     await reconcileStorageLedgerEntryHandler(createObjectCreatedMessage(blobName));
 
     await expect(readStorageBytesUsed()).resolves.toBe(contentLength);
+
     const storageUser = await readStorageUser();
+
     expect(userObjectCalls).toStrictEqual([{ args: [storageUser], method: "updateUsage", objectId: userId }]);
   });
 
@@ -121,7 +123,9 @@ describe(reconcileStorageLedgerEntryHandler, () => {
     await reconcileStorageLedgerEntryHandler(createObjectCreatedMessage(messageBlobName, messageStorageBucket));
 
     await expect(readStorageBytesUsed()).resolves.toBe(contentLength);
+
     const storageUser = await readStorageUser();
+
     expect(userObjectCalls).toStrictEqual([{ args: [storageUser], method: "updateUsage", objectId: userId }]);
     expect(getBucket).not.toHaveBeenCalled();
   });
@@ -167,6 +171,7 @@ describe(reconcileStorageLedgerEntryHandler, () => {
     expect.hasAssertions();
 
     await createStorageLedgerEntry();
+
     await expect(
       reconcileStorageLedgerEntryHandler({ ...createObjectCreatedMessage(blobName), bucket: " " }),
     ).resolves.toBeUndefined();
@@ -207,6 +212,7 @@ describe(reconcileStorageLedgerEntryHandler, () => {
     const errorSpy = vi.spyOn(console, "error");
     const message = createObjectCreatedMessage(mismatchedResourceAssetName);
     await reconcileStorageLedgerEntryHandler(message);
+
     await expect(reconcileStorageLedgerEntryHandler(message)).resolves.toBeUndefined();
 
     await expect(readResourceAssetNames()).resolves.toStrictEqual([]);

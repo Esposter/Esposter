@@ -25,6 +25,7 @@ import { describe, expect, test } from "vitest";
 
 const BAIZHU_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, BAIZHU_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
+
 // A member on the field beside Baizhu
 describe(createBaizhuKitBehaviour, () => {
   const ACTIVE_CHARACTER_ID = 10_000_050;
@@ -79,6 +80,7 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = createBaizhuCombatant(4);
     const kitEffectState: KitEffectState = { effects: [] };
     BAIZHU_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -94,6 +96,7 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = createBaizhuCombatant(3);
     const kitEffectState: KitEffectState = { effects: [] };
     BAIZHU_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -108,6 +111,7 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...BAIZHU_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       BAIZHU_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -116,6 +120,7 @@ describe(createBaizhuKitBehaviour, () => {
       BAIZHU_KIT.highPlunge.hits[0]?.talentMultiplier,
       BAIZHU_KIT.elementalSkill.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.373704, 0.364248, 0.225416, 0.225416, 0.541376, 1.2104, 0.568288, 1.136335, 1.419344, 0.792,
     ]);
@@ -138,8 +143,10 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("holistic revivification sets a seamless shield at the cast that lasts to its first expiry, which explodes as Spiritvein", () => {
     expect.hasAssertions();
+
     const kitEffectState = castAction(BAIZHU_KIT.elementalBurst);
     const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+
     expect({
       explosionHitMultiplier: shield?.explosion?.hit.talentMultiplier,
       secondsRemaining: shield?.secondsRemaining,
@@ -148,9 +155,11 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("the seamless shield's damage absorption is his share of Max HP plus its flat amount", () => {
     expect.hasAssertions();
+
     const shield = castAction(BAIZHU_KIT.elementalBurst).effects.find(
       (effect): effect is KitShield => effect.kind === "shield",
     );
+
     expect(shield?.health).toBeCloseTo(0.008 * MAX_HEALTH + 77.03752, 6);
   });
 
@@ -195,6 +204,7 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("an active constellation's switch queues a Splice on an enemy his active member hits", () => {
     expect.hasAssertions();
+
     const { baizhu, context, teammate } = createSpliceTeam(2);
     strikeSpliceEnemy(context, teammate, baizhu);
 
@@ -205,6 +215,7 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const { baizhu, context, teammate } = createSpliceTeam(1);
     strikeSpliceEnemy(context, teammate, baizhu);
 
@@ -213,6 +224,7 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("a hit Baizhu lands himself while he is on the field also queues a Splice, as gcsim's trigger reads the active character", () => {
     expect.hasAssertions();
+
     const { baizhu, context } = createSpliceTeam(2);
     const onField = { ...context, activeCombatant: baizhu };
     strikeSpliceEnemy(onField, baizhu, baizhu);
@@ -222,6 +234,7 @@ describe(createBaizhuKitBehaviour, () => {
 
   test("the Splice fires once every five seconds", () => {
     expect.hasAssertions();
+
     const { baizhu, context, teammate } = createSpliceTeam(2);
     // A step clears the strikes queued before it, so each read counts the Splices queued on the enemy since
     // The last step

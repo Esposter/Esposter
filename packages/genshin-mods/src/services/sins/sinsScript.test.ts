@@ -92,13 +92,16 @@ describe("sinsScript", () => {
     expect.hasAssertions();
 
     const result = JSON.parse(await runScript(getPayload(), "test-key"));
+
     expect(result.result).toBe("answered");
     expect(Object.keys(result.answers)).toStrictEqual([...SinNames]);
 
     const database = new DatabaseSync(storePath);
     const rows = database.prepare("SELECT answers FROM evidence").all();
+
     expect(rows).toHaveLength(1);
     expect(Object.keys(JSON.parse(String(rows[0]?.answers)))).toStrictEqual([...SinNames]);
+
     database.close();
   });
 
@@ -116,6 +119,7 @@ describe("sinsScript", () => {
     expect.hasAssertions();
 
     status = 500;
+
     expect(JSON.parse(await runScript(getPayload(), "test-key"))).toStrictEqual({
       reason: "HTTP 500",
       result: "failed",

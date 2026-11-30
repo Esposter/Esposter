@@ -33,26 +33,31 @@ describe(landKitHits, () => {
 
   test("lands every hit whose hitmark has fallen, in order, and returns the index of the next", () => {
     expect.hasAssertions();
+
     const hits = [createHit(0.5), createHit(1), createHit(2)];
     const landedHits: KitHit[] = [];
     const nextHitIndex = landKitHits(hits, 0, 1, landedHits, createKitTestContext(COMBATANT));
+
     expect(landedHits).toStrictEqual(hits.slice(0, 2));
     expect(nextHitIndex).toBe(2);
   });
 
   test("skips a hit whose landing condition does not hold, and still lands the hits after it", () => {
     expect.hasAssertions();
+
     const first = createHit(0.5);
     const gated = createHit(0.6, () => false);
     const last = createHit(0.7);
     const landedHits: KitHit[] = [];
     const nextHitIndex = landKitHits([first, gated, last], 0, 1, landedHits, createKitTestContext(COMBATANT));
+
     expect(landedHits).toStrictEqual([first, last]);
     expect(nextHitIndex).toBe(3);
   });
 
   test("gives a hit's landing condition the context it lands in", () => {
     expect.hasAssertions();
+
     const context: KitContext = createKitTestContext(COMBATANT);
     let seenContext: KitContext | undefined;
     const hit = createHit(0.5, (landingContext) => {
@@ -60,6 +65,7 @@ describe(landKitHits, () => {
       return true;
     });
     landKitHits([hit], 0, 1, [], context);
+
     expect(seenContext).toBe(context);
   });
 });

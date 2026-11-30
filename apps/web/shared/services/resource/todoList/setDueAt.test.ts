@@ -22,6 +22,7 @@ describe(setDueAt, () => {
     setDueAt(item, movedDueAt);
 
     assert.exists(item.recurrence);
+
     expect(getNextDueAt(movedDueAt, item.recurrence, timeZone)).toStrictEqual(toDate("1970-04-17"));
   });
 

@@ -55,15 +55,19 @@ describe(triggerKitNightsoulBurst, () => {
 
   test("a party member's damage triggers the team's Nightsoul burst while a Natlan member is in the party, and the kits hear it", () => {
     expect.hasAssertions();
+
     const { bursts, context, members } = createTeam(1);
     triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
+
     expect(bursts).toStrictEqual([{ enemy: ENEMY, kind: KitEventKind.NightsoulBurst, striker: members[0] }]);
   });
 
   test("a party with no Natlan member triggers no Nightsoul burst", () => {
     expect.hasAssertions();
+
     const { bursts, context, members } = createTeam(2, "mondstadt");
     triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
+
     expect(bursts).toHaveLength(0);
   });
 
@@ -74,13 +78,17 @@ describe(triggerKitNightsoulBurst, () => {
     [4, 9],
   ])("with %s Natlan member(s), the burst waits out its %s-second interval", (size, interval) => {
     expect.hasAssertions();
+
     const { bursts, context, members } = createTeam(size);
     triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
     stepTeamSeconds(context, interval - 0.5);
     triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
+
     expect(bursts).toHaveLength(1);
+
     stepTeamSeconds(context, 1);
     triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
+
     expect(bursts).toHaveLength(2);
   });
 });

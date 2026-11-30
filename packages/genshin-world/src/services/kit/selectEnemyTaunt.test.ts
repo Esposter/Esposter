@@ -38,6 +38,7 @@ describe(selectEnemyTaunt, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     enemy.position = { x: 0, z: 0 };
     const taunt = createTaunt(3, 100);
+
     expect(selectEnemyTaunt(enemy, [taunt])).toBe(taunt);
 
     damageKitTaunt([], taunt, 100);

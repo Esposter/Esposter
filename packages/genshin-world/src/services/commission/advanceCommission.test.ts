@@ -26,7 +26,9 @@ describe(advanceCommission, () => {
 
   test("should count the doings up to the finish count and hold there", () => {
     expect.hasAssertions();
+
     const progress = { commissionId: 1, count: 2, dealtRank: 1 };
+
     expect(advanceCommission(progress, commission, 1)).toStrictEqual({ ...progress, count: FINISH_PROGRESS });
     expect(advanceCommission(progress, commission, 5)).toStrictEqual({ ...progress, count: FINISH_PROGRESS });
   });

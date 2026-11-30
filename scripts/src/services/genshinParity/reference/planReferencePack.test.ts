@@ -40,7 +40,9 @@ describe(planReferencePack, () => {
 
   test("stores every plan when nothing collides", () => {
     expect.hasAssertions();
+
     const plans = [createPlan("a"), createPlan("b")];
+
     expect(planReferencePack(plans, NO_OPTIONS)).toStrictEqual({
       blocked: [],
       replaced: [],
@@ -51,7 +53,9 @@ describe(planReferencePack, () => {
 
   test("blocks the run on a collision it was not told to skip or replace", () => {
     expect.hasAssertions();
+
     const plans = [createPlan("a", [createCollision("a")]), createPlan("b")];
+
     expect(planReferencePack(plans, NO_OPTIONS)).toStrictEqual({
       blocked: [createCollision("a")],
       replaced: [],
@@ -62,7 +66,9 @@ describe(planReferencePack, () => {
 
   test("leaves a colliding id out of what it stores when told to skip colliding ids, and lists it", () => {
     expect.hasAssertions();
+
     const plans = [createPlan("a", [createCollision("a")]), createPlan("b")];
+
     expect(planReferencePack(plans, SKIP_OPTIONS)).toStrictEqual({
       blocked: [],
       replaced: [],
@@ -73,7 +79,9 @@ describe(planReferencePack, () => {
 
   test("replaces the rows of the ids it is told to, and still blocks a collision it is not told to replace", () => {
     expect.hasAssertions();
+
     const plans = [createPlan("a", [], true), createPlan("b", [createCollision("b")])];
+
     expect(planReferencePack(plans, { replace: ["a"], skipColliding: false })).toStrictEqual({
       blocked: [createCollision("b")],
       replaced: ["a"],
@@ -93,7 +101,9 @@ describe(planReferencePack, () => {
 
   test("refuses an id to replace that the map names with no screenshot", () => {
     expect.hasAssertions();
+
     const plans = [{ ...createPlan("a"), missing: [{ id: "a", path: getFlatReferenceFilePath("a") }] }];
+
     expect(() => planReferencePack(plans, { replace: ["a"], skipColliding: false })).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: a, is not a reference the map names with a screenshot, so it has no row to replace]`,
     );

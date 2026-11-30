@@ -285,6 +285,7 @@ describe(landReactionReach, () => {
 
   test("a Swirl's elemental damage alone sets off the team's Nightsoul burst, with no elemental hit of its own", () => {
     expect.hasAssertions();
+
     const bursts: KitEvent[] = [];
     const natlanCombatant: Combatant = {
       ...combatant,

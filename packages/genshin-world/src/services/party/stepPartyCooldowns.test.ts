@@ -27,8 +27,11 @@ describe(stepPartyCooldowns, () => {
     const party = createParty([1]);
     party.nightsoulBurstCooldownSeconds = 1;
     stepPartyCooldowns(party, 0.75);
+
     expect(party.nightsoulBurstCooldownSeconds).toBe(0.25);
+
     stepPartyCooldowns(party, 0.75);
+
     expect(party.nightsoulBurstCooldownSeconds).toBe(0);
   });
 

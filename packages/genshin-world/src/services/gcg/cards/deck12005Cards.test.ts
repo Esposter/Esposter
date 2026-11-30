@@ -32,6 +32,7 @@ describe("sacredCryoPearl", () => {
 
   test("the end phase deals its piercing and Cryo, and spends a usage", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(111_011, sacredCryoPearl);
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: OTHER_CHARACTER_ID } })]),
@@ -51,6 +52,7 @@ describe("sacredCryoPearl", () => {
 describe("electroInfusion", () => {
   test("converts the Physical DMG its character deals to Electro, and lasts two rounds", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createDuel([createSideState([]), createSideState([])]), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(ELECTRO_INFUSION_ID, electroInfusion);
 
@@ -67,6 +69,7 @@ describe("electroInfusion", () => {
 describe("iceLotus", () => {
   test("the active character takes one less DMG, and the lotus is spent after two", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createDuel([createSideState([]), createSideState([])]), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(111_012, iceLotus);
 
@@ -80,6 +83,7 @@ describe("iceLotus", () => {
 describe("jadeScreen", () => {
   test("damage below 2 passes unchanged, and damage of 2 or more is cut by one", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createDuel([createSideState([]), createSideState([])]), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(116_011, jadeScreen);
 
@@ -119,12 +123,14 @@ describe("stellarRestoration", () => {
 
   test("the skill deals 3 Electro and creates a Lightning Stiletto in hand", () => {
     expect.hasAssertions();
+
     const duel = createKeqingDuel();
 
     expect(stellarRestoration.getDamage?.({ duel, sideIndex: 0 })).toStrictEqual({
       damageType: Element.Electro,
       value: 3,
     });
+
     runGcgSkillUse({ duel, sideIndex: 0 }, NORMAL_SKILL);
 
     expect(takeOne(duel.sides, 1).characters.map(({ hp }) => hp)).toStrictEqual([FULL_HP - 3]);
@@ -133,6 +139,7 @@ describe("stellarRestoration", () => {
 
   test("a Lightning Stiletto in hand is discarded, with every copy, and Keqing gains Electro Infusion in its place", () => {
     expect.hasAssertions();
+
     const duel = createKeqingDuel();
     const side = takeOne(duel.sides, 0);
     side.hand.push(LIGHTNING_STILETTO_ID, LIGHTNING_STILETTO_ID);
@@ -146,6 +153,7 @@ describe("stellarRestoration", () => {
 
   test("a second grant while Electro Infusion still stands refreshes it, rather than stacking a second copy", () => {
     expect.hasAssertions();
+
     const duel = createKeqingDuel();
     const side = takeOne(duel.sides, 0);
     side.hand.push(LIGHTNING_STILETTO_ID);
@@ -167,6 +175,7 @@ describe("lightningStiletto", () => {
 
   test("a played card switches Keqing in for free, so the field's switch hook fires, and her skill grants Electro Infusion", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({ character: { element: Element.Electro, id: OTHER_CHARACTER_ID } }),

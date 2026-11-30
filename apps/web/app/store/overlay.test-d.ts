@@ -28,6 +28,7 @@ const entry: Entry = noop;
 describe("overlayStore type", () => {
   test("an optimistic write names its entry, and no queue key or rollback", () => {
     expect.hasAssertions();
+
     // @ts-expect-error A write's queue key comes from its entry, so a caller names none
     acceptOptimisticOptions({ entry, key: "" });
     // @ts-expect-error A dropped entry restores nothing, so a rollback is not a member

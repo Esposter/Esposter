@@ -25,7 +25,9 @@ describe(createKachinaKitBehaviour, () => {
 
   test("her burst's hit is a share of her DEF, with no talent multiplier of its own", () => {
     expect.hasAssertions();
+
     const burstHit = takeOne(KACHINA_KIT.elementalBurst.hits);
+
     expect(burstHit.talentMultiplier).toBe(0);
     expect(burstHit.additiveBaseDamageBonus).toBeTypeOf("function");
   });

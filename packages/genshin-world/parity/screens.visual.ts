@@ -93,6 +93,7 @@ describe("interface screens", () => {
         // The update path writes what the matcher captured, so a render still changing across frames is refused before
         // It
         if (IS_VISUAL_UPDATE) await assertSettledRender(page.elementLocator(box), title);
+
         await expect.element(page.elementLocator(box)).toMatchScreenshot(`${directory}/${imageName}`);
       }).match(
         () => {
@@ -103,6 +104,7 @@ describe("interface screens", () => {
         },
       );
     });
+
     expect(warnings, "the console logged while the fixture mounted").toStrictEqual([]);
   });
 });

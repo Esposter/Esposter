@@ -7,6 +7,7 @@ import { describe, test } from "vitest";
 
 // A sound effect of a few frames and one of many, each count its own group, since the cost follows the frames alone
 const BENCH_FRAME_COUNTS = [4, 32];
+
 // A silent effect against one with every band lit at each count, so `vs base` isolates what lighting the bands costs
 describe(computeSoundEffectSamples, () => {
   const sampleRate = 48_000;

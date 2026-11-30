@@ -59,6 +59,7 @@ describe(createKujouSaraKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const stormclusters = castEffects(SARA_KIT.elementalBurst).find((effect) => checkIsSummon(effect));
     const multipliers = [
       ...SARA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
@@ -77,6 +78,7 @@ describe(createKujouSaraKitBehaviour, () => {
 
   test("a fully charged shot drops the Ambush under the Cover from Ascension 1, and spends the Cover", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     castEffects(SARA_KIT.elementalSkill, createSaraCombatant(1), kitEffectState);
     castEffects(SARA_KIT.chargedAttack, createSaraCombatant(0), kitEffectState);
@@ -93,6 +95,7 @@ describe(createKujouSaraKitBehaviour, () => {
 
   test("subjugation's Stormclusters strike 24 times, and 36 from Constellation 4", () => {
     expect.hasAssertions();
+
     const constellationZeroHits = castEffects(SARA_KIT.elementalBurst, createSaraCombatant(0, 0)).find((effect) =>
       checkIsSummon(effect),
     )?.hits.length;
@@ -106,6 +109,7 @@ describe(createKujouSaraKitBehaviour, () => {
 
   test("the ATK Bonus Tengu Stormcall gives is a share of Sara's base ATK, to the character on the field", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const combatant = createSaraCombatant();
     const hit = takeOne(SARA_KIT.elementalBurst.hits);
@@ -203,6 +207,7 @@ describe("constellation 6", () => {
 
   test("the mark lasts six seconds, and is gone after them", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const combatant = createSaraCombatant(0, 6);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -225,6 +230,7 @@ describe("constellation 6", () => {
 
   test("an Electro strike of the marked character takes 60% CRIT DMG from Sara's kit, whoever lands it, and another element takes none", () => {
     expect.hasAssertions();
+
     const party = createParty([KUJOU_SARA_CHARACTER_ID, OTHER_CHARACTER_ID]);
     const sara = createSaraCombatant(0, 6);
     const electroHit = takeOne(SARA_KIT.elementalBurst.hits);
@@ -262,6 +268,7 @@ describe("constellation 6", () => {
 
   test("an Electro strike Sara makes takes 60% CRIT DMG from her own kit while she holds the mark", () => {
     expect.hasAssertions();
+
     const party = createParty([KUJOU_SARA_CHARACTER_ID]);
     const sara = createSaraCombatant(0, 6);
     const hit = takeOne(SARA_KIT.elementalBurst.hits);
@@ -280,6 +287,7 @@ describe("constellation 6", () => {
 
   test("a Lunar-Charged reaction by the marked character takes 60% CRIT DMG, and no other reaction or character does", () => {
     expect.hasAssertions();
+
     const sara = createSaraCombatant(0, 6);
     const context = createKitTestContext(sara, { kitEffectState: markedOther() });
     const readBonus = (combatant: Combatant, reactionType: LunarReactionType | TransformativeReactionType) =>

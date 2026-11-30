@@ -33,6 +33,7 @@ describe(checkIsDeepEqual, () => {
 
     const array = ["a", "b"];
     const arrayLike = { 0: "a", 1: "b", constructor: Array, length: 2 };
+
     expect(checkIsDeepEqual(array, arrayLike)).toBe(false);
     expect(checkIsDeepEqual(arrayLike, array)).toBe(false);
   });
@@ -62,6 +63,7 @@ describe(checkIsDeepEqual, () => {
     expect.hasAssertions();
 
     const second = Object.defineProperty({ b: 2 }, "a", { enumerable: false, value: 1 });
+
     expect(checkIsDeepEqual({ a: 1 }, second)).toBe(false);
   });
 
@@ -70,6 +72,7 @@ describe(checkIsDeepEqual, () => {
 
     const first = Object.assign(Object.create(null) as object, { a: 1 });
     const second = Object.assign(Object.create(null) as object, { a: 1 });
+
     expect(checkIsDeepEqual(first, second)).toBe(true);
     expect(checkIsDeepEqual(first, { a: 1 })).toBe(false);
   });
@@ -79,6 +82,7 @@ describe(checkIsDeepEqual, () => {
 
     const first = { to: "3", toString: "In Progress" };
     const second = { to: "3", toString: "In Progress" };
+
     expect(checkIsDeepEqual(first, second)).toBe(true);
     expect(checkIsDeepEqual({ valueOf: "foo" }, {})).toBe(false);
     expect(checkIsDeepEqual({}, { valueOf: "foo" })).toBe(false);
@@ -121,6 +125,7 @@ describe(checkIsDeepEqual, () => {
     expect.hasAssertions();
 
     const buffer = new Uint8Array([9, 1, 2, 9]).buffer;
+
     expect(checkIsDeepEqual(new DataView(buffer, 1, 2), new DataView(new Uint8Array([1, 2]).buffer))).toBe(true);
     expect(checkIsDeepEqual(new DataView(buffer, 1, 2), new DataView(new Uint8Array([1, 3]).buffer))).toBe(false);
   });

@@ -10,6 +10,7 @@ import { describe, test } from "vitest";
 // Rows of a Sheet-like document, the one resource type that reaches these sizes
 const createDocument = (byteCount: number, editedIndex = -1) =>
   new TextEncoder().encode(createSheetDocument(byteCount, editedIndex));
+
 // The generated build against the libzstd node:zlib links, on the same parameters: the committed module is only as
 // Fast as the flags it was built with, so a regeneration that loses them drifts from `native` here
 describe(compressContentDelta, () => {

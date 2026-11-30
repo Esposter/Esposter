@@ -47,6 +47,7 @@ describe(shredPolestarEnemies, () => {
 
   test("a field lowers the enemies' Physical RES by 40%", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(3);
     const enemyKind = getEnemyKind(enemyTables.enemyKindMap, enemy.enemyKindId);
     const before = getEnemyResistance(enemyKind, enemy, undefined);
@@ -60,6 +61,7 @@ describe(shredPolestarEnemies, () => {
 
   test("an enemy outside the field keeps its Physical RES", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(30);
     const enemyKind = getEnemyKind(enemyTables.enemyKindMap, enemy.enemyKindId);
     const before = getEnemyResistance(enemyKind, enemy, undefined);
@@ -73,6 +75,7 @@ describe(shredPolestarEnemies, () => {
 
   test("a standing field refreshes an enemy's reduction on each step rather than doubling it", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(3);
     const enemyKind = getEnemyKind(enemyTables.enemyKindMap, enemy.enemyKindId);
     const before = getEnemyResistance(enemyKind, enemy, undefined);

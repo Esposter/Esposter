@@ -75,6 +75,7 @@ describe(createBeidouKitBehaviour, () => {
 
   test("reads each talent multiplier from her proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const combatant = createBeidouCombatant(0);
     const enemy = createSturdyEnemy();
     const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]), enemyTables });
@@ -94,11 +95,13 @@ describe(createBeidouKitBehaviour, () => {
     const expectedMultipliers = [
       0.7112, 0.7086, 0.8832, 0.8652, 1.1214, 0.5624, 1.0182, 0.7459, 1.4914, 1.8629, 1.216, 1.216, 0.96,
     ].map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 2));
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("the skill's press sets an Electro shield of 14.4% of her Max HP plus 1386, standing until its hit", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createBeidouCombatant(0), { kitEffectState });
     BEIDOU_KIT.elementalSkill.onStart?.(context);
@@ -120,6 +123,7 @@ describe(createBeidouKitBehaviour, () => {
 
   test("while the Targe stands, a strike that hits an enemy discharges at most once a second, and none after the Targe ends", () => {
     expect.hasAssertions();
+
     const combatant = createBeidouCombatant(0);
     const enemy = createSturdyEnemy();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -154,6 +158,7 @@ describe(createBeidouKitBehaviour, () => {
 
   test("a strike that hits no enemy discharges nothing, though its attack starts", () => {
     expect.hasAssertions();
+
     const combatant = createBeidouCombatant(0);
     const context = createKitTestContext(combatant);
     BEIDOU_KIT.elementalBurst.onStart?.(context);
@@ -173,6 +178,7 @@ describe(createBeidouKitBehaviour, () => {
     "with %i constellations, the Targe cuts the Electro RES round wherever the body on the field stands %i times",
     (constellationCount, tickCount) => {
       expect.hasAssertions();
+
       const combatant = createBeidouCombatant(constellationCount);
       const kitEffectState: KitEffectState = { effects: [] };
       const context = createKitTestContext(combatant, { kitEffectState });
@@ -203,6 +209,7 @@ describe(createBeidouKitBehaviour, () => {
 
   test("constellation 4 adds an electro hit of 20% of her atk after each normal attack hit once she takes damage", () => {
     expect.hasAssertions();
+
     const combatant = createBeidouCombatant(4);
     const { kitEffectState } = createKitTestContext(combatant);
     BEIDOU_KIT.onKitEvent?.(
@@ -211,30 +218,38 @@ describe(createBeidouKitBehaviour, () => {
       combatant,
     );
     const extraHit = getStunningRevengeHit(combatant, combatant, kitEffectState);
+
     expect(extraHit?.element).toBe(Element.Electro);
     expect(extraHit?.talentMultiplier).toBe(0.2);
   });
 
   test("constellation 4's extra hit lasts 10 seconds after she takes damage", () => {
     expect.hasAssertions();
+
     const combatant = createBeidouCombatant(4);
     const { kitEffectState } = createKitTestContext(combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
     BEIDOU_KIT.onKitEvent?.(createDamageTakenEvent(BEIDOU_CHARACTER_ID), context, combatant);
     stepKitEffects(9, context);
+
     expect(getStunningRevengeHit(combatant, combatant, kitEffectState)).toBeDefined();
+
     stepKitEffects(1.1, context);
+
     expect(getStunningRevengeHit(combatant, combatant, kitEffectState)).toBeUndefined();
   });
 
   test("constellation 4 adds no extra hit before she takes damage", () => {
     expect.hasAssertions();
+
     const combatant = createBeidouCombatant(4);
+
     expect(getStunningRevengeHit(combatant, combatant, createKitTestContext(combatant).kitEffectState)).toBeUndefined();
   });
 
   test("constellation 4 takes no damage off the field, when another member is the one on it", () => {
     expect.hasAssertions();
+
     const combatant = createBeidouCombatant(4);
     const otherCombatant = { ...createBeidouCombatant(0), characterId: OTHER_CHARACTER_ID };
     const { kitEffectState } = createKitTestContext(combatant);
@@ -243,11 +258,13 @@ describe(createBeidouKitBehaviour, () => {
       { ...createKitTestContext(combatant, { kitEffectState }), activeCombatant: otherCombatant },
       combatant,
     );
+
     expect(getStunningRevengeHit(combatant, combatant, kitEffectState)).toBeUndefined();
   });
 
   test("constellation 4 adds no extra hit below its constellation", () => {
     expect.hasAssertions();
+
     const combatant = createBeidouCombatant(3);
     const { kitEffectState } = createKitTestContext(combatant);
     BEIDOU_KIT.onKitEvent?.(
@@ -255,6 +272,7 @@ describe(createBeidouKitBehaviour, () => {
       createKitTestContext(combatant, { kitEffectState }),
       combatant,
     );
+
     expect(getStunningRevengeHit(combatant, combatant, kitEffectState)).toBeUndefined();
   });
 });

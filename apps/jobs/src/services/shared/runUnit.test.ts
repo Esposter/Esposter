@@ -54,6 +54,7 @@ describe(runUnit, () => {
     expect.hasAssertions();
 
     const userId = await insertUser();
+
     await expect(
       runUnit(async () => {
         await getDb().update(usersInAuth).set({ name: "a" }).where(eq(usersInAuth.id, userId));

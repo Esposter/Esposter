@@ -35,6 +35,7 @@ describe(checkIsInventoryItemAmountable, () => {
 
   test("an entry that is not a food takes no amount", () => {
     expect.hasAssertions();
+
     const material: InventoryItem = { ...food, definition: { ...food.definition, category: ItemCategory.Material } };
 
     expect(checkIsInventoryItemAmountable(material, new Map([[DISH_ID, healDishUse]]))).toBe(false);

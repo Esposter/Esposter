@@ -105,6 +105,7 @@ describe(createAtTheEndOfTheBeastPathsPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
+
     expect(
       atTheEndOfTheBeastPathsPassiveModule.getPassiveBonuses?.(wielder, 1, [], context.kitEffectState.effects),
     ).toStrictEqual(ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES.map((attribute) => ({ amount: 0.2, attribute })));

@@ -8,6 +8,7 @@ describe(fetchJson, () => {
 
   test("refuses a body past its ceiling rather than parsing it", async () => {
     expect.hasAssertions();
+
     vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ answer: "held whole" }));
 
     await expect(fetchJson("https://example.invalid/answer.json", 4)).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -17,6 +18,7 @@ describe(fetchJson, () => {
 
   test("does not report a body that fails mid-stream as past its ceiling", async () => {
     expect.hasAssertions();
+
     const body = new ReadableStream({
       start(controller) {
         controller.error(new Error("connection reset"));

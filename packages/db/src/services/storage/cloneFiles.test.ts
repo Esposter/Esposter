@@ -82,6 +82,7 @@ describe(cloneFiles, () => {
     );
 
     const { objects } = await bucket.list({ prefix: destinationPrefix });
+
     expect(objects).toStrictEqual([]);
     await expect(db.query.storageLedgerInStorage.findMany()).resolves.toStrictEqual([]);
   });

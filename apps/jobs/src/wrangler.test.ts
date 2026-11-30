@@ -71,6 +71,7 @@ describe.each([{ environment: CloudflareEnvironment.Development }, { environment
         CloudflareAssetType.Worker,
         CloudflareWorkerPurpose.Realtime,
       );
+
       expect(wrangler.durable_objects.bindings).toStrictEqual([
         { class_name: "CallObject", name: "CALL", script_name: realtimeWorkerName },
         { class_name: "RoomObject", name: "ROOM", script_name: realtimeWorkerName },

@@ -23,6 +23,7 @@ const createSkyKeyframes = (count: number): SkyKeyframe[] =>
     starIntensity: 0,
     zenithColor: new Color(),
   }));
+
 // Early in the day against late, so `vs base` shows what walking past more keyframes costs
 describe(sampleSkyState, () => {
   test.for(BENCH_KEYFRAME_COUNTS)("%i keyframes", async (count, { bench }) => {

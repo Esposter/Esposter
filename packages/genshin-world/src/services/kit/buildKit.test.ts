@@ -117,6 +117,7 @@ describe(buildKit, () => {
 
   test("reads each parameter at the level its talent plays at", () => {
     expect.hasAssertions();
+
     const kit = buildKit(RECORD, TALENT_MULTIPLIER_MAP, { [PROUD_SKILL_GROUP_ID]: 13 }, () => ({}));
     const { talentMultiplier } = takeOne(takeOne(kit.normalAttacks).hits);
 
@@ -128,6 +129,7 @@ describe(buildKit, () => {
 
   test("hands its behaviour a reader of the record's named values over the very kit it builds", () => {
     expect.hasAssertions();
+
     let castSeconds = 0;
     let stanceSkill: unknown;
 
@@ -174,6 +176,7 @@ describe(buildKit, () => {
 
   test("fails where a record's party heal is left without the chance its behaviour gives", () => {
     expect.hasAssertions();
+
     const record: KitRecord = {
       ...RECORD,
       skill: createActionRecord([{ ...HIT_RECORD, healParty: { defenseShare: 0, flatHealth: 100 } }]),
@@ -195,6 +198,7 @@ describe(buildKit, () => {
 
   test("fails where a behaviour reads a hit's fields holding a party heal no behaviour completes", () => {
     expect.hasAssertions();
+
     const record: KitRecord = { ...RECORD, hitFields: { heal: { healParty: { defenseShare: 0, flatHealth: 100 } } } };
 
     expect(() =>
@@ -212,6 +216,7 @@ describe(buildKit, () => {
     ["holding a field it names to give", ["hitmarkSeconds", "talentMultiplier"]],
   ])("fails where a behaviour reads a hit's fields %s", (_name, shortFields) => {
     expect.hasAssertions();
+
     const { area, hitmarkFrames, poiseDamage } = HIT_RECORD;
     const record: KitRecord = { ...RECORD, hitFields: { explosion: { area, hitmarkFrames, poiseDamage } } };
 
@@ -227,6 +232,7 @@ describe(buildKit, () => {
 
   test("builds a stance's own dash and jump from its record, and plays the kit's skill where it names none", () => {
     expect.hasAssertions();
+
     const record: KitRecord = {
       ...RECORD,
       stances: {
@@ -266,6 +272,7 @@ describe(buildKit, () => {
 
   test("a stance's resource starts at its starting count, and its dash and jump spend it, refused where it cannot cover them", () => {
     expect.hasAssertions();
+
     const { context, held, kitEffectState, stanceKit } = enterGlide({ drainPerAction: 2, startingCount: 3 });
     const started = held();
     const isStartableAtStart = [stanceKit?.dash?.canStart?.(context), stanceKit?.jump?.canStart?.(context)];
@@ -289,6 +296,7 @@ describe(buildKit, () => {
 
   test("a stance's resource ends the stance as its dash or jump spends the resource to none", () => {
     expect.hasAssertions();
+
     const { context, held, kitEffectState, stanceKit } = enterGlide({ drainPerAction: 1, startingCount: 2 });
     stanceKit?.dash?.onStart?.(context);
     stanceKit?.jump?.onStart?.(context);

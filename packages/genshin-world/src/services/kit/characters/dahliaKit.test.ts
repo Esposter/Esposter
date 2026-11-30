@@ -65,6 +65,7 @@ describe(createDahliaKitBehaviour, () => {
 
   test("reads each talent multiplier from her proud skill groups, to four decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...DAHLIA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...DAHLIA_KIT.chargedAttack.hits.map((hit) => hit.talentMultiplier),
@@ -75,6 +76,7 @@ describe(createDahliaKitBehaviour, () => {
       takeOne(DAHLIA_KIT.elementalBurst.hits).talentMultiplier,
     ];
     const expectedMultipliers = [0.4355, 0.401, 0.2374, 0.6566, 0.3988, 0.5507, 0.6393, 1.2784, 1.5968, 2.328, 4.064];
+
     expect(multipliers).toStrictEqual(
       expectedMultipliers.map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 4)),
     );
@@ -115,14 +117,17 @@ describe(createDahliaKitBehaviour, () => {
 
   test("her burst places a shield 31 frames in, priced by her Max HP and the table's flat HP, for the seconds its Favonian Favor holds", () => {
     expect.hasAssertions();
+
     const combatant = createDahliaCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
     const field = startRadiantPsalterBurst(context);
+
     expect(field.nextTickSeconds).toBeCloseTo(31 / 60);
 
     field.onTick(context, 0);
     const shield = takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield"));
+
     expect(shield.health).toBeCloseTo(0.0336 * combatant.attributes.maxHealth + 323.5577);
     expect(shield.secondsRemaining).toBe(12);
   });
@@ -161,24 +166,31 @@ describe("benison stacks", () => {
 
   test("four normal attack hits by the active member during Favonian Favor gain a stack, which is 2.5 energy at constellation 1", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startFavonianFavor(1);
     for (let hit = 0; hit < 3; hit++) landNormalAttackHit(context, combatant);
+
     expect(readEnergy(party)).toBe(0);
+
     landNormalAttackHit(context, combatant);
+
     expect(readEnergy(party)).toBe(2.5);
   });
 
   test("hits landing within three frames of a counted hit count once", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startFavonianFavor(1);
     for (let hit = 0; hit < 4; hit++) DAHLIA_KIT.onKitEvent?.(createEnemyHit(combatant), context, combatant);
     stepKitSeconds(context, 0.05);
     for (let hit = 0; hit < 3; hit++) landNormalAttackHit(context, combatant);
+
     expect(readEnergy(party)).toBe(2.5);
   });
 
   test("hits by another member, or hits that are not normal attacks, count for nothing", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startFavonianFavor(1);
     const otherMember: Combatant = { ...combatant, characterId: DAHLIA_CHARACTER_ID + 1 };
     for (let hit = 0; hit < 4; hit++) {
@@ -189,29 +201,36 @@ describe("benison stacks", () => {
       DAHLIA_KIT.onKitEvent?.(createEnemyHit(combatant, AttackTag.ElementalSkill), context, combatant);
       stepKitSeconds(context, 0.05);
     }
+
     expect(readEnergy(party)).toBe(0);
   });
 
   test("hits before Favonian Favor count for nothing", () => {
     expect.hasAssertions();
+
     const combatant = createDahliaCombatant(1);
     const party = createParty([DAHLIA_CHARACTER_ID]);
     const context = createKitTestContext(combatant, { party });
     for (let hit = 0; hit < 4; hit++) landNormalAttackHit(context, combatant);
+
     expect(readEnergy(party)).toBe(0);
   });
 
   test("one Favonian Favor takes at most four stacks", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startFavonianFavor(1);
     for (let hit = 0; hit < 20; hit++) landNormalAttackHit(context, combatant);
+
     expect(readEnergy(party)).toBe(10);
   });
 
   test("below constellation 1, a stack gives no energy", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startFavonianFavor(0);
     for (let hit = 0; hit < 4; hit++) landNormalAttackHit(context, combatant);
+
     expect(readEnergy(party)).toBe(0);
   });
 });

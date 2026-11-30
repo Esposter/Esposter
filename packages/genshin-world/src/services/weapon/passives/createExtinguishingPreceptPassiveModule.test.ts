@@ -25,6 +25,7 @@ describe(createExtinguishingPreceptPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
+
     expect(
       extinguishingPreceptPassiveModule
         .getPassiveBonuses?.(wielder, 1, onField, context.kitEffectState.effects)

@@ -38,6 +38,7 @@ describe(fitPropKind, () => {
     expect.hasAssertions();
 
     const kind: PropKind = { mesh: "b", name: "a", shape: PropShape.Hull };
+
     await expect(fitPropKind(kind, missingAssets)).resolves.toStrictEqual({
       notes: ["a: export b.obj is not on disk, skipped"],
       objects: {},
@@ -50,6 +51,7 @@ describe(fitPropKind, () => {
     const kind: PropKind = { mesh: "b", name: "a", shape: PropShape.Hull };
     const first = await fitPropKind(kind, assets);
     const second = await fitPropKind(kind, assets);
+
     expect(first.notes).toStrictEqual(["a: 2 boxes"]);
     expect(second.notes).toStrictEqual(first.notes);
     expect(Object.keys(second.objects)).toStrictEqual(["props/a"]);
@@ -59,6 +61,7 @@ describe(fitPropKind, () => {
     expect.hasAssertions();
 
     const kind: PropKind = { bandHeight: 1, mesh: "b", name: "a", shape: PropShape.Lathe, tolerance: 0.1 };
+
     await expect(fitPropKind(kind, assets)).resolves.toHaveProperty(["objects", "props/a", "shape"], PropShape.Lathe);
   });
 });

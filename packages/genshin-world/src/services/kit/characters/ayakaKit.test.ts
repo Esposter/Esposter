@@ -106,6 +106,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("reads each talent multiplier from her proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...AYAKA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...AYAKA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -117,6 +118,7 @@ describe(createAyakaKitBehaviour, () => {
     const expectedMultipliers = [
       0.4573, 0.4868, 0.6262, 0.2265, 0.2265, 0.2265, 0.7818, 0.5513, 0.5513, 0.5513, 0.6393, 1.2784, 1.5968, 2.392,
     ].map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 2));
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -127,6 +129,7 @@ describe(createAyakaKitBehaviour, () => {
     "with %i constellations, Soumetsu's storms land nineteen Cryo cuts and a bloom each, at their shares %j of the wiki's 112.3% and 168.45%",
     (constellationCount, damageShares) => {
       expect.hasAssertions();
+
       const combatant = createAyakaCombatant(constellationCount);
       const kitEffectState: KitEffectState = { effects: [] };
       const context = createKitTestContext(combatant, { kitEffectState });
@@ -146,6 +149,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("restarts Senho's Cryo infusion on each step of the sprint, so it runs out 5 seconds after the sprint ends", () => {
     expect.hasAssertions();
+
     const combatant = createAyakaCombatant(0);
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -161,6 +165,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createAyakaCombatant(0), ascension: 1 };
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -177,6 +182,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createAyakaCombatant(0), ascension: 0 };
     const kitEffectState: KitEffectState = { effects: [] };
     AYAKA_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -187,9 +193,11 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation takes effect at its constellation phase", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = createAyakaCombatant(6);
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState, random: () => 1 });
+
     expect(readStrikeDamageBonus(combatant, kitEffectState, AttackTag.ChargedAttack, chargedHit)).toBe(2.98);
 
     chargedHit.onStrike?.(
@@ -199,21 +207,28 @@ describe(createAyakaKitBehaviour, () => {
     );
 
     expect(readStrikeDamageBonus(combatant, kitEffectState, AttackTag.ChargedAttack, chargedHit)).toBe(2.98);
+
     stepKitEffects(0.5, context);
+
     expect(readStrikeDamageBonus(combatant, kitEffectState, AttackTag.ChargedAttack, chargedHit)).toBe(0);
+
     chargedHit.onStrike?.(
       context,
       { body: context.body, combatant, hit: chargedHit },
       createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
     );
     stepKitEffects(9.5, context);
+
     expect(readStrikeDamageBonus(combatant, kitEffectState, AttackTag.ChargedAttack, chargedHit)).toBe(0);
+
     stepKitEffects(0.5, context);
+
     expect(readStrikeDamageBonus(combatant, kitEffectState, AttackTag.ChargedAttack, chargedHit)).toBe(2.98);
   });
 
   test("a constellation does not take effect below its constellation phase", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = createAyakaCombatant(5);
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState, random: () => 1 });
@@ -229,6 +244,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation's DEF cut takes effect at its constellation phase", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = createAyakaCombatant(4);
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [] } });
     AYAKA_KIT.elementalBurst.onStart?.(context);
@@ -241,6 +257,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation's DEF cut does not take effect below its constellation phase", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = createAyakaCombatant(3);
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [] } });
     AYAKA_KIT.elementalBurst.onStart?.(context);
@@ -253,6 +270,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation's DEF cut does not take effect on a hit that deals no damage", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = createAyakaCombatant(4);
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [] } });
     AYAKA_KIT.elementalBurst.onStart?.(context);

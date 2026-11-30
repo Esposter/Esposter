@@ -51,6 +51,7 @@ describe(toWeaponPassive, () => {
     expect.hasAssertions();
 
     const notes: string[] = [];
+
     expect(
       toWeaponPassive(
         [

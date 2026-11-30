@@ -162,6 +162,7 @@ describe(sendNotification, () => {
     await sendNotification({ path, title, type: AppNotificationType.ResourceOperation, userId: subscriberUserId });
 
     const rows = await mockDb.select().from(notificationsInNotification);
+
     expect(rows.map(({ id }) => id)).toContain(dismissedNotificationId);
   });
 

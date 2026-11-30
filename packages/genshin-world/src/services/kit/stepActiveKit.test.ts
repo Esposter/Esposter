@@ -98,6 +98,7 @@ describe(stepActiveKit, () => {
 
   test("plays no action while the character on the field has no combatant", () => {
     expect.hasAssertions();
+
     const kitState = createKitState();
     stepActiveKit(
       kitState,
@@ -115,6 +116,7 @@ describe(stepActiveKit, () => {
 
   test("gives the context the stamina pool the character controller holds", () => {
     expect.hasAssertions();
+
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     const controls = createControls();
     stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, controls);
@@ -124,6 +126,7 @@ describe(stepActiveKit, () => {
 
   test("keeps a restore the kit makes to the party's stamina into the next step", () => {
     expect.hasAssertions();
+
     const stamina = createStamina(STAMINA_MAX);
     stamina.value = 50;
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
@@ -137,6 +140,7 @@ describe(stepActiveKit, () => {
 
   test("gives the context the locomotion state the input steps in", () => {
     expect.hasAssertions();
+
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     stepActiveKit(
       createKitState(),
@@ -151,6 +155,7 @@ describe(stepActiveKit, () => {
 
   test("sends the team's kits a swap, an effect that runs out and a normal attack that starts and lands", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const offFieldCombatant = createKitCombatant(FISCHL_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent });
     const status: KitStatus = { characterId: FISCHL_CHARACTER_ID, id: "", kind: "status", secondsRemaining: 0 };
@@ -177,6 +182,7 @@ describe(stepActiveKit, () => {
 
   test("sends the team's kits a swap with no character before it when the battle opens on one", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })]);
     stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, createControls());
@@ -188,6 +194,7 @@ describe(stepActiveKit, () => {
 
   test("sends the team's kits a burst as it starts, with the member that used it and its energy cost", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })]);
     getPartyMember(context.party, TRAVELER_CHARACTER_ID).energy = TRAVELER_KIT.burstEnergyCost;
@@ -202,6 +209,7 @@ describe(stepActiveKit, () => {
 
   test("sends the team's kits a skill as it starts, with the member that used it", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })]);
     stepActiveKit(createKitState(), { ...IDLE_KIT_INPUT, isSkillPressed: true }, 0.1, context, createControls());
@@ -214,6 +222,7 @@ describe(stepActiveKit, () => {
 
   test("sends the team's kits a skill as it starts, for a press that ends the state the skill holds", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const kit: Kit = {
       ...TRAVELER_KIT,
@@ -231,6 +240,7 @@ describe(stepActiveKit, () => {
 
   test("sends the team's kits a charged attack that lands, with the action it landed", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })]);
     const kitState = createKitState();
@@ -248,6 +258,7 @@ describe(stepActiveKit, () => {
 
   test("hands a burst's start a copy of the body, so a field it casts keeps the place it began from", () => {
     expect.hasAssertions();
+
     const startBodies: KitBody[] = [];
     const kit: Kit = {
       ...TRAVELER_KIT,
@@ -271,6 +282,7 @@ describe(stepActiveKit, () => {
 
   test("sends the team's kits each change to a member's HP since the last step, once", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })]);
     damagePartyMember(context.party, TRAVELER_CHARACTER_ID, 0.25);
@@ -295,6 +307,7 @@ describe(stepActiveKit, () => {
 
   test("ends a summon on its character's fall even when the member is revived before the step", () => {
     expect.hasAssertions();
+
     const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
     const summon = createKitSummon(createContext([combatant]).body, combatant, [], {
       isEndedOnFall: true,
@@ -310,6 +323,7 @@ describe(stepActiveKit, () => {
 
   test("sends the team's kits a fall a kit refused just after the change that left its member standing", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent })], {
       effects: [],
@@ -336,6 +350,7 @@ describe(stepActiveKit, () => {
 
   test("plays a stance's actions in place of the kit's while the stance holds", () => {
     expect.hasAssertions();
+
     const stanceAttack: KitAction = { ...takeOne(TRAVELER_KIT.normalAttacks) };
     const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
     const context = createContext([combatant], {
@@ -358,6 +373,7 @@ describe(stepActiveKit, () => {
 
   test("a swap ends each effect of the character leaving the field that ends on one", () => {
     expect.hasAssertions();
+
     const offFieldCombatant = createKitCombatant(FISCHL_CHARACTER_ID, TRAVELER_KIT);
     const keptBuff: KitBuff = {
       amount: 0,
@@ -405,6 +421,7 @@ describe(stepActiveKit, () => {
 
   test("the Targe ends with Beidou's fall", () => {
     expect.hasAssertions();
+
     const context = createContext([createKitCombatant(BEIDOU_CHARACTER_ID, BEIDOU_KIT)]);
     BEIDOU_KIT.elementalBurst.onStart?.(context);
 
@@ -425,6 +442,7 @@ describe(stepActiveKit, () => {
 
   test("a hit whose hitmark falls past its action's end lands at it, as its kind of attack and infused as it lands", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const kit: Kit = { ...TRAVELER_KIT, normalAttacks: [lateAttack], onKitEvent };
     const context = createStrikeContext([createKitCombatant(TRAVELER_CHARACTER_ID, kit)], {
@@ -463,6 +481,7 @@ describe(stepActiveKit, () => {
 
   test("a hit whose hitmark falls past its action's end lands after a swap, priced by the character that played it", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const lateCombatant = createKitCombatant(TRAVELER_CHARACTER_ID, {
       ...TRAVELER_KIT,
@@ -486,6 +505,7 @@ describe(stepActiveKit, () => {
 
   test("a skill or burst cast shows its visual at the caster", () => {
     expect.hasAssertions();
+
     const controls = createControls();
     controls.characterController.position.set(4, 0, -2);
     const skillContext = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
@@ -500,11 +520,13 @@ describe(stepActiveKit, () => {
       seconds: FLASH_SECONDS,
       secondsRemaining: FLASH_SECONDS,
     };
+
     expect([skillContext.worldEffects, burstContext.worldEffects]).toStrictEqual([[casterFlash], [casterFlash]]);
   });
 
   test("a reaction flashes at the enemy it strikes", () => {
     expect.hasAssertions();
+
     const context = createStrikeContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     const enemy = takeOne([...context.enemyMap.values()]);
     enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
@@ -523,6 +545,7 @@ describe(stepActiveKit, () => {
 
   test("strikes the ores an Overloaded's explosion reaches from the enemy it lands on, after the step's own hits", () => {
     expect.hasAssertions();
+
     const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
     const context = createStrikeContext([combatant]);
     const enemy = takeOne([...context.enemyMap.values()]);
@@ -547,6 +570,7 @@ describe(stepActiveKit, () => {
 
   test("strikes the puzzles a landed hit reaches from the body it lands from", () => {
     expect.hasAssertions();
+
     const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
     const context = createStrikeContext([combatant]);
     const hit = takeOne(TRAVELER_KIT.elementalSkill.hits, 0);
@@ -562,6 +586,7 @@ describe(stepActiveKit, () => {
 
   test("an action that starts makes the enemy it turns to the primary target, which outlasts the action", () => {
     expect.hasAssertions();
+
     const context = createStrikeContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     const enemy = takeOne([...context.enemyMap.values()]);
     const kitState = createKitState();
@@ -588,6 +613,7 @@ describe(stepActiveKit, () => {
     ],
   ])("a primary target that %s is let go", (_title, leave) => {
     expect.hasAssertions();
+
     const context = createStrikeContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     const enemy = takeOne([...context.enemyMap.values()]);
     context.primaryTarget = enemy;

@@ -39,6 +39,7 @@ describe("dashboardIndex", () => {
   beforeEach(() => {
     stubGridWidth(gridWidth);
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });

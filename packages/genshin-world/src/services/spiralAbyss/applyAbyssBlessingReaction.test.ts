@@ -31,6 +31,7 @@ describe(applyAbyssBlessingReaction, () => {
 
   test("a cooldown held for another blessing does not hold the Stardread Moon's shockwave", () => {
     expect.hasAssertions();
+
     const held = { ...INITIAL_STATE, blessingReadySecondsMap: new Map([[OTHER_BLESSING.nameTextHash, 100]]) };
 
     expect(applyAbyssBlessingReaction(STARDREAD_BLESSING, held, POSITION, SUPERCONDUCT, 0)).toStrictEqual({
@@ -44,6 +45,7 @@ describe(applyAbyssBlessingReaction, () => {
 
   test("a reaction within the shockwave's cooldown fires no second shockwave", () => {
     expect.hasAssertions();
+
     const fired = applyAbyssBlessingReaction(STARDREAD_BLESSING, INITIAL_STATE, POSITION, SUPERCONDUCT, 0);
 
     expect(

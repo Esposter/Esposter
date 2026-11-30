@@ -25,9 +25,11 @@ describe(createCharacterSpriteWriter, () => {
       (engine) => engine,
       (error) => expect.fail(`the grid engine was refused: ${error.kind}`),
     );
+
     expect(
       gridEngine.addCharacter({ facingDirection: Direction.Down, id: CHARACTER_ID, startPosition: { x: 1, y: 0 } }),
     ).toStrictEqual(ok());
+
     return gridEngine;
   };
 

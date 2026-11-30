@@ -72,6 +72,7 @@ describe(eatDish, () => {
     const inventory = eat(createInventory(3), { heal: { flat: 0, healthShare: 0.1 }, target: DishTarget.Selected }, 2);
 
     assert.exists(inventory);
+
     expect(countInventoryItem(inventory.items, DISH_ID)).toBe(1);
     expect(getPartyMember(party, EATER_ID).healthShare).toBeCloseTo(0.7);
   });
@@ -83,6 +84,7 @@ describe(eatDish, () => {
     const inventory = eat(createInventory(2), { heal: { flat: 0, healthShare: 0.1 }, target: DishTarget.Selected }, 3);
 
     assert.exists(inventory);
+
     expect(countInventoryItem(inventory.items, DISH_ID)).toBe(0);
     expect(getPartyMember(party, EATER_ID).healthShare).toBeCloseTo(0.7);
   });

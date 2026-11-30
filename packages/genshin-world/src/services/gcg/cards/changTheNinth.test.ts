@@ -51,6 +51,7 @@ describe("changTheNinth", () => {
     ["an Elemental Reaction", [{ damageType: Element.Pyro, reaction: GcgReactionKind.Melt }]],
   ])("should gain an Inspiration when the skill deals %s", (_hit, dealt) => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(CHANG_THE_NINTH_ID, changTheNinth);
     hearSkill(createSide([]), zoneCard, dealt);
 
@@ -59,6 +60,7 @@ describe("changTheNinth", () => {
 
   test("should gain no Inspiration when the skill deals only Elemental damage with no reaction", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(CHANG_THE_NINTH_ID, changTheNinth);
     hearSkill(createSide([]), zoneCard, [{ damageType: Element.Pyro }]);
 
@@ -67,6 +69,7 @@ describe("changTheNinth", () => {
 
   test("should be discarded and draw two cards from its side at the third Inspiration", () => {
     expect.hasAssertions();
+
     const zoneCard = { ...createGcgZoneCard(CHANG_THE_NINTH_ID, changTheNinth), counter: 2 };
     const side = createSide([801, 802, 803]);
     hearSkill(side, zoneCard, [{ damageType: GcgDamageKind.Physical }]);

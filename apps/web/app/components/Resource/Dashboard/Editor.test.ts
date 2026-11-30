@@ -72,6 +72,7 @@ describe("resourceDashboardEditor", () => {
   beforeAll(() => {
     stubGridWidth(gridWidth);
   });
+
   beforeEach(() => {
     stubApexChartEngine();
     display.isCompact = false;
@@ -84,6 +85,7 @@ describe("resourceDashboardEditor", () => {
     trpcMsw.dashboard.readResourcePublication.query(() => undefined);
     trpcMsw.dashboard.saveResourceContent.mutation(() => createResource(1));
   });
+
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();

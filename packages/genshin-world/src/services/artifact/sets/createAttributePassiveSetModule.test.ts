@@ -18,6 +18,7 @@ describe(createAttributePassiveSetModule, () => {
       [Attribute.NormalAttackDamageBonus, Attribute.ChargedAttackDamageBonus],
       0.15,
     );
+
     expect(module.getPassiveBonuses?.(wearer, 1, [], [])).toStrictEqual([
       { amount: 0.15, attribute: Attribute.NormalAttackDamageBonus },
       { amount: 0.15, attribute: Attribute.ChargedAttackDamageBonus },

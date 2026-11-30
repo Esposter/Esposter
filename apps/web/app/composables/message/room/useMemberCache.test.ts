@@ -78,7 +78,9 @@ describe(useMemberCache, () => {
     trpcMsw.room.readMemberCountsByTopRole.query(() => [{ count: 1, roleId: v7() }]);
     goOnline();
     await refreshMemberCounts([partitionKey]);
+
     expect(memberCount.value).toBe(1);
+
     goOffline();
     setRouteId(secondPartitionKey);
     await flushCache();

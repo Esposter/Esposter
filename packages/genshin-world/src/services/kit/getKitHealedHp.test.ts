@@ -87,6 +87,7 @@ describe(getKitHealedHp, () => {
 
   test("reads back the HP a heal under a Max HP buff restored, as changeKitMemberHealth records it", () => {
     expect.hasAssertions();
+
     const healedParty = createParty([TRAVELER_CHARACTER_ID]);
     changeKitMemberHealth(
       createKitTestContext(member, {

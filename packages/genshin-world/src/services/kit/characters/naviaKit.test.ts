@@ -133,6 +133,7 @@ describe(createNaviaKitBehaviour, () => {
 
   test("reads her strikes', charged attack's, plunges', and burst's multipliers from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...NAVIA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...NAVIA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -141,6 +142,7 @@ describe(createNaviaKitBehaviour, () => {
       ...NAVIA_KIT.highPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
       ...NAVIA_KIT.elementalBurst.hits.map(({ talentMultiplier }) => talentMultiplier),
     ];
+
     expect(multipliers).toStrictEqual([
       0.93519, 0.865065, 0.348859, 0.348859, 0.348859, 1.334316, 0.62522, 1.1309, 0.745878, 1.49144, 1.862889, 0.752,
     ]);
@@ -163,6 +165,7 @@ describe(createNaviaKitBehaviour, () => {
 
   test("cannon fire support's shots land at gcsim's spacing, every 42 frames and every third 48, from 163 frames", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     startAction(NAVIA_KIT.elementalBurst, kitEffectState);
 
@@ -175,6 +178,7 @@ describe(createNaviaKitBehaviour, () => {
 
   test("a cannon hit gains a crystal shrapnel, and holds six at most", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const blastHit = getBlastHit();
     const stacks: number[] = [];
@@ -189,6 +193,7 @@ describe(createNaviaKitBehaviour, () => {
 
   test("a cannon hit that gains a crystal shrapnel starts its 2.4 second cooldown", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     strikeHit(getBlastHit(), kitEffectState);
 
@@ -210,6 +215,7 @@ describe(createNaviaKitBehaviour, () => {
 
   test("surging blade lands 75 frames into a press, and its cooldown keeps a second blade out until it ends", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     startAction(NAVIA_KIT.elementalSkill, kitEffectState);
     const blade = takeOne(kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"));
@@ -237,6 +243,7 @@ describe(createNaviaKitBehaviour, () => {
 
   test("constellation 2's blade fires one cannon shot at the first enemy it strikes, and a second strike in the same use fires none", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     // The summon count after the blade strikes the enemy twice, and the position of the cannon shot it fired
     const readStrikes = (constellationCount: number): { count: number; shotPosition: unknown } => {
@@ -261,6 +268,7 @@ describe(createNaviaKitBehaviour, () => {
 
   test("constellation 2's cannon shot lands at most 1.2 metres from the enemy it struck, at the bearing and distance its random source draws", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     // The bearing is drawn first, then the distance: a bearing of 0 and a distance of the full 1.2 metres
     const draws = [0, 1];
@@ -326,6 +334,7 @@ describe("undisclosed Distribution Channels", () => {
 
   test("the Ascension 4 ATK raises Navia 20% for each Pyro, Electro, Cryo or Hydro member, two at most", () => {
     expect.hasAssertions();
+
     const navia = { ...createNaviaCombatant(), ascension: 4 };
     const bonusesOf = (elements: Element[]) =>
       NAVIA_KIT.getPassiveBonuses?.(
@@ -334,6 +343,7 @@ describe("undisclosed Distribution Channels", () => {
         elements.map((element) => createNaviaTeamMember(element)),
         [],
       );
+
     expect(bonusesOf([Element.Pyro, Element.Anemo])).toStrictEqual([
       { amount: 0.2, attribute: Attribute.AttackPercent },
     ]);

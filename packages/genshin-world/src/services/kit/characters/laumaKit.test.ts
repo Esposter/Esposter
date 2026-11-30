@@ -46,6 +46,7 @@ describe(createLaumaKitBehaviour, () => {
 
   test("reads the strikes', charged attack's, plunges' and press's multipliers from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...LAUMA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...LAUMA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -54,6 +55,7 @@ describe(createLaumaKitBehaviour, () => {
       ...LAUMA_KIT.highPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
       ...LAUMA_KIT.elementalSkill.hits.map(({ talentMultiplier }) => talentMultiplier),
     ];
+
     expect(multipliers).toStrictEqual([0.337024, 0.318048, 0.444968, 1.2904, 0.568288, 1.136335, 1.419344, 1.216]);
   });
 
@@ -190,6 +192,7 @@ describe("cleansing for the Spring", () => {
 
   test("the Frostgrove Sanctuary's ticks strike as her Elemental Skill, so the bonus reaches them", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext({ ...createCombatant(500), ascension: 4 });
     LAUMA_KIT.elementalSkill.onStart?.(context);
     const sanctuary = takeOne(
@@ -224,6 +227,7 @@ const triggerReaction = (context: KitContext, reactionType: ReactionType): void 
 describe("pale hymn", () => {
   test("her burst gives the team 18 Pale Hymn 96 frames after it starts, which last 15 seconds", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCombatant(0));
     LAUMA_KIT.elementalBurst.onStart?.(context);
 
@@ -241,6 +245,7 @@ describe("pale hymn", () => {
 
   test("dew spent by Hymn of Eternal Rest during her burst gives Moon Song six Pale Hymn a Dew, once in each burst", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCombatant(0));
     LAUMA_KIT.elementalBurst.onStart?.(context);
     stepKitSecondsSendingExpiries(context, toKitSeconds(96));
@@ -259,6 +264,7 @@ describe("pale hymn", () => {
 
   test("dew spent before her burst waits for it, and gives Moon Song six Pale Hymn a Dew when the burst gains its own", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCombatant(0));
     context.party.verdantDew.count = 1;
     castEternalRest(context);
@@ -275,6 +281,7 @@ describe("pale hymn", () => {
 
   test("each Dew spent before her burst waits for it, and the burst's gain gives Moon Song six Pale Hymn for each", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCombatant(0));
     context.party.verdantDew.count = 1;
     castEternalRest(context);
@@ -289,6 +296,7 @@ describe("pale hymn", () => {
 
   test("a Bloom or Lunar-Bloom reaction spends a Pale Hymn, Moon Song's first, and a reaction of another kind spends none", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createCombatant(0));
     LAUMA_KIT.elementalBurst.onStart?.(context);
     stepKitSecondsSendingExpiries(context, toKitSeconds(96));
@@ -355,6 +363,7 @@ describe("pale hymn's base damage bonus", () => {
 
   test("adds her Elemental Mastery times the Bloom increase to each Bloom, Hyperbloom and Burgeon while the party holds Pale Hymn", () => {
     expect.hasAssertions();
+
     const kitEffectState = createPaleHymnEffects(LAUMA_PALE_HYMN_BURST_ID, 18);
 
     expect(
@@ -370,6 +379,7 @@ describe("pale hymn's base damage bonus", () => {
 
   test("adds her Elemental Mastery times the Lunar-Bloom increase to each Lunar-Bloom while the party holds Pale Hymn", () => {
     expect.hasAssertions();
+
     const kitEffectState = createPaleHymnEffects(LAUMA_PALE_HYMN_BURST_ID, 18);
 
     expect(readPaleHymnBaseDamageBonus(1000, LunarReactionType.LunarBloom, kitEffectState)).toBeCloseTo(
@@ -379,6 +389,7 @@ describe("pale hymn's base damage bonus", () => {
 
   test("adds nothing while the party holds no Pale Hymn, and nothing to a reaction that is not Bloom", () => {
     expect.hasAssertions();
+
     const kitEffectState = { effects: [] };
     const withoutPaleHymn = readPaleHymnBaseDamageBonus(1000, TransformativeReactionType.Bloom, kitEffectState);
     addKitStatus(kitEffectState, LAUMA_CHARACTER_ID, {
@@ -395,6 +406,7 @@ describe("pale hymn's base damage bonus", () => {
 
   test("holds the bonus from Moon Song's Pale Hymn alone, once the burst's is spent", () => {
     expect.hasAssertions();
+
     const kitEffectState = createPaleHymnEffects(LAUMA_PALE_HYMN_MOON_SONG_ID, 6);
 
     expect(readPaleHymnBaseDamageBonus(1000, TransformativeReactionType.Bloom, kitEffectState)).toBeCloseTo(
@@ -404,6 +416,7 @@ describe("pale hymn's base damage bonus", () => {
 
   test("adds 5 more Elemental Mastery to each Bloom from Constellation 2, and none from Constellation 1", () => {
     expect.hasAssertions();
+
     const kitEffectState = createPaleHymnEffects(LAUMA_PALE_HYMN_BURST_ID, 18);
 
     expect({
@@ -417,6 +430,7 @@ describe("pale hymn's base damage bonus", () => {
 
   test("adds 4 more Elemental Mastery to each Lunar-Bloom from Constellation 2", () => {
     expect.hasAssertions();
+
     const kitEffectState = createPaleHymnEffects(LAUMA_PALE_HYMN_BURST_ID, 18);
 
     expect(readPaleHymnBaseDamageBonus(1000, LunarReactionType.LunarBloom, kitEffectState, 2)).toBeCloseTo(

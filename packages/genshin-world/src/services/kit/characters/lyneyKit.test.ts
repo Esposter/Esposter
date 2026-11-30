@@ -71,6 +71,7 @@ describe(createLyneyKitBehaviour, () => {
 
   test("reads the strikes', Prop Arrow's and plunges' multipliers from his proud attack group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...LYNEY_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...LYNEY_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -79,6 +80,7 @@ describe(createLyneyKitBehaviour, () => {
       LYNEY_KIT.highPlunge.hits[0]?.talentMultiplier,
       LYNEY_KIT.elementalSkill.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.38786, 0.38012, 0.27262, 0.27262, 0.56932, 1.728, 0.568288, 1.136335, 1.419344, 1.672,
     ]);
@@ -111,6 +113,7 @@ describe(createLyneyKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = { ...createLyneyCombatant(), constellationCount: 4 };
     const kitEffectState: KitEffectState = { effects: [] };
     LYNEY_KIT.chargedAttack.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -123,6 +126,7 @@ describe(createLyneyKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = { ...createLyneyCombatant(), constellationCount: 3 };
     const kitEffectState: KitEffectState = { effects: [] };
     LYNEY_KIT.chargedAttack.onStart?.(createKitTestContext(combatant, { kitEffectState }));

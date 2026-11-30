@@ -69,6 +69,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups, in both stances", () => {
     expect.hasAssertions();
+
     const stanceEffects = enterMeleeStance(createTartagliaCombatant()).kitEffectState.effects;
     const rangedBurstEffectState: KitEffectState = { effects: [] };
     TARTAGLIA_KIT.elementalBurst.onStart?.(
@@ -99,6 +100,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("the press holds the Melee Stance for its 30 seconds, and a press back ends it", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant();
     const { kitEffectState, stance } = enterMeleeStance(combatant);
 
@@ -117,6 +119,7 @@ describe(createTartagliaKitBehaviour, () => {
     "a stance held %s seconds from %s constellations ends on a cooldown of %s seconds",
     (heldSeconds, count, cooldown) => {
       expect.hasAssertions();
+
       const combatant = createTartagliaCombatant(0, count);
       const { kitEffectState, stance } = enterMeleeStance(combatant);
       const context = createKitTestContext(combatant, { kitEffectState });
@@ -131,6 +134,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("six constellations' burst in the Melee Stance ends the stance's cooldown as it ends", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant(0, 6);
     const { kitEffectState, stance } = enterMeleeStance(combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -143,6 +147,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("a fully charged aimed shot gives Riptide, and on Riptide it held sets off Riptide Flash once in 0.7 seconds", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant(1);
     const context = createKitTestContext(combatant);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -160,6 +165,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("a Melee Stance hit sets off Riptide Slash on Riptide once in 1.5 seconds, its CRIT hit giving Riptide from ascension 4", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant(4);
     const context = createKitTestContext(combatant, { kitEffectState: enterMeleeStance(combatant).kitEffectState });
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -186,6 +192,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("the Melee Stance's burst hit on Riptide clears it and sets off Riptide Blast 0.8 seconds on", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant();
     const context = createKitTestContext(combatant);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -205,6 +212,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("an enemy defeated holding Riptide bursts, giving 4 energy from two constellations, whoever defeated it", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant(0, 2);
     const context = createKitTestContext(combatant);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -225,6 +233,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("four constellations tick Riptide every 3.9 seconds, each tick a Riptide Flash out of the Melee Stance", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant(0, 4);
     const context = createKitTestContext(combatant);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -241,6 +250,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("a Hydrospout tick in the Melee Stance strikes as Elemental Skill DMG, as its Riptide Slash does", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant(0, 4);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     TARTAGLIA_KIT.onKitEvent?.(
@@ -260,6 +270,7 @@ describe(createTartagliaKitBehaviour, () => {
 
   test("the ranged burst lands Flash of Havoc on the enemy turned to and gives 20 energy back 4 frames on", () => {
     expect.hasAssertions();
+
     const combatant = createTartagliaCombatant();
     const context = createKitTestContext(combatant);
     const target = { ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), position: { x: 0, z: -9 } };

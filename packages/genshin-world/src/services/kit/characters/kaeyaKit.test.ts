@@ -130,6 +130,7 @@ const getEnergyAfterFreezes = (
 describe("kaeya kit", () => {
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...KAEYA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...KAEYA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -139,17 +140,21 @@ describe("kaeya kit", () => {
       takeOne(KAEYA_KIT.elementalSkill.hits).talentMultiplier,
     ];
     const expectedMultipliers = [0.5375, 0.5169, 0.6527, 0.7086, 0.8824, 0.5504, 0.731, 0.6393, 1.2784, 1.5968, 1.912];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
 
   test("its Glacial Waltz icicles land thirteen Cryo ticks at the wiki's 77.6% as Elemental Burst, and end with the summon", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createKaeyaCombatant());
     KAEYA_KIT.elementalBurst.onStart?.(context);
 
     const icicles = stepKitTestEffects(9, context);
+
     expect(icicles.map(({ attackTag, hit }) => [hit.talentMultiplier, hit.element, attackTag])).toStrictEqual(
       Array.from({ length: 13 }, () => [0.776, Element.Cryo, AttackTag.ElementalBurst]),
     );
@@ -158,6 +163,7 @@ describe("kaeya kit", () => {
 
   test("ascension 1 heals Kaeya by 15% of his ATK for each enemy Frostgnaw strikes, and gives none before it", () => {
     expect.hasAssertions();
+
     const hit = takeOne(KAEYA_KIT.elementalSkill.hits);
     const combatant: Combatant = {
       ...createKaeyaCombatant(),
@@ -173,6 +179,7 @@ describe("kaeya kit", () => {
     partyMember.healthShare = 0.5;
 
     healKitStriker(createKitTestContext(combatant, { party }), combatant, combatant, hit);
+
     expect(partyMember.healthShare).toBeCloseTo(
       0.5 + (0.15 * combatant.attributes.attack) / combatant.attributes.maxHealth,
       5,
@@ -193,6 +200,7 @@ describe("kaeya kit", () => {
 
   test("constellation 4 shields him for 30% of his Max HP as Cryo, for 20 seconds, when a drain takes him under 20% HP", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 4 };
     const context = createKitTestContext(combatant);
 
@@ -211,6 +219,7 @@ describe("kaeya kit", () => {
 
   test("constellation 4 leaves a drain that takes him to 20% HP or above unshielded", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 4 };
     const context = createKitTestContext(combatant);
 
@@ -221,6 +230,7 @@ describe("kaeya kit", () => {
 
   test("constellation 4 shields once every 60 seconds, so a drain within them is not shielded", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 4 };
     const context = createKitTestContext(combatant);
     const shieldCounts: number[] = [];
@@ -240,6 +250,7 @@ describe("kaeya kit", () => {
 
   test("constellation 3 leaves a drain under 20% HP unshielded", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 3 };
     const context = createKitTestContext(combatant);
 
@@ -250,20 +261,24 @@ describe("kaeya kit", () => {
 
   test("constellation 2 extends Glacial Waltz by 2.5 seconds for each enemy defeated during it", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 2 };
     const context = createKitTestContext(combatant);
     KAEYA_KIT.elementalBurst.onStart?.(context);
     const startSeconds = takeOne(getSummons(context.kitEffectState)).secondsRemaining;
 
     defeatEnemy(combatant, context);
+
     expect(takeOne(getSummons(context.kitEffectState)).secondsRemaining).toBe(startSeconds + 2.5);
 
     defeatEnemy(combatant, context);
+
     expect(takeOne(getSummons(context.kitEffectState)).secondsRemaining).toBe(startSeconds + 5);
   });
 
   test("constellation 2 holds Glacial Waltz to 15 seconds in all, so the defeats after the third add nothing", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 2 };
     const context = createKitTestContext(combatant);
     KAEYA_KIT.elementalBurst.onStart?.(context);
@@ -275,6 +290,7 @@ describe("kaeya kit", () => {
 
   test("constellation 1 leaves Glacial Waltz's duration as it is when an enemy is defeated", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 1 };
     const context = createKitTestContext(combatant);
     KAEYA_KIT.elementalBurst.onStart?.(context);
@@ -287,13 +303,16 @@ describe("kaeya kit", () => {
 
   test("a recast of Glacial Waltz replaces the one standing, so constellation 2 extends the recast alone", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 2 };
     const context = createKitTestContext(combatant);
     KAEYA_KIT.elementalBurst.onStart?.(context);
     stepKitTestEffects(5, context);
 
     KAEYA_KIT.elementalBurst.onStart?.(context);
+
     expect(getSummons(context.kitEffectState)).toHaveLength(1);
+
     const recastSeconds = takeOne(getSummons(context.kitEffectState)).secondsRemaining;
 
     defeatEnemy(combatant, context);
@@ -303,6 +322,7 @@ describe("kaeya kit", () => {
 
   test("constellation 2 does not extend Glacial Waltz once it has ended", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount: 2 };
     const context = createKitTestContext(combatant);
     KAEYA_KIT.elementalBurst.onStart?.(context);

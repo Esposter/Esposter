@@ -141,6 +141,7 @@ describe(buildEnemyDropSources, () => {
 
   test("hilichurl Fighter and Dendro Samachurl each take the drop family their articles' Drops Tables name", async () => {
     expect.hasAssertions();
+
     await writeWikiPage(cacheDirectory, "Hilichurl Fighter", HILICHURL_FIGHTER_ARTICLE);
     await writeWikiPage(cacheDirectory, "Dendro Samachurl", DENDRO_SAMACHURL_ARTICLE);
 
@@ -166,6 +167,7 @@ describe(buildEnemyDropSources, () => {
 
   test("a kind whose article lists two Drops Tables takes the first, as Floating Anemo Fungus does", async () => {
     expect.hasAssertions();
+
     await writeWikiPage(cacheDirectory, "Floating Anemo Fungus", FLOATING_ANEMO_FUNGUS_ARTICLE);
 
     expect(
@@ -179,6 +181,7 @@ describe(buildEnemyDropSources, () => {
 
   test("a boss takes its article's reward as its drop source, and no family", async () => {
     expect.hasAssertions();
+
     await writeWikiPage(cacheDirectory, "Anemo Hypostasis", ANEMO_HYPOSTASIS_ARTICLE);
 
     expect(buildEnemyDropSources([anemoHypostasis], ENGLISH_TEXT_MAP, NAME_ITEM_IDS_MAP, cacheDirectory)).toStrictEqual(
@@ -192,6 +195,7 @@ describe(buildEnemyDropSources, () => {
 
   test("a kind whose article names no drop family or template is published with source none, a boss or not", async () => {
     expect.hasAssertions();
+
     await writeWikiPage(cacheDirectory, "Anemo Hypostasis", "==Stats==\nNone.");
     await writeWikiPage(cacheDirectory, "Hilichurl Fighter", "==Stats==\nNone.");
 
@@ -209,6 +213,7 @@ describe(buildEnemyDropSources, () => {
 
   test("a boss whose article gives a family, and a kind that is no boss whose article gives a reward, are refused", async () => {
     expect.hasAssertions();
+
     await writeWikiPage(cacheDirectory, "Anemo Hypostasis", HILICHURL_FIGHTER_ARTICLE);
     await writeWikiPage(cacheDirectory, "Hilichurl Fighter", ANEMO_HYPOSTASIS_ARTICLE);
 
@@ -226,6 +231,7 @@ describe(buildEnemyDropSources, () => {
 
   test("a kind whose article names a Drops template takes the template's materials by tier, with no count", async () => {
     expect.hasAssertions();
+
     await writeWikiPage(cacheDirectory, "Eroding Avatar of Lava", ERODING_AVATAR_OF_LAVA_ARTICLE);
     await writeWikiPage(cacheDirectory, DROPS_TEMPLATE_WIKI_TITLE, DROPS_TEMPLATE_PAGE);
     await writeWikiPage(cacheDirectory, DROPS_DATA_WIKI_TITLE, DROPS_DATA);
@@ -253,6 +259,7 @@ describe(buildEnemyDropSources, () => {
 
   test("a family with a material the wiki gives a fixed count is refused rather than dropped without it", async () => {
     expect.hasAssertions();
+
     await writeWikiPage(
       cacheDirectory,
       "Hilichurl Shooter",

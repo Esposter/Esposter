@@ -13,7 +13,9 @@ describe(claimRankRewards, () => {
 
   test("katheryne gives a reached rank's reward once", () => {
     expect.hasAssertions();
+
     const claim = claimRankRewards(levels, 3, []);
+
     expect(claim.rewards).toStrictEqual([
       { count: 10_000, itemId: MORA_ID },
       { count: 3, itemId: 104_012 },
@@ -23,7 +25,9 @@ describe(claimRankRewards, () => {
 
   test("katheryne gives nothing for a reward already claimed", () => {
     expect.hasAssertions();
+
     const claim = claimRankRewards(levels, 3, [2, 3]);
+
     expect(claim.rewards).toStrictEqual([]);
     expect(claim.claimedRanks).toStrictEqual([2, 3]);
   });

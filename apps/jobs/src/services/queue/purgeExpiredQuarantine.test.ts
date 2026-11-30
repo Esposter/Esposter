@@ -32,6 +32,7 @@ describe(purgeExpiredQuarantine, () => {
   const quarantineKey = `${QUARANTINE_PREFIX}${queueName}/${v7()}.json`;
   // An asset outside the quarantine prefix, a user's own file, which the purge must never touch however old it is
   const userAssetKey = `${userId}/${v7()}`;
+
   beforeAll(async () => {
     await openMockBuckets([StorageBucket.UserAssets]);
   });

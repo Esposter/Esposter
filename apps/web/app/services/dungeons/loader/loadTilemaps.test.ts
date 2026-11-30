@@ -21,6 +21,7 @@ describe(loadTilemaps, () => {
     loadTilemaps(scene, origin);
 
     const [{ tilesetURLs }] = takeOne(tilemapTiledJSONExternal.mock.calls, 0);
+
     expect(Object.keys(tilesetURLs).toSorted()).toStrictEqual(Object.values(BaseTilesetKey).toSorted());
   });
 });

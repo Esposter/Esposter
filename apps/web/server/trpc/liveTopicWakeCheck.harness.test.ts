@@ -64,6 +64,7 @@ describe("live topic wake check", () => {
     await caller.renameBothUsers(input);
 
     const failures = takeWakeFailures();
+
     expect(failures).toHaveLength(1);
     expect(failures[0]?.split(", which")[0]).toBe(
       `readUser(${JSON.stringify(user.id)}) changed by renameBothUsers(${JSON.stringify(input)})`,

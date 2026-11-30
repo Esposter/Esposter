@@ -54,6 +54,7 @@ describe(approveReference, () => {
       { directory: relative(componentsDirectory, directory), name: screen, variant: "" },
     ] as never);
   });
+
   afterEach(() => {
     rmSync(directory, { force: true, recursive: true });
     vi.resetAllMocks();
@@ -62,6 +63,7 @@ describe(approveReference, () => {
   // Each suite run writes the image as its settled frame, as `-u` does, before it exits
   test("puts back the image it found when a run after an earlier written one exits non-zero", async () => {
     expect.hasAssertions();
+
     writeFileSync(imagePath, "previous");
     vi.mocked(spawnSync)
       .mockImplementationOnce(() => {
@@ -81,6 +83,7 @@ describe(approveReference, () => {
 
   test("removes the image a refused approve wrote when there was none before", async () => {
     expect.hasAssertions();
+
     vi.mocked(spawnSync)
       .mockImplementationOnce(() => {
         writeFileSync(imagePath, "first");
@@ -112,6 +115,7 @@ describe(approveReference, () => {
 
   test("compare clears the bar", async () => {
     expect.hasAssertions();
+
     arrangeSubscreen(0);
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
 
@@ -119,11 +123,13 @@ describe(approveReference, () => {
 
     expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("render");
     expect(log).toHaveBeenCalledWith(expect.stringContaining(ApprovalStatus.WithinBar));
+
     log.mockRestore();
   });
 
   test("compare does not clear the bar", async () => {
     expect.hasAssertions();
+
     arrangeSubscreen(50);
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
 
@@ -131,6 +137,7 @@ describe(approveReference, () => {
 
     expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("render");
     expect(log).toHaveBeenCalledWith(expect.stringContaining(ApprovalStatus.OverBar));
+
     log.mockRestore();
   });
 });

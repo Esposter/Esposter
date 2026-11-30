@@ -24,6 +24,7 @@ const createCombatant = (): Combatant =>
 describe(gainPartyMemberEnergy, () => {
   test("gives a passive's flat energy grant unraised by the member's energy recharge", () => {
     expect.hasAssertions();
+
     const party = createParty([TRAVELER_CHARACTER_ID]);
     gainPartyMemberEnergy(party, createCombatant(), 2);
 
@@ -32,6 +33,7 @@ describe(gainPartyMemberEnergy, () => {
 
   test("stops a passive's flat energy grant at the burst's cost", () => {
     expect.hasAssertions();
+
     const party = createParty([TRAVELER_CHARACTER_ID]);
     gainPartyMemberEnergy(party, createCombatant(), TRAVELER_KIT.burstEnergyCost + 1);
 
@@ -40,6 +42,7 @@ describe(gainPartyMemberEnergy, () => {
 
   test("gives a fallen member no flat energy grant", () => {
     expect.hasAssertions();
+
     const party = createParty([TRAVELER_CHARACTER_ID]);
     getPartyMember(party, TRAVELER_CHARACTER_ID).healthShare = 0;
     gainPartyMemberEnergy(party, createCombatant(), 2);

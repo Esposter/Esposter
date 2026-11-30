@@ -25,6 +25,7 @@ describe(clearDomainDisorders, () => {
     const kitEffectState: KitEffectState = { effects: [other] };
     applyDomainDisorder(kitEffectState, createParty([CHARACTER_ID]), FIRE, SECONDS);
     clearDomainDisorders(kitEffectState);
+
     expect(kitEffectState.effects).toStrictEqual([other]);
   });
 });

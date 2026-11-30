@@ -80,6 +80,7 @@ const readEnergyAfterSwirls = (constellationCount: number, isOnField: boolean, t
 describe(createSayuKitBehaviour, () => {
   test("a roll held for its maximum ends in a kick a little under twelve seconds past its start, on a cooldown of eleven", () => {
     expect.hasAssertions();
+
     const maximumRoll = SAYU_KIT.elementalSkillHolds?.at(-1);
     if (!maximumRoll) throw new Error("Sayu has no roll");
 
@@ -112,6 +113,7 @@ describe(createSayuKitBehaviour, () => {
 
   test("a Muji-Muji Daruma tick strikes as Elemental Burst DMG, the kind gcsim tags it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createSayuCombatant(0));
     SAYU_KIT.elementalBurst.onStart?.(context);
     const strikeAttackTags: (AttackTag | undefined)[] = [];
@@ -125,6 +127,7 @@ describe(createSayuKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     // Ascension 1: a Swirl Sayu triggers while on the field heals the active character by 300 and 1.2 Elemental
     // Mastery, once every 2 seconds, and Ascension 4's Daruma ticks strike within 3.5 metres
     const combatant = createSayuCombatant(1);
@@ -134,12 +137,15 @@ describe(createSayuKitBehaviour, () => {
     triggerSwirl(combatant, context);
 
     expect(getPartyMember(context.party, SAYU_CHARACTER_ID).healthShare).toBeCloseTo(0.5 + (300 + 1.2 * 100) / 10_000);
+
     const radii = getDarumaRadii(4);
+
     expect(radii).toStrictEqual(Array.from({ length: 6 }, () => 3.5));
   });
 
   test("a passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     // Below Ascension 1 a Swirl heals nothing, and below Ascension 4 the Daruma's ticks keep the reach they had
     const combatant = createSayuCombatant(0);
     const context = createKitTestContext(combatant);
@@ -152,6 +158,7 @@ describe(createSayuKitBehaviour, () => {
 
   test("a Swirl's Ascension 1 heal reads her Elemental Mastery with the buffs on her as they stand at that Swirl", () => {
     expect.hasAssertions();
+
     const combatant = createSayuCombatant(1);
     const context = createKitTestContext(combatant);
     getPartyMember(context.party, SAYU_CHARACTER_ID).healthShare = 0.5;

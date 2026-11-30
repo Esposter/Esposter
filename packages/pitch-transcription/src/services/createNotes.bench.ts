@@ -26,6 +26,7 @@ const createReadings = (minutes: number): Pick<ModelReadings, "frames" | "onsets
   }
   return { frames, onsets };
 };
+
 // Notes from their onsets alone against the melodia trick on top, which follows every reading no onset claimed. Note
 // Creation never changes the readings it reads, so both read one set
 describe(createNotes, () => {

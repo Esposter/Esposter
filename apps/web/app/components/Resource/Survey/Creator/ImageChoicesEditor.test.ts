@@ -60,6 +60,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
 
   test("a picked image adds a choice holding its url, with a value of its own", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument([]));
@@ -81,6 +82,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
 
   test("a choice row is named by its singular noun, so the first choice reads as Choice 1", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(["a"]));
@@ -92,6 +94,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
 
   test("moving a choice down swaps it with the choice after it", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(["a", "b"]));
@@ -106,6 +109,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
 
   test("removing a choice drops it, and the choices after it keep their order", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(["a", "b"]));
@@ -121,6 +125,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
 
   test("removing a row asks first, and removes it once confirmed", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(["a", "b"]));
@@ -140,6 +145,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
 
   test("declining leaves the row", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(["a", "b"]));
@@ -160,6 +166,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
 
   test("a value that repeats another choice's value is flagged and not written, and the field keeps what was typed", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(["a", "b"]));
@@ -181,6 +188,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
   // The picture is then deleted.
   test("an image added as a choice and removed in the session is deleted when the editor closes", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument([]));
@@ -204,6 +212,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
 
   test("a picture that lands after its row is removed is reported, and written to no row", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(["a", "b"]));

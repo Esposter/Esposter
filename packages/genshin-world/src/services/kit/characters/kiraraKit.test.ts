@@ -35,6 +35,7 @@ const createKiraraCombatant = (): Combatant => ({
 describe(createKiraraKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...KIRARA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(KIRARA_KIT.chargedAttack.hits).talentMultiplier,
@@ -43,11 +44,13 @@ describe(createKiraraKitBehaviour, () => {
       takeOne(KIRARA_KIT.highPlunge.hits).talentMultiplier,
     ];
     const expectedMultipliers = [0.47902, 0.46354, 0.254216, 0.73272, 0.223772, 0.639324, 1.278377, 1.596762];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("the press cools down for 8 seconds, and each hold level adds 0.4 seconds of cooldown per second held", () => {
     expect.hasAssertions();
+
     const threeSecondHold = KIRARA_KIT.elementalSkillHolds?.[3];
 
     expect(KIRARA_KIT.skillCooldownSeconds).toBe(8);
@@ -58,6 +61,7 @@ describe(createKiraraKitBehaviour, () => {
 
   test("a one-second hold's cat ticks land at 16 and 46 frames, and its kick 36 frames after its release", () => {
     expect.hasAssertions();
+
     const oneSecondHold = KIRARA_KIT.elementalSkillHolds?.[1];
     const hits = oneSecondHold?.action.hits ?? [];
     const frames = hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));
@@ -67,6 +71,7 @@ describe(createKiraraKitBehaviour, () => {
 
   test("the shield is the share of Max HP and flat amount, capped at the maximum", () => {
     expect.hasAssertions();
+
     const effectState: KitEffectState = { effects: [] };
     KIRARA_KIT.elementalSkill.onStart?.(createKitTestContext(createKiraraCombatant(), { kitEffectState: effectState }));
     const shield = effectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
@@ -77,6 +82,7 @@ describe(createKiraraKitBehaviour, () => {
 
   test("secret Art: Surprise Dispatch sets six Cat Grass Cardamoms, two detonating at 180 frames and four at expiry", () => {
     expect.hasAssertions();
+
     const effectState: KitEffectState = { effects: [] };
     KIRARA_KIT.elementalBurst.onStart?.(createKitTestContext(createKiraraCombatant(), { kitEffectState: effectState }));
     const mines = effectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
@@ -94,6 +100,7 @@ describe(createKiraraKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKiraraCombatant(), constellationCount: 6 };
     const kitEffectState: KitEffectState = { effects: [] };
     KIRARA_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -113,6 +120,7 @@ describe(createKiraraKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKiraraCombatant(), constellationCount: 5 };
     const kitEffectState: KitEffectState = { effects: [] };
     KIRARA_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));

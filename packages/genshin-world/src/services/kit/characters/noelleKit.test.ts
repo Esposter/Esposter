@@ -96,6 +96,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...NOELLE_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...NOELLE_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -108,16 +109,20 @@ describe(createNoelleKitBehaviour, () => {
     const expectedMultipliers = [
       0.7912, 0.7336, 0.8626, 1.1343, 0.5074, 0.9047, 0.7459, 1.4914, 1.8629, 1.2, 0.672, 0.928,
     ];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
 
   test("its Breastplate shields her for 160% of her DEF plus 769 for 12 seconds", () => {
     expect.hasAssertions();
+
     const combatant = createNoelleCombatant();
     const context = createKitTestContext(combatant);
     NOELLE_KIT.elementalSkill.onStart?.(context);
+
     expect(context.kitEffectState.effects).toStrictEqual([
       {
         characterId: NOELLE_CHARACTER_ID,
@@ -131,14 +136,17 @@ describe(createNoelleKitBehaviour, () => {
 
   test("its Sweeping Time converts her attacks to Geo and adds 40% of her DEF to her ATK", () => {
     expect.hasAssertions();
+
     const combatant = createNoelleCombatant();
     const context = createKitTestContext(combatant);
     NOELLE_KIT.elementalBurst.onStart?.(context);
+
     expect(context.kitEffectState.effects).toStrictEqual(createSweepingTimeEffects(combatant.attributes.defense));
   });
 
   test("its Breastplate's shield reads her DEF as buffed at the cast", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNoelleCombatant());
     buffKitMember(context.kitEffectState, NOELLE_CHARACTER_ID, {
       amount: 100,
@@ -168,6 +176,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("its Sweeping Time's ATK share reads her DEF as buffed at the cast", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNoelleCombatant());
     buffKitMember(context.kitEffectState, NOELLE_CHARACTER_ID, {
       amount: 100,
@@ -191,6 +200,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("with I Got Your Back, Breastplate's heal is certain under Sweeping Time from one constellation, and at its chance otherwise", () => {
     expect.hasAssertions();
+
     const combatant = { ...createNoelleCombatant(), constellationCount: 1 };
     const sweepingTime: KitEffect = {
       characterId: combatant.characterId,
@@ -208,6 +218,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("its Breastplate heal reaches the party through healKitParty, 21.28% of her DEF plus 102.7 HP as a share of each member's Max HP", () => {
     expect.hasAssertions();
+
     const combatant = createNoelleCombatant();
     const context = createKitTestContext(combatant);
     const partyMember = getPartyMember(context.party, NOELLE_CHARACTER_ID);
@@ -225,6 +236,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("with To Be Cleaned, her shield explodes as it ends for 4 times her ATK of Geo, on the character on the field, from four constellations", () => {
     expect.hasAssertions();
+
     const party = createParty([NOELLE_CHARACTER_ID]);
     const explodeAfterShield = (constellationCount: number) => {
       const context = createKitTestContext(
@@ -237,7 +249,9 @@ describe(createNoelleKitBehaviour, () => {
     };
 
     expect(explodeAfterShield(3)).toStrictEqual([]);
+
     const [explosion] = explodeAfterShield(4);
+
     expect(explosion?.hit.talentMultiplier).toBe(4);
     expect(explosion?.hit.element).toBe(Element.Geo);
     expect(explosion?.body.position).toStrictEqual({ x: -4, z: 7 });
@@ -245,6 +259,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("recasting Breastplate ends the shield she holds, whose explosion goes off on the next step", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext({ ...createNoelleCombatant(), constellationCount: 4 });
     NOELLE_KIT.elementalSkill.onStart?.(context);
     NOELLE_KIT.elementalSkill.onStart?.(context);
@@ -255,6 +270,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("its Devotion shield reads her DEF as buffed at the drain", () => {
     expect.hasAssertions();
+
     const shieldedContext = createKitTestContext({ ...createNoelleCombatant(), ascension: 1 });
     getPartyMember(shieldedContext.party, NOELLE_CHARACTER_ID).healthShare = 0.2;
     buffKitMember(shieldedContext.kitEffectState, NOELLE_CHARACTER_ID, {
@@ -276,6 +292,7 @@ describe(createNoelleKitBehaviour, () => {
       shieldedContext,
       shieldedContext.activeCombatant,
     );
+
     expect(
       shieldedContext.kitEffectState.effects.find(
         (effect) => effect.kind === "shield" && effect.characterId === NOELLE_CHARACTER_ID,
@@ -291,11 +308,13 @@ describe(createNoelleKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     // Ascension 1: a drain that takes the active character under 30% HP shields it with 4 times Noelle's DEF for 20
     // Seconds
     const shieldedContext = createKitTestContext({ ...createNoelleCombatant(), ascension: 1 });
     getPartyMember(shieldedContext.party, NOELLE_CHARACTER_ID).healthShare = 0.2;
     NOELLE_KIT.onKitEvent?.(DRAIN_ON_NOELLE, shieldedContext, shieldedContext.activeCombatant);
+
     expect(shieldedContext.kitEffectState.effects).toStrictEqual([
       { characterId: NOELLE_CHARACTER_ID, id: DEVOTION_COOLDOWN_STATUS_ID, kind: "status", secondsRemaining: 60 },
       {
@@ -319,11 +338,13 @@ describe(createNoelleKitBehaviour, () => {
       normalAttack.onStart?.(context);
       for (const hit of normalAttack.hits) hit.onStrike?.(context, strike, enemy);
     }
+
     expect(getPartyMember(party, NOELLE_CHARACTER_ID).skillCooldownSeconds).toBe(4);
   });
 
   test("ascension 4 counts a charged attack once, however many of its hits strike", () => {
     expect.hasAssertions();
+
     const party = createParty([NOELLE_CHARACTER_ID]);
     const combatant = { ...createNoelleCombatant(), ascension: 4 };
     const context = createKitTestContext(combatant, { party });
@@ -334,14 +355,17 @@ describe(createNoelleKitBehaviour, () => {
       for (const hit of NOELLE_KIT.chargedAttack.hits)
         hit.onStrike?.(context, { body: context.body, combatant, hit }, enemy);
     }
+
     expect(getPartyMember(party, NOELLE_CHARACTER_ID).skillCooldownSeconds).toBe(4);
   });
 
   test("a passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createNoelleCombatant());
     getPartyMember(context.party, NOELLE_CHARACTER_ID).healthShare = 0.2;
     NOELLE_KIT.onKitEvent?.(DRAIN_ON_NOELLE, context, context.activeCombatant);
+
     expect(context.kitEffectState.effects).toStrictEqual([]);
 
     const party = createParty([NOELLE_CHARACTER_ID]);
@@ -355,11 +379,13 @@ describe(createNoelleKitBehaviour, () => {
       normalAttack.onStart?.(attackContext);
       for (const hit of normalAttack.hits) hit.onStrike?.(attackContext, strike, enemy);
     }
+
     expect(getPartyMember(party, NOELLE_CHARACTER_ID).skillCooldownSeconds).toBe(5);
   });
 
   test("a drain on a background member does not shield while the active character is under 30% HP", () => {
     expect.hasAssertions();
+
     const BACKGROUND_CHARACTER_ID = 10_000_003;
     const party = createParty([NOELLE_CHARACTER_ID, BACKGROUND_CHARACTER_ID]);
     const context = createKitTestContext({ ...createNoelleCombatant(), ascension: 1 }, { party });
@@ -378,6 +404,7 @@ describe(createNoelleKitBehaviour, () => {
       context,
       context.activeCombatant,
     );
+
     expect(context.kitEffectState.effects).toStrictEqual([]);
   });
 
@@ -399,6 +426,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("a Constellation 2 switch cuts her Charged Attacks' stamina and adds to their DMG", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext({ ...createNoelleCombatant(), constellationCount: 2 });
 
     expect(NOELLE_KIT.getChargedAttackStaminaMultiplier?.(context)).toBe(0.8);
@@ -407,6 +435,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("a Constellation 1 switch changes neither her Charged Attacks' stamina nor their DMG", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext({ ...createNoelleCombatant(), constellationCount: 1 });
 
     expect(NOELLE_KIT.getChargedAttackStaminaMultiplier?.(context)).toBe(1);
@@ -417,6 +446,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("constellation 6 adds half her DEF again to the ATK Sweeping Time gives her", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createNoelleCombatant(), constellationCount: 6 };
     const context = createKitTestContext(combatant);
 
@@ -427,6 +457,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("constellation 6 adds a second to Sweeping Time for each enemy Noelle defeats during it, 10 seconds in all", () => {
     expect.hasAssertions();
+
     const context = startSweepingTime(6);
     const startSeconds = getSweepingTimeBuff(context).secondsRemaining;
 
@@ -438,6 +469,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("constellation 6 adds nothing for an enemy another character defeats", () => {
     expect.hasAssertions();
+
     const context = startSweepingTime(6);
     const startSeconds = getSweepingTimeBuff(context).secondsRemaining;
 
@@ -448,6 +480,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("constellation 5 adds nothing for an enemy Noelle defeats during Sweeping Time", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createNoelleCombatant(), constellationCount: 5 };
     const context = createKitTestContext(combatant);
     NOELLE_KIT.elementalBurst.onStart?.(context);
@@ -460,6 +493,7 @@ describe(createNoelleKitBehaviour, () => {
 
   test("constellation 6 adds nothing once Sweeping Time has ended", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createNoelleCombatant(), constellationCount: 6 };
     const context = createKitTestContext(combatant);
     NOELLE_KIT.elementalBurst.onStart?.(context);

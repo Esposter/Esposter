@@ -18,9 +18,11 @@ describe("gcsimInternalCooldownTagMap", () => {
     // The enum's size is gcsim's, not the map's, so only that the pattern found a tag is pinned: an empty match would
     // Pass the check below vacuously
     expect(gcsimTags.length).toBeGreaterThan(0);
+
     const unmappedTags = gcsimTags.filter(
       (name) => !(`${GCSIM_COOLDOWN_TAG_PREFIX}${name}` in GcsimInternalCooldownTagMap),
     );
+
     expect(unmappedTags).toStrictEqual([]);
   });
 });

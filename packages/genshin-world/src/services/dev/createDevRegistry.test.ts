@@ -265,6 +265,7 @@ describe(createDevRegistry, () => {
     exposeDevRegistry(registry, target);
 
     const { __dev: automation } = target;
+
     expect(automation?.run("time 21")).toStrictEqual({ ok: true, value: 21 });
   });
 

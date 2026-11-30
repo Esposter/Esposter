@@ -39,6 +39,7 @@ describe(toggleInventoryArtifactLock, () => {
       quickSwapItemIds: [],
     };
     const locked = toggleInventoryArtifactLock(inventory, 0);
+
     expect(locked).toStrictEqual({
       ...inventory,
       items: [{ artifact: { ...artifact, isLocked: true }, definition: flowerDefinition, id: 0, quantity: 1 }],

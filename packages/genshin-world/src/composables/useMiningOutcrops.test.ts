@@ -43,36 +43,52 @@ describe(useMiningOutcrops, () => {
 
   test("a claymore break drops the outcrop's ore and leaves it gone until its 06:00 respawn", () => {
     expect.hasAssertions();
+
     const { breakOre, mining, now } = setup();
     mining.refreshMiningOutcrops(now.value, random);
+
     expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["a", "b"]);
+
     mining.strikeMiningOutcrops(body, claymoreHit, random);
+
     expect(breakOre).toHaveBeenCalledExactlyOnceWith(places[0], random);
+
     mining.refreshMiningOutcrops(now.value, random);
+
     expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["b"]);
+
     now.value = drawDay2;
     mining.refreshMiningOutcrops(now.value, random);
+
     expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["a", "b"]);
   });
 
   test("a reload keeps a mined outcrop gone past the 04:00 reset until its 06:00 respawn", () => {
     expect.hasAssertions();
+
     const { mining, now } = setup([{ id: "a", minedAt: drawDay1.add({ hours: 5 }) }]);
     mining.refreshMiningOutcrops(now.value, random);
+
     expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["b"]);
+
     now.value = drawDay2.subtract({ minutes: 1 });
     mining.refreshMiningOutcrops(now.value, random);
+
     expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["b"]);
+
     now.value = drawDay2;
     mining.refreshMiningOutcrops(now.value, random);
+
     expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["a", "b"]);
   });
 
   test("a strike out of reach breaks no outcrop", () => {
     expect.hasAssertions();
+
     const { breakOre, mining, now } = setup();
     mining.refreshMiningOutcrops(now.value, random);
     mining.strikeMiningOutcrops({ ...body, position: { x: 100, z: 100 } }, claymoreHit, random);
+
     expect(breakOre).not.toHaveBeenCalled();
     expect(mining.standingMiningOutcrops.value).toHaveLength(2);
   });

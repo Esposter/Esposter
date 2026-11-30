@@ -57,12 +57,15 @@ describe(createVermillionHereafterSetModule, () => {
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
     emitKitEvent({ characterId: TRAVELER_CHARACTER_ID, energyCost: 40, kind: KitEventKind.BurstUsed }, context);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBeCloseTo(0.08);
 
     stepKitSeconds(context, 15.9);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBeCloseTo(0.08);
 
     stepKitSeconds(context, 0.3);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBe(0);
   });
 
@@ -75,20 +78,24 @@ describe(createVermillionHereafterSetModule, () => {
 
     // Before any burst there is no Nascent Light for a decrease to add to
     emitKitEvent(createHpDecrease(), context);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBe(0);
 
     emitKitEvent({ characterId: TRAVELER_CHARACTER_ID, energyCost: 40, kind: KitEventKind.BurstUsed }, context);
     emitKitEvent(createHpDecrease(), context);
     emitKitEvent(createHpDecrease(), context);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBeCloseTo(0.18);
 
     for (let stacks = 0; stacks < 4; stacks++) {
       stepKitSeconds(context, 0.9);
       emitKitEvent(createHpDecrease(), context);
     }
+
     expect(getAttackBonus(wearer, kitEffectState)).toBeCloseTo(0.48);
 
     stepKitSecondsSendingExpiries(context, 13);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBe(0);
   });
 
@@ -104,9 +111,11 @@ describe(createVermillionHereafterSetModule, () => {
     emitKitEvent(createHpDecrease(), context);
     stepKitSeconds(context, 1);
     emitKitEvent(createHpDecrease(), context);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBeCloseTo(0.28);
 
     emitKitEvent({ characterId: TRAVELER_CHARACTER_ID, energyCost: 40, kind: KitEventKind.BurstUsed }, context);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBeCloseTo(0.08);
   });
 
@@ -122,9 +131,11 @@ describe(createVermillionHereafterSetModule, () => {
 
     emitKitEvent({ characterId: TRAVELER_CHARACTER_ID, energyCost: 40, kind: KitEventKind.BurstUsed }, context);
     emitKitEvent(createHpDecrease(), context);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBeCloseTo(0.18);
 
     emitKitEvent(createCharacterSwapped(OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID), context);
+
     expect(getAttackBonus(wearer, kitEffectState)).toBe(0);
   });
 });

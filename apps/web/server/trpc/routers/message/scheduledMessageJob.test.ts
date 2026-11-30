@@ -77,6 +77,7 @@ describe("scheduledMessageJobRouter", () => {
     const scheduledMessageJobs = await scheduledMessageJobCaller.readMyScheduledMessageJobs();
 
     const scheduledMessageJob = takeOne(scheduledMessageJobs.items);
+
     expect(scheduledMessageJob.room.id).toBe(roomId);
     expect(scheduledMessageJob).toStrictEqual({
       id: reminder.id,

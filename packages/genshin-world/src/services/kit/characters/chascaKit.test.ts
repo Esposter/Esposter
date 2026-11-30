@@ -83,10 +83,12 @@ describe(createChascaKitBehaviour, () => {
 
   test("reads her normal attacks and fully-charged Aimed Shot from her proud attack group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...CHASCA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...CHASCA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
     ];
+
     expect(multipliers).toStrictEqual([
       expect.closeTo(0.4801, 3),
       expect.closeTo(0.4459, 3),
@@ -149,29 +151,37 @@ describe(createChascaKitBehaviour, () => {
     expect(CHASCA_KIT.elementalBurst.hits.map(({ hitmarkSeconds }) => toFrames(hitmarkSeconds))).toStrictEqual(
       chascaRecord.burst.hits.map(({ hitmarkFrames }) => hitmarkFrames),
     );
+
     const { burstEnergyCost } = chascaRecord;
     assert(burstEnergyCost !== undefined);
+
     expect(CHASCA_KIT.burstEnergyCost).toBe(toParameter(burstEnergyCost));
     expect(CHASCA_KIT.burstCooldownSeconds).toBe(toParameter(chascaRecord.burstCooldownSeconds));
   });
 
   test("the skill's press enters the Nightsoul Blessing with 80 points, which drain eight a second", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
     CHASCA_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 2);
+
     expect(countKitResource(context.kitEffectState.effects, CHASCA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBeCloseTo(64);
   });
 
   test("the blessing ends when its points drain to none, ten seconds after the press", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
     CHASCA_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 9.5);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, CHASCA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       true,
     );
+
     stepKitSeconds(context, 1);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, CHASCA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       false,
     );
@@ -179,9 +189,11 @@ describe(createChascaKitBehaviour, () => {
 
   test("a press inside the Nightsoul Blessing leaves it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
     CHASCA_KIT.elementalSkill.onStart?.(context);
     CHASCA_KIT.elementalSkill.onStart?.(context);
+
     expect(
       findKitStatus(context.kitEffectState.effects, CHASCA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID),
     ).toBeUndefined();
@@ -231,9 +243,11 @@ describe(createChascaKitBehaviour, () => {
 
   test("a sprint in the Nightsoul Blessing drains 13.3 points once, however long the sprint runs", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
     CHASCA_KIT.elementalSkill.onStart?.(context);
     sprintKitSeconds(context, createKitState(), 1);
+
     expect(countKitResource(context.kitEffectState.effects, CHASCA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBeCloseTo(
       66.7,
     );
@@ -241,23 +255,31 @@ describe(createChascaKitBehaviour, () => {
 
   test("a sprint outside the Nightsoul Blessing drains nothing", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
     sprintKitSeconds(context, createKitState(), 1);
+
     expect(countKitResource(context.kitEffectState.effects, CHASCA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(0);
   });
 
   test("the skill's press ends the state only while the Blessing holds", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
+
     expect(CHASCA_KIT.elementalSkill.checkIsStateEndingPress?.(context)).toBe(false);
+
     CHASCA_KIT.elementalSkill.onStart?.(context);
+
     expect(CHASCA_KIT.elementalSkill.checkIsStateEndingPress?.(context)).toBe(true);
   });
 
   test("galesplitting's six shells land at their record's frames", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
     CHASCA_KIT.elementalBurst.onStart?.(context);
+
     expect(readShells(context).map(({ hitmarkSeconds }) => toFrames(hitmarkSeconds))).toStrictEqual(
       readFrameList("shellHitmarks"),
     );
@@ -265,15 +287,19 @@ describe(createChascaKitBehaviour, () => {
 
   test("each shell takes its enemy in turn by its place among the six", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
     CHASCA_KIT.elementalBurst.onStart?.(context);
+
     expect(readShells(context).map(({ targetIndex }) => targetIndex)).toStrictEqual([0, 1, 2, 3, 4, 5]);
   });
 
   test("a team with no Pyro, Hydro, Electro or Cryo member makes all six shells Anemo", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createChascaCombatant());
     CHASCA_KIT.elementalBurst.onStart?.(context);
+
     expect(readShells(context).map(({ element }) => element)).toStrictEqual(
       Array.from({ length: 6 }, () => Element.Anemo),
     );
@@ -281,6 +307,7 @@ describe(createChascaKitBehaviour, () => {
 
   test("each Pyro, Hydro, Electro or Cryo party member's element is a Radiant shell twice over, shuffled by the kit's random source, and the rest are Anemo", () => {
     expect.hasAssertions();
+
     const chasca: Combatant = {
       ...createChascaCombatant(),
       deployedElements: [undefined, Element.Pyro, Element.Hydro],
@@ -298,6 +325,7 @@ describe(createChascaKitBehaviour, () => {
       },
     });
     CHASCA_KIT.elementalBurst.onStart?.(context);
+
     expect(readShells(context).map(({ element }) => element)).toStrictEqual([
       Element.Hydro,
       Element.Hydro,

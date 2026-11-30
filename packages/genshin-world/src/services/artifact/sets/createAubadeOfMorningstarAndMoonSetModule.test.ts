@@ -28,6 +28,7 @@ import { describe, expect, test } from "vitest";
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
+
 describe(createAubadeOfMorningstarAndMoonSetModule, () => {
   const FOURTH_CHARACTER_ID = 4;
   // A Moonsign character's kit, which counts toward the team's Moonsign level
@@ -110,9 +111,11 @@ describe(createAubadeOfMorningstarAndMoonSetModule, () => {
 
     const { reactionDamageBonus, swap, wearer } = createTeam([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
     swap([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID], TRAVELER_CHARACTER_ID);
+
     expect(reactionDamageBonus(wearer, LunarReactionType.LunarCharged)).toBe(0);
 
     swap([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID], OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID);
+
     expect(reactionDamageBonus(wearer, LunarReactionType.LunarCharged)).toBeCloseTo(0.2);
   });
 
@@ -123,15 +126,19 @@ describe(createAubadeOfMorningstarAndMoonSetModule, () => {
     const lunarBonus = () => reactionDamageBonus(wearer, LunarReactionType.LunarCharged);
 
     swap([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID], TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID);
+
     expect(lunarBonus()).toBeCloseTo(0.2);
 
     step(2);
+
     expect(lunarBonus()).toBeCloseTo(0.2);
 
     step(1);
+
     expect(lunarBonus()).toBe(0);
 
     swap([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID], OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID);
+
     expect(lunarBonus()).toBeCloseTo(0.2);
   });
 });

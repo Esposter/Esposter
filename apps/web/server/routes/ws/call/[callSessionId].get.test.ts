@@ -25,6 +25,7 @@ describe("ws/call/[callSessionId]", () => {
     expect.hasAssertions();
 
     vi.mocked(readSession).mockResolvedValueOnce(null);
+
     await expect(callSocket(createEvent())).rejects.toThrowErrorMatchingInlineSnapshot(`[HTTPError: HTTPError 401]`);
   });
 
@@ -33,6 +34,7 @@ describe("ws/call/[callSessionId]", () => {
 
     vi.mocked(readSession).mockResolvedValueOnce(createSessionPayload());
     vi.mocked(checkIsCallConnectionAdmitted).mockResolvedValueOnce(false);
+
     await expect(callSocket(createEvent())).rejects.toThrowErrorMatchingInlineSnapshot(`[HTTPError: HTTPError 403]`);
   });
 

@@ -74,9 +74,11 @@ describe(createMarechausseeHunterSetModule, () => {
       ).reduce((total, { amount }) => total + amount, 0);
 
     onKitEvent?.(healthChangedOf(TRAVELER_CHARACTER_ID), context, wearer);
+
     expect(criticalRateBonus()).toBeCloseTo(0.12);
 
     for (let index = 0; index < 4; index++) onKitEvent?.(healthChangedOf(TRAVELER_CHARACTER_ID), context, wearer);
+
     expect(criticalRateBonus()).toBeCloseTo(0.36);
   });
 

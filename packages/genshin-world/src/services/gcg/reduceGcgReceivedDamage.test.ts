@@ -13,6 +13,7 @@ import { describe, expect, test } from "vitest";
 describe(reduceGcgReceivedDamage, () => {
   test("an onstage card reduces the damage its side's active character takes, and spends a usage", () => {
     expect.hasAssertions();
+
     const ICE_LOTUS_ID = 111_012;
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: 1701 } })]),
@@ -28,6 +29,7 @@ describe(reduceGcgReceivedDamage, () => {
 
   test("a hit of no DMG spends no usage of an onstage card", () => {
     expect.hasAssertions();
+
     const ICE_LOTUS_ID = 111_012;
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: 1701 } })]),
@@ -43,6 +45,7 @@ describe(reduceGcgReceivedDamage, () => {
 
   test("a status on the active character reduces the damage it takes", () => {
     expect.hasAssertions();
+
     const character = {
       ...createGcgCharacterState({ character: { element: Element.Dendro, id: 1701 } }),
       statuses: [createGcgZoneCard(LOTUS_FLOWER_CRISP_ID, lotusFlowerCrisp)],
@@ -58,6 +61,7 @@ describe(reduceGcgReceivedDamage, () => {
 
   test("a status on a standby character does not reduce the damage the active one takes", () => {
     expect.hasAssertions();
+
     const standby = {
       ...createGcgCharacterState({ character: { element: Element.Dendro, id: 1403 } }),
       statuses: [createGcgZoneCard(LOTUS_FLOWER_CRISP_ID, lotusFlowerCrisp)],

@@ -72,6 +72,7 @@ describe(usePageBuilderClipboard, () => {
 
   test("a node pasted into another webpage appears as a copy", async () => {
     expect.hasAssertions();
+
     stubClipboard();
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
@@ -103,6 +104,7 @@ describe(usePageBuilderClipboard, () => {
 
   test("a clipboard copied from the webpage editor is refused in an email", async () => {
     expect.hasAssertions();
+
     // A webpage's node types never parse as an email's, so the paste is refused on the editor the clipboard was copied
     // From
     const clipboard = stubClipboard();
@@ -126,6 +128,7 @@ describe(usePageBuilderClipboard, () => {
 
   test("empty clipboard text is announced as a block that cannot go here on paste", async () => {
     expect.hasAssertions();
+
     stubClipboard();
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getDocument } = pageBuilderDocumentStore;
@@ -139,6 +142,7 @@ describe(usePageBuilderClipboard, () => {
 
   test("a clipboard node of a type no webpage holds is announced as a block that cannot go here on paste", async () => {
     expect.hasAssertions();
+
     const clipboard = stubClipboard();
     clipboard.text = serializeClipboardNodes({
       editor: PageBuilderEditor.Webpage,
@@ -156,6 +160,7 @@ describe(usePageBuilderClipboard, () => {
 
   test("cut deletes the node it copied when the selection moves while the clipboard write waits", async () => {
     expect.hasAssertions();
+
     const writeGate = Promise.withResolvers<void>();
     vi.stubGlobal("navigator", { clipboard: { writeText: () => writeGate.promise } });
     const otherNodeId = v7();
@@ -181,6 +186,7 @@ describe(usePageBuilderClipboard, () => {
 
   test("cut announces nothing when the node is deleted while the clipboard write waits", async () => {
     expect.hasAssertions();
+
     const writeGate = Promise.withResolvers<void>();
     vi.stubGlobal("navigator", { clipboard: { writeText: () => writeGate.promise } });
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
@@ -206,6 +212,7 @@ describe(usePageBuilderClipboard, () => {
 
   test("copy with a denied clipboard changes nothing", async () => {
     expect.hasAssertions();
+
     vi.stubGlobal("navigator", { clipboard: { writeText: () => Promise.reject(new Error(" ")) } });
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;

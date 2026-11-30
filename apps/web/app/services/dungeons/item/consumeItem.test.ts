@@ -39,6 +39,7 @@ describe(consumeItem, () => {
 
     const playerStore = usePlayerStore();
     const { player } = storeToRefs(playerStore);
+
     expect(player.value.inventory).toStrictEqual([]);
   });
 
@@ -50,6 +51,7 @@ describe(consumeItem, () => {
 
     const playerStore = usePlayerStore();
     const { player } = storeToRefs(playerStore);
+
     expect(player.value.inventory).toStrictEqual([{ ...item, quantity: 1 }]);
   });
 });

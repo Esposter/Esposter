@@ -16,6 +16,7 @@ describe(useFavoriteStore, () => {
   const appUserId = v7();
   setupSession(appUserId);
   const resource = createResourceListItem();
+
   // The clock starts at the epoch, so a removal dated the epoch is still inside the tombstone retention
   beforeEach(() => {
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
@@ -24,6 +25,7 @@ describe(useFavoriteStore, () => {
   afterEach(() => {
     vi.useRealTimers();
   });
+
   // The row the server answers a set or removed star with, at the version it was written at
   const createStarRow = (starred: typeof resource, deletedAt: Date | null) => ({
     createdAt: new Date(0),

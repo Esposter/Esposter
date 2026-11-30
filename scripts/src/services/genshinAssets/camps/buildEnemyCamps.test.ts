@@ -14,6 +14,7 @@ describe(buildEnemyCamps, () => {
 
   test("a camp's enemies take their family's kind", () => {
     expect.hasAssertions();
+
     const camps = buildEnemyCamps(
       "mondstadt",
       [
@@ -23,6 +24,7 @@ describe(buildEnemyCamps, () => {
       ],
       areaIdAt,
     );
+
     expect(camps.map(({ members }) => members.map(({ enemyKindId }) => enemyKindId))).toStrictEqual([
       [firstKind, firstKind],
       [secondKind],
@@ -31,6 +33,7 @@ describe(buildEnemyCamps, () => {
 
   test("a camp takes the area its enemies stand in", () => {
     expect.hasAssertions();
+
     const camps = buildEnemyCamps(
       "mondstadt",
       [
@@ -39,6 +42,7 @@ describe(buildEnemyCamps, () => {
       ],
       areaIdAt,
     );
+
     expect(camps.map(({ areaId, id }) => ({ areaId, id }))).toStrictEqual([
       { areaId: "area-west", id: "mondstadt-camp-1" },
       { areaId: "area-east", id: "mondstadt-camp-2" },
@@ -47,6 +51,7 @@ describe(buildEnemyCamps, () => {
 
   test("an enemy in no area is left out of the camps", () => {
     expect.hasAssertions();
+
     const camps = buildEnemyCamps(
       "mondstadt",
       [
@@ -55,6 +60,7 @@ describe(buildEnemyCamps, () => {
       ],
       areaIdAt,
     );
+
     expect(camps.flatMap(({ members }) => members.map(({ id }) => id))).toStrictEqual(["enemy-2"]);
   });
 });

@@ -23,6 +23,7 @@ const createDoriCombatant = (): Combatant =>
 describe(createDoriKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...DORI_KIT.normalAttacks.flatMap((action) => action.hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...DORI_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -55,6 +56,7 @@ describe(createDoriKitBehaviour, () => {
 
   test("the Connector ticks every 24 frames from 28 frames, in a circle of radius 10 ahead of the body", () => {
     expect.hasAssertions();
+
     const field = castKitAction(DORI_KIT.elementalBurst, createDoriCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );

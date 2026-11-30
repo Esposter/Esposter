@@ -51,6 +51,7 @@ describe(useMutation, () => {
     const { executeBackgroundMutation } = useMutation();
     executeBackgroundMutation(() => mutatePromise, { key, reconcile });
     await flushPromises();
+
     expect(reconcile).not.toHaveBeenCalled();
 
     resolveMutate(result);
@@ -148,7 +149,9 @@ describe(useMutation, () => {
     executeBackgroundMutation(() => firstPromise, { key, onError: noop });
     executeBackgroundMutation(mutate, { key });
     await flushPromises();
+
     expect(mutate).not.toHaveBeenCalled();
+
     rejectFirst(error);
     await flushPromises();
 
@@ -357,6 +360,7 @@ describe(useMutation, () => {
         },
       }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
+
     executeBackgroundMutation(mutate, { key });
     await flushPromises();
 

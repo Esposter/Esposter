@@ -40,6 +40,7 @@ describe(createBatchedRefresh, () => {
     await secondChange;
 
     expect(refreshedKeys).toStrictEqual([[""], [" "]]);
+
     await firstChange;
   });
 
@@ -97,7 +98,9 @@ describe(createBatchedRefresh, () => {
     const markedAgain = markChanged([" "]);
     // The wait does not reset at the cap, so the mark's read is held for the whole maximum
     await vi.advanceTimersByTimeAsync(BATCHED_REFRESH_MAX_DELAY_MS - 1);
+
     expect(refresh).toHaveBeenCalledTimes(6);
+
     await vi.runAllTimersAsync();
     await markedAgain;
 

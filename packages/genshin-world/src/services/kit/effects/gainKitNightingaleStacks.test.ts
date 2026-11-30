@@ -15,6 +15,7 @@ describe(gainKitNightingaleStacks, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     startKitHauntedNight(kitEffectState, CHARACTER_ID, { secondsRemaining: 20, stacks: 21 });
+
     expect(gainKitNightingaleStacks(kitEffectState, CHARACTER_ID, { ...OPTIONS, constructCount: 2 })).toBe(10);
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTINGALE_SONG_STATUS_ID)).toBe(31);
   });
@@ -24,6 +25,7 @@ describe(gainKitNightingaleStacks, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     startKitHauntedNight(kitEffectState, CHARACTER_ID, { secondsRemaining: 20, stacks: 21 });
+
     expect(gainKitNightingaleStacks(kitEffectState, CHARACTER_ID, { ...OPTIONS, constructCount: 2 })).toBe(10);
     expect(gainKitNightingaleStacks(kitEffectState, CHARACTER_ID, { ...OPTIONS, constructCount: 2 })).toBe(5);
     expect(gainKitNightingaleStacks(kitEffectState, CHARACTER_ID, { ...OPTIONS, constructCount: 3 })).toBe(0);
@@ -37,6 +39,7 @@ describe(gainKitNightingaleStacks, () => {
     startKitHauntedNight(kitEffectState, CHARACTER_ID, { secondsRemaining: 20, stacks: 21 });
     gainKitNightingaleStacks(kitEffectState, CHARACTER_ID, { ...OPTIONS, constructCount: 3 });
     startKitHauntedNight(kitEffectState, CHARACTER_ID, { secondsRemaining: 20, stacks: 21 });
+
     expect(gainKitNightingaleStacks(kitEffectState, CHARACTER_ID, { ...OPTIONS, constructCount: 3 })).toBe(15);
   });
 
@@ -44,6 +47,7 @@ describe(gainKitNightingaleStacks, () => {
     expect.hasAssertions();
 
     const kitEffectState: KitEffectState = { effects: [] };
+
     expect(gainKitNightingaleStacks(kitEffectState, CHARACTER_ID, { ...OPTIONS, constructCount: 2 })).toBe(0);
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTINGALE_SONG_STATUS_ID)).toBe(0);
   });

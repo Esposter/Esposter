@@ -10,6 +10,7 @@ const FINEST_TILE_SIZE = 16;
 const key = getTerrainTileKey(2, -3, 5);
 const noise = createSimplexNoise(0);
 const writeNothing = () => {};
+
 // Flat ground against noise-shaped ground at each size, so `vs base` isolates what sampling heights costs beyond
 // Laying the grid, its normals and its coarse positions
 describe(computeTerrainTile, () => {

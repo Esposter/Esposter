@@ -89,6 +89,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...CHONGYUN_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...CHONGYUN_KIT.chargedAttack.hits.map((hit) => hit.talentMultiplier),
@@ -101,6 +102,7 @@ describe(createChongyunKitBehaviour, () => {
     const expectedMultipliers = [
       0.70004, 0.63124, 0.80324, 1.01222, 0.562853, 1.01781, 0.745878, 1.49144, 1.862889, 1.7204, 1.424,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -121,6 +123,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("the field infuses the active character with Cryo each second from the hit, for the table's infusion seconds", () => {
     expect.hasAssertions();
+
     const field = castKitAction(CHONGYUN_KIT.elementalSkill, createChongyunCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
@@ -138,6 +141,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("the burst's three blades land at 50, 59 and 67 frames, and its animation lasts 79", () => {
     expect.hasAssertions();
+
     const hitmarks = CHONGYUN_KIT.elementalBurst.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));
 
     expect(hitmarks).toStrictEqual([50, 59, 67]);
@@ -154,6 +158,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("the field leaves a catalyst wielder uninfused, and ascension 1 quickens the infused one's normal attacks by 8%", () => {
     expect.hasAssertions();
+
     const field = castField(createChongyunCombatant(1));
     const catalystEffectState: KitEffectState = { effects: [] };
     const claymoreEffectState: KitEffectState = { effects: [] };
@@ -180,6 +185,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("a swap brings the field's infusion on the character that comes on while it stands", () => {
     expect.hasAssertions();
+
     const combatant = createChongyunCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     CHONGYUN_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -200,6 +206,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("a press ends the field standing, and from ascension 4 its end strikes the enemy nearest it, cutting Cryo RES", () => {
     expect.hasAssertions();
+
     const combatant = createChongyunCombatant(4);
     const kitEffectState: KitEffectState = { effects: [] };
     CHONGYUN_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -225,6 +232,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("one constellation's fourth strike releases three ice blades five frames apart", () => {
     expect.hasAssertions();
+
     const combatant = createChongyunCombatant(0, 1);
     const context = createKitTestContext(combatant);
     CHONGYUN_KIT.onKitEvent?.(
@@ -268,6 +276,7 @@ describe(createChongyunKitBehaviour, () => {
     ],
   ])("%s", (_description, fieldConstellationCount, caster, position, cooldownMultiplier) => {
     expect.hasAssertions();
+
     const field = castKitAction(
       CHONGYUN_KIT.elementalSkill,
       createChongyunCombatant(0, fieldConstellationCount),
@@ -290,6 +299,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("a skill cast within a field cast at constellation 2 has its cooldown cut by 15%", () => {
     expect.hasAssertions();
+
     const combatant = createChongyunCombatant(0, 2);
     const context = createKitTestContext(combatant, {
       kitEffectState: { effects: castKitAction(CHONGYUN_KIT.elementalSkill, combatant).effects },
@@ -311,6 +321,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("four constellations give him 1 energy as his hit lands on an enemy with Cryo on it, and a second hit at once gives none", () => {
     expect.hasAssertions();
+
     const combatant = createChongyunCombatant(0, 4);
     const context = createKitTestContext(combatant);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -337,6 +348,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("six constellations call a fourth blade at 77 frames, dealing 15% more to an enemy with less of its HP left", () => {
     expect.hasAssertions();
+
     const combatant = createChongyunCombatant(0, 6);
     const fourthBlade = castKitAction(CHONGYUN_KIT.elementalBurst, combatant).effects.find(
       (effect): effect is KitSummon => effect.kind === "summon",
@@ -357,6 +369,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("the Ascension 1 passive, Steady Breathing, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = createChongyunCombatant(0);
 
     expect(tickFieldOn(combatant, castField(combatant))).toStrictEqual([

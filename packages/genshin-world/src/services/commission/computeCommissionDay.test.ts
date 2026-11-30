@@ -31,6 +31,7 @@ describe(computeCommissionDay, () => {
 
   test("a day dealt before the daily reset is dealt again", () => {
     expect.hasAssertions();
+
     const day = {
       claimedCommissionIds: [1],
       dealtAt: dailyReset.subtract({ minutes: 1 }),
@@ -38,6 +39,7 @@ describe(computeCommissionDay, () => {
       isBonusClaimed: false,
     };
     const dealtDay = computeCommissionDay(day, now, commissions, new Set(), RANK, () => 0);
+
     expect(dealtDay.claimedCommissionIds).toStrictEqual([]);
     expect(dealtDay.dealtAt.toString()).toBe(now.toString());
     expect(
@@ -49,8 +51,10 @@ describe(computeCommissionDay, () => {
 
   test("a day dealt with no commissions is dealt again once the rank allows", () => {
     expect.hasAssertions();
+
     const day = { claimedCommissionIds: [], dealtAt: dailyReset, dealtCommissions: [], isBonusClaimed: false };
     const dealtDay = computeCommissionDay(day, now, commissions, new Set(), RANK, () => 0);
+
     expect(dealtDay.dealtCommissions).toStrictEqual([
       { commissionId: 2, count: 0, dealtRank: RANK },
       { commissionId: 3, count: 0, dealtRank: RANK },
@@ -61,12 +65,14 @@ describe(computeCommissionDay, () => {
 
   test("a day dealt at or after the daily reset is kept", () => {
     expect.hasAssertions();
+
     const day = {
       claimedCommissionIds: [],
       dealtAt: dailyReset,
       dealtCommissions: [{ commissionId: 2, count: 0, dealtRank: RANK }],
       isBonusClaimed: false,
     };
+
     expect(computeCommissionDay(day, now, commissions, new Set(), RANK, () => 0)).toBe(day);
   });
 });

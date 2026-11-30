@@ -16,6 +16,7 @@ describe(injectSubresourceIntegrity, () => {
     expect.hasAssertions();
 
     const html = '<link rel="icon" href="/favicon.ico">';
+
     expect(injectSubresourceIntegrity(html, HASHES)).toBe(html);
   });
 
@@ -23,6 +24,7 @@ describe(injectSubresourceIntegrity, () => {
     expect.hasAssertions();
 
     const html = '<script src="/app.js" integrity="sha384-own"></script>';
+
     expect(injectSubresourceIntegrity(html, HASHES)).toBe(html);
   });
 
@@ -30,6 +32,7 @@ describe(injectSubresourceIntegrity, () => {
     expect.hasAssertions();
 
     const html = '<script src="/unknown.js"></script>';
+
     expect(injectSubresourceIntegrity(html, HASHES)).toBe(html);
   });
 
@@ -37,6 +40,7 @@ describe(injectSubresourceIntegrity, () => {
     expect.hasAssertions();
 
     const html = '<script src="constructor"></script>';
+
     expect(injectSubresourceIntegrity(html, HASHES)).toBe(html);
   });
 });

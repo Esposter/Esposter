@@ -112,6 +112,7 @@ describe("sheetRouter", () => {
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: Invalid operation: Update, name: a, a column named "b" already exists]`,
     );
+
     const content = await caller.readResourceContent({ id });
 
     expect(content?.data.columns.map(({ name: columnName }) => columnName)).toStrictEqual(["a", "b"]);

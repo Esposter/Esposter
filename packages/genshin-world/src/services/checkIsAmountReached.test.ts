@@ -6,6 +6,7 @@ describe(checkIsAmountReached, () => {
 
   test("reads a sum of float steps that should land on the target as reached, though it falls a residue short", () => {
     expect.hasAssertions();
+
     let sum = 0;
     for (let step = 0; step < 60; step++) sum += TARGET * (1 / 60);
 

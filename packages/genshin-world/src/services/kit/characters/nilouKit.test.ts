@@ -161,6 +161,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("reads the strikes', charged attack's, plunges' multipliers from her proud skill group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...NILOU_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...NILOU_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -189,6 +190,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("dance of Haftkarsvar's hit is priced at its share of Max HP, not ATK, at 16 frames", () => {
     expect.hasAssertions();
+
     const hit = takeOne(NILOU_KIT.elementalSkill.hits);
 
     expect({
@@ -200,6 +202,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("dance of Abzendegi's hit is priced at its share of Max HP, at 91 frames", () => {
     expect.hasAssertions();
+
     const hit = takeOne(NILOU_KIT.elementalBurst.hits);
 
     expect({
@@ -210,6 +213,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("dance of Haftkarsvar leaves Pirouette on the team for ten seconds, with the sword dance as its normal attacks", () => {
     expect.hasAssertions();
+
     const stance = findStance(castAction(NILOU_KIT.elementalSkill));
 
     expect({
@@ -221,6 +225,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("the third sword dance sets Lunar Prayer on the team 30 frames on, for eight seconds", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant();
     const kitEffectState = castAction(NILOU_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -237,6 +242,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("constellation 1 raises Luminous Illusion's DMG by 65%, and no other strike's", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(1);
     const sword = findStance(castAction(NILOU_KIT.elementalSkill, combatant))?.combatant.kit.normalAttacks ?? [];
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -275,6 +281,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("leaving the field cancels the field that would hand the team Lunar Prayer", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant();
     const kitEffectState = castAction(NILOU_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -290,6 +297,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("the third dance step gives a Dendro and Hydro team the Bounty for 30 seconds, from Ascension 1", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(0, 1);
     const context = createBountyTeamContext(combatant);
     landThirdStep(context);
@@ -318,6 +326,7 @@ describe(createNilouKitBehaviour, () => {
     ],
   ])("gives no member the Golden Chalice's Bounty while %s", (_description, ascension, members) => {
     expect.hasAssertions();
+
     const context = createTeamContext(createNilouCombatant(0, ascension), members);
     landThirdStep(context);
 
@@ -326,6 +335,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("a Dendro hit on a member under the Bounty gives every member 100 Elemental Mastery for 10 seconds", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(0, 1);
     const context = createBountyTeamContext(combatant);
     landThirdStep(context);
@@ -349,6 +359,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("a Hydro hit or a drain gives no Elemental Mastery under the Golden Chalice's Bounty", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(0, 1);
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     landThirdStep(context);
@@ -363,6 +374,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("a Dendro hit on a member without the Golden Chalice's Bounty gives no Elemental Mastery", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(0, 1);
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     NILOU_KIT.onKitEvent?.(
@@ -405,6 +417,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("constellation 2 lowers an enemy's Hydro RES by 35% for ten seconds as a member under the Bounty deals Hydro DMG", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(2, 1);
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     landThirdStep(context);
@@ -423,6 +436,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("constellation 2 lowers an enemy's Dendro RES by 35% for ten seconds as a Bloom or Lunar-Bloom reaction triggers on it", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(2, 1);
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     const bloomEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -442,11 +456,13 @@ describe(createNilouKitBehaviour, () => {
       resistanceReduction: { [Element.Dendro]: 0.35 },
       secondsRemaining: 10,
     };
+
     expect([bloomEnemy.statuses, lunarBloomEnemy.statuses]).toStrictEqual([[dendroStatus], [dendroStatus]]);
   });
 
   test("constellation 1 cuts no enemy's RES, from a Hydro hit under the Bounty or a Bloom reaction", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(1, 1);
     const context = createTeamContext(combatant, [createMember(ALHAITHAM_CHARACTER_ID, Element.Dendro)]);
     landThirdStep(context);
@@ -468,6 +484,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("constellation 4 gives 15 Elemental Energy once per attack, on the first enemy the Pirouette third step strikes", () => {
     expect.hasAssertions();
+
     const context = strikeWithPirouetteThirdStep(createNilouCombatant(4));
     const constellation3Context = strikeWithPirouetteThirdStep(createNilouCombatant(3));
 
@@ -488,6 +505,7 @@ describe(createNilouKitBehaviour, () => {
 
   test("lunar Prayer's third step gives no Constellation 4 energy", () => {
     expect.hasAssertions();
+
     const combatant = createNilouCombatant(4);
     const context = createKitTestContext(combatant, { enemyMap: createTwoEnemyMap(), enemyTables });
     landThirdStep(context);

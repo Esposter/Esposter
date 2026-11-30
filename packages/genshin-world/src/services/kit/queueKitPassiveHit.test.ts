@@ -28,6 +28,7 @@ describe(queueKitPassiveHit, () => {
 
   test("queues a passive's extra hit to strike from the striker's body, with no attack tag", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant();
     const context = createKitTestContext(combatant);
     queueKitPassiveHit(context, combatant, KIT_HIT);

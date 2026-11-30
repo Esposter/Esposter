@@ -59,6 +59,7 @@ describe(createCharacterAvatar, () => {
       rampTexture: new DataTexture(),
     });
     const [skinnedMesh] = skinnedMeshes;
+
     expect(skinnedMesh?.skeleton.bones.map(({ name }) => name)).toStrictEqual(["Bip001", MmdBoneName.Lower]);
     expect(skinnedMesh?.geometry.getAttribute("position").array.buffer).toBe(buffer);
   });

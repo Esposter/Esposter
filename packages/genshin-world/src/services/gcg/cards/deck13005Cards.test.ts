@@ -113,6 +113,7 @@ const createWeaponCard = (id: number, weapon: string): GcgCard => ({
 describe("frostflakeSekiNoTo", () => {
   test("it deals 2 Cryo DMG at each End Phase, for two usages", () => {
     expect.hasAssertions();
+
     const context = { duel: createDuel([createSideState([]), createSideState([])]), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(FROSTFLAKE_SEKI_NO_TO_ID, frostflakeSekiNoTo);
 
@@ -138,6 +139,7 @@ describe("kamisatoArtSoumetsu", () => {
 
   test("it deals 4 Cryo DMG and summons a Frostflake Seki no To", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -151,6 +153,7 @@ describe("kamisatoArtSoumetsu", () => {
 
   test("a Frostflake Seki no To already on its side is refreshed rather than doubled", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       {
         ...createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } })]),
@@ -168,6 +171,7 @@ describe("kamisatoArtSoumetsu", () => {
 describe("cryoElementalInfusion", () => {
   test("it converts its character's Physical DMG to Cryo DMG, and lasts until the Round ends", () => {
     expect.hasAssertions();
+
     const context = { duel: createDuel([createSideState([]), createSideState([])]), sideIndex: 0 };
     const zoneCard = createGcgZoneCard(CRYO_ELEMENTAL_INFUSION_ID, cryoElementalInfusion);
 
@@ -194,6 +198,7 @@ describe("kamisatoArtSenho", () => {
 
   test("the passive is held from the battle's start", () => {
     expect.hasAssertions();
+
     const ayaka = {
       ...createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } }).character,
       skills: [SENHO_PASSIVE],
@@ -204,6 +209,7 @@ describe("kamisatoArtSenho", () => {
 
   test("when switched to, Ayaka gains Cryo Elemental Infusion, and her next Normal Attack deals 1 more DMG", () => {
     expect.hasAssertions();
+
     const duel = createAyakaDuel();
 
     switchGcgActiveCharacter(duel, 0, 1);
@@ -212,6 +218,7 @@ describe("kamisatoArtSenho", () => {
       SENHO_STATUS_ID,
       CRYO_ELEMENTAL_INFUSION_ID,
     ]);
+
     runGcgSkillUse({ duel, sideIndex: 0 }, KABUKI);
 
     expect(takeOne(duel.sides, 1).characters.map(({ hp }) => hp)).toStrictEqual([
@@ -221,6 +228,7 @@ describe("kamisatoArtSenho", () => {
 
   test("it triggers twice per Round, so a third switch in the Round gives no further bonus", () => {
     expect.hasAssertions();
+
     const duel = createAyakaDuel();
     const switchTo = (characterIndex: number) => {
       switchGcgActiveCharacter(duel, 0, characterIndex);
@@ -243,6 +251,7 @@ describe("kamisatoArtSenho", () => {
 
   test("a second switch to her in the Round refreshes the infusion she holds rather than adding one", () => {
     expect.hasAssertions();
+
     const duel = createAyakaDuel();
     const switchTo = (characterIndex: number) => {
       switchGcgActiveCharacter(duel, 0, characterIndex);
@@ -270,6 +279,7 @@ describe("the skills whose damage is parsed from their effect name", () => {
 
   test("kamisato Art: Kabuki deals 2 Physical DMG, with no aura", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -283,6 +293,7 @@ describe("the skills whose damage is parsed from their effect name", () => {
 
   test("kamisato Art: Hyouka deals 3 Cryo DMG, which applies the Cryo aura", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -307,6 +318,7 @@ describe("adventurersBandana", () => {
 
   test("after its character uses a Normal Attack, it heals that character 1 HP, up to three times per Round", () => {
     expect.hasAssertions();
+
     const bandanaed = {
       ...createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } }),
       equipments: [createGcgZoneCard(ADVENTURERS_BANDANA_ID, adventurersBandana)],
@@ -324,6 +336,7 @@ describe("adventurersBandana", () => {
 
   test("a skill that is not a Normal Attack does not heal", () => {
     expect.hasAssertions();
+
     const bandanaed = {
       ...createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } }),
       equipments: [createGcgZoneCard(ADVENTURERS_BANDANA_ID, adventurersBandana)],
@@ -364,6 +377,7 @@ describe("aquilaFavonia", () => {
 
   test("it is equipped on a character who wields a sword", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createWielder(1, "SWORD")]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -379,6 +393,7 @@ describe("aquilaFavonia", () => {
 
   test("it is refused on a character who does not wield a sword", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createWielder(YOIMIYA_ID, "BOW")]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -392,6 +407,7 @@ describe("aquilaFavonia", () => {
 
   test("the character it is attached to deals 1 more DMG", () => {
     expect.hasAssertions();
+
     const weaponed = {
       ...createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } }),
       equipments: [createGcgZoneCard(AQUILA_FAVONIA_ID, aquilaFavonia)],
@@ -408,6 +424,7 @@ describe("aquilaFavonia", () => {
 
   test("after the opposing character uses a Skill while this character is active, it heals 1 HP, up to twice per Round", () => {
     expect.hasAssertions();
+
     const weaponed = {
       ...createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } }),
       equipments: [createGcgZoneCard(AQUILA_FAVONIA_ID, aquilaFavonia)],
@@ -428,6 +445,7 @@ describe("aquilaFavonia", () => {
 
   test("it does not heal while its character is on standby", () => {
     expect.hasAssertions();
+
     const weaponed = {
       ...createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } }),
       equipments: [createGcgZoneCard(AQUILA_FAVONIA_ID, aquilaFavonia)],
@@ -459,6 +477,7 @@ describe("parametricTransformer", () => {
 
   test("it gains 1 Qualitative Progress when either side's Skill deals Elemental DMG, and not for Physical DMG", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -473,6 +492,7 @@ describe("parametricTransformer", () => {
     runGcgSkillUse({ duel, sideIndex: 1 }, HYOUKA);
 
     expect(takeOne(duel.sides, 0).supports[0]?.counter).toBe(1);
+
     duel.actingSideIndex = 0;
 
     runGcgSkillUse({ duel, sideIndex: 0 }, HYOUKA);
@@ -482,6 +502,7 @@ describe("parametricTransformer", () => {
 
   test("at three Qualitative Progress it is discarded, and creates three different Basic Elemental Dice", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 1 } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -508,6 +529,7 @@ describe("kantenSenmyouBlessing", () => {
 
   test("while Ayaka holds Cryo Elemental Infusion, her Physical DMG, dealt as Cryo, is 1 more", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createKantened(INFUSED)]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -521,6 +543,7 @@ describe("kantenSenmyouBlessing", () => {
 
   test("while Ayaka holds Cryo Elemental Infusion, her Cryo DMG is 1 more", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createKantened(INFUSED)]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -533,6 +556,7 @@ describe("kantenSenmyouBlessing", () => {
 
   test("without the infusion, Ayaka's DMG is unchanged", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createKantened([])]),
       createSideState([createGcgCharacterState({ character: { element: Element.Cryo, id: 2 } })]),
@@ -547,6 +571,7 @@ describe("kantenSenmyouBlessing", () => {
 describe("kanten Senmyou Blessing's switch clause", () => {
   test("a switch to Ayaka, who has it equipped, spends one die less", () => {
     expect.hasAssertions();
+
     const duel = createSwitchDuel();
 
     expect(switchGcgCharacter(duel, 0, 1, [])).toBe(GcgActionResult.Done);
@@ -556,6 +581,7 @@ describe("kanten Senmyou Blessing's switch clause", () => {
 
   test("a switch away from Ayaka gets no reduction", () => {
     expect.hasAssertions();
+
     const duel = createSwitchDuel();
     takeOne(duel.sides, 0).activeIndex = 1;
 
@@ -565,12 +591,15 @@ describe("kanten Senmyou Blessing's switch clause", () => {
 
   test("the reduction is taken once per Round", () => {
     expect.hasAssertions();
+
     const duel = createSwitchDuel();
 
     expect(switchGcgCharacter(duel, 0, 1, [])).toBe(GcgActionResult.Done);
+
     duel.actingSideIndex = 0;
 
     expect(switchGcgCharacter(duel, 0, 0, [0])).toBe(GcgActionResult.Done);
+
     duel.actingSideIndex = 0;
 
     expect(switchGcgCharacter(duel, 0, 1, [])).toBe(GcgActionResult.Unpayable);
@@ -621,6 +650,7 @@ describe("wagner", () => {
 
   test("at each End Phase it gains a Forging Billet", () => {
     expect.hasAssertions();
+
     const duel = createWagnerDuel(2, []);
     const zoneCard = takeOne(duel.sides, 0).supports[0];
     assert.exists(zoneCard);
@@ -631,6 +661,7 @@ describe("wagner", () => {
 
   test("a Weapon card is played free for its cost in Billets, once per Round", () => {
     expect.hasAssertions();
+
     const duel = createWagnerDuel(3, [createWeaponCard(AQUILA_FAVONIA_ID, "SWORD")]);
     takeOne(duel.sides, 0).hand = [AQUILA_FAVONIA_ID, AQUILA_FAVONIA_ID];
 
@@ -645,6 +676,7 @@ describe("wagner", () => {
 
   test("a Weapon card its Billets do not cover is paid in dice", () => {
     expect.hasAssertions();
+
     const duel = createWagnerDuel(1, [createWeaponCard(AQUILA_FAVONIA_ID, "SWORD")]);
     takeOne(duel.sides, 0).hand = [AQUILA_FAVONIA_ID];
     takeOne(duel.sides, 0).dice = [Element.Cryo, Element.Cryo];
@@ -656,6 +688,7 @@ describe("wagner", () => {
 
   test("with three Weapon kinds in its deck, playing it draws a random Weapon card from the draw pile", () => {
     expect.hasAssertions();
+
     const duel = createWagnerDuel(2, [
       createWeaponCard(AQUILA_FAVONIA_ID, "SWORD"),
       createWeaponCard(CLAYMORE_ID, "CLAYMORE"),
@@ -672,6 +705,7 @@ describe("wagner", () => {
 
   test("with two Weapon kinds in its deck, nothing is drawn", () => {
     expect.hasAssertions();
+
     const duel = createWagnerDuel(2, [
       createWeaponCard(AQUILA_FAVONIA_ID, "SWORD"),
       createWeaponCard(CLAYMORE_ID, "CLAYMORE"),

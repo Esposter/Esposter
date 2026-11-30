@@ -9,6 +9,7 @@ import { SurveyMultipleTextItemInputType } from "vue-survey-engine-headless";
 describe("resourceSurveyCreatorMultipleTextItemsEditor", () => {
   test("an item added and given an input type reaches the list", async () => {
     expect.hasAssertions();
+
     const wrapper = await mountSuspended(ResourceSurveyCreatorMultipleTextItemsEditor, {
       props: { label: "Items", modelValue: [] },
     });

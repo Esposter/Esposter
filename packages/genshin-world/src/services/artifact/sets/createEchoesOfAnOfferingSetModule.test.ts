@@ -61,9 +61,11 @@ describe(createEchoesOfAnOfferingSetModule, () => {
     });
 
     landNormalAttack(context);
+
     expect(getValleyRiteBonus(wearer, kitEffectState)).toBeCloseTo(0.7 * wearer.attributes.attack);
 
     stepKitSeconds(context, 0.1);
+
     expect(getValleyRiteBonus(wearer, kitEffectState)).toBe(0);
   });
 
@@ -81,15 +83,19 @@ describe(createEchoesOfAnOfferingSetModule, () => {
 
     // 0.5 fails the 36% odds, and an immediate Normal Attack is not checked at all, so a roll of 0 would not trigger it
     landNormalAttack(context);
+
     expect(getValleyRiteBonus(wearer, kitEffectState)).toBe(0);
+
     roll = 0;
     landNormalAttack(context);
+
     expect(getValleyRiteBonus(wearer, kitEffectState)).toBe(0);
 
     // After the 0.2 seconds, the odds stand at 56%, so 0.5 now triggers it
     roll = 0.5;
     stepKitSeconds(context, 0.25);
     landNormalAttack(context);
+
     expect(getValleyRiteBonus(wearer, kitEffectState)).toBeCloseTo(0.7 * wearer.attributes.attack);
   });
 
@@ -107,6 +113,7 @@ describe(createEchoesOfAnOfferingSetModule, () => {
     landNormalAttack(context);
     stepKitSeconds(context, 0.25);
     landNormalAttack(context);
+
     expect(getValleyRiteBonus(wearer, kitEffectState)).toBe(0);
   });
 });

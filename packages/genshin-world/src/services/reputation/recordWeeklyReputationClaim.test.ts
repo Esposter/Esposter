@@ -9,6 +9,7 @@ const toEpochs = (claimedAts: readonly Temporal.Instant[]) =>
 describe(recordWeeklyReputationClaim, () => {
   test("a claim past the limit is still recorded, and the list keeps the newest claims of the week", () => {
     expect.hasAssertions();
+
     const claimedAts = Array.from({ length: REPUTATION_WEEKLY_CLAIM_LIMIT }, (_value, index) =>
       weeklyReset.add({ minutes: index + 1 }),
     );

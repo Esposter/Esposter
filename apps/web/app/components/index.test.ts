@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 const componentPaths = (await Array.fromAsync(glob("**/*.vue", { cwd: import.meta.dirname }))).map((componentPath) =>
   componentPath.replaceAll("\\", "/"),
 );
+
 // The other half of the rule — folding a prefix group out of a crowded directory — is a judgement call, because
 // A shared first word can belong to a suffix family that folding would scatter. This half never is: a file whose
 // Leading words spell a folder standing beside it is a stray from that folder, and moving it in is a pure move,

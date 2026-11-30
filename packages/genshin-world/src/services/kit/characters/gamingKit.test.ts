@@ -64,6 +64,7 @@ const getPassiveBonuses = (ascension: number, healthShare: number) =>
 describe(createGamingKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...GAMING_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(GAMING_KIT.chargedAttack.hits).talentMultiplier,
@@ -73,6 +74,7 @@ describe(createGamingKitBehaviour, () => {
       takeOne(GAMING_KIT.elementalBurst.hits).talentMultiplier,
     ];
     const expectedMultipliers = [0.8386, 0.7904, 1.0665, 1.2795, 1.1309, 0.6415, 1.2826, 1.6021, 3.704];
+
     expect(multipliers).toStrictEqual(
       expectedMultipliers.map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 2)),
     );

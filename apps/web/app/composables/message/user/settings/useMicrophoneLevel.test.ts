@@ -78,6 +78,7 @@ describe(useMicrophoneLevel, () => {
     for (const resolve of resolveRequests) resolve(createStream());
     await starting;
     await flushPromises();
+
     expect(microphoneLevel.isTesting.value).toBe(true);
 
     resolveRequests = [];

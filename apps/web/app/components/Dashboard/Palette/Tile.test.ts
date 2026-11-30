@@ -57,6 +57,7 @@ describe("dashboardPaletteTile", () => {
   beforeEach(() => {
     stubGridWidth(gridWidth);
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });
@@ -77,6 +78,7 @@ describe("dashboardPaletteTile", () => {
     expect(visuals.value.map(({ type, w, x, y }) => ({ type, w, x, y }))).toStrictEqual([
       { type: VisualType.Bar, w: 4, x: 0, y: 0 },
     ]);
+
     tile.unmount();
   });
 
@@ -96,6 +98,7 @@ describe("dashboardPaletteTile", () => {
       { type: VisualType.Card, x: 0, y: 0 },
       { type: VisualType.Table, x: 4, y: 0 },
     ]);
+
     tile.unmount();
   });
 
@@ -116,6 +119,7 @@ describe("dashboardPaletteTile", () => {
     expect(visuals.value.map(({ type, x, y }) => ({ type, x, y }))).toStrictEqual([
       { type: VisualType.Bar, x: 2, y: 0 },
     ]);
+
     tile.unmount();
   });
 
@@ -133,6 +137,7 @@ describe("dashboardPaletteTile", () => {
     const { visuals } = storeToRefs(visualStore);
 
     expect(visuals.value).toStrictEqual([]);
+
     tile.unmount();
   });
 
@@ -150,6 +155,7 @@ describe("dashboardPaletteTile", () => {
     const { visuals } = storeToRefs(visualStore);
 
     expect(visuals.value).toStrictEqual([]);
+
     tile.unmount();
   });
 
@@ -186,6 +192,7 @@ describe("dashboardPaletteTile", () => {
     expect(visuals.value.map(({ visuals: groupVisuals }) => groupVisuals?.map(({ type }) => type))).toStrictEqual([
       [VisualType.Bar],
     ]);
+
     tile.unmount();
   });
 
@@ -226,6 +233,7 @@ describe("dashboardPaletteTile", () => {
 
     expect(groupGrid.emitted("commit")).toBeUndefined();
     expect(getCells()).toStrictEqual(cellsBefore);
+
     tile.unmount();
   });
 });

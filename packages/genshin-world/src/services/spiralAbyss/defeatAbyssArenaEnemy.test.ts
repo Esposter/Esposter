@@ -8,6 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(defeatAbyssArenaEnemy, () => {
   test("a half advances when its last enemy is defeated", () => {
     expect.hasAssertions();
+
     const arena = enterArenaChamber();
 
     const advanced = defeatAbyssArenaEnemy(arena, arena.camp?.id);
@@ -24,6 +25,7 @@ describe(defeatAbyssArenaEnemy, () => {
 
   test("a defeat of an enemy outside the camp in play does not count", () => {
     expect.hasAssertions();
+
     const arena = enterArenaChamber();
 
     expect(defeatAbyssArenaEnemy(arena, "other")).toStrictEqual(arena);
@@ -31,6 +33,7 @@ describe(defeatAbyssArenaEnemy, () => {
 
   test("the last enemy of the last half clears the chamber and drops its camp", () => {
     expect.hasAssertions();
+
     const first = enterArenaChamber();
     const lastHalf = defeatAbyssArenaEnemy(first, first.camp?.id);
 

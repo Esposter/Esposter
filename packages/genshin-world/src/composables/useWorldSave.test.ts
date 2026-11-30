@@ -13,6 +13,7 @@ describe(useWorldSave, () => {
 
   test("emits one grant for every change made in one tick", async () => {
     expect.hasAssertions();
+
     const worldSessionStore = startTestWorldSession();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
@@ -25,11 +26,13 @@ describe(useWorldSave, () => {
     await nextTick();
 
     expect(emitGrant).toHaveBeenCalledExactlyOnceWith();
+
     scope.stop();
   });
 
   test("emits a grant for an achievement's progress, which carries no bag or wallet change", async () => {
     expect.hasAssertions();
+
     startTestWorldSession();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
@@ -41,11 +44,13 @@ describe(useWorldSave, () => {
     await nextTick();
 
     expect(emitGrant).toHaveBeenCalledExactlyOnceWith();
+
     scope.stop();
   });
 
   test("keeps a camp cleared again once", () => {
     expect.hasAssertions();
+
     const { events } = startTestWorldSession();
     const scope = effectScope();
     const worldSave = scope.run(() => useWorldSave({ emitGrant: vi.fn<() => void>(), savedState }));
@@ -60,6 +65,7 @@ describe(useWorldSave, () => {
 
   test("emits no grant before anything changes", async () => {
     expect.hasAssertions();
+
     startTestWorldSession();
     const emitGrant = vi.fn<() => void>();
     const scope = effectScope();
@@ -67,6 +73,7 @@ describe(useWorldSave, () => {
     await nextTick();
 
     expect(emitGrant).not.toHaveBeenCalled();
+
     scope.stop();
   });
 });

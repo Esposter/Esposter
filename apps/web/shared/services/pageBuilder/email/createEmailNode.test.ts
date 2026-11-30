@@ -9,6 +9,7 @@ describe(createEmailNode, () => {
     "a fresh %s parses under the email node schema",
     (type) => {
       expect.hasAssertions();
+
       const node = createEmailNode(type, "node-id");
 
       expect(emailSchemas.nodeSchema.safeParse(node).success).toBe(true);

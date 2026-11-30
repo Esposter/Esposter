@@ -49,6 +49,7 @@ describe(createFinaleOfTheDeepPassiveModule, () => {
     const context = createKitTestContext(wielder);
     finaleOfTheDeepPassiveModule.onKitEvent?.(skillUsed, context, wielder);
     finaleOfTheDeepPassiveModule.onKitEvent?.(skillUsed, context, wielder);
+
     expect(getPartyMember(context.party, TRAVELER_CHARACTER_ID).bondOfLifeShare).toBe(0.2);
 
     stepKitSeconds(context, 6.5);
@@ -67,6 +68,7 @@ describe(createFinaleOfTheDeepPassiveModule, () => {
     finaleOfTheDeepPassiveModule.onKitEvent?.(createHealthChanged({ bondOfLifeShare: 0.25 }), context, wielder);
 
     const buffs = getBuffs(context.kitEffectState.effects, "finaleOfTheDeepCleared");
+
     expect(buffs.map(({ attribute, secondsRemaining }) => ({ attribute, secondsRemaining }))).toStrictEqual([
       { attribute: Attribute.Attack, secondsRemaining: 8 },
     ]);

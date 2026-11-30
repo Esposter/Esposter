@@ -84,6 +84,7 @@ describe("menuSettings", () => {
     const distance = page.getByRole("slider", { name: ENGLISH_GAME_TEXT[GameTextKey.SettingsDefaultCameraDistance] });
 
     await expect.element(distance).toBeInTheDocument();
+
     distance.element().dispatchEvent(new KeyboardEvent("keydown", rightArrow));
 
     const { step } = CAMERA_DISTANCE_RANGE;
@@ -104,7 +105,9 @@ describe("menuSettings", () => {
     });
 
     await expect.element(yAxisReset).toHaveTextContent(ENGLISH_GAME_TEXT[GameTextKey.SettingsOff]);
+
     await yAxisReset.click();
+
     await expect.element(yAxisReset).toHaveTextContent(ENGLISH_GAME_TEXT[GameTextKey.SettingsOn]);
   });
 
@@ -127,13 +130,17 @@ describe("menuSettings", () => {
     await expect
       .element(horizontal)
       .toHaveAttribute("aria-valuenow", String(GENSHIN_SETTINGS_DEFAULTS.horizontalSensitivity));
+
     horizontal.element().dispatchEvent(new KeyboardEvent("keydown", rightArrow));
+
     await expect
       .element(vertical)
       .toHaveAttribute("aria-valuenow", String(GENSHIN_SETTINGS_DEFAULTS.verticalSensitivity));
+
     vertical.element().dispatchEvent(new KeyboardEvent("keydown", leftArrow));
 
     const { step } = CAMERA_SENSITIVITY_RANGE;
+
     await expect
       .element(horizontal)
       .toHaveAttribute("aria-valuenow", String(GENSHIN_SETTINGS_DEFAULTS.horizontalSensitivity + step));
@@ -153,10 +160,15 @@ describe("menuSettings", () => {
     const sfx = page.getByRole("slider", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.SettingsSfxVolume] });
 
     await expect.element(master).toHaveAttribute("aria-valuenow", String(VOLUME_LEVEL_MAXIMUM));
+
     master.element().dispatchEvent(new KeyboardEvent("keydown", leftArrow));
+
     await expect.element(music).toHaveAttribute("aria-valuenow", String(VOLUME_LEVEL_MAXIMUM));
+
     music.element().dispatchEvent(new KeyboardEvent("keydown", leftArrow));
+
     await expect.element(sfx).toHaveAttribute("aria-valuenow", String(VOLUME_LEVEL_MAXIMUM));
+
     sfx.element().dispatchEvent(new KeyboardEvent("keydown", leftArrow));
 
     await expect.element(master).toHaveAttribute("aria-valuenow", String(VOLUME_LEVEL_MAXIMUM - 1));
@@ -176,10 +188,13 @@ describe("menuSettings", () => {
     });
 
     await expect.element(quality).toBeInTheDocument();
+
     await quality.click();
 
     const option = page.getByRole("option").first();
+
     await expect.element(option).toBeInTheDocument();
+
     const chosen = option.element().textContent.trim();
     await option.click();
 

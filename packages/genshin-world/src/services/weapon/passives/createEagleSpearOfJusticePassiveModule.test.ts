@@ -36,9 +36,11 @@ describe(createEagleSpearOfJusticePassiveModule, () => {
     eagleSpearOfJusticePassiveModule.onKitEvent?.(createHit(wielder), context, wielder);
 
     expect(getStacks(context.kitEffectState.effects)).toBe(1);
+
     const attackBuff = context.kitEffectState.effects.find(
       (effect) => effect.kind === "buff" && effect.source === EAGLE_SPEAR_ID,
     );
+
     expect(attackBuff).toStrictEqual({
       amount: 0.05,
       attribute: Attribute.AttackPercent,
@@ -76,6 +78,7 @@ describe(createEagleSpearOfJusticePassiveModule, () => {
     expect(getMaximumBuffs(context.kitEffectState.effects)).toStrictEqual([]);
 
     eagleSpearOfJusticePassiveModule.onKitEvent?.(createHit(wielder), context, wielder);
+
     expect(getMaximumBuffs(context.kitEffectState.effects)).toStrictEqual([
       {
         amount: 0.15,
@@ -89,6 +92,7 @@ describe(createEagleSpearOfJusticePassiveModule, () => {
 
     stepKitSeconds(context, 0.31);
     eagleSpearOfJusticePassiveModule.onKitEvent?.(createHit(wielder), context, wielder);
+
     expect(getStacks(context.kitEffectState.effects)).toBe(7);
   });
 

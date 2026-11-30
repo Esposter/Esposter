@@ -276,6 +276,7 @@ describe(createTRPCMsw, () => {
     trpc.write.mutation(() => {
       throw new TRPCError({ code: "NOT_FOUND", message: "" });
     });
+
     await expect(client.write.mutate()).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCClientError: formatted ]`);
     await expect(client.unregistered.query()).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCClientError: formatted No procedure found on path "unregistered"]`,

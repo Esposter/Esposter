@@ -15,6 +15,7 @@ describe(serializeMjml, () => {
       ],
       tagName: "mj-column",
     };
+
     expect(serializeMjml(column)).toBe('<mj-column><mj-image src="a"></mj-image><mj-text>Hi</mj-text></mj-column>');
   });
 
@@ -26,6 +27,7 @@ describe(serializeMjml, () => {
       children: [{ attributes: {}, children: [], tagName: "mj-body" }],
       tagName: "mjml",
     };
+
     expect(serializeMjml(json)).toBe("<mjml><mj-body></mj-body></mjml>");
   });
 

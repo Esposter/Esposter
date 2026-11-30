@@ -65,6 +65,7 @@ const createCombat = (
 describe(useWorldCombat, () => {
   test("a new player starts with the Traveler alone", () => {
     expect.hasAssertions();
+
     const { worldPartyStore } = createCombat();
 
     expect(worldPartyStore.characters).toStrictEqual([
@@ -74,6 +75,7 @@ describe(useWorldCombat, () => {
 
   test("a chest opened in the world reaches the combat", () => {
     expect.hasAssertions();
+
     const { kitContext } = createCombat();
     const worldSessionStore = useWorldSessionStore();
     worldSessionStore.events.emit("chestOpened");
@@ -83,6 +85,7 @@ describe(useWorldCombat, () => {
 
   test("impetuous Winds cuts each spend from the stamina the party shares", () => {
     expect.hasAssertions();
+
     const characterIds = [
       TRAVELER_CHARACTER_ID,
       ...[...statTables.characterDataMap]
@@ -106,6 +109,7 @@ describe(useWorldCombat, () => {
 
   test("a raised maximum reaches the pool, and a pool full at the old maximum stays full at the new one", async () => {
     expect.hasAssertions();
+
     // Mondstadt's levels 2 to 10 raise the maximum by 70 in all
     const STAMINA_RAISE = 70;
     const staminaMaximum = shallowRef(STAMINA_MAX);
@@ -121,6 +125,7 @@ describe(useWorldCombat, () => {
 
   test("a buff that raises Max HP shows on the HUD and lapses off it, with no party member written", () => {
     expect.hasAssertions();
+
     const { hudMember, kitContext } = createCombat();
     const unbuffedMaxHealth = hudMember.value?.maxHealth;
     assert(unbuffedMaxHealth !== undefined);
@@ -140,6 +145,7 @@ describe(useWorldCombat, () => {
 
   test("game over offers revive at the nearest waypoint", () => {
     expect.hasAssertions();
+
     const onPartyDown = vi.fn<() => void>();
     const onPartyRevived = vi.fn<() => void>();
     const { respawnParty, reviveFallenParty, worldPartyStore } = createCombat({ onPartyDown, onPartyRevived });
@@ -149,6 +155,7 @@ describe(useWorldCombat, () => {
 
     expect(onPartyDown).toHaveBeenCalledExactlyOnceWith();
     expect(onPartyRevived).not.toHaveBeenCalled();
+
     reviveFallenParty();
 
     expect(onPartyRevived).toHaveBeenCalledExactlyOnceWith();
@@ -157,6 +164,7 @@ describe(useWorldCombat, () => {
 
   test("an enemy's strike on a live taunt is priced with the buffs on the active character", () => {
     expect.hasAssertions();
+
     const TAUNT_HEALTH = 1_000_000;
     const TAUNT_SECONDS = 5;
     const DAMAGE_REDUCTION = 0.1;
@@ -185,6 +193,7 @@ describe(useWorldCombat, () => {
   // After the team's shield takes the interval's damage first, so only the damage it does not absorb costs the share
   test("lose the share of max HP each interval", () => {
     expect.hasAssertions();
+
     const SHIELD_HEALTH = 50;
     const { coldDamageParty, hudMember, kitContext, worldPartyStore } = createCombat();
     const maxHealth = hudMember.value?.maxHealth;

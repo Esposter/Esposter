@@ -64,6 +64,7 @@ describe(getTableKitCandidates, () => {
 
   test("reads the skill's Lumi Duration as the lumi duration parameter, at its index in the skill group", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates(
       createTables(
         new Map([
@@ -78,6 +79,7 @@ describe(getTableKitCandidates, () => {
         { burstGroupId: LINNEA_BURST_GROUP_ID, skillGroupId: LINNEA_SKILL_GROUP_ID },
       ),
     );
+
     expect(candidates.get("parameters.lumiDuration")).toStrictEqual([
       {
         provenance: {
@@ -93,12 +95,14 @@ describe(getTableKitCandidates, () => {
 
   test("reads the skill's Masterstroke duration as the masterstroke duration parameter, at its index in the skill group", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates(
       createTables(new Map([[LOHEN_SKILL_GROUP_ID, [{ indexes: [11], label: "Masterstroke" }]]]), {
         burstGroupId: LOHEN_BURST_GROUP_ID,
         skillGroupId: LOHEN_SKILL_GROUP_ID,
       }),
     );
+
     expect(candidates.get("parameters.masterstrokeDuration")).toStrictEqual([
       {
         provenance: {
@@ -114,12 +118,14 @@ describe(getTableKitCandidates, () => {
 
   test("reads Etched Into Bone and Soul's four hits as a named list of hits, each the skill's multiplier at its index", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates(
       createTables(
         new Map([[LOHEN_SKILL_GROUP_ID, [{ indexes: [16, 16, 16, 16], label: "Etched Into Bone and Soul DMG" }]]]),
         { burstGroupId: LOHEN_BURST_GROUP_ID, skillGroupId: LOHEN_SKILL_GROUP_ID },
       ),
     );
+
     expect(readCandidateValues(candidates)).toStrictEqual({
       "hits.etchedIntoBoneAndSoul.0.multiplier": { index: 16, proudSkillGroupId: LOHEN_SKILL_GROUP_ID },
       "hits.etchedIntoBoneAndSoul.1.multiplier": { index: 16, proudSkillGroupId: LOHEN_SKILL_GROUP_ID },
@@ -131,12 +137,14 @@ describe(getTableKitCandidates, () => {
 
   test("reads the count of Etched Into Bone and Soul's hits as the named list's length, the count its label repeats", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates(
       createTables(
         new Map([[LOHEN_SKILL_GROUP_ID, [{ indexes: [16, 16, 16, 16], label: "Etched Into Bone and Soul DMG" }]]]),
         { burstGroupId: LOHEN_BURST_GROUP_ID, skillGroupId: LOHEN_SKILL_GROUP_ID },
       ),
     );
+
     expect(candidates.get("hits.etchedIntoBoneAndSoul.length")).toStrictEqual([
       {
         provenance: {
@@ -152,6 +160,7 @@ describe(getTableKitCandidates, () => {
 
   test("reads Linnea's healing as the heal's parameters, each at its index in the burst group", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates(
       createTables(
         new Map([
@@ -167,6 +176,7 @@ describe(getTableKitCandidates, () => {
         { burstGroupId: LINNEA_BURST_GROUP_ID, skillGroupId: LINNEA_SKILL_GROUP_ID },
       ),
     );
+
     expect(readCandidateValues(candidates)).toStrictEqual({
       "parameters.burstContinuousHealDefenseShare": { index: 3, proudSkillGroupId: LINNEA_BURST_GROUP_ID },
       "parameters.burstContinuousHealFlat": { index: 2, proudSkillGroupId: LINNEA_BURST_GROUP_ID },
@@ -178,6 +188,7 @@ describe(getTableKitCandidates, () => {
 
   test("reads Lumi's Pound-Pound and Heavy Overdrive hits on the skill and Million Ton Crush on its chain's follow-up", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates(
       createTables(
         new Map([
@@ -193,6 +204,7 @@ describe(getTableKitCandidates, () => {
         { burstGroupId: LINNEA_BURST_GROUP_ID, skillGroupId: LINNEA_SKILL_GROUP_ID },
       ),
     );
+
     expect(readCandidateValues(candidates)).toStrictEqual({
       "skill.hits.0.multiplier": { index: 0, proudSkillGroupId: LINNEA_SKILL_GROUP_ID },
       "skill.hits.1.multiplier": { index: 0, proudSkillGroupId: LINNEA_SKILL_GROUP_ID },
@@ -203,6 +215,7 @@ describe(getTableKitCandidates, () => {
 
   test("reads Will to Win's damage per point from the skill for Etched Into Bone and Soul, and from the burst for Manifest Judgment", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates(
       createTables(
         new Map([
@@ -212,6 +225,7 @@ describe(getTableKitCandidates, () => {
         { burstGroupId: LOHEN_BURST_GROUP_ID, skillGroupId: LOHEN_SKILL_GROUP_ID },
       ),
     );
+
     expect(readCandidateValues(candidates)).toStrictEqual({
       "parameters.etchedWillToWinDamagePerPoint": { index: 17, proudSkillGroupId: LOHEN_SKILL_GROUP_ID },
       "parameters.manifestJudgmentWillToWinDamagePerPoint": { index: 1, proudSkillGroupId: LOHEN_BURST_GROUP_ID },
@@ -220,12 +234,14 @@ describe(getTableKitCandidates, () => {
 
   test("reads Columbina's Lunar Reaction DMG Bonus from her burst as the burst's Lunar damage bonus, at its index in the burst group", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates(
       createTables(new Map([[COLUMBINA_BURST_GROUP_ID, [{ indexes: [1], label: "Lunar Reaction DMG Bonus" }]]]), {
         burstGroupId: COLUMBINA_BURST_GROUP_ID,
         skillGroupId: COLUMBINA_SKILL_GROUP_ID,
       }),
     );
+
     expect(readCandidateValues(candidates)).toStrictEqual({
       "parameters.burstLunarReactionDamageBonus": { index: 1, proudSkillGroupId: COLUMBINA_BURST_GROUP_ID },
     });
@@ -294,6 +310,7 @@ describe(getTableKitCandidates, () => {
 
   test("gives a folder-less character's skill and burst hits the parameters of their labels, hit after hit across labels", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates({
       ...createTables(
         new Map([
@@ -320,6 +337,7 @@ describe(getTableKitCandidates, () => {
       ),
       characterId: 10_000_122,
     });
+
     expect(readCandidateValues(candidates)).toStrictEqual({
       "burst.hits.0.multiplier": { index: 0, proudSkillGroupId: 12_239 },
       "burst.hits.1.multiplier": { index: 1, proudSkillGroupId: 12_239 },
@@ -342,6 +360,7 @@ describe(getTableKitCandidates, () => {
 
   test("reads Sigewinne's bubble and final bounce healing from her skill's labels, the share and the flat amount at their positions", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates({
       ...createTables(
         new Map([
@@ -357,6 +376,7 @@ describe(getTableKitCandidates, () => {
       ),
       characterId: 10_000_095,
     });
+
     expect(readCandidateValues(candidates)).toStrictEqual({
       "parameters.bolsteringBubblebalmHealingFlat": { index: 1, proudSkillGroupId: 12_532 },
       "parameters.bolsteringBubblebalmHealingShare": { index: 0, proudSkillGroupId: 12_532 },
@@ -366,6 +386,7 @@ describe(getTableKitCandidates, () => {
 
   test("gives Vesna's skill its label's multiplier, as the table gives it for her burst", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates({
       ...createTables(
         new Map([
@@ -376,6 +397,7 @@ describe(getTableKitCandidates, () => {
       ),
       characterId: 10_000_143,
     });
+
     expect(readCandidateValues(candidates)).toStrictEqual({
       "burst.hits.0.multiplier": { index: 0, proudSkillGroupId: 14_339 },
       "burst.hits.length": 1,
@@ -386,6 +408,7 @@ describe(getTableKitCandidates, () => {
 
   test("gives Nefer's Phantasm Performance its charged attack's hits, its stamina and the Shadow Dance's seconds from the labels of her talents", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates({
       ...createTables(
         new Map([
@@ -421,6 +444,7 @@ describe(getTableKitCandidates, () => {
       },
     });
     const values = readCandidateValues(candidates);
+
     expect(
       Object.keys(values)
         .filter((path) => path.startsWith("stances.") || path.startsWith("parameters."))
@@ -454,6 +478,7 @@ describe(getTableKitCandidates, () => {
 
   test("gives Zibai's Lunar Phase Shift its skill's Spirit Steed's Stride, its four strikes one by one, its charged attack and its seconds", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates({
       ...createTables(
         new Map([
@@ -484,6 +509,7 @@ describe(getTableKitCandidates, () => {
       characterId: 10_000_126,
     });
     const values = readCandidateValues(candidates);
+
     expect(
       Object.keys(values)
         .filter((path) => path.startsWith("stances.") || path.startsWith("parameters."))
@@ -529,6 +555,7 @@ describe(getTableKitCandidates, () => {
 
   test("gives Illuga's skill hold its hits from the Hold DMG label, and its cooldown from the skill's CD", () => {
     expect.hasAssertions();
+
     const candidates = getTableKitCandidates({
       ...createTables(
         new Map([
@@ -547,6 +574,7 @@ describe(getTableKitCandidates, () => {
       characterId: 10_000_127,
     });
     const values = readCandidateValues(candidates);
+
     expect(values["skillHolds.0.action.hits.0.multiplier"]).toStrictEqual({ index: 2, proudSkillGroupId: 12_732 });
     expect(values["skillHolds.0.action.hits.1.multiplier"]).toStrictEqual({ index: 3, proudSkillGroupId: 12_732 });
     expect(values["skillHolds.0.cooldownSeconds"]).toStrictEqual({ index: 4, proudSkillGroupId: 12_732 });

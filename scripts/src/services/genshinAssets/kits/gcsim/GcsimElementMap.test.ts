@@ -20,10 +20,12 @@ describe("gcsimElementMap", () => {
       ).filter((name): name is string => name !== undefined && !AURA_STATE_NAMES.has(name));
 
       expect(gcsimElements.length).toBeGreaterThan(0);
+
       const unmappedElements = gcsimElements.filter((name) => {
         const literal = `attributes.${name}`;
         return !(literal in GcsimElementMap) && !GCSIM_ELEMENTLESS_ELEMENTS.has(literal);
       });
+
       expect(unmappedElements).toStrictEqual([]);
     },
   );

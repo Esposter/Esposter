@@ -194,6 +194,7 @@ describe(renderWebpageDocument, () => {
     const html = renderWebpageDocument(createTestTextDocument(MAX_WEBPAGE_NODES), TEST_CONTEXT);
 
     const positions = Array.from({ length: MAX_WEBPAGE_NODES }, (_value, index) => html.indexOf(`node ${index}<`));
+
     expect(positions.every((position) => position >= 0)).toBe(true);
     expect(positions).toStrictEqual(
       positions.toSorted((earlierPosition, laterPosition) => earlierPosition - laterPosition),

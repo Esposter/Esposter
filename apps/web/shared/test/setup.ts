@@ -134,6 +134,7 @@ if (!checkIsServer()) {
   const { enableAutoUnmount } = await import("@vue/test-utils");
   enableAutoUnmount(afterEach);
 }
+
 // Stubbed before every test rather than once, since the config restores every stubbed variable after each one. A test
 // That needs a variable different, or absent, stubs it itself after this runs
 // The nuxt environment's hook above is registered only inside its own guard, so this one cannot join it

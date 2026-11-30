@@ -154,11 +154,13 @@ describe(useWorldOutcrops, () => {
     const placesMap = ref(new Map<string, OutcropPlacement[]>());
     const { outcrops } = startOutcrops(0, placesMap);
     await waitForSynchronizedFunctions();
+
     expect(outcrops.kindRulesMap.value.size).toBe(0);
 
     placesMap.value = new Map([["mondstadt", await readOutcropPlaces("mondstadt")]]);
     await nextTick();
     await waitForSynchronizedFunctions();
+
     expect(outcrops.kindRulesMap.value.get("mondstadt")?.map(({ kind }) => kind)).toStrictEqual([
       OutcropKind.Wealth,
       OutcropKind.Revelation,
@@ -218,7 +220,9 @@ describe(useWorldOutcrops, () => {
       { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Fighting },
     ]);
     expect(outcrops.outcropInteractables.value).toStrictEqual([]);
+
     defeat(takeOne(enemies, 2));
+
     expect(outcrops.outcropInteractables.value.map(({ id }) => id)).toStrictEqual(["1"]);
   });
 
@@ -228,6 +232,7 @@ describe(useWorldOutcrops, () => {
     const context = createOutcrops();
     await clearOutcrop(context);
     context.outcrops.openOutcropClaim(1, epoch);
+
     expect(context.outcrops.claimPrompt.value?.offers).toStrictEqual([
       { claimCount: 1, condensedResinCount: 0, resin: 20 },
       { claimCount: 2, condensedResinCount: 0, resin: 40 },
@@ -312,9 +317,11 @@ describe(useWorldOutcrops, () => {
     };
     await clearOutcrop(context);
     outcrops.openOutcropClaim(1, epoch);
+
     expect(outcrops.claimPrompt.value?.canRestore).toBe(true);
 
     outcrops.restoreOutcropClaim(epoch);
+
     expect(inventory.value.items).toStrictEqual([]);
     expect(outcrops.claimPrompt.value?.canRestore).toBe(false);
     expect(outcrops.claimPrompt.value?.offers).toStrictEqual([
@@ -343,7 +350,9 @@ describe(useWorldOutcrops, () => {
     const context = createOutcrops(0);
     await clearOutcrop(context);
     const { outcrops, wallet } = context;
+
     expect(outcrops.outcrops.value).toStrictEqual([clearedOutcrop]);
+
     outcrops.openOutcropClaim(1, epoch);
 
     expect(outcrops.claimPrompt.value).toBeUndefined();
@@ -357,9 +366,11 @@ describe(useWorldOutcrops, () => {
     await clearOutcrop(context);
     const { outcrops } = context;
     outcrops.drawDayOutcrops(epoch.add({ hours: 1 }), () => 0);
+
     expect(outcrops.outcrops.value).toStrictEqual([clearedOutcrop]);
 
     outcrops.drawDayOutcrops(epoch.add({ hours: 24 }), () => 0);
+
     expect(outcrops.outcrops.value).toStrictEqual([
       { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Waiting },
     ]);
@@ -373,6 +384,7 @@ describe(useWorldOutcrops, () => {
     const { outcrops } = context;
     outcrops.kindRulesMap.value = new Map();
     outcrops.drawDayOutcrops(epoch.add({ hours: 24 }), () => 0);
+
     expect(outcrops.outcrops.value).toStrictEqual([clearedOutcrop]);
   });
 
@@ -394,10 +406,12 @@ describe(useWorldOutcrops, () => {
     // Inazuma is the city 3, and an Oculus found there before its statue is resonated leaves its level at none
     regionStatueProgressMap.value = new Map([["inazuma", { claimedLevel: 0, heldCount: 1, level: 0 }]]);
     outcrops.drawDayOutcrops(epoch, () => 0);
+
     expect(outcrops.outcrops.value).toStrictEqual([]);
 
     regionStatueProgressMap.value = new Map([["inazuma", FIRST_RESONANCE]]);
     outcrops.drawDayOutcrops(epoch.add({ hours: 24 }), () => 0);
+
     expect(outcrops.outcrops.value).toStrictEqual([
       { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Waiting },
     ]);

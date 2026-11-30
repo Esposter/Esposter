@@ -13,6 +13,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 describe("uiCalendar", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
+
     afterEach(() => {
       vi.useRealTimers();
     });

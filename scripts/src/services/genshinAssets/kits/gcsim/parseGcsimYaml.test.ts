@@ -33,6 +33,7 @@ describe(parseGcsimYaml, () => {
       "    - Movement must be provided by the user in the action params or by using the `movement` system",
       "      function to generate Nightsoul points.",
     ].join("\n");
+
     expect(parseGcsimYaml(yaml)).toStrictEqual({
       docs: {
         issues: [
@@ -65,6 +66,7 @@ describe(parseGcsimYaml, () => {
       "    Must use the 'movement' argument on action params or `movement` system function to",
       "    generate Nightsoul points.",
     ].join("\n");
+
     expect(parseGcsimYaml(yaml)).toStrictEqual({
       burst: {
         note: "Must use the 'movement' argument on action params or `movement` system function to generate Nightsoul points.",

@@ -27,6 +27,7 @@ describe("mjmlBlockTypeDefinition content kind", () => {
       contentKind: MjmlContentKind.Label,
       propsSchema: numberContentSchema,
     };
+
     expectTypeOf(definition).toEqualTypeOf<MjmlBlockTypeDefinition>();
   });
 
@@ -39,6 +40,7 @@ describe("mjmlBlockTypeDefinition content kind", () => {
       // @ts-expect-error: a label's content is a string, so a number content schema is refused
       propsSchema: numberContentSchema,
     };
+
     expectTypeOf(definition).toEqualTypeOf<MjmlNodeDefinition<MjmlButtonNode>>();
   });
 
@@ -50,6 +52,7 @@ describe("mjmlBlockTypeDefinition content kind", () => {
       contentKind: MjmlContentKind.Label,
       propsSchema: stringContentSchema,
     } satisfies MjmlBlockTypeDefinition;
+
     expectTypeOf(definition.contentKind).toEqualTypeOf<typeof MjmlContentKind.Label>();
   });
 });

@@ -50,6 +50,7 @@ describe("pageBuilderPalette", () => {
 
   test("a palette click still inserts the block", async () => {
     expect.hasAssertions();
+
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { getDocument, setDocument } = pageBuilderDocumentStore;
     setDocument(TEST_ID, webpageKind, { content: [], root: TEST_ROOT });
@@ -71,6 +72,7 @@ describe("pageBuilderPalette", () => {
     { kind: emailKind, kindName: "email" },
   ])("the $kindName palette lists each block of its categories with its icon and its title", async ({ kind }) => {
     expect.hasAssertions();
+
     const component = await mountSuspended(PageBuilderPalette, {
       props: { announce: vi.fn<(message: string) => void>(), getDocument: () => undefined, kind, resourceId: TEST_ID },
     });

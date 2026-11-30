@@ -52,6 +52,7 @@ describe(resolveKitValues, () => {
     expect.hasAssertions();
 
     const { provenanceMap } = resolveKitValues(new Map(), OVERLAY, new Map(), new Map(), TABLES, false);
+
     expect(provenanceMap.get("burst.hits.0.element")).toStrictEqual({
       cause: KitProvisionalCause.NoGcsimUnit,
       source: KitSource.Overlay,
@@ -192,6 +193,7 @@ describe(resolveKitValues, () => {
       TABLES,
       false,
     );
+
     expect(valueMap.get("burst.hits.0.element")).toBe(Element.Geo);
     expect(provenanceMap.get("burst.hits.0.element")).toStrictEqual({
       rule: KitRule.EnergyElement,

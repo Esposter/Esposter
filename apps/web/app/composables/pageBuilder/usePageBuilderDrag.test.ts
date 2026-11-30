@@ -102,6 +102,7 @@ describe(usePageBuilderDrag, () => {
 
   test("dragging a column into a text inserts a merge field", async () => {
     expect.hasAssertions();
+
     const COLUMN_NAME = "first_name";
     const columnId = v7();
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -183,6 +184,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a drag does not also click the control it is released on", async () => {
     expect.hasAssertions();
+
     const drag = await mountSuspended(
       defineComponent({
         render: () => h("div"),
@@ -203,6 +205,7 @@ describe(usePageBuilderDrag, () => {
 
   test("escape cancels a drag", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderDocumentStore } = await setup(COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
@@ -218,6 +221,7 @@ describe(usePageBuilderDrag, () => {
 
   test("dragging a block into a column inserts it there", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderCanvasStore, pageBuilderDocumentStore } = await setup(COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
     const { getSelectedNodeId } = pageBuilderCanvasStore;
@@ -239,6 +243,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a second pointer neither moves nor lands a drag its press started", async () => {
     expect.hasAssertions();
+
     const { drag, pageBuilderCanvasStore, pageBuilderDocumentStore } = await setup(COLUMN_DOCUMENT);
     const { getSelectedNodeId } = pageBuilderCanvasStore;
     const { getDocument } = pageBuilderDocumentStore;
@@ -265,6 +270,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a survey invite dropped into a column is inserted with no survey chosen", async () => {
     expect.hasAssertions();
+
     const { drag, pageBuilderCanvasStore, pageBuilderDocumentStore } = await setup(COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
     const { getSelectedNodeId } = pageBuilderCanvasStore;
@@ -286,6 +292,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a drag released outside the frame cancels the drop", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderDocumentStore } = await setup(ROOT_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
@@ -299,15 +306,18 @@ describe(usePageBuilderDrag, () => {
 
   test("the drag flag is held from the threshold until the release", async () => {
     expect.hasAssertions();
+
     const { drag } = await setup(ROOT_DOCUMENT);
 
     drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 0, 0), () => createGeometry());
     window.dispatchEvent(pointerAt("pointermove", 1, 1));
 
     expect(drag.vm.isDragging).toBe(false);
+
     window.dispatchEvent(pointerAt("pointermove", 100, 30));
 
     expect(drag.vm.isDragging).toBe(true);
+
     window.dispatchEvent(pointerAt("pointerup", 100, 30));
 
     expect(drag.vm.isDragging).toBe(false);
@@ -315,6 +325,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a click without movement does not start an insert", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderDocumentStore } = await setup(ROOT_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
@@ -327,6 +338,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a release on a refusing slot inserts nothing", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderDocumentStore } = await setup(ROOT_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
@@ -346,6 +358,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a finger that moves before it rests does not start a drag", async () => {
     expect.hasAssertions();
+
     const { drag } = await setup(ROOT_DOCUMENT);
 
     drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 600, 30, "touch"), () => createGeometry());
@@ -357,6 +370,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a finger that rests starts its drag, which is drawn where it rests", async () => {
     expect.hasAssertions();
+
     const { drag } = await setup(ROOT_DOCUMENT);
 
     drag.vm.startPaletteDrag(WebpageNodeType.Text, pointerAt("pointerdown", 600, 30, "touch"), () => createGeometry());
@@ -365,11 +379,13 @@ describe(usePageBuilderDrag, () => {
     expect(drag.vm.isDragging).toBe(true);
     expect(drag.vm.draggedType).toBe(WebpageNodeType.Text);
     expect(drag.vm.dragPoint).toStrictEqual({ x: 600, y: 30 });
+
     window.dispatchEvent(pointerAt("pointerup", 600, 30, "touch"));
   });
 
   test("a finger that rests and lifts without moving has started a drag, so its control is not clicked", async () => {
     expect.hasAssertions();
+
     const { drag } = await setup(ROOT_DOCUMENT);
     const onClick = vi.fn<(event: MouseEvent) => void>();
     document.body.addEventListener("click", onClick);
@@ -427,6 +443,7 @@ describe(usePageBuilderDrag, () => {
 
   test("dragging a node handle into another column moves it there", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderDocumentStore } = await setup(TWO_COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
@@ -445,6 +462,7 @@ describe(usePageBuilderDrag, () => {
 
   test("escape cancels a node drag", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderDocumentStore } = await setup(TWO_COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
@@ -460,6 +478,7 @@ describe(usePageBuilderDrag, () => {
 
   test("a section cannot be dropped into a section it holds", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderDocumentStore } = await setup(NESTED_SECTION_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
@@ -476,6 +495,7 @@ describe(usePageBuilderDrag, () => {
 
   test("releasing a node where no slot accepts it leaves it in place", async () => {
     expect.hasAssertions();
+
     const { announce, drag, pageBuilderDocumentStore } = await setup(TWO_COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
 
@@ -490,6 +510,7 @@ describe(usePageBuilderDrag, () => {
 
   test("undo returns a dragged node to its place", async () => {
     expect.hasAssertions();
+
     const { drag, pageBuilderDocumentStore } = await setup(TWO_COLUMN_DOCUMENT);
     const { getDocument } = pageBuilderDocumentStore;
     const pageBuilderHistoryStore = usePageBuilderHistoryStore();

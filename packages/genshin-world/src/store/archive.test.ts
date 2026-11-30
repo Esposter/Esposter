@@ -45,6 +45,7 @@ describe(useWorldArchiveStore, () => {
       >["sectionEntriesMap"],
       textMap: {},
     };
+
     expect(worldArchiveStore.takeBook(BOOK.materialId + 1)).toBe(false);
     expect(worldArchiveStore.takeBook(BOOK.materialId)).toBe(true);
     expect(worldArchiveStore.archiveProgressMap).toStrictEqual(new Map([[ArchiveSection.Books, new Set([BOOK.id])]]));

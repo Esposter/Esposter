@@ -42,6 +42,7 @@ describe("dashboardGrid", () => {
   beforeEach(() => {
     stubGridWidth(gridWidth);
   });
+
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();

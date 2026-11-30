@@ -141,6 +141,7 @@ describe(useInventoryEntry, () => {
 
   test("an instruction the shop sells teaches its dish once it is in the bag", () => {
     expect.hasAssertions();
+
     const good: ShopGood = {
       beginTime: NOW.subtract({ hours: 1 }).toString(),
       buyLimit: 0,
@@ -174,6 +175,7 @@ describe(useInventoryEntry, () => {
 
   test("an instruction a quest rewards teaches its dish once it is in the bag", () => {
     expect.hasAssertions();
+
     const granted = grantQuestRewards(
       [{ count: 1, itemId: INSTRUCTION_ITEM_ID }],
       EMPTY_INVENTORY,

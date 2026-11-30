@@ -21,6 +21,7 @@ describe("pageBuilderMediaField", () => {
 
   test("a picked image uploads, and its asset url is emitted as the source of the node selected when it was picked", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
@@ -39,6 +40,7 @@ describe("pageBuilderMediaField", () => {
 
   test("an upload that lands after the selection moved still names the node its image was picked for", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     setSelectedNodeId(TEST_ID, TEST_OTHER_ID);

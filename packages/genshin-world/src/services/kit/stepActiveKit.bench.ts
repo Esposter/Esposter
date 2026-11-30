@@ -19,6 +19,7 @@ const [characterIdKitMap, statTables, enemyTables] = await Promise.all([
   readStatTables(GAME_DATA_LOCAL_BASE_URL),
   readEnemyTables(GAME_DATA_LOCAL_BASE_URL),
 ]);
+
 // The proof party through the scripted minute, idle with no enemies and no effects, and in combat with enemies in reach
 // And the party's effects up. A change to the step re-runs it on the machine that wrote the report, and the diff of the
 // Report is the change's before against its after

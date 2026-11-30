@@ -51,6 +51,7 @@ const renderer = (
 describe(readAvatarRoster, () => {
   test("takes the LOD0 renderers under the root, in name order, and leaves out the ones outside it", () => {
     expect.hasAssertions();
+
     const root = sceneObject("Model", "cab-a", "1");
     const body = sceneObject("Body", "cab-a", "2", "1");
     const face = sceneObject("Face", "cab-a", "3", "2");
@@ -71,6 +72,7 @@ describe(readAvatarRoster, () => {
 
   test("leaves out a renderer its dump switches off, and keeps one whose dump says nothing of its switch", () => {
     expect.hasAssertions();
+
     const root = sceneObject("Model", "cab-a", "1");
     const body = sceneObject("Body", "cab-a", "2", "1");
     const effect = sceneObject("EffectMesh", "cab-a", "3", "1");
@@ -91,6 +93,7 @@ describe(readAvatarRoster, () => {
 
   test("leaves out a renderer with a material that has no main texture, the effect shell, and keeps a textured one", () => {
     expect.hasAssertions();
+
     const root = sceneObject("Model", "cab-a", "1");
     const body = sceneObject("Body", "cab-a", "2", "1");
     const effect = sceneObject("EffectMesh", "cab-a", "3", "1");

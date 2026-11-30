@@ -43,6 +43,7 @@ describe("dashboardEditorContent", () => {
   beforeAll(() => {
     stubGridWidth(gridWidth);
   });
+
   beforeEach(() => {
     stubApexChartEngine();
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });

@@ -12,9 +12,11 @@ describe(applyBlink, () => {
     mesh.morphTargetInfluences = [0];
 
     applyBlink(mesh, FACE_BLINK_SECONDS / 2);
+
     expect(mesh.morphTargetInfluences).toStrictEqual([1]);
 
     applyBlink(mesh, FACE_BLINK_SECONDS);
+
     expect(mesh.morphTargetInfluences).toStrictEqual([0]);
   });
 });

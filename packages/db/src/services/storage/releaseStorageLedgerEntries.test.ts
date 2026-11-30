@@ -110,6 +110,7 @@ describe(releaseStorageLedgerEntries, () => {
 
     await createStorageLedgerEntry();
     await reconcileStorageLedgerEntry(db, storageBucket, blobName, overwrittenBytes, laterSequencer);
+
     // The earlier write's event, delayed past the one that superseded it
     // Matched, but no owner comes back: nothing moved, so there is nothing to tell a meter about
     await expect(
@@ -149,6 +150,7 @@ describe(releaseStorageLedgerEntries, () => {
     await chargeStorageLedgerEntry(db, userId, storageBucket, blobName, overwrittenBytes);
 
     await expect(readStorageBytesUsed()).resolves.toBe(overwrittenBytes);
+
     // The write order is untouched: a charge claims no position, so the next event is still ranked against the
     // Last one that spoke rather than against a charge that cannot be ordered
     const storageLedgerEntry = takeOne(await db.query.storageLedgerInStorage.findMany());
@@ -165,6 +167,7 @@ describe(releaseStorageLedgerEntries, () => {
     await chargeStorageLedgerEntry(db, userId, storageBucket, blobName, actualBytes);
 
     await expect(readStorageBytesUsed()).resolves.toBe(actualBytes);
+
     const storageLedgerEntry = takeOne(await db.query.storageLedgerInStorage.findMany());
 
     expect(storageLedgerEntry.countedBytes).toBe(actualBytes);
@@ -205,6 +208,7 @@ describe(releaseStorageLedgerEntries, () => {
 
     await createStorageLedgerEntry();
     await reconcileStorageLedgerEntry(db, storageBucket, blobName, actualBytes);
+
     // The owners come back because the release runs in the jobs worker, which has no way to reach their
     // Meters except by being told whose counter it just moved
     await expect(releaseStorageLedgerEntries(db, storageBucket, [blobName])).resolves.toStrictEqual([userId]);

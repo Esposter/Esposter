@@ -119,6 +119,7 @@ describe(addGcsimGravityRippleCandidates, () => {
     addGcsimGravityRippleCandidates(createGcsimKitCandidateWriter(candidateMap, gcsim, tables), gcsim);
 
     const valueOf = (path: string) => candidateMap.get(path)?.[0]?.value;
+
     expect(valueOf("hits.gravityRippleLunarCharged.hitmarkFrames")).toBe(43);
     expect(valueOf("hits.gravityRippleLunarCharged.element")).toBe("Electric");
     expect(valueOf("hits.gravityRippleLunarCharged.area")).toStrictEqual({

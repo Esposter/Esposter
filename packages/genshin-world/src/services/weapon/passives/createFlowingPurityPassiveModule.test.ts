@@ -39,6 +39,7 @@ describe(createFlowingPurityPassiveModule, () => {
     flowingPurityPassiveModule.onKitEvent?.(skillUsed, context, wielder);
 
     const buffs = getBuffs(context.kitEffectState.effects, "flowingPurity");
+
     expect(
       buffs.map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
     ).toStrictEqual(
@@ -57,6 +58,7 @@ describe(createFlowingPurityPassiveModule, () => {
     flowingPurityPassiveModule.onKitEvent?.(clearHealth(0.25), context, wielder);
 
     const buffs = getBuffs(context.kitEffectState.effects, "flowingPurityCleared");
+
     expect(
       buffs.map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
     ).toStrictEqual(
@@ -74,6 +76,7 @@ describe(createFlowingPurityPassiveModule, () => {
     flowingPurityPassiveModule.onKitEvent?.(clearHealth(0.01), context, wielder);
 
     const buffs = getBuffs(context.kitEffectState.effects, "flowingPurityCleared");
+
     expect(buffs.map(({ amount, attribute }) => ({ amount, attribute }))).toStrictEqual(
       ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES.map((attribute) => ({ amount: 0.09, attribute })),
     );

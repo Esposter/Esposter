@@ -24,6 +24,7 @@ describe(getSkillReadySeconds, () => {
 
   test("waits out one use's cooldown less for each charge a constellation adds, and the whole cooldown without one", () => {
     expect.hasAssertions();
+
     const kit: Kit = {
       ...TRAVELER_KIT,
       elementalSkillCharges: 1,

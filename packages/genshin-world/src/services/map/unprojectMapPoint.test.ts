@@ -9,6 +9,7 @@ describe(unprojectMapPoint, () => {
     expect.hasAssertions();
 
     const point = { x: centre.x + 37.5, z: centre.z - 12.25 };
+
     expect(unprojectMapPoint(projectMapPoint(point, centre), centre)).toStrictEqual(point);
   });
 

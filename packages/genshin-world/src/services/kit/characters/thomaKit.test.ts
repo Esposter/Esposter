@@ -119,6 +119,7 @@ const readBlazingBlessingStatuses = (constellationCount: number): KitEffect[] =>
 describe(createThomaKitBehaviour, () => {
   test("blazing Blessing sets a shield of the table's share of Max HP and flat HP, and infuses Thoma with Pyro", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
 
     THOMA_KIT.elementalSkill.onStart?.(createKitTestContext(createThomaCombatant(), { kitEffectState }));
@@ -137,6 +138,7 @@ describe(createThomaKitBehaviour, () => {
 
   test("the burst sets off a Fiery Collapse from a normal attack started on the field, once a second, for its seconds", () => {
     expect.hasAssertions();
+
     const context = startBurst(createKitTestContext(createThomaCombatant()));
     startNormalAttack(context);
     startNormalAttack(context);
@@ -164,8 +166,10 @@ describe(createThomaKitBehaviour, () => {
 
   test("a Fiery Collapse's first strike adds its shield to Thoma's standing one, up to the most his shield may hold", () => {
     expect.hasAssertions();
+
     const fieryCollapseShieldHealth = 0.01144 * 10_000 + 110.03398;
     const maxShieldHealth = 0.196 * 10_000 + 1887.4199;
+
     expect(readShieldHealth(undefined, 2)).toStrictEqual([fieryCollapseShieldHealth]);
     expect(readShieldHealth(1000, 1)).toStrictEqual([1000 + fieryCollapseShieldHealth]);
     expect(readShieldHealth(maxShieldHealth - 1, 1)).toStrictEqual([maxShieldHealth]);
@@ -173,6 +177,7 @@ describe(createThomaKitBehaviour, () => {
 
   test("a Fiery Collapse's shield is built from Thoma's Max HP with the buffs on it", () => {
     expect.hasAssertions();
+
     const healthPercentBuff: KitEffect = {
       amount: 0.5,
       attribute: Attribute.HealthPercent,
@@ -180,6 +185,7 @@ describe(createThomaKitBehaviour, () => {
       kind: "buff",
       secondsRemaining: 8,
     };
+
     expect(readShieldHealth(undefined, 2, [healthPercentBuff])).toStrictEqual([0.01144 * 15_000 + 110.03398]);
   });
 
@@ -206,6 +212,7 @@ describe(createThomaKitBehaviour, () => {
 
   test("constellation 6 raises the normal, charged and plunging attacks of Thoma and of each other member by 15% while it stands", () => {
     expect.hasAssertions();
+
     const thoma: Combatant = { ...createThomaCombatant(), constellationCount: 6 };
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(thoma, { kitEffectState });

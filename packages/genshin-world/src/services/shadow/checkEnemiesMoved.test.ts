@@ -31,6 +31,7 @@ describe(checkEnemiesMoved, () => {
     writeEnemyPoses(enemyMap, enemyPoses);
 
     enemyPose.position.x += CASTER_REDRAW_DISTANCE / 2;
+
     expect(checkEnemiesMoved(enemyMap, enemyPoses)).toBe(false);
   });
 
@@ -43,13 +44,16 @@ describe(checkEnemiesMoved, () => {
     writeEnemyPoses(enemyMap, enemyPoses);
 
     enemyPose.position.x += CASTER_REDRAW_DISTANCE * 2;
+
     expect(checkEnemiesMoved(enemyMap, enemyPoses)).toBe(true);
 
     enemyPose.position.x -= CASTER_REDRAW_DISTANCE * 2;
     enemyPose.heading = CASTER_REDRAW_ANGLE * 2;
+
     expect(checkEnemiesMoved(enemyMap, enemyPoses)).toBe(true);
 
     enemyPose.heading = 0;
+
     expect(checkEnemiesMoved(new Map(), enemyPoses)).toBe(true);
   });
 });

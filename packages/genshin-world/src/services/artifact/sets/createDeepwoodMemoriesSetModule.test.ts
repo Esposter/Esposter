@@ -33,10 +33,12 @@ describe(createDeepwoodMemoriesSetModule, () => {
     );
 
     onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.NormalAttack, enemy), context, wearer);
+
     expect(enemy.statuses).toHaveLength(0);
 
     onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.ElementalSkill, enemy), context, wearer);
     onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.ElementalBurst, enemy), context, wearer);
+
     expect(enemy.statuses).toStrictEqual([
       {
         damageTakenBonus: 0,

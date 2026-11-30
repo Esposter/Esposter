@@ -17,6 +17,7 @@ describe(serializeSecurityHeaders, () => {
     expect.hasAssertions();
 
     const headers = serializeSecurityHeaders(DEFAULT_HEADERS);
+
     expect(headers["Cross-Origin-Embedder-Policy"]).toBe("credentialless");
     expect(headers["Referrer-Policy"]).toBe("no-referrer");
     expect(headers["Strict-Transport-Security"]).toBe("max-age=63072000; includeSubDomains");

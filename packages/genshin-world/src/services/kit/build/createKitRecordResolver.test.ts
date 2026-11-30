@@ -25,13 +25,17 @@ describe(createKitRecordResolver, () => {
 
   test("a hit's multiplier is multiplied by its factor, each read at the level of its own talent", () => {
     expect.hasAssertions();
+
     const { toHitFields } = createKitRecordResolver(TALENT_MULTIPLIER_MAP, TALENT_LEVEL_MAP);
+
     expect(toHitFields(createHitRecord({ index: 0, proudSkillGroupId: 2 })).talentMultiplier).toBe(1.5);
   });
 
   test("a hit with no factor resolves to its multiplier alone", () => {
     expect.hasAssertions();
+
     const { toHitFields } = createKitRecordResolver(TALENT_MULTIPLIER_MAP, TALENT_LEVEL_MAP);
+
     expect(toHitFields(createHitRecord()).talentMultiplier).toBe(0.5);
   });
 });

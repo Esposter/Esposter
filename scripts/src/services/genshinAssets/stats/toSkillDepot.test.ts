@@ -52,6 +52,7 @@ describe(toSkillDepot, () => {
 
   test("reads the skill slot and the energy skill, with the burst's element", () => {
     expect.hasAssertions();
+
     const row: ExcelSkillDepotRow = {
       energySkill: BURST_ID,
       id: DEPOT_ID,
@@ -69,6 +70,7 @@ describe(toSkillDepot, () => {
 
   test("leaves out the burst's element when its energy names none", () => {
     expect.hasAssertions();
+
     const row: ExcelSkillDepotRow = {
       energySkill: ELEMENTLESS_BURST_ID,
       id: DEPOT_ID,
@@ -85,6 +87,7 @@ describe(toSkillDepot, () => {
 
   test("leaves out the burst when the set has no energy skill", () => {
     expect.hasAssertions();
+
     const row: ExcelSkillDepotRow = {
       energySkill: 0,
       id: DEPOT_ID,
@@ -98,6 +101,7 @@ describe(toSkillDepot, () => {
 
   test("returns undefined for a set with neither a skill nor a burst", () => {
     expect.hasAssertions();
+
     const row: ExcelSkillDepotRow = {
       energySkill: 0,
       id: DEPOT_ID,

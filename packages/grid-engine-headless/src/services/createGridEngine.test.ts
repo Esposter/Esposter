@@ -100,9 +100,11 @@ describe(createGridEngine, () => {
     unwrap(engine.move(FIRST_ID, Direction.Right));
 
     engine.update(STEP_DURATION_MS / 2);
+
     expect(engine.checkIsBlocked({ x: 0, y: 0 })).toBe(true);
 
     engine.update(STEP_DURATION_MS);
+
     expect(engine.checkIsBlocked({ x: 0, y: 0 })).toBe(false);
   });
 
@@ -116,6 +118,7 @@ describe(createGridEngine, () => {
     unwrap(engine.move(FIRST_ID, Direction.Right));
 
     engine.update(STEP_DURATION_MS);
+
     expect(engine.checkIsBlocked({ x: 0, y: 0 })).toBe(true);
   });
 
@@ -261,9 +264,11 @@ describe(createGridEngine, () => {
     unwrap(engine.move(FIRST_ID, Direction.Right));
 
     engine.update(STEP_DURATION_MS - 1);
+
     expect(engine.checkIsBlocked({ x: 0, y: 0 })).toBe(true);
 
     engine.update(1);
+
     expect(engine.checkIsBlocked({ x: 0, y: 0 })).toBe(false);
   });
 
@@ -305,6 +310,7 @@ describe(createGridEngine, () => {
     unwrap(engine.move(FIRST_ID, Direction.Down));
 
     engine.update(STEP_DURATION_MS / 2);
+
     expect(engine.checkIsBlocked({ x: 1, y: 0 })).toBe(true);
     expect(engine.checkIsBlocked({ x: 0, y: 1 })).toBe(false);
   });
@@ -354,9 +360,11 @@ describe(createGridEngine, () => {
     unwrap(engine.move(FIRST_ID, Direction.Right));
 
     engine.update(STEP_DURATION_MS);
+
     expect(engine.checkIsBlocked({ x: 2, y: 0 })).toBe(false);
 
     engine.update(STEP_DURATION_MS);
+
     expect(engine.checkIsBlocked({ x: 2, y: 0 })).toBe(true);
     expect(finishedCount).toBe(2);
   });
@@ -577,6 +585,7 @@ describe(createGridEngine, () => {
     ).toStrictEqual({ id: FIRST_ID, kind: GridEngineErrorKind.OutsideGrid, position: { x: 1, y: 0 } });
 
     const engine = readEngine({ characters: [{ id: FIRST_ID }], tiles: [[false]] });
+
     expect(readError(engine.setPosition(FIRST_ID, { x: 0, y: 1 }))).toStrictEqual({
       id: FIRST_ID,
       kind: GridEngineErrorKind.OutsideGrid,
@@ -594,6 +603,7 @@ describe(createGridEngine, () => {
     ).toStrictEqual({ id: FIRST_ID, kind: GridEngineErrorKind.OutsideGrid, position: { x: Number.NaN, y: 0 } });
 
     const engine = readEngine({ characters: [{ id: FIRST_ID }], tiles: [[false, false]] });
+
     expect(readError(engine.setPosition(FIRST_ID, { x: 0.5, y: 0 }))).toStrictEqual({
       id: FIRST_ID,
       kind: GridEngineErrorKind.OutsideGrid,
@@ -640,9 +650,11 @@ describe(createGridEngine, () => {
     unsubscribe = engine.on("directionChanged", listener);
 
     unwrap(engine.turnTowards(FIRST_ID, Direction.Right));
+
     expect(heardCount).toBe(1);
 
     unwrap(engine.turnTowards(FIRST_ID, Direction.Down));
+
     expect(heardCount).toBe(2);
   });
 
@@ -658,10 +670,12 @@ describe(createGridEngine, () => {
     engine.on("directionChanged", listener);
 
     unwrap(engine.turnTowards(FIRST_ID, Direction.Right));
+
     expect(heardCount).toBe(2);
 
     unsubscribeFirst();
     unwrap(engine.turnTowards(FIRST_ID, Direction.Down));
+
     expect(heardCount).toBe(3);
   });
 

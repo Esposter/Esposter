@@ -190,6 +190,7 @@ describe("userRouter", () => {
     vi.spyOn(MockJobQueue.prototype, "send").mockRejectedValueOnce(publishError);
 
     await expect(caller.deleteAccount()).rejects.toMatchObject({ cause: publishError });
+
     await caller.deleteAccount();
 
     await expectAccountDeleted();

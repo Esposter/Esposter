@@ -198,6 +198,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...COLUMBINA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(COLUMBINA_KIT.chargedAttack.hits).talentMultiplier,
@@ -205,6 +206,7 @@ describe(createColumbinaKitBehaviour, () => {
       takeOne(COLUMBINA_KIT.lowPlunge.hits).talentMultiplier,
       takeOne(COLUMBINA_KIT.highPlunge.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([0.46792, 0.366256, 0.58484, 1.1608, 0.568288, 1.136335, 1.419344]);
   });
 
@@ -229,9 +231,11 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("a press of her skill sets its DoT field going for the table's duration, from the hit", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     startEffects(kitEffectState);
     const field = findField(kitEffectState);
+
     expect(field?.kind).toBe("field");
     expect(Math.round((field?.secondsRemaining ?? 0) * 60)).toBe(25 * 60 + 21);
     expect(Math.round((field?.nextTickSeconds ?? 0) * 60)).toBe(138);
@@ -239,17 +243,20 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("a press while the DoT runs restarts its duration rather than stacking a second field", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     startEffects(kitEffectState);
     const field = findField(kitEffectState);
     if (field) field.secondsRemaining = 3;
     startEffects(kitEffectState);
+
     expect(kitEffectState.effects).toHaveLength(1);
     expect(Math.round((field?.secondsRemaining ?? 0) * 60)).toBe(25 * 60 + 21);
   });
 
   test("each DoT tick summons its hit at the field's centre, priced by her", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     startEffects(kitEffectState);
     const field = findField(kitEffectState);
@@ -322,9 +329,11 @@ describe(createColumbinaKitBehaviour, () => {
     const { context, field, pressed } = pressSkill(kitEffectState, 0, 1);
     for (let second = 0; second < GRAVITY_SECONDS_PER_RIPPLE - 1; second++)
       feedGravitySecond(field, context, pressed, LunarReactionType.LunarCharged);
+
     expect(readLunacyCriticalRate(pressed, kitEffectState.effects)).toBe(0);
 
     feedGravitySecond(field, context, pressed, LunarReactionType.LunarCharged);
+
     expect(readLunacyCriticalRate(pressed, kitEffectState.effects)).toBeCloseTo(0.05);
   });
 
@@ -335,13 +344,16 @@ describe(createColumbinaKitBehaviour, () => {
     const { context, field, pressed } = pressSkill(kitEffectState, 0, 1);
     feedGravitySecond(field, context, pressed, LunarReactionType.LunarCharged);
     for (let second = 0; second < 6; second++) stepGravitySecond(field, context);
+
     expect(readLunacyCriticalRate(pressed, kitEffectState.effects)).toBe(0);
 
     for (let second = 0; second < 3; second++)
       feedGravitySecond(field, context, pressed, LunarReactionType.LunarCharged);
+
     expect(readLunacyCriticalRate(pressed, kitEffectState.effects)).toBe(0);
 
     feedGravitySecond(field, context, pressed, LunarReactionType.LunarCharged);
+
     expect(readLunacyCriticalRate(pressed, kitEffectState.effects)).toBeCloseTo(0.05);
   });
 
@@ -377,13 +389,16 @@ describe(createColumbinaKitBehaviour, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     const { context } = pressSkill(kitEffectState, 1);
+
     expect(getPartyMember(context.party, COLUMBINA_CHARACTER_ID).energy).toBe(6);
 
     COLUMBINA_KIT.elementalSkill.onStart?.(context);
+
     expect(getPartyMember(context.party, COLUMBINA_CHARACTER_ID).energy).toBe(6);
 
     stepKitTestEffects(15, context);
     COLUMBINA_KIT.elementalSkill.onStart?.(context);
+
     expect(getPartyMember(context.party, COLUMBINA_CHARACTER_ID).energy).toBe(12);
   });
 
@@ -414,6 +429,7 @@ describe(createColumbinaKitBehaviour, () => {
       feedGravitySecond(field, context, pressed, LunarReactionType.LunarCrystallize);
 
     const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+
     expect(shield?.health).toBeCloseTo(0.12 * 1.4 * pressed.attributes.maxHealth);
   });
 
@@ -467,6 +483,7 @@ describe(createColumbinaKitBehaviour, () => {
 
     for (let second = 0; second < GRAVITY_SECONDS_PER_RIPPLE; second++)
       feedGravitySecond(field, context, pressed, LunarReactionType.LunarCrystallize);
+
     expect(readTeamBuffs(kitEffectState).map(({ attribute }) => attribute)).toStrictEqual([Attribute.Defense]);
   });
 
@@ -483,6 +500,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("constellation 6 gives each party member's Electro and Hydro strikes 80% CRIT DMG for eight seconds after a Lunar-Charged reaction in the burst's 1.2 seconds", () => {
     expect.hasAssertions();
+
     const { columbina, context, other } = createBurstContext(6);
     triggerLunarReaction(context, columbina, other, LunarReactionType.LunarCharged);
     const afterHit = {
@@ -500,6 +518,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("constellation 6's buff needs the Lunar reaction within the burst's 1.2 seconds, and nothing below Constellation 6 gains it", () => {
     expect.hasAssertions();
+
     const sixth = createBurstContext(6);
     triggerLunarReaction(sixth.context, sixth.columbina, sixth.other, LunarReactionType.LunarCharged);
     const late = createBurstContext(6);
@@ -517,6 +536,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("constellation 6's Lunar-Charged and Lunar-Crystallize buffs both hold a Hydro strike, which takes 160% CRIT DMG", () => {
     expect.hasAssertions();
+
     const { columbina, context, other } = createBurstContext(6);
     triggerLunarReaction(context, columbina, other, LunarReactionType.LunarCharged);
     triggerLunarReaction(context, columbina, other, LunarReactionType.LunarCrystallize);
@@ -530,6 +550,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("constellation 6 gives Columbina's own Electro strikes the same 80% CRIT DMG after a Lunar-Charged reaction", () => {
     expect.hasAssertions();
+
     const { columbina, context } = createBurstContext(6);
     triggerLunarReaction(context, columbina, columbina, LunarReactionType.LunarCharged);
 
@@ -538,6 +559,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("ascension 4's Moonridge Dew is given to the party by a Lunar-Bloom in the burst's window", () => {
     expect.hasAssertions();
+
     const { columbina, context, other } = createBurstContext(0);
     triggerLunarReaction(context, { ...columbina, ascension: 4 }, other, LunarReactionType.LunarBloom);
 
@@ -546,6 +568,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("ascension 4's Moonridge Dew is given by no Lunar-Bloom below Ascension 4", () => {
     expect.hasAssertions();
+
     const { columbina, context, other } = createBurstContext(0);
     triggerLunarReaction(context, { ...columbina, ascension: 3 }, other, LunarReactionType.LunarBloom);
 
@@ -554,6 +577,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("ascension 4's Moonridge Dew is given by a Lunar-Bloom only, not by a Lunar-Charged reaction", () => {
     expect.hasAssertions();
+
     const { columbina, context, other } = createBurstContext(0);
     triggerLunarReaction(context, { ...columbina, ascension: 4 }, other, LunarReactionType.LunarCharged);
 
@@ -562,6 +586,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("ascension 4's Moonridge Dew is given by no Lunar-Bloom after the burst's window", () => {
     expect.hasAssertions();
+
     const { columbina, context, other } = createBurstContext(0);
     stepKitTestEffects(2, context);
     triggerLunarReaction(context, { ...columbina, ascension: 4 }, other, LunarReactionType.LunarBloom);
@@ -571,6 +596,7 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("ascension 4's Moonridge Dew is gained once for two Lunar-Blooms at the same instant, as gcsim's three-frame cooldown gives", () => {
     expect.hasAssertions();
+
     const { columbina, context, other } = createBurstContext(0);
     const ascended = { ...columbina, ascension: 4 };
     triggerLunarReaction(context, ascended, other, LunarReactionType.LunarBloom);
@@ -581,22 +607,26 @@ describe(createColumbinaKitBehaviour, () => {
 
   test("ascension 4's Moonridge Dew is gained at most three times in an eighteen-second window, and a burst after that window runs out gains it again", () => {
     expect.hasAssertions();
+
     const { columbina, context, other } = createBurstContext(0);
     const ascended = { ...columbina, ascension: 4 };
     for (let index = 0; index < 4; index++) {
       triggerLunarReaction(context, ascended, other, LunarReactionType.LunarBloom);
       stepKitTestEffects(0.1, context);
     }
+
     // The three gains fill the party's Moonridge Dew, and the fourth gives none within the window
     expect(context.party.moonridgeDew).toBe(3);
 
     context.party.moonridgeDew = 0;
     triggerLunarReaction(context, ascended, other, LunarReactionType.LunarBloom);
+
     expect(context.party.moonridgeDew).toBe(0);
 
     stepKitTestEffects(19, context);
     COLUMBINA_KIT.elementalBurst?.onStart?.(context);
     triggerLunarReaction(context, ascended, other, LunarReactionType.LunarBloom);
+
     expect(context.party.moonridgeDew).toBe(1);
   });
 
@@ -604,9 +634,11 @@ describe(createColumbinaKitBehaviour, () => {
     expect.hasAssertions();
 
     const context = createSoloContext();
+
     expect(COLUMBINA_KIT.chargedAttackVariant?.checkIsActive(context)).toBe(false);
 
     context.party.moonridgeDew = 1;
+
     expect(COLUMBINA_KIT.chargedAttackVariant?.checkIsActive(context)).toBe(true);
   });
 
@@ -616,9 +648,11 @@ describe(createColumbinaKitBehaviour, () => {
     const context = createSoloContext();
     const readSpentStamina = (): number =>
       COLUMBINA_KIT.chargedAttackStamina * (COLUMBINA_KIT.getChargedAttackStaminaMultiplier?.(context) ?? 1);
+
     expect(readSpentStamina()).toStrictEqual(COLUMBINA_KIT.chargedAttackStamina);
 
     context.party.moonridgeDew = 1;
+
     expect(readSpentStamina()).toBe(0);
   });
 

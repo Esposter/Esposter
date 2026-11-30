@@ -39,6 +39,7 @@ describe(createOceanicVictoryPassiveModule, () => {
     expect.hasAssertions();
 
     const party = createParty([TRAVELER_CHARACTER_ID]);
+
     expect(
       oceanicVictoryPassiveModule.getStrikeDamageBonus?.(
         createKitStrike(wielder, AttackTag.ElementalBurst),

@@ -117,7 +117,9 @@ describe(createAttributifyTemplate, () => {
     const brokenPath = join(directory, `${TEST_FILENAME}.vue`);
     await mkdir(brokenPath);
     await writeFile(join(directory, "b.vue"), withName);
+
     await expect(template.getContents()).rejects.toMatchObject({ code: "EISDIR" });
+
     await rm(brokenPath, { recursive: true });
     template.onWatch("unlink", brokenPath);
 

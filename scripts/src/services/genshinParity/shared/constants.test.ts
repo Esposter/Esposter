@@ -22,6 +22,7 @@ describe("parity build directory name", () => {
     const worldManifest = jsonDateParse<{ scripts: Record<string, string> }>(
       readFileSync(join(REPOSITORY_ROOT, "packages/genshin-world/package.json"), "utf8"),
     );
+
     expect(worldManifest.scripts["build:parity"]).toContain(`--outDir ${PARITY_BUILD_DIRECTORY_NAME} `);
   });
 });

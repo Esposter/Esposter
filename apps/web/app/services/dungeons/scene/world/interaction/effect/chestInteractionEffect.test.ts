@@ -55,6 +55,7 @@ describe(chestInteractionEffect, () => {
 
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
+
     expect(isHandled).toBe(true);
     expect(save.value.player.inventory).toStrictEqual([{ ...getItem(ItemId.Potion), quantity: 1 }]);
     expect(save.value.world[TilemapKey.Home].chestMap[getPositionId(chestPosition)]?.isOpened).toBe(true);
@@ -94,6 +95,7 @@ describe(chestInteractionEffect, () => {
     const isHandled = await chestInteractionEffect(scene, [getChestObject(2, 4)]);
 
     expect(isHandled).toBe(false);
+
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
 

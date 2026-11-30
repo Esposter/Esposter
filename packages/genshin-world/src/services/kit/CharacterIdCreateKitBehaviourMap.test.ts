@@ -41,6 +41,7 @@ describe("characterIdCreateKitBehaviourMap", () => {
           (name) => name.startsWith(CREATE_KIT_PREFIX) && name.endsWith(CREATE_KIT_SUFFIX),
         );
         const characterId = idName ? kitModule[idName] : undefined;
+
         expect(characterId).toBeTypeOf("number");
         await expect(CharacterIdCreateKitBehaviourMap[Number(characterId)]?.()).resolves.toBe(
           createName ? kitModule[createName] : undefined,

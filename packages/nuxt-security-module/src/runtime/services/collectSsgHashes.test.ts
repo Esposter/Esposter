@@ -10,6 +10,7 @@ describe(collectSsgHashes, () => {
     expect.hasAssertions();
 
     const hash = await generateHash("x", CSP_HASH_ALGORITHM);
+
     await expect(collectSsgHashes("<script>x</script>", OPTIONS)).resolves.toStrictEqual({
       script: [`'${hash}'`],
       style: [],

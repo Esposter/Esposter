@@ -11,6 +11,7 @@ describe(readDomainChallengeLevels, () => {
     const levels = Object.values(await readDomainChallengeLevels(GAME_DATA_LOCAL_BASE_URL)).flatMap((ranks) =>
       Object.values(ranks),
     );
+
     expect(
       levels.filter(
         ({ defeatTarget, waves }) => defeatTarget !== waves.flat().reduce((total, { count }) => total + count, 0),
@@ -24,6 +25,7 @@ describe(readDomainChallengeLevels, () => {
     const names = Object.values(await readDomainChallengeLevels(GAME_DATA_LOCAL_BASE_URL))
       .flatMap((ranks) => Object.values(ranks))
       .flatMap(({ waves }) => waves.flat().map(({ name }) => name));
+
     expect(names.filter((name) => name.startsWith("/"))).toStrictEqual([]);
   });
 

@@ -82,6 +82,7 @@ describe("likeRouter", () => {
 
     const newPost = await postCaller.createPost({ title });
     await likeCaller.createLike({ postId: newPost.id, value });
+
     await expect(
       likeCaller.createLike({ postId: newPost.id, value: updatedValue }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(

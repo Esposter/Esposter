@@ -42,6 +42,7 @@ for (const [path, { props, slot, variants = {} }] of Object.entries(fixtures)) {
       slot,
     });
 }
+
 describe("genshin-interface components", () => {
   const visualComparison = createVisualComparisonRecord();
 
@@ -91,12 +92,14 @@ describe("genshin-interface components", () => {
           // The update path writes what the matcher captured, so a render still changing across frames is refused
           // Before it
           if (IS_VISUAL_UPDATE) await assertSettledRender(page.elementLocator(element), imageName);
+
           await expect.element(page.elementLocator(element)).toMatchScreenshot(imageName);
         })(),
       ]);
       if (comparison.status === "fulfilled") visualComparison.recordWithinBar();
       else visualComparison.recordFailure(comparison.reason, imageName);
     });
+
     expect(warnings, "the console logged while the fixture mounted").toStrictEqual([]);
   });
 });

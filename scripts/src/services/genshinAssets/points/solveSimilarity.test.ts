@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 describe(solveSimilarity, () => {
   test("recovers the scale, turn and offset of the pairs it is given", () => {
     expect.hasAssertions();
+
     // A scale of two, a quarter turn and an offset of (3, -4) carry (1, 0) to (3, -2) and (0, 1) to (1, -4)
     const transform = solveSimilarity(
       [
@@ -12,6 +13,7 @@ describe(solveSimilarity, () => {
       ],
       false,
     );
+
     expect(transform.scale).toBeCloseTo(2);
     expect(transform.turn).toBeCloseTo(Math.PI / 2);
     expect(transform.offset.x).toBeCloseTo(3);
@@ -20,6 +22,7 @@ describe(solveSimilarity, () => {
 
   test("mirrors the source across the x axis before it solves when asked", () => {
     expect.hasAssertions();
+
     const transform = solveSimilarity(
       [
         { from: { x: 1, z: 2 }, to: { x: 1, z: -2 } },
@@ -28,6 +31,7 @@ describe(solveSimilarity, () => {
       ],
       true,
     );
+
     expect(transform.mirrored).toBe(true);
     expect(transform.scale).toBeCloseTo(1);
     expect(transform.turn).toBeCloseTo(0);

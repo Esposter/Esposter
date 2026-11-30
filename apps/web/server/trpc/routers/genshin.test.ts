@@ -145,8 +145,10 @@ describe("genshinRouter", () => {
     await expect(genshinCaller.startGenshin({ sessionId: secondSessionId })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: The saved game could not be read]`,
     );
+
     const storedBlob = await getMockBucket().get(blobName);
     assert.exists(storedBlob);
+
     expect(Buffer.from(await storedBlob.arrayBuffer())).toStrictEqual(unparsableBlob);
   });
 });

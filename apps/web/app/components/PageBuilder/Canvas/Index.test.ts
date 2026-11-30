@@ -165,6 +165,7 @@ describe("pageBuilderCanvas", () => {
 
     // The link control's Apply button sits in its own popover form, which is not one of the toolbar's controls
     const toolbarButtons = component.findAll("button").filter((button) => button.element.closest("form") === null);
+
     expect(toolbarButtons.map((button) => button.attributes("aria-label"))).toStrictEqual([
       "Paragraph",
       "Heading 1",
@@ -185,6 +186,7 @@ describe("pageBuilderCanvas", () => {
 
     const component = await mountSelectedText();
     await beginTextEdit();
+
     expect(component.find("button[aria-label='Bold']").exists()).toBe(true);
 
     // Escape is pressed in the text editor, which ends the edit the way the editor's own keydown does
@@ -197,6 +199,7 @@ describe("pageBuilderCanvas", () => {
     expect.hasAssertions();
 
     const component = await mountSelectedText();
+
     expect(component.find("button[aria-label='Select parent']").exists()).toBe(true);
 
     await beginTextEdit();
@@ -213,6 +216,7 @@ describe("pageBuilderCanvas", () => {
 
     const toolbar = component.get("button[aria-label='Bold']").element.closest<HTMLElement>("div[style]");
     assert.exists(toolbar);
+
     expect(toolbar.style.top).toBe(`${TEXT_TOP - TOOLBAR_HEIGHT}px`);
   });
 });

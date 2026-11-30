@@ -91,6 +91,7 @@ describe("pageBuilderEditor", () => {
 
   test("the editor draws the palette, the canvas and the content panel", async () => {
     expect.hasAssertions();
+
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setDocument } = pageBuilderDocumentStore;
 
@@ -138,6 +139,7 @@ describe("pageBuilderEditor", () => {
 
   test("a node selection offers Content and Style only", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -177,6 +179,7 @@ describe("pageBuilderEditor", () => {
 
   test("the device toggle sets the frame's device", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setDevice, setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -201,6 +204,7 @@ describe("pageBuilderEditor", () => {
 
   test("a compact window opens the inspector as a sheet", async () => {
     expect.hasAssertions();
+
     display.isCompact = true;
     display.isMobile = true;
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
@@ -233,6 +237,7 @@ describe("pageBuilderEditor", () => {
 
   test("a medium window opens the inspector as an end drawer", async () => {
     expect.hasAssertions();
+
     display.isMobile = true;
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
@@ -264,6 +269,7 @@ describe("pageBuilderEditor", () => {
 
   test("a critique finding is a warning in the problems surface", async () => {
     expect.hasAssertions();
+
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setDocument } = pageBuilderDocumentStore;
 
@@ -286,6 +292,7 @@ describe("pageBuilderEditor", () => {
 
   test("choosing a finding in the problems surface selects the node it names", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { getSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -309,6 +316,7 @@ describe("pageBuilderEditor", () => {
 
   test("an unsaved edit changes the findings", async () => {
     expect.hasAssertions();
+
     // The findings settle on the autosave's cadence, so the test moves the clock past it rather than waiting for it
     // The findings debounce is counted by the clock
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -338,6 +346,7 @@ describe("pageBuilderEditor", () => {
 
   test("an invite to an unpublished survey is reported", async () => {
     expect.hasAssertions();
+
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setDocument } = pageBuilderDocumentStore;
     const { promise: surveyListRead, resolve: completeSurveyListRead } = Promise.withResolvers<void>();
@@ -365,6 +374,7 @@ describe("pageBuilderEditor", () => {
 
   test("a document with no survey invite reads no survey list", async () => {
     expect.hasAssertions();
+
     const readResources = vi.fn<() => ResourceListPage>(() => createEmptyPage());
     trpcMsw.survey.readResources.query(readResources);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -381,6 +391,7 @@ describe("pageBuilderEditor", () => {
 
   test("a block can be moved with the keyboard alone", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -407,6 +418,7 @@ describe("pageBuilderEditor", () => {
 
   test("delete removes the selected node", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -430,6 +442,7 @@ describe("pageBuilderEditor", () => {
 
   test("a key typed into a text field is no edit key", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -462,6 +475,7 @@ describe("pageBuilderEditor", () => {
 
   test("a move announces its result in the live region", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -488,6 +502,7 @@ describe("pageBuilderEditor", () => {
 
   test("enter edits a selected text node in place", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { getEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -510,6 +525,7 @@ describe("pageBuilderEditor", () => {
 
   test("enter does nothing on a button", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { getEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -535,6 +551,7 @@ describe("pageBuilderEditor", () => {
 
   test("enter on a focused button activates it rather than editing the selected text", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { getEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -557,6 +574,7 @@ describe("pageBuilderEditor", () => {
 
   test("enter on a button in the canvas frame activates it rather than editing the selected text", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { getEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -583,6 +601,7 @@ describe("pageBuilderEditor", () => {
 
   test("leaving a text edit focuses the node's row in the layers tree", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -610,11 +629,13 @@ describe("pageBuilderEditor", () => {
     await nextTick();
 
     expect(document.activeElement).toBe(component.get(`[data-item-id="${TEST_ROOT_TEXT_ID}"]`).element);
+
     component.unmount();
   });
 
   test("a keydown forwarded from the canvas deletes the selected node", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -640,6 +661,7 @@ describe("pageBuilderEditor", () => {
 
   test("a keydown forwarded from the canvas starts a text edit on enter", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { getEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -664,6 +686,7 @@ describe("pageBuilderEditor", () => {
 
   test("ctrl C copies the selected node to the clipboard", async () => {
     expect.hasAssertions();
+
     const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
@@ -689,6 +712,7 @@ describe("pageBuilderEditor", () => {
 
   test("an empty page shows its empty state instead of the canvas", async () => {
     expect.hasAssertions();
+
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setDocument } = pageBuilderDocumentStore;
 

@@ -35,6 +35,7 @@ describe(deleteRoom, () => {
       db.query.roomRolesInMessage.findMany({ where: { RAW: getLiveRowWhere, roomId: { eq: roomId } } });
     const readLiveOverrides = () =>
       db.query.roomMemberPermissionsInMessage.findMany({ where: { RAW: getLiveRowWhere, roomId: { eq: roomId } } });
+
     await expect(readLiveRoles()).resolves.toHaveLength(2);
     await expect(readLiveOverrides()).resolves.toHaveLength(1);
 

@@ -65,7 +65,9 @@ describe(readGatheringItems, () => {
 
   test("should read a row the dump leaves its point location out of as picked off the ground", () => {
     expect.hasAssertions();
+
     readGatherRows([{ itemId: ITEM_ID, pointType: 1001, saveType: "GATHER_SAVE_TYPE_OWN" }]);
+
     expect(readGatheringItems(labels)).toStrictEqual({
       items: [
         {
@@ -84,13 +86,17 @@ describe(readGatheringItems, () => {
 
   test("should leave out a ground row the dump leaves its save type out of, as it saves nothing", () => {
     expect.hasAssertions();
+
     readGatherRows([{ itemId: ITEM_ID, pointLocation: GATHER_POINT_LOCATION_GROUND, pointType: 1001 }]);
+
     expect(readGatheringItems(labels)).toStrictEqual({ items: [], labelItemIdMap: new Map() });
   });
 
   test("should refuse a ground row no label names and no exclusion lists, rather than drop it", () => {
     expect.hasAssertions();
+
     readGatherRows([{ itemId: ITEM_ID, pointType: 1001, saveType: "GATHER_SAVE_TYPE_OWN" }]);
+
     expect(() => readGatheringItems([])).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: 101, is left out and is not in GATHER_EXCLUDED_ITEM_IDS]`,
     );
@@ -98,17 +104,20 @@ describe(readGatheringItems, () => {
 
   test("should leave out a ground row that no label names when the exclusions list its item", () => {
     expect.hasAssertions();
+
     const [excludedItemId] = GATHER_EXCLUDED_ITEM_IDS;
     vi.mocked(readExcelTable).mockImplementation((name) =>
       name === GATHER_TABLE_NAME
         ? [{ itemId: excludedItemId, pointType: 1001, saveType: "GATHER_SAVE_TYPE_OWN" }]
         : [{ ...materialRow, id: excludedItemId }],
     );
+
     expect(readGatheringItems([])).toStrictEqual({ items: [], labelItemIdMap: new Map() });
   });
 
   test("should give an item its label's own respawn over its category's, as an Electro Crystal comes back two days after its pick", () => {
     expect.hasAssertions();
+
     vi.mocked(readTextMap).mockReturnValue(new Map([[NAME_TEXT_ID, "Electro Crystal"]]));
     readGatherRows([{ itemId: ITEM_ID, pointType: 1001, saveType: "GATHER_SAVE_TYPE_OWN" }]);
     const electroCrystalLabels: InteractiveMapLabel[] = [
@@ -118,6 +127,7 @@ describe(readGatheringItems, () => {
         name: "Inventory / Materials",
       },
     ];
+
     expect(readGatheringItems(electroCrystalLabels)).toStrictEqual({
       items: [
         {

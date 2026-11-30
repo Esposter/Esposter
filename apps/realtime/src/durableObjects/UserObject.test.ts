@@ -281,6 +281,7 @@ describe(UserObject, () => {
       ],
       resourceId,
     });
+
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(dueAt.getTime());
 
     vi.setSystemTime(dueAt);
@@ -342,6 +343,7 @@ describe(UserObject, () => {
     const laterRunAt = new Date(dueAt.getTime() + Temporal.Duration.from({ minutes: 1 }).total("milliseconds"));
     await object.addReminder({ id: v7(), roomId, runAt: dueAt, text: "due" });
     await object.addReminder({ id: v7(), roomId, runAt: laterRunAt, text: "later" });
+
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(dueAt.getTime());
 
     vi.setSystemTime(dueAt);
@@ -422,6 +424,7 @@ describe(UserObject, () => {
       text: "",
       version: 1,
     });
+
     vi.setSystemTime(dueAt);
     await object.alarm();
 
@@ -511,6 +514,7 @@ describe(UserObject, () => {
 
     const reminders = await object.readReminders(firstPage);
     const scheduledMessages = await object.readScheduledMessages(firstPage);
+
     expect(reminders.map(({ text }) => text)).toStrictEqual(["kept"]);
     expect(scheduledMessages.map(({ roomId: messageRoomId }) => messageRoomId)).toStrictEqual([roomId]);
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(laterRunAt.getTime());
@@ -664,9 +668,11 @@ describe(UserObject, () => {
     const firstSocket = await connect(object, { deviceId, sessionId });
     const secondSocket = await connect(object, { deviceId: otherDeviceId, sessionId });
     getTopicStub(topic).subscribe.mockRejectedValueOnce(new Error("subscribe failed"));
+
     await expect(sendFrame(object, firstSocket, signedWatch([{ topic }]))).rejects.toThrowErrorMatchingInlineSnapshot(
       `[Error: subscribe failed]`,
     );
+
     await sendFrame(object, secondSocket, signedWatch([{ topic }]));
 
     expect(getTopicStub(topic).subscribe).toHaveBeenCalledTimes(2);
@@ -696,6 +702,7 @@ describe(UserObject, () => {
     });
     const socket = await connect(object, { deviceId, sessionId });
     await sendFrame(object, socket, signedWatch([{ topic }]));
+
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(dueAt.getTime());
 
     await object.erase();
@@ -810,11 +817,13 @@ describe(UserObject, () => {
     await Promise.all(sentMessages.map(async (sentMessage) => object.addSentMessage(sentMessage)));
 
     await object.removeSentMessages({ messageIds: [2], roomId: firstRoomId });
+
     await expect(object.readSentMessages(firstPage)).resolves.toStrictEqual(
       atVersionZero([takeOne(sentMessages, 2), takeOne(sentMessages, 0)]),
     );
 
     await object.removeSentMessagesInRoom(firstRoomId);
+
     await expect(object.readSentMessages(firstPage)).resolves.toStrictEqual(atVersionZero([takeOne(sentMessages, 2)]));
   });
 });

@@ -88,6 +88,7 @@ describe(createTighnariKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...TIGHNARI_KIT.normalAttacks.flatMap((action) => action.hits.map(({ talentMultiplier }) => talentMultiplier)),
       takeOne(TIGHNARI_KIT.chargedAttack.hits).talentMultiplier,
@@ -120,6 +121,7 @@ describe(createTighnariKitBehaviour, () => {
 
   test("the Tanglevine Shaft hits land from 112 frames, and its secondary's six from 147", () => {
     expect.hasAssertions();
+
     const hitmarks = TIGHNARI_KIT.elementalBurst.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));
 
     expect(hitmarks).toStrictEqual([112, 117, 120, 121, 126, 128, 147, 153, 160, 161, 171, 175]);
@@ -145,6 +147,7 @@ describe(createTighnariKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = createTighnariCombatant(4, 2000);
 
     expect([

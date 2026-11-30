@@ -91,6 +91,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...LISA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(LISA_KIT.chargedAttack.hits).talentMultiplier,
@@ -99,6 +100,7 @@ describe(createLisaKitBehaviour, () => {
       takeOne(LISA_KIT.highPlunge.hits).talentMultiplier,
       takeOne(LISA_KIT.elementalSkill.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       expect.closeTo(0.396, 2),
       expect.closeTo(0.3592, 2),
@@ -114,11 +116,13 @@ describe(createLisaKitBehaviour, () => {
 
   test("its Lightning Rose discharges thirty times for 15 seconds from its first, then ends", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createLisaCombatant(), { kitEffectState });
     LISA_KIT.elementalBurst.onStart?.(context);
 
     const discharges = stepKitTestEffects(17, context);
+
     expect(discharges).toHaveLength(30);
     expect(discharges.map(({ hit }) => hit.talentMultiplier)).toStrictEqual(Array.from({ length: 30 }, () => 0.3656));
     expect(kitEffectState.effects).toStrictEqual([]);
@@ -126,6 +130,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const statuses = readDischargeEnemyStatuses(4);
 
     expect(statuses).toStrictEqual(
@@ -146,6 +151,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("stacks Conductive on the enemy its press strikes, up to three", () => {
     expect.hasAssertions();
+
     const enemy = { ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), health: 1e9, maxHealth: 1e9 };
     const press = takeOne(LISA_KIT.elementalSkill.hits);
 
@@ -158,6 +164,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("its hold strikes an enemy at the multiplier of its Conductive stacks, and consumes them", () => {
     expect.hasAssertions();
+
     const hold = LISA_KIT.elementalSkillHolds?.[0]?.action;
     const hit = takeOne(hold?.hits ?? []) satisfies KitHit;
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -171,6 +178,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("its hold is released by itself at 4 seconds held, and holding on past them starts it no second time", () => {
     expect.hasAssertions();
+
     const kitState = createKitState();
     const partyMember = createPartyMember();
     const stamina = createStamina(STAMINA_MAX);
@@ -207,6 +215,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("constellation 6 gives each opponent within 5 metres of her three stacks of Conductive when she takes the field", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createLisaCombatant(), constellationCount: 6 };
     const near = createLisaEnemy(4, 0);
     const far = createLisaEnemy(0, 6);
@@ -224,6 +233,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("constellation 6 gives its stacks once every 5 seconds, so a swap within them gives none", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createLisaCombatant(), constellationCount: 6 };
     const enemy = createLisaEnemy(1, 0);
     const context = createKitTestContext(combatant, { enemyMap: new Map([["enemy", enemy]]) });
@@ -243,6 +253,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("constellation 6 gives no stacks when another character takes the field, or below Constellation 6", () => {
     expect.hasAssertions();
+
     const combatantAtConstellation6: Combatant = { ...createLisaCombatant(), constellationCount: 6 };
     const combatantAtConstellation5: Combatant = { ...createLisaCombatant(), constellationCount: 5 };
     const enemyAtConstellation6 = createLisaEnemy(1, 0);
@@ -264,6 +275,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("constellation 1 regenerates 2 Energy for each opponent Violet Arc's hold hits", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startHold(1);
 
     strikeHoldEnemies(combatant, context, 3);
@@ -273,6 +285,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("constellation 1 holds the Energy a hold regenerates to 10, so the hits past five give none", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startHold(1);
 
     strikeHoldEnemies(combatant, context, 7);
@@ -282,6 +295,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("constellation 1 regenerates again on the next hold, which starts its own count", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startHold(1);
     strikeHoldEnemies(combatant, context, 5);
     takeOne(LISA_KIT.elementalSkillHolds ?? []).action.onStart?.(context);
@@ -293,6 +307,7 @@ describe(createLisaKitBehaviour, () => {
 
   test("constellation 1 regenerates no Energy below Constellation 1", () => {
     expect.hasAssertions();
+
     const { combatant, context, party } = startHold(0);
 
     strikeHoldEnemies(combatant, context, 3);

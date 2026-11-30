@@ -158,6 +158,7 @@ describe(useWorldCommissionClaims, () => {
 
   test("should claim a finished commission free, routing its Mora into the wallet and recording the claim", () => {
     expect.hasAssertions();
+
     const { claims, commissionDay, encounterPoints, wallet } = createClaims({
       ...baseClaims,
       day: dayWith(FINISH_PROGRESS),
@@ -172,6 +173,7 @@ describe(useWorldCommissionClaims, () => {
 
   test("should refuse an unfinished claim with no whole point held, leaving the day and the wallet as they were", () => {
     expect.hasAssertions();
+
     const day = dayWith(FINISH_PROGRESS - 1);
     const { claims, commissionDay, wallet } = createClaims({ ...baseClaims, day, halfPoints: 1 });
 
@@ -183,6 +185,7 @@ describe(useWorldCommissionClaims, () => {
 
   test("should refuse a claim while the friendship levels are unread, leaving the day and the wallet as they were", () => {
     expect.hasAssertions();
+
     const day = dayWith(FINISH_PROGRESS);
     const { claims, commissionDay, startingCharacters, wallet, worldFriendshipStore, worldPartyStore } = createClaims({
       ...baseClaims,
@@ -199,12 +202,14 @@ describe(useWorldCommissionClaims, () => {
 
   test("thirty Original Resin converts a long-term point while the daily points are short", () => {
     expect.hasAssertions();
+
     const { claims, encounterPoints, longTermEncounterPoints, wallet } = createClaims({
       ...baseClaims,
       day: dayWith(0),
       longTermHalfPoints: 2,
       resin: LONG_TERM_RESIN_COST,
     });
+
     expect(claims.isLongTermPointConvertible.value).toBe(true);
 
     claims.convertLongTermPoint();
@@ -216,6 +221,7 @@ describe(useWorldCommissionClaims, () => {
 
   test("should offer the conversion once the Original Resin regenerates to its cost", () => {
     expect.hasAssertions();
+
     const clock = createWorldClock(NOW);
     const { claims } = createClaims({
       clock,
@@ -224,6 +230,7 @@ describe(useWorldCommissionClaims, () => {
       longTermHalfPoints: 2,
       resin: LONG_TERM_RESIN_COST - 1,
     });
+
     expect(claims.isLongTermPointConvertible.value).toBe(false);
 
     clock.moveTo(NOW.add({ minutes: resinParam.originalResinRegenMinutes }));
@@ -233,22 +240,28 @@ describe(useWorldCommissionClaims, () => {
 
   test("should refuse Katheryne's bonus until the day's four commissions are claimed", () => {
     expect.hasAssertions();
+
     const { claims, commissionDay, wallet } = createClaims({ ...baseClaims, day: dayWith(FINISH_PROGRESS) });
     claims.claimKatheryneBonus();
+
     expect(wallet.value[Currency.Mora]).toBe(STARTING_MORA);
     expect(commissionDay.value.isBonusClaimed).toBe(false);
   });
 
   test("should pay Katheryne's bonus once the day's four are claimed, into the wallet, and record it once", () => {
     expect.hasAssertions();
+
     const { claims, commissionDay, wallet } = createClaims({
       ...baseClaims,
       day: { ...dayWith(FINISH_PROGRESS), claimedCommissionIds: [1, 2, 3, 4] },
     });
     claims.claimKatheryneBonus();
+
     expect(wallet.value[Currency.Mora]).toBe(STARTING_MORA + BONUS_MORA);
     expect(commissionDay.value.isBonusClaimed).toBe(true);
+
     claims.claimKatheryneBonus();
+
     expect(wallet.value[Currency.Mora]).toBe(STARTING_MORA + BONUS_MORA);
   });
 });

@@ -44,6 +44,7 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
   subregion: "",
   weathers: [],
 });
+
 describe(useRegionData, () => {
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };

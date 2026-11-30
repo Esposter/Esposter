@@ -47,6 +47,7 @@ describe("resourceSurveyCreatorImageUpload", () => {
 
   test("a picked image uploads, and its url is written to the image question at the pointer", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(""));
@@ -62,6 +63,7 @@ describe("resourceSurveyCreatorImageUpload", () => {
 
   test("removing the image clears the url the question holds", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(url));
@@ -80,6 +82,7 @@ describe("resourceSurveyCreatorImageUpload", () => {
   // The editor opens on a question with no picture, uploads one, removes it, and closes: the picture is then deleted
   test("an image uploaded and removed in the session is deleted when the editor closes", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createDocument(""));

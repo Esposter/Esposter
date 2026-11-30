@@ -65,6 +65,7 @@ describe("uiTabs", () => {
         "0",
         "-1",
       ]);
+
       await press("ArrowRight");
       await component.setProps({ modelValue: "c" });
       await press("Home");

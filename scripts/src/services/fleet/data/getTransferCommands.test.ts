@@ -19,6 +19,7 @@ describe(getTransferCommands, () => {
     expect.hasAssertions();
 
     const [source, target] = getTransferCommands(TransferDirection.Pull, PEER, LOCAL_DIRECTORY, PEER.parityDirectory);
+
     expect(source).toStrictEqual({
       args: [
         "-i",
@@ -39,6 +40,7 @@ describe(getTransferCommands, () => {
     expect.hasAssertions();
 
     const [source, target] = getTransferCommands(TransferDirection.Push, PEER, LOCAL_DIRECTORY, PEER.parityDirectory);
+
     expect(source).toStrictEqual({
       args: ["-c", "-f", "-", "-C", LOCAL_DIRECTORY, "-T", "-"],
       file: getSystemTarPath(),
@@ -56,6 +58,7 @@ describe(getTransferCommands, () => {
       LOCAL_DIRECTORY,
       PEER.parityDirectory,
     );
+
     expect(target.args.slice(0, 2)).toStrictEqual(["-o", "BatchMode=yes"]);
   });
 });

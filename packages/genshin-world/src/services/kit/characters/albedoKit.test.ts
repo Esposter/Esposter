@@ -141,6 +141,7 @@ const createConstellation4Fixture = (constellationCount = 4, teammate?: Combatan
 describe(createAlbedoKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const [fatalBlossom] =
       castEffects(ALBEDO_KIT.elementalBurst, [createStandingSolarIsotoma()]).findLast(
         (effect): effect is KitSummon => effect.kind === "summon",
@@ -158,11 +159,13 @@ describe(createAlbedoKitBehaviour, () => {
     const expectedMultipliers = [
       0.367392, 0.367392, 0.474548, 0.49751, 0.620739, 0.473, 0.602, 0.639324, 1.278377, 1.596762, 1.304, 3.672, 0.72,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("the Solar Isotoma's hit lands at 25 frames on the field, which stands 30 seconds", () => {
     expect.hasAssertions();
+
     const solarIsotoma = castSolarIsotoma();
 
     expect(takeOne(solarIsotoma.hits).hitmarkSeconds).toBeCloseTo(25 / 60);
@@ -171,6 +174,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("a hit inside the standing Solar Isotoma sets off a Transient Blossom, priced by Albedo's DEF, and a cooldown after it", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant();
     const solarIsotoma = createStandingSolarIsotoma();
     const kitEffectState: KitEffectState = { effects: [solarIsotoma] };
@@ -191,6 +195,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("a hit outside the Solar Isotoma's field sets off no Transient Blossom", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant();
     const kitEffectState: KitEffectState = { effects: [createStandingSolarIsotoma()] };
     ALBEDO_KIT.onKitEvent?.(
@@ -204,6 +209,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("a hit as the Solar Isotoma's seconds run out, before the step drops it, sets off no Transient Blossom", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant();
     const kitEffectState: KitEffectState = { effects: [{ ...createStandingSolarIsotoma(), secondsRemaining: 0 }] };
     ALBEDO_KIT.onKitEvent?.(
@@ -217,6 +223,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("a Solar Isotoma whose seconds have run out casts no Fatal Blossoms", () => {
     expect.hasAssertions();
+
     const summons = castEffects(ALBEDO_KIT.elementalBurst, [
       { ...createStandingSolarIsotoma(), secondsRemaining: 0 },
     ]).filter(({ kind }) => kind === "summon");
@@ -226,6 +233,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("the Fatal Blossoms land seven times from 145 frames, every 5 frames, while the Solar Isotoma stands", () => {
     expect.hasAssertions();
+
     const blossomSummon = castEffects(ALBEDO_KIT.elementalBurst, [createStandingSolarIsotoma()]).findLast(
       (effect): effect is KitSummon => effect.kind === "summon",
     );
@@ -236,6 +244,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant(0, 1);
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [createStandingSolarIsotoma()] } });
     ALBEDO_KIT.onKitEvent?.(createDamageTaken({ x: 0, z: 0 }), context, combatant);
@@ -250,6 +259,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant(0, 0);
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [createStandingSolarIsotoma()] } });
     ALBEDO_KIT.onKitEvent?.(createDamageTaken({ x: 0, z: 0 }), context, combatant);
@@ -279,6 +289,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("constellation 2's Fatal Reckoning adds a stack for each Transient Blossom, up to four, that the Fatal Blossoms take as flat damage", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant(0, 2);
     const kitEffectState: KitEffectState = { effects: [createStandingSolarIsotoma()] };
     const context = createKitTestContext(combatant, { kitEffectState, party: createParty([ALBEDO_CHARACTER_ID]) });
@@ -295,6 +306,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("constellation 2's Fatal Reckoning takes Albedo's DEF with the buffs on her", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant(0, 2);
     const defenseBuff: KitBuff = {
       amount: 0.5,
@@ -314,6 +326,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("constellation 2's Fatal Reckoning deals no damage to a Constellation 1 Albedo's Fatal Blossoms", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant(0, 1);
     const kitEffectState: KitEffectState = { effects: [createStandingSolarIsotoma()] };
     const context = createKitTestContext(combatant, { kitEffectState, party: createParty([ALBEDO_CHARACTER_ID]) });
@@ -326,6 +339,7 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("constellation 2's Fatal Reckoning leaves its next Fatal Blossoms with no bonus from the stacks Tectonic Tide consumes", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant(0, 2);
     const kitEffectState: KitEffectState = { effects: [createStandingSolarIsotoma()] };
     const context = createKitTestContext(combatant, { kitEffectState, party: createParty([ALBEDO_CHARACTER_ID]) });
@@ -341,14 +355,17 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("constellation 4 raises the active member's plunging attacks 30% while it stands in the standing Solar Isotoma's field", () => {
     expect.hasAssertions();
+
     const { cast, getPlungingBonus, hold } = createConstellation4Fixture();
     cast();
     hold(0, 0.8);
+
     expect(getPlungingBonus()).toBeCloseTo(0.3);
   });
 
   test("constellation 4 raises nothing from a Solar Isotoma whose seconds have run out", () => {
     expect.hasAssertions();
+
     const combatant = createAlbedoCombatant(0, 4);
     const kitEffectState: KitEffectState = { effects: [{ ...createStandingSolarIsotoma(), secondsRemaining: 0 }] };
     ALBEDO_KIT.onStep?.(
@@ -362,16 +379,21 @@ describe(createAlbedoKitBehaviour, () => {
 
   test("constellation 4 checks the field every 0.3 seconds from the Solar Isotoma's spawn, so the bonus waits for the first check", () => {
     expect.hasAssertions();
+
     const { cast, getPlungingBonus, hold } = createConstellation4Fixture();
     cast();
     hold(0, 0.65);
+
     expect(getPlungingBonus()).toBe(0);
+
     hold(0, 0.15);
+
     expect(getPlungingBonus()).toBeCloseTo(0.3);
   });
 
   test("constellation 4 refreshes its bonus at each 0.3 second check, not at each step", () => {
     expect.hasAssertions();
+
     const { cast, getPlungingBuffs, hold } = createConstellation4Fixture();
     cast();
     hold(0, 1);
@@ -380,35 +402,44 @@ describe(createAlbedoKitBehaviour, () => {
       hold(0, 1 / 60);
       return getPlungingBuffs()[0]?.secondsRemaining;
     }).filter((secondsRemaining) => secondsRemaining === 1).length;
+
     expect(refreshes).toBeGreaterThanOrEqual(3);
     expect(refreshes).toBeLessThanOrEqual(4);
   });
 
   test("constellation 4's bonus runs out a second after the active member leaves the field", () => {
     expect.hasAssertions();
+
     const { cast, getPlungingBonus, hold } = createConstellation4Fixture();
     cast();
     hold(0, 1);
     hold(100, 0.5);
+
     expect(getPlungingBonus()).toBeCloseTo(0.3);
+
     hold(100, 0.6);
+
     expect(getPlungingBonus()).toBe(0);
   });
 
   test("constellation 4 raises the active member's plunging attacks alone, not the Albedo who cast the field", () => {
     expect.hasAssertions();
+
     const teammate: Combatant = { ...createAlbedoCombatant(), characterId: TRAVELER_CHARACTER_ID, kit: TRAVELER_KIT };
     const { cast, getPlungingBuffs, hold } = createConstellation4Fixture(4, teammate);
     cast();
     hold(0, 1);
+
     expect(getPlungingBuffs().map((buff) => buff.characterId)).toStrictEqual([TRAVELER_CHARACTER_ID]);
   });
 
   test("constellation 4 raises nothing before its constellation", () => {
     expect.hasAssertions();
+
     const { cast, getPlungingBonus, hold } = createConstellation4Fixture(3);
     cast();
     hold(0, 1);
+
     expect(getPlungingBonus()).toBe(0);
   });
 

@@ -47,6 +47,7 @@ describe(offerReputationRequest, () => {
 
   test("a fourth claim of a kind in the week is refused", () => {
     expect.hasAssertions();
+
     const claimedAts = Array.from({ length: REPUTATION_WEEKLY_CLAIM_LIMIT }, (_value, index) =>
       weeklyReset.add({ minutes: index + 1 }),
     );

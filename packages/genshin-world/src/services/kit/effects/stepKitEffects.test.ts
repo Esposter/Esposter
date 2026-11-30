@@ -35,6 +35,7 @@ describe("stepKitEffects", () => {
     "a summon with %d seconds left as the step begins lands %i of the hits due in it",
     (secondsRemaining, strikeCount) => {
       expect.hasAssertions();
+
       const summon: KitSummon = {
         body: createKitBody({ x: 0, z: 0 }),
         combatant: COMBATANT,
@@ -69,6 +70,7 @@ describe("stepKitEffects", () => {
 
   test("a status's five seconds reads active at four seconds of steps", () => {
     expect.hasAssertions();
+
     const { context, kitEffectState } = createStatusContext();
     stepKitSeconds(context, 4);
 
@@ -77,6 +79,7 @@ describe("stepKitEffects", () => {
 
   test("a status's five seconds reads inactive and is dropped at exactly five seconds of steps", () => {
     expect.hasAssertions();
+
     const { context, kitEffectState } = createStatusContext();
     stepKitSeconds(context, 5);
 
@@ -88,6 +91,7 @@ describe("stepKitEffects", () => {
 
   test("a status's five seconds reads a field a tick adds with the status's seconds gone with it at 360 frames", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(COMBATANT, { kitEffectState });
     addKitStatus(kitEffectState, TRAVELER_CHARACTER_ID, { id: STATUS_ID, secondsRemaining: 6 });

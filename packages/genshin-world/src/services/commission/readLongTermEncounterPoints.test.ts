@@ -8,6 +8,7 @@ describe(readLongTermEncounterPoints, () => {
 
   test("should read the points held in the current major version as they are", () => {
     expect.hasAssertions();
+
     const points: LongTermEncounterPoints = { halfPoints: 6, majorVersion: MAJOR_VERSION };
 
     expect(readLongTermEncounterPoints(points, MAJOR_VERSION)).toStrictEqual(points);

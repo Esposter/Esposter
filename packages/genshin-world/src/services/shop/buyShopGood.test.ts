@@ -246,6 +246,7 @@ describe(buyShopGood, () => {
 
     expect(moraResult?.wallet[Currency.AnemoSigil]).toBe(SIGIL_PRICE);
     expect(moraResult?.wallet[Currency.Mora]).toBe(SIGIL_MORA_COUNT);
+
     const materialGood: ShopGood = {
       ...groceryGood,
       costs: [{ count: SIGIL_PRICE, itemId: CurrencyItemIdMap[Currency.AnemoSigil] }],
@@ -292,6 +293,7 @@ describe(buyShopGood, () => {
       buy(wallet, fullBag, getGroceryItemDefinition, [], groceryGood, ADVENTURE_RANK, MONTHLY_NOW),
     ).toBeUndefined();
   });
+
   const FISH_ITEM_ID = 9001;
   // A good a player buys with fish from the bag, as a Fishing Association's bait is bought with Medaka
   const fishPricedGood: ShopGood = { ...groceryGood, costs: [{ count: 2, itemId: FISH_ITEM_ID }], goodsId: 3002 };

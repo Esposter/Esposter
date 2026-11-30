@@ -110,6 +110,7 @@ describe("moderationRouter", () => {
 
       assert.exists(joinedMembership);
       assert.exists(removedMembership);
+
       expect(removedMembership.deletedAt).not.toBeNull();
       expect(removedMembership.version).toBe(joinedMembership.version + 1);
       await expect(readMembershipRows(member.id)).resolves.toHaveLength(0);
@@ -408,6 +409,7 @@ describe("moderationRouter", () => {
 
     assert.exists(createdBan);
     assert.exists(removedBan);
+
     expect(removedBan.deletedAt).not.toBeNull();
     expect(removedBan.version).toBe(createdBan.version + 1);
     expect(result.items.map(({ deletedAt, userId }) => ({ isRemoved: deletedAt !== null, userId }))).toStrictEqual([
@@ -429,6 +431,7 @@ describe("moderationRouter", () => {
 
     assert.exists(removedBan);
     assert.exists(revivedBan);
+
     expect(revivedBan.deletedAt).toBeNull();
     expect(revivedBan.version).toBeGreaterThan(removedBan.version);
   });

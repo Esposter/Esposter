@@ -97,6 +97,7 @@ export const setupMswTrpc = () => {
     server.events.removeListener("request:start", onRequestStart);
     reset();
     server.resetHandlers();
+
     expect(lateRequestUrls, "requests sent after the test ended").toStrictEqual([]);
     expect(heldRequestUrls, "requests the test left unanswered").toStrictEqual([]);
     expect(unansweredProcedurePaths, "procedures the test registered no resolver for").toStrictEqual([]);
@@ -106,6 +107,7 @@ export const setupMswTrpc = () => {
     server.close();
     vi.unstubAllGlobals();
   });
+
   return { server, trpcMsw: trpc };
 };
 

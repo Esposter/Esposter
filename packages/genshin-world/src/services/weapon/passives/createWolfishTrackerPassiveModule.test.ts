@@ -50,6 +50,7 @@ describe(createWolfishTrackerPassiveModule, () => {
     wolfishTrackerPassiveModule.onKitEvent?.(createNormalAttackDamageTaken(weakEnemy), context, wielder);
 
     const buff = context.kitEffectState.effects.find((effect) => effect.kind === "buff");
+
     expect(buff).toStrictEqual({
       amount: 0.5,
       attribute: Attribute.AttackPercent,

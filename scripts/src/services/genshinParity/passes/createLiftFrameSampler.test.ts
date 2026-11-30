@@ -52,8 +52,10 @@ describe(createLiftFrameSampler, () => {
 
   test("a slow-drawing page and a fast one yield the same sampled frames", async () => {
     expect.hasAssertions();
+
     const fast = await readSamples(createPage(0));
     const slow = await readSamples(createPage(3));
+
     expect(slow).toStrictEqual(fast);
     expect(fast.map(({ time }) => time)).toStrictEqual([16, 32, 48, 64, 80]);
   });

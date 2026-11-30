@@ -62,6 +62,7 @@ describe(createIttoKitBehaviour, () => {
 
   test("the burst, Royal Descent, adds its ATK per DEF and a Geo conversion with the burst's Normal ATK SPD, ending on a swap", () => {
     expect.hasAssertions();
+
     const combatant = createIttoCombatant();
     const context = createKitTestContext(combatant);
 
@@ -90,6 +91,7 @@ describe(createIttoKitBehaviour, () => {
 
   test("the burst's ATK per DEF reads Itto's DEF as buffed at the cast", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createIttoCombatant());
     buffKitMember(context.kitEffectState, ITTO_CHARACTER_ID, {
       amount: 100,
@@ -123,6 +125,7 @@ describe(createIttoKitBehaviour, () => {
 
   test("constellation 1's Royal Descent gives two Superlative Superstrength stacks at 1.25 seconds, then one every half second from 2.25", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext({ ...createIttoCombatant(), constellationCount: 1 });
 
     ITTO_KIT.elementalBurst.onStart?.(context);
@@ -131,11 +134,13 @@ describe(createIttoKitBehaviour, () => {
       stepKitSeconds(context, seconds);
       return readSuperstrengthStacks(context.kitEffectState);
     });
+
     expect(stacksAfterEachStep).toStrictEqual([2, 2, 3, 4, 5]);
   });
 
   test("his strikes give Superlative Superstrength as they land, the first and third too as the Raging Oni King", () => {
     expect.hasAssertions();
+
     const combatant = createIttoCombatant();
     const context = createKitTestContext(combatant);
     landNormalAttacks(context);
@@ -151,6 +156,7 @@ describe(createIttoKitBehaviour, () => {
 
   test("his stacks turn the charged attack into the Arataki Kesagiri, one slash a stack at no stamina, spent as it starts", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createIttoCombatant());
     const { kitEffectState } = context;
     landNormalAttacks(context);
@@ -174,6 +180,7 @@ describe(createIttoKitBehaviour, () => {
 
   test("the skill's Ushi holds Itto's Max HP for its seconds, and gives a stack the first time its hit strikes and another as it leaves", () => {
     expect.hasAssertions();
+
     const combatant = createIttoCombatant();
     const context = createKitTestContext(combatant);
     const { kitEffectState } = context;
@@ -198,6 +205,7 @@ describe(createIttoKitBehaviour, () => {
 
   test("the skill's Ushi gives a stack as it takes an enemy's strike, at most once in 2 seconds", () => {
     expect.hasAssertions();
+
     const combatant = createIttoCombatant();
     const context = createKitTestContext(combatant);
     const { kitEffectState } = context;
@@ -217,6 +225,7 @@ describe(createIttoKitBehaviour, () => {
 
   test("the strikes, the Saichimonji Slash, the plunges and Masatsu Zetsugi read their table indexes at talent level 1", () => {
     expect.hasAssertions();
+
     const talentMultipliers = ITTO_KIT.normalAttacks.map(({ hits }) => hits[0]?.talentMultiplier);
 
     expect(talentMultipliers).toStrictEqual([0.792318, 0.76368, 0.916416, 1.172249]);
@@ -233,6 +242,7 @@ describe(createIttoKitBehaviour, () => {
 
     const { burstEnergyCost } = ittoRecord;
     assert(burstEnergyCost !== undefined);
+
     expect({
       burstCooldownSeconds: ITTO_KIT.burstCooldownSeconds,
       burstEnergyCost: ITTO_KIT.burstEnergyCost,
@@ -267,6 +277,7 @@ const readKesagiriDamageBonuses = (ascension: number): { bonuses: number[]; defe
 describe("bloodline of the Crimson Oni", () => {
   test("a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const { bonuses, defense } = readKesagiriDamageBonuses(4);
 
     expect(bonuses).toStrictEqual(Array.from({ length: 3 }, () => 0.35 * defense));

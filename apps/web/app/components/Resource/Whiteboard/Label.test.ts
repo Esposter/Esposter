@@ -24,6 +24,7 @@ describe("resourceWhiteboardLabel", () => {
 
   test("the editor draws a label's lines where the export breaks them", () => {
     expect.hasAssertions();
+
     const shape = { ...createShape(24), text: "a b c d" };
     const editorLines = mount(ResourceWhiteboardLabel, { props: { element: shape } })
       .findAll("tspan")
@@ -39,6 +40,7 @@ describe("resourceWhiteboardLabel", () => {
 
   test("a label is not drawn while its element's text is edited in place, so the editor is the only copy", async () => {
     expect.hasAssertions();
+
     const shape = { ...createShape(100), text: "a" };
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { setTextEditElementId } = whiteboardEditorStore;
@@ -54,6 +56,7 @@ describe("resourceWhiteboardLabel", () => {
 
   test("a label is drawn at its element's size, as the export draws it", () => {
     expect.hasAssertions();
+
     const shape = { ...createShape(100), text: "a", textSize: TextSize.ExtraLarge };
     const label = mount(ResourceWhiteboardLabel, { props: { element: shape } }).get("text");
 

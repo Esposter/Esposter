@@ -17,6 +17,7 @@ describe(readRegionFilenames, () => {
 
   test("a region file's provenance sidecar and its landmarks file are no regions, so both are left out beside the region", async () => {
     expect.hasAssertions();
+
     await writeFile(join(regionsDirectory, "mondstadt.json"), "{}");
     await writeFile(join(regionsDirectory, "mondstadt.json.provenance.json"), "{}");
     await writeFile(join(regionsDirectory, "mondstadt.landmarks.json"), "{}");

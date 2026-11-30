@@ -63,6 +63,7 @@ describe(createYoimiyaKitBehaviour, () => {
 
   test("niwabi Fire-Dance is a stance for the table's seconds whose strikes deal Pyro at the skill's multiplier", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
 
     YOIMIYA_KIT.elementalSkill.onStart?.(createKitTestContext(createYoimiyaCombatant(), { kitEffectState }));
@@ -81,6 +82,7 @@ describe(createYoimiyaKitBehaviour, () => {
 
   test("the burst marks the first enemy it strikes with Aurous Blaze, which another member's hit sets off once a cooldown", () => {
     expect.hasAssertions();
+
     const combatant = createYoimiyaCombatant();
     const other: Combatant = { ...combatant, characterId: OTHER_CHARACTER_ID };
     const kitEffectState: KitEffectState = { effects: [] };
@@ -149,6 +151,7 @@ describe(createYoimiyaKitBehaviour, () => {
     [0, []],
   ])("a passive at Ascension %i gives the buffs its phase reads", (ascension, expectedBuffs) => {
     expect.hasAssertions();
+
     const combatant = createYoimiyaCombatant(ascension);
     const kitEffectState: KitEffectState = { effects: [] };
     YOIMIYA_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -167,6 +170,7 @@ describe(createYoimiyaKitBehaviour, () => {
 
   test("a Constellation 1 switch lengthens the Aurous Blaze it marks by 4 seconds", () => {
     expect.hasAssertions();
+
     const combatant = { ...createYoimiyaCombatant(), constellationCount: 1 };
     const context = createKitTestContext(combatant);
     const marked = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -184,6 +188,7 @@ describe(createYoimiyaKitBehaviour, () => {
 
   test("a Constellation 1 switch raises her ATK by 20% for 20 seconds when a marked enemy is defeated", () => {
     expect.hasAssertions();
+
     const combatant = { ...createYoimiyaCombatant(), constellationCount: 1 };
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -211,6 +216,7 @@ describe(createYoimiyaKitBehaviour, () => {
 
   test("a Constellation 0 switch leaves the Aurous Blaze at 10 seconds and raises no ATK on a defeat", () => {
     expect.hasAssertions();
+
     const combatant = createYoimiyaCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });

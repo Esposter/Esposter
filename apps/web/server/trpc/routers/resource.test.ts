@@ -120,6 +120,7 @@ const createEmailButtonSection = (id: string, href: string | undefined): MjmlSec
     props: { content: TEST_LABEL, id, ...(href === undefined ? {} : { href }) },
     type: MjmlNodeType.Button,
   });
+
 describe("resourceRouter", () => {
   const { getMockBucket, getMockContext } = setupResourceSuite(resourceRouter);
   let mockContext: Context;

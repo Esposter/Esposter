@@ -10,6 +10,7 @@ describe("webEnvironmentVariablesSchema", () => {
     expect.hasAssertions();
 
     const names = Object.keys(parseEnv(readFileSync(join(import.meta.dirname, "../../../.env.example"), "utf8")));
+
     expect(names.toSorted()).toStrictEqual(Object.keys(webEnvironmentVariablesSchema.shape).toSorted());
   });
 
@@ -22,6 +23,7 @@ describe("webEnvironmentVariablesSchema", () => {
     const secretNames = Object.entries(webEnvironmentVariablesSchema.shape)
       .filter(([, schema]) => schema.meta()?.secret === true)
       .map(([name]) => name);
+
     expect(secretNames.toSorted()).toStrictEqual(workerSecrets.web.toSorted());
   });
 
@@ -29,6 +31,7 @@ describe("webEnvironmentVariablesSchema", () => {
     expect.hasAssertions();
 
     const { TOPIC_WATCH_SECRET } = webEnvironmentVariablesSchema.shape;
+
     expect(() => TOPIC_WATCH_SECRET.parse(undefined)).toThrowErrorMatchingInlineSnapshot(`
       [ZodError: [
         {

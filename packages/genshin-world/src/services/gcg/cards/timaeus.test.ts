@@ -89,6 +89,7 @@ describe("timaeus", () => {
 
   test("should gain one material at each end phase", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(TIMAEUS_ID, timaeus);
     const context: GcgEffectContext = { duel: createDuel(createSide([], []), () => 0), sideIndex: 0 };
     timaeus.onEndPhase?.(context, zoneCard);
@@ -98,6 +99,7 @@ describe("timaeus", () => {
 
   test("should draw a random artifact on play when the deck holds at least six artifacts", () => {
     expect.hasAssertions();
+
     const side = createSide(ARTIFACT_IDS, [ACTION_ID, takeOne(ARTIFACT_IDS, 1), takeOne(ARTIFACT_IDS, 2)]);
     const duel = createDuel(side, () => 0);
     timaeus.play?.({ duel, sideIndex: 0 }, undefined);
@@ -110,6 +112,7 @@ describe("timaeus", () => {
 
   test("should draw nothing on play when the deck holds fewer than six artifacts", () => {
     expect.hasAssertions();
+
     const side = createSide(ARTIFACT_IDS.slice(0, 5), [takeOne(ARTIFACT_IDS, 1)]);
     timaeus.play?.({ duel: createDuel(side, () => 0), sideIndex: 0 }, undefined);
 
@@ -121,6 +124,7 @@ describe("timaeus", () => {
 
   test("should equip an artifact for free by spending materials equal to its cost, once per round", () => {
     expect.hasAssertions();
+
     const side = createSide([], []);
     const duel = createDuel(side, () => 0);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
@@ -128,6 +132,7 @@ describe("timaeus", () => {
     const subject = createArtifactSubject();
 
     expect(timaeus.reduceCost?.(context, subject, zoneCard)).toStrictEqual({ count: ARTIFACT_COST });
+
     timaeus.onCostPaid?.(context, subject, zoneCard);
 
     expect({ counter: zoneCard.counter, usedCardIds: side.usedCardIds }).toStrictEqual({
@@ -139,6 +144,7 @@ describe("timaeus", () => {
 
   test("should not reduce an artifact's cost when the materials cannot cover it", () => {
     expect.hasAssertions();
+
     const context: GcgEffectContext = { duel: createDuel(createSide([], []), () => 0), sideIndex: 0 };
     const zoneCard = { ...createGcgZoneCard(TIMAEUS_ID, timaeus), counter: ARTIFACT_COST - 1 };
 

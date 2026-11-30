@@ -97,6 +97,7 @@ describe(useWorldCommissions, () => {
 
   test("a day dealt before the daily reset is dealt again", async () => {
     expect.hasAssertions();
+
     const { getWorldNow, worldNow } = createWorldClock(afterReset);
     startTestWorldSession({ getWorldNow, worldNow });
     startTestAdventureRank(RANK);
@@ -113,6 +114,7 @@ describe(useWorldCommissions, () => {
       savedLongTermEncounterPoints: { halfPoints: 0, majorVersion: 0 },
     });
     await flushReads();
+
     expect(commissionDay.value.dealtCommissions).toHaveLength(4);
     expect(commissionDay.value.claimedCommissionIds).toStrictEqual([]);
     expect(commissionDay.value.dealtAt.toString()).toBe(afterReset.toString());
@@ -120,6 +122,7 @@ describe(useWorldCommissions, () => {
 
   test("a finished Archon quest earns four Encounter Points", () => {
     expect.hasAssertions();
+
     const { encounterPoints, events } = useAfterReset();
     events.emit(
       "finishQuest",
@@ -127,11 +130,13 @@ describe(useWorldCommissions, () => {
       {} as QuestProgress,
       {} as QuestProgress,
     );
+
     expect(encounterPoints.value.halfPoints).toBe(8);
   });
 
   test("a World quest earns none", () => {
     expect.hasAssertions();
+
     const { encounterPoints, events } = useAfterReset();
     events.emit(
       "finishQuest",
@@ -139,11 +144,13 @@ describe(useWorldCommissions, () => {
       {} as QuestProgress,
       {} as QuestProgress,
     );
+
     expect(encounterPoints.value.halfPoints).toBe(0);
   });
 
   test("a finished Archon quest past the storage keeps the overflow as Long-Term Encounter Points", () => {
     expect.hasAssertions();
+
     const { events, longTermEncounterPoints } = useAfterReset({ earnedOn: todayReset, halfPoints: 4 });
     events.emit(
       "finishQuest",
@@ -151,50 +158,65 @@ describe(useWorldCommissions, () => {
       {} as QuestProgress,
       {} as QuestProgress,
     );
+
     expect(longTermEncounterPoints.value).toStrictEqual({ halfPoints: 4, majorVersion: LONG_TERM_MAJOR_VERSION });
   });
 
   test("the whole Encounter Points held lapse at the next daily reset", () => {
     expect.hasAssertions();
+
     const clock = createWorldClock(afterReset);
     const { wholeEncounterPoints } = useAfterReset({ earnedOn: todayReset, halfPoints: 2 }, clock);
+
     expect(wholeEncounterPoints.value).toBe(1);
+
     clock.moveTo(nextReset);
+
     expect(wholeEncounterPoints.value).toBe(0);
   });
 
   test("a collected Crimson Agate earns a half Encounter Point", () => {
     expect.hasAssertions();
+
     const { encounterPoints, events } = useAfterReset();
     events.emit("gatheringPickedUp", "107010");
+
     expect(encounterPoints.value.halfPoints).toBe(1);
   });
 
   test("a collected Mnemonic Cluster earns none", () => {
     expect.hasAssertions();
+
     const { encounterPoints, events } = useAfterReset();
     events.emit("gatheringPickedUp", "107033");
+
     expect(encounterPoints.value.halfPoints).toBe(0);
   });
 
   test("a Crimson Agate held by a chest earns none", () => {
     expect.hasAssertions();
+
     const { encounterPoints, events } = useAfterReset();
     events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: "107010" });
+
     expect(encounterPoints.value.halfPoints).toBe(0);
   });
 
   test("an Oculus found the first time earns a half Encounter Point", () => {
     expect.hasAssertions();
+
     const { encounterPoints, events } = useAfterReset();
     events.emit("oculusFound");
+
     expect(encounterPoints.value.halfPoints).toBe(1);
   });
 
   test("the panel is hidden below Adventure Rank 24", async () => {
     expect.hasAssertions();
+
     const { handbookDayCommissions, isAdventureEncountersUnlocked } = useUnfinishedDay(23);
     await flushReads();
+
     expect(isAdventureEncountersUnlocked.value).toBe(false);
     expect(handbookDayCommissions.value.map(({ isClaimable }) => isClaimable)).toStrictEqual([
       false,
@@ -206,17 +228,21 @@ describe(useWorldCommissions, () => {
 
   test("the Commissions tab offers a point claim at Adventure Rank 24", async () => {
     expect.hasAssertions();
+
     const { handbookDayCommissions, isAdventureEncountersUnlocked } = useUnfinishedDay(24);
     await flushReads();
+
     expect(isAdventureEncountersUnlocked.value).toBe(true);
     expect(handbookDayCommissions.value.map(({ isClaimable }) => isClaimable)).toStrictEqual([true, true, true, true]);
   });
 
   test("the panel shows the daily points held at Adventure Rank 24", async () => {
     expect.hasAssertions();
+
     const { encounterPointLimit, isAdventureEncountersUnlocked, wholeEncounterPoints, wholeLongTermEncounterPoints } =
       useUnfinishedDay(24, 4);
     await flushReads();
+
     expect(isAdventureEncountersUnlocked.value).toBe(true);
     expect(wholeEncounterPoints.value).toBe(2);
     expect(encounterPointLimit.value).toBe(4);

@@ -37,6 +37,7 @@ describe(applyBlockEdit, () => {
       props: { id: TEST_ITEM_ID, text: "" },
       type: "heading",
     });
+
     expect(
       applyBlockEdit(schema, TEST_DOCUMENT, operations).match(
         ({ document, inverses }) =>

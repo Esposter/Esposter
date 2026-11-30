@@ -11,6 +11,7 @@ describe(changeKitCooldown, () => {
 
   test("shortens a running cooldown by the seconds given, and ends it at zero, and leaves one that is not running alone", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     addKitStatus(kitEffectState, TRAVELER_CHARACTER_ID, { id: ID, secondsRemaining: 10 });
 

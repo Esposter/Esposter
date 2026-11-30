@@ -75,9 +75,11 @@ describe(useWorldMapStore, () => {
     vi.mocked(readOpenWorldTransPointRewards).mockResolvedValue([]);
     vi.mocked(readOpenWorldTransPointUnlocks).mockResolvedValue([]);
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });
+
   const REGION_ID = "first-region";
   const AREA_ID = "first-area";
   const WAYPOINT_ID = "40";
@@ -579,6 +581,7 @@ describe(useWorldMapStore, () => {
 
   test("the first unlock of a domain entrance emits its entry id, and a later unlock emits nothing", async () => {
     expect.hasAssertions();
+
     const domainEntryUnlocked = vi.fn<(entryId: number) => void>();
     const { activateLandmark, events } = createWorldMap(new Set());
     events.on("domainEntryUnlocked", domainEntryUnlocked);
@@ -592,6 +595,7 @@ describe(useWorldMapStore, () => {
 
   test("the first unlock of a waypoint emits no domain entry", async () => {
     expect.hasAssertions();
+
     const domainEntryUnlocked = vi.fn<(entryId: number) => void>();
     const { activateLandmark, events } = createWorldMap(new Set());
     events.on("domainEntryUnlocked", domainEntryUnlocked);

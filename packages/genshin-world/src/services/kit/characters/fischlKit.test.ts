@@ -80,6 +80,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const [oz] = castSummons(FISCHL_KIT.elementalSkill);
     const multipliers = [
       ...FISCHL_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
@@ -94,6 +95,7 @@ describe(createFischlKitBehaviour, () => {
     const expectedMultipliers = [
       0.4412, 0.4678, 0.5814, 0.5771, 0.7207, 1.24, 0.5683, 1.1363, 1.4193, 1.1544, 0.888, 2.08,
     ];
+
     expect(multipliers).toStrictEqual(
       expectedMultipliers.map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 2)),
     );
@@ -101,6 +103,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("the skill's Oz strikes at 38 frames on the press and attacks 10 times, the first at 92 frames", () => {
     expect.hasAssertions();
+
     const [oz] = castSummons(FISCHL_KIT.elementalSkill);
 
     expect(oz?.spawnSeconds).toBeCloseTo(18 / 60);
@@ -111,6 +114,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("the burst's Oz attacks nine times from 192 frames, 59 frames apart", () => {
     expect.hasAssertions();
+
     const [oz] = castSummons(FISCHL_KIT.elementalBurst);
 
     expect(oz?.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60))).toStrictEqual([
@@ -120,6 +124,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("one Oz stands at a time, the burst's ending the skill's", () => {
     expect.hasAssertions();
+
     const combatant = createFischlCombatant();
     const kitEffectState = castStandingOz(combatant);
     FISCHL_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -132,6 +137,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("two constellations raise the summon's damage by 200% over a radius of 3, and six give Oz two more attacks", () => {
     expect.hasAssertions();
+
     const [devourerOz] = castSummons(FISCHL_KIT.elementalSkill, createFischlCombatant(0, 2));
     const [evernightOz] = castSummons(FISCHL_KIT.elementalSkill, createFischlCombatant(0, 6));
 
@@ -144,6 +150,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("ascension 4 strikes Thundering Retribution on an Electro reaction while Oz stands, and a second reaction at once strikes nothing", () => {
     expect.hasAssertions();
+
     const combatant = createFischlCombatant(4);
     const kitEffectState = castStandingOz(combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -177,6 +184,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("one constellation's coordinated attack follows her normal attack while Oz is away", () => {
     expect.hasAssertions();
+
     const combatant = createFischlCombatant(0, 1);
     const context = createKitTestContext(combatant);
     const standingOzContext = createKitTestContext(combatant, { kitEffectState: castStandingOz(combatant) });
@@ -190,6 +198,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("six constellations make Oz attack along with the normal attacks of the character on the field", () => {
     expect.hasAssertions();
+
     const combatant = createFischlCombatant(0, 6);
     const kitEffectState = castStandingOz(combatant);
     FISCHL_KIT.onKitEvent?.(
@@ -203,6 +212,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("a swap during the burst spawns its Oz at once", () => {
     expect.hasAssertions();
+
     const combatant = createFischlCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     FISCHL_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -224,6 +234,7 @@ describe(createFischlKitBehaviour, () => {
 
   test("four constellations add the burst's extra hit and heal her by 20% of her Max HP a frame after Oz spawns", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createFischlCombatant(0, 4));
     getPartyMember(context.party, FISCHL_CHARACTER_ID).healthShare = 0.5;
     FISCHL_KIT.elementalBurst.onStart?.(context);

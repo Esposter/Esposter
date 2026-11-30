@@ -9,6 +9,7 @@ describe(getDirectoryDigest, () => {
     expect.hasAssertions();
 
     const other = { mtime: 1, name: "b.png", size: 2 };
+
     expect(getDirectoryDigest([FILE, other], [CHILD])).toBe(getDirectoryDigest([other, FILE], [CHILD]));
   });
 
@@ -16,6 +17,7 @@ describe(getDirectoryDigest, () => {
     expect.hasAssertions();
 
     const digest = getDirectoryDigest([FILE], []);
+
     expect(getDirectoryDigest([{ ...FILE, size: 3 }], [])).not.toBe(digest);
     expect(getDirectoryDigest([{ ...FILE, mtime: 2 }], [])).not.toBe(digest);
   });

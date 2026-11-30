@@ -148,6 +148,7 @@ describe(createSongOfDaysPastSetModule, () => {
     ].map((attackTag) => land(other, attackTag));
 
     const share = 0.08 * 0.2 * MAX_HEALTH;
+
     expect(bonuses).toStrictEqual([share, share, share, share, share, 0]);
   });
 
@@ -157,9 +158,11 @@ describe(createSongOfDaysPastSetModule, () => {
     const { heal, other, priceStrike, stepSeconds } = createTeam([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
     heal(0.2, TRAVELER_CHARACTER_ID);
     stepSeconds(15);
+
     expect(priceStrike(other, AttackTag.NormalAttack)).toBeCloseTo(0.08 * 0.2 * MAX_HEALTH);
 
     stepSeconds(2);
+
     expect(priceStrike(other, AttackTag.NormalAttack)).toBe(0);
   });
 

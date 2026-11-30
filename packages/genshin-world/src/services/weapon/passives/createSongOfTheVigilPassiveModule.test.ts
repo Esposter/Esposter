@@ -51,6 +51,7 @@ describe(createSongOfTheVigilPassiveModule, () => {
       context,
       wielder,
     );
+
     expect(getPartyMember(context.party, TRAVELER_CHARACTER_ID).energy).toBe(3);
 
     stepKitSeconds(context, 2.5);

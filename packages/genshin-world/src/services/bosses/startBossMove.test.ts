@@ -21,8 +21,10 @@ describe(startBossMove, () => {
     expect(startBossMove(boss, MOVES, "Made-up Pulse")).toBe(true);
     expect(boss.moveIndex).toBe(1);
     expect(boss.attackCooldownSeconds).toBe(0);
+
     // The boss stands on its target, so its step finds the target in range and winds the move up
     stepEnemy(boss, boss.position, 1);
+
     expect(boss.state).toBe(EnemyState.Windup);
   });
 

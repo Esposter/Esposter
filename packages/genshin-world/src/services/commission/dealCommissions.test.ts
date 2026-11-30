@@ -25,13 +25,17 @@ describe(dealCommissions, () => {
 
   test("a commission is not dealt where a quest in progress stands", () => {
     expect.hasAssertions();
+
     const dealt = dealCommissions(commissions, new Set(["Event_1"]), RANK, () => 0);
+
     expect(dealt.map(({ commissionId }) => commissionId)).toStrictEqual([2, 3, 4, 5]);
   });
 
   test("should deal every commission there is when fewer than four are dealable", () => {
     expect.hasAssertions();
+
     const dealt = dealCommissions(commissions.slice(0, 2), new Set(), RANK, () => 0);
+
     expect(dealt.map(({ commissionId }) => commissionId)).toStrictEqual([1, 2]);
   });
 

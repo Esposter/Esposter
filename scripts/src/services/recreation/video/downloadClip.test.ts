@@ -49,6 +49,7 @@ describe(downloadClip, () => {
       return { status: 0, stdout: `${path}\n` };
     });
   });
+
   afterEach(() => {
     rmSync(directory, { force: true, recursive: true });
     vi.resetAllMocks();
@@ -61,6 +62,7 @@ describe(downloadClip, () => {
     await downloadClip(url, 0, 3, "repro", directory);
 
     const folders = vi.mocked(spawnSync).mock.calls.map(([, clipArguments]) => dirname(outputOf(clipArguments)));
+
     expect(folders).not.toContain(directory);
     expect(new Set(folders).size).toBe(2);
   });

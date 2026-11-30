@@ -71,6 +71,7 @@ describe(buildEnemyDropTemplate, () => {
 
   test("a template that does not invoke the drops module is refused, since its materials are not the module's", async () => {
     expect.hasAssertions();
+
     await writeWikiPage(cacheDirectory, DROPS_TEMPLATE_WIKI_TITLE, "{{Card|Avatar of Lava}}");
 
     expect(() =>

@@ -42,6 +42,7 @@ const getField = (effects: readonly { kind: string }[]) =>
 describe(createNahidaKitBehaviour, () => {
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -53,6 +54,7 @@ describe(createNahidaKitBehaviour, () => {
         action.hits.map(({ talentMultiplier }) => talentMultiplier),
       ),
     ];
+
     expect(multipliers).toStrictEqual([
       0.403048, 0.369744, 0.458744, 0.584064, 1.32, 0.568288, 1.136335, 1.419344, 0.984, 1.304,
     ]);
@@ -90,7 +92,9 @@ describe(createNahidaKitBehaviour, () => {
 
   test("all Schemes to Know's press hits at 13 frames, and its full hold at 332 frames with a six-second cooldown", () => {
     expect.hasAssertions();
+
     const hold = KIT.elementalSkillHolds?.[0];
+
     expect({
       holdCooldownSeconds: hold?.cooldownSeconds,
       holdHitmarkFrames: Math.round((hold?.action.hits[0]?.hitmarkSeconds ?? 0) * 60),
@@ -106,6 +110,7 @@ describe("seeds of Skandha", () => {
 
   test("a cast's press marks each enemy it strikes", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(NAHIDA_CHARACTER_ID, Element.Dendro);
     const context = createKitTestContext(combatant);
     const enemies = [createEnemyAt("first"), createEnemyAt("second")];
@@ -120,6 +125,7 @@ describe("seeds of Skandha", () => {
 
   test("a cast marks at most eight enemies, and the next cast marks again", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(NAHIDA_CHARACTER_ID, Element.Dendro);
     const context = createKitTestContext(combatant);
     const enemies = Array.from({ length: 9 }, (_value, index) => createEnemyAt(`enemy-${index}`));
@@ -148,6 +154,7 @@ describe("tri-Karma Purification", () => {
 
   test("a reaction on a marked enemy strikes every marked enemy, and a reaction on an unmarked one strikes nothing", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(NAHIDA_CHARACTER_ID, Element.Dendro);
     const context = createKitTestContext(combatant);
     const marked = [createEnemyAt("marked-a"), createEnemyAt("marked-b")];
@@ -178,6 +185,7 @@ describe("tri-Karma Purification", () => {
 
   test("the clock runs 2.5 seconds, and inside Illusory Heart's window the Electro count cuts it", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(NAHIDA_CHARACTER_ID, Element.Dendro);
     const teammate = createCombatant(10_000_001, Element.Electro);
     const createTeamContext = () =>
@@ -216,6 +224,7 @@ describe("tri-Karma Purification", () => {
 
   test("the Elemental Mastery scale of Tri-Karma Purification, and takes the Pyro bonus inside Illusory Heart's window", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(NAHIDA_CHARACTER_ID, Element.Dendro, 1000);
     const teammate = createCombatant(10_000_002, Element.Pyro);
     const enemy = createEnemyAt("marked");
@@ -246,6 +255,7 @@ describe("tri-Karma Purification", () => {
 
   test("the first Tri-Karma Purification strike gives Dendro particles, and none again for seven seconds", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(NAHIDA_CHARACTER_ID, Element.Dendro, 0, {
       ...KIT,
@@ -287,6 +297,7 @@ describe("illusory Heart's field", () => {
 
   test("the field lasts 15 seconds plus the Hydro count's extension, with a radius of 20 metres", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(NAHIDA_CHARACTER_ID, Element.Dendro);
     const teammate = createCombatant(10_000_003, Element.Hydro);
     const context = createKitTestContext(combatant, {
@@ -305,6 +316,7 @@ describe("illusory Heart's field", () => {
 
   test("a tick with Nahida's body inside opens a one-second window for Tri-Karma Purification", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant(NAHIDA_CHARACTER_ID, Element.Dendro);
     const context = createKitTestContext(combatant);
     KIT.elementalBurst.onStart?.(context);

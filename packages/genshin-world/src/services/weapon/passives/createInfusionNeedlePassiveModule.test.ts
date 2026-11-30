@@ -46,6 +46,7 @@ describe(createInfusionNeedlePassiveModule, () => {
 
     const normalAttack = takeOne(TRAVELER_KIT.normalAttacks, 0);
     const hitArea = takeOne(normalAttack.hits, 0).hitArea;
+
     expect(context.strikes).toStrictEqual([
       {
         body: context.body,

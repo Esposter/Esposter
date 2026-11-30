@@ -7,6 +7,7 @@ import { describe, test } from "vitest";
 // A band of clouds and four times as many: the order is kept every frame, and its cost must follow the band
 const BENCH_CLOUD_COUNTS = [256, 1024];
 const modelViewMatrix = new Matrix4();
+
 // The order a still camera leaves against the one a camera turned right round finds, every cloud behind every other
 describe(orderByViewDepth, () => {
   test.for(BENCH_CLOUD_COUNTS)("%i clouds", async (count, { bench }) => {

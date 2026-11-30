@@ -12,6 +12,7 @@ describe(getMaterialExperience, () => {
     const sanctifyingUnction = artifactExpMaterialMap.get(105_002);
     const sanctifyingEssence = artifactExpMaterialMap.get(105_003);
     assert(sanctifyingUnction !== undefined && sanctifyingEssence !== undefined);
+
     expect(
       getMaterialExperience(artifactExpMaterialMap, [
         { count: 2, id: 105_002 },

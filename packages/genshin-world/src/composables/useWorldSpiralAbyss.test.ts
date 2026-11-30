@@ -103,6 +103,7 @@ describe(useWorldSpiralAbyss, () => {
 
   test("reads the tables as the entrance first opens, once even when it opens again before they land, and holds them after", async () => {
     expect.hasAssertions();
+
     const worldSessionStore = startTestWorldSession(
       { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, getWorldNow: () => NOW },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
@@ -125,6 +126,7 @@ describe(useWorldSpiralAbyss, () => {
 
   test("a Moon Spire chamber's clear is recorded in its period's cycle, and its period's group pays", async () => {
     expect.hasAssertions();
+
     const worldSessionStore = startTestWorldSession(
       { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, getWorldNow: () => NOW },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },

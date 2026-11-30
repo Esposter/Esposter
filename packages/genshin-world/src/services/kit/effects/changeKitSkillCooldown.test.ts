@@ -7,6 +7,7 @@ import { describe, expect, test } from "vitest";
 describe(changeKitSkillCooldown, () => {
   test("cuts a skill's running cooldown by the seconds given, and ends it at zero", () => {
     expect.hasAssertions();
+
     const party = createParty([TRAVELER_CHARACTER_ID]);
     const partyMember = getPartyMember(party, TRAVELER_CHARACTER_ID);
     partyMember.skillCooldownSeconds = 3;

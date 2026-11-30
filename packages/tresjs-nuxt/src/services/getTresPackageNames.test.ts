@@ -15,6 +15,7 @@ describe(getTresPackageNames, () => {
   beforeEach(async () => {
     workspaceDirectory = await mkdtemp(join(tmpdir(), "tresjs-nuxt-"));
   });
+
   afterEach(async () => {
     await rm(workspaceDirectory, { force: true, recursive: true });
   });
@@ -29,6 +30,7 @@ describe(getTresPackageNames, () => {
     await writeManifest(appDirectory, {
       dependencies: { "@tresjs/core": "^5.9.3", "@tresjs/tweakpane": "^1.0.0", lodash: "^4.0.0" },
     });
+
     await expect(getTresPackageNames(appDirectory)).resolves.toStrictEqual(["@tresjs/tweakpane", "@tresjs/cientos"]);
   });
 });

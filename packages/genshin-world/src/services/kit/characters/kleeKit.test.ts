@@ -71,6 +71,7 @@ const statusIds = (effects: KitEffect[]): string[] =>
 describe(createKleeKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const combatant = createKleeCombatant(0);
     // The multipliers of the hits the summons an action's start casts land
     const readCastMultipliers = (action: KitAction): number[] => {
@@ -92,7 +93,9 @@ describe(createKleeKitBehaviour, () => {
     const expectedMultipliers = [
       0.7216, 0.624, 0.8992, 1.5736, 0.5683, 1.1363, 1.4193, 0.952, 0.952, 0.952, 0.328, 0.328, 0.4264,
     ];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
@@ -104,6 +107,7 @@ describe(createKleeKitBehaviour, () => {
     "at %i constellations, Sparks 'n' Splash lands a wave's three sparks and ends as Klee leaves the field, in explosions of %j",
     (constellationCount, explosionMultipliers) => {
       expect.hasAssertions();
+
       const combatant = createKleeCombatant(constellationCount);
       const travelerCombatant: Combatant = { ...combatant, characterId: TRAVELER_CHARACTER_ID, kit: TRAVELER_KIT };
       const kitEffectState: KitEffectState = { effects: [] };
@@ -140,6 +144,7 @@ describe(createKleeKitBehaviour, () => {
     "at %i constellations, Sparks 'n' Splash gives Blazing Delight's 10%% Pyro DMG Bonus for 25 seconds to %j",
     (constellationCount, characterIds) => {
       expect.hasAssertions();
+
       const kitEffectState: KitEffectState = { effects: [] };
       const context = createKitTestContext(createKleeCombatant(constellationCount), {
         kitEffectState,
@@ -163,6 +168,7 @@ describe(createKleeKitBehaviour, () => {
 
   test("klee's Sparks 'n' Splash ends when Klee is swapped off the field", () => {
     expect.hasAssertions();
+
     const combatant = createKleeCombatant(0);
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -176,6 +182,7 @@ describe(createKleeKitBehaviour, () => {
 
   test("klee's Explosive Spark is applied at a 50% chance on a hit", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKleeCombatant(0), ascension: 1 };
     const rollBombHit = (random: number): KitEffect[] => {
       const kitEffectState = castKitAction(takeOne(KLEE_KIT.normalAttacks, 0), combatant);
@@ -197,6 +204,7 @@ describe(createKleeKitBehaviour, () => {
 
   test("klee's charged attack spends a standing Explosive Spark for no stamina and 50% more Pyro DMG", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKleeCombatant(0), ascension: 1 };
     const kitEffectState: KitEffectState = {
       effects: [{ characterId: KLEE_CHARACTER_ID, id: "klee-explosive-spark", kind: "status", secondsRemaining: 30 }],

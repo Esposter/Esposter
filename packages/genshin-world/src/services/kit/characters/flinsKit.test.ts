@@ -51,6 +51,7 @@ const getPassiveBonuses = (ascension: number) =>
 describe(createFlinsKitBehaviour, () => {
   test("reads the strikes', charged attack's, plunges' and burst's initial, middle and final multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...FLINS_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       FLINS_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -61,6 +62,7 @@ describe(createFlinsKitBehaviour, () => {
       FLINS_KIT.elementalBurst.hits[1]?.talentMultiplier,
       FLINS_KIT.elementalBurst.hits[5]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.44726, 0.451483, 0.559198, 0.320389, 0.320389, 0.767946, 1.03028, 0.639324, 1.278377, 1.596762, 2.5984, 0.1624,
       1.16928,
@@ -107,6 +109,7 @@ describe(createFlinsKitBehaviour, () => {
 
   test("the burst's third and fourth middle hits land only at Ascendant Gleam", () => {
     expect.hasAssertions();
+
     const flins = createFlinsCombatant(0);
 
     // Flins alone is no Moonsign, so his burst lands its initial, first two middle and final hits
@@ -121,6 +124,7 @@ describe(createFlinsKitBehaviour, () => {
       ]),
       party: createParty([FLINS_CHARACTER_ID, 10_000_002]),
     });
+
     expect(countBurstLandedHits(gleamContext)).toBe(6);
   });
 

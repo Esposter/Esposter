@@ -74,6 +74,7 @@ describe("drizzleAdapterConfiguration", () => {
     const { checkSchema } = await auth.$context;
 
     assert.exists(checkSchema);
+
     await expect(checkSchema()).resolves.toBeUndefined();
   });
 
@@ -96,6 +97,7 @@ describe("drizzleAdapterConfiguration", () => {
     const accountOwner = await internalAdapter.findAccountOwnerByKey({ accountId, providerId });
 
     assert(accountOwner?.kind === "owned");
+
     expect(accountOwner.user.email).toBe(email);
   });
 

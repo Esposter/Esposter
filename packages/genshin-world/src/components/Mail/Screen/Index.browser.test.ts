@@ -152,6 +152,7 @@ describe("mailScreen", () => {
     });
 
     await expect.element(birthdayMailTab).not.toBeInTheDocument();
+
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailGiftBox] }).click();
 
     await expect.element(birthdayMailTab).toBeVisible();
@@ -219,6 +220,7 @@ describe("mailScreen", () => {
 
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailGiftBox] }).click();
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailDelete] }).click();
+
     await expect
       .element(page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Cancel] }))
       .toBeVisible();

@@ -79,6 +79,7 @@ describe(buyPaimonsBargainsCharacter, () => {
     const first = buyPaimonsBargainsCharacter(wallet, [], [], good, characterDataMap, MONTHLY_NOW);
 
     assert.exists(first);
+
     expect(
       buyPaimonsBargainsCharacter(first.wallet, first.characters, first.purchases, good, characterDataMap, MONTHLY_NOW),
     ).toBeUndefined();

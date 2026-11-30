@@ -17,6 +17,7 @@ describe(enterKitNightsoulBlessing, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     enterKitNightsoulBlessing(kitEffectState, CHARACTER_ID, { points: 60, secondsRemaining: 10 });
     enterKitNightsoulBlessing(kitEffectState, CHARACTER_ID, { points: 20, secondsRemaining: 5 });
+
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(20);
     expect(findKitStatus(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)?.secondsRemaining).toBe(5);
   });
@@ -31,10 +32,13 @@ describe(enterKitNightsoulBlessing, () => {
       points: 80,
       secondsRemaining: Number.POSITIVE_INFINITY,
     });
+
     expect(
       findKitStatus(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)?.nightsoulRate,
     ).toStrictEqual(nightsoulRate);
+
     enterKitNightsoulBlessing(kitEffectState, OTHER_CHARACTER_ID, { points: 0, secondsRemaining: 10 });
+
     expect(
       findKitStatus(kitEffectState.effects, OTHER_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)?.nightsoulRate,
     ).toBeUndefined();
@@ -50,6 +54,7 @@ describe(enterKitNightsoulBlessing, () => {
       secondsRemaining: Number.POSITIVE_INFINITY,
     });
     exitKitNightsoulBlessing(kitEffectState, CHARACTER_ID);
+
     expect(findKitStatus(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBeUndefined();
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(0);
     expect(countKitResource(kitEffectState.effects, OTHER_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(30);

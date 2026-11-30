@@ -8,10 +8,12 @@ describe(createSkinnedMeshFinder, () => {
 
     const body = new Group();
     const skinnedMeshFinder = createSkinnedMeshFinder(body);
+
     expect(skinnedMeshFinder.find()).toBeUndefined();
 
     const skinnedMesh = new SkinnedMesh();
     body.add(skinnedMesh);
+
     expect(skinnedMeshFinder.find()).toBe(skinnedMesh);
   });
 
@@ -20,14 +22,17 @@ describe(createSkinnedMeshFinder, () => {
 
     const body = new Group();
     const skinnedMeshFinder = createSkinnedMeshFinder(body);
+
     expect(skinnedMeshFinder.find()).toBeUndefined();
 
     const model = new Group();
     body.add(model);
+
     expect(skinnedMeshFinder.find()).toBeUndefined();
 
     const skinnedMesh = new SkinnedMesh();
     model.add(skinnedMesh);
+
     expect(skinnedMeshFinder.find()).toBe(skinnedMesh);
   });
 
@@ -40,9 +45,11 @@ describe(createSkinnedMeshFinder, () => {
     model.add(skinnedMesh);
     body.add(model);
     const skinnedMeshFinder = createSkinnedMeshFinder(body);
+
     expect(skinnedMeshFinder.find()).toBe(skinnedMesh);
 
     model.remove(skinnedMesh);
+
     expect(skinnedMeshFinder.find()).toBeUndefined();
   });
 
@@ -55,9 +62,11 @@ describe(createSkinnedMeshFinder, () => {
     model.add(skinnedMesh);
     body.add(model);
     const skinnedMeshFinder = createSkinnedMeshFinder(body);
+
     expect(skinnedMeshFinder.find()).toBe(skinnedMesh);
 
     body.remove(model);
+
     expect(skinnedMeshFinder.find()).toBeUndefined();
   });
 });

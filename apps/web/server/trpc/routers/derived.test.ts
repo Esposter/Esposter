@@ -117,6 +117,7 @@ describe("derivedRouter", () => {
       .where(isNull(postsInPost.deletedAt));
 
     expect(posts).toHaveLength(postIds.length);
+
     for (const { commentCount, createdAt, id, likeCount, ranking } of posts) {
       const recountedLikes = liveLikes.filter(({ postId }) => postId === id).reduce((sum, { value }) => sum + value, 0);
       const recountedReplies = liveReplies.filter(({ ancestorIds }) => ancestorIds.includes(id)).length;

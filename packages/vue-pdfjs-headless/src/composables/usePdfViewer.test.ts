@@ -318,6 +318,7 @@ describe(usePdfViewer, () => {
     stubs.scaleWrites = [];
     editorManager = undefined;
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -614,7 +615,9 @@ describe(usePdfViewer, () => {
 
     // The renderer throws on a mode set before its editor exists, so the mode waits for the report
     expect(stubs.editorModes).toStrictEqual([]);
+
     reportEditorManager();
+
     expect(stubs.editorModes).toStrictEqual([PdfEditorMode.Ink]);
   });
 
@@ -676,6 +679,7 @@ describe(usePdfViewer, () => {
 
     expect(window.document.querySelectorAll(`.${PDF_PRINT_CLASS} img`)).toHaveLength(3);
     expect(printSpy).toHaveBeenCalledExactlyOnceWith();
+
     window.dispatchEvent(new Event("afterprint"));
 
     expect(window.document.querySelector(`.${PDF_PRINT_CLASS}`)).toBeNull();
@@ -706,6 +710,7 @@ describe(usePdfViewer, () => {
     scope.stop();
 
     assert(stubs.abortSignal);
+
     expect(stubs.abortSignal.aborted).toBe(true);
     expect(viewer.setDocument).toHaveBeenLastCalledWith(null);
   });

@@ -42,6 +42,7 @@ const readTile = (getHeight: (x: number, z: number) => number) => {
   for (let row = 0; row < SIDE; row++)
     for (let column = 0; column < SIDE; column++) getHeight(column * STEP, row * STEP);
 };
+
 // A tile's heights over the hills a vertex reads, and again with as many more hills or features, so the time each adds
 // Over the hills reads what a feature costs a vertex against a hill
 describe(createTerrainShapeHeight, () => {

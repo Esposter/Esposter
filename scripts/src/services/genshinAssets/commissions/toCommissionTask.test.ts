@@ -45,6 +45,7 @@ describe(toCommissionTask, () => {
 
   test("should read a quest task the dump leaves its type, finish and center position out of as the defaults", () => {
     expect.hasAssertions();
+
     const questRow: ExcelDailyTaskRow = {
       cityId: 1,
       enterDistance: 40,
@@ -58,6 +59,7 @@ describe(toCommissionTask, () => {
       taskRewardId: 2,
       titleTextMapHash: 1002,
     };
+
     expect(toCommissionTask(questRow, PREFERRED_REGION)).toStrictEqual({
       centerPosition: "",
       enterDistance: 40,

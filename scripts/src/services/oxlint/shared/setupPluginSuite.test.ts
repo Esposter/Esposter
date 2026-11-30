@@ -108,6 +108,7 @@ export const setupPluginSuite = ({
     const expectedCodes = rules
       .map((rule) => rule.replace(/^(?<pluginName>[^/]+)\/(?<ruleName>.+)$/u, "$<pluginName>($<ruleName>)"))
       .toSorted();
+
     expect([...new Set(codes)].toSorted()).toStrictEqual(expectedCodes);
   });
 };

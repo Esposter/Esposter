@@ -93,11 +93,15 @@ describe(removeAbandonedEntries, () => {
     expect(() => {
       removeAbandonedEntries();
     }).not.toThrow();
+
     // The entry left its name when it was renamed aside, and the aside is what a later run removes
     const asides = readdirSync(TEMPLATE_ROOT).filter((entry) => entry.startsWith(removingPrefix));
     createdNames.push(...asides);
+
     expect([existsSync(path), asides.length]).toStrictEqual([false, 1]);
+
     const [logged] = takeOne(consoleError.mock.calls, 0);
+
     expect(logged).toBe(
       `Kept ${join(TEMPLATE_ROOT, takeOne(asides, 0))}, which a later run removes once nothing holds it open`,
     );

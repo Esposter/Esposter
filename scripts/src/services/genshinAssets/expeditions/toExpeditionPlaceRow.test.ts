@@ -56,22 +56,28 @@ describe(toExpeditionPlaceRow, () => {
 
   test("should read a rank condition the dump leaves untyped as the rank", () => {
     expect.hasAssertions();
+
     const untypedRow: ExcelExpeditionDataRow = { ...row, MOOEHHLEOOB: [{ AOCOBPPBOOL: RANK_LEVEL, OLDPDBIPNHD: 0 }] };
+
     expect(toExpeditionPlaceRow(untypedRow, previews, ExpeditionRegion.Mondstadt).rankLevel).toBe(RANK_LEVEL);
   });
 
   test("should read an empty condition as the rank at zero, so a rank beside it stays a number", () => {
     expect.hasAssertions();
+
     const emptyRow: ExcelExpeditionDataRow = { ...row, MOOEHHLEOOB: [{ AOCOBPPBOOL: RANK_LEVEL }, {}] };
+
     expect(toExpeditionPlaceRow(emptyRow, previews, ExpeditionRegion.Mondstadt).rankLevel).toBe(RANK_LEVEL);
   });
 
   test("should refuse a statue named in another scene", () => {
     expect.hasAssertions();
+
     const otherSceneRow: ExcelExpeditionDataRow = {
       ...row,
       MOOEHHLEOOB: [{ AOCOBPPBOOL: STATUE_POINT_ID, OLDPDBIPNHD: 4, type: "EXP_OPEN_COND_POINT" }],
     };
+
     expect(() =>
       toExpeditionPlaceRow(otherSceneRow, previews, ExpeditionRegion.Mondstadt),
     ).toThrowErrorMatchingInlineSnapshot(

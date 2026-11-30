@@ -82,6 +82,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...GANYU_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...GANYU_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -93,6 +94,7 @@ describe(createGanyuKitBehaviour, () => {
     const expectedMultipliers = [
       0.31734, 0.35604, 0.45494, 0.45494, 0.48246, 0.5762, 1.28, 2.176, 0.568288, 1.136335, 1.419344, 1.2,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -106,6 +108,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("the Ascension 1 passive, Undivided Heart, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const hit = takeOne(GANYU_KIT.chargedAttack.hits);
     const combatant = createGanyuCombatant(1);
@@ -130,6 +133,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("the Ascension 1 passive, Undivided Heart, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const hit = takeOne(GANYU_KIT.chargedAttack.hits);
     const combatant = createGanyuCombatant(0);
@@ -145,6 +149,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("the Ice Lotus explodes 373 frames after it is cast, when its taunt runs out", () => {
     expect.hasAssertions();
+
     const taunt = castKitAction(GANYU_KIT.elementalSkill, createGanyuCombatant()).effects.find(
       (effect): effect is KitTaunt => effect.kind === "taunt",
     );
@@ -155,6 +160,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("the Celestial Shower's field ticks every 18 frames, and each tick's hit lands 8 frames after it", () => {
     expect.hasAssertions();
+
     const field = castKitAction(GANYU_KIT.elementalBurst, createGanyuCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
@@ -166,6 +172,7 @@ describe(createGanyuKitBehaviour, () => {
 
     expect(field?.tickIntervalSeconds).toBeCloseTo(18 / 60);
     expect(field?.radius).toBe(10);
+
     const tickSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
 
     expect(tickSummon?.hits[0]?.hitmarkSeconds).toBeCloseTo(8 / 60);
@@ -194,6 +201,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("each Celestial Shower tick's hit lands from where it was cast, whatever the body does after", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createGanyuCombatant());
     GANYU_KIT.elementalBurst.onStart?.(context);
     const field = context.kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
@@ -206,6 +214,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("constellation 6's Ice Lotus gives the next fully charged shot a charge skip, which starts it 83 frames in", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createGanyuCombatant(0, 6));
     GANYU_KIT.elementalSkill.onStart?.(context);
 
@@ -217,6 +226,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("a charge skip is spent by the shot it starts, so the shot after it is charged in full", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createGanyuCombatant(0, 6));
     GANYU_KIT.elementalSkill.onStart?.(context);
     startChargedShot(context);
@@ -228,6 +238,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("constellation 5's Ice Lotus gives no charge skip", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createGanyuCombatant(0, 5));
     GANYU_KIT.elementalSkill.onStart?.(context);
 
@@ -238,6 +249,7 @@ describe(createGanyuKitBehaviour, () => {
 
   test("a charge skip runs out 30 seconds after the Ice Lotus is cast", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createGanyuCombatant(0, 6));
     GANYU_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 31);

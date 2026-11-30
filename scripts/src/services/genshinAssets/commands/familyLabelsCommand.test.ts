@@ -28,6 +28,7 @@ describe("familyLabelsCommand", () => {
   // Stops
   test("a dry run against a cache lacking a family page lists it and writes nothing", async () => {
     expect.hasAssertions();
+
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
 
     await runCommand(defineCommand({ subCommands: { "family-labels": familyLabelsCommand } }), {

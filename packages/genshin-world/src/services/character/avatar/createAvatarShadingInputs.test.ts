@@ -15,6 +15,7 @@ describe(createAvatarShadingInputs, () => {
       new Map(),
     );
     const { faceDraw, ...rest } = inputs;
+
     expect(rest).toStrictEqual({
       color: [0.5, 0.25, 1],
       coolShadowMultiplyColors: WHITE_REGIONS,
@@ -110,6 +111,7 @@ describe(createAvatarShadingInputs, () => {
       CharacterMaterialKind.Face,
       new Map(),
     );
+
     expect(inputs.shadowMultiplyColors).toStrictEqual({
       five: [1, 1, 1],
       four: [1, 1, 1],

@@ -33,6 +33,7 @@ describe(seedKitOverlay, () => {
     const committed = kitOverlaySchema.parse(parseMachineJson(readFileSync(committedPath, "utf8")));
     // A seeding write holds every path the expanded overlay gives, each with its index
     writeJsonFile(savedPath, seedKitOverlay(committed, expandKitOverlay(committed)));
+
     expect(readFileSync(savedPath, "utf8")).toBe(readFileSync(committedPath, "utf8"));
   });
 
@@ -46,6 +47,7 @@ describe(seedKitOverlay, () => {
       "frames.burstDuration": { cause: KitProvisionalCause.Unclassified, value: 70 },
     };
     writeJsonFile(savedPath, seedKitOverlay(COMMITTED, seeded));
+
     expect(parseMachineJson(readFileSync(savedPath, "utf8"))).toStrictEqual({
       ...COMMITTED,
       "frames.burstDuration": { cause: KitProvisionalCause.Unclassified, value: 70 },

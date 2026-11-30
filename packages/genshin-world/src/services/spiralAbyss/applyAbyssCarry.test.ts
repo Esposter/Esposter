@@ -9,6 +9,7 @@ describe(applyAbyssCarry, () => {
 
   test("health and energy at a clear carry into the next chamber", () => {
     expect.hasAssertions();
+
     const firstMember = { ...createPartyMember(), energy: 40, healthShare: 0.7 };
     const characterIdMemberMap = new Map([
       [FIRST_CHARACTER_ID, firstMember],

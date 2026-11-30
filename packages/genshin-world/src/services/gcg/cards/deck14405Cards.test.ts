@@ -82,6 +82,7 @@ describe("capriciousVisage", () => {
 
   test("a talent card played spends one Elemental Die less, and once a round only", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([]),
@@ -94,6 +95,7 @@ describe("capriciousVisage", () => {
       count: 1,
       kind: GcgCostKind.Dice,
     });
+
     capriciousVisage.onCostPaid?.(context, subject, zoneCard);
 
     expect(capriciousVisage.reduceCost?.(context, subject, zoneCard)).toBeUndefined();
@@ -101,6 +103,7 @@ describe("capriciousVisage", () => {
 
   test("an elemental skill used spends one Elemental Die less", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([]),
@@ -125,10 +128,12 @@ describe("capriciousVisage", () => {
     ],
   ])("it does not reduce %s", (_name, subject) => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([]),
     ]);
+
     expect(
       capriciousVisage.reduceCost?.(
         { characterIndex: 0, duel, sideIndex: 0 },
@@ -146,6 +151,7 @@ describe("thunderAndEternity", () => {
 
   test("it converts every Elemental Die of its side to an Omni die", () => {
     expect.hasAssertions();
+
     const side = createSideState(
       [createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, nation: INAZUMA } })],
       [Element.Electro, GcgDieFace.Omni, Element.Pyro],
@@ -158,6 +164,7 @@ describe("thunderAndEternity", () => {
 
   test("it is played only with two Inazuman characters on its side", () => {
     expect.hasAssertions();
+
     const inazuma = createDuel([
       createSideState([
         createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, nation: INAZUMA } }),
@@ -165,7 +172,9 @@ describe("thunderAndEternity", () => {
       ]),
       createSideState([]),
     ]);
+
     expect(thunderAndEternity.canPlay?.({ duel: inazuma, sideIndex: 0 }, undefined)).toBe(true);
+
     const mixed = createDuel([
       createSideState([
         createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, nation: INAZUMA } }),
@@ -173,6 +182,7 @@ describe("thunderAndEternity", () => {
       ]),
       createSideState([]),
     ]);
+
     expect(thunderAndEternity.canPlay?.({ duel: mixed, sideIndex: 0 }, undefined)).toBe(false);
   });
 });
@@ -184,6 +194,7 @@ describe("bakeKurage", () => {
 
   test("it deals 1 Hydro DMG and heals its active character 1 HP at the End Phase, spending a usage", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([withHp(createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } }), 9)]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -198,6 +209,7 @@ describe("bakeKurage", () => {
 
   test("kurage's Oath stacks a second Bake-Kurage's usages, up to four", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } })]),
       createSideState([]),
@@ -218,6 +230,7 @@ describe("ceremonialGarment", () => {
 
   test("its character's Normal Attacks deal 1 more DMG, and heal every character 1 HP after the attack", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         {
@@ -238,6 +251,7 @@ describe("ceremonialGarment", () => {
 describe("sesshouSakura", () => {
   test("it deals 1 Electro DMG at the End Phase and spends a usage", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -251,6 +265,7 @@ describe("sesshouSakura", () => {
 
   test("with at least four usages, declaring the round's end deals 1 Electro DMG and spends one usage", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -264,6 +279,7 @@ describe("sesshouSakura", () => {
 
   test("with fewer than four usages, declaring the round's end deals no damage", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -280,6 +296,7 @@ describe("yakan Evocation: Sesshou Sakura", () => {
 
   test("it summons a Sesshou Sakura", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([]),
@@ -291,6 +308,7 @@ describe("yakan Evocation: Sesshou Sakura", () => {
 
   test("a second one stacks its usages, and its damage is raised by 1", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -299,6 +317,7 @@ describe("yakan Evocation: Sesshou Sakura", () => {
     runGcgSkillUse({ duel, sideIndex: 0 }, YAKAN);
 
     expect(takeOne(duel.sides, 0).summons.map(({ usages }) => usages)).toStrictEqual([6]);
+
     runGcgEndPhase(duel);
 
     expect(takeOne(duel.sides, 1).characters.map(({ hp }) => hp)).toStrictEqual([8]);
@@ -310,6 +329,7 @@ describe("great Secret Art: Tenko Kenshin", () => {
 
   test("it deals 4 Electro DMG and, with a Sesshou Sakura on its side, destroys it and creates Tenko Thunderbolts", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
@@ -326,6 +346,7 @@ describe("great Secret Art: Tenko Kenshin", () => {
 
   test("without a Sesshou Sakura it deals its damage alone", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -340,6 +361,7 @@ describe("great Secret Art: Tenko Kenshin", () => {
 describe("tenkoThunderbolts", () => {
   test("before its side chooses its action it deals 3 Electro DMG, once", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -351,6 +373,7 @@ describe("tenkoThunderbolts", () => {
     expect(duel.actingSideIndex).toBe(0);
     expect(takeOne(duel.sides, 1).characters.map(({ hp }) => hp)).toStrictEqual([7]);
     expect(takeOne(duel.sides, 0).onstages).toStrictEqual([]);
+
     passGcgTurn(duel, 0);
     passGcgTurn(duel, 1);
 
@@ -364,6 +387,7 @@ describe("ushi", () => {
 
   test("the active character takes 1 less DMG, once", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -372,6 +396,7 @@ describe("ushi", () => {
     applyGcgDamage(duel, 1, { damageType: Element.Hydro, value: 3 }, TEST_RULE);
 
     expect(takeOne(duel.sides, 0).characters.map(({ hp }) => hp)).toStrictEqual([8]);
+
     applyGcgDamage(duel, 1, { damageType: Element.Hydro, value: 3 }, TEST_RULE);
 
     expect(takeOne(duel.sides, 0).characters.map(({ hp }) => hp)).toStrictEqual([5]);
@@ -379,6 +404,7 @@ describe("ushi", () => {
 
   test("the first DMG the active character takes attaches Superlative Superstrength to Arataki Itto, once", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -390,6 +416,7 @@ describe("ushi", () => {
       SUPERLATIVE_SUPERSTRENGTH_ID,
     ]);
     expect(takeOne(takeOne(duel.sides, 0).characters, 0).statuses.map(({ usages }) => usages)).toStrictEqual([1]);
+
     takeOne(takeOne(takeOne(duel.sides, 0).characters, 0).statuses, 0).usages = 3;
     applyGcgDamage(duel, 1, { damageType: Element.Hydro, value: 3 }, TEST_RULE);
 
@@ -398,6 +425,7 @@ describe("ushi", () => {
 
   test("placed again by Masatsu Zetsugi, it reduces the next DMG once more, and its Superlative attach stays spent", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         withSkills(createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } }), [MASATSU]),
@@ -415,6 +443,7 @@ describe("ushi", () => {
 
   test("at the End Phase it is discarded, deals 1 Geo DMG and attaches Superlative Superstrength to Arataki Itto", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -435,6 +464,7 @@ describe("ragingOniKing", () => {
 
   test("its character's Normal Attacks deal 1 more DMG, and its Physical DMG becomes Geo DMG", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         {
@@ -455,6 +485,7 @@ describe("ragingOniKing", () => {
 
   test("after a Normal Attack its character gains Superlative Superstrength, once a round", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         {
@@ -480,6 +511,7 @@ describe("superlativeSuperstrength", () => {
 
   test("a Charged Attack deals 1 more DMG and spends a usage", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         {
@@ -498,6 +530,7 @@ describe("superlativeSuperstrength", () => {
 
   test("a Normal Attack that is no Charged Attack deals no extra DMG", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         {
@@ -517,6 +550,7 @@ describe("superlativeSuperstrength", () => {
     [3, false],
   ])("the Action Phase makes a side with %i Elemental Dice a Charged Attack side: %s", (diceCount, isCharged) => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState(
         [createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } })],
@@ -531,6 +565,7 @@ describe("superlativeSuperstrength", () => {
 
   test("with at least two usages, a Charged Attack spends one Unaligned die less", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } })]),
       createSideState([]),
@@ -568,6 +603,7 @@ describe("emblemOfSeveredFate", () => {
 
   test("after another character of its side uses an Elemental Burst, its character gains 1 Energy", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
@@ -585,6 +621,7 @@ describe("emblemOfSeveredFate", () => {
 
   test("a burst by a character of the other side gives no Energy to its character", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
@@ -604,6 +641,7 @@ describe("emblemOfSeveredFate", () => {
 
   test("two Emblems of Severed Fate, on two characters, each add their own 2 DMG to a burst in one round", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         {
@@ -626,6 +664,7 @@ describe("emblemOfSeveredFate", () => {
 
   test("its character's Elemental Bursts deal 2 more DMG, once a round", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         {
@@ -638,6 +677,7 @@ describe("emblemOfSeveredFate", () => {
     runGcgSkillUse({ duel, sideIndex: 0 }, ROYAL);
 
     expect(takeOne(duel.sides, 1).characters.map(({ hp }) => hp)).toStrictEqual([14]);
+
     runGcgSkillUse({ duel, sideIndex: 0 }, ROYAL);
 
     expect(takeOne(duel.sides, 1).characters.map(({ hp }) => hp)).toStrictEqual([10]);
@@ -652,6 +692,7 @@ describe("hanachirusato", () => {
 
   test("it gains a Cleansing Ritual Progress when a Summon disappears", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -665,6 +706,7 @@ describe("hanachirusato", () => {
 
   test("its Progress stops at three", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -678,6 +720,7 @@ describe("hanachirusato", () => {
 
   test("a Guardian's Oath that destroys its Summon counts it for Cleansing Ritual Progress", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -695,6 +738,7 @@ describe("hanachirusato", () => {
 
   test("with three Progress, playing a Weapon costs two Elemental Dice less and discards it", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } })]),
       createSideState([]),
@@ -705,6 +749,7 @@ describe("hanachirusato", () => {
     const context: GcgEffectContext = { duel, sideIndex: 0 };
 
     expect(hanachirusato.reduceCost?.(context, subject, zoneCard)).toStrictEqual({ count: 2, kind: GcgCostKind.Dice });
+
     hanachirusato.onCostPaid?.(context, subject, zoneCard);
 
     expect(zoneCard.usages).toBe(0);
@@ -716,6 +761,7 @@ describe("kidKujirai", () => {
 
   test("at the Action Phase it creates an Omni die and moves to the opposing Support Zone when it has room", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -730,6 +776,7 @@ describe("kidKujirai", () => {
 
   test("it stays on its side when the opposing Support Zone is full", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -753,6 +800,7 @@ describe("theShrinesSacredShade", () => {
 
   test("it is played on Yae Miko and uses Great Secret Art: Tenko Kenshin at once", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
@@ -767,6 +815,7 @@ describe("theShrinesSacredShade", () => {
 
   test("after Yae Miko destroys a Sesshou Sakura through Tenko Kenshin, the next Yakan Evocation this round costs 2 fewer", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         {
@@ -789,6 +838,7 @@ describe("theShrinesSacredShade", () => {
       count: 2,
       kind: GcgCostKind.Dice,
     });
+
     theShrinesSacredShade.onCostPaid?.(context, subject, shrine);
 
     expect(theShrinesSacredShade.reduceCost?.(context, subject, shrine)).toBeUndefined();
@@ -801,6 +851,7 @@ describe("masatsu Zetsugi: Akaushi Burst!", () => {
 
   test("it deals 1 Geo DMG, summons Ushi and gains Superlative Superstrength", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         withSkills(createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } }), []),
@@ -823,6 +874,7 @@ describe("royal Descent: Behold, Itto the Evil!", () => {
 
   test("it deals 4 Geo DMG and gains Raging Oni King", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -843,6 +895,7 @@ describe("nereidsAscension", () => {
 
   test("it deals 2 Hydro DMG, heals all its characters 1 HP and gains Ceremonial Garment", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } }),
@@ -867,6 +920,7 @@ describe("kurage's Oath", () => {
 
   test("it applies Hydro to its character and summons Bake-Kurage", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } })]),
       createSideState([]),

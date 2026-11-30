@@ -58,6 +58,7 @@ const createStatusResponse = (rows: ProgramStatusRow[], isRespondedPartial: bool
   isRespondedPartial,
   rows,
 });
+
 // The blade renders inside the shell's Suspense boundary, which is what shows a skeleton while it resolves —
 // So the blade awaits everything it renders from in setup rather than mounting empty behind its own flag
 describe("resourceProgramStatus", () => {
@@ -124,12 +125,14 @@ describe("resourceProgramStatus", () => {
       return createStatusResponse([statusRow], false);
     });
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
+
     expect(component.text()).toContain("The participants could not be loaded.");
     expect(component.text()).not.toContain("No participants yet");
 
     isFailing = false;
     await findButton(component, "Try again").trigger("click");
     await flushPromises();
+
     expect(component.text()).toContain(keyValue);
   });
 

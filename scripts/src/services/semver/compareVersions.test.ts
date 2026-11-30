@@ -28,6 +28,7 @@ describe(compareVersions, () => {
 
     const greaterVersion = parseVersion(greater);
     const lesserVersion = parseVersion(lesser);
+
     expect(greaterVersion && lesserVersion && compareVersions(greaterVersion, lesserVersion)).toBeGreaterThan(0);
     expect(greaterVersion && lesserVersion && compareVersions(lesserVersion, greaterVersion)).toBeLessThan(0);
   });
@@ -37,6 +38,7 @@ describe(compareVersions, () => {
 
     const firstVersion = parseVersion("1.2.3+build.1");
     const secondVersion = parseVersion("1.2.3+build.2");
+
     expect(firstVersion && secondVersion && compareVersions(firstVersion, secondVersion)).toBe(0);
   });
 });

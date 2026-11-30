@@ -27,6 +27,7 @@ describe(buyShopGoodCount, () => {
 
   test("buying a good from the screen spends its costs and gives the good", () => {
     expect.hasAssertions();
+
     const { purchases, wallet } = buyShopGoodCount(
       { ...EMPTY_WALLET, [Currency.Mora]: 100 },
       EMPTY_INVENTORY,
@@ -38,6 +39,7 @@ describe(buyShopGoodCount, () => {
       MONTHLY_NOW,
       itemRooms,
     );
+
     expect(wallet[Currency.Mora]).toBe(100 - MORA_PRICE * 2);
     expect(wallet[Currency.AnemoSigil]).toBe(2);
     expect(purchases).toStrictEqual([{ count: 2, goodsId: GOOD.goodsId, lastPurchasedAt: MONTHLY_NOW }]);
@@ -45,6 +47,7 @@ describe(buyShopGoodCount, () => {
 
   test("a count past what the player can pay buys what it can", () => {
     expect.hasAssertions();
+
     const { wallet } = buyShopGoodCount(
       { ...EMPTY_WALLET, [Currency.Mora]: 7 },
       EMPTY_INVENTORY,
@@ -56,6 +59,7 @@ describe(buyShopGoodCount, () => {
       MONTHLY_NOW,
       itemRooms,
     );
+
     expect(wallet[Currency.Mora]).toBe(1);
     expect(wallet[Currency.AnemoSigil]).toBe(2);
   });

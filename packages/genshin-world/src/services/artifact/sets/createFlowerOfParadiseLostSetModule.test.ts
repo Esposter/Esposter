@@ -36,6 +36,7 @@ describe(createFlowerOfParadiseLostSetModule, () => {
       expect(reactionDamageBonus(wearer, reactionType)).toBeCloseTo(0.4);
       expect(reactionDamageBonus(other, reactionType)).toBe(0);
     }
+
     expect(reactionDamageBonus(wearer, LunarReactionType.LunarBloom)).toBeCloseTo(0.1);
     expect(reactionDamageBonus(other, LunarReactionType.LunarBloom)).toBe(0);
   });
@@ -47,9 +48,12 @@ describe(createFlowerOfParadiseLostSetModule, () => {
 
     for (const stacks of [1, 2, 3, 4, 4]) {
       trigger(wearer, [TransformativeReactionType.Hyperbloom]);
+
       expect(reactionDamageBonus(wearer, TransformativeReactionType.Hyperbloom)).toBeCloseTo(0.4 + 0.1 * stacks);
+
       stepKitSeconds(context, 1);
     }
+
     expect(reactionDamageBonus(wearer, LunarReactionType.LunarBloom)).toBeCloseTo(0.1 + 0.025 * 4);
   });
 
@@ -62,15 +66,19 @@ describe(createFlowerOfParadiseLostSetModule, () => {
     trigger(wearer, [TransformativeReactionType.Burgeon]);
     stepKitSeconds(context, 1);
     trigger(wearer, [TransformativeReactionType.Burgeon]);
+
     expect(burgeonBonus()).toBeCloseTo(0.6);
 
     stepKitSeconds(context, 9);
+
     expect(burgeonBonus()).toBeCloseTo(0.6);
 
     stepKitSeconds(context, 1);
+
     expect(burgeonBonus()).toBeCloseTo(0.4);
 
     trigger(wearer, [TransformativeReactionType.Burgeon]);
+
     expect(burgeonBonus()).toBeCloseTo(0.5);
   });
 
@@ -91,9 +99,11 @@ describe(createFlowerOfParadiseLostSetModule, () => {
     const { reactionDamageBonus, trigger, wearer } = createTeam([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
 
     trigger(wearer, [TransformativeReactionType.Bloom], true);
+
     expect(reactionDamageBonus(wearer, TransformativeReactionType.Bloom)).toBeCloseTo(0.4);
 
     trigger(wearer, [TransformativeReactionType.Hyperbloom], true);
+
     expect(reactionDamageBonus(wearer, TransformativeReactionType.Hyperbloom)).toBeCloseTo(0.5);
   });
 
@@ -103,9 +113,11 @@ describe(createFlowerOfParadiseLostSetModule, () => {
     const { other, reactionDamageBonus, trigger, wearer } = createTeam([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
 
     trigger(other, [TransformativeReactionType.Hyperbloom]);
+
     expect(reactionDamageBonus(wearer, TransformativeReactionType.Hyperbloom)).toBeCloseTo(0.4);
 
     trigger(wearer, [TransformativeReactionType.Hyperbloom]);
+
     expect(reactionDamageBonus(wearer, TransformativeReactionType.Hyperbloom)).toBeCloseTo(0.5);
   });
 });

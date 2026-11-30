@@ -17,6 +17,7 @@ describe(dispatchPanzoomEvent, () => {
     dispatchPanzoomEvent({ element, isDestroyed: false }, PanzoomEventName.Zoom, detail, {});
 
     const [event] = events;
+
     expect(events).toHaveLength(1);
     expect(event?.bubbles).toBe(false);
     expect(event?.detail).toStrictEqual(detail);

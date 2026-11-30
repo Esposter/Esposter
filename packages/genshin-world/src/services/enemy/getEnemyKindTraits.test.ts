@@ -26,6 +26,7 @@ describe(getEnemyKindTraits, () => {
 
   test("a kind without hand-written traits takes the poise its family's kinds of its type share", () => {
     expect.hasAssertions();
+
     const unplacedKinds = new Map([...enemyKindMap, [UNPLACED_ENEMY_KIND_ID, unplacedKind]]);
 
     expect(getEnemyKindTraits(unplacedKinds, UNPLACED_ENEMY_KIND_ID)).toStrictEqual({
@@ -36,6 +37,7 @@ describe(getEnemyKindTraits, () => {
 
   test("a kind whose family has no kind of its type takes the poise of its type", () => {
     expect.hasAssertions();
+
     const unplacedKinds = new Map([
       ...enemyKindMap,
       [UNPLACED_ENEMY_KIND_ID, { ...unplacedKind, enemyType: EnemyType.Boss }],

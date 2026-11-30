@@ -10,6 +10,7 @@ describe(readOculusPlaces, () => {
     const oculusPlaces = await readOculusPlaces(GAME_DATA_LOCAL_BASE_URL, "oculi/mondstadt");
 
     expect(oculusPlaces.length).toBeGreaterThan(0);
+
     for (const { kind, position } of oculusPlaces) {
       expect(Object.values(OculusKind)).toContain(kind);
       expect(position.x).toBeTypeOf("number");

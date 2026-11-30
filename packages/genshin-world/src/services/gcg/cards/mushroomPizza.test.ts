@@ -52,6 +52,7 @@ describe("mushroomPizza", () => {
 
   test("should heal the target character for one HP on play", () => {
     expect.hasAssertions();
+
     const side = createSide();
     const context: GcgEffectContext = { duel: createDuel(side), sideIndex: 0 };
     mushroomPizza.play?.(context, TARGET_INDEX);
@@ -61,6 +62,7 @@ describe("mushroomPizza", () => {
 
   test("should hold the food for the Round and give the target its In Effect status with two usages on play", () => {
     expect.hasAssertions();
+
     const side = createSide();
     const context: GcgEffectContext = { duel: createDuel(side), sideIndex: 0 };
     mushroomPizza.play?.(context, TARGET_INDEX);
@@ -73,6 +75,7 @@ describe("mushroomPizza", () => {
 
   test("should heal the character holding its In Effect status at each End Phase, and spend the status after two", () => {
     expect.hasAssertions();
+
     const side = createSide();
     const duel = createDuel(side);
     mushroomPizza.play?.({ duel, sideIndex: 0 }, TARGET_INDEX);
@@ -85,6 +88,7 @@ describe("mushroomPizza", () => {
       hp: [MAX_HP, WOUNDED_HP + 2],
       statuses: [{ cardId: 303_305, counter: 0, rounds: 0, usages: 1 }],
     });
+
     runGcgEndPhase(duel);
 
     expect({
@@ -95,6 +99,7 @@ describe("mushroomPizza", () => {
 
   test("should not be played on a character that already holds food this Round", () => {
     expect.hasAssertions();
+
     const side = createSide();
     side.characters[TARGET_INDEX]?.statuses.push({
       cardId: LOTUS_FLOWER_CRISP_STATUS_ID,
@@ -102,11 +107,13 @@ describe("mushroomPizza", () => {
       rounds: 1,
       usages: 1,
     });
+
     expect(mushroomPizza.canPlay?.({ duel: createDuel(side), sideIndex: 0 }, TARGET_INDEX)).toBe(false);
   });
 
   test("should be played on a character that holds no food this Round", () => {
     expect.hasAssertions();
+
     const side = createSide();
 
     expect(mushroomPizza.canPlay?.({ duel: createDuel(side), sideIndex: 0 }, TARGET_INDEX)).toBe(true);

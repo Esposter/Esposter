@@ -11,14 +11,18 @@ describe(readEncounterPoints, () => {
 
   test("encounter Points earned before the daily reset are gone", () => {
     expect.hasAssertions();
+
     const points = readEncounterPoints(pointsBeforeReset, now);
+
     expect(points.halfPoints).toBe(0);
     expect(points.earnedOn.equals(dailyReset)).toBe(true);
   });
 
   test("points earned at or after the daily reset are held as they are", () => {
     expect.hasAssertions();
+
     const points = { earnedOn: dailyReset, halfPoints: 6 };
+
     expect(readEncounterPoints(points, now)).toBe(points);
   });
 });

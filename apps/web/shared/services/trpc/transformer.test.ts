@@ -13,6 +13,7 @@ const mockRow = () => {
 
 test("keeps tagging instances of a class a hot reload re-creates", async () => {
   expect.hasAssertions();
+
   vi.resetModules();
   mockRow();
   const { JSONClassMap } = await import("#shared/services/superjson/JSONClassMap");
@@ -21,16 +22,19 @@ test("keeps tagging instances of a class a hot reload re-creates", async () => {
   const entity = new Row({ createdAt, updatedAt: createdAt });
 
   const wire = transformer.serialize({ items: [entity] });
+
   expect(wire.meta?.values).toStrictEqual({ "items.0": [["custom", "Row"]] });
 
   const deserializedPage = transformer.deserialize<{ items: { createdAt: Date }[] }>(
     jsonDateParse(JSON.stringify(wire)),
   );
+
   expect(deserializedPage.items[0]?.createdAt).toStrictEqual(createdAt);
 });
 
 test("tags an instance a second evaluation of the class map did not create", async () => {
   expect.hasAssertions();
+
   vi.resetModules();
   mockRow();
   const { JSONClassMap: firstJSONClassMap } = await import("#shared/services/superjson/JSONClassMap");
@@ -42,8 +46,10 @@ test("tags an instance a second evaluation of the class map did not create", asy
   vi.resetModules();
   mockRow();
   const { JSONClassMap: secondJSONClassMap } = await import("#shared/services/superjson/JSONClassMap");
+
   expect(takeOne(secondJSONClassMap, "Row")).not.toBe(FirstRow);
 
   const wire = transformer.serialize({ items: [entity] });
+
   expect(wire.meta?.values).toStrictEqual({ "items.0": [["custom", "Row"]] });
 });

@@ -40,6 +40,7 @@ describe("cuileinAnbar", () => {
 
   test("the end phase deals 2 Dendro to the opposing active character, and spends a usage", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(CUILEIN_ANBAR_ID, cuileinAnbar);
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: COLLEI_ID } })]),
@@ -71,6 +72,7 @@ describe("floralBrush", () => {
 
   test("the skill deals 3 Dendro", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: COLLEI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: OPPOSING_CHARACTER_ID } })]),
@@ -96,6 +98,7 @@ describe("gamblersEarrings", () => {
 
   test("after an opposing character is defeated while the equipped character is active, two Omni dice are created", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({
@@ -115,6 +118,7 @@ describe("gamblersEarrings", () => {
 
   test("a defeat while the equipped character is not active creates no die", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({ character: { element: Element.Dendro, id: OTHER_CHARACTER_ID } }),
@@ -135,6 +139,7 @@ describe("gamblersEarrings", () => {
 
   test("it creates dice at most three times in a match", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({
@@ -153,6 +158,7 @@ describe("gamblersEarrings", () => {
       takeOne(duel.sides, 1).activeIndex = defeated;
       applyGcgDamage(duel, 0, { damageType: Element.Dendro, value: 1 }, TEST_RULE);
     }
+
     expect(takeOne(duel.sides, 0).dice).toStrictEqual(Array.from({ length: 6 }, () => GcgDieFace.Omni));
   });
 });
@@ -172,6 +178,7 @@ describe("instructorsCap", () => {
 
   test("after the equipped character's skill triggers a reaction, an Elemental Die of its element is created", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({
@@ -193,6 +200,7 @@ describe("instructorsCap", () => {
 
   test("a skill that triggers no reaction creates no die", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({
@@ -209,6 +217,7 @@ describe("instructorsCap", () => {
 
   test("creates at most three Elemental Dice a round", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({
@@ -227,6 +236,7 @@ describe("instructorsCap", () => {
       takeOne(takeOne(duel.sides, 1).characters).aura = Element.Pyro;
       runGcgSkillUse({ duel, sideIndex: 0 }, FLORAL_BRUSH_SKILL);
     }
+
     expect(takeOne(duel.sides, 0).dice).toStrictEqual([Element.Dendro, Element.Dendro, Element.Dendro]);
   });
 });
@@ -246,6 +256,7 @@ describe("starwardSword", () => {
 
   test("the burst deals 4 Electro to the opposing active character and 3 Piercing to each one on standby", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: KEQING_ID } })]),
       createSideState([
@@ -274,6 +285,7 @@ describe("trumpCardKitty", () => {
 
   test("the burst deals 2 Dendro, and summons a Cuilein-Anbar on its side", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: COLLEI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: OPPOSING_CHARACTER_ID } })]),
@@ -293,6 +305,7 @@ describe("liben", () => {
 
   test("the end phase collects one unused Elemental Die of each type, and leaves the rest in the dice", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(LIBEN_ID, liben);
     const duel = createDuel([
       {
@@ -311,6 +324,7 @@ describe("liben", () => {
 
   test("with three dice collected, the action phase draws two cards, creates two Omni dice, and discards it", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(LIBEN_ID, liben);
     zoneCard.elements = [Element.Pyro, Element.Hydro, Element.Cryo];
     const duel = createDuel([
@@ -331,6 +345,7 @@ describe("liben", () => {
 
   test("with fewer than three Elemental Dice collected, the action phase keeps it on the field", () => {
     expect.hasAssertions();
+
     const zoneCard = createGcgZoneCard(LIBEN_ID, liben);
     zoneCard.elements = [Element.Pyro, Element.Hydro];
     const duel = createDuel([
@@ -358,6 +373,7 @@ describe("knightsOfFavoniusLibrary", () => {
 
   test("when played, the chosen dice are rerolled once", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       {
         ...createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: COLLEI_ID } })]),
@@ -373,6 +389,7 @@ describe("knightsOfFavoniusLibrary", () => {
 
   test("the roll phase gives another reroll: naming dice rerolls them and keeps the roll open, and naming none passes", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       {
         ...createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: COLLEI_ID } })]),
@@ -401,6 +418,7 @@ describe("knightsOfFavoniusLibrary", () => {
 
   test("without the card, naming dice in the roll phase is the side's one reroll, and ends its roll", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: COLLEI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: OPPOSING_CHARACTER_ID } })]),

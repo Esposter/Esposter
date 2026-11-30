@@ -36,11 +36,14 @@ describe(createFinaleOfTheDeepGalleriesSetModule, () => {
     );
 
     getPartyMember(party, TRAVELER_CHARACTER_ID).energy = 0;
+
     expect(getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.NormalAttack), enemy, party, [])).toBeCloseTo(0.6);
     expect(getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalBurst), enemy, party, [])).toBeCloseTo(
       0.6,
     );
+
     getPartyMember(party, TRAVELER_CHARACTER_ID).energy = 10;
+
     expect(getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.NormalAttack), enemy, party, [])).toBe(0);
   });
 
@@ -56,6 +59,7 @@ describe(createFinaleOfTheDeepGalleriesSetModule, () => {
 
     getPartyMember(party, TRAVELER_CHARACTER_ID).energy = 0;
     onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.NormalAttack, enemy), context, wearer);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalBurst), enemy, party, kitEffectState.effects),
     ).toBe(0);
@@ -64,15 +68,19 @@ describe(createFinaleOfTheDeepGalleriesSetModule, () => {
     ).toBeCloseTo(0.6);
 
     stepKitSeconds(context, 5.5);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalBurst), enemy, party, kitEffectState.effects),
     ).toBe(0);
+
     stepKitSeconds(context, 1);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalBurst), enemy, party, kitEffectState.effects),
     ).toBeCloseTo(0.6);
 
     onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.ElementalBurst, enemy), context, wearer);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.NormalAttack), enemy, party, kitEffectState.effects),
     ).toBe(0);

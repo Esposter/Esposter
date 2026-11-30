@@ -96,6 +96,7 @@ describe(runGcgSkillUse, () => {
 
   test("should let a card on the opposing side hear the skill, with its own side in the context", () => {
     expect.hasAssertions();
+
     const onAnySkillUsed = vi.fn<NonNullable<GcgCardModule["onAnySkillUsed"]>>();
     vi.spyOn(GcgCardIdModuleMap, "get").mockImplementation((cardId) =>
       cardId === SUPPORT_ID ? { onAnySkillUsed } : undefined,
@@ -115,6 +116,7 @@ describe(runGcgSkillUse, () => {
 
   test("should prune a card that an opposing side's skill spends, from the side it is on", () => {
     expect.hasAssertions();
+
     vi.spyOn(GcgCardIdModuleMap, "get").mockImplementation((cardId) =>
       cardId === SUPPORT_ID
         ? {

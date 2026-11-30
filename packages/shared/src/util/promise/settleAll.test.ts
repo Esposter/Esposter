@@ -19,6 +19,7 @@ describe(settleAll, () => {
 
   test("waits for its in-flight tasks before rejecting", async () => {
     expect.hasAssertions();
+
     const { promise, resolve } = Promise.withResolvers<string>();
     const events: string[] = [];
     const settling = getResultAsync(() =>
@@ -37,6 +38,7 @@ describe(settleAll, () => {
     });
 
     expect(events).toStrictEqual([]);
+
     resolve("");
     await settling;
 
@@ -47,6 +49,7 @@ describe(settleAll, () => {
   // Straight to the caller while the tasks already started keep running
   test("waits for its in-flight tasks when one throws synchronously", async () => {
     expect.hasAssertions();
+
     const { promise, resolve } = Promise.withResolvers<string>();
     const events: string[] = [];
     const settling = getResultAsync(() =>
@@ -67,6 +70,7 @@ describe(settleAll, () => {
     });
 
     expect(events).toStrictEqual([]);
+
     resolve("");
     await settling;
 
@@ -75,6 +79,7 @@ describe(settleAll, () => {
 
   test("rethrows a lone rejection as it was thrown", async () => {
     expect.hasAssertions();
+
     const error = new Error("a");
 
     await expect(settleAll([() => Promise.reject(error)])).rejects.toBe(error);
@@ -82,6 +87,7 @@ describe(settleAll, () => {
 
   test("carries every rejection of a wave under the first one's message", async () => {
     expect.hasAssertions();
+
     const caughtError = await getResultAsync(() =>
       settleAll([() => Promise.reject(new Error("a")), () => Promise.reject(new Error("b"))]),
     ).match(noop, (error: unknown) => error);

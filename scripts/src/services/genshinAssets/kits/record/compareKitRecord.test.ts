@@ -117,7 +117,9 @@ describe(compareKitRecord, () => {
     );
 
     expect(comparison).toStrictEqual({ failures: [PLUNGE_HITMARK_PATH], overlay: {} });
+
     assert.exists(built);
+
     expect(built.record.plunges[KitPlunge.Low].hits).toStrictEqual([
       { ...HIT_RECORD, hitmarkFrames: WIKI_HITMARK_FRAMES },
     ]);

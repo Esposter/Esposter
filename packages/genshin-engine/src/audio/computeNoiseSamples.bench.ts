@@ -5,6 +5,7 @@ import { describe, test } from "vitest";
 // One band sounding against all eight: the inverse transform is the same length either way, so the cost is that
 // Transform plus the bins of each band that sounds
 const BENCH_BAND_COUNTS = [1, 8];
+
 // A silent noise against one with every band lit at each count, so `vs base` isolates what lighting the bands costs
 describe(computeNoiseSamples, () => {
   const sampleRate = 44_100;

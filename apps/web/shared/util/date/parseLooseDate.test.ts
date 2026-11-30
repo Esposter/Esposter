@@ -41,6 +41,7 @@ describe(parseLooseDate, () => {
     expect.hasAssertions();
 
     const leapDay = parseLooseDate("Feb 29 1972");
+
     expect([leapDay?.getFullYear(), leapDay?.getMonth(), leapDay?.getDate()]).toStrictEqual([1972, 1, 29]);
   });
 

@@ -32,14 +32,17 @@ describe("expeditionScreen", () => {
     });
 
     await recallButton.click();
+
     await expect.element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.ExpeditionRecallConfirm])).toBeVisible();
     expect(onUpdateExpeditions).not.toHaveBeenCalled();
 
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Cancel] }).click();
+
     expect(onUpdateExpeditions).not.toHaveBeenCalled();
 
     await recallButton.click();
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Confirm] }).click();
+
     expect(onUpdateExpeditions).toHaveBeenCalledExactlyOnceWith([]);
   });
 });

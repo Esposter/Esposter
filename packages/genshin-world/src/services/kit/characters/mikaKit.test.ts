@@ -10,6 +10,7 @@ const MIKA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, MIKA_CHARACTER
 describe(createMikaKitBehaviour, () => {
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...MIKA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       MIKA_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -18,6 +19,7 @@ describe(createMikaKitBehaviour, () => {
       MIKA_KIT.highPlunge.hits[0]?.talentMultiplier,
       MIKA_KIT.elementalSkill.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.432632, 0.415019, 0.545034, 0.276146, 0.276146, 0.708743, 1.12746, 0.639324, 1.278377, 1.596762, 0.672,
     ]);
@@ -40,7 +42,9 @@ describe(createMikaKitBehaviour, () => {
 
   test("his press strikes at 17 frames and his hold releases a flare at 12 frames from its own minimum half second", () => {
     expect.hasAssertions();
+
     const [hold] = MIKA_KIT.elementalSkillHolds ?? [];
+
     expect({
       holdHitmarkFrames: Math.round((hold?.action.hits[0]?.hitmarkSeconds ?? 0) * 60),
       holdMinimumHeldSeconds: hold?.minimumHeldSeconds,
@@ -50,9 +54,11 @@ describe(createMikaKitBehaviour, () => {
 
   test("his strikes land their hits at 20, 14, 16, 15 and 24 frames, and his fifth strike at 30", () => {
     expect.hasAssertions();
+
     const hitmarks: number[] = MIKA_KIT.normalAttacks.flatMap((action: KitAction) =>
       action.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60)),
     );
+
     expect(hitmarks).toStrictEqual([20, 14, 16, 15, 24, 30]);
   });
 });

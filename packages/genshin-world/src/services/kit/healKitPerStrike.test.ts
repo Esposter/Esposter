@@ -40,6 +40,7 @@ describe(healKitPerStrike, () => {
 
   test("heals the striker on each strike, until the cast's maximum heals are given", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant();
     const context = createKitTestContext(combatant);
     damagePartyMember(context.party, combatant.characterId, 0.5);
@@ -54,6 +55,7 @@ describe(healKitPerStrike, () => {
 
   test("a cast's heals start again once its count is spent", () => {
     expect.hasAssertions();
+
     const combatant = createCombatant();
     const context = createKitTestContext(combatant);
     damagePartyMember(context.party, combatant.characterId, 0.5);

@@ -186,6 +186,7 @@ describe("resourceSurveyFieldCheckbox", () => {
       await flushPromises();
 
       expect(component.get('[role="alert"]').text()).toBe(error);
+
       const checkboxes = component.findAll('[role="checkbox"]');
 
       expect(checkboxes.map((checkbox) => checkbox.attributes("aria-invalid"))).toStrictEqual(["true", "true"]);

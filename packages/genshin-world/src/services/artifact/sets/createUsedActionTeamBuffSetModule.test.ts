@@ -35,6 +35,7 @@ describe(createUsedActionTeamBuffSetModule, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     module.onKitEvent?.(event, createKitTestContext(wearer, { kitEffectState, party }), wearer);
+
     expect(
       getBuffs(kitEffectState.effects).map(({ amount, attribute, characterId, secondsRemaining }) => ({
         amount,
@@ -62,6 +63,7 @@ describe(createUsedActionTeamBuffSetModule, () => {
       createKitTestContext(wearer, { kitEffectState, party }),
       wearer,
     );
+
     expect(kitEffectState.effects).toStrictEqual([]);
   });
 });

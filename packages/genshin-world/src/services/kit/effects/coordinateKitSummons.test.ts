@@ -16,6 +16,7 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 describe(coordinateKitSummons, () => {
   test("sets a coordinating summon going as the character on the field starts a normal attack, and on nothing else", () => {
     expect.hasAssertions();
+
     const combatant = {
       ascension: 0,
       attributes: computeCharacterAttributes([]),

@@ -175,10 +175,14 @@ describe("achievementRouter", () => {
     await createSavedWebpage(caller, name);
 
     const updateAchievementCalls = userObjectCalls.filter(({ method }) => method === "updateAchievement");
+
     expect(updateAchievementCalls).toHaveLength(1);
+
     const updateAchievementCall = takeOne(updateAchievementCalls);
     const updatedAchievements = takeOne(updateAchievementCall.args) as UserAchievementInAchievementWithRelations[];
+
     expect(updatedAchievements).toHaveLength(1);
+
     const updatedAchievement = takeOne(updatedAchievements);
 
     expect(updateAchievementCall.userId).toBe(getMockSession().user.id);

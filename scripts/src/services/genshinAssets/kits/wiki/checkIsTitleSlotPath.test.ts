@@ -30,6 +30,7 @@ describe(checkIsTitleSlotPath, () => {
 
     const path = getSlotPath(title);
     assert.exists(path);
+
     expect(checkIsTitleSlotPath(path)).toBe(true);
   });
 });

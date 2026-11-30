@@ -23,6 +23,7 @@ describe(useRoomEmojiStore, () => {
   afterEach(() => {
     vi.useRealTimers();
   });
+
   const createRoomEmoji = (): RoomEmojiWithPresignedUrl => ({
     createdAt: new Date(0),
     deletedAt: null,

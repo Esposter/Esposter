@@ -43,6 +43,7 @@ describe("visualDesmosDisplayGraph", () => {
 
     expect(calculator.setExpressions).toHaveBeenCalledExactlyOnceWith([{ color: Colors.Black, latex: "y=x" }]);
     expect(expressions).toStrictEqual([{ latex: "y=x" }]);
+
     component.unmount();
   });
 
@@ -85,6 +86,7 @@ describe("visualDesmosDisplayGraph", () => {
 
     expect(component.text()).toContain("The drawing could not be loaded.");
     expect(consoleError).toHaveBeenCalledExactlyOnceWith(error);
+
     component.unmount();
   });
 });

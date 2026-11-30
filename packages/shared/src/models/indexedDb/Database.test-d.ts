@@ -71,6 +71,7 @@ describe("database type", () => {
     expect.hasAssertions();
 
     expectTypeOf(database.put("users", { id: 1, name: "a" })).toEqualTypeOf<Promise<number>>();
+
     // @ts-expect-error -- a message is not a user
     await database.put("users", { roomId: "a" });
   });
@@ -86,6 +87,7 @@ describe("database type", () => {
     expect.hasAssertions();
 
     expectTypeOf(database.transaction("users", "readwrite").objectStore("users").put).toBeFunction();
+
     // @ts-expect-error -- a readonly store cannot write
     database.transaction("users", "readonly").objectStore("users").put({ id: 1, name: "a" });
   });
@@ -105,6 +107,7 @@ describe("database type", () => {
     expect.hasAssertions();
 
     expectTypeOf(readIndex("users", "name")).toEqualTypeOf<DatabaseIndex<Schema, "users", "name">>();
+
     // @ts-expect-error -- an index of another store
     readIndex("messages", "name");
   });

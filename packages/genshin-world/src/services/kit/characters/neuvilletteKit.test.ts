@@ -41,6 +41,7 @@ const getPassiveBonusPairs = (ascension: number, healthShare: number): [Attribut
 describe(createNeuvilletteKitBehaviour, () => {
   test("reads the strikes', plunges' and Spiritbreath Thorn's multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...NEUVILLETTE_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       NEUVILLETTE_KIT.plungeCollision.talentMultiplier,
@@ -48,6 +49,7 @@ describe(createNeuvilletteKitBehaviour, () => {
       ...NEUVILLETTE_KIT.highPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
       ...NEUVILLETTE_KIT.elementalSkill.hits.map(({ talentMultiplier }) => talentMultiplier),
     ];
+
     expect(multipliers).toStrictEqual([0.545768, 0.462456, 0.723376, 0.568288, 1.136335, 1.419344, 0, 0.208]);
   });
 
@@ -127,6 +129,7 @@ describe("the burst's droplets", () => {
         ).length,
       );
     }
+
     // No droplet until the first tick at frame 95, then three to frame 134, five to frame 153 and six on the last frame
     expect(dropletCounts).toStrictEqual([
       ...Array.from({ length: 94 }, () => 0),
@@ -166,20 +169,27 @@ const countDroplets = (context: KitContext): number =>
 describe("constellation 4's droplet on a heal", () => {
   test("spawns a droplet when he is healed on the field, then waits 4 seconds before the next", () => {
     expect.hasAssertions();
+
     const combatant = createNeuvilletteCombatant(4);
     const context = createKitTestContext(combatant);
     const behaviour = createNeuvilletteKitBehaviour({ kit: NEUVILLETTE_KIT, readHits: () => [] });
     behaviour.onKitEvent?.(createHealEvent(), context, combatant);
+
     expect(countDroplets(context)).toBe(1);
+
     behaviour.onKitEvent?.(createHealEvent(), context, combatant);
+
     expect(countDroplets(context)).toBe(1);
+
     stepKitSeconds(context, 4.1);
     behaviour.onKitEvent?.(createHealEvent(), context, combatant);
+
     expect(countDroplets(context)).toBe(2);
   });
 
   test("spawns no droplet below constellation 4", () => {
     expect.hasAssertions();
+
     const combatant = createNeuvilletteCombatant(3);
     const context = createKitTestContext(combatant);
     createNeuvilletteKitBehaviour({ kit: NEUVILLETTE_KIT, readHits: () => [] }).onKitEvent?.(
@@ -187,11 +197,13 @@ describe("constellation 4's droplet on a heal", () => {
       context,
       combatant,
     );
+
     expect(countDroplets(context)).toBe(0);
   });
 
   test("spawns no droplet while another member is on the field", () => {
     expect.hasAssertions();
+
     const combatant = createNeuvilletteCombatant(4);
     const otherCombatant = { ...createNeuvilletteCombatant(0), characterId: YOIMIYA_CHARACTER_ID };
     const context = { ...createKitTestContext(combatant), activeCombatant: otherCombatant };
@@ -200,6 +212,7 @@ describe("constellation 4's droplet on a heal", () => {
       context,
       combatant,
     );
+
     expect(countDroplets(context)).toBe(0);
   });
 });

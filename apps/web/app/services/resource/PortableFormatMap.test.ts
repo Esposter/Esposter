@@ -38,6 +38,7 @@ describe("portableFormatMap", () => {
 
     return format.export;
   };
+
   beforeEach(async () => {
     vi.mocked(downloadFile).mockClear();
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
@@ -72,6 +73,7 @@ describe("portableFormatMap", () => {
 
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
+
     expect(alerts.value.map(({ text }) => text)).toStrictEqual([]);
     expect(readDownloads()).toStrictEqual([[`${TEST_LABEL}.html`, "<p>a</p>", "text/html"]]);
   });
@@ -87,6 +89,7 @@ describe("portableFormatMap", () => {
 
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
+
     expect(readDownloads()).toHaveLength(0);
     expect(alerts.value.map(({ text }) => text)).toStrictEqual(["mj-text is not allowed here"]);
   });
@@ -125,6 +128,7 @@ describe("portableFormatMap", () => {
 
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
+
     expect(readDownloads()).toHaveLength(0);
     expect(alerts.value.map(({ text }) => text)).toStrictEqual([
       "the email was refused",
@@ -154,6 +158,7 @@ describe("portableFormatMap", () => {
     await exportFormat("MJML source")();
 
     const source = takeOne(readDownloads())[1];
+
     expect(
       serializeMjml(
         renderMjmlDocument(parseEmail(source), emailRegistry, {

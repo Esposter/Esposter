@@ -10,6 +10,7 @@ describe(getSourceParameters, () => {
     const parameters = await getSourceParameters(BYTES);
 
     assert("data" in parameters);
+
     expect(parameters.data.buffer).not.toBe(BYTES.buffer);
   });
 });

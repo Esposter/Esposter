@@ -50,6 +50,7 @@ describe(fitInteractiveMap, () => {
 
   test("mondstadt reported first", async () => {
     expect.hasAssertions();
+
     vi.mocked(readInteractiveMapPoints).mockResolvedValue([
       ...mondstadtPoints,
       { area_id: 1, id: 5, label_id: anemoculusLabelId, x_pos: 50, y_pos: 50, z_level: 0 },
@@ -57,6 +58,7 @@ describe(fitInteractiveMap, () => {
     ]);
     vi.mocked(readSceneTransportPoints).mockResolvedValue(transportPoints);
     const report = await fitInteractiveMap();
+
     expect(report).toBe(
       [
         "4 of 4 statues and waypoints matched, residual 0 game units (bar 20)",
@@ -68,6 +70,7 @@ describe(fitInteractiveMap, () => {
 
   test("snezhnaya with no matched points", async () => {
     expect.hasAssertions();
+
     // Snezhnaya's statue stands far from every transport point, so the fit leaves it unmatched and its residual none
     vi.mocked(readInteractiveMapPoints).mockResolvedValue([
       ...mondstadtPoints,
@@ -75,6 +78,7 @@ describe(fitInteractiveMap, () => {
     ]);
     vi.mocked(readSceneTransportPoints).mockResolvedValue(transportPoints);
     const report = await fitInteractiveMap();
+
     expect(report).toBe(
       [
         "4 of 5 statues and waypoints matched, residual 0 game units (bar 20)",

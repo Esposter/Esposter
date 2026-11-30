@@ -8,6 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(damageKitTaunt, () => {
   test("takes each strike's damage from the taunt's health, never below none, and raises each strike once", () => {
     expect.hasAssertions();
+
     const outbox: KitEvent[] = [];
     const taunt = createKitTaunt(100, 5);
     damageKitTaunt(outbox, taunt, 30);

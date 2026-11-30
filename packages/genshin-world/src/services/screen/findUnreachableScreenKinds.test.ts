@@ -19,6 +19,7 @@ describe("findUnreachableScreenKinds", () => {
 
   test("a screen kind whose claimed opener does not hold is unreachable", () => {
     expect.hasAssertions();
+
     const claimedScreenKindOpenerMap = { ...ScreenKindOpenerMap, [ScreenKind.Chat]: ScreenKindOpener.PaimonMenu };
 
     expect(

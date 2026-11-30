@@ -29,7 +29,9 @@ describe(getTalkScreenKind, () => {
 
   test("talking to a vendor opens their shop", () => {
     expect.hasAssertions();
+
     const VENDOR: Resident = { areaId: "areaId", id: "vendorId", nameTextId: "nameTextId", talkId: "vendorTalkId" };
+
     expect(getTalkScreenKind("vendorTalkId", [VENDOR], { vendorId: 1 })).toBe(ScreenKind.Shop);
   });
 
@@ -45,7 +47,9 @@ describe(getTalkScreenKind, () => {
     ["7086", 1137],
   ])("talking to the Fishing Association member %s opens shop %i", (id, shopId) => {
     expect.hasAssertions();
+
     const member: Resident = { areaId: "areaId", id, nameTextId: "nameTextId", talkId: "fishingTalkId" };
+
     expect(getTalkScreenKind("fishingTalkId", [member])).toBe(ScreenKind.Shop);
     expect(getTalkVendorShopId("fishingTalkId", [member])).toBe(shopId);
   });

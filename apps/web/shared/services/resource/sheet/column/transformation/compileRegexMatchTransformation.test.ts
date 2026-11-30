@@ -66,7 +66,9 @@ describe(compileRegexMatchTransformation, () => {
 
   test("a nested quantifier does not stall a cell read", () => {
     expect.hasAssertions();
+
     const stalled = timeRegexMatch({ ...baseTransformation, pattern: "^(a+)+$" }, `${"a".repeat(22)}!`);
+
     expect(stalled.match).toBeNull();
     expect(stalled.elapsed).toBeLessThan(STALL_BUDGET_MS);
     expect(readRegexMatch({ ...baseTransformation, pattern: "^(a+)+$" }, `${"a".repeat(100_000)}!`)).toBeNull();

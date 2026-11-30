@@ -98,12 +98,14 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited line that evaluates to the value gives a Gcsim candidate with that file and line", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "frames.waterBallInterval": { file: "asc.go", line: 4, source: KitSource.Gcsim, value: 90 },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "frames.waterBallInterval",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/asc.go`, line: 4, source: KitSource.Gcsim },
@@ -114,12 +116,14 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited durability line gives the gauge in units of U, gcsim's durability over 25", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.storm.gauge": { file: "durability.go", line: 5, source: KitSource.Gcsim, value: 2 },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "hits.storm.gauge",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/durability.go`, line: 5, source: KitSource.Gcsim },
@@ -130,6 +134,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited line that does not give the value gives its first value, which compare names as DiffersFromSource", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "frames.waterBallInterval": { file: "asc.go", line: 4, source: KitSource.Gcsim, value: 100 },
     };
@@ -137,6 +142,7 @@ describe("readGcsimCitedCandidates", () => {
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
         "frames.waterBallInterval",
       ) ?? [];
+
     expect(candidates.map(({ value }) => value)).toStrictEqual([90]);
     expect(classifyKitValue(100, candidates, [], false, {})).toStrictEqual({
       cause: KitProvisionalCause.DiffersFromSource,
@@ -146,12 +152,14 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited line inside a loop whose array matches the loop's values gives that array as its candidate", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "frames.blossomHitmarks": { file: "loop.go", line: 5, source: KitSource.Gcsim, value: [10, 15, 20] },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "frames.blossomHitmarks",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/loop.go`, line: 5, source: KitSource.Gcsim },
@@ -162,18 +170,21 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited scalar inside a loop gives the loop's value equal to it, not the loop's array", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "frames.blossomHitmark": { file: "loop.go", line: 5, source: KitSource.Gcsim, value: 15 },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "frames.blossomHitmark",
     );
+
     expect(candidates?.map(({ value }) => value)).toStrictEqual([15]);
     expect(classifyKitValue(15, candidates ?? [], [], false, {})).toBeUndefined();
   });
 
   test("a cited array the loop does not give reads as DiffersFromSource, with the loop's own array as the difference", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "frames.blossomHitmarks": { file: "loop.go", line: 5, source: KitSource.Gcsim, value: [10, 15, 21] },
     };
@@ -181,6 +192,7 @@ describe("readGcsimCitedCandidates", () => {
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
         "frames.blossomHitmarks",
       ) ?? [];
+
     expect(candidates.map(({ value }) => value)).toStrictEqual([[10, 15, 20]]);
     expect(classifyKitValue([10, 15, 21], candidates, [], false, {})).toStrictEqual({
       cause: KitProvisionalCause.DiffersFromSource,
@@ -190,6 +202,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited area whose constructor's radius and fan angle equal the object's gives the cited area", () => {
     expect.hasAssertions();
+
     const angle = 2.0943951023931953;
     const overlay: KitOverlay = {
       "burst.hits.0.area": {
@@ -202,6 +215,7 @@ describe("readGcsimCitedCandidates", () => {
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "burst.hits.0.area",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/area.go`, line: 4, source: KitSource.Gcsim },
@@ -212,6 +226,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited area whose radius the constructor does not give reads as DiffersFromSource, with the constructor's area", () => {
     expect.hasAssertions();
+
     const angle = 2.0943951023931953;
     const overlay: KitOverlay = {
       "burst.hits.0.area": {
@@ -224,6 +239,7 @@ describe("readGcsimCitedCandidates", () => {
     const candidates =
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get("burst.hits.0.area") ??
       [];
+
     expect(candidates.map(({ value }) => value)).toStrictEqual([{ angle, height: 2, radius: 8 }]);
     expect(classifyKitValue({ angle, height: 2, radius: 9 }, candidates, [], false, {})).toStrictEqual({
       cause: KitProvisionalCause.DiffersFromSource,
@@ -233,12 +249,14 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited line inside a queued block gives its value plus the block's delay", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.burst.hitmarkFrames": { file: "queue.go", line: 5, source: KitSource.Gcsim, value: 145 },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "hits.burst.hitmarkFrames",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/queue.go`, line: 5, source: KitSource.Gcsim },
@@ -249,6 +267,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited hitmark the queued block does not give reads as DiffersFromSource, with the block's own hitmark", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.burst.hitmarkFrames": { file: "queue.go", line: 5, source: KitSource.Gcsim, value: 150 },
     };
@@ -256,6 +275,7 @@ describe("readGcsimCitedCandidates", () => {
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
         "hits.burst.hitmarkFrames",
       ) ?? [];
+
     expect(candidates.map(({ value }) => value)).toStrictEqual([145]);
     expect(classifyKitValue(150, candidates, [], false, {})).toStrictEqual({
       cause: KitProvisionalCause.DiffersFromSource,
@@ -265,9 +285,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited duration inside a queued block is cited as written, without the block's delay", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "frames.burstDuration": { file: "queue.go", line: 5, source: KitSource.Gcsim, value: 70 },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("frames.burstDuration")
@@ -277,22 +299,26 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited run of hits matches the loop's element at each hit's index", () => {
     expect.hasAssertions();
+
     const overlay = expandKitOverlay<KitOverlayEntry>({
       "hits.blossom.0-2.poiseDamage": { file: "loop.go", line: 5, source: KitSource.Gcsim, value: [10, 15, 20] },
     });
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP);
+
     expect(candidates.get("hits.blossom.1.poiseDamage")?.map(({ value }) => value)).toStrictEqual([15]);
     expect(candidates.get("hits.blossom.2.poiseDamage")?.map(({ value }) => value)).toStrictEqual([20]);
   });
 
   test("a cited run of hits whose element a hit does not give reads as DiffersFromSource for that hit", () => {
     expect.hasAssertions();
+
     const overlay = expandKitOverlay<KitOverlayEntry>({
       "hits.blossom.0-2.poiseDamage": { file: "loop.go", line: 5, source: KitSource.Gcsim, value: [10, 15, 21] },
     });
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "hits.blossom.2.poiseDamage",
     );
+
     expect(classifyKitValue(21, candidates ?? [], [], false, {})).toStrictEqual({
       cause: KitProvisionalCause.DiffersFromSource,
       value: 21,
@@ -301,9 +327,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited run of hits inside a loop's call spread over lines matches the loop's element at each hit's index", () => {
     expect.hasAssertions();
+
     const overlay = expandKitOverlay<KitOverlayEntry>({
       "hits.blossom.0-2.poiseDamage": { file: "multiline.go", line: 6, source: KitSource.Gcsim, value: [10, 15, 20] },
     });
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.blossom.1.poiseDamage")
@@ -313,12 +341,14 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited struct field's element gives the element its gcsim name maps to, with that line", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.burst.element": { file: "fields.go", line: 5, source: KitSource.Gcsim, value: Element.Cryo },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "hits.burst.element",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/fields.go`, line: 5, source: KitSource.Gcsim },
@@ -329,6 +359,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited assignment's internal cooldown tag gives the tag its gcsim name maps to", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.burst.internalCooldownTag": {
         file: "fields.go",
@@ -337,6 +368,7 @@ describe("readGcsimCitedCandidates", () => {
         value: InternalCooldownTag.NormalAttack,
       },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.burst.internalCooldownTag")
@@ -346,9 +378,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited struct field's attack tag gives the kit's attack tag its gcsim name maps to", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.burst.attackTag": { file: "fields.go", line: 7, source: KitSource.Gcsim, value: AttackTag.ElementalBurst },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.burst.attackTag")
@@ -358,9 +392,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited UseDef gives the Defense scaling attribute, the stat the hit scales by", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.burst.scalingAttribute": { file: "fields.go", line: 6, source: KitSource.Gcsim, value: Attribute.Defense },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.burst.scalingAttribute")
@@ -370,9 +406,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited line naming attributes.NoElement writes no candidate, as a hit of no element has no element", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.burst.element": { file: "fields.go", line: 10, source: KitSource.Gcsim, value: Element.Cryo },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get("hits.burst.element"),
     ).toBeUndefined();
@@ -380,6 +418,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited circle centred on a field of its character is priced as a circle round the body", () => {
     expect.hasAssertions();
+
     const angle = 2 * Math.PI;
     const overlay: KitOverlay = {
       "hits.stormeyeTicks.0.area": {
@@ -389,6 +428,7 @@ describe("readGcsimCitedCandidates", () => {
         value: { angle, height: 2, radius: 4 },
       },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.stormeyeTicks.0.area")
@@ -398,6 +438,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited circle centred on the player's position through a local adds its forward offset to its radius", () => {
     expect.hasAssertions();
+
     const angle = 2 * Math.PI;
     const overlay: KitOverlay = {
       "burst.hits.1.area": {
@@ -407,6 +448,7 @@ describe("readGcsimCitedCandidates", () => {
         value: { angle, height: 2, radius: 9 },
       },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("burst.hits.1.area")
@@ -416,6 +458,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited circle centred on a local the code computes is priced as a circle round the body, as the mechanical path prices a place", () => {
     expect.hasAssertions();
+
     const angle = 2 * Math.PI;
     const overlay: KitOverlay = {
       "hits.pressStele.0.area": {
@@ -425,6 +468,7 @@ describe("readGcsimCitedCandidates", () => {
         value: { angle, height: 2, radius: 2 },
       },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.pressStele.0.area")
@@ -434,6 +478,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited circle centred on the player's position with its .Pos() gives its own radius", () => {
     expect.hasAssertions();
+
     const angle = 2 * Math.PI;
     const overlay: KitOverlay = {
       "hits.frostfallStorm.area": {
@@ -443,6 +488,7 @@ describe("readGcsimCitedCandidates", () => {
         value: { angle, height: 2, radius: 6 },
       },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.frostfallStorm.area")
@@ -452,6 +498,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited circle centred on the primary target gives the reach of its action's targeting area, as the mechanical path does", () => {
     expect.hasAssertions();
+
     // The reach of a skill's and a strike's targeting area, each with a radius of 3 on the target
     const skillArea = { angle: 2 * Math.PI, height: 2, radius: 18 };
     const strikeArea = { angle: 2 * Math.PI, height: 2, radius: 8 };
@@ -460,12 +507,14 @@ describe("readGcsimCitedCandidates", () => {
       "normalAttacks.0.hits.0.area": { file: "target.go", line: 4, source: KitSource.Gcsim, value: strikeArea },
     };
     const candidateMap = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP);
+
     expect(candidateMap.get("hits.riptideSlash.area")?.map(({ value }) => value)).toStrictEqual([skillArea]);
     expect(candidateMap.get("normalAttacks.0.hits.0.area")?.map(({ value }) => value)).toStrictEqual([strikeArea]);
   });
 
   test("a cited hit whose multiplier is in the normal attack's group gives the strikes' targeting area", () => {
     expect.hasAssertions();
+
     const strikeArea = { angle: 2 * Math.PI, height: 2, radius: 8 };
     const overlay: KitOverlay = {
       "hits.riptideSlash.area": { file: "target.go", line: 4, source: KitSource.Gcsim, value: strikeArea },
@@ -474,6 +523,7 @@ describe("readGcsimCitedCandidates", () => {
         value: { index: 0, proudSkillGroupId: TALENT_GROUP_ID_MAP[CombatTalent.NormalAttack] },
       },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.riptideSlash.area")
@@ -483,10 +533,12 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited charged attack variant gives the strikes' targeting area", () => {
     expect.hasAssertions();
+
     const strikeArea = { angle: 2 * Math.PI, height: 2, radius: 8 };
     const overlay: KitOverlay = {
       "chargedAttackVariant.hits.0.area": { file: "target.go", line: 4, source: KitSource.Gcsim, value: strikeArea },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("chargedAttackVariant.hits.0.area")
@@ -496,11 +548,13 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited box centred on the player is priced as the circle to its far corner, as createBoxReach gives", () => {
     expect.hasAssertions();
+
     // The circle to the far corner of a box sixteen wide and six long, offset by one: the hypotenuse of five and eight
     const boxArea = { angle: 2 * Math.PI, height: 2, radius: 9.433981132056603 };
     const overlay: KitOverlay = {
       "burst.hits.0.area": { file: "box.go", line: 4, source: KitSource.Gcsim, value: boxArea },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("burst.hits.0.area")
@@ -510,6 +564,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited line of Klee's burst gives the circle of its radius round the player", () => {
     expect.hasAssertions();
+
     const angle = 2 * Math.PI;
     const overlay: KitOverlay = {
       "hits.sparklyExplosion.area": {
@@ -519,6 +574,7 @@ describe("readGcsimCitedCandidates", () => {
         value: { angle, height: 2, radius: 5 },
       },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.sparklyExplosion.area")
@@ -528,6 +584,7 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited line of Qiqi's skill gives the circle of its radius round the player", () => {
     expect.hasAssertions();
+
     const angle = 2 * Math.PI;
     const overlay: KitOverlay = {
       "hits.herald.0.area": {
@@ -537,6 +594,7 @@ describe("readGcsimCitedCandidates", () => {
         value: { angle, height: 2, radius: 2.5 },
       },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.herald.0.area")
@@ -546,9 +604,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited run of hits whose expression names a constant gives the expression's value at each hit's index", () => {
     expect.hasAssertions();
+
     const overlay = expandKitOverlay<KitOverlayEntry>({
       "hits.blossom.0-2.poiseDamage": { file: "run.go", line: 5, source: KitSource.Gcsim, value: [100, 124, 148] },
     });
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.blossom.2.poiseDamage")
@@ -558,9 +618,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited assignment naming the loop's index and a constant gives their sum at each hit's index", () => {
     expect.hasAssertions();
+
     const overlay = expandKitOverlay<KitOverlayEntry>({
       "hits.blossom.0-2.poiseDamage": { file: "progress.go", line: 5, source: KitSource.Gcsim, value: [20, 21, 22] },
     });
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.blossom.1.poiseDamage")
@@ -570,10 +632,12 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited assignment of the action's own frame plus a constant gives the sum with the frame at zero", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = { "frames.icd": { file: "icd.go", line: 4, source: KitSource.Gcsim, value: 60 } };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "frames.icd",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/icd.go`, line: 4, source: KitSource.Gcsim },
@@ -584,12 +648,14 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited hitmark on a queue call's line gives the hitmark that call reads, with its block's delay", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "burst.hits.0.hitmarkFrames": { file: "queued.go", line: 5, source: KitSource.Gcsim, value: 50 },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "burst.hits.0.hitmarkFrames",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/queued.go`, line: 5, source: KitSource.Gcsim },
@@ -600,9 +666,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited hitmark on a named hit's line gives the line's own value, not the delay of the tasks around it", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.x.hitmarkFrames": { file: "named.go", line: 5, source: KitSource.Gcsim, value: 2 },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.x.hitmarkFrames")
@@ -612,9 +680,11 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited hitmark on a line of a multi-line queue call gives the queued hitmark of that call", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.x.hitmarkFrames": { file: "queueAttackMultiline.go", line: 7, source: KitSource.Gcsim, value: 115 },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.x.hitmarkFrames")
@@ -624,20 +694,24 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited hitmark on a named hit's or an action's hit line that is the queued hitmark gives that hitmark", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.x.hitmarkFrames": { file: "named.go", line: 5, source: KitSource.Gcsim, value: 115 },
       "skill.hits.0.hitmarkFrames": { file: "named.go", line: 5, source: KitSource.Gcsim, value: 115 },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP);
+
     expect(candidates.get("hits.x.hitmarkFrames")?.map(({ value }) => value)).toStrictEqual([115]);
     expect(candidates.get("skill.hits.0.hitmarkFrames")?.map(({ value }) => value)).toStrictEqual([115]);
   });
 
   test("a cited hitmark on a named hit's queue call that neither value equals gives the queued hitmark first", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "hits.x.hitmarkFrames": { file: "named.go", line: 5, source: KitSource.Gcsim, value: 999 },
     };
+
     expect(
       readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP)
         .get("hits.x.hitmarkFrames")
@@ -647,12 +721,14 @@ describe("readGcsimCitedCandidates", () => {
 
   test("a cited seconds field gives its frames over the frame rate, as the only candidate at its path", () => {
     expect.hasAssertions();
+
     const overlay: KitOverlay = {
       "skillChain.windowSeconds": { file: "status.go", line: 4, source: KitSource.Gcsim, value: 320 / 60 },
     };
     const candidates = readGcsimCitedCandidates(overlay, createGcsimDirectory(), gcsim, TALENT_GROUP_ID_MAP).get(
       "skillChain.windowSeconds",
     );
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: `${GCSIM_CHARACTERS_PATH}/${FOLDER}/status.go`, line: 4, source: KitSource.Gcsim },

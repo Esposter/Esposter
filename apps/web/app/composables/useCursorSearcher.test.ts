@@ -64,7 +64,9 @@ describe(useCursorSearcher, () => {
     await mountSearcher(query);
     searcher.searchQuery.value = "a";
     await flushPromises();
+
     await expect(searcher.readMoreSearchedItems(noop)).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
+
     // The throttle holds the new search until its window closes, which is the same instant the retry's backoff runs out
     searcher.searchQuery.value = "b";
     await flushPromises();

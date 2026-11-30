@@ -33,6 +33,7 @@ const createDeleteEntry = (index: number): Entry =>
   getHeldRowEntry(table, [String(index)], (row) => ({ ...row, deletedAt: epoch }));
 const deleteEntries = [0, 1, 2].map((index) => createDeleteEntry(index));
 const readRowCount = (view: { readonly value: readonly unknown[] }) => view.value.length;
+
 beforeEach(() => {
   heldWrite = Promise.withResolvers<WriteResponse>();
 });

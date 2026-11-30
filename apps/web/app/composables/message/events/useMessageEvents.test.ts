@@ -78,6 +78,7 @@ describe(useMessageEvents, () => {
     await flushPromises();
 
     expect(getSlice(roomId).items.value.map(({ id }) => id)).toStrictEqual([messageId]);
+
     onFrame?.(
       JSON.stringify({
         data: { ...createRoomMessage({ id: messageId }), deletedAt: new Date(0) },

@@ -69,8 +69,10 @@ describe("pageBuilderCanvasTextToolbar", () => {
       .get('[role="dialog"][aria-label="Link"]')
       .element.dispatchEvent(Object.assign(new Event("toggle"), { newState: "open" }));
     await flushPromises();
+
     // The field opens on the address the words already link to, so clearing it is an edit of that link
     expect(component.get<HTMLInputElement>("input").element.value).toBe("https://example.com");
+
     await component.get("input").setValue("");
     await component.get("form").trigger("submit");
     await flushPromises();

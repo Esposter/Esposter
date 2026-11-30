@@ -28,6 +28,7 @@ import { describe, expect, test } from "vitest";
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
+
 describe(createHeartOfTheFurnaceSetModule, () => {
   const WEARER_KIT = getPassiveKit(KIT, [
     createHeartOfTheFurnaceSetModule(getArtifactSetBonus(statTables, HEART_OF_THE_FURNACE_ARTIFACT_SET_ID, 4)),
@@ -71,12 +72,15 @@ describe(createHeartOfTheFurnaceSetModule, () => {
       const { context, trigger, wearer } = createTeam([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
 
       trigger(wearer, [reactionType]);
+
       expect(getBuffAmounts(context.kitEffectState, Attribute.AttackPercent)).toStrictEqual([expect.closeTo(0.12)]);
 
       stepKitSeconds(context, 11);
+
       expect(getBuffAmounts(context.kitEffectState, Attribute.AttackPercent)).toStrictEqual([expect.closeTo(0.12)]);
 
       stepKitSeconds(context, 1);
+
       expect(getBuffAmounts(context.kitEffectState, Attribute.AttackPercent)).toStrictEqual([]);
     },
   );
@@ -98,9 +102,11 @@ describe(createHeartOfTheFurnaceSetModule, () => {
       expect(reactionDamageBonus(other, TransformativeReactionType.Overloaded)).toBe(0);
 
       stepKitSeconds(context, 11);
+
       expect(reactionDamageBonus(other, reactionType)).toBeCloseTo(0.5);
 
       stepKitSeconds(context, 1);
+
       expect(reactionDamageBonus(other, reactionType)).toBe(0);
     },
   );
@@ -144,6 +150,7 @@ describe(createHeartOfTheFurnaceSetModule, () => {
     expect(reactionDamageBonus(wearer, StellarReactionType.StellarSwirl)).toBeCloseTo(0.5);
 
     stepKitSeconds(context, 1);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.AttackPercent)).toStrictEqual([]);
   });
 
@@ -175,12 +182,15 @@ describe(createHeartOfTheFurnaceSetModule, () => {
     trigger(secondWearer, [StellarReactionType.StellarSwirl]);
 
     stepKitSeconds(context, 6);
+
     expect(reactionDamageBonus(other, StellarReactionType.StellarSwirl)).toBeCloseTo(0.5);
 
     stepKitSeconds(context, 5);
+
     expect(reactionDamageBonus(other, StellarReactionType.StellarSwirl)).toBeCloseTo(0.5);
 
     stepKitSeconds(context, 1);
+
     expect(reactionDamageBonus(other, StellarReactionType.StellarSwirl)).toBe(0);
   });
 });

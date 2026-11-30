@@ -8,6 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(resonateRegion, () => {
   test("the first resonance starts the region at level one, and keeps the Oculi it holds for an offer", () => {
     expect.hasAssertions();
+
     const progress: OfferingProgress<StatueLevel> = { heldCounts: { [OCULUS_ITEM_ID]: 1 }, level: 0, levels: LEVELS };
 
     expect(resonateRegion(progress)).toStrictEqual({ heldCounts: { [OCULUS_ITEM_ID]: 1 }, level: 1, levels: LEVELS });
@@ -15,6 +16,7 @@ describe(resonateRegion, () => {
 
   test("a second resonance changes nothing", () => {
     expect.hasAssertions();
+
     const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 1, levels: LEVELS };
 
     expect(resonateRegion(progress)).toStrictEqual(progress);

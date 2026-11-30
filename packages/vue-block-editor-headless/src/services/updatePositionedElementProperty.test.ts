@@ -136,6 +136,7 @@ describe(updatePositionedElementProperty, () => {
     expect(
       updatePositionedElementProperty(strokeDocument, 0, { property: "dashPattern", value: DashPattern.Dashed }),
     ).toStrictEqual([]);
+
     const editedDocument = applyPositionedEdit(
       strokeDocument,
       updatePositionedElementProperty(strokeDocument, 0, { property: "color", value: "#ff0000" }),

@@ -26,6 +26,7 @@ func (c *char) attack() {
     expect.hasAssertions();
 
     const aliasMap = readGoAliases(tokens);
+
     expect(aliasMap.get("mult")?.map(({ rootName }) => rootName)).toStrictEqual(["attack", "skillAttack"]);
     expect(resolveGoAlias(aliasMap, "mult", usePosition(2))).toBe("attack");
     expect(resolveGoAlias(aliasMap, "mult", usePosition(4))).toBe("skillAttack");
@@ -35,6 +36,7 @@ func (c *char) attack() {
     expect.hasAssertions();
 
     const aliasMap = readGoAliases(tokens);
+
     expect(resolveGoAlias(aliasMap, "mult")).toBe("skillAttack");
     expect(resolveGoAlias(aliasMap, "attack")).toBe("attack");
     expect(resolveGoAlias(aliasMap, undefined)).toBeUndefined();
@@ -53,6 +55,7 @@ func (c *char) burst() {
     const bareTokens = tokenizeGo(bareSource);
     const aliasMap = readGoAliases(bareTokens);
     const multPosition = bareTokens.findIndex(({ text }) => text === "Mult") + 2;
+
     expect(resolveGoAlias(aliasMap, "mult", multPosition)).toBe("burstWhiteInitial");
   });
 });

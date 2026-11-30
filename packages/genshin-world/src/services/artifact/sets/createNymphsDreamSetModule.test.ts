@@ -49,24 +49,28 @@ describe(createNymphsDreamSetModule, () => {
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
     hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
+
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.07),
       hydro: expect.closeTo(0.04),
     });
 
     hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
+
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.16),
       hydro: expect.closeTo(0.09),
     });
 
     hitKitEnemy(enemy, wearer, AttackTag.ElementalBurst, context);
+
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.25),
       hydro: expect.closeTo(0.15),
     });
 
     hitKitEnemy(enemy, wearer, AttackTag.ChargedAttack, context);
+
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       attack: expect.closeTo(0.25),
       hydro: expect.closeTo(0.15),
@@ -83,12 +87,15 @@ describe(createNymphsDreamSetModule, () => {
     hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
     stepKitSeconds(context, 4);
     hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
+
     expect(getBonuses(wearer, kitEffectState).attack).toBeCloseTo(0.07);
 
     stepKitSeconds(context, 4.1);
+
     expect(getBonuses(wearer, kitEffectState).attack).toBeCloseTo(0.07);
 
     stepKitSeconds(context, 4);
+
     expect(getBonuses(wearer, kitEffectState).attack).toBe(0);
   });
 
@@ -103,6 +110,7 @@ describe(createNymphsDreamSetModule, () => {
     });
 
     hitKitEnemy(enemy, wearer, AttackTag.NormalAttack, context);
+
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({ attack: 0, hydro: 0 });
   });
 
@@ -117,6 +125,7 @@ describe(createNymphsDreamSetModule, () => {
     });
 
     hitKitEnemy(enemy, { ...wearer, characterId: OTHER_CHARACTER_ID }, AttackTag.NormalAttack, context);
+
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({ attack: 0, hydro: 0 });
   });
 });

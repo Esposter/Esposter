@@ -62,6 +62,7 @@ describe("pdfViewerToolbar", () => {
   beforeEach(() => {
     setActivePinia(createPinia());
   });
+
   afterEach(() => {
     vi.restoreAllMocks();
   });

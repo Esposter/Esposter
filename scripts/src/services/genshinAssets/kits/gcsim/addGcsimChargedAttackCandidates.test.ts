@@ -111,6 +111,7 @@ describe(addGcsimChargedAttackCandidates, () => {
     addGcsimChargedAttackVariantCandidates(createGcsimKitCandidateWriter(candidateMap, gcsim, tables), gcsim);
 
     const valuesAt = (path: string) => candidateMap.get(path)?.map(({ value }) => value);
+
     expect(valuesAt("chargedAttackVariant.hits.length")).toStrictEqual([1]);
     expect(valuesAt("chargedAttackVariant.animationFrames")).toStrictEqual([33]);
     expect(valuesAt("chargedAttackVariant.hits.0.hitmarkFrames")).toStrictEqual([25]);
@@ -122,6 +123,7 @@ describe(addGcsimChargedAttackCandidates, () => {
 
   test("a charged attack with no hitmark constant takes no queue call the variant claims, even where its own call has no delay", () => {
     expect.hasAssertions();
+
     const fallbackGcsim: GcsimCharacter = {
       ...gcsim,
       constantMap: new Map([...gcsim.constantMap].filter(([name]) => name !== "chargeHitmarks")),
@@ -144,6 +146,7 @@ describe(addGcsimChargedAttackCandidates, () => {
     );
 
     const valuesAt = (path: string) => candidateMap.get(path)?.map(({ value }) => value);
+
     expect(valuesAt("chargedAttack.hits.length")).toBeUndefined();
     expect(valuesAt("chargedAttackVariant.hits.0.hitmarkFrames")).toStrictEqual([25]);
   });

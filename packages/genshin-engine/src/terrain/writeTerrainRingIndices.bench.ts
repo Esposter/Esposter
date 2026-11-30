@@ -14,6 +14,7 @@ const fineVertexCount = (FINE_CELLS_PER_SIDE + 1) ** 2;
 // A ring's drawn tiles, by their ordinals in the ring
 const createDrawnOrdinals = (drawnCount: number): number[] =>
   Array.from({ length: drawnCount }, (_value, ordinal) => ordinal);
+
 // One test per drawn count, the grids compared within it. The index is built per call, since each call writes into it
 describe(writeTerrainRingIndices, () => {
   test.for(BENCH_DRAWN_COUNTS)("%i drawn tiles", async (drawnCount, { bench }) => {

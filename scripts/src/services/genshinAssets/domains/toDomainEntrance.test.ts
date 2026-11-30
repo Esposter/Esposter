@@ -29,6 +29,7 @@ describe(toDomainEntrance, () => {
       tranPos: { x: 150, y: 30, z: 300 },
       tranRot: { y: 90 },
     };
+
     expect(toDomainEntrance(createEntry({}), point, ORIGIN)).toStrictEqual({
       domainKind: DomainKind.Blessing,
       entryId: 1,
@@ -51,6 +52,7 @@ describe(toDomainEntrance, () => {
       tranPos: { x: 150, y: 30, z: 300 },
       tranRot: { y: 90 },
     };
+
     expect(toDomainEntrance(createEntry({ id: 1006, type: "DUNGEON_ENTRY_TYPE_TRIAL" }), point, ORIGIN)).toStrictEqual({
       domainKind: DomainKind.Trounce,
       entryId: 1006,
@@ -73,6 +75,7 @@ describe(toDomainEntrance, () => {
       tranPos: { y: 30, z: 300 },
       tranRot: { y: 60 },
     };
+
     expect(toDomainEntrance(createEntry({ type: "DUNGEN_ENTRY_TYPE_WEAPON_PROMOTE" }), point, ORIGIN)).toStrictEqual({
       domainKind: DomainKind.Forgery,
       entryId: 1,
@@ -94,6 +97,7 @@ describe(toDomainEntrance, () => {
       titleTextID: GameTextKey.DomainEntrance24,
       tranPos: { x: 150, y: 30, z: 300 },
     };
+
     expect(toDomainEntrance(createEntry({}), point, ORIGIN)?.rotation).toBe(0);
   });
 
@@ -105,6 +109,7 @@ describe(toDomainEntrance, () => {
       titleTextID: GameTextKey.DomainEntrance24,
       tranPos: { x: 150, y: 30, z: 300 },
     };
+
     expect(toDomainEntrance(createEntry({ type: "DUNGEON_ENTRY_TYPE_NORMAL" }), point, ORIGIN)).toBeUndefined();
   });
 

@@ -100,6 +100,7 @@ describe(createCandaceKitBehaviour, () => {
 
   test("reads the strikes', charged attack's and plunges' multipliers from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...CANDACE_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       takeOne(CANDACE_KIT.chargedAttack.hits).talentMultiplier,
@@ -131,6 +132,7 @@ describe(createCandaceKitBehaviour, () => {
 
   test("a tap's shield is her shield share of Max HP and its flat HP, and lasts until the tap's hit at 16 frames", () => {
     expect.hasAssertions();
+
     const shield = castKitAction(CANDACE_KIT.elementalSkill, createCandaceCombatant()).effects.find(
       (effect): effect is KitShield => effect.kind === "shield",
     );
@@ -143,6 +145,7 @@ describe(createCandaceKitBehaviour, () => {
 
   test("a charged hold is held for 0.5 seconds, cools for nine, and its shield lasts until its hit at 91 frames", () => {
     expect.hasAssertions();
+
     const [hold] = CANDACE_KIT.elementalSkillHolds ?? [];
     const shield = castKitAction(hold?.action ?? CANDACE_KIT.elementalSkill, createCandaceCombatant()).effects.find(
       (effect): effect is KitShield => effect.kind === "shield",
@@ -166,6 +169,7 @@ describe(createCandaceKitBehaviour, () => {
 
   test("the Prayer's tick infuses the party member on the field with Hydro only if it wields a sword, claymore or polearm", () => {
     expect.hasAssertions();
+
     const combatant = createCandaceCombatant();
     const swordMember = createCombatant(KUKI_CHARACTER_ID, WeaponType.Sword);
     const bowMember = createCombatant(KUKI_CHARACTER_ID + 1, WeaponType.Bow);
@@ -189,6 +193,7 @@ describe(createCandaceKitBehaviour, () => {
 
   test("each swap while the Prayer stands sets a wave off round the body, three at most, and infuses the one coming on", () => {
     expect.hasAssertions();
+
     const combatant = createCandaceCombatant();
     const swordMember = createCombatant(KUKI_CHARACTER_ID, WeaponType.Sword);
     const kitEffectState = castKitAction(CANDACE_KIT.elementalBurst, combatant);
@@ -206,6 +211,7 @@ describe(createCandaceKitBehaviour, () => {
 
   test("constellation 6 sets off a wave on a party member's elemental normal attack, and no second while its cooldown runs", () => {
     expect.hasAssertions();
+
     const combatant = createCandaceCombatant(6);
     const swordMember = createCombatant(KUKI_CHARACTER_ID, WeaponType.Sword);
     const kitEffectState = castKitAction(CANDACE_KIT.elementalBurst, combatant);
@@ -275,6 +281,7 @@ describe(createCandaceKitBehaviour, () => {
     expect.hasAssertions();
 
     const action = releaseHeldSkill(0, () => strikeOn(CANDACE_CHARACTER_ID));
+
     expect(action).toBeDefined();
     expect(action).not.toBe(CHARGED_ACTION);
   });
@@ -283,6 +290,7 @@ describe(createCandaceKitBehaviour, () => {
     expect.hasAssertions();
 
     const action = releaseHeldSkill(1, () => strikeOn(KUKI_CHARACTER_ID));
+
     expect(action).toBeDefined();
     expect(action).not.toBe(CHARGED_ACTION);
   });

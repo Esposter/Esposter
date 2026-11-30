@@ -38,6 +38,7 @@ describe(planRealtimeKitProvision, () => {
     expect.hasAssertions();
 
     const [missingPreset] = desired.presets;
+
     expect(planRealtimeKitProvision(desired, { ...provisioned, presets: provisioned.presets.slice(1) })).toStrictEqual([
       { kind: "createPreset", preset: missingPreset },
     ]);

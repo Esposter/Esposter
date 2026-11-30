@@ -25,6 +25,7 @@ describe(createWandererKitBehaviour, () => {
 
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...WANDERER_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       WANDERER_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -33,6 +34,7 @@ describe(createWandererKitBehaviour, () => {
       WANDERER_KIT.highPlunge.hits[0]?.talentMultiplier,
       WANDERER_KIT.elementalSkill.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.68714, 0.65016, 0.47644, 0.47644, 1.3208, 0.568288, 1.136335, 1.419344, 0.952,
     ]);
@@ -55,9 +57,11 @@ describe(createWandererKitBehaviour, () => {
 
   test("hanega: Song of the Wind sets Windfavored for ten seconds, whose strikes take the skill's bonus", () => {
     expect.hasAssertions();
+
     const stance = castKitAction(WANDERER_KIT.elementalSkill, createWandererCombatant()).effects.find(
       (effect): effect is KitStance => effect.kind === "stance",
     );
+
     expect({
       firstStrikeMultiplier: stance?.combatant.kit.normalAttacks[0]?.hits[0]?.talentMultiplier,
       secondsRemaining: stance?.secondsRemaining,

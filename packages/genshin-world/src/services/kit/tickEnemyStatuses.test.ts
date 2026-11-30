@@ -17,6 +17,7 @@ describe(tickEnemyStatuses, () => {
 
   test("a status falls due once each interval while it lasts, and a refresh keeps its schedule", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     addEnemyStatus(enemy, { ...baseStatus });
     const tickCounts = [0.5, 0.5, 2.5].map((stepSeconds) => {
@@ -32,6 +33,7 @@ describe(tickEnemyStatuses, () => {
 
   test("a status that has run out falls due no more", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     addEnemyStatus(enemy, { ...baseStatus, secondsRemaining: 0 });
 
@@ -43,6 +45,7 @@ describe(tickEnemyStatuses, () => {
 
   test("a tick falls due on the step its seconds run out, not one step late", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     addEnemyStatus(enemy, { ...baseStatus, nextTickSeconds: 5, secondsRemaining: 100, tickIntervalSeconds: 100 });
     const outbox: KitEvent[] = [];

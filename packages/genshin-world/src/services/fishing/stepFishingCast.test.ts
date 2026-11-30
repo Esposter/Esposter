@@ -26,9 +26,11 @@ describe(stepFishingCast, () => {
 
     const cast = startFishingCast(START);
     const nibbling = stepFishingCast(cast, STEP);
+
     expect(nibbling.phase).toBe(FishingPhase.Waiting);
 
     const biting = stepFishingCast(nibbling, { ...STEP, seconds: 1 });
+
     expect(biting.phase).toBe(FishingPhase.Biting);
     expect(stepFishingCast(biting, { ...STEP, isStruck: true, seconds: 0 }).phase).toBe(FishingPhase.Reeling);
   });

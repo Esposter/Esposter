@@ -77,6 +77,7 @@ describe(drawDomainArtifacts, () => {
     expect.hasAssertions();
 
     const artifacts = drawDomainArtifacts(TREE_ARTIFACTS, [SET_ID], [SET], () => 0.9, TABLES);
+
     expect(artifacts.map(({ artifact, count }) => [artifact?.rarity, artifact?.setId, count])).toStrictEqual([
       [3, SET_ID, 1],
       [3, SET_ID, 1],
@@ -96,6 +97,7 @@ describe(drawDomainArtifacts, () => {
       () => 0.9,
       TABLES,
     );
+
     expect(artifacts.map(({ artifact }) => artifact?.rarity)).toStrictEqual([4, 5]);
   });
 });

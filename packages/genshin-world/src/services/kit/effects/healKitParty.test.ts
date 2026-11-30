@@ -42,6 +42,7 @@ describe(healKitParty, () => {
 
   test("heals each member of the deployed team by the flat HP and DEF share, each over its own Max HP, on a passing roll under a shield", () => {
     expect.hasAssertions();
+
     const noelle = createCombatant(NOELLE_CHARACTER_ID, 10_000);
     const member = createCombatant(MEMBER_ID, 20_000);
     const party = createParty([NOELLE_CHARACTER_ID, MEMBER_ID]);
@@ -62,6 +63,7 @@ describe(healKitParty, () => {
     );
 
     const healedHp = healParty.flatHealth + healParty.defenseShare * noelle.attributes.defense;
+
     expect(isHealed).toBe(true);
     expect(getPartyMember(party, NOELLE_CHARACTER_ID).healthShare).toBeCloseTo(
       0.5 + healedHp / noelle.attributes.maxHealth,
@@ -72,6 +74,7 @@ describe(healKitParty, () => {
 
   test("neither rolls nor heals without a shield the striker cast, a Crystallize shield being none, nor on a failing roll", () => {
     expect.hasAssertions();
+
     const noelle = createCombatant(NOELLE_CHARACTER_ID, 10_000);
     const party = createParty([NOELLE_CHARACTER_ID]);
     const hit = { ...NOELLE_HIT, healParty: { chance: () => 0.5, defenseShare: 0.2128, flatHealth: 102.7 } };
@@ -93,6 +96,7 @@ describe(healKitParty, () => {
 
   test("an unshielded heal rolls without a shield, healing by the striker's ATK share", () => {
     expect.hasAssertions();
+
     const striker: Combatant = {
       ...createCombatant(NOELLE_CHARACTER_ID, 10_000),
       attributes: computeCharacterAttributes([
@@ -124,6 +128,7 @@ describe(healKitParty, () => {
 
   test("the heal carries the attack tag of the strike that rolled it", () => {
     expect.hasAssertions();
+
     const noelle = createCombatant(NOELLE_CHARACTER_ID, 10_000);
     const party = createParty([NOELLE_CHARACTER_ID]);
     getPartyMember(party, NOELLE_CHARACTER_ID).healthShare = 0.5;

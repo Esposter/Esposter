@@ -78,11 +78,13 @@ describe(createTenacityOfTheMillelithSetModule, () => {
     );
 
     onKitEvent?.(damageDealtBy(AttackTag.NormalAttack), context, wearer);
+
     expect(kitEffectState.effects).toHaveLength(0);
 
     onKitEvent?.(damageDealtBy(AttackTag.ElementalSkill), context, wearer);
     const buffCount = kitEffectState.effects.length;
     onKitEvent?.(damageDealtBy(AttackTag.ElementalSkill), context, wearer);
+
     expect(kitEffectState.effects).toHaveLength(buffCount);
   });
 });

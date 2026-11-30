@@ -28,6 +28,7 @@ describe(resolveBlessingArtifactSetIds, () => {
     expect.hasAssertions();
 
     const resolved = resolveBlessingArtifactSetIds(BLESSING_ARTIFACT_SET_NAMES, reliquarySets, equipAffixes, textMap);
+
     expect(Object.keys(resolved)).toStrictEqual(Object.keys(BLESSING_ARTIFACT_SET_NAMES));
     expect(Object.values(resolved).map((setIds) => new Set(setIds).size)).toStrictEqual(
       Object.keys(BLESSING_ARTIFACT_SET_NAMES).map(() => 4),

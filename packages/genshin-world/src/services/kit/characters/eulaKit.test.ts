@@ -76,6 +76,7 @@ describe(createEulaKitBehaviour, () => {
 
   test("a press's strike gains a Grimheart stack, and the hold spends the stacks into one Icewhirl each", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const press = EULA_KIT.elementalSkill.hits[0];
     if (!press?.onStrike) throw new Error("Icetide Vortex's press has no Grimheart stack on hit");
@@ -85,6 +86,7 @@ describe(createEulaKitBehaviour, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     press.onStrike(context, { body: context.body, combatant, hit: press }, enemy);
     press.onStrike(context, { body: context.body, combatant, hit: press }, enemy);
+
     // The second strike falls inside the press's 0.3 seconds of ICD, so only the one stack is gained
     expect(
       kitEffectState.effects.filter(
@@ -98,6 +100,7 @@ describe(createEulaKitBehaviour, () => {
 
     const icewhirls = kitEffectState.effects.find((effect) => effect.kind === "summon");
     if (icewhirls?.kind !== "summon") throw new Error("the hold casts no Icewhirl summon");
+
     expect(icewhirls.hits).toHaveLength(1);
     expect(
       kitEffectState.effects.some(
@@ -108,6 +111,7 @@ describe(createEulaKitBehaviour, () => {
 
   test("a swap of characters ends the Lightfall Sword early, its explosion landing 35 frames on", () => {
     expect.hasAssertions();
+
     const combatant = createEulaCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -121,6 +125,7 @@ describe(createEulaKitBehaviour, () => {
 
     const [explosion] = kitEffectState.effects;
     if (explosion?.kind !== "summon") throw new Error("the swap casts no explosion");
+
     expect(explosion.hits[0]?.hitmarkSeconds).toBeCloseTo(35 / 60);
   });
 
@@ -132,6 +137,7 @@ describe(createEulaKitBehaviour, () => {
     "at constellation %d, a roll of %d leaves the Lightfall Sword with %d stacks after one gain",
     (constellationCount, roll, stacks) => {
       expect.hasAssertions();
+
       const combatant = createEulaCombatant(constellationCount);
       const kitEffectState: KitEffectState = { effects: [] };
       const context = createKitTestContext(combatant, { kitEffectState, random: () => roll });

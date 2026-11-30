@@ -10,6 +10,7 @@ const createNode = (type: string, range: [number, number], parent?: ESTree.Node)
 describe(checkIsNodeInsideDeferredFunction, () => {
   test("a bare arrow statement, whose range is its statement's, is deferred", () => {
     expect.hasAssertions();
+
     // `() => { read(x) }` with no semicolon: the arrow shares its statement's exact range
     const statement = createNode("ExpressionStatement", [0, 17]);
     const arrow = createNode("ArrowFunctionExpression", [0, 17], statement);
@@ -23,6 +24,7 @@ describe(checkIsNodeInsideDeferredFunction, () => {
 
   test("an arrow handed to a call as an argument is not deferred", () => {
     expect.hasAssertions();
+
     // `run(() => { read(x) })`: the arrow is the call's argument, so it runs inside the statement
     const statement = createNode("ExpressionStatement", [0, 21]);
     const runCall = createNode("CallExpression", [0, 21], statement);

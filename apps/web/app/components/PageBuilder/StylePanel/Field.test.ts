@@ -113,6 +113,7 @@ describe("pageBuilderStylePanelField", () => {
       await input.setValue("");
 
       expect(document.activeElement).toBe(input.element);
+
       component.unmount();
     });
 

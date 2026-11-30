@@ -64,8 +64,10 @@ describe(useCreateModerationNote, () => {
 
     expect(isKept).toBe(false);
     expect(isCreatePending.value).toBe(false);
+
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
+
     expect(alerts.value).toHaveLength(1);
   });
 

@@ -30,9 +30,11 @@ const findStance = (kitEffectState: KitEffectState): KitStance | undefined =>
   kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance");
 const findField = (kitEffectState: KitEffectState): KitField | undefined =>
   kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+
 describe(createCynoKitBehaviour, () => {
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant({ constellationCount: 1 });
     const kitEffectState = castKitAction(CYNO_KIT.elementalBurst, combatant);
 
@@ -41,6 +43,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant({ constellationCount: 0 });
     const kitEffectState = castKitAction(CYNO_KIT.elementalBurst, combatant);
 
@@ -76,6 +79,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("reads the strikes', charged attack's and plunges' multipliers from his proud skill group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...CYNO_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...CYNO_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -106,6 +110,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("sacred Rite: Wolf's Swiftness sets Pactsworn Pathclearer on the team for its ten seconds and 112 frames, with Elemental Mastery", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(CYNO_KIT.elementalBurst, createCynoCombatant());
     const buff = kitEffectState.effects.find((effect) => effect.kind === "buff");
 
@@ -119,6 +124,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("mortuary Rite extends the burst by four seconds, twice at most, and cuts the skill's cooldown to 0.4 in the stance", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant();
     const kitEffectState = castKitAction(CYNO_KIT.elementalBurst, combatant);
     const stanceSeconds = findStance(kitEffectState)?.secondsRemaining ?? 0;
@@ -132,6 +138,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("the skill's cooldown is unchanged outside the stance", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant();
 
     expect(CYNO_KIT.getSkillCooldownMultiplier?.(createKitTestContext(combatant))).toBe(1);
@@ -139,6 +146,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("judication's Endseer lands on the first tick at 328 frames", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant({ ascension: 1 });
     const kitEffectState = castKitAction(CYNO_KIT.elementalBurst, combatant);
     const field = findField(kitEffectState);
@@ -152,6 +160,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("judication's 35% raises the Mortuary Rite hit a press under Endseer lands, and no other hit", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant({ ascension: 1 });
     const kitEffectState = castKitAction(CYNO_KIT.elementalBurst, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -167,6 +176,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("a Mortuary Rite press outside Endseer raises no hit", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant({ ascension: 1 });
     const kitEffectState = castKitAction(CYNO_KIT.elementalBurst, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -190,6 +200,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("the Ascension 4 passive, Authority Over the Nine Bows, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const stance = findStance(castKitAction(CYNO_KIT.elementalBurst, createCynoCombatant({ ascension: 4 })));
     const stanceHits = stance?.combatant.kit.normalAttacks.flatMap(({ hits }) => hits) ?? [];
 
@@ -200,6 +211,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("the Ascension 4 passive, Authority Over the Nine Bows, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const stance = findStance(castKitAction(CYNO_KIT.elementalBurst, createCynoCombatant({ ascension: 3 })));
     const stanceHits = stance?.combatant.kit.normalAttacks.flatMap(({ hits }) => hits) ?? [];
 
@@ -210,6 +222,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("constellation 2 raises Electro DMG by 10% for a normal attack's strike, and a second strike at once adds none", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant({ constellationCount: 2 });
     const kitEffectState: KitEffectState = { effects: [] };
     const hit = takeOne(takeOne(CYNO_KIT.normalAttacks).hits);
@@ -224,6 +237,7 @@ describe(createCynoKitBehaviour, () => {
 
   test("a constellation 4 reaction restores 3 energy to each other member, up to five times a burst", () => {
     expect.hasAssertions();
+
     const combatant = createCynoCombatant({ constellationCount: 4 });
     const other = createCynoCombatant({ characterId: 10_000_066, constellationCount: 0 });
     const party = createParty([CYNO_CHARACTER_ID, other.characterId]);

@@ -279,14 +279,18 @@ describe(useOverlayStore, () => {
     arrive(table, { deletedAt: new Date(0), id: "b", name, version: 2 });
 
     expect(readView(table).value).toStrictEqual([heldRow]);
+
     await flushPromises();
+
     expect(onError).toHaveBeenCalledExactlyOnceWith(thrown);
 
     // The entry stays pending, so each recomputation runs it again, and its error is still reported once
     arrive(table, { ...heldRow, id: "c" });
 
     expect(readView(table).value).toStrictEqual([heldRow, { ...heldRow, id: "c" }]);
+
     await flushPromises();
+
     expect(onError).toHaveBeenCalledExactlyOnceWith(thrown);
   });
 

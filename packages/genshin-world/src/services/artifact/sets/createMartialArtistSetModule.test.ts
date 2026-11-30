@@ -42,6 +42,7 @@ describe(createMartialArtistSetModule, () => {
       createKitTestContext(wearer, { kitEffectState }),
       wearer,
     );
+
     expect(
       kitEffectState.effects
         .filter((effect): effect is KitBuff => effect.kind === "buff")

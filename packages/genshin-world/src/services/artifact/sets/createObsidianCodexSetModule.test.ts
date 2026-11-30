@@ -108,9 +108,11 @@ describe(createObsidianCodexSetModule, () => {
     stepKitSeconds(context, 0.9);
     consumeNightsoulPoint();
     stepKitSeconds(context, 4.6);
+
     expect(criticalRateBonus()).toStrictEqual([{ amount: 0.4, attribute: Attribute.CriticalRate }]);
 
     stepKitSeconds(context, 1);
+
     expect(criticalRateBonus()).toStrictEqual([{ amount: 0, attribute: Attribute.CriticalRate }]);
   });
 

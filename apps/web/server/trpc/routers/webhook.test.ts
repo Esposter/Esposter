@@ -25,6 +25,7 @@ describe("webhookRouter", () => {
   const name = "name";
   const updatedName = "updatedName";
   const updatedIsActive = false;
+
   beforeAll(() => {
     mockContext = getMockContext();
     webhookCaller = createCallerFactory(webhookRouter)(mockContext);

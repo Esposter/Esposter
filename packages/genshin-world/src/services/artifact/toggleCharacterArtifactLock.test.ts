@@ -10,6 +10,7 @@ describe(toggleCharacterArtifactLock, () => {
 
     const character = createCharacter([createArtifact()]);
     const locked = toggleCharacterArtifactLock(character, ArtifactSlot.FlowerOfLife);
+
     expect(locked).toStrictEqual(createCharacter([createArtifact({ isLocked: true })]));
     expect(toggleCharacterArtifactLock(locked, ArtifactSlot.FlowerOfLife)).toStrictEqual(character);
   });

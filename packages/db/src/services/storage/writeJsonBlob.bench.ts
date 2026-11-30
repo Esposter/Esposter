@@ -20,6 +20,7 @@ const createDocument = (byteCount: number) =>
       id: v7(),
     })),
   });
+
 // The level is what this settles, so each task compresses the same document the writer does at one candidate:
 // The writer's own, zstd's default, and the version store's
 describe(writeJsonBlob, () => {

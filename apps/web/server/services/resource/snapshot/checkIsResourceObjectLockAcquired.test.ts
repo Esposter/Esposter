@@ -38,9 +38,11 @@ describe(checkIsResourceObjectLockAcquired, () => {
     await expect(checkIsResourceObjectLockAcquired(db, resource.id, secondHolder)).resolves.toBe(false);
 
     await releaseResourceObjectLock(db, resource.id, secondHolder);
+
     await expect(checkIsResourceObjectLockAcquired(db, resource.id, secondHolder)).resolves.toBe(false);
 
     await releaseResourceObjectLock(db, resource.id, firstHolder);
+
     await expect(checkIsResourceObjectLockAcquired(db, resource.id, secondHolder)).resolves.toBe(true);
   });
 
@@ -48,13 +50,16 @@ describe(checkIsResourceObjectLockAcquired, () => {
     expect.hasAssertions();
 
     await expect(checkIsResourceObjectLockAcquired(db, resource.id, firstHolder)).resolves.toBe(true);
+
     await db
       .update(resourceObjectLocksInResource)
       .set({ expiresAt: new Date(0) })
       .where(eq(resourceObjectLocksInResource.resourceId, resource.id));
 
     await expect(checkIsResourceObjectLockAcquired(db, resource.id, secondHolder)).resolves.toBe(true);
+
     await releaseResourceObjectLock(db, resource.id, firstHolder);
+
     await expect(checkIsResourceObjectLockAcquired(db, resource.id, firstHolder)).resolves.toBe(false);
   });
 });

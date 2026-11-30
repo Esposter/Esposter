@@ -52,6 +52,7 @@ describe("pageBuilderCanvasTextEditor", () => {
     const { component, editor } = await mountEditingText();
 
     expect(editor.state.selection.head).toBe(editor.state.doc.content.size - 1);
+
     component.unmount();
   });
 
@@ -65,6 +66,7 @@ describe("pageBuilderCanvasTextEditor", () => {
 
     expect(window.document.activeElement).toBe(typing);
     expect(editor.state.selection.head).toBe(1);
+
     typing.remove();
     component.unmount();
   });
@@ -88,6 +90,7 @@ describe("pageBuilderCanvasTextEditor", () => {
     await nextTick();
 
     expect(component.get(".ProseMirror").text()).toBe(TEST_ID);
+
     component.unmount();
   });
 
@@ -125,9 +128,11 @@ describe("pageBuilderCanvasTextEditor", () => {
       { props: { content: editor.getJSON(), elementId: "", id: TEST_ROOT_TEXT_ID }, type: WebpageNodeType.Text },
     ]);
     expect(getUndoLabel(resourceId)).toBe("Edit text");
+
     undo(resourceId);
 
     expect(getUndoLabel(resourceId)).toBe("");
+
     component.unmount();
   });
 
@@ -164,6 +169,7 @@ describe("pageBuilderCanvasTextEditor", () => {
     undo(resourceId);
 
     expect(getUndoLabel(resourceId)).toBe("Edit text");
+
     undo(resourceId);
 
     expect(getUndoLabel(resourceId)).toBe("");
@@ -214,9 +220,11 @@ describe("pageBuilderCanvasTextEditor", () => {
     const { suggestion } = storeToRefs(richTextSuggestionStore);
 
     expect(suggestion.value?.props.items).toStrictEqual(["first_name", "last_name"]);
+
     suggestion.value?.props.command("last_name");
 
     expect(editor.getText()).toBe(`${TEST_ID} {{last_name}}`);
+
     component.unmount();
   });
 });

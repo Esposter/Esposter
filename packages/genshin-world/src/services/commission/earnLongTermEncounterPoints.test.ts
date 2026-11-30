@@ -8,6 +8,7 @@ describe(earnLongTermEncounterPoints, () => {
 
   test("should add the points to those held in the current major version", () => {
     expect.hasAssertions();
+
     const points: LongTermEncounterPoints = { halfPoints: 2, majorVersion: MAJOR_VERSION };
 
     expect(earnLongTermEncounterPoints(points, 4, MAJOR_VERSION)).toStrictEqual({

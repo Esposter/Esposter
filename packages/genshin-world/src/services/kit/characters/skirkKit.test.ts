@@ -44,6 +44,7 @@ describe(createSkirkKitBehaviour, () => {
 
   test("reads the strikes', charged attack's and plunges' multipliers from her proud attack group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...SKIRK_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...SKIRK_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -74,6 +75,7 @@ describe(createSkirkKitBehaviour, () => {
 
   test("a Tap of Havoc: Warp lands no hit and enters Seven-Phase Flash 19 frames on, through a task", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(SKIRK_KIT.elementalSkill, createSkirkCombatant());
     const field = findField(kitEffectState);
 
@@ -87,6 +89,7 @@ describe(createSkirkKitBehaviour, () => {
   // Its skill and burst land no hit, so only its strikes and charged attack carry an attack tag
   test("seven-phase Flash's stance lasts 754 frames, with Normal and Charged attack tags", () => {
     expect.hasAssertions();
+
     const stance = findStance(enterSevenPhaseFlash());
 
     expect({

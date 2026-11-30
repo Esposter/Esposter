@@ -20,6 +20,7 @@ describe("resourceBladeHeader", () => {
     });
 
     expect(component.find('[aria-label="Ask Claude"]').exists()).toBe(true);
+
     // The palette keeps the commands of every header mounted before this one, so this type's group is what is read
     const commandStore = useCommandStore();
     const { commands } = storeToRefs(commandStore);

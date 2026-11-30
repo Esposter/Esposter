@@ -9,6 +9,7 @@ describe(forEachConcurrently, () => {
 
   test("runs every item with the limit in flight, and never more", async () => {
     expect.hasAssertions();
+
     const started: string[] = [];
     let inFlight = 0;
     let maxInFlight = 0;
@@ -27,6 +28,7 @@ describe(forEachConcurrently, () => {
 
   test("runs every item of an async iterable", async () => {
     expect.hasAssertions();
+
     const started: string[] = [];
 
     await forEachConcurrently(
@@ -47,6 +49,7 @@ describe(forEachConcurrently, () => {
 
   test("rejects with the first failure once the calls in flight have settled", async () => {
     expect.hasAssertions();
+
     const settled: string[] = [];
 
     const run = forEachConcurrently(items, limit, async (item) => {

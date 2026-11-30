@@ -25,12 +25,14 @@ describe("postCommentUpdateRichTextEditor", () => {
     const component = await mountSuspended(PostCommentUpdateRichTextEditor, { props: { comment } });
     component.findComponent(PostDescriptionEditor).vm.$emit("update:modelValue", "<p>edited</p>");
     await flushPromises();
+
     expect(findButton(component, "Cancel").disabled).toBe(false);
 
     findButton(component, "Save").click();
     await flushPromises();
 
     expect(findButton(component, "Cancel").disabled).toBe(true);
+
     answerUpdate(createPost({ id: comment.id, parentId: comment.parentId }));
     await flushPromises();
   });

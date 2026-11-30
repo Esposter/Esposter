@@ -37,7 +37,9 @@ describe(useCancelScheduledMessageJobToDraft, () => {
     useCancelScheduledMessageJobToDraft()(scheduledMessageJob);
 
     expect(drafts.value.has(scheduledMessageJob.roomId)).toBe(false);
+
     await flushPromises();
+
     expect(drafts.value.get(scheduledMessageJob.roomId)?.content).toBe(getScheduledMessageJobText(scheduledMessageJob));
   });
 

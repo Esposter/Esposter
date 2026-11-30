@@ -14,9 +14,11 @@ describe(getReactionParticleDrops, () => {
 
   test("a listed reaction drops a particle once the cooldown has passed", () => {
     expect.hasAssertions();
+
     const party = createParty([TRAVELER_CHARACTER_ID]);
 
     expect(getReactionParticleDrops(party, reactions, elementalResonances)).toStrictEqual([particle]);
+
     stepPartyCooldowns(party, 5);
 
     expect(getReactionParticleDrops(party, reactions, elementalResonances)).toStrictEqual([particle]);
@@ -24,9 +26,11 @@ describe(getReactionParticleDrops, () => {
 
   test("a reaction within the cooldown drops no particle", () => {
     expect.hasAssertions();
+
     const party = createParty([TRAVELER_CHARACTER_ID]);
 
     expect(getReactionParticleDrops(party, reactions, elementalResonances)).toStrictEqual([particle]);
+
     stepPartyCooldowns(party, 4);
 
     expect(getReactionParticleDrops(party, reactions, elementalResonances)).toStrictEqual([]);

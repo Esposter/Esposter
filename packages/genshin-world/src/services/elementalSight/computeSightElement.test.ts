@@ -29,6 +29,7 @@ describe(computeSightElement, () => {
       [AuraType.Cryo, 1],
       [AuraType.Pyro, 2],
     ]);
+
     expect(computeSightElement(elementalState, Element.Hydro)).toBe(Element.Pyro);
   });
 

@@ -140,6 +140,7 @@ describe(createIneffaKitBehaviour, () => {
 
   test("reads each talent multiplier from her proud skill groups, to four decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...INEFFA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...INEFFA_KIT.chargedAttack.hits.map((hit) => hit.talentMultiplier),
@@ -184,6 +185,7 @@ describe(createIneffaKitBehaviour, () => {
 
   test("her skill summons Birgitta at 68 frames, who stands 1,200 frames and discharges 42 frames in and every 119 after", () => {
     expect.hasAssertions();
+
     const birgitta = castBirgitta(INEFFA_KIT.elementalSkill);
 
     expect(birgitta.spawnSeconds).toBeCloseTo(68 / 60);
@@ -195,6 +197,7 @@ describe(createIneffaKitBehaviour, () => {
 
   test("her burst summons Birgitta again and ends the one on the field, as gcsim restarts her discharges", () => {
     expect.hasAssertions();
+
     const skillBirgitta = castBirgitta(INEFFA_KIT.elementalSkill);
     const birgittas = castKitAction(INEFFA_KIT.elementalBurst, createIneffaCombatant(), {
       effects: [skillBirgitta],
@@ -206,21 +209,25 @@ describe(createIneffaKitBehaviour, () => {
 
   test("her skill places a shield 4 frames in, priced by her ATK and the table's flat HP, for 20 seconds", () => {
     expect.hasAssertions();
+
     const combatant = createIneffaCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
     INEFFA_KIT.elementalSkill.onStart?.(context);
     const field = takeOne(kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
+
     expect(field.nextTickSeconds).toBeCloseTo(4 / 60);
 
     field.onTick(context, 0);
     const shield = takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield"));
+
     expect(shield.health).toBeCloseTo(2.21184 * combatant.attributes.attack + 1386.6759);
     expect(shield.secondsRemaining).toBe(20);
   });
 
   test("her skill's shield prices her ATK with the buffs on her as they stand when it is placed, as gcsim's TotalAtk does", () => {
     expect.hasAssertions();
+
     const combatant = {
       ...createIneffaCombatant(),
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 1000 }]),
@@ -414,9 +421,11 @@ describe(createIneffaKitBehaviour, () => {
       );
 
     swapTo(OTHER_CHARACTER_ID, INEFFA_CHARACTER_ID);
+
     expect(holders()).toStrictEqual([INEFFA_CHARACTER_ID, OTHER_CHARACTER_ID]);
 
     swapTo(INEFFA_CHARACTER_ID, OTHER_CHARACTER_ID);
+
     expect(holders()).toStrictEqual([INEFFA_CHARACTER_ID]);
   });
 });

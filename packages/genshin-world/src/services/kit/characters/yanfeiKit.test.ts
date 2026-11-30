@@ -97,6 +97,7 @@ const getCriticalRateBonus = (constellationCount: number, healthShare: number): 
 describe(createYanfeiKitBehaviour, () => {
   test("the charged attack spends the Scarlet Seals it starts with, and their count sets its radius", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = {
       effects: [
         { characterId: YANFEI_CHARACTER_ID, id: "yanfei-seal-0", kind: "status", secondsRemaining: 10 },
@@ -107,14 +108,17 @@ describe(createYanfeiKitBehaviour, () => {
     YANFEI_KIT.chargedAttack.onStart?.(createKitTestContext(createYanfeiCombatant(), { kitEffectState }));
 
     expect(countSealStatuses(kitEffectState.effects)).toBe(0);
+
     const [summon] = kitEffectState.effects;
     if (summon?.kind !== "summon") throw new Error("the charged attack casts no summon");
+
     // Two seals give the charge's 3.5 metres, which the targeting area's 5 metres are added to
     expect(summon.hits[0]?.hitArea.radius).toBeCloseTo(8.5);
   });
 
   test("constellation 6 holds a fourth Scarlet Seal, where three is the most before it", () => {
     expect.hasAssertions();
+
     const hit = YANFEI_KIT.elementalSkill.hits[0];
     if (!hit?.onStrike) throw new Error("Signed Edict has no seal on hit");
     const combatant = createYanfeiCombatant(6);
@@ -140,6 +144,7 @@ describe(createYanfeiKitBehaviour, () => {
 
   test("a Constellation 2 switch's CRIT Rate reaches her charged attack's own strikes", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createYanfeiCombatant(2));
     YANFEI_KIT.chargedAttack.onStart?.(context);
     const strikes: KitStrike[] = [];
@@ -170,6 +175,7 @@ describe("blazing Eye", () => {
 
   test("a Constellation 2 switch's CRIT Rate reaches Blazing Eye's strikes, as they are Charged Attacks", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = { ...createYanfeiCombatant(2), ascension: 4 };
     const context = createKitTestContext(combatant);
     YANFEI_KIT.chargedAttack.onStart?.(context);
@@ -196,6 +202,7 @@ describe("blazing Eye", () => {
 describe("done deal's shield", () => {
   test("at four constellations, Done Deal casts a Pyro shield of 45% of Yanfei's Max HP for 15 seconds", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createYanfeiCombatant(4));
     YANFEI_KIT.elementalBurst.onStart?.(context);
     const shields = context.kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield");
@@ -207,6 +214,7 @@ describe("done deal's shield", () => {
 
   test("below four constellations, Done Deal casts no shield", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createYanfeiCombatant(3));
     YANFEI_KIT.elementalBurst.onStart?.(context);
 

@@ -120,6 +120,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
   test("a size a package constant names reads as the number, and the constructor's line is cited", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("burst.area", 6),
@@ -127,6 +128,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
         createCharacter(CONSTANT_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: "internal/characters/aino/burst.go", line: 6, source: KitSource.Gcsim },
@@ -137,6 +139,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
   test("a single-assignment alias reads as its right-hand side, and the constructor's line is cited", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("burst.area"),
@@ -144,6 +147,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
         createCharacter(SINGLE_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
+
     // The constructor's forward offset of 1 is folded into its radius of 4, as a body circle's reach is priced
     expect(candidates).toStrictEqual([
       {
@@ -166,6 +170,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
   test("a local bound to a sum is read as one operand of the expression that uses it", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         {
@@ -180,6 +185,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
         createCharacter(SUM_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
+
     expect(candidates).toStrictEqual([
       {
         provenance: { file: "internal/characters/aino/burst.go", line: 5, source: KitSource.Gcsim },
@@ -191,6 +197,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
   // The alias's expression holds a bitwise or, which binds looser than `*`, so `r*2` is (1 | 2) * 2, not 1 | 2*2
   test("a local bound to a bitwise expression is wrapped where it is spliced", () => {
     expect.hasAssertions();
+
     const lines = [
       "package aino",
       "",
@@ -199,6 +206,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
       "\tap := combat.NewCircleHit(c.Core.Combat.Player(), nil, nil, r*2)",
       "}",
     ];
+
     expect(resolveGoLocals("r*2", lines, 4)).toStrictEqual(["(1 | 2)*2"]);
   });
 
@@ -208,6 +216,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
     "a local a later `%s=` update changes reads as unknown, not as its declaration's value",
     (operator) => {
       expect.hasAssertions();
+
       const lines = [
         "package aino",
         "",
@@ -217,12 +226,14 @@ describe("readGcsimCitedCandidates local aliases", () => {
         "\tap := combat.NewCircleHit(c.Core.Combat.Player(), nil, nil, r*2)",
         "}",
       ];
+
       expect(resolveGoLocals("r*2", lines, 5)).toBeUndefined();
     },
   );
 
   test("a local written again in a branch gives an area for each value it may hold, in the order they are written", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("burst.area", 8),
@@ -231,6 +242,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
     const provenance = { file: "internal/characters/aino/burst.go", line: 8, source: KitSource.Gcsim };
+
     expect(candidates).toStrictEqual([
       { provenance, value: { angle: 2 * Math.PI, height: 2, radius: 3 } },
       { provenance, value: { angle: 2 * Math.PI, height: 2, radius: 6 } },
@@ -239,6 +251,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
   test("a local written again after the constructor gives no area, as a loop could carry the write round to it", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("burst.area", 5),
@@ -246,11 +259,13 @@ describe("readGcsimCitedCandidates local aliases", () => {
         createCharacter(WRITTEN_AFTER_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
+
     expect(candidates).toStrictEqual([]);
   });
 
   test("a radius declared in a loop's body from the row of the loop's index is cited by its table's line, and gives the area of each row", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("burst.area", 3),
@@ -259,6 +274,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
     const provenance = { file: "internal/characters/aino/burst.go", line: 3, source: KitSource.Gcsim };
+
     expect(candidates).toStrictEqual([
       { provenance, value: { angle: 2 * Math.PI, height: 2, radius: 2.5 } },
       { provenance, value: { angle: 2 * Math.PI, height: 2, radius: 2.5 } },
@@ -268,6 +284,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
   test("two tables read by the loop's index are read at the same row together, not row against row", () => {
     expect.hasAssertions();
+
     const candidates =
       readGcsimCitedCandidates(
         overlayFor("skill.area", 8),
@@ -278,6 +295,7 @@ describe("readGcsimCitedCandidates local aliases", () => {
     // Row 0 sizes the circle at 3 and moves it 0.8, and row 1 sizes it at 3.5 and moves it back 1.5, so the radius is
     // The size and the forward offset together: 3.8, and 3.5 less 1.5 is 2
     const provenance = { file: "internal/characters/aino/burst.go", line: 3, source: KitSource.Gcsim };
+
     expect(candidates).toStrictEqual([
       { provenance, value: { angle: 2 * Math.PI, height: 2, radius: 3.8 } },
       { provenance, value: { angle: 2 * Math.PI, height: 2, radius: 2 } },

@@ -84,16 +84,20 @@ describe(createVourukashasGlowSetModule, () => {
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
     takeEnemyHit(module, context);
+
     expect(getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState)).toBeCloseTo(0.18);
 
     stepKitSeconds(context, 3);
     takeEnemyHit(module, context);
+
     expect(getDamageBonus(module, AttackTag.ElementalBurst, kitEffectState)).toBeCloseTo(0.26);
 
     stepKitSeconds(context, 2.5);
+
     expect(getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState)).toBeCloseTo(0.18);
 
     stepKitSeconds(context, 2.6);
+
     expect(getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState)).toBeCloseTo(0.1);
   });
 
@@ -109,15 +113,19 @@ describe(createVourukashasGlowSetModule, () => {
       if (hit < 4) stepKitSeconds(context, 1);
     }
     stepKitSeconds(context, 0.5);
+
     expect(getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState)).toBeCloseTo(0.5);
 
     takeEnemyHit(module, context);
+
     expect(getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState)).toBeCloseTo(0.5);
 
     stepKitSeconds(context, 1);
+
     expect(getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState)).toBeCloseTo(0.5);
 
     stepKitSeconds(context, 1);
+
     expect(getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState)).toBeCloseTo(0.42);
   });
 
@@ -131,6 +139,7 @@ describe(createVourukashasGlowSetModule, () => {
     takeEnemyHit(module, context, 0.2);
     takeEnemyHit(module, context, -0.1, { sourceCharacterId: TRAVELER_CHARACTER_ID });
     takeEnemyHit(module, context, -0.1, { characterId: OTHER_CHARACTER_ID });
+
     expect(getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState)).toBeCloseTo(0.1);
   });
 
@@ -142,6 +151,7 @@ describe(createVourukashasGlowSetModule, () => {
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
     takeEnemyHit(module, context);
+
     expect(
       getDamageBonus(module, AttackTag.ElementalSkill, kitEffectState, { ...wearer, characterId: OTHER_CHARACTER_ID }),
     ).toBeCloseTo(0.1);

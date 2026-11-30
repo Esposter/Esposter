@@ -37,6 +37,7 @@ const readCloudFrames = (context: KitContext): number[] =>
 describe(createMizukiKitBehaviour, () => {
   test("reads each talent multiplier, cooldown and cost from her proud skill groups, to four decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...MIZUKI_KIT.normalAttacks.map(({ hits }) => hits[0]?.talentMultiplier),
       MIZUKI_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -77,16 +78,22 @@ describe(createMizukiKitBehaviour, () => {
 
   test("the skill's press enters the Dreamdrifter state, which lasts five seconds", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMizukiCombatant());
     MIZUKI_KIT.elementalSkill.onStart?.(context);
+
     expect(checkIsKitStatusActive(context.kitEffectState.effects, MIZUKI_CHARACTER_ID, DREAMDRIFTER_STATUS_ID)).toBe(
       true,
     );
+
     stepKitSeconds(context, 4.9);
+
     expect(checkIsKitStatusActive(context.kitEffectState.effects, MIZUKI_CHARACTER_ID, DREAMDRIFTER_STATUS_ID)).toBe(
       true,
     );
+
     stepKitSeconds(context, 0.2);
+
     expect(checkIsKitStatusActive(context.kitEffectState.effects, MIZUKI_CHARACTER_ID, DREAMDRIFTER_STATUS_ID)).toBe(
       false,
     );
@@ -94,15 +101,20 @@ describe(createMizukiKitBehaviour, () => {
 
   test("the skill's press ends the state only while the Dreamdrifter lasts", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMizukiCombatant());
     MIZUKI_KIT.elementalSkill.onStart?.(context);
+
     expect(MIZUKI_KIT.elementalSkill.checkIsStateEndingPress?.(context)).toBe(true);
+
     stepKitSeconds(context, 5);
+
     expect(MIZUKI_KIT.elementalSkill.checkIsStateEndingPress?.(context)).toBe(false);
   });
 
   test("the Dreamdrifter state lets her start no normal attack, charged attack or plunge while it lasts, and any once it ends", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMizukiCombatant());
     const attacks = [
       ...MIZUKI_KIT.normalAttacks,
@@ -111,21 +123,28 @@ describe(createMizukiKitBehaviour, () => {
       MIZUKI_KIT.lowPlunge,
     ];
     const checkCanStartAttacks = () => attacks.map((action) => action.canStart?.(context));
+
     expect(checkCanStartAttacks()).toStrictEqual(attacks.map(() => true));
     expect(MIZUKI_KIT.plungeCollision.landsWhen?.(context)).toBe(true);
+
     MIZUKI_KIT.elementalSkill.onStart?.(context);
+
     expect(checkCanStartAttacks()).toStrictEqual(attacks.map(() => false));
     expect(MIZUKI_KIT.plungeCollision.landsWhen?.(context)).toBe(false);
+
     stepKitSeconds(context, 5);
+
     expect(checkCanStartAttacks()).toStrictEqual(attacks.map(() => true));
     expect(MIZUKI_KIT.plungeCollision.landsWhen?.(context)).toBe(true);
   });
 
   test("a press in the Dreamdrifter state cancels it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMizukiCombatant());
     MIZUKI_KIT.elementalSkill.onStart?.(context);
     MIZUKI_KIT.elementalSkill.onStart?.(context);
+
     expect(checkIsKitStatusActive(context.kitEffectState.effects, MIZUKI_CHARACTER_ID, DREAMDRIFTER_STATUS_ID)).toBe(
       false,
     );
@@ -133,29 +152,36 @@ describe(createMizukiKitBehaviour, () => {
 
   test("the skill's press starts seven clouds, the first landing 48 frames after it and each 45 frames after that", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMizukiCombatant());
     MIZUKI_KIT.elementalSkill.onStart?.(context);
+
     expect(readCloudFrames(context)).toStrictEqual([48, 93, 138, 183, 228, 273, 318]);
   });
 
   test("each cloud is dealt as an elemental skill", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMizukiCombatant());
     MIZUKI_KIT.elementalSkill.onStart?.(context);
+
     expect(readCloudSummon(context)?.attackTag).toBe(AttackTag.ElementalSkill);
   });
 
   test("a press in the Dreamdrifter state cancels the clouds not yet launched, and the one in flight still lands", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMizukiCombatant());
     MIZUKI_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 0.5);
     MIZUKI_KIT.elementalSkill.onStart?.(context);
+
     expect(readCloudFrames(context)).toStrictEqual([48]);
   });
 
   test("swapping Mizuki out ends the Dreamdrifter state, and the clouds not yet launched with it", () => {
     expect.hasAssertions();
+
     const combatant = createMizukiCombatant();
     const context = createKitTestContext(combatant);
     MIZUKI_KIT.elementalSkill.onStart?.(context);
@@ -169,6 +195,7 @@ describe(createMizukiKitBehaviour, () => {
       context,
       combatant,
     );
+
     expect(checkIsKitStatusActive(context.kitEffectState.effects, MIZUKI_CHARACTER_ID, DREAMDRIFTER_STATUS_ID)).toBe(
       false,
     );

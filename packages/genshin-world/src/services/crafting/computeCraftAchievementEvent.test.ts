@@ -8,6 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(computeCraftAchievementEvent, () => {
   test("should count every item the crafts make, named by the recipe's combine type", () => {
     expect.hasAssertions();
+
     const recipe: CraftingRecipe = {
       combineType: 7,
       id: 11_001,
@@ -20,6 +21,7 @@ describe(computeCraftAchievementEvent, () => {
       resultItemId: 3,
       unlockItemIds: [],
     };
+
     expect(computeCraftAchievementEvent(recipe, 4)).toStrictEqual({
       kind: AchievementEventKind.ItemCrafted,
       quantity: 12,

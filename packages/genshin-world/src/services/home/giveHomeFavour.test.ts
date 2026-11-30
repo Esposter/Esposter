@@ -33,6 +33,7 @@ describe(giveHomeFavour, () => {
 
   test("a favoured gift set gives the companion's reward once", () => {
     expect.hasAssertions();
+
     const claimed = { ...progress, claimedRewardIds: [REWARD_ID] };
 
     expect(giveHomeFavour(favour, progress)).toStrictEqual({ progress: claimed, rewardId: REWARD_ID, talkId: TALK_ID });

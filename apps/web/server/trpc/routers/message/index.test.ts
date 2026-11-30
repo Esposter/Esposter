@@ -290,6 +290,7 @@ describe("messageRouter", () => {
     });
 
     await messageCaller.updateMessage({ id: messageId, message: mentionedText, roomId });
+
     await expect(getMentionCount(member.id)).resolves.toBe(1);
 
     roomObject.readMessagesByIds.mockReturnValue([createRoomMessage({ message: mentionedText })]);
@@ -299,6 +300,7 @@ describe("messageRouter", () => {
     });
 
     await messageCaller.updateMessage({ id: messageId, message: text, roomId });
+
     await expect(getMentionCount(member.id)).resolves.toBe(0);
   });
 
@@ -335,6 +337,7 @@ describe("messageRouter", () => {
     });
 
     await messageCaller.updateMessage({ id: messageId, message: mentionedText, roomId });
+
     await expect(getMentionCount(member.id)).resolves.toBe(1);
 
     const editedMessage = createRoomMessage({ editedAt, message: mentionedText });
@@ -342,6 +345,7 @@ describe("messageRouter", () => {
     roomObject.deleteMessage.mockResolvedValue(editedMessage);
 
     await messageCaller.deleteMessage({ id: messageId, roomId });
+
     await expect(getMentionCount(member.id)).resolves.toBe(0);
   });
 

@@ -95,6 +95,7 @@ describe(createSkyPiercingFangPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
+
     expect(
       skyPiercingFangPassiveModule.getStrikeAdditiveBaseDamageBonus?.(
         createKitStrike(wielder, AttackTag.NormalAttack),
@@ -104,6 +105,7 @@ describe(createSkyPiercingFangPassiveModule, () => {
         context.characterIdCombatantMap,
       ),
     ).toBe(0);
+
     skyPiercingFangPassiveModule.onKitEvent?.(BURST_USED, context, wielder);
 
     expect(

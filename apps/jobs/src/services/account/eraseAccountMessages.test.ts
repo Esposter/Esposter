@@ -106,6 +106,7 @@ describe(eraseAccountMessages, () => {
         .from(usersToRoomsInMessage)
         .where(eq(usersToRoomsInMessage.userId, mentionedUserId)),
     );
+
     expect(mentionedUserToRoom.mentionCount).toBe(0);
   });
 

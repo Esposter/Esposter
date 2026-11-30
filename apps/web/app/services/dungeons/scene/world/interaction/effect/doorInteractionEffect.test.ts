@@ -88,6 +88,7 @@ describe(doorInteractionEffect, () => {
         })
         .map(({ position }) => position),
     );
+
     expect(playerPositionAfterStep).toStrictEqual(ok({ x: 4, y: 7 }));
   });
 

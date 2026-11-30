@@ -26,6 +26,7 @@ describe("requiredChecks", () => {
     );
 
     assert.isNotEmpty(contexts);
+
     expect(contexts.filter((context) => !jobNames.has(context))).toStrictEqual([]);
   });
 });

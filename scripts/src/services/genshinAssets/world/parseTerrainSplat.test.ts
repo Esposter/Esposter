@@ -51,6 +51,7 @@ describe(parseTerrainSplat, () => {
     // Only the one cell written is non-zero, and it lands in the second row along z
     const expectedCells = new Uint8Array(resolution * resolution);
     expectedCells[resolution] = 1;
+
     expect(splat).toStrictEqual({
       cells: expectedCells,
       layers: [

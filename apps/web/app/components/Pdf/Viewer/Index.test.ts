@@ -95,6 +95,7 @@ describe("pdfViewer", () => {
   beforeEach(() => {
     device.isPhone = false;
   });
+
   afterEach(() => {
     localStorage.clear();
   });

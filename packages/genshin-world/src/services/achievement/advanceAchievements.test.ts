@@ -41,12 +41,16 @@ describe(advanceAchievements, () => {
 
   test("should count a quest its trigger names once more, and pay the Primogems once the count is reached", () => {
     expect.hasAssertions();
+
     const firstAdvance = advanceAchievements([counted], new Map(), finishQuest(FIRST_QUEST_ID), EPOCH);
+
     expect(firstAdvance).toStrictEqual({
       primogems: 0,
       progressMap: new Map([[COUNTED_ID, { count: 1, countedTargetIds: [FIRST_QUEST_ID] }]]),
     });
+
     const secondAdvance = advanceAchievements([counted], firstAdvance.progressMap, finishQuest(SECOND_QUEST_ID), EPOCH);
+
     expect(secondAdvance).toStrictEqual({
       primogems: PRIMOGEMS,
       progressMap: new Map([[COUNTED_ID, { count: 2, finishedAt: EPOCH }]]),
@@ -55,6 +59,7 @@ describe(advanceAchievements, () => {
 
   test("an OR trigger counts each named quest once", () => {
     expect.hasAssertions();
+
     const fiveQuests: Achievement = { ...counted, progress: 5 };
     const firstAdvance = advanceAchievements([fiveQuests], new Map(), finishQuest(FIRST_QUEST_ID), EPOCH);
     const repeatedAdvance = advanceAchievements(
@@ -63,15 +68,18 @@ describe(advanceAchievements, () => {
       finishQuest(FIRST_QUEST_ID),
       EPOCH,
     );
+
     expect(repeatedAdvance).toStrictEqual(firstAdvance);
   });
 
   test("an unwatched trigger leaves its achievements at zero", () => {
     expect.hasAssertions();
+
     const unwatched: Achievement = {
       ...counted,
       trigger: { parameters: [[FIRST_QUEST_ID]], type: "TRIGGER_TALK_NUM" },
     };
+
     expect(
       advanceAchievements(
         [counted, unwatched],
@@ -92,22 +100,28 @@ describe(advanceAchievements, () => {
 
   test("should hold an achievement until the tier before it is done", () => {
     expect.hasAssertions();
+
     const secondQuestEvent = finishQuest(SECOND_QUEST_ID);
     const held = advanceAchievements([counted, tier], new Map(), secondQuestEvent, EPOCH);
+
     expect(held.progressMap).toStrictEqual(new Map([[COUNTED_ID, { count: 1, countedTargetIds: [SECOND_QUEST_ID] }]]));
+
     const tierFinishing = advanceAchievements([counted, tier], held.progressMap, finishQuest(FIRST_QUEST_ID), EPOCH);
     const tiered = advanceAchievements([counted, tier], tierFinishing.progressMap, secondQuestEvent, EPOCH);
+
     expect(tiered.progressMap.get(TIER_ID)).toStrictEqual({ count: 1, finishedAt: EPOCH });
   });
 
   test("a parent-quest trigger counts when its main quest finishes", () => {
     expect.hasAssertions();
+
     const parentQuest: Achievement = {
       ...counted,
       id: COUNTED_ID,
       progress: 1,
       trigger: { parameters: [[MAIN_QUEST_ID]], type: "TRIGGER_FINISH_PARENT_QUEST_AND" },
     };
+
     expect(
       advanceAchievements(
         [parentQuest],
@@ -120,11 +134,13 @@ describe(advanceAchievements, () => {
 
   test("an exploring trigger advances each achievement that counts it by one", () => {
     expect.hasAssertions();
+
     const chest: Achievement = {
       ...counted,
       progress: 2,
       trigger: { parameters: [[CHEST_ID]], type: "TRIGGER_OPEN_WORLD_CHEST" },
     };
+
     expect(
       advanceAchievements(
         [chest],
@@ -137,6 +153,7 @@ describe(advanceAchievements, () => {
 
   test("a level trigger takes the level its event reached, not one per event", () => {
     expect.hasAssertions();
+
     const OFFERING_ID = "7";
     const levelled: Achievement = {
       ...counted,
@@ -149,13 +166,16 @@ describe(advanceAchievements, () => {
       { kind: AchievementEventKind.OfferingLevelReached, quantity: 2, targetId: OFFERING_ID },
       EPOCH,
     );
+
     expect(reachedTwo).toStrictEqual({ primogems: 0, progressMap: new Map([[COUNTED_ID, { count: 2 }]]) });
+
     const reachedThree = advanceAchievements(
       [levelled],
       reachedTwo.progressMap,
       { kind: AchievementEventKind.OfferingLevelReached, quantity: 3, targetId: OFFERING_ID },
       EPOCH,
     );
+
     expect(reachedThree).toStrictEqual({
       primogems: PRIMOGEMS,
       progressMap: new Map([[COUNTED_ID, { count: 3, finishedAt: EPOCH }]]),
@@ -164,6 +184,7 @@ describe(advanceAchievements, () => {
 
   test("an any-target trigger counts each doing, whichever id it names", () => {
     expect.hasAssertions();
+
     const OTHER_CHEST_ID = "32";
     const anyChest: Achievement = {
       ...counted,
@@ -176,13 +197,16 @@ describe(advanceAchievements, () => {
       { kind: AchievementEventKind.ChestOpened, quantity: 1, targetId: CHEST_ID },
       EPOCH,
     );
+
     expect(firstOpening).toStrictEqual({ primogems: 0, progressMap: new Map([[COUNTED_ID, { count: 1 }]]) });
+
     const secondOpening = advanceAchievements(
       [anyChest],
       firstOpening.progressMap,
       { kind: AchievementEventKind.ChestOpened, quantity: 1, targetId: OTHER_CHEST_ID },
       EPOCH,
     );
+
     expect(secondOpening).toStrictEqual({
       primogems: PRIMOGEMS,
       progressMap: new Map([[COUNTED_ID, { count: 2, finishedAt: EPOCH }]]),
@@ -191,6 +215,7 @@ describe(advanceAchievements, () => {
 
   test("a multi-id AND trigger counts each named id once, and is done when every named id is counted", () => {
     expect.hasAssertions();
+
     const FIRST_MONSTER_ID = "41";
     const SECOND_MONSTER_ID = "42";
     const THIRD_MONSTER_ID = "43";
@@ -203,6 +228,7 @@ describe(advanceAchievements, () => {
       },
     };
     const firstDefeat = advanceAchievements([everyMonster], new Map(), defeat(FIRST_MONSTER_ID), EPOCH);
+
     expect(firstDefeat).toStrictEqual({
       primogems: 0,
       progressMap: new Map([[COUNTED_ID, { count: 1, countedTargetIds: [FIRST_MONSTER_ID] }]]),
@@ -210,8 +236,10 @@ describe(advanceAchievements, () => {
     expect(advanceAchievements([everyMonster], firstDefeat.progressMap, defeat(FIRST_MONSTER_ID), EPOCH)).toStrictEqual(
       firstDefeat,
     );
+
     const secondDefeat = advanceAchievements([everyMonster], firstDefeat.progressMap, defeat(SECOND_MONSTER_ID), EPOCH);
     const thirdDefeat = advanceAchievements([everyMonster], secondDefeat.progressMap, defeat(THIRD_MONSTER_ID), EPOCH);
+
     expect(thirdDefeat).toStrictEqual({
       primogems: PRIMOGEMS,
       progressMap: new Map([[COUNTED_ID, { count: 3, finishedAt: EPOCH }]]),
@@ -220,6 +248,7 @@ describe(advanceAchievements, () => {
 
   test("a chest opened counts toward its region's chest achievement whichever id it has, the game's ids not matched", () => {
     expect.hasAssertions();
+
     const REGION_ID = "1";
     const OTHER_REGION_ID = "2";
     const PLACED_CHEST_ID = "32";
@@ -235,6 +264,7 @@ describe(advanceAchievements, () => {
       scopeId,
       targetId: PLACED_CHEST_ID,
     });
+
     expect(advanceAchievements([chestInRegion], new Map(), openChest(OTHER_REGION_ID), EPOCH)).toStrictEqual({
       primogems: 0,
       progressMap: new Map(),
@@ -247,6 +277,7 @@ describe(advanceAchievements, () => {
 
   test("a crafting trigger counts the items its crafts make, by the combine type it names", () => {
     expect.hasAssertions();
+
     const COMBINE_TYPE = "7";
     const OTHER_COMBINE_TYPE = "9";
     const craftItems: Achievement = {
@@ -255,6 +286,7 @@ describe(advanceAchievements, () => {
       trigger: { parameters: [[COMBINE_TYPE]], type: "TRIGGER_COMBINE_ITEM" },
     };
     const firstCraft = advanceAchievements([craftItems], new Map(), craft(3, COMBINE_TYPE), EPOCH);
+
     expect(firstCraft).toStrictEqual({ primogems: 0, progressMap: new Map([[COUNTED_ID, { count: 3 }]]) });
     expect(
       advanceAchievements([craftItems], firstCraft.progressMap, craft(2, OTHER_COMBINE_TYPE), EPOCH),
@@ -267,6 +299,7 @@ describe(advanceAchievements, () => {
 
   test("a monster trigger naming one monster counts every defeat of it, up to its progress", () => {
     expect.hasAssertions();
+
     const MONSTER_ID = "51";
     const OTHER_MONSTER_ID = "52";
     const defeatMonsters: Achievement = {
@@ -276,6 +309,7 @@ describe(advanceAchievements, () => {
     };
     const firstDefeat = advanceAchievements([defeatMonsters], new Map(), defeat(MONSTER_ID), EPOCH);
     const secondDefeat = advanceAchievements([defeatMonsters], firstDefeat.progressMap, defeat(MONSTER_ID), EPOCH);
+
     expect(
       advanceAchievements([defeatMonsters], secondDefeat.progressMap, defeat(OTHER_MONSTER_ID), EPOCH),
     ).toStrictEqual(secondDefeat);
@@ -288,11 +322,13 @@ describe(advanceAchievements, () => {
 
   test("a material trigger counts the quantity the event gains", () => {
     expect.hasAssertions();
+
     const material: Achievement = {
       ...counted,
       progress: 10,
       trigger: { parameters: [[CHEST_ID, FIRST_QUEST_ID]], type: "TRIGGER_OBTAIN_MATERIAL_NUM" },
     };
+
     expect(
       advanceAchievements(
         [material],
@@ -305,10 +341,12 @@ describe(advanceAchievements, () => {
 
   test("a trigger counts only the target named in its own slot", () => {
     expect.hasAssertions();
+
     const slotted: Achievement = {
       ...counted,
       trigger: { parameters: [[MAIN_QUEST_ID], [FIRST_QUEST_ID]], type: "TRIGGER_FINISH_PARENT_QUEST_AND" },
     };
+
     expect(
       advanceAchievements(
         [slotted],
@@ -328,6 +366,7 @@ describe(advanceAchievements, () => {
       progress: 10,
       trigger: { parameters: [[ITEM_ID]], type: "TRIGGER_OBTAIN_ITEM_NUM" },
     };
+
     expect(
       advanceAchievements(
         [obtained],
@@ -346,6 +385,7 @@ describe(advanceAchievements, () => {
       progress: 1,
       trigger: { parameters: [["4"]], type: "TRIGGER_FORGE_WEAPON" },
     };
+
     expect(
       advanceAchievements(
         [forged],
@@ -372,6 +412,7 @@ describe(advanceAchievements, () => {
       progress: 1,
       trigger: { parameters: [["1"], ["10"]], type: "TRIGGER_CITY_LEVEL_UP" },
     };
+
     expect(
       advanceAchievements(
         [statueLevel],

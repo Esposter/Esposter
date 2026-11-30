@@ -66,9 +66,11 @@ describe(createLongNightsOathSetModule, () => {
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
     hitKitEnemy(enemy, wearer, AttackTag.PlungingAttack, context);
+
     expect(getStrikeBonus(wearer, AttackTag.PlungingAttack, kitEffectState)).toBeCloseTo(0.15);
 
     hitKitEnemy(enemy, wearer, AttackTag.ChargedAttack, context);
+
     expect(getStrikeBonus(wearer, AttackTag.PlungingAttack, kitEffectState)).toBeCloseTo(0.45);
   });
 
@@ -81,10 +83,12 @@ describe(createLongNightsOathSetModule, () => {
 
     hitKitEnemy(enemy, wearer, AttackTag.PlungingAttack, context);
     hitKitEnemy(enemy, wearer, AttackTag.PlungingAttack, context);
+
     expect(getStrikeBonus(wearer, AttackTag.PlungingAttack, kitEffectState)).toBeCloseTo(0.15);
 
     stepKitSeconds(context, 1.05);
     hitKitEnemy(enemy, wearer, AttackTag.PlungingAttack, context);
+
     expect(getStrikeBonus(wearer, AttackTag.PlungingAttack, kitEffectState)).toBeCloseTo(0.3);
   });
 
@@ -100,13 +104,16 @@ describe(createLongNightsOathSetModule, () => {
     hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
     stepKitSeconds(context, 1.05);
     hitKitEnemy(enemy, wearer, AttackTag.ElementalSkill, context);
+
     expect(getStrikeBonus(wearer, AttackTag.PlungingAttack, kitEffectState)).toBeCloseTo(0.75);
 
     // The replacing stack lasts six seconds from its hit, so the other first stack is the one that runs out at six
     stepKitSeconds(context, 4.1);
+
     expect(getStrikeBonus(wearer, AttackTag.PlungingAttack, kitEffectState)).toBeCloseTo(0.6);
 
     stepKitSeconds(context, 1);
+
     expect(getStrikeBonus(wearer, AttackTag.PlungingAttack, kitEffectState)).toBeCloseTo(0.3);
   });
 
@@ -121,6 +128,7 @@ describe(createLongNightsOathSetModule, () => {
     });
 
     hitKitEnemy(enemy, wearer, AttackTag.PlungingAttack, context);
+
     expect(getStrikeBonus(wearer, AttackTag.PlungingAttack, kitEffectState)).toBe(0);
   });
 });

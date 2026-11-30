@@ -53,6 +53,7 @@ const createSurveyDocument = (type: SurveyNodeType = SurveyNodeType.RadioGroup, 
 describe("resourceSurveyCreatorProperties", () => {
   test("a form edit writes the props it changed", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;
@@ -70,6 +71,7 @@ describe("resourceSurveyCreatorProperties", () => {
 
   test("a value the schema refuses stays in the form and is not written", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;
@@ -87,6 +89,7 @@ describe("resourceSurveyCreatorProperties", () => {
 
   test("a rating's form offers zero and one as its first step", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.Rating, { rateMin: 1 }));
@@ -102,6 +105,7 @@ describe("resourceSurveyCreatorProperties", () => {
 
   test("choosing a first step writes it to the question as a number", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;
@@ -117,6 +121,7 @@ describe("resourceSurveyCreatorProperties", () => {
 
   test("a question's choices are drawn by the list editor, not the form", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createSurveyDocument());
@@ -130,6 +135,7 @@ describe("resourceSurveyCreatorProperties", () => {
 
   test("an image question draws its upload editor beside its form, for the question at the selection", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.Image));
@@ -145,6 +151,7 @@ describe("resourceSurveyCreatorProperties", () => {
 
   test("an image picker draws its choices editor, and its form leaves the choices to that editor", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.ImagePicker));
@@ -161,6 +168,7 @@ describe("resourceSurveyCreatorProperties", () => {
 
   test("a text question draws neither image editor", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.Text));
@@ -174,6 +182,7 @@ describe("resourceSurveyCreatorProperties", () => {
 
   test("with nothing selected, the root's form writes the survey's own texts", async () => {
     expect.hasAssertions();
+
     const surveyCreatorStore = useSurveyCreatorStore();
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
     const { load } = surveyCreatorStore;

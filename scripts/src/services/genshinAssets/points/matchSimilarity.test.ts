@@ -5,6 +5,7 @@ import { describe, expect, test } from "vitest";
 describe(matchSimilarity, () => {
   test("finds the similarity through points the other set holds beside outliers it does not", () => {
     expect.hasAssertions();
+
     const transform = { mirrored: true, offset: { x: 500, z: 300 }, scale: 1, turn: 0 };
     // Points no other similarity than the true one carries onto their images, all the way round
     const from = [
@@ -21,6 +22,7 @@ describe(matchSimilarity, () => {
     ];
     const to = [...from.map((point) => applySimilarityTransform(transform, point)), { x: 9000, z: 9000 }];
     const fit = matchSimilarity([...from, { x: 120, z: 30 }], to);
+
     expect(fit.pairs).toHaveLength(from.length);
     expect(fit.residual).toBeCloseTo(0);
     expect(fit.transform.mirrored).toBe(true);

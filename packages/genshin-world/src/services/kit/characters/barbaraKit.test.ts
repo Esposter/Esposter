@@ -114,6 +114,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const barbara = createBarbaraCombatant(6);
     const party = createParty([BARBARA_CHARACTER_ID, JEAN_CHARACTER_ID]);
     getPartyMember(party, JEAN_CHARACTER_ID).healthShare = 0;
@@ -125,6 +126,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const barbara = createBarbaraCombatant(5);
     const party = createParty([BARBARA_CHARACTER_ID, JEAN_CHARACTER_ID]);
     getPartyMember(party, JEAN_CHARACTER_ID).healthShare = 0;
@@ -136,6 +138,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("a second fall within the fifteen minutes is not revived", () => {
     expect.hasAssertions();
+
     const barbara = createBarbaraCombatant(6);
     const party = createParty([BARBARA_CHARACTER_ID, JEAN_CHARACTER_ID]);
     const kitEffectState: KitEffectState = { effects: [] };
@@ -150,6 +153,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("reads each talent multiplier from her proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...BARBARA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(BARBARA_KIT.chargedAttack.hits).talentMultiplier,
@@ -160,11 +164,13 @@ describe(createBarbaraKitBehaviour, () => {
     const expectedMultipliers = [0.3784, 0.3552, 0.4104, 0.552, 1.6624, 0.5683, 1.1363, 1.4193].map(
       (expectedMultiplier) => expect.closeTo(expectedMultiplier, 2),
     );
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("lands Let the Show Begin's two droplets, and its Melody Loop heals the character on the field as it starts and every 5 seconds, four times", () => {
     expect.hasAssertions();
+
     const combatant = createBarbaraCombatant(0);
     const party = createParty([BARBARA_CHARACTER_ID]);
     const partyMember = getPartyMember(party, BARBARA_CHARACTER_ID);
@@ -192,6 +198,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("her strikes heal the party only while her Melody Loop stands, and her charged attack four times as much", () => {
     expect.hasAssertions();
+
     const combatant = createBarbaraCombatant(0);
     const party = createParty([BARBARA_CHARACTER_ID]);
     const partyMember = getPartyMember(party, BARBARA_CHARACTER_ID);
@@ -222,6 +229,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("her burst heals the character on the field once, at 77 frames, and its field is no Melody Loop", () => {
     expect.hasAssertions();
+
     const combatant = createBarbaraCombatant(0);
     const party = createParty([BARBARA_CHARACTER_ID]);
     const partyMember = getPartyMember(party, BARBARA_CHARACTER_ID);
@@ -259,6 +267,7 @@ describe(createBarbaraKitBehaviour, () => {
     "with %i constellations, her skill's cooldown is multiplied by %f and its Melody Loop gives the Hydro DMG Bonuses %j",
     (constellationCount, cooldownMultiplier, buffs) => {
       expect.hasAssertions();
+
       const combatant = createBarbaraCombatant(constellationCount);
       const party = createParty([BARBARA_CHARACTER_ID, JEAN_CHARACTER_ID]);
       const kitEffectState: KitEffectState = { effects: [] };
@@ -273,6 +282,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("the Ascension 4 passive, Encore, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const { combatant, context, kitEffectState } = castEncoreSkill({ ...createBarbaraCombatant(0), ascension: 4 });
     const loopSeconds = findMelodyLoop(kitEffectState)?.secondsRemaining ?? 0;
 
@@ -283,6 +293,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("the Ascension 4 passive, Encore, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const { combatant, context, kitEffectState } = castEncoreSkill({ ...createBarbaraCombatant(0), ascension: 3 });
     const loopSeconds = findMelodyLoop(kitEffectState)?.secondsRemaining ?? 0;
 
@@ -293,6 +304,7 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("the Ascension 4 passive, Encore, the Melody Loop is extended by at most five seconds", () => {
     expect.hasAssertions();
+
     const { combatant, context, kitEffectState } = castEncoreSkill({ ...createBarbaraCombatant(0), ascension: 4 });
     const loopSeconds = findMelodyLoop(kitEffectState)?.secondsRemaining ?? 0;
 
@@ -304,18 +316,22 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("constellation 1 regenerates 1 Energy every 10 seconds while she stands in the party", () => {
     expect.hasAssertions();
+
     const party = createParty([BARBARA_CHARACTER_ID]);
     const context = createKitTestContext(createBarbaraCombatant(1), { party });
 
     stepBarbaraSeconds(context, 10.5);
+
     expect(getPartyMember(party, BARBARA_CHARACTER_ID).energy).toBe(1);
 
     stepBarbaraSeconds(context, 10);
+
     expect(getPartyMember(party, BARBARA_CHARACTER_ID).energy).toBe(2);
   });
 
   test("constellation 0 regenerates no Energy over the same seconds", () => {
     expect.hasAssertions();
+
     const party = createParty([BARBARA_CHARACTER_ID]);
     const context = createKitTestContext(createBarbaraCombatant(0), { party });
 
@@ -326,19 +342,23 @@ describe(createBarbaraKitBehaviour, () => {
 
   test("constellation 4 regenerates 1 Energy for each opponent her charged attack strikes, 5 at most per attack", () => {
     expect.hasAssertions();
+
     const party = createParty([BARBARA_CHARACTER_ID]);
     const combatant = createBarbaraCombatant(4);
     const context = createKitTestContext(combatant, { party });
 
     chargedAttackStrikes(combatant, context, 7);
+
     expect(getPartyMember(party, BARBARA_CHARACTER_ID).energy).toBe(5);
 
     chargedAttackStrikes(combatant, context, 3);
+
     expect(getPartyMember(party, BARBARA_CHARACTER_ID).energy).toBe(8);
   });
 
   test("constellation 3 regenerates no Energy for the opponents her charged attack strikes", () => {
     expect.hasAssertions();
+
     const party = createParty([BARBARA_CHARACTER_ID]);
     const combatant = createBarbaraCombatant(3);
     const context = createKitTestContext(combatant, { party });

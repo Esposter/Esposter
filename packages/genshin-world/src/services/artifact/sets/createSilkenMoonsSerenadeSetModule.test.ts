@@ -30,6 +30,7 @@ import { describe, expect, test } from "vitest";
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
+
 describe(createSilkenMoonsSerenadeSetModule, () => {
   const FOURTH_CHARACTER_ID = 4;
   // A Moonsign character's kit, which counts toward the team's Moonsign level
@@ -76,12 +77,15 @@ describe(createSilkenMoonsSerenadeSetModule, () => {
 
     hit(wearer, Element.Pyro);
     hit(wearer, Element.Pyro);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.ElementalMastery)).toStrictEqual([60, 60, 60]);
 
     stepKitSeconds(context, 7);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.ElementalMastery)).toStrictEqual([60, 60, 60]);
 
     stepKitSeconds(context, 1);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.ElementalMastery)).toStrictEqual([]);
   });
 
@@ -139,6 +143,7 @@ describe(createSilkenMoonsSerenadeSetModule, () => {
     expect(teamReactionDamageBonus(wearer, ReactionType.Quicken)).toBe(0);
 
     stepKitSeconds(context, 8);
+
     expect(teamReactionDamageBonus(other, LunarReactionType.LunarCrystallize)).toBe(0);
   });
 });

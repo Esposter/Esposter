@@ -97,11 +97,13 @@ describe(strikeLunarChargedCloud, () => {
     startPartyLunarReactions(context.party, [{ reactionType: ReactionType.LunarCharged }]);
     for (let frame = 0; frame < FRAMES_BEFORE_LAST; frame++)
       strikeLunarChargedCloud(FIXED_STEP_SECONDS, { x: 0, z: 0 }, context);
+
     expect(context.party.lunarChargedCloud.secondsRemaining).toBeCloseTo(
       LUNAR_CHARGED_CLOUD_SECONDS - FRAMES_BEFORE_LAST * FIXED_STEP_SECONDS,
     );
 
     strikeLunarChargedCloud(FIXED_STEP_SECONDS, { x: 0, z: 0 }, context);
+
     expect(context.party.lunarChargedCloud.secondsRemaining).toBe(0);
   });
 });

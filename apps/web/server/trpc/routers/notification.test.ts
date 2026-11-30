@@ -101,6 +101,7 @@ describe("notificationRouter", () => {
     const caller = await createUserCaller([{ id: firstId }, { id: secondId, isRead: true }]);
 
     await expect(caller.deleteNotifications()).resolves.toBe(0);
+
     const { items } = await caller.readNotifications({});
 
     expect(items.map(({ deletedAt }) => deletedAt instanceof Date)).toStrictEqual([true, true]);

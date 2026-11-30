@@ -28,6 +28,7 @@ describe(createAfterSkillAttackDamageSetModule, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     useSkill(kitEffectState);
+
     expect(kitEffectState.effects).toStrictEqual([
       {
         amount: 0.25,
@@ -55,6 +56,7 @@ describe(createAfterSkillAttackDamageSetModule, () => {
     useSkill(kitEffectState);
     for (const effect of kitEffectState.effects) effect.secondsRemaining = 1;
     useSkill(kitEffectState);
+
     expect(kitEffectState.effects.map(({ secondsRemaining }) => secondsRemaining)).toStrictEqual([8, 8]);
   });
 
@@ -68,6 +70,7 @@ describe(createAfterSkillAttackDamageSetModule, () => {
       createKitTestContext(wearer, { kitEffectState }),
       wearer,
     );
+
     expect(kitEffectState.effects).toStrictEqual([]);
   });
 });

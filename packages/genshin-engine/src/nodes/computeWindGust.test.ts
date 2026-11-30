@@ -14,6 +14,7 @@ describe(computeWindGust, () => {
 
     // A gust band travels downwind, so the gust at a point further on is the gust here, a little later
     const distance = 10;
+
     expect(computeWindGust(distance, 3 + distance / wind.gustSpeed, wind)).toBeCloseTo(computeWindGust(0, 3, wind));
     // The gust swells and falls as a band passes a point
     expect(Math.max(...gusts)).toBeGreaterThan(Math.min(...gusts));

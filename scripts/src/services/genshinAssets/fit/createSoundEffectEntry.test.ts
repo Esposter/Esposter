@@ -19,6 +19,7 @@ describe(createSoundEffectEntry, () => {
   // A component's record is keyed by the component itself, so a refit of one replaces only its own record
   test("a component's sound record is read under its own key", async () => {
     expect.hasAssertions();
+
     fitSoundEffect.mockResolvedValue(SOUND_EFFECT);
 
     await expect(

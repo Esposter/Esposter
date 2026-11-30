@@ -210,6 +210,7 @@ describe(claimPetrifiedTree, () => {
 
     // The first claim's roll is the least, the second's the most of a range of one to three
     const rolls = [0, 0.99];
+
     expect(
       claimPetrifiedTree(
         adventureRankTables,

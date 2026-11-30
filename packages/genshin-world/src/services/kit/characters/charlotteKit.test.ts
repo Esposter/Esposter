@@ -48,6 +48,7 @@ describe(createCharlotteKitBehaviour, () => {
 
   test("the charged attack's Spiritbreath Thorn strikes once, and a thorn within its six-second cooldown is not opened", () => {
     expect.hasAssertions();
+
     const target = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const context = createKitTestContext(createCharlotteCombatant());
     const castCharged = (): void => CHARLOTTE_KIT.chargedAttack.onStart?.(context, target);
@@ -66,6 +67,7 @@ describe(createCharlotteKitBehaviour, () => {
 
   test("framing's press marks the first five enemies it strikes and no more", () => {
     expect.hasAssertions();
+
     const combatant = createCharlotteCombatant();
     const press = CHARLOTTE_KIT.elementalSkill.hits[0]?.enemyStatus;
     CHARLOTTE_KIT.elementalSkill.onStart?.(createKitTestContext(combatant));
@@ -76,6 +78,7 @@ describe(createCharlotteKitBehaviour, () => {
 
   test("still photo's cast heals every member of the party at its strike's frame, by its flat HP and a share of the caster's ATK", () => {
     expect.hasAssertions();
+
     const charlotte = createCharlotteCombatant();
     const partner = { ...charlotte, characterId: PARTNER_CHARACTER_ID };
     const context = createKitTestContext(charlotte, {
@@ -99,6 +102,7 @@ describe(createCharlotteKitBehaviour, () => {
     stepBurst(2 / 60);
 
     const healedHealthShare = 0.5 + (1608.4863 + 2.565734 * ATTACK) / MAX_HEALTH;
+
     expect(beforeStrike).toStrictEqual([0.5, 0.5]);
     expect(member.healthShare).toBeCloseTo(healedHealthShare);
     expect(partnerMember.healthShare).toBeCloseTo(healedHealthShare);
@@ -106,6 +110,7 @@ describe(createCharlotteKitBehaviour, () => {
 
   test("the Ascension 4 Healing Bonus and Cryo DMG Bonus count each other member by region, at 5% apiece", () => {
     expect.hasAssertions();
+
     const charlotte = { ...createCharlotteCombatant(), ascension: 4 };
     const team: DeployedCombatant[] = [
       createDeployedCombatant(charlotte, { isOnField: true }),
@@ -113,6 +118,7 @@ describe(createCharlotteKitBehaviour, () => {
       createDeployedCombatant({ ...charlotte, characterId: 3, regionId: "mondstadt" }, { isOnField: false }),
       createDeployedCombatant({ ...charlotte, characterId: 4 }, { isOnField: false }),
     ];
+
     expect(CHARLOTTE_KIT.getPassiveBonuses?.(charlotte, 1, team, [])).toStrictEqual([
       { amount: 0.05, attribute: Attribute.HealingBonus },
       { amount: 0.1, attribute: Attribute.CryoDamageBonus },
@@ -122,12 +128,14 @@ describe(createCharlotteKitBehaviour, () => {
 
   test("each of two Fontaine members adds 5% Healing Bonus, and neither adds Cryo DMG Bonus", () => {
     expect.hasAssertions();
+
     const charlotte = { ...createCharlotteCombatant(), ascension: 4 };
     const team: DeployedCombatant[] = [
       createDeployedCombatant(charlotte, { isOnField: true }),
       createDeployedCombatant({ ...charlotte, characterId: 2, regionId: "fontaine" }, { isOnField: false }),
       createDeployedCombatant({ ...charlotte, characterId: 3, regionId: "fontaine" }, { isOnField: false }),
     ];
+
     expect(CHARLOTTE_KIT.getPassiveBonuses?.(charlotte, 1, team, [])).toStrictEqual([
       { amount: 0.1, attribute: Attribute.HealingBonus },
       { amount: 0, attribute: Attribute.CryoDamageBonus },
@@ -136,6 +144,7 @@ describe(createCharlotteKitBehaviour, () => {
 
   test("constellation 1's heals over time read Charlotte's ATK with the buffs on her as they stand at each tick, as gcsim's TotalAtk does", () => {
     expect.hasAssertions();
+
     const charlotte = { ...createCharlotteCombatant(), constellationCount: 1 };
     const partner = { ...createCharlotteCombatant(), characterId: PARTNER_CHARACTER_ID };
     const context = createKitTestContext(charlotte, {

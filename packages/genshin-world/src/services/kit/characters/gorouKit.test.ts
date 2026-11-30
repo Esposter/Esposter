@@ -84,6 +84,7 @@ const createGorouWithDefense = (ascension: number): Combatant => ({
 
 // The burst's hit, from which Constellation 4's heal chain starts its first 1.5 seconds
 const readBurstHitmarkSeconds = (): number => takeOne(GOROU_KIT.elementalBurst.hits).hitmarkSeconds;
+
 describe(createGorouKitBehaviour, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
 
@@ -111,6 +112,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const crystalCollapse = castKitAction(GOROU_KIT.elementalBurst, createGorouCombatant()).effects.find(
       (effect): effect is KitSummon => effect.kind === "summon",
     );
@@ -132,6 +134,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("the General's War Banner buffs the active character's DEF, and its Geo DMG from three Geo characters", () => {
     expect.hasAssertions();
+
     const banner = castKitAction(GOROU_KIT.elementalSkill, createGorouCombatant()).effects.find((effect) =>
       checkIsField(effect),
     );
@@ -171,6 +174,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("juuga's field moves with the body on the field", () => {
     expect.hasAssertions();
+
     const field = castKitAction(GOROU_KIT.elementalBurst, createGorouCombatant()).effects.find((effect) =>
       checkIsField(effect),
     );
@@ -182,6 +186,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("the General's War Banner is not placed while Juuga's field stands", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     castKitAction(GOROU_KIT.elementalBurst, createGorouCombatant(), kitEffectState);
     castKitAction(GOROU_KIT.elementalSkill, createGorouCombatant(), kitEffectState);
@@ -191,6 +196,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("the crystal collapse is set out as five following hits, 90 frames apart from 122 to 482", () => {
     expect.hasAssertions();
+
     const crystalCollapse = castKitAction(GOROU_KIT.elementalBurst, createGorouCombatant()).effects.find(
       (effect): effect is KitSummon => effect.kind === "summon",
     );
@@ -240,6 +246,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("constellation 6 gives every party member 40% CRIT DMG on Geo for 12 seconds after the skill, with three Geo characters on the team", () => {
     expect.hasAssertions();
+
     const { context, party } = createTeam(6, [
       createGorouCombatant(OTHER_CHARACTER_ID),
       createGorouCombatant(THIRD_CHARACTER_ID),
@@ -252,12 +259,15 @@ describe(createGorouKitBehaviour, () => {
       );
 
     expect(readGeoCriticalDamage()).toStrictEqual([0.4, 0.4, 0.4]);
+
     stepKitTestEffects(12, context);
+
     expect(readGeoCriticalDamage()).toStrictEqual([0, 0, 0]);
   });
 
   test("constellation 6's CRIT DMG is 10% with one Geo character on the team and 20% with two", () => {
     expect.hasAssertions();
+
     const alone = createTeam(6, []);
     GOROU_KIT.elementalSkill.onStart?.(alone.context);
     const pair = createTeam(6, [createGorouCombatant(OTHER_CHARACTER_ID)]);
@@ -271,6 +281,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("constellation 6's CRIT DMG from the burst refreshes the skill's rather than stacking on it", () => {
     expect.hasAssertions();
+
     const { context, kitEffectState } = createTeam(6, [
       createGorouCombatant(OTHER_CHARACTER_ID),
       createGorouCombatant(THIRD_CHARACTER_ID),
@@ -283,6 +294,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("constellation 6's CRIT DMG is not given below Constellation 6", () => {
     expect.hasAssertions();
+
     const { context, kitEffectState } = createTeam(5, [
       createGorouCombatant(OTHER_CHARACTER_ID),
       createGorouCombatant(THIRD_CHARACTER_ID),
@@ -311,6 +323,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("constellation 1's cut comes once every 10 seconds", () => {
     expect.hasAssertions();
+
     const { combatant, context, kitEffectState, party } = createTeam(1, [createGorouCombatant(OTHER_CHARACTER_ID)]);
     GOROU_KIT.elementalSkill.onStart?.(context);
     const gorou = getPartyMember(party, GOROU_CHARACTER_ID);
@@ -330,6 +343,7 @@ describe(createGorouKitBehaviour, () => {
 
   test("constellation 1 cuts the cooldown for a hit in Juuga's field", () => {
     expect.hasAssertions();
+
     const { combatant, context, kitEffectState, party } = createTeam(1, [createGorouCombatant(OTHER_CHARACTER_ID)]);
     GOROU_KIT.elementalBurst.onStart?.(context);
     getPartyMember(party, GOROU_CHARACTER_ID).skillCooldownSeconds = 10;
@@ -344,17 +358,20 @@ describe(createGorouKitBehaviour, () => {
 
   test("constellation 4 heals the active character by half Gorou's DEF 1.5 seconds after the burst's hit, with two Geo characters on the team", () => {
     expect.hasAssertions();
+
     const { context, party } = createTeam(4, [createGorouCombatant(OTHER_CHARACTER_ID)], createGorouWithDefense(0));
     GOROU_KIT.elementalBurst.onStart?.(context);
     const member = getPartyMember(party, GOROU_CHARACTER_ID);
     member.healthShare = 0.5;
 
     stepKitTestEffects(readBurstHitmarkSeconds() + 1.5, context);
+
     expect(member.healthShare).toBeCloseTo(0.5 + (0.5 * 1000) / 10_000, 10);
   });
 
   test("constellation 4's heal stops once General's Glory ends", () => {
     expect.hasAssertions();
+
     const { context, party } = createTeam(4, [createGorouCombatant(OTHER_CHARACTER_ID)], createGorouWithDefense(0));
     GOROU_KIT.elementalBurst.onStart?.(context);
     const member = getPartyMember(party, GOROU_CHARACTER_ID);
@@ -362,35 +379,43 @@ describe(createGorouKitBehaviour, () => {
 
     stepKitTestEffects(12, context);
     const healthShareAtGloryEnd = member.healthShare;
+
     expect(healthShareAtGloryEnd).toBeCloseTo(0.85, 10);
+
     stepKitTestEffects(30, context);
+
     expect(member.healthShare).toBe(healthShareAtGloryEnd);
   });
 
   test("constellation 4 heals nothing with one Geo character on the team, the burst's heal waiting on two", () => {
     expect.hasAssertions();
+
     const { context, party } = createTeam(4, [], createGorouWithDefense(0));
     GOROU_KIT.elementalBurst.onStart?.(context);
     const member = getPartyMember(party, GOROU_CHARACTER_ID);
     member.healthShare = 0.5;
 
     stepKitTestEffects(readBurstHitmarkSeconds() + 1.5, context);
+
     expect(member.healthShare).toBe(0.5);
   });
 
   test("constellation 4's heal is not given below Constellation 4", () => {
     expect.hasAssertions();
+
     const { context, party } = createTeam(3, [createGorouCombatant(OTHER_CHARACTER_ID)], createGorouWithDefense(0));
     GOROU_KIT.elementalBurst.onStart?.(context);
     const member = getPartyMember(party, GOROU_CHARACTER_ID);
     member.healthShare = 0.5;
 
     stepKitTestEffects(readBurstHitmarkSeconds() + 1.5, context);
+
     expect(member.healthShare).toBe(0.5);
   });
 
   test("a new burst replaces the heal standing, so one heal comes every 1.5 seconds rather than two", () => {
     expect.hasAssertions();
+
     const { context, party } = createTeam(4, [createGorouCombatant(OTHER_CHARACTER_ID)], createGorouWithDefense(0));
     GOROU_KIT.elementalBurst.onStart?.(context);
     GOROU_KIT.elementalBurst.onStart?.(context);
@@ -398,6 +423,7 @@ describe(createGorouKitBehaviour, () => {
     member.healthShare = 0.5;
 
     stepKitTestEffects(readBurstHitmarkSeconds() + 1.5, context);
+
     expect(member.healthShare).toBeCloseTo(0.5 + (0.5 * 1000) / 10_000, 10);
   });
 });

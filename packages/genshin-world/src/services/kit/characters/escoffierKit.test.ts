@@ -75,6 +75,7 @@ describe(createEscoffierKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...ESCOFFIER_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...ESCOFFIER_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -82,6 +83,7 @@ describe(createEscoffierKitBehaviour, () => {
       takeOne(ESCOFFIER_KIT.lowPlunge.hits).talentMultiplier,
       takeOne(ESCOFFIER_KIT.highPlunge.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([0.51551, 0.475933, 0.329995, 0.403327, 1.15412, 0.639324, 1.278377, 1.596762]);
   });
 
@@ -197,6 +199,7 @@ describe(createEscoffierKitBehaviour, () => {
 
   test("rehab Diet's heals read her ATK with the buffs on her as they stand at each tick, as gcsim's TotalAtk does", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createHealableCombatant(1));
     const member = getPartyMember(context.party, ESCOFFIER_CHARACTER_ID);
     member.healthShare = HEAL_HEALTH_SHARE;
@@ -254,6 +257,7 @@ describe(createEscoffierKitBehaviour, () => {
 
   test("constellation 1's CRIT DMG takes effect at its constellation phase", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createTeamCombatant(4, 1, CRYO_HYDRO_TEAM));
     ESCOFFIER_KIT.elementalSkill.onStart?.(context);
 
@@ -262,6 +266,7 @@ describe(createEscoffierKitBehaviour, () => {
 
   test("constellation 1's CRIT DMG does not take effect below its constellation phase", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createTeamCombatant(4, 0, CRYO_HYDRO_TEAM));
     ESCOFFIER_KIT.elementalSkill.onStart?.(context);
 
@@ -270,6 +275,7 @@ describe(createEscoffierKitBehaviour, () => {
 
   test("constellation 1's CRIT DMG does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createTeamCombatant(3, 1, CRYO_HYDRO_TEAM));
     ESCOFFIER_KIT.elementalSkill.onStart?.(context);
 
@@ -278,6 +284,7 @@ describe(createEscoffierKitBehaviour, () => {
 
   test("constellation 1's CRIT DMG does not take effect while the deployed team holds another element", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createTeamCombatant(4, 1, [Element.Cryo, Element.Electro]));
     ESCOFFIER_KIT.elementalSkill.onStart?.(context);
 
@@ -286,6 +293,7 @@ describe(createEscoffierKitBehaviour, () => {
 
   test("constellation 1's CRIT DMG does not take effect on her own strike of another element", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createTeamCombatant(4, 1, CRYO_HYDRO_TEAM));
     ESCOFFIER_KIT.elementalSkill.onStart?.(context);
 
@@ -294,11 +302,15 @@ describe(createEscoffierKitBehaviour, () => {
 
   test("constellation 1's CRIT DMG lasts 15 seconds from her skill", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createTeamCombatant(4, 1, CRYO_HYDRO_TEAM));
     ESCOFFIER_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 14);
+
     expect(readOwnCriticalDamageBonus(context, Element.Cryo)).toBe(CONSTELLATION_1_BONUS);
+
     stepKitSeconds(context, 2);
+
     expect(readOwnCriticalDamageBonus(context, Element.Cryo)).toBe(0);
   });
 

@@ -13,6 +13,7 @@ describe("hudSheerCold", () => {
   // The bar is filled by the gauge's share of its full scale: a quarter of the gauge fills a quarter of the bar
   test("show the bar while the gauge holds cold", async () => {
     expect.hasAssertions();
+
     const SHEER_COLD_VALUE = SHEER_COLD_MAXIMUM / 4;
 
     await render(HudSheerCold, {

@@ -37,6 +37,7 @@ describe(rasterizeSvg, () => {
     vi.spyOn(URL, "createObjectURL").mockReturnValue(BLOB_URL);
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(noop);
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -50,11 +51,16 @@ describe(rasterizeSvg, () => {
     // The SVG that is loaded is the one given, and the canvas it is drawn on is the given size at the export's scale
     const [svgBlob] = vi.mocked(URL.createObjectURL).mock.lastCall ?? [];
     assert.instanceOf(svgBlob, Blob);
+
     await expect(svgBlob.text()).resolves.toBe(SVG);
+
     const [loadedImage] = drawImage.mock.lastCall ?? [];
     assert.instanceOf(loadedImage, ImageDouble);
+
     expect(drawImage).toHaveBeenCalledExactlyOnceWith(loadedImage, 0, 0, WIDTH * EXPORT_SCALE, HEIGHT * EXPORT_SCALE);
+
     const [callback] = toBlob.mock.lastCall ?? [];
+
     expect(callback).toBeTypeOf("function");
     expect(toBlob).toHaveBeenCalledExactlyOnceWith(callback, MimeType.Png);
   });

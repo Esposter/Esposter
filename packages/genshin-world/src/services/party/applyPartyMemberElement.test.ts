@@ -10,6 +10,7 @@ import { describe, expect, test } from "vitest";
 describe(applyPartyMemberElement, () => {
   test("fervent Flames shortens a Cryo affliction on a member", () => {
     expect.hasAssertions();
+
     const GAUGE = 1;
     const STEP_SECONDS = 0.01;
     // The seconds a Cryo affliction on the member lasts, counted by stepping its elemental state until it is gone

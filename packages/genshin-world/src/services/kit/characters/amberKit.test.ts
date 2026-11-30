@@ -51,6 +51,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...AMBER_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(AMBER_KIT.chargedAttack.hits).talentMultiplier,
@@ -61,11 +62,13 @@ describe(createAmberKitBehaviour, () => {
     const expectedMultipliers = [0.3612, 0.3612, 0.4644, 0.473, 0.5934, 1.24, 0.5683, 1.1363, 1.4193].map(
       (expectedMultiplier) => expect.closeTo(expectedMultiplier, 2),
     );
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = createAmberCombatant(4);
 
     expect(AMBER_KIT.getSkillChargeBonus?.(combatant)).toBe(1);
@@ -74,6 +77,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = createAmberCombatant(3);
 
     expect(AMBER_KIT.getSkillChargeBonus?.(combatant)).toBe(0);
@@ -82,24 +86,29 @@ describe(createAmberKitBehaviour, () => {
 
   test("its Baron Bunny strikes nothing while it stands, then explodes once when its seconds run out", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createAmberCombatant(), { kitEffectState });
     AMBER_KIT.elementalSkill.onStart?.(context);
 
     // Landing and the eight seconds after it leave the bunny standing until its timer runs out
     expect(stepKitTestEffects(8, context)).toStrictEqual([]);
+
     const explosions = stepKitTestEffects(1, context);
+
     expect(explosions.map(({ hit }) => hit.talentMultiplier)).toStrictEqual([1.232]);
     expect(kitEffectState.effects).toStrictEqual([]);
   });
 
   test("its Fiery Rain lands its eighteen arrows by the last wave, and nothing after", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createAmberCombatant(), { kitEffectState });
     AMBER_KIT.elementalBurst.onStart?.(context);
 
     const arrows = stepKitTestEffects(4, context);
+
     expect(arrows).toHaveLength(18);
     expect(arrows.every(({ hit }) => hit.talentMultiplier === 0.2808)).toBe(true);
     expect(kitEffectState.effects).toStrictEqual([]);
@@ -107,6 +116,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("the Ascension 1 passive, Every Arrow Finds Its Target, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const baseCriticalRate = createAmberCombatant().attributes.attributeTotalMap[Attribute.CriticalRate];
     const baseArrows = strikeFieryRain(0);
     const arrows = strikeFieryRain(1);
@@ -123,6 +133,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("the Ascension 1 passive, Every Arrow Finds Its Target, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const baseCriticalRate = createAmberCombatant().attributes.attributeTotalMap[Attribute.CriticalRate];
     const arrows = strikeFieryRain(0);
 
@@ -136,6 +147,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("constellation 1 fires a second arrow of 20% of the first arrow's DMG with each aimed shot", () => {
     expect.hasAssertions();
+
     const combatant = createAmberCombatant(1);
     const context = createKitTestContext(combatant);
 
@@ -149,6 +161,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("constellation 1 fires one second arrow per aimed shot, however many opponents the first arrow strikes", () => {
     expect.hasAssertions();
+
     const combatant = createAmberCombatant(1);
     const context = createKitTestContext(combatant);
 
@@ -159,6 +172,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("constellation 0 fires no second arrow", () => {
     expect.hasAssertions();
+
     const combatant = createAmberCombatant(0);
     const context = createKitTestContext(combatant);
 
@@ -169,6 +183,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("constellation 6 raises each party member's Movement SPD and ATK by 15% for 10 seconds with Fiery Rain", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createAmberCombatant(6), {
       party: createParty([AMBER_CHARACTER_ID, OTHER_CHARACTER_ID]),
     });
@@ -176,6 +191,7 @@ describe(createAmberKitBehaviour, () => {
     AMBER_KIT.elementalBurst.onStart?.(context);
 
     const buffs = context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+
     expect(
       buffs.map(({ amount, attribute, characterId, secondsRemaining }) => [
         characterId,
@@ -193,6 +209,7 @@ describe(createAmberKitBehaviour, () => {
 
   test("constellation 5 gives no party member Fiery Rain's Movement SPD and ATK", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createAmberCombatant(5), { party: createParty([AMBER_CHARACTER_ID]) });
 
     AMBER_KIT.elementalBurst.onStart?.(context);

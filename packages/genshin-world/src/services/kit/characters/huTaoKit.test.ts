@@ -136,6 +136,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("guide to Afterlife holds the Paramita stance, its Pyro infusion and an ATK share of her Max HP", () => {
     expect.hasAssertions();
+
     const combatant = createHuTaoCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
 
@@ -145,6 +146,7 @@ describe(createHuTaoKitBehaviour, () => {
     if (!buff) throw new Error("Guide to Afterlife gave no ATK buff");
     const stance = kitEffectState.effects.find((effect) => effect.kind === "stance");
     const infusion = kitEffectState.effects.find((effect) => effect.kind === "infusion");
+
     expect(stance?.secondsRemaining).toBe(infusion?.secondsRemaining);
     expect(infusion?.element).toBe(Element.Pyro);
     expect(buff.attribute).toBe(Attribute.Attack);
@@ -153,6 +155,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("guide to Afterlife takes its HP share of Hu Tao's current HP", () => {
     expect.hasAssertions();
+
     const party = createHuTaoParty(1);
 
     HU_TAO_KIT.elementalSkill.onStart?.(createKitTestContext(createHuTaoCombatant(), { party }));
@@ -162,6 +165,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("guide to Afterlife never takes Hu Tao below 1 HP", () => {
     expect.hasAssertions();
+
     const combatant = createHuTaoCombatant();
     // At 1.2 HP, 30% of her HP would leave her under 1 HP, so the cost stops at 1
     const party = createHuTaoParty(1.2 / combatant.attributes.maxHealth);
@@ -169,6 +173,7 @@ describe(createHuTaoKitBehaviour, () => {
     HU_TAO_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { party }));
 
     const { healthShare } = getPartyMember(party, HU_TAO_CHARACTER_ID);
+
     expect(healthShare * combatant.attributes.maxHealth).toBeCloseTo(1);
   });
 
@@ -177,6 +182,7 @@ describe(createHuTaoKitBehaviour, () => {
     [0.6, false],
   ])("the burst's low HP variant is played at %s of HP", (healthShare, isActive) => {
     expect.hasAssertions();
+
     const combatant = createHuTaoCombatant();
 
     expect(
@@ -188,6 +194,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("the Paramita's charged attack puts Blood Blossom on the enemies it hits, and its tick strikes the one enemy", () => {
     expect.hasAssertions();
+
     const combatant = createHuTaoCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const bloodBlossom = getParamitaChargedAttackHit(combatant).enemyStatus?.(
@@ -208,11 +215,13 @@ describe(createHuTaoKitBehaviour, () => {
       );
 
     const tick = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+
     expect(tick?.target).toBe(enemy);
   });
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = { ...createHuTaoCombatant(), constellationCount: 1 };
     const kitEffectState = castKitAction(HU_TAO_KIT.elementalSkill, combatant);
 
@@ -221,6 +230,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = createHuTaoCombatant();
     const kitEffectState = castKitAction(HU_TAO_KIT.elementalSkill, combatant);
 
@@ -265,6 +275,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("sanguine Rouge's passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = { ...createHuTaoCombatant(), ascension: 4 };
 
     expect(HU_TAO_KIT.getPassiveBonuses?.(combatant, 0.5, [], [])).toStrictEqual([
@@ -274,6 +285,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("sanguine Rouge's passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = { ...createHuTaoCombatant(), ascension: 3 };
 
     expect(HU_TAO_KIT.getPassiveBonuses?.(combatant, 0.5, [], [])).toStrictEqual([]);
@@ -281,6 +293,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("the Spirit Soother heals Hu Tao above half HP", () => {
     expect.hasAssertions();
+
     const context = createSpiritSootherContext(0.6);
 
     HU_TAO_KIT.elementalBurst.onStart?.(context);
@@ -291,6 +304,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("the Spirit Soother heals Hu Tao more at or below half HP", () => {
     expect.hasAssertions();
+
     const context = createSpiritSootherContext(0.5);
 
     HU_TAO_KIT.elementalBurstVariant?.action.onStart?.(context);
@@ -301,6 +315,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("the Spirit Soother heals at most five times a cast", () => {
     expect.hasAssertions();
+
     const context = createSpiritSootherContext(0.1);
 
     HU_TAO_KIT.elementalBurst.onStart?.(context);
@@ -311,6 +326,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("a new cast of the Spirit Soother starts its heals again", () => {
     expect.hasAssertions();
+
     const context = createSpiritSootherContext(0.1);
 
     HU_TAO_KIT.elementalBurst.onStart?.(context);
@@ -323,6 +339,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("spirit Soother's heal is priced from Hu Tao's buffed Max HP", () => {
     expect.hasAssertions();
+
     const combatant = createHuTaoCombatant();
     const party = createHuTaoParty(0.6);
     const kitEffectState: KitEffectState = {
@@ -357,6 +374,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("at constellation 2, blood Blossom's tick adds 10% of the Max HP Hu Tao had when it was applied, not the Max HP she has as it ticks", () => {
     expect.hasAssertions();
+
     const combatant = { ...createHuTaoCombatant(), constellationCount: 2 };
     const healthBuff: KitBuff = {
       amount: 10_000,
@@ -385,6 +403,7 @@ describe(createHuTaoKitBehaviour, () => {
     for (const event of outbox) HU_TAO_KIT.onKitEvent?.(event, tickContext, combatant);
 
     const tick = tickState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+
     expect(tick?.hits.map((hit) => hit.additiveBaseDamageBonus?.(combatant))).toStrictEqual([
       expect.closeTo(0.1 * (combatant.attributes.maxHealth + healthBuff.amount), 2),
     ]);
@@ -392,6 +411,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("at constellation 2, spirit Soother also applies Blood Blossom to each enemy its hit strikes", () => {
     expect.hasAssertions();
+
     const combatant = { ...createHuTaoCombatant(), constellationCount: 2 };
 
     expect(
@@ -406,6 +426,7 @@ describe(createHuTaoKitBehaviour, () => {
 
   test("below constellation 2, Spirit Soother applies no Blood Blossom", () => {
     expect.hasAssertions();
+
     const combatant = createHuTaoCombatant();
 
     expect(

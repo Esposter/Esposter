@@ -28,6 +28,7 @@ describe(createScarletproofSetModule, () => {
       TRAVELER_CHARACTER_ID,
       OTHER_CHARACTER_ID,
     ]);
+
     expect(reactionDamageBonus(wearer, StellarReactionType.StellarSwirl)).toBe(0);
 
     trigger(wearer, [StellarReactionType.StellarSwirl]);
@@ -36,9 +37,11 @@ describe(createScarletproofSetModule, () => {
     expect(reactionDamageBonus(other, StellarReactionType.StellarSwirl)).toBe(0);
 
     stepKitSeconds(context, 9);
+
     expect(reactionDamageBonus(wearer, StellarReactionType.StellarSwirl)).toBeCloseTo(0.4);
 
     stepKitSeconds(context, 1);
+
     expect(reactionDamageBonus(wearer, StellarReactionType.StellarSwirl)).toBe(0);
   });
 
@@ -49,9 +52,11 @@ describe(createScarletproofSetModule, () => {
 
     trigger(wearer, [StellarReactionType.StellarSwirl]);
     trigger(wearer, [StellarReactionType.StellarSwirl]);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.CriticalRate)).toStrictEqual([expect.closeTo(0.16)]);
 
     stepKitSeconds(context, 10);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.CriticalRate)).toStrictEqual([]);
   });
 

@@ -37,6 +37,7 @@ describe(createBygoneAzureTeardropPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
+
     expect(passiveModule.getPassiveBonuses?.(wielder, 1, [], [])).toStrictEqual([
       { amount: 0.1, attribute: Attribute.NormalAttackSpeed },
     ]);

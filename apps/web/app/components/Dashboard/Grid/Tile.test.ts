@@ -147,6 +147,7 @@ describe("dashboardGridTile", () => {
     callback?.([{ contentRect: { height: 120 } }] as ResizeObserverEntry[], {} as ResizeObserver);
 
     expect(wrapper.emitted("measure")).toStrictEqual([[120]]);
+
     vi.unstubAllGlobals();
   });
 });

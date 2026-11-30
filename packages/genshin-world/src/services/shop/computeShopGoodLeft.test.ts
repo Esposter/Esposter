@@ -35,9 +35,11 @@ describe(computeShopGoodLeft, () => {
 
   test("a good bought up to its limit has none left", () => {
     expect.hasAssertions();
+
     const purchases = [
       { count: DAILY_LIMITED_GOOD.buyLimit, goodsId: 7, lastPurchasedAt: refreshTime.add({ seconds: 1 }) },
     ];
+
     expect(computeShopGoodLeft(DAILY_LIMITED_GOOD, purchases, DAILY_NOW)).toBe(0);
   });
 });

@@ -19,6 +19,7 @@ describe("renderMjmlNode", () => {
       props: { decorative: true, id: TEST_IMAGE_ID, src: "https://example.com/a.png" },
       type: MjmlNodeType.Image,
     };
+
     expect(definition?.render(image, {}, undefined)).toStrictEqual({
       attributes: { alt: "", src: "https://example.com/a.png" },
       tagName: "mj-image",
@@ -33,6 +34,7 @@ describe("renderMjmlNode", () => {
       props: { alt: "A cat", id: TEST_IMAGE_ID, src: "https://example.com/a.png" },
       type: MjmlNodeType.Image,
     };
+
     expect(imageDefinition?.render(image, {}, undefined)).toStrictEqual({
       attributes: { alt: "A cat", src: "https://example.com/a.png" },
       tagName: "mj-image",
@@ -43,6 +45,7 @@ describe("renderMjmlNode", () => {
       props: { content: "Share", id: TEST_IMAGE_ID },
       type: MjmlNodeType.SocialElement,
     };
+
     expect(socialElementDefinition?.render(socialElement, {}, undefined)).toStrictEqual({
       attributes: {},
       content: "Share",
@@ -58,6 +61,7 @@ describe("renderMjmlNode", () => {
       props: { children: [], id: TEST_COLUMN_ID, width: "50%" },
       type: MjmlNodeType.Column,
     };
+
     expect(definition?.render(column, { children: [] }, undefined)).toStrictEqual({
       attributes: { width: "50%" },
       children: [],
@@ -70,6 +74,7 @@ describe("renderMjmlNode", () => {
 
     const definition = getBlockTypeDefinition(TEST_REGISTRY, MjmlNodeType.Image);
     const image: MjmlImageNode = { props: { alt: "A", id: TEST_IMAGE_ID, title: '<b>&"' }, type: MjmlNodeType.Image };
+
     expect(definition?.render(image, {}, undefined)).toStrictEqual({
       attributes: { alt: "A", title: "&lt;b&gt;&amp;&quot;" },
       tagName: "mj-image",
@@ -86,6 +91,7 @@ describe("renderMjmlNode", () => {
       props: { children: [], id: v7(), [name]: mjmlNavbarType.defaultAttributes[name] },
       type: MjmlNodeType.Navbar,
     };
+
     expect(mjmlNavbarType.render(navbar, {}, undefined)).toStrictEqual({
       attributes: { [name]: icon },
       children: [],

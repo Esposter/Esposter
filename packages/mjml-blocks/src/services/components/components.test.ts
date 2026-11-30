@@ -42,6 +42,7 @@ describe("components", () => {
 
       const component = components.find((candidate) => candidate.componentName === type);
       assert.exists(component);
+
       expect(definition.allowedAttributes).toStrictEqual(
         Object.fromEntries(
           Object.entries(component.allowedAttributes ?? {}).filter(([name]) => name !== CSS_CLASS && name !== MJ_CLASS),
@@ -55,6 +56,7 @@ describe("components", () => {
 
     const component = components.find((candidate) => candidate.componentName === type);
     assert.exists(component);
+
     expect(definition.defaultAttributes).toStrictEqual(
       Object.fromEntries(
         Object.entries(component.defaultAttributes).flatMap(([name, value]) =>
@@ -70,6 +72,7 @@ describe("components", () => {
     const children = (z.array(z.string()).optional().parse(dependencies[type]) ?? []).filter(
       (tag) => !EXCLUDED_MJML_TAGS.has(tag),
     );
+
     expect(definition.slots).toStrictEqual(children.length > 0 ? { children } : {});
   });
 
@@ -92,6 +95,7 @@ describe("components", () => {
 
     const body = components.find((component) => component.componentName === "mj-body");
     const breakpoint = components.find((component) => component.componentName === "mj-breakpoint");
+
     expect(MJML_BODY_ATTRIBUTES).toStrictEqual(body?.allowedAttributes);
     expect(MJML_BREAKPOINT_ATTRIBUTES).toStrictEqual(breakpoint?.allowedAttributes);
   });

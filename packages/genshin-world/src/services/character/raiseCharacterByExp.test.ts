@@ -13,7 +13,9 @@ describe(raiseCharacterByExp, () => {
 
   test("a character is raised a level for each level's EXP its EXP covers", () => {
     expect.hasAssertions();
+
     const [firstLevelExp = 0, secondLevelExp = 0] = expToNext;
+
     expect(raiseCharacterByExp(CHARACTER, firstLevelExp + secondLevelExp - 1, MAX_LEVEL, expToNext)).toStrictEqual({
       ...CHARACTER,
       level: 2,

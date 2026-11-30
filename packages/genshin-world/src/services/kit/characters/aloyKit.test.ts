@@ -44,6 +44,7 @@ describe(createAloyKitBehaviour, () => {
 
   test("reads each talent multiplier from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...ALOY_KIT.normalAttacks.flatMap((action) => action.hits.map((hit) => hit.talentMultiplier)),
       takeOne(ALOY_KIT.chargedAttack.hits).talentMultiplier,
@@ -57,6 +58,7 @@ describe(createAloyKitBehaviour, () => {
     const expectedMultipliers = [
       0.2112, 0.2376, 0.4312, 0.528, 0.65648, 1.24, 0.568288, 1.136335, 1.419344, 1.776, 0.4, 3.592,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -67,6 +69,7 @@ describe(createAloyKitBehaviour, () => {
 
   test("the Freeze Bomb lands at 25 frames, and each Chillwater Bomblet 6 frames after the last", () => {
     expect.hasAssertions();
+
     const hitmarks = ALOY_KIT.elementalSkill.hits.map((hit) => Math.round(hit.hitmarkSeconds * 60));
 
     expect(hitmarks).toStrictEqual([25, 31, 37, 43, 49, 55, 61]);
@@ -74,6 +77,7 @@ describe(createAloyKitBehaviour, () => {
 
   test("the fourth Chillwater Bomblet coil gives Cryo infusion and Rushing Ice, which holds off more coils", () => {
     expect.hasAssertions();
+
     const combatant = createAloyCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -82,6 +86,7 @@ describe(createAloyKitBehaviour, () => {
     const strike = (): void => bomblet.onStrike?.(context, { body: kitBody, combatant, hit: bomblet }, enemy);
 
     for (let index = 0; index < 3; index++) strike();
+
     expect(kitEffectState.effects).toStrictEqual([
       {
         characterId: ALOY_CHARACTER_ID,
@@ -91,13 +96,17 @@ describe(createAloyKitBehaviour, () => {
         stacks: 3,
       },
     ]);
+
     strike();
+
     expect(kitEffectState.effects).toStrictEqual([
       { characterId: ALOY_CHARACTER_ID, element: Element.Cryo, kind: "infusion", secondsRemaining: 10 },
       { characterId: ALOY_CHARACTER_ID, id: RUSHING_ICE_STATUS_ID, kind: "status", secondsRemaining: 10 },
     ]);
+
     const effectsInRushingIce = [...kitEffectState.effects];
     strike();
+
     expect(kitEffectState.effects).toStrictEqual(effectsInRushingIce);
   });
 
@@ -114,6 +123,7 @@ describe(createAloyKitBehaviour, () => {
 
   test("the Ascension 1 passive, which raises ATK while Rushing Ice holds, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const started = startRushingIce(1);
 
     expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.AttackPercent)).toBe(0.16);
@@ -121,6 +131,7 @@ describe(createAloyKitBehaviour, () => {
 
   test("the Ascension 1 passive, which raises ATK while Rushing Ice holds, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const started = startRushingIce(0);
 
     expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.AttackPercent)).toBe(0);
@@ -128,10 +139,12 @@ describe(createAloyKitBehaviour, () => {
 
   test("the Ascension 4 passive, which raises Cryo DMG Bonus a step each second of Rushing Ice, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const started = startRushingIce(4);
     const { context } = started;
 
     expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.CryoDamageBonus)).toBeCloseTo(0.035);
+
     stepKitEffects(9, context);
 
     expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.CryoDamageBonus)).toBeCloseTo(0.35);
@@ -139,6 +152,7 @@ describe(createAloyKitBehaviour, () => {
 
   test("the Ascension 4 passive, which raises Cryo DMG Bonus a step each second of Rushing Ice, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const started = startRushingIce(3);
     stepKitEffects(9, started.context);
 

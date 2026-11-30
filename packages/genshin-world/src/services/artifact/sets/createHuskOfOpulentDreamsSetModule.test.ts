@@ -81,6 +81,7 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
     const context = createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID]) });
 
     hitEnemy(wearer, Element.Geo, context);
+
     expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
       defense: expect.closeTo(0.06),
       geo: expect.closeTo(0.06),
@@ -89,6 +90,7 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
     for (const stacks of [2, 3, 4, 4]) {
       stepKitSecondsSendingExpiries(context, 0.35);
       hitEnemy(wearer, Element.Geo, context);
+
       expect(getBonuses(wearer, kitEffectState)).toStrictEqual({
         defense: expect.closeTo(0.06 * stacks),
         geo: expect.closeTo(0.06 * stacks),
@@ -105,13 +107,16 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
 
     hitEnemy(wearer, Element.Geo, context);
     hitEnemy(wearer, Element.Geo, context);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBeCloseTo(0.06);
 
     stepKitSecondsSendingExpiries(context, 0.35);
     hitEnemy(wearer, Element.Hydro, context);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBeCloseTo(0.06);
 
     hitEnemy(createWearer(OTHER_CHARACTER_ID), Element.Geo, context);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBeCloseTo(0.06);
   });
 
@@ -127,15 +132,19 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
     hitEnemy(wearer, Element.Geo, context);
 
     stepKitSecondsSendingExpiries(context, 5.9);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBeCloseTo(0.12);
 
     stepKitSecondsSendingExpiries(context, 0.2);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBeCloseTo(0.06);
 
     stepKitSecondsSendingExpiries(context, 5.8);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBeCloseTo(0.06);
 
     stepKitSecondsSendingExpiries(context, 0.2);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBe(0);
   });
 
@@ -149,6 +158,7 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
     swapOff(wearer, context);
     for (const stacks of [1, 2, 3, 4, 4]) {
       stepKitSecondsSendingExpiries(context, 3.1);
+
       expect(getBonuses(wearer, kitEffectState).defense).toBeCloseTo(0.06 * stacks);
     }
   });
@@ -162,9 +172,11 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
 
     emitKitEvent({ characterId: OTHER_CHARACTER_ID, kind: KitEventKind.CharacterSwapped }, context);
     stepKitSecondsSendingExpiries(context, 2.9);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBe(0);
 
     stepKitSecondsSendingExpiries(context, 0.2);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBeCloseTo(0.06);
   });
 
@@ -193,6 +205,7 @@ describe(createHuskOfOpulentDreamsSetModule, () => {
     stepKitSecondsSendingExpiries(awayContext, 1);
     emitKitEvent(createCharacterSwapped(TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID), backContext);
     stepKitSecondsSendingExpiries(backContext, 3.1);
+
     expect(getBonuses(wearer, kitEffectState).defense).toBe(0);
   });
 });

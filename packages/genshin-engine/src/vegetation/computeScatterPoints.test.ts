@@ -29,12 +29,14 @@ describe(computeScatterPoints, () => {
     const plantCount = points.length / 2;
 
     expect(plantCount).toBeGreaterThan(1);
+
     for (let first = 0; first < plantCount; first++)
       for (let second = first + 1; second < plantCount; second++) {
         const distance = Math.hypot(
           (points[second * 2] ?? 0) - (points[first * 2] ?? 0),
           (points[second * 2 + 1] ?? 0) - (points[first * 2 + 1] ?? 0),
         );
+
         expect(distance).toBeGreaterThanOrEqual(SPACING - ROUNDING);
       }
   });

@@ -10,6 +10,7 @@ describe("domainTreeCountRows", () => {
       ...DOMAIN_TREE_COUNT_ROWS[DomainKind.Forgery],
       ...DOMAIN_TREE_COUNT_ROWS[DomainKind.Mastery],
     ].flatMap(({ counts }) => Object.values(counts).filter((range) => range !== undefined));
+
     expect(ranges.filter(({ avg, maxCount, minCount }) => avg < minCount || avg > maxCount)).toStrictEqual([]);
   });
 });

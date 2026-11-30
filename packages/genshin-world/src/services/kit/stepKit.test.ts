@@ -67,6 +67,7 @@ describe(stepKit, () => {
     const { step } = createFixture();
 
     expect(step({ isAttackPressed: true })).toBe(takeOne(TRAVELER_KIT.normalAttacks, 0));
+
     for (let index = 0; index < STRIKE_STEP_COUNT - 1; index++) step();
 
     expect(step()).toBeUndefined();
@@ -432,6 +433,7 @@ describe(stepKit, () => {
 
   test("a plunge variant plays in place of the standard plunge while its check holds", () => {
     expect.hasAssertions();
+
     const variant: KitAction = { ...TRAVELER_KIT.highPlunge };
     const { step } = createFixture({
       ...TRAVELER_KIT,
@@ -445,6 +447,7 @@ describe(stepKit, () => {
 
   test("keeps the standard plunge while every plunge variant's check fails", () => {
     expect.hasAssertions();
+
     const { step } = createFixture({
       ...TRAVELER_KIT,
       plungeVariants: [{ action: { ...TRAVELER_KIT.highPlunge }, checkIsActive: () => false }],
@@ -457,6 +460,7 @@ describe(stepKit, () => {
 
   test("plays the first plunge variant whose check holds", () => {
     expect.hasAssertions();
+
     const second: KitAction = { ...TRAVELER_KIT.lowPlunge };
     const { step } = createFixture({
       ...TRAVELER_KIT,
@@ -527,6 +531,7 @@ describe(stepKit, () => {
     ],
   ])("plays a normal attack faster by the Normal ATK SPD %s", (_source, context) => {
     expect.hasAssertions();
+
     const kitState = createKitState();
     const stepWith = (input: KitInput, stepSeconds: number): void => {
       stepKit(kitState, TRAVELER_KIT, input, createPartyMember(), createStamina(STAMINA_MAX), stepSeconds, [], context);
@@ -567,6 +572,7 @@ describe(stepKit, () => {
     ],
   ])("plays a normal attack faster by the Normal ATK SPD %s", (_source, bonusFor) => {
     expect.hasAssertions();
+
     // The hits a strike has landed once the seconds given have passed, under the Normal ATK SPD bonus given
     const landStrike = (normalAttackSpeedBonus: number): KitHit[] => {
       const { context, kit } = bonusFor(normalAttackSpeedBonus);
@@ -582,6 +588,7 @@ describe(stepKit, () => {
 
   test("lands an extra hit the kit's hook gives on a normal attack's hit, after that hit", () => {
     expect.hasAssertions();
+
     const extraHit = TRAVELER_KIT.plungeCollision;
     const kit: Kit = {
       ...TRAVELER_KIT,
@@ -597,6 +604,7 @@ describe(stepKit, () => {
 
   test("hands the extra-hit hook the normal attack's place in its chain, the first attack's being 0 and the next's 1", () => {
     expect.hasAssertions();
+
     const chainIndexes: number[] = [];
     const kit: Kit = {
       ...TRAVELER_KIT,
@@ -613,15 +621,18 @@ describe(stepKit, () => {
     };
 
     playOutAttack();
+
     expect([...new Set(chainIndexes)]).toStrictEqual([0]);
 
     chainIndexes.length = 0;
     playOutAttack();
+
     expect([...new Set(chainIndexes)]).toStrictEqual([1]);
   });
 
   test("an action whose length is decided as it runs plays the length its decision gives from the step its seconds reach the decision's", () => {
     expect.hasAssertions();
+
     const { kitState, step } = createFixture();
     const action: KitAction = {
       ...TRAVELER_KIT.chargedAttack,
@@ -633,12 +644,18 @@ describe(stepKit, () => {
       for (let stepIndex = 0; stepIndex < stepCount; stepIndex++) step();
     };
     stepFor(7);
+
     expect(kitState.action).toBe(action);
+
     stepFor(9);
+
     expect(kitState.action).toBe(action);
+
     stepFor(2);
+
     expect(kitState.action).toBeUndefined();
   });
+
   // Bennett's kit, whose skill has holds, for a hold on it: its character, the kit's skill held for the steps given and
   // Then released. The kit completes its charge after the hold's step given, or before the hold begins when asked to
   const BENNETT_COMBATANT: Combatant = {
@@ -687,6 +704,7 @@ describe(stepKit, () => {
     expect.hasAssertions();
 
     const action = releaseBennettHold(2);
+
     expect(action).toBeDefined();
     expect(action).not.toBe(CHARGED_BENNETT_ACTION);
   });
@@ -695,6 +713,7 @@ describe(stepKit, () => {
     expect.hasAssertions();
 
     const action = releaseBennettHold(2, { completeBefore: true });
+
     expect(action).toBeDefined();
     expect(action).not.toBe(CHARGED_BENNETT_ACTION);
   });

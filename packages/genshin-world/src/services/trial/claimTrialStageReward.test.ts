@@ -39,6 +39,7 @@ describe(claimTrialStageReward, () => {
       materialDataMap,
       itemRooms,
     );
+
     expect(firstClear).toStrictEqual({
       claimedStageIds: new Set([STAGE_ID]),
       inventory: EMPTY_INVENTORY,

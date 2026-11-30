@@ -28,6 +28,7 @@ describe(healKitOtherMembers, () => {
 
   test("a bubble's heal restores each other deployed member by the HP given, and not its healer", () => {
     expect.hasAssertions();
+
     const healer = createCombatant(SIGEWINNE_CHARACTER_ID);
     const member = createCombatant(MEMBER_ID);
     const context = createKitTestContext(healer, {
@@ -40,6 +41,7 @@ describe(healKitOtherMembers, () => {
     getPartyMember(context.party, healer.characterId).healthShare = 0.5;
     getPartyMember(context.party, member.characterId).healthShare = 0.5;
     healKitOtherMembers(context, healer, 1000);
+
     expect(getPartyMember(context.party, member.characterId).healthShare).toBeCloseTo(0.6);
     expect(getPartyMember(context.party, healer.characterId).healthShare).toBe(0.5);
   });

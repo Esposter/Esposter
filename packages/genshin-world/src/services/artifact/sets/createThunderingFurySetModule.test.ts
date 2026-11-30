@@ -15,6 +15,7 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 import { describe, expect, test } from "vitest";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
+
 describe(createThunderingFurySetModule, () => {
   const SKILL_COOLDOWN_SECONDS = 5;
   // The team with the wearer's skill cooled for SKILL_COOLDOWN_SECONDS seconds

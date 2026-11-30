@@ -31,6 +31,7 @@ describe(writeSightTrails, () => {
     expect.hasAssertions();
 
     const ribbon = createRibbon();
+
     expect(writeSightTrails(ribbon, createSight(true), ORIGIN, [COURT], getGroundHeight)).toBe(6 * 2);
     // The court's two vertices are the last pair of the trail's strip, each across the trail at the court's width
     expect(ribbon.positions[12]).toBe(-SIGHT_TRAIL_WIDTH / 2);
@@ -50,6 +51,7 @@ describe(writeSightTrails, () => {
 
     const ribbon = createRibbon();
     writeSightTrails(ribbon, createSight(true), ORIGIN, [COURT], getGroundHeight);
+
     expect(ribbon.colors.slice(0, 6)).toStrictEqual(new Float32Array(6).fill(1));
   });
 
@@ -58,6 +60,7 @@ describe(writeSightTrails, () => {
 
     const ribbon = createRibbon();
     writeSightTrails(ribbon, createSight(true), ORIGIN, [COURT], getGroundHeight);
+
     expect(ribbon.colors.slice(12, 18)).toStrictEqual(new Float32Array(6).fill(1 - SIGHT_TRAIL_FADE));
   });
 });

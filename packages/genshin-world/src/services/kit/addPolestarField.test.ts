@@ -29,6 +29,7 @@ describe(addPolestarField, () => {
 
   test("a Stellar-Conduct places a Polestar Field round the point given for 7 seconds, ticking every 4", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
 
     addPolestarField(kitEffectState, ODETTE_CHARACTER_ID, [STELLAR_CONDUCT], POSITION);
@@ -47,6 +48,7 @@ describe(addPolestarField, () => {
 
   test("any enabler's Stellar-Conduct places the field, so a second enabler needs no copy of its own", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
 
     addPolestarField(kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], POSITION);
@@ -65,6 +67,7 @@ describe(addPolestarField, () => {
 
   test("refreshes a standing Polestar Field rather than placing a second one", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     addPolestarField(kitEffectState, ODETTE_CHARACTER_ID, [STELLAR_CONDUCT], POSITION);
     for (const effect of kitEffectState.effects) if (effect.kind === "field") effect.secondsRemaining = 1;
@@ -78,6 +81,7 @@ describe(addPolestarField, () => {
 
   test("a Stellar-Conduct with the body outside the standing Polestar Field places a second one beside it", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     addPolestarField(kitEffectState, ODETTE_CHARACTER_ID, [STELLAR_CONDUCT], POSITION);
     for (const effect of kitEffectState.effects) if (effect.kind === "field") effect.secondsRemaining = 1;
@@ -91,6 +95,7 @@ describe(addPolestarField, () => {
 
   test("places nothing for a Stellar Swirl or any other reaction", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
 
     addPolestarField(

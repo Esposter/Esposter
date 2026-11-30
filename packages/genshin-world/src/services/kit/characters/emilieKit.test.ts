@@ -56,6 +56,7 @@ describe(createEmilieKitBehaviour, () => {
 
   test("reads each talent multiplier, cooldown and cost from her proud skill groups, to four decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...EMILIE_KIT.normalAttacks.map(({ hits }) => hits[0]?.talentMultiplier),
       EMILIE_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -66,6 +67,7 @@ describe(createEmilieKitBehaviour, () => {
       EMILIE_KIT.elementalSkill.hits[1]?.talentMultiplier,
     ];
     const expectedMultipliers = [0.4856, 0.449, 0.593, 0.751, 0.9133, 0.6393, 1.2784, 1.5968, 0.4708, 0.3852];
+
     expect(multipliers).toStrictEqual(
       expectedMultipliers.map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 4)),
     );
@@ -92,6 +94,7 @@ describe(createEmilieKitBehaviour, () => {
     "at %i constellations, a skill hit cuts an enemy's Dendro RES as Constellation 2 does: %j",
     (constellationCount, enemyStatus) => {
       expect.hasAssertions();
+
       const combatant = createEmilieCombatant(
         0,
         [{ attribute: Attribute.BaseHealth, value: 10_000 }],

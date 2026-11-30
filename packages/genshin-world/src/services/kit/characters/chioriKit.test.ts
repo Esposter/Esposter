@@ -32,6 +32,7 @@ const castSummons = (action: KitAction, combatant: Combatant): KitSummon[] => {
 describe(createChioriKitBehaviour, () => {
   test("reads each talent multiplier from her proud skill groups, to gcsim's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...CHIORI_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...CHIORI_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -45,6 +46,7 @@ describe(createChioriKitBehaviour, () => {
     const expectedMultipliers = [
       0.4941, 0.4683, 0.3042, 0.3042, 0.7512, 0.5431, 0.5431, 0.6393, 1.2784, 1.5968, 1.4928, 0.8208, 2.5632,
     ].map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 3));
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -75,6 +77,7 @@ describe(createChioriKitBehaviour, () => {
 
   test("the upward sweep prices its DEF share of her Defense, and a press holds Tamoto for 17 seconds from its cast", () => {
     expect.hasAssertions();
+
     const combatant = createChioriCombatant(1000);
     const summon = takeOne(castSummons(CHIORI_KIT.elementalSkill, combatant));
 
@@ -93,6 +96,7 @@ describe(createChioriKitBehaviour, () => {
 
   test("a hold casts Tamoto at 34 frames, and needs the provisional half second to be held", () => {
     expect.hasAssertions();
+
     const hold = takeOne(CHIORI_KIT.elementalSkillHolds ?? []);
     const summon = takeOne(castSummons(hold.action, createChioriCombatant(0)));
 
@@ -106,6 +110,7 @@ describe(createChioriKitBehaviour, () => {
 
   test("her burst strikes at 92 frames, priced by her DEF share", () => {
     expect.hasAssertions();
+
     const combatant = createChioriCombatant(1000);
 
     expect(

@@ -41,6 +41,7 @@ describe(checkIsFishingAssociationGood, () => {
         { count: 1, id: OTHER_FISH_ID },
       ],
     });
+
     expect(checkIsFishingAssociationGood(row)).toBe(true);
   });
 

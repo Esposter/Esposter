@@ -32,6 +32,7 @@ describe(MicrophoneProcessor, () => {
 
   test("the gate module is added to a new context before its node is built", async () => {
     expect.hasAssertions();
+
     const processor = new MicrophoneProcessor();
 
     await processor.audioMiddleware(createAudioContext());
@@ -41,6 +42,7 @@ describe(MicrophoneProcessor, () => {
 
   test("a graph built after the page's settings change starts with them, and a later change reaches the same node", async () => {
     expect.hasAssertions();
+
     const processor = new MicrophoneProcessor();
     processor.inputSensitivityDecibels = DEFAULT_INPUT_SENSITIVITY_DECIBELS;
     processor.voiceInputMode = VoiceInputMode.PushToTalk;
@@ -62,6 +64,7 @@ describe(MicrophoneProcessor, () => {
 
   test("a new run closes the previous run's context and disconnects its graph", async () => {
     expect.hasAssertions();
+
     const processor = new MicrophoneProcessor();
     const firstContext = createAudioContext();
     const firstNode = await processor.audioMiddleware(firstContext);

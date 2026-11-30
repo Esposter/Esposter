@@ -53,20 +53,24 @@ describe(createGamblerSetModule, () => {
 
     partyMember.skillCooldownSeconds = 5;
     onKitEvent?.(defeat, context, wearer);
+
     expect(partyMember.skillCooldownSeconds).toBe(0);
 
     partyMember.skillCooldownSeconds = 5;
     onKitEvent?.(defeat, context, wearer);
+
     expect(partyMember.skillCooldownSeconds).toBe(5);
 
     stepKitSeconds(context, 14.5);
     partyMember.skillCooldownSeconds = 5;
     onKitEvent?.(defeat, context, wearer);
+
     expect(partyMember.skillCooldownSeconds).toBe(5);
 
     stepKitSeconds(context, 1);
     partyMember.skillCooldownSeconds = 5;
     onKitEvent?.(defeat, context, wearer);
+
     expect(partyMember.skillCooldownSeconds).toBe(0);
   });
 
@@ -81,6 +85,7 @@ describe(createGamblerSetModule, () => {
 
     partyMember.skillCooldownSeconds = 5;
     onKitEvent?.({ enemy, kind: KitEventKind.EnemyDefeated, striker: undefined }, context, wearer);
+
     expect(partyMember.skillCooldownSeconds).toBe(5);
   });
 });

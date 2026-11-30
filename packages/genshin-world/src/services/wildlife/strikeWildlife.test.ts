@@ -20,6 +20,7 @@ describe(strikeWildlife, () => {
 
     const crimsonFox = createCrimsonFox();
     strikeWildlife(crimsonFox);
+
     expect(strikeWildlife(crimsonFox)).toBeUndefined();
   });
 });

@@ -26,6 +26,7 @@ describe("inventoryItemSaveSchema", () => {
 
   test("an artifact's entry whose item id is not its piece's is refused", () => {
     expect.hasAssertions();
+
     const entry = { ...baseArtifactEntry, artifact: { ...baseArtifactEntry.artifact, itemId: 102 } };
 
     expect(inventoryItemSaveSchema.safeParse(entry).success).toBe(false);
@@ -39,6 +40,7 @@ describe("inventoryItemSaveSchema", () => {
 
   test("a weapon's entry holds its level, EXP, ascension and refinement", () => {
     expect.hasAssertions();
+
     const weapon = { ...baseWeaponEntry, ascension: 1, experience: 2, level: 21, refinement: 3 };
 
     expect(inventoryItemSaveSchema.parse(weapon)).toStrictEqual(weapon);
@@ -57,6 +59,7 @@ describe("inventoryItemSaveSchema", () => {
 
   test("a stack's entry holds no level", () => {
     expect.hasAssertions();
+
     const stack = { id: 0, itemId: 1, kind: InventoryItemKind.Stack, quantity: 2 };
 
     expect(inventoryItemSaveSchema.parse(stack)).toStrictEqual(stack);

@@ -52,6 +52,7 @@ describe("luckyDogsSilverCirclet", () => {
 
   test("should heal the character it is equipped to for 2 HP after an Elemental Skill", () => {
     expect.hasAssertions();
+
     const side = createSide(5);
     const duel = createDuel(side);
     luckyDogsSilverCirclet.onSkillUsed?.({ characterIndex: 0, duel, sideIndex: 0 }, ELEMENTAL_SKILL, zoneCard, []);
@@ -61,6 +62,7 @@ describe("luckyDogsSilverCirclet", () => {
 
   test("should heal nothing after a Normal Attack", () => {
     expect.hasAssertions();
+
     const side = createSide(5);
     luckyDogsSilverCirclet.onSkillUsed?.(
       { characterIndex: 0, duel: createDuel(side), sideIndex: 0 },
@@ -68,11 +70,13 @@ describe("luckyDogsSilverCirclet", () => {
       zoneCard,
       [],
     );
+
     expect(side.characters.map(({ hp }) => hp)).toStrictEqual([5]);
   });
 
   test("should heal no more than the character's maximum HP", () => {
     expect.hasAssertions();
+
     const side = createSide(9);
     luckyDogsSilverCirclet.onSkillUsed?.(
       { characterIndex: 0, duel: createDuel(side), sideIndex: 0 },
@@ -80,11 +84,13 @@ describe("luckyDogsSilverCirclet", () => {
       zoneCard,
       [],
     );
+
     expect(side.characters.map(({ hp }) => hp)).toStrictEqual([MAX_HP]);
   });
 
   test("should heal once a Round, however many Elemental Skills are used", () => {
     expect.hasAssertions();
+
     const side = createSide(5);
     const duel = createDuel(side);
     const context = { characterIndex: 0, duel, sideIndex: 0 };

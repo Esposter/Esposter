@@ -13,6 +13,7 @@ describe("resourceWhiteboardElementStickyNote", () => {
 
   test("a sticky note takes a fill and text", () => {
     expect.hasAssertions();
+
     const stickyNote = {
       color: "",
       dashPattern: DashPattern.Solid,

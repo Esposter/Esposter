@@ -32,6 +32,7 @@ describe(createHeartOfDepthSetModule, () => {
       createKitTestContext(wearer, { kitEffectState }),
       wearer,
     );
+
     expect(getBuffSummaries(kitEffectState.effects)).toStrictEqual([
       { amount: 0.3, attribute: Attribute.NormalAttackDamageBonus, secondsRemaining: 15 },
       { amount: 0.3, attribute: Attribute.ChargedAttackDamageBonus, secondsRemaining: 15 },

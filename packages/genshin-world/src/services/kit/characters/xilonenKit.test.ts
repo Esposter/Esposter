@@ -30,10 +30,12 @@ const createXilonenCombatant = (): Combatant =>
 describe(createXilonenKitBehaviour, () => {
   test("reads her strikes and charged attack from her proud attack group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...XILONEN_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       takeOne(XILONEN_KIT.chargedAttack.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       expect.closeTo(0.5179, 3),
       expect.closeTo(0.2737, 3),
@@ -60,6 +62,7 @@ describe(createXilonenKitBehaviour, () => {
 
   test("the charged attack lands at 23 frames of 42, costs 20 stamina and has Poise 120", () => {
     expect.hasAssertions();
+
     const [chargedHit] = XILONEN_KIT.chargedAttack.hits;
 
     expect(toFrames(XILONEN_KIT.chargedAttack.seconds)).toBe(42);
@@ -87,21 +90,27 @@ describe(createXilonenKitBehaviour, () => {
 
   test("the skill's press enters the Nightsoul Blessing with 45 points, which drain five a second", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 2);
+
     expect(countKitResource(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBeCloseTo(35);
   });
 
   test("the Blessing lasts nine seconds, and ends with its points", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8.5);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       true,
     );
+
     stepKitSeconds(context, 0.6);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       false,
     );
@@ -109,9 +118,11 @@ describe(createXilonenKitBehaviour, () => {
 
   test("a press inside the Nightsoul Blessing leaves it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
     XILONEN_KIT.elementalSkill.onStart?.(context);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       false,
     );
@@ -119,21 +130,26 @@ describe(createXilonenKitBehaviour, () => {
 
   test("a sprint in the Nightsoul Blessing drains five points once, however long the sprint runs", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
     sprintKitSeconds(context, createKitState(), 1);
+
     expect(countKitResource(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBeCloseTo(40);
   });
 
   test("a sprint outside the Nightsoul Blessing drains nothing", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     sprintKitSeconds(context, createKitState(), 1);
+
     expect(countKitResource(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(0);
   });
 
   test("the skill's press enters the Blessing with Blade Roller in place of her normal attacks, at gcsim's frames", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
 
@@ -154,33 +170,45 @@ describe(createXilonenKitBehaviour, () => {
 
   test("the Blade Roller stance lasts the nine seconds of the Blessing", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8.5);
+
     expect(findKitStance(context.kitEffectState.effects, XILONEN_CHARACTER_ID)).toBeDefined();
+
     stepKitSeconds(context, 0.6);
+
     expect(findKitStance(context.kitEffectState.effects, XILONEN_CHARACTER_ID)).toBeUndefined();
   });
 
   test("a press inside the Nightsoul Blessing takes its Blade Roller stance with it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
+
     expect(findKitStance(context.kitEffectState.effects, XILONEN_CHARACTER_ID)).toBeDefined();
+
     XILONEN_KIT.elementalSkill.onStart?.(context);
+
     expect(findKitStance(context.kitEffectState.effects, XILONEN_CHARACTER_ID)).toBeUndefined();
   });
 
   test("the points draining to none end the Blessing and its stance before its nine seconds run out", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
     // The sprint's five and the drain's five a second leave no points at eight seconds, a second before
     // The seconds run out
     sprintKitSeconds(context, createKitState(), 1);
     stepKitSeconds(context, 7.5);
+
     expect(findKitStance(context.kitEffectState.effects, XILONEN_CHARACTER_ID)).toBeDefined();
+
     stepKitSeconds(context, 1);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       false,
     );
@@ -189,13 +217,17 @@ describe(createXilonenKitBehaviour, () => {
 
   test("a sprint that drains the last points ends her Blade Roller stance on the step the Blessing ends", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXilonenCombatant());
     XILONEN_KIT.elementalSkill.onStart?.(context);
     // Eight seconds of drain leave 5 points, and at 8.2 seconds 4, which the sprint's five drain to none
     stepKitSeconds(context, 8.2);
     sprintKitSeconds(context, createKitState(), FIXED_STEP_SECONDS);
+
     expect(countKitResource(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(0);
+
     stepKitSeconds(context, FIXED_STEP_SECONDS);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       false,
     );
@@ -204,6 +236,7 @@ describe(createXilonenKitBehaviour, () => {
 
   test("her leaving the field ends the Nightsoul Blessing and its stance, as gcsim's swap exit does", () => {
     expect.hasAssertions();
+
     const combatant = createXilonenCombatant();
     const context = createKitTestContext(combatant);
     XILONEN_KIT.elementalSkill.onStart?.(context);
@@ -217,6 +250,7 @@ describe(createXilonenKitBehaviour, () => {
       context,
       combatant,
     );
+
     expect(checkHasKitStatus(context.kitEffectState.effects, XILONEN_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       false,
     );

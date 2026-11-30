@@ -85,6 +85,7 @@ describe(deleteAccountMemberRoomReactions, () => {
     await deleteAccountMemberRoomReactions(userId);
 
     const lastReaction = takeOne(reactions, OBJECT_READ_PAGE_LIMIT - 1);
+
     expect(roomObjectCalls).toStrictEqual([
       {
         args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],

@@ -11,6 +11,7 @@ describe("the Jobs environment", () => {
 
     const envExampleContent = readFileSync(join(import.meta.dirname, "../../../.env.example"), "utf8");
     const names = Object.keys(parseEnv(envExampleContent));
+
     expect(names.toSorted()).toStrictEqual(Object.keys(jobsEnvironmentVariablesSchema.shape).toSorted());
   });
 
@@ -25,6 +26,7 @@ describe("the Jobs environment", () => {
     const secretNames = Object.entries(jobsEnvironmentVariablesSchema.shape)
       .filter(([, schema]) => schema.meta()?.secret === true)
       .map(([name]) => name);
+
     expect(secretNames.toSorted()).toStrictEqual(workerSecrets.jobs.toSorted());
   });
 });

@@ -176,17 +176,28 @@ describe("styledEmojiPickerPanel", () => {
     };
 
     await pressOn(0, "ArrowRight");
+
     expect(document.activeElement).toBe(getCell(1).element);
     expect(document.activeElement?.getAttribute("aria-label")).toBe(takeOne(smileys, 1).name);
+
     await pressOn(1, "ArrowDown");
+
     expect(document.activeElement).toBe(getCell(9).element);
+
     await pressOn(9, "End");
+
     expect(document.activeElement).toBe(getCell(15).element);
+
     await pressOn(15, "Home");
+
     expect(document.activeElement).toBe(getCell(8).element);
+
     await pressOn(8, "ArrowLeft");
+
     expect(document.activeElement).toBe(getCell(7).element);
+
     await pressOn(7, "ArrowUp");
+
     expect(document.activeElement).toBe(getCell(7).element);
   });
 

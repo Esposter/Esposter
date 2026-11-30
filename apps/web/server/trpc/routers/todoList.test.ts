@@ -164,6 +164,7 @@ describe("todoListRouter", () => {
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[McpError: MCP error -32602: MCP error -32602: Unknown tool: toggleTodoCompleted]`,
     );
+
     const content = await caller.readResourceContent({ id });
 
     expect(content?.items[0]?.dueAt).toStrictEqual(new Date(0));

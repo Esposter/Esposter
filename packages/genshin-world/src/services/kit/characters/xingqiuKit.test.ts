@@ -78,6 +78,7 @@ describe(createXingqiuKitBehaviour, () => {
 
   test("reads each talent multiplier from his proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const combatant = createXingqiuCombatant(0, 0);
     const skillContext = createKitTestContext(combatant);
     XINGQIU_KIT.elementalSkill.onStart?.(skillContext);
@@ -102,13 +103,16 @@ describe(createXingqiuKitBehaviour, () => {
       0.4661, 0.4764, 0.2855, 0.2855, 0.5599, 0.3586, 0.3586, 0.473, 0.5616, 0.6393, 1.2784, 1.5968, 1.68, 1.912,
       0.5427, 0.5427,
     ];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
 
   test("a string's first strike casts its wave 7 frames after it starts", () => {
     expect.hasAssertions();
+
     const { combatant, context } = startBurstWithTraveler();
     startNormalAttack(takeOne(TRAVELER_KIT.normalAttacks), true, context, combatant);
     // The Rain Swords' Hydro ticks carry no talent multiplier, so only a wave's swords count
@@ -121,6 +125,7 @@ describe(createXingqiuKitBehaviour, () => {
 
   test("a later strike's wave is cast as it starts", () => {
     expect.hasAssertions();
+
     const { combatant, context } = startBurstWithTraveler();
     startNormalAttack(takeOne(TRAVELER_KIT.normalAttacks), false, context, combatant);
     const swords = stepKitFrames(24, context).filter(({ hit }) => hit.talentMultiplier > 0);
@@ -130,6 +135,7 @@ describe(createXingqiuKitBehaviour, () => {
 
   test("the skill's Rain Swords put Hydro of no damage round the body on the field every 2.25 seconds for 15", () => {
     expect.hasAssertions();
+
     const combatant = createXingqiuCombatant(0, 0);
     const kitEffectState: KitEffectState = { effects: [] };
     const movedBody = { x: 3, z: 4 };
@@ -164,6 +170,7 @@ describe(createXingqiuKitBehaviour, () => {
     "with %i constellations, raincutter's waves follow the field's normal attack starts once a second: %j swords per wave",
     (constellationCount, swordCounts, status, energy) => {
       expect.hasAssertions();
+
       const combatant = createXingqiuCombatant(0, constellationCount);
       const travelerCombatant = createTravelerCombatant();
       const party = createParty([XINGQIU_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
@@ -198,6 +205,7 @@ describe(createXingqiuKitBehaviour, () => {
     "with %i constellations, Fatal Rainscreen cast in Raincutter deals %f and %f",
     (constellationCount, first, second) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createXingqiuCombatant(0, constellationCount));
       XINGQIU_KIT.elementalBurst.onStart?.(context);
       XINGQIU_KIT.elementalSkill.onStart?.(context);
@@ -211,6 +219,7 @@ describe(createXingqiuKitBehaviour, () => {
 
   test("constellation 4's rainscreen hits are 1.5 times his skill's at a raised skill level", async () => {
     expect.hasAssertions();
+
     const skillKit = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XINGQIU_CHARACTER_ID, {
       ...TALENT_START_LEVELS,
       [CombatTalent.ElementalSkill]: 10,
@@ -231,6 +240,7 @@ describe(createXingqiuKitBehaviour, () => {
     "at Ascension %i with %i constellations, the Rain Swords' end, which the burst moves on, leaves the field's HP at %f",
     (ascension, constellationCount, healthShare) => {
       expect.hasAssertions();
+
       const combatant = createXingqiuCombatant(ascension, constellationCount);
       const party = createParty([TRAVELER_CHARACTER_ID, XINGQIU_CHARACTER_ID]);
       const kitEffectState: KitEffectState = { effects: [] };

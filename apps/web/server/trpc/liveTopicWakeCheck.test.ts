@@ -60,6 +60,7 @@ export const takeWakeFailures = (): string[] => {
 // Asserts after each test that no write changed a read it did not wake, then forgets the test's reads
 const verifyWakes = () => {
   expect(takeWakeFailures()).toStrictEqual([]);
+
   wakeCheck.reads = new Map();
 };
 

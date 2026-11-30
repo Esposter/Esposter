@@ -105,30 +105,38 @@ describe(useWorldTrials, () => {
 
   test("a trial's timer runs out and its first clear pays the reward once", async () => {
     expect.hasAssertions();
+
     const reward = { ...EMPTY_WALLET, [Currency.Primogem]: PRIMOGEM_COUNT };
     const { enterTrial, stepTrial, trialArena, trialClaimedStageIds, trials, worldSessionStore } = setUpTrials();
     await flushReads();
+
     expect(trials.value).toHaveLength(1);
+
     const trial: Trial = takeOne(trials.value);
 
     await expect(enterTrial(trial, RETURN_POSE)).resolves.toBe(true);
     expect(trialArena.value?.character.talentLevels[CombatTalent.NormalAttack]).toBe(1);
+
     stepTrial(TIMED_OUT_STEP);
+
     expect(trialArena.value).toBeUndefined();
     expect(trialClaimedStageIds.value).toStrictEqual(new Set([STAGE_ID]));
     expect(worldSessionStore.wallet).toStrictEqual(reward);
 
     await enterTrial(trial, RETURN_POSE);
     stepTrial(TIMED_OUT_STEP);
+
     expect(worldSessionStore.wallet).toStrictEqual(reward);
   });
 
   test("a trial opened from the Wish screen leaves the screen and lands on its stand-in arena", async () => {
     expect.hasAssertions();
+
     const { closeScreen, jumpTo, openTrial, trialArena, trials } = setUpTrials();
     await flushReads();
 
     await openTrial(takeOne(trials.value));
+
     expect(trialArena.value).toBeDefined();
     expect(closeScreen).toHaveBeenCalledTimes(1);
     expect(jumpTo).toHaveBeenCalledTimes(1);
@@ -136,6 +144,7 @@ describe(useWorldTrials, () => {
 
   test("a trial takes the player's roster for its fight, and the roster is given back when it ends", async () => {
     expect.hasAssertions();
+
     const { enterTrial, stepTrial, trials, worldPartyStore } = setUpTrials();
     const { party } = worldPartyStore;
     const ownedCharacters = worldPartyStore.characters;
@@ -143,12 +152,14 @@ describe(useWorldTrials, () => {
     await flushReads();
 
     await enterTrial(takeOne(trials.value), RETURN_POSE);
+
     expect(worldPartyStore.characters).toHaveLength(1);
     expect(takeOne(worldPartyStore.characters).id).toBe(CHARACTER_ID);
     expect(worldPartyStore.characterIdKitMap).toStrictEqual(new Map([[CHARACTER_ID, TRIAL_KIT]]));
     expect([...party.characterIdMemberMap.keys()]).toStrictEqual([CHARACTER_ID]);
 
     stepTrial(TIMED_OUT_STEP);
+
     expect(worldPartyStore.characters).toBe(ownedCharacters);
     expect(worldPartyStore.characterIdKitMap).toBe(ownedKitMap);
     expect([...party.characterIdMemberMap.keys()]).toStrictEqual([OWNED_CHARACTER_ID]);
@@ -156,6 +167,7 @@ describe(useWorldTrials, () => {
 
   test("a party down ends a trial with no reward and gives the player's roster back", async () => {
     expect.hasAssertions();
+
     const { enterTrial, stepTrial, trialArena, trialClaimedStageIds, trials, worldPartyStore, worldSessionStore } =
       setUpTrials();
     const ownedCharacters = worldPartyStore.characters;
@@ -163,6 +175,7 @@ describe(useWorldTrials, () => {
 
     await enterTrial(takeOne(trials.value), RETURN_POSE);
     stepTrial({ deltaMilliseconds: 0, isPartyDown: true, isPlaying: false });
+
     expect(trialArena.value).toBeUndefined();
     expect(worldPartyStore.characters).toBe(ownedCharacters);
     expect(trialClaimedStageIds.value.size).toBe(0);
@@ -171,12 +184,14 @@ describe(useWorldTrials, () => {
 
   test("a claim saved and loaded again keeps its stage's reward unpaid", async () => {
     expect.hasAssertions();
+
     const first = setUpTrials();
     await flushReads();
     const trial: Trial = takeOne(first.trials.value);
     await first.enterTrial(trial, RETURN_POSE);
     first.stepTrial(TIMED_OUT_STEP);
     const save = toCharacterTrialSave(first.trialClaimedStageIds.value);
+
     expect(save).toStrictEqual({ claimedStageIds: [STAGE_ID] });
 
     // A reload starts the world with the save's claims, so the stage's clear pays nothing the second time
@@ -184,12 +199,14 @@ describe(useWorldTrials, () => {
     await flushReads();
     await second.enterTrial(trial, RETURN_POSE);
     second.stepTrial(TIMED_OUT_STEP);
+
     expect(second.trialClaimedStageIds.value).toStrictEqual(new Set([STAGE_ID]));
     expect(second.worldSessionStore.wallet).toStrictEqual(EMPTY_WALLET);
   });
 
   test("a trial's end returns the player to the pose it was entered from", async () => {
     expect.hasAssertions();
+
     const { enterTrial, stepTrial, trials } = setUpTrials();
     await flushReads();
     await enterTrial(takeOne(trials.value), RETURN_POSE);
@@ -200,6 +217,7 @@ describe(useWorldTrials, () => {
 
   test("a party down returns the player to the pose it was entered from too", async () => {
     expect.hasAssertions();
+
     const { enterTrial, stepTrial, trials } = setUpTrials();
     await flushReads();
     await enterTrial(takeOne(trials.value), RETURN_POSE);
@@ -209,14 +227,19 @@ describe(useWorldTrials, () => {
 
   test("a trial's countdown reads the seconds its clock has left", async () => {
     expect.hasAssertions();
+
     const { enterTrial, stepTrial, trials, trialSecondsRemaining } = setUpTrials();
     await flushReads();
     await enterTrial(takeOne(trials.value), RETURN_POSE);
+
     expect(trialSecondsRemaining.value).toBe(300);
 
     stepTrial({ deltaMilliseconds: 1500, isPartyDown: false, isPlaying: true });
+
     expect(trialSecondsRemaining.value).toBe(299);
+
     stepTrial(TIMED_OUT_STEP);
+
     expect(trialSecondsRemaining.value).toBeUndefined();
   });
 });

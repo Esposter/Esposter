@@ -58,6 +58,7 @@ const getTitles = (surface: Awaited<ReturnType<typeof setup>>) =>
 describe("useWhiteboardContextMenu", () => {
   test("a menu from the keyboard keeps the selection and lists its commands", async () => {
     expect.hasAssertions();
+
     const surface = await setup();
     surface.editor.selectedIds = [WHITEBOARD_PROCESS_ID];
 
@@ -69,6 +70,7 @@ describe("useWhiteboardContextMenu", () => {
 
   test("a menu from a pointer on empty canvas clears the selection and lists the canvas's commands", async () => {
     expect.hasAssertions();
+
     const surface = await setup();
     surface.editor.selectedIds = [WHITEBOARD_PROCESS_ID];
 

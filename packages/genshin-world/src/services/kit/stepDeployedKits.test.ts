@@ -18,6 +18,7 @@ describe(stepDeployedKits, () => {
 
   test("steps the kit of each deployed member with the step's seconds, on the field or off it, and none outside the team", () => {
     expect.hasAssertions();
+
     const onStep = vi.fn<NonNullable<Kit["onStep"]>>();
     const createCombatant = (characterId: number): Combatant =>
       createKitCombatant(characterId, { ...TRAVELER_KIT, onStep }, { level: 90 });
@@ -40,6 +41,7 @@ describe(stepDeployedKits, () => {
 
   test("gives each deployed member's kit the field body's movement across the step, with the step's seconds", () => {
     expect.hasAssertions();
+
     const onStep = vi.fn<NonNullable<Kit["onStep"]>>();
     const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, { ...TRAVELER_KIT, onStep }, { level: 90 });
     const context = createKitTestContext(combatant);

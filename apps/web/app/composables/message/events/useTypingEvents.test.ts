@@ -43,7 +43,9 @@ describe(useTypingEvents, () => {
     await flushPromises();
     const dataStore = useDataStore();
     const { typings } = storeToRefs(dataStore);
+
     expect(typings.value.map((typing) => typing.userId)).toStrictEqual([userId]);
+
     scope.stop();
     vi.advanceTimersByTime(TYPING_WINDOW_MS);
 

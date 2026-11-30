@@ -139,7 +139,9 @@ describe(processBlobDeletionHandler, () => {
     await processBlobDeletionHandler(createEvent([blobName]));
 
     await expect(readStorageBytesUsed()).resolves.toBe(0);
+
     const storageUser = await readStorageUser();
+
     expect(userObjectCalls).toStrictEqual([{ args: [storageUser], method: "updateUsage", objectId: userId }]);
   });
 

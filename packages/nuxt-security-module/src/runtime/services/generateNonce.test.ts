@@ -6,6 +6,7 @@ describe(generateNonce, () => {
     expect.hasAssertions();
 
     const nonces = [generateNonce(), generateNonce(), generateNonce()];
+
     expect(new Set(nonces).size).toBe(3);
     expect(nonces.every((nonce) => /^[\w-]{24}$/u.test(nonce))).toBe(true);
   });

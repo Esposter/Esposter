@@ -43,6 +43,7 @@ describe(priceEnemyReactions, () => {
 
   test("a transformative reaction its strike triggers takes its creator's party reaction DMG Bonus in its multiplier", () => {
     expect.hasAssertions();
+
     const creator = createCombatant({ ...TRAVELER_KIT, getPartyReactionBonus: () => ({ damageBonus: 0.6 }) });
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const context = createKitTestContext(creator, { enemyTables });
@@ -56,6 +57,7 @@ describe(priceEnemyReactions, () => {
 
   test("an Electro-Charged deals its poise but no blunt hit, so the Freeze on the enemy it lands on is left standing", () => {
     expect.hasAssertions();
+
     const creator = createCombatant();
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     enemy.elementalState.auras.set(AuraType.Freeze, { decayRate: 0, gauge: 10, isImmutable: false });
@@ -70,6 +72,7 @@ describe(priceEnemyReactions, () => {
 
   test("a Swirl's party reaction bonus is read with the element the Swirl absorbed", () => {
     expect.hasAssertions();
+
     const creator = createCombatant({
       ...TRAVELER_KIT,
       getPartyReactionBonus: (_member, { element }) => (element === Element.Hydro ? { damageBonus: 0.6 } : {}),
@@ -104,6 +107,7 @@ describe(priceEnemyReactions, () => {
 
   test("a transformative reaction's party reaction bonus is read with the enemy it lands on", () => {
     expect.hasAssertions();
+
     const markedEnemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const creator = createCombatant({
       ...TRAVELER_KIT,
@@ -137,6 +141,7 @@ describe(priceEnemyReactions, () => {
 
   test("a transformative reaction its strike triggers takes its creator's party reaction flat base before the enemy's RES", () => {
     expect.hasAssertions();
+
     const creator = createCombatant({
       ...TRAVELER_KIT,
       getPartyReactionBonus: () => ({ additiveBaseDamageBonus: 100 }),
@@ -155,6 +160,7 @@ describe(priceEnemyReactions, () => {
 
   test("a Melt its strike triggers takes its creator's party reaction DMG Bonus inside its Elemental Mastery term", () => {
     expect.hasAssertions();
+
     const elementalMastery = 100;
     const creator = {
       ...createCombatant({ ...TRAVELER_KIT, getPartyReactionBonus: () => ({ damageBonus: 0.6 }) }),
@@ -179,6 +185,7 @@ describe(priceEnemyReactions, () => {
 
   test("an Aggravate its strike triggers takes its creator's party reaction DMG Bonus inside its Elemental Mastery term", () => {
     expect.hasAssertions();
+
     const elementalMastery = 100;
     const creator = {
       ...createCombatant({ ...TRAVELER_KIT, getPartyReactionBonus: () => ({ damageBonus: 0.6 }) }),

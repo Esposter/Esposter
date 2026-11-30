@@ -84,6 +84,7 @@ describe(renderMjmlDocument, () => {
       content: [createTextSection()],
       root: { props: { lang: "", title: "" } },
     });
+
     expect(renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS)).toStrictEqual({
       attributes: {},
       children: [
@@ -118,6 +119,7 @@ describe(renderMjmlDocument, () => {
     const { html } = await mjml2html(renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS), {
       validationLevel: "strict",
     });
+
     await expect(html).toMatchFileSnapshot("escapedQuote.snapshot.html");
   });
 
@@ -130,6 +132,7 @@ describe(renderMjmlDocument, () => {
     const { errors } = await mjml2html(renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS), {
       validationLevel: "strict",
     });
+
     expect(errors).toStrictEqual([]);
   });
 
@@ -141,6 +144,7 @@ describe(renderMjmlDocument, () => {
       content: [{ props: { children: [], id }, type: MjmlNodeType.Section }],
       root: { props: { lang: "", title: "" } },
     });
+
     expect(renderMjmlDocument(document, TEST_REGISTRY, { context: undefined, isStampingIds: true })).toStrictEqual({
       attributes: {},
       children: [
@@ -188,6 +192,7 @@ describe(renderMjmlDocument, () => {
       root: { props: { lang: "", title: "" } },
     });
     const json = renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS);
+
     expect(json).toStrictEqual({
       attributes: {},
       children: [
@@ -217,7 +222,9 @@ describe(renderMjmlDocument, () => {
       ],
       tagName: "mjml",
     });
+
     const { errors } = await mjml2html(json, { validationLevel: "strict" });
+
     expect(errors).toStrictEqual([]);
   });
 
@@ -265,6 +272,7 @@ describe(renderMjmlDocument, () => {
     const { errors, html } = await mjml2html(renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS), {
       validationLevel: "strict",
     });
+
     expect(errors).toStrictEqual([]);
     await expect(html).toMatchFileSnapshot("sectionInWrapper.snapshot.html");
   });
@@ -292,6 +300,7 @@ describe(renderMjmlDocument, () => {
     const { html } = await mjml2html(renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS), {
       validationLevel: "strict",
     });
+
     await expect(html).toMatchFileSnapshot("headEmail.snapshot.html");
   });
 
@@ -305,6 +314,7 @@ describe(renderMjmlDocument, () => {
     const { html } = await mjml2html(renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS), {
       validationLevel: "strict",
     });
+
     await expect(html).toMatchFileSnapshot("attributesCascade.snapshot.html");
   });
 
@@ -318,6 +328,7 @@ describe(renderMjmlDocument, () => {
     const { html } = await mjml2html(renderMjmlDocument(document, TEST_REGISTRY, TEST_RENDER_OPTIONS), {
       validationLevel: "strict",
     });
+
     await expect(html).toMatchFileSnapshot("bodyWidth.snapshot.html");
   });
 

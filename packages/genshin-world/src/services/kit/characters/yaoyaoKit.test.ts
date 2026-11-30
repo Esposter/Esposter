@@ -105,86 +105,117 @@ describe(createYaoyaoKitBehaviour, () => {
 
   test("raphanus sky cluster spawns the Yuegui two metres ahead of her at its spawn frame after the cast", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5);
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES - 1);
+
     expect(findYuegui(context)).toBeUndefined();
+
     stepFrames(context, 1);
     const yuegui = findYuegui(context);
+
     expect(yuegui?.centre.z).toBeCloseTo(-2);
     expect(yuegui?.centre.x).toBeCloseTo(0);
   });
 
   test("the Yuegui's first radish lands at its first throw after the spawn and heals the active character from her Max HP and a flat amount", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5);
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES - 1);
+
     expect(findRadish(context)).toBeUndefined();
+
     stepFrames(context, 1);
+
     expect(findRadish(context)).toBeDefined();
+
     stepFrames(context, RADISH_HITMARK_FRAMES - 1);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).healthShare).toBe(0.5);
+
     stepFrames(context, 1);
     const healedShare = (SKILL_RADISH_HEAL_SHARE * MAX_HEALTH + SKILL_RADISH_FLAT_HEAL) / MAX_HEALTH;
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).healthShare).toBeCloseTo(0.5 + healedShare, 4);
   });
 
   test("a radish heals only while the body stands within its circle as it lands", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5);
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES);
     context.body.position = { x: 5, z: 0 };
     stepFrames(context, RADISH_HITMARK_FRAMES);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).healthShare).toBe(0.5);
   });
 
   test("a radish lands on a random enemy within 8 metres of the Yuegui while the active character stands above 70% of her Max HP", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(0, -4);
     const context = createYaoyaoContext(0.8, { enemyMap: new Map([["enemy", enemy]]) });
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES);
+
     expect(findRadish(context)?.body.position.z).toBeCloseTo(-4);
   });
 
   test("a radish lands on her own position once the active character stands at or below 70% of her Max HP", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.7, { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]) });
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES);
+
     expect(findRadish(context)?.body.position.z).toBeCloseTo(0);
   });
 
   test("moonjade descent spawns a Yuegui behind her at each of its spawn frames, while the burst lasts", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5);
     YAOYAO_KIT.elementalBurst.onStart?.(context);
 
     // Each spawn lands on the step its frame names, so a test steps to the frame before it and then onto it
     stepFrames(context, readJumpingYueguiSpawnFrame(0) - 1);
+
     expect(findJumpingYuegui(context)).toHaveLength(0);
+
     stepFrames(context, 1);
+
     expect(findJumpingYuegui(context)).toHaveLength(1);
     expect(findJumpingYuegui(context)[0]?.centre.z).toBeCloseTo(2);
+
     stepFrames(context, readJumpingYueguiSpawnFrame(1) - readJumpingYueguiSpawnFrame(0) - 1);
+
     expect(findJumpingYuegui(context)).toHaveLength(1);
+
     stepFrames(context, 1);
+
     expect(findJumpingYuegui(context)).toHaveLength(2);
+
     stepFrames(context, readJumpingYueguiSpawnFrame(2) - readJumpingYueguiSpawnFrame(1) - 1);
+
     expect(findJumpingYuegui(context)).toHaveLength(2);
+
     stepFrames(context, 1);
+
     expect(findJumpingYuegui(context)).toHaveLength(3);
   });
 
   test("a jumping Yuegui's first radish lands at its first throw after it spawns and heals the whole team", () => {
     expect.hasAssertions();
+
     const yaoyao = createYaoyaoCombatant();
     const member = {
       ...createYaoyaoCombatant(),
@@ -204,22 +235,31 @@ describe(createYaoyaoKitBehaviour, () => {
 
     // The first spawn's first throw lands YUEGUI_FIRST_THROW_FRAMES after the spawn, with the radish's heal after it
     stepFrames(context, readJumpingYueguiSpawnFrame(0) + YUEGUI_FIRST_THROW_FRAMES - 1);
+
     expect(findRadish(context)).toBeUndefined();
+
     stepFrames(context, 1);
+
     expect(findRadish(context)).toBeDefined();
+
     stepFrames(context, RADISH_HITMARK_FRAMES - 1);
+
     expect(getPartyMember(context.party, MEMBER_ID).healthShare).toBe(0.5);
+
     stepFrames(context, 1);
     const healing = BURST_RADISH_HEAL_SHARE * MAX_HEALTH + BURST_RADISH_FLAT_HEAL;
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).healthShare).toBeCloseTo(0.5 + healing / MAX_HEALTH, 4);
     expect(getPartyMember(context.party, MEMBER_ID).healthShare).toBeCloseTo(0.5 + healing / MEMBER_MAX_HEALTH, 4);
   });
 
   test("a swap ends Moonjade Descent and the Yuegui it spawned, which throws no radish", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5);
     YAOYAO_KIT.elementalBurst.onStart?.(context);
     stepFrames(context, readJumpingYueguiSpawnFrame(0));
+
     expect(findJumpingYuegui(context)).toHaveLength(1);
 
     YAOYAO_KIT.onKitEvent?.(
@@ -228,25 +268,33 @@ describe(createYaoyaoKitBehaviour, () => {
       context.activeCombatant,
     );
     stepFrames(context, 40);
+
     expect(findJumpingYuegui(context)).toHaveLength(0);
     expect(findRadish(context)).toBeUndefined();
   });
 
   test("the Yuegui spawned last lasts until the burst ends, at the burst's duration from the cast", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5);
     YAOYAO_KIT.elementalBurst.onStart?.(context);
 
     stepFrames(context, readJumpingYueguiSpawnFrame(2));
+
     expect(findJumpingYuegui(context)).toHaveLength(3);
+
     stepFrames(context, BURST_DURATION_FRAMES - readJumpingYueguiSpawnFrame(2) - 1);
+
     expect(findJumpingYuegui(context)).toHaveLength(3);
+
     stepFrames(context, 1);
+
     expect(findJumpingYuegui(context)).toHaveLength(0);
   });
 
   test("ascension 1 throws a radish at an enemy within 8 metres 0.6 seconds into the burst and every 0.6 seconds after, while she dashes or jumps", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(
       0.5,
       { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]), locomotionState: LocomotionState.Dash },
@@ -255,13 +303,20 @@ describe(createYaoyaoKitBehaviour, () => {
     YAOYAO_KIT.elementalBurst.onStart?.(context);
 
     stepFrames(context, 35);
+
     expect(findRadishes(context)).toHaveLength(0);
+
     stepFrames(context, 1);
+
     expect(findRadishes(context)).toHaveLength(1);
     expect(findRadishes(context)[0]?.body.position.z).toBeCloseTo(-4);
+
     stepFrames(context, 35);
+
     expect(findRadishes(context)).toHaveLength(0);
+
     stepFrames(context, 1);
+
     expect(findRadishes(context)).toHaveLength(1);
   });
 
@@ -270,6 +325,7 @@ describe(createYaoyaoKitBehaviour, () => {
     [LocomotionState.Dash, 9],
   ])("ascension 1 throws no radish while she is %s with an enemy %i metres away", (locomotionState, distanceMetres) => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(
       0.5,
       { enemyMap: new Map([["enemy", createEnemyAt(0, -distanceMetres)]]), locomotionState },
@@ -278,11 +334,13 @@ describe(createYaoyaoKitBehaviour, () => {
     YAOYAO_KIT.elementalBurst.onStart?.(context);
 
     stepFrames(context, 36);
+
     expect(findRadishes(context)).toHaveLength(0);
   });
 
   test("ascension 1 throws no radish once a swap ends the burst", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(
       0.5,
       { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]), locomotionState: LocomotionState.Dash },
@@ -296,20 +354,25 @@ describe(createYaoyaoKitBehaviour, () => {
     );
 
     stepFrames(context, 36);
+
     expect(findRadishes(context)).toHaveLength(0);
   });
 
   test("constellation 1 gives the active character 15% Dendro DMG Bonus for eight seconds after a radish heals her", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5, {}, { constellationCount: 1 });
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES + RADISH_HITMARK_FRAMES - 1);
+
     expect(findBuffs(context, Attribute.DendroDamageBonus)).toHaveLength(0);
+
     stepFrames(context, 1);
     const buff = context.kitEffectState.effects.find(
       (effect) => effect.kind === "buff" && effect.attribute === Attribute.DendroDamageBonus,
     );
+
     expect(buff?.kind === "buff" ? [buff.amount, buff.characterId, buff.secondsRemaining] : undefined).toStrictEqual([
       0.15,
       YAOYAO_CHARACTER_ID,
@@ -319,6 +382,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
   test("constellation 1 restores 15 stamina to the party's pool on a radish heal, once each 5 seconds", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5, {}, { constellationCount: 1 });
     context.stamina.value = 50;
     YAOYAO_KIT.elementalSkill.onStart?.(context);
@@ -326,26 +390,34 @@ describe(createYaoyaoKitBehaviour, () => {
     // The first radish heals at its hitmark, and the ones one and two throw intervals after it fall inside its five
     // Seconds
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES + RADISH_HITMARK_FRAMES);
+
     expect(context.stamina.value).toBe(65);
+
     stepFrames(context, 2 * YUEGUI_THROW_INTERVAL_FRAMES);
+
     expect(context.stamina.value).toBe(65);
+
     // The heal at 465 frames comes 360 frames after the first, past the cooldown
     stepFrames(context, 240);
+
     expect(context.stamina.value).toBe(80);
   });
 
   test("constellation 1 restores no stamina without the constellation", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5);
     context.stamina.value = 50;
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES + RADISH_HITMARK_FRAMES);
+
     expect(context.stamina.value).toBe(50);
   });
 
   test("ascension 4 heals the active character 0.8% of Yaoyao's Max HP each second, for five seconds after a radish heals her", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5, {}, { ascension: 4 });
     YAOYAO_KIT.elementalSkill.onStart?.(context);
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES + RADISH_HITMARK_FRAMES);
@@ -357,17 +429,25 @@ describe(createYaoyaoKitBehaviour, () => {
     // The chain's heals fall 60 frames after the radish's heal, then every 60 frames, five of them in all, the last
     // At 300
     stepFrames(context, 59);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).healthShare).toBeCloseTo(healthAfterRadish, 4);
+
     stepFrames(context, 1);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).healthShare).toBeCloseTo(healthAfterRadish + 0.008, 4);
+
     stepFrames(context, 240);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).healthShare).toBeCloseTo(healthAfterRadish + 0.04, 4);
+
     stepFrames(context, 60);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).healthShare).toBeCloseTo(healthAfterRadish + 0.04, 4);
   });
 
   test("constellation 2 gives Yaoyao 3 energy when a burst radish strikes an enemy while the burst lasts", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(
       0.8,
       { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]), enemyTables },
@@ -378,13 +458,17 @@ describe(createYaoyaoKitBehaviour, () => {
     // The first spawn's radish is thrown at its first throw and strikes at its hitmark after the throw
     const firstStrikeFrames = readJumpingYueguiSpawnFrame(0) + YUEGUI_FIRST_THROW_FRAMES + RADISH_HITMARK_FRAMES;
     stepKitSecondsStriking(context, toKitSeconds(firstStrikeFrames - 1));
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).energy).toBe(0);
+
     stepKitSecondsStriking(context, FIXED_STEP_SECONDS);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).energy).toBe(3);
   });
 
   test("constellation 2 gives no energy from a skill radish that strikes an enemy once the burst has ended", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(
       0.8,
       { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]), enemyTables },
@@ -404,11 +488,13 @@ describe(createYaoyaoKitBehaviour, () => {
       context,
       toKitSeconds(YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES + RADISH_HITMARK_FRAMES),
     );
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).energy).toBe(0);
   });
 
   test("constellation 2 gives 3 energy once each 0.8 seconds, however many enemies a radish strikes", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(
       0.8,
       {
@@ -427,19 +513,28 @@ describe(createYaoyaoKitBehaviour, () => {
     const firstStrikeFrames = readJumpingYueguiSpawnFrame(0) + YUEGUI_FIRST_THROW_FRAMES + RADISH_HITMARK_FRAMES;
     const secondStrikeFrames = readJumpingYueguiSpawnFrame(1) + YUEGUI_FIRST_THROW_FRAMES + RADISH_HITMARK_FRAMES;
     stepKitSecondsStriking(context, toKitSeconds(firstStrikeFrames - 1));
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).energy).toBe(0);
+
     stepKitSecondsStriking(context, FIXED_STEP_SECONDS);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).energy).toBe(3);
+
     stepKitSecondsStriking(context, toKitSeconds(secondStrikeFrames - firstStrikeFrames - 1));
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).energy).toBe(3);
+
     stepKitSecondsStriking(context, FIXED_STEP_SECONDS);
+
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).energy).toBe(6);
   });
 
   test("constellation 4 gives Yaoyao 0.3% of her Max HP as Elemental Mastery for 8.8 seconds, which each cast restarts", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(0.5, {}, { constellationCount: 4 });
     YAOYAO_KIT.elementalSkill.onStart?.(context);
+
     expect(
       findBuffs(context, Attribute.ElementalMastery).map(({ amount, characterId, secondsRemaining }) => [
         amount,
@@ -450,6 +545,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
     stepFrames(context, 300);
     YAOYAO_KIT.elementalBurst.onStart?.(context);
+
     expect(
       findBuffs(context, Attribute.ElementalMastery).map(({ amount, secondsRemaining }) => [amount, secondsRemaining]),
     ).toStrictEqual([[30, 8.8]]);
@@ -457,6 +553,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
   test("constellation 4's Elemental Mastery stops at 120", () => {
     expect.hasAssertions();
+
     const context = createYaoyaoContext(
       0.5,
       {},
@@ -472,6 +569,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
   test("constellation 6 adds a Mega Radish's 7.5% heal at the skill Yuegui's third and sixth throws", () => {
     expect.hasAssertions();
+
     const constellation6 = createYaoyaoContext(0.5, {}, { constellationCount: 6 });
     const constellation5 = createYaoyaoContext(0.5, {}, { constellationCount: 5 });
     for (const context of [constellation6, constellation5]) YAOYAO_KIT.elementalSkill.onStart?.(context);
@@ -489,12 +587,19 @@ describe(createYaoyaoKitBehaviour, () => {
       YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES + 2 * YUEGUI_THROW_INTERVAL_FRAMES + MEGA_RADISH_HITMARK_FRAMES;
     const sixthHealFrames = thirdHealFrames + 3 * YUEGUI_THROW_INTERVAL_FRAMES;
     stepBoth(thirdHealFrames - 1);
+
     expect(healthGap()).toBe(0);
+
     stepBoth(1);
+
     expect(healthGap()).toBeCloseTo(0.075, 4);
+
     stepBoth(sixthHealFrames - thirdHealFrames - 1);
+
     expect(healthGap()).toBeCloseTo(0.075, 4);
+
     stepBoth(1);
+
     expect(healthGap()).toBeCloseTo(0.15, 4);
   });
 });

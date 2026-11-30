@@ -18,6 +18,7 @@ describe(createWaterfallMaterial, () => {
     expect.hasAssertions();
 
     const { opacityNode } = createWaterfallMaterial(createWaterUniforms());
+
     expect(opacityNode && collectNodes(opacityNode).has(time)).toBe(true);
   });
 });

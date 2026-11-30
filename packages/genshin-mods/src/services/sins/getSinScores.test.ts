@@ -7,6 +7,7 @@ describe(getSinScores, () => {
     expect.hasAssertions();
 
     const scores = getSinScores({ pride: [1] });
+
     expect(scores.map(({ name }) => name)).toStrictEqual(["pride"]);
   });
 

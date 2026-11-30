@@ -240,6 +240,7 @@ describe("editorShell", () => {
     await component.get('[role="tab"][aria-selected="true"]').trigger("keydown", { key: "ArrowRight" });
 
     expect(component.get('[role="tab"][aria-selected="true"]').text()).toBe("b");
+
     component.unmount();
   });
 
@@ -252,6 +253,7 @@ describe("editorShell", () => {
     assert.exists(canvasWrapper);
     const canvasRow = canvasWrapper.parentElement;
     assert.exists(canvasRow);
+
     expect(component.find("aside").exists()).toBe(false);
 
     await component.setProps({ context: selectedContext });

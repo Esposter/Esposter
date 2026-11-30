@@ -89,6 +89,7 @@ describe(createKeqingKitBehaviour, () => {
 
   test("constellation 4 gives Keqing 25% ATK for 10 seconds on an Electro-related reaction she triggers", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKeqingCombatant(), constellationCount: 4 };
 
     expect(
@@ -105,6 +106,7 @@ describe(createKeqingKitBehaviour, () => {
 
   test("constellation 4 gives nothing for another character's reaction, a Cryo Swirl, or below constellation 4", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKeqingCombatant(), constellationCount: 4 };
     const belowConstellation4 = { ...combatant, constellationCount: 3 };
 
@@ -117,6 +119,7 @@ describe(createKeqingKitBehaviour, () => {
 
   test("constellation 6 gives Keqing 6% Electro DMG Bonus for 8 seconds from each kind of action", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKeqingCombatant(), constellationCount: 6 };
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -136,6 +139,7 @@ describe(createKeqingKitBehaviour, () => {
 
   test("constellation 6's bonus from an attack is restarted by the next attack, not stacked", () => {
     expect.hasAssertions();
+
     const combatant = { ...createKeqingCombatant(), constellationCount: 6 };
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -147,6 +151,7 @@ describe(createKeqingKitBehaviour, () => {
 
   test("constellation 1's recast adds an Electro hit of 50% ATK as it starts and one at its hitmark", () => {
     expect.hasAssertions();
+
     const recast = getRecast();
     const combatant = { ...createKeqingCombatant(), constellationCount: 1 };
     const context = createKitTestContext(combatant, {
@@ -157,6 +162,7 @@ describe(createKeqingKitBehaviour, () => {
 
     const early = stepKitTestEffects(0.1, context);
     const late = stepKitTestEffects(1.5, context);
+
     expect([early, late].map((strikes) => strikes.map(({ hit }) => [hit.element, hit.talentMultiplier]))).toStrictEqual(
       [[[Element.Electro, 0.5]], [[Element.Electro, 0.5]]],
     );
@@ -164,6 +170,7 @@ describe(createKeqingKitBehaviour, () => {
 
   test("a recast below constellation 1 adds no Electro hit", () => {
     expect.hasAssertions();
+
     const recast = getRecast();
     const context = createKitTestContext(createKeqingCombatant(), {
       enemyMap: new Map([["enemy", KEQING_ENEMY]]),

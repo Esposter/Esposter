@@ -42,6 +42,7 @@ describe(getBagArtifactsForSlot, () => {
       nextId: 5,
       quickSwapItemIds: [],
     };
+
     expect(getBagArtifactsForSlot(inventory, ArtifactSlot.FlowerOfLife).map(({ id }) => id)).toStrictEqual([1, 2, 0]);
   });
 
@@ -53,6 +54,7 @@ describe(getBagArtifactsForSlot, () => {
       nextId: 1,
       quickSwapItemIds: [],
     };
+
     expect(getBagArtifactsForSlot(inventory, ArtifactSlot.FlowerOfLife)).toStrictEqual([]);
   });
 });

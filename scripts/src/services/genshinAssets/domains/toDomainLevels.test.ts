@@ -132,6 +132,7 @@ describe(toDomainLevels, () => {
       type: "DUNGEN_ENTRY_TYPE_WEAPON_PROMOTE",
     });
     const dungeon = createDungeon({ id: 2001, passRewardPreviewID: 21, subType: "DUNGEON_SUB_WEAPON" });
+
     expect(
       toDomainLevels([entry], [dungeon], [createPreview(21, [203])], {}, materials, LEVEL_ENTITIES, {}),
     ).toStrictEqual({
@@ -181,6 +182,7 @@ describe(toDomainLevels, () => {
     expect.hasAssertions();
 
     const dungeon = createDungeon({ subType: "DUNGEON_SUB_RELIQUARY" });
+
     expect(
       toDomainLevels(
         [blessingEntry],
@@ -219,6 +221,7 @@ describe(toDomainLevels, () => {
       previewItems: [{ count: "100", id: 102 }, { id: 0 }, { count: "15", id: 105 }, { id: 0 }],
     };
     const dungeon = createDungeon({ statueCostCount: 40 });
+
     expect(
       toDomainLevels([blessingEntry], [dungeon], [preview], { 48: blessingPoint }, materials, LEVEL_ENTITIES, {}),
     ).toStrictEqual({
@@ -251,6 +254,7 @@ describe(toDomainLevels, () => {
       id: 20,
       previewItems: [{ id: 101 }, { count: "2.2", id: 103 }, { count: "3;4", id: 104 }, { count: "3", id: 102 }],
     };
+
     expect(
       toDomainLevels(
         [blessingEntry],
@@ -344,6 +348,7 @@ describe(toDomainLevels, () => {
     expect.hasAssertions();
 
     const otherEntry = createEntry({ descriptionCycleRewardList: [[102], [104], [105], [102, 104, 105]], id: 11 });
+
     expect(() =>
       toDomainLevels(
         [talentEntry, otherEntry],

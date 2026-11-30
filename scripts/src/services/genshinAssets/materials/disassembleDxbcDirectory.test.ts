@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 // Only off Windows is the vkd3d path taken, so its test is skipped where D3DDisassemble is the one that runs
 describe.skipIf(process.platform === "win32")(disassembleDxbcDirectory, () => {
   let directory: string;
+
   beforeEach(async () => {
     directory = await mkdtemp(join(tmpdir(), "dxbc-"));
     // A stand-in compiler that prints assembly for the program named good and fails on any other
@@ -17,6 +18,7 @@ describe.skipIf(process.platform === "win32")(disassembleDxbcDirectory, () => {
     await writeFile(join(directory, "good.dxbc"), "");
     await writeFile(join(directory, "bad.dxbc"), "");
   });
+
   afterEach(async () => {
     await rm(directory, { force: true, recursive: true });
   });

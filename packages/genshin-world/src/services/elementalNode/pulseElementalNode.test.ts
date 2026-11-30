@@ -36,6 +36,7 @@ describe(pulseElementalNode, () => {
     pulseElementalNode(enemy, Element.Pyro);
     applyElement(enemy.elementalState, Element.Cryo, 1, { auraDecayRateScale: 1 });
     const gaugeBefore = enemy.elementalState.auras.get(AuraType.Pyro)?.gauge ?? 0;
+
     expect(gaugeBefore).toBeLessThan(ELEMENTAL_NODE_MAX_GAUGE);
 
     pulseElementalNode(enemy, Element.Pyro);

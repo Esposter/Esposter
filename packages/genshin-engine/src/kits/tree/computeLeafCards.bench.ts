@@ -5,6 +5,7 @@ import { describe, test } from "vitest";
 
 // A crown's clusters and four times as many, each count its own group
 const BENCH_CLUSTER_COUNTS = [16, 64];
+
 // A sparse cluster against one four times as dense at each count, `vs base` their throughput ratio within it
 describe(computeLeafCards, () => {
   test.for(BENCH_CLUSTER_COUNTS)("%i clusters", async (count, { bench }) => {

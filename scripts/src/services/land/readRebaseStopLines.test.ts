@@ -20,6 +20,7 @@ describe(readRebaseStopLines, () => {
     publish(QUEUE_BRANCH, "HEAD");
     switchTo(base);
     commitFile(PATH, "mine");
+
     expect(spawnGit(["pull", "--rebase", REMOTE_NAME, QUEUE_BRANCH], getCwd()).status).not.toBe(0);
   };
 

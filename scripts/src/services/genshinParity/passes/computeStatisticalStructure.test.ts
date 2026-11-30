@@ -23,7 +23,9 @@ describe(computeStatisticalStructure, () => {
 
   test("scores near zero for the same detail moved across the surface", () => {
     expect.hasAssertions();
+
     const texture = createTexture();
+
     expect(
       computeStatisticalStructure(texture, shiftTexture(texture, 3), FULL_MASK, FULL_MASK, WIDTH, HEIGHT),
     ).toBeLessThan(0.05);
@@ -31,8 +33,10 @@ describe(computeStatisticalStructure, () => {
 
   test("scores high for a flat surface against a textured one", () => {
     expect.hasAssertions();
+
     const texture = createTexture();
     const flat = new Float32Array(WIDTH * HEIGHT).fill(0.5);
+
     expect(computeStatisticalStructure(texture, flat, FULL_MASK, FULL_MASK, WIDTH, HEIGHT)).toBeCloseTo(1);
   });
 });

@@ -11,6 +11,7 @@ describe("resourceNoteCountLine", () => {
   beforeEach(() => {
     editor = new Editor({ content: "<p>a b c</p>", extensions: getNoteExtensions() });
   });
+
   afterEach(() => {
     editor.destroy();
   });

@@ -58,6 +58,7 @@ const playTossUp = (side: GcgSideState, random: () => number, choice?: GcgPlayCh
 describe("tossUp", () => {
   test("should reroll the dice of each selection in turn, through the duel's random source", () => {
     expect.hasAssertions();
+
     const side = createSide([Element.Hydro, Element.Pyro, Element.Cryo]);
     playTossUp(side, createFaceRandom([1, 2]), { rerollDiceIndices: [[0], [2]] });
 
@@ -66,6 +67,7 @@ describe("tossUp", () => {
 
   test("should reroll at most two selections", () => {
     expect.hasAssertions();
+
     const side = createSide([Element.Hydro, Element.Pyro, Element.Cryo]);
     playTossUp(side, createFaceRandom([1, 2, 3]), { rerollDiceIndices: [[0], [1], [2]] });
 
@@ -74,6 +76,7 @@ describe("tossUp", () => {
 
   test("should pass over a selection that names a die the side does not have, and not count it", () => {
     expect.hasAssertions();
+
     const side = createSide([Element.Hydro, Element.Pyro, Element.Cryo]);
     playTossUp(side, createFaceRandom([1, 2]), { rerollDiceIndices: [[5], [0], [1]] });
 
@@ -82,6 +85,7 @@ describe("tossUp", () => {
 
   test("should leave every die as it is when it is played without a choice", () => {
     expect.hasAssertions();
+
     const side = createSide([Element.Hydro, Element.Pyro]);
     playTossUp(side, createFaceRandom([]));
 

@@ -29,6 +29,7 @@ describe(computeNavigationMark, () => {
     expect.hasAssertions();
 
     const { angle, ...mark } = computeNavigationMark({ x: 0, y: 0 }, true, 1);
+
     expect(Number.isFinite(angle)).toBe(true);
     expect(mark).toStrictEqual({ isOutOfView: true, left: 0.5, top: 0.5 });
   });

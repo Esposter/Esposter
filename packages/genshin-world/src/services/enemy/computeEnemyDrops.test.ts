@@ -50,6 +50,7 @@ describe(computeEnemyDrops, () => {
 
   test("a defeated enemy with no drop family drops no Mora or materials", () => {
     expect.hasAssertions();
+
     // A kind whose drop source is a Drops template, so the reader gives it no drop table
     const erodingAvatar = getEnemyKind(enemyTables.enemyKindMap, EnemyKindId.ErodingAvatarOfLava);
 

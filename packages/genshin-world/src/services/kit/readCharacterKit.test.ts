@@ -42,6 +42,7 @@ describe(readCharacterKit, () => {
 
   test("reads each talent's parameters at the level given for it", async () => {
     expect.hasAssertions();
+
     const [startKit, raisedKit] = await Promise.all([
       readCharacterKit(GAME_DATA_LOCAL_BASE_URL, VENTI_CHARACTER_ID),
       readCharacterKit(GAME_DATA_LOCAL_BASE_URL, VENTI_CHARACTER_ID, {

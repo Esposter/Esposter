@@ -34,6 +34,7 @@ const coarseTile = createTile(COARSE_CELLS_PER_SIDE);
 const fineTile = createTile(FINE_CELLS_PER_SIDE);
 const coarseVertexCount = (COARSE_CELLS_PER_SIDE + 1) ** 2;
 const fineVertexCount = (FINE_CELLS_PER_SIDE + 1) ** 2;
+
 // One test per ring size, the grids compared within it. Each write lands in the ring's last slot, which it overwrites
 describe(writeTerrainRingTile, () => {
   test.for(BENCH_RING_TILE_COUNTS)("a ring of %i tiles", async (ringTileCount, { bench }) => {

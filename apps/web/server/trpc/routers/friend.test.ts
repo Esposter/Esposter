@@ -184,8 +184,11 @@ describe("friendRouter", () => {
     );
 
     const firstPage = await searcherCaller.searchUsers({ limit: 2, name: "Pager" });
+
     expect(firstPage.items.map(({ name }) => name)).toStrictEqual(["Pager 1", "Pager 2"]);
+
     const secondPage = await searcherCaller.searchUsers({ cursor: firstPage.nextCursor, limit: 2, name: "Pager" });
+
     expect(secondPage.items.map(({ name }) => name)).toStrictEqual(["Pager 3"]);
     expect(secondPage.nextCursor).toBe("");
   });

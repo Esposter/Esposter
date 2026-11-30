@@ -273,6 +273,7 @@ describe(buildItems, () => {
 
   test("publishes a material's destroy rule as its table gives it", async () => {
     expect.hasAssertions();
+
     itemTables[MATERIAL_TABLE_NAME] = [
       ...materialTable,
       {
@@ -307,6 +308,7 @@ describe(buildItems, () => {
 
   test("publishes the dish a cook recipe yields", async () => {
     expect.hasAssertions();
+
     vi.mocked(readCookingRecipes).mockReturnValueOnce([
       {
         foodType: CookingFoodType.Heal,
@@ -347,6 +349,7 @@ describe(buildItems, () => {
 
   test("publishes the instruction item a cook recipe unlocks", async () => {
     expect.hasAssertions();
+
     vi.mocked(readCookingRecipes).mockReturnValueOnce([
       {
         foodType: CookingFoodType.Heal,
@@ -428,6 +431,7 @@ describe(buildItems, () => {
 
   test("a named item the material table gives no type fails the publish", async () => {
     expect.hasAssertions();
+
     itemTables[MATERIAL_TABLE_NAME] = [
       ...materialTable.filter(({ id }) => id !== TREE_ITEM_ID),
       { ...takeOne(materialRows, 1), materialType: undefined },
@@ -440,6 +444,7 @@ describe(buildItems, () => {
 
   test("an item whose stack limit the save's ceiling does not hold fails the publish, naming the id", async () => {
     expect.hasAssertions();
+
     itemTables[MATERIAL_TABLE_NAME] = materialTable.map((row) =>
       row.id === TREE_ITEM_ID ? { ...row, stackLimit: MAX_ITEM_QUANTITY + 1 } : row,
     );
@@ -451,6 +456,7 @@ describe(buildItems, () => {
 
   test("files a batch-use consumable under the consume tab", async () => {
     expect.hasAssertions();
+
     itemTables[MATERIAL_TABLE_NAME] = [
       ...materialTable,
       {
@@ -483,6 +489,7 @@ describe(buildItems, () => {
 
   test("a consumable of a tab the bag does not show is no bag item", async () => {
     expect.hasAssertions();
+
     itemTables[MATERIAL_TABLE_NAME] = [
       ...materialTable,
       {
@@ -506,6 +513,7 @@ describe(buildItems, () => {
 
   test("a fishing good that is a weapon is held by the weapon table, so the bag holds no item for it", async () => {
     expect.hasAssertions();
+
     itemTables[WEAPON_TABLE_NAME] = [{ id: WEAPON_ITEM_ID }];
     itemTables[SHOP_GOODS_TABLE_NAME] = [createShopGood(FONTAINE_FISHING_SHOP_TYPE, WEAPON_ITEM_ID)];
     itemTables[MATERIAL_TABLE_NAME] = [
@@ -522,6 +530,7 @@ describe(buildItems, () => {
 
   test("a good whose item no item table holds fails the publish, naming the id", async () => {
     expect.hasAssertions();
+
     itemTables[SHOP_GOODS_TABLE_NAME] = [createShopGood(GOOD_HUNTER_SHOP_TYPE, UNKNOWN_ITEM_ID)];
 
     await expect(buildItems()).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -531,6 +540,7 @@ describe(buildItems, () => {
 
   test("an item two item tables hold fails the publish, naming the id", async () => {
     expect.hasAssertions();
+
     itemTables[WEAPON_TABLE_NAME] = [{ id: TREE_ITEM_ID }];
 
     await expect(buildItems()).rejects.toThrowErrorMatchingInlineSnapshot(

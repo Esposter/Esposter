@@ -88,6 +88,7 @@ describe(buyPaimonsBargainsWeapon, () => {
     );
 
     assert.exists(first);
+
     expect(
       buyPaimonsBargainsWeapon(
         first.wallet,

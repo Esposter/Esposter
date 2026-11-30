@@ -10,6 +10,7 @@ describe(strikeOre, () => {
 
   test("seven blunt hits of 4.2 break an Iron Chunk, and six leave it standing", () => {
     expect.hasAssertions();
+
     const bluntHit: OreHit = { hitArea, isBlunt: true, isMelee: false, poiseDamage: 4.2 };
     const sixHitShare = strikeOreTimes(6, bluntHit, ironChunkRequirement);
 
@@ -19,6 +20,7 @@ describe(strikeOre, () => {
 
   test("a melee hit and a blunt hit each add their own share", () => {
     expect.hasAssertions();
+
     const meleeHit: OreHit = { hitArea, isBlunt: false, isMelee: true, poiseDamage: 100 };
     const bluntHit: OreHit = { hitArea, isBlunt: true, isMelee: false, poiseDamage: 14.5 };
 
@@ -28,6 +30,7 @@ describe(strikeOre, () => {
 
   test("a hit neither blunt nor melee adds nothing", () => {
     expect.hasAssertions();
+
     const otherHit: OreHit = { hitArea, isBlunt: false, isMelee: false, poiseDamage: 100 };
 
     expect(strikeOre(0.25, otherHit, ironChunkRequirement)).toBe(0.25);

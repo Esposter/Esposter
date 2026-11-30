@@ -13,10 +13,12 @@ describe(useReadItemsSearch, () => {
     );
     const { isError, retry } = useReadItemsSearch(searchQuery, readItemsSearch);
     await flushPromises();
+
     expect(isError.value).toBe(true);
 
     isReadError.value = false;
     await retry();
+
     expect(isError.value).toBe(false);
     expect(readItemsSearch).toHaveBeenCalledTimes(2);
   });

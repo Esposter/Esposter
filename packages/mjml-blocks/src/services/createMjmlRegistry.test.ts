@@ -215,6 +215,7 @@ describe(createMjmlRegistry, () => {
     expect.hasAssertions();
 
     const definition = getBlockTypeDefinition(TEST_REGISTRY, MjmlNodeType.Raw);
+
     expect(definition?.propsSchema.safeParse({ content: html }).success).toBe(isAccepted);
   });
 

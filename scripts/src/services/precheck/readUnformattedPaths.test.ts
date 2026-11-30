@@ -36,6 +36,7 @@ describe(readUnformattedPaths, () => {
 
   test("stops with the formatter's own message for the one file it cannot parse, checked in a run with good files", () => {
     expect.hasAssertions();
+
     // The formatter decorates its message for a CI environment, so the run is pinned to the plain form a terminal sees
     vi.stubEnv("CI", undefined);
 

@@ -15,6 +15,7 @@ vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.tes
 describe(useVolumeStore, () => {
   const dungeonsStore = useDungeonsStore();
   const { saveDungeons } = dungeonsStore;
+
   beforeEach(() => {
     setActivePinia(createPinia());
     const settingsStore = useSettingsStore();

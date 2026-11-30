@@ -12,6 +12,7 @@ describe("ws/user", () => {
     expect.hasAssertions();
 
     vi.mocked(readSession).mockResolvedValueOnce(null);
+
     await expect(userSocket(createEvent())).rejects.toThrowErrorMatchingInlineSnapshot(`[HTTPError: HTTPError 401]`);
   });
 

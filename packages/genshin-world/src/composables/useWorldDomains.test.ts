@@ -126,20 +126,28 @@ describe(useWorldDomains, () => {
     expect.hasAssertions();
 
     const { domains, events } = createDomains();
+
     // The quick challenge reads the weekly schedule, then enters the tier the rank of 40 reaches and starts
     // The fight there
     await expect(domains.quickChallengeDomain(domainEntrance, 40, true)).resolves.toBe(true);
+
     const campId = domains.domainCamps.value[0]?.id || "";
     const step = () => domains.stepDomainChallenge({ deltaMilliseconds: 1000, isPartyDown: false, isPlaying: true });
 
     expect(step()).toStrictEqual([]);
+
     events.emit("shieldBreak", createBrokenBoss(campId));
+
     // Phase 1 allows one shield break, so the first break ends it and its transition attack starts
     expect(step()).toStrictEqual([STORMTERROR_FINALE_ATTACK]);
+
     // Phase 2 allows three breaks in total, so the second break is the second of the three and moves nothing
     events.emit("shieldBreak", createBrokenBoss(campId));
+
     expect(step()).toStrictEqual([]);
+
     events.emit("shieldBreak", createBrokenBoss(campId));
+
     expect(step()).toStrictEqual([STORMTERROR_FINALE_ATTACK]);
   });
 
@@ -147,6 +155,7 @@ describe(useWorldDomains, () => {
     expect.hasAssertions();
 
     const { domains, jumpTo } = createDomains();
+
     await expect(domains.quickChallengeDomain(domainEntrance, 40, true)).resolves.toBe(true);
     expect(jumpTo).toHaveBeenCalledExactlyOnceWith(computeDomainScenePose(domainEntrance.arrival));
   });
@@ -176,6 +185,7 @@ describe(useWorldDomains, () => {
     const { domains, jumpTo } = createDomains();
     await domains.quickChallengeDomain(domainEntrance, 40, true);
     domains.leaveDomain();
+
     expect(domains.domainArena.value).toBeUndefined();
     expect(jumpTo).toHaveBeenLastCalledWith(computeJumpPose(domainEntrance));
   });
@@ -185,8 +195,11 @@ describe(useWorldDomains, () => {
 
     const clock = createWorldClock(monday);
     const domains = await openForgery(clock);
+
     expect(domains.domainLevelRows.value.map(({ state }) => state)).toStrictEqual([DomainLevelState.Open]);
+
     clock.moveTo(tuesday);
+
     expect(domains.domainLevelRows.value.map(({ state }) => state)).toStrictEqual([DomainLevelState.Closed]);
   });
 
@@ -197,9 +210,12 @@ describe(useWorldDomains, () => {
     const domains = await openForgery(clock);
     clock.moveTo(tuesday);
     domains.enterDomain(1);
+
     expect(domains.domainArena.value).toBeUndefined();
+
     clock.moveTo(monday);
     domains.enterDomain(1);
+
     expect(domains.domainArena.value).toBeDefined();
   });
 });

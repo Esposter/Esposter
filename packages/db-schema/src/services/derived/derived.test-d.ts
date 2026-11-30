@@ -14,6 +14,7 @@ describe("derived type", () => {
     expectTypeOf<DerivedKeys<PostInPost>>().toEqualTypeOf<
       "ancestorIds" | "commentCount" | "depth" | "likeCount" | "ranking"
     >();
+
     // @ts-expect-error A derived key is readonly in a row, so a client write to it is refused
     row.likeCount = 0;
     row.description = "";
@@ -23,6 +24,7 @@ describe("derived type", () => {
     expect.hasAssertions();
 
     expectTypeOf<DerivedDraft<PostInPost>>().not.toHaveProperty("likeCount");
+
     // @ts-expect-error A derived key is no field of a draft, so one set on it is an error
     writeDraft({ description: "", likeCount: 0 });
   });

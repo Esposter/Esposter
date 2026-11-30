@@ -6,6 +6,7 @@ import { describe, expect, test } from "vitest";
 describe(findGcgZoneCardOwner, () => {
   test("should find the character an equipment is attached to", () => {
     expect.hasAssertions();
+
     const equipment = createGcgZoneCard(0, {});
     const characters = [createGcgCharacterState(), createGcgCharacterState({ equipments: [equipment] })];
 
@@ -14,6 +15,7 @@ describe(findGcgZoneCardOwner, () => {
 
   test("should find the character a status is attached to", () => {
     expect.hasAssertions();
+
     const status = createGcgZoneCard(0, {});
     const characters = [createGcgCharacterState({ equipments: [], statuses: [status] }), createGcgCharacterState()];
 
@@ -22,6 +24,7 @@ describe(findGcgZoneCardOwner, () => {
 
   test("should find no owner for a card on the field, which no character holds", () => {
     expect.hasAssertions();
+
     const support = createGcgZoneCard(0, {});
     const characters = [createGcgCharacterState()];
 

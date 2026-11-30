@@ -11,6 +11,7 @@ export const setupPanzoomDom = (): { getElement: () => HTMLDivElement; getParent
     parent.append(element);
     document.body.append(parent);
   });
+
   afterEach(() => {
     vi.restoreAllMocks();
     document.body.replaceChildren();

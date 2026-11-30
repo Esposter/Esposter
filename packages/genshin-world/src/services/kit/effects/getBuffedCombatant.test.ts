@@ -27,6 +27,7 @@ describe(getBuffedCombatant, () => {
 
   test("adds a flat ATK buff to the attack and a damage bonus to its attribute, and ignores another character's buff", () => {
     expect.hasAssertions();
+
     const combatant = {
       ascension: 0,
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 100 }]),
@@ -48,6 +49,7 @@ describe(getBuffedCombatant, () => {
       { amount: 0.5, attribute: Attribute.PyroDamageBonus, characterId: 2, kind: "buff", secondsRemaining: 1 },
     ];
     const buffed = getBuffedCombatant(combatant, effects, party, new Map());
+
     expect(buffed.attributes.attack).toBe(combatant.attributes.attack + 30);
     expect(buffed.attributes.attributeTotalMap[Attribute.PyroDamageBonus]).toBeCloseTo(0.2);
     expect(getBuffedCombatant(combatant, [], party, new Map())).toBe(combatant);
@@ -55,6 +57,7 @@ describe(getBuffedCombatant, () => {
 
   test("raises the attack and defense its hits are priced from by a percentage buff on each", () => {
     expect.hasAssertions();
+
     const combatant = {
       ascension: 0,
       attributes: computeCharacterAttributes([
@@ -78,12 +81,14 @@ describe(getBuffedCombatant, () => {
       },
     ];
     const buffed = getBuffedCombatant(combatant, effects, party, new Map());
+
     expect(buffed.attributes.attack).toBeCloseTo(150);
     expect(buffed.attributes.defense).toBeCloseTo(250);
   });
 
   test("a buff on Max HP raises the buffed combatant's max health, as a percentage of it does", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = {
       ascension: 0,
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 1000 }]),
@@ -99,7 +104,9 @@ describe(getBuffedCombatant, () => {
       party,
       new Map(),
     );
+
     expect(flatBuffed.attributes.maxHealth).toBe(1500);
+
     const percentBuffed = getBuffedCombatant(
       combatant,
       [
@@ -114,6 +121,7 @@ describe(getBuffedCombatant, () => {
       party,
       new Map(),
     );
+
     expect(percentBuffed.attributes.maxHealth).toBe(1500);
   });
 
@@ -202,6 +210,7 @@ describe(getBuffedCombatant, () => {
 
   test("a stat converted from Max HP reads the Max HP a buff on the combatant raised, not its base", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = {
       ascension: 0,
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 1000 }]),
@@ -227,6 +236,7 @@ describe(getBuffedCombatant, () => {
 
   test("a conversion reads the attack from before the conversions, so one conversion's ATK is not in another's amount", () => {
     expect.hasAssertions();
+
     const combatant: Combatant = {
       ascension: 0,
       attributes: computeCharacterAttributes([

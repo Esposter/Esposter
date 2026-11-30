@@ -101,6 +101,7 @@ const getEntryJson = (entries: ReturnType<typeof unzipSync>, entryName: string) 
 };
 const joinRoom = (roomId: string, ...userIds: string[]) =>
   mockDb.insert(usersToRoomsInMessage).values(userIds.map((userId) => ({ roomId, userId })));
+
 describe(buildUserDataArchive, () => {
   let resetMockDb: () => Promise<void>;
   const attachmentBytes = new Uint8Array([255]);
@@ -247,8 +248,10 @@ describe(buildUserDataArchive, () => {
         "searches.json",
       ].toSorted(),
     );
+
     const messagesText = getEntryText(entries, `rooms/${room.id}/messages.json`);
     const messages = jsonDateParse<RoomMessage[]>(messagesText);
+
     expect(messages.map(({ message: text }) => text)).toStrictEqual([message]);
   });
 
@@ -295,6 +298,7 @@ describe(buildUserDataArchive, () => {
     expect(account.bookmarks).toStrictEqual([
       { createdAt: bookmark.createdAt, path, resourceId: null, roomId: null, title, userId },
     ]);
+
     for (const rows of [account.notifications, account.achievements, account.settings, account.statuses]) {
       expect(rows).toHaveLength(1);
       expect(rows[0]).not.toHaveProperty("createdAt");
@@ -869,7 +873,9 @@ describe(buildUserDataArchive, () => {
         targetId: messageId,
       })),
     );
+
     const lastKey = { emojiTag: takeOne(reactions, OBJECT_READ_PAGE_LIMIT - 1).emojiTag, messageId };
+
     expect(roomObjectCalls.filter(({ method }) => method === "exportUserReactions")).toStrictEqual([
       {
         args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],

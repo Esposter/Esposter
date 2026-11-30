@@ -125,6 +125,7 @@ describe("resourceDispatchRouter", () => {
     await expect(requestUploadAddress()).resolves.toStrictEqual([
       { id: hash, isHeld: false, presignedUrl: expect.stringContaining(`/${blobName}?`) },
     ]);
+
     // The agent's shell sends the bytes inside the address's hour, and the blob lands under the file's hash
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(WRITE_PRESIGNED_URL_DURATION_MS / 2));
     await getMockBucket().put(blobName, heldBytes);

@@ -32,6 +32,7 @@ describe(useInsertWhiteboardImages, () => {
 
   test("a pasted image is stored as a file asset", async () => {
     expect.hasAssertions();
+
     const fileId = await getFileId(file);
     uploadResourceFileMock.mockResolvedValue(fileId);
 
@@ -41,6 +42,7 @@ describe(useInsertWhiteboardImages, () => {
     const whiteboardStore = useWhiteboardStore();
     const { whiteboard } = storeToRefs(whiteboardStore);
     const [image] = whiteboard.value.elements;
+
     expect(uploadResourceFileMock).toHaveBeenCalledExactlyOnceWith(file, fileId);
     expect(whiteboard.value.elements).toHaveLength(1);
     expect(image).toHaveProperty("fileId", fileId);
@@ -49,6 +51,7 @@ describe(useInsertWhiteboardImages, () => {
 
   test("a dropped image is stored as a file asset and placed at the drop point", async () => {
     expect.hasAssertions();
+
     const fileId = await getFileId(file);
     uploadResourceFileMock.mockResolvedValue(fileId);
 
@@ -58,6 +61,7 @@ describe(useInsertWhiteboardImages, () => {
     const whiteboardStore = useWhiteboardStore();
     const { whiteboard } = storeToRefs(whiteboardStore);
     const [image] = whiteboard.value.elements;
+
     expect(uploadResourceFileMock).toHaveBeenCalledExactlyOnceWith(file, fileId);
     expect(whiteboard.value.elements).toHaveLength(1);
     expect(image).toHaveProperty("fileId", fileId);
@@ -67,6 +71,7 @@ describe(useInsertWhiteboardImages, () => {
 
   test("a dropped file that is not an image places nothing", async () => {
     expect.hasAssertions();
+
     const textFile = new File(["a"], "a.txt", { type: MimeType.PlainText });
 
     const insertImages = useInsertWhiteboardImages();
@@ -80,6 +85,7 @@ describe(useInsertWhiteboardImages, () => {
 
   test("an image that fails to upload alerts and places nothing", async () => {
     expect.hasAssertions();
+
     uploadResourceFileMock.mockRejectedValue(new Error("The upload was refused"));
 
     const insertImages = useInsertWhiteboardImages();
@@ -95,6 +101,7 @@ describe(useInsertWhiteboardImages, () => {
 
   test("images pasted together are placed in the order they were picked, each a step further along from the one before", async () => {
     expect.hasAssertions();
+
     const firstFileId = await getFileId(file);
     const secondFileId = await getFileId(secondFile);
     uploadResourceFileMock.mockImplementation(getFileId);
@@ -107,6 +114,7 @@ describe(useInsertWhiteboardImages, () => {
     const bounds = whiteboard.value.elements.map((element) => getElementBounds(element));
     const firstBounds = takeOne(bounds, 0);
     const [firstImage, secondImage] = whiteboard.value.elements;
+
     expect(whiteboard.value.elements).toHaveLength(2);
     expect(firstImage).toHaveProperty("fileId", firstFileId);
     expect(secondImage).toHaveProperty("fileId", secondFileId);
@@ -135,6 +143,7 @@ describe(useInsertWhiteboardImages, () => {
 
     const whiteboardStore = useWhiteboardStore();
     const { whiteboard } = storeToRefs(whiteboardStore);
+
     expect(whiteboard.value.elements).toHaveLength(0);
     expect(deleteResourceFileMock).toHaveBeenCalledExactlyOnceWith(resource.id, fileId);
   });

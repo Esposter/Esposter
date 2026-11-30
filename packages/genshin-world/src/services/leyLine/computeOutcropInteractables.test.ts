@@ -15,6 +15,7 @@ describe(computeOutcropInteractables, () => {
     expect.hasAssertions();
 
     const cleared: Outcrop = { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Cleared };
+
     expect(computeOutcropInteractables([cleared], PLACEMENTS, GAME_TEXT, () => 2)).toStrictEqual([
       { id: "1", kind: InteractionKind.Claim, name: "Blossom of Revelation", position: { x: 3, y: 2, z: 4 } },
     ]);

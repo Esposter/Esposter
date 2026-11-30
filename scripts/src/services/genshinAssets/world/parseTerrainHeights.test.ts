@@ -34,6 +34,7 @@ describe(parseTerrainHeights, () => {
     // Only the one sample written is non-zero, and it lands in the second row along z
     const heights = new Float32Array(resolution * resolution);
     heights[resolution] = 4;
+
     expect(terrainHeights).toStrictEqual({ heights, resolution, spacing: 2 });
   });
 

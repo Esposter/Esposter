@@ -15,6 +15,7 @@ import { getBuff } from "#src/services/weapon/passives/getBuff.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
+
 describe(createInfusionStingerPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   const wielder: Combatant = createWielderCombatant();
@@ -29,6 +30,7 @@ describe(createInfusionStingerPassiveModule, () => {
 
   test("a physical hit the wielder deals raises no all DMG stack", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(wielder);
     infusionStingerPassiveModule.onKitEvent?.(createEnemyHit(undefined), context, wielder);
 

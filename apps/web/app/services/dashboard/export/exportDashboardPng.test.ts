@@ -41,6 +41,7 @@ describe(exportDashboardPng, () => {
     // A browser always has a font loader, and the test environment does not, so one that is ready at once stands in
     Object.defineProperty(document, "fonts", { configurable: true, value: { ready: Promise.resolve() } });
   });
+
   afterEach(() => {
     vi.restoreAllMocks();
     Reflect.deleteProperty(document, "fonts");
@@ -79,6 +80,7 @@ describe(exportDashboardPng, () => {
     await exportDashboardPng(dashboardName);
 
     expect(downloadFile).not.toHaveBeenCalled();
+
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
 

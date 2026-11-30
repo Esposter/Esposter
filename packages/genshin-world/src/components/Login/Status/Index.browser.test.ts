@@ -41,6 +41,7 @@ describe("loginStatus", () => {
     expect(container.querySelector(".text")?.textContent.trim()).toBe(
       ENGLISH_GAME_TEXT[GameTextKey.ResourceDownloadFailed],
     );
+
     container.querySelector<HTMLButtonElement>("button")?.click();
 
     expect(onRetry).toHaveBeenCalledExactlyOnceWith();

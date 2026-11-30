@@ -38,7 +38,9 @@ describe(advanceCommissionForQuest, () => {
 
   test("a quest task finishes with its quest", () => {
     expect.hasAssertions();
+
     const advancedDay = advanceCommissionForQuest(day, slice, QUEST_ID);
+
     expect(advancedDay.dealtCommissions).toStrictEqual([
       { commissionId: questTask.id, count: 1, dealtRank: DEALT_RANK },
     ]);

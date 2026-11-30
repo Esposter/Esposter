@@ -29,7 +29,9 @@ describe("authorTypePicker", () => {
       expect(list.attributes("aria-label")).toBe("Options");
       expect(list.findAll('[role="listitem"]').map((item) => item.text())).toStrictEqual(["User", "Webhook"]);
       expect(document.activeElement).toBe(secondOption.element);
+
       await secondOption.trigger("click");
+
       expect(component.emitted<[SerializableValue]>("select")).toStrictEqual([[FilterTypeAuthorType.Webhook]]);
 
       component.unmount();

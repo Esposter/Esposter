@@ -33,6 +33,7 @@ const createVaresaCombatant = (): Combatant => ({
 describe(createVaresaKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...VARESA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...VARESA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -42,6 +43,7 @@ describe(createVaresaKitBehaviour, () => {
       takeOne(VARESA_KIT.elementalSkill.hits).talentMultiplier,
       takeOne(VARESA_KIT.elementalBurst.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.467784, 0.40028, 0.563128, 0.8928, 0.745878, 1.49144, 1.862889, 0.7448, 3.4512,
     ]);
@@ -71,8 +73,10 @@ describe(createVaresaKitBehaviour, () => {
     expect(VARESA_KIT.elementalSkillCharges).toBe(2);
     expect(VARESA_KIT.skillCooldownSeconds).toBe(toParameter(varesaRecord.skillCooldownSeconds));
     expect(VARESA_KIT.burstCooldownSeconds).toBe(toParameter(varesaRecord.burstCooldownSeconds));
+
     const { burstEnergyCost } = varesaRecord;
     assert(burstEnergyCost !== undefined);
+
     expect(VARESA_KIT.burstEnergyCost).toBe(toParameter(burstEnergyCost));
   });
 
@@ -89,16 +93,21 @@ describe(createVaresaKitBehaviour, () => {
 
   test("the skill's press gains 20 Nightsoul points, which stop at 40", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createVaresaCombatant());
     VARESA_KIT.elementalSkill.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(20);
+
     VARESA_KIT.elementalSkill.onStart?.(context);
     VARESA_KIT.elementalSkill.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(40);
   });
 
   test("the skill's press raises a generation event for each press that gains points", () => {
     expect.hasAssertions();
+
     const events: KitEvent[] = [];
     const combatant: Combatant = {
       ...createVaresaCombatant(),
@@ -113,6 +122,7 @@ describe(createVaresaKitBehaviour, () => {
     VARESA_KIT.elementalSkill.onStart?.(context);
     VARESA_KIT.elementalSkill.onStart?.(context);
     VARESA_KIT.elementalSkill.onStart?.(context);
+
     expect(events).toStrictEqual([
       { characterId: VARESA_CHARACTER_ID, kind: KitEventKind.NightsoulPointsGained, points: 20 },
       { characterId: VARESA_CHARACTER_ID, kind: KitEventKind.NightsoulPointsGained, points: 20 },
@@ -121,20 +131,28 @@ describe(createVaresaKitBehaviour, () => {
 
   test("a plunge gains 25 Nightsoul points, and filling them to 40 enters the Blessing for 15 seconds", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createVaresaCombatant());
     VARESA_KIT.highPlunge.onStart?.(context);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       false,
     );
+
     VARESA_KIT.lowPlunge.onStart?.(context);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       true,
     );
+
     stepKitSeconds(context, 14.9);
+
     expect(checkHasKitStatus(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       true,
     );
+
     stepKitSeconds(context, 0.2);
+
     expect(
       findKitStatus(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID),
     ).toBeUndefined();
@@ -142,8 +160,10 @@ describe(createVaresaKitBehaviour, () => {
 
   test("the burst fills her Nightsoul points to 40 and enters the Blessing", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createVaresaCombatant());
     VARESA_KIT.elementalBurst.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(40);
     expect(checkHasKitStatus(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBe(
       true,
@@ -152,9 +172,13 @@ describe(createVaresaKitBehaviour, () => {
 
   test("a burst inside the Nightsoul Blessing is the Fiery Passion Flying Kick, and one outside it is her burst", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createVaresaCombatant());
+
     expect(VARESA_KIT.elementalBurstVariant?.checkIsActive(context)).toBe(false);
+
     VARESA_KIT.elementalBurst.onStart?.(context);
+
     expect(VARESA_KIT.elementalBurstVariant?.checkIsActive(context)).toBe(true);
   });
 
@@ -171,9 +195,11 @@ describe(createVaresaKitBehaviour, () => {
 
   test("the Fiery Passion Flying Kick fills her Nightsoul points to 40, as her burst does", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createVaresaCombatant());
     VARESA_KIT.elementalSkill.onStart?.(context);
     VARESA_KIT.elementalBurstVariant?.action.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, VARESA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(40);
   });
 });

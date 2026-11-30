@@ -42,6 +42,7 @@ describe(useWorldGroundStore, () => {
         },
       },
     ];
+
     expect(worldGroundStore.getGroundHeight(0, 0)).toBeCloseTo(BASE_HEIGHT + PLATEAU_HEIGHT);
   });
 

@@ -16,6 +16,7 @@ describe(buildBloomAblationTable, () => {
       { measurement: BloomResize.Source, readings: { "login-door-session": -0.25 }, structure: ROTATED_STRUCTURE },
     ];
     const [header, separator, defaultRow, rotatedRow] = buildBloomAblationTable(rows).split("\n");
+
     expect(header).toBe("| Prefilter | Tap offset | Blur | Measured at | login-door-session | Mean | Holds |");
     expect(separator).toBe("| --- | --- | --- | --- | --- | --- | --- |");
     expect(defaultRow).toBe("| one tap | 0.5 | separable ×1 | display width | 1.4989 | 1.4989 | no |");
@@ -28,6 +29,7 @@ describe(buildBloomAblationTable, () => {
     const rows: BloomAblationRow[] = [
       { measurement: BloomResize.Display, readings: { "login-door-session": Infinity }, structure: DEFAULT_STRUCTURE },
     ];
+
     expect(buildBloomAblationTable(rows).split("\n")[2]).toBe(
       "| one tap | 0.5 | separable ×1 | display width | none | none | no |",
     );

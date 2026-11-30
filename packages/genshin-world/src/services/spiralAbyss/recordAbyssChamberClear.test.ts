@@ -92,6 +92,7 @@ describe(recordAbyssChamberClear, () => {
       reward,
       EMPTY_PARTY,
     );
+
     expect(firstClear.givenRewardIds).toStrictEqual([101, 201]);
 
     const repeatClear = recordAbyssChamberClear(
@@ -102,6 +103,7 @@ describe(recordAbyssChamberClear, () => {
       reward,
       EMPTY_PARTY,
     );
+
     expect(repeatClear.givenRewardIds).toStrictEqual([]);
 
     const secondChamberClear = recordAbyssChamberClear(
@@ -112,6 +114,7 @@ describe(recordAbyssChamberClear, () => {
       reward,
       EMPTY_PARTY,
     );
+
     expect(secondChamberClear.givenRewardIds).toStrictEqual([102]);
   });
 
@@ -128,6 +131,7 @@ describe(recordAbyssChamberClear, () => {
       reward,
       EMPTY_PARTY,
     );
+
     expect(progress.chamberIdProgressMap.get(FIRST_CHAMBER_ID)).toStrictEqual({ isCleared: true, stars: 1 });
   });
 

@@ -72,6 +72,7 @@ describe("worldScreen", () => {
   const holdMs = 15_000;
   let globalOptions: { plugins: Pinia[] };
   let readiness: PromiseWithResolvers<void>;
+
   beforeEach(() => {
     globalOptions = { plugins: [createPinia()] };
     readiness = Promise.withResolvers<void>();
@@ -126,6 +127,7 @@ describe("worldScreen", () => {
     "is ready paused, as it loads under the opening, drawing only the frames it asks for",
     async () => {
       expect.hasAssertions();
+
       await render(WorldScreen, {
         attrs: { onReady: readiness.resolve },
         global: globalOptions,

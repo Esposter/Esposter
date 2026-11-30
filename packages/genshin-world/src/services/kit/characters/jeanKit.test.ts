@@ -75,6 +75,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("reads each talent multiplier from her proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...JEAN_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...JEAN_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -85,13 +86,16 @@ describe(createJeanKitBehaviour, () => {
       takeOne(JEAN_KIT.elementalBurst.hits).talentMultiplier,
     ];
     const expectedMultipliers = [0.4833, 0.4558, 0.6029, 0.6588, 0.7921, 1.6202, 0.6393, 1.2784, 1.5968, 2.92, 4.248];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
 
   test("heals the character on Dandelion Breeze's field at its activation and each second after, and lands the field's entering and exiting damage", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createJeanCombatant(0, 0), { kitEffectState });
     const partyMember = getPartyMember(context.party, JEAN_CHARACTER_ID);
@@ -126,6 +130,7 @@ describe(createJeanKitBehaviour, () => {
     [4, 16],
   ])("at Ascension %i, the field's activation gives Jean back %i energy", (ascension, energy) => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createJeanCombatant(ascension, 0));
     JEAN_KIT.elementalBurst.onStart?.(context);
     stepKitEffects(toKitSeconds(40), context);
@@ -138,6 +143,7 @@ describe(createJeanKitBehaviour, () => {
     [1, true],
   ])("at Ascension %i, Wind Companion's heal on her strikes rolls without a shield: %s", (ascension, isHealed) => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(ascension, 0);
     const party = createParty([JEAN_CHARACTER_ID]);
     getPartyMember(party, JEAN_CHARACTER_ID).healthShare = 0.5;
@@ -166,6 +172,7 @@ describe(createJeanKitBehaviour, () => {
     "with %i constellations, Gale Blade held a second gives the Anemo DMG Bonus %j for its blast",
     (constellationCount, effects) => {
       expect.hasAssertions();
+
       const kitState = createKitState();
       const partyMember = createPartyMember();
       const stamina = createStamina(STAMINA_MAX);
@@ -202,6 +209,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("constellation 2 gives each party member 15% Movement SPD and ATK SPD for 15 seconds when Jean picks up a particle", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 2);
     const context = createKitTestContext(combatant, { party: createParty([JEAN_CHARACTER_ID, BARBARA_CHARACTER_ID]) });
     JEAN_KIT.onKitEvent?.(
@@ -229,6 +237,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("constellation 2 gives no party speed when another character picks up a particle", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 2);
     const context = {
       ...createKitTestContext(combatant, { party: createParty([JEAN_CHARACTER_ID, BARBARA_CHARACTER_ID]) }),
@@ -250,6 +259,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("constellation 2 gives no party speed below Constellation 2", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 1);
     const context = createKitTestContext(combatant, { party: createParty([JEAN_CHARACTER_ID, BARBARA_CHARACTER_ID]) });
     JEAN_KIT.onKitEvent?.(
@@ -268,6 +278,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("constellation 4 cuts the Anemo RES of each enemy inside Dandelion Breeze's field by 40%, and not of one outside it", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 4);
     const near = createJeanEnemy(1, 0);
     const far = createJeanEnemy(30, 0);
@@ -289,6 +300,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("below Constellation 4, Dandelion Breeze's field cuts no enemy's Anemo RES", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 3);
     const enemy = createJeanEnemy(1, 0);
     const context = createKitTestContext(combatant, { enemyMap: new Map([["near", enemy]]) });
@@ -300,6 +312,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("at six constellations, Dandelion Breeze's field cuts the DMG Jean's character takes inside it by 35%", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 6);
     const context = createKitTestContext(combatant);
     JEAN_KIT.elementalBurst.onStart?.(context);
@@ -310,6 +323,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("at six constellations, a character who leaves the field keeps the cut through 3 strikes, which end it", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 6);
     const context = createKitTestContext(combatant);
     JEAN_KIT.elementalBurst.onStart?.(context);
@@ -327,6 +341,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("at six constellations, a character who leaves the field keeps the cut for 10 seconds without strikes", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 6);
     const context = createKitTestContext(combatant);
     JEAN_KIT.elementalBurst.onStart?.(context);
@@ -342,6 +357,7 @@ describe(createJeanKitBehaviour, () => {
 
   test("below six constellations, Dandelion Breeze's field cuts no DMG, inside it or after leaving it", () => {
     expect.hasAssertions();
+
     const combatant = createJeanCombatant(0, 5);
     const context = createKitTestContext(combatant);
     JEAN_KIT.elementalBurst.onStart?.(context);

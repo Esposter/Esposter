@@ -117,6 +117,7 @@ const priceStrike = (
 describe(createShenheKitBehaviour, () => {
   test("reads each talent multiplier from her proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...SHENHE_KIT.normalAttacks.flatMap((action) => action.hits.map((hit) => hit.talentMultiplier)),
       takeOne(SHENHE_KIT.chargedAttack.hits).talentMultiplier,
@@ -129,11 +130,13 @@ describe(createShenheKitBehaviour, () => {
     const expectedMultipliers = [
       0.43258, 0.40248, 0.5332, 0.26316, 0.26316, 0.65618, 1.106734, 0.639324, 1.278377, 1.596762, 1.392, 1.008,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("the press lands at 4 frames and the hold at 33, each holding its own cooldown", () => {
     expect.hasAssertions();
+
     const hold = takeOne(SHENHE_KIT.elementalSkillHolds ?? []);
 
     expect(Math.round(takeOne(SHENHE_KIT.elementalSkill.hits).hitmarkSeconds * 60)).toBe(4);
@@ -152,6 +155,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("divine Maiden's Deliverance's field ticks from 82 frames, every 117, and its DoT's second hit follows its tick's offset", () => {
     expect.hasAssertions();
+
     const field = castField(0);
 
     expect(field.nextTickSeconds).toBeCloseTo(82 / 60);
@@ -168,6 +172,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("a Constellation 2 field gives the active character 15% CRIT DMG on its Cryo attacks for a tick", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     castField(0, 2).onTick(
       createKitTestContext({ ...createShenheCombatant(), constellationCount: 2 }, { kitEffectState }),
@@ -188,6 +193,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("a Constellation 2 field's ticks restart the active character's CRIT DMG rather than stacking it", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const field = castField(0, 2);
     const combatant = { ...createShenheCombatant(), constellationCount: 2 };
@@ -231,12 +237,14 @@ describe(createShenheKitBehaviour, () => {
 
   test("her Spring Spirit Summoning grants each other party member an Icy Quill for ten seconds and five triggers", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     SHENHE_KIT.elementalSkill.onStart?.(createQuillContext(kitEffectState, shenhe, member));
 
     const quill = findKitStatus(kitEffectState.effects, member.characterId, ICY_QUILL_STATUS_ID);
+
     expect({ secondsRemaining: quill?.secondsRemaining, stacks: quill?.stacks }).toStrictEqual({
       secondsRemaining: 10,
       stacks: 5,
@@ -246,6 +254,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("her held Spring Spirit Summoning grants the Icy Quill for fifteen seconds and seven triggers", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -253,6 +262,7 @@ describe(createShenheKitBehaviour, () => {
     hold?.action.onStart?.(createQuillContext(kitEffectState, shenhe, member));
 
     const quill = findKitStatus(kitEffectState.effects, member.characterId, ICY_QUILL_STATUS_ID);
+
     expect({ secondsRemaining: quill?.secondsRemaining, stacks: quill?.stacks }).toStrictEqual({
       secondsRemaining: 15,
       stacks: 7,
@@ -261,6 +271,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("a Cryo hit a quilled member strikes adds Shenhe's ATK times the Icy Quill's ratio, at her start level", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -274,6 +285,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("the Icy Quill's bonus reads Shenhe's current ATK, buffs included", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -293,6 +305,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("a non-Cryo hit a quilled member strikes adds no Icy Quill bonus", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -305,6 +318,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("a Cryo hit a member without an Icy Quill strikes adds no Icy Quill bonus", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -316,6 +330,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("each Cryo hit a quilled member strikes spends one of its triggers, and the last ends its Icy Quill", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -331,15 +346,21 @@ describe(createShenheKitBehaviour, () => {
     });
 
     emitKitEvent(hit(Element.Hydro), context);
+
     expect(findKitStatus(kitEffectState.effects, member.characterId, ICY_QUILL_STATUS_ID)?.stacks).toBe(2);
+
     emitKitEvent(hit(Element.Cryo), context);
+
     expect(findKitStatus(kitEffectState.effects, member.characterId, ICY_QUILL_STATUS_ID)?.stacks).toBe(1);
+
     emitKitEvent(hit(Element.Cryo), context);
+
     expect(findKitStatus(kitEffectState.effects, member.characterId, ICY_QUILL_STATUS_ID)).toBeUndefined();
   });
 
   test("a Cryo hit a quilled member strikes from an attack kind adds the Icy Quill's bonus, whichever kind it is", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -355,6 +376,7 @@ describe(createShenheKitBehaviour, () => {
 
   test("a Cryo hit a quilled member strikes from no attack kind adds no Icy Quill bonus and spends no trigger", () => {
     expect.hasAssertions();
+
     const shenhe = createShenheWithAttack();
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -363,12 +385,15 @@ describe(createShenheKitBehaviour, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
 
     expect(priceStrike(context, shenhe, member, Element.Cryo, {})?.additiveBaseDamageBonus).toBeUndefined();
+
     emitKitEvent({ element: Element.Cryo, enemy, kind: KitEventKind.EnemyHit, striker: member }, context);
+
     expect(findKitStatus(kitEffectState.effects, member.characterId, ICY_QUILL_STATUS_ID)?.stacks).toBe(5);
   });
 
   test("at Constellation 6 a normal or charged attack's trigger does not spend the quota, while a skill's does", () => {
     expect.hasAssertions();
+
     const shenhe = { ...createShenheWithAttack(), constellationCount: 6 };
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
@@ -386,14 +411,17 @@ describe(createShenheKitBehaviour, () => {
 
     emitKitEvent(hit(AttackTag.NormalAttack), context);
     emitKitEvent(hit(AttackTag.ChargedAttack), context);
+
     expect(stacks()).toBe(5);
 
     emitKitEvent(hit(AttackTag.ElementalSkill), context);
+
     expect(stacks()).toBe(4);
   });
 
   test("at Constellation 4 each trigger gives Shenhe a Skyfrost Mantra stack, up to fifty, and none below it", () => {
     expect.hasAssertions();
+
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };
     addIcyQuill(kitEffectState, member, 5);
@@ -410,6 +438,7 @@ describe(createShenheKitBehaviour, () => {
 
     const constellationThree = { ...createShenheWithAttack(), constellationCount: 3 };
     emitKitEvent(hit, createQuillContext(kitEffectState, constellationThree, member));
+
     expect(mantra()).toBe(0);
 
     const shenhe = { ...createShenheWithAttack(), constellationCount: 4 };
@@ -420,15 +449,18 @@ describe(createShenheKitBehaviour, () => {
     });
     addIcyQuill(kitEffectState, member, 5);
     emitKitEvent(hit, createQuillContext(kitEffectState, shenhe, member));
+
     expect(mantra()).toBe(50);
 
     removeKitEffects(kitEffectState, (effect) => effect.kind === "status" && effect.id === SKYFROST_MANTRA_STATUS_ID);
     emitKitEvent(hit, createQuillContext(kitEffectState, shenhe, member));
+
     expect(mantra()).toBe(1);
   });
 
   test("her Spring Spirit Summoning consumes the Skyfrost Mantra stacks, each adding 5% DMG to her skill's hits", () => {
     expect.hasAssertions();
+
     const shenhe = { ...createShenheWithAttack(), constellationCount: 4 };
     const member = createMemberCombatant();
     const kitEffectState: KitEffectState = { effects: [] };

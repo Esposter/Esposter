@@ -82,6 +82,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("reads the strikes', charged attack's and plunges' multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...AYATO_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       takeOne(AYATO_KIT.chargedAttack.hits).talentMultiplier,
@@ -89,6 +90,7 @@ describe(createAyatoKitBehaviour, () => {
       takeOne(AYATO_KIT.lowPlunge.hits).talentMultiplier,
       takeOne(AYATO_KIT.highPlunge.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.449617, 0.471572, 0.586124, 0.294485, 0.294485, 0.756043, 1.295297, 0.639324, 1.278377, 1.596762,
     ]);
@@ -111,6 +113,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("kamisato Art: Kyouka's water illusion hits at its 35-frame delay, and Soukai Kanka lasts six seconds", () => {
     expect.hasAssertions();
+
     const kitEffectState = castAction(AYATO_KIT.elementalSkill);
     const illusionHit = takeOne(AYATO_KIT.elementalSkill.hits);
 
@@ -124,6 +127,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("each Shunsuiken strike adds a Namisen stack, and its DMG reads the stacks at its Max HP's share", () => {
     expect.hasAssertions();
+
     const combatant = createAyatoCombatant();
     const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -149,6 +153,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("ascension 1 sets two stacks as Kyouka is cast and the most as its water illusion explodes", () => {
     expect.hasAssertions();
+
     const combatant = createAyatoCombatant(1);
     const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
@@ -166,6 +171,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("constellation 6 sets off two extra Shunsuiken strikes of 450% on the first enemy struck once Kyouka is cast", () => {
     expect.hasAssertions();
+
     const combatant = createAyatoCombatant(0, 6);
     const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
@@ -189,6 +195,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("constellation 6 sets its extra pair off once, on the first enemy struck, however many a step strikes", () => {
     expect.hasAssertions();
+
     const combatant = createAyatoCombatant(0, 6);
     const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
@@ -202,6 +209,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("suiyuu's field follows the body and strikes from its first tick at 101 frames, every 30 frames", () => {
     expect.hasAssertions();
+
     const kitEffectState = castAction(AYATO_KIT.elementalBurst);
     const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
     field?.onTick(createKitTestContext(createAyatoCombatant(), { kitEffectState }), 0);
@@ -217,6 +225,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("leaving the field clears the Namisen stacks", () => {
     expect.hasAssertions();
+
     const combatant = createAyatoCombatant();
     const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -233,6 +242,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("the Ascension 4 passive, Kamisato Art: Michiyuku Hagetsu, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = createAyatoCombatant(4);
     const context = createKitTestContext(combatant);
     leaveField(context, combatant);
@@ -243,6 +253,7 @@ describe(createAyatoKitBehaviour, () => {
 
   test("the Ascension 4 passive, Kamisato Art: Michiyuku Hagetsu, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = createAyatoCombatant(3);
     const context = createKitTestContext(combatant);
     leaveField(context, combatant);

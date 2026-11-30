@@ -63,6 +63,7 @@ describe(createRazorKitBehaviour, () => {
 
   test("reads each talent multiplier from his proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...RAZOR_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...RAZOR_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -76,13 +77,16 @@ describe(createRazorKitBehaviour, () => {
     const expectedMultipliers = [
       0.9592, 0.8263, 1.0331, 1.3605, 0.6254, 1.1309, 0.8205, 1.6406, 2.0492, 1.992, 2.952, 1.6,
     ];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
 
   test("each press gives an Electro Sigil up to three, and the hold clears them into 5 energy each at its hit", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createRazorCombatant(0, 0));
     const { kitEffectState, party } = context;
     const partyMember = getPartyMember(party, RAZOR_CHARACTER_ID);
@@ -110,6 +114,7 @@ describe(createRazorKitBehaviour, () => {
     "at Ascension %i, Lightning Fang's hit leaves the skill's cooldown at %i seconds",
     (ascension, cooldownSeconds) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createRazorCombatant(ascension, 0));
       const partyMember = getPartyMember(context.party, RAZOR_CHARACTER_ID);
       partyMember.skillCooldownSeconds = 6;
@@ -122,6 +127,7 @@ describe(createRazorKitBehaviour, () => {
 
   test("his burst clears the sigils into energy, and its Soul Companion strikes beside each strike until he leaves the field", () => {
     expect.hasAssertions();
+
     const combatant = createRazorCombatant(0, 0);
     const party = createParty([RAZOR_CHARACTER_ID, BARBARA_CHARACTER_ID]);
     const partyMember = getPartyMember(party, RAZOR_CHARACTER_ID);
@@ -182,6 +188,7 @@ describe(createRazorKitBehaviour, () => {
     "with %i constellations, strikes 0, 1 and 11 seconds apart release the lightning %j and leave the sigils' Energy Recharge %j",
     (constellationCount, lightningStrikes, sigilEnergyRecharges) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createRazorCombatant(0, constellationCount));
       const { kitEffectState } = context;
       const firstStrike = takeOne(RAZOR_KIT.normalAttacks);

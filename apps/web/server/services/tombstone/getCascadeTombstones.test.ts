@@ -24,6 +24,7 @@ describe(getCascadeTombstones, () => {
     await db.insert(roomFiltersInMessage).values({ roomId });
     const readLiveFilters = () =>
       db.query.roomFiltersInMessage.findMany({ where: { RAW: getLiveRowWhere, roomId: { eq: roomId } } });
+
     await expect(readLiveFilters()).resolves.toHaveLength(1);
 
     await Promise.all(

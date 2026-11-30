@@ -38,6 +38,7 @@ describe(createFishingPropGroup, () => {
     );
     expect(group.children.map((mesh) => mesh.scale.toArray())).toStrictEqual(places.map(({ scale }) => scale));
     expect(geometries).toHaveLength(2);
+
     material.dispose();
     for (const geometry of geometries) geometry.dispose();
   });
@@ -49,6 +50,7 @@ describe(createFishingPropGroup, () => {
     const { geometries, group } = createFishingPropGroup(places, material);
 
     expect(group.children.every((mesh) => "material" in mesh && mesh.material === material)).toBe(true);
+
     material.dispose();
     for (const geometry of geometries) geometry.dispose();
   });

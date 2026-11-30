@@ -27,6 +27,7 @@ describe(uploadArchive, () => {
 
     const archiveObject = await getBucket().get("archive.zip");
     assert.exists(archiveObject);
+
     // Compared as bytes in one native pass, since an element-wise equality over 12 MiB runs near the test's timeout
     expect(Buffer.from(await archiveObject.arrayBuffer()).equals(Buffer.concat(chunks))).toBe(true);
   });

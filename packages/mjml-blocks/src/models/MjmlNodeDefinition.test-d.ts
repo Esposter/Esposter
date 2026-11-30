@@ -16,6 +16,7 @@ describe("mjmlNodeDefinition type", () => {
 
     // @ts-expect-error: TS2322 - the text props schema is not the props schema of the button
     const definition: MjmlNodeDefinition = { ...buttonDefinition, propsSchema: textPropsSchema };
+
     expectTypeOf(definition).toEqualTypeOf<MjmlNodeDefinition>();
   });
 });

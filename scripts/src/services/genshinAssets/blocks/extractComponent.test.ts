@@ -95,6 +95,7 @@ describe(extractComponent, () => {
     await expect(extractComponent(COMPONENT)).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
 
     for (const folder of folders) expect(readFileSync(join(folder, TEST_FILENAME), "utf8")).toBe(" ");
+
     expect(readdirSync(EXTRACTED_ROOT).toSorted()).toStrictEqual(["assets", "layout", "world"]);
   });
 

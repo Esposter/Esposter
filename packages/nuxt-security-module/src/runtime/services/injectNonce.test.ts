@@ -8,6 +8,7 @@ describe(injectNonce, () => {
     expect.hasAssertions();
 
     const html = '<p title="<script>alert(1)</script>">x</p>';
+
     expect(injectNonce(html, NONCE)).toBe(html);
   });
 

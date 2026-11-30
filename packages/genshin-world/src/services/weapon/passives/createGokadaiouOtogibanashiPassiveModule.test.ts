@@ -29,6 +29,7 @@ describe(createGokadaiouOtogibanashiPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
+
     expect(
       [AttackTag.NormalAttack, AttackTag.ChargedAttack].map((attackTag) =>
         gokadaiouOtogibanashiPassiveModule.getStrikeAdditiveBaseDamageBonus?.(
@@ -64,6 +65,7 @@ describe(createGokadaiouOtogibanashiPassiveModule, () => {
       context.party,
       context.characterIdCombatantMap,
     );
+
     expect(
       gokadaiouOtogibanashiPassiveModule.getStrikeAdditiveBaseDamageBonus?.(
         createKitStrike(pricedWielder, AttackTag.NormalAttack),
@@ -79,6 +81,7 @@ describe(createGokadaiouOtogibanashiPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
+
     expect(
       gokadaiouOtogibanashiPassiveModule.getStrikeAdditiveBaseDamageBonus?.(
         createKitStrike(wielder, AttackTag.ElementalSkill),

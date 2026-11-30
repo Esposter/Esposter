@@ -28,6 +28,7 @@ describe("dashboardVisualGroup", () => {
   beforeEach(() => {
     stubGridWidth(gridWidth);
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });

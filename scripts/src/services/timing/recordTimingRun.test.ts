@@ -25,6 +25,7 @@ describe(recordTimingRun, () => {
     directory = mkdtempSync(join(tmpdir(), "timing-"));
     logPath = join(directory, `${COMMAND}.jsonl`);
   });
+
   afterEach(() => {
     rmSync(directory, { force: true, recursive: true });
   });
@@ -39,6 +40,7 @@ describe(recordTimingRun, () => {
       .split("\n")
       .filter(Boolean)
       .map((line) => parseMachineJson<TimingRun>(line).milliseconds);
+
     expect(logged).toStrictEqual(Array.from({ length: TIMING_LOG_LENGTH }, (_value, index) => index + 2));
   });
 

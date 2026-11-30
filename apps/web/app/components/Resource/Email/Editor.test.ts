@@ -98,6 +98,7 @@ describe("resourceEmailEditor", () => {
 
   test("enter edits a selected text block in place", async () => {
     expect.hasAssertions();
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { getEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
 

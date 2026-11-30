@@ -49,8 +49,11 @@ describe(createXianyunKitBehaviour, () => {
     const behaviour = createXianyunKitBehaviour();
     behaviour.skill?.onStart?.(context);
     behaviour.skillChain?.[0]?.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, XIANYUN_CHARACTER_ID, XIANYUN_SKYLADDER_STATE_ID)).toBe(2);
+
     behaviour.skillChain?.[1]?.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, XIANYUN_CHARACTER_ID, XIANYUN_SKYLADDER_STATE_ID)).toBe(3);
   });
 
@@ -93,6 +96,7 @@ describe(createXianyunKitBehaviour, () => {
 
     const context = createKitTestContext(createCombatant(6));
     const behaviour = createXianyunKitBehaviour();
+
     expect(behaviour.checkIsSkillCooldownWaived?.(context)).toBe(false);
     expect(behaviour.getSkillCooldownMultiplier?.(context)).toBe(1);
 
@@ -113,11 +117,13 @@ describe(createXianyunKitBehaviour, () => {
     behaviour.plungeVariants?.[1]?.onStart?.(context);
 
     const strike = { attackTag: AttackTag.PlungingAttack, combatant } as KitStrike;
+
     expect(
       behaviour.getStrikeCriticalDamageBonus?.(strike, {} as never, {} as never, context.kitEffectState.effects),
     ).toBe(0.35);
 
     const elementalSkillStrike = { attackTag: AttackTag.ElementalSkill, combatant } as KitStrike;
+
     expect(
       behaviour.getStrikeCriticalDamageBonus?.(
         elementalSkillStrike,
@@ -199,6 +205,7 @@ describe(createXianyunKitBehaviour, () => {
     // The heal is half of Xianyun's ATK at the hit, which the constellation 2 buff raises, over the Traveler's own Max
     // HP
     const heal = 0.5 * getBuffedAttack(combatant, context);
+
     expect(travelerMember.healthShare).toBeCloseTo(0.5 + heal / traveler.attributes.maxHealth, 10);
   });
 });

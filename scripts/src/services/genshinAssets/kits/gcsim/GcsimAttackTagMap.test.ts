@@ -51,9 +51,11 @@ describe("gcsimAttackTagMap", () => {
       ).filter((name): name is string => name !== undefined);
 
       expect(gcsimTags.length).toBeGreaterThan(0);
+
       const unmappedTags = gcsimTags.filter(
         (name) => !(`attacks.${name}` in GcsimAttackTagMap) && !UNMAPPED_TAG_NAMES.includes(name),
       );
+
       expect(unmappedTags).toStrictEqual([]);
       expect(UNMAPPED_TAG_NAMES.filter((name) => `attacks.${name}` in GcsimAttackTagMap)).toStrictEqual([]);
     },

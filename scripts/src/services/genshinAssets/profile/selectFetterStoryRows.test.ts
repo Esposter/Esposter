@@ -10,6 +10,7 @@ const makeRow = (avatarId: number, fetterId: number): ExcelFetterStoryRow => ({
   storyContextTextMapHash: 0,
   storyTitleTextMapHash: 0,
 });
+
 describe(selectFetterStoryRows, () => {
   const CHARACTER_ID = 10_000_002;
   const OTHER_CHARACTER_ID = 10_000_003;

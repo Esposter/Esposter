@@ -34,7 +34,9 @@ describe(writeWorldData, () => {
     expect(vi.mocked(writeJsonFile)).toHaveBeenCalledWith(join(WORLD_DATA_DIRECTORY, "regions/liyue.json"), {
       rivers: [],
     });
+
     const [files, options] = takeOne(vi.mocked(writeStampedFiles).mock.calls, 0);
+
     expect(files).toStrictEqual([join(WORLD_DATA_DIRECTORY, "regions/liyue.json")]);
     expect(options.command).toBe("record regions/liyue.json");
   });

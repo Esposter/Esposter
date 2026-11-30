@@ -23,6 +23,7 @@ describe(pickFileInput, () => {
     const input = getFileInput();
 
     expect(input.accept).toBe("image/png,.png,text/plain,.txt,.md");
+
     input.dispatchEvent(new Event("cancel"));
     return expect(picked).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: The user aborted a request.]`);
   });
@@ -36,6 +37,7 @@ describe(pickFileInput, () => {
       const input = getFileInput();
 
       expect(input.multiple).toBe(isMultiple);
+
       input.dispatchEvent(new Event("cancel"));
       return expect(picked).rejects.toThrowErrorMatchingInlineSnapshot(`[AbortError: The user aborted a request.]`);
     },

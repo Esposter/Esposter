@@ -72,6 +72,7 @@ describe(createChevreuseKitBehaviour, () => {
 
   test("an Overloaded reaction sets the Overcharged Ball going, and the hold that spends it casts the ball", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -98,6 +99,7 @@ describe(createChevreuseKitBehaviour, () => {
 
   test("the burst's eight shells land after its animation ends, at their gcsim hitmarks", () => {
     expect.hasAssertions();
+
     const shellHitmarks = CHEVREUSE_KIT.elementalBurst.hits.slice(1).map(({ hitmarkSeconds }) => hitmarkSeconds);
 
     expect(shellHitmarks.map((seconds) => Math.round(seconds * 60))).toStrictEqual(

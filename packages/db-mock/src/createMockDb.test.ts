@@ -83,12 +83,16 @@ describe(createMockDb, () => {
 
     await expect(mockDatabase.db.$count(usersInAuth)).resolves.toBe(0);
     expect((await bucket.list()).objects).toStrictEqual([]);
+
     const { results: resetResults } = await mockDatabase.coreDatabase.prepare("SELECT body FROM resetSearch").all();
+
     expect(resetResults).toStrictEqual([]);
+
     await mockDatabase.coreDatabase.prepare("INSERT INTO resetSearch (body) VALUES ('after')").run();
     const matches = await mockDatabase.coreDatabase
       .prepare("SELECT body FROM resetSearch WHERE resetSearch MATCH 'after'")
       .all<{ body: string }>();
+
     expect(matches.results).toStrictEqual([{ body: "after" }]);
   });
 });

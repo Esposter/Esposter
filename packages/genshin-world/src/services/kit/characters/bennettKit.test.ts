@@ -126,6 +126,7 @@ describe(createBennettKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...BENNETT_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...BENNETT_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -138,17 +139,20 @@ describe(createBennettKitBehaviour, () => {
     const expectedMultipliers = [
       0.4455, 0.4274, 0.5461, 0.5968, 0.719, 0.559, 0.6072, 0.6393, 1.2784, 1.5968, 1.376, 2.328,
     ].map((expectedMultiplier) => expect.closeTo(expectedMultiplier, 2));
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("its field gives the character on it an ATK bonus from its first tick and no infusion, and heals one under 70% from the second", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createBennettCombatant(), { kitEffectState });
     BENNETT_KIT.elementalBurst.onStart?.(context);
 
     // The first tick, at 34 frames, gives the ATK bonus of 56% of Bennett's base ATK, and no heal
     stepKitEffects(34 / 60, context);
+
     expect(kitEffectState.effects.filter(({ kind }) => kind !== "field")).toStrictEqual([
       {
         amount: 0.56 * BASE_ATTACK,
@@ -163,6 +167,7 @@ describe(createBennettKitBehaviour, () => {
     const partyMember = getPartyMember(context.party, BENNETT_CHARACTER_ID);
     partyMember.healthShare = 0.5;
     stepKitEffects(1, context);
+
     expect(partyMember.healthShare).toBeCloseTo(0.5 + (577.3388 + 0.06 * MAX_HEALTH) / MAX_HEALTH, 4);
   });
 
@@ -265,15 +270,19 @@ describe(createBennettKitBehaviour, () => {
 
   test("plays each Charge Level by how long the skill was held, with that level's cooldown", () => {
     expect.hasAssertions();
+
     const level1 = releaseSkill(0.6, NO_EFFECT_STATE);
+
     expect(level1.partyMember.skillCooldownSeconds).toBeCloseTo(7.5, 5);
 
     const level2 = releaseSkill(1.2, NO_EFFECT_STATE);
+
     expect([level1.action, level2.action]).toStrictEqual(BENNETT_KIT.elementalSkillHolds?.map(({ action }) => action));
     expect(level2.partyMember.skillCooldownSeconds).toBeCloseTo(10, 5);
 
     // A tap is the press, on the press's own cooldown
     const press = releaseSkill(0.1, NO_EFFECT_STATE);
+
     expect(press.action).toBe(BENNETT_KIT.elementalSkill);
     expect(press.partyMember.skillCooldownSeconds).toBeCloseTo(5, 5);
   });

@@ -29,6 +29,7 @@ const castNamedField = (
 describe(castKitField, () => {
   test("a field its caster casts again under its name replaces the one standing, as the game restarts it", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     castNamedField(kitEffectState, 1, 0, "field", 5);
     castNamedField(kitEffectState, 1, 3, "field", 9);
@@ -38,6 +39,7 @@ describe(castKitField, () => {
 
   test("a field under another name, or cast by another character, stands beside the one already standing", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     castNamedField(kitEffectState, 1, 0, "field", 5);
     castNamedField(kitEffectState, 1, 3, "other", 5);
@@ -52,6 +54,7 @@ describe(castKitField, () => {
 
   test("a field with no name stands beside the one it is cast beside", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const unnamed = (x: number): KitField =>
       castKitField(
@@ -71,6 +74,7 @@ describe(castKitField, () => {
 
   test("a stacked field stands beside the others under its name, as gcsim keeps each one a character leaves", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     for (const x of [0, 3])
       castKitField(

@@ -28,6 +28,7 @@ const toFrames = (seconds: number) => Math.round(seconds * 60);
 describe(createMualaniKitBehaviour, () => {
   test("reads her three strikes, charged attack and plunges from her proud attack group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...MUALANI_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       takeOne(MUALANI_KIT.chargedAttack.hits).talentMultiplier,
@@ -35,6 +36,7 @@ describe(createMualaniKitBehaviour, () => {
       takeOne(MUALANI_KIT.lowPlunge.hits).talentMultiplier,
       takeOne(MUALANI_KIT.highPlunge.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       expect.closeTo(0.514, 3),
       expect.closeTo(0.4463, 3),
@@ -71,6 +73,7 @@ describe(createMualaniKitBehaviour, () => {
 
   test("her burst lands at 178 frames of 180, on 60 energy and 15 seconds", () => {
     expect.hasAssertions();
+
     const [burstHit] = MUALANI_KIT.elementalBurst.hits;
 
     expect(toFrames(MUALANI_KIT.elementalBurst.seconds)).toBe(180);
@@ -89,11 +92,15 @@ describe(createMualaniKitBehaviour, () => {
 
   test("the skill's press enters the Nightsoul Blessing with 60 points, which drain ten a second, and a press in it leaves it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMualaniCombatant());
     MUALANI_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 2);
+
     expect(countKitResource(context.kitEffectState.effects, MUALANI_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBeCloseTo(40);
+
     MUALANI_KIT.elementalSkill.onStart?.(context);
+
     expect(
       findKitStatus(context.kitEffectState.effects, MUALANI_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID),
     ).toBeUndefined();

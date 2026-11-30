@@ -47,6 +47,7 @@ describe(strikeStellarReaction, () => {
 
   test("a Stellar reaction on an enemy already Dead strikes nothing", () => {
     expect.hasAssertions();
+
     const enemy = { ...createSturdyEnemy(enemyTables), health: 0, state: EnemyState.Dead };
     const context = createKitTestContext(combatant, { enemyTables });
 
@@ -65,6 +66,7 @@ describe(strikeStellarReaction, () => {
 
   test("a Stellar Swirl's Anemo instance has a coefficient of 0.75", () => {
     expect.hasAssertions();
+
     const enemy = createSturdyEnemy(enemyTables);
     const context = createKitTestContext(combatant, { enemyTables });
 
@@ -89,6 +91,7 @@ describe(strikeStellarReaction, () => {
 
   test("a contributor's Stellar Glimmer reaction DMG bonus raises its share of the reaction by that amount", () => {
     expect.hasAssertions();
+
     const enemy = createSturdyEnemy(enemyTables);
     const context = createKitTestContext(combatant, { enemyTables });
     buffKitMember(context.kitEffectState, TRAVELER_CHARACTER_ID, {
@@ -121,10 +124,12 @@ describe(strikeStellarReaction, () => {
 
   test("a party reaction bonus's flat base adds to a Stellar Swirl before the enemy's RES, once, to the reaction its creator makes", () => {
     expect.hasAssertions();
+
     const bonused: Combatant = {
       ...combatant,
       kit: { ...TRAVELER_KIT, getPartyReactionBonus: () => ({ additiveBaseDamageBonus: 100 }) },
     };
+
     expect(damageOfStellarSwirl(bonused) - damageOfStellarSwirl(combatant)).toBeCloseTo(
       100 * getResistanceMultiplier(getEnemyResistance(kind, createSturdyEnemy(enemyTables), Element.Anemo)),
     );
@@ -132,6 +137,7 @@ describe(strikeStellarReaction, () => {
 
   test("a Stellar reaction's damage, its flat base among it, is multiplied by its creator's Elevation last", () => {
     expect.hasAssertions();
+
     const elevated: Combatant = {
       ...combatant,
       kit: { ...TRAVELER_KIT, getPartyReactionBonus: () => ({ additiveBaseDamageBonus: 100, elevationBonus: 0.2 }) },
@@ -140,11 +146,13 @@ describe(strikeStellarReaction, () => {
       ...combatant,
       kit: { ...TRAVELER_KIT, getPartyReactionBonus: () => ({ additiveBaseDamageBonus: 100 }) },
     };
+
     expect(damageOfStellarSwirl(elevated)).toBeCloseTo(damageOfStellarSwirl(flat) * (1 + 0.2));
   });
 
   test("a Stellar reaction's Base DMG takes the Base DMG Bonus each deployed Stellar Jubilee gives, two adding up", () => {
     expect.hasAssertions();
+
     const stellarJubilee = { getBaseDamageBonus: () => 0.07, stellarReactionTypes: [StellarReactionType.StellarSwirl] };
     const holder: Combatant = { ...combatant, kit: { ...TRAVELER_KIT, stellarJubilee } };
     const teammate: Combatant = { ...holder, characterId: TRAVELER_CHARACTER_ID + 1 };

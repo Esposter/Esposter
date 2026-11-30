@@ -41,23 +41,30 @@ describe(createDesertPavilionChronicleSetModule, () => {
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.NormalAttack), enemy, party, kitEffectState.effects),
     ).toBe(0);
+
     onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.ChargedAttack, enemy), context, wearer);
+
     expect(
       getPassiveBonuses?.(wearer, 1, [createDeployedCombatant(wearer, { isOnField: true })], kitEffectState.effects),
     ).toStrictEqual([{ amount: 0.1, attribute: Attribute.NormalAttackSpeed }]);
+
     for (const attackTag of [AttackTag.NormalAttack, AttackTag.ChargedAttack, AttackTag.PlungingAttack])
       expect(
         getStrikeDamageBonus?.(createKitStrike(wearer, attackTag), enemy, party, kitEffectState.effects),
       ).toBeCloseTo(0.4);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalSkill), enemy, party, kitEffectState.effects),
     ).toBe(0);
 
     stepKitSeconds(context, 14.5);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ChargedAttack), enemy, party, kitEffectState.effects),
     ).toBeCloseTo(0.4);
+
     stepKitSeconds(context, 1);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ChargedAttack), enemy, party, kitEffectState.effects),
     ).toBe(0);

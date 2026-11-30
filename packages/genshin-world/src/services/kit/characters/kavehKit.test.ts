@@ -54,6 +54,7 @@ describe(createKavehKitBehaviour, () => {
 
   test("reads the strikes', charged attack's, plunges', skill's and burst's multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...KAVEH_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       KAVEH_KIT.plungeCollision.talentMultiplier,
@@ -62,6 +63,7 @@ describe(createKavehKitBehaviour, () => {
       KAVEH_KIT.elementalSkill.hits[0]?.talentMultiplier,
       KAVEH_KIT.elementalBurst.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([0.761857, 0.696385, 0.842611, 1.026883, 0.745878, 1.49144, 1.862889, 2.04, 1.6]);
   });
 
@@ -76,7 +78,9 @@ describe(createKavehKitBehaviour, () => {
 
   test("painted dome sets a stance of twelve seconds, whose first strike reaches 3.6 metres where his own reaches 2.7", () => {
     expect.hasAssertions();
+
     const stance = castBurst().effects.find((effect): effect is KitStance => effect.kind === "stance");
+
     expect({
       burstStanceRadius: stance?.combatant.kit.normalAttacks[0]?.hits[0]?.hitArea.radius,
       normalRadius: KAVEH_KIT.normalAttacks[0]?.hits[0]?.hitArea.radius,
@@ -95,6 +99,7 @@ describe(createKavehKitBehaviour, () => {
     "with %i constellations, his Normal Attack SPD bonus under Painted Dome is %s",
     (constellationCount, expectedBonus) => {
       expect.hasAssertions();
+
       const combatant = { ...createKavehCombatant(), constellationCount };
       const kitEffectState: KitEffectState = { effects: [] };
       KAVEH_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -116,6 +121,7 @@ describe(createKavehKitBehaviour, () => {
 
   test("a teammate's Bloom takes none of Kaveh's Constellation 4 DMG bonus", () => {
     expect.hasAssertions();
+
     const kaveh: Combatant = { ...createKavehCombatant(), constellationCount: 4 };
     const teammate: Combatant = { ...createKavehCombatant(), characterId: KAVEH_CHARACTER_ID + 1 };
 
@@ -135,6 +141,7 @@ describe(createKavehKitBehaviour, () => {
 
   test("a Constellation 1 Kaveh's Artistic Ingenuity gives him 50% Dendro RES and 25% Incoming Healing Bonus for three seconds", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     KAVEH_KIT.elementalSkill.onStart?.(
       createKitTestContext({ ...createKavehCombatant(), constellationCount: 1 }, { kitEffectState }),
@@ -160,6 +167,7 @@ describe(createKavehKitBehaviour, () => {
 
   test("a Constellation 0 Kaveh's Artistic Ingenuity gives him no buff", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     KAVEH_KIT.elementalSkill.onStart?.(createKitTestContext(createKavehCombatant(), { kitEffectState }));
 

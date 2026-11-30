@@ -58,6 +58,7 @@ describe("resourceNoteEditor", () => {
     const { readResource } = useReadOpenResource();
     await readResource();
   });
+
   afterEach(() => {
     vi.restoreAllMocks();
   });

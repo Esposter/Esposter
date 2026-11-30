@@ -46,19 +46,25 @@ describe(discountShopGood, () => {
 
   test("a discount does not apply at an unnamed shop", () => {
     expect.hasAssertions();
+
     const { reputationDiscountLevel: _, ...undiscountedGood } = moraGood;
+
     expect(discountShopGood(undiscountedGood, DISCOUNT_LEVEL).costs).toStrictEqual(moraCosts(120));
   });
 
   test("a good priced in items keeps its price", () => {
     expect.hasAssertions();
+
     const itemGood: ShopGood = { ...moraGood, costs: [{ count: 5, itemId: ITEM_ID }] };
+
     expect(discountShopGood(itemGood, DISCOUNT_LEVEL).costs).toStrictEqual([{ count: 5, itemId: ITEM_ID }]);
   });
 
   test("a discount takes only the Mora cost of a good that costs items too", () => {
     expect.hasAssertions();
+
     const mixedGood: ShopGood = { ...moraGood, costs: [...moraCosts(61), { count: 2, itemId: ITEM_ID }] };
+
     expect(discountShopGood(mixedGood, DISCOUNT_LEVEL).costs).toStrictEqual([
       { count: 50, itemId: MORA_ITEM_ID },
       { count: 2, itemId: ITEM_ID },

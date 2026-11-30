@@ -15,6 +15,7 @@ const createEntry = (overrides: Partial<FleetEntry>): FleetEntry => ({
   waiting: "",
   ...overrides,
 });
+
 describe(filterFleetEntries, () => {
   const ENTRIES = [
     createEntry({ id: "page-item", lane: "page" }),

@@ -133,6 +133,7 @@ describe(useGenshinSave, () => {
     await until(genshinSave.isSaveLoaded).toBe(true);
 
     expect(genshinSave.initialSave.value).toStrictEqual(EMPTY_GENSHIN_SAVE);
+
     getItemSpy.mockRestore();
   });
 

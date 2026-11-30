@@ -54,7 +54,9 @@ describe(computeBlossomClaimPrompt, () => {
     });
 
     const restored = refillOriginalResinWithFragileResin(inventory, wallet, epoch, resinParam);
+
     expect(restored).toBeDefined();
+
     if (restored === undefined) return;
     const prompt = computeBlossomClaimPrompt(
       BlossomKind.LeyLine,

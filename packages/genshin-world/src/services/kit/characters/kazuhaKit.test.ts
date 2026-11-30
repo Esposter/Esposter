@@ -48,6 +48,7 @@ describe(createKazuhaKitBehaviour, () => {
 
   test("constellation 6 gives Anemo to Kazuha's attacks as Chihayaburu is cast", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
 
     KAZUHA_KIT.elementalSkill.onStart?.(createKitTestContext(createKazuhaCombatant(6), { kitEffectState }));
@@ -59,6 +60,7 @@ describe(createKazuhaKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createKazuhaCombatant(2));
     KAZUHA_KIT.elementalBurst.onStart?.(context);
     const constellationField = context.kitEffectState.effects[2];
@@ -70,6 +72,7 @@ describe(createKazuhaKitBehaviour, () => {
 
   test("the constellation 2 check gives nothing to a member outside the Autumn Whirlwind's circle", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createKazuhaCombatant(2));
     KAZUHA_KIT.elementalBurst.onStart?.(context);
     const constellationField = context.kitEffectState.effects[2];
@@ -82,6 +85,7 @@ describe(createKazuhaKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createKazuhaCombatant(1));
     KAZUHA_KIT.elementalBurst.onStart?.(context);
 
@@ -90,6 +94,7 @@ describe(createKazuhaKitBehaviour, () => {
 
   test("the Autumn Whirlwind lands the absorbed element's tick ahead of each tick still to come, absorbing once", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const context = createKitTestContext(createKazuhaCombatant(), { enemyMap: new Map([[enemy.id, enemy]]) });
     KAZUHA_KIT.elementalBurst.onStart?.(context);

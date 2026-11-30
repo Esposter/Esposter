@@ -21,9 +21,11 @@ describe(useNumberSelect, () => {
     const selected = ref(60);
     const selectNumber = useNumberSelect(selected, items);
     selectNumber.value = "3600";
+
     expect(selected.value).toBe(3600);
 
     selectNumber.value = "5";
+
     expect(selected.value).toBe(3600);
   });
 });

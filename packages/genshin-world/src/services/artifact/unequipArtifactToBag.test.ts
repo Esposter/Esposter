@@ -60,6 +60,7 @@ describe(unequipArtifactToBag, () => {
     expect.hasAssertions();
 
     const artifact = createArtifact();
+
     expect(
       unequipArtifactToBag(
         { items: [], nextId: 1, quickSwapItemIds: [] },
@@ -92,6 +93,7 @@ describe(unequipArtifactToBag, () => {
       itemRooms,
     );
     const worn = equipBagArtifact(inventory, createCharacter([]), 0, options);
+
     expect(unequipArtifactToBag(worn.inventory, worn.character, ArtifactSlot.FlowerOfLife, options)).toStrictEqual({
       character: createCharacter([]),
       inventory: {

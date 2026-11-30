@@ -126,6 +126,7 @@ describe("directMessageRouter", () => {
 
     assert.exists(publicMainUser);
     assert.exists(publicUser);
+
     expect(userObjectCalls).toContainEqual({
       args: [await readJoinEvent(directMessage.id, publicMainUser)],
       method: "broadcastEvent",
@@ -279,11 +280,13 @@ describe("directMessageRouter", () => {
       where: { id: { eq: addedUser.id } },
     });
     assert.exists(publicAddedUser);
+
     expect(userObjectCalls).toContainEqual({
       args: [await readJoinEvent(directMessage.id, publicAddedUser)],
       method: "broadcastEvent",
       userId: addedUser.id,
     });
+
     await mockContext.db
       .update(usersToRoomsInMessage)
       .set({ displayName: "b" })
@@ -317,6 +320,7 @@ describe("directMessageRouter", () => {
 
     const removedMembership = await readMembership(directMessage.id, addedUser.id);
     assert.exists(removedMembership);
+
     expect(roomObjectCalls).toContainEqual({ args: [addedUser.id], method: "removeMember", roomId: directMessage.id });
     expect(userObjectCalls).toContainEqual({
       args: [
@@ -352,6 +356,7 @@ describe("directMessageRouter", () => {
     assert.exists(joinedMembership);
     assert.exists(removedMembership);
     assert.exists(addedMembership);
+
     expect(removedMembership.deletedAt).not.toBeNull();
     expect(removedMembership.version).toBe(joinedMembership.version + 1);
     expect(addedMembership.deletedAt).toBeNull();
@@ -393,6 +398,7 @@ describe("directMessageRouter", () => {
     const room = await mockContext.db.query.roomsInMessage.findFirst({ where: { id: { eq: directMessage.id } } });
 
     assert.exists(room);
+
     expect([user.id, addedUser.id]).toContain(room.userId);
     // The members still in the group are told the new owner, or their list keeps the departed one and hides the owner's
     // Controls until a reload
@@ -455,6 +461,7 @@ describe("directMessageRouter", () => {
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new InvalidOperationError(Operation.Update, DerivedDatabaseEntityType.DirectMessage, directMessage.id).message}]`,
     );
+
     const participantIds = await mockContext.db
       .select({ userId: usersToRoomsInMessage.userId })
       .from(usersToRoomsInMessage)
@@ -494,6 +501,7 @@ describe("directMessageRouter", () => {
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new InvalidOperationError(Operation.Update, DerivedDatabaseEntityType.DirectMessage, directMessage.id).message}]`,
     );
+
     const participantIds = await mockContext.db
       .select({ userId: usersToRoomsInMessage.userId })
       .from(usersToRoomsInMessage)
@@ -523,6 +531,7 @@ describe("directMessageRouter", () => {
     await expect(
       directMessageCaller.createDirectMessageParticipants({ roomId: directMessage.id, userIds: [addedUser.id] }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: Another direct message already has these participants]`);
+
     const participantIds = await mockContext.db
       .select({ userId: usersToRoomsInMessage.userId })
       .from(usersToRoomsInMessage)

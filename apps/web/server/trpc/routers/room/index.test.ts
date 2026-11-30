@@ -603,6 +603,7 @@ describe("roomRouter", () => {
     await roomCaller.deleteRoom(newRoom.id);
 
     const deletedAt = new Date(0);
+
     await expect(
       mockContext.db
         .select({ deletedAt: invitesInMessage.deletedAt })
@@ -727,7 +728,9 @@ describe("roomRouter", () => {
     await expect(roomCaller.deleteRoom(newRoom.id)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: The sender index refused]`,
     );
+
     roomObjectFailures.clear();
+
     await expect(roomCaller.deleteRoom(newRoom.id)).resolves.toMatchObject({ roomId: newRoom.id });
   });
 
@@ -1057,6 +1060,7 @@ describe("roomRouter", () => {
     const attachedUserIds = roomObjectCalls
       .filter(({ method }) => method === "attachMember")
       .map(({ args }) => args[0]);
+
     expect(attachedUserIds).toStrictEqual([onlineSession.user.id]);
   });
 
@@ -1130,6 +1134,7 @@ describe("roomRouter", () => {
 
     assert.exists(joinedMembership);
     assert.exists(removedMembership);
+
     expect(removedMembership.deletedAt).not.toBeNull();
     expect(removedMembership.version).toBe(joinedMembership.version + 1);
   });
@@ -1149,6 +1154,7 @@ describe("roomRouter", () => {
 
     assert.exists(removedMembership);
     assert.exists(readMember);
+
     expect(readMember.deletedAt).toStrictEqual(removedMembership.deletedAt);
     expect(readMember.version).toBe(removedMembership.version);
   });
@@ -1169,6 +1175,7 @@ describe("roomRouter", () => {
 
     assert.exists(removedMembership);
     assert.exists(rejoinedMembership);
+
     expect(rejoinedMembership.deletedAt).toBeNull();
     expect(rejoinedMembership.displayName).toBe("");
     expect(rejoinedMembership.version).toBe(removedMembership.version + 1);

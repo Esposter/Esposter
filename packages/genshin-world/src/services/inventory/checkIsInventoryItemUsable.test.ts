@@ -52,6 +52,7 @@ describe(checkIsInventoryItemUsable, () => {
 
   test("a forge diagram is usable until its recipe is learned", () => {
     expect.hasAssertions();
+
     const forgeOptions = { ...options, forgeRecipeMap: new Map([[FORGE_DIAGRAM_ID, FORGE_RECIPE]]) };
 
     expect(checkIsInventoryItemUsable(createItem(FORGE_DIAGRAM_ID), forgeOptions)).toBe(true);
@@ -65,6 +66,7 @@ describe(checkIsInventoryItemUsable, () => {
 
   test("a crafting instruction is usable until its recipe is learned", () => {
     expect.hasAssertions();
+
     const craftingOptions = { ...options, craftingRecipeMap: new Map([[CRAFTING_INSTRUCTION_ID, CRAFTING_RECIPE]]) };
 
     expect(checkIsInventoryItemUsable(createItem(CRAFTING_INSTRUCTION_ID), craftingOptions)).toBe(true);
@@ -78,6 +80,7 @@ describe(checkIsInventoryItemUsable, () => {
 
   test("a blueprint's diagram is usable until its blueprint is learned", () => {
     expect.hasAssertions();
+
     const blueprintOptions = { ...options, blueprintMap: new Map([[BLUEPRINT_DIAGRAM_ID, HOME_BLUEPRINT]]) };
 
     expect(checkIsInventoryItemUsable(createItem(BLUEPRINT_DIAGRAM_ID), blueprintOptions)).toBe(true);

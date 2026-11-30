@@ -117,7 +117,9 @@ describe(usePageBuilderHistoryStore, () => {
         TEST_TEXT_LABEL,
         interactionId,
       ).match(noop, console.error);
+
     expect(getUndoLabel(resourceId)).toBe(TEST_TEXT_LABEL);
+
     undo(resourceId);
 
     expect(getDocument(resourceId)).toStrictEqual(textDocument);

@@ -100,19 +100,23 @@ describe(createYaeMikoKitBehaviour, () => {
 
   test("raises a totem's level with each one standing and pops the oldest past three", () => {
     expect.hasAssertions();
+
     let effects: KitEffect[] = [];
     for (let cast = 0; cast < 4; cast++) effects = castSkill(effects);
     const live = effects.filter((effect) => effect.kind === "summon" && effect.secondsRemaining > 0);
+
     expect(live).toHaveLength(3);
     expect(getTotemLevels(live)).toStrictEqual([0.7584, 0.948, 0.948]);
   });
 
   test("destroys every standing totem for one Tenko Thunderbolt each", () => {
     expect.hasAssertions();
+
     const effects = castBurst(castSkill(castSkill([])));
     const thunderbolts = effects.find(
       (effect): effect is KitSummon => effect.kind === "summon" && effect.id === undefined,
     );
+
     expect(thunderbolts?.hits).toHaveLength(2);
     expect(effects.filter((effect) => effect.kind === "summon" && effect.secondsRemaining > 0)).toHaveLength(1);
   });
@@ -149,6 +153,7 @@ describe("enlightened Blessing", () => {
 describe("constellation 6", () => {
   test("the totems' strikes ignore 60% of an enemy's DEF from the sixth constellation, and none before it", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const party = createParty([YAE_MIKO_CHARACTER_ID]);
     const combatant = { ...createYaeMikoCombatant(), constellationCount: 6 };
@@ -168,6 +173,7 @@ describe("constellation 6", () => {
 
   test("a Tenko Thunderbolt ignores none, as the burst's strikes are not Elemental Skill DMG", () => {
     expect.hasAssertions();
+
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const party = createParty([YAE_MIKO_CHARACTER_ID]);
     const combatant = { ...createYaeMikoCombatant(), constellationCount: 6 };

@@ -680,6 +680,7 @@ describe(createResourceProcedures, () => {
     await dashboardCaller.unpublishResource({ id: newResource.id });
 
     const removedPublication = await dashboardCaller.readResourcePublication({ id: newResource.id });
+
     expect(removedPublication?.deletedAt).not.toBeNull();
     await expect(
       dashboardCaller.readPublishedResourceContent(newResource.id),
@@ -687,6 +688,7 @@ describe(createResourceProcedures, () => {
       `[TRPCError: ${new NotFoundError(DatabaseEntityType.ResourcePublication, newResource.id).message}]`,
     );
     await expect(resourceCaller.readSnapshotHistory({ id: newResource.id })).resolves.toHaveLength(1);
+
     // The revision still names the object, so the unpublish publishes no deletion for it
     const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)?.slice(publishedEventCount) ?? [];
 
@@ -704,6 +706,7 @@ describe(createResourceProcedures, () => {
     const removedPublication = await mockContext.db.query.resourcePublicationsInResource.findFirst({
       where: { resourceId: { eq: newResource.id } },
     });
+
     expect(removedPublication?.deletedAt).not.toBeNull();
     await expect(
       mockContext.db.query.resourceVersionsInResource.findMany({ where: { resourceId: { eq: newResource.id } } }),
@@ -721,9 +724,12 @@ describe(createResourceProcedures, () => {
     await dashboardCaller.unpublishResource({ id: newResource.id });
 
     const removedPublication = await dashboardCaller.readResourcePublication({ id: newResource.id });
+
     expect(removedPublication?.deletedAt).not.toBeNull();
     expect(removedPublication?.version).toBe(1);
+
     const republication = await dashboardCaller.publishResource({ id: newResource.id });
+
     expect({
       deletedAt: republication.deletedAt,
       publishVersion: republication.publishVersion,
@@ -794,6 +800,7 @@ describe(createResourceProcedures, () => {
       .select()
       .from(resourcePublicationsInResource)
       .where(eq(resourcePublicationsInResource.resourceId, newResource.id));
+
     expect(publications).toStrictEqual([]);
     await expect(
       dashboardCaller.readPublishedResourceContent(newResource.id),
@@ -866,6 +873,7 @@ describe(createResourceProcedures, () => {
 
     // View counting rides the publishable capability, so it is gated by the same seam
     const publishProcedures = new Set(PublishProcedureNames);
+
     // Sheet has commands of its own beside the generic matrix, so this also checks that none of them is a publish
     // Procedure
     expect(publishableProcedures.difference(nonPublishableProcedures)).toStrictEqual(publishProcedures);
@@ -1069,6 +1077,7 @@ describe(createResourceProcedures, () => {
     // A touch rewrites the asset under its own name, stamping the time the publish touched it
     const touchedAsset = await getMockBucket().head(blobName);
     assert.exists(touchedAsset);
+
     expect(touchedAsset.customMetadata).toHaveProperty("touchedAt");
   });
 
@@ -1232,6 +1241,7 @@ describe(createResourceProcedures, () => {
         await expect(caller.readResourceFiles({ id: newResource.id })).resolves.toStrictEqual([
           { mimetype, size, url: getResourceAssetUrl(blobName) },
         ]);
+
         // The store stamps the upload with its own clock, so the clock moves to the end of the grace window that stamp
         // Opens, which is when the release may delete the blob
         const upload = await getMockBucket().head(blobName);
@@ -1305,6 +1315,7 @@ describe(createResourceProcedures, () => {
         await caller.unpublishResource({ id: newResource.id });
 
         const removedPublication = await caller.readResourcePublication({ id: newResource.id });
+
         expect(removedPublication?.deletedAt).not.toBeNull();
       });
     },
@@ -1419,10 +1430,12 @@ describe(createResourceProcedures, () => {
   describe.each(Object.values(resourceTypeRowMap))("$type", ({ defineTests }) => {
     defineTests();
   });
+
   // The file procedures, which only the types with the fileAssets capability generate
   describe.each(Object.values(fileAssetsRowMap))("$type", ({ defineTests }) => {
     defineTests();
   });
+
   // The publish procedures, which only the types with the publishable capability generate
   describe.each(Object.values(publishableRowMap))("$type", ({ defineTests }) => {
     defineTests();

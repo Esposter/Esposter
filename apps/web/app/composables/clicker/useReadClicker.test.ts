@@ -106,6 +106,7 @@ describe(useReadClicker, () => {
       isSaved = true;
       return { etag: "etag" };
     });
+
     await expect(mountReadClicker()).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCClientError: The saved game could not be read]`,
     );

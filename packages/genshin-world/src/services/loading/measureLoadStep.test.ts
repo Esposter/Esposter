@@ -16,15 +16,19 @@ describe(measureLoadStep, () => {
 
   test("keeps a resolved step's result and measures it", async () => {
     expect.hasAssertions();
+
     const name = "resolved";
+
     await expect(measureLoadStep(name, Promise.resolve(VALUE))).resolves.toBe(VALUE);
     expect(getMeasureDetails(name)).toStrictEqual([null]);
   });
 
   test("keeps a rejected step's rejection, and measures it as failed", async () => {
     expect.hasAssertions();
+
     const name = "rejected";
     const error = new Error(MESSAGE);
+
     await expect(measureLoadStep(name, Promise.reject(error))).rejects.toBe(error);
     expect(getMeasureDetails(name)).toStrictEqual([{ isFailed: true }]);
   });

@@ -9,6 +9,7 @@ describe(checkIsInSourcewaterPickupArea, () => {
     // Ahead of a body facing zero lies at negative z
     const body = createKitBody({ x: 0, z: 0 });
     const isIn = (x: number, z: number) => checkIsInSourcewaterPickupArea(body, { x, z });
+
     expect([
       isIn(0, -10),
       isIn(0, 6),
@@ -27,6 +28,7 @@ describe(checkIsInSourcewaterPickupArea, () => {
 
     // Ahead of a body facing a quarter turn lies at negative x
     const body = { facing: Math.PI / 2, height: 0, position: { x: 0, z: 0 } };
+
     expect([
       checkIsInSourcewaterPickupArea(body, { x: -10, z: 0 }),
       checkIsInSourcewaterPickupArea(body, { x: 0, z: -10 }),

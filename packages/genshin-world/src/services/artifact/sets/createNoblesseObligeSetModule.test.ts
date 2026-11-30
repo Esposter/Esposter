@@ -38,6 +38,7 @@ describe(createNoblesseObligeSetModule, () => {
       createKitTestContext(wearer, { kitEffectState, party: createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]) }),
       wearer,
     );
+
     expect(getBuffSummaries(kitEffectState.effects)).toStrictEqual([
       { amount: 0.2, attribute: Attribute.AttackPercent, secondsRemaining: 12 },
       { amount: 0.2, attribute: Attribute.AttackPercent, secondsRemaining: 12 },

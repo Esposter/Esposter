@@ -93,6 +93,7 @@ describe(computeChestInteractables, () => {
       ),
     ).toStrictEqual([]);
   });
+
   const NEAR_CAMP = { x: 3, z: 2 };
   const FAR_CAMP = { x: 1000, z: 2 };
   const chestPlaces = [{ id: "common", kind: ChestKind.Common, position }];

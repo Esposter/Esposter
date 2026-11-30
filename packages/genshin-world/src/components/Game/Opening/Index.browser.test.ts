@@ -141,6 +141,7 @@ describe("gameOpening", () => {
 
       loginScreen?.click();
       await nextTick();
+
       expect(fetchSpy.mock.calls.map(([url]) => url)).toContain(packIndexUrl);
 
       await held;

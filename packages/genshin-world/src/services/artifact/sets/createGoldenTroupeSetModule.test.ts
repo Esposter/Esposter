@@ -60,16 +60,19 @@ describe(createGoldenTroupeSetModule, () => {
     );
 
     onKitEvent?.(createCharacterSwapped(TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID), context, wearer);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalSkill), enemy, onField, kitEffectState.effects),
     ).toBeCloseTo(0.5);
 
     stepKitSeconds(context, 1.5);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalSkill), enemy, onField, kitEffectState.effects),
     ).toBeCloseTo(0.5);
 
     stepKitSeconds(context, 1);
+
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalSkill), enemy, onField, kitEffectState.effects),
     ).toBeCloseTo(0.25);

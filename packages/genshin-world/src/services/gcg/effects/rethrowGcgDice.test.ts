@@ -34,6 +34,7 @@ const createSide = (dice: GcgSideState["dice"]): GcgSideState => ({
 describe(rethrowGcgDice, () => {
   test("should throw the named dice again in turn and keep the faces of the others", () => {
     expect.hasAssertions();
+
     const side = createSide([Element.Hydro, Element.Pyro, Element.Cryo]);
     rethrowGcgDice(side, [0, 2], createFaceRandom([1, 2]));
 
@@ -42,6 +43,7 @@ describe(rethrowGcgDice, () => {
 
   test("should leave every die as it is when no die is named", () => {
     expect.hasAssertions();
+
     const side = createSide([Element.Hydro, Element.Pyro]);
     rethrowGcgDice(side, [], createFaceRandom([]));
 

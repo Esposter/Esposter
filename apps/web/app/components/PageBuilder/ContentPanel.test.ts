@@ -128,6 +128,7 @@ const getMediaSource = (resourceId: string) => {
 
 describe("pageBuilderContentPanel", () => {
   const { trpcMsw } = setupMswTrpc();
+
   // The picker reads the resource's files as it mounts, so each test answers that read with none unless it says
   // Otherwise
   beforeEach(() => {
@@ -157,6 +158,7 @@ describe("pageBuilderContentPanel", () => {
         type: WebpageNodeType.Button,
       },
     ]);
+
     const canvas = mount(
       defineComponent({ render: () => h("div", renderCanvasVNodes(webpageKind, document, TEST_CONTEXT)) }),
     );
@@ -279,6 +281,7 @@ describe("pageBuilderContentPanel", () => {
       items: [{ meaning: UiIconMeaning.Survey, title: published.name, value: published.id }],
       nextCursor: "",
     });
+
     component.getComponent(ResourceLinkSelect).vm.$emit("update:modelValue", published.id);
 
     expect(getDocument(resourceId)?.content).toStrictEqual(createSurveyInviteDocument(published.id).content);
@@ -296,6 +299,7 @@ describe("pageBuilderContentPanel", () => {
       items: [{ meaning: UiIconMeaning.Survey, title: published.name, value: published.id }],
       nextCursor: "",
     });
+
     component.getComponent(ResourceLinkSelect).vm.$emit("update:modelValue", published.id);
 
     expect(getEmailDocument(resourceId)?.content).toStrictEqual(createEmailSurveyInviteDocument(published.id).content);
@@ -437,6 +441,7 @@ describe("pageBuilderContentPanel", () => {
 
     const alertStore = useAlertStore();
     const { alerts } = storeToRefs(alertStore);
+
     expect(getMediaSource(resourceId)).toBe(TEST_URL);
     expect(alerts.value).toHaveLength(1);
   });

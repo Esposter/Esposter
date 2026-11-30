@@ -8,6 +8,7 @@ const ring = (radius: number, y: number): [number, number, number][] => [
   [10, y, 20 + radius],
   [10, y, 20 - radius],
 ];
+
 describe(fitLatheProfile, () => {
   const bandHeight = 1;
   const tolerance = 0.1;

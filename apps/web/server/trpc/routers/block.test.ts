@@ -161,6 +161,7 @@ describe("blockRouter", () => {
 
     assert.exists(tombstone);
     assert.exists(block);
+
     expect(tombstone.deletedAt).not.toBeNull();
     expect(tombstone.version).toBe(1);
     expect(block.deletedAt).toBeNull();
@@ -238,11 +239,13 @@ describe("blockRouter", () => {
     await (await createMockCaller(postRouter, authorAuthSession)).createPost({ title: "title" });
     const feedCaller = createCallerFactory(postRouter)(mockContext);
     const feedBefore = await feedCaller.readPosts();
+
     expect(feedBefore.items.map(({ userId }) => userId)).toStrictEqual([authorAuthSession.user.id]);
 
     await blockCaller.createBlock(authorAuthSession.user.id);
 
     const feedAfter = await feedCaller.readPosts();
+
     expect(feedAfter.items.map(({ userId }) => userId)).not.toContain(authorAuthSession.user.id);
   });
 

@@ -58,6 +58,7 @@ describe(createXinyanKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const burstDotSummon = castBurstSummon(createXinyanCombatant());
     const multipliers = [
       ...XINYAN_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
@@ -72,6 +73,7 @@ describe(createXinyanKitBehaviour, () => {
     const expectedMultipliers = [
       0.7654, 0.7396, 0.9546, 1.15842, 0.625455, 1.1309, 0.745878, 1.49144, 1.862889, 1.696, 3.408, 0.4,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -84,6 +86,7 @@ describe(createXinyanKitBehaviour, () => {
 
   test("rave's shield is its flat HP plus its share of DEF at level 3", () => {
     expect.hasAssertions();
+
     const combatant = createXinyanCombatant();
     // A recast shield ends the one it replaces without removing it yet, so the newest one is the standing shield
     const shield = castSkill(combatant, 3).effects.findLast((effect): effect is KitShield => effect.kind === "shield");

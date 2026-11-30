@@ -15,6 +15,7 @@ describe(formatPushed, () => {
     expect.hasAssertions();
 
     const now = Temporal.Duration.from({ minutes: 3 }).total("milliseconds");
+
     expect(formatPushed({ at: LAST_PUSH_AT, sha: LAST_PUSH_SHA }, now)).toBe("3 min ago");
   });
 });

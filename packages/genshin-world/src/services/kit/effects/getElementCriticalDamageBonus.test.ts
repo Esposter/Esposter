@@ -18,6 +18,7 @@ describe(getElementCriticalDamageBonus, () => {
 
   test("sums the CRIT DMG of the element's effects on the character alone", () => {
     expect.hasAssertions();
+
     const effects: KitEffect[] = [
       createElementCriticalDamage(CHARACTER_ID, Element.Cryo, 0.15),
       createElementCriticalDamage(CHARACTER_ID, Element.Cryo, 0.1),
@@ -30,6 +31,7 @@ describe(getElementCriticalDamageBonus, () => {
 
   test("gives no bonus to a strike of no element", () => {
     expect.hasAssertions();
+
     const effects: KitEffect[] = [createElementCriticalDamage(CHARACTER_ID, Element.Cryo, 0.15)];
 
     expect(getElementCriticalDamageBonus(effects, CHARACTER_ID, undefined)).toBe(0);

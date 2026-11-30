@@ -134,8 +134,11 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.error?.issues.map((issue) => issue.message) ?? []).toStrictEqual([]);
+
     assert.exists(result.data);
+
     expect(renderMjmlDocument(result.data, TEST_REGISTRY, TEST_RENDER_OPTIONS)).toStrictEqual(json);
   });
 
@@ -149,6 +152,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.success).toBe(false);
     expect(result.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "<mj-include>"']);
   });
@@ -163,6 +167,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.error?.issues.map((issue) => issue.message) ?? []).toStrictEqual([]);
     expect(result.data?.content.map((node) => getBlockPropValue(node.props, "content"))).toStrictEqual(["<p>kept</p>"]);
   });
@@ -177,6 +182,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.error?.issues.map((issue) => issue.path)).toStrictEqual([
       ["content", 0, "props", "children", 0, "props", "children", 0, "props", "content"],
     ]);
@@ -192,6 +198,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(replaceIds(result.data)).toStrictEqual({
       content: [
         {
@@ -227,6 +234,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(inContainer.error?.issues.map((issue) => issue.message)).toStrictEqual([
       "type must be one of mj-column, mj-group, mj-raw",
     ]);
@@ -238,6 +246,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(inHead.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "#text"']);
   });
 
@@ -251,6 +260,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(secondDocument.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "#document"']);
 
     const outsideText = parseMjmlDocument(
@@ -260,6 +270,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(outsideText.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "#text"']);
   });
 
@@ -273,6 +284,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(body.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "<mj-body>"']);
 
     const head = parseMjmlDocument(
@@ -282,6 +294,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(head.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "<mj-head>"']);
   });
 
@@ -295,6 +308,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(secondBody.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "<body>"']);
 
     const bodyWithSection = parseMjmlDocument(
@@ -304,6 +318,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(bodyWithSection.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "<body>"']);
   });
 
@@ -317,6 +332,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "<mj-title>"']);
   });
 
@@ -330,6 +346,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.error?.issues.map((issue) => issue.message)).toStrictEqual(['Unrecognized key: "<mj-text>"']);
   });
 
@@ -343,6 +360,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.error?.issues.map((issue) => issue.message)).toStrictEqual(['"all" is not in the registry']);
   });
 
@@ -356,6 +374,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.error?.issues.map((issue) => issue.message)).toStrictEqual([
       '"banana" is not a value every type that takes "padding" accepts',
     ]);
@@ -371,6 +390,7 @@ describe(parseMjmlDocument, () => {
       TEST_RICH_TEXT,
       TEST_MAX_NODES,
     );
+
     expect(result.error?.issues.map((issue) => issue.message)).toStrictEqual([
       '"justify" is not a value every type that takes "align" accepts',
     ]);
@@ -442,6 +462,7 @@ describe(parseMjmlDocument, () => {
     expect.hasAssertions();
 
     const result = parseMjmlDocument(source, TEST_REGISTRY, TEST_BODY_CHILDREN_SCHEMA, TEST_RICH_TEXT, TEST_MAX_NODES);
+
     expect(result.error?.issues.map((issue) => issue.message)).toStrictEqual([`Unrecognized key: "${key}"`]);
   });
 });

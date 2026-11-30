@@ -167,6 +167,7 @@ describe(releaseResourceAssets, () => {
 
     const blobDeletions = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletions);
+
     expect(takeOne(blobDeletions)).toStrictEqual({
       blobNames: [getResourceFileBlobName(resource.id, assetHash)],
       decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),
@@ -200,6 +201,7 @@ describe(releaseResourceAssets, () => {
 
     const blobDeletions = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletions);
+
     expect(takeOne(blobDeletions)).toStrictEqual({
       blobNames: [getResourceFileBlobName(resource.id, assetHash)],
       decidedAt: new Date(Date.now() - ASSET_DECISION_CLOCK_MARGIN_MS),

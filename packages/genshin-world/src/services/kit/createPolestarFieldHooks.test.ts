@@ -59,6 +59,7 @@ describe(createPolestarFieldHooks, () => {
 
   test("the body inside a field has its Cryo and Electro DMG Bonus raised by 20% with no recorded hit", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(combatant, { body: createKitBody(ORIGIN) });
     addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
 
@@ -70,6 +71,7 @@ describe(createPolestarFieldHooks, () => {
 
   test("a Cryo or Electro applied inside the field is a recorded hit, which the next tick's buff raises to 28% plus 1% for it", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(3);
     const context = createKitTestContext(combatant, {
       body: createKitBody(ORIGIN),
@@ -86,6 +88,7 @@ describe(createPolestarFieldHooks, () => {
 
   test("a member's Radiance: Stellar-Conduct carries the count of hits the last tick took", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(3);
     const context = createKitTestContext(combatant, {
       body: createKitBody(ORIGIN),
@@ -104,6 +107,7 @@ describe(createPolestarFieldHooks, () => {
 
   test("an element other than Cryo or Electro applied inside the field is not a recorded hit", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(3);
     const context = createKitTestContext(combatant, {
       body: createKitBody(ORIGIN),
@@ -119,6 +123,7 @@ describe(createPolestarFieldHooks, () => {
 
   test("a Cryo applied to an enemy outside the field is not a recorded hit", () => {
     expect.hasAssertions();
+
     const enemy = createEnemyAt(30);
     const context = createKitTestContext(combatant, {
       body: createKitBody(ORIGIN),
@@ -137,6 +142,7 @@ describe(createPolestarFieldHooks, () => {
     ["standing outside the field puts no member in", 16, false],
   ])("the body %s Radiance: Stellar-Conduct", (_description, x, isInRadiance) => {
     expect.hasAssertions();
+
     const OTHER_CHARACTER_ID = 1;
     const context = createKitTestContext(combatant, {
       body: createKitBody({ x, z: 0 }),

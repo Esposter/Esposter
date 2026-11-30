@@ -63,6 +63,7 @@ describe(createKinichKitBehaviour, () => {
 
   test("reads each talent multiplier, cooldown and cost from his proud skill groups, to four decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...KINICH_KIT.normalAttacks.map(({ hits }) => hits[0]?.talentMultiplier),
       KINICH_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -91,6 +92,7 @@ describe(createKinichKitBehaviour, () => {
 
   test("the burst calls the Ajaw, whose six lasers fall 145 or 150 frames apart as the world's random source draws", () => {
     expect.hasAssertions();
+
     const rolls = [0, 0.5, 0.99, 0.49, 0.75];
     const kitEffectState: KitEffectState = { effects: [] };
     KINICH_KIT.elementalBurst.onStart?.(
@@ -106,11 +108,15 @@ describe(createKinichKitBehaviour, () => {
 
   test("the skill's press enters the Nightsoul Blessing with no points, which gain two a second, and the blessing lasts ten and a sixth seconds", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createKinichCombatant());
     KINICH_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 5);
+
     expect(countKitResource(context.kitEffectState.effects, KINICH_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBeCloseTo(10);
+
     stepKitSeconds(context, 6);
+
     expect(
       findKitStatus(context.kitEffectState.effects, KINICH_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID),
     ).toBeUndefined();
@@ -119,9 +125,11 @@ describe(createKinichKitBehaviour, () => {
 
   test("the skill's press enters the Nightsoul Blessing with its two Loop Shots as the blessing's normal attacks", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createKinichCombatant());
     KINICH_KIT.elementalSkill.onStart?.(context);
     const stance = findKitStance(context.kitEffectState.effects, KINICH_CHARACTER_ID);
+
     expect(
       stance?.combatant.kit.normalAttacks.map(({ hits }) => hits.map(({ hitmarkSeconds }) => hitmarkSeconds)),
     ).toStrictEqual([
@@ -132,52 +140,63 @@ describe(createKinichKitBehaviour, () => {
 
   test("each Loop Shot gains three Nightsoul points as it starts", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createKinichCombatant());
     KINICH_KIT.elementalSkill.onStart?.(context);
     const stance = findKitStance(context.kitEffectState.effects, KINICH_CHARACTER_ID);
     assert.exists(stance);
     const [loopShot] = stance.combatant.kit.normalAttacks;
     loopShot?.onStart?.(context);
+
     expect(countKinichPoints(context)).toBe(3);
   });
 
   test("kinich standing in the blind spot at its thirtieth frame gains four points on top of the Blessing's", () => {
     expect.hasAssertions();
+
     const context = createBlessingContext(() => 0.9);
     stepKitSeconds(context, toKitSeconds(15));
     context.body.position = BLIND_SPOT_POSITION;
     stepKitSeconds(context, toKitSeconds(45));
+
     expect(countKinichPoints(context)).toBeCloseTo(6);
   });
 
   test("kinich outside the blind spot at its thirtieth frame gains none of its four points", () => {
     expect.hasAssertions();
+
     const context = createBlessingContext(() => 0.9);
     stepKitSeconds(context, toKitSeconds(60));
+
     expect(countKinichPoints(context)).toBeCloseTo(2);
   });
 
   test("a blind spot drawn to the other side gives Kinich nothing where the first would have been", () => {
     expect.hasAssertions();
+
     const context = createBlessingContext(() => 0.1);
     stepKitSeconds(context, toKitSeconds(15));
     context.body.position = BLIND_SPOT_POSITION;
     stepKitSeconds(context, toKitSeconds(45));
+
     expect(countKinichPoints(context)).toBeCloseTo(2);
   });
 
   test("a character other than Kinich standing in the blind spot gives Kinich nothing", () => {
     expect.hasAssertions();
+
     const context = createBlessingContext(() => 0.9);
     stepKitSeconds(context, toKitSeconds(15));
     context.body.position = BLIND_SPOT_POSITION;
     context.activeCombatant = { ...createKinichCombatant(), characterId: OTHER_CHARACTER_ID };
     stepKitSeconds(context, toKitSeconds(45));
+
     expect(countKinichPoints(context)).toBeCloseTo(2);
   });
 
   test("a blind spot's four points come once, however often Kinich enters it afterwards", () => {
     expect.hasAssertions();
+
     const context = createBlessingContext(() => 0.9);
     stepKitSeconds(context, toKitSeconds(15));
     context.body.position = BLIND_SPOT_POSITION;
@@ -186,6 +205,7 @@ describe(createKinichKitBehaviour, () => {
     stepKitSeconds(context, toKitSeconds(15));
     context.body.position = BLIND_SPOT_POSITION;
     stepKitSeconds(context, toKitSeconds(60));
+
     expect(countKinichPoints(context)).toBeCloseTo(8);
   });
 });

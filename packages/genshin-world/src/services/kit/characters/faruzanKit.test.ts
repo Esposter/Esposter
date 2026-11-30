@@ -37,6 +37,7 @@ const getDazzlingPolyhedronSeconds = (constellationCount: number): number => {
 describe(createFaruzanKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...FARUZAN_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(FARUZAN_KIT.chargedAttack.hits).talentMultiplier,
@@ -49,11 +50,13 @@ describe(createFaruzanKitBehaviour, () => {
     const expectedMultipliers = [
       0.447295, 0.421864, 0.531635, 0.706206, 1.24, 0.568288, 1.136335, 1.419344, 1.488, 3.776,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("the fully charged arrow lands at 96 frames, with its animation", () => {
     expect.hasAssertions();
+
     const arrowHitmark = Math.round(takeOne(FARUZAN_KIT.chargedAttack.hits).hitmarkSeconds * 60);
 
     expect(arrowHitmark).toBe(96);
@@ -70,6 +73,7 @@ describe(createFaruzanKitBehaviour, () => {
 
   test("the Dazzling Polyhedron's first Whirlwind Pulse comes 3 seconds after the cast, then every 2 seconds", () => {
     expect.hasAssertions();
+
     const field = castKitAction(FARUZAN_KIT.elementalBurst, createFaruzanCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
@@ -93,6 +97,7 @@ describe(createFaruzanKitBehaviour, () => {
 
   test("a Whirlwind Pulse casts from its gadget's place, and the party gains Prayerful Wind's Anemo DMG Bonus", () => {
     expect.hasAssertions();
+
     const field = castKitAction(FARUZAN_KIT.elementalBurst, createFaruzanCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
@@ -115,6 +120,7 @@ describe(createFaruzanKitBehaviour, () => {
 
   test("prayerful Wind's Gift is given to the deployed team's members only", () => {
     expect.hasAssertions();
+
     const benchedCharacterId = FARUZAN_CHARACTER_ID + 1;
     const benchedParty = createParty([FARUZAN_CHARACTER_ID]);
     benchedParty.characterIdMemberMap.set(benchedCharacterId, createPartyMember());
@@ -133,6 +139,7 @@ describe(createFaruzanKitBehaviour, () => {
 
   test("the initial burst hit cuts the enemy's Anemo RES by 30% for 4 seconds", () => {
     expect.hasAssertions();
+
     const burstHit = takeOne(FARUZAN_KIT.elementalBurst.hits);
     const combatant = createFaruzanCombatant();
 

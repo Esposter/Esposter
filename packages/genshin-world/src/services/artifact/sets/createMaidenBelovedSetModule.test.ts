@@ -38,6 +38,7 @@ describe(createMaidenBelovedSetModule, () => {
 
       const kitEffectState: KitEffectState = { effects: [] };
       module.onKitEvent?.(event, createKitTestContext(wearer, { kitEffectState, party }), wearer);
+
       expect(getBuffSummaries(kitEffectState.effects)).toStrictEqual([
         { amount: 0.2, attribute: Attribute.IncomingHealingBonus, secondsRemaining: 10 },
         { amount: 0.2, attribute: Attribute.IncomingHealingBonus, secondsRemaining: 10 },

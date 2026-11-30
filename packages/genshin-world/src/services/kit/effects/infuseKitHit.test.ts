@@ -16,6 +16,7 @@ const XIAO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XIAO_CHARACTER
 describe(infuseKitHit, () => {
   test("infuses a normal attack and a collision at their gauges, and leaves a skill's hit as it was", () => {
     expect.hasAssertions();
+
     const normalHit = takeOne(takeOne(DILUC_KIT.normalAttacks).hits);
     const skillHit = takeOne(DILUC_KIT.elementalSkill.hits);
     const collisionHit = DILUC_KIT.plungeCollision;
@@ -35,6 +36,7 @@ describe(infuseKitHit, () => {
 
   test("infuses a collision with no gauge of its own at 0U", () => {
     expect.hasAssertions();
+
     const collisionHit = { ...DILUC_KIT.plungeCollision, gauge: undefined, infusedGauge: 0 };
 
     expect(
@@ -49,6 +51,7 @@ describe(infuseKitHit, () => {
 
   test("an infusion that converts its attacks gives a normal attack its converted poise", () => {
     expect.hasAssertions();
+
     const normalHit = takeOne(takeOne(NOELLE_KIT.normalAttacks).hits);
 
     expect(
@@ -64,6 +67,7 @@ describe(infuseKitHit, () => {
 
   test("an infusion that converts its attacks gives a plunge its converted reach, and its DMG Bonus to each hit", () => {
     expect.hasAssertions();
+
     const plungeHit = takeOne(XIAO_KIT.highPlunge.hits);
 
     expect(

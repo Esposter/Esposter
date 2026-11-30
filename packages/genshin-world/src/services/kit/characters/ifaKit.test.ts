@@ -61,6 +61,7 @@ const enterPartyBlessings = (context: KitContext, points: number) => {
 describe(createIfaKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...IFA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...IFA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -68,6 +69,7 @@ describe(createIfaKitBehaviour, () => {
       takeOne(IFA_KIT.lowPlunge.hits).talentMultiplier,
       takeOne(IFA_KIT.highPlunge.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([0.536072, 0.474672, 0.747584, 1.4704, 0.568288, 1.136335, 1.419344]);
   });
 
@@ -102,6 +104,7 @@ describe(createIfaKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(IFA_KIT.elementalBurst, createIfaCombatant(4));
 
     expect(
@@ -119,6 +122,7 @@ describe(createIfaKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(IFA_KIT.elementalBurst, createIfaCombatant(3));
 
     expect(
@@ -130,11 +134,15 @@ describe(createIfaKitBehaviour, () => {
 
   test("the skill's press enters the Nightsoul Blessing with 80 points, which drain eight a second, and a press in it leaves it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createIfaCombatant());
     IFA_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 5);
+
     expect(countKitResource(context.kitEffectState.effects, IFA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBeCloseTo(40);
+
     IFA_KIT.elementalSkill.onStart?.(context);
+
     expect(
       findKitStatus(context.kitEffectState.effects, IFA_CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID),
     ).toBeUndefined();
@@ -143,41 +151,50 @@ describe(createIfaKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase: Ifa's Rescue Essentials add 1.5% a point to the Swirl and Electro-Charged DMG her party deals, and 0.2% to the Lunar-Charged, up to 150 points", () => {
     expect.hasAssertions();
+
     const combatant = createIfaCombatant(0, 1);
     const context = createKitTestContext(combatant);
     IFA_KIT.elementalSkill.onStart?.(context);
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(1.2);
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.ElectroCharged, context)).toBeCloseTo(1.2);
     expect(partyDamageBonusOf(combatant, LunarReactionType.LunarCharged, context)).toBeCloseTo(0.16);
+
     const cappedContext = createKitTestContext(combatant);
     enterKitNightsoulBlessing(cappedContext.kitEffectState, IFA_CHARACTER_ID, {
       nightsoulRate: { maximum: 200, perSecond: -8 },
       points: 200,
       secondsRemaining: Number.POSITIVE_INFINITY,
     });
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, cappedContext)).toBeCloseTo(2.25);
     expect(partyDamageBonusOf(combatant, LunarReactionType.LunarCharged, cappedContext)).toBeCloseTo(0.3);
   });
 
   test("does not take effect below its ascension phase: Ifa at A0 adds no DMG Bonus to her party's reactions", () => {
     expect.hasAssertions();
+
     const combatant = createIfaCombatant();
     const context = createKitTestContext(combatant);
     IFA_KIT.elementalSkill.onStart?.(context);
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBe(0);
     expect(partyDamageBonusOf(combatant, LunarReactionType.LunarCharged, context)).toBe(0);
   });
 
   test("a passive takes effect at its ascension phase: Ifa's Rescue Essentials count the Nightsoul points of her whole party, not her own alone", () => {
     expect.hasAssertions();
+
     const combatant = createIfaCombatant(0, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
     enterPartyBlessings(context, 40);
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(1.2);
   });
 
   test("a passive takes effect at its ascension phase: the party's points give Ifa no Rescue Essentials once her own blessing has ended", () => {
     expect.hasAssertions();
+
     const combatant = createIfaCombatant(0, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
     IFA_KIT.elementalSkill.onStart?.(context);
@@ -186,40 +203,49 @@ describe(createIfaKitBehaviour, () => {
       secondsRemaining: Number.POSITIVE_INFINITY,
     });
     IFA_KIT.elementalSkill.onStart?.(context);
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBe(0);
   });
 
   test("a passive takes effect at its ascension phase: her Rescue Essentials are cleared with her blessing, so no DMG Bonus remains once it ends", () => {
     expect.hasAssertions();
+
     const combatant = createIfaCombatant(0, 1);
     const context = createKitTestContext(combatant);
     IFA_KIT.elementalSkill.onStart?.(context);
     IFA_KIT.elementalSkill.onStart?.(context);
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBe(0);
   });
 
   test("a passive takes effect at its constellation: Constellation 2 counts the party's points above 60 three times over, so 80 points give Ifa 140 for her Swirl DMG", () => {
     expect.hasAssertions();
+
     const combatant = createIfaCombatant(2, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
     enterPartyBlessings(context, 40);
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(2.1);
     expect(partyDamageBonusOf(combatant, LunarReactionType.LunarCharged, context)).toBeCloseTo(0.28);
   });
 
   test("a passive takes effect at its constellation: Constellation 2 lifts the cap to 200 points, so 200 party points give Ifa 3.0 for her Swirl DMG", () => {
     expect.hasAssertions();
+
     const combatant = createIfaCombatant(2, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
     enterPartyBlessings(context, 100);
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(3);
   });
 
   test("does not take effect below its constellation: at Constellation 1 the party's points above 60 count once, so 80 points give Ifa 80 for her Swirl DMG", () => {
     expect.hasAssertions();
+
     const combatant = createIfaCombatant(1, 1);
     const context = createKitTestContext(combatant, { party: createParty([IFA_CHARACTER_ID, IANSAN_CHARACTER_ID]) });
     enterPartyBlessings(context, 40);
+
     expect(partyDamageBonusOf(combatant, TransformativeReactionType.Swirl, context)).toBeCloseTo(1.2);
   });
 });

@@ -10,6 +10,7 @@ describe(verifyHostedAssets, () => {
   const PROFILE_ENGLISH_KEY = "profile/English";
   const STATS_WEAPONS_KEY = "stats/weapons";
   const INDEX_ENTRY_KEY = "10000002";
+
   afterEach(() => {
     vi.restoreAllMocks();
   });

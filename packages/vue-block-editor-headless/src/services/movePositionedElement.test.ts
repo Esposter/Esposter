@@ -106,6 +106,7 @@ describe(movePositionedElement, () => {
     const { entry } = undoHistory(recordedHistory);
 
     assert.exists(entry);
+
     expect(applyPatches(movedDocument, entry).document).toStrictEqual(document);
   });
 });

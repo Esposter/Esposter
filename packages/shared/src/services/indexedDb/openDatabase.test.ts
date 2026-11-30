@@ -44,6 +44,7 @@ describe(openDatabase, () => {
     const database = await openTestDatabase("opens");
 
     expect(database.name).toBe("opens");
+
     database.close();
   });
 
@@ -58,12 +59,15 @@ describe(openDatabase, () => {
     await expect(database.get("users", 3)).resolves.toBeUndefined();
     await expect(database.getAll("users", null)).resolves.toHaveLength(2);
     await expect(database.getAllKeys("users")).resolves.toStrictEqual([1, 2]);
+
     const store = database.transaction("users").objectStore("users");
+
     await expect(store.index("name").getAllKeys("a")).resolves.toStrictEqual([1, 2]);
     await expect(store.index("name").getAll("a")).resolves.toStrictEqual([
       { id: 1, name: "a" },
       { id: 2, name: "a" },
     ]);
+
     database.close();
   });
 
@@ -75,6 +79,7 @@ describe(openDatabase, () => {
     await database.delete("users", 1);
 
     await expect(database.getAllKeys("users")).resolves.toStrictEqual([]);
+
     database.close();
   });
 
@@ -90,6 +95,7 @@ describe(openDatabase, () => {
       `[ConstraintError: A mutation operation in the transaction failed because a constraint was not satisfied. For example, an object such as an object store or index already exists and a request attempted to create a new one.]`,
     );
     await expect(transaction.done).rejects.toThrowErrorMatchingInlineSnapshot(`[ConstraintError]`);
+
     database.close();
   });
 
@@ -148,6 +154,7 @@ describe(openDatabase, () => {
     await expect(database.put("users", { id: 2, name: "a" })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[ConstraintError: A mutation operation in the transaction failed because a constraint was not satisfied. For example, an object such as an object store or index already exists and a request attempted to create a new one.]`,
     );
+
     database.close();
   });
 
@@ -163,6 +170,7 @@ describe(openDatabase, () => {
     });
 
     await expect(database.put("logs", { text: "a" })).resolves.toBe(1);
+
     database.close();
   });
 
@@ -179,6 +187,7 @@ describe(openDatabase, () => {
     await database.put("counters", Number.NaN, "a");
 
     await expect(database.get("counters", "a")).resolves.toBeNaN();
+
     database.close();
   });
 
@@ -204,6 +213,7 @@ describe(openDatabase, () => {
     nativeDatabase?.dispatchEvent(new IDBVersionChangeEvent("close"));
 
     expect(terminated).toHaveBeenCalledExactlyOnceWith();
+
     database.close();
   });
 
@@ -222,6 +232,7 @@ describe(openDatabase, () => {
     const upgradedDatabase = await openDatabase<Schema>("blocks", 2);
 
     expect(blocking).toHaveBeenCalledExactlyOnceWith(1, 2);
+
     upgradedDatabase.close();
   });
 
@@ -234,6 +245,7 @@ describe(openDatabase, () => {
     await transaction.done;
 
     await expect(database.getAllKeys("users")).resolves.toStrictEqual([1]);
+
     database.close();
   });
 
@@ -250,6 +262,7 @@ describe(openDatabase, () => {
 
     expect(upgradeTransactions).toHaveLength(1);
     await expect(upgradeTransactions[0]?.done).resolves.toBeUndefined();
+
     database.close();
   });
 

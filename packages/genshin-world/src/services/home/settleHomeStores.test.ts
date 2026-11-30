@@ -25,6 +25,7 @@ describe(settleHomeStores, () => {
 
   test("a store keeps the time its whole units did not use for its next settle", () => {
     expect.hasAssertions();
+
     const options = {
       comfort: COMFORT,
       comfortLevels: [{ bountyRate: 0, coinRate: 1, comfort: COMFORT, level: 1 }],
@@ -43,6 +44,7 @@ describe(settleHomeStores, () => {
 
   test("a settle of one store leaves the other store's unused time to its next settle", () => {
     expect.hasAssertions();
+
     const options = {
       comfort: COMFORT,
       comfortLevels: [{ bountyRate: 4, coinRate: 3, comfort: COMFORT, level: 1 }],

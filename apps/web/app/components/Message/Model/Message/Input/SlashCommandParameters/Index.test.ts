@@ -39,6 +39,7 @@ describe("messageModelMessageInputSlashCommandParameters", () => {
     await flushPromises();
     await component.get('input[aria-label="Command"]').trigger("keydown", { key: "Backspace" });
     await flushPromises();
+
     expect(pendingSlashCommand.value?.type).toBe(SlashCommandType.Me);
   });
 
@@ -50,6 +51,7 @@ describe("messageModelMessageInputSlashCommandParameters", () => {
     const { pendingSlashCommand } = storeToRefs(slashCommandStore);
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     await flushPromises();
+
     expect(pendingSlashCommand.value?.type).toBe(SlashCommandType.Me);
   });
 

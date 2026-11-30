@@ -18,6 +18,7 @@ const createEntry = (overrides: Partial<FleetEntry>): FleetEntry => ({
   waiting: "",
   ...overrides,
 });
+
 describe(selectTakeableEntries, () => {
   const NOW = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1 }).epochMilliseconds;
   const RECENT = Temporal.Instant.fromEpochMilliseconds(0).add({ minutes: 55 }).toString();

@@ -78,6 +78,7 @@ describe(fightImaginariumKitStage, () => {
       enemyTables,
       TIME_LIMIT_MILLISECONDS,
     );
+
     expect(fight).toStrictEqual({
       isFought: true,
       outcome: DomainChallengeOutcome.Cleared,

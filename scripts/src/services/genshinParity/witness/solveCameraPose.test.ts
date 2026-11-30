@@ -27,6 +27,7 @@ describe(solveCameraPose, () => {
     const solved = solveCameraPose(correspondences, width, height);
 
     expect(solved.rms).toBeLessThan(1e-3);
+
     for (const [index, value] of pose.entries()) expect(solved.pose[index]).toBeCloseTo(value, 2);
   });
 

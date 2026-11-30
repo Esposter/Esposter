@@ -53,6 +53,7 @@ const createTalentSubject = (costs: GcgCostSubject["costs"]): GcgCostSubject => 
 describe("archaicPetra", () => {
   test("the two starting dice rolled are Geo, and the others are left as rolled", () => {
     expect.hasAssertions();
+
     const duel = createDuel([Element.Hydro, Element.Pyro, Element.Electro]);
     runGcgRollPhase(duel);
 
@@ -61,12 +62,14 @@ describe("archaicPetra", () => {
 
   test("a talent card's Geo die is spent one less, once per round", () => {
     expect.hasAssertions();
+
     const duel = createDuel([]);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
     const subject = createTalentSubject([{ count: 2, element: Element.Geo, kind: GcgCostKind.Dice }]);
     const zoneCard = createGcgZoneCard(ARCHAIC_PETRA_ID, archaicPetra);
 
     expect(archaicPetra.reduceCost?.(context, subject, zoneCard)).toStrictEqual({ count: 1, element: Element.Geo });
+
     archaicPetra.onCostPaid?.(context, subject, zoneCard);
 
     expect(archaicPetra.reduceCost?.(context, subject, zoneCard)).toBeUndefined();
@@ -74,6 +77,7 @@ describe("archaicPetra", () => {
 
   test("a cost of another element is not reduced", () => {
     expect.hasAssertions();
+
     const duel = createDuel([]);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
     const subject = createTalentSubject([{ count: 2, element: Element.Pyro, kind: GcgCostKind.Dice }]);

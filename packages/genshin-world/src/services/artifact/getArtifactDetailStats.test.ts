@@ -45,6 +45,7 @@ describe(getArtifactDetailStats, () => {
       ENGLISH_GAME_TEXT,
       artifactMainAffixCurves,
     );
+
     expect(mainStat).toStrictEqual({ label: ENGLISH_GAME_TEXT[GameTextKey.AttributeMaxHealth], value: "+4.7%" });
   });
 
@@ -55,6 +56,7 @@ describe(getArtifactDetailStats, () => {
       { attribute: Attribute.Attack, value: 19 },
       { attribute: Attribute.CriticalRate, value: 0.031 },
     ];
+
     expect(
       getArtifactDetailStats(
         createArtifact({ mainAffix: Attribute.Health, minorAffixes }),
@@ -72,6 +74,7 @@ describe(getArtifactDetailStats, () => {
     expect.hasAssertions();
 
     const minorAffixes = [{ attribute: Attribute.DefensePercent, value: 0.058 }];
+
     expect(
       getArtifactDetailStats(
         createArtifact({ mainAffix: Attribute.Health, minorAffixes }),
@@ -85,6 +88,7 @@ describe(getArtifactDetailStats, () => {
     expect.hasAssertions();
 
     const minorAffixes = [{ attribute: Attribute.MovementSpeed, value: 0.1 }];
+
     expect(
       getArtifactDetailStats(
         createArtifact({ mainAffix: Attribute.Health, minorAffixes }),

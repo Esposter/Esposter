@@ -15,6 +15,7 @@ const toSections = (count: number, angleCount: number): StatueSection[] =>
     height: 0.1,
     radii: Array.from({ length: angleCount }, () => 1 + (index % 2) * 0.5),
   }));
+
 // A stack's sections at each angle count, `vs base` their throughput ratio within each section count
 describe(computeStatueSurface, () => {
   test.for(BENCH_SECTION_COUNTS)("%i sections", async (count, { bench }) => {

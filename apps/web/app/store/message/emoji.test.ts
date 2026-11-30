@@ -64,6 +64,7 @@ describe(useEmojiStore, () => {
     storeEmoji(roomId, createReaction([userId], 1));
     const read = readEmojis(roomId, [messageId]);
     await toggleEmoji(roomId, createReaction([userId], 1));
+
     expect(getEmojis(roomId, messageId)).toStrictEqual([]);
 
     resolveRead([createReaction([userId], 1)]);

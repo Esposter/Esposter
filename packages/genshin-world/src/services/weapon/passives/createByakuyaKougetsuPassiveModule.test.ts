@@ -49,6 +49,7 @@ describe(createByakuyaKougetsuPassiveModule, () => {
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
     };
     const context = createKitTestContext(combatant);
+
     expect(
       [AttackTag.NormalAttack, AttackTag.ChargedAttack].map((attackTag) =>
         byakuyaKougetsuPassiveModule.getStrikeAdditiveBaseDamageBonus?.(

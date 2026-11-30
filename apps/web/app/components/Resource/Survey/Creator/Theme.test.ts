@@ -35,6 +35,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("the accent colour is applied to the preview as the library's accent token", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { accentColor, backgroundImage: "" } } }));
@@ -46,6 +47,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("clearing the accent colour writes an empty one to the survey's root", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { accentColor, backgroundImage: "" } } }));
@@ -63,6 +65,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("the progress bar select writes the placement it picks to the survey's root", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
@@ -77,6 +80,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("flipping the question numbers switch writes its state to the survey's root", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
@@ -91,6 +95,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("the progress bar select and the question numbers switch show the settings the survey holds", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(
@@ -115,6 +120,7 @@ describe("resourceSurveyCreatorTheme", () => {
     // The editor opens on a survey with no logo, uploads one, removes it, and closes: the logo's file is then deleted
     test("a logo uploaded and removed in the session is deleted when the editor closes", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
@@ -139,6 +145,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("owner uploads a background picture on the theme tab", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
@@ -157,6 +164,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("owner removes the background picture", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "b" } } }));
@@ -174,6 +182,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("a rejected background picture leaves the survey unchanged", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
@@ -194,6 +203,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test.each(["Logo", "Background picture"])("the %s field is pending while its upload is out", async (label) => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
@@ -216,6 +226,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
     test("the theme tab preview draws the picture as the respondent page does", async () => {
       expect.hasAssertions();
+
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
       load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "background.png" } } }));

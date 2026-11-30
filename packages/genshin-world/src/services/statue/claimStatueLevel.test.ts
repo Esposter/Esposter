@@ -14,6 +14,7 @@ describe(claimStatueLevel, () => {
 
   test("each claim pays the next level reached, one level an action", () => {
     expect.hasAssertions();
+
     const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 2, levels: LEVELS };
 
     expect(claimStatueLevel(progress, 0)).toStrictEqual({ claimed: LEVELS[0], claimedLevel: 1 });
@@ -22,6 +23,7 @@ describe(claimStatueLevel, () => {
 
   test("a claim with every reached level already claimed claims none", () => {
     expect.hasAssertions();
+
     const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 2, levels: LEVELS };
 
     expect(claimStatueLevel(progress, 2)).toStrictEqual({ claimed: undefined, claimedLevel: 2 });

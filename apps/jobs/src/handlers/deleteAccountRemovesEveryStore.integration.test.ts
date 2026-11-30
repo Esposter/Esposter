@@ -83,6 +83,7 @@ const readSurveyResponseRows = (resourceId: string) =>
     .select({ id: surveyResponsesInResource.id })
     .from(surveyResponsesInResource)
     .where(eq(surveyResponsesInResource.resourceId, resourceId));
+
 describe(deleteAccountHandler, () => {
   const content = JSON.stringify({});
   // The blob is written with no condition, so the store returns the object it wrote, and its size is what is charged
@@ -240,6 +241,7 @@ describe(deleteAccountHandler, () => {
     await chargeStorageLedgerEntry(mockDb, userId, StorageBucket.ResourceAssets, versionBlobName, versionSize);
 
     const otherUserRowBefore = await mockDb.select().from(usersInAuth).where(eq(usersInAuth.id, otherUserId));
+
     // Each seeded row is present before the deletion, so the empty checks below cannot pass vacuously
     await expect(readSurveyResponseRows(ownedSurveyId)).resolves.toHaveLength(1);
     await expect(readProgramParticipantRows(ownedProgramId)).resolves.toHaveLength(1);
@@ -313,6 +315,7 @@ describe(deleteAccountHandler, () => {
     // The leave's payload is the tombstone the erase wrote at the clock's time, which the erase job's own suite pins
     // Exactly
     const leaveCall = roomObjectCalls.find(({ method }) => method === "notifyOnlineMembers");
+
     expect(roomObjectCalls).toStrictEqual([
       { args: [[userId]], method: "deleteAll", objectId: ownedRoomId },
       {

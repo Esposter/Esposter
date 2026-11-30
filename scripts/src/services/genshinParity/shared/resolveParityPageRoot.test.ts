@@ -29,6 +29,7 @@ describe(resolveParityPageRoot, () => {
 
   test("finds the parity page on the port it is served from", async () => {
     expect.hasAssertions();
+
     const port = await serve(`<html><head>${PARITY_PAGE_TITLE}</head></html>`);
 
     await expect(resolveParityPageRoot(port)).resolves.toBe(`http://localhost:${port}/parity/`);
@@ -36,6 +37,7 @@ describe(resolveParityPageRoot, () => {
 
   test("rejects a server on the port whose page is not the parity page", async () => {
     expect.hasAssertions();
+
     const port = await serve("a");
     const { message } = new InvalidOperationError(
       Operation.Read,

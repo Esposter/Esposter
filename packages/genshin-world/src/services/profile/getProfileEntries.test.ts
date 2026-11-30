@@ -10,6 +10,7 @@ describe(getProfileEntries, () => {
 
   test("the Profile tab lists the character's voice-over lines", () => {
     expect.hasAssertions();
+
     const profileText: ProfileText = { namecardIconName: "", stories: [STORY], voices: [VOICE] };
 
     expect(getProfileEntries(profileText)).toStrictEqual([STORY, VOICE]);

@@ -24,6 +24,7 @@ describe("pageBuilderLayers", () => {
     component.get<HTMLElement>(`[data-item-id="${TEST_SECTION_ID}"]`).element.focus();
 
     await expect(press("ArrowDown")).resolves.toBe(TEST_NESTED_TEXT_ID);
+
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { getSelectedNodeId } = pageBuilderCanvasStore;
 

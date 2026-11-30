@@ -312,6 +312,7 @@ describe("topicMatch", () => {
     await expect(getRecordedWokenTopics(read, write)).resolves.toStrictEqual([
       `message_usersToRooms:userId=${reader.user.id}`,
     ]);
+
     const refetch = recordStatements(context.db);
     const { items } = await createCallerFactory(roomRouter)({ ...readerContext, db: refetch.database }).readRooms({
       includeDirectMessages: true,

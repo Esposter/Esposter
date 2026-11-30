@@ -66,6 +66,7 @@ describe(useRealtimeStore, () => {
     virtualBackground: "",
     voiceInputMode: VoiceInputMode.VoiceActivity,
   };
+
   beforeEach(() => {
     useSession.mockReturnValue(ref<MockSessionValue>({ data: { user: { id: userSettings.userId } } }));
     vi.spyOn(RealtimeKitVideoBackgroundTransformer, "isSupported").mockReturnValue(true);

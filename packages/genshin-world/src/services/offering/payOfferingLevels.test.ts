@@ -44,6 +44,7 @@ describe(payOfferingLevels, () => {
 
   test("every region's level pays Adventure EXP, Primogems and Sigils", () => {
     expect.hasAssertions();
+
     const gainedLevels: OfferingLevel[] = [
       {
         items: [{ itemCount: 1, itemId: SIGIL_ITEM_ID }],
@@ -72,6 +73,7 @@ describe(payOfferingLevels, () => {
 
   test("liyue's level also pays its Stones of Remembrance", () => {
     expect.hasAssertions();
+
     const gainedLevels: OfferingLevel[] = [
       {
         items: [{ itemCount: 1, itemId: SIGIL_ITEM_ID }],

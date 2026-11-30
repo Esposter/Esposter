@@ -525,6 +525,7 @@ describe(useDragReorder, () => {
 
     const heldTranslate = `0 ${rowHeight * 2 - DRAG_START_DISTANCE}px`;
     const settledTranslate = `0 ${-DRAG_START_DISTANCE}px`;
+
     expect(styles).toStrictEqual([
       [heldTranslate, "none"],
       [heldTranslate, "none"],

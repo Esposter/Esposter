@@ -10,6 +10,7 @@ describe("the Realtime environment", () => {
     expect.hasAssertions();
 
     const names = Object.keys(parseEnv(readFileSync(join(import.meta.dirname, "../../../.env.example"), "utf8")));
+
     expect(names.toSorted()).toStrictEqual(Object.keys(realtimeEnvironmentVariablesSchema.shape).toSorted());
   });
 
@@ -22,6 +23,7 @@ describe("the Realtime environment", () => {
     const secretNames = Object.entries(realtimeEnvironmentVariablesSchema.shape)
       .filter(([, schema]) => schema.meta()?.secret === true)
       .map(([name]) => name);
+
     expect(secretNames.toSorted()).toStrictEqual(workerSecrets.realtime.toSorted());
   });
 
@@ -31,6 +33,7 @@ describe("the Realtime environment", () => {
       expect.hasAssertions();
 
       const field = realtimeEnvironmentVariablesSchema.shape[name];
+
       expect(field.parse(undefined)).toBe("");
       expect(field.parse("")).toBe("");
     },
@@ -40,6 +43,7 @@ describe("the Realtime environment", () => {
     expect.hasAssertions();
 
     const { TOPIC_WATCH_SECRET } = realtimeEnvironmentVariablesSchema.shape;
+
     expect(() => TOPIC_WATCH_SECRET.parse(undefined)).toThrowErrorMatchingInlineSnapshot(`
       [ZodError: [
         {

@@ -60,9 +60,11 @@ describe(stepKitField, () => {
     };
     const context = createKitTestContext(COMBATANT);
     for (let frame = 0; frame < 119; frame++) stepKitField(field, FIXED_STEP_SECONDS, context);
+
     expect(ticks).toStrictEqual([]);
 
     stepKitField(field, FIXED_STEP_SECONDS, context);
+
     expect(ticks).toStrictEqual([0]);
   });
 
@@ -70,30 +72,42 @@ describe(stepKitField, () => {
     "a tick due at %i frames falls on that frame's step, not the one after",
     (dueFrames) => {
       expect.hasAssertions();
+
       const onTick = vi.fn<KitField["onTick"]>();
       const field = createField(dueFrames / 60, Number.POSITIVE_INFINITY, onTick);
       const context = createKitTestContext(COMBATANT);
 
       stepFieldFrames(field, context, dueFrames - 1);
+
       expect(onTick).not.toHaveBeenCalled();
+
       stepFieldFrames(field, context, 1);
+
       expect(onTick).toHaveBeenCalledExactlyOnceWith(context, 0);
     },
   );
 
   test("a repeating tick falls on each interval's frame, 29 frames then every 60", () => {
     expect.hasAssertions();
+
     const onTick = vi.fn<KitField["onTick"]>();
     const field = createField(29 / 60, 1, onTick);
     const context = createKitTestContext(COMBATANT);
 
     stepFieldFrames(field, context, 28);
+
     expect(onTick).not.toHaveBeenCalled();
+
     stepFieldFrames(field, context, 1);
+
     expect(onTick).toHaveBeenCalledTimes(1);
+
     stepFieldFrames(field, context, 59);
+
     expect(onTick).toHaveBeenCalledTimes(1);
+
     stepFieldFrames(field, context, 1);
+
     expect(onTick).toHaveBeenCalledTimes(2);
     expect(onTick).toHaveBeenLastCalledWith(context, 1);
   });

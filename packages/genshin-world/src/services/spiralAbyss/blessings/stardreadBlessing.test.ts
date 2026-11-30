@@ -13,6 +13,7 @@ describe(applyStardreadShockwave, () => {
 
   test("a shockwave fires at an opponent's position for each reaction the blessing names", () => {
     expect.hasAssertions();
+
     const namedReactions: Reaction[][] = [
       [{ reactionType: ReactionType.Superconduct }],
       [{ element: Element.Cryo, reactionType: ReactionType.Swirl }],
@@ -38,13 +39,16 @@ describe(applyStardreadShockwave, () => {
 
   test("a shockwave fires at most once every 2 seconds", () => {
     expect.hasAssertions();
+
     const reactions: Reaction[] = [{ reactionType: ReactionType.Frozen }];
 
     const fired = applyStardreadShockwave(0, reactions, POSITION, 0);
+
     expect(fired.shockwavePosition).toStrictEqual(POSITION);
     expect(fired.readySeconds).toBe(STARDREAD_COOLDOWN_SECONDS);
 
     const withinCooldown = applyStardreadShockwave(fired.readySeconds, reactions, POSITION, 1);
+
     expect(withinCooldown.shockwavePosition).toBeUndefined();
     expect(
       applyStardreadShockwave(withinCooldown.readySeconds, reactions, POSITION, 2).shockwavePosition,

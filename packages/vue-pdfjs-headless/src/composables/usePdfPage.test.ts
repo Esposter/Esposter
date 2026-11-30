@@ -58,6 +58,7 @@ describe(usePdfPage, () => {
   beforeEach(() => {
     vi.stubGlobal("ResizeObserver", ResizeObserverStub);
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -174,6 +175,7 @@ describe(usePdfPage, () => {
     reportWidth(400);
 
     expect(getViewport.mock.lastCall?.[0].rotation).toBe(PDF_ROTATION_STEP);
+
     pagesRotation.value = PDF_ROTATION_STEP;
     await nextTick();
 
@@ -265,6 +267,7 @@ describe(usePdfPage, () => {
     await flushPromises();
 
     expect(pdfDocument.getPage).not.toHaveBeenCalled();
+
     isActive.value = true;
     await flushPromises();
 

@@ -37,6 +37,7 @@ const castSummons = (action: KitAction, combatant: Combatant): KitSummon[] => {
 describe(createSigewinneKitBehaviour, () => {
   test("reads her strikes, Fully-Charged Aimed Shot and plunges from her proud attack group", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...SIGEWINNE_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(SIGEWINNE_KIT.chargedAttack.hits).talentMultiplier,
@@ -45,7 +46,9 @@ describe(createSigewinneKitBehaviour, () => {
       takeOne(SIGEWINNE_KIT.highPlunge.hits).talentMultiplier,
     ];
     const expectedMultipliers = [0.5261, 0.5107, 0.7829, 1.24, 0.5683, 1.1363, 1.4193];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 3);
   });
@@ -78,6 +81,7 @@ describe(createSigewinneKitBehaviour, () => {
 
   test("the press casts a bubble at each of its record's bounce frames, each a share of her Max HP", () => {
     expect.hasAssertions();
+
     const combatant = createSigewinneCombatant(1000);
     const [summon] = castSummons(SIGEWINNE_KIT.elementalSkill, combatant);
     const bounces = readHits("bolsteringBubblebalmBounces");
@@ -94,12 +98,14 @@ describe(createSigewinneKitBehaviour, () => {
 
   test("her burst strikes six waves at its record's hitmarks, each a share of her Max HP", () => {
     expect.hasAssertions();
+
     const combatant = createSigewinneCombatant(1000);
 
     expect(toFrames(SIGEWINNE_KIT.elementalBurst.seconds)).toBe(sigewinneRecord.burst.animationFrames);
     expect(SIGEWINNE_KIT.elementalBurst.hits.map(({ hitmarkSeconds }) => toFrames(hitmarkSeconds))).toStrictEqual(
       sigewinneRecord.burst.hits.map(({ hitmarkFrames }) => hitmarkFrames),
     );
+
     for (const hit of SIGEWINNE_KIT.elementalBurst.hits)
       expect(hit.additiveBaseDamageBonus?.(combatant)).toBeCloseTo(
         toParameter(takeOne(sigewinneRecord.burst.hits).multiplier) * combatant.attributes.maxHealth,
@@ -112,6 +118,7 @@ describe(createSigewinneKitBehaviour, () => {
 
     const { burstEnergyCost } = sigewinneRecord;
     assert(burstEnergyCost !== undefined);
+
     expect(SIGEWINNE_KIT.burstEnergyCost).toBe(toParameter(burstEnergyCost));
     expect(SIGEWINNE_KIT.burstCooldownSeconds).toBe(toParameter(sigewinneRecord.burstCooldownSeconds));
     expect(SIGEWINNE_KIT.skillCooldownSeconds).toBe(toParameter(sigewinneRecord.skillCooldownSeconds));
@@ -119,6 +126,7 @@ describe(createSigewinneKitBehaviour, () => {
 
   test("a passive takes effect at its ascension phase: a skill press gives her an 8% Hydro DMG Bonus", () => {
     expect.hasAssertions();
+
     const combatant = { ...createSigewinneCombatant(1000), ascension: 1 };
     const { effects } = castKitAction(SIGEWINNE_KIT.elementalSkill, combatant);
 
@@ -132,12 +140,15 @@ describe(createSigewinneKitBehaviour, () => {
         source: "sigewinne-semi-strict-bedrest",
       },
     ]);
+
     const pricedCombatant = getBuffedCombatant(combatant, effects, createParty([SIGEWINNE_CHARACTER_ID]), new Map());
+
     expect(pricedCombatant.attributes.attributeTotalMap[Attribute.HydroDamageBonus]).toBeCloseTo(0.08, 5);
   });
 
   test("a passive does not take effect below its ascension phase: no Hydro DMG Bonus at Ascension 0", () => {
     expect.hasAssertions();
+
     const { effects } = castKitAction(SIGEWINNE_KIT.elementalSkill, createSigewinneCombatant(1000));
 
     expect(effects.filter(({ kind }) => kind === "buff")).toStrictEqual([]);

@@ -21,8 +21,11 @@ describe(stepKitNightsoul, () => {
       secondsRemaining: Number.POSITIVE_INFINITY,
     });
     stepKitNightsoul(1, kitEffectState);
+
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(2);
+
     stepKitNightsoul(1, kitEffectState);
+
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(0);
     expect(findKitStatus(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBeUndefined();
   });
@@ -36,6 +39,7 @@ describe(stepKitNightsoul, () => {
       points: 18,
       secondsRemaining: 10,
     });
+
     expect(stepKitNightsoul(1, kitEffectState)).toStrictEqual([
       { characterId: CHARACTER_ID, kind: KitEventKind.NightsoulPointsGained, points: 2 },
     ]);
@@ -52,8 +56,11 @@ describe(stepKitNightsoul, () => {
       secondsRemaining: 10,
     });
     stepKitNightsoul(5, kitEffectState);
+
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(10);
+
     stepKitNightsoul(10, kitEffectState);
+
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(20);
     expect(findKitStatus(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_BLESSING_STATUS_ID)).toBeDefined();
   });
@@ -64,11 +71,14 @@ describe(stepKitNightsoul, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     enterKitNightsoulBlessing(kitEffectState, CHARACTER_ID, { points: 30, secondsRemaining: 10 });
     stepKitNightsoul(5, kitEffectState);
+
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(30);
+
     kitEffectState.effects = kitEffectState.effects.filter(
       (effect) => effect.kind !== "status" || effect.id !== NIGHTSOUL_BLESSING_STATUS_ID,
     );
     stepKitNightsoul(1, kitEffectState);
+
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(0);
   });
 
@@ -81,6 +91,7 @@ describe(stepKitNightsoul, () => {
       points: 10,
       secondsRemaining: Number.POSITIVE_INFINITY,
     });
+
     expect(stepKitNightsoul(1, drainingState)).toStrictEqual([
       { characterId: CHARACTER_ID, kind: KitEventKind.NightsoulPointsConsumed, points: 8 },
     ]);

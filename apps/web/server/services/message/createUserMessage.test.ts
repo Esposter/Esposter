@@ -30,6 +30,7 @@ vi.mock(
   import("#server/composables/realtime/useRoomObject"),
   () => import("#server/composables/realtime/useRoomObject.test"),
 );
+
 describe(createUserMessage, () => {
   // The roots a member follows, newest first, which is the list a reply's follow decides on: the live rows only
   const readFollowedThreadRootIds = async (roomId: string, userId: string) =>
@@ -113,6 +114,7 @@ describe(createUserMessage, () => {
       .select({ lastReadAt: usersToRoomsInMessage.lastReadAt })
       .from(usersToRoomsInMessage)
       .where(and(eq(usersToRoomsInMessage.roomId, room.id), eq(usersToRoomsInMessage.userId, rootAuthor.user.id)));
+
     expect(rootAuthorToRoom?.lastReadAt).toStrictEqual(storedAt);
   });
 
@@ -148,6 +150,7 @@ describe(createUserMessage, () => {
     const rootAuthorFollows = await readFollowedThreadRootIds(room.id, rootAuthor.user.id);
 
     expect(rootAuthorFollows).toStrictEqual([]);
+
     // The bell still turns it back on: that IS the author's own decision, so it clears what they recorded
     await createThreadFollow(mockContext.db, {
       isSelfInitiated: true,

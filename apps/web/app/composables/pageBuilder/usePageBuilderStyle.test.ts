@@ -140,6 +140,7 @@ describe(usePageBuilderStyle, () => {
 
     expect(getUndoLabel(resourceId)).toBe("Edit style");
     expect(getPreview(resourceId)).toBeUndefined();
+
     undo(resourceId);
 
     expect(getUndoLabel(resourceId)).toBe("");

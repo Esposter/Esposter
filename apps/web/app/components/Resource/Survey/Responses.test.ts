@@ -124,7 +124,9 @@ describe("resourceSurveyResponses", () => {
     const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
     const individualTab = component.findAll('[role="tab"]').find((tab) => tab.text() === "Individual");
     assert.exists(individualTab);
+
     expect(component.findComponent(UiErrorState).props("error")).toBe("Survey unavailable");
+
     await individualTab.trigger("click");
     await flushPromises();
 

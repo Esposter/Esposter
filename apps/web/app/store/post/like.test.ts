@@ -67,9 +67,12 @@ describe(useLikeStore, () => {
 
     // The count comes with the vote's answer, so the count showing the vote means the vote's row has arrived too
     await until(() => takeOne(items.value).likeCount).toBe(like.value);
+
     expect(takeOne(items.value).viewerLike?.value).toBe(like.value);
     expect(currentPost.value?.viewerLike?.value).toBe(like.value);
+
     await waitForSynchronizedFunctions();
+
     expect(currentPost.value?.likeCount).toBe(like.value);
   });
 
@@ -92,11 +95,16 @@ describe(useLikeStore, () => {
 
     // The vote is drawn at once on both copies, and the refusal drops it from both
     createLike({ postId, value: 1 });
+
     expect(takeOne(items.value).viewerLike?.value).toBe(1);
     expect(currentPost.value?.viewerLike?.value).toBe(1);
+
     await until(() => takeOne(items.value).viewerLike).toBeUndefined();
+
     expect(takeOne(items.value).viewerLike).toBeUndefined();
+
     await waitForSynchronizedFunctions();
+
     expect(takeOne(items.value).likeCount).toBe(3);
     expect(currentPost.value?.viewerLike).toBeUndefined();
     expect(currentPost.value?.likeCount).toBe(3);
@@ -117,6 +125,7 @@ describe(useLikeStore, () => {
 
     await until(() => takeOne(items.value).likeCount).toBe(2);
     await waitForSynchronizedFunctions();
+
     expect(takeOne(items.value).likeCount).toBe(2);
   });
 
@@ -136,6 +145,7 @@ describe(useLikeStore, () => {
     createLike({ postId, value: 1 });
 
     await until(() => takeOne(items.value).likeCount).toBe(5);
+
     expect(takeOne(items.value).viewerLike).toBeUndefined();
   });
 
@@ -167,6 +177,7 @@ describe(useLikeStore, () => {
 
     await until(() => takeOne(items.value).likeCount).toBe(0);
     await waitForSynchronizedFunctions();
+
     expect(takeOne(items.value).viewerLike).toBeUndefined();
   });
 
@@ -186,10 +197,12 @@ describe(useLikeStore, () => {
 
     createLike({ postId, value: 1 });
     await until(() => takeOne(items.value).viewerLike?.value).toBe(like.value);
+
     expect(takeOne(items.value).likeCount).toBe(like.value);
 
     isAnswered.resolve();
     await waitForSynchronizedFunctions();
+
     expect(takeOne(items.value).likeCount).toBe(like.value);
   });
 
@@ -213,10 +226,12 @@ describe(useLikeStore, () => {
 
     updateLike({ postId, value: -1 });
     await until(() => takeOne(items.value).viewerLike?.value).toBe(changedLike.value);
+
     expect(takeOne(items.value).likeCount).toBe(changedLike.value);
 
     isAnswered.resolve();
     await waitForSynchronizedFunctions();
+
     expect(takeOne(items.value).likeCount).toBe(changedLike.value);
   });
 });

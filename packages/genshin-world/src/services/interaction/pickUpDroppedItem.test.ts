@@ -119,6 +119,7 @@ describe(pickUpDroppedItem, () => {
       startingMinorCount: 1,
     };
     const reliquaryPieceEntryMap = new Map([[pieceId, piece]]);
+
     expect(
       pickUpDroppedItem(
         { artifact: ROLLED_ARTIFACT, count: 1, itemId: pieceId },

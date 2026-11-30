@@ -535,9 +535,11 @@ describe(RoomObject, () => {
     );
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS));
+
     expect((await object.pinMessage(poll.id, actor))?.updatedAt).toStrictEqual(new Date(ROOM_ACTIVITY_DELAY_MS));
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS * 2));
+
     expect((await object.votePoll({ id: poll.id, optionId }, otherActor))?.updatedAt).toStrictEqual(
       new Date(ROOM_ACTIVITY_DELAY_MS * 2),
     );
@@ -548,10 +550,12 @@ describe(RoomObject, () => {
 
     const { object } = createRoomObject();
     const message = await sendMessage(object, "hello");
+
     expect(message.editedAt).toBeNull();
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS));
     const edit = await object.updateMessage({ id: message.id, message: "edited" }, actor);
+
     expect(edit?.message.editedAt).toStrictEqual(new Date(ROOM_ACTIVITY_DELAY_MS));
     expect(edit?.message.updatedAt).toStrictEqual(new Date(ROOM_ACTIVITY_DELAY_MS));
   });
@@ -609,6 +613,7 @@ describe(RoomObject, () => {
       { id: v7(), message: "later", runAt: new Date(ROOM_ACTIVITY_DELAY_MS * 2) },
       actor,
     );
+
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(due.runAt.getTime());
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(due.runAt.getTime()));
@@ -659,7 +664,9 @@ describe(RoomObject, () => {
 
     expect(tombstone).toStrictEqual({ ...scheduledMessage, deletedAt: new Date(0), message: "", version: 1 });
     await expect(object.readScheduledMessages({ ids: [id], userId })).resolves.toStrictEqual([]);
+
     const runAt = new Date(ROOM_ACTIVITY_DELAY_MS * 2);
+
     await expect(object.updateScheduledMessage({ id, message: "rescheduled", runAt }, actor)).resolves.toBeNull();
 
     await expect(object.createScheduledMessage({ id, message: "put back", runAt }, actor)).resolves.toStrictEqual({
@@ -713,9 +720,11 @@ describe(RoomObject, () => {
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(TOMBSTONE_RETENTION_MS + 1));
     await object.alarm();
+
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(newerDeletedAt + TOMBSTONE_RETENTION_MS);
 
     const runAt = new Date(ROOM_ACTIVITY_DELAY_MS * 3);
+
     // The expired tombstone was purged, so putting its row back is a new row at version zero
     await expect(object.createScheduledMessage({ id: expired.id, message: "x", runAt }, actor)).resolves.toMatchObject({
       deletedAt: null,
@@ -853,10 +862,12 @@ describe(RoomObject, () => {
     await object.reconcileDerivedCounts();
 
     await expect(readMentionCount(otherUserId)).resolves.toBe(2);
+
     const [room] = await mockDatabase.db
       .select({ lastMessageAt: roomsInMessage.lastMessageAt })
       .from(roomsInMessage)
       .where(eq(roomsInMessage.id, roomId));
+
     expect(room?.lastMessageAt).toStrictEqual(new Date(ROOM_ACTIVITY_DELAY_MS));
   });
 
@@ -902,6 +913,7 @@ describe(RoomObject, () => {
       .select({ userId: threadFollowsInMessage.userId })
       .from(threadFollowsInMessage)
       .where(and(eq(threadFollowsInMessage.roomId, roomId), eq(threadFollowsInMessage.threadRootId, root.id)));
+
     expect(follows.map(({ userId: followerId }) => followerId).toSorted()).toStrictEqual(
       [userId, otherUserId].toSorted(),
     );
@@ -921,6 +933,7 @@ describe(RoomObject, () => {
     await object.alarm();
 
     const sentReply = takeOne(await object.readMessages({ cursor: START_PAGE_CURSOR, limit: 1 }));
+
     expect(QueueJobMessagesMap.get(QueueJob.ProcessNotification)).toStrictEqual([
       {
         appUserId: undefined,
@@ -1011,6 +1024,7 @@ describe(RoomObject, () => {
     await object.alarm();
 
     const room = takeOne(await mockDatabase.db.select().from(roomsInMessage).where(eq(roomsInMessage.id, roomId)));
+
     expect(getUserStub(userId).roomActivity).toHaveBeenCalledExactlyOnceWith(room);
     expect(getUserStub(otherUserId).roomActivity).toHaveBeenCalledExactlyOnceWith(room);
     expect(userStubs.has(offlineUserId)).toBe(false);
@@ -1072,6 +1086,7 @@ describe(RoomObject, () => {
     const secondWaveRoom = takeOne(
       await mockDatabase.db.select().from(roomsInMessage).where(eq(roomsInMessage.id, roomId)),
     );
+
     expect(vi.mocked(getUserStub(userId).roomActivity).mock.calls).toStrictEqual([[firstWaveRoom], [secondWaveRoom]]);
     expect(firstWaveRoom.lastMessageAt).toStrictEqual(first.createdAt);
     expect(secondWaveRoom.lastMessageAt).toStrictEqual(second.createdAt);
@@ -1248,6 +1263,7 @@ describe(RoomObject, () => {
     await sendMessage(object, "other");
 
     const whole = await readSearchIds([{ object, roomId }], "tie", 10);
+
     expect(whole).toHaveLength(4);
     await expect(readSearchIds([{ object, roomId }], "tie", 1)).resolves.toStrictEqual(whole);
     expect((await object.searchMessages({ ...searchAll, limit: 1, query: "tie" })).count).toBe(4);
@@ -1274,6 +1290,7 @@ describe(RoomObject, () => {
       "tie",
       1,
     );
+
     expect(matches.map(({ roomId: matchRoomId }) => matchRoomId)).toStrictEqual([roomId, otherRoomId].toSorted());
   });
 
@@ -1338,16 +1355,19 @@ describe(RoomObject, () => {
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(ROOM_ACTIVITY_DELAY_MS));
     await object.alarm();
+
     expect(getUserStub(userId).addSentMessage).toHaveBeenCalledTimes(1);
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(WRITE_RETRY_DELAY_MS);
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(WRITE_RETRY_DELAY_MS));
     await object.alarm();
+
     expect(getUserStub(userId).addSentMessage).toHaveBeenCalledTimes(2);
     await expect(state.ctx.storage.getAlarm()).resolves.toBe(WRITE_RETRY_DELAY_MS * 2);
 
     vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(WRITE_RETRY_DELAY_MS * 2));
     await object.alarm();
+
     expect(getUserStub(userId).addSentMessage).toHaveBeenCalledTimes(3);
     expect(getUserStub(userId).addSentMessage).toHaveBeenLastCalledWith({
       createdAt: message.createdAt,

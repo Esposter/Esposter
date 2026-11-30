@@ -17,6 +17,7 @@ describe(useRoomStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const first = createRoom("name");
   const second = createRoom("name");
+
   beforeEach(() => {
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
   });

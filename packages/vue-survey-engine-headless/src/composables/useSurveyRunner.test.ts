@@ -23,6 +23,7 @@ describe(useSurveyRunner, () => {
     runner.next();
 
     expect(runner.state.value.pageIndex).toBe(0);
+
     runner.setAnswer("first", "a");
     runner.next();
 

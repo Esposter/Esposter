@@ -79,12 +79,16 @@ describe(createOceanHuedClamSetModule, () => {
     const healedHp = 0.2 * wearer.attributes.maxHealth;
 
     emitKitEvent(createHeal(0.2, TRAVELER_CHARACTER_ID), context);
+
     expect(countFoams(kitEffectState)).toBe(1);
+
     stepKitSeconds(context, 2.9);
+
     expect(enemy.health).toBe(healthBefore);
 
     stepKitSeconds(context, 0.2);
     const physicalMultiplier = getResistanceMultiplier(getEnemyResistance(kind, enemy, undefined));
+
     expect(healthBefore - enemy.health).toBeCloseTo(0.9 * healedHp * physicalMultiplier);
   });
 
@@ -140,6 +144,7 @@ describe(createOceanHuedClamSetModule, () => {
     emitKitEvent(createHeal(0.2, TRAVELER_CHARACTER_ID), context);
     stepKitSeconds(context, 3);
     const physicalMultiplier = getResistanceMultiplier(getEnemyResistance(kind, edge, undefined));
+
     expect(1e9 - edge.health).toBeCloseTo(0.9 * 0.2 * wearer.attributes.maxHealth * physicalMultiplier);
     expect(beyond.health).toBe(1e9);
   });
@@ -160,20 +165,29 @@ describe(createOceanHuedClamSetModule, () => {
     const healedHp = 0.2 * wearer.attributes.maxHealth;
 
     emitKitEvent(createHeal(0.2, TRAVELER_CHARACTER_ID), context);
+
     expect(countFoams(kitEffectState)).toBe(1);
 
     // The foam has burst at three seconds, and the cooldown still runs for another half second
     stepKitSeconds(context, 3.2);
+
     expect(countFoams(kitEffectState)).toBe(0);
+
     const healthAfterFirstBurst = enemy.health;
+
     expect(1e9 - healthAfterFirstBurst).toBeCloseTo(0.9 * healedHp * physicalMultiplier);
+
     emitKitEvent(createHeal(0.2, TRAVELER_CHARACTER_ID), context);
+
     expect(countFoams(kitEffectState)).toBe(0);
 
     stepKitSeconds(context, 0.5);
     emitKitEvent(createHeal(0.2, TRAVELER_CHARACTER_ID), context);
+
     expect(countFoams(kitEffectState)).toBe(1);
+
     stepKitSeconds(context, 3);
+
     expect(healthAfterFirstBurst - enemy.health).toBeCloseTo(0.9 * 2 * healedHp * physicalMultiplier);
   });
 
@@ -198,9 +212,11 @@ describe(createOceanHuedClamSetModule, () => {
 
     emitKitEvent(createHeal(0.2, TRAVELER_CHARACTER_ID), context);
     emitKitEvent(createHeal(0.5, OTHER_CHARACTER_ID), context);
+
     expect(countFoams(kitEffectState)).toBe(1);
 
     stepKitSeconds(context, 3);
+
     expect(1e9 - enemy.health).toBeCloseTo(0.9 * 0.2 * wearer.attributes.maxHealth * physicalMultiplier);
   });
 
@@ -225,6 +241,7 @@ describe(createOceanHuedClamSetModule, () => {
     context.body.position = { x: 20, z: 0 };
     stepKitSeconds(context, 3);
     const physicalMultiplier = getResistanceMultiplier(getEnemyResistance(kind, atPop, undefined));
+
     expect(atCast.health).toBe(1e9);
     expect(1e9 - atPop.health).toBeCloseTo(0.9 * 0.2 * wearer.attributes.maxHealth * physicalMultiplier);
   });

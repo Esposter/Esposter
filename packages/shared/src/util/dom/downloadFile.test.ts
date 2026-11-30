@@ -6,6 +6,7 @@ describe(downloadFile, () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ["setTimeout"] });
   });
+
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
@@ -22,6 +23,7 @@ describe(downloadFile, () => {
     downloadFile("report.csv", "a,b", "text/csv");
 
     expect(revokeObjectURL).not.toHaveBeenCalled();
+
     vi.runOnlyPendingTimers();
 
     expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith(URL_OBJECT);

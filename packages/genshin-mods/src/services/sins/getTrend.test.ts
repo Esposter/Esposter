@@ -9,6 +9,7 @@ describe(getTrend, () => {
     expect.hasAssertions();
 
     const evidences = Array.from({ length: SIN_HALF_LIFE_PROMPTS + 10 }, () => 0.5);
+
     expect(getTrend(getPosteriorTrail(evidences))).toHaveLength(SIN_HALF_LIFE_PROMPTS);
   });
 });

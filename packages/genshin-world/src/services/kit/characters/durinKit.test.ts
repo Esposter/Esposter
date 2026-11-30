@@ -18,6 +18,7 @@ const readBurstMultipliers = ({ elementalBurst, elementalBurstVariant }: Kit): n
 describe(createDurinKitBehaviour, () => {
   test("reads the strikes', charged attack's, plunges' and burst's multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...DURIN_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       DURIN_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -26,6 +27,7 @@ describe(createDurinKitBehaviour, () => {
       DURIN_KIT.highPlunge.hits[0]?.talentMultiplier,
       DURIN_KIT.elementalBurst.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.456505, 0.410048, 0.291617, 0.291617, 0.711521, 1.13434, 0.639324, 1.278377, 1.596762, 1.1896,
     ]);
@@ -80,6 +82,7 @@ describe(createDurinKitBehaviour, () => {
 
   test("his burst's hits scale with its level", async () => {
     expect.hasAssertions();
+
     const burstKit = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, DURIN_CHARACTER_ID, {
       ...TALENT_START_LEVELS,
       [CombatTalent.ElementalBurst]: 10,

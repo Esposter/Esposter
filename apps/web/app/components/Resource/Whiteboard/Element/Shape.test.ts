@@ -47,6 +47,7 @@ describe("resourceWhiteboardElementShape", () => {
 
   test("a shape draws the same hand-drawn outline on every render", () => {
     expect.hasAssertions();
+
     const filledShape = { ...shape, fill: "#ffffff", text: "" } as const;
     const renderOutline = () =>
       mount(ResourceWhiteboardElementShape, { props: { shape: filledShape } })

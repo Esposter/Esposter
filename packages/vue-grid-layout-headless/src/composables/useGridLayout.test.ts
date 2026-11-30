@@ -277,6 +277,7 @@ describe(useGridLayout, () => {
       },
     );
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });
@@ -614,6 +615,7 @@ describe(useGridLayout, () => {
 
     expect(wrapper.find(".placeholder.refused").exists()).toBe(true);
     expect(wrapper.findAll(".tile")[1]?.attributes("style")).toBe(solidStyle);
+
     await tile?.trigger("pointerup", { clientX: cellPitch * 4, clientY: 0, pointerId });
 
     expect(onCommit).not.toHaveBeenCalled();
@@ -637,6 +639,7 @@ describe(useGridLayout, () => {
     await tile?.trigger("pointermove", { buttons: 1, clientX: cellPitch * 4, clientY: 0, pointerId });
 
     expect(wrapper.findAll(".tile")[1]?.attributes("style")).toBe(solidStyle);
+
     await tile?.trigger("pointerup", { clientX: cellPitch * 4, clientY: 0, pointerId });
 
     expect(onCommit).not.toHaveBeenCalled();
@@ -1019,7 +1022,9 @@ describe(useGridLayout, () => {
     await flushPromises();
     const getTileTop = () => grid.value?.tiles.value.find(({ item }) => item.id === "a")?.geometry.top;
     const topBefore = getTileTop();
+
     expect(topBefore).toBeDefined();
+
     dispatch("pointermove", { clientX: cellPitch * 2 + spacing.padding + 1, clientY: spacing.padding });
 
     expect(getTileTop()).toBeGreaterThan(Number(topBefore));

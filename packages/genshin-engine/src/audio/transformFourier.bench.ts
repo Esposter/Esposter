@@ -4,6 +4,7 @@ import { describe, test } from "vitest";
 
 // A short signal and the length an instrument's noise is built at: the cost must grow as the length times its bits
 const BENCH_LENGTH_BITS = [12, 16];
+
 // A spectrum of one bin against one with every bin set, so `vs base` shows the cost follows the length alone
 describe(transformFourier, () => {
   test.for(BENCH_LENGTH_BITS)("2^%i samples", async (bits, { bench }) => {

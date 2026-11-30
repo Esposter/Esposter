@@ -113,6 +113,7 @@ describe(usePdfDocument, () => {
     await flushPromises();
 
     expect(state?.isFailed.value).toBe(true);
+
     source.value = otherUrl;
     await nextTick();
 

@@ -46,6 +46,7 @@ const castEffects = (action: KitAction, combatant = createOroronCombatant()): Ki
 describe(createOroronKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...ORORON_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...ORORON_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -56,6 +57,7 @@ describe(createOroronKitBehaviour, () => {
       ...ORORON_KIT.elementalBurst.hits.map(({ talentMultiplier }) => talentMultiplier),
     ];
     const expectedMultipliers = [0.50642, 0.443734, 0.698208, 1.24, 0.568288, 1.136335, 1.419344, 1.976, 1.74384];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -83,6 +85,7 @@ describe(createOroronKitBehaviour, () => {
 
   test("the burst costs 60 energy, cools for 15 seconds, and its soundwave field ticks every second for nine", () => {
     expect.hasAssertions();
+
     const field = castEffects(ORORON_KIT.elementalBurst).find((effect): effect is KitField => effect.kind === "field");
 
     expect(ORORON_KIT.burstEnergyCost).toBe(60);
@@ -95,6 +98,7 @@ describe(createOroronKitBehaviour, () => {
 
   test("constellation 4 ticks the soundwave every 45 frames", () => {
     expect.hasAssertions();
+
     const field = castEffects(ORORON_KIT.elementalBurst, createOroronCombatant(0, 4)).find(
       (effect): effect is KitField => effect.kind === "field",
     );
@@ -104,6 +108,7 @@ describe(createOroronKitBehaviour, () => {
 
   test("each soundwave tick is a summon whose hit lands on its tick", () => {
     expect.hasAssertions();
+
     const field = castEffects(ORORON_KIT.elementalBurst).find((effect): effect is KitField => effect.kind === "field");
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(createKitTestContext(createOroronCombatant(), { kitEffectState }), 0);
@@ -114,6 +119,7 @@ describe(createOroronKitBehaviour, () => {
 
   test("constellation 2's Electro DMG Bonus starts at 8% with the burst and gains 8% for each enemy struck, up to 32%", () => {
     expect.hasAssertions();
+
     const combatant = createOroronCombatant(0, 2);
     const context = createKitTestContext(combatant);
     ORORON_KIT.elementalBurst.onStart?.(context);
@@ -129,6 +135,7 @@ describe(createOroronKitBehaviour, () => {
 
   test("ascension 4 gives 3 energy to the active character on each Normal Attack after the Spirit Orb's hit, a second apart", () => {
     expect.hasAssertions();
+
     const combatant = createOroronCombatant(4);
     const context = createKitTestContext(combatant);
     const spiritOrbHit = takeOne(ORORON_KIT.elementalSkill.hits);

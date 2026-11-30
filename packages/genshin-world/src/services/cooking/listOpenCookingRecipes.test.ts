@@ -26,6 +26,7 @@ const createRecipe = (id: number, isDefaultUnlocked: boolean): CookingRecipe => 
 describe(listOpenCookingRecipes, () => {
   test("the stove lists the dishes known from the start and the learned ones", () => {
     expect.hasAssertions();
+
     const knownFromStart = createRecipe(1, true);
     const learned = createRecipe(2, false);
     const unknown = createRecipe(3, false);

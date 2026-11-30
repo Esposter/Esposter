@@ -27,6 +27,7 @@ describe(forwardSocket, () => {
     await forwardSocket(createEvent({ [SOCKET_IDENTITY_HEADER.userId]: v7() }), stub, identity);
 
     const headers = fetch.mock.calls[0]?.[1].headers;
+
     expect(headers?.[SOCKET_IDENTITY_HEADER.userId]).toBe(identity.userId);
     expect(headers?.[SOCKET_IDENTITY_HEADER.sessionId]).toBe(identity.sessionId);
     expect(headers?.[SOCKET_IDENTITY_HEADER.deviceId]).toBe(identity.deviceId);

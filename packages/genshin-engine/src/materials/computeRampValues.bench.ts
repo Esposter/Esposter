@@ -5,6 +5,7 @@ import { describe, test } from "vitest";
 // The toon ramp at the resolution the characters and the windrise use, and one eight times finer: the cost must grow
 // With the texels and nothing else
 const BENCH_RESOLUTIONS = [64, 512];
+
 // A ramp dark in shade and one that keeps a tone there, the two shapes `getSharedToonRamp` builds
 describe(computeRampValues, () => {
   test.for(BENCH_RESOLUTIONS)("%i texels", async (resolution, { bench }) => {

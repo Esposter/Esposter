@@ -90,9 +90,11 @@ describe(createDryasNocturnePassiveModule, () => {
 
     // The heal's stack runs out at twenty seconds, leaving two, and the CRIT Rate holds for four seconds after
     stepSeconds(context, 21);
+
     expect(readBurstCriticalRate()).toBe(0.28);
 
     stepSeconds(context, 3.5);
+
     expect(readBurstCriticalRate()).toBe(0);
   });
 });

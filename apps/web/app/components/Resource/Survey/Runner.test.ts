@@ -162,6 +162,7 @@ describe("runner", () => {
 
       const label = findLabel(component, "b");
       assert.exists(label);
+
       expect(label.text()).toBe("b *");
 
       const nextButton = findButton(component, "Next");
@@ -202,6 +203,7 @@ describe("runner", () => {
 
       const label = findLabel(component, "b");
       assert.exists(label);
+
       expect(label.text()).toBe("b");
 
       const nextButton = findButton(component, "Next");
@@ -250,6 +252,7 @@ describe("runner", () => {
       const [, secondRowInput] = secondRow.findAll("input");
       assert.exists(firstRowInput);
       assert.exists(secondRowInput);
+
       expect(firstRowInput.attributes("disabled")).toBeUndefined();
       expect(secondRowInput.attributes("disabled")).toBe("");
     });
@@ -361,6 +364,7 @@ describe("runner", () => {
       });
 
       const picture = component.get("img");
+
       expect(picture.attributes("src")).toBe("/background.png");
       expect(component.element.firstElementChild).toBe(picture.element);
     });

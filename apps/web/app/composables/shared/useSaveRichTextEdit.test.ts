@@ -38,8 +38,10 @@ describe(useSaveRichTextEdit, () => {
 
     expect(isSaving.value).toBe(true);
     expect(emit).not.toHaveBeenCalled();
+
     answer.resolve(true);
     await saving;
+
     expect(isSaving.value).toBe(false);
     expect(emit).toHaveBeenCalledExactlyOnceWith("update:update-mode", false);
   });

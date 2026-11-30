@@ -14,8 +14,11 @@ describe(stepElementalSight, () => {
 
     const sight = createSight();
     stepElementalSight(sight, { x: 4, y: 0, z: 5 }, DELTA_SECONDS, true);
+
     expect(sight).toStrictEqual({ isOn: true, origin: { x: 4, z: 5 }, spreadSeconds: 0 });
+
     stepElementalSight(sight, { x: 4, y: 0, z: 5 }, DELTA_SECONDS, true);
+
     expect(sight.isOn).toBe(false);
   });
 
@@ -26,6 +29,7 @@ describe(stepElementalSight, () => {
     stepElementalSight(sight, { x: 0, y: 0, z: 0 }, DELTA_SECONDS, true);
     stepElementalSight(sight, { x: 0, y: 0, z: 0 }, DELTA_SECONDS, false);
     stepElementalSight(sight, { x: 0, y: 0, z: 0 }, DELTA_SECONDS, false);
+
     expect(sight).toStrictEqual({ isOn: true, origin: { x: 0, z: 0 }, spreadSeconds: 2 });
   });
 
@@ -35,8 +39,11 @@ describe(stepElementalSight, () => {
     const sight = createSight();
     stepElementalSight(sight, { x: 0, y: 0, z: 0 }, DELTA_SECONDS, true);
     stepElementalSight(sight, { x: SIGHT_WALK_LIMIT, y: 0, z: 0 }, DELTA_SECONDS, false);
+
     expect(sight.isOn).toBe(true);
+
     stepElementalSight(sight, { x: SIGHT_WALK_LIMIT + 1, y: 0, z: 0 }, DELTA_SECONDS, false);
+
     expect(sight.isOn).toBe(false);
   });
 });

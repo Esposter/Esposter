@@ -38,6 +38,7 @@ const landedStrikes = (context: KitContext, frames: number) => {
 describe(createFreminetKitBehaviour, () => {
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...FREMINET_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       FREMINET_KIT.chargedAttack.hits[0]?.talentMultiplier,
@@ -47,6 +48,7 @@ describe(createFreminetKitBehaviour, () => {
       FREMINET_KIT.elementalSkill.hits[0]?.talentMultiplier,
       FREMINET_KIT.elementalBurst.hits[0]?.talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.842379, 0.806757, 1.01904, 1.238047, 0.62522, 0.745878, 1.49144, 1.862889, 0.8304, 3.184,
     ]);
@@ -78,13 +80,19 @@ describe(createFreminetKitBehaviour, () => {
 
   test("each skill press queues spiritbreath thorn's cryo strike 62 frames later, and a press within nine seconds of one queues none", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createFreminetCombatant());
     FREMINET_KIT.elementalSkill.onStart?.(context);
+
     expect(landedStrikes(context, 61)).toStrictEqual([]);
     expect(landedStrikes(context, 1).map(({ hit }) => hit.element)).toStrictEqual([Element.Cryo]);
+
     FREMINET_KIT.elementalSkill.onStart?.(context);
+
     expect(landedStrikes(context, 480)).toStrictEqual([]);
+
     FREMINET_KIT.elementalSkill.onStart?.(context);
+
     expect(landedStrikes(context, 61)).toStrictEqual([]);
     expect(landedStrikes(context, 1)).toHaveLength(1);
   });

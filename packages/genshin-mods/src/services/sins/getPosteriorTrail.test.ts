@@ -19,6 +19,7 @@ describe(getPosteriorTrail, () => {
     const steady = Array.from({ length: 300 }, () => 0.9);
     const switched = Array.from({ length: SIN_HALF_LIFE_PROMPTS }, () => 0.1);
     const { alpha, beta } = getPosterior(getPosteriorTrail([...steady, ...switched]));
+
     expect(alpha / (alpha + beta)).toBeCloseTo(0.5, 1);
   });
 });

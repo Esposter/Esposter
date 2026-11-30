@@ -17,6 +17,7 @@ const app = new H3().all(`${DEFAULT_ENDPOINT}/**`, createTRPCEventHandler({ rout
 // Same request with no h3 event in front of it, which is h3's routing and event alone, since the handler hands tRPC
 // The request h3 holds. A request's body is read once, so each iteration's request is built outside the timing
 const createRequest = () => new Request(`http://localhost${path}`, { body, headers, method: "POST" });
+
 describe(createTRPCEventHandler, () => {
   test("a mutation", async ({ bench }) => {
     let nativeRequest = createRequest();

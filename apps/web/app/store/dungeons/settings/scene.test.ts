@@ -61,10 +61,12 @@ describe(useSettingsSceneStore, () => {
     onPlayerInput(scene, Direction.Right, Direction.Right, 0);
 
     expect(settings.value[SettingsOption["Text Speed"]]).toBe(TextSpeedSetting.Fast);
+
     // Past the last value, right changes nothing and saves nothing
     onPlayerInput(scene, Direction.Right, Direction.Right, 0);
 
     expect(settings.value[SettingsOption["Text Speed"]]).toBe(TextSpeedSetting.Fast);
+
     onPlayerInput(scene, Direction.Left, Direction.Left, 0);
     onPlayerInput(scene, Direction.Left, Direction.Left, 0);
 
@@ -85,6 +87,7 @@ describe(useSettingsSceneStore, () => {
     onPlayerInput(scene, Direction.Down, Direction.Down, 0);
 
     const animationsRow = getRowPosition(settingsOptionGrid, SettingsOption.Animations);
+
     expect(settingsOptionGrid.position.value).toStrictEqual({
       x: settingsOptionGrid.getPositionX(AnimationsSetting.Off, animationsRow.y),
       y: animationsRow.y,
@@ -108,6 +111,7 @@ describe(useSettingsSceneStore, () => {
     });
 
     expect(settings.value[SettingsOption["Text Speed"]]).toBe(TextSpeedSetting.Fast);
+
     selectSettingsPosition({ x: 0, y: textSpeedRow.y });
 
     expect(settings.value[SettingsOption["Text Speed"]]).toBe(TextSpeedSetting.Fast);

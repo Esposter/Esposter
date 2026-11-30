@@ -42,6 +42,7 @@ describe(createColleiKitBehaviour, () => {
   // The team's Elemental Mastery buffs from Trump-Card Kitty's cast, read off the effects the burst's start adds
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const kitEffectState = castTrumpCardKitty(4);
 
     expect(
@@ -66,6 +67,7 @@ describe(createColleiKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...COLLEI_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(COLLEI_KIT.chargedAttack.hits).talentMultiplier,
@@ -106,6 +108,7 @@ describe(createColleiKitBehaviour, () => {
 
   test("the Trump-Card Kitty explosion lands at 25 frames and its leap ticks from 68 frames, every 30", () => {
     expect.hasAssertions();
+
     const field = castKitAction(COLLEI_KIT.elementalBurst, createColleiCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
@@ -124,6 +127,7 @@ describe(createColleiKitBehaviour, () => {
 
   test("the kitty's status runs 378 frames from its explosion, as gcsim gives it", () => {
     expect.hasAssertions();
+
     const field = castKitAction(COLLEI_KIT.elementalBurst, createColleiCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
@@ -142,6 +146,7 @@ describe(createColleiKitBehaviour, () => {
 
   test("a Constellation 1 Collei gains 20% Energy Recharge while she is off the field, and none on it", () => {
     expect.hasAssertions();
+
     const combatant = createColleiCombatant(1);
 
     expect([
@@ -152,6 +157,7 @@ describe(createColleiKitBehaviour, () => {
 
   test("a Constellation 0 Collei gains no Energy Recharge off the field", () => {
     expect.hasAssertions();
+
     const combatant = createColleiCombatant(0);
 
     expect(

@@ -29,6 +29,7 @@ describe("messageModelMessageEditor", () => {
     await flushPromises();
     component.findComponent({ name: "RichTextEditor" }).vm.$emit("update:modelValue", "<p>edited</p>");
     await flushPromises();
+
     expect(findButton(component, "Cancel").disabled).toBe(false);
 
     findButton(component, "Save").click();
@@ -37,6 +38,7 @@ describe("messageModelMessageEditor", () => {
 
     expect(findButton(component, "Cancel").disabled).toBe(true);
     expect(onUpdateMode).not.toHaveBeenCalled();
+
     answerUpdate(createMessage(roomId, "<p>edited</p>"));
     await flushPromises();
   });

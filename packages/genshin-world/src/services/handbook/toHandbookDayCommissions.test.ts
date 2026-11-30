@@ -33,6 +33,7 @@ describe(toHandbookDayCommissions, () => {
 
   test("the Commissions tab lists the dealt commissions with their preferred region", () => {
     expect.hasAssertions();
+
     const day = {
       claimedCommissionIds: [],
       dealtAt: DEALT_AT,
@@ -43,6 +44,7 @@ describe(toHandbookDayCommissions, () => {
       ],
       isBonusClaimed: false,
     };
+
     expect(toHandbookDayCommissions(day, slice, NO_POINTS)).toStrictEqual([
       {
         commissionId: 3,
@@ -76,6 +78,7 @@ describe(toHandbookDayCommissions, () => {
 
   test("an unfinished commission is claimable only with a whole Encounter Point held", () => {
     expect.hasAssertions();
+
     const day = {
       claimedCommissionIds: [],
       dealtAt: DEALT_AT,
@@ -97,12 +100,14 @@ describe(toHandbookDayCommissions, () => {
 
   test("a claimed commission is claimed and not claimable", () => {
     expect.hasAssertions();
+
     const day = {
       claimedCommissionIds: [4],
       dealtAt: DEALT_AT,
       dealtCommissions: [{ commissionId: 4, count: 8, dealtRank: RANK }],
       isBonusClaimed: false,
     };
+
     expect(toHandbookDayCommissions(day, slice, ONE_POINT)).toStrictEqual([
       {
         commissionId: 4,

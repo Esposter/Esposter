@@ -183,6 +183,7 @@ describe(useWorldTrounceBlossoms, () => {
 
   test("a weekly boss's Trounce Blossom is offered again once the weekly reset passes", () => {
     expect.hasAssertions();
+
     const clock = createWorldClock(epoch.add({ hours: 1 }));
     startTestWorldSession({ getWorldNow: clock.getWorldNow, worldNow: clock.worldNow });
     startTestWorldGround();
@@ -196,6 +197,7 @@ describe(useWorldTrounceBlossoms, () => {
     trounceBlossoms.value = new Map<string, TrounceBlossom>([
       [SPAWN_KEY, { claimedAts: [epoch], kind: BlossomKind.WeeklyBoss, place: { x: 1, z: 2 } }],
     ]);
+
     expect(trounceBlossomInteractables.value).toStrictEqual([]);
 
     clock.moveTo(nextWeek);
@@ -212,6 +214,7 @@ describe(useWorldTrounceBlossoms, () => {
 
   test("a normal boss's claim pays its Adventure EXP once", async () => {
     expect.hasAssertions();
+
     const adventureExp = ref(0);
     startEpochSession(
       { materialDataMap, nameText: { [UNIQUE_DROP_NAME_TEXT_ID]: "Test Boss Drop" } },

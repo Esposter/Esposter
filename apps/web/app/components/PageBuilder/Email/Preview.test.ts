@@ -19,10 +19,12 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("pageBuilderEmailPreview", () => {
   const { server, trpcMsw } = setupMswTrpc();
+
   // Hooks after run last-in first-out, so this runs before the harness's afterEach, which waits a turn on setTimeout
   afterEach(() => {
     vi.useRealTimers();
   });
+
   const html = "a";
   const message = "a";
   const warningMessage = "b";
@@ -42,6 +44,7 @@ describe("pageBuilderEmailPreview", () => {
 
     expect(frame.attributes("srcdoc")).toBe(html);
     expect(frame.element.style.width).toBe(`${DEVICE_WIDTH_MAP[PageBuilderDevice.Mobile]}px`);
+
     wrapper.unmount();
   });
 
@@ -73,6 +76,7 @@ describe("pageBuilderEmailPreview", () => {
 
     expect(wrapper.find("iframe").attributes("srcdoc")).toBe(html);
     expect(wrapper.vm.findings).toStrictEqual([{ message, nodeId: "", severity: EditorFindingSeverity.Error }]);
+
     wrapper.unmount();
   });
 
@@ -96,6 +100,7 @@ describe("pageBuilderEmailPreview", () => {
       { message, nodeId: "", severity: EditorFindingSeverity.Error },
       { message: warningMessage, nodeId: "", severity: EditorFindingSeverity.Warning },
     ]);
+
     wrapper.unmount();
   });
 
@@ -110,6 +115,7 @@ describe("pageBuilderEmailPreview", () => {
     await flushPromises();
 
     expect(wrapper.find("iframe").attributes("sandbox")).toBe("allow-scripts");
+
     wrapper.unmount();
   });
 
@@ -172,6 +178,7 @@ describe("pageBuilderEmailPreview", () => {
     ]);
     expect(compile).toHaveBeenCalledExactlyOnceWith(longEmailDocument);
     expect(wrapper.find("iframe").attributes("srcdoc")).toBe(html);
+
     wrapper.unmount();
   });
 
@@ -208,6 +215,7 @@ describe("pageBuilderEmailPreview", () => {
     await flushPromises();
 
     expect(compile).toHaveBeenCalledExactlyOnceWith(takeOne(edits, edits.length - 1));
+
     wrapper.unmount();
   });
 });

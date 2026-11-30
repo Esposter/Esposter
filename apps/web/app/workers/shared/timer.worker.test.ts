@@ -29,6 +29,7 @@ describe("timer.worker", () => {
 
   test("reports an interval's id on every fire until it is cleared", async () => {
     expect.hasAssertions();
+
     const { post, scope } = await loadWorker();
     const id = 1;
     post({ delayMs, id, method: TimerMethod.SetInterval });
@@ -47,6 +48,7 @@ describe("timer.worker", () => {
 
   test("reports a timeout's id once, then forgets it", async () => {
     expect.hasAssertions();
+
     const { post, scope } = await loadWorker();
     const id = 1;
     post({ delayMs, id, method: TimerMethod.SetTimeout });
@@ -59,6 +61,7 @@ describe("timer.worker", () => {
 
   test("a cleared timeout never reports its id", async () => {
     expect.hasAssertions();
+
     const { post, scope } = await loadWorker();
     const id = 1;
     post({ delayMs, id, method: TimerMethod.SetTimeout });
@@ -71,6 +74,7 @@ describe("timer.worker", () => {
 
   test("clearing an id it never scheduled does nothing", async () => {
     expect.hasAssertions();
+
     const { post, scope } = await loadWorker();
 
     expect(() => {

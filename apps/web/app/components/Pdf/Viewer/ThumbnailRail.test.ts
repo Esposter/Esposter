@@ -31,6 +31,7 @@ describe("pdfViewerThumbnailRail", () => {
       },
     );
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });

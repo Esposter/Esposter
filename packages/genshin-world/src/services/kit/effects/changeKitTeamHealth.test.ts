@@ -28,6 +28,7 @@ describe(changeKitTeamHealth, () => {
 
   test("heals each member of the deployed team by the amount, each over its own Max HP", () => {
     expect.hasAssertions();
+
     const source = createCombatant(NOELLE_CHARACTER_ID, 10_000);
     const member = createCombatant(MEMBER_ID, 20_000);
     const party = createParty([NOELLE_CHARACTER_ID, MEMBER_ID]);

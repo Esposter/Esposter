@@ -38,6 +38,7 @@ describe("shortcutWheel", () => {
     const wishScreenKind = takeOne(
       takeOne(ShortcutWheelDirectionCountScreenKindsMap, ShortcutWheelDirectionCount.Eight),
     );
+
     await expect
       .element(
         page.getByRole("option", { name: ENGLISH_GAME_TEXT[ScreenKindGameTextKeyMap[wishScreenKind]], selected: true }),

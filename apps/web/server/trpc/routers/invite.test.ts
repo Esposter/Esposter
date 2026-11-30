@@ -218,12 +218,14 @@ describe("inviteRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     await inviteCaller.createInvite({ expireAfterMinutes, maxUses: 0, roomId: newRoom.id });
     const listedBefore = await inviteCaller.readRoomInvites({ roomId: newRoom.id });
+
     expect(listedBefore.items).toHaveLength(1);
 
     vi.setSystemTime(expiredAt);
     await inviteCaller.readMyInvite({ roomId: newRoom.id });
 
     const listedAfter = await inviteCaller.readRoomInvites({ roomId: newRoom.id });
+
     expect(takeOne(listedAfter.items).deletedAt).toStrictEqual(new Date(expiredAt.epochMilliseconds));
   });
 
@@ -320,6 +322,7 @@ describe("inviteRouter", () => {
     const [replacedInvite] = replacedInvites;
 
     assert(replacedInvite);
+
     expect(replacedInvites).toHaveLength(1);
     expect(replacedInvite.id).toBe(firstInvite.id);
     expect(replacedInvite.deletedAt).toStrictEqual(epoch);

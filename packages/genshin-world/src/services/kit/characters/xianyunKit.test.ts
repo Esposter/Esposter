@@ -32,6 +32,7 @@ describe(createXianyunKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...XIANYUN_KIT.normalAttacks.flatMap((action) => action.hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...XIANYUN_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -44,11 +45,13 @@ describe(createXianyunKitBehaviour, () => {
     const expectedMultipliers = [
       0.403024, 0.388552, 0.488776, 0.649168, 1.2312, 0.568288, 1.136335, 1.419344, 0.248, 1.08,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
   test("each strike lands its hitmark's frames plus gcsim's travel, and animates for its own frames", () => {
     expect.hasAssertions();
+
     const landings = XIANYUN_KIT.normalAttacks.map((action) => Math.round(takeOne(action.hits).hitmarkSeconds * 60));
     const animations = XIANYUN_KIT.normalAttacks.map((action) => Math.round(action.seconds * 60));
 
@@ -58,6 +61,7 @@ describe(createXianyunKitBehaviour, () => {
 
   test("the charged attack lands at 66 frames and animates for 73", () => {
     expect.hasAssertions();
+
     const landing = Math.round(takeOne(XIANYUN_KIT.chargedAttack.hits).hitmarkSeconds * 60);
 
     expect(landing).toBe(66);
@@ -66,6 +70,7 @@ describe(createXianyunKitBehaviour, () => {
 
   test("the plunges land at their hitmarks, the low at 44 frames and the high at 46", () => {
     expect.hasAssertions();
+
     const lowLanding = Math.round(takeOne(XIANYUN_KIT.lowPlunge.hits).hitmarkSeconds * 60);
     const highLanding = Math.round(takeOne(XIANYUN_KIT.highPlunge.hits).hitmarkSeconds * 60);
 
@@ -77,6 +82,7 @@ describe(createXianyunKitBehaviour, () => {
 
   test("skyladder's press lands at 3 frames, and its cooldown is 12 seconds", () => {
     expect.hasAssertions();
+
     const pressLanding = Math.round(takeOne(XIANYUN_KIT.elementalSkill.hits).hitmarkSeconds * 60);
 
     expect(pressLanding).toBe(3);
@@ -85,6 +91,7 @@ describe(createXianyunKitBehaviour, () => {
 
   test("stars Gather at Dusk lands at 75 frames, costs 70 energy and cools down for 18 seconds", () => {
     expect.hasAssertions();
+
     const burstLanding = Math.round(takeOne(XIANYUN_KIT.elementalBurst.hits).hitmarkSeconds * 60);
 
     expect(burstLanding).toBe(75);
@@ -127,6 +134,7 @@ describe(createXianyunKitBehaviour, () => {
 
   test("a second White Clouds at Dawn restarts the 15 seconds rather than stacking the ATK", () => {
     expect.hasAssertions();
+
     const combatant = createXianyunCombatant(2);
     const kitEffectState = castKitAction(XIANYUN_KIT.elementalSkill, combatant);
     stepKitSeconds(createKitTestContext(combatant, { kitEffectState }), 5);
@@ -139,6 +147,7 @@ describe(createXianyunKitBehaviour, () => {
 
   test("constellation 4's Driftcloud Wave heal reads Xianyun's ATK with the buffs on her as they stand at the hit, as gcsim's TotalAtk does", () => {
     expect.hasAssertions();
+
     const combatant = {
       ...createXianyunCombatant(4),
       attributes: computeCharacterAttributes([

@@ -3,6 +3,7 @@ import { GlobeConfiguration } from "#src/services/visual/GlobeConfiguration";
 import { describe, expect, test } from "vitest";
 
 const { arcGrowTime, arcHoldTime, arcStagger } = GlobeConfiguration;
+
 describe(getArcState, () => {
   const period = 2 * arcGrowTime + arcHoldTime;
 

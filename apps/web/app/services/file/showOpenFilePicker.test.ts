@@ -33,6 +33,7 @@ describe(showOpenFilePicker, () => {
     input.dispatchEvent(new Event("change"));
 
     const [handle] = await picked;
+
     expect(input.multiple).toBe(true);
     await expect(handle?.getFile()).resolves.toBe(file);
   });

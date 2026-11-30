@@ -82,6 +82,7 @@ describe(createCrimsonWitchSetModule, () => {
       expect(reactionDamageBonus(wearer, reactionType)).toBeCloseTo(0.15);
       expect(reactionDamageBonus(other, reactionType)).toBe(0);
     }
+
     expect(reactionDamageBonus(wearer, TransformativeReactionType.Swirl)).toBe(0);
   });
 
@@ -91,15 +92,19 @@ describe(createCrimsonWitchSetModule, () => {
     const { context, useSkill } = createTeam([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
 
     useSkill(TRAVELER_CHARACTER_ID);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([expect.closeTo(0.075)]);
 
     useSkill(TRAVELER_CHARACTER_ID);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([expect.closeTo(0.15)]);
 
     useSkill(TRAVELER_CHARACTER_ID);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([expect.closeTo(0.225)]);
 
     useSkill(TRAVELER_CHARACTER_ID);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([expect.closeTo(0.225)]);
   });
 
@@ -111,12 +116,15 @@ describe(createCrimsonWitchSetModule, () => {
     useSkill(TRAVELER_CHARACTER_ID);
     useSkill(TRAVELER_CHARACTER_ID);
     stepKitSeconds(context, 9);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([expect.closeTo(0.15)]);
 
     stepKitSeconds(context, 1);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([]);
 
     useSkill(TRAVELER_CHARACTER_ID);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([expect.closeTo(0.075)]);
   });
 
@@ -126,9 +134,11 @@ describe(createCrimsonWitchSetModule, () => {
     const { context, useSkill } = createTeam([OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
 
     useSkill(TRAVELER_CHARACTER_ID);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([]);
 
     useSkill(OTHER_CHARACTER_ID);
+
     expect(getBuffAmounts(context.kitEffectState, Attribute.PyroDamageBonus)).toStrictEqual([]);
   });
 });

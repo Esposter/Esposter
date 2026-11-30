@@ -68,6 +68,7 @@ describe(writeStampedFiles, () => {
     });
 
     const stamp = await readFileProvenance(file);
+
     expect(stamp?.command).toBe(COMMAND);
     await expect(readFileProvenance(other)).resolves.toStrictEqual(stamp);
   });

@@ -13,6 +13,7 @@ import { describe, expect, test } from "vitest";
 describe("lotusFlowerCrisp", () => {
   test("the target takes 3 less DMG the next time, and eats no other food that round", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({ character: { id: 1 } }),
@@ -23,6 +24,7 @@ describe("lotusFlowerCrisp", () => {
     const context: GcgEffectContext = { duel, sideIndex: 0 };
 
     expect(lotusFlowerCrisp.canPlay?.(context, 1)).toBe(true);
+
     lotusFlowerCrisp.play?.(context, 1);
     const statuses = takeOne(takeOne(duel.sides, 0).characters, 1).statuses;
 
@@ -36,6 +38,7 @@ describe("lotusFlowerCrisp", () => {
 describe("friedEgg", () => {
   test("a defeated character is revived to 1 HP and healed 1 HP, and holds the food for the round", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({ character: { id: 1 } }),
@@ -46,6 +49,7 @@ describe("friedEgg", () => {
     const context: GcgEffectContext = { duel, sideIndex: 0 };
 
     expect(friedEgg.canPlay?.(context, 1)).toBe(true);
+
     friedEgg.play?.(context, 1);
     const side = takeOne(duel.sides, 0);
 
@@ -58,6 +62,7 @@ describe("friedEgg", () => {
 
   test("only one character is revived a round, and a standing character cannot be the target", () => {
     expect.hasAssertions();
+
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({ character: { id: 1 } }),

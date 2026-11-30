@@ -94,6 +94,7 @@ describe(addGcsimMoondewCleanseCandidates, () => {
     addGcsimMoondewCleanseCandidates(createGcsimKitCandidateWriter(candidateMap, gcsim, tables), gcsim);
 
     const valuesAt = (path: string) => candidateMap.get(path)?.map(({ value }) => value);
+
     expect(valuesAt("chargedAttackVariant.hits.length")).toStrictEqual([3]);
     expect(valuesAt("chargedAttackVariant.animationFrames")).toStrictEqual([124]);
     expect(valuesAt("chargedAttackVariant.hits.0.hitmarkFrames")).toStrictEqual([50]);

@@ -6,6 +6,7 @@ import { describe, test } from "vitest";
 
 // A tree's few tubes and four times as many, each count its own group
 const BENCH_TUBE_COUNTS = [8, 32];
+
 // A tube of short spans against one four times as long at each count, `vs base` their throughput ratio within it
 describe(computeTreeTubes, () => {
   test.for(BENCH_TUBE_COUNTS)("%i tubes", async (count, { bench }) => {

@@ -35,6 +35,7 @@ describe("resourceSurveyCreatorCanvasIndex", () => {
     await flushPromises();
 
     const children = document.value.content[0]?.props.children ?? [];
+
     expect(getChildren(children)).toStrictEqual([
       [SurveyNodeType.Text, "first"],
       [SurveyNodeType.Text, "second"],

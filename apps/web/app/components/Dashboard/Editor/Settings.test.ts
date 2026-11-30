@@ -62,6 +62,7 @@ describe("dashboardEditorSettings", () => {
     const { loadContent } = dashboardStore;
     await loadContent();
   };
+
   // Stubbed once for the file: an `unstubAllGlobals` after each test would also unstub the fetch `setupMswTrpc` stubs
   beforeAll(() => {
     stubGridWidth(gridWidth);

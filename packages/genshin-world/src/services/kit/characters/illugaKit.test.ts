@@ -111,6 +111,7 @@ describe(createIllugaKitBehaviour, () => {
 
   test("his burst gains Haunted Night's Oriole-Song for 20 seconds, with 21 stacks of Nightingale's Song", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createIllugaCombatant());
 
     ILLUGA_KIT.elementalBurst.onStart?.(context);
@@ -123,6 +124,7 @@ describe(createIllugaKitBehaviour, () => {
 
   test("a Geo hit a nearby active party member deals spends a Nightingale's Song stack, and Illuga's own hits and other elements do not", () => {
     expect.hasAssertions();
+
     const illuga = createIllugaCombatant();
     const traveler: Combatant = { ...illuga, characterId: TRAVELER_CHARACTER_ID, kit: TRAVELER_KIT };
     const enemy: Enemy = createEnemy(
@@ -152,16 +154,22 @@ describe(createIllugaKitBehaviour, () => {
     ILLUGA_KIT.elementalBurst.onStart?.(context);
     context.activeCombatant = traveler;
     emitKitEvent(createEnemyHit(Element.Geo, traveler), context);
+
     expect(stacks()).toBe(20);
+
     emitKitEvent(createEnemyHit(Element.Pyro, traveler), context);
+
     expect(stacks()).toBe(20);
+
     context.activeCombatant = illuga;
     emitKitEvent(createEnemyHit(Element.Geo, illuga), context);
+
     expect(stacks()).toBe(20);
   });
 
   test("torchforger's Covenant gives each other deployed member Lightkeeper's Oath for 20 seconds from his burst, from ascension 1", () => {
     expect.hasAssertions();
+
     const illuga = { ...createIllugaCombatant(), ascension: 1 };
     const { context } = createTeamContext(illuga);
 
@@ -178,6 +186,7 @@ describe(createIllugaKitBehaviour, () => {
 
   test("lightkeeper's Oath gives a Geo hit its member deals 5% CRIT Rate and 10% CRIT DMG, and 10% and 30% at constellation 6", () => {
     expect.hasAssertions();
+
     const illuga = createIllugaCombatant();
     const { context, traveler } = createTeamContext(illuga);
     giveTravelerLightkeepersOath(context);
@@ -195,6 +204,7 @@ describe(createIllugaKitBehaviour, () => {
 
   test("solarhunting Wolf gives the active member 200 DEF while Haunted Night holds, from constellation 4", () => {
     expect.hasAssertions();
+
     const illuga = { ...createIllugaCombatant(), constellationCount: 4 };
     const { context, traveler } = createTeamContext(illuga);
     ILLUGA_KIT.elementalBurst.onStart?.(context);
@@ -208,6 +218,7 @@ describe(createIllugaKitBehaviour, () => {
 
   test("solarhunting Wolf gives no DEF below constellation 4", () => {
     expect.hasAssertions();
+
     const illuga = { ...createIllugaCombatant(), constellationCount: 3 };
     const { context, traveler } = createTeamContext(illuga);
     ILLUGA_KIT.elementalBurst.onStart?.(context);
@@ -221,6 +232,7 @@ describe(createIllugaKitBehaviour, () => {
 
   test("a Geo hit the active member deals adds 33.6% of Illuga's Elemental Mastery for the stack it spends, and Illuga's own hit adds none", () => {
     expect.hasAssertions();
+
     const illuga: Combatant = {
       ...createIllugaCombatant(),
       attributes: computeCharacterAttributes([{ attribute: Attribute.ElementalMastery, value: 1000 }]),
@@ -235,6 +247,7 @@ describe(createIllugaKitBehaviour, () => {
 
   test("constellation 2 summons one Aedon hit for every 7 Nightingale's Song stacks consumed", () => {
     expect.hasAssertions();
+
     const illuga = { ...createIllugaCombatant(), constellationCount: 2 };
     const { context, traveler } = createTeamContext(illuga);
     ILLUGA_KIT.elementalBurst.onStart?.(context);
@@ -242,13 +255,17 @@ describe(createIllugaKitBehaviour, () => {
     const summonCount = () => context.kitEffectState.effects.filter((effect) => effect.kind === "summon").length;
 
     for (let hit = 0; hit < 6; hit++) emitKitEvent(createEnemyGeoHit(traveler), context);
+
     expect(summonCount()).toBe(0);
+
     emitKitEvent(createEnemyGeoHit(traveler), context);
+
     expect(summonCount()).toBe(1);
   });
 
   test("constellation 2's Aedon hit strikes as Elemental Burst DMG, the kind its talent text gives it", () => {
     expect.hasAssertions();
+
     const illuga = { ...createIllugaCombatant(), constellationCount: 2 };
     const { context, traveler } = createTeamContext(illuga);
     ILLUGA_KIT.elementalBurst.onStart?.(context);
@@ -256,11 +273,13 @@ describe(createIllugaKitBehaviour, () => {
     for (let hit = 0; hit < 7; hit++) emitKitEvent(createEnemyGeoHit(traveler), context);
 
     stepKitEffects(FIXED_STEP_SECONDS, context);
+
     expect(context.strikes.map(({ attackTag }) => attackTag)).toStrictEqual([AttackTag.ElementalBurst]);
   });
 
   test("lightkeeper's oath gives 50 Elemental Mastery under ascendant gleam, and 80 from constellation 6", () => {
     expect.hasAssertions();
+
     const illuga = createIllugaCombatant();
     const { context, traveler } = createTeamContext(illuga);
     giveTravelerLightkeepersOath(context);
@@ -273,15 +292,18 @@ describe(createIllugaKitBehaviour, () => {
       );
 
     ILLUGA_KIT.onStep?.(context, illuga, 0.1);
+
     expect(elementalMastery()).toBeUndefined();
 
     context.characterIdCombatantMap.set(ILLUGA_CHARACTER_ID, withMoonsignBenediction(illuga, 0));
     context.characterIdCombatantMap.set(TRAVELER_CHARACTER_ID, withMoonsignBenediction(traveler, 0));
     ILLUGA_KIT.onStep?.(context, withMoonsignBenediction(illuga, 0), 0.1);
+
     expect(elementalMastery()?.amount).toBe(50);
 
     context.kitEffectState.effects = context.kitEffectState.effects.filter((effect) => effect.kind !== "buff");
     ILLUGA_KIT.onStep?.(context, withMoonsignBenediction(illuga, 6), 0.1);
+
     expect(elementalMastery()?.amount).toBe(80);
   });
 });

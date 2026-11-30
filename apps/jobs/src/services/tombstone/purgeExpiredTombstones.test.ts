@@ -75,6 +75,7 @@ describe(purgeExpiredTombstones, () => {
     await purgeExpiredTombstones();
 
     const rows = await mockDb.select().from(notificationsInNotification);
+
     expect(rows.map(({ id }) => id)).toStrictEqual([withinRetentionId]);
   });
 
@@ -86,6 +87,7 @@ describe(purgeExpiredTombstones, () => {
     await purgeExpiredTombstones();
 
     const rows = await mockDb.select().from(notificationsInNotification);
+
     expect(rows.map(({ id }) => id)).toStrictEqual([liveId]);
   });
 });

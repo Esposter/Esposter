@@ -31,6 +31,7 @@ describe(drainKitSprintNightsoulPoints, () => {
 
   test("drains its amount on the step a sprint starts, and nothing on the steps after it", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createTravelerCombatant());
     enterKitNightsoulBlessing(context.kitEffectState, TRAVELER_CHARACTER_ID, {
       points: POINTS,
@@ -49,6 +50,7 @@ describe(drainKitSprintNightsoulPoints, () => {
 
   test("drains nothing on a sprint that starts outside a Nightsoul Blessing", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createTravelerCombatant());
     const kitState = { ...createKitState(), sprintSeconds: FIXED_STEP_SECONDS };
     drainKitSprintNightsoulPoints(context, kitState, FIXED_STEP_SECONDS, SPRINT_DRAIN);

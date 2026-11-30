@@ -38,6 +38,7 @@ describe("dashboardVisualTable", () => {
     expect.hasAssertions();
 
     const wrapper = await mountSuspended(DashboardVisualTable, { props: { data, visual } });
+
     expect(wrapper.findAll("tbody tr").map((row) => row.findAll("td").map((cell) => cell.text()))).toStrictEqual([
       ["a", "1", "3"],
       ["b", "2", "4"],
@@ -47,6 +48,7 @@ describe("dashboardVisualTable", () => {
     const countHeaderButton = takeOne(wrapper.findAll("th"), 1).find("button");
     await countHeaderButton.trigger("click");
     await countHeaderButton.trigger("click");
+
     expect(wrapper.findAll("tbody tr").map((row) => row.findAll("td").map((cell) => cell.text()))).toStrictEqual([
       ["b", "2", "4"],
       ["a", "1", "3"],

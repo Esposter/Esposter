@@ -89,6 +89,7 @@ describe("resourceSurveyCreatorLayers", () => {
     const moveDown = component.findAll('[role="menuitem"]').find((item) => item.text().startsWith("Move down"));
 
     assert.exists(moveDown);
+
     expect(moveDown.attributes("aria-disabled")).toBe("true");
     expect(moveDown.text()).toBe("Move down It is last in its slot");
 

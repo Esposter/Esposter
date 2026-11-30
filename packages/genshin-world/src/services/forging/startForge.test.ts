@@ -85,6 +85,7 @@ describe(startForge, () => {
     const result = startForge(recipe, 2, startArguments);
 
     assert.exists(result);
+
     expect(countInventoryItem(result.inventory.items, INGREDIENT_ID)).toBe(0);
     expect(result.wallet[Currency.Mora]).toBe(80);
     expect(result.progress.forgedPoints).toBe(4000);
@@ -229,6 +230,7 @@ describe(startForge, () => {
 
     assert.exists(result);
     assert.exists(enhancementResult);
+
     expect(countInventoryItem(result.inventory.items, INGREDIENT_ID)).toBe(15);
     expect(countInventoryItem(enhancementResult.inventory.items, INGREDIENT_ID)).toBe(3);
   });

@@ -51,6 +51,7 @@ describe(usePdfThumbnails, () => {
     vi.stubGlobal("IntersectionObserver", IntersectionObserverStub);
     vi.stubGlobal("ResizeObserver", ResizeObserverStub);
   });
+
   afterEach(() => {
     vi.unstubAllGlobals();
   });
@@ -89,6 +90,7 @@ describe(usePdfThumbnails, () => {
     await nextTick();
 
     expect(thumbnails.value.map(({ isCurrent }) => isCurrent.value)).toStrictEqual([false, true, false]);
+
     scope.stop();
   });
 
@@ -105,6 +107,7 @@ describe(usePdfThumbnails, () => {
     await flushPromises();
 
     expect(getViewport.mock.lastCall?.[0].rotation).toBe(QUARTER_TURN);
+
     scope.stop();
   });
 
@@ -123,6 +126,7 @@ describe(usePdfThumbnails, () => {
 
     expect(getPage).toHaveBeenCalledExactlyOnceWith(SECOND_PAGE);
     expect(render).toHaveBeenCalledTimes(1);
+
     scope.stop();
   });
 
@@ -140,6 +144,7 @@ describe(usePdfThumbnails, () => {
 
     expect(latestObserver?.root).toBe(sidebar);
     expect(latestObserver?.observed).toContain(firstCanvas);
+
     scope.stop();
   });
 });

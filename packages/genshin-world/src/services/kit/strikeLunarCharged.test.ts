@@ -132,6 +132,7 @@ describe(strikeLunarCharged, () => {
 
   test("a contributor's party reaction bonus is read with Electro, the element a Lunar-Charged deals its damage in, and the enemy it strikes", () => {
     expect.hasAssertions();
+
     const getPartyReactionBonus = vi.fn<NonNullable<Kit["getPartyReactionBonus"]>>(() => ({}));
     const member: Combatant = {
       ...createMember(TRAVELER_CHARACTER_ID, 0),
@@ -156,6 +157,7 @@ describe(strikeLunarCharged, () => {
 
   test("a passive takes effect at its ascension phase: Ifa's Rescue Essentials add 0.2% a point to the Lunar-Charged DMG the party deals, up to 150 points", () => {
     expect.hasAssertions();
+
     const ifa: Combatant = { ...createMember(IFA_CHARACTER_ID, 0), ascension: 1, kit: IFA_KIT };
     const deployed = [...members, ifa];
     const kitEffectState = castKitAction(IFA_KIT.elementalSkill, ifa);

@@ -70,6 +70,7 @@ describe(critiqueWebpage, () => {
       [StyleBreakpoint.Base]: { [StyleState.Default]: { color: TEST_GREY_VALUE } },
     });
     const document: WebpageDocument = { content: [text], root: TEST_ROOT };
+
     expect(critiqueWebpage(document, TEST_CRITIQUE_SOURCES)).toStrictEqual([
       { kind: CritiqueFindingKind.UncheckedContrast, nodeId: TEST_OTHER_ID },
     ]);

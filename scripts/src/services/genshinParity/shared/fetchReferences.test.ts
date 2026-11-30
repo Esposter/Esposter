@@ -29,6 +29,7 @@ describe(fetchReferences, () => {
     vi.spyOn(console, "error").mockReturnValue(undefined);
     vi.spyOn(console, "log").mockReturnValue(undefined);
   });
+
   afterEach(() => {
     vi.restoreAllMocks();
   });

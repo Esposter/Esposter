@@ -38,7 +38,9 @@ describe(toAbyssPeriod, () => {
 
   test("should refuse a first set with no moment rather than start the period at an empty time", () => {
     expect.hasAssertions();
+
     const momentless: ExcelTowerScheduleRow = { ...row, LHOGNLPBILP: [{ EFPMEPJHIKD: FLOOR_IDS }] };
+
     expect(() => toAbyssPeriod(momentless)).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: 1, has a first set with no floors or no start]`,
     );

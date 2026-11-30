@@ -65,6 +65,7 @@ describe(enhanceCharacterArtifact, () => {
       random,
       wallet,
     });
+
     // The fodder's base EXP is 40 and costs a Mora a point, so 250 plus 40 is 290 Mora and 290 EXP, which levels the
     // Artifact twice and no further
     expect(result.wallet[Currency.Mora]).toBe(1000 - 290);
@@ -77,6 +78,7 @@ describe(enhanceCharacterArtifact, () => {
     expect.hasAssertions();
 
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 100 };
+
     expect(() =>
       enhanceCharacterArtifact(character, ArtifactSlot.PlumeOfDeath, {
         artifactRarityDataMap,
@@ -94,6 +96,7 @@ describe(enhanceCharacterArtifact, () => {
     expect.hasAssertions();
 
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 1000 };
+
     expect(() =>
       enhanceCharacterArtifact(character, ArtifactSlot.SandsOfEon, {
         artifactRarityDataMap,

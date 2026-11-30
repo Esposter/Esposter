@@ -10,6 +10,7 @@ describe(stepAbyssArena, () => {
 
   test("the clock runs down while the chamber is fought", () => {
     expect.hasAssertions();
+
     const arena = enterArenaChamber();
 
     expect(stepAbyssArena(arena, STEP_SECONDS).challenge.secondsLeft).toBe(arena.challenge.secondsLeft - STEP_SECONDS);
@@ -17,6 +18,7 @@ describe(stepAbyssArena, () => {
 
   test("a chamber not cleared before its clock runs out fails and awards no stars", () => {
     expect.hasAssertions();
+
     const arena = enterArenaChamber();
 
     expect(stepAbyssArena(arena, arena.challenge.secondsLeft)).toStrictEqual({
@@ -28,6 +30,7 @@ describe(stepAbyssArena, () => {
 
   test("a cleared chamber's clock stops at the clear and the arena stays as it was", () => {
     expect.hasAssertions();
+
     const cleared: AbyssArena = {
       ...enterArenaChamber(),
       camp: undefined,

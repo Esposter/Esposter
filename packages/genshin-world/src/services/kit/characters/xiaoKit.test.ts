@@ -31,6 +31,7 @@ const createXiaoCombatant = (ascension: number): Combatant =>
 describe(createXiaoKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXiaoCombatant(0));
     XIAO_KIT.elementalSkill.onStart?.(context);
     const dashStrikes = stepKitTestEffectsForSeconds(0.2, context);
@@ -47,7 +48,9 @@ describe(createXiaoKitBehaviour, () => {
     const expectedMultipliers = [
       0.2754, 0.2754, 0.5694, 0.6855, 0.3766, 0.3766, 0.7154, 0.9583, 1.2109, 0.8183, 1.6363, 2.0439, 2.528, 0.5845,
     ];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
@@ -59,6 +62,7 @@ describe(createXiaoKitBehaviour, () => {
     "at Ascension %i, Bane of All Evil drains 3% of Xiao's HP each second and raises his Anemo DMG Bonus to %s",
     (ascension, tamerOfDemonsBonus) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createXiaoCombatant(ascension));
       XIAO_KIT.elementalBurst.onStart?.(context);
       // Tamer of Demons gives its last 5% at 12 seconds, and the burst stands until 57 frames past 15
@@ -74,6 +78,7 @@ describe(createXiaoKitBehaviour, () => {
 
   test("leaving the field ends Bane of All Evil with its drain and Tamer of Demons' bonus", () => {
     expect.hasAssertions();
+
     const combatant = createXiaoCombatant(1);
     const party = createParty([XIAO_CHARACTER_ID, TRAVELER_CHARACTER_ID]);
     const travelerCombatant: Combatant = { ...combatant, characterId: TRAVELER_CHARACTER_ID, kit: TRAVELER_KIT };
@@ -91,6 +96,7 @@ describe(createXiaoKitBehaviour, () => {
 
   test("a field effect continues while its character stays on the field", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createXiaoCombatant(1));
     XIAO_KIT.elementalBurst.onStart?.(context);
     stepKitTestEffectsForSeconds(1, context);
@@ -105,6 +111,7 @@ describe(createXiaoKitBehaviour, () => {
     "at Ascension %i, four dashes a second apart and one 9 seconds after the last carry %j stacks of Heaven Fall's 15%",
     (ascension, stackCounts) => {
       expect.hasAssertions();
+
       const context = createKitTestContext(createXiaoCombatant(ascension));
       const waitSeconds = [1, 1, 1, 9, 1];
       const damageBonuses = waitSeconds.flatMap((seconds) => {
@@ -124,6 +131,7 @@ describe(createXiaoKitBehaviour, () => {
 
   test("constellation 2 gives Xiao Energy Recharge while he is off the field", () => {
     expect.hasAssertions();
+
     const combatant = { ...createXiaoCombatant(0), constellationCount: 2 };
 
     expect(
@@ -142,6 +150,7 @@ describe(createXiaoKitBehaviour, () => {
 
   test("a Constellation 4 switch gives Xiao a 100% DEF Bonus while his HP is under half", () => {
     expect.hasAssertions();
+
     const combatant = { ...createXiaoCombatant(0), constellationCount: 4 };
 
     expect(XIAO_KIT.getPassiveBonuses?.(combatant, 0.4, [], [])).toStrictEqual([
@@ -151,6 +160,7 @@ describe(createXiaoKitBehaviour, () => {
 
   test("a Constellation 3 switch, or Xiao at half HP, gives no DEF Bonus", () => {
     expect.hasAssertions();
+
     const combatant = { ...createXiaoCombatant(0), constellationCount: 3 };
 
     expect([

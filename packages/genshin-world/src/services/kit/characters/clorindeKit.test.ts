@@ -57,6 +57,7 @@ const castNightVigilAction = (
 describe(createClorindeKitBehaviour, () => {
   test("constellation 6 buffs CRIT Rate and CRIT DMG for 12 seconds when hunter's vigil is used", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(CLORINDE_KIT.elementalSkill, createClorindeCombatant(6));
 
     expect(
@@ -81,6 +82,7 @@ describe(createClorindeKitBehaviour, () => {
 
   test("an inactive constellation gives no buff", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(CLORINDE_KIT.elementalSkill, createClorindeCombatant(5));
 
     expect(kitEffectState.effects.filter((effect) => effect.kind === "buff")).toHaveLength(0);
@@ -115,9 +117,11 @@ describe(createClorindeKitBehaviour, () => {
 
   test("hunter's vigil's press starts night vigil for its table's 7.5 seconds, which a swap ends", () => {
     expect.hasAssertions();
+
     const kitEffectState = castKitAction(CLORINDE_KIT.elementalSkill, createClorindeCombatant(0));
 
     const stance = findKitStance(kitEffectState.effects, CLORINDE_CHARACTER_ID);
+
     expect(stance?.isEndedOnSwap).toBe(true);
     expect(stance?.secondsRemaining).toBe(7.5);
   });
@@ -150,17 +154,20 @@ describe(createClorindeKitBehaviour, () => {
 
   test("impale the night clears the bond of life a low share carries, and heals her by the rest of its healing", () => {
     expect.hasAssertions();
+
     const party = createClorindeParty(0.5, 0.5);
 
     castNightVigilAction(party, (stance) => stance.kit.elementalSkill);
 
     const partyMember = getPartyMember(party, CLORINDE_CHARACTER_ID);
+
     expect(partyMember.bondOfLifeShare).toBe(0);
     expect(partyMember.healthShare).toBeGreaterThan(0.5);
   });
 
   test("impale the night heals her by nothing at no bond of life share", () => {
     expect.hasAssertions();
+
     const party = createClorindeParty(0, 0.5);
 
     castNightVigilAction(party, (stance) => stance.kit.elementalSkill);
@@ -170,6 +177,7 @@ describe(createClorindeKitBehaviour, () => {
 
   test("impale the night's bond of life heal restores the same share of her max HP as her Max HP buff raises it", () => {
     expect.hasAssertions();
+
     const healthBuff: KitEffect = {
       amount: 0.2,
       attribute: Attribute.HealthPercent,

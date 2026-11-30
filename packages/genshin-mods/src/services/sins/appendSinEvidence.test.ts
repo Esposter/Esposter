@@ -19,6 +19,7 @@ describe(appendSinEvidence, () => {
     const full = Object.fromEntries(
       SinNames.map((name) => [name, Array.from({ length: SIN_HISTORY_LENGTH }, () => 0)]),
     );
+
     expect(appendSinEvidence(full, answers).pride).toHaveLength(SIN_HISTORY_LENGTH);
   });
 });

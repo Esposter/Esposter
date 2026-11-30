@@ -113,6 +113,7 @@ describe(mergeGenshinSave, () => {
 
   test("unions the landmarks", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, unlockedLandmarks: [LANDMARK_ID] };
     const guest = { ...EMPTY_GENSHIN_SAVE, unlockedLandmarks: [OTHER_LANDMARK_ID, LANDMARK_ID] };
 
@@ -121,6 +122,7 @@ describe(mergeGenshinSave, () => {
 
   test("a rank reward claimed only in the guest's copy is claimed again on the account, its reward paid into the guest's bag", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, adventureRankRewardsClaimed: [2] };
     const guest = { ...EMPTY_GENSHIN_SAVE, adventureRankRewardsClaimed: [2, 3] };
 
@@ -129,6 +131,7 @@ describe(mergeGenshinSave, () => {
 
   test("a mail pinned on either copy stays pinned after a merge", () => {
     expect.hasAssertions();
+
     const mail = { deliveredAt: EARLIER_START, id: 35, isClaimed: false, isPinned: false, isRead: false };
     const account = { ...EMPTY_GENSHIN_SAVE, mails: [mail] };
     const guest = { ...EMPTY_GENSHIN_SAVE, mails: [{ ...mail, isPinned: true }] };
@@ -138,6 +141,7 @@ describe(mergeGenshinSave, () => {
 
   test("a mail pinned on neither copy stays unpinned after a merge", () => {
     expect.hasAssertions();
+
     const mail = { deliveredAt: EARLIER_START, id: 35, isClaimed: false, isPinned: false, isRead: false };
     const account = { ...EMPTY_GENSHIN_SAVE, mails: [mail] };
     const guest = { ...EMPTY_GENSHIN_SAVE, mails: [mail] };
@@ -147,6 +151,7 @@ describe(mergeGenshinSave, () => {
 
   test("unions the Archive's opened entries by section and keeps the larger defeat count of each Living Being", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       archive: {
@@ -178,6 +183,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps a tip shown on either copy shown after the merge, and a tip either copy has shown is no longer waiting", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, tips: { queued: [1003], shown: [1001] } };
     const guest = { ...EMPTY_GENSHIN_SAVE, tips: { queued: [1004, 1001], shown: [1002, 1001] } };
 
@@ -186,6 +192,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's settled Seelies and solved puzzles, and not one only the guest settled", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, puzzles: { settledSeelieIds: [SEELIE_ID], solvedPuzzleIds: [PUZZLE_ID] } };
     const guest = {
       ...EMPTY_GENSHIN_SAVE,
@@ -200,6 +207,7 @@ describe(mergeGenshinSave, () => {
 
   test("unions the cleared camps of both copies, each camp once", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, clearedCamps: [CLEARED_CAMP] };
     const guest = { ...EMPTY_GENSHIN_SAVE, clearedCamps: [CLEARED_CAMP, OTHER_CLEARED_CAMP] };
 
@@ -208,6 +216,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the domains the account cleared, and not a domain only the guest cleared", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, clearedDomains: ["1"] };
     const guest = { ...EMPTY_GENSHIN_SAVE, clearedDomains: ["2"] };
 
@@ -216,6 +225,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the character trial stages the account claimed, and not a stage only the guest claimed", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       characterTrials: { claimedStageIds: [TRIAL_STAGE_ID, OTHER_TRIAL_STAGE_ID] },
@@ -232,6 +242,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's opened chests over the guest's", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, openedChests: [CHEST_ID] };
     const guest = { ...EMPTY_GENSHIN_SAVE, openedChests: [OTHER_CHEST_ID] };
 
@@ -240,6 +251,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's placements over the guest's", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, homePlacements: [PLACEMENT] };
     const guest = { ...EMPTY_GENSHIN_SAVE, homePlacements: [OTHER_PLACEMENT] };
 
@@ -249,6 +261,7 @@ describe(mergeGenshinSave, () => {
   // The bag is the account's, so the quick swap slots it holds are the account's too
   test("a merge keeps the account's quick swap slots", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       inventory: { ...EMPTY_GENSHIN_SAVE.inventory, quickSwapItemIds: [QUICK_SWAP_ITEM_ID] },
@@ -263,6 +276,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's quest progress, and not a step or a quest only the guest holds", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, quests: { [QUEST_ID]: { objectiveCounts: [1, 0], stepIndex: 1 } } };
     const guest = {
       ...EMPTY_GENSHIN_SAVE,
@@ -279,6 +293,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's wallet, taking the larger refill count of the same day", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       wallet: {
@@ -301,6 +316,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's refill count on another day", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       wallet: {
@@ -323,6 +339,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the larger count of an achievement and the earlier moment it was finished", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       achievements: { [ACHIEVEMENT_ID]: { count: ACCOUNT_COUNT, finishedAt: LATER_FINISHED_AT } },
@@ -339,6 +356,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps an achievement only one copy holds", () => {
     expect.hasAssertions();
+
     const guest = { ...EMPTY_GENSHIN_SAVE, achievements: { [ACHIEVEMENT_ID]: { count: GUEST_COUNT } } };
 
     expect(mergeGenshinSave(EMPTY_GENSHIN_SAVE, guest).achievements).toStrictEqual({
@@ -348,6 +366,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the larger Adventure EXP and each character's larger Companionship EXP", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       adventureExp: ACCOUNT_EXP,
@@ -363,6 +382,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the larger card game EXP", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, cardGameExp: ACCOUNT_EXP };
     const guest = { ...EMPTY_GENSHIN_SAVE, cardGameExp: GUEST_EXP };
 
@@ -371,6 +391,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the games the account rewarded, and not a game only the guest rewarded", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, cardGameRewardedGameIds: [1103, 1105] };
     const guest = { ...EMPTY_GENSHIN_SAVE, cardGameRewardedGameIds: [1021, 1103] };
 
@@ -379,6 +400,7 @@ describe(mergeGenshinSave, () => {
 
   test("unions the learned recipes and keeps the account's crafted counts, and not a count only the guest made", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       crafting: { craftedCounts: { [RECIPE_ID]: ACCOUNT_COUNT }, learnedRecipeIds: [RECIPE_ID] },
@@ -399,6 +421,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the further Reputation by its level, then its EXP", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, reputation: { exp: GUEST_EXP, level: ACCOUNT_LEVEL } };
     const guest = { ...EMPTY_GENSHIN_SAVE, reputation: { exp: ACCOUNT_EXP, level: GUEST_LEVEL } };
 
@@ -407,6 +430,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's bounty hunt over the guest's, and the guest's where the account holds none", () => {
     expect.hasAssertions();
+
     const accountHunt: ReputationBountyHunt = {
       bountyId: 1,
       isTargetDefeated: false,
@@ -430,6 +454,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's bounty claims, and not a claim only the guest made", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, reputationBountyClaimedAts: claimedAts.slice(0, 1) };
     const guest = { ...EMPTY_GENSHIN_SAVE, reputationBountyClaimedAts: claimedAts.slice(1) };
 
@@ -438,6 +463,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's request claims, apart from the bounty claims", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, reputationRequestClaimedAts: claimedAts.slice(0, 1) };
     const guest = { ...EMPTY_GENSHIN_SAVE, reputationRequestClaimedAts: claimedAts.slice(1) };
     const merged = mergeGenshinSave(account, guest);
@@ -448,6 +474,7 @@ describe(mergeGenshinSave, () => {
 
   test("the copy further on is kept when both saves hold a character", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       characters: [characterSave({ copyCount: ACCOUNT_CHARACTER_COPY_COUNT, level: ACCOUNT_CHARACTER_LEVEL })],
@@ -464,6 +491,7 @@ describe(mergeGenshinSave, () => {
 
   test("equal levels are settled by constellations", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       characters: [characterSave({ constellationCount: ACCOUNT_CONSTELLATION_COUNT, level: GUEST_CHARACTER_LEVEL })],
@@ -480,6 +508,7 @@ describe(mergeGenshinSave, () => {
 
   test("a character only the guest holds is kept", () => {
     expect.hasAssertions();
+
     const guestCharacter = characterSave({ id: OTHER_CHARACTER_ID });
     const account = { ...EMPTY_GENSHIN_SAVE, characters: [] };
     const guest = { ...EMPTY_GENSHIN_SAVE, characters: [guestCharacter] };
@@ -489,6 +518,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's Traveler name", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, travelerName: ACCOUNT_TRAVELER_NAME };
     const guest = { ...EMPTY_GENSHIN_SAVE, travelerName: GUEST_TRAVELER_NAME };
 
@@ -497,6 +527,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the guest's Traveler name while the account has chosen none", () => {
     expect.hasAssertions();
+
     const guest = { ...EMPTY_GENSHIN_SAVE, travelerName: GUEST_TRAVELER_NAME };
 
     expect(mergeGenshinSave(EMPTY_GENSHIN_SAVE, guest).travelerName).toBe(GUEST_TRAVELER_NAME);
@@ -504,6 +535,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's equipped namecard over the guest's", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, namecardItemId: 210_901 };
     const guest = { ...EMPTY_GENSHIN_SAVE, namecardItemId: 210_902 };
 
@@ -512,6 +544,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the guest's equipped namecard while the account has equipped none", () => {
     expect.hasAssertions();
+
     const guest = { ...EMPTY_GENSHIN_SAVE, namecardItemId: 210_902 };
 
     expect(mergeGenshinSave(EMPTY_GENSHIN_SAVE, guest).namecardItemId).toBe(210_902);
@@ -519,6 +552,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's commissions of the day when the account dealt them later", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       commissionDay: { ...EMPTY_GENSHIN_SAVE.commissionDay, dealtAt: LATER_DEALT_AT },
@@ -533,6 +567,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the guest's commissions of the day when the guest dealt them later", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       commissionDay: { ...EMPTY_GENSHIN_SAVE.commissionDay, dealtAt: EARLIER_DEALT_AT },
@@ -547,6 +582,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's investigation day, and not a later game day only the guest counted", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, investigationDay: { count: 6, dayKey: EARLIER_DAY_KEY } };
     const guest = { ...EMPTY_GENSHIN_SAVE, investigationDay: { count: 2, dayKey: NEXT_GAME_DAY_KEY } };
 
@@ -555,6 +591,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the Encounter Points earned on the later daily reset", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: "1970-01-01T00:00:00Z", halfPoints: 6 } };
     const guest = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: "1970-01-02T00:00:00Z", halfPoints: 2 } };
 
@@ -563,6 +600,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the larger count of Encounter Points when both copies earned them on the same daily reset", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: "1970-01-01T00:00:00Z", halfPoints: 2 } };
     const guest = { ...EMPTY_GENSHIN_SAVE, encounterPoints: { earnedOn: "1970-01-01T00:00:00Z", halfPoints: 6 } };
 
@@ -571,6 +609,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's Frostbearing Tree progress, and not the further one only the guest holds", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       offerings: { frostbearingTree: { heldCounts: { 1: 4 }, level: ACCOUNT_LEVEL } },
@@ -587,6 +626,7 @@ describe(mergeGenshinSave, () => {
 
   test("a mail delivered again is kept beside the copy the account holds, with the account's own flags", () => {
     expect.hasAssertions();
+
     const MAIL_ID = 1;
     const account = {
       ...EMPTY_GENSHIN_SAVE,
@@ -605,6 +645,7 @@ describe(mergeGenshinSave, () => {
 
   test("a mail is kept once per delivery, and read on either copy stays so, while a claim only the guest made is not kept", () => {
     expect.hasAssertions();
+
     const MAIL_ID = 1;
     const OTHER_MAIL_ID = 2;
     const account = {
@@ -627,6 +668,7 @@ describe(mergeGenshinSave, () => {
 
   test("a mail only the guest holds merges unclaimed, its reward paid into the guest's bag", () => {
     expect.hasAssertions();
+
     const MAIL_ID = 1;
     const account = { ...EMPTY_GENSHIN_SAVE, mails: [] };
     const guest = {
@@ -641,6 +683,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's found Oculi, and not one only the guest found, since the bag paid for each", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, statues: { foundOculusIds: [OCULUS_ID, SHARED_OCULUS_ID], regions: {} } };
     const guest = {
       ...EMPTY_GENSHIN_SAVE,
@@ -655,6 +698,7 @@ describe(mergeGenshinSave, () => {
 
   test("a region only the guest holds is not kept, since the account's bag paid for none of its Oculi", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, statues: { foundOculusIds: [], regions: {} } };
     const guest = {
       ...EMPTY_GENSHIN_SAVE,
@@ -666,6 +710,7 @@ describe(mergeGenshinSave, () => {
 
   test("a region both saves hold is the account's, though the guest's is further on", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       statues: {
@@ -685,6 +730,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's wish pity and wish history, and not a draw only the guest made", () => {
     expect.hasAssertions();
+
     const accountDraw = { bannerKind: WISH_KIND, itemId: 1, time: EARLIER_START };
     const account = {
       ...EMPTY_GENSHIN_SAVE,
@@ -707,6 +753,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's dish proficiency, and not a higher one only the guest reached", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       cooking: { ...EMPTY_GENSHIN_SAVE.cooking, proficiencies: { [COOKING_DISH_ID]: 3 } },
@@ -721,6 +768,7 @@ describe(mergeGenshinSave, () => {
 
   test("the learned dishes of both copies union", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       cooking: { ...EMPTY_GENSHIN_SAVE.cooking, learnedRecipeIds: [COOKING_DISH_ID] },
@@ -738,6 +786,7 @@ describe(mergeGenshinSave, () => {
 
   test("the learned forge recipes of both copies union", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, forging: { learnedRecipeIds: [FORGE_RECIPE_ID] } };
     const guest = { ...EMPTY_GENSHIN_SAVE, forging: { learnedRecipeIds: [OTHER_FORGE_RECIPE_ID] } };
 
@@ -748,6 +797,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's processing queues over the guest's, whichever copy started later", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       cooking: {
@@ -774,6 +824,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's shop purchases, and not a good only the guest bought", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       shopPurchases: [{ count: 1, goodsId: SHOP_GOODS_ID, lastPurchasedAt: EARLIER_PURCHASE }],
@@ -793,6 +844,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the account's enemy respawns, and not a defeat only the guest made", () => {
     expect.hasAssertions();
+
     const EARLIER_RESPAWN = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 4 }).toString();
     const LATER_RESPAWN = Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 28 }).toString();
     const account = {
@@ -816,6 +868,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps each chamber cleared if either save cleared it, its most stars, and the rewards the account claimed", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       spiralAbyss: { corridor: { chambers: { "1": { isCleared: true, stars: 1 } }, claimedRewardIds: [101] } },
@@ -840,6 +893,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps a Moon Spire period only one save holds as it is", () => {
     expect.hasAssertions();
+
     const account = {
       ...EMPTY_GENSHIN_SAVE,
       spiralAbyss: { "124": { chambers: { "9": { isCleared: true, stars: 3 } }, claimedRewardIds: [201] } },
@@ -850,6 +904,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the Long-Term Encounter Points of the later major version", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, longTermEncounterPoints: { halfPoints: 6, majorVersion: 5 } };
     const guest = { ...EMPTY_GENSHIN_SAVE, longTermEncounterPoints: { halfPoints: 2, majorVersion: 6 } };
 
@@ -858,6 +913,7 @@ describe(mergeGenshinSave, () => {
 
   test("keeps the larger count of Long-Term Encounter Points within one major version", () => {
     expect.hasAssertions();
+
     const account = { ...EMPTY_GENSHIN_SAVE, longTermEncounterPoints: { halfPoints: 2, majorVersion: 6 } };
     const guest = { ...EMPTY_GENSHIN_SAVE, longTermEncounterPoints: { halfPoints: 6, majorVersion: 6 } };
 

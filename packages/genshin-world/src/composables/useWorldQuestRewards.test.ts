@@ -49,6 +49,7 @@ describe(useWorldQuestRewards, () => {
 
   test("finishing a quest grants its rewards", () => {
     expect.hasAssertions();
+
     const worldSessionStore = startTestWorldSession(
       { materialDataMap: new Map([[ITEM_ID, MATERIAL_DATA]]), nameText: { "1": "Made-up Ore" } },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
@@ -62,6 +63,7 @@ describe(useWorldQuestRewards, () => {
     const gainAdventureExp = vi.spyOn(worldAdventureRankStore, "gainWorldAdventureExp").mockImplementation(() => {});
     useWorldQuestRewards({ characterExpToNext, getMaxLevel: () => MAX_LEVEL });
     events.emit("finishQuest", QUEST, PROGRESS, PROGRESS);
+
     expect(wallet.value[Currency.Mora]).toBe(EMPTY_WALLET[Currency.Mora] + 2);
     expect(inventory.value.items.map(({ definition, quantity }) => ({ id: definition.id, quantity }))).toStrictEqual([
       { id: ITEM_ID, quantity: 3 },

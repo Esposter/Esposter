@@ -34,6 +34,7 @@ const castEffects = (constellationCount: number): KitEffect[] => {
 describe(createLanYanKitBehaviour, () => {
   test("reads each talent multiplier from her proud skill groups, to four decimal places", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...LAN_YAN_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...LAN_YAN_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),

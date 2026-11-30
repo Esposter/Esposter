@@ -13,6 +13,7 @@ import { SurveyMatrixCellType } from "vue-survey-engine-headless";
 describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
   test("owner adds, renames and removes a matrix column", async () => {
     expect.hasAssertions();
+
     const wrapper = await mountSuspended(ResourceSurveyCreatorMatrixColumnsEditor, {
       props: { label: "Columns", modelValue: [] },
     });
@@ -34,6 +35,7 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
 
   test("removing a row asks first, and removes it once confirmed", async () => {
     expect.hasAssertions();
+
     const often = {
       cellType: SurveyMatrixCellType.Text,
       choices: [],
@@ -64,6 +66,7 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
 
   test("declining leaves the row", async () => {
     expect.hasAssertions();
+
     const often = {
       cellType: SurveyMatrixCellType.Text,
       choices: [],
@@ -89,6 +92,7 @@ describe("resourceSurveyCreatorMatrixColumnsEditor", () => {
 
   test("a dynamic matrix column's cell type is set, and a choice cell takes its own choices", async () => {
     expect.hasAssertions();
+
     const wrapper = await mountSuspended(ResourceSurveyCreatorMatrixColumnsEditor, {
       props: {
         label: "Columns",

@@ -46,9 +46,11 @@ describe(createCaptureResult, () => {
 
     // On this roll full health only near-misses, while a monster at no health has a success rate of 0.7
     vi.mocked(createRandomNumber).mockReturnValueOnce(0.55);
+
     expect(createCaptureResult(getMonster())).toBe(CaptureResult.NearMiss);
 
     vi.mocked(createRandomNumber).mockReturnValueOnce(0.55);
+
     expect(createCaptureResult(getMonster(0))).toBe(CaptureResult.Success);
   });
 });

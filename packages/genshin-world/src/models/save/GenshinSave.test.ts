@@ -66,6 +66,7 @@ describe("genshinSaveSchema", () => {
   // Number at its largest and each instant at its longest, is under it and passes the refine
   test("accepts a save at every cap, each number and instant at its longest", () => {
     expect.hasAssertions();
+
     const maxNumber = Number.MAX_SAFE_INTEGER;
     const maxInstant = epoch.add({ nanoseconds: 999_999_999 }).toString();
     // A bag of artifacts at its cap, each at its longest, since an artifact is the longest entry the bag holds
@@ -364,6 +365,7 @@ describe("genshinSaveSchema", () => {
   // A save holding more characters than the limit is refused, so none of them is read
   test("a save past the character limit is refused", () => {
     expect.hasAssertions();
+
     const save = {
       ...EMPTY_GENSHIN_SAVE,
       // A character held at its least: level one, one copy, and nothing worn or wielded beyond its own weapon
@@ -390,6 +392,7 @@ describe("genshinSaveSchema", () => {
   // A save holding more settled Seelies than the limit is refused, as every id slice is bounded
   test("a save past the settled Seelie limit is refused", () => {
     expect.hasAssertions();
+
     const save = {
       ...EMPTY_GENSHIN_SAVE,
       puzzles: {
@@ -404,6 +407,7 @@ describe("genshinSaveSchema", () => {
   // A save whose bag holds a fifth quick swap slot is refused, as the quick swap holds up to four gadgets
   test("a save with a fifth quick swap slot is refused", () => {
     expect.hasAssertions();
+
     const save = {
       ...EMPTY_GENSHIN_SAVE,
       inventory: {
@@ -418,6 +422,7 @@ describe("genshinSaveSchema", () => {
   // A save from before the mail list has no list, and is refused rather than read as an empty mailbox
   test("a save without its mails is refused", () => {
     expect.hasAssertions();
+
     const save = { ...EMPTY_GENSHIN_SAVE, mails: undefined };
 
     expect(genshinSaveSchema.safeParse(save).success).toBe(false);
@@ -425,6 +430,7 @@ describe("genshinSaveSchema", () => {
 
   test("a save past the mail limit is refused", () => {
     expect.hasAssertions();
+
     const save = {
       ...EMPTY_GENSHIN_SAVE,
       mails: Array.from({ length: MAX_STORED_MAIL_COUNT + 1 }, (_value, index) => ({ ...baseMail, id: index + 1 })),
@@ -437,6 +443,7 @@ describe("genshinSaveSchema", () => {
   // Held
   test("a mail held on two deliveries is kept", () => {
     expect.hasAssertions();
+
     const mail = { ...baseMail, isClaimed: true, isRead: true };
     const save = { ...EMPTY_GENSHIN_SAVE, mails: [mail, { ...baseMail, deliveredAt: new Date(1).toISOString() }] };
 
@@ -446,6 +453,7 @@ describe("genshinSaveSchema", () => {
   // A mail held twice on the same delivery is refused, since one delivery is one held mail
   test("a mail held twice on the same delivery is refused", () => {
     expect.hasAssertions();
+
     const save = { ...EMPTY_GENSHIN_SAVE, mails: [baseMail, { ...baseMail, isRead: true }] };
 
     expect(genshinSaveSchema.safeParse(save).success).toBe(false);
@@ -454,6 +462,7 @@ describe("genshinSaveSchema", () => {
   // A save whose bag has no quick swap slots is refused: the field is required, so no save is read without it
   test("a save without quick swap slots is refused", () => {
     expect.hasAssertions();
+
     const save = { ...EMPTY_GENSHIN_SAVE, inventory: { items: [], nextId: 0 } };
 
     expect(genshinSaveSchema.safeParse(save).success).toBe(false);
@@ -463,6 +472,7 @@ describe("genshinSaveSchema", () => {
   // Stays bounded
   test("a save past the placement limit is refused", () => {
     expect.hasAssertions();
+
     const save = {
       ...EMPTY_GENSHIN_SAVE,
       homePlacements: Array.from({ length: MAX_HOME_PLACEMENT_COUNT + 1 }, () => ({
@@ -479,6 +489,7 @@ describe("genshinSaveSchema", () => {
 
   test("the save keeps the learned dishes, the proficiencies and the processing queues", () => {
     expect.hasAssertions();
+
     const cooking = {
       learnedRecipeIds: [1, 2],
       processingJobs: { 3: { count: 2, startedAt: epoch.toString() } },
@@ -492,6 +503,7 @@ describe("genshinSaveSchema", () => {
   // Next write
   test("refuses an id key that is not its number's own decimal", () => {
     expect.hasAssertions();
+
     const save = {
       ...EMPTY_GENSHIN_SAVE,
       crafting: { ...EMPTY_GENSHIN_SAVE.crafting, craftedCounts: { "01": 1, "1": 1 } },
@@ -508,6 +520,7 @@ describe("genshinSaveSchema", () => {
   // A slice a save predates is refused rather than defaulted: a stored save is backfilled to the shape
   test("refuses a save written before the slices were added", () => {
     expect.hasAssertions();
+
     const predatingSave = {
       quests: EMPTY_GENSHIN_SAVE.quests,
       unlockedLandmarks: EMPTY_GENSHIN_SAVE.unlockedLandmarks,
@@ -536,6 +549,7 @@ describe("genshinSaveSchema", () => {
 
   test("refuses a save with no Mora", () => {
     expect.hasAssertions();
+
     const { [Currency.Mora]: _mora, ...currencies } = EMPTY_GENSHIN_SAVE.wallet.currencies;
 
     expect(

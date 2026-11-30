@@ -215,6 +215,7 @@ describe(saveResourceContent, () => {
     await expect(
       readSnapshotVersionContent(mockContext.db, resource, { snapshotChannel: SnapshotChannel.Revisions, version: 1 }),
     ).resolves.toStrictEqual(contentSchema.parse(jsonDateParse(JSON.stringify(content))));
+
     const snapshotVersions = await readSnapshotHistory(mockContext.db, resource.id, SnapshotChannel.Revisions);
     const snapshotVersion = takeOne(snapshotVersions);
 
@@ -628,6 +629,7 @@ describe(saveResourceContent, () => {
       columns: { contentVersion: true },
       where: { id: { eq: resource.id } },
     });
+
     expect(binnedResource).toStrictEqual({ contentVersion: resource.contentVersion });
   });
 });

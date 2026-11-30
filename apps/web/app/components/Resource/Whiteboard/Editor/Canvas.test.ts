@@ -28,6 +28,7 @@ const dropFiles = (target: EventTarget, files: File[], clientX: number, clientY:
 describe("resourceWhiteboardEditorCanvas", () => {
   test("a dropped image is stored as a file asset and placed at the drop point", async () => {
     expect.hasAssertions();
+
     const imageFile = new File(["a"], "a.png", { type: MimeType.Png });
     const fileId = await getSha256Hex(new Uint8Array(await imageFile.arrayBuffer()));
     // The drop hashes the file before it uploads it.
@@ -47,6 +48,7 @@ describe("resourceWhiteboardEditorCanvas", () => {
     const whiteboardStore = useWhiteboardStore();
     const { whiteboard } = storeToRefs(whiteboardStore);
     const [image] = whiteboard.value.elements;
+
     expect(uploadResourceFileMock).toHaveBeenCalledExactlyOnceWith(imageFile, fileId);
     expect(image).toHaveProperty("fileId", fileId);
     expect(image).toHaveProperty("x", 300 - WHITEBOARD_IMAGE_SIZE.width / 2);
@@ -55,6 +57,7 @@ describe("resourceWhiteboardEditorCanvas", () => {
 
   test("a dropped file that is not an image places nothing", async () => {
     expect.hasAssertions();
+
     const textFile = new File(["a"], "a.txt", { type: MimeType.PlainText });
     const wrapper = await mountSuspended(ResourceWhiteboardEditorCanvas);
 
@@ -63,12 +66,14 @@ describe("resourceWhiteboardEditorCanvas", () => {
 
     const whiteboardStore = useWhiteboardStore();
     const { whiteboard } = storeToRefs(whiteboardStore);
+
     expect(uploadResourceFileMock).not.toHaveBeenCalled();
     expect(whiteboard.value.elements).toStrictEqual([]);
   });
 
   test("a drop that carries no file is left to its target", async () => {
     expect.hasAssertions();
+
     const wrapper = await mountSuspended(ResourceWhiteboardEditorCanvas);
     const event = new MouseEvent("drop", { bubbles: true, cancelable: true });
     Object.defineProperty(event, "dataTransfer", { value: { files: [] } });

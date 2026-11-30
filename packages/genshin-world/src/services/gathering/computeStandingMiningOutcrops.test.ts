@@ -34,6 +34,7 @@ describe(computeStandingMiningOutcrops, () => {
 
   test("a mined outcrop is gone for the day", () => {
     expect.hasAssertions();
+
     const minedAt = new Map([["a", drawDay1.add({ hours: 6 })]]);
     const now = drawDay1.add({ hours: 11 });
 
@@ -47,6 +48,7 @@ describe(computeStandingMiningOutcrops, () => {
 
   test("a mined outcrop stands again at its 06:00 respawn, which the next day's draw comes with", () => {
     expect.hasAssertions();
+
     const minedAt = new Map([["a", drawDay1.add({ hours: 6 })]]);
 
     expect(

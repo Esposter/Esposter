@@ -8,6 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(toSpiralAbyssSave, () => {
   test("each cycle's progress reads back, through the save schema, as it was written", () => {
     expect.hasAssertions();
+
     const progressMap = new Map<string, AbyssProgress>([
       ["124", { chamberIdProgressMap: new Map(), claimedRewardIds: new Set() }],
       [

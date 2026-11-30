@@ -21,6 +21,7 @@ describe(useWorldFrame, () => {
     stepFrame({ delta: FRAME_SECONDS, elapsed: 0 });
 
     const challengeStep = { deltaMilliseconds: 500, isPartyDown: false, isPlaying: true };
+
     expect(stepAbyss).toHaveBeenCalledExactlyOnceWith(challengeStep);
     expect(stepDomainChallenge).toHaveBeenCalledExactlyOnceWith(challengeStep);
     expect(stepTrial).toHaveBeenCalledExactlyOnceWith(challengeStep);

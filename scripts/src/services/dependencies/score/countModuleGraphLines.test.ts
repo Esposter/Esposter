@@ -29,6 +29,7 @@ describe(countModuleGraphLines, () => {
     writeFileSync(join(directory, "index.d.ts"), "export declare const d: number;\n");
     writeFileSync(join(directory, "index.cjs"), 'require("./a.js");\n');
   });
+
   afterEach(() => {
     rmSync(directory, { force: true, recursive: true });
   });

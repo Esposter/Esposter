@@ -21,9 +21,13 @@ describe(QuestScreen, () => {
     const getSelectedTabIndex = () => [...tabs].findIndex((tab) => tab.getAttribute("aria-selected") === "true");
 
     expect(getSelectedTabIndex()).toBe(0);
+
     await pressNext(1);
+
     expect(getSelectedTabIndex()).toBe(1);
+
     await pressNext(10);
+
     expect(getSelectedTabIndex()).toBe(tabs.length - 1);
   });
 

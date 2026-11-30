@@ -23,6 +23,7 @@ describe(strikeKitWildlife, () => {
     const whitePigeon = createWhitePigeon(-2);
     const placeWildlifeDrops = createPlaceWildlifeDrops();
     strikeKitWildlife(AREA, BODY, [whitePigeon], placeWildlifeDrops);
+
     expect(whitePigeon.state).toBe(WildlifeState.Struck);
     expect(placeWildlifeDrops).toHaveBeenCalledExactlyOnceWith(whitePigeon, [{ count: 1, itemId: 100_064 }]);
   });
@@ -33,6 +34,7 @@ describe(strikeKitWildlife, () => {
     const whitePigeon = createWhitePigeon(2);
     const placeWildlifeDrops = createPlaceWildlifeDrops();
     strikeKitWildlife(AREA, BODY, [whitePigeon], placeWildlifeDrops);
+
     expect(whitePigeon.state).toBe(WildlifeState.Idle);
     expect(placeWildlifeDrops).not.toHaveBeenCalled();
   });
@@ -44,6 +46,7 @@ describe(strikeKitWildlife, () => {
     const struckPigeon = createWildlife({ id: "struck", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: -1 } });
     struckPigeon.state = WildlifeState.Struck;
     const placeWildlifeDrops = createPlaceWildlifeDrops();
+
     expect(strikeKitWildlife(AREA, BODY, [whitePigeon, struckPigeon], placeWildlifeDrops)).toStrictEqual([whitePigeon]);
   });
 });

@@ -99,6 +99,7 @@ describe("springSpiritSummoning", () => {
     const context = { duel, sideIndex: 0 };
 
     expect(springSpiritSummoning.getDamage?.(context)).toStrictEqual({ damageType: Element.Cryo, value: 2 });
+
     springSpiritSummoning.afterDamage?.(context);
 
     expect(takeOne(duel.sides, 0).onstages).toStrictEqual([createGcgZoneCard(ICY_QUILL_ID, icyQuill)]);
@@ -229,6 +230,7 @@ describe("divineMaidensDeliverance", () => {
     const context = { duel, sideIndex: 0 };
 
     expect(divineMaidensDeliverance.getDamage?.(context)).toStrictEqual({ damageType: Element.Cryo, value: 1 });
+
     divineMaidensDeliverance.afterDamage?.(context);
 
     expect(takeOne(duel.sides, 0).summons).toStrictEqual([createGcgZoneCard(TALISMAN_SPIRIT_ID, talismanSpirit)]);
@@ -338,6 +340,7 @@ describe("baneOfAllEvil", () => {
     const context = { duel, sideIndex: 0 };
 
     expect(baneOfAllEvil.getDamage?.(context)).toStrictEqual({ damageType: Element.Anemo, value: 4 });
+
     baneOfAllEvil.afterDamage?.(context);
 
     expect(xiao.statuses).toStrictEqual([createGcgZoneCard(YAKSHAS_MASK_ID, yakshasMask)]);
@@ -426,9 +429,11 @@ describe("yaksha's Mask's switch clause", () => {
     const duel = createSwitchDuel();
 
     expect(switchGcgCharacter(duel, 0, 1, [])).toBe(GcgActionResult.Done);
+
     duel.actingSideIndex = 0;
 
     expect(switchGcgCharacter(duel, 0, 0, [0])).toBe(GcgActionResult.Done);
+
     duel.actingSideIndex = 0;
 
     expect(switchGcgCharacter(duel, 0, 1, [])).toBe(GcgActionResult.Unpayable);
@@ -478,9 +483,11 @@ describe("conquerorOfEvilGuardianYaksha", () => {
     const reduction = { count: 1, element: Element.Anemo };
 
     expect(conquerorOfEvilGuardianYaksha.reduceCost?.(context, subject, zoneCard)).toStrictEqual(reduction);
+
     conquerorOfEvilGuardianYaksha.onCostPaid?.(context, subject, zoneCard);
 
     expect(conquerorOfEvilGuardianYaksha.reduceCost?.(context, subject, zoneCard)).toStrictEqual(reduction);
+
     conquerorOfEvilGuardianYaksha.onCostPaid?.(context, subject, zoneCard);
 
     expect(conquerorOfEvilGuardianYaksha.reduceCost?.(context, subject, zoneCard)).toBeUndefined();
@@ -586,6 +593,7 @@ describe("vermillionHereafter", () => {
     const subject = { costs: [], element: Element.Cryo, skill: KABUKI };
 
     expect(vermillionHereafter.reduceCost?.(context, subject, zoneCard)).toStrictEqual({ count: 1 });
+
     vermillionHereafter.onCostPaid?.(context, subject, zoneCard);
 
     expect(vermillionHereafter.reduceCost?.(context, subject, zoneCard)).toBeUndefined();
@@ -646,6 +654,7 @@ describe("stoneAndContracts", () => {
     stoneAndContracts.play?.({ duel, sideIndex: 0 }, undefined);
 
     expect(side.onstages).toStrictEqual([createGcgZoneCard(STONE_AND_CONTRACTS_ID, stoneAndContracts)]);
+
     runGcgActionPhase(duel);
 
     expect(side.dice).toStrictEqual([GcgDieFace.Omni, GcgDieFace.Omni, GcgDieFace.Omni]);
@@ -709,6 +718,7 @@ describe("liuSu", () => {
     switchGcgActiveCharacter(duel, 0, 1);
 
     expect(side.characters.map(({ energy }) => energy)).toStrictEqual([0, 1]);
+
     switchGcgActiveCharacter(duel, 0, 0);
 
     expect(side.characters.map(({ energy }) => energy)).toStrictEqual([0, 1]);
@@ -749,6 +759,7 @@ describe("dunyarzad", () => {
     const companionSubject = { card: createCompanion(LIU_SU_ID), costs: [], element: Element.Cryo };
 
     expect(dunyarzad.reduceCost?.(context, companionSubject, zoneCard)).toStrictEqual({ count: 1 });
+
     dunyarzad.onCostPaid?.(context, companionSubject, zoneCard);
 
     expect(dunyarzad.reduceCost?.(context, companionSubject, zoneCard)).toBeUndefined();
@@ -842,6 +853,7 @@ describe("rana", () => {
     runGcgSkillUse({ duel, sideIndex: 0 }, HYOUKA);
 
     expect(side.dice).toStrictEqual([Element.Anemo]);
+
     runGcgSkillUse({ duel, sideIndex: 0 }, HYOUKA);
 
     expect(side.dice).toStrictEqual([Element.Anemo]);
@@ -882,6 +894,7 @@ describe("rana", () => {
     runGcgSkillUse({ duel, sideIndex: 0 }, KABUKI);
 
     expect(side.dice).toStrictEqual([]);
+
     duel.actingSideIndex = 1;
     runGcgSkillUse({ duel, sideIndex: 1 }, HYOUKA);
 

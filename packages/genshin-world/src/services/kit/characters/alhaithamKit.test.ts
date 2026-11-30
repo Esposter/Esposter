@@ -91,6 +91,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("reads his strikes', charged attack's and plunges' multipliers from his proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...ALHAITHAM_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...ALHAITHAM_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -98,6 +99,7 @@ describe(createAlhaithamKitBehaviour, () => {
       takeOne(ALHAITHAM_KIT.lowPlunge.hits).talentMultiplier,
       takeOne(ALHAITHAM_KIT.highPlunge.hits).talentMultiplier,
     ];
+
     expect(multipliers).toStrictEqual([
       0.495257, 0.507495, 0.341785, 0.341785, 0.667678, 0.838509, 0.55255, 0.55255, 0.639324, 1.278377, 1.596762,
     ]);
@@ -120,6 +122,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("the tap makes two Mirrors when he holds none, 15 frames after the cast, with the Dendro infusion they carry", () => {
     expect.hasAssertions();
+
     const combatant = createAlhaithamCombatant();
     const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
     const before = readMirrors(kitEffectState);
@@ -134,7 +137,9 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("the hold is taken from half a second, and it strikes at 28 frames", () => {
     expect.hasAssertions();
+
     const [hold] = ALHAITHAM_KIT.elementalSkillHolds ?? [];
+
     expect({
       hitmarkFrames: Math.round(takeOne(hold?.action.hits ?? []).hitmarkSeconds * 60),
       minimumHeldSeconds: hold?.minimumHeldSeconds,
@@ -143,6 +148,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("a Projection Attack strikes once per Mirror from its normal attack, then waits 1.6 seconds", () => {
     expect.hasAssertions();
+
     const combatant = createAlhaithamCombatant();
     const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
@@ -160,6 +166,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("an active constellation's switch changes its character's kit", () => {
     expect.hasAssertions();
+
     const combatant = createAlhaithamCombatant(0, 1);
     const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
@@ -187,6 +194,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
+
     const combatant = createAlhaithamCombatant(0, 0);
     const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
@@ -205,6 +213,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("his burst strikes four hits plus two per Mirror, then makes the Mirrors it did not use after 184 frames", () => {
     expect.hasAssertions();
+
     const combatant = createAlhaithamCombatant();
     const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
@@ -224,6 +233,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("leaving the field clears his Mirrors and their Dendro infusion", () => {
     expect.hasAssertions();
+
     const combatant = createAlhaithamCombatant();
     const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
@@ -257,6 +267,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("the Ascension 4 passive, Mysteries Laid Bare, takes effect at its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = createAlhaithamCombatant(4);
 
     expect(
@@ -266,6 +277,7 @@ describe(createAlhaithamKitBehaviour, () => {
 
   test("the Ascension 4 passive, Mysteries Laid Bare, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
+
     const combatant = createAlhaithamCombatant(3);
 
     expect(

@@ -13,8 +13,10 @@ describe(enhanceWeapon, () => {
 
   test("levels up past each requirement and carries the rest", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 50, id: 1, level: 1, refinement: 1 };
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 100 };
+
     expect(
       enhanceWeapon(weapon, UPGRADABLE_WEAPON_DATA, REQUIRED_EXPS_MAP, wallet, {
         enhancementOres,
@@ -30,12 +32,14 @@ describe(enhanceWeapon, () => {
 
   test("takes a fodder's base as paid EXP and the share of its own levelling as free", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 };
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 100 };
     const fodder = {
       data: { ...UPGRADABLE_WEAPON_DATA, baseExp: 300 },
       weapon: { ascension: 0, experience: 0, id: 2, level: 3, refinement: 1 },
     };
+
     expect(
       enhanceWeapon(weapon, UPGRADABLE_WEAPON_DATA, REQUIRED_EXPS_MAP, wallet, {
         enhancementOres,
@@ -51,8 +55,10 @@ describe(enhanceWeapon, () => {
 
   test("returns the EXP past the cap as the ores it fills, largest first", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 19, refinement: 1 };
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 1000 };
+
     expect(
       enhanceWeapon(weapon, UPGRADABLE_WEAPON_DATA, REQUIRED_EXPS_MAP, wallet, {
         enhancementOres,
@@ -71,8 +77,10 @@ describe(enhanceWeapon, () => {
 
   test("refuses EXP the wallet cannot pay for", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 };
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 39 };
+
     expect(() =>
       enhanceWeapon(weapon, UPGRADABLE_WEAPON_DATA, REQUIRED_EXPS_MAP, wallet, {
         enhancementOres,

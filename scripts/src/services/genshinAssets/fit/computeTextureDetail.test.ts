@@ -68,6 +68,7 @@ describe("detail closure", () => {
 
   test("reproduces an export's band energies within the gate from octaves fitted to it", () => {
     expect.hasAssertions();
+
     // An export whose detail is the engine's own noise at three of its octave texel frequencies, another realisation
     const exported = createTexture(
       createNoiseLuminance(
@@ -82,6 +83,7 @@ describe("detail closure", () => {
     const detail = computeTextureDetail(exported, METRES_PER_TEXEL);
     if (!detail) throw new Error("the export holds detail");
     const ours = createTexture(createNoiseLuminance(computeSurfaceOctaves(detail), 0));
+
     expect(
       computeStatisticalStructure(toLuminance(exported), toLuminance(ours), FULL_MASK, FULL_MASK, SIZE, SIZE),
     ).toBeLessThan(GATE);

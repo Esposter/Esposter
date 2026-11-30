@@ -18,6 +18,7 @@ const ffmpegStatus = (await getResultAsync(resolveFfmpeg)).match(
   (ffmpegPath) => spawnSync(ffmpegPath, ["-version"]).status,
   () => undefined,
 );
+
 describe.skipIf(ffmpegStatus !== 0)(verifyReferences, () => {
   const recordingName = `${TEST_FILENAME}.mp4`;
   const recordingSource = `${recordingName} at 1s`;

@@ -77,12 +77,14 @@ describe(createGildedDreamsSetModule, () => {
     });
 
     triggerReaction(wearer, context);
+
     expect(getGildedBuffs(kitEffectState).map(({ amount, attribute }) => ({ amount, attribute }))).toStrictEqual([
       { amount: expect.closeTo(0.14), attribute: Attribute.AttackPercent },
       { amount: 100, attribute: Attribute.ElementalMastery },
     ]);
 
     stepKitSeconds(context, 8.1);
+
     expect(getGildedBuffs(kitEffectState)).toStrictEqual([]);
   });
 
@@ -93,9 +95,11 @@ describe(createGildedDreamsSetModule, () => {
     const context = createTeamContext(kitEffectState);
 
     triggerReaction(takeOne(members, 2), context);
+
     expect(getGildedBuffs(kitEffectState)).toStrictEqual([]);
 
     triggerReaction(wearer, context);
+
     expect(getGildedBuffs(kitEffectState)).toHaveLength(2);
   });
 
@@ -109,10 +113,12 @@ describe(createGildedDreamsSetModule, () => {
     stepKitSeconds(context, 4);
     triggerReaction(wearer, context);
     const remainingSeconds = getGildedBuffs(kitEffectState).map(({ secondsRemaining }) => secondsRemaining);
+
     expect(remainingSeconds).toStrictEqual([expect.closeTo(4), expect.closeTo(4)]);
 
     stepKitSeconds(context, 4.1);
     triggerReaction(wearer, context);
+
     expect(getGildedBuffs(kitEffectState)).toHaveLength(2);
   });
 });

@@ -85,6 +85,7 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
       fetchSpy.mock.calls.find(([url]) =>
         (typeof url === "string" ? url : url instanceof URL ? url.href : url.url).includes(firstReference.id),
       ) ?? [];
+
     expect(firstReadInit?.signal?.aborted).toBe(true);
 
     releaseRead();

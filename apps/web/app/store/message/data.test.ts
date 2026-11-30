@@ -98,7 +98,9 @@ describe(useDataStore, () => {
     storeUploadFiles(target, [
       { file: createFile(`${SPOILER_FILENAME_PREFIX}${filename}`), id: spoilerFileId, token: "" },
     ]);
+
     expect(getComposerFiles(target).map(({ isSpoiler }) => isSpoiler)).toStrictEqual([true]);
+
     toggleUploadFileSpoiler(target, spoilerFileId);
 
     expect(getComposerFiles(target).map(({ isSpoiler }) => isSpoiler)).toStrictEqual([false]);
@@ -421,6 +423,7 @@ describe(useDataStore, () => {
     const dataStore = useDataStore();
     const { readMoreNewerItems } = dataStore;
     const onComplete = vi.fn<() => void>();
+
     await expect(
       readMoreNewerItems(roomId, () => Promise.reject(new Error(" ")), onComplete),
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);

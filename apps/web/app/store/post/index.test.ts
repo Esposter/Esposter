@@ -88,6 +88,7 @@ describe(usePostStore, () => {
     // The refused edit is drawn over the kept one until its refusal drops it, so the feed shows the kept title only
     // Once both are settled
     await until(() => takeOne(items.value).title).toBe(newTitle);
+
     expect(takeOne(items.value).version).toBe(1);
   });
 
@@ -113,6 +114,7 @@ describe(usePostStore, () => {
     await Promise.all([deletePost(post.id), deletePost(otherPost.id)]);
     await isRefusedDeleteReceived.promise;
     await until(() => items.value.length).toBe(1);
+
     expect(takeOne(items.value).id).toBe(post.id);
   });
 

@@ -28,6 +28,7 @@ describe(formatFiles, () => {
 
   test("rewrites the files before the one it cannot parse, then stops with the formatter's message", () => {
     expect.hasAssertions();
+
     // The formatter decorates its message for a CI environment, so the run is pinned to the plain form a terminal sees
     vi.stubEnv("CI", undefined);
 

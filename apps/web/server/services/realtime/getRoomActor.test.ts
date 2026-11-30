@@ -13,6 +13,7 @@ describe(getRoomActor, () => {
     expect.hasAssertions();
 
     const deviceId = v7();
+
     expect(
       getRoomActor({ headers: new Headers({ [DEVICE_ID_HEADER]: deviceId }), user: authSession.user }),
     ).toStrictEqual({ deviceId, userId });

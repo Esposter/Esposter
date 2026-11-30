@@ -16,6 +16,7 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 describe(emitKitEvent, () => {
   test("sends an event to the deployed member's kit as its own combatant, and to no benched member's", () => {
     expect.hasAssertions();
+
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const createCombatant = (characterId: number): Combatant => ({
       ascension: 0,

@@ -11,6 +11,7 @@ describe(readDomainEntrancePoints, () => {
     expect.hasAssertions();
 
     vi.mocked(readScenePointsOfKind).mockResolvedValueOnce([["7", { $type: "Point", renamedPosition: { x: 1 } }]]);
+
     await expect(readDomainEntrancePoints()).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: BinOutput/Scene/Point/scene3_point.json, has no point holding tranPos]`,
     );
@@ -20,6 +21,7 @@ describe(readDomainEntrancePoints, () => {
     expect.hasAssertions();
 
     vi.mocked(readScenePointsOfKind).mockResolvedValueOnce([["7", { $type: "Point", tranPos: 1 }]]);
+
     await expect(readDomainEntrancePoints()).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: BinOutput/Scene/Point/scene3_point.json, has no point holding tranPos]`,
     );
@@ -29,6 +31,7 @@ describe(readDomainEntrancePoints, () => {
     expect.hasAssertions();
 
     vi.mocked(readScenePointsOfKind).mockResolvedValueOnce([["7", { $type: "Point", tranPos: { x: 1 } }]]);
+
     await expect(readDomainEntrancePoints()).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: BinOutput/Scene/Point/scene3_point.json, has no point holding areaId]`,
     );

@@ -146,6 +146,7 @@ describe(createJahodaKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...JAHODA_KIT.normalAttacks.flatMap((action) => action.hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...JAHODA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -154,6 +155,7 @@ describe(createJahodaKitBehaviour, () => {
       ...JAHODA_KIT.highPlunge.hits.map(({ talentMultiplier }) => talentMultiplier),
       ...JAHODA_KIT.elementalBurst.hits.map(({ talentMultiplier }) => talentMultiplier),
     ];
+
     expect(multipliers).toStrictEqual([
       0.416739, 0.192313, 0.192313, 0.511975, 1.24, 0.568288, 1.136335, 1.419344, 2.072,
     ]);
@@ -175,15 +177,21 @@ describe(createJahodaKitBehaviour, () => {
 
   test("the press starts the pursuit with no hit, and its second press drains an unfilled flask at 4 frames", () => {
     expect.hasAssertions();
+
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(createJahodaCombatant(), { kitEffectState });
     JAHODA_KIT.elementalSkill.onStart?.(context);
+
     expect(kitEffectState.effects.map(({ kind }) => kind)).toStrictEqual(["field", "status", "field"]);
+
     assert.exists(JAHODA_KIT.elementalSkillChain);
     const drain = takeOne(JAHODA_KIT.elementalSkillChain.followUps);
     drain.onStart?.(context);
+
     expect(kitEffectState.effects).toHaveLength(1);
+
     const [summon] = kitEffectState.effects;
+
     expect(summon?.kind === "summon" && takeOne(summon.hits)).toStrictEqual({
       element: Element.Anemo,
       gauge: 1,
@@ -196,8 +204,10 @@ describe(createJahodaKitBehaviour, () => {
 
   test("constellation 6 buffs each Moonsign member's Crit Rate and Crit DMG for 20 seconds when a full flask drains at Ascendant Gleam", () => {
     expect.hasAssertions();
+
     const { context, partner, pursuit } = createConstellation6Context(6, true);
     fillFlaskUntilDrained(pursuit, context);
+
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual(
       [JAHODA_CHARACTER_ID, partner.characterId].flatMap((characterId) => [
         {
@@ -222,26 +232,33 @@ describe(createJahodaKitBehaviour, () => {
 
   test("constellation 6 buffs nothing when the team is only Nascent Gleam", () => {
     expect.hasAssertions();
+
     const { context, pursuit } = createConstellation6Context(6, false);
     fillFlaskUntilDrained(pursuit, context);
+
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([]);
   });
 
   test("constellation 5 buffs nothing when the team is at Ascendant Gleam", () => {
     expect.hasAssertions();
+
     const { context, pursuit } = createConstellation6Context(5, true);
     fillFlaskUntilDrained(pursuit, context);
+
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([]);
   });
 
   test("her Hidden Aces heals the active character on each of its nine ticks, from the 12th frame every 87 frames", () => {
     expect.hasAssertions();
+
     const context = createBurstHealContext(0.1, 1);
+
     expect(readHealedFrames(context, JAHODA_CHARACTER_ID)).toStrictEqual([12, 99, 186, 273, 360, 447, 534, 621, 708]);
   });
 
   test("each Hidden Aces heal prices her ATK with the buffs on her as they stand at that tick, as gcsim's TotalAtk does", () => {
     expect.hasAssertions();
+
     const context = createBurstHealContext(0.1, 1, 0, 1000);
     let healthShare = getPartyMember(context.party, JAHODA_CHARACTER_ID).healthShare;
     let frame = 0;
@@ -264,13 +281,16 @@ describe(createJahodaKitBehaviour, () => {
       source: "test",
     });
     const secondHeal = stepUntil(99);
+
     expect(firstHeal).toBeCloseTo(0.0129945764, 10);
     expect(secondHeal).toBeCloseTo(0.0209817764, 10);
   });
 
   test("above 70% of her health, Hidden Aces heals the lowest member as well, on each of its ticks", () => {
     expect.hasAssertions();
+
     const context = createBurstHealContext(0.9, 0.4);
+
     expect(readHealedFrames(context, MOONSIGN_PARTNER_CHARACTER_ID)).toStrictEqual([
       12, 99, 186, 273, 360, 447, 534, 621, 708,
     ]);
@@ -278,14 +298,18 @@ describe(createJahodaKitBehaviour, () => {
 
   test("at 70% of her health or below, Hidden Aces heals no member but the active one", () => {
     expect.hasAssertions();
+
     const context = createBurstHealContext(0.5, 0.4);
+
     expect(readHealedFrames(context, MOONSIGN_PARTNER_CHARACTER_ID)).toStrictEqual([]);
   });
 
   test("at Ascension 4, a heal tick above 70% of her health gives the active character Elemental Mastery for six seconds", () => {
     expect.hasAssertions();
+
     const context = createBurstHealContext(0.9, 0.4, 4);
     for (let frame = 0; frame < 12; frame++) stepKitEffects(FIXED_STEP_SECONDS, context);
+
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([
       {
         amount: 100,
@@ -300,24 +324,30 @@ describe(createJahodaKitBehaviour, () => {
 
   test("below Ascension 4, a heal tick gives no Elemental Mastery", () => {
     expect.hasAssertions();
+
     const context = createBurstHealContext(0.9, 0.4, 3);
     for (let frame = 0; frame < 12; frame++) stepKitEffects(FIXED_STEP_SECONDS, context);
+
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([]);
   });
 
   test("at Ascension 4, at 70% of her health or below, a heal tick gives no Elemental Mastery", () => {
     expect.hasAssertions();
+
     const context = createBurstHealContext(0.5, 0.4, 4);
     for (let frame = 0; frame < 12; frame++) stepKitEffects(FIXED_STEP_SECONDS, context);
+
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([]);
   });
 
   test("at Ascendant Gleam, each robot strike counts Hidden Aces' robot internal cooldown", () => {
     expect.hasAssertions();
+
     const { context } = createMoonsignTeamContext(0, true);
     JAHODA_KIT.elementalBurst?.onStart?.(context);
     const strikes = [];
     for (let frame = 0; frame < 300; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
+
     expect(strikes.map(({ hit }) => hit.internalCooldownTag)).toStrictEqual(
       Array.from({ length: 4 }, () => InternalCooldownTag.JahodaRobotStrike),
     );
@@ -325,33 +355,39 @@ describe(createJahodaKitBehaviour, () => {
 
   test("at Ascendant Gleam, a full flask's drain fires ten Meowballs from 129 frames, every 116 frames, at the absorbed element", () => {
     expect.hasAssertions();
+
     const { context, pursuit } = createConstellation6Context(0, true);
     fillFlaskUntilDrained(pursuit, context);
     const meowballs: { element?: Element | undefined; frame: number }[] = [];
     for (let frame = 1; frame <= 1300; frame++)
       for (const { hit, hitbox } of stepKitTestEffects(FIXED_STEP_SECONDS, context))
         if (hitbox !== undefined) meowballs.push({ element: hit.element, frame });
+
     expect(meowballs.map(({ frame }) => frame)).toStrictEqual([129, 245, 361, 477, 593, 709, 825, 941, 1057, 1173]);
     expect(new Set(meowballs.map(({ element }) => element))).toStrictEqual(new Set<Element>([Element.Pyro]));
   });
 
   test("below Ascendant Gleam, a full flask's drain fires no Meowball", () => {
     expect.hasAssertions();
+
     const { context, pursuit } = createConstellation6Context(0, false);
     fillFlaskUntilDrained(pursuit, context);
     const strikes = [];
     for (let frame = 0; frame < 1300; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
+
     expect(strikes.filter(({ hitbox }) => hitbox !== undefined)).toHaveLength(0);
   });
 
   test("each Meowball gives Jahoda 2 energy, and no Meowball gives it again within 3.5 seconds of the last", () => {
     expect.hasAssertions();
+
     const { context, pursuit } = createConstellation6Context(0, true);
     fillFlaskUntilDrained(pursuit, context);
     // The enemy outlasts the Meowballs, so each one that falls reaches it
     for (const enemy of context.enemyMap.values()) enemy.health = 1_000_000_000;
     const energyBefore = getPartyMember(context.party, JAHODA_CHARACTER_ID).energy;
     stepKitSecondsStriking(context, 1300 * FIXED_STEP_SECONDS);
+
     // Five Meowballs fall 3.5 seconds or more after the last that gave energy: those on the 129th, 361st, 593rd, 825th
     // And 1057th frames
     expect(getPartyMember(context.party, JAHODA_CHARACTER_ID).energy - energyBefore).toBe(10);
@@ -359,6 +395,7 @@ describe(createJahodaKitBehaviour, () => {
 
   test("a full flask drained again at Ascendant Gleam replaces the Meowballs still running", () => {
     expect.hasAssertions();
+
     const { context, pursuit } = createConstellation6Context(0, true);
     fillFlaskUntilDrained(pursuit, context);
     const strikes = [];
@@ -370,12 +407,14 @@ describe(createJahodaKitBehaviour, () => {
     if (secondPursuit?.kind !== "field") throw new Error("The second press casts no pursuit");
     fillFlaskUntilDrained(secondPursuit, context);
     for (let frame = 0; frame < 1300; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
+
     // The first run strikes three times before the second drain, which stops it, and the second run strikes ten times
     expect(strikes.filter(({ hitbox }) => hitbox !== undefined)).toHaveLength(13);
   });
 
   test("a press of Savvy Strategy while Meowballs run ends them, as gcsim's cast zeroes the flask and stops their ticks", () => {
     expect.hasAssertions();
+
     const { context, pursuit } = createConstellation6Context(0, true);
     fillFlaskUntilDrained(pursuit, context);
     // The enemy stands out of the new pursuit's absorb circle, so the press refills nothing, and the Meowballs
@@ -389,6 +428,7 @@ describe(createJahodaKitBehaviour, () => {
     for (let frame = 401; frame <= 1300; frame++)
       if (stepKitTestEffects(FIXED_STEP_SECONDS, context).some(({ hitbox }) => hitbox !== undefined))
         meowballFrames.push(frame);
+
     // The three Meowballs that fall before the press, and none after it
     expect(meowballFrames).toStrictEqual([129, 245, 361]);
   });

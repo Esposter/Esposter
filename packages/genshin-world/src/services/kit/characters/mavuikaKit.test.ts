@@ -28,6 +28,7 @@ const createMavuikaCombatant = (constellationCount: number): Combatant => ({
 describe(createMavuikaKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
+
     const multipliers = [
       ...MAVUIKA_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
       ...MAVUIKA_KIT.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
@@ -38,6 +39,7 @@ describe(createMavuikaKitBehaviour, () => {
     const expectedMultipliers = [
       0.80035, 0.364799, 0.364799, 0.332232, 0.332232, 0.332232, 1.161929, 1.93844, 0.745878, 1.49144, 1.862889,
     ];
+
     expect(multipliers).toStrictEqual(expectedMultipliers);
   });
 
@@ -75,21 +77,27 @@ describe(createMavuikaKitBehaviour, () => {
 
   test("the skill enters the Nightsoul Blessing with 80 points, or 120 from Constellation 1, and drains five a second", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMavuikaCombatant(0));
     MAVUIKA_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 2);
+
     expect(countKitResource(context.kitEffectState.effects, MAVUIKA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBeCloseTo(70);
+
     const withC1 = createKitTestContext(createMavuikaCombatant(1));
     MAVUIKA_KIT.elementalSkill.onStart?.(withC1);
+
     expect(countKitResource(withC1.kitEffectState.effects, MAVUIKA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(120);
   });
 
   test("a skill press in the blessing refills its points to the maximum", () => {
     expect.hasAssertions();
+
     const context = createKitTestContext(createMavuikaCombatant(0));
     MAVUIKA_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 2);
     MAVUIKA_KIT.elementalSkill.onStart?.(context);
+
     expect(countKitResource(context.kitEffectState.effects, MAVUIKA_CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(80);
   });
 });

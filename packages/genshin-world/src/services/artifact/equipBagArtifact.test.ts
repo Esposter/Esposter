@@ -47,6 +47,7 @@ describe(equipBagArtifact, () => {
     const worn = createArtifact();
     const chosen = createArtifact({ level: 4 });
     const other = createArtifact({ level: 2 });
+
     expect(
       equipBagArtifact(
         { items: [createEntry(chosen, 0), createEntry(other, 1)], nextId: 2, quickSwapItemIds: [] },
@@ -64,6 +65,7 @@ describe(equipBagArtifact, () => {
     expect.hasAssertions();
 
     const chosen = createArtifact({ level: 4 });
+
     expect(
       equipBagArtifact(
         { items: [createEntry(chosen, 0)], nextId: 1, quickSwapItemIds: [] },

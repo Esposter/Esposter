@@ -62,6 +62,7 @@ describe(usePageBuilderContent, () => {
     setFormValue({ elementId: "", href: TEST_URL, label: "Op", target: ButtonTarget.SameTab });
 
     expect(getUndoLabel(resourceId)).toBe("Edit block");
+
     undo(resourceId);
 
     expect(getUndoLabel(resourceId)).toBe("");

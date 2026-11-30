@@ -88,6 +88,7 @@ describe(takeResourceRevision, () => {
     await expect(
       readSnapshotVersionContent(mockContext.db, resource, { snapshotChannel: SnapshotChannel.Revisions, version: 1 }),
     ).resolves.toStrictEqual({ items: [] });
+
     const snapshotVersions = await readSnapshotHistory(mockContext.db, resource.id, SnapshotChannel.Revisions);
     const resourceVersion = await readResourceVersion(1);
     assert.exists(resourceVersion);
@@ -200,6 +201,7 @@ describe(takeResourceRevision, () => {
     const snapshotVersions = await readSnapshotHistory(mockContext.db, resource.id, SnapshotChannel.Revisions);
 
     expect(snapshotVersions.map(({ version }) => version)).toStrictEqual([maxRetained, maxRetained + 1]);
+
     const blobDeletionEvents = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion);
     assert.exists(blobDeletionEvents);
 

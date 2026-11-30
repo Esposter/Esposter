@@ -75,6 +75,7 @@ describe(playGcgCard, () => {
 
   test("should hand the card's play the choice it is played with as its third argument", () => {
     expect.hasAssertions();
+
     const play = vi.fn<NonNullable<GcgCardModule["play"]>>();
     vi.spyOn(GcgCardIdModuleMap, "get").mockReturnValue({ play });
     const duel = createDuel([createSide(), createSide()]);
@@ -86,6 +87,7 @@ describe(playGcgCard, () => {
 
   test("should pass the turn after a combat action is played", () => {
     expect.hasAssertions();
+
     vi.spyOn(GcgCardIdModuleMap, "get").mockReturnValue({
       isCombatAction: true,
       play: vi.fn<NonNullable<GcgCardModule["play"]>>(),
@@ -98,6 +100,7 @@ describe(playGcgCard, () => {
 
   test("should keep the turn after a fast action is played", () => {
     expect.hasAssertions();
+
     vi.spyOn(GcgCardIdModuleMap, "get").mockReturnValue({ play: vi.fn<NonNullable<GcgCardModule["play"]>>() });
     const duel = createDuel([createSide(), createSide()]);
 

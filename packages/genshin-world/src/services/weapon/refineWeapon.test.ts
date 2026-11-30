@@ -29,8 +29,10 @@ describe(refineWeapon, () => {
 
   test("pays the Mora each rank gained costs, a copy of rank two gaining two ranks", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 2 };
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 3000 };
+
     expect(refineWeapon(weapon, WEAPON_DATA, wallet, 2)).toStrictEqual({
       lostRanks: 0,
       wallet: EMPTY_WALLET,
@@ -40,8 +42,10 @@ describe(refineWeapon, () => {
 
   test("loses the ranks past the fifth and charges only the ranks it gains", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 4 };
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 4000 };
+
     expect(refineWeapon(weapon, WEAPON_DATA, wallet, 2)).toStrictEqual({
       lostRanks: 1,
       wallet: EMPTY_WALLET,
@@ -51,7 +55,9 @@ describe(refineWeapon, () => {
 
   test("refuses a weapon with no refinement to take", () => {
     expect.hasAssertions();
+
     const weapon = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 };
+
     expect(() =>
       refineWeapon(weapon, { ...WEAPON_DATA, rarity: 2, refinementCosts: [] }, EMPTY_WALLET, 1),
     ).toThrowErrorMatchingInlineSnapshot(

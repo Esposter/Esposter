@@ -41,7 +41,9 @@ describe(useRestoreResources, () => {
     useRestoreResources().restoreResources([resource]);
 
     expect(getLiveRows()).toStrictEqual([{ ...resource, deletedAt: null, version: resource.version + 1 }]);
+
     await waitForSynchronizedFunctions();
+
     expect(getLiveRows()).toStrictEqual([{ ...resource, deletedAt: null, version: resource.version + 2 }]);
   });
 });

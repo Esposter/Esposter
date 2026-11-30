@@ -20,6 +20,7 @@ describe(triggerDomainDisorder, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     const readySeconds = triggerDomainDisorder(kitEffectState, createParty([CHARACTER_ID]), WATER, VAPORIZE, 0, 0);
+
     expect(kitEffectState.effects).toStrictEqual([
       {
         amount: 0.1,
@@ -42,6 +43,7 @@ describe(triggerDomainDisorder, () => {
       reactions: [{ element: Element.Dendro, reactionType: ReactionType.Spread }],
     };
     const readySeconds = triggerDomainDisorder(kitEffectState, createParty([CHARACTER_ID]), WATER, spread, 0, 0);
+
     expect(kitEffectState.effects).toStrictEqual([]);
     expect(readySeconds).toBe(0);
   });
@@ -55,6 +57,7 @@ describe(triggerDomainDisorder, () => {
       reactions: [{ element: Element.Hydro, reactionType: ReactionType.Crystallize }],
     };
     const readySeconds = triggerDomainDisorder(kitEffectState, createParty([CHARACTER_ID]), WATER, crystallize, 0, 0);
+
     expect(kitEffectState.effects).toStrictEqual([
       {
         amount: 0.1,
@@ -74,6 +77,7 @@ describe(triggerDomainDisorder, () => {
     const party = createParty([CHARACTER_ID]);
     const kitEffectState: KitEffectState = { effects: [] };
     const readySeconds = triggerDomainDisorder(kitEffectState, party, WATER, VAPORIZE, 0, 0);
+
     expect(triggerDomainDisorder(kitEffectState, party, WATER, VAPORIZE, 1, readySeconds)).toBe(2);
     expect(kitEffectState.effects).toHaveLength(1);
   });
@@ -98,6 +102,7 @@ describe(triggerDomainDisorder, () => {
       5,
       0,
     );
+
     expect(kitEffectState.effects).toStrictEqual(stacks);
     expect(readySeconds).toBe(0);
   });
@@ -124,6 +129,7 @@ describe(triggerDomainDisorder, () => {
       0,
       0,
     );
+
     expect(kitEffectState.effects).toStrictEqual([
       {
         amount: 0.5,

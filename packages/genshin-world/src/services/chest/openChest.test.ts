@@ -27,6 +27,7 @@ describe(openChest, () => {
       false,
       NO_ARTIFACT_DROP_TABLES,
     );
+
     expect(lowest.drops).toStrictEqual(COMMON_DROPS);
     expect(lowest.openedChestIds).toStrictEqual(new Set([CHEST_ID]));
     expect(lowest.wallet).toStrictEqual({
@@ -45,6 +46,7 @@ describe(openChest, () => {
       false,
       NO_ARTIFACT_DROP_TABLES,
     );
+
     expect(highest.wallet).toStrictEqual({
       ...EMPTY_WALLET,
       [Currency.AnemoSigil]: 3,
@@ -65,6 +67,7 @@ describe(openChest, () => {
       false,
       NO_ARTIFACT_DROP_TABLES,
     );
+
     expect(opening.adventureExp).toBe(30);
     expect(opening.wallet[Currency.AnemoSigil]).toBe(1);
   });
@@ -73,6 +76,7 @@ describe(openChest, () => {
     expect.hasAssertions();
 
     const luxuriousChest = { ...commonChest, kind: ChestKind.Luxurious };
+
     expect(
       openChest(
         luxuriousChest,
@@ -96,6 +100,7 @@ describe(openChest, () => {
     expect.hasAssertions();
 
     const remarkableChest = { ...commonChest, kind: ChestKind.Remarkable };
+
     expect(
       openChest(
         remarkableChest,
@@ -127,6 +132,7 @@ describe(openChest, () => {
       false,
       NO_ARTIFACT_DROP_TABLES,
     );
+
     expect(opening.drops).toStrictEqual(COMMON_DROPS);
     expect(opening.bagDrops).toStrictEqual([]);
   });
@@ -143,6 +149,7 @@ describe(openChest, () => {
       true,
       NO_ARTIFACT_DROP_TABLES,
     );
+
     expect(opening.drops).toStrictEqual([]);
     expect(opening.bagDrops).toStrictEqual(COMMON_DROPS);
   });
@@ -151,6 +158,7 @@ describe(openChest, () => {
     expect.hasAssertions();
 
     const opened = new Set([CHEST_ID]);
+
     expect(
       openChest(commonChest, opened, EMPTY_WALLET, () => 0, Currency.AnemoSigil, false, NO_ARTIFACT_DROP_TABLES),
     ).toStrictEqual({ adventureExp: 0, bagDrops: [], drops: [], openedChestIds: opened, wallet: EMPTY_WALLET });
@@ -160,6 +168,7 @@ describe(openChest, () => {
     expect.hasAssertions();
 
     const dugChest = { ...commonChest, kind: ChestKind.Buried };
+
     expect(
       openChest(dugChest, NO_OPENED_CHESTS, EMPTY_WALLET, () => 0, Currency.AnemoSigil, false, NO_ARTIFACT_DROP_TABLES),
     ).toStrictEqual({
@@ -175,6 +184,7 @@ describe(openChest, () => {
     expect.hasAssertions();
 
     const sealedChest = { ...commonChest, kind: ChestKind.Sealed };
+
     expect(
       openChest(
         sealedChest,

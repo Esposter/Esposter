@@ -45,6 +45,7 @@ describe(plantHomeSeed, () => {
 
   test("a plot already holding a planting takes no other seed, while a free plot still takes one", () => {
     expect.hasAssertions();
+
     const held: HomePlanting = { plantedAt: EPOCH, plotId: PLOT_ID, seedItemId: SEED_ID };
 
     expect(

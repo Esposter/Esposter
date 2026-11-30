@@ -28,6 +28,7 @@ describe(tagKitHits, () => {
 
   test("tags a charged attack variant's hits as charged attacks", () => {
     expect.hasAssertions();
+
     const variantHit: KitHit = { ...takeOne(TRAVELER_KIT.chargedAttack.hits) };
     delete variantHit.attackTag;
     const kit = tagKitHits({
@@ -51,6 +52,7 @@ describe(tagKitHits, () => {
 
   test("keeps the kind of attack a hit names, whatever list of the kit it sits in, beside its action's kind", () => {
     expect.hasAssertions();
+
     const hit: KitHit = {
       attackTag: AttackTag.ElementalSkill,
       hitArea: { angle: 2 * Math.PI, height: 2, radius: 1 },

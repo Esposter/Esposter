@@ -70,6 +70,7 @@ describe(writeResidents, () => {
 
   test("a building point places the NPC who keeps it at the point", async () => {
     expect.hasAssertions();
+
     // Mondstadt's General Goods point, whose shop Blanche, NPC 1423, keeps
     const GENERAL_GOODS_POINT_ID = "63";
     const BLANCHE_NPC_ID = 1423;
@@ -148,6 +149,7 @@ describe(writeResidents, () => {
 
   test("a seated challenger's talk opens the duel", async () => {
     expect.hasAssertions();
+
     // Ellin keeps no point of her own, so she stands at the Knights' headquarters point, NPC 9704, the duel game her
     // Week row names
     const KNIGHTS_HEADQUARTERS_POINT_ID = "54";
@@ -183,6 +185,7 @@ describe(writeResidents, () => {
 
   test("a seated challenger's week game is written with its game, the level it is offered at, and its reward", async () => {
     expect.hasAssertions();
+
     // Kimiya stands at Sumeru's crafting bench, building 526, and his week row names game 1103 at level 5, while his
     // Duel sits at his seat, game 1104
     const CRAFTING_BENCH_BUILDING_ID = "526";
@@ -219,6 +222,7 @@ describe(writeResidents, () => {
 
   test("a resident no area is in reach of is not written, and the report counts it", async () => {
     expect.hasAssertions();
+
     // Ellin's place is the Knights' headquarters point, as the seated challenger's test places it, but no outline holds
     // It
     const KNIGHTS_HEADQUARTERS_POINT_ID = "54";

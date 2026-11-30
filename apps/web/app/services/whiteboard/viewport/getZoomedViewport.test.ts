@@ -6,6 +6,7 @@ describe(getZoomedViewport, () => {
 
   test("a zoom keeps the document point under the screen point where it was", () => {
     expect.hasAssertions();
+
     const screen = { x: 100, y: 50 };
 
     // The point at (100, 50) of the document sits under the screen point before the zoom, and under it after

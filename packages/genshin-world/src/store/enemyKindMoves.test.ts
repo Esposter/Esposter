@@ -56,6 +56,7 @@ describe(useWorldEnemyKindMovesStore, () => {
     const loaded = nextWrite(() => worldEnemyKindMovesStore.enemyKindMovesMap[KIND]);
 
     expect(worldEnemyKindMovesStore.loadEnemyKindMoves([KIND])).toBe(true);
+
     await loaded;
 
     expect(worldEnemyKindMovesStore.enemyKindMovesMap[KIND]).toBe(MOVES);

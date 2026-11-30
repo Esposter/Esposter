@@ -41,7 +41,9 @@ describe(useSearchHistoryStore, () => {
     setRouteId(otherRoomId);
 
     expect(items.value).toStrictEqual([]);
+
     setRouteId(roomId);
+
     expect(items.value).toStrictEqual([searchHistory]);
   });
 });

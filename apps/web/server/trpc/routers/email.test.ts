@@ -224,6 +224,7 @@ describe("emailRouter", () => {
 
     assert.exists(storageBytesUsedBeforePublish);
     assert.exists(storageBytesUsedWhilePublished);
+
     expect(storageBytesUsedWhilePublished).toBeGreaterThan(storageBytesUsedBeforePublish);
     expect(storedBlobNamesBeforePurge).not.toStrictEqual([]);
     expect(activityBeforePurge).not.toStrictEqual([]);

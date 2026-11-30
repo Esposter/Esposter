@@ -28,6 +28,7 @@ describe(createBlockDocumentSchema, () => {
     );
 
     expectTypeOf(schema.parse(TEST_DOCUMENT)).toEqualTypeOf<TestDocument>();
+
     expect(schema.parse(TEST_DOCUMENT)).toStrictEqual(TEST_DOCUMENT);
   });
 

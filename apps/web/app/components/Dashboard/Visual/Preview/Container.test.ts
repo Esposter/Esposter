@@ -88,6 +88,7 @@ describe("dashboardVisualPreviewContainer", () => {
     await flushPromises();
 
     expect(wrapper.findComponent(UiErrorState).exists()).toBe(true);
+
     const items = await openMenu(wrapper);
 
     expect(items.map((item) => item.text())).toStrictEqual(["Edit visual", "Duplicate visual", "Delete visual"]);

@@ -25,6 +25,7 @@ const createRoot = (triangleCount: number, partCount: number): Group => {
   root.add(landmark);
   return root;
 };
+
 // Building a landmark's collider as it arrives, drawn as one mesh against many parts, and then the queries a frame asks
 // Of it: a capsule pushed out of the knot's tube and a sphere cast in from outside it
 describe(createLandmarkCollider, () => {

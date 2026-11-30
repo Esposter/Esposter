@@ -43,9 +43,11 @@ describe(createBoundlessBlessingPassiveModule, () => {
     stepKitSeconds(context, 4.5);
 
     expect(getStacks(context.kitEffectState.effects)).toBe(1);
+
     const buffs = context.kitEffectState.effects.filter(
       (effect): effect is KitBuff => effect.kind === "buff" && effect.source === BOUNDLESS_BLESSING_ID,
     );
+
     expect(buffs.map(({ attribute }) => attribute)).toStrictEqual(ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES);
     expect(buffs.map(({ amount }) => amount)).toStrictEqual(ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES.map(() => 0.05));
   });
@@ -74,6 +76,7 @@ describe(createBoundlessBlessingPassiveModule, () => {
       wielder,
     );
     stepKitSeconds(context, 8.5);
+
     expect(getStacks(context.kitEffectState.effects)).toBe(2);
 
     boundlessBlessingPassiveModule.onKitEvent?.(

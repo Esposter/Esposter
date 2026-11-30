@@ -27,8 +27,11 @@ describe("resourceWhiteboardElementImage", () => {
     await panel.get("input").trigger("focusout");
 
     const namedImage: ImageElement = { ...image, altText: "Quarterly chart" };
+
     expect(editState.value.document).toStrictEqual({ elements: [namedImage] });
+
     const canvasImage = await mountSuspended(ResourceWhiteboardElementImage, { props: { image: namedImage } });
+
     expect(canvasImage.get("image").attributes("role")).toBe("img");
     expect(canvasImage.get("image").attributes("aria-label")).toBe("Quarterly chart");
   });

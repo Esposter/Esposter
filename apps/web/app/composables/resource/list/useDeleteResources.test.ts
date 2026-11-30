@@ -62,6 +62,7 @@ describe(useDeleteResources, () => {
 
     // The navigation is made by the removal, and the refresh runs once the delete is kept, so both are awaited
     await Promise.all([isPushed, isCalled]);
+
     expect(push).toHaveBeenCalledExactlyOnceWith(RoutePath.ResourceExplorerAll);
     expect(refresh).toHaveBeenCalledExactlyOnceWith();
   });
@@ -83,6 +84,7 @@ describe(useDeleteResources, () => {
     // The refresh runs before the answer is applied, so the rows are checked again once the answer has landed
     await isCalled;
     await flushPromises();
+
     expect(getLiveIds()).toStrictEqual([otherResource.id]);
   });
 
@@ -116,6 +118,7 @@ describe(useDeleteResources, () => {
 
     await isBothSettled;
     await flushPromises();
+
     expect(getLiveIds()).toStrictEqual([resource.id]);
   });
 
@@ -139,6 +142,7 @@ describe(useDeleteResources, () => {
 
     await isCalled;
     await flushPromises();
+
     expect(getLiveIds()).toStrictEqual([refusedResource.id]);
   });
 
@@ -152,6 +156,7 @@ describe(useDeleteResources, () => {
 
     // The navigation decision is made when the removal is applied, before the refresh that the kept delete runs
     await isCalled;
+
     expect(push).not.toHaveBeenCalled();
   });
 });

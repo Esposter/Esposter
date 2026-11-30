@@ -64,7 +64,9 @@ describe(httpLink, () => {
     const client = createTRPCClient<typeof router>({ links: [httpLink({ url: endpoint })] });
 
     await expect(client.read.query()).resolves.toBe(0);
+
     const [resource, init] = trpcServerFetch.mock.calls[0] ?? [];
+
     expect(resource).toStrictEqual(new URL("http://localhost/read"));
     expect(new Headers(init?.headers).get("cookie")).toBe("session=1");
   });

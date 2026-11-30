@@ -39,6 +39,7 @@ describe(createZhongliKitBehaviour, () => {
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
+
     const combatant = createZhongliCombatant(0, 0);
     const multipliers = [
       ...ZHONGLI_KIT.normalAttacks.flatMap(({ hits }) => hits.map(({ talentMultiplier }) => talentMultiplier)),
@@ -56,7 +57,9 @@ describe(createZhongliKitBehaviour, () => {
       0.3077, 0.3115, 0.3858, 0.4294, 0.1075, 0.1075, 0.1075, 0.1075, 0.545, 1.1103, 0.6393, 1.2784, 1.5968, 0.16, 0.32,
       0.8, 4.0108,
     ];
+
     expect(multipliers).toHaveLength(expectedMultipliers.length);
+
     for (const [index, expectedMultiplier] of expectedMultipliers.entries())
       expect(multipliers[index]).toBeCloseTo(expectedMultiplier, 2);
   });
@@ -68,6 +71,7 @@ describe(createZhongliKitBehaviour, () => {
     "at ascension %i, Dominance of Earth adds %j of 10000 Max HP to a strike, a stele and Planet Befall",
     (ascension, bonuses) => {
       expect.hasAssertions();
+
       const combatant = createZhongliCombatant(ascension, 0);
       const hits = [
         takeOne(takeOne(ZHONGLI_KIT.normalAttacks).hits),
@@ -88,6 +92,7 @@ describe(createZhongliKitBehaviour, () => {
     "at %i constellations, three presses a second apart leave the steles cast %j seconds ago, the newest replaced",
     (constellationCount, elapsedSeconds) => {
       expect.hasAssertions();
+
       const kitEffectState: KitEffectState = { effects: [] };
       const context = createKitTestContext(createZhongliCombatant(0, constellationCount), { kitEffectState });
       for (let press = 0; press < 3; press++) {
@@ -103,6 +108,7 @@ describe(createZhongliKitBehaviour, () => {
 
   test("a hold with a stele standing casts none, and its Jade Shield cuts every RES until its health is spent", () => {
     expect.hasAssertions();
+
     const combatant = createZhongliCombatant(0, 0);
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -141,6 +147,7 @@ describe(createZhongliKitBehaviour, () => {
     "at %i constellations, Planet Befall's meteor lands 5 metres ahead at a radius of %d, casting %i Jade Shields",
     (constellationCount, radius, shieldCount) => {
       expect.hasAssertions();
+
       const kitEffectState: KitEffectState = { effects: [] };
       ZHONGLI_KIT.elementalBurst.onStart?.(
         createKitTestContext(createZhongliCombatant(0, constellationCount), { kitEffectState }),

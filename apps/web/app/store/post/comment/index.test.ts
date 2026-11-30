@@ -87,6 +87,7 @@ describe(useCommentStore, () => {
     ]);
 
     await until(() => takeOne(branchComments.value).description).toBe(newDescription);
+
     expect(takeOne(branchComments.value).description).toBe(newDescription);
   });
 
@@ -122,6 +123,7 @@ describe(useCommentStore, () => {
     await isRefusedDeleteReceived.promise;
     await until(() => branchComments.value.length).toBe(1);
     await isCountRead.promise;
+
     expect(takeOne(branchComments.value).id).toBe(comment.id);
   });
 
@@ -150,6 +152,7 @@ describe(useCommentStore, () => {
 
     await until(() => currentPost.value?.commentCount).toBe(0);
     await waitForSynchronizedFunctions();
+
     expect(branchComments.value).toStrictEqual([]);
     expect(getSlice(comment.id).items.value).toStrictEqual([]);
   });
@@ -213,6 +216,7 @@ describe(useCommentStore, () => {
     await until(() => currentPost.value?.commentCount).toBe(2);
     await until(() => takeOne(getBranchItems(postId).value).commentCount).toBe(1);
     await waitForSynchronizedFunctions();
+
     expect(repliedToBranch.value).toHaveLength(1);
   });
 
@@ -241,6 +245,7 @@ describe(useCommentStore, () => {
     await waitForSynchronizedFunctions();
 
     await until(() => takeOne(items.value).commentCount).toBe(1);
+
     expect(takeOne(items.value).id).toBe(postId);
   });
 
@@ -264,6 +269,7 @@ describe(useCommentStore, () => {
     await updateComment({ description: newDescription, id: editedComment.id });
 
     await until(() => takeOne(branchComments.value).description).toBe(newDescription);
+
     expect(takeOne(branchComments.value).commentCount).toBe(1);
   });
 
@@ -328,10 +334,12 @@ describe(useCommentStore, () => {
 
     createComment({ description: "a", parentId: postId });
     await until(() => currentPost.value?.commentCount).toBe(2);
+
     expect(currentPost.value?.commentCount).toBe(2);
 
     isAnswered.resolve();
     await waitForSynchronizedFunctions();
+
     expect(currentPost.value?.commentCount).toBe(2);
   });
 
@@ -348,11 +356,13 @@ describe(useCommentStore, () => {
 
     createComment({ description: "a", parentId: postId });
     await until(() => replies.value.length).toBe(1);
+
     expect(takeOne(replies.value).commentCount).toBe(0);
     expect(takeOne(replies.value).likeCount).toBe(0);
 
     isAnswered.resolve();
     await waitForSynchronizedFunctions();
+
     expect(takeOne(replies.value).commentCount).toBe(0);
   });
 
@@ -380,11 +390,13 @@ describe(useCommentStore, () => {
 
     const isDeleted = deleteComment(removedComment.id);
     await until(() => currentPost.value?.commentCount).toBe(0);
+
     expect(currentPost.value?.commentCount).toBe(0);
 
     isAnswered.resolve();
     await isDeleted;
     await waitForSynchronizedFunctions();
+
     expect(currentPost.value?.commentCount).toBe(0);
   });
 
@@ -419,11 +431,13 @@ describe(useCommentStore, () => {
 
     const isDeleted = deleteComment(removedComment.id);
     await until(() => currentPost.value?.commentCount).toBe(3);
+
     expect(currentPost.value?.commentCount).toBe(3);
 
     isAnswered.resolve();
     await isDeleted;
     await waitForSynchronizedFunctions();
+
     expect(currentPost.value?.commentCount).toBe(2);
   });
 
@@ -440,11 +454,13 @@ describe(useCommentStore, () => {
     const replies = getBranchItems(postId);
 
     createComment({ description: "a", parentId: postId });
+
     expect(replies.value).toStrictEqual([]);
 
     isAnswered.resolve();
     await until(() => replies.value.length).toBe(1);
     await waitForSynchronizedFunctions();
+
     expect(replies.value).toHaveLength(1);
   });
 
@@ -471,10 +487,12 @@ describe(useCommentStore, () => {
     createComment({ description: "b", parentId: pendingReplyId });
     const replies = getBranchItems(pendingReplyId);
     await until(() => replies.value.length).toBe(1);
+
     expect(takeOne(replies.value).depth).toBe(2);
 
     isAnswered.resolve();
     await waitForSynchronizedFunctions();
+
     expect(takeOne(replies.value).depth).toBe(2);
   });
 });

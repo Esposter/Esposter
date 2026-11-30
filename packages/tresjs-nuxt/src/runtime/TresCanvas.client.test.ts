@@ -20,6 +20,7 @@ describe("tresCanvasClient", () => {
       slots,
     } as unknown as SetupContext);
     const vnode = render();
+
     expect(vnode.type).toBe(CoreTresCanvas);
     expect(vnode.props).toStrictEqual(attrs);
     expect(vnode.children).toBe(slots);

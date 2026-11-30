@@ -25,6 +25,7 @@ describe(readEnemyWikiPages, () => {
 
   test("a cached enemy page is not fetched again", async () => {
     expect.hasAssertions();
+
     const titles = ["Automatons", "Hilichurls"];
     const cachedPath = toWikiPageCachePath(cacheDirectory, "Automatons");
     const cachedJson = JSON.stringify(createPageResponse("Automatons"));

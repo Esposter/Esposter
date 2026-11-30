@@ -17,6 +17,7 @@ describe(checkIsFriendshipDialogueOpen, () => {
 
   test("a dialogue that waits on no quest opens once its level is reached", () => {
     expect.hasAssertions();
+
     const levelOnly: FriendshipDialogue = { friendshipLevel: LEVEL, questId: "" };
 
     expect(checkIsFriendshipDialogueOpen(levelOnly, LEVEL - 1, new Set())).toBe(false);

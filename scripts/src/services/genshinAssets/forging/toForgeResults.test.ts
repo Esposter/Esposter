@@ -19,6 +19,7 @@ const createRow = (overrides: Partial<ExcelForgeRow>): ExcelForgeRow => ({
   scoinCost: 100,
   ...overrides,
 });
+
 describe(toForgeResults, () => {
   const MYSTIC_DROP_ID = 208_001_500;
   const MYSTIC_RANDOM_ID = 20_001;
