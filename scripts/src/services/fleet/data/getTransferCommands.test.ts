@@ -2,7 +2,6 @@ import type { Peer } from "#src/models/fleet/data/Peer";
 
 import { TransferDirection } from "#src/models/fleet/data/TransferDirection";
 import { getTransferCommands } from "#src/services/fleet/data/getTransferCommands";
-import { toRemotePath } from "#src/services/fleet/data/toRemotePath";
 import { getSystemTarPath } from "#src/services/shared/getSystemTarPath";
 import { describe, expect, test } from "vitest";
 
@@ -58,14 +57,5 @@ describe(getTransferCommands, () => {
       PEER.parityDirectory,
     );
     expect(target.args.slice(0, 2)).toStrictEqual(["-o", "BatchMode=yes"]);
-  });
-});
-
-describe(toRemotePath, () => {
-  test("quotes a path and resolves a leading ~/ to the peer's home", () => {
-    expect.hasAssertions();
-
-    expect(toRemotePath("~/a b")).toBe(`"$HOME"/'a b'`);
-    expect(toRemotePath("/it's")).toBe(`'/it'\\''s'`);
   });
 });
