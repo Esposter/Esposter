@@ -5,6 +5,7 @@ import { GcgOutcome } from "#src/models/gcg/GcgOutcome";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GCG_ROUND_LIMIT } from "#src/services/gcg/constants";
 import { drawGcgCards } from "#src/services/gcg/drawGcgCards";
+import { getGcgTurnOrderSideIndices } from "#src/services/gcg/getGcgTurnOrderSideIndices";
 import { runGcgEndPhase } from "#src/services/gcg/runGcgEndPhase";
 import { startGcgRound } from "#src/services/gcg/startGcgRound";
 import { takeOne } from "@esposter/shared";
@@ -26,7 +27,7 @@ export const endGcgRound = (duel: GcgDuel, rule: GcgRule): void => {
     side.hasDeclaredEnd = false;
     side.hasDefeatedCharacter = false;
   }
-  for (const sideIndex of [duel.firstSideIndex, 1 - duel.firstSideIndex])
+  for (const sideIndex of getGcgTurnOrderSideIndices(duel))
     drawGcgCards(takeOne(duel.sides, sideIndex), rule.drawCount, rule.handCardLimit);
   if (duel.round + 1 >= GCG_ROUND_LIMIT) {
     duel.phase = GcgPhase.Ended;

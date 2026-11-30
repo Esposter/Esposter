@@ -2,6 +2,7 @@ import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
 import { listGcgFieldCards } from "#src/services/gcg/effects/listGcgFieldCards";
+import { getGcgTurnOrderSideIndices } from "#src/services/gcg/getGcgTurnOrderSideIndices";
 import { pruneGcgZoneCards } from "#src/services/gcg/pruneGcgZoneCards";
 import { takeOne } from "@esposter/shared";
 
@@ -11,7 +12,7 @@ import { takeOne } from "@esposter/shared";
 // That count is taken before the phase, and settled before any hook runs.
 // The cards are listed before any hook runs too, so a card a hook moves to the other side is not run again there.
 export const runGcgActionPhase = (duel: GcgDuel): void => {
-  const sideIndices = [duel.firstSideIndex, 1 - duel.firstSideIndex];
+  const sideIndices = getGcgTurnOrderSideIndices(duel);
   for (const sideIndex of sideIndices) {
     const side = takeOne(duel.sides, sideIndex);
     side.hasChargedAttack = side.dice.length % 2 === 0;

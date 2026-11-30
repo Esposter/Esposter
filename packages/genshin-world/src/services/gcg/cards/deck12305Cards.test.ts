@@ -273,7 +273,7 @@ describe("talismanSpirit", () => {
 
     const duel = createDuel([
       {
-        ...createSideState([]),
+        ...createSideState([createGcgCharacterState()]),
         summons: [
           createGcgZoneCard(FROSTFLAKE_SEKI_NO_TO_ID, frostflakeSekiNoTo),
           createGcgZoneCard(TALISMAN_SPIRIT_ID, talismanSpirit),
