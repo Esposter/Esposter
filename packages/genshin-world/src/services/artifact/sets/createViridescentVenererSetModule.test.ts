@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { StellarReactionType } from "#src/models/combat/StellarReactionType";
@@ -7,56 +6,32 @@ import { TransformativeReactionType } from "#src/models/combat/TransformativeRea
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { VIRIDESCENT_VENERER_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
+import { createReactionSetTeam } from "#src/services/artifact/sets/createReactionSetTeam.test";
 import { createViridescentVenererSetModule } from "#src/services/artifact/sets/createViridescentVenererSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
-import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
-import { getPassiveKit } from "#src/services/kit/getPassiveKit";
-import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-// The wearer, who wears four pieces, and another member, in the party order given. The wearer's kit hears the events
-// The Team sends, and reads the reactions a member makes in the party's hooks
+// The wearer, who wears four pieces, and another member, in the party order given. The trigger here carries each
+// Reaction's element, which the shared one does not
 const createTeam = (characterIds: number[]) => {
-  const wearer = createKitCombatant(
-    TRAVELER_CHARACTER_ID,
-    getPassiveKit(KIT, [
-      createViridescentVenererSetModule(getArtifactSetBonus(statTables, VIRIDESCENT_VENERER_ARTIFACT_SET_ID, 4)),
-    ]),
+  const team = createReactionSetTeam(
+    createViridescentVenererSetModule(getArtifactSetBonus(statTables, VIRIDESCENT_VENERER_ARTIFACT_SET_ID, 4)),
+    characterIds,
   );
-  const other = createKitCombatant(OTHER_CHARACTER_ID, KIT);
-  const kitEffectState: KitEffectState = { effects: [] };
-  const party = createParty(characterIds);
-  const characterIdCombatantMap = new Map([
-    [OTHER_CHARACTER_ID, other],
-    [TRAVELER_CHARACTER_ID, wearer],
-  ]);
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  const context = createKitTestContext(wearer, { characterIdCombatantMap, kitEffectState, party });
-  // The DMG Bonus the wearer's kit adds to a reaction the given member makes, as the party's hook reads it
-  const reactionDamageBonus = (combatant: Combatant, reactionType: StellarReactionType | TransformativeReactionType) =>
-    wearer.kit.getPartyReactionBonus?.(wearer, { combatant, element: Element.Cryo, enemy, reactionType }, context)
-      ?.damageBonus ?? 0;
   // A hit the striker lands on the enemy, which triggers the given reactions on it
   const trigger = (
     striker: Combatant,
     reactions: { element?: Element; reactionType: StellarReactionType | TransformativeReactionType }[],
   ) => {
-    emitKitEvent({ enemy, kind: KitEventKind.ReactionTriggered, reactions, striker }, context);
+    emitKitEvent({ enemy: team.enemy, kind: KitEventKind.ReactionTriggered, reactions, striker }, team.context);
   };
-  return { enemy, other, reactionDamageBonus, trigger, wearer };
+  return { ...team, trigger };
 };
 
 describe(createViridescentVenererSetModule, () => {

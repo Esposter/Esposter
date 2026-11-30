@@ -29,32 +29,31 @@ describe(createThunderingFurySetModule, () => {
     return { ...team, getSkillCooldownSeconds };
   };
 
-  const CUT_REACTION_TYPES: ReactionType[] = [
+  const TRANSFORMATIVE_CUT_REACTION_TYPES: ReactionType[] = [
     TransformativeReactionType.Overloaded,
     TransformativeReactionType.ElectroCharged,
     TransformativeReactionType.Superconduct,
     TransformativeReactionType.Hyperbloom,
+  ];
+  const CUT_REACTION_TYPES: ReactionType[] = [
+    ...TRANSFORMATIVE_CUT_REACTION_TYPES,
     CatalyzeReactionType.Aggravate,
     LunarReactionType.LunarCharged,
     ReactionType.StellarConduct,
     ReactionType.Quicken,
   ];
 
-  test("the wearer's own Overloaded, Electro-Charged, Superconduct and Hyperbloom DMG is raised by 40%, and another member's is not", () => {
-    expect.hasAssertions();
+  test.each(TRANSFORMATIVE_CUT_REACTION_TYPES)(
+    "the wearer's own %s DMG is raised by 40%, and another member's is not",
+    (reactionType) => {
+      expect.hasAssertions();
 
-    const { other, reactionDamageBonus, wearer } = createTeam([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
+      const { other, reactionDamageBonus, wearer } = createTeam([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
 
-    for (const reactionType of [
-      TransformativeReactionType.Overloaded,
-      TransformativeReactionType.ElectroCharged,
-      TransformativeReactionType.Superconduct,
-      TransformativeReactionType.Hyperbloom,
-    ]) {
       expect(reactionDamageBonus(wearer, reactionType)).toBeCloseTo(0.4);
       expect(reactionDamageBonus(other, reactionType)).toBe(0);
-    }
-  });
+    },
+  );
 
   test("the wearer's own Aggravate DMG is raised by 20%, its Lunar-Charged DMG by 20%, and a Swirl by neither", () => {
     expect.hasAssertions();
@@ -67,16 +66,17 @@ describe(createThunderingFurySetModule, () => {
     expect(reactionDamageBonus(wearer, TransformativeReactionType.Swirl)).toBe(0);
   });
 
-  test("each reaction the active wearer triggers, or Quicken, cuts its Elemental Skill cooldown by a second", () => {
-    expect.hasAssertions();
+  test.each(CUT_REACTION_TYPES)(
+    "%s cuts the wearer's Elemental Skill cooldown by a second when the active wearer triggers it",
+    (reactionType) => {
+      expect.hasAssertions();
 
-    for (const reactionType of CUT_REACTION_TYPES) {
       const { getSkillCooldownSeconds, trigger, wearer } = createTeam([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
       trigger(wearer, [reactionType]);
 
       expect(getSkillCooldownSeconds()).toBeCloseTo(SKILL_COOLDOWN_SECONDS - 1);
-    }
-  });
+    },
+  );
 
   test("a cut the wearer makes waits 0.8 seconds before the next, and the cooldown is cut again after it", () => {
     expect.hasAssertions();

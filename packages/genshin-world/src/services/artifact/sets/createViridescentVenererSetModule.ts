@@ -13,7 +13,6 @@ import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { ID_SEPARATOR, takeOne } from "@esposter/shared";
 
 const VIRIDESCENT_VENERER_RES_ID = `viridescentVenerer${ID_SEPARATOR}res`;
-
 // Viridescent Venerer's four-piece. It raises the DMG the wearer's own Swirl reactions deal by the first param.
 // Each Swirl the wearer triggers while it is the active character lowers the RES of the element it swirls.
 // That reduction is the second param, for the third param's seconds, and a Stellar Swirl lowers Cryo RES by the same.

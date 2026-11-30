@@ -9,7 +9,6 @@ import { spendPartyMemberEnergy } from "#src/services/party/spendPartyMemberEner
 import { takeOne } from "@esposter/shared";
 
 const SHIMENAWAS_REMINISCENCE_STATUS_ID = "shimenawasReminiscence";
-
 // Shimenawa's Reminiscence. Its four-piece bonus, when its wearer casts an Elemental Skill with the table's first param
 // Of energy or more, spends that Energy and raises the DMG of its Normal, Charged and Plunging Attacks by the second
 // Param for the third param's seconds. It does not trigger again while those run

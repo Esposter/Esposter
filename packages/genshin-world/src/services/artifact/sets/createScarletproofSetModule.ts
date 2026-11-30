@@ -11,7 +11,6 @@ import { takeOne } from "@esposter/shared";
 
 const SCARLETPROOF_SOURCE = "Scarletproof";
 const SCARLETPROOF_STELLAR_SWIRL_ID = "scarletproofStellarSwirl";
-
 // Scarletproof's four-piece. A Stellar Swirl its wearer triggers, from any source of the wearer's, summons' among them
 // As gcsim's "OnStellarSwirl" takes any attack of the wearer's, raises the wearer's CRIT Rate by the first param and
 // Its Stellar Swirl DMG by the second, for the third param's seconds from that swirl, each restarted rather

@@ -8,7 +8,6 @@ import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
 import { takeOne } from "@esposter/shared";
 
 const VOURUKASHAS_GLOW_STACK_ID = "vourukashasGlowStack";
-
 // Vourukasha's Glow.
 // Its four-piece bonus raises its wearer's Elemental Skill and Elemental Burst DMG by the first param.
 // Each enemy strike that takes HP from the wearer adds a stack for the third param's seconds.

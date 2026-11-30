@@ -1,11 +1,11 @@
 import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
-import type { Reaction } from "#src/models/combat/Reaction";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { CatalyzeReactionType } from "#src/models/combat/CatalyzeReactionType";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { checkIsCutReaction } from "#src/services/artifact/sets/checkIsCutReaction";
 import { getOwnReactionDamageBonus } from "#src/services/artifact/sets/getOwnReactionDamageBonus";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -18,7 +18,8 @@ const THUNDERING_FURY_COOLDOWN_ID = "thunderingFuryCooldown";
 // The Elemental Skill cooldown a cut takes off is a second, the amount gcsim (MIT)
 // "internal/artifacts/thunderingfury/thunderingfury.go" lowers by 60 frames.
 const SKILL_COOLDOWN_CUT_SECONDS = 1;
-// The reactions the four-piece's first param raises the wearer's own DMG of
+// The reactions the four-piece's first param raises the wearer's own DMG of: Overloaded, Electro-Charged,
+// Superconduct and Hyperbloom
 const TRANSFORMATIVE_REACTION_TYPES = new Set<ReactionType>([
   TransformativeReactionType.ElectroCharged,
   TransformativeReactionType.Hyperbloom,
@@ -33,10 +34,6 @@ const CUT_REACTION_TYPES = new Set<ReactionType>([
   ReactionType.Quicken,
   ReactionType.StellarConduct,
 ]);
-// A summon's reaction cuts only by a Hyperbloom, as gcsim's reduce takes it from any source
-const checkIsCutReaction = ({ reactionType }: Reaction, isGadget?: true): boolean =>
-  CUT_REACTION_TYPES.has(reactionType) && (!isGadget || reactionType === TransformativeReactionType.Hyperbloom);
-
 // Thundering Fury's four-piece. Its first param raises the DMG its wearer's own Overloaded, Electro-Charged,
 // Superconduct and Hyperbloom deal, its third the DMG its own Aggravate deals, and its fourth the DMG its own
 // Lunar-Charged deals. The Stellar-Conduct Share of the fourth is not read, as a Stellar-Conduct deals no damage yet.
@@ -59,7 +56,7 @@ export const createThunderingFurySetModule = (bonus: ArtifactSetBonus): PassiveM
     onKitEvent: (event, { kitEffectState, party }, combatant) => {
       const { characterId } = combatant;
       if (!checkIsOwnReactionTriggered(event, combatant) || getActiveCharacterId(party) !== characterId) return;
-      if (!event.reactions.some((reaction) => checkIsCutReaction(reaction, event.isGadget))) return;
+      if (!event.reactions.some((reaction) => checkIsCutReaction(CUT_REACTION_TYPES, reaction, event.isGadget))) return;
       if (checkIsKitStatusActive(kitEffectState.effects, characterId, THUNDERING_FURY_COOLDOWN_ID)) return;
       addKitStatus(kitEffectState, characterId, {
         id: THUNDERING_FURY_COOLDOWN_ID,

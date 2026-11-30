@@ -7,7 +7,7 @@ import { startKitElementalSkillHitCooldown } from "#src/services/kit/effects/sta
 import { takeOne } from "@esposter/shared";
 
 const TENACITY_OF_THE_MILLELITH_COOLDOWN_ID = "tenacityOfTheMillelithCooldown";
-
+const TENACITY_OF_THE_MILLELITH_SOURCE = "tenacityOfTheMillelith";
 // Tenacity of the Millelith. Its four-piece bonus, when its wearer's Elemental Skill hits an opponent, gives every
 // Deployed member the first param's ATK and the second's Shield Strength for the third param's seconds. It triggers
 // Once in the fourth param's seconds, and whether or not its wearer is on the field
@@ -32,13 +32,13 @@ export const createTenacityOfTheMillelithSetModule = (bonus: ArtifactSetBonus): 
         amount: attackPercent,
         attribute: Attribute.AttackPercent,
         secondsRemaining: seconds,
-        source: "tenacityOfTheMillelith",
+        source: TENACITY_OF_THE_MILLELITH_SOURCE,
       });
       buffKitTeam(context.kitEffectState, context.party, {
         amount: shieldStrength,
         attribute: Attribute.ShieldStrength,
         secondsRemaining: seconds,
-        source: "tenacityOfTheMillelith",
+        source: TENACITY_OF_THE_MILLELITH_SOURCE,
       });
     },
   };

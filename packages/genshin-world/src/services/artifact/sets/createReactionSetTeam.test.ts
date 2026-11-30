@@ -38,7 +38,7 @@ export const createReactionSetTeam = (setModule: PassiveModule, characterIds: nu
   const reactionDamageBonus = (combatant: Combatant, reactionType: ReactionType) =>
     wearer.kit.getPartyReactionBonus?.(wearer, { combatant, element: undefined, enemy, reactionType }, context)
       ?.damageBonus ?? 0;
-  return { context, other, reactionDamageBonus, trigger, wearer };
+  return { context, enemy, other, reactionDamageBonus, trigger, wearer };
 };
 
 describe.todo("createReactionSetTeam");

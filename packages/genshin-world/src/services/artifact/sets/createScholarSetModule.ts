@@ -12,7 +12,6 @@ import { takeOne } from "@esposter/shared";
 const SCHOLAR_COOLDOWN_ID = "scholarCooldown";
 // The text's 3 seconds, not the parameter list's, which carries only the energy
 const SCHOLAR_COOLDOWN_SECONDS = 3;
-
 // Scholar. Its four-piece bonus, when gathered particles or orbs reach the party, gives the table's first param of
 // Energy to each standing member wielding a bow or a catalyst. It triggers once every 3 seconds
 export const createScholarSetModule = (bonus: ArtifactSetBonus): PassiveModule => {

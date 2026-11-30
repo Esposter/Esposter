@@ -8,11 +8,11 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { VERMILLION_HEREAFTER_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createVermillionHereafterSetModule } from "#src/services/artifact/sets/createVermillionHereafterSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createCharacterSwapped } from "#src/services/kit/createCharacterSwapped.test";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import {
   createKitTestContext,
   stepKitSeconds,
@@ -26,17 +26,13 @@ import { describe, expect, test } from "vitest";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const createWearer = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
-  characterId: TRAVELER_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: getPassiveKit(KIT, [
-    createVermillionHereafterSetModule(getArtifactSetBonus(statTables, VERMILLION_HEREAFTER_ARTIFACT_SET_ID, 4)),
-  ]),
-  level: 1,
-});
+const createWearer = (): Combatant =>
+  createKitCombatant(
+    TRAVELER_CHARACTER_ID,
+    getPassiveKit(KIT, [
+      createVermillionHereafterSetModule(getArtifactSetBonus(statTables, VERMILLION_HEREAFTER_ARTIFACT_SET_ID, 4)),
+    ]),
+  );
 const createHpDecrease = (): KitEvent => ({
   bondOfLifeShare: 0,
   characterId: TRAVELER_CHARACTER_ID,
