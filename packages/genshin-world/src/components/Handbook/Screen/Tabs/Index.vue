@@ -65,8 +65,9 @@ const tabs = computed(() =>
   letter-spacing: calc(var(--reference-pixel) * 2.5);
 }
 
-/* The game shrinks a label to its tab's width. The label's length in letters stands in for its width: an estimate that holds
-   the English client's six, not a wider script's. Commissions is the one it misses, so it is set to 41 as the game draws it */
+/* The game shrinks a label to its tab's width. The label's length in letters stands in for its width: an estimate
+   that holds the English client's six, not a wider script's. Commissions is the one it misses, so it is set to 41 as
+   the game draws it */
 .tab:nth-child(1) {
   top: 0;
   left: calc(var(--reference-pixel) * -15);

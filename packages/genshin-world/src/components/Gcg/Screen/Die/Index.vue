@@ -22,6 +22,8 @@ const emit = defineEmits<{ select: [] }>();
   <button class="die" :class="{ selected: isSelected }" :data-face="face" type="button" @click="emit('select')" />
 </template>
 
+<style scoped src="../../../../styles/gcgElements.css"></style>
+
 <style scoped>
 /* A die is the game's hexagon in its element's colour, 36 by 40 at 1080 high; the frame's dice sit 45 apart */
 .die {
@@ -30,7 +32,7 @@ const emit = defineEmits<{ select: [] }>();
   height: calc(var(--unit) * 40);
   padding: 0;
   border: none;
-  background: var(--die-color);
+  background: var(--element-color);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   cursor: inherit;
   transition:
@@ -59,44 +61,5 @@ const emit = defineEmits<{ select: [] }>();
 .die:is(:active, [data-pressed], [data-interaction-state="Pressed"] *) {
   --state-duration: 0s;
   filter: brightness(0.9);
-}
-
-.die[data-face="Pyro"],
-.die[data-face="Fire"] {
-  --die-color: #e0532c;
-}
-
-.die[data-face="Hydro"],
-.die[data-face="Water"] {
-  --die-color: #3b86d6;
-}
-
-.die[data-face="Anemo"],
-.die[data-face="Wind"] {
-  --die-color: #47c9a8;
-}
-
-.die[data-face="Electro"],
-.die[data-face="Electric"] {
-  --die-color: #9a62d8;
-}
-
-.die[data-face="Dendro"],
-.die[data-face="Grass"] {
-  --die-color: #8cc640;
-}
-
-.die[data-face="Cryo"],
-.die[data-face="Ice"] {
-  --die-color: #8fd8f2;
-}
-
-.die[data-face="Geo"],
-.die[data-face="Rock"] {
-  --die-color: #d9a441;
-}
-
-.die[data-face="Omni"] {
-  --die-color: #f0e2b0;
 }
 </style>

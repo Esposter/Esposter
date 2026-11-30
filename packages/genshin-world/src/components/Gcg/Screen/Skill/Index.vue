@@ -41,8 +41,7 @@ const diceCost = computed(() => countGcgDiceCost(costs));
 }
 
 /* A usable coin lights a white ring when focused or held in the forced Hover state, and a press dims it at once,
-   A spent one staying as it is. The shared ring sheet has no `:enabled`, so a spent coin keeps its own ring rules.
-   A pointer's hover is guarded by `(hover: hover)`, so a touch screen leaves nothing lit after a tap */
+   A spent one staying as it is. The shared ring sheet has no `:enabled`, so a spent coin keeps its own ring rules */
 @media (hover: hover) {
   .skill:enabled:hover {
     --state-duration: v-bind(INTERACTION_HOVER_DURATION);

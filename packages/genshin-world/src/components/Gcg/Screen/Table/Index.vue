@@ -15,8 +15,9 @@
   background: #343340;
 }
 
-/* The table's texture is not drawn, so its inner half is the frame's mean table colour at each radius from the centre. The
-   light the crest casts down the table's top centre is a glow over it, and the bottom border is the frame's greyer one */
+/* The table's texture is not drawn, so its inner half is the frame's mean table colour at each radius from the
+   centre. The light the crest casts down the table's top centre is a glow over it, and the bottom border is the
+   frame's greyer one */
 .table {
   position: absolute;
   top: calc(var(--unit) * 72);

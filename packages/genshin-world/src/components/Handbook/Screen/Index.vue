@@ -172,8 +172,8 @@ const tab = ref<HandbookTab>(HandbookTab.Experience);
   background: #ede4d7;
 }
 
-/* The quill over the cover's right edge: its outline traced in percentages of its box, filled with its measured colours,
-   navy at the top and teal below */
+/* The quill over the cover's right edge: its outline traced in percentages of its box, filled with its measured
+   colours, navy at the top and teal below */
 .feather {
   position: absolute;
   top: calc(var(--reference-pixel) * 320);

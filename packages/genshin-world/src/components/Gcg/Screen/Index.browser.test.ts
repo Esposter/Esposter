@@ -84,35 +84,18 @@ describe("gcgScreen", () => {
     expect(onPlayCard).not.toHaveBeenCalled();
   });
 
-  test("should leave the ended duel with the player's win once its confirm is pressed", async () => {
+  test.each([
+    ["the player's win", GCG_PLAYER_SIDE_INDEX, true],
+    ["the player's loss when the opponent won", GCG_OPPONENT_SIDE_INDEX, false],
+  ])("should leave the ended duel with %s once its confirm is pressed", async (_description, winnerSideIndex, won) => {
     expect.hasAssertions();
 
     const onLeave = vi.fn<(won: boolean) => void>();
     await render(GcgScreen, {
-      props: {
-        ...screenFixtureProps,
-        duel: { ...duel, phase: GcgPhase.Ended, winnerSideIndex: GCG_PLAYER_SIDE_INDEX },
-        onLeave,
-      },
+      props: { ...screenFixtureProps, duel: { ...duel, phase: GcgPhase.Ended, winnerSideIndex }, onLeave },
     });
     await page.getByRole("button", { name: ENGLISH_GAME_TEXT[GameTextKey.GcgConfirm] }).click();
 
-    expect(onLeave).toHaveBeenCalledExactlyOnceWith(true);
-  });
-
-  test("should leave the ended duel with the player's loss when the opponent won", async () => {
-    expect.hasAssertions();
-
-    const onLeave = vi.fn<(won: boolean) => void>();
-    await render(GcgScreen, {
-      props: {
-        ...screenFixtureProps,
-        duel: { ...duel, phase: GcgPhase.Ended, winnerSideIndex: GCG_OPPONENT_SIDE_INDEX },
-        onLeave,
-      },
-    });
-    await page.getByRole("button", { name: ENGLISH_GAME_TEXT[GameTextKey.GcgConfirm] }).click();
-
-    expect(onLeave).toHaveBeenCalledExactlyOnceWith(false);
+    expect(onLeave).toHaveBeenCalledExactlyOnceWith(won);
   });
 });

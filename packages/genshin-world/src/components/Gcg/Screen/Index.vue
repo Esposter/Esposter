@@ -18,6 +18,7 @@ import { useGcgSelection } from "#src/composables/useGcgSelection";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GCG_SKILL_KIND_DISPLAY_ORDER } from "#src/services/gcg/constants";
 import { listGcgActiveSkills } from "#src/services/gcg/effects/listGcgActiveSkills";
+import { GcgPhaseGameTextKeyMap } from "#src/services/gcg/GcgPhaseGameTextKeyMap";
 import { takeOne } from "@esposter/shared";
 import { GameScreen } from "genshin-interface";
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
@@ -90,10 +91,8 @@ const activeSkills = computed(() =>
   ),
 );
 const bandTextKey = computed(() => {
-  if (duel.phase === GcgPhase.Preparation) return GameTextKey.GcgStartingHand;
-  else if (duel.phase === GcgPhase.Roll) return GameTextKey.GcgRollPhase;
-  else if (duel.phase === GcgPhase.Action) return GameTextKey.GcgActionPhase;
-  return isPlayerWinner.value ? GameTextKey.GcgVictory : GameTextKey.GcgDefeat;
+  if (duel.phase === GcgPhase.Ended) return isPlayerWinner.value ? GameTextKey.GcgVictory : GameTextKey.GcgDefeat;
+  return GcgPhaseGameTextKeyMap[duel.phase];
 });
 const roundLabel = computed(() => fillGameTextValues(gameText[GameTextKey.GcgRoundTitle], duel.round));
 const battleLabel = computed(() =>
@@ -171,8 +170,8 @@ const battleLabel = computed(() =>
 .gcg-screen {
   --hover-duration: v-bind(INTERACTION_HOVER_DURATION);
   --rest-duration: v-bind(INTERACTION_REST_DURATION);
-  /* The top band is lighter at its centre, where the game's crest stands, and the bottom band greyer toward the right: each
-     is a glow fitted to its band's mean over the base colour */
+  /* The top band is lighter at its centre, where the game's crest stands, and the bottom band greyer toward the right:
+     each is a glow fitted to its band's mean over the base colour */
   background:
     radial-gradient(calc(var(--unit) * 520) calc(var(--unit) * 60) at 50% 0, #cfc6b2, transparent),
     radial-gradient(calc(var(--unit) * 480) calc(var(--unit) * 60) at 70% 100%, #5c5248, transparent), #524236;

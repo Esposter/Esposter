@@ -35,7 +35,6 @@ const { gameDataBaseUrl, gameId, language } = defineProps<Props>();
 const emit = defineEmits<{ leave: [won: boolean] }>();
 const duel = ref<GcgDuel>();
 const textMap = shallowRef<Readonly<Record<string, string>>>({});
-
 // Sets a duel up from its game: both decks and the rule read, the duel opened with the player's first, and the opponent
 // Brought through its preparation before the player is asked for its own
 const createSessionDuel = async (): Promise<GcgDuel> => {
@@ -68,7 +67,6 @@ getResultAsync(() => GcgTextLoaderMap[language](gameDataBaseUrl)).match(
     console.error(error);
   },
 );
-
 // A player's action on the duel, then the opponent's turns the scripted policy takes until the player is asked again
 const playerAction = (action: (currentDuel: GcgDuel) => unknown) => {
   const duelValue = duel.value;

@@ -1,0 +1,41 @@
+/* An element's colour on the card game's board, its die's face and a character's aura alike, so each element keeps
+   one colour wherever it shows. Omni, which no element owns, is a die's face only. A component pulls this sheet to
+   read `--element-color` */
+[data-face="Fire"],
+[data-aura="Fire"] {
+  --element-color: #e0532c;
+}
+
+[data-face="Water"],
+[data-aura="Water"] {
+  --element-color: #3b86d6;
+}
+
+[data-face="Wind"],
+[data-aura="Wind"] {
+  --element-color: #47c9a8;
+}
+
+[data-face="Electric"],
+[data-aura="Electric"] {
+  --element-color: #9a62d8;
+}
+
+[data-face="Grass"],
+[data-aura="Grass"] {
+  --element-color: #8cc640;
+}
+
+[data-face="Ice"],
+[data-aura="Ice"] {
+  --element-color: #8fd8f2;
+}
+
+[data-face="Rock"],
+[data-aura="Rock"] {
+  --element-color: #d9a441;
+}
+
+[data-face="Omni"] {
+  --element-color: #f0e2b0;
+}

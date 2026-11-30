@@ -54,8 +54,9 @@ const emit = defineEmits<{ close: [] }>();
   stroke: #d4bfb3;
 }
 
-/* The cross turns cream when a pointer hovers it (only a pointer's, so a tap leaves none) or focus lights it, as a Disc's
-   icon does, and gold while pressed. Provisional, as the handbook hover clip in the roadmap's References sought list has yet to show this cross under the pointer */
+/* The cross turns cream when a pointer hovers it or focus lights it, as a Disc's icon does, and gold while pressed.
+   Provisional, as the References sought item Handbook buttons' hover and press (`handbook-hover-press.mkv`) has yet to
+   show this cross under the pointer */
 @media (hover: hover) {
   .close:enabled:hover svg {
     fill: v-bind(GAME_CREAM);

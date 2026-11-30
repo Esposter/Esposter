@@ -45,7 +45,8 @@ const emit = defineEmits<{ concede: [] }>();
   line-height: calc(var(--unit) * 22);
 }
 
-/* The three round buttons of the top right: the concede beside a record and a history disc the frame shows, their icons not drawn */
+/* The three round buttons of the top right: the concede beside a record and a history disc the frame shows, their
+   icons not drawn */
 .hud-disc {
   position: absolute;
   top: calc(var(--unit) * 20);

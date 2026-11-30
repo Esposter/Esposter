@@ -60,6 +60,8 @@ const accessibleName = computed(() =>
   </button>
 </template>
 
+<style scoped src="../../../../styles/gcgElements.css"></style>
+
 <style scoped>
 /* The card's art is not drawn: its plate is the mean colour of the six cards' art in the frame at each height (the top
    quarter's, then down the card), and its frame is the cream border the game draws. The game shows no name on a card in
@@ -84,7 +86,7 @@ const accessibleName = computed(() =>
 }
 
 /* Only a character a click chooses lights gold when focused or held in the forced Hover state, and a press dims it
-   At once. A pointer's hover is guarded by `(hover: hover)`, so a touch screen leaves nothing lit after a tap */
+   At once */
 @media (hover: hover) {
   .character.choosable:hover {
     --state-duration: v-bind(INTERACTION_HOVER_DURATION);
@@ -149,34 +151,7 @@ const accessibleName = computed(() =>
   width: calc(var(--unit) * 28);
   height: calc(var(--unit) * 28);
   border-radius: 50%;
-}
-
-.aura[data-aura="Fire"] {
-  background: #e0532c;
-}
-
-.aura[data-aura="Water"] {
-  background: #3b86d6;
-}
-
-.aura[data-aura="Wind"] {
-  background: #47c9a8;
-}
-
-.aura[data-aura="Electric"] {
-  background: #9a62d8;
-}
-
-.aura[data-aura="Grass"] {
-  background: #8cc640;
-}
-
-.aura[data-aura="Ice"] {
-  background: #8fd8f2;
-}
-
-.aura[data-aura="Rock"] {
-  background: #d9a441;
+  background: var(--element-color);
 }
 
 .shield {

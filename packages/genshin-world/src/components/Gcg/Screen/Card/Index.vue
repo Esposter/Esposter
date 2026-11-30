@@ -60,8 +60,7 @@ const accessibleName = computed(() => [name, formatGcgNumberLabel(costLabel, dic
     transform 140ms;
 }
 
-/* Focused, or held in the forced Hover state, the card's cream frame lights gold, and a press dims it at once.
-   A pointer's hover is guarded by `(hover: hover)`, so a touch screen leaves nothing lit after a tap */
+/* Focused, or held in the forced Hover state, the card's cream frame lights gold, and a press dims it at once */
 @media (hover: hover) {
   .card:hover {
     --state-duration: v-bind(INTERACTION_HOVER_DURATION);
@@ -83,7 +82,8 @@ const accessibleName = computed(() => [name, formatGcgNumberLabel(costLabel, dic
   transform: translateY(calc(var(--unit) * -30));
 }
 
-/* The cost hexagon stands 9 above the card's padding edge, so its top sits 6 above the card's top, as the frame draws it */
+/* The cost hexagon stands 9 above the card's padding edge, so its top sits 6 above the card's top, as the frame
+   draws it */
 .cost {
   position: absolute;
   top: calc(var(--unit) * -9);

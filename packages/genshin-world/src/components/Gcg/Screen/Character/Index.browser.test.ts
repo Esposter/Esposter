@@ -6,28 +6,26 @@ import { page } from "vitest/browser";
 
 describe("gcgScreenCharacter", () => {
   const NAME = "Keqing";
-  const HP = 10;
+  const HP = 3;
   const ENERGY = 2;
   const MAX_ENERGY = 3;
   const SHIELD = 1;
+  const baseProps = {
+    aura: GcgAura.None,
+    energy: ENERGY,
+    hp: HP,
+    isChoosable: false,
+    maxEnergy: MAX_ENERGY,
+    name: NAME,
+    shield: SHIELD,
+  };
 
   // The character's name, then each of its numbers worded by the game's label for it, its shield too
   test("a character's name is read with its HP, energy and shield", async () => {
     expect.hasAssertions();
 
     await render(GcgScreenCharacter, {
-      props: {
-        aura: GcgAura.None,
-        energy: ENERGY,
-        energyLabel: "Energy",
-        hp: HP,
-        hpLabel: "HP",
-        isChoosable: false,
-        maxEnergy: MAX_ENERGY,
-        name: NAME,
-        shield: SHIELD,
-        shieldLabel: "Shield",
-      },
+      props: { ...baseProps, energyLabel: "Energy", hpLabel: "HP", shieldLabel: "Shield" },
     });
 
     await expect
@@ -39,20 +37,7 @@ describe("gcgScreenCharacter", () => {
   test("a number whose label has no text id is read alone", async () => {
     expect.hasAssertions();
 
-    await render(GcgScreenCharacter, {
-      props: {
-        aura: GcgAura.None,
-        energy: ENERGY,
-        energyLabel: "",
-        hp: HP,
-        hpLabel: "HP",
-        isChoosable: false,
-        maxEnergy: MAX_ENERGY,
-        name: NAME,
-        shield: SHIELD,
-        shieldLabel: "",
-      },
-    });
+    await render(GcgScreenCharacter, { props: { ...baseProps, energyLabel: "", hpLabel: "HP", shieldLabel: "" } });
 
     await expect
       .element(page.getByRole("button", { exact: true, name: `${NAME}, HP ${HP}, ${ENERGY}, ${SHIELD}` }))
