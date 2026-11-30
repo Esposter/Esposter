@@ -42,7 +42,12 @@ describe(sendTodoReminder, () => {
   const dueAt = new Date(0);
 
   const insertResource = async () =>
-    takeOne(await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.TodoList, userId }).returning());
+    takeOne(
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.TodoList, userId })
+        .returning(),
+    );
 
   beforeAll(async () => {
     mockDb = (await createMockDb()).db;

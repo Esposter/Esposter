@@ -18,7 +18,7 @@ import {
 export const sendTodoReminder = async ({ dueAt, itemId, resourceId }: TodoReminder): Promise<void> => {
   console.log(`${QueueJob.ProcessNotification} todo reminder due`, { itemId, resourceId });
   const resource = await db.query.resourcesInResource.findFirst({
-    where: { deletedAt: { isNull: true }, id: { eq: resourceId }, type: { eq: ResourceType.TodoList } },
+    where: { deletedAt: { isNull: true }, id: { eq: resourceId }, resourceType: { eq: ResourceType.TodoList } },
   });
   if (!resource) {
     console.log("TodoReminder skipped: resource gone", { resourceId });

@@ -31,8 +31,8 @@ describe(checkIsResourceAssetReadable, () => {
     expect(findFirstPublishedAsset).toHaveBeenCalledExactlyOnceWith({
       where: {
         assetHash: { eq: hash },
-        channel: { eq: SnapshotChannel.Published },
         resourceId: { eq: resourceId },
+        snapshotChannel: { eq: SnapshotChannel.Published },
         version: { eq: publishVersion },
       },
     });

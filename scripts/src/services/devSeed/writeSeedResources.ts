@@ -12,7 +12,7 @@ export const writeSeedResources = async (db: Database): Promise<void> => {
       createdAt: SEED_DATE,
       id: ZERO_UUID,
       name: "name",
-      type: ResourceType.Note,
+      resourceType: ResourceType.Note,
       updatedAt: SEED_DATE,
       userId: DRIVEN_USER_ID,
     })

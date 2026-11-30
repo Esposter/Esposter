@@ -35,6 +35,6 @@ describe("resourceTypeGetLinkTargetsMap", () => {
       ],
     });
 
-    expect(getResourceLinkTargets(dashboard)).toStrictEqual([{ targetId, type: ResourceLinkType.Dataset }]);
+    expect(getResourceLinkTargets(dashboard)).toStrictEqual([{ resourceLinkType: ResourceLinkType.Dataset, targetId }]);
   });
 });

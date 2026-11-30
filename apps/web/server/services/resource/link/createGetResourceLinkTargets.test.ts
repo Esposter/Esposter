@@ -38,7 +38,7 @@ describe(createGetResourceLinkTargets, () => {
     const getResourceLinkTargets = createGetResourceLinkTargets(schema);
     assert.exists(getResourceLinkTargets);
 
-    expect(getResourceLinkTargets(value)).toStrictEqual([{ targetId, type: ResourceLinkType.Dataset }]);
+    expect(getResourceLinkTargets(value)).toStrictEqual([{ resourceLinkType: ResourceLinkType.Dataset, targetId }]);
   });
 
   test("reads an empty id as no link", () => {
@@ -57,7 +57,7 @@ describe(createGetResourceLinkTargets, () => {
     assert.exists(getResourceLinkTargets);
 
     expect(getResourceLinkTargets({ ids: [targetId, targetId] })).toStrictEqual([
-      { targetId, type: ResourceLinkType.Dataset },
+      { resourceLinkType: ResourceLinkType.Dataset, targetId },
     ]);
   });
 });
