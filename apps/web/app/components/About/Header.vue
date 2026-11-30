@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { SITE_DESCRIPTION } from "#shared/services/app/constants";
-import { SITE_NAME } from "@esposter/shared";
+import { SITE_DESCRIPTION, SITE_NAME } from "@esposter/shared";
 </script>
 
 <template>

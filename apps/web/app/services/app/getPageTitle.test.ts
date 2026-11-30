@@ -1,6 +1,7 @@
-import { PAGE_TITLE_SEPARATOR, SITE_NAME } from "#shared/services/app/constants";
+import { PAGE_TITLE_SEPARATOR } from "#shared/services/app/constants";
 import { MESSAGE_DISPLAY_NAME } from "#shared/services/message/constants";
 import { getPageTitle } from "#src/services/app/getPageTitle";
+import { SITE_NAME } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(getPageTitle, () => {
