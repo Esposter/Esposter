@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitDamageTakenEvent } from "#src/models/kit/KitDamageTakenEvent";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitEvent } from "#src/models/kit/KitEvent";
@@ -22,7 +21,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { CANDACE_CHARACTER_ID, createCandaceKitBehaviour } from "#src/services/kit/characters/candaceKit";
 import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { createKitState } from "#src/services/kit/createKitState";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKit } from "#src/services/kit/stepKit";
 import { createParty } from "#src/services/party/createParty";
@@ -79,16 +78,9 @@ describe(createCandaceKitBehaviour, () => {
   // The seconds the Prayer of the Crimson Crown stands once the burst is cast by a combatant of the given
   // Constellations
   const getPrayerSeconds = (constellationCount: number): number | undefined =>
-    castAction(CANDACE_KIT.elementalBurst, createCandaceCombatant(constellationCount)).effects.find(
+    castKitAction(CANDACE_KIT.elementalBurst, createCandaceCombatant(constellationCount)).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     )?.secondsRemaining;
-
-  // The effects an action's start adds to the team's, which its owner holds
-  const castAction = (action: KitAction, combatant = createCandaceCombatant()): KitEffectState => {
-    const kitEffectState: KitEffectState = { effects: [] };
-    action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    return kitEffectState;
-  };
 
   const createCandaceCombatant = (constellationCount = 0): Combatant =>
     createCombatant(CANDACE_CHARACTER_ID, WeaponType.Polearm, constellationCount);
@@ -139,7 +131,7 @@ describe(createCandaceKitBehaviour, () => {
 
   test("a tap's shield is her shield share of Max HP and its flat HP, and lasts until the tap's hit at 16 frames", () => {
     expect.hasAssertions();
-    const shield = castAction(CANDACE_KIT.elementalSkill).effects.find(
+    const shield = castKitAction(CANDACE_KIT.elementalSkill, createCandaceCombatant()).effects.find(
       (effect): effect is KitShield => effect.kind === "shield",
     );
 
@@ -152,7 +144,7 @@ describe(createCandaceKitBehaviour, () => {
   test("a charged hold is held for 0.5 seconds, cools for nine, and its shield lasts until its hit at 91 frames", () => {
     expect.hasAssertions();
     const [hold] = CANDACE_KIT.elementalSkillHolds ?? [];
-    const shield = castAction(hold?.action ?? CANDACE_KIT.elementalSkill).effects.find(
+    const shield = castKitAction(hold?.action ?? CANDACE_KIT.elementalSkill, createCandaceCombatant()).effects.find(
       (effect): effect is KitShield => effect.kind === "shield",
     );
 
@@ -177,7 +169,7 @@ describe(createCandaceKitBehaviour, () => {
     const combatant = createCandaceCombatant();
     const swordMember = createCombatant(KUKI_CHARACTER_ID, WeaponType.Sword);
     const bowMember = createCombatant(KUKI_CHARACTER_ID + 1, WeaponType.Bow);
-    const kitEffectState = castAction(CANDACE_KIT.elementalBurst, combatant);
+    const kitEffectState = castKitAction(CANDACE_KIT.elementalBurst, combatant);
     const prayer = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
     for (const activeCombatant of [swordMember, bowMember])
       prayer?.onTick(
@@ -199,7 +191,7 @@ describe(createCandaceKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = createCandaceCombatant();
     const swordMember = createCombatant(KUKI_CHARACTER_ID, WeaponType.Sword);
-    const kitEffectState = castAction(CANDACE_KIT.elementalBurst, combatant);
+    const kitEffectState = castKitAction(CANDACE_KIT.elementalBurst, combatant);
     for (let swap = 0; swap < 4; swap++) swapTo(kitEffectState, combatant, swordMember);
     const wave = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
 
@@ -212,11 +204,11 @@ describe(createCandaceKitBehaviour, () => {
     }).toStrictEqual({ infusedCharacterIds: [KUKI_CHARACTER_ID], waves: 3, waveShare: MAX_HEALTH * 0.066104 });
   });
 
-  test("constellation 6 sets off a wave on a party member's elemental normal attack, once every 2.3 seconds", () => {
+  test("constellation 6 sets off a wave on a party member's elemental normal attack, and no second while its cooldown runs", () => {
     expect.hasAssertions();
     const combatant = createCandaceCombatant(6);
     const swordMember = createCombatant(KUKI_CHARACTER_ID, WeaponType.Sword);
-    const kitEffectState = castAction(CANDACE_KIT.elementalBurst, combatant);
+    const kitEffectState = castKitAction(CANDACE_KIT.elementalBurst, combatant);
     const landAttack = (): void =>
       CANDACE_KIT.onKitEvent?.(
         createNormalAttackDamageTaken(swordMember),

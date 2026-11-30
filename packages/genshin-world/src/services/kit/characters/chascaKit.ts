@@ -14,16 +14,13 @@ import { drainKitSprintNightsoulPoints } from "#src/services/kit/effects/drainKi
 import { shuffleWithRandom } from "#src/services/shared/shuffleWithRandom";
 
 export const CHASCA_CHARACTER_ID = 10_000_104;
-
 // Her blessing starts with 80 points, which drain eight a second, 0.8 each six frames, and a sprint in it drains 13.3
 // More, as gcsim (MIT) chasca/skill.go enterNightsoul and reduceNightsoulPoints and chasca/dash.go do
 const NIGHTSOUL_POINTS = 80;
 const NIGHTSOUL_DRAIN_PER_SECOND = 8;
 const NIGHTSOUL_SPRINT_DRAIN = 13.3;
-
 // The elements a Radiant shell takes from the team, as gcsim's Pyro, Hydro, Electro and Cryo bullet types do
 const RADIANT_ELEMENTS = new Set<Element>([Element.Cryo, Element.Electro, Element.Hydro, Element.Pyro]);
-
 // The team's Radiant shells in the order the world's random source deals them: each Pyro, Hydro, Electro or Cryo
 // Member's element twice over, as galesplitting's bullets are (burst.go:69-74), shuffled by that source as gcsim
 // Shuffles them
@@ -33,7 +30,6 @@ const readRadiantElements = ({ activeCombatant, random }: KitContext): Element[]
   );
   return shuffleWithRandom([...elements, ...elements], random);
 };
-
 // Chasca's behaviour: her skill's press enters the Nightsoul Blessing, which drains its points as gcsim does, and a
 // Press in it leaves the Blessing, and a sprint in it drains points. Galesplitting's six shells are cast at its start
 // As one summon, each shell a single-target hit at its hitmark that takes its enemy in turn, Radiant while the team has

@@ -12,22 +12,21 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { CHEVREUSE_CHARACTER_ID, createChevreuseKitBehaviour } from "#src/services/kit/characters/chevreuseKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { readCharacterKitRecord } from "#src/services/kit/readCharacterKitRecord.test";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const CHEVREUSE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, CHEVREUSE_CHARACTER_ID);
+const { record: chevreuseRecord } = await readCharacterKitRecord(CHEVREUSE_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createChevreuseCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: CHEVREUSE_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: CHEVREUSE_KIT,
-  level: 90,
-});
+const createChevreuseCombatant = (): Combatant =>
+  createKitCombatant(CHEVREUSE_CHARACTER_ID, CHEVREUSE_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+  });
 
 // The Attack buff a Pyro or Electro member of the party holds, from when the Overcharged Ball is fired
 const getAttackBuff = (kitEffectState: KitEffectState): number =>
@@ -101,7 +100,9 @@ describe(createChevreuseKitBehaviour, () => {
     expect.hasAssertions();
     const shellHitmarks = CHEVREUSE_KIT.elementalBurst.hits.slice(1).map(({ hitmarkSeconds }) => hitmarkSeconds);
 
-    expect(shellHitmarks).toHaveLength(8);
+    expect(shellHitmarks.map((seconds) => Math.round(seconds * 60))).toStrictEqual(
+      chevreuseRecord.burst.hits.slice(1).map(({ hitmarkFrames }) => hitmarkFrames),
+    );
     expect(Math.max(...shellHitmarks)).toBeGreaterThan(CHEVREUSE_KIT.elementalBurst.seconds);
   });
 

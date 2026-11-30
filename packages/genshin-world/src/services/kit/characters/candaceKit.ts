@@ -12,8 +12,8 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { checkIsMeleeWeapon } from "#src/services/kit/checkIsMeleeWeapon";
 import { checkIsStrikeOn } from "#src/services/kit/checkIsStrikeOn";
-import { MELEE_WEAPON_TYPES } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -32,7 +32,6 @@ import { takeOne } from "@esposter/shared";
 const INFUSION_SECONDS = 1;
 const PRAYER_FIELD_ID = "candace-prayer";
 const WAVES_STATUS_ID = "candace-waves";
-
 // Measured: gcsim (MIT) candace/cons.go, Constellation 1 lengthens the Prayer to 12 seconds, three past the table's
 // Nine, and Constellation 6 sets a wave off on each elemental normal attack a party member lands, once every
 // 2.3 seconds. The table gives both, and the 2.3 seconds read the same from its constellation row
@@ -51,17 +50,15 @@ const CONSTELLATION_2_MAX_HEALTH_SHARE = 0.2;
 const CONSTELLATION_2_SECONDS = 15;
 const CONSTELLATION_2_SOURCE = "candace-constellation-2";
 const CONSTELLATION_4 = 4;
-
 // Whether the Prayer of the Crimson Crown field stands on a character, the field the burst sets going
 const findPrayerField = (effects: readonly KitEffect[], characterId: number): KitField | undefined =>
   effects.find(
     (effect): effect is KitField =>
       effect.kind === "field" && effect.characterId === characterId && effect.id === PRAYER_FIELD_ID,
   );
-
 // The Prayer's infusion on a party member with a sword, claymore or polearm, as its field's tick and a swap give it
 const infuse = (kitEffectState: KitEffectState, { characterId, weaponType }: Combatant): void => {
-  if (weaponType === undefined || !MELEE_WEAPON_TYPES.has(weaponType)) return;
+  if (!checkIsMeleeWeapon(weaponType)) return;
   addKitEffect(kitEffectState, {
     characterId,
     element: Element.Hydro,
@@ -72,7 +69,6 @@ const infuse = (kitEffectState: KitEffectState, { characterId, weaponType }: Com
 
 export const CANDACE_CHARACTER_ID = 10_000_072;
 const ASCENSION_1 = 1;
-
 // Candace's behaviour: Sacred Rite: Heron's Sanctum's tap and charged hold each cast her shield until their hit lands,
 // And Sacred Rite: Wagtail's Tide sets its Prayer of the Crimson Crown going at its hitmark, infusing the character on
 // The field, and on each swap while it holds infuses the one coming on and sets a wave off round the body.
@@ -99,7 +95,6 @@ export const createCandaceKitBehaviour = ({
   const burstHitmarkSeconds = takeOne(kit.elementalBurst.hits).hitmarkSeconds;
   const wave = readHit("wave");
   const constellation6Wave = readHit("theOverflowWave");
-
   // The shield is the one Candace casts onto the team, for the seconds until its hit lands, as gcsim sets its shield to
   // Expire at the hitmark
   const castShield = (context: KitContext, combatant: Combatant, secondsRemaining: number): KitShield => {
@@ -111,7 +106,6 @@ export const createCandaceKitBehaviour = ({
       secondsRemaining,
     });
   };
-
   // Heron's Sanctum's hit on an enemy gives its caster Constellation 2's Max HP, which each hit restarts
   const heronsSanctumHit: KitHitBehaviour = {
     onStrike: ({ kitEffectState }, { combatant }) => {

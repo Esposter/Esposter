@@ -29,25 +29,21 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { takeOne } from "@esposter/shared";
 
 export const CHARLOTTE_CHARACTER_ID = 10_000_088;
-
 // Ascension 4's bonus per other member, Healing Bonus for each from Fontaine and Cryo DMG Bonus for each from outside
 // It, as gcsim (MIT) charlotte/asc.go gives it. The region a member is from is the catalogue region its association
 // Names
 const ASCENSION_4 = 4;
 const ASCENSION_4_BONUS_PER_MEMBER = 0.05;
 const FONTAINE_REGION_ID = "fontaine";
-
 // Spiritbreath Thorn's cooldown starts when it strikes, as gcsim (MIT) charlotte/charge.go gives it
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/charlotte
 const THORN_COOLDOWN_STATUS_ID = "charlotte-thorn-cooldown";
-
 // Framing's press marks each enemy it strikes with Snappy Silhouette, ticking every 1.5 seconds from the mark, and no
 // More than five enemies a cast, as gcsim (MIT) charlotte/skill.go gives it
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/charlotte
 const SNAPPY_MARK_STATUS_ID = "charlotte-snappy-silhouette";
 const SNAPPY_MARK_INTERVAL_SECONDS = 1.5;
 const SNAPPY_MARK_CAP = 5;
-
 // Constellations 1, 2 and 4, as gcsim (MIT) charlotte/cons.go gives them. Constellation 1 heals a member one of her
 // Heals lands on, at once and every two seconds for six, for 80% of her ATK. Constellation 2 raises her ATK by 10% for
 // Each of the press's first three hits on an enemy, for 12 seconds. Constellation 4 raises her burst's hits on an enemy
@@ -69,20 +65,16 @@ const CONSTELLATION_4_MAX_HITS = 5;
 const CONSTELLATION_4_SECONDS = 20;
 const CONSTELLATION_4_STATUS_ID = "charlotte-constellation-4";
 const CONSTELLATION_4_ENERGY = 2;
-
 // Whether an enemy carries Framing's press mark, which Constellation 4 reads
 const checkIsSnappyMarked = (enemy: Enemy): boolean => enemy.statuses.some(({ id }) => id === SNAPPY_MARK_STATUS_ID);
-
 // The burst hits Constellation 4 has counted in its window, which its status holds as the stacks
 const countConstellation4Hits = (effects: readonly KitEffect[], characterId: number): number =>
   findKitStatus(effects, characterId, CONSTELLATION_4_STATUS_ID)?.stacks ?? 0;
-
 // Each Kamera tick heals the character on the field while it stands within a circle of radius 7 round the point Still
 // Photo was cast at, 4.5 metres ahead of the body, as gcsim (MIT) charlotte/burst.go gives it
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/charlotte
 const BURST_OFFSET_METRES = 4.5;
 const BURST_HEAL_RADIUS = 7;
-
 // A heal of Constellation 1's on a member, for 80% of Charlotte's ATK with the buffs on her as they stand at the heal,
 // As gcsim's C1 heal reads TotalAtk each time it runs
 const healConstellation1 = (context: KitContext, combatant: Combatant, characterId: number): void => {
@@ -99,7 +91,6 @@ const healTeam = (context: KitContext, caster: Combatant, flatHealth: number, at
   for (const characterId of getDeployedCharacterIds(context.party))
     changeKitMemberHealth(context, caster, characterId, healedHealth);
 };
-
 // Charlotte's behaviour: the charged attack opens Spiritbreath Thorn on its target, off its cooldown, and Framing's
 // Press marks the first five enemies it strikes with Snappy Silhouette, each tick of which is a hit on that
 // Enemy alone. Still photo casts Kamera's strikes, heals the whole party as its hit lands, and each Kamera tick heals

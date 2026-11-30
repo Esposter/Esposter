@@ -12,6 +12,7 @@ import { CHASCA_CHARACTER_ID, createChascaKitBehaviour } from "#src/services/kit
 import { XINGQIU_CHARACTER_ID } from "#src/services/kit/characters/xingqiuKit";
 import { YOIMIYA_CHARACTER_ID } from "#src/services/kit/characters/yoimiyaKit";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitState } from "#src/services/kit/createKitState";
 import { createKitTestContext, sprintKitSeconds, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
@@ -48,15 +49,11 @@ const stepWorldSeconds = (context: KitContext, seconds: number): void => {
   }
 };
 
-const createChascaCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: CHASCA_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: CHASCA_KIT,
-  level: 90,
-});
+const createChascaCombatant = (): Combatant =>
+  createKitCombatant(CHASCA_CHARACTER_ID, CHASCA_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+  });
 
 describe(createChascaKitBehaviour, () => {
   const SKILL_INPUT: KitInput = {
@@ -294,7 +291,11 @@ describe(createChascaKitBehaviour, () => {
     let drawIndex = 0;
     const context = createKitTestContext(chasca, {
       party: createParty([CHASCA_CHARACTER_ID, YOIMIYA_CHARACTER_ID, XINGQIU_CHARACTER_ID]),
-      random: () => draws[drawIndex++] ?? 0,
+      random: () => {
+        const draw = draws[drawIndex++];
+        assert.exists(draw);
+        return draw;
+      },
     });
     CHASCA_KIT.elementalBurst.onStart?.(context);
     expect(readShells(context).map(({ element }) => element)).toStrictEqual([

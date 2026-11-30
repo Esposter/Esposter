@@ -43,6 +43,7 @@ describe(createCharlotteKitBehaviour, () => {
 
   const MAX_HEALTH = 10_000;
   const ATTACK = 1000;
+  const PARTNER_CHARACTER_ID = 10_000_001;
   const THORN_HITMARK_SECONDS = 97 / 60;
 
   test("the charged attack's Spiritbreath Thorn strikes once, and a thorn within its six-second cooldown is not opened", () => {
@@ -75,20 +76,32 @@ describe(createCharlotteKitBehaviour, () => {
 
   test("still photo's cast heals every member of the party at its strike's frame, by its flat HP and a share of the caster's ATK", () => {
     expect.hasAssertions();
-    const context = createKitTestContext(createCharlotteCombatant());
+    const charlotte = createCharlotteCombatant();
+    const partner = { ...charlotte, characterId: PARTNER_CHARACTER_ID };
+    const context = createKitTestContext(charlotte, {
+      characterIdCombatantMap: new Map([
+        [CHARLOTTE_CHARACTER_ID, charlotte],
+        [PARTNER_CHARACTER_ID, partner],
+      ]),
+      party: createParty([CHARLOTTE_CHARACTER_ID, PARTNER_CHARACTER_ID]),
+    });
     const member = getPartyMember(context.party, CHARLOTTE_CHARACTER_ID);
+    const partnerMember = getPartyMember(context.party, PARTNER_CHARACTER_ID);
     member.healthShare = 0.5;
+    partnerMember.healthShare = 0.5;
     CHARLOTTE_KIT.elementalBurst.onStart?.(context);
     const stepBurst = (stepSeconds: number): void => {
       stepKitEffects(stepSeconds, context);
     };
 
     stepBurst(52 / 60);
-    const beforeStrike = member.healthShare;
+    const beforeStrike = [member.healthShare, partnerMember.healthShare];
     stepBurst(2 / 60);
 
-    expect(beforeStrike).toBe(0.5);
-    expect(member.healthShare).toBeCloseTo(0.5 + (1608.4863 + 2.565734 * ATTACK) / MAX_HEALTH);
+    const healedHealthShare = 0.5 + (1608.4863 + 2.565734 * ATTACK) / MAX_HEALTH;
+    expect(beforeStrike).toStrictEqual([0.5, 0.5]);
+    expect(member.healthShare).toBeCloseTo(healedHealthShare);
+    expect(partnerMember.healthShare).toBeCloseTo(healedHealthShare);
   });
 
   test("the Ascension 4 Healing Bonus and Cryo DMG Bonus count each other member by region, at 5% apiece", () => {
@@ -123,7 +136,6 @@ describe(createCharlotteKitBehaviour, () => {
 
   test("constellation 1's heals over time read Charlotte's ATK with the buffs on her as they stand at each tick, as gcsim's TotalAtk does", () => {
     expect.hasAssertions();
-    const PARTNER_CHARACTER_ID = 10_000_001;
     const charlotte = { ...createCharlotteCombatant(), constellationCount: 1 };
     const partner = { ...createCharlotteCombatant(), characterId: PARTNER_CHARACTER_ID };
     const context = createKitTestContext(charlotte, {
