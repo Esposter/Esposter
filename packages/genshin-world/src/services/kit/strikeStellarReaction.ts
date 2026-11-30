@@ -5,10 +5,10 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { Element } from "#src/models/shared/Element";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { EnemyState } from "#src/models/enemy/EnemyState";
 import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { getLunarReactionDamage } from "#src/services/combat/damage/getLunarReactionDamage";
 import { sumLunarContributions } from "#src/services/combat/damage/sumLunarContributions";
+import { checkIsEnemyStrikable } from "#src/services/enemy/checkIsEnemyStrikable";
 import { getDeployedReactionBonuses } from "#src/services/kit/getDeployedReactionBonuses";
 import { strikeReactionContributors } from "#src/services/kit/strikeReactionContributors";
 import { getPartyStellarBaseDamageBonus } from "#src/services/party/getPartyStellarBaseDamageBonus";
@@ -28,7 +28,7 @@ export const strikeStellarReaction = (
   context: KitContext,
   reactionType?: StellarReactionType,
 ): boolean => {
-  if (enemy.state === EnemyState.Dead) return false;
+  if (!checkIsEnemyStrikable(enemy)) return false;
   // A Stellar reaction its creator makes takes the party's reaction bonuses: the DMG Bonus with the Glimmer's, the flat
   // Base once, before the enemy's RES as strikeReactionDamage takes it, and the Elevation over both last, as gcsim
   // (MIT) pkg/core/combat/reaction.go multiplies a contributor's damage and its flat damage alike. A hit that names no

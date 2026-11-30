@@ -7,6 +7,7 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { createTravelerKitBehaviour } from "#src/services/kit/travelerKit";
 import { computeTravelerElement } from "#src/services/statue/computeTravelerElement";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
@@ -32,7 +33,7 @@ const createTravelerCombatant = (
   level: 90,
 });
 
-describe("travelerKit", () => {
+describe(createTravelerKitBehaviour, () => {
   const OTHER_CHARACTER_ID = 10_000_999;
 
   test("reads each talent multiplier from the Anemo form's table, to the wiki's two decimal places", () => {

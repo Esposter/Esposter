@@ -5,7 +5,6 @@ import { Attribute } from "#src/models/character/Attribute";
 import { StellarReactionType } from "#src/models/combat/StellarReactionType";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { LUNAR_CONTRIBUTION_WEIGHTS, STELLAR_SWIRL_ANEMO_COEFFICIENT } from "#src/services/combat/damage/constants";
@@ -15,6 +14,7 @@ import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -28,15 +28,7 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(strikeStellarReaction, () => {
   const LEVEL = 90;
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: LEVEL,
-  };
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: LEVEL });
   const kind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);
   // The damage of a Stellar Swirl the creator makes on a fresh enemy, its one contributor
   const damageOfStellarSwirl = (creator: Combatant): number => {
@@ -115,7 +107,7 @@ describe(strikeStellarReaction, () => {
       context,
     );
 
-    // The unbuffed share with its reaction bonus of sixteen per cent added to the Elemental Mastery's bonus, which is
+    // The buffed share, with its reaction bonus of sixteen per cent added to the Elemental Mastery's bonus, which is
     // Nil at zero
     expect(enemy.maxHealth - enemy.health).toBeCloseTo(
       takeOne(CharacterLevelMultiplierMap, LEVEL) *

@@ -67,22 +67,20 @@ describe(triggerKitNightsoulBurst, () => {
     expect(bursts).toHaveLength(0);
   });
 
-  test("the burst waits out its interval, 18 seconds with one Natlan member, 12 with two, and 9 with three or four", () => {
+  test.each([
+    [1, 18],
+    [2, 12],
+    [3, 9],
+    [4, 9],
+  ])("with %s Natlan member(s), the burst waits out its %s-second interval", (size, interval) => {
     expect.hasAssertions();
-    for (const [size, interval] of [
-      [1, 18],
-      [2, 12],
-      [3, 9],
-      [4, 9],
-    ] as const) {
-      const { bursts, context, members } = createTeam(size);
-      triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
-      stepTeamSeconds(context, interval - 0.5);
-      triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
-      expect(bursts).toHaveLength(1);
-      stepTeamSeconds(context, 1);
-      triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
-      expect(bursts).toHaveLength(2);
-    }
+    const { bursts, context, members } = createTeam(size);
+    triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
+    stepTeamSeconds(context, interval - 0.5);
+    triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
+    expect(bursts).toHaveLength(1);
+    stepTeamSeconds(context, 1);
+    triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
+    expect(bursts).toHaveLength(2);
   });
 });

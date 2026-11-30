@@ -1,18 +1,10 @@
 import type { Kit } from "#src/models/kit/Kit";
 import type { KitAction } from "#src/models/kit/KitAction";
-import type { KitHit } from "#src/models/kit/KitHit";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { getKitSkillActions } from "#src/services/kit/getKitSkillActions";
-
-const tagHit = (hit: KitHit, attackTag: AttackTag): void => {
-  hit.actionAttackTag ??= attackTag;
-  hit.attackTag ??= attackTag;
-};
-
-const tagActionHits = (actions: readonly KitAction[], attackTag: AttackTag): void => {
-  for (const { hits } of actions) for (const hit of hits) tagHit(hit, attackTag);
-};
+import { tagActionHits } from "#src/services/kit/tagActionHits";
+import { tagHit } from "#src/services/kit/tagHit";
 
 // A kit with each hit of its actions given the kind of attack its action deals, written in place, and dealt as it too
 // Unless the hit names its own: a normal attack's, a dash's and a jump's, the charged attack's, a plunge's, the burst's
