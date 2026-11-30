@@ -16,6 +16,6 @@ export const createGcgOncePerRoundCostReduction = (
   },
   reduceCost: (context, subject) => {
     if (takeOne(context.duel.sides, context.sideIndex).usedCardIds.includes(cardId)) return undefined;
-    return getReduction(context, subject);
+    else return getReduction(context, subject);
   },
 });

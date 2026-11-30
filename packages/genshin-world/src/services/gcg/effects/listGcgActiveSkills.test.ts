@@ -10,26 +10,17 @@ import { listGcgActiveSkills } from "#src/services/gcg/effects/listGcgActiveSkil
 import { describe, expect, test } from "vitest";
 
 describe(listGcgActiveSkills, () => {
-  const NORMAL_ATTACK: GcgSkill = {
-    costs: [],
-    effect: "Effect_Damage_Fire_3",
-    energyGain: 0,
-    id: 12_002,
-    kind: GcgSkillKind.NormalAttack,
-  };
-  const PASSIVE: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_23034",
-    energyGain: 0,
-    id: 23_034,
-    kind: GcgSkillKind.Passive,
-  };
+  const NORMAL_ATTACK: GcgSkill = { costs: [], effect: "", energyGain: 0, id: 12_002, kind: GcgSkillKind.NormalAttack };
 
   test("should list the character's skills without its Passive ones, then the Technique its equipment gives it", () => {
     expect.hasAssertions();
 
     const character = createGcgCharacterState({
-      character: { element: Element.Pyro, id: 2303, skills: [NORMAL_ATTACK, PASSIVE] },
+      character: {
+        element: Element.Pyro,
+        id: 2303,
+        skills: [NORMAL_ATTACK, { costs: [], effect: "", energyGain: 0, id: 23_034, kind: GcgSkillKind.Passive }],
+      },
       equipments: [createGcgZoneCard(PYRO_SCORPION_ID, pyroScorpion)],
     });
 

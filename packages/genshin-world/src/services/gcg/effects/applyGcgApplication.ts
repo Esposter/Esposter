@@ -9,7 +9,7 @@ import { getGcgReactionKind } from "#src/services/gcg/getGcgReactionKind";
 import { switchGcgActiveCharacter } from "#src/services/gcg/switchGcgActiveCharacter";
 
 // An element applied to a character with no damage, by a card's effect on the side at sideIndex.
-// A character holding no aura takes the element as its aura.
+// A character holding no aura takes the element as its aura when GCG_AURA_ELEMENTS lists it.
 // One holding an aura reacts with the element when the rule lists the pair.
 // The aura is spent, and the reaction's effects that deal no DMG land.
 // A non-DMG application's DMG-dealing effects are ignored (the wiki's Elemental Reaction Rules).

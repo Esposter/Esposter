@@ -3,6 +3,7 @@ import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { drawRandomGcgCard } from "#src/services/gcg/effects/drawRandomGcgCard";
 import { describe, expect, test } from "vitest";
@@ -18,22 +19,9 @@ const createCard = (id: number, kind: GcgCardKind): GcgCard => ({
 });
 
 const createSide = (cards: GcgCard[], drawPile: number[]): GcgSideState => ({
-  activeIndex: 0,
+  ...createSideState([createGcgCharacterState()]),
   cards,
-  characters: [createGcgCharacterState()],
-  deckCardIds: [],
-  dice: [],
   drawPile,
-  hand: [],
-  hasDeclaredEnd: false,
-  hasPrepared: true,
-  hasRolled: true,
-  isReplacementPending: false,
-  onstages: [],
-  summons: [],
-  supports: [],
-  usedCardIds: [],
-  usedSkillIds: [],
 });
 
 describe(drawRandomGcgCard, () => {

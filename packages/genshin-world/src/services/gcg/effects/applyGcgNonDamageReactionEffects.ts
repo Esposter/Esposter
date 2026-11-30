@@ -15,7 +15,7 @@ import {
 import { addGcgShield } from "#src/services/gcg/effects/addGcgShield";
 import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 import { findGcgAdjacentCharacterIndex } from "#src/services/gcg/findGcgAdjacentCharacterIndex";
-import { takeOne } from "@esposter/shared";
+import { exhaustiveGuard, takeOne } from "@esposter/shared";
 
 // The effects a reaction leaves that deal no DMG are these.
 // The Frozen status goes on the character it hits, and the Shield goes to its user's active character.
@@ -33,20 +33,37 @@ export const applyGcgNonDamageReactionEffects = (
 ): void => {
   const sourceSide = takeOne(duel.sides, sourceSideIndex);
   const targetSide = takeOne(duel.sides, targetSideIndex);
-  if (reaction === GcgReactionKind.Frozen) hit.isFrozen = true;
-  else if (reaction === GcgReactionKind.Crystallize) {
-    const user = sourceSide.characters.at(sourceSide.activeIndex);
-    if (user) addGcgShield(user, GCG_CRYSTALLIZE_SHIELD);
-  } else if (
-    reaction === GcgReactionKind.Overloaded &&
-    hit.hp > 0 &&
-    targetSide.characters.at(targetSide.activeIndex) === hit
-  ) {
-    const nextIndex = findGcgAdjacentCharacterIndex(targetSide, targetSide.activeIndex, 1);
-    if (nextIndex !== undefined) switchActiveCharacter(duel, targetSideIndex, nextIndex);
-  } else if (reaction === GcgReactionKind.Burning)
-    placeGcgZoneCard(sourceSide.summons, GCG_BURNING_FLAME_ID, burningFlame);
-  else if (reaction === GcgReactionKind.Bloom) placeGcgZoneCard(sourceSide.onstages, GCG_DENDRO_CORE_ID, dendroCore);
-  else if (reaction === GcgReactionKind.Quicken)
-    placeGcgZoneCard(sourceSide.onstages, GCG_CATALYZING_FIELD_ID, catalyzingField);
+  switch (reaction) {
+    case GcgReactionKind.Bloom:
+      placeGcgZoneCard(sourceSide.onstages, GCG_DENDRO_CORE_ID, dendroCore);
+      break;
+    case GcgReactionKind.Burning:
+      placeGcgZoneCard(sourceSide.summons, GCG_BURNING_FLAME_ID, burningFlame);
+      break;
+    case GcgReactionKind.Crystallize: {
+      const user = sourceSide.characters.at(sourceSide.activeIndex);
+      if (user) addGcgShield(user, GCG_CRYSTALLIZE_SHIELD);
+      break;
+    }
+    case GcgReactionKind.Frozen:
+      hit.isFrozen = true;
+      break;
+    case GcgReactionKind.Overloaded:
+      if (hit.hp > 0 && targetSide.characters.at(targetSide.activeIndex) === hit) {
+        const nextIndex = findGcgAdjacentCharacterIndex(targetSide, targetSide.activeIndex, 1);
+        if (nextIndex !== undefined) switchActiveCharacter(duel, targetSideIndex, nextIndex);
+      }
+      break;
+    case GcgReactionKind.Quicken:
+      placeGcgZoneCard(sourceSide.onstages, GCG_CATALYZING_FIELD_ID, catalyzingField);
+      break;
+    case GcgReactionKind.ElectroCharged:
+    case GcgReactionKind.Melt:
+    case GcgReactionKind.Superconduct:
+    case GcgReactionKind.Swirl:
+    case GcgReactionKind.Vaporize:
+      break;
+    default:
+      exhaustiveGuard(reaction);
+  }
 };
