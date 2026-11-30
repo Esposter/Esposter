@@ -23,7 +23,9 @@ describe("resourceAskClaudeDialog", () => {
     });
     await flushPromises();
 
-    expect(document.body.textContent).toContain("Create an API key with the Resources scope");
+    expect(document.body.textContent).toMatchInlineSnapshot(
+      `"Ask ClaudeFull screenClose Create an API key with the Resources scope for the agent to edit with, and keep it for its connection.  API keys "`,
+    );
     expect(document.body.querySelector("input")).toBeNull();
   });
 

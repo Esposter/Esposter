@@ -21,15 +21,29 @@ const { $trpc } = useNuxtApp();
 const notificationStore = useNotificationStore();
 const { createErrorNotification, createNotification } = notificationStore;
 const { answer, isPending } = useDialogAnswer(isOpen);
-// The caller mounts this only while open, so the rooms are read once per open rather than watched
+// The caller mounts this only while open, so the rooms are read once per open rather than watched. The picker draws
+// Every room at once, so every page of them is read before it draws, not only the first page of MAX_READ_LIMIT rooms
 const {
   data: rooms,
   error: roomsError,
   isPending: isLoadingRooms,
   refresh: refreshRooms,
-} = useQuery(() => $trpc.room.readRooms.query({ limit: MAX_READ_LIMIT }), { isInlineError: true });
+} = useQuery(
+  async () => {
+    const roomPages = [];
+    let cursor: string | undefined;
+    do {
+      // oxlint-disable-next-line no-await-in-loop -- Pagination: the next page's cursor is the last page's nextCursor
+      const page = await $trpc.room.readRooms.query({ cursor, limit: MAX_READ_LIMIT });
+      roomPages.push(...page.items);
+      cursor = page.nextCursor || undefined;
+    } while (cursor);
+    return roomPages;
+  },
+  { isInlineError: true },
+);
 const roomItems = computed<UiSelectItem<string>[]>(() =>
-  (rooms.value?.items ?? []).map(({ id, image, name }) => ({ image: image ?? "", title: name, value: id })),
+  (rooms.value ?? []).map(({ id, image, name }) => ({ image: image ?? "", title: name, value: id })),
 );
 const roomId = ref("");
 const note = ref("");

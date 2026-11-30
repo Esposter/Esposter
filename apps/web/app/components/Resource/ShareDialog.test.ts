@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import type { ResourceInResource } from "@esposter/db-schema";
+import type { PageCursor, ResourceInResource } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import ResourceShareDialog from "#src/components/Resource/ShareDialog.vue";
@@ -10,7 +10,7 @@ import { createRoom } from "#src/services/message/room/createRoom.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useNotificationStore } from "#src/store/notification";
-import { MessageType, NotificationSeverity, ResourceType } from "@esposter/db-schema";
+import { encodePageCursor, MessageType, NotificationSeverity, ResourceType } from "@esposter/db-schema";
 import { RoutePath } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -50,6 +50,37 @@ describe("resourceShareDialog", () => {
       action: { title: "Open room", to: RoutePath.Messages(room.id) },
       severity: NotificationSeverity.Success,
       title: `Shared to ${room.name}`,
+    });
+  });
+
+  // The rooms are read page by page, so a room that is only on a later page can still be shared to
+  test("shares to a room that is on a later page of the viewer's rooms", async () => {
+    expect.hasAssertions();
+
+    const laterRoom = createRoom("Archive");
+    const nextPageCursor: PageCursor = { isBackward: false, values: [0, room.id] };
+    let readCount = 0;
+    trpcMsw.room.readRooms.query(() => {
+      readCount += 1;
+      return readCount === 1
+        ? { items: [{ ...room, displayName: room.name }], nextCursor: encodePageCursor(nextPageCursor) }
+        : { items: [{ ...laterRoom, displayName: laterRoom.name }], nextCursor: "" };
+    });
+    trpcMsw.message.createMessage.mutation(() =>
+      createOptimisticMessage({ message: "", roomId: laterRoom.id, type: MessageType.Message }, userId),
+    );
+    const notificationStore = useNotificationStore();
+    const createNotification = vi.spyOn(notificationStore, "createNotification");
+    const component = await mountSuspended(ResourceShareDialog, { props: { modelValue: true, resource } });
+    await flushPromises();
+    component.findComponent(UiSelect).vm.$emit("update:modelValue", laterRoom.id);
+    component.findComponent(UiForm).vm.$emit("submit");
+    await flushPromises();
+
+    expect(createNotification).toHaveBeenCalledExactlyOnceWith({
+      action: { title: "Open room", to: RoutePath.Messages(laterRoom.id) },
+      severity: NotificationSeverity.Success,
+      title: `Shared to ${laterRoom.name}`,
     });
   });
 
