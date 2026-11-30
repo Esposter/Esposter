@@ -13,7 +13,6 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 
 export const SIGEWINNE_CHARACTER_ID = 10_000_095;
-
 // The phase Semi-Strict Bedrest opens at, the first of her two ascension passives
 const ASCENSION_1 = 1;
 // Semi-Strict Bedrest, from Ascension 1: each press of Rebound Hydrotherapy gives her an 8% Hydro DMG Bonus for 18
@@ -38,11 +37,9 @@ const CONSTELLATION_2_STATUS: EnemyStatus = {
   resistanceReduction: { [Element.Hydro]: CONSTELLATION_2_HYDRO_RESISTANCE_REDUCTION },
   secondsRemaining: CONSTELLATION_2_SECONDS,
 };
-
 // Constellation 2's Hydro RES cut, which each bubble and wave gives the enemy it strikes
 const getConstellation2Status = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_STATUS : undefined;
-
 // Constellation 2's Bubbly Shield, cast as the press or the burst starts, for the action's seconds
 const castBubblyShield = (context: KitContext, combatant: Combatant, seconds: number): void => {
   if (combatant.constellationCount < CONSTELLATION_2) return;
@@ -54,7 +51,6 @@ const castBubblyShield = (context: KitContext, combatant: Combatant, seconds: nu
     secondsRemaining: seconds,
   });
 };
-
 // Sigewinne's behaviour: the press casts Bolstering Bubblebalm where she stands, its bubble's bounces landing from
 // There, each a share of her Max HP as the striker's is when priced, and from Ascension 1 the press also gives her
 // The Hydro DMG Bonus of Semi-Strict Bedrest. Constellation 2's Hydro RES cut and Bubbly Shield are built on

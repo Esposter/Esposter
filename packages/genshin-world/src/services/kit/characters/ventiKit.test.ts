@@ -78,7 +78,7 @@ describe(createVentiKitBehaviour, () => {
     [0, 0],
     [1, 2],
   ])(
-    "with %i constellations, the aimed shot looses %i split arrows at the wiki's share of it",
+    "with %i constellations, the aimed shot looses %i split arrows, each dealing the game's 33% of its DMG",
     (constellationCount, arrowCount) => {
       expect.hasAssertions();
       const context = createKitTestContext(createVentiCombatant(0, constellationCount));

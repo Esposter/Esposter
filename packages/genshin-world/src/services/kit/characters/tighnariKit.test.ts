@@ -1,6 +1,6 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBuff } from "#src/models/kit/KitBuff";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
+import type { KitContext } from "#src/models/kit/KitContext";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -37,44 +37,38 @@ const createTighnariCombatant = (ascension: number, elementalMastery: number): C
   weaponType: WeaponType.Bow,
 });
 
+const readBuffs = (context: KitContext): KitBuff[] =>
+  context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+
 describe(createTighnariKitBehaviour, () => {
   const OTHER_CHARACTER_ID = 10_000_042;
 
-  // The buffs the burst gives the party as it starts, with a party of Tighnari and one other member
-  const startBurst = (constellationCount: number): KitBuff[] => {
-    const kitEffectState: KitEffectState = { effects: [] };
-    const combatant = { ...createTighnariCombatant(0, 0), constellationCount };
-    TIGHNARI_KIT.elementalBurst.onStart?.(
-      createKitTestContext(combatant, {
-        kitEffectState,
-        party: createParty([TIGHNARI_CHARACTER_ID, OTHER_CHARACTER_ID]),
-      }),
+  // Casts the burst for a party of Tighnari and one other member, and returns the context it started on
+  const startBurst = (constellationCount: number): KitContext => {
+    const context = createKitTestContext(
+      { ...createTighnariCombatant(0, 0), constellationCount },
+      { party: createParty([TIGHNARI_CHARACTER_ID, OTHER_CHARACTER_ID]) },
     );
-    return kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+    TIGHNARI_KIT.elementalBurst.onStart?.(context);
+    return context;
   };
 
   // The buffs the burst gives the party as it starts, then a reaction of the given kind and attack tag lands
   // On an enemy
   const triggerReaction = (reactionType: ReactionType, attackTag: AttackTag, constellationCount: number): KitBuff[] => {
-    const kitEffectState: KitEffectState = { effects: [] };
-    const combatant = { ...createTighnariCombatant(0, 0), constellationCount };
-    const context = createKitTestContext(combatant, {
-      kitEffectState,
-      party: createParty([TIGHNARI_CHARACTER_ID, OTHER_CHARACTER_ID]),
-    });
-    TIGHNARI_KIT.elementalBurst.onStart?.(context);
+    const context = startBurst(constellationCount);
     TIGHNARI_KIT.onKitEvent?.(
       {
         attackTag,
         enemy: createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
         kind: KitEventKind.ReactionTriggered,
         reactions: [{ element: Element.Pyro, reactionType }],
-        striker: combatant,
+        striker: context.activeCombatant,
       },
       context,
-      combatant,
+      context.activeCombatant,
     );
-    return kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+    return readBuffs(context);
   };
 
   const strikeBody = createKitBody({ x: 0, z: 0 });
@@ -194,7 +188,7 @@ describe(createTighnariKitBehaviour, () => {
     expect.hasAssertions();
 
     expect(
-      startBurst(4).map(({ amount, attribute, characterId, secondsRemaining }) => ({
+      readBuffs(startBurst(4)).map(({ amount, attribute, characterId, secondsRemaining }) => ({
         amount,
         attribute,
         characterId,
@@ -209,7 +203,7 @@ describe(createTighnariKitBehaviour, () => {
   test("constellation 4 gives no Elemental Mastery at constellation 3 as the burst starts", () => {
     expect.hasAssertions();
 
-    expect(startBurst(3)).toStrictEqual([]);
+    expect(readBuffs(startBurst(3))).toStrictEqual([]);
   });
 
   test("constellation 4 raises every member's Elemental Mastery to 120 for 8 seconds on a burst reaction of Burning", () => {

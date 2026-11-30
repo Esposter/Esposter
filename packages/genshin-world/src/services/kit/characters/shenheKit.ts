@@ -40,6 +40,8 @@ const CONSTELLATION_1 = 1;
 // Constellation 2 adds six seconds to the field, as gcsim (MIT) shenhe/burst.go's burstDuration does at 2
 // Constellations
 const CONSTELLATION_2 = 2;
+// The field lives a tenth of a second past its last tick, so the step that runs it still has it
+const FIELD_LINGER_SECONDS = 0.1;
 const CONSTELLATION_2_FIELD_SECONDS = 6;
 // Constellation 4: each trigger of the Icy Quill gives Shenhe a Skyfrost Mantra stack, up to fifty, for sixty seconds,
 // And her Spring Spirit Summoning consumes them all, each adding 5% DMG to its hits, as gcsim (MIT) shenhe's c4 does
@@ -62,12 +64,10 @@ const ICY_QUILL_ATTACK_TAGS = new Set<AttackTag>([
   AttackTag.NormalAttack,
   AttackTag.PlungingAttack,
 ]);
-
 // Whether a hit is dealt as an attack kind the Icy Quill names.
 // A hit with none, such as a reaction or a field's tick, is not.
 const checkIsIcyQuillAttack = (attackTag: AttackTag | undefined): attackTag is AttackTag =>
   attackTag !== undefined && ICY_QUILL_ATTACK_TAGS.has(attackTag);
-
 // Gives each party member other than the one casting the Icy Quill, restarting one it already holds, for its seconds
 // And its triggers
 const grantIcyQuill = (
@@ -79,7 +79,6 @@ const grantIcyQuill = (
     if (characterId !== activeCombatant.characterId)
       addKitStatus(kitEffectState, characterId, { id: ICY_QUILL_STATUS_ID, secondsRemaining, stacks: triggers });
 };
-
 // Adds a Skyfrost Mantra stack to Shenhe, restarting its seconds, up to the maximum
 const gainSkyfrostMantra = (kitEffectState: KitEffectState, characterId: number): void => {
   const stacks = (findKitStatus(kitEffectState.effects, characterId, SKYFROST_MANTRA_STATUS_ID)?.stacks ?? 0) + 1;
@@ -89,7 +88,6 @@ const gainSkyfrostMantra = (kitEffectState: KitEffectState, characterId: number)
     stacks: Math.min(SKYFROST_MANTRA_MAXIMUM, stacks),
   });
 };
-
 // Consumes all of Shenhe's Skyfrost Mantra stacks as her Spring Spirit Summoning starts, into the empowerment its hits
 // Read, for the seconds the summoning plays
 const empowerSpringSpiritSummoning = ({ activeCombatant, kitEffectState }: KitContext): void => {
@@ -107,7 +105,6 @@ const empowerSpringSpiritSummoning = ({ activeCombatant, kitEffectState }: KitCo
     stacks: mantra.stacks,
   });
 };
-
 // Spends one of a member's Icy Quill triggers, keeping the quill's seconds as they stand, and ends the quill with its
 // Last
 const spendIcyQuillTrigger = (kitEffectState: KitEffectState, characterId: number): void => {
@@ -126,7 +123,6 @@ const spendIcyQuillTrigger = (kitEffectState: KitEffectState, characterId: numbe
       (effect) => effect.kind === "status" && effect.characterId === characterId && effect.id === ICY_QUILL_STATUS_ID,
     );
 };
-
 // Shenhe's behaviour: Divine Maiden's Deliverance casts its field ahead of her, whose DoT ticks give the enemies within
 // It the burst's RES Decrease and, from Ascension 1, give the active character its Cryo DMG Bonus. Her skill's Icy
 // Quill adds Shenhe's ATK to each Cryo hit the other party members strike from an attack kind, spending one of
@@ -204,7 +200,7 @@ export const createShenheKitBehaviour = ({
           secondsRemaining:
             burstDurationSeconds +
             burstStartSeconds +
-            0.1 +
+            FIELD_LINGER_SECONDS +
             (combatant.constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_FIELD_SECONDS : 0),
           tickIntervalSeconds: fieldTickIntervalSeconds,
         });

@@ -33,15 +33,14 @@ const CONSTELLATION_4_RAISING_REACTIONS: ReadonlySet<ReactionType> = new Set([
 ]);
 
 export const TIGHNARI_CHARACTER_ID = 10_000_069;
-
 // Tighnari's behaviour: his strikes, charged attack, plunges, Vijnana-Phala Mine and Fashioner's Tanglevine Shaft with
 // Its secondary Tanglevine Shaft are his record's alone. From Ascension 4 his charged attack and his burst deal more
 // DMG as his Elemental Mastery rises. A1's Elemental Mastery on each Wreath Arrow waits on Vijnana Suffusion's Wreath
 // Arrow, which turns the charged shot into a shot of its own and is not built, as the kit offers no charged
 // Variant yet. His Constellation 1's charged CRIT Rate and Constellation 4's team Elemental Mastery, raised by his
 // Burst's reactions, are built; his other Constellations are not
-// Constellation 2 needs the Vijnana-Phala Mine's field, centred on the primary target, which the kit context does not
-// Name Constellation 6 needs the Wreath Arrow's shorter charge and its Clusterbloom Arrow, which the kit does not build
+// Constellation 2 needs the Vijnana-Phala Mine's field, centred on the primary target, which the kit lacks.
+// Constellation 6 needs the Wreath Arrow's shorter charge and its Clusterbloom Arrow, which the kit does not build
 export const createTighnariKitBehaviour = (): KitBehaviour => ({
   // Constellation 4: as the burst is cast, every member gains Elemental Mastery for 8 seconds
   burst: {

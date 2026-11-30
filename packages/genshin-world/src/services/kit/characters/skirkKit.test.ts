@@ -22,7 +22,7 @@ const findField = (kitEffectState: KitEffectState): KitField | undefined =>
   kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
 
 describe(createSkirkKitBehaviour, () => {
-  // The Seven-Phase Flash's state after its press, entered by the field's tick 19 frames on
+  // The Seven-Phase Flash state a Tap of Havoc: Warp turns Skirk into, entered by the field's tick 19 frames on
   const enterSevenPhaseFlash = (combatant = createSkirkCombatant()): KitEffectState => {
     const kitEffectState = castKitAction(SKIRK_KIT.elementalSkill, combatant);
     findField(kitEffectState)?.onTick(createKitTestContext(combatant, { kitEffectState }), 0);
@@ -72,7 +72,7 @@ describe(createSkirkKitBehaviour, () => {
     });
   });
 
-  test("seven-phase Flash's press lands no hit and enters its state 19 frames on, through a task", () => {
+  test("a Tap of Havoc: Warp lands no hit and enters Seven-Phase Flash 19 frames on, through a task", () => {
     expect.hasAssertions();
     const kitEffectState = castKitAction(SKIRK_KIT.elementalSkill, createSkirkCombatant());
     const field = findField(kitEffectState);

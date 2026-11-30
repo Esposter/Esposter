@@ -41,7 +41,7 @@ const CONSTELLATION_2_OOYOROI_EXTRA_SECONDS = 3;
 const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_ENERGY = 15;
 const CONSTELLATION_4_ENERGY_SECONDS = 8 * FIXED_STEP_SECONDS;
-const CONSTELLATION_4_ENERGY_STATUS_ID = "thoma-c4-energy";
+export const CONSTELLATION_4_ENERGY_STATUS_ID = "thoma-c4-energy";
 // Measured: gcsim v2.47.2 (MIT) thoma/shield.go and thoma.go, Constellation 6 gives the team 15% DMG for normal,
 // Charged and Plunging attacks for six seconds each time a Blazing Blessing sets its shield. The wiki's Burning Heart
 // Gives the same https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/thoma/shield.go
@@ -56,7 +56,6 @@ const CONSTELLATION_6_ATTACK_TAGS = new Set<AttackTag | undefined>([
 ]);
 
 export const THOMA_CHARACTER_ID = 10_000_050;
-
 // The DMG Bonus Constellation 6 gives a normal, charged or plunging attack while Thoma's status stands, zero for other
 // Attacks
 const getConstellation6DamageBonus = (
@@ -68,7 +67,6 @@ const getConstellation6DamageBonus = (
   CONSTELLATION_6_ATTACK_TAGS.has(strike.attackTag)
     ? CONSTELLATION_6_DAMAGE_BONUS
     : 0;
-
 // Thoma's behaviour: Blazing Blessing sets its shield as it starts and infuses his own attacks with Pyro, and Crimson
 // Ooyoroi stands for its seconds, setting off a Fiery Collapse from each normal attack the character on the field
 // Starts, at most once in the table's seconds, whose first strike stacks Thoma's shield up to the most Blazing

@@ -14,7 +14,11 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { createThomaKitBehaviour, THOMA_CHARACTER_ID } from "#src/services/kit/characters/thomaKit";
+import {
+  CONSTELLATION_4_ENERGY_STATUS_ID,
+  createThomaKitBehaviour,
+  THOMA_CHARACTER_ID,
+} from "#src/services/kit/characters/thomaKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -40,6 +44,12 @@ const startNormalAttack = (context: KitContext): void => {
     if (effect.kind === "summon") effect.onNormalAttackStart?.(context);
 };
 
+// Casts the burst on the context, and returns it
+const startBurst = (context: KitContext): KitContext => {
+  THOMA_KIT.elementalBurst.onStart?.(context);
+  return context;
+};
+
 // Sets off a Fiery Collapse over the shield standing, if any, strikes with it the given times, and reads the shield
 const readShieldHealth = (
   standingShieldHealth: number | undefined,
@@ -56,7 +66,7 @@ const readShieldHealth = (
       kind: "shield",
       secondsRemaining: 8,
     });
-  THOMA_KIT.elementalBurst.onStart?.(context);
+  startBurst(context);
   startNormalAttack(context);
   const fieryCollapse = context.kitEffectState.effects.find(
     (effect) => effect.kind === "summon" && effect.hits.length > 0,
@@ -74,8 +84,7 @@ const readShieldHealth = (
 // The flat DMG a Fiery Collapse set off under the burst of Thoma at the ascension adds to its base DMG
 const readFieryCollapseAdditiveBaseDamage = (ascension: number): number | undefined => {
   const combatant: Combatant = { ...createThomaCombatant(), ascension };
-  const context = createKitTestContext(combatant);
-  THOMA_KIT.elementalBurst.onStart?.(context);
+  const context = startBurst(createKitTestContext(combatant));
   startNormalAttack(context);
   const fieryCollapse = context.kitEffectState.effects.find(
     (effect) => effect.kind === "summon" && effect.hits.length > 0,
@@ -85,17 +94,15 @@ const readFieryCollapseAdditiveBaseDamage = (ascension: number): number | undefi
 
 const readOoyoroiSeconds = (constellationCount: number): number | undefined => {
   const combatant = { ...createThomaCombatant(), constellationCount };
-  const context = createKitTestContext(combatant);
-  THOMA_KIT.elementalBurst.onStart?.(context);
+  const context = startBurst(createKitTestContext(combatant));
   return context.kitEffectState.effects.find((effect) => effect.kind === "summon")?.secondsRemaining;
 };
 
 const readEnergy = (constellationCount: number): number => {
   const combatant = { ...createThomaCombatant(), constellationCount };
-  const context = createKitTestContext(combatant);
-  THOMA_KIT.elementalBurst.onStart?.(context);
+  const context = startBurst(createKitTestContext(combatant));
   for (const effect of context.kitEffectState.effects)
-    if (effect.kind === "status" && effect.id === "thoma-c4-energy")
+    if (effect.kind === "status" && effect.id === CONSTELLATION_4_ENERGY_STATUS_ID)
       THOMA_KIT.onKitEvent?.({ effect, kind: KitEventKind.EffectExpired }, context, combatant);
   return getPartyMember(context.party, THOMA_CHARACTER_ID).energy;
 };
@@ -130,8 +137,7 @@ describe(createThomaKitBehaviour, () => {
 
   test("the burst sets off a Fiery Collapse from a normal attack started on the field, once a second, for its seconds", () => {
     expect.hasAssertions();
-    const context = createKitTestContext(createThomaCombatant());
-    THOMA_KIT.elementalBurst.onStart?.(context);
+    const context = startBurst(createKitTestContext(createThomaCombatant()));
     startNormalAttack(context);
     startNormalAttack(context);
 

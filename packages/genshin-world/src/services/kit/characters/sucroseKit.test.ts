@@ -42,6 +42,15 @@ const findTickField = (effects: KitEffect[]): KitField => {
   return field;
 };
 
+// A Sucrose on the field at the constellation, with the random source given and her skill cooldown at ten seconds
+const createCooldownContext = (constellationCount: number, random: () => number) => {
+  const combatant = createSucroseCombatant(0, constellationCount);
+  const context = createKitTestContext(combatant, { random });
+  const partyMember = getPartyMember(context.party, SUCROSE_CHARACTER_ID);
+  partyMember.skillCooldownSeconds = 10;
+  return { combatant, context, partyMember };
+};
+
 const castEffects = (combatant: Combatant): KitEffect[] => {
   const context = createKitTestContext(combatant);
   SUCROSE_KIT.elementalBurst.onStart?.(context);
@@ -166,11 +175,7 @@ describe(createSucroseKitBehaviour, () => {
 
   test("constellation 4 cuts the skill's cooldown by a random 1 to 7 seconds on each seventh attack", () => {
     expect.hasAssertions();
-    const combatant = createSucroseCombatant(0, 4);
-    const { kitEffectState } = createKitTestContext(combatant);
-    const context = createKitTestContext(combatant, { kitEffectState, random: () => 0.5 });
-    const partyMember = getPartyMember(context.party, SUCROSE_CHARACTER_ID);
-    partyMember.skillCooldownSeconds = 10;
+    const { combatant, context, partyMember } = createCooldownContext(4, () => 0.5);
     for (let attack = 0; attack < 7; attack++)
       SUCROSE_KIT.onKitEvent?.(createNormalAttackLandedEvent(), context, combatant);
 
@@ -179,11 +184,7 @@ describe(createSucroseKitBehaviour, () => {
 
   test("constellation 4 cuts nothing before the seventh attack", () => {
     expect.hasAssertions();
-    const combatant = createSucroseCombatant(0, 4);
-    const { kitEffectState } = createKitTestContext(combatant);
-    const context = createKitTestContext(combatant, { kitEffectState, random: () => 0.5 });
-    const partyMember = getPartyMember(context.party, SUCROSE_CHARACTER_ID);
-    partyMember.skillCooldownSeconds = 10;
+    const { combatant, context, partyMember } = createCooldownContext(4, () => 0.5);
     for (let attack = 0; attack < 6; attack++)
       SUCROSE_KIT.onKitEvent?.(createNormalAttackLandedEvent(), context, combatant);
 
@@ -192,11 +193,7 @@ describe(createSucroseKitBehaviour, () => {
 
   test("constellation 4 counts its next seven attacks again after each cut", () => {
     expect.hasAssertions();
-    const combatant = createSucroseCombatant(0, 4);
-    const { kitEffectState } = createKitTestContext(combatant);
-    const context = createKitTestContext(combatant, { kitEffectState, random: () => 0 });
-    const partyMember = getPartyMember(context.party, SUCROSE_CHARACTER_ID);
-    partyMember.skillCooldownSeconds = 10;
+    const { combatant, context, partyMember } = createCooldownContext(4, () => 0);
     for (let attack = 0; attack < 14; attack++)
       SUCROSE_KIT.onKitEvent?.(createNormalAttackLandedEvent(), context, combatant);
 
@@ -205,11 +202,7 @@ describe(createSucroseKitBehaviour, () => {
 
   test("constellation 4 counts charged attacks along with normal attacks", () => {
     expect.hasAssertions();
-    const combatant = createSucroseCombatant(0, 4);
-    const { kitEffectState } = createKitTestContext(combatant);
-    const context = createKitTestContext(combatant, { kitEffectState, random: () => 0.5 });
-    const partyMember = getPartyMember(context.party, SUCROSE_CHARACTER_ID);
-    partyMember.skillCooldownSeconds = 10;
+    const { combatant, context, partyMember } = createCooldownContext(4, () => 0.5);
     for (let attack = 0; attack < 3; attack++)
       SUCROSE_KIT.onKitEvent?.(createNormalAttackLandedEvent(), context, combatant);
     for (let attack = 0; attack < 4; attack++)
@@ -220,11 +213,7 @@ describe(createSucroseKitBehaviour, () => {
 
   test("constellation 4 counts no attack while another character is on the field", () => {
     expect.hasAssertions();
-    const combatant = createSucroseCombatant(0, 4);
-    const { kitEffectState } = createKitTestContext(combatant);
-    const context = createKitTestContext(combatant, { kitEffectState, random: () => 0.5 });
-    const partyMember = getPartyMember(context.party, SUCROSE_CHARACTER_ID);
-    partyMember.skillCooldownSeconds = 10;
+    const { combatant, context, partyMember } = createCooldownContext(4, () => 0.5);
     const offFieldContext = { ...context, activeCombatant: { ...combatant, characterId: MONA_CHARACTER_ID } };
     for (let attack = 0; attack < 7; attack++)
       SUCROSE_KIT.onKitEvent?.(createNormalAttackLandedEvent(), offFieldContext, combatant);
@@ -234,11 +223,7 @@ describe(createSucroseKitBehaviour, () => {
 
   test("constellation 4 counts no attack below its constellation", () => {
     expect.hasAssertions();
-    const combatant = createSucroseCombatant(0, 3);
-    const { kitEffectState } = createKitTestContext(combatant);
-    const context = createKitTestContext(combatant, { kitEffectState, random: () => 0.5 });
-    const partyMember = getPartyMember(context.party, SUCROSE_CHARACTER_ID);
-    partyMember.skillCooldownSeconds = 10;
+    const { combatant, context, partyMember } = createCooldownContext(3, () => 0.5);
     for (let attack = 0; attack < 7; attack++)
       SUCROSE_KIT.onKitEvent?.(createNormalAttackLandedEvent(), context, combatant);
 
@@ -247,10 +232,7 @@ describe(createSucroseKitBehaviour, () => {
 
   test("constellation 4's cut leaves a skill that is already ready at zero", () => {
     expect.hasAssertions();
-    const combatant = createSucroseCombatant(0, 4);
-    const { kitEffectState } = createKitTestContext(combatant);
-    const context = createKitTestContext(combatant, { kitEffectState, random: () => 0.5 });
-    const partyMember = getPartyMember(context.party, SUCROSE_CHARACTER_ID);
+    const { combatant, context, partyMember } = createCooldownContext(4, () => 0.5);
     partyMember.skillCooldownSeconds = 0;
     for (let attack = 0; attack < 7; attack++)
       SUCROSE_KIT.onKitEvent?.(createNormalAttackLandedEvent(), context, combatant);

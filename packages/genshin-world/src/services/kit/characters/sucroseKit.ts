@@ -29,7 +29,6 @@ const BURST_OFFSET_METRES = 5;
 const ABSORB_CHECK_OFFSET_METRES = 4;
 // The field lives a tenth of a second past its last tick, so the step that runs it still has it
 const FIELD_LINGER_SECONDS = 0.1;
-
 // Sucrose's passives and constellations, as gcsim v2.47.2 (MIT) gives them. A1 raises the Elemental Mastery of the
 // Members of the swirled element by 50 for 8 seconds on a Swirl she triggers, and A4 gives the rest of the team 20% of
 // Her Elemental Mastery for 8 seconds on each skill and burst hit. Constellation 2 lengthens the burst by 2 seconds,
@@ -64,7 +63,6 @@ const ALCHEMANIA_ATTACKS = 7;
 const ALCHEMANIA_MIN_CUT_SECONDS = 1;
 const ALCHEMANIA_CUT_RANGE_SECONDS = 6;
 const ALCHEMANIA_STATUS_ID = "sucrose-alchemania";
-
 // Sucrose's behaviour: Forbidden Creation-Isomer 75 / Type II sets its field ahead of her, whose Anemo tick lands from
 // A summon while it lasts, and whose absorb check takes the first aura an enemy within its reach carries, the absorbed
 // Element's hit then landing on every tick. Her passives and Constellations 1, 2, 4 and 6 are built. The skill's pull
@@ -89,6 +87,8 @@ export const createSucroseKitBehaviour = ({
   const absorbCheckFirstSeconds = readSeconds("absorbCheckFirst");
   const absorbCheckIntervalSeconds = readSeconds("absorbCheckInterval");
   return {
+    // The burst's two fields are set as it is cast: the Anemo tick's, and the absorb check's, which lands the absorbed
+    // Element's hit on every tick once an enemy's aura is taken, and which takes one only once.
     burst: {
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
         const centreBody = createAheadBody(body, BURST_OFFSET_METRES);
@@ -134,8 +134,6 @@ export const createSucroseKitBehaviour = ({
         });
       },
     },
-    // The burst's two fields are set as it is cast: the Anemo tick's, and the absorb check's, which lands the absorbed
-    // Element's hit on every tick once an enemy's aura is taken, and which takes one only once
     // Clustered Vacuum Field, from Constellation 1, gives Astable Anemohypostasis Creation one more charge
     getSkillChargeBonus: createConstellationSkillChargeBonus(CONSTELLATION_1),
     onKitEvent: (event, { activeCombatant, characterIdCombatantMap, kitEffectState, party, random }, combatant) => {
