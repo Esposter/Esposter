@@ -173,7 +173,7 @@ useDestroyFocus(() => isConfirming);
       <Currencies v-else :currencies />
       <!-- The gadget's action under the detail panel, which equips the gadget to the quick-use slot. Provisional:
         its place is where the controller recording shows a gadget's action, the bottom bar's X, until the
-        keyboard's is read -->
+        keyboard's is read, the roadmap's References sought `bag-gadget-keyboard.mkv` -->
       <GameButton
         v-if="selectedCell?.isEquipable && !isDestroying"
         class="quick-use translucent-button"

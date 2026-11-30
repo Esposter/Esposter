@@ -24,14 +24,14 @@ interface Props {
 defineProps<Props>();
 const emit = defineEmits<{ cancelDestroy: []; confirmDestroy: [] }>();
 const cancelButton = useTemplateRef("cancelButton");
-
 // The screen moves the keyboard's focus to this Cancel as the dialog opens
 defineExpose({ focus: () => cancelButton.value?.focus() });
 </script>
 
 <template>
   <!-- The dialog the Destroy button opens over the bag: the entries to be destroyed, and the warning that it cannot be
-       undone, in the game's own wording. Provisional until the dialog is recorded -->
+       undone, in the game's own wording. Provisional until the dialog is recorded, the roadmap's References sought
+       `bag-destroy-confirm.mkv` -->
   <section class="confirm" role="dialog" aria-modal="true" :aria-label="destroyConfirmTitle">
     <p class="confirm-title">{{ destroyConfirmTitle }}</p>
     <p class="confirm-list-label">{{ destroyConfirmListLabel }}</p>

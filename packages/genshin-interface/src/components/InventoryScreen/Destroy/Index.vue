@@ -29,7 +29,7 @@ const emit = defineEmits<{ destroy: []; quickSelect: [rarity: number] }>();
 <template>
   <!-- The destroy mode's foot, in place of the sort or the currencies: its opening line, the quick selects by
     rarity, the count of the chosen entries and the Destroy button that opens the dialog. Provisional until the mode
-    is recorded -->
+    is recorded, the roadmap's References sought `bag-destroy.mkv` -->
   <section class="destroy">
     <p class="destroy-tip">{{ destroyTipLabel }}</p>
     <p v-if="selectedCell && !selectedCell.isDestroyable" class="destroy-cannot">{{ destroyCannotLabel }}</p>
@@ -54,9 +54,10 @@ const emit = defineEmits<{ destroy: []; quickSelect: [rarity: number] }>();
 </template>
 
 <style scoped>
-/* The destroy mode's foot and dialog are placed in the game's 1080-high units by the recording, not yet measured, so
-   they sit in the foot's band and the screen's centre until then: the count and the Destroy button share the quick
-   selects' row, so the foot's three rows end above the screen's 1080 */
+/* The destroy mode's foot and dialog are placed in the game's 1080-high units by the recordings the roadmap's
+   References sought name as `bag-destroy.mkv` and `bag-destroy-confirm.mkv`, not yet measured, so they sit in the
+   foot's band and the screen's centre until then: the count and the Destroy button share the quick selects' row, so
+   the foot's three rows end above the screen's 1080 */
 .destroy {
   position: absolute;
   top: calc(var(--unit) * 960);
