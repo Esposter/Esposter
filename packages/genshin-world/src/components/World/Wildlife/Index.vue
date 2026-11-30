@@ -7,6 +7,7 @@ import type { DataTexture, InstancedMesh } from "three";
 import { WildlifeKinds } from "#src/models/wildlife/WildlifeKind";
 import { WildlifeShape } from "#src/models/wildlife/WildlifeShape";
 import { WildlifeState } from "#src/models/wildlife/WildlifeState";
+import { checkWildlifeStepHit } from "#src/services/wildlife/checkWildlifeStepHit";
 import {
   WILDLIFE_CAPACITY,
   WILDLIFE_CAPSULE_HEIGHT,
@@ -15,7 +16,6 @@ import {
   WILDLIFE_STEP_SECONDS,
 } from "#src/services/wildlife/constants";
 import { getWildlifeShape } from "#src/services/wildlife/getWildlifeShape";
-import { stepWildlife } from "#src/services/wildlife/stepWildlife";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
 import { useLoop } from "@tresjs/core";
 import { createFixedStepLoop, createInstancedMesh, createSilhouetteGeometry, createToonMaterial } from "genshin-engine";
@@ -50,7 +50,8 @@ const {
 const emit = defineEmits<{ charge: [] }>();
 const { onBeforeRender } = useLoop();
 const fixedStepLoop = createFixedStepLoop(WILDLIFE_STEP_SECONDS, () => {
-  for (const wildlife of wildlifeList) if (stepWildlife(wildlife, target, WILDLIFE_STEP_SECONDS)) emit("charge");
+  for (const wildlife of wildlifeList)
+    if (checkWildlifeStepHit(wildlife, target, WILDLIFE_STEP_SECONDS)) emit("charge");
 });
 const material = createToonMaterial({ color: WILDLIFE_COLOR, lightUniforms, rampTexture });
 // Every animal without a silhouette is one capsule of one instanced draw, and each kind with one is an instanced draw

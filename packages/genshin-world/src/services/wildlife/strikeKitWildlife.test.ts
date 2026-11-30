@@ -9,6 +9,10 @@ import { createWildlife } from "#src/services/wildlife/createWildlife";
 import { strikeKitWildlife } from "#src/services/wildlife/strikeKitWildlife";
 import { describe, expect, test, vi } from "vitest";
 
+const createWhitePigeon = (z: number): Wildlife =>
+  createWildlife({ id: "pigeon", kind: WildlifeKind.WhitePigeon, position: { x: 0, z } });
+const createPlaceWildlifeDrops = () => vi.fn<(wildlife: Wildlife, droppedItems: DroppedItem[]) => void>();
+
 describe(strikeKitWildlife, () => {
   const AREA: AttackArea = { angle: Math.PI / 2, height: 2, radius: 3 };
   const BODY: KitBody = { facing: 0, height: 0, position: { x: 0, z: 0 } };
@@ -16,8 +20,8 @@ describe(strikeKitWildlife, () => {
   test("a hit in the attack area strikes a bird", () => {
     expect.hasAssertions();
 
-    const whitePigeon = createWildlife({ id: "pigeon", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: -2 } });
-    const placeWildlifeDrops = vi.fn<(wildlife: Wildlife, droppedItems: DroppedItem[]) => void>();
+    const whitePigeon = createWhitePigeon(-2);
+    const placeWildlifeDrops = createPlaceWildlifeDrops();
     strikeKitWildlife(AREA, BODY, [whitePigeon], placeWildlifeDrops);
     expect(whitePigeon.state).toBe(WildlifeState.Struck);
     expect(placeWildlifeDrops).toHaveBeenCalledExactlyOnceWith(whitePigeon, [{ count: 1, itemId: 100_064 }]);
@@ -26,8 +30,8 @@ describe(strikeKitWildlife, () => {
   test("a hit outside the attack area does not strike a bird", () => {
     expect.hasAssertions();
 
-    const whitePigeon = createWildlife({ id: "pigeon", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: 2 } });
-    const placeWildlifeDrops = vi.fn<(wildlife: Wildlife, droppedItems: DroppedItem[]) => void>();
+    const whitePigeon = createWhitePigeon(2);
+    const placeWildlifeDrops = createPlaceWildlifeDrops();
     strikeKitWildlife(AREA, BODY, [whitePigeon], placeWildlifeDrops);
     expect(whitePigeon.state).toBe(WildlifeState.Idle);
     expect(placeWildlifeDrops).not.toHaveBeenCalled();
@@ -36,10 +40,10 @@ describe(strikeKitWildlife, () => {
   test("a hit returns the animals it struck and skips one already struck", () => {
     expect.hasAssertions();
 
-    const whitePigeon = createWildlife({ id: "pigeon", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: -2 } });
+    const whitePigeon = createWhitePigeon(-2);
     const struckPigeon = createWildlife({ id: "struck", kind: WildlifeKind.WhitePigeon, position: { x: 0, z: -1 } });
     struckPigeon.state = WildlifeState.Struck;
-    const placeWildlifeDrops = vi.fn<(wildlife: Wildlife, droppedItems: DroppedItem[]) => void>();
+    const placeWildlifeDrops = createPlaceWildlifeDrops();
     expect(strikeKitWildlife(AREA, BODY, [whitePigeon, struckPigeon], placeWildlifeDrops)).toStrictEqual([whitePigeon]);
   });
 });

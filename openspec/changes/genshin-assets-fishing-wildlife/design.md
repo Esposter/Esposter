@@ -193,7 +193,7 @@ A player reaches the cast and the animals, and each is checked by the tests its 
 | `scripts/src/services/genshinParity/reference/cutRecordingFrame.ts`                 | The existing cut at a recording's second, which the frame command calls |
 | `scripts/src/services/genshinParity/shared/ParityReferenceMap.ts`                   | The fishing screen's reference: its source second and its backdrop      |
 | `packages/genshin-world/src/services/wildlife/constants.ts`                         | The flight numbers and the capsule the silhouettes replace              |
-| `packages/genshin-world/src/services/wildlife/stepWildlife.ts`                      | The flight step the speed and the time feed                             |
+| `packages/genshin-world/src/services/wildlife/checkWildlifeStepHit.ts`              | The flight step the speed and the time feed                             |
 | `packages/genshin-world/src/components/World/Wildlife/Index.vue`                    | Draws the animals, now as silhouettes                                   |
 | `packages/genshin-world/src/services/wildlife/pickUpMaterialSource.ts`              | Picks up a critter as its item                                          |
 | `packages/genshin-world/src/services/fishing/computeFishingInteractables.ts`        | The points the ripples mark                                             |

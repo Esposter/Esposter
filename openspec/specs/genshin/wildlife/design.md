@@ -1,6 +1,6 @@
 # Wildlife
 
-The client does not place the game's animals, so the map's public points stand in for them, as [spawned places](../spawned-places/design.md) describes (`scripts/src/services/genshinAssets/wildlife/buildWildlifePlaces.ts`). This page is the built part of the [wildlife](../../../changes/genshin-wildlife/design.md) proposal: the three kinds of bird and beast the map marks as fleeing are placed in the scene by the fit's transform and published into each region's slice, and in Windrise's scene each one stands at its place and runs from the character when it comes near (`packages/genshin-world/src/components/World/Windrise/Index.vue`, which mounts `WorldWildlife` over the wildlife list; `packages/genshin-world/src/services/wildlife/stepWildlife.ts`). The boar, which charges rather than flees, is placed in the same slice too. The proposal's later steps cover its charge, the strikes, the drops and the material pickups, and this page does not describe them.
+The client does not place the game's animals, so the map's public points stand in for them, as [spawned places](../spawned-places/design.md) describes (`scripts/src/services/genshinAssets/wildlife/buildWildlifePlaces.ts`). This page is the built part of the [wildlife](../../../changes/genshin-wildlife/design.md) proposal: the three kinds of bird and beast the map marks as fleeing are placed in the scene by the fit's transform and published into each region's slice, and in Windrise's scene each one stands at its place and runs from the character when it comes near (`packages/genshin-world/src/components/World/Windrise/Index.vue`, which mounts `WorldWildlife` over the wildlife list; `packages/genshin-world/src/services/wildlife/checkWildlifeStepHit.ts`). The boar, which charges rather than flees, is placed in the same slice too. The proposal's later steps cover its charge, the strikes, the drops and the material pickups, and this page does not describe them.
 
 ## How it works
 
@@ -26,7 +26,7 @@ Its ground-layer and mapped-region checks are `scripts/src/services/genshinAsset
 
 ## The flight
 
-`stepWildlife` runs on the Wildlife component's own fixed step, a sixtieth of a second (`packages/genshin-world/src/components/World/Wildlife/Index.vue`; `WILDLIFE_STEP_SECONDS` in `packages/genshin-world/src/services/wildlife/constants.ts`). An idle animal with the character within its escape radius starts running straight away from it at the flight speed (`packages/genshin-world/src/services/wildlife/stepWildlife.ts`). A running one keeps running for the escape time, then stands idle, or runs again if the character is still in reach (`packages/genshin-world/src/services/wildlife/stepWildlife.ts`). A character that is gone leaves a running animal running on its last heading until its time is up, and then standing idle (`packages/genshin-world/src/services/wildlife/stepWildlife.ts`).
+`checkWildlifeStepHit` runs on the Wildlife component's own fixed step, a sixtieth of a second (`packages/genshin-world/src/components/World/Wildlife/Index.vue`; `WILDLIFE_STEP_SECONDS` in `packages/genshin-world/src/services/wildlife/constants.ts`). An idle animal with the character within its escape radius starts running straight away from it at the flight speed (`packages/genshin-world/src/services/wildlife/checkWildlifeStepHit.ts`). A running one keeps running for the escape time, then stands idle, or runs again if the character is still in reach (`packages/genshin-world/src/services/wildlife/checkWildlifeStepHit.ts`). A character that is gone leaves a running animal running on its last heading until its time is up, and then standing idle (`packages/genshin-world/src/services/wildlife/checkWildlifeStepHit.ts`).
 
 The numbers are provisional, each marked in `packages/genshin-world/src/services/wildlife/constants.ts`:
 
@@ -48,7 +48,7 @@ Every animal of the slice exists from the scene's load (`packages/genshin-world/
 | `packages/genshin-world/src/models/wildlife/WildlifeKind.ts`                  | The four kinds: three that flee, and the boar that charges  |
 | `packages/genshin-world/src/models/wildlife/WildlifePlace.ts`                 | A placed animal, and the schema its slice is parsed with    |
 | `packages/genshin-world/src/models/wildlife/Wildlife.ts`                      | One animal as its flight moves it                           |
-| `packages/genshin-world/src/services/wildlife/stepWildlife.ts`                | The flight, one fixed step at a time                        |
+| `packages/genshin-world/src/services/wildlife/checkWildlifeStepHit.ts`        | The flight, one fixed step at a time                        |
 | `packages/genshin-world/src/services/wildlife/constants.ts`                   | The provisional escape radius, escape time and flight speed |
 | `packages/genshin-world/src/components/World/Wildlife/Index.vue`              | The instanced stand-ins, stepped and drawn                  |
 | `packages/genshin-world/src/components/World/Windrise/Index.vue`              | Mounts the stand-ins over Mondstadt's slice                 |

@@ -23,5 +23,6 @@ export const strikeKitWildlife = (
     struckWildlife.push(wildlife);
     if (droppedItem) placeWildlifeDrops(wildlife, [droppedItem]);
   }
+
   return struckWildlife;
 };

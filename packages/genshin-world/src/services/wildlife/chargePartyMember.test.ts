@@ -14,7 +14,7 @@ import { describe, expect, test } from "vitest";
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(chargePartyMember, () => {
-  const MAX_HEALTH = 1000;
+  const MAX_HEALTH = 1;
   const combatant: Combatant = {
     ascension: 0,
     attributes: computeCharacterAttributes([{ attribute: Attribute.Health, value: MAX_HEALTH }]),
