@@ -1,5 +1,5 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex would
-   otherwise infer; isolatedDeclarations demands the annotation this value would otherwise infer */
+/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex or a number
+   would otherwise infer */
 // The terms the game's sky gradient blends, the top and bottom colours away from the sun and toward it, whose weights
 // Sum to one at every ray, so a sky shows darker than the tone curve's black at none only where they stand under none
 export const SKY_GRADIENT_TERMS = ["zenithBack", "zenith", "horizonBack", "horizon"] as const;

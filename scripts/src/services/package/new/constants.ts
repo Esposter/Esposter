@@ -1,5 +1,5 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex literal
-   would otherwise infer; `isolatedDeclarations` demands the annotation this template literal would otherwise infer */
+/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex or a template
+   literal would otherwise infer */
 import { LEDGER_DIRECTORY } from "#src/services/sweeps/constants";
 
 export const APPS_DIRECTORY = "apps";

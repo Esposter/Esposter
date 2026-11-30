@@ -1,5 +1,5 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex literal
-   would otherwise infer; the escape is the sequence's opener; `isolatedDeclarations` demands the annotation */
+/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex literal
+   would otherwise infer */
 import type { Vector } from "#src/models/shared/Vector";
 
 import { KIBIBYTE, LOCKFILE } from "@esposter/configuration/constants";
