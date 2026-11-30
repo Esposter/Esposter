@@ -2,6 +2,7 @@ import type { WorldLevelRow } from "#src/models/adventureRank/WorldLevelRow";
 import type { TrounceBlossom } from "#src/models/bosses/TrounceBlossom";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyCamp } from "#src/models/enemy/EnemyCamp";
+import type { EnemyCampMember } from "#src/models/enemy/EnemyCampMember";
 import type { EnemyTables } from "#src/models/enemy/EnemyTables";
 import type { RegionData } from "#src/models/world/RegionData";
 import type { MaybeRefOrGetter } from "vue";
@@ -83,6 +84,12 @@ export const useEnemySpawns = ({
       for (const [spawnKey, { campId }] of enemyMap) if (!campIds.has(campId)) enemyMap.delete(spawnKey);
       for (const campId of loadedCampIds.difference(campIds)) loadedCampIds.delete(campId);
       const now = getWorldNow();
+      const spawnEnemy = (spawnKey: string, member: EnemyCampMember, campId: string) => {
+        enemyMap.set(
+          spawnKey,
+          createEnemy(toValue(enemyTables), toValue(worldLevelRows), member, campId, currentWorldLevel),
+        );
+      };
       for (const { areaId, id, members } of enemyCamps) {
         if (loadedCampIds.has(id)) continue;
         // A camp waits for the moves of its bosses, so a boss is never spawned without them
@@ -109,10 +116,7 @@ export const useEnemySpawns = ({
           } else if (Temporal.Instant.compare(Temporal.Instant.from(savedRespawnAt), now) > 0) continue;
           spawnKeyDefeatedAtMap.delete(spawnKey);
           if (campEnemyTypes.includes(EnemyType.Boss)) onRespawn(spawnKey);
-          enemyMap.set(
-            spawnKey,
-            createEnemy(toValue(enemyTables), toValue(worldLevelRows), member, id, currentWorldLevel),
-          );
+          spawnEnemy(spawnKey, member, id);
         }
       }
       for (const { id, members } of fightingCamps) {
@@ -122,10 +126,7 @@ export const useEnemySpawns = ({
         for (const member of members) {
           const spawnKey = getSpawnKey(id, member.id);
           spawnKeyDefeatedAtMap.delete(spawnKey);
-          enemyMap.set(
-            spawnKey,
-            createEnemy(toValue(enemyTables), toValue(worldLevelRows), member, id, currentWorldLevel),
-          );
+          spawnEnemy(spawnKey, member, id);
         }
       }
     },

@@ -16,7 +16,6 @@ interface Options {
   page: Readonly<ShallowRef<HTMLElement | null>>;
   stage: MaybeRefOrGetter<LoginStage>;
 }
-
 // The login interface's clips, played as its stage changes, and whether its title is still drawn while it fades out
 export const useLoginStageClips = ({ interfaceClips, onWhiten, page, stage }: Options) => {
   // Whether the title is still fading out after its click, which keeps it drawn until the fade has run

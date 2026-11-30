@@ -24,7 +24,6 @@ const getMenuDirection = ({ menuDown, menuRight }: InputState): MenuDirection | 
   if (Math.abs(menuRight) >= Math.abs(menuDown)) return menuRight > 0 ? MenuDirection.Right : MenuDirection.Left;
   return menuDown > 0 ? MenuDirection.Down : MenuDirection.Up;
 };
-
 // The menus over the world, which are its held screens, are walked with the gamepad: its directional pad and left stick
 // Move the focus to the nearest control that way, a held direction repeating at a steady pace. Its bumpers step the
 // Tabs a list screen has, and its east face button presses the focused control, as the game binds Confirm. A menu

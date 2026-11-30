@@ -4,7 +4,7 @@ import type { EnemyCamp } from "#src/models/enemy/EnemyCamp";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { useEnemySpawns } from "#src/composables/useEnemySpawns";
-import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
+import { EnemyKindIds } from "#src/models/enemy/EnemyKindId";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { EnemyKindMovesLoaderMap } from "#src/services/bosses/EnemyKindMovesLoaderMap";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -21,7 +21,7 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 describe(useEnemySpawns, () => {
   // A boss kind the published kinds hold, so its camp can spawn
   const BOSS_KIND_ID = takeOne(
-    Object.values(EnemyKindId).filter(
+    EnemyKindIds.filter(
       (enemyKindId) => EnemyKindMovesLoaderMap[enemyKindId] !== undefined && enemyTables.enemyKindMap.has(enemyKindId),
     ),
   );

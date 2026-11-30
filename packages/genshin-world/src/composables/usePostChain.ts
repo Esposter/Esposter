@@ -14,7 +14,6 @@ interface PostChainOptions {
   sightUniforms: SightUniforms;
   skyUniforms: SkyUniforms;
 }
-
 // The post chain the scene draws its frame through. No god rays and no bloom: neither is measured off a reference of
 // Windrise, and drawn as they stand they veil the whole frame, the god rays marching hundreds of metres of lit air to
 // Their most opacity and bloom lifting the whole sky past its threshold, so the frame is drawn through the haze, the

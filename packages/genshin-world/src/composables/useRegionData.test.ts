@@ -7,6 +7,8 @@ import { useRegionData } from "#src/composables/useRegionData";
 import { ChestKind } from "#src/models/chest/ChestKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
+import { flushReads } from "#src/services/shared/flushReads.test";
+import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { Vector3 } from "three";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -25,17 +27,6 @@ vi.mock(import("#src/services/chest/readRegionChestPlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
 // No ground piece is laid over either region, so the only reads the camera makes are the regions' own
 vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({ selectLaidGroundKeys: () => [] }));
-
-// The reads the composable makes are in the background, so they settle on the next turn of the event loop
-const waitForReads = () =>
-  new Promise((resolve) => {
-    setTimeout(resolve, 0);
-  });
-
-// Each frame runs the callbacks the composable registered on the loop
-const renderFrame = () => {
-  for (const [render] of onBeforeRender.mock.calls) render();
-};
 
 // A square of a hundred metres centred on the point
 const createSquare = (x: number, z: number): GroundPoint[] => [
@@ -109,14 +100,14 @@ describe(useRegionData, () => {
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
     const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue);
-    renderFrame();
-    await waitForReads();
+    renderFrame(onBeforeRender);
+    await flushReads();
 
     expect(readRegionChestPlaces).toHaveBeenCalledExactlyOnceWith("game-data", "chests/mondstadt");
 
     camera.value = { position: FAR_POSITION };
-    renderFrame();
-    await waitForReads();
+    renderFrame(onBeforeRender);
+    await flushReads();
 
     expect({
       calls: vi.mocked(readRegionChestPlaces).mock.calls,
@@ -140,8 +131,8 @@ describe(useRegionData, () => {
     );
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
     const { regionChestMap } = useRegionData(new Vector3(), "regions", "game-data", catalogue);
-    renderFrame();
-    await waitForReads();
+    renderFrame(onBeforeRender);
+    await flushReads();
 
     expect({
       calls: vi.mocked(readRegionChestPlaces).mock.calls,

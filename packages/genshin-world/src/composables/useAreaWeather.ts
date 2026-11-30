@@ -28,7 +28,7 @@ export const useAreaWeather = (origin: Vector3, catalogue: Catalogue) => {
   let checkedWeathers: WeatherKind[] = [];
   let secondsInWeather = 0;
   const random = createSeededRandom(WORLD_RANDOM_SEED);
-  const areaRegionIds = new Map(
+  const areaIdRegionIdMap = new Map(
     catalogue.regions.flatMap(({ areas, id }) => areas.map((area) => [area.id, id] as const)),
   );
 
@@ -43,7 +43,7 @@ export const useAreaWeather = (origin: Vector3, catalogue: Catalogue) => {
       if (area !== checkedArea) {
         checkedArea = area;
         // The storm stays lifted until the hour and weather control restores it
-        checkedWeathers = area ? getAreaWeathers(area.weathers, areaRegionIds.get(area.id) ?? "", false) : [];
+        checkedWeathers = area ? getAreaWeathers(area.weathers, areaIdRegionIdMap.get(area.id) ?? "", false) : [];
         secondsInWeather = 0;
         areaWeather.value = checkedWeathers[0] ?? WeatherKind.Clear;
       }

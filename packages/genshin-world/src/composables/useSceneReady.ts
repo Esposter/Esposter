@@ -14,7 +14,6 @@ interface SceneReadyOptions {
   onReady: () => void;
   postPipeline: Ref<PostPipeline | undefined>;
 }
-
 // The world is ready once the ground of its first view and the regions in reach of it have arrived, so what shows it
 // Never shows the bare water under a ground still streaming in. The settle function is handed back for the terrain's
 // Ready event to call

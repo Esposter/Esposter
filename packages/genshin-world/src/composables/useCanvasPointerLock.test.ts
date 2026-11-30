@@ -1,11 +1,6 @@
 import { useCanvasPointerLock } from "#src/composables/useCanvasPointerLock";
+import { flushReads } from "#src/services/shared/flushReads.test";
 import { describe, expect, test, vi } from "vitest";
-
-// A turn of the event loop, by which the exception a listener's returned rejection raises has been raised
-const waitForTurn = () =>
-  new Promise((resolve) => {
-    setTimeout(resolve, 0);
-  });
 
 describe(useCanvasPointerLock, () => {
   test("a refused pointer lock is answered on the click and never escapes the handler", async () => {
@@ -25,7 +20,7 @@ describe(useCanvasPointerLock, () => {
     });
     useCanvasPointerLock(canvas);
     canvas.dispatchEvent(new Event("click"));
-    await waitForTurn();
+    await flushReads();
     process.off("uncaughtException", onUncaughtException);
 
     expect(lockRequests).toBe(1);
