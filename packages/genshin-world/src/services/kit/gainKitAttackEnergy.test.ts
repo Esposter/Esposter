@@ -1,9 +1,8 @@
-import type { AttackTag } from "#src/models/combat/AttackTag";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { AttackTag as AttackTagValue } from "#src/models/combat/AttackTag";
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -37,10 +36,10 @@ describe(gainKitAttackEnergy, () => {
   });
 
   test.each<[AttackTag | undefined, number]>([
-    [AttackTagValue.NormalAttack, 1],
-    [AttackTagValue.ChargedAttack, 1],
-    [AttackTagValue.PlungingAttack, 0],
-    [AttackTagValue.ElementalSkill, 0],
+    [AttackTag.NormalAttack, 1],
+    [AttackTag.ChargedAttack, 1],
+    [AttackTag.PlungingAttack, 0],
+    [AttackTag.ElementalSkill, 0],
     [undefined, 0],
   ])("gives a %s strike's character %d energy on a passing roll", (attackTag, energy) => {
     expect.hasAssertions();
@@ -56,7 +55,7 @@ describe(gainKitAttackEnergy, () => {
 
     const party = createParty([TRAVELER_CHARACTER_ID]);
     getPartyMember(party, TRAVELER_CHARACTER_ID).energy = TRAVELER_KIT.burstEnergyCost;
-    gainKitAttackEnergy(createKitState(), [createStrike(AttackTagValue.NormalAttack)], party, () => 0);
+    gainKitAttackEnergy(createKitState(), [createStrike(AttackTag.NormalAttack)], party, () => 0);
 
     expect(getPartyMember(party, TRAVELER_CHARACTER_ID).energy).toBe(TRAVELER_KIT.burstEnergyCost);
   });

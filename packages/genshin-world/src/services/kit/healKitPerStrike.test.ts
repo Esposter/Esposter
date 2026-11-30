@@ -1,4 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -15,12 +16,18 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
+const createStrike = (context: KitContext, combatant: Combatant): KitStrike => ({
+  body: context.body,
+  combatant,
+  hit: takeOne(TRAVELER_KIT.elementalSkill.hits),
+});
 
 describe(healKitPerStrike, () => {
   const RESOURCE_ID = "test-heals";
   const MAXIMUM_HEALS = 5;
   const HEAL_HEALTH_SHARE = 0.05;
   const MAX_HEALTH = 16_000;
+  const healOptions = { health: HEAL_HEALTH_SHARE * MAX_HEALTH, maximumHeals: MAXIMUM_HEALS, resourceId: RESOURCE_ID };
   const createCombatant = (): Combatant => ({
     ascension: 0,
     attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: MAX_HEALTH }]),
@@ -36,14 +43,9 @@ describe(healKitPerStrike, () => {
     const combatant = createCombatant();
     const context = createKitTestContext(combatant);
     damagePartyMember(context.party, combatant.characterId, 0.5);
-    const strike: KitStrike = { body: context.body, combatant, hit: takeOne(TRAVELER_KIT.elementalSkill.hits) };
+    const strike = createStrike(context, combatant);
 
-    for (let index = 0; index < MAXIMUM_HEALS + 1; index++)
-      healKitPerStrike(context, strike, {
-        health: HEAL_HEALTH_SHARE * MAX_HEALTH,
-        maximumHeals: MAXIMUM_HEALS,
-        resourceId: RESOURCE_ID,
-      });
+    for (let index = 0; index < MAXIMUM_HEALS + 1; index++) healKitPerStrike(context, strike, healOptions);
 
     expect(getPartyMember(context.party, combatant.characterId).healthShare).toBeCloseTo(
       0.5 + MAXIMUM_HEALS * HEAL_HEALTH_SHARE,
@@ -55,18 +57,11 @@ describe(healKitPerStrike, () => {
     const combatant = createCombatant();
     const context = createKitTestContext(combatant);
     damagePartyMember(context.party, combatant.characterId, 0.5);
-    const strike: KitStrike = { body: context.body, combatant, hit: takeOne(TRAVELER_KIT.elementalSkill.hits) };
-    const heal = () => {
-      healKitPerStrike(context, strike, {
-        health: HEAL_HEALTH_SHARE * MAX_HEALTH,
-        maximumHeals: MAXIMUM_HEALS,
-        resourceId: RESOURCE_ID,
-      });
-    };
-    for (let index = 0; index < MAXIMUM_HEALS; index++) heal();
+    const strike = createStrike(context, combatant);
+    for (let index = 0; index < MAXIMUM_HEALS; index++) healKitPerStrike(context, strike, healOptions);
 
     spendKitResource(context.kitEffectState, combatant.characterId, RESOURCE_ID);
-    heal();
+    healKitPerStrike(context, strike, healOptions);
 
     expect(getPartyMember(context.party, combatant.characterId).healthShare).toBeCloseTo(
       0.5 + (MAXIMUM_HEALS + 1) * HEAL_HEALTH_SHARE,

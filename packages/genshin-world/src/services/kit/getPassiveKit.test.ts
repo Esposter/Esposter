@@ -1,9 +1,8 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -12,15 +11,7 @@ import { describe, expect, test } from "vitest";
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(getPassiveKit, () => {
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: KIT,
-    level: 1,
-  };
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, KIT);
   const context = createKitTestContext(combatant);
 
   test("multiplies the charged attack stamina factor of the kit by each module's, and leaves it at one with none", () => {

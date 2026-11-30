@@ -62,7 +62,6 @@ describe(landReactionReach, () => {
   });
 
   const context = createKitTestContext(combatant, { enemyTables });
-
   const getReactionDamage = (reactionType: TransformativeReactionType, element: Element): number =>
     getTransformativeDamage(reactionType, LEVEL, 0, kind.elementResistances[element]);
 

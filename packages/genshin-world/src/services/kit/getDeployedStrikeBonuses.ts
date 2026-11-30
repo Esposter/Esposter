@@ -17,7 +17,13 @@ export const getDeployedStrikeBonuses = (
   party: Party,
   effects: readonly KitEffect[],
   characterIdCombatantMap: ReadonlyMap<number, Combatant>,
-) =>
+): {
+  additiveBaseDamageBonus: number;
+  criticalDamageBonus: number;
+  criticalRateBonus: number;
+  damageBonus: number;
+  defenseIgnored: number;
+} =>
   sumKitBonuses(
     { additiveBaseDamageBonus: 0, criticalDamageBonus: 0, criticalRateBonus: 0, damageBonus: 0, defenseIgnored: 0 },
     deployedCombatants

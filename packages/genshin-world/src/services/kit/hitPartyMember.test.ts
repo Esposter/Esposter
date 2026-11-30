@@ -18,68 +18,70 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(hitPartyMember, () => {
   const MAX_HEALTH = 1000;
+  const CHARACTER_ID = 1;
+  const SOURCE_CHARACTER_ID = 2;
   const combatant: Combatant = {
     ascension: 0,
     attributes: computeCharacterAttributes([{ attribute: Attribute.Health, value: MAX_HEALTH }]),
-    characterId: 1,
+    characterId: CHARACTER_ID,
     constellationCount: 0,
     elementalResonances: [],
     kit: TRAVELER_KIT,
     level: 1,
   };
-  const characterIdCombatantMap = new Map([[1, combatant]]);
+  const characterIdCombatantMap = new Map([[CHARACTER_ID, combatant]]);
 
   test("should lose the share of max HP the shields do not absorb", () => {
     expect.hasAssertions();
 
-    const party = createParty([1]);
-    const shield: KitShield = { characterId: 2, health: 50, kind: "shield", secondsRemaining: 10 };
+    const party = createParty([CHARACTER_ID]);
+    const shield: KitShield = { characterId: SOURCE_CHARACTER_ID, health: 50, kind: "shield", secondsRemaining: 10 };
 
     hitPartyMember(party, combatant, { effects: [shield] }, characterIdCombatantMap, 100);
 
     expect(shield.health).toBe(0);
-    expect(getPartyMember(party, 1).healthShare).toBeCloseTo(1 - 50 / MAX_HEALTH);
+    expect(getPartyMember(party, CHARACTER_ID).healthShare).toBeCloseTo(1 - 50 / MAX_HEALTH);
   });
 
   test("a Shield Strength buff on the member on the field raises what the team's shields absorb", () => {
     expect.hasAssertions();
 
-    const party = createParty([1]);
-    const shield: KitShield = { characterId: 2, health: 50, kind: "shield", secondsRemaining: 10 };
+    const party = createParty([CHARACTER_ID]);
+    const shield: KitShield = { characterId: SOURCE_CHARACTER_ID, health: 50, kind: "shield", secondsRemaining: 10 };
     const buff: KitBuff = {
       amount: 0.25,
       attribute: Attribute.ShieldStrength,
-      characterId: 1,
+      characterId: CHARACTER_ID,
       kind: "buff",
       secondsRemaining: 12,
     };
 
     hitPartyMember(party, combatant, { effects: [shield, buff] }, characterIdCombatantMap, 100);
 
-    expect(getPartyMember(party, 1).healthShare).toBeCloseTo(1 - (100 - 50 * 1.25) / MAX_HEALTH);
+    expect(getPartyMember(party, CHARACTER_ID).healthShare).toBeCloseTo(1 - (100 - 50 * 1.25) / MAX_HEALTH);
   });
 
   test("should lose the whole hit's share of max HP with no shield up", () => {
     expect.hasAssertions();
 
-    const party = createParty([1]);
+    const party = createParty([CHARACTER_ID]);
 
     hitPartyMember(party, combatant, { effects: [] }, characterIdCombatantMap, 100);
 
-    expect(getPartyMember(party, 1).healthShare).toBeCloseTo(1 - 100 / MAX_HEALTH);
+    expect(getPartyMember(party, CHARACTER_ID).healthShare).toBeCloseTo(1 - 100 / MAX_HEALTH);
   });
 
   test("a health change from a hit carries the hit's element, and a drain carries none", () => {
     expect.hasAssertions();
 
-    const party = createParty([1]);
+    const party = createParty([CHARACTER_ID]);
     hitPartyMember(party, combatant, { effects: [] }, characterIdCombatantMap, 250, Element.Pyro);
-    damagePartyMember(party, 1, 0.25, { sourceCharacterId: 2 });
+    damagePartyMember(party, CHARACTER_ID, 0.25, { sourceCharacterId: SOURCE_CHARACTER_ID });
 
     expect(party.healthChanges).toStrictEqual([
       {
         bondOfLifeShare: 0,
-        characterId: 1,
+        characterId: CHARACTER_ID,
         element: Element.Pyro,
         healthShare: -0.25,
         healthShareBefore: 1,
@@ -88,12 +90,12 @@ describe(hitPartyMember, () => {
       },
       {
         bondOfLifeShare: 0,
-        characterId: 1,
+        characterId: CHARACTER_ID,
         healthShare: -0.25,
         healthShareBefore: 0.75,
         isFallRefused: false,
         overflowHealthShare: 0,
-        sourceCharacterId: 2,
+        sourceCharacterId: SOURCE_CHARACTER_ID,
       },
     ]);
   });

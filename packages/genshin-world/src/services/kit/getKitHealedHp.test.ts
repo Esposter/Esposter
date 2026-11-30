@@ -52,42 +52,16 @@ describe(getKitHealedHp, () => {
     expect.hasAssertions();
 
     expect(
-      getKitHealedHp(
-        {
-          bondOfLifeShare: 0,
-          characterId: TRAVELER_CHARACTER_ID,
-          healthShare: 0.25,
-          healthShareBefore: 0.75,
-          isFallRefused: false,
-          kind: KitEventKind.HealthChanged,
-          overflowHealthShare: 0,
-        },
-        [],
-        party,
-        combatantMap,
-      ),
+      getKitHealedHp({ ...healthChanged, healthShare: 0.25, healthShareBefore: 0.75 }, [], party, combatantMap),
     ).toBe(0.25 * member.attributes.maxHealth);
   });
 
   test("counts the overflow past full HP, which a heal on a member at full HP leaves", () => {
     expect.hasAssertions();
 
-    expect(
-      getKitHealedHp(
-        {
-          bondOfLifeShare: 0,
-          characterId: TRAVELER_CHARACTER_ID,
-          healthShare: 0,
-          healthShareBefore: 1,
-          isFallRefused: false,
-          kind: KitEventKind.HealthChanged,
-          overflowHealthShare: 0.1,
-        },
-        [],
-        party,
-        combatantMap,
-      ),
-    ).toBe(0.1 * member.attributes.maxHealth);
+    expect(getKitHealedHp({ ...healthChanged, overflowHealthShare: 0.1 }, [], party, combatantMap)).toBe(
+      0.1 * member.attributes.maxHealth,
+    );
   });
 
   test("counts the share a Bond of Life took before the HP was restored", () => {
@@ -95,15 +69,7 @@ describe(getKitHealedHp, () => {
 
     expect(
       getKitHealedHp(
-        {
-          bondOfLifeShare: 0.25,
-          characterId: TRAVELER_CHARACTER_ID,
-          healthShare: 0.125,
-          healthShareBefore: 0.875,
-          isFallRefused: false,
-          kind: KitEventKind.HealthChanged,
-          overflowHealthShare: 0,
-        },
+        { ...healthChanged, bondOfLifeShare: 0.25, healthShare: 0.125, healthShareBefore: 0.875 },
         [],
         party,
         combatantMap,
@@ -115,20 +81,7 @@ describe(getKitHealedHp, () => {
     expect.hasAssertions();
 
     expect(
-      getKitHealedHp(
-        {
-          bondOfLifeShare: 0,
-          characterId: TRAVELER_CHARACTER_ID,
-          healthShare: 0.1,
-          healthShareBefore: 0.9,
-          isFallRefused: false,
-          kind: KitEventKind.HealthChanged,
-          overflowHealthShare: 0,
-        },
-        healthBuffs,
-        party,
-        combatantMap,
-      ),
+      getKitHealedHp({ ...healthChanged, healthShare: 0.1, healthShareBefore: 0.9 }, healthBuffs, party, combatantMap),
     ).toBe(1200);
   });
 

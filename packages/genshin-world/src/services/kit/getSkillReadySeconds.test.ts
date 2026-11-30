@@ -9,7 +9,6 @@ import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-
 const createCombatant = (kit: Kit): Combatant => ({
   ascension: 0,
   attributes: computeCharacterAttributes([]),

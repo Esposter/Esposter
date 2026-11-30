@@ -9,13 +9,13 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import { Attribute } from "#src/models/character/Attribute";
 import { AuraType } from "#src/models/combat/AuraType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
-import { EnemyState } from "#src/models/enemy/EnemyState";
 import { Element } from "#src/models/shared/Element";
 import { applyBluntHit } from "#src/services/combat/aura/applyBluntHit";
 import { applyBurningInternalCooldown } from "#src/services/combat/aura/applyBurningInternalCooldown";
 import { applyReactionInternalCooldown } from "#src/services/combat/internalCooldown/applyReactionInternalCooldown";
 import { TransformativeReactionReachRadiusMap } from "#src/services/combat/reach/TransformativeReactionReachRadiusMap";
 import { addSuperconductStatus } from "#src/services/enemy/addSuperconductStatus";
+import { checkIsEnemyStrikable } from "#src/services/enemy/checkIsEnemyStrikable";
 import { ENEMY_CAPSULE_RADIUS } from "#src/services/enemy/constants";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
@@ -52,7 +52,6 @@ export const landReactionReach = (
   if (radius === undefined) return enemyStrikeResultMap;
   const reactionPoise = context.enemyTables.reactionPoiseMap.get(reactionType);
   const reachPoiseDamage = reactionPoise?.reachPoiseDamage ?? 0;
-
   const { characterId, level } = combatant;
   const elementalMastery = combatant.attributes.attributeTotalMap[Attribute.ElementalMastery];
   // Electro-Charged arcs to the one nearest Wet enemy within its reach, and every other reaction reaches them all
@@ -63,8 +62,7 @@ export const landReactionReach = (
     .filter(
       ({ distance, enemy }) =>
         enemy !== origin &&
-        enemy.state !== EnemyState.Dead &&
-        enemy.state !== EnemyState.Return &&
+        checkIsEnemyStrikable(enemy) &&
         distance <= radius + ENEMY_CAPSULE_RADIUS &&
         (reactionType !== TransformativeReactionType.ElectroCharged || enemy.elementalState.auras.has(AuraType.Hydro)),
     )
