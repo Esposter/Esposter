@@ -128,7 +128,7 @@ const emit = defineEmits<{ upgrade: [index: number] }>();
 }
 
 /* The next level's phase, cost and the reason it cannot rise, beside the Upgrade. Their place and size are provisional,
-   until a recording shows them */
+   until the character screen clip in the roadmap's References sought list shows them */
 .detail {
   display: flex;
   flex-direction: column;

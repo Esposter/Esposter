@@ -77,7 +77,7 @@ defineProps<Props>();
 }
 
 /* The last two tabs, Resources and Other, are dimmer than the rest: estimated off the clip's tab column
-   (`yt-5EmJX_RyuY8-menu-settings`, 1920 wide), where they are barely above the sand behind them, and their opacity waits on a measurement of that column */
+   (`yt-5EmJX_RyuY8-menu-settings`, 1920 wide), where they are barely above the sand behind them, and their opacity waits on the settings menu clip in the roadmap's References sought list */
 .tab.dimmed {
   opacity: 0.5;
 }

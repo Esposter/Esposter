@@ -83,7 +83,7 @@ const bannerLabelText = computed(() => bannerLabels.value.find(({ id }) => id ==
     banner's card over the screen with its promoted five-star, its ×1 and ×10 with their costs, and the Shop,
     Details and History row under the card. Details opens the banner's pool over the screen, and over it all what
     the Last wishes drew, a card each with its stars, until a click goes on. Provisional: every place, size and
-    colour here waits on the wish's passes against a recording of the English Client at 1080 high, and the banner
+    colour here waits on the wish screen clip in the roadmap's References sought list at 1080 high, and the banner
     card's art and the banners' tabs' portraits are the plate's, which cannot ship -->
   <div class="wish-screen">
     <span class="sparkle star" aria-hidden="true" />

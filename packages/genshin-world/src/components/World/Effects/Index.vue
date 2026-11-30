@@ -101,7 +101,7 @@ measures them off the held world attacks capture */
   background: radial-gradient(circle, rgb(255 255 255 / 0.8) 0%, transparent 70%);
 }
 
-/* Provisional: the energy drop's size, until a recording of it is measured. It does not fade: it leaves the screen
+/* Provisional: the energy drop's size, until the energy drop clip in the roadmap's References sought list is measured. It does not fade: it leaves the screen
 as it arrives */
 .energyDrop {
   width: 0.75rem;

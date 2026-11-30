@@ -50,7 +50,7 @@ const emit = defineEmits<{ select: [] }>();
 }
 
 /* Lit as a row is, a tint over its own box behind its words, the selected one too: on a pointer's hover only, so a tap
-   leaves none, and on focus or the forced hover; pressed at once. Provisional, as no recording shows a category under the
+   leaves none, and on focus or the forced hover; pressed at once. Provisional, as the interface hover clip in the roadmap's References sought list has yet to show a category under the
    pointer */
 @media (hover: hover) {
   .category:enabled:hover {

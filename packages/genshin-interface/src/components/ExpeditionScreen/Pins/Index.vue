@@ -59,7 +59,7 @@ defineProps<Props>();
 }
 
 /* A pin is lit as a disc is lit: a navy halo a unit and a half out from its rim on hover and focus, and its press a cream
-   fill. Provisional, as no recording shows a pin under the pointer; the pin's own brackets and pointer keep their pseudo-elements */
+   fill. Provisional, as the interface hover clip in the roadmap's References sought list has yet to show a pin under the pointer; the pin's own brackets and pointer keep their pseudo-elements */
 .pin:enabled:is(:focus-visible, [data-interaction-state="Hover"] *) {
   outline: none;
   box-shadow: var(--pin-lit-shadow);

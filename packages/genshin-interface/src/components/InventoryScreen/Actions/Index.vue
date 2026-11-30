@@ -95,7 +95,7 @@ const amount = ref(1);
 }
 
 /* The amount picker stands on the Use pill's row to its left, where the foot's Currencies stand at the screen's left
-   And nothing else does. Provisional: no recording shows the bag's amount, so its place is measured off the Use pill */
+   And nothing else does. Provisional: the bag amount picker clip in the roadmap's References sought list has yet to show the bag's amount, so its place is measured off the Use pill */
 .amount-picker {
   position: absolute;
   top: calc(var(--unit) * 987);

@@ -39,7 +39,8 @@ export const ENGAGED_ENEMY_STATES: EnemyState[] = [
 ];
 // Provisional: how long after the last enemy stops being aggravated on the party the party stays in combat, in seconds.
 // The wiki's Aggravation page names the Distance Clear Time and the Out of Zone Clear Time as the clear timers and
-// Gives No figure for either, so this is a placeholder until a recording measures it
+// Gives No figure for either, so this is a placeholder.
+// Until the enemy aggravation clear clip in the roadmap's References sought list measures it
 export const COMBAT_CLEAR_SECONDS = 5;
 // A common enemy comes back this long after its defeat, and a camp with an elite at the next daily reset of the
 // Server's clock
@@ -99,7 +100,8 @@ export const ENEMY_CAPACITY = 64;
 // Both drop at this offset, as gcsim does
 export const ENEMY_DROP_OFFSET = 0.5;
 // Provisional: how long a hit tints an enemy's capsule, and how long a small flash stands at its middle, in seconds.
-// The flash's radius and the tint's colour are provisional too, until a recording of a hit measures them
+// The flash's radius and the tint's colour are provisional too.
+// Until the enemy hit flash clip in the roadmap's References sought list measures them
 export const ENEMY_HIT_TINT_SECONDS = 0.15;
 export const ENEMY_HIT_FLASH_SECONDS = 0.1;
 export const ENEMY_HIT_FLASH_RADIUS = 0.3;

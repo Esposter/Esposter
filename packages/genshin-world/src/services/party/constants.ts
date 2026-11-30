@@ -12,7 +12,7 @@ export const PARTY_TEAM_SIZE = 4;
 export const PARTY_SWITCH_COOLDOWN_SECONDS = 1;
 // The seconds the member on the field plays its fall for, before the player is asked for the next member and may switch
 // Provisional: the wiki gives no length for a fall, which the game plays as the fallen animation and voice-over;
-// Estimated until a recording of a fall is measured
+// Estimated until the party fall clip in the roadmap's References sought list is measured
 export const PARTY_FALL_SECONDS = 2;
 // The teams every player starts with, Party 1 to 4, which can be renamed but never disbanded
 export const DEFAULT_PARTY_TEAM_COUNT = 4;
@@ -111,7 +111,7 @@ export const MOONDRIFT_HARMONY_COUNT = 3;
 export const MOONDRIFT_HARMONY_COOLDOWN_SECONDS = 37 / 60;
 export const MOONDRIFT_HARMONY_HIT_SECONDS = [13, 25, 37].map((hitmarkFrames) => (hitmarkFrames + 10) / 60);
 // Provisional: gcsim leaves its Moondrifts a metre out from the enemy at three even bearings, marking their place a
-// Guess, until a recording of a Lunar-Crystallize shows where they stand
+// Guess, until the party fall clip in the roadmap's References sought list shows where they stand
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/pkg/reactable/lunarcrystallize.go
 export const MOONDRIFT_OFFSETS = [
   { x: 0, z: 1 },

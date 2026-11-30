@@ -3,16 +3,18 @@ import type { StormterrorPhase } from "#src/models/bosses/StormterrorPhase";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 
 // A normal boss comes back this long after its Trounce Blossom is claimed, and not until then while it is unclaimed,
-// PROVISIONAL until a recording measures it
+// PROVISIONAL until the boss respawn clip in the roadmap's References sought list measures it
 export const BOSS_RESPAWN_AFTER_CLAIM_DURATION: Temporal.Duration = Temporal.Duration.from({ seconds: 5 });
 // The enemy kinds a weekly boss is, whose defeat leaves a weekly Trounce Blossom rather than a normal boss's
 export const WEEKLY_BOSS_ENEMY_KIND_IDS: readonly EnemyKindId[] = [EnemyKindId.StormterrorDvalin];
 // The Mora a normal boss's Trounce Blossom pays at each World Level, World Level 0 first. World Level 0 to 8 are read
 // From the Basic Drops tab of the wiki's Template:World_Boss_Rewards; World Level 9 has no row there, so it repeats
-// World Level 8's until a source gives its own, all provisional until a recording measures them
+// World Level 8's until a source gives its own, all provisional.
+// Until the boss rewards clip in the roadmap's References sought list measures them
 export const NORMAL_BOSS_MORA: number[] = [3450, 3450, 3650, 3850, 4125, 4450, 4725, 5200, 6000, 6000];
 // The boss's own drop a normal boss's Trounce Blossom pays at each World Level: its guaranteed count, and the chance,
-// As a fraction, of one more. Read from the same tab as the Mora, provisional until a recording measures it
+// As a fraction, of one more. Read from the same tab as the Mora.
+// Provisional until the boss rewards clip in the roadmap's References sought list measures it
 export const NORMAL_BOSS_UNIQUE_DROPS: { chance: number; count: number }[] = [
   { chance: 0.6185, count: 1 },
   { chance: 0.6185, count: 1 },
@@ -38,7 +40,8 @@ export const EntryIdIntroQuestIdsMap: Readonly<Record<number, readonly number[]>
   1006: STORMTERROR_INTRO_QUEST_IDS,
 };
 // The Adventure EXP a normal boss's Trounce Blossom pays at every World Level, from the wiki's Basic Drops tab, which
-// The rank takes as the world's Adventure EXP does. Provisional until a recording measures it
+// The rank takes as the world's Adventure EXP does.
+// Provisional until the boss rewards clip in the roadmap's References sought list measures it
 export const NORMAL_BOSS_ADVENTURE_EXP = 200;
 // The Companionship EXP each character of the deployed team gets from a normal boss's Trounce Blossom at each World
 // Level, World Level 0 first, from the same tab. World Level 9 repeats World Level 8's, provisional like the Mora

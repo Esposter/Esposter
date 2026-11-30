@@ -89,7 +89,7 @@ const stepCounter = computed(() =>
 }
 
 /* Lit as a Row is, a tint laid over the tracker's own box and behind its words: hovered or focused, and a stronger one
-   pressed. Provisional, as the tracker is no list row and no recording shows it lit */
+   pressed. Provisional, as the tracker is no list row and the HUD hover clip in the roadmap's References sought list has yet to show it lit */
 .quest-tracker::before {
   content: "";
   position: absolute;

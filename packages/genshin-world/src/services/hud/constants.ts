@@ -2,7 +2,8 @@ import { MenuEntryIcon } from "#src/models/menu/MenuEntryIcon";
 import { InputAction } from "genshin-engine";
 import { GameTextKey } from "genshin-text";
 
-// Provisional, until a recording of a drag is measured: the radians a pixel of a drag turns the look by
+// Provisional, until the mobile touch clip in the roadmap's References sought list is measured.
+// The radians a pixel of a drag turns the look by
 export const TOUCH_LOOK_RADIANS_PER_PIXEL = 0.005;
 // The least distance a held stick's centre keeps from the screen's left and right edges, and from its top and bottom,
 // In canvas units, so its ring keeps the margin the fixed placement kept on the 16:9 recording. Provisional, as the

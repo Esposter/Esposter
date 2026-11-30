@@ -61,7 +61,7 @@ onMounted(() => {
 }
 
 /* Lit as the Pill's ring is, white over its rim and disc, and pressed the disc turns over: ink with its cross cream.
-   Provisional, as no recording shows the close lit */
+   Provisional, as the map hover clip in the roadmap's References sought list has yet to show the close lit */
 .close:is(:focus-visible, [data-interaction-state="Hover"] *) {
   border-color: #fff;
   background: #fff;

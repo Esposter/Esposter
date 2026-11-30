@@ -26,7 +26,7 @@ defineExpose({ focusBack: () => backButton.value?.focus() });
 </template>
 
 <style scoped>
-/* Provisional: no recording shows Back hovered or pressed, so it is drawn with no state of its own */
+/* Provisional: the interface hover clip in the roadmap's References sought list has yet to show Back hovered or pressed, so it is drawn with no state of its own */
 .back {
   position: absolute;
   top: calc(var(--unit) * 19.5);

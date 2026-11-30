@@ -1,5 +1,6 @@
-// Party 1 on Party Setup with three members and an empty slot. The names and levels are placeholders until the parity
-// Pass takes the public clip's frame, which sets the words and the figures these carry
+// Party 1 on Party Setup with three members and an empty slot. The names and levels are placeholders.
+// Until the party setup clip in the roadmap's References sought list gives its frame.
+// It sets the words and the figures these carry
 export const props = {
   backLabel: "Back",
   configureTeamLabel: "Configure Team",

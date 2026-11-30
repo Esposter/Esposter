@@ -2,7 +2,8 @@ import { Element } from "#src/models/Element";
 import { z } from "zod";
 
 // An Elemental Monument's element and whether it is timed, as its place gives them. Either is provisional where the
-// Wiki gives neither for the monument's kind, and the place says so until a recording measures it
+// Wiki gives neither for the monument's kind, and the place says so.
+// Until the monument element clip in the roadmap's References sought list measures it
 export interface MonumentPlace {
   element: Element;
   isProvisional: boolean;

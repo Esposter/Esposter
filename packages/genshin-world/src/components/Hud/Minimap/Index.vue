@@ -119,8 +119,7 @@ watch(
   pointer-events: auto;
 }
 
-/* The rim lit over the drawing when hovered or focused, white at half, and cream when pressed. Provisional: no recording
-   shows the back lit, so the rest rim is the only measured one */
+/* The rim lit over the drawing when hovered or focused, white at half, and cream when pressed. Provisional: the HUD hover clip in the roadmap's References sought list has yet to show the back lit, so the rest rim is the only measured one */
 .minimap::after {
   content: "";
   position: absolute;

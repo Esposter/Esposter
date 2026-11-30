@@ -10,7 +10,7 @@ export const QUEST_CATEGORIES: readonly QuestCategory[] = [
 ];
 // The navigation's beam rises over its objective only from this far off, in metres, as the wiki has it
 export const QUEST_BEAM_MIN_DISTANCE = 50;
-// Provisional: the beam's radius and colour, until the parity pass reads them off a recording of the English client
+// Provisional: its radius and colour, until the quest beam clip in the roadmap's References sought list reads them
 // Navigating to an objective. It reaches from under the lowest ground to over the highest peak, so it rises out of the
 // Ground wherever it stands with no height read for it
 export const QUEST_BEAM_RADIUS = 0.6;

@@ -33,7 +33,7 @@ onMounted(() => {
 <template>
   <!-- The Change World Level prompt the World Level dialog's button opens over it: the World Level now and the one the
        change sets, the question when it lowers the World Level, and what the change does. Cancel returns to the dialog,
-       and Confirm changes the World Level. The layout is provisional until the 2024 recording's prompt is measured -->
+       and Confirm changes the World Level. The layout is provisional until the 2024 world level clip in the roadmap's References sought list is measured -->
   <GameScreen
     class="world-level-prompt"
     role="dialog"

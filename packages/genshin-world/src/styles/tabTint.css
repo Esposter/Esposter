@@ -3,7 +3,7 @@
    It is the tab's own background rather than a GameButton Row's, since a Row would light a selected tab at rest.
    The Quest's open tab takes a Row's ::before for its disc.
    The tints are the --tab-hover and --tab-press its parent sets from GAME_ROW_HOVER and GAME_ROW_PRESS.
-   Provisional, as no recording shows a tab under the pointer */
+   Provisional, as the interface hover clip in the roadmap's References sought list has yet to show a tab under the pointer */
 @media (hover: hover) {
   .tab:enabled:hover {
     background-image: linear-gradient(var(--tab-hover), var(--tab-hover));

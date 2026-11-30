@@ -20,6 +20,6 @@ export const staminaTopic: ReferenceTopic = {
     },
   ],
   openQuestions: [
-    "Whether a body treading still water strokes, read off a recording of the meter in still deep water; it is charged as stroking, a best estimate until a recording settles it",
+    "Whether a body treading still water strokes, read off a recording of the meter in still deep water; it is charged as stroking, a best estimate until the stamina in still water clip in the roadmap's References sought list settles it",
   ],
 };

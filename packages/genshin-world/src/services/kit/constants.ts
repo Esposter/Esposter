@@ -39,7 +39,7 @@ export const HIGH_PLUNGE_MIN_HEIGHT = 2.4;
 export const TARGET_DISTANCE_WEIGHT = 0.7;
 export const TARGET_ANGLE_WEIGHT = 0.3;
 // Provisional: an enemy's strike is its ATK at this multiple, which no table gives
-// Until a recording of an enemy's attack measures it
+// Until the enemy strike clip in the roadmap's References sought list measures it
 export const ENEMY_STRIKE_TALENT_MULTIPLIER = 1;
 // Provisional: the gauge an enemy's elemental strike applies, one of the 1, 1.5, 2 and 4 units the Elemental Gauge
 // Theory page says most enemy attacks apply, until each attack's own gauge is authored
@@ -89,7 +89,8 @@ export const NIGHTINGALE_SONG_EXTRA_STATUS_ID = "nightingale-song-extra";
 // The Polestar Field a Stellar-Conduct leaves round the body, 15 metres in radius, as the wiki and gcsim give it
 export const POLESTAR_FIELD_RADIUS = 15;
 // The seconds a Polestar Field stands for, and a Stellar-Conduct refreshes it to. The wiki gives 7 seconds where gcsim
-// Gives 6 (sscFieldDur in v2.47.2): the wiki's is kept, provisional until a recording of the field reads it
+// Gives 6 (sscFieldDur in v2.47.2): the wiki's is kept, provisional.
+// Until the polestar field clip in the roadmap's References sought list reads it
 export const POLESTAR_FIELD_SECONDS = 7;
 // A Polestar Field's schedule, every 4 seconds, the wiki's and gcsim's think interval (sscThinkInterval)
 export const POLESTAR_FIELD_TICK_SECONDS = 4;

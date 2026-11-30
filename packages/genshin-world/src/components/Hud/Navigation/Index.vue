@@ -71,7 +71,7 @@ useRafFn(() => {
   pointer-events: none;
 }
 
-/* Provisional: the mark's size, its disc and its colour, until the clip's frames are measured against the game's pointer */
+/* Provisional: the mark's size, its disc and its colour, until the navigation mark clip in the roadmap's References sought list is measured against the game's pointer */
 .mark {
   position: absolute;
   width: calc(var(--unit) * 24);

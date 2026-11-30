@@ -74,7 +74,7 @@ useRafFn(() => {
   pointer-events: none;
 }
 
-/* Provisional: the tag's type size and its lift above the enemy's head, until a recording of the sight measures them */
+/* Provisional: the tag's type size and its lift above the enemy's head, until the Elemental Sight clip in the roadmap's References sought list measures them */
 .sight-name-tag {
   position: absolute;
   transform: translate(-50%, -100%);

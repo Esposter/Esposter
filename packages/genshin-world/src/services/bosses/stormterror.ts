@@ -3,7 +3,8 @@ import type { BossMove } from "#src/models/bosses/BossMove";
 import { Element } from "#src/models/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
-// Stormterror's moves from the wiki's Stormterror Dvalin page, as a stand-in set until a recording measures it: the
+// Stormterror's moves from the wiki's Stormterror Dvalin page, as a stand-in set.
+// Until the Stormterror fight clip in the roadmap's References sought list measures it: the
 // Moves whose damage the wiki gives as a share of ATK, in the order it lists them. Caelestinum Finale Termini gives no
 // Share, so it is left out, and the paralysing shield is not an attack. Each move's windup and recovery are the common
 // Enemies' until measured

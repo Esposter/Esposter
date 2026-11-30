@@ -45,7 +45,7 @@ const pinTransform = computed(
 
 <style scoped>
 /* Provisional: the map's colours, measured off the game's map with the HUD's reference. Hovered, the fill lightens toward
-   white, and pressed it turns cream as a Disc's press does: no recording shows a mark lit. A mark is a drawing in the
+   white, and pressed it turns cream as a Disc's press does: the map hover clip in the roadmap's References sought list has yet to show a mark lit. A mark is a drawing in the
    map's own SVG, so it takes no keyboard focus; the map's jump list is its keyboard route */
 .mark {
   fill: rgb(96 178 196);

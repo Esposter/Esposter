@@ -1,6 +1,8 @@
 // The gradient that lights an item's face from its foot up, by its rarity in stars.
 // The item tile draws it, and so does the Archive's tile for a four or five star weapon.
-// The two star face is provisional: no reward list in a still shows a two star tile, so its stops are the bag cell's
+// The two star face is provisional.
+// The reward list still in the roadmap's References sought list has yet to show a two star tile.
+// Its stops are the bag cell's
 // Two star face in the inventory still, lifted by the offset the bag cell's three star face shows against the reward
 // Tile's three star stops (the offsets measured at the same four heights, from 0% to 77%).
 // Zero and one share the grey one star face: the materials table gives an expedition's exchange items no stars.

@@ -93,7 +93,7 @@ const lineParts = computed(() => ({
 }
 
 /* Provisional: a narration, which names no speaker and no role, is drawn centred on a black screen, the middle of the
-   screen being a best estimate of where the game's black screen sets its line, until a recording of one is read for
+   screen being a best estimate of where the game's black screen sets its line, until the narration line clip in the roadmap's References sought list is read for
    its place and darkness */
 .band.narration {
   inset: 0;

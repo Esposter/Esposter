@@ -120,12 +120,14 @@ export const INTERACTION_PRESS_MS = 167;
 // Tenth, a fifth and three tenths of the way, and a cubic bezier with its handles at the thirds is exactly that
 export const GAME_SMOOTHSTEP_EASING = "cubic-bezier(0.333, 0, 0.667, 1)";
 // The tints a rectangular row takes over its own box, hovered and pressed. Provisional: the game draws no state for a
-// Plain button, so no recording gives a row's tint: these are the jump list's hover tint, and a press a step stronger
+// Plain button, so the interface hover clip in the roadmap's References sought list has yet to give a row's tint.
+// These are the jump list's hover tint, and a press a step stronger
 export const GAME_ROW_HOVER = "rgb(255 255 255 / 0.2)";
 export const GAME_ROW_PRESS = "rgb(255 255 255 / 0.3)";
 // The reply kind's pill, a black of 0.26 over the scene at rest, the Wish and Talents screens' own.
 // The dialogue sets its own slate, `DIALOGUE_REPLY_REST`, since its reference's pill is not a black over the world.
-// Its hover and press are provisional: no recording shows a reply under the pointer.
+// Its hover and press are provisional.
+// The interface hover clip in the roadmap's References sought list has yet to show a reply under the pointer.
 // They are the look a lit reply took before the kind: a white pill with its words slate.
 export const GAME_REPLY_REST = "rgb(0 0 0 / 0.26)";
 export const GAME_REPLY_HOVER = "rgb(255 255 255 / 0.85)";

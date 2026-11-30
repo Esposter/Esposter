@@ -30,8 +30,7 @@ const originalResin = computed(() => regenerateOriginalResin(wallet, now, resinP
 </template>
 
 <style scoped>
-/* Provisional: the resin counter's place, left of the close button, and its type, until a recording of the English PC
-   client's map top bar measures them. It sits in a dark pill as the reference's top bar does, its middle level with the
+/* Provisional: the resin counter's place, left of the close button, and its type, until the map top bar clip in the roadmap's References sought list measures them. It sits in a dark pill as the reference's top bar does, its middle level with the
    close button's */
 .resin {
   position: absolute;

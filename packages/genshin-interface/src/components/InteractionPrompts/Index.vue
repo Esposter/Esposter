@@ -155,7 +155,7 @@ const selectionDuration = `${INTERACTION_HOVER_MS}ms`;
 }
 
 /* Hovered, the rim lights as the selected row's does, and pressed the ground takes the Row's press tint over its slate, so
-   a press shows at once. Provisional, as no recording shows a prompt lit */
+   a press shows at once. Provisional, as the interface hover clip in the roadmap's References sought list has yet to show a prompt lit */
 @media (hover: hover) {
   .pill:hover::before {
     box-shadow: var(--pill-lit-shadow);

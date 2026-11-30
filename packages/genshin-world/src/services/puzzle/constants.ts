@@ -21,14 +21,16 @@ export const SEELIE_ROUTE_SECONDS = 20;
 export const TIME_TRIAL_CHALLENGE_LIMIT_SECONDS = 45;
 // A Time Trial Challenge is solved once this many of its targets are done within its limit
 // Provisional: the wiki names each challenge's objective kinds (Aiming, Battling, Traversing) but gives no count per
-// Challenge, so one target stands in until a recording counts a challenge's targets
+// Challenge, so one target stands in.
+// Until the time trial clip in the roadmap's References sought list counts a challenge's targets
 export const TIME_TRIAL_CHALLENGE_TARGET_COUNT = 1;
 // A Time Trial Challenge is started by the character standing within this many metres of its marker
-// Provisional: a stand-in for the marker's interaction until a recording of a challenge started measures its reach
+// Provisional: a stand-in for the marker's interaction.
+// Until the time trial clip in the roadmap's References sought list measures its reach
 export const TIME_TRIAL_MARKER_REACH_DISTANCE = 10;
 // The chest a solved Time Trial Challenge spawns, at its marker: the Chest page lists Time Trial chests under Common,
 // Exquisite and Precious, and Exquisite is the kind the Seelie chest takes, so it stands in here too. The main session
-// Confirmed it, provisional until a recording shows the chest
+// Confirmed it, provisional until the time trial clip in the roadmap's References sought list shows the chest
 export const TIME_TRIAL_CHEST_KIND = ChestKind.Exquisite;
 // A Seelie is followed while the character stands within this many metres of it on the ground
 // Provisional: a stand-in until a recording of a Seelie led home measures it, on the roadmap's References sought list

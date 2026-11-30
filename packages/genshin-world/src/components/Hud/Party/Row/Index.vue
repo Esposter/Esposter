@@ -102,7 +102,7 @@ defineProps<Props>();
 }
 
 /* A row lit as the game's Row is, a tint laid over its own box and behind its words: hovered or focused, and a stronger
-   one pressed. Provisional, as no recording shows a party row lit. The member on the field's band is its ::before */
+   one pressed. Provisional, as the HUD hover clip in the roadmap's References sought list has yet to show a party row lit. The member on the field's band is its ::before */
 .member::after {
   content: "";
   position: absolute;

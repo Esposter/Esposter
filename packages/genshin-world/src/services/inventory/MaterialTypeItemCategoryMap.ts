@@ -17,7 +17,8 @@ export const MaterialTypeItemCategoryMap = {
   [MaterialType.Flycloak]: ItemCategory.PreciousItem,
   [MaterialType.Food]: ItemCategory.Food,
   // A furniture formula is the blueprint of a furnishing, filed with the furnishings. The wiki gives the furnishing's
-  // Category rather than the formula's tab, so this filing is provisional until a recording confirms it
+  // Category rather than the formula's tab.
+  // So this filing is provisional until the furnishing filing clip in the roadmap's References sought list confirms it
   [MaterialType.FurnitureFormula]: ItemCategory.Furnishing,
   [MaterialType.Namecard]: ItemCategory.PreciousItem,
   [MaterialType.NoticeAddHp]: ItemCategory.Food,
