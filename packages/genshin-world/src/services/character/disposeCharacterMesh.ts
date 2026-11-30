@@ -1,9 +1,8 @@
 import type { ToonNodeMaterial } from "genshin-engine";
-import type { BufferGeometry, SkinnedMesh, Texture } from "three";
+import type { BufferGeometry, SkinnedMesh } from "three";
 
-// Only a pack's own textures are decoded from a bitmap, so the world's ramps, shared by every model, are left alive
-const checkIsPackTexture = (texture: null | Texture | undefined): texture is Texture<ImageBitmap> =>
-  texture?.image instanceof ImageBitmap;
+import { checkIsPackTexture } from "#src/services/character/checkIsPackTexture";
+
 // Releases a character's model: its geometry, skeleton and materials, and each texture several materials draw with
 // Once, its decoded image closed with it, which three leaves open
 export const disposeCharacterMesh = ({

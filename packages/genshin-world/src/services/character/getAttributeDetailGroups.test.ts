@@ -5,7 +5,7 @@ import { getAttributeDetailGroups } from "#src/services/character/getAttributeDe
 import { GameTextKey } from "genshin-text";
 import { describe, expect, test } from "vitest";
 
-describe("getAttributeDetailGroups", () => {
+describe(getAttributeDetailGroups, () => {
   // Every label is its own text id, so a row or a title shows which game text it was given
   const gameText = Object.fromEntries(Object.values(GameTextKey).map((key) => [key, key])) as GameText;
   const attributeTotalMap = Object.fromEntries(Attributes.map((attribute) => [attribute, 0]));

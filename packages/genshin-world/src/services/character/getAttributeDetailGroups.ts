@@ -14,7 +14,6 @@ interface AttributeDetailGroup {
   rows: AttributeDetailRow[];
   title: string;
 }
-
 // The Details list's three groups, each under the game's title for it, with every attribute's total under the game's
 // Name for it: whole for the bases, a percentage to one place for the rest. Nothing is listed while Details is closed
 export const getAttributeDetailGroups = (

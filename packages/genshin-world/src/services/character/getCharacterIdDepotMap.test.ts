@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 const createDepot = (depotId: number): ConstellationDepot => ({
   constellations: [],
   depotId,
-  stellaFortuna: { itemId: 1, nameTextId: "name" },
+  stellaFortuna: { itemId: 1, nameTextId: "nameTextId" },
 });
 
 describe(getCharacterIdDepotMap, () => {

@@ -34,18 +34,9 @@ describe(getCharacterAttributeLines, () => {
     const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
     const attributeLines = getCharacterAttributeLines(
       {
-        artifacts: [],
+        ...characterOf(TRAVELER_CHARACTER_ID),
         ascension: 6,
-        constellationCount: 0,
-        friendshipExp: 0,
-        id: TRAVELER_CHARACTER_ID,
         level: 90,
-        stellaFortunaCount: 0,
-        talentLevels: {
-          [CombatTalent.ElementalBurst]: 1,
-          [CombatTalent.ElementalSkill]: 1,
-          [CombatTalent.NormalAttack]: 1,
-        },
         weapon: { ascension: 4, experience: 0, id: DULL_BLADE_ID, level: 70, refinement: 1 },
       },
       statTables,

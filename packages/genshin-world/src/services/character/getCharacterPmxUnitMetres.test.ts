@@ -5,9 +5,13 @@ import { CHARACTER_PMX_RECKONED_UNIT_METRES, TRAVELER_CHARACTER_ID } from "#src/
 import { getCharacterPmxUnitMetres } from "#src/services/character/getCharacterPmxUnitMetres";
 import { readGameData } from "#src/services/data/readGameData";
 import { noop } from "@esposter/shared";
-import { assert, describe, expect, test, vi } from "vitest";
+import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
 describe(getCharacterPmxUnitMetres, () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   test("the Traveler's model stands at its game model's height", async () => {
     expect.hasAssertions();
 
@@ -39,6 +43,5 @@ describe(getCharacterPmxUnitMetres, () => {
       CHARACTER_PMX_RECKONED_UNIT_METRES,
     );
     expect(consoleError).toHaveBeenCalledTimes(1);
-    consoleError.mockRestore();
   });
 });

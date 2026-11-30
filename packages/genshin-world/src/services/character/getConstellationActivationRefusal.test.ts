@@ -23,9 +23,9 @@ describe(getConstellationActivationRefusal, () => {
     weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 },
   };
   const CONSTELLATIONS: Constellation[] = [
-    { descriptionTextId: "1", nameTextId: "1", paramList: [] },
-    { descriptionTextId: "2", nameTextId: "2", paramList: [] },
-    { descriptionTextId: "3", nameTextId: "3", paramList: [] },
+    { descriptionTextId: "descriptionTextId", nameTextId: "nameTextId", paramList: [] },
+    { descriptionTextId: "descriptionTextId", nameTextId: "nameTextId", paramList: [] },
+    { descriptionTextId: "descriptionTextId", nameTextId: "nameTextId", paramList: [] },
   ];
 
   test("activate is disabled with no Stella Fortuna held", () => {

@@ -2,13 +2,8 @@ import type { CharacterPackTerms } from "#src/models/character/CharacterPackTerm
 
 import { CharacterTermsEncoding } from "#src/models/character/CharacterTermsEncoding";
 import { CHARACTER_TERMS_NOT_JAPANESE_REGEX } from "#src/services/character/constants";
+import { getEncodings } from "#src/services/character/getEncodings";
 import { getResult, InvalidOperationError, Operation } from "@esposter/shared";
-
-const getEncodings = (bytes: Uint8Array): CharacterTermsEncoding[] => {
-  if (bytes[0] === 0xff && bytes[1] === 0xfe) return [CharacterTermsEncoding.Utf16LittleEndian];
-  if (bytes[0] === 0xfe && bytes[1] === 0xff) return [CharacterTermsEncoding.Utf16BigEndian];
-  return [CharacterTermsEncoding.Utf8, CharacterTermsEncoding.ShiftJis, CharacterTermsEncoding.Gbk];
-};
 
 // A pack's terms as text, decoded strictly, so a byte no character maps refuses the encoding rather than being replaced
 // And the text is kept whole: a byte-order mark names UTF-16, and without one UTF-8 is tried, then Shift-JIS for a

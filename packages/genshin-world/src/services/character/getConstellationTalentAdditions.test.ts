@@ -6,18 +6,18 @@ import { describe, expect, test } from "vitest";
 
 describe(getConstellationTalentAdditions, () => {
   const CONSTELLATIONS: Constellation[] = [
-    { descriptionTextId: "1", nameTextId: "1", paramList: [] },
-    { descriptionTextId: "2", nameTextId: "2", paramList: [] },
+    { descriptionTextId: "descriptionTextId", nameTextId: "nameTextId", paramList: [] },
+    { descriptionTextId: "descriptionTextId", nameTextId: "nameTextId", paramList: [] },
     {
-      descriptionTextId: "3",
-      nameTextId: "3",
+      descriptionTextId: "descriptionTextId",
+      nameTextId: "nameTextId",
       paramList: [],
       raise: { levels: 3, talent: CombatTalent.ElementalBurst },
     },
-    { descriptionTextId: "4", nameTextId: "4", paramList: [] },
+    { descriptionTextId: "descriptionTextId", nameTextId: "nameTextId", paramList: [] },
     {
-      descriptionTextId: "5",
-      nameTextId: "5",
+      descriptionTextId: "descriptionTextId",
+      nameTextId: "nameTextId",
       paramList: [],
       raise: { levels: 3, talent: CombatTalent.ElementalSkill },
     },

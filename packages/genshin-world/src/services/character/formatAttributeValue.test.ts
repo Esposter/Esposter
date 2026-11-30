@@ -2,7 +2,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { formatAttributeValue } from "#src/services/character/formatAttributeValue";
 import { describe, expect, test } from "vitest";
 
-describe("formatAttributeValue", () => {
+describe(formatAttributeValue, () => {
   // The bases, the flats and Elemental Mastery are whole, the rest a percentage to one place: a weapon's secondary is
   // Formatted by its kind, so an Elemental Mastery of 187.2 reads 187 and not 18720.0%
   test.each([
