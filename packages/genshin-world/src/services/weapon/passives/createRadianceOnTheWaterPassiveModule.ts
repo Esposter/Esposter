@@ -7,7 +7,6 @@ import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
 import { takeOne } from "@esposter/shared";
 
 const RADIANCE_ON_THE_WATER_ID = "radianceOnTheWater";
-
 // Radiance on the Water (Silver Light) at its rank: each Elemental Skill its wielder uses adds a stack of the rank's
 // Elemental Mastery for the rank's seconds, up to the rank's maximum. Each stack is a hold running its own seconds, and
 // A skill at the maximum restarts the one that runs out first

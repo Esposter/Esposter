@@ -1,10 +1,9 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { createRadianceOnTheWaterPassiveModule } from "#src/services/weapon/passives/createRadianceOnTheWaterPassiveModule";
+import { createSkillUsed } from "#src/services/weapon/passives/createSkillUsed.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
@@ -14,8 +13,7 @@ describe(createRadianceOnTheWaterPassiveModule, () => {
   // Radiance on the Water at its first rank: each Elemental Skill adds a stack of 52 Elemental Mastery for twelve
   // Seconds, up to two, each running its own seconds
   const passiveModule = createRadianceOnTheWaterPassiveModule([52, 12, 2]);
-  const useSkill = (context: KitContext) =>
-    passiveModule.onKitEvent?.({ characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed }, context, wielder);
+  const useSkill = (context: KitContext) => passiveModule.onKitEvent?.(createSkillUsed(), context, wielder);
   const readElementalMastery = ({ kitEffectState }: KitContext) =>
     passiveModule
       .getPassiveBonuses?.(wielder, 1, [], kitEffectState.effects)

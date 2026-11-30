@@ -1,19 +1,14 @@
 import type { KitReaction } from "#src/models/kit/KitReaction";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { createReactionDamageBonusPassiveModule } from "#src/services/weapon/passives/createReactionDamageBonusPassiveModule";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-
 describe(createReactionDamageBonusPassiveModule, () => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   const wielder = createWielderCombatant();
   const createReaction = (reactionType: ReactionType): KitReaction => ({ combatant: wielder, enemy, reactionType });
   // Swift and Sure at its first rank: 48% Electro-Charged DMG and 12% Lunar-Charged DMG, the Lunar-Charged one 12% more

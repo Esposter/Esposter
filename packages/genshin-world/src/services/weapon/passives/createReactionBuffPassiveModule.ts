@@ -2,10 +2,9 @@ import type { Attribute } from "#src/models/character/Attribute";
 import type { Reaction } from "#src/models/combat/Reaction";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
-import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
+import { checkIsAscendantGleam } from "#src/services/kit/checkIsAscendantGleam";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
-import { getMoonsignLevel } from "#src/services/party/getMoonsignLevel";
 import { takeOne } from "@esposter/shared";
 
 // A passive that, after its wielder causes an Elemental Reaction, whether or not the wielder is on the field, raises
@@ -26,8 +25,7 @@ export const createReactionBuffPassiveModule = (
   return {
     onKitEvent: (event, context, combatant) => {
       if (!checkIsOwnReactionTriggered(event, combatant) || !checkIsTriggering(event.reactions)) return;
-      const isAscendantGleam =
-        getMoonsignLevel(context.characterIdCombatantMap, context.party) === MoonsignLevel.AscendantGleam;
+      const isAscendantGleam = checkIsAscendantGleam(context);
       buffKitMember(context.kitEffectState, combatant.characterId, {
         amount: isAscendantGleam ? amount + ascendantGleamAmount : amount,
         attribute,

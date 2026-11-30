@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
@@ -11,9 +10,8 @@ import { createEchoOfAVowPassiveModule } from "#src/services/weapon/passives/cre
 import { createReaction } from "#src/services/weapon/passives/createReaction.test";
 import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
+import { getBuffs } from "#src/services/weapon/passives/getBuffs.test";
 import { describe, expect, test } from "vitest";
-
-const getBuffs = (effects: readonly KitEffect[]) => effects.filter(({ kind }) => kind === "buff");
 
 describe(createEchoOfAVowPassiveModule, () => {
   const enemy = createWeaponEnemy();

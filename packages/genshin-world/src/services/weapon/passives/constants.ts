@@ -29,3 +29,6 @@ export const DOLOROUS_STROKE_SKILL_TAGS = new Set<AttackTag | undefined>([
   AttackTag.ElementalBurst,
   AttackTag.ElementalSkill,
 ]);
+// The buff sources the Purifying Crown and Repentance suites assert by value, imported rather than mirrored
+export const PURIFYING_CROWN_SOURCE = "purifyingCrown";
+export const REPENTANCE_AND_REDEMPTION_SOURCE = "repentanceAndRedemption";

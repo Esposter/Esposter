@@ -1,22 +1,17 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { createRadianceOfTheDeepsPassiveModule } from "#src/services/weapon/passives/createRadianceOfTheDeepsPassiveModule";
 import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { stepPassiveSeconds } from "#src/services/weapon/passives/stepPassiveSeconds.test";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-
 describe(createRadianceOfTheDeepsPassiveModule, () => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   const wielder = createWielderCombatant();
   const other = { ...wielder, characterId: OTHER_CHARACTER_ID };
   // Radiance of the Deeps at its first rank: three states raising DMG dealt by 6%, 10% and 14%, switched by each attack

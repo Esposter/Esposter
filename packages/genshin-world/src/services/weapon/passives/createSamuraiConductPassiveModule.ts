@@ -7,10 +7,8 @@ import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
 
-const SAMURAI_CONDUCT_COOLDOWN_ID = "samuraiConductCooldown";
 // The seconds between the energy regenerated on each tick, which the passive's text fixes
 const SAMURAI_CONDUCT_TICK_SECONDS = 2;
-
 // Samurai Conduct at its rank: the Elemental Skill DMG its wielder deals is raised by the rank's percentage. After its
 // Elemental Skill hits an opponent, the wielder loses the rank's first energy and regenerates the rank's second on each
 // Tick for the rank's seconds, once every cooldown the rank gives, whether or not the wielder is on the field
@@ -28,7 +26,7 @@ export const createSamuraiConductPassiveModule = (params: number[]): PassiveModu
           event,
           context.kitEffectState,
           combatant,
-          SAMURAI_CONDUCT_COOLDOWN_ID,
+          "samuraiConductCooldown",
           cooldownSeconds,
         )
       )

@@ -8,10 +8,6 @@ import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { takeOne } from "@esposter/shared";
 
 const RADIANCE_ID = "radianceOfTheDeeps";
-const RADIANCE_COOLDOWN_ID = "radianceOfTheDeepsCooldown";
-// Evengleam, Afterglow and Dawnblaze, the three states the text names
-const RADIANCE_STATE_COUNT = 3;
-
 // Radiance of the Deeps at its rank has three states, Evengleam, Afterglow and Dawnblaze.
 // Each raises the DMG the wielder deals by the rank's amount in turn.
 // A hit of hers that strikes an enemy moves the state on, once every cooldown, whether or not she is on the field.
@@ -28,14 +24,14 @@ export const createRadianceOfTheDeepsPassiveModule = (params: number[]): Passive
       if (
         event.kind !== KitEventKind.DamageTaken ||
         event.striker.characterId !== characterId ||
-        !startKitCooldown(kitEffectState, characterId, RADIANCE_COOLDOWN_ID, cooldownSeconds)
+        !startKitCooldown(kitEffectState, characterId, "radianceOfTheDeepsCooldown", cooldownSeconds)
       )
         return;
       const state = findKitStatus(kitEffectState.effects, characterId, RADIANCE_ID)?.stacks ?? 0;
       addKitStatus(kitEffectState, characterId, {
         id: RADIANCE_ID,
         secondsRemaining: Number.POSITIVE_INFINITY,
-        stacks: (state + 1) % RADIANCE_STATE_COUNT,
+        stacks: (state + 1) % damageBonuses.length,
       });
     },
   };

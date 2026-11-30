@@ -1,29 +1,17 @@
-import type { KitHealthChangedEvent } from "#src/models/kit/KitHealthChangedEvent";
-
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext, readBuffTuples } from "#src/services/kit/createKitTestContext.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { createHealthChanged } from "#src/services/weapon/passives/createHealthChanged.test";
 import { createSeaShantyPassiveModule } from "#src/services/weapon/passives/createSeaShantyPassiveModule";
+import { createSkillUsed } from "#src/services/weapon/passives/createSkillUsed.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
-// A heal of a tenth of a member's Max HP on the member, given by the healer
-const createHeal = (characterId: number, sourceCharacterId: number): KitHealthChangedEvent => ({
-  bondOfLifeShare: 0,
-  characterId,
-  healthShare: 0.1,
-  healthShareBefore: 0.9,
-  isFallRefused: false,
-  kind: KitEventKind.HealthChanged,
-  overflowHealthShare: 0,
-  sourceCharacterId,
-});
-
 describe(createSeaShantyPassiveModule, () => {
-  const skillUsed = { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed };
+  const skillUsed = createSkillUsed();
   const wielder = createWielderCombatant();
   // Sea Shanty (The Dockhand's Assistant) at its first rank: 40 Elemental Mastery and 2 Energy for each Stoic's Symbol
   // Consumed, each Symbol lasting 30 seconds, the Roused effect 10 seconds and its cooldown 15
@@ -33,8 +21,26 @@ describe(createSeaShantyPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    passiveModule.onKitEvent?.(createHeal(TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID), context, wielder);
-    passiveModule.onKitEvent?.(createHeal(OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID), context, wielder);
+    passiveModule.onKitEvent?.(
+      createHealthChanged({
+        characterId: TRAVELER_CHARACTER_ID,
+        healthShare: 0.1,
+        healthShareBefore: 0.9,
+        sourceCharacterId: OTHER_CHARACTER_ID,
+      }),
+      context,
+      wielder,
+    );
+    passiveModule.onKitEvent?.(
+      createHealthChanged({
+        characterId: OTHER_CHARACTER_ID,
+        healthShare: 0.1,
+        healthShareBefore: 0.9,
+        sourceCharacterId: TRAVELER_CHARACTER_ID,
+      }),
+      context,
+      wielder,
+    );
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
 
     expect(readBuffTuples(context.kitEffectState.effects)).toStrictEqual([[Attribute.ElementalMastery, 80, 10]]);
@@ -44,7 +50,16 @@ describe(createSeaShantyPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    passiveModule.onKitEvent?.(createHeal(OTHER_CHARACTER_ID, OTHER_CHARACTER_ID), context, wielder);
+    passiveModule.onKitEvent?.(
+      createHealthChanged({
+        characterId: OTHER_CHARACTER_ID,
+        healthShare: 0.1,
+        healthShareBefore: 0.9,
+        sourceCharacterId: OTHER_CHARACTER_ID,
+      }),
+      context,
+      wielder,
+    );
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
 
     expect(readBuffTuples(context.kitEffectState.effects)).toStrictEqual([]);
@@ -55,7 +70,16 @@ describe(createSeaShantyPassiveModule, () => {
 
     const context = createKitTestContext(wielder);
     for (let heal = 0; heal < 4; heal++)
-      passiveModule.onKitEvent?.(createHeal(TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID), context, wielder);
+      passiveModule.onKitEvent?.(
+        createHealthChanged({
+          characterId: TRAVELER_CHARACTER_ID,
+          healthShare: 0.1,
+          healthShareBefore: 0.9,
+          sourceCharacterId: OTHER_CHARACTER_ID,
+        }),
+        context,
+        wielder,
+      );
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
 
     expect(readBuffTuples(context.kitEffectState.effects)).toStrictEqual([[Attribute.ElementalMastery, 120, 10]]);
@@ -66,8 +90,26 @@ describe(createSeaShantyPassiveModule, () => {
 
     const context = createKitTestContext(wielder);
     const startingEnergy = getPartyMember(context.party, TRAVELER_CHARACTER_ID).energy;
-    passiveModule.onKitEvent?.(createHeal(TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID), context, wielder);
-    passiveModule.onKitEvent?.(createHeal(OTHER_CHARACTER_ID, TRAVELER_CHARACTER_ID), context, wielder);
+    passiveModule.onKitEvent?.(
+      createHealthChanged({
+        characterId: TRAVELER_CHARACTER_ID,
+        healthShare: 0.1,
+        healthShareBefore: 0.9,
+        sourceCharacterId: OTHER_CHARACTER_ID,
+      }),
+      context,
+      wielder,
+    );
+    passiveModule.onKitEvent?.(
+      createHealthChanged({
+        characterId: OTHER_CHARACTER_ID,
+        healthShare: 0.1,
+        healthShareBefore: 0.9,
+        sourceCharacterId: TRAVELER_CHARACTER_ID,
+      }),
+      context,
+      wielder,
+    );
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
     const restoring = context.kitEffectState.effects.find(
       (effect) => effect.kind === "status" && effect.secondsRemaining === 2,
@@ -82,9 +124,27 @@ describe(createSeaShantyPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    passiveModule.onKitEvent?.(createHeal(TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID), context, wielder);
+    passiveModule.onKitEvent?.(
+      createHealthChanged({
+        characterId: TRAVELER_CHARACTER_ID,
+        healthShare: 0.1,
+        healthShareBefore: 0.9,
+        sourceCharacterId: OTHER_CHARACTER_ID,
+      }),
+      context,
+      wielder,
+    );
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
-    passiveModule.onKitEvent?.(createHeal(TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID), context, wielder);
+    passiveModule.onKitEvent?.(
+      createHealthChanged({
+        characterId: TRAVELER_CHARACTER_ID,
+        healthShare: 0.1,
+        healthShareBefore: 0.9,
+        sourceCharacterId: OTHER_CHARACTER_ID,
+      }),
+      context,
+      wielder,
+    );
     passiveModule.onKitEvent?.(skillUsed, context, wielder);
 
     expect(readBuffTuples(context.kitEffectState.effects)).toStrictEqual([[Attribute.ElementalMastery, 40, 10]]);

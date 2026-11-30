@@ -1,17 +1,17 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createHealthChanged } from "#src/services/weapon/passives/createHealthChanged.test";
 import { createRebelliousGuardianPassiveModule } from "#src/services/weapon/passives/createRebelliousGuardianPassiveModule";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 describe(createRebelliousGuardianPassiveModule, () => {
   const wielder: Combatant = createWielderCombatant([{ attribute: Attribute.BaseHealth, value: 10_000 }]);
-  // Synthetic params, not the weapon's row: a shield of three tenths of Max HP, a cooldown of three seconds and a
+  // Synthetic params: a shield of three tenths of Max HP, a cooldown of three seconds and a
   // Fifth DMG Bonus
   const rebelliousGuardianPassiveModule = createRebelliousGuardianPassiveModule([0.3, 3, 0.2]);
 
@@ -20,15 +20,7 @@ describe(createRebelliousGuardianPassiveModule, () => {
 
     const context = createKitTestContext(wielder);
     rebelliousGuardianPassiveModule.onKitEvent?.(
-      {
-        bondOfLifeShare: 0,
-        characterId: TRAVELER_CHARACTER_ID,
-        healthShare: -0.1,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-      },
+      createHealthChanged({ characterId: TRAVELER_CHARACTER_ID, healthShare: -0.1, healthShareBefore: 0.5 }),
       context,
       wielder,
     );
@@ -56,29 +48,17 @@ describe(createRebelliousGuardianPassiveModule, () => {
 
     const context = createKitTestContext(wielder);
     rebelliousGuardianPassiveModule.onKitEvent?.(
-      {
-        bondOfLifeShare: 0,
-        characterId: TRAVELER_CHARACTER_ID,
-        healthShare: 0.1,
-        healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
-      },
+      createHealthChanged({ characterId: TRAVELER_CHARACTER_ID, healthShare: 0.1, healthShareBefore: 0.5 }),
       context,
       wielder,
     );
     rebelliousGuardianPassiveModule.onKitEvent?.(
-      {
-        bondOfLifeShare: 0,
+      createHealthChanged({
         characterId: TRAVELER_CHARACTER_ID,
         healthShare: -0.1,
         healthShareBefore: 0.5,
-        isFallRefused: false,
-        kind: KitEventKind.HealthChanged,
-        overflowHealthShare: 0,
         sourceCharacterId: OTHER_CHARACTER_ID,
-      },
+      }),
       context,
       wielder,
     );
@@ -90,15 +70,7 @@ describe(createRebelliousGuardianPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    const loss = {
-      bondOfLifeShare: 0,
-      characterId: TRAVELER_CHARACTER_ID,
-      healthShare: -0.1,
-      healthShareBefore: 0.5,
-      isFallRefused: false,
-      kind: KitEventKind.HealthChanged,
-      overflowHealthShare: 0,
-    };
+    const loss = createHealthChanged({ characterId: TRAVELER_CHARACTER_ID, healthShare: -0.1, healthShareBefore: 0.5 });
     rebelliousGuardianPassiveModule.onKitEvent?.(loss, context, wielder);
     rebelliousGuardianPassiveModule.onKitEvent?.(loss, context, wielder);
 

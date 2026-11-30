@@ -1,26 +1,21 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createRuleByThunderPassiveModule } from "#src/services/weapon/passives/createRuleByThunderPassiveModule";
+import { createSkillUsed } from "#src/services/weapon/passives/createSkillUsed.test";
 import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-
 describe(createRuleByThunderPassiveModule, () => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   const wielder = createWielderCombatant();
   // Rule by Thunder at its first rank: the Thunder Emblem's 12%, 24% and 40% Normal Attack DMG for one to three stacks,
   // A stack from a normal attack for five seconds, from an Elemental Skill for ten, and one held while the Energy is
@@ -33,8 +28,7 @@ describe(createRuleByThunderPassiveModule, () => {
   };
   const readBonuses = (context: KitContext) =>
     passiveModule.getPassiveBonuses?.(wielder, 1, [], context.kitEffectState.effects) ?? [];
-  const skillUsed = (context: KitContext) =>
-    passiveModule.onKitEvent?.({ characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed }, context, wielder);
+  const skillUsed = (context: KitContext) => passiveModule.onKitEvent?.(createSkillUsed(), context, wielder);
 
   test("a normal attack's hit adds a stack, raising Normal Attack DMG by the rank's share for its level", () => {
     expect.hasAssertions();

@@ -31,6 +31,7 @@ Every value a test writes is the least one that tells apart what the test reads;
 - **Strings** `""`, then `" "`; `"a"` only where a space trims away. **Numbers** `0`, `0.1`, `-1`. **Booleans** as the pair `true`/`false`, and `"true"`/`"false"` where the code under test reads a string and coerces it.
 - **Ids**: the nonexistent one is `"-1"`, or a fresh `v7()` where the input is uuid-typed and `"-1"` would fail validation first; a real one `v7()`, and a fixed one `ZERO_UUID` (`references/canonical-values.md`). **Entity fields** take the field's name as the value.
 - **Paths** are `TEST_FILENAME` from the nearest `constants.test.ts` (`fixtureConstants.test.ts` under `scripts/`); **a mock's error** is `new Error(" ")`; **a value a parser reads by shape** stays whole with its skipped parts canonical.
+- **Synthetic module params** — a passive's or kit's suite passes the numbers its test writes, never a row of the game's data: the suite pins the module on the params it is given, and a row is a number the game owns and a rebalance moves. A comment on such params says they are synthetic and leaves the reason here.
 - Each kind in full, with the exceptions: `references/canonical-values.md`.
 
 ## Fixture corpora

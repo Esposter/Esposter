@@ -7,9 +7,6 @@ import { TransformativeReactionType } from "#src/models/combat/TransformativeRea
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
@@ -18,11 +15,12 @@ import { emitKitEvent } from "#src/services/kit/emitKitEvent";
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
+import { PURIFYING_CROWN_SOURCE } from "#src/services/weapon/passives/constants";
 import { createPurifyingCrownPassiveModule } from "#src/services/weapon/passives/createPurifyingCrownPassiveModule";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 const useSkill = (context: KitContext) => {
   emitKitEvent({ characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed }, context);
@@ -35,7 +33,7 @@ describe(createPurifyingCrownPassiveModule, () => {
   // Shield it casts while that holds gives Electrifying Edict for 20 seconds, every member's Lunar-Charged dealing 40%
   // More DMG
   const passiveModule = createPurifyingCrownPassiveModule([0.24, 20, 0.4, 20]);
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   const wielder = createKitCombatant(TRAVELER_CHARACTER_ID, getPassiveKit(TRAVELER_KIT, [passiveModule]));
   const other = createKitCombatant(OTHER_CHARACTER_ID, TRAVELER_KIT);
   const createContext = (): KitContext =>
@@ -75,7 +73,7 @@ describe(createPurifyingCrownPassiveModule, () => {
         characterId: TRAVELER_CHARACTER_ID,
         kind: "buff",
         secondsRemaining: 20,
-        source: "purifyingCrown",
+        source: PURIFYING_CROWN_SOURCE,
       },
     ]);
   });

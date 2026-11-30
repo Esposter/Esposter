@@ -9,10 +9,6 @@ import { createSymbolPassiveModule } from "#src/services/weapon/passives/createS
 import { takeOne } from "@esposter/shared";
 
 const STOIC_ENERGY_ID = "stoicEnergy";
-const STOIC_SYMBOL_PREFIX = "stoicSymbol";
-// The seconds after the Roused effect before the Energy its Symbols give is restored, as the text gives them
-const ENERGY_DELAY_SECONDS = 2;
-
 // Sea Shanty (The Dockhand's Assistant, Portable Power Saw) at its rank: the Roused effect its Stoic's Symbols become
 // Gives the rank's Elemental Mastery for each Symbol for its seconds, and restores the rank's Energy for each two
 // Seconds after it occurs. The Energy waits in the status's stacks, which the status hands back as it ends
@@ -29,11 +25,12 @@ export const createSeaShantyPassiveModule = (params: number[]): PassiveModule =>
       });
       addKitStatus(context.kitEffectState, combatant.characterId, {
         id: STOIC_ENERGY_ID,
-        secondsRemaining: ENERGY_DELAY_SECONDS,
+        // The seconds after the Roused effect before its Energy is restored, as the text gives them
+        secondsRemaining: 2,
         stacks: energyPerSymbol * symbols,
       });
     },
-    prefix: STOIC_SYMBOL_PREFIX,
+    prefix: "stoicSymbol",
   });
   return {
     onKitEvent: (event, context, combatant) => {

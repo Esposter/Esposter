@@ -4,9 +4,9 @@ import type { DeployedCombatant } from "#src/models/kit/DeployedCombatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { RADIANCE_STELLAR_CONDUCT_STATUS_ID } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -16,19 +16,7 @@ import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 const createMember = (characterId: number, element: Element): DeployedCombatant =>
-  createDeployedCombatant(
-    {
-      ascension: 0,
-      attributes: computeCharacterAttributes([]),
-      characterId,
-      constellationCount: 0,
-      element,
-      elementalResonances: [],
-      kit: TRAVELER_KIT,
-      level: 1,
-    },
-    { isOnField: false },
-  );
+  createDeployedCombatant({ ...createKitCombatant(characterId, TRAVELER_KIT), element }, { isOnField: false });
 
 describe(createSecretsOfFrostPassiveModule, () => {
   const wielder: Combatant = createMember(TRAVELER_CHARACTER_ID, Element.Cryo);

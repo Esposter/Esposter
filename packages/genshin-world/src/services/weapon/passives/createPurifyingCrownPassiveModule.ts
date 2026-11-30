@@ -7,11 +7,10 @@ import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { checkIsKitBuffActive } from "#src/services/kit/effects/checkIsKitBuffActive";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
+import { PURIFYING_CROWN_SOURCE } from "#src/services/weapon/passives/constants";
 import { takeOne } from "@esposter/shared";
 
-const PURIFYING_CROWN_SOURCE = "purifyingCrown";
 const ELECTRIFYING_EDICT_ID = "electrifyingEdict";
-
 // Purifying Crown (Fractured Halo) at its rank: a skill or burst its wielder uses raises its ATK by the rank's
 // Percentage for the rank's seconds, and a shield it casts while that holds gives it Electrifying Edict for the rank's
 // Seconds, every member's Lunar-Charged, a reaction's or a direct hit's alike, dealing the rank's DMG Bonus more. The

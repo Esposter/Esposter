@@ -1,29 +1,22 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitBuff } from "#src/models/kit/KitBuff";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { REPENTANCE_AND_REDEMPTION_SOURCE } from "#src/services/weapon/passives/constants";
 import { createReaction } from "#src/services/weapon/passives/createReaction.test";
 import { createRepentanceAndRedemptionPassiveModule } from "#src/services/weapon/passives/createRepentanceAndRedemptionPassiveModule";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
+import { getBuffs } from "#src/services/weapon/passives/getBuffs.test";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const getBuffs = (effects: readonly KitEffect[]) =>
-  effects.filter((effect): effect is KitBuff => effect.kind === "buff");
-
 describe(createRepentanceAndRedemptionPassiveModule, () => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   const wielder: Combatant = createWielderCombatant();
-  // Synthetic params, not the weapon's row: five Elemental Mastery for two seconds on an Elemental Reaction, and a
+  // Synthetic params: five Elemental Mastery for two seconds on an Elemental Reaction, and a
   // Fifth ATK for three seconds on a Stellar Glimmer reaction
   const repentanceAndRedemptionPassiveModule = createRepentanceAndRedemptionPassiveModule([5, 2, 0.2, 3]);
 
@@ -44,7 +37,7 @@ describe(createRepentanceAndRedemptionPassiveModule, () => {
         characterId: TRAVELER_CHARACTER_ID,
         kind: "buff",
         secondsRemaining: 2,
-        source: "repentanceAndRedemption",
+        source: REPENTANCE_AND_REDEMPTION_SOURCE,
       },
     ]);
   });
@@ -66,7 +59,7 @@ describe(createRepentanceAndRedemptionPassiveModule, () => {
         characterId: TRAVELER_CHARACTER_ID,
         kind: "buff",
         secondsRemaining: 2,
-        source: "repentanceAndRedemption",
+        source: REPENTANCE_AND_REDEMPTION_SOURCE,
       },
       {
         amount: 0.2,
@@ -74,7 +67,7 @@ describe(createRepentanceAndRedemptionPassiveModule, () => {
         characterId: TRAVELER_CHARACTER_ID,
         kind: "buff",
         secondsRemaining: 3,
-        source: "repentanceAndRedemption",
+        source: REPENTANCE_AND_REDEMPTION_SOURCE,
       },
     ]);
   });
