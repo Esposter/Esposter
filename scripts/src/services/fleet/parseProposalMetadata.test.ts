@@ -28,6 +28,15 @@ describe(parseProposalMetadata, () => {
     ]);
   });
 
+  test("reads an apostrophe inside a bare touch as a character, so two touches stay two", () => {
+    expect.hasAssertions();
+
+    expect(parseProposalMetadata("schema: spec-driven\nx-touches: [docs/it's, src/bob's]\n").touches).toStrictEqual([
+      "docs/it's",
+      "src/bob's",
+    ]);
+  });
+
   test("reads a sequence a formatter wrapped over the lines below its key", () => {
     expect.hasAssertions();
 

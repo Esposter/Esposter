@@ -1,8 +1,9 @@
 import { unquote } from "#src/services/fleet/unquote";
 
 const SEQUENCE_REGEX = /^\[(?<items>.*)\]$/u;
-// An item is a run of quoted text, which may hold a comma, or of characters that are not a comma
-const SEQUENCE_ITEM_REGEX = /(?:"[^"]*"|'[^']*'|[^,])+/gu;
+// An item is a run of characters that are not a comma, and a quoted run may open only at an item's start, so an
+// Apostrophe inside a bare item stays an ordinary character
+const SEQUENCE_ITEM_REGEX = /(?:(?<=(?:^|,)\s*)(?:"[^"]*"|'[^']*')|[^,])+/gu;
 // A field is a flow sequence of strings (`[a, "b"]`) or one string, quoted or bare.
 // A sequence field given as a bare string fails the schema.
 // So a mistyped field is loud rather than silently empty.
