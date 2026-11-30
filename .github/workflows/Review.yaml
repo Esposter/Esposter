@@ -50,30 +50,15 @@ jobs:
       - name: 🧾 Name the built commit
         run: echo "REVIEW_BUILT_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
-      - name: 🔧 Setup Project Dependencies
-        uses: ./.github/actions/setup-project-dependencies
-
-      - name: 📦 Install the packages and scripts
-        uses: ./.github/actions/install-projects
+      - name: 🔧 Prepare the review queue
+        uses: ./.github/actions/prepare-review-queue
         with:
           filter: ./{packages/*,scripts,apps/infra}
-
-      - name: 🏗️ Build packages
-        uses: ./.github/actions/run-cached-task
-        with:
-          task: build:packages
-          save: false
 
       # The run reads the bundle-size record's rows from these builds before it plans a window, and the infrastructure
       # program is the one app the record holds (`services/review/recordBundleSizes`)
       - name: 🏗️ Build the infrastructure program
         run: pnpm --filter "@esposter/infra" build
-
-      - name: 🆔 Identify the reviewer
-        uses: ./.github/actions/identify-bot
-
-      - name: 🤝 Trust the workspace
-        uses: ./.github/actions/trust-workspace
 
       # A deadline the review leaves windows to is continued by a dispatch through the collector's token, so the job's
       # own token stays read-only
