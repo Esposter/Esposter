@@ -15,7 +15,7 @@ import {
 } from "@esposter/db-schema";
 import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 // A racing send of the same member's lands between the gate's decision and the claim, as a real write to the member's
 // Clock, so the claim this send makes against the clock it read loses
@@ -56,15 +56,15 @@ describe(claimMessageSendSlot, () => {
       .values({ isEveryone: true, name, permissions: RoomPermission.SendMessages, roomId });
     return roomId;
   };
-  // Each racing send moves the member's clock to a later time than the one before it
+  // Each racing send moves the member's clock a millisecond later than the one before it, from the epoch
   const raceSends = (count: number) => {
-    let racedAt = Date.now();
+    let racedAfter = Temporal.Duration.from({ milliseconds: 0 });
     racingSend.remaining = count;
     racingSend.write = () => {
-      racedAt += 1;
+      racedAfter = racedAfter.add({ milliseconds: 1 });
       return db
         .update(usersToRoomsInMessage)
-        .set({ lastMessageAt: new Date(racedAt) })
+        .set({ lastMessageAt: new Date(racedAfter.total("milliseconds")) })
         .where(eq(usersToRoomsInMessage.userId, userId));
     };
   };
@@ -75,7 +75,12 @@ describe(claimMessageSendSlot, () => {
     await db.insert(usersInAuth).values([ownerId, userId].map((id) => createUser(id, new Date(0), name)));
   });
 
+  beforeEach(() => {
+    vi.useFakeTimers({ now: 0, toFake: ["Date"] });
+  });
+
   afterEach(async () => {
+    vi.useRealTimers();
     racingSend.remaining = 0;
     await db.delete(roomsInMessage);
   });
@@ -90,7 +95,7 @@ describe(claimMessageSendSlot, () => {
     const roomId = await createRoom(0);
     raceSends(2);
 
-    await expect(claimMessageSendSlot(db, userId, roomId, name, new Date())).resolves.toBeUndefined();
+    await expect(claimMessageSendSlot(db, userId, roomId, name, new Date(0))).resolves.toBeUndefined();
     expect(racingSend.remaining).toBe(0);
   });
 
@@ -100,7 +105,7 @@ describe(claimMessageSendSlot, () => {
     const roomId = await createRoom(slowmodeMs);
     raceSends(1);
 
-    await expect(claimMessageSendSlot(db, userId, roomId, name, new Date())).resolves.toStrictEqual({
+    await expect(claimMessageSendSlot(db, userId, roomId, name, new Date(0))).resolves.toStrictEqual({
       type: MessageCreationRejectionType.Slowmode,
     });
   });

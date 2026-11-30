@@ -1,15 +1,7 @@
 import type { ClassifiedMentions } from "#src/models/message/ClassifiedMentions";
 
-import {
-  getMentions,
-  MENTION_EVERYONE_ID,
-  MENTION_HERE_ID,
-  MENTION_ID_ATTRIBUTE,
-  MENTION_ITEM_TYPE_ATTRIBUTE,
-  MentionType,
-} from "@esposter/shared";
-
-const BROADCAST_MENTION_IDS = new Set([MENTION_EVERYONE_ID, MENTION_HERE_ID]);
+import { checkIsBroadcastMentionId } from "#src/services/message/mention/checkIsBroadcastMentionId";
+import { getMentions, MENTION_ID_ATTRIBUTE, MENTION_ITEM_TYPE_ATTRIBUTE, MentionType } from "@esposter/shared";
 
 export const classifyMentions = (message: string): ClassifiedMentions => {
   const mentions = getMentions(message).flatMap((mention) => {
@@ -18,9 +10,9 @@ export const classifyMentions = (message: string): ClassifiedMentions => {
     return id ? [{ id, type }] : [];
   });
   return {
-    broadcastIds: mentions.filter(({ id }) => BROADCAST_MENTION_IDS.has(id)).map(({ id }) => id),
+    broadcastIds: mentions.filter(({ id }) => checkIsBroadcastMentionId(id)).map(({ id }) => id),
     regularUserIds: mentions
-      .filter(({ id, type }) => !BROADCAST_MENTION_IDS.has(id) && type !== MentionType.Role)
+      .filter(({ id, type }) => !checkIsBroadcastMentionId(id) && type !== MentionType.Role)
       .map(({ id }) => id),
     roleIds: mentions.filter(({ type }) => type === MentionType.Role).map(({ id }) => id),
   };

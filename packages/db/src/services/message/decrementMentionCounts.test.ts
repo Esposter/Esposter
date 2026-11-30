@@ -19,10 +19,10 @@ describe(decrementMentionCounts, () => {
   const senderUserId = v7();
   const mentionedUserId = v7();
   // A message sent at one time, and members whose join and read times are set against it
-  const sentAt = new Date(1000);
+  const sentAt = new Date(Temporal.Duration.from({ seconds: 1 }).total("milliseconds"));
   const joinedBeforeAt = new Date(0);
-  const joinedAfterAt = new Date(2000);
-  const readAfterAt = new Date(2000);
+  const joinedAfterAt = new Date(Temporal.Duration.from({ seconds: 2 }).total("milliseconds"));
+  const readAfterAt = new Date(Temporal.Duration.from({ seconds: 2 }).total("milliseconds"));
   const message = createMention(mentionedUserId, MentionType.User);
 
   const insertMembership = (userId: string, createdAt: Date, lastReadAt: Date | null) =>

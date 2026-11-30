@@ -40,7 +40,7 @@ describe(getMessageCreationRejection, () => {
       .values({
         id: directMessageRoomId,
         name: "",
-        participantKey: "directMessage",
+        participantKey: "",
         type: RoomType.DirectMessage,
         userId: ownerUserId,
       });

@@ -66,7 +66,13 @@ export const recountMentionCounts = async (
       db
         .update(usersToRoomsInMessage)
         .set(applyAssignedValue(usersToRoomsInMessage.mentionCount, count))
-        .where(and(eq(usersToRoomsInMessage.roomId, roomId), inJsonArray(usersToRoomsInMessage.userId, userIds)))
+        .where(
+          and(
+            eq(usersToRoomsInMessage.roomId, roomId),
+            inJsonArray(usersToRoomsInMessage.userId, userIds),
+            getLiveRowWhere(usersToRoomsInMessage),
+          ),
+        )
         .returning(),
     ),
   );

@@ -8,9 +8,9 @@ import { getLiveMembershipRelationalWhere, getLiveRowWhere, usersToRoomsInMessag
 import { and, eq, isNull } from "drizzle-orm";
 
 // Every send takes this before its message is written: the gate decides on the sender's slowmode clock, and the send
-// Claims that clock in one write guarded on the value the gate read. A claim lost to a racing send of the same member's
-// Decides again on the clock that won, so slowmode refuses it when the room has slowmode and a room without it takes
-// The send. Each loss means another send landed, so it ends. The live send and the scheduled send both claim here
+// Claims that clock in one write guarded on the value read before the gate. A claim lost to a racing send decides again
+// On the clock that won, so slowmode refuses it when the room has slowmode and a room without it takes the send. Each
+// Loss means another send landed, so it ends. The live send and the scheduled send both claim here
 export const claimMessageSendSlot = async (
   db: Database,
   userId: string,
