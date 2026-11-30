@@ -4,9 +4,10 @@ import type { AvatarMaterialRecord } from "#src/models/avatar/AvatarMaterialReco
 import type { PmxMaterial } from "genshin-engine";
 import type { Texture } from "three";
 
-import { AVATAR_TEXTURE_SLOTS } from "#src/services/character/avatar/constants";
+import { AVATAR_TEXTURE_SLOTS, BLACK, WHITE } from "#src/services/character/avatar/constants";
 import { createAvatarShadingInputs } from "#src/services/character/avatar/createAvatarShadingInputs";
 import { getMaterialKind } from "#src/services/character/avatar/getMaterialKind";
+import { readColour } from "#src/services/character/avatar/readColour";
 import { readMaterialValue } from "#src/services/character/avatar/readMaterialValue";
 import { CharacterMaterialKind, createCharacterMaterial, OUTLINE_WIDTH_SCALE, PmxSphereMode } from "genshin-engine";
 
@@ -27,8 +28,8 @@ export const createAvatarMaterial = (
   }
   // The game's outline is the material's own edge, in its width; its colour is read per pixel from the material's
   // Regions, which the shading inputs carry, so the edge gives only its alpha
-  const materialColour = readMaterialValue(avatarMaterial.colors, "_Color") ?? [1, 1, 1, 1];
-  const outlineColour = readMaterialValue(avatarMaterial.colors, "_OutlineColor") ?? [0, 0, 0, 1];
+  const materialColour = readColour(avatarMaterial.colors, "_Color") ?? WHITE;
+  const outlineColour = readMaterialValue(avatarMaterial.colors, "_OutlineColor") ?? [...BLACK, 1];
   const pmxMaterial: PmxMaterial = {
     ambientColor: [0, 0, 0],
     diffuseColor: [materialColour[0], materialColour[1], materialColour[2], 1],
