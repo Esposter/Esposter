@@ -25,7 +25,7 @@ current one, and there is no partially-swept state.
 
 ## Areas
 
-The areas and their units are the shared [area list](../areas/), and `pnpm ai:sweep:status test-values` says where each unit stands. It keeps an area file only for the units it holds a note on: [app-shell](app-shell.md), [dungeons](dungeons.md), [messaging](messaging.md), [packages](packages.md), [resource](resource.md), [server](server.md) and [shared](shared.md). A pass loads this file, the unit's bullet in the list and this ledger's file for the area where it has one.
+The areas and their units are the shared [area list](../areas/), and `pnpm ai:sweep:status test-values` says where each unit stands. It keeps an area file only for the units it holds a note on: [app-shell](app-shell.md), [dungeons](dungeons.md), [messaging](messaging.md) and [packages](packages.md). A pass loads this file, the unit's bullet in the list and this ledger's file for the area where it has one.
 
 ## Find recipe
 
