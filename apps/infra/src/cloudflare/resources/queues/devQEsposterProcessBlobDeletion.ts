@@ -1,21 +1,9 @@
-import { cloudflareProvider } from "#src/cloudflare/providers/cloudflareProvider";
-import {
-  CLOUDFLARE_ACCOUNT_ID,
-  CloudflareAssetType,
-  CloudflareEnvironment,
-  getCloudflareResourceName,
-  QueueJob,
-} from "@esposter/db-schema";
-import * as cloudflare from "@pulumi/cloudflare";
+import type * as cloudflare from "@pulumi/cloudflare";
 
-const queueName = getCloudflareResourceName(
+import { createQueue } from "#src/cloudflare/services/createQueue";
+import { CloudflareEnvironment, QueueJob } from "@esposter/db-schema";
+
+export const devQEsposterProcessBlobDeletion: cloudflare.Queue = createQueue(
   CloudflareEnvironment.Development,
-  CloudflareAssetType.Queue,
   QueueJob.ProcessBlobDeletion,
-);
-
-export const devQEsposterProcessBlobDeletion: cloudflare.Queue = new cloudflare.Queue(
-  queueName,
-  { accountId: CLOUDFLARE_ACCOUNT_ID, queueName },
-  { protect: true, provider: cloudflareProvider },
 );

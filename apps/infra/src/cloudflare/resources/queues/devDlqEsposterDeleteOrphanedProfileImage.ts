@@ -1,21 +1,9 @@
-import { cloudflareProvider } from "#src/cloudflare/providers/cloudflareProvider";
-import {
-  CLOUDFLARE_ACCOUNT_ID,
-  CloudflareAssetType,
-  CloudflareEnvironment,
-  getCloudflareResourceName,
-  QueueJob,
-} from "@esposter/db-schema";
-import * as cloudflare from "@pulumi/cloudflare";
+import type * as cloudflare from "@pulumi/cloudflare";
 
-const deadLetterQueueName = getCloudflareResourceName(
+import { createDeadLetterQueue } from "#src/cloudflare/services/createDeadLetterQueue";
+import { CloudflareEnvironment, QueueJob } from "@esposter/db-schema";
+
+export const devDlqEsposterDeleteOrphanedProfileImage: cloudflare.Queue = createDeadLetterQueue(
   CloudflareEnvironment.Development,
-  CloudflareAssetType.DeadLetterQueue,
   QueueJob.DeleteOrphanedProfileImage,
-);
-
-export const devDlqEsposterDeleteOrphanedProfileImage: cloudflare.Queue = new cloudflare.Queue(
-  deadLetterQueueName,
-  { accountId: CLOUDFLARE_ACCOUNT_ID, queueName: deadLetterQueueName },
-  { protect: true, provider: cloudflareProvider },
 );
