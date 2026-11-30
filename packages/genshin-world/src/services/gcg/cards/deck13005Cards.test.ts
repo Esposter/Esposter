@@ -36,10 +36,10 @@ import { kamisatoArtSoumetsu } from "#src/services/gcg/cards/kamisatoArtSoumetsu
 import { kantenSenmyouBlessing } from "#src/services/gcg/cards/kantenSenmyouBlessing";
 import { parametricTransformer } from "#src/services/gcg/cards/parametricTransformer";
 import { wagner } from "#src/services/gcg/cards/wagner";
-import { GcgEffectDamageNameMap } from "#src/services/gcg/constants";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
 import { listGcgStartingStatuses } from "#src/services/gcg/effects/listGcgStartingStatuses";
+import { GcgEffectDamageNameMap } from "#src/services/gcg/GcgEffectDamageNameMap";
 import { playGcgCard } from "#src/services/gcg/playGcgCard";
 import { runGcgSkillUse } from "#src/services/gcg/runGcgSkillUse";
 import { switchGcgActiveCharacter } from "#src/services/gcg/switchGcgActiveCharacter";

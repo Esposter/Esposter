@@ -1,5 +1,4 @@
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
-import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import { GcgReactionKind } from "#src/models/gcg/GcgReactionKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
@@ -7,25 +6,25 @@ import { Element, Elements } from "#src/models/shared/Element";
 
 // The faces a die shows when rolled: each of the seven elements and Omni, each equally likely
 export const GCG_DIE_FACES: (Element | GcgDieFace)[] = [...Elements, GcgDieFace.Omni];
-// The dice a side rolls at the start of each round, and the cards a side is dealt before the duel's first round
+// The dice a side rolls at the start of each round
 export const GCG_DICE_COUNT = 8;
 // The supports a side's zone holds at most
 export const GCG_SUPPORT_LIMIT = 4;
 // The most dice a side holds at once: a die created past it is not made
 export const GCG_DICE_LIMIT = 16;
+// The cards a side is dealt before the duel's first round
 export const GCG_STARTING_HAND_COUNT = 5;
 // The die a switch of character costs, of any face
 export const GCG_SWITCH_DICE_COUNT = 1;
 // The round a duel may not begin: once the round before it closes with no winner, neither side wins
 export const GCG_ROUND_LIMIT = 15;
-// The shield a character holds at most, and the points one Crystallize grants to its user's active character
+// The shield a character holds at most
 export const GCG_SHIELD_LIMIT = 2;
-
 // The Adventure Rank the card game opens at: its tutorial quest is offered from it, and no duel of it is offered below
 export const GCG_OPEN_ADVENTURE_RANK = 32;
-
 // The card game's virtual item in the dump, which its rewards pay into its Player EXP
 export const GCG_PLAYER_EXP_ITEM_ID = 146;
+// The points one Crystallize grants to its user's active character
 export const GCG_CRYSTALLIZE_SHIELD = 1;
 // The damage a Frozen character takes more from a Pyro or Physical hit, which removes its Frozen status
 export const GCG_FROZEN_BONUS = 2;
@@ -41,22 +40,8 @@ export const GCG_AURA_ELEMENTS: Element[] = [
   Element.Hydro,
   Element.Pyro,
 ];
-// The damage each reaction adds to the instance it triggers on
-export const GcgReactionKindBonusMap: Record<GcgReactionKind, number> = {
-  [GcgReactionKind.Bloom]: 1,
-  [GcgReactionKind.Burning]: 1,
-  [GcgReactionKind.Crystallize]: 1,
-  [GcgReactionKind.ElectroCharged]: 1,
-  [GcgReactionKind.Frozen]: 1,
-  [GcgReactionKind.Melt]: 2,
-  [GcgReactionKind.Overloaded]: 2,
-  [GcgReactionKind.Quicken]: 1,
-  [GcgReactionKind.Superconduct]: 1,
-  [GcgReactionKind.Swirl]: 0,
-  [GcgReactionKind.Vaporize]: 2,
-};
 // The element pair each reaction is made of, as the standard rule lists them, in either order
-export const GcgReactionPairs: [Element, Element, GcgReactionKind][] = [
+export const GCG_REACTION_PAIRS: [Element, Element, GcgReactionKind][] = [
   [Element.Cryo, Element.Pyro, GcgReactionKind.Melt],
   [Element.Hydro, Element.Pyro, GcgReactionKind.Vaporize],
   [Element.Electro, Element.Pyro, GcgReactionKind.Overloaded],
@@ -75,19 +60,6 @@ export const GcgReactionPairs: [Element, Element, GcgReactionKind][] = [
   [Element.Hydro, Element.Dendro, GcgReactionKind.Bloom],
   [Element.Electro, Element.Dendro, GcgReactionKind.Quicken],
 ];
-// The element or physical damage each damage effect's name spells: Physic is Physical.
-// The game spells the other six Elements its own way, which the world's Element enum spells otherwise.
-export const GcgEffectDamageNameMap: Map<string, Element | GcgDamageKind> = new Map<string, Element | GcgDamageKind>([
-  ["Elec", Element.Electro],
-  ["Electric", Element.Electro],
-  ["Fire", Element.Pyro],
-  ["Grass", Element.Dendro],
-  ["Ice", Element.Cryo],
-  ["Physic", GcgDamageKind.Physical],
-  ["Rock", Element.Geo],
-  ["Water", Element.Hydro],
-  ["Wind", Element.Anemo],
-]);
 // The name of a shared damage effect, its element or Physic and its damage: Effect_Damage_Fire_3 names Fire and 3
 export const GCG_EFFECT_DAMAGE_REGEX = /^Effect_Damage_(?<element>\w+)_(?<count>\d+)$/u;
 // The cards the reactions leave on their attacker's side: Burning Flame as a summon that stacks to two usages, and

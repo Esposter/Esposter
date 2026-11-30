@@ -5,9 +5,9 @@ import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
 import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
-import { checkGcgActingSide } from "#src/services/gcg/checkGcgActingSide";
 import { GCG_SWITCH_DICE_COUNT } from "#src/services/gcg/constants";
 import { listGcgFieldCards } from "#src/services/gcg/effects/listGcgFieldCards";
+import { getGcgActingRefusal } from "#src/services/gcg/getGcgActingRefusal";
 import { passGcgTurn } from "#src/services/gcg/passGcgTurn";
 import { payGcgSubjectCost } from "#src/services/gcg/payGcgSubjectCost";
 import { switchGcgActiveCharacter } from "#src/services/gcg/switchGcgActiveCharacter";
@@ -24,7 +24,7 @@ export const switchGcgCharacter = (
   characterIndex: number,
   paidDiceIndices: number[],
 ): GcgActionResult => {
-  const refusal = checkGcgActingSide(duel, sideIndex);
+  const refusal = getGcgActingRefusal(duel, sideIndex);
   if (refusal !== undefined) return refusal;
   const side = takeOne(duel.sides, sideIndex);
   const next = side.characters.at(characterIndex);

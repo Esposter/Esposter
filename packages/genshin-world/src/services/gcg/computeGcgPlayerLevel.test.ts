@@ -24,7 +24,7 @@ describe(computeGcgPlayerLevel, () => {
 
     expect(
       [0, 299, 300, 1049, 1050, 1999, 2000, 9999].map((exp) =>
-        computeGcgPlayerLevel(exp, PLAYER_LEVELS, true, [], new Set()),
+        computeGcgPlayerLevel(exp, PLAYER_LEVELS, { isTutorialQuestFinished: true }, [], new Set()),
       ),
     ).toStrictEqual([1, 1, 2, 2, 3, 3, 4, 5]);
   });
@@ -34,7 +34,7 @@ describe(computeGcgPlayerLevel, () => {
 
     expect(
       [false, true].map((isTutorialQuestFinished) =>
-        computeGcgPlayerLevel(0, PLAYER_LEVELS, isTutorialQuestFinished, [], new Set()),
+        computeGcgPlayerLevel(0, PLAYER_LEVELS, { isTutorialQuestFinished }, [], new Set()),
       ),
     ).toStrictEqual([0, 1]);
   });
@@ -50,7 +50,9 @@ describe(computeGcgPlayerLevel, () => {
     (exp, completedMainQuestIds, level) => {
       expect.hasAssertions();
 
-      expect(computeGcgPlayerLevel(exp, PLAYER_LEVELS, true, LOCKS, completedMainQuestIds)).toBe(level);
+      expect(
+        computeGcgPlayerLevel(exp, PLAYER_LEVELS, { isTutorialQuestFinished: true }, LOCKS, completedMainQuestIds),
+      ).toBe(level);
     },
   );
 });

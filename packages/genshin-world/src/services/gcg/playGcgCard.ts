@@ -8,11 +8,11 @@ import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
-import { checkGcgActingSide } from "#src/services/gcg/checkGcgActingSide";
 import { GCG_EQUIPMENT_CARD_KINDS, GCG_SUPPORT_LIMIT } from "#src/services/gcg/constants";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
 import { listGcgFieldCards } from "#src/services/gcg/effects/listGcgFieldCards";
 import { notifyGcgSummonsDisappeared } from "#src/services/gcg/effects/notifyGcgSummonsDisappeared";
+import { getGcgActingRefusal } from "#src/services/gcg/getGcgActingRefusal";
 import { passGcgTurn } from "#src/services/gcg/passGcgTurn";
 import { payGcgSubjectCost } from "#src/services/gcg/payGcgSubjectCost";
 import { pruneGcgZoneCards } from "#src/services/gcg/pruneGcgZoneCards";
@@ -33,7 +33,7 @@ export const playGcgCard = (
   paidDiceIndices: number[],
   choice?: GcgPlayChoice,
 ): GcgActionResult => {
-  const refusal = checkGcgActingSide(duel, sideIndex);
+  const refusal = getGcgActingRefusal(duel, sideIndex);
   if (refusal !== undefined) return refusal;
   const side = takeOne(duel.sides, sideIndex);
   const cardId = side.hand.at(handIndex);

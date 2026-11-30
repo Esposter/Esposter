@@ -9,7 +9,7 @@ import { computeLevelReached } from "#src/services/shared/computeLevelReached";
 export const computeGcgPlayerLevel = (
   exp: number,
   playerLevels: readonly GcgPlayerLevel[],
-  isTutorialQuestFinished: boolean,
+  { isTutorialQuestFinished }: { isTutorialQuestFinished: boolean },
   locks: readonly GcgLevelLock[],
   completedMainQuestIds: ReadonlySet<string>,
 ): number => {

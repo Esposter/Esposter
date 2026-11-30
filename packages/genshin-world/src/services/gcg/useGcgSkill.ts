@@ -2,9 +2,9 @@ import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
-import { checkGcgActingSide } from "#src/services/gcg/checkGcgActingSide";
 import { checkIsGcgSkillRunnable } from "#src/services/gcg/checkIsGcgSkillRunnable";
 import { findGcgTechnique } from "#src/services/gcg/effects/findGcgTechnique";
+import { getGcgActingRefusal } from "#src/services/gcg/getGcgActingRefusal";
 import { passGcgTurn } from "#src/services/gcg/passGcgTurn";
 import { payGcgSubjectCost } from "#src/services/gcg/payGcgSubjectCost";
 import { runGcgSkillUse } from "#src/services/gcg/runGcgSkillUse";
@@ -19,7 +19,7 @@ export const useGcgSkill = (
   skillId: number,
   paidDiceIndices: number[],
 ): GcgActionResult => {
-  const refusal = checkGcgActingSide(duel, sideIndex);
+  const refusal = getGcgActingRefusal(duel, sideIndex);
   if (refusal !== undefined) return refusal;
   const side = takeOne(duel.sides, sideIndex);
   const user = side.characters.at(side.activeIndex);

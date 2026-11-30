@@ -1,6 +1,7 @@
 import type { GcgDamage } from "#src/models/gcg/GcgDamage";
 
-import { GCG_EFFECT_DAMAGE_REGEX, GcgEffectDamageNameMap } from "#src/services/gcg/constants";
+import { GCG_EFFECT_DAMAGE_REGEX } from "#src/services/gcg/constants";
+import { GcgEffectDamageNameMap } from "#src/services/gcg/GcgEffectDamageNameMap";
 
 // The damage a shared effect name deals, such as Effect_Damage_Fire_3 for three Pyro, or nothing when the name is not
 // One of the shared damage effects

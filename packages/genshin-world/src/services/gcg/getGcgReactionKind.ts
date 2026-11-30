@@ -2,7 +2,7 @@ import type { GcgReactionKind } from "#src/models/gcg/GcgReactionKind";
 import type { GcgRule } from "#src/models/gcg/GcgRule";
 import type { Element } from "#src/models/shared/Element";
 
-import { GcgReactionPairs } from "#src/services/gcg/constants";
+import { GCG_REACTION_PAIRS } from "#src/services/gcg/constants";
 
 // The reaction two elements make under a rule, when the rule lists the pair in either order, or nothing when it does
 // Not
@@ -12,7 +12,7 @@ export const getGcgReactionKind = (
   secondElement: Element,
 ): GcgReactionKind | undefined => {
   if (!rule.reactions.some(({ elements }) => checkIsSamePair(elements, firstElement, secondElement))) return undefined;
-  return GcgReactionPairs.find(([pairFirst, pairSecond]) =>
+  return GCG_REACTION_PAIRS.find(([pairFirst, pairSecond]) =>
     checkIsSamePair([pairFirst, pairSecond], firstElement, secondElement),
   )?.[2];
 };

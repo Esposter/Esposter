@@ -6,8 +6,8 @@ import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgOutcome } from "#src/models/gcg/GcgOutcome";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { Element } from "#src/models/shared/Element";
-import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
-import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
+import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { GCG_ROUND_LIMIT } from "#src/services/gcg/constants";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { declareGcgRoundEnd } from "#src/services/gcg/declareGcgRoundEnd";
@@ -22,43 +22,21 @@ describe(declareGcgRoundEnd, () => {
   const HAND_CARD_COUNT = 1;
   const ROUND_BEFORE_LIMIT = GCG_ROUND_LIMIT - 1;
   const DRAW_PILE_CARD_IDS = [201, 202, 203];
-  const createSideState = (): GcgSideState => ({
-    activeIndex: 0,
-    cards: [],
-    characters: [createGcgCharacterState({ character: { element: Element.Pyro } })],
-    deckCardIds: [],
-    dice: [Element.Pyro],
+  const createRoundEndSide = (): GcgSideState => ({
+    ...createSideState([createGcgCharacterState({ character: { element: Element.Pyro } })], [Element.Pyro]),
     drawPile: [...DRAW_PILE_CARD_IDS],
     hand: [101],
-    hasDeclaredEnd: false,
-    hasPrepared: true,
-    hasRolled: true,
-    isReplacementPending: false,
-    onstages: [],
-    summons: [],
-    supports: [],
-    usedCardIds: [],
-    usedSkillIds: [],
   });
-  const createDuel = (round = 1): GcgDuel => ({
-    actingSideIndex: 0,
-    cardModules: GcgCardIdModuleMap,
-    firstSideIndex: 0,
-    nextFirstSideIndex: 0,
-    outcome: undefined,
-    phase: GcgPhase.Action,
+  const createRoundEndDuel = (round = 1): GcgDuel => ({
+    ...createDuel([createRoundEndSide(), createRoundEndSide()]),
     random: createSeededRandom(SEED),
     round,
-    rule: TEST_RULE,
-    sides: [createSideState(), createSideState()],
-    skillModules: GcgEffectNameSkillModuleMap,
-    winnerSideIndex: undefined,
   });
 
   test("should pass the turn to the side still acting, and make the first to declare the next round's first", () => {
     expect.hasAssertions();
 
-    const duel = createDuel();
+    const duel = createRoundEndDuel();
     const result = declareGcgRoundEnd(duel, 0, TEST_RULE);
 
     expect({
@@ -79,7 +57,7 @@ describe(declareGcgRoundEnd, () => {
   test("should close the round once both sides declare, drawing two cards each and rolling the next round", () => {
     expect.hasAssertions();
 
-    const duel = createDuel();
+    const duel = createRoundEndDuel();
     declareGcgRoundEnd(duel, 0, TEST_RULE);
     declareGcgRoundEnd(duel, 1, TEST_RULE);
 
@@ -93,7 +71,7 @@ describe(declareGcgRoundEnd, () => {
   test("a duel with no winner concedes once Round 15 begins", () => {
     expect.hasAssertions();
 
-    const duel = createDuel(ROUND_BEFORE_LIMIT);
+    const duel = createRoundEndDuel(ROUND_BEFORE_LIMIT);
     declareGcgRoundEnd(duel, 0, TEST_RULE);
     declareGcgRoundEnd(duel, 1, TEST_RULE);
 

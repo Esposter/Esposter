@@ -22,7 +22,7 @@ export const findGcgTalkDuelGameId = (
   const playerLevel = computeGcgPlayerLevel(
     cardGameExp,
     playerLevels,
-    completedMainQuestIds.has(GCG_TUTORIAL_QUEST_ID),
+    { isTutorialQuestFinished: completedMainQuestIds.has(GCG_TUTORIAL_QUEST_ID) },
     playerLevelLocks,
     completedMainQuestIds,
   );

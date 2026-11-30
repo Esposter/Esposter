@@ -1,14 +1,14 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
-import { checkGcgActingSide } from "#src/services/gcg/checkGcgActingSide";
 import { checkIsGcgIndexSelection } from "#src/services/gcg/checkIsGcgIndexSelection";
+import { getGcgActingRefusal } from "#src/services/gcg/getGcgActingRefusal";
 import { takeOne } from "@esposter/shared";
 
 // A fast action: the side discards a card from its hand to turn one of its dice into its active character's element.
 // The turn stays with the side
 export const tuneGcgDie = (duel: GcgDuel, sideIndex: number, cardIndex: number, dieIndex: number): GcgActionResult => {
-  const refusal = checkGcgActingSide(duel, sideIndex);
+  const refusal = getGcgActingRefusal(duel, sideIndex);
   if (refusal !== undefined) return refusal;
   const side = takeOne(duel.sides, sideIndex);
   const active = side.characters.at(side.activeIndex);
