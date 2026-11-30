@@ -9,7 +9,7 @@ const DatePicker = defineAsyncComponent(
   () => import("#src/components/Message/RightSideBar/Search/Filter/DatePicker.vue"),
 );
 
-export const SearchFilterComponentMap = {
+export const FilterTypeComponentMap = {
   [FilterType.After]: DatePicker,
   [FilterType.AuthorType]: defineAsyncComponent(
     () => import("#src/components/Message/RightSideBar/Search/Filter/AuthorTypePicker.vue"),

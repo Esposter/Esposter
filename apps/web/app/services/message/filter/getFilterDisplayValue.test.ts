@@ -4,7 +4,7 @@ import { FilterType, FilterTypeAuthorTypes, FilterTypeHas } from "@esposter/db-s
 import { describe, expect, test } from "vitest";
 
 describe(getFilterDisplayValue, () => {
-  const value = "a";
+  const value = " ";
   const invalidValueMessage = getInvalidValueError(getFilterDisplayValue.name, value).message;
 
   // The chip a picker is still filling in shows its keyword alone

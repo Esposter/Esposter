@@ -33,7 +33,7 @@ The panel hangs under the whole field at its width and opens as the field is foc
 
 ## A chip's lifecycle
 
-`createFilter` pushes `{ type, value: "" }`. That `""` is the absent-value sentinel: the chip exists, shows its keyword, and is waiting. `SearchFilterComponentMap` maps the type to the picker that fills it — User or Webhook for `authorType:`, members for `from:`/`mentions:`, rooms for `in:`, the media kinds for `has:`, a date picker for `before:`/`during:`/`after:`, true/false for `pinned:`. `from:` stays a person filter; `authorType:` matches `type ne 'Webhook'` for User and `type eq 'Webhook'` for Webhook. User includes every message type backed by a member id, including room actions and calls; this filter does not distinguish conversation from system activity. The index already stores `type`, so this adds no field or reindex.
+`createFilter` pushes `{ type, value: "" }`. That `""` is the absent-value sentinel: the chip exists, shows its keyword, and is waiting. `FilterTypeComponentMap` maps the type to the picker that fills it — User or Webhook for `authorType:`, members for `from:`/`mentions:`, rooms for `in:`, the media kinds for `has:`, a date picker for `before:`/`during:`/`after:`, true/false for `pinned:`. `from:` stays a person filter; `authorType:` matches `type ne 'Webhook'` for User and `type eq 'Webhook'` for Webhook. User includes every message type backed by a member id, including room actions and calls; this filter does not distinguish conversation from system activity. The index already stores `type`, so this adds no field or reindex.
 
 ```mermaid
 stateDiagram-v2
@@ -108,7 +108,7 @@ A deleted account's messages keep their place in their rooms, but not their text
 | `app/components/Message/RightSideBar/Search/Input.vue`                   | The token field — the colon that converts, the Enter that searches, and the panel's picker, options and history |
 | `app/components/Ui/TokenField.vue`                                       | The chips before the text, and the panel under the field                                                        |
 | `app/services/message/filter/getFilterTypeFromSearchQuery.ts`            | The keyword-plus-colon rule, and the only place it is decided                                                   |
-| `app/services/message/filter/SearchFilterComponentMap.ts`                | Filter type to the picker that gives it a value                                                                 |
+| `app/services/message/filter/FilterTypeComponentMap.ts`                  | Filter type to the picker that gives it a value                                                                 |
 | `app/components/Message/RightSideBar/Search/Filter/AuthorTypePicker.vue` | The User and Webhook options for `authorType:`                                                                  |
 | `app/services/message/filter/getFilterDisplayValue.ts`                   | What a chip reads as, pending or complete                                                                       |
 | `packages/db-schema/src/models/message/filter/FilterTypeAuthorType.ts`   | The filter's two selectable author types                                                                        |

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { checkIsFilterPending } from "#shared/services/message/checkIsFilterPending";
+import { FilterTypeComponentMap } from "#src/services/message/filter/FilterTypeComponentMap";
 import { getFilterDisplayValue } from "#src/services/message/filter/getFilterDisplayValue";
 import { getFilterTypeFromSearchQuery } from "#src/services/message/filter/getFilterTypeFromSearchQuery";
-import { SearchFilterComponentMap } from "#src/services/message/filter/SearchFilterComponentMap";
 import { useSearchMessageStore } from "#src/store/message/search/index";
 
 const { readSearchedMessages } = useReadSearchedMessages();
@@ -38,7 +38,7 @@ const { activeSelectedFilter, isMenuOpen, isSearchQueryEmpty, searchQuery, selec
   >
     <template #panel="{ focus }">
       <component
-        :is="SearchFilterComponentMap[activeSelectedFilter.type]"
+        :is="FilterTypeComponentMap[activeSelectedFilter.type]"
         v-if="activeSelectedFilter && checkIsFilterPending(activeSelectedFilter)"
         @select="(value) => {
           if (!activeSelectedFilter) return;

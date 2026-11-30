@@ -15,15 +15,15 @@ import { describe, expect, test, vi } from "vitest";
 // A pending chip opens its picker, whose chunk and reads land after the environment is torn down.
 // No test here asserts on the picker. The cast is the one a stub cannot avoid.
 // The real type is the picker's own instance type.
-vi.mock(import("#src/services/message/filter/SearchFilterComponentMap"), async (importOriginal) => {
-  const { SearchFilterComponentMap } = await importOriginal();
+vi.mock(import("#src/services/message/filter/FilterTypeComponentMap"), async (importOriginal) => {
+  const { FilterTypeComponentMap } = await importOriginal();
   const { FilterType: MockFilterType } = await import("@esposter/db-schema");
   return {
-    SearchFilterComponentMap: {
-      ...SearchFilterComponentMap,
+    FilterTypeComponentMap: {
+      ...FilterTypeComponentMap,
       [MockFilterType.From]: defineComponent({
         render: () => h("div"),
-      }) as (typeof SearchFilterComponentMap)[typeof MockFilterType.From],
+      }) as (typeof FilterTypeComponentMap)[typeof MockFilterType.From],
     },
   };
 });

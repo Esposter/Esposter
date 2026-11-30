@@ -19,9 +19,9 @@ export const getDisplayValue = (type: FilterType, value: SerializableValue, func
       if (typeof value !== "boolean") throw getInvalidValueError(functionName, value);
       return String(value);
     case FilterType.AuthorType: {
-      const authorType = filterTypeAuthorTypeSchema.safeParse(value);
-      if (!authorType.success) throw getInvalidValueError(functionName, value);
-      return uncapitalize(authorType.data);
+      const parsedAuthorType = filterTypeAuthorTypeSchema.safeParse(value);
+      if (!parsedAuthorType.success) throw getInvalidValueError(functionName, value);
+      return uncapitalize(parsedAuthorType.data);
     }
     case FilterType.From:
     case FilterType.Mentions: {

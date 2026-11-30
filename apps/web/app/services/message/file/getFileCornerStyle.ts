@@ -1,6 +1,6 @@
 import type { CSSProperties } from "vue";
 
-import { CONTAINER_BORDER_RADIUS } from "#src/services/message/file/constants";
+import { CONTAINER_BORDER_RADIUS, FILE_GRID_COLUMNS } from "#src/services/message/file/constants";
 import { takeOne } from "@esposter/shared";
 
 // The grid is 12 columns wide, so a row's tile count is 12 divided by its column span: the first row's last tile
@@ -9,9 +9,11 @@ export const getFileCornerStyle = (columnLayout: number[], index: number): CSSPr
   const lastIndex = columnLayout.length - 1;
   return {
     borderBottomLeftRadius:
-      index === lastIndex - (12 / takeOne(columnLayout, lastIndex) - 1) ? CONTAINER_BORDER_RADIUS : undefined,
+      index === lastIndex - (FILE_GRID_COLUMNS / takeOne(columnLayout, lastIndex) - 1)
+        ? CONTAINER_BORDER_RADIUS
+        : undefined,
     borderBottomRightRadius: index === lastIndex ? CONTAINER_BORDER_RADIUS : undefined,
     borderTopLeftRadius: index === 0 ? CONTAINER_BORDER_RADIUS : undefined,
-    borderTopRightRadius: index === 12 / takeOne(columnLayout) - 1 ? CONTAINER_BORDER_RADIUS : undefined,
+    borderTopRightRadius: index === FILE_GRID_COLUMNS / takeOne(columnLayout) - 1 ? CONTAINER_BORDER_RADIUS : undefined,
   };
 };
