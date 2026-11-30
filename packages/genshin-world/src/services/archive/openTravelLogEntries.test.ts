@@ -7,8 +7,8 @@ import { describe, expect, test } from "vitest";
 
 describe(openTravelLogEntries, () => {
   const entries: TravelLogEntry[] = [
-    { id: 10, nameTextId: "nameTextId", questId: 351 },
-    { id: 20, nameTextId: "nameTextId", questId: 352 },
+    { id: 10, nameTextId: "", questId: 351 },
+    { id: 20, nameTextId: "", questId: 352 },
   ];
 
   test("opens the entries of the main quests finished, and keeps those already open", () => {

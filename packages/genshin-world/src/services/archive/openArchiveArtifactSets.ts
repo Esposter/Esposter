@@ -5,6 +5,7 @@ import type { ReliquarySetData } from "#src/models/reliquary/ReliquarySetData";
 
 import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { openArchiveEntry } from "#src/services/archive/openArchiveEntry";
+import { getOrCreate } from "@esposter/shared";
 
 // The progress with the Equipment entry of every set opened once the artifacts held cover as many distinct slots as the
 // Set has slots. A set holds a piece for each slot at each rarity and starting count, so its slots are counted
@@ -19,15 +20,14 @@ export const openArchiveArtifactSets = (
   const setSlotCountMap = new Map(
     reliquarySets.map(({ id, pieces }) => [id, new Set(pieces.map(({ slot }) => slot)).size]),
   );
-  const slotsSetMap = new Map<number, Set<ArtifactSlot>>();
+  const setSlotsMap = new Map<number, Set<ArtifactSlot>>();
   for (const { setId, slot } of artifacts) {
-    const slots = slotsSetMap.get(setId) ?? new Set<ArtifactSlot>();
+    const slots = getOrCreate(setSlotsMap, setId, () => new Set<ArtifactSlot>());
     slots.add(slot);
-    slotsSetMap.set(setId, slots);
   }
 
   let nextProgress = progress;
-  for (const [setId, slots] of slotsSetMap) {
+  for (const [setId, slots] of setSlotsMap) {
     const slotCount = setSlotCountMap.get(setId);
     if (slotCount === undefined || !equipmentEntryIds.has(setId) || slots.size < slotCount) continue;
     nextProgress = openArchiveEntry(nextProgress, ArchiveSection.Equipment, setId);

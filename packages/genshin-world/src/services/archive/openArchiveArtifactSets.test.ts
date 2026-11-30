@@ -9,11 +9,11 @@ import { describe, expect, test } from "vitest";
 
 const createReliquarySet = (id: number, slots: ArtifactSlot[]): ReliquarySetData => ({
   id,
-  nameTextId: `TEST_SET_${id}`,
+  nameTextId: "",
   needCounts: [2, 4],
   pieces: slots.map((slot, index) => ({
     itemId: id * 10 + index,
-    nameTextId: `TEST_PIECE_${id}_${index}`,
+    nameTextId: "",
     rank: 1,
     rarity: 5,
     slot,

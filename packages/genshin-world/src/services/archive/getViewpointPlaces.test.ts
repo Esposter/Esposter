@@ -3,24 +3,23 @@ import type { SceneGroups } from "#src/models/sceneGroup/SceneGroups";
 
 import { SceneGroupMemberKind } from "#src/models/sceneGroup/SceneGroupMemberKind";
 import { SceneGroupSource } from "#src/models/sceneGroup/SceneGroupSource";
+import { TEST_PLACE, TEST_VIEWPOINT } from "#src/services/archive/constants.test";
 import { getViewpointPlaces } from "#src/services/archive/getViewpointPlaces";
 import { describe, expect, test } from "vitest";
 
 describe(getViewpointPlaces, () => {
   // Made-up ids, so the test reads no game data
-  const GROUP_ID = 90_010;
-  const PLACE = { position: { x: 1, z: 2 }, source: SceneGroupSource.OfficialMap };
-  const PLACED_VIEWPOINT: ArchiveViewpoint = { configId: 90_011, groupId: GROUP_ID, id: 90_021, nameTextId: "90031" };
+  const GROUP_ID = TEST_VIEWPOINT.groupId;
   const UNPLACED_VIEWPOINT: ArchiveViewpoint = { configId: 90_012, groupId: GROUP_ID, id: 90_022, nameTextId: "90032" };
   const sceneGroups: SceneGroups = {
     buildings: {},
     groups: {
       [GROUP_ID]: [
         {
-          configId: PLACED_VIEWPOINT.configId,
+          configId: TEST_VIEWPOINT.configId,
           kind: SceneGroupMemberKind.Gadget,
           objectId: 70_001,
-          place: PLACE,
+          place: TEST_PLACE,
           source: SceneGroupSource.ViewCodex,
         },
         {
@@ -36,8 +35,8 @@ describe(getViewpointPlaces, () => {
   test("a viewpoint is placed at the point its scene group record gives", () => {
     expect.hasAssertions();
 
-    expect(getViewpointPlaces(sceneGroups, [PLACED_VIEWPOINT, UNPLACED_VIEWPOINT])).toStrictEqual(
-      new Map([[PLACED_VIEWPOINT.id, PLACE]]),
+    expect(getViewpointPlaces(sceneGroups, [TEST_VIEWPOINT, UNPLACED_VIEWPOINT])).toStrictEqual(
+      new Map([[TEST_VIEWPOINT.id, TEST_PLACE]]),
     );
   });
 });

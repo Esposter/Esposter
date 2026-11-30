@@ -9,7 +9,6 @@ import { readGameData } from "#src/services/data/readGameData";
 import { z } from "zod";
 
 const archiveEntriesSchema = z.array(archiveEntrySchema);
-
 // Every section's entries, which `pnpm -C scripts genshin:assets archive` writes.
 export const readArchiveEntries = async (gameDataBaseUrl: string): Promise<ArchiveSectionEntriesMap> => {
   const [books, equipment, geography, livingBeings, materials, travelLog, tutorials] = await Promise.all([
