@@ -27,7 +27,30 @@ const applyKitVariantBehaviour = (
     throw new InvalidOperationError(Operation.Update, path, "its behaviour gives no check");
   applyKitActionBehaviour(variant.action, behaviour, `${path}.action`);
 };
-
+// Each function a kit behaviour may give, set on the kit where the behaviour names it. A new function is one entry here
+const KIT_FUNCTION_KEYS: readonly (keyof Kit & keyof KitBehaviour)[] = [
+  "checkIsSkillCooldownWaived",
+  "getChargedAttackStaminaMultiplier",
+  "getConversionBonuses",
+  "getNormalAttackExtraHit",
+  "getNormalAttackSpeedBonus",
+  "getPartyReactionBonus",
+  "getPartyStrikeBonus",
+  "getPassiveBonuses",
+  "getSkillChargeBonus",
+  "getSkillCooldownMultiplier",
+  "getStrikeAdditiveBaseDamageBonus",
+  "getStrikeCriticalDamageBonus",
+  "getStrikeCriticalRateBonus",
+  "getStrikeDamageBonus",
+  "getStrikeDefenceIgnored",
+  "jumpsSkillHoldToTop",
+  "keepsNormalAttackCombo",
+  "onKitEvent",
+  "onSprint",
+  "onStep",
+  "refusesFall",
+];
 // A kit its record's slots built given its behaviour, in place: the kit's own functions, and each action's and hit's
 // Behaviour, every action checked complete whether its behaviour names it or not. It fails where the behaviour names an
 // Action, a hit or a variant the record does not hold
@@ -37,58 +60,20 @@ export const applyKitBehaviour = (kit: Kit, behaviour: KitBehaviour): Kit => {
     burstVariant,
     chargedAttack,
     chargedAttackVariant,
-    checkIsSkillCooldownWaived,
-    getChargedAttackStaminaMultiplier,
-    getConversionBonuses,
-    getNormalAttackExtraHit,
-    getNormalAttackSpeedBonus,
-    getPartyReactionBonus,
-    getPartyStrikeBonus,
-    getPassiveBonuses,
-    getSkillChargeBonus,
-    getSkillCooldownMultiplier,
-    getStrikeAdditiveBaseDamageBonus,
-    getStrikeCriticalDamageBonus,
-    getStrikeCriticalRateBonus,
-    getStrikeDamageBonus,
-    getStrikeDefenceIgnored,
-    jumpsSkillHoldToTop,
-    keepsNormalAttackCombo,
     moonsignBenediction,
     normalAttacks = [],
-    onKitEvent,
-    onSprint,
-    onStep,
     plungeCollision = {},
     plunges = {},
     plungeVariants = [],
-    refusesFall,
     skill,
     skillChain = [],
     skillHolds = [],
     stellarJubilee,
   } = behaviour;
-  if (getChargedAttackStaminaMultiplier) kit.getChargedAttackStaminaMultiplier = getChargedAttackStaminaMultiplier;
-  if (getConversionBonuses) kit.getConversionBonuses = getConversionBonuses;
-  if (getNormalAttackExtraHit) kit.getNormalAttackExtraHit = getNormalAttackExtraHit;
-  if (getNormalAttackSpeedBonus) kit.getNormalAttackSpeedBonus = getNormalAttackSpeedBonus;
-  if (getPartyReactionBonus) kit.getPartyReactionBonus = getPartyReactionBonus;
-  if (getPartyStrikeBonus) kit.getPartyStrikeBonus = getPartyStrikeBonus;
-  if (getPassiveBonuses) kit.getPassiveBonuses = getPassiveBonuses;
-  if (getSkillChargeBonus) kit.getSkillChargeBonus = getSkillChargeBonus;
-  if (getSkillCooldownMultiplier) kit.getSkillCooldownMultiplier = getSkillCooldownMultiplier;
-  if (getStrikeAdditiveBaseDamageBonus) kit.getStrikeAdditiveBaseDamageBonus = getStrikeAdditiveBaseDamageBonus;
-  if (getStrikeCriticalDamageBonus) kit.getStrikeCriticalDamageBonus = getStrikeCriticalDamageBonus;
-  if (getStrikeCriticalRateBonus) kit.getStrikeCriticalRateBonus = getStrikeCriticalRateBonus;
-  if (getStrikeDamageBonus) kit.getStrikeDamageBonus = getStrikeDamageBonus;
-  if (getStrikeDefenceIgnored) kit.getStrikeDefenceIgnored = getStrikeDefenceIgnored;
-  if (checkIsSkillCooldownWaived) kit.checkIsSkillCooldownWaived = checkIsSkillCooldownWaived;
-  if (jumpsSkillHoldToTop) kit.jumpsSkillHoldToTop = jumpsSkillHoldToTop;
-  if (keepsNormalAttackCombo) kit.keepsNormalAttackCombo = keepsNormalAttackCombo;
-  if (onKitEvent) kit.onKitEvent = onKitEvent;
-  if (onSprint) kit.onSprint = onSprint;
-  if (onStep) kit.onStep = onStep;
-  if (refusesFall) kit.refusesFall = refusesFall;
+  for (const key of KIT_FUNCTION_KEYS) {
+    const value = behaviour[key];
+    if (value) Object.assign(kit, { [key]: value });
+  }
   if (moonsignBenediction?.getBaseDamageBonus) {
     if (!kit.moonsignBenediction)
       throw new InvalidOperationError(Operation.Update, "moonsignBenediction", "its record holds none");

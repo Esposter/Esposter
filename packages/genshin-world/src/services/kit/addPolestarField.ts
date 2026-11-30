@@ -17,7 +17,6 @@ import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 
 const checkIsPolestarField = (effect: KitEffect): effect is KitField =>
   effect.kind === "field" && effect.id === POLESTAR_FIELD_ID;
-
 // The Polestar Field a Stellar-Conduct leaves, written in place, the point given being where the body stands: the
 // Standing one the body is inside is refreshed to its full seconds, and otherwise one is placed round the body beside
 // Any other, cast by the character that triggered the reaction, as gcsim's queueStellarConduct resets the field the

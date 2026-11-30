@@ -1,15 +1,14 @@
 import type { Reaction } from "#src/models/combat/Reaction";
-import type { Combatant } from "#src/models/kit/Combatant";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { addMoondrifts } from "#src/services/kit/addMoondrifts";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import {
   MOONDRIFT_HARMONY_COOLDOWN_SECONDS,
@@ -25,15 +24,7 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(addMoondrifts, () => {
   const SOURCE_ID = TRAVELER_CHARACTER_ID + 1;
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 90,
-  };
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: 90 });
   const lunarCrystallize: Reaction = {
     element: Element.Hydro,
     reactionType: ReactionType.LunarCrystallize,

@@ -1,5 +1,4 @@
 import type { Reaction } from "#src/models/combat/Reaction";
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -7,7 +6,6 @@ import { ReactionType } from "#src/models/combat/ReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import {
   DENDRO_CORE_DROP_SECONDS,
@@ -15,10 +13,10 @@ import {
   MAX_DENDRO_CORE_COUNT,
 } from "#src/services/combat/dendroCore/constants";
 import { ENEMY_CAPSULE_RADIUS, ENEMY_DROP_OFFSET } from "#src/services/enemy/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { addDendroCores } from "#src/services/kit/addDendroCores";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
+import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { GOLDEN_CHALICE_BOUNTY_STATUS_ID } from "#src/services/party/constants";
 import { describe, expect, test } from "vitest";
@@ -28,16 +26,8 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(addDendroCores, () => {
   const LEVEL = 90;
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: LEVEL,
-  };
-  const enemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x: 3, z: 4 } }, "");
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: LEVEL });
+  const enemy = createKitEnemy(enemyTables, { x: 3, z: 4 });
   const bloom: Reaction = { reactionType: ReactionType.Bloom };
   const dropPosition = { x: 3 + ENEMY_CAPSULE_RADIUS + ENEMY_DROP_OFFSET, z: expect.closeTo(4) };
 
@@ -76,7 +66,15 @@ describe(addDendroCores, () => {
     expect(lunarBloomState.effects).toStrictEqual(bloomState.effects);
   });
 
-  test("leaves a Bloom's core as a Bountiful Core, bursting 0.4 seconds on, under Golden Chalice's Bounty", () => {
+  test.each<[string, number, DendroCoreKind, number]>([
+    ["a Bountiful Core, bursting 0.4 seconds on, under Golden Chalice's Bounty", 30, DendroCoreKind.Bountiful, 0.4],
+    [
+      "a Bloom core once the Golden Chalice's Bounty has run out",
+      0,
+      DendroCoreKind.Bloom,
+      DENDRO_CORE_DROP_SECONDS + DENDRO_CORE_LIFETIME_SECONDS,
+    ],
+  ])("leaves a Bloom's core as %s", (_title, bountySecondsRemaining, coreKind, secondsRemaining) => {
     expect.hasAssertions();
 
     const kitEffectState: KitEffectState = {
@@ -85,7 +83,7 @@ describe(addDendroCores, () => {
           characterId: TRAVELER_CHARACTER_ID,
           id: GOLDEN_CHALICE_BOUNTY_STATUS_ID,
           kind: "status",
-          secondsRemaining: 30,
+          secondsRemaining: bountySecondsRemaining,
         },
       ],
     };
@@ -94,38 +92,11 @@ describe(addDendroCores, () => {
     expect(kitEffectState.effects.filter(({ kind }) => kind === "dendroCore")).toStrictEqual([
       {
         characterId: TRAVELER_CHARACTER_ID,
-        coreKind: DendroCoreKind.Bountiful,
+        coreKind,
         kind: "dendroCore",
         position: dropPosition,
         reactionType: TransformativeReactionType.Bloom,
-        secondsRemaining: 0.4,
-      },
-    ]);
-  });
-
-  test("leaves a Bloom's core as a Bloom core once the Golden Chalice's Bounty has run out", () => {
-    expect.hasAssertions();
-
-    const kitEffectState: KitEffectState = {
-      effects: [
-        {
-          characterId: TRAVELER_CHARACTER_ID,
-          id: GOLDEN_CHALICE_BOUNTY_STATUS_ID,
-          kind: "status",
-          secondsRemaining: 0,
-        },
-      ],
-    };
-    addDendroCores(kitEffectState, enemy, combatant, [bloom], () => 0.25);
-
-    expect(kitEffectState.effects.filter(({ kind }) => kind === "dendroCore")).toStrictEqual([
-      {
-        characterId: TRAVELER_CHARACTER_ID,
-        coreKind: DendroCoreKind.Bloom,
-        kind: "dendroCore",
-        position: dropPosition,
-        reactionType: TransformativeReactionType.Bloom,
-        secondsRemaining: DENDRO_CORE_DROP_SECONDS + DENDRO_CORE_LIFETIME_SECONDS,
+        secondsRemaining,
       },
     ]);
   });

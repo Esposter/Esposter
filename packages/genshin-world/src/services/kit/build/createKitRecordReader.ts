@@ -34,7 +34,6 @@ const readList = <T>(bag: string, bagValueMap: Record<string, T | T[]> | undefin
   if (!Array.isArray(value)) throw new InvalidOperationError(Operation.Read, `${bag}.${name}`, "is not a list");
   return value;
 };
-
 // A dash or a jump of a stance holding a resource: it is refused short of its drain, and spends the drain as it starts,
 // Which ends the stance once the resource is spent to none
 const drainStanceResource = (
@@ -58,7 +57,6 @@ const drainStanceResource = (
     actionBehaviour?.onStart?.(context, target);
   },
 });
-
 // A kit's record as its behaviour reads it, over the kit its slots built: each value of a bag by its name, resolved as
 // The slots are, failing on a name the bag does not hold or holds in the other shape
 export const createKitRecordReader = (

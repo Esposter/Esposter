@@ -37,13 +37,11 @@ const getScalingStat = (attribute: Attribute, { attributes }: Combatant): number
   const field = ScalingAttributeFieldMap[attribute];
   return field === undefined ? attributes.attributeTotalMap[attribute] : attributes[field];
 };
-
 // A hit's stat other than ATK, where its multiplier is a share of one that is no Lunar hit's
 const getAdditiveScalingAttribute = ({
   lunarReactionType,
   scalingAttribute,
 }: UndefinedOnPartial<Partial<KitHitRecord>>) => (lunarReactionType === undefined ? scalingAttribute : undefined);
-
 // Resolves the values of a kit's record into its kit's, given the character's multipliers and the level each of its
 // Talents plays at: a parameter read off its talent's table at that level, a count of frames divided into seconds, a
 // Targeting zone as its area, and a hit scaling with a stat other than ATK as that share of the stat, its talent

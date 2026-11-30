@@ -1,11 +1,9 @@
 import type { Reaction } from "#src/models/combat/Reaction";
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import {
   CRYSTALLIZE_EXCESS_SHARD_SECONDS,
@@ -15,10 +13,10 @@ import {
 } from "#src/services/combat/shield/constants";
 import { getCrystallizeShieldHealth } from "#src/services/combat/shield/getCrystallizeShieldHealth";
 import { ENEMY_CAPSULE_RADIUS, ENEMY_DROP_OFFSET } from "#src/services/enemy/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { addCrystallizeShards } from "#src/services/kit/addCrystallizeShards";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
+import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
 
@@ -27,16 +25,8 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(addCrystallizeShards, () => {
   const LEVEL = 90;
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: LEVEL,
-  };
-  const enemy = createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x: 3, z: 4 } }, "");
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: LEVEL });
+  const enemy = createKitEnemy(enemyTables, { x: 3, z: 4 });
   const hydroCrystallize: Reaction = { element: Element.Hydro, reactionType: ReactionType.Crystallize };
 
   test("drops a shard of a Crystallize's element half a metre out from the enemy's edge, holding its shield", () => {

@@ -16,12 +16,12 @@ import {
 } from "#src/services/combat/dendroCore/constants";
 import { getEnemyDropPoint } from "#src/services/enemy/getEnemyDropPoint";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
+import { capExcessKitEffects } from "#src/services/kit/effects/capExcessKitEffects";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { GOLDEN_CHALICE_BOUNTY_STATUS_ID } from "#src/services/party/constants";
 
 const checkIsBloomCore = (effect: KitEffect): effect is KitDendroCore =>
   effect.kind === "dendroCore" && effect.reactionType === TransformativeReactionType.Bloom;
-
 // The Dendro Cores the Blooms a combatant triggered on an enemy leave, added to the team's effects: each drops out from
 // The enemy's edge, stands half a second on and bursts as Bloom six seconds after that, priced from the combatant. A
 // Lunar-Bloom leaves the same core, whose burst is a Bloom's and no Lunar damage. A combatant under Golden Chalice's
@@ -45,9 +45,6 @@ export const addDendroCores = (
       reactionType: TransformativeReactionType.Bloom,
       secondsRemaining: isBountiful ? BOUNTIFUL_CORE_SECONDS : DENDRO_CORE_DROP_SECONDS + DENDRO_CORE_LIFETIME_SECONDS,
     });
-    for (const core of kitEffectState.effects
-      .filter((effect) => checkIsBloomCore(effect))
-      .slice(0, -MAX_DENDRO_CORE_COUNT))
-      core.secondsRemaining = Math.min(core.secondsRemaining, DENDRO_CORE_DROP_SECONDS);
+    capExcessKitEffects(kitEffectState.effects, checkIsBloomCore, MAX_DENDRO_CORE_COUNT, DENDRO_CORE_DROP_SECONDS);
   }
 };

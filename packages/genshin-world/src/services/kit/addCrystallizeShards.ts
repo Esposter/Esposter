@@ -16,10 +16,10 @@ import {
 import { getCrystallizeShieldHealth } from "#src/services/combat/shield/getCrystallizeShieldHealth";
 import { getEnemyDropPoint } from "#src/services/enemy/getEnemyDropPoint";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
+import { capExcessKitEffects } from "#src/services/kit/effects/capExcessKitEffects";
 
 const checkIsKitCrystallizeShard = (effect: KitEffect): effect is KitCrystallizeShard =>
   effect.kind === "crystallizeShard";
-
 // The Crystallize shards the reactions a combatant triggered on an enemy drop, added to the team's effects: each
 // Crystallize drops one half a metre out from the enemy's edge at a bearing drawn from the world's random source,
 // Holding the shield of its element the combatant's level and Elemental Mastery price. Every shard past the newest
@@ -44,9 +44,11 @@ export const addCrystallizeShards = (
       position: getEnemyDropPoint(position, random),
       secondsRemaining: CRYSTALLIZE_SHARD_DROP_SECONDS + CRYSTALLIZE_SHARD_SECONDS,
     });
-    for (const shard of kitEffectState.effects
-      .filter((effect) => checkIsKitCrystallizeShard(effect))
-      .slice(0, -CRYSTALLIZE_SHARD_LIMIT))
-      shard.secondsRemaining = Math.min(shard.secondsRemaining, CRYSTALLIZE_EXCESS_SHARD_SECONDS);
+    capExcessKitEffects(
+      kitEffectState.effects,
+      checkIsKitCrystallizeShard,
+      CRYSTALLIZE_SHARD_LIMIT,
+      CRYSTALLIZE_EXCESS_SHARD_SECONDS,
+    );
   }
 };

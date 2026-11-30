@@ -14,10 +14,11 @@ import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { getTransformativeDamage } from "#src/services/combat/damage/getTransformativeDamage";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { STURDY_HEALTH } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createSturdyEnemy } from "#src/services/kit/createSturdyEnemy.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeElementalTicks } from "#src/services/kit/strikeElementalTicks";
 import { describe, expect, test, vi } from "vitest";
@@ -27,7 +28,6 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(strikeElementalTicks, () => {
   const LEVEL = 90;
-  const STURDY_HEALTH = 1e9;
   const ELECTRO_CHARGED_TICK: Reaction = {
     element: Element.Electro,
     reactionType: TransformativeReactionType.ElectroCharged,
@@ -54,12 +54,6 @@ describe(strikeElementalTicks, () => {
     kind.elementResistances[Element.Electro],
   );
 
-  const createSturdyEnemy = (x: number): Enemy => ({
-    ...createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x, z: 0 } }, ""),
-    health: STURDY_HEALTH,
-    maxHealth: STURDY_HEALTH,
-  });
-
   const createContext = (enemies: Enemy[]): KitContext =>
     createKitTestContext(combatant, {
       enemyMap: new Map(enemies.map((enemy, index) => [String(index), enemy])),
@@ -69,8 +63,8 @@ describe(strikeElementalTicks, () => {
   test("deals an Electro-Charged tick from the combatant that charged the enemy, arcing it to a Wet enemy beside it", () => {
     expect.hasAssertions();
 
-    const charged = createSturdyEnemy(0);
-    const wet = createSturdyEnemy(2);
+    const charged = createSturdyEnemy(enemyTables, 0);
+    const wet = createSturdyEnemy(enemyTables, 2);
     charged.electroChargedCombatant = combatant;
     charged.elementalReactions.push(ELECTRO_CHARGED_TICK);
     applyElement(wet.elementalState, Element.Hydro, 1, { auraDecayRateScale: 1 });
@@ -85,8 +79,8 @@ describe(strikeElementalTicks, () => {
   test("a reaction a tick triggers is recorded for the world, with the enemy it landed on", () => {
     expect.hasAssertions();
 
-    const burning = createSturdyEnemy(0);
-    const wet = createSturdyEnemy(1);
+    const burning = createSturdyEnemy(enemyTables, 0);
+    const wet = createSturdyEnemy(enemyTables, 1);
     burning.burningCombatant = combatant;
     burning.elementalReactions.push(BURNING_TICK);
     applyElement(wet.elementalState, Element.Hydro, 1, { auraDecayRateScale: 1 });
@@ -100,9 +94,9 @@ describe(strikeElementalTicks, () => {
   test("deals a Burning tick from the combatant that lit it, its Pyro reaching an enemy within a metre and no farther", () => {
     expect.hasAssertions();
 
-    const burning = createSturdyEnemy(0);
-    const near = createSturdyEnemy(1.4);
-    const far = createSturdyEnemy(1.5);
+    const burning = createSturdyEnemy(enemyTables, 0);
+    const near = createSturdyEnemy(enemyTables, 1.4);
+    const far = createSturdyEnemy(enemyTables, 1.5);
     const burningDamage = getTransformativeDamage(
       TransformativeReactionType.Burning,
       LEVEL,
@@ -125,7 +119,7 @@ describe(strikeElementalTicks, () => {
 
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const kitCombatant: Combatant = { ...combatant, kit: { ...TRAVELER_KIT, onKitEvent } };
-    const burning = createSturdyEnemy(0);
+    const burning = createSturdyEnemy(enemyTables, 0);
     burning.health = 1;
     burning.burningCombatant = kitCombatant;
     burning.elementalReactions.push(BURNING_TICK);
@@ -146,7 +140,7 @@ describe(strikeElementalTicks, () => {
       ...combatant,
       kit: { ...TRAVELER_KIT, getPartyReactionBonus: () => ({ damageBonus: 0.4 }) },
     };
-    const burning = createSturdyEnemy(0);
+    const burning = createSturdyEnemy(enemyTables, 0);
     burning.burningCombatant = creator;
     burning.elementalReactions.push(BURNING_TICK);
 
@@ -169,7 +163,7 @@ describe(strikeElementalTicks, () => {
   ])("deals nothing for %s no combatant owns, emptying the queue", (_description, tick) => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy(0);
+    const enemy = createSturdyEnemy(enemyTables, 0);
     enemy.elementalReactions.push(tick);
 
     strikeElementalTicks(createContext([enemy]));

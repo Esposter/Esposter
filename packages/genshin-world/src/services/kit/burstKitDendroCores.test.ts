@@ -14,12 +14,14 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { getTransformativeDamage } from "#src/services/combat/damage/getTransformativeDamage";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { burstKitDendroCores } from "#src/services/kit/burstKitDendroCores";
 import { NILOU_CHARACTER_ID } from "#src/services/kit/characters/nilouKit";
+import { STURDY_HEALTH } from "#src/services/kit/constants.test";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createSturdyEnemy } from "#src/services/kit/createSturdyEnemy.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -42,26 +44,11 @@ const getDamage = ({ health, maxHealth }: Enemy): number => maxHealth - health;
 
 describe(burstKitDendroCores, () => {
   const LEVEL = 90;
-  const STURDY_HEALTH = 1e9;
   const BENCHED_CHARACTER_ID = TRAVELER_CHARACTER_ID + 1;
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: LEVEL,
-  };
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: LEVEL });
   const dendroResistance = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId).elementResistances[
     Element.Dendro
   ];
-
-  const createSturdyEnemy = (x: number): Enemy => ({
-    ...createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x, z: 0 } }, ""),
-    health: STURDY_HEALTH,
-    maxHealth: STURDY_HEALTH,
-  });
 
   const createContext = (
     enemies: Enemy[],
@@ -82,8 +69,8 @@ describe(burstKitDendroCores, () => {
   test("bursts a Bloom's core on every enemy within 5 metres of its edge, and none past them", () => {
     expect.hasAssertions();
 
-    const near = createSturdyEnemy(5.4);
-    const far = createSturdyEnemy(5.5);
+    const near = createSturdyEnemy(enemyTables, 5.4);
+    const far = createSturdyEnemy(enemyTables, 5.5);
 
     burstKitDendroCores([createCore(TransformativeReactionType.Bloom)], createContext([near, far]));
 
@@ -97,9 +84,9 @@ describe(burstKitDendroCores, () => {
     expect.hasAssertions();
 
     // The farther reached enemy is listed first, so a reach that stops at its first enemy misses the nearer one
-    const near = createSturdyEnemy(6.8);
-    const inner = createSturdyEnemy(6);
-    const far = createSturdyEnemy(7);
+    const near = createSturdyEnemy(enemyTables, 6.8);
+    const inner = createSturdyEnemy(enemyTables, 6);
+    const far = createSturdyEnemy(enemyTables, 7);
 
     burstKitDendroCores(
       [{ ...createCore(TransformativeReactionType.Bloom), coreKind: DendroCoreKind.Bountiful }],
@@ -130,8 +117,8 @@ describe(burstKitDendroCores, () => {
     const party = createParty([TRAVELER_CHARACTER_ID, NILOU_CHARACTER_ID]);
     // Nilou's bonus, 9% for each 1,000 of Max HP above 30,000, as gcsim's asc.go gives it
     const ascension4Bonus = ((40_000 - 30_000) / 1000) * 0.09;
-    const bountifulEnemy = createSturdyEnemy(1);
-    const bloomEnemy = createSturdyEnemy(1);
+    const bountifulEnemy = createSturdyEnemy(enemyTables, 1);
+    const bloomEnemy = createSturdyEnemy(enemyTables, 1);
 
     burstKitDendroCores(
       [{ ...createCore(TransformativeReactionType.Bloom), coreKind: DendroCoreKind.Bountiful }],
@@ -159,7 +146,7 @@ describe(burstKitDendroCores, () => {
   ])("bursts a Bloom's core on nothing while its character %s", (_description, characterId, changeParty) => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy(1);
+    const enemy = createSturdyEnemy(enemyTables, 1);
     const party = createParty([TRAVELER_CHARACTER_ID]);
     changeParty(party);
 
@@ -171,9 +158,9 @@ describe(burstKitDendroCores, () => {
   test("lands a Hyperbloom on the enemy nearest its core within 15 metres and each enemy within a metre of it", () => {
     expect.hasAssertions();
 
-    const nearest = createSturdyEnemy(10);
-    const beside = createSturdyEnemy(11);
-    const apart = createSturdyEnemy(13);
+    const nearest = createSturdyEnemy(enemyTables, 10);
+    const beside = createSturdyEnemy(enemyTables, 11);
+    const apart = createSturdyEnemy(enemyTables, 13);
     const hyperbloomDamage = getTransformativeDamage(TransformativeReactionType.Hyperbloom, LEVEL, 0, dendroResistance);
 
     burstKitDendroCores([createCore(TransformativeReactionType.Hyperbloom)], createContext([apart, beside, nearest]));
@@ -192,7 +179,7 @@ describe(burstKitDendroCores, () => {
       const traveler: Combatant = { ...combatant, kit: { ...TRAVELER_KIT, getPartyReactionBonus } };
       const context = createKitTestContext(traveler, {
         characterIdCombatantMap: new Map([[TRAVELER_CHARACTER_ID, traveler]]),
-        enemyMap: new Map([["0", createSturdyEnemy(1)]]),
+        enemyMap: new Map([["0", createSturdyEnemy(enemyTables, 1)]]),
         enemyTables,
         party: createParty([TRAVELER_CHARACTER_ID]),
       });
