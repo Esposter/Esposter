@@ -102,8 +102,8 @@ const findLastSummon = (effects: KitEffect[]): KitSummon | undefined =>
   effects.findLast((effect): effect is KitSummon => effect.kind === "summon");
 
 // Constellation 4's plunging attack bonus, read off the active member's buffed attributes as its hits are priced. The
-// Solar Isotoma is cast from the origin and stands from its spawn, 0.42 seconds in, and gcsim checks its field every
-// 0.3 seconds from that hitmark
+// Solar Isotoma is cast from the origin and stands from its spawn, 0.42 seconds in, and gcsim checks its field
+// Every 0.3 seconds from that hitmark
 // The Albedo who casts the field, and the member on the field, which is that Albedo too unless a teammate is given
 const createConstellation4Fixture = (constellationCount = 4, teammate?: Combatant) => {
   const combatant = createAlbedoCombatant(0, constellationCount);
@@ -411,16 +411,14 @@ describe(createAlbedoKitBehaviour, () => {
     hold(0, 1);
     expect(getPlungingBonus()).toBe(0);
   });
-});
 
-describe("calcite Might", () => {
-  test("a passive takes effect at its ascension phase", () => {
+  test("the Ascension 1 passive, Calcite Might, takes effect at its ascension phase", () => {
     expect.hasAssertions();
 
     expect(getBlossomDamageBonus(1)).toBe(0.25);
   });
 
-  test("a passive does not take effect below its ascension phase", () => {
+  test("the Ascension 1 passive, Calcite Might, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
 
     expect(getBlossomDamageBonus(0)).toBe(0);

@@ -1,11 +1,12 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
+import { addCryoStacks } from "#src/services/kit/characters/aloy/addCryoStacks";
+import { ASCENSION_4_MAX_STACKS } from "#src/services/kit/characters/aloy/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -18,10 +19,10 @@ import { spendKitResource } from "#src/services/kit/effects/spendKitResource";
 // The coil stacks a Chillwater Bomblet adds, and the stacks at which Rushing Ice takes them and infuses Aloy's attacks.
 // Provisional: gcsim gives the coils no end while Aloy is on the field, so they are a resource Rushing Ice spends
 const COIL_RUSHING_ICE_STACKS = 4;
-const COIL_RESOURCE_ID = "aloy-coil";
+export const COIL_RESOURCE_ID = "aloy-coil";
 // The Chillwater Bomblets Freeze Bomb releases, each a hit after its own, as the wiki's Gameplay Notes give them
 const CHILLWATER_BOMBLET_COUNT = 6;
-const RUSHING_ICE_STATUS_ID = "aloy-rushing-ice";
+export const RUSHING_ICE_STATUS_ID = "aloy-rushing-ice";
 // Measured: gcsim v2.47.2 (MIT) aloy/asc.go, Ascension 1: while Rushing Ice holds, Aloy's ATK rises by 16% and each
 // Nearby party member's by 8%, for its seconds
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/aloy/asc.go
@@ -34,27 +35,8 @@ const ASCENSION_1_SELF_SOURCE = "aloy-ascension-1-self";
 // Each second, up to 35% at the tenth, as gcsim's stacks do
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/aloy/asc.go
 const ASCENSION_4 = 4;
-const ASCENSION_4_CRYO_SHARE_PER_STACK = 0.035;
-const ASCENSION_4_MAX_STACKS = 10;
-const ASCENSION_4_SOURCE = "aloy-ascension-4";
 
 export const ALOY_CHARACTER_ID = 10_000_062;
-
-// Aloy's Cryo DMG Bonus at a count of Ascension 4 stacks, as one buff restarted with each stack, so it ends with
-// Rushing Ice
-const addCryoStacks = (
-  kitEffectState: KitEffectState,
-  characterId: number,
-  stacks: number,
-  secondsRemaining: number,
-): void => {
-  buffKitMember(kitEffectState, characterId, {
-    amount: Math.min(stacks, ASCENSION_4_MAX_STACKS) * ASCENSION_4_CRYO_SHARE_PER_STACK,
-    attribute: Attribute.CryoDamageBonus,
-    secondsRemaining,
-    source: ASCENSION_4_SOURCE,
-  });
-};
 
 // Aloy's behaviour: each of Freeze Bomb's six Chillwater Bomblets adds a coil stack as it strikes, and four coil stacks
 // Give Cryo infusion for the table's seconds of Rushing Ice. From Ascension 1, Rushing Ice raises the ATK of the

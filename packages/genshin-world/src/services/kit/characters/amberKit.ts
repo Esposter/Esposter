@@ -1,10 +1,10 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { addEveryArrowCriticalRate } from "#src/services/kit/characters/amber/addEveryArrowCriticalRate";
+import { widenFieryRainArrows } from "#src/services/kit/characters/amber/widenFieryRainArrows";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -16,8 +16,6 @@ import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 // V2.47.2 (MIT) amber/burst.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/amber/burst.go
 const EVERY_ARROW_FINDS_ITS_TARGET_ASCENSION = 1;
-const EVERY_ARROW_FINDS_ITS_TARGET_CRITICAL_RATE = 0.1;
-const EVERY_ARROW_FINDS_ITS_TARGET_RADIUS_SHARE = 0.3;
 // Constellation 4, It's Not Just Any Doll: Explosive Puppet's cooldown is cut by 20% and it gains a charge
 const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_SKILL_COOLDOWN_MULTIPLIER = 0.8;
@@ -29,29 +27,6 @@ const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_SHARE = 0.15;
 const CONSTELLATION_6_SECONDS = 10;
 const FIERY_RAIN_SOURCE = "amber-fiery-rain";
-
-// Ascension 1's CRIT Rate on Fiery Rain, priced by the combatant that cast it
-const addEveryArrowCriticalRate = (combatant: Combatant): Combatant => {
-  const { attributeTotalMap } = combatant.attributes;
-  return {
-    ...combatant,
-    attributes: {
-      ...combatant.attributes,
-      attributeTotalMap: {
-        ...attributeTotalMap,
-        [Attribute.CriticalRate]:
-          attributeTotalMap[Attribute.CriticalRate] + EVERY_ARROW_FINDS_ITS_TARGET_CRITICAL_RATE,
-      },
-    },
-  };
-};
-
-// Ascension 1's arrows are the base arrows with each radius widened, as gcsim scales the burst's radius at Ascension 1
-const widenFieryRainArrows = (arrows: KitHit[]): KitHit[] =>
-  arrows.map((arrow) => ({
-    ...arrow,
-    hitArea: { ...arrow.hitArea, radius: arrow.hitArea.radius * (1 + EVERY_ARROW_FINDS_ITS_TARGET_RADIUS_SHARE) },
-  }));
 
 export const AMBER_CHARACTER_ID = 10_000_021;
 

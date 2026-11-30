@@ -10,12 +10,18 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { ALHAITHAM_CHARACTER_ID, createAlhaithamKitBehaviour } from "#src/services/kit/characters/alhaithamKit";
+import { MIRROR_STATUS_ID } from "#src/services/kit/characters/alhaitham/constants";
+import {
+  ALHAITHAM_CHARACTER_ID,
+  createAlhaithamKitBehaviour,
+  MIRROR_REGEN_TASK_ID,
+} from "#src/services/kit/characters/alhaithamKit";
 import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -31,7 +37,7 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 // The Mirrors a character holds, as the status the kit keeps them in
 const readMirrors = (kitEffectState: KitEffectState): number =>
   kitEffectState.effects.find(
-    (effect): effect is KitStatus => effect.kind === "status" && effect.id === "alhaitham-mirrors",
+    (effect): effect is KitStatus => effect.kind === "status" && effect.id === MIRROR_STATUS_ID,
   )?.stacks ?? 0;
 
 // The first hit of the summon the burst casts, which its strikes are dealt by, as the combatant stands
@@ -127,7 +133,7 @@ describe(createAlhaithamKitBehaviour, () => {
       after: readMirrors(kitEffectState),
       before,
       infusions: kitEffectState.effects.filter((effect) => effect.kind === "infusion").map(({ element }) => element),
-    }).toStrictEqual({ after: 2, before: 0, infusions: ["Grass"] });
+    }).toStrictEqual({ after: 2, before: 0, infusions: [Element.Dendro] });
   });
 
   test("the hold is taken from half a second, and it strikes at 28 frames", () => {
@@ -215,7 +221,7 @@ describe(createAlhaithamKitBehaviour, () => {
       mirrorsAfterBurst: readMirrors(kitEffectState),
       mirrorsBeforeBurst,
       regenFrames: kitEffectState.effects
-        .filter((effect): effect is KitField => effect.kind === "field" && effect.id === "alhaitham-mirror-regen")
+        .filter((effect): effect is KitField => effect.kind === "field" && effect.id === MIRROR_REGEN_TASK_ID)
         .map(({ nextTickSeconds }) => Math.round(nextTickSeconds * 60)),
     }).toStrictEqual({ burstHits: 8, mirrorsAfterBurst: 0, mirrorsBeforeBurst: 2, regenFrames: [184] });
   });

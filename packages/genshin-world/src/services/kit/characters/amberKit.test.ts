@@ -9,7 +9,7 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { AMBER_CHARACTER_ID } from "#src/services/kit/characters/amberKit";
+import { AMBER_CHARACTER_ID, createAmberKitBehaviour } from "#src/services/kit/characters/amberKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -46,7 +46,7 @@ const fireAimedShot = (combatant: Combatant, context: KitContext, opponents: num
     hit.onStrike?.(context, { body: context.body, combatant, hit }, enemy);
 };
 
-describe("amber kit", () => {
+describe(createAmberKitBehaviour, () => {
   const OTHER_CHARACTER_ID = 10_000_999;
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {

@@ -1,13 +1,14 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
-import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { addFatalReckoningStack } from "#src/services/kit/characters/albedo/addFatalReckoningStack";
+import { SOLAR_ISOTOMA_ID } from "#src/services/kit/characters/albedo/constants";
+import { consumeFatalReckoningBonus } from "#src/services/kit/characters/albedo/consumeFatalReckoningBonus";
+import { findStandingSolarIsotoma } from "#src/services/kit/characters/albedo/findStandingSolarIsotoma";
+import { withFatalReckoningBonus } from "#src/services/kit/characters/albedo/withFatalReckoningBonus";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -16,10 +17,6 @@ import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
-import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
-import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
-import { findStandingKitSummon } from "#src/services/kit/effects/findStandingKitSummon";
-import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { computeGroundDistance } from "genshin-engine";
@@ -27,7 +24,6 @@ import { computeGroundDistance } from "genshin-engine";
 // Measured: gcsim v2.47.2 (MIT) albedo/skill.go, Abiogenesis: Solar Isotoma's field set 3 metres ahead of the body with
 // A Radius of 10, and each Transient Blossom set off by a hit on an enemy inside it once every 2 seconds
 // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/albedo/skill.go`
-const SOLAR_ISOTOMA_ID = "albedo-solar-isotoma";
 const TRANSIENT_BLOSSOM_COOLDOWN_STATUS_ID = "albedo-transient-blossom-cooldown";
 // Calcite Might, as the dump's Albedo_PermanentSkill_1 row and gcsim v2.47.2 (MIT) albedo/asc.go give it: from
 // Ascension 1, a Transient Blossom deals 25% more DMG to an enemy under half its HP
@@ -74,49 +70,8 @@ const FLOWER_OF_EDEN_SOURCE = "albedo-flower-of-eden";
 // DEF to each Fatal Blossom as flat damage
 // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/albedo/cons.go`
 const ALBEDO_CONSTELLATION_2 = 2;
-const FATAL_RECKONING_DEFENSE_SHARE = 0.3;
-const FATAL_RECKONING_MAX_STACKS = 4;
-const FATAL_RECKONING_SECONDS = 30;
-const FATAL_RECKONING_STATUS_ID = "albedo-fatal-reckoning";
 
 export const ALBEDO_CHARACTER_ID = 10_000_038;
-
-// Each Transient Blossom adds a stack of Fatal Reckoning, up to four, and refreshes the thirty seconds it lasts
-const addFatalReckoningStack = (kitEffectState: KitEffectState, combatant: Combatant): void => {
-  const { characterId } = combatant;
-  const stacks = checkIsKitStatusActive(kitEffectState.effects, characterId, FATAL_RECKONING_STATUS_ID)
-    ? (findKitStatus(kitEffectState.effects, characterId, FATAL_RECKONING_STATUS_ID)?.stacks ?? 0)
-    : 0;
-  addKitStatus(kitEffectState, characterId, {
-    id: FATAL_RECKONING_STATUS_ID,
-    secondsRemaining: FATAL_RECKONING_SECONDS,
-    stacks: Math.min(FATAL_RECKONING_MAX_STACKS, stacks + 1),
-  });
-};
-
-// A copy of a Fatal Blossom that Tectonic Tide adds the flat damage of its Fatal Reckoning stacks to, on top of the
-// Bonus the hit already has
-const withFatalReckoningBonus = (hit: KitHit, bonus: number): KitHit => ({
-  ...hit,
-  additiveBaseDamageBonus: (combatant) => (hit.additiveBaseDamageBonus?.(combatant) ?? 0) + bonus,
-});
-
-// Tectonic Tide consumes every stack of Fatal Reckoning.
-// It returns the flat damage they add to each Fatal Blossom, priced by Albedo's DEF with the buffs on her.
-const consumeFatalReckoningBonus = (context: KitContext): number => {
-  const { activeCombatant: combatant, characterIdCombatantMap, kitEffectState, party } = context;
-  const { characterId } = combatant;
-  if (
-    combatant.constellationCount < ALBEDO_CONSTELLATION_2 ||
-    !checkIsKitStatusActive(kitEffectState.effects, characterId, FATAL_RECKONING_STATUS_ID)
-  )
-    return 0;
-  const status = findKitStatus(kitEffectState.effects, characterId, FATAL_RECKONING_STATUS_ID);
-  const stacks = status?.stacks ?? 0;
-  if (status) status.stacks = 0;
-  const { defense } = getBuffedCombatant(combatant, kitEffectState.effects, party, characterIdCombatantMap).attributes;
-  return stacks * FATAL_RECKONING_DEFENSE_SHARE * defense;
-};
 
 // Albedo's behaviour: Abiogenesis: Solar Isotoma casts the Solar Isotoma 3 metres ahead as the press starts.
 // It is a summon that spawns as its hit lands, and ends the one standing.
@@ -150,14 +105,14 @@ export const createAlbedoKitBehaviour = ({
     burst: {
       onStart: (context) => {
         const { activeCombatant: combatant, kitEffectState, party } = context;
-        const fatalReckoningBonus = consumeFatalReckoningBonus(context);
+        const fatalReckoningBonus =
+          combatant.constellationCount < ALBEDO_CONSTELLATION_2 ? 0 : consumeFatalReckoningBonus(context);
         const blossoms =
           fatalReckoningBonus === 0
             ? fatalBlossoms
             : fatalBlossoms.map((hit) => withFatalReckoningBonus(hit, fatalReckoningBonus));
-        const solarIsotoma = findStandingKitSummon(kitEffectState.effects, SOLAR_ISOTOMA_ID, combatant.characterId);
-        // A field whose seconds have run out casts no blossoms, though the step has not dropped it yet
-        if (solarIsotoma && solarIsotoma.secondsRemaining > 0)
+        const solarIsotoma = findStandingSolarIsotoma(kitEffectState.effects, combatant.characterId);
+        if (solarIsotoma)
           castKitSummon(kitEffectState, solarIsotoma.body, solarIsotoma.combatant, blossoms, {
             attackTag: AttackTag.ElementalBurst,
           });
@@ -182,9 +137,8 @@ export const createAlbedoKitBehaviour = ({
       if (event.kind !== KitEventKind.DamageTaken) return;
       const { characterId } = combatant;
       const { effects } = kitEffectState;
-      const solarIsotoma = findStandingKitSummon(effects, SOLAR_ISOTOMA_ID, characterId);
-      // A field whose seconds have run out lands nothing, though the step has not dropped it yet
-      if (!solarIsotoma || solarIsotoma.secondsRemaining <= 0) return;
+      const solarIsotoma = findStandingSolarIsotoma(effects, characterId);
+      if (!solarIsotoma) return;
       const { position } = event.enemy;
       if (
         computeGroundDistance(position, solarIsotoma.body.position) > solarIsotomaRadius ||
@@ -218,9 +172,8 @@ export const createAlbedoKitBehaviour = ({
         )
       )
         return;
-      const solarIsotoma = findStandingKitSummon(kitEffectState.effects, SOLAR_ISOTOMA_ID, combatant.characterId);
-      // A field whose seconds have run out raises nothing, though the step has not dropped it yet
-      if (!solarIsotoma || solarIsotoma.secondsRemaining <= 0) return;
+      const solarIsotoma = findStandingSolarIsotoma(kitEffectState.effects, combatant.characterId);
+      if (!solarIsotoma) return;
       const field = { centre: solarIsotoma.body.position, radius: solarIsotomaRadius };
       if (!checkIsInKitField(field, body.position)) return;
       buffKitMember(kitEffectState, activeCombatant.characterId, {

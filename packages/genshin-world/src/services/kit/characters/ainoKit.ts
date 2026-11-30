@@ -55,8 +55,8 @@ const CONSTELLATION_2_RADIUS = 1.5;
 // The field Precision Hydronic Cooler casts, which Constellation 2 reads for as long as it stands
 const BURST_FIELD_ID = "aino-precision-hydronic-cooler";
 // Constellation 6, The Burden of Creative Genius: for fifteen seconds after her burst, the reactions the active member
-// Makes Deal 15% more DMG, and 20% more at Ascendant Gleam, as the dump's paramList 0.15, 0.2 and 15 give and gcsim's
-// `aino/cons.go` does
+// Makes Deal 15% more DMG, and 20% more at Ascendant Gleam, as the dump's paramList 0.15, 0.2 and 15 give and
+// Gcsim's `aino/cons.go` does
 const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_DAMAGE_BONUS = 0.15;
 const CONSTELLATION_6_ASCENDANT_GLEAM_DAMAGE_BONUS = 0.2;

@@ -118,10 +118,11 @@ describe(createArlecchinoKitBehaviour, () => {
   test("the utility passive, The Balemoon Alone May Know, holds from ascension 0, having no phase to reach", () => {
     expect.hasAssertions();
     const combatant = createArlecchinoCombatant(0);
-    const { party } = createKitTestContext(combatant);
 
     expect(
-      getBuffedCombatant(combatant, [], party, new Map()).attributes.attributeTotalMap[Attribute.PyroDamageBonus],
+      getBuffedCombatant(combatant, [], createKitTestContext(combatant).party, new Map()).attributes.attributeTotalMap[
+        Attribute.PyroDamageBonus
+      ],
     ).toBe(0.4);
   });
 

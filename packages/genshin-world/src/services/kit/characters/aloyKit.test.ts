@@ -10,11 +10,16 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { ALOY_CHARACTER_ID, createAloyKitBehaviour } from "#src/services/kit/characters/aloyKit";
+import {
+  ALOY_CHARACTER_ID,
+  COIL_RESOURCE_ID,
+  createAloyKitBehaviour,
+  RUSHING_ICE_STATUS_ID,
+} from "#src/services/kit/characters/aloyKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
-import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
+import { getBuffedAttributeTotal } from "#src/services/kit/getBuffedAttributeTotal.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
@@ -80,7 +85,7 @@ describe(createAloyKitBehaviour, () => {
     expect(kitEffectState.effects).toStrictEqual([
       {
         characterId: ALOY_CHARACTER_ID,
-        id: "aloy-coil",
+        id: COIL_RESOURCE_ID,
         kind: "status",
         secondsRemaining: Number.POSITIVE_INFINITY,
         stacks: 3,
@@ -89,7 +94,7 @@ describe(createAloyKitBehaviour, () => {
     strike();
     expect(kitEffectState.effects).toStrictEqual([
       { characterId: ALOY_CHARACTER_ID, element: Element.Cryo, kind: "infusion", secondsRemaining: 10 },
-      { characterId: ALOY_CHARACTER_ID, id: "aloy-rushing-ice", kind: "status", secondsRemaining: 10 },
+      { characterId: ALOY_CHARACTER_ID, id: RUSHING_ICE_STATUS_ID, kind: "status", secondsRemaining: 10 },
     ]);
     const effectsInRushingIce = [...kitEffectState.effects];
     strike();
@@ -106,26 +111,19 @@ describe(createAloyKitBehaviour, () => {
       bomblet.onStrike?.(context, { body: kitBody, combatant, hit: bomblet }, enemy);
     return { combatant, context };
   };
-  const getBuffedAttributeTotal = (
-    combatant: Combatant,
-    { context }: ReturnType<typeof startRushingIce>,
-    attribute: Attribute,
-  ) =>
-    getBuffedCombatant(combatant, context.kitEffectState.effects, context.party, context.characterIdCombatantMap)
-      .attributes.attributeTotalMap[attribute];
 
   test("the Ascension 1 passive, which raises ATK while Rushing Ice holds, takes effect at its ascension phase", () => {
     expect.hasAssertions();
     const started = startRushingIce(1);
 
-    expect(getBuffedAttributeTotal(started.combatant, started, Attribute.AttackPercent)).toBe(0.16);
+    expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.AttackPercent)).toBe(0.16);
   });
 
   test("the Ascension 1 passive, which raises ATK while Rushing Ice holds, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
     const started = startRushingIce(0);
 
-    expect(getBuffedAttributeTotal(started.combatant, started, Attribute.AttackPercent)).toBe(0);
+    expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.AttackPercent)).toBe(0);
   });
 
   test("the Ascension 4 passive, which raises Cryo DMG Bonus a step each second of Rushing Ice, takes effect at its ascension phase", () => {
@@ -133,10 +131,10 @@ describe(createAloyKitBehaviour, () => {
     const started = startRushingIce(4);
     const { context } = started;
 
-    expect(getBuffedAttributeTotal(started.combatant, started, Attribute.CryoDamageBonus)).toBeCloseTo(0.035);
+    expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.CryoDamageBonus)).toBeCloseTo(0.035);
     stepKitEffects(9, context);
 
-    expect(getBuffedAttributeTotal(started.combatant, started, Attribute.CryoDamageBonus)).toBeCloseTo(0.35);
+    expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.CryoDamageBonus)).toBeCloseTo(0.35);
   });
 
   test("the Ascension 4 passive, which raises Cryo DMG Bonus a step each second of Rushing Ice, does not take effect below its ascension phase", () => {
@@ -144,6 +142,6 @@ describe(createAloyKitBehaviour, () => {
     const started = startRushingIce(3);
     stepKitEffects(9, started.context);
 
-    expect(getBuffedAttributeTotal(started.combatant, started, Attribute.CryoDamageBonus)).toBe(0);
+    expect(getBuffedAttributeTotal(started.combatant, started.context, Attribute.CryoDamageBonus)).toBe(0);
   });
 });

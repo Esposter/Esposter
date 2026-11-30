@@ -19,8 +19,8 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { AINO_CHARACTER_ID, createAinoKitBehaviour } from "#src/services/kit/characters/ainoKit";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
+import { getBuffedAttributeTotal } from "#src/services/kit/getBuffedAttributeTotal.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -312,32 +312,6 @@ describe(createAinoKitBehaviour, () => {
 
     expect([countBeforeCooldown, countWhileCoolingDown, countQueuedBalls()]).toStrictEqual([1, 0, 1]);
   });
-});
-
-// Aino's Elemental Mastery as the combatant is priced with the buffs on it from the effects the kit has left
-const getBuffedMastery = (combatant: Combatant, context: KitContext): number =>
-  getBuffedCombatant(combatant, context.kitEffectState.effects, context.party, context.characterIdCombatantMap)
-    .attributes.attributeTotalMap[Attribute.ElementalMastery];
-
-describe("constellation 1's Elemental Mastery", () => {
-  const MOONSIGN_CHARACTER_IDS = [1, 2];
-  // Aino and a teammate in the team, with the teammate on the field: the context her kit reads the teammate's hits in,
-  // And the zone her burst leaves standing, unless the test skips the burst
-  const createTeammateTeam = (constellationCount: number, { isBurstCast = true }: { isBurstCast?: boolean } = {}) => {
-    const aino = { ...createAinoCombatant(0), constellationCount };
-    const teammate = { ...aino, characterId: takeOne(MOONSIGN_CHARACTER_IDS) };
-    const kitEffectState: KitEffectState = { effects: [] };
-    const context = createKitTestContext(aino, {
-      characterIdCombatantMap: new Map<number, Combatant>([
-        [aino.characterId, aino],
-        [teammate.characterId, teammate],
-      ]),
-      kitEffectState,
-      party: createParty([AINO_CHARACTER_ID, teammate.characterId]),
-    });
-    if (isBurstCast) AINO_KIT.elementalBurst.onStart?.(context);
-    return { aino, context: { ...context, activeCombatant: teammate }, kitEffectState, teammate };
-  };
 
   test("aino gets 80 Elemental Mastery for 15 seconds after her skill, and none below Constellation 1", () => {
     expect.hasAssertions();
@@ -347,12 +321,12 @@ describe("constellation 1's Elemental Mastery", () => {
     const below = { ...combatant, constellationCount: 0 };
     const belowContext = createKitTestContext(below, { kitEffectState: { effects: [] } });
     AINO_KIT.onKitEvent?.({ characterId: AINO_CHARACTER_ID, kind: KitEventKind.SkillUsed }, belowContext, below);
-    expect(getBuffedMastery(below, belowContext)).toBe(base);
+    expect(getBuffedAttributeTotal(below, belowContext, Attribute.ElementalMastery)).toBe(base);
 
     AINO_KIT.onKitEvent?.({ characterId: AINO_CHARACTER_ID, kind: KitEventKind.SkillUsed }, context, combatant);
-    expect(getBuffedMastery(combatant, context)).toBe(base + 80);
+    expect(getBuffedAttributeTotal(combatant, context, Attribute.ElementalMastery)).toBe(base + 80);
     stepKitSeconds(context, 15);
-    expect(getBuffedMastery(combatant, context)).toBe(base);
+    expect(getBuffedAttributeTotal(combatant, context, Attribute.ElementalMastery)).toBe(base);
   });
 
   test("the member swapped in while Aino's status runs gets 80 Elemental Mastery, and keeps it to the status's end", () => {
@@ -360,7 +334,7 @@ describe("constellation 1's Elemental Mastery", () => {
     const { aino, context, teammate } = createTeammateTeam(1, { isBurstCast: false });
     const base = teammate.attributes.attributeTotalMap[Attribute.ElementalMastery];
     AINO_KIT.onKitEvent?.({ characterId: AINO_CHARACTER_ID, kind: KitEventKind.SkillUsed }, context, aino);
-    expect(getBuffedMastery(teammate, context)).toBe(base);
+    expect(getBuffedAttributeTotal(teammate, context, Attribute.ElementalMastery)).toBe(base);
 
     AINO_KIT.onKitEvent?.(
       {
@@ -371,9 +345,9 @@ describe("constellation 1's Elemental Mastery", () => {
       context,
       aino,
     );
-    expect(getBuffedMastery(teammate, context)).toBe(base + 80);
+    expect(getBuffedAttributeTotal(teammate, context, Attribute.ElementalMastery)).toBe(base + 80);
     stepKitSeconds(context, 15);
-    expect(getBuffedMastery(teammate, context)).toBe(base);
+    expect(getBuffedAttributeTotal(teammate, context, Attribute.ElementalMastery)).toBe(base);
   });
 
   test("a member swapped in after Aino's status runs out gets no Elemental Mastery", () => {
@@ -391,6 +365,6 @@ describe("constellation 1's Elemental Mastery", () => {
       context,
       aino,
     );
-    expect(getBuffedMastery(teammate, context)).toBe(base);
+    expect(getBuffedAttributeTotal(teammate, context, Attribute.ElementalMastery)).toBe(base);
   });
 });
