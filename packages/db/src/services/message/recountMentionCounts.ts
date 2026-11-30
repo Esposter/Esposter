@@ -26,7 +26,6 @@ export const recountMentionCounts = async (
     .from(usersToRoomsInMessage)
     .where(and(eq(usersToRoomsInMessage.roomId, roomId), getLiveRowWhere(usersToRoomsInMessage)));
   if (members.length === 0) return [];
-
   // A member counts a message only from the later of their join and their last read, so a message written before the
   // Earliest of those points for any member counts for no one, and is not read
   const since = members
@@ -53,12 +52,12 @@ export const recountMentionCounts = async (
           .map(({ userId }) => userId);
       }),
   );
-  const counts = new Map(members.map(({ userId }) => [userId, 0]));
-  for (const userId of reachedByMessage.flat()) counts.set(userId, (counts.get(userId) ?? 0) + 1);
+  const userIdCountMap = new Map(members.map(({ userId }) => [userId, 0]));
+  for (const userId of reachedByMessage.flat()) userIdCountMap.set(userId, (userIdCountMap.get(userId) ?? 0) + 1);
 
   const countUserIdsMap = new Map<number, string[]>();
   for (const { mentionCount, userId } of members) {
-    const count = counts.get(userId) ?? 0;
+    const count = userIdCountMap.get(userId) ?? 0;
     if (count !== mentionCount) countUserIdsMap.set(count, [...(countUserIdsMap.get(count) ?? []), userId]);
   }
   const writtenRows = await Promise.all(
