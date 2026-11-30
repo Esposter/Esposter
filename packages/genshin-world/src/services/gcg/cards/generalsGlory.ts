@@ -8,7 +8,6 @@ import { takeOne } from "@esposter/shared";
 const GENERALS_GLORY_DAMAGE = 1;
 const GENERALS_GLORY_USAGES = 2;
 const GENERALS_GLORY_GEO_CHARACTERS = 2;
-
 // General's Glory, a summon: at each End Phase it deals 1 Geo DMG, and with two Geo characters in the party, a
 // Crystallize shield goes to its side's active character, for 2 usages
 export const generalsGlory: GcgCardModule = {

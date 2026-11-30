@@ -4,7 +4,6 @@ import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { Element } from "#src/models/shared/Element";
 
 const FLOWFIRE_EDGE_USAGES = 3;
-
 // Flowfire Edge, which Blazing Axe Mitachurl's passive gives it at the battle's start: the Physical DMG the character
 // Deals is converted to Pyro, for three usages
 export const flowfireEdge: GcgCardModule = {

@@ -6,7 +6,6 @@ import { takeOne } from "@esposter/shared";
 
 const GAMBLERS_EARRINGS_OMNI_COUNT = 2;
 const GAMBLERS_EARRINGS_LIMIT = 3;
-
 // Gambler's Earrings, an artifact on a character: after an opposing character is defeated, if the character it is
 // Equipped to is the active one, two Omni dice are created, three times in a match. The card's counter keeps the count,
 // So the count lasts as long as the card is equipped

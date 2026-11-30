@@ -10,10 +10,13 @@ import { takeOne } from "@esposter/shared";
 export const reduceGcgReceivedDamage = (duel: GcgDuel, sideIndex: number, damage: GcgDamage): GcgDamage => {
   const side = takeOne(duel.sides, sideIndex);
   let value = damage.value;
-  for (const zoneCard of listGcgFieldCards(side, side.activeIndex))
+  for (const zoneCard of listGcgFieldCards(side, side.activeIndex)) {
+    // A hit of no DMG spends no usage, so the cards after the one that reduced it to zero are not asked
+    if (value <= 0) break;
     value =
       duel.cardModules
         .get(zoneCard.cardId)
         ?.modifyDamageReceived?.({ duel, sideIndex }, value, zoneCard, damage.damageType) ?? value;
+  }
   return { ...damage, value };
 };

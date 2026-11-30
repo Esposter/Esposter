@@ -1,58 +1,24 @@
-import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
-import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 
-import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { Element } from "#src/models/shared/Element";
+import { FRIED_EGG_ID, LOTUS_FLOWER_CRISP_ID } from "#src/services/gcg/cards/constants";
+import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { friedEgg } from "#src/services/gcg/cards/friedEgg";
-import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
-import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
 import { lotusFlowerCrisp } from "#src/services/gcg/cards/lotusFlowerCrisp";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
-const createSide = (sideCharacters: GcgCharacterState[]) => ({
-  activeIndex: 0,
-  cards: [],
-  characters: sideCharacters,
-  deckCardIds: [],
-  dice: [],
-  drawPile: [],
-  hand: [],
-  hasDeclaredEnd: false,
-  hasPrepared: true,
-  hasRolled: true,
-  isReplacementPending: false,
-  onstages: [],
-  summons: [],
-  supports: [],
-  usedCardIds: [],
-  usedSkillIds: [],
-});
-
-// A duel of two sides, the first with the given characters, the round in progress
-const createDuel = (characters: GcgCharacterState[]): GcgDuel => ({
-  actingSideIndex: 0,
-  cardModules: GcgCardIdModuleMap,
-  firstSideIndex: 0,
-  nextFirstSideIndex: 0,
-  outcome: undefined,
-  phase: GcgPhase.Action,
-  random: () => 0,
-  round: 1,
-  rule: { handCardLimit: 10 } as GcgDuel["rule"],
-  sides: [createSide(characters), createSide([])],
-  skillModules: GcgEffectNameSkillModuleMap,
-  winnerSideIndex: undefined,
-});
-
 describe("lotusFlowerCrisp", () => {
   test("the target takes 3 less DMG the next time, and eats no other food that round", () => {
     expect.hasAssertions();
     const duel = createDuel([
-      createGcgCharacterState({ character: { id: 1 } }),
-      createGcgCharacterState({ character: { id: 2 } }),
+      createSideState([
+        createGcgCharacterState({ character: { id: 1 } }),
+        createGcgCharacterState({ character: { id: 2 } }),
+      ]),
+      createSideState([]),
     ]);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
 
@@ -60,7 +26,7 @@ describe("lotusFlowerCrisp", () => {
     lotusFlowerCrisp.play?.(context, 1);
     const statuses = takeOne(takeOne(duel.sides, 0).characters, 1).statuses;
 
-    expect(statuses.map(({ cardId }) => cardId)).toStrictEqual([333_003]);
+    expect(statuses.map(({ cardId }) => cardId)).toStrictEqual([LOTUS_FLOWER_CRISP_ID]);
     expect(lotusFlowerCrisp.canPlay?.(context, 1)).toBe(false);
     expect(lotusFlowerCrisp.modifyDamageReceived?.(context, 5, takeOne(statuses, 0), Element.Pyro)).toBe(2);
     expect(takeOne(statuses, 0).usages).toBe(0);
@@ -71,8 +37,11 @@ describe("friedEgg", () => {
   test("a defeated character is revived to 1 HP and healed 1 HP, and holds the food for the round", () => {
     expect.hasAssertions();
     const duel = createDuel([
-      createGcgCharacterState({ character: { id: 1 } }),
-      createGcgCharacterState({ character: { id: 2 }, hp: 0 }),
+      createSideState([
+        createGcgCharacterState({ character: { id: 1 } }),
+        createGcgCharacterState({ character: { id: 2 }, hp: 0 }),
+      ]),
+      createSideState([]),
     ]);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
 
@@ -84,15 +53,18 @@ describe("friedEgg", () => {
       hp: takeOne(side.characters, 1).hp,
       statuses: takeOne(side.characters, 1).statuses.map(({ cardId }) => cardId),
       usedCardIds: side.usedCardIds,
-    }).toStrictEqual({ hp: 2, statuses: [333_009], usedCardIds: [333_009] });
+    }).toStrictEqual({ hp: 2, statuses: [FRIED_EGG_ID], usedCardIds: [FRIED_EGG_ID] });
   });
 
   test("only one character is revived a round, and a standing character cannot be the target", () => {
     expect.hasAssertions();
     const duel = createDuel([
-      createGcgCharacterState({ character: { id: 1 } }),
-      createGcgCharacterState({ character: { id: 2 }, hp: 0 }),
-      createGcgCharacterState({ character: { id: 3 }, hp: 0 }),
+      createSideState([
+        createGcgCharacterState({ character: { id: 1 } }),
+        createGcgCharacterState({ character: { id: 2 }, hp: 0 }),
+        createGcgCharacterState({ character: { id: 3 }, hp: 0 }),
+      ]),
+      createSideState([]),
     ]);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
     friedEgg.play?.(context, 1);

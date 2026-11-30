@@ -26,6 +26,21 @@ describe(reduceGcgReceivedDamage, () => {
     expect(zoneCard.usages).toBe(1);
   });
 
+  test("a hit of no DMG spends no usage of an onstage card", () => {
+    expect.hasAssertions();
+    const ICE_LOTUS_ID = 111_012;
+    const duel = createDuel([
+      createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: 1701 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: 1203 } })]),
+    ]);
+    const zoneCard = createGcgZoneCard(ICE_LOTUS_ID, iceLotus);
+    takeOne(duel.sides, 0).onstages.push(zoneCard);
+    const damage = reduceGcgReceivedDamage(duel, 0, { damageType: Element.Cryo, value: 0 });
+
+    expect(damage).toStrictEqual({ damageType: Element.Cryo, value: 0 });
+    expect(zoneCard.usages).toBe(2);
+  });
+
   test("a status on the active character reduces the damage it takes", () => {
     expect.hasAssertions();
     const character = {

@@ -5,7 +5,6 @@ import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 
 const HANACHIRUSATO_PROGRESS_LIMIT = 3;
 const HANACHIRUSATO_REDUCTION = 2;
-
 // Hanachirusato, a companion support: each summon that disappears from its side gives it 1 Cleansing Ritual Progress,
 // Up to three. Playing a Weapon or an Artifact with three Progress costs two Elemental Dice less, and discards
 // Hanachirusato

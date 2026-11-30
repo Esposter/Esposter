@@ -1,8 +1,8 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
-import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 
 import { attachGcgAegisOfAbyssalFlame } from "#src/services/gcg/cards/aegisOfAbyssalFlame";
-import { EMBERS_REKINDLED_ID, FIERY_REBIRTH_ID } from "#src/services/gcg/cards/constants";
+import { checkIsFieryRebirthTriggered } from "#src/services/gcg/cards/checkIsFieryRebirthTriggered";
+import { EMBERS_REKINDLED_ID } from "#src/services/gcg/cards/constants";
 import { takeOne } from "@esposter/shared";
 
 // Embers Rekindled, Abyss Lector's talent: once its character has triggered Fiery Rebirth, the card is discarded.
@@ -26,6 +26,3 @@ export const embersRekindled: GcgCardModule = {
     attachGcgAegisOfAbyssalFlame(character);
   },
 };
-
-const checkIsFieryRebirthTriggered = (character: GcgCharacterState): boolean =>
-  character.statuses.some(({ cardId, counter }) => cardId === FIERY_REBIRTH_ID && counter > 0);

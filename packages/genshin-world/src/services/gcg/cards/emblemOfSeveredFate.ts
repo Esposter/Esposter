@@ -4,7 +4,6 @@ import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { takeOne } from "@esposter/shared";
 
 const EMBLEM_OF_SEVERED_FATE_BONUS = 2;
-
 // Emblem of Severed Fate, an artifact on a character: once a round her Elemental Burst deals 2 more DMG.
 // After another character of hers uses an Elemental Burst, she gains 1 Energy.
 export const emblemOfSeveredFate: GcgCardModule = {
