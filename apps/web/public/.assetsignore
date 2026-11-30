@@ -1,0 +1,3 @@
+# Cloudflare refuses a Worker static asset over 25 MiB, and onnxruntime-web's asyncify wasm is 27 MiB. Image Studio,
+# its only reader, takes the runtime from the public assets host instead (image-studio-client-generation, task 3.3)
+_nuxt/ort-wasm-*.wasm
