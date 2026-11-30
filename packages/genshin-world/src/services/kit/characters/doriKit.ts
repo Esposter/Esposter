@@ -2,6 +2,7 @@ import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { CONSTELLATION_1 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -11,8 +12,6 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 // Them https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/dori/burst.go
 const CONNECTOR_FIELD_RADIUS = 10;
 const CONNECTOR_AHEAD_METRES = 5;
-// Constellation 1 raises the After-Sales Service Rounds by one, as gcsim (MIT) dori/cons.go's c1 does
-const CONSTELLATION_1 = 1;
 
 export const DORI_CHARACTER_ID = 10_000_068;
 // Dori's behaviour: Alcazarzaray's Exactitude casts the Connector's field ahead of her, each of whose ticks strikes as
@@ -49,6 +48,7 @@ export const createDoriKitBehaviour = ({ kit, readHit, readSeconds }: KitRecordR
     // The extra round is cast from the skill's spot as the press starts, as the skill's own rounds land from it
     skill: {
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
+        // Constellation 1 raises the After-Sales Service Rounds by one, as gcsim (MIT) dori/cons.go's c1 does
         if (afterSalesRound && combatant.constellationCount >= CONSTELLATION_1)
           castKitSummon(kitEffectState, body, combatant, [afterSalesRound], { attackTag: AttackTag.ElementalSkill });
       },

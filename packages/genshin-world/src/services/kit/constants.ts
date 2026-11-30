@@ -127,3 +127,6 @@ export const HEXEREI_SECRET_RITE_MINIMUM = 2;
 // Description of the proud skill 1132101 (TextMap 2399084529) gives it.
 export const RESCUE_ESSENTIALS_CAP = 150;
 export const RESCUE_ESSENTIALS_LUNAR_CHARGED_DAMAGE_BONUS = 0.002;
+
+// The first constellation's count: a character's Constellation 1 is live from this many constellations on
+export const CONSTELLATION_1 = 1;

@@ -7,7 +7,6 @@ export const ASCENSION_4 = 4;
 export const ASCENSION_4_RES_SHREDS = [0, 0.05, 0.1, 0.15, 0.55];
 export const ASCENSION_4_SECONDS = 12;
 export const ASCENSION_4_STATUS_ID = "escoffier-ascension-4-res-shred";
-export const CONSTELLATION_1 = 1;
 export const CONSTELLATION_1_CRITICAL_DAMAGE = 0.6;
 export const CONSTELLATION_1_SECONDS = 15;
 export const CONSTELLATION_1_STATUS_ID = "escoffier-constellation-1-cryo-crit-dmg";

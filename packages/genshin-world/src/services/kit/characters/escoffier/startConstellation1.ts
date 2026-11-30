@@ -4,10 +4,10 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { checkIsCryoHydroTeam } from "#src/services/kit/characters/escoffier/checkIsCryoHydroTeam";
 import {
   ASCENSION_4,
-  CONSTELLATION_1,
   CONSTELLATION_1_SECONDS,
   CONSTELLATION_1_STATUS_ID,
 } from "#src/services/kit/characters/escoffier/constants";
+import { CONSTELLATION_1 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 
 // Constellation 1's window, which her skill and burst open for 15 seconds on an Ascension 4 Escoffier and a team of
