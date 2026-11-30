@@ -1,9 +1,10 @@
 import type * as cloudflare from "@pulumi/cloudflare";
 
-import { createDeadLetterQueue } from "#src/cloudflare/services/createDeadLetterQueue";
-import { CloudflareEnvironment, QueueJob } from "@esposter/db-schema";
+import { createQueue } from "#src/cloudflare/services/createQueue";
+import { CloudflareAssetType, CloudflareEnvironment, QueueJob } from "@esposter/db-schema";
 
-export const prodDlqEsposterDeleteOrphanedProfileImage: cloudflare.Queue = createDeadLetterQueue(
+export const prodDlqEsposterDeleteOrphanedProfileImage: cloudflare.Queue = createQueue(
   CloudflareEnvironment.Production,
   QueueJob.DeleteOrphanedProfileImage,
+  CloudflareAssetType.DeadLetterQueue,
 );

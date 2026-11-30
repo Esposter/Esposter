@@ -352,7 +352,7 @@
 - `apps/infra/src/cloudflare/resources` — `r2BucketEventNotifications`, `r2BucketLifecycles`, `r2Buckets`, `rulesets`, `workersCustomDomains`, `zoneDnssecs`, `zones`
 - `apps/infra/src/cloudflare/resources` — `r2CustomDomains`
 - `apps/infra/src/cloudflare/services` — `getR2BucketCorsRules.ts`
-- `apps/infra/src/cloudflare/services` — `createD1Database.ts`, `createDeadLetterQueue.ts`, `createDeadLetterQueueConsumer.ts`, `createQueue.ts`, `createQueueConsumer.ts`, `createR2Bucket.ts`, `queueJobResources.ts`
+- `apps/infra/src/cloudflare/services` — `createD1Database.ts`, `createDeadLetterQueueConsumer.ts`, `createQueue.ts`, `createQueueConsumer.ts`, `createR2Bucket.ts`, `queueJobResources.ts`
 - `apps/infra/src/cloudflare/services` — `getPublicR2BucketCorsRules.ts`
 - `apps/infra/src/cloudflare/services` — `getAccountTokenPermissionGroupId.ts`, `getAccountWideResources.ts`, `getR2BucketResources.ts`, `getR2SecretAccessKey.ts`, `toRulesSet.ts`
 - `apps/infra/src/cloudflare/outputs`, `apps/infra/src/cloudflare/providers`
