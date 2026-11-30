@@ -1,10 +1,13 @@
+import type { Pinia } from "pinia";
+
 import { props } from "#src/components/World/Screen/Index.fixture";
 import WorldScreen from "#src/components/World/Screen/Index.vue";
 import liyueRegionJson from "#src/data/regions/liyue.json";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import { WINDRISE_START_MINUTES } from "#src/services/windrise/constants";
+import { takeOne } from "@esposter/shared";
 import { createPinia } from "pinia";
-import { describe, expect, onTestFinished, test, vi } from "vitest";
+import { beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
 
@@ -67,6 +70,12 @@ describe("worldScreen", () => {
   };
   // Past what the first view's ground takes to stream in here without a region's
   const holdMs = 15_000;
+  let globalOptions: { plugins: Pinia[] };
+  let readiness: PromiseWithResolvers<void>;
+  beforeEach(() => {
+    globalOptions = { plugins: [createPinia()] };
+    readiness = Promise.withResolvers<void>();
+  });
 
   test(
     "is ready once the ground of its first view has arrived and its frame holds still",
@@ -82,17 +91,16 @@ describe("worldScreen", () => {
       onTestFinished(() => {
         host.remove();
       });
-      const { promise: ready, resolve: resolveReady } = Promise.withResolvers<void>();
       // The sky runs on in real time from the minute it is handed.
       // A slower load would read a later sky, a darker one at dusk.
       // Held at the first view's minute, the frame is the same on every machine
       await render(WorldScreen, {
-        attrs: { onReady: resolveReady },
+        attrs: { onReady: readiness.resolve },
         container: host,
-        global: { plugins: [createPinia()] },
+        global: globalOptions,
         props: { ...props, heldMinutes: WINDRISE_START_MINUTES },
       });
-      await ready;
+      await readiness.promise;
       const readyLuminances = await readLuminances();
       await waitForFrames(settleFrameCount);
       const settledLuminances = await readLuminances();
@@ -100,7 +108,7 @@ describe("worldScreen", () => {
       // Ripples and the grass move in a second
       const meanDifference =
         readyLuminances.reduce(
-          (sum, luminance, index) => sum + Math.abs(luminance - (settledLuminances[index] ?? 0)),
+          (sum, luminance, index) => sum + Math.abs(luminance - takeOne(settledLuminances, index)),
           0,
         ) / readyLuminances.length;
 
@@ -118,15 +126,13 @@ describe("worldScreen", () => {
     "is ready paused, as it loads under the opening, drawing only the frames it asks for",
     async () => {
       expect.hasAssertions();
-
-      const { promise: ready, resolve: resolveReady } = Promise.withResolvers<void>();
       await render(WorldScreen, {
-        attrs: { onReady: resolveReady },
-        global: { plugins: [createPinia()] },
+        attrs: { onReady: readiness.resolve },
+        global: globalOptions,
         props: { ...props, isPaused: true },
       });
 
-      await expect(ready).resolves.toBeUndefined();
+      await expect(readiness.promise).resolves.toBeUndefined();
     },
     timeoutMs,
   );
@@ -137,10 +143,7 @@ describe("worldScreen", () => {
       expect.hasAssertions();
 
       const tablesRead = waitForLoadStep("world-gate", performance.now());
-      await render(WorldScreen, {
-        global: { plugins: [createPinia()] },
-        props: { ...props, isHeld: true, isPaused: true },
-      });
+      await render(WorldScreen, { global: globalOptions, props: { ...props, isHeld: true, isPaused: true } });
       await tablesRead;
       await waitForFrames(settleFrameCount);
 
@@ -155,15 +158,14 @@ describe("worldScreen", () => {
       expect.hasAssertions();
 
       const tablesRead = waitForLoadStep("world-gate", performance.now());
-      const { promise: ready, resolve: resolveReady } = Promise.withResolvers<void>();
       const { rerender } = await render(WorldScreen, {
-        attrs: { onReady: resolveReady },
-        global: { plugins: [createPinia()] },
+        attrs: { onReady: readiness.resolve },
+        global: globalOptions,
         props: { ...props, isHeld: true, isPaused: true },
       });
       await tablesRead;
       await rerender({ ...props, isHeld: false, isPaused: true });
-      await ready;
+      await readiness.promise;
 
       expect(document.querySelector("canvas")).not.toBeNull();
     },
@@ -198,13 +200,12 @@ describe("worldScreen", () => {
         observer.disconnect();
         fetchSpy.mockRestore();
       });
-      const { promise: ready, resolve: resolveReady } = Promise.withResolvers<void>();
       await render(WorldScreen, {
-        attrs: { onReady: resolveReady },
-        global: { plugins: [createPinia()] },
+        attrs: { onReady: readiness.resolve },
+        global: globalOptions,
         props: { ...props, cameraPose: liyueReachPose },
       });
-      await ready;
+      await readiness.promise;
 
       expect(readLoadStepEnd("terrain", since)).toBeGreaterThanOrEqual(readLoadStepEnd("regions", since));
     },
