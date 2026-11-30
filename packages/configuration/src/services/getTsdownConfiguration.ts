@@ -72,6 +72,11 @@ export const getTsdownConfiguration = (): UserConfig => {
     // Sibling bundling this package from source would resolve its internal specifiers into itself; a subpath
     // Import resolves against the manifest that wrote it no matter who is compiling.
     exports: { devExports: SOURCE_CONDITION },
+    // Every warning fails the build, so a diagnostic nobody reads cannot pass silently. The one notice left is
+    // Rolldown-plugin-dts's, which logs it on every build that emits declarations with `tsrs`, the Vue packages'
+    // Generator: a statement about that toolchain, not a finding in the package. It is silenced by its exact text, so
+    // Any other warning, the same notice reworded included, still fails.
+    failOnWarn: true,
     // Every package here is `"type": "module"`, so a `.js` file is already unambiguously ESM. The `.mjs`
     // Extension that tsdown defaults to on the node platform buys nothing — it only makes the output path
     // Differ between the node packages and the neutral ones.
@@ -109,6 +114,8 @@ export const getTsdownConfiguration = (): UserConfig => {
     },
     platform: "neutral",
     plugins: [dropModulePathCommentsPlugin()],
+    suppressWarnings:
+      "tsrs support is highly experimental and may change or break without notice. Some options will be unavailable.",
     unbundle: true,
   } satisfies UserConfig;
   return isPrivate

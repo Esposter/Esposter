@@ -13,6 +13,10 @@ Read when `deps.onlyImport`, `publint` or `attw` fails a build, or when a consum
 
 `deps.onlyImport` checks that imports are declared. It cannot check that a declared dependency is actually _publishable_, and neither can publint — a private sibling sitting in `dependencies` is declared, well-formed, and still ships a package that resolves nothing on a stranger's `npm install`. That edge is the one thing about the manifest no build gate can see, so `scripts/src/workspace/packages/publishedDependencies.test.ts` asserts it instead: no published package names a private sibling in any field a consumer's package manager resolves.
 
+## `failOnWarn` — every warning fails a package build
+
+`getTsdownConfiguration` sets `failOnWarn`, so a warning tsdown or a plugin logs exits the build non-zero. The one exception is `suppressWarnings`, for the notice `rolldown-plugin-dts` logs on every declaration build made with `tsrs`, the Vue packages' generator. It matches the notice's exact text, so any other warning, the same notice reworded included, still fails. A new warning is fixed at its cause; the notice's entry is the only one, and it is never widened to a pattern.
+
 ## `publint` and `attw` — a published package is gated further
 
 Absence of `private` in the manifest switches on `publint` and `attw`, in the shared factory. Both are declared once, in `@esposter/configuration`'s devDependencies, the package that owns the factory — not in each published package, and tsdown resolves them from there, so a library's manifest never lists them. Never disable one to get a build through — each marks a package that would fail on someone else's machine:
