@@ -2,6 +2,7 @@ import type { HostedAssetObject } from "#src/models/HostedAssetObject";
 import type { HostedAssetPreloadSet } from "#src/models/HostedAssetPreloadSet";
 
 import { getHostedAssetPath } from "#src/services/getHostedAssetPath";
+import { getHostedAssetScopePath } from "#src/services/getHostedAssetScopePath";
 import { getHostedAssetUrl } from "#src/services/getHostedAssetUrl";
 
 // The preload set of a product's objects: each object's file once under its hosted url. The scope prefixes are the
@@ -18,6 +19,6 @@ export const getHostedAssetPreloadSet = (
   }));
   return {
     files: [...new Map(files.map((file) => [file.url, file])).values()],
-    scopePrefixes: [...new Set(objects.map(({ scope }) => `${origin}/${scope}/`))],
+    scopePrefixes: [...new Set(objects.map(({ scope }) => `${origin}/${getHostedAssetScopePath(scope)}`))],
   };
 };
