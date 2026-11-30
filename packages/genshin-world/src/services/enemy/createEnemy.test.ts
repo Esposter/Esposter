@@ -12,6 +12,8 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(createEnemy, () => {
+  const displacement = { x: 0.1, z: -1 };
+
   test("builds Stormterror from its kinds row, with a shield a fifth of its max HP", () => {
     expect.hasAssertions();
 
@@ -44,7 +46,7 @@ describe(createEnemy, () => {
 
     expect(enemy.elementalState.isFrozenImmune).toBe(true);
     expect(
-      displaceEnemy(getEnemyKind(enemyTables.enemyKindMap, enemyKindId).enemyType, enemy.position, { x: 0.1, z: -1 }),
+      displaceEnemy(getEnemyKind(enemyTables.enemyKindMap, enemyKindId).enemyType, enemy.position, displacement),
     ).toStrictEqual(enemy.position);
   });
 
@@ -55,10 +57,11 @@ describe(createEnemy, () => {
 
     expect(enemy.elementalState.isFrozenImmune).toBe(false);
     expect(
-      displaceEnemy(getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId).enemyType, enemy.position, {
-        x: 0.1,
-        z: -1,
-      }),
+      displaceEnemy(
+        getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId).enemyType,
+        enemy.position,
+        displacement,
+      ),
     ).toStrictEqual({ x: 0.1, z: -1 });
   });
 });

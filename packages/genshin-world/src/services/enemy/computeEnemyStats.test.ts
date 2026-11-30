@@ -14,9 +14,9 @@ describe(computeEnemyStats, () => {
     expect.hasAssertions();
 
     expect(computeEnemyStats(enemyTables.enemyLevelCurves, enemyKind, 2)).toStrictEqual({
-      attack: 22.608 * 2.32577,
-      defense: 500 * 1.02,
-      maxHealth: 13.584 * 6.818905,
+      attack: 52.581008159999996,
+      defense: 510,
+      maxHealth: 92.62800552,
     });
   });
 

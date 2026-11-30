@@ -17,5 +17,5 @@ export const checkIsEnemyRespawned = (
 ): boolean => {
   const respawnAt = computeEnemyRespawnTime(campEnemyTypes, defeatedAt, bossBlossom);
   if (respawnAt === undefined) return !checkIsBossHeld(campAreaId, defeatedAt, lastTeleportAts);
-  return Temporal.Instant.compare(respawnAt, now) <= 0;
+  else return Temporal.Instant.compare(respawnAt, now) <= 0;
 };

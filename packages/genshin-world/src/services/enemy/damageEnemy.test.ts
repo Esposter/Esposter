@@ -14,13 +14,14 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 describe(damageEnemy, () => {
   const { energyDrops, poiseType } = EnemyKindTraitsMap[ENEMY_CAMP_MEMBER.enemyKindId];
   const { endurance, length, resetSeconds } = PoiseTypeSettingsMap[poiseType];
+  const noDamageHit = { damage: 0, poiseDamage: 0 };
 
   test("drops the energy of a threshold it falls past once, however often it is hit after", () => {
     expect.hasAssertions();
 
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const firstEnergy = damageEnemy(enemy, { damage: enemy.maxHealth / 2, poiseDamage: 0 });
-    const secondEnergy = damageEnemy(enemy, { damage: 0, poiseDamage: 0 });
+    const secondEnergy = damageEnemy(enemy, noDamageHit);
 
     expect(firstEnergy).toStrictEqual(energyDrops.slice(0, 1));
     expect(secondEnergy).toStrictEqual([]);
@@ -62,7 +63,7 @@ describe(damageEnemy, () => {
     expect.hasAssertions();
 
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    damageEnemy(enemy, { damage: 0, poiseDamage: 0 });
+    damageEnemy(enemy, noDamageHit);
 
     expect(enemy.state).toBe(EnemyState.Chase);
   });

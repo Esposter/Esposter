@@ -13,9 +13,8 @@ const { enemyKindMap } = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(getEnemyKindTraits, () => {
   const UNPLACED_ENEMY_KIND_ID = 21010201;
-  // The Pyro Abyss Mage a Mondstadt bounty names, the monster the wiki's list resolves to
-  const PYRO_ABYSS_MAGE_ENEMY_KIND_ID = 22010101;
   const hilichurlFighter = getEnemyKind(enemyKindMap, EnemyKindId.HilichurlFighter);
+  const unplacedKind = { ...hilichurlFighter, id: UNPLACED_ENEMY_KIND_ID };
 
   test("a kind with hand-written traits keeps them", () => {
     expect.hasAssertions();
@@ -27,10 +26,7 @@ describe(getEnemyKindTraits, () => {
 
   test("a kind without hand-written traits takes the poise its family's kinds of its type share", () => {
     expect.hasAssertions();
-    const unplacedKinds = new Map([
-      ...enemyKindMap,
-      [UNPLACED_ENEMY_KIND_ID, { ...hilichurlFighter, id: UNPLACED_ENEMY_KIND_ID }],
-    ]);
+    const unplacedKinds = new Map([...enemyKindMap, [UNPLACED_ENEMY_KIND_ID, unplacedKind]]);
 
     expect(getEnemyKindTraits(unplacedKinds, UNPLACED_ENEMY_KIND_ID)).toStrictEqual({
       energyDrops: [],
@@ -42,7 +38,7 @@ describe(getEnemyKindTraits, () => {
     expect.hasAssertions();
     const unplacedKinds = new Map([
       ...enemyKindMap,
-      [UNPLACED_ENEMY_KIND_ID, { ...hilichurlFighter, enemyType: EnemyType.Boss, id: UNPLACED_ENEMY_KIND_ID }],
+      [UNPLACED_ENEMY_KIND_ID, { ...unplacedKind, enemyType: EnemyType.Boss }],
     ]);
 
     expect(getEnemyKindTraits(unplacedKinds, UNPLACED_ENEMY_KIND_ID)).toStrictEqual({
@@ -54,7 +50,7 @@ describe(getEnemyKindTraits, () => {
   test("a kind written with its element takes that element", () => {
     expect.hasAssertions();
 
-    expect(getEnemyKindTraits(enemyKindMap, PYRO_ABYSS_MAGE_ENEMY_KIND_ID)).toStrictEqual({
+    expect(getEnemyKindTraits(enemyKindMap, EnemyKindId.PyroAbyssMage)).toStrictEqual({
       element: Element.Pyro,
       energyDrops: [],
       poiseType: PoiseType.HumanoidGrunt,

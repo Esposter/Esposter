@@ -7,7 +7,7 @@ import {
 } from "#src/services/combat/damage/constants";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 
-// Superconduct's shred on an enemy it reaches, written in place: 40% off its Physical RES for 12 seconds
+// Superconduct's Physical RES shred on an enemy it reaches, written in place
 export const addSuperconductStatus = (enemy: Enemy): void => {
   addEnemyStatus(enemy, {
     damageTakenBonus: 0,

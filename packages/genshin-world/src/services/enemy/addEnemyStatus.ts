@@ -5,12 +5,12 @@ import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
 // While a status that strikes on its own schedule keeps the schedule it holds. A status that stacks adds its stacks to
 // The one it holds, up to its maximum, rather than restarting it
 export const addEnemyStatus = (enemy: Enemy, status: EnemyStatus): void => {
-  const earlier = enemy.statuses.find(({ id }) => id === status.id);
+  const earlierStatus = enemy.statuses.find(({ id }) => id === status.id);
   // The enemy keeps its own copy, since stepping runs the seconds down in place on the copy it holds
-  if (!earlier) enemy.statuses.push({ ...status });
+  if (!earlierStatus) enemy.statuses.push({ ...status });
   else if (status.stacks === undefined) {
-    const { nextTickSeconds } = earlier;
-    Object.assign(earlier, status);
-    if (nextTickSeconds !== undefined) earlier.nextTickSeconds = nextTickSeconds;
-  } else earlier.stacks = Math.min(status.maxStacks ?? Infinity, (earlier.stacks ?? 0) + status.stacks);
+    const { nextTickSeconds } = earlierStatus;
+    Object.assign(earlierStatus, status);
+    if (nextTickSeconds !== undefined) earlierStatus.nextTickSeconds = nextTickSeconds;
+  } else earlierStatus.stacks = Math.min(status.maxStacks ?? Infinity, (earlierStatus.stacks ?? 0) + status.stacks);
 };

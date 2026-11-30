@@ -14,7 +14,6 @@ const TYPE_POISE_TYPE_MAP: Record<EnemyType, PoiseType> = {
   [EnemyType.Common]: PoiseType.Minion,
   [EnemyType.Elite]: PoiseType.HumanoidDemiboss,
 };
-
 // A kind's traits: the ones the traits map writes for it, else defaults from its row.
 // Its poise is its family's, the one the kinds of its family and type share.
 // Where they share none, it is the poise of its type.

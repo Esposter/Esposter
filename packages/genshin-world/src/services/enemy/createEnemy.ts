@@ -27,6 +27,7 @@ export const createEnemy = (
   const traits = getEnemyKindTraits(enemyKindMap, enemyKindId);
   const { length } = PoiseTypeSettingsMap[traits.poiseType];
   const { shieldHealthFraction } = traits;
+  const shieldHealth = shieldHealthFraction === undefined ? undefined : maxHealth * shieldHealthFraction;
   // A boss is immune to Frozen, which a common enemy is not
   const isFrozenImmune = enemyKind.enemyType === EnemyType.Boss;
   return {
@@ -53,10 +54,7 @@ export const createEnemy = (
     poise: length,
     poiseBrokenSeconds: 0,
     position: { ...position },
-    shield:
-      shieldHealthFraction === undefined
-        ? undefined
-        : { health: maxHealth * shieldHealthFraction, maxHealth: maxHealth * shieldHealthFraction },
+    shield: shieldHealth === undefined ? undefined : { health: shieldHealth, maxHealth: shieldHealth },
     state: EnemyState.Idle,
     stateSeconds: 0,
     statuses: [],
