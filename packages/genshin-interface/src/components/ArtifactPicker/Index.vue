@@ -32,17 +32,15 @@ const emit = defineEmits<{ choose: [id: string]; close: [] }>();
         <Row :caption :name :rarity @choose="emit('choose', id)" />
       </li>
     </ul>
-    <GameButton class="close" :kind="GameButtonKind.Pill" tip="" @click="emit('close')">{{ closeLabel }}</GameButton>
+    <template #footer>
+      <GameButton :kind="GameButtonKind.Pill" tip="" @click="emit('close')">{{ closeLabel }}</GameButton>
+    </template>
   </PickerShell>
 </template>
 
 <style scoped>
 .options {
   gap: calc(var(--unit) * 8);
-}
-
-.close {
-  align-self: flex-end;
 }
 </style>
 

@@ -93,13 +93,15 @@ const emit = defineEmits<{
         @material="(delta) => emit('material', id, delta)"
       />
     </ul>
-    <div class="actions">
-      <GameButton :kind="GameButtonKind.Pill" tip="" @click="emit('autoAdd')">{{ autoAddLabel }}</GameButton>
-      <GameButton :kind="GameButtonKind.Pill" tip="" @click="emit('cancel')">{{ cancelLabel }}</GameButton>
-      <GameButton :disabled="isConfirmDisabled" :kind="GameButtonKind.Pill" tip="" @click="emit('confirm')">
-        {{ confirmLabel }}
-      </GameButton>
-    </div>
+    <template #footer>
+      <div class="actions">
+        <GameButton :kind="GameButtonKind.Pill" tip="" @click="emit('autoAdd')">{{ autoAddLabel }}</GameButton>
+        <GameButton :kind="GameButtonKind.Pill" tip="" @click="emit('cancel')">{{ cancelLabel }}</GameButton>
+        <GameButton :disabled="isConfirmDisabled" :kind="GameButtonKind.Pill" tip="" @click="emit('confirm')">
+          {{ confirmLabel }}
+        </GameButton>
+      </div>
+    </template>
   </PickerShell>
 </template>
 

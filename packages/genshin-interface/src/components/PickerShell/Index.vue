@@ -7,8 +7,8 @@ interface Props {
   // The picker's title, the action it is for, which also names the dialog to a reader
   title: string;
 }
-
-defineSlots<{ default: () => unknown }>();
+// The default slot holds the picker's options; the footer slot is the action row under them, drawn only when passed
+defineSlots<{ default: () => unknown; footer?: () => unknown }>();
 defineProps<Props>();
 </script>
 
@@ -16,6 +16,9 @@ defineProps<Props>();
   <div class="picker-shell" role="dialog" aria-modal="true" :aria-label="title">
     <p class="title">{{ title }}</p>
     <slot />
+    <div v-if="$slots.footer" class="footer">
+      <slot name="footer" />
+    </div>
   </div>
 </template>
 
@@ -39,6 +42,13 @@ defineProps<Props>();
   margin: 0;
   font-size: calc(var(--unit) * 28);
   font-weight: 600;
+}
+
+/* The footer's controls sit at its right end, so a caller places none of its own */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .picker-shell :deep(.caption) {
