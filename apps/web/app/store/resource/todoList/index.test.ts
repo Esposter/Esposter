@@ -32,7 +32,7 @@ describe(useTodoListStore, () => {
   const newItemName = "newItem";
   const otherDeviceHash = "other-device-content-hash";
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.TodoList });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.TodoList });
   let content: ToData<TodoListResource>;
   let saveResourceContent: ReturnType<typeof vi.fn<() => ResourceInResource>>;
 
@@ -352,7 +352,7 @@ describe(useTodoListStore, () => {
     const todoListStore = await setupStore();
     const { searchQuery } = storeToRefs(todoListStore);
     searchQuery.value = itemName;
-    applyResource(createResourceListItem({ type: ResourceType.TodoList }), null, null);
+    applyResource(createResourceListItem({ resourceType: ResourceType.TodoList }), null, null);
 
     expect(searchQuery.value).toBe("");
 

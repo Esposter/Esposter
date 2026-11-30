@@ -48,7 +48,7 @@ export const createBaseProcedures = <TType extends ResourceType>(type: TType) =>
   return {
     createResource: standardAuthedProcedure
       .input(createResourceInputSchema)
-      .mutation<ResourceInResource>(({ ctx, input }) => createResourceRow(ctx, { ...input, type })),
+      .mutation<ResourceInResource>(({ ctx, input }) => createResourceRow(ctx, { ...input, resourceType: type })),
     // The blobs and the type's table partitions survive until purge — destroying them here would
     // Make restore hand back an empty resource
     deleteResource: getOwnerProcedure(type, resourceIdInputSchema, "id").mutation<ResourceInResource>(
@@ -107,10 +107,10 @@ export const createBaseProcedures = <TType extends ResourceType>(type: TType) =>
     saveResourceContent: getOwnerProcedure(type, saveResourceContentInputSchema, "id").mutation<ResourceInResource>(
       ({ ctx, input: { content, contentVersion } }) =>
         saveResourceContent(ctx, {
-          activityType: ResourceActivityType.ContentSaved,
           content,
           contentVersion,
           resource: ctx.resource,
+          resourceActivityType: ResourceActivityType.ContentSaved,
         }),
     ),
     // A large document edited since its last save crosses as a zstd delta against the stored bytes, reaching the
@@ -122,10 +122,10 @@ export const createBaseProcedures = <TType extends ResourceType>(type: TType) =>
     ).mutation<ResourceInResource>(async ({ ctx, input: { baselineHash, contentVersion, delta } }) => {
       const content = await readResourceContentDelta(ctx.resource, baselineHash, delta);
       return saveResourceContent(ctx, {
-        activityType: ResourceActivityType.ContentSaved,
         content,
         contentVersion,
         resource: ctx.resource,
+        resourceActivityType: ResourceActivityType.ContentSaved,
       });
     }),
     // A document too large for one request body is uploaded straight to R2 first and committed here by
@@ -138,10 +138,10 @@ export const createBaseProcedures = <TType extends ResourceType>(type: TType) =>
     ).mutation<ResourceInResource>(async ({ ctx, input: { contentVersion, hash, id } }) => {
       const content = await readStagedResourceContent(id, hash);
       const savedResource = await saveResourceContent(ctx, {
-        activityType: ResourceActivityType.ContentSaved,
         content,
         contentVersion,
         resource: ctx.resource,
+        resourceActivityType: ResourceActivityType.ContentSaved,
       });
       await deleteStagingContentBlob(ctx.db, id);
       return savedResource;

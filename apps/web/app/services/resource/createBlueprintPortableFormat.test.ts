@@ -28,7 +28,7 @@ vi.mock(import("#src/services/file/showOpenFilePicker"), () => ({
 describe(createBlueprintPortableFormat, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
-  const resource = createResourceListItem({ id: resourceId, name: "Launch", type: ResourceType.Blueprint });
+  const resource = createResourceListItem({ id: resourceId, name: "Launch", resourceType: ResourceType.Blueprint });
   const savedManifest = { entries: [{ key: "notes", name: "Kickoff", type: ResourceType.Note }], parameters: [] };
   const savedJson = JSON.stringify(savedManifest, null, 2);
 

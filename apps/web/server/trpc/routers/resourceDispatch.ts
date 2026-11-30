@@ -26,10 +26,10 @@ export const resourceDispatchRouter = router({
       staticReason: "Dispatches to the type's own procedure, which publishes the resource's topics",
     })
     .mutation<void>(({ ctx, input }) => {
-      const { type } = ctx.resource;
-      if (!checkHasCapability(type, "fileAssets"))
-        throw getInvalidOperationError(Operation.Update, type, "does not take files");
-      return fileCallers[type](ctx).deleteFile(input);
+      const { resourceType } = ctx.resource;
+      if (!checkHasCapability(resourceType, "fileAssets"))
+        throw getInvalidOperationError(Operation.Update, resourceType, "does not take files");
+      return fileCallers[resourceType](ctx).deleteFile(input);
     }),
   generateUploadFilePresignedUrlEntities: getOwnerProcedure(
     undefined,
@@ -45,10 +45,10 @@ export const resourceDispatchRouter = router({
       staticReason: "The upload addresses of a file, which no reader shows until the file is saved",
     })
     .query<ResourceFilePresignedUrlEntity[]>(({ ctx, input }) => {
-      const { type } = ctx.resource;
-      if (!checkHasCapability(type, "fileAssets"))
-        throw getInvalidOperationError(Operation.Read, type, "does not take files");
-      return fileCallers[type](ctx).generateUploadFilePresignedUrlEntities(input);
+      const { resourceType } = ctx.resource;
+      if (!checkHasCapability(resourceType, "fileAssets"))
+        throw getInvalidOperationError(Operation.Read, resourceType, "does not take files");
+      return fileCallers[resourceType](ctx).generateUploadFilePresignedUrlEntities(input);
     }),
   publishResource: getOwnerProcedure(undefined, resourceIdInputSchema, "id")
     .meta({
@@ -60,7 +60,7 @@ export const resourceDispatchRouter = router({
       staticReason: "Dispatches to the type's own procedure, which publishes the resource's topics",
     })
     .mutation<ResourcePublicationInResource>(({ ctx, input }) =>
-      getPublishCaller(ctx.resource.type, ctx).publishResource(input),
+      getPublishCaller(ctx.resource.resourceType, ctx).publishResource(input),
     ),
   unpublishResource: getOwnerProcedure(undefined, resourceIdInputSchema, "id")
     .meta({
@@ -72,6 +72,6 @@ export const resourceDispatchRouter = router({
       staticReason: "Dispatches to the type's own procedure, which publishes the resource's topics",
     })
     .mutation<ResourcePublicationInResource | undefined>(({ ctx, input }) =>
-      getPublishCaller(ctx.resource.type, ctx).unpublishResource(input),
+      getPublishCaller(ctx.resource.resourceType, ctx).unpublishResource(input),
     ),
 });

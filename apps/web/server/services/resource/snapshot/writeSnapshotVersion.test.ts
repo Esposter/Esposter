@@ -40,7 +40,7 @@ describe(writeSnapshotVersion, () => {
     resource = takeOne(
       await mockContext.db
         .insert(resourcesInResource)
-        .values({ name: "name", type: ResourceType.Webpage, userId: ctx.user.id })
+        .values({ name: "name", resourceType: ResourceType.Webpage, userId: ctx.user.id })
         .returning(),
     );
   });
@@ -67,7 +67,7 @@ describe(writeSnapshotVersion, () => {
       writeSnapshotVersion(
         mockContext.db,
         resource,
-        { channel: SnapshotChannel.Published, version: 1 },
+        { snapshotChannel: SnapshotChannel.Published, version: 1 },
         serializedContent,
       ),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -98,7 +98,7 @@ describe(writeSnapshotVersion, () => {
     await writeSnapshotVersion(
       mockContext.db,
       resource,
-      { channel: SnapshotChannel.Revisions, version: 1 },
+      { snapshotChannel: SnapshotChannel.Revisions, version: 1 },
       serializedContent,
     );
 
@@ -108,7 +108,7 @@ describe(writeSnapshotVersion, () => {
     await writeSnapshotVersion(
       mockContext.db,
       resource,
-      { channel: SnapshotChannel.Revisions, version: 2 },
+      { snapshotChannel: SnapshotChannel.Revisions, version: 2 },
       serializedContent,
     );
 
@@ -125,7 +125,7 @@ describe(writeSnapshotVersion, () => {
     await writeSnapshotVersion(
       mockContext.db,
       resource,
-      { channel: SnapshotChannel.Revisions, version: 1 },
+      { snapshotChannel: SnapshotChannel.Revisions, version: 1 },
       serializedContent,
     );
 
@@ -133,7 +133,7 @@ describe(writeSnapshotVersion, () => {
       writeSnapshotVersion(
         mockContext.db,
         resource,
-        { channel: SnapshotChannel.Published, version: 1 },
+        { snapshotChannel: SnapshotChannel.Published, version: 1 },
         serializedContent,
       ),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
@@ -156,7 +156,7 @@ describe(writeSnapshotVersion, () => {
     await writeSnapshotVersion(
       mockContext.db,
       resource,
-      { channel: SnapshotChannel.Published, version: 1 },
+      { snapshotChannel: SnapshotChannel.Published, version: 1 },
       serializedContent,
     );
 

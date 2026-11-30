@@ -34,7 +34,7 @@ describe("uiSchemaForm", () => {
     test("draws a resource link as the shared select of the owner's resources of its type, beside a plain field as text", async () => {
       expect.hasAssertions();
 
-      const survey = createResourceListItem({ type: ResourceType.Survey });
+      const survey = createResourceListItem({ resourceType: ResourceType.Survey });
       const surveyRow = { ...survey, favorite: null, publication: null };
       trpcMsw.survey.readResources.query(() => ({ items: [surveyRow], nextCursor: "" }));
       trpcMsw.resource.readResource.query(() => surveyRow);

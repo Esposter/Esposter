@@ -21,7 +21,7 @@ describe(readSurveyResponsesCount, () => {
         isDraft: false,
         model: {},
         modelVersion: 0,
-        pageNo: 0,
+        pageNumber: 0,
         participantToken: "",
         resourceId: surveyId,
       })),
@@ -30,7 +30,9 @@ describe(readSurveyResponsesCount, () => {
   beforeAll(async () => {
     mockDatabase = await createMockDb();
     await mockDatabase.db.insert(usersInAuth).values({ email, emailVerified: false, id: userId, name });
-    await mockDatabase.db.insert(resourcesInResource).values({ id: surveyId, name, type: ResourceType.Survey, userId });
+    await mockDatabase.db
+      .insert(resourcesInResource)
+      .values({ id: surveyId, name, resourceType: ResourceType.Survey, userId });
   });
 
   afterEach(async () => {

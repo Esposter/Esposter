@@ -23,7 +23,7 @@ describe(useSurveyResponse, () => {
     isDraft: false,
     model,
     modelVersion: 0,
-    pageNo: 0,
+    pageNumber: 0,
     participantTokenHash: "",
     resourceId,
     updatedAt: new Date(0),
@@ -152,7 +152,7 @@ describe(useSurveyResponse, () => {
     expect.hasAssertions();
 
     localStorage.setItem(LocalStorageKey.SurveyResponseId(resourceId, participantToken), responseId);
-    trpcMsw.survey.readSurveyResponse.query(() => Object.assign(createSurveyResponse(), { pageNo: 1 }));
+    trpcMsw.survey.readSurveyResponse.query(() => Object.assign(createSurveyResponse(), { pageNumber: 1 }));
     const { resumeSurveyResponse } = useSurveyResponse(resourceId, participantToken);
     const draft = await resumeSurveyResponse();
 

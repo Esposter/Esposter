@@ -24,18 +24,18 @@ export const resourceVersionsInResource = sqliteTable(
     // Of every surviving object's header — an object survives while any row names it, as its own hash or as
     // Its base. The channel's current anchor is the newest row whose base is empty, never a column of its own
     baseHash: text().notNull().default(""),
-    channel: createEnumColumn(SnapshotChannel).notNull(),
     hash: text().notNull(),
     // The size of the owner's document, which is what the history shows them
     plaintextBytes: derived(
       { inputs: [], kind: DerivedKind.Assigned, prediction: DerivedPrediction.AnswerOnly },
       integer().notNull(),
     ),
-    // Absent on a published version, whose channel already says why it was taken
-    reason: createEnumColumn(SnapshotReason),
     resourceId: text()
       .notNull()
       .references(() => resourcesInResource.id, { onDelete: "cascade" }),
+    snapshotChannel: createEnumColumn(SnapshotChannel).notNull(),
+    // Absent on a published version, whose channel already says why it was taken
+    snapshotReason: createEnumColumn(SnapshotReason),
     // The bytes the object cost to store, which is what the ledger charged — zero for a version whose content
     // The store already held. Never derivable from the plaintext size — conflating the two makes the storage
     // Meter say something an owner cannot account for
@@ -47,10 +47,10 @@ export const resourceVersionsInResource = sqliteTable(
     version: integer().notNull(),
   },
   {
-    extraConfig: ({ channel, plaintextBytes, resourceId, storedBytes, version }) => [
+    extraConfig: ({ plaintextBytes, resourceId, snapshotChannel, storedBytes, version }) => [
       // Also the index every read takes: the listing walks a channel by version, the anchor read is the
       // Newest keyframe in one, and collection filters one resource's rows by hash
-      primaryKey({ columns: [resourceId, channel, version] }),
+      primaryKey({ columns: [resourceId, snapshotChannel, version] }),
       check("resourceVersions_plaintextBytes_check", createMinimumCheckSql(plaintextBytes, 0)),
       check("resourceVersions_storedBytes_check", createMinimumCheckSql(storedBytes, 0)),
     ],

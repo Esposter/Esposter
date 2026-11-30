@@ -109,7 +109,7 @@ describe("programRouter", () => {
 
     const newResource = await caller.createResource({ name });
 
-    expect(newResource.type).toBe(ResourceType.Program);
+    expect(newResource.resourceType).toBe(ResourceType.Program);
 
     const sheet = await createAudienceSheet(sheetCaller, name, keyValues);
     const survey = await surveyCaller.createResource({ name });

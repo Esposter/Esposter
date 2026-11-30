@@ -13,7 +13,7 @@ export const useValidateResourceBlade = (resource: Ref<ResourceInResource | unde
     // Only the next one's type has would 404 the page on its way out
     if (!newResource || newResource.id !== getRouteParam(currentRoute.value.params, "id")) return;
 
-    if (!checkIsValidResourceBlade(newResource.type, newRouteBlade))
+    if (!checkIsValidResourceBlade(newResource.resourceType, newRouteBlade))
       showError(createError({ status: 404, statusText: "Resource blade not found" }));
   });
 };

@@ -40,7 +40,7 @@ export const bookmarkRouter = router({
           isPublished: sql<boolean>`${getPublicationWhere(ctx.db, bookmarksInApp.resourceId, true)}`.mapWith(Boolean),
           resourceDeletedAt: resourcesInResource.deletedAt,
           resourceOwnerId: resourcesInResource.userId,
-          resourceType: resourcesInResource.type,
+          resourceType: resourcesInResource.resourceType,
           roomMemberId: usersToRoomsInMessage.roomId,
         })
         .from(bookmarksInApp)

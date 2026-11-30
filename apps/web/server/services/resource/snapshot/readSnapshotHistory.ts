@@ -14,14 +14,18 @@ export const readSnapshotHistory = async (
   currentVersion?: number,
 ): Promise<SnapshotVersion[]> => {
   const resourceVersions = await db.query.resourceVersionsInResource.findMany({
-    columns: { createdAt: true, reason: true, summary: true, version: true },
+    columns: { createdAt: true, snapshotReason: true, summary: true, version: true },
     orderBy: { version: "asc" },
-    where: { channel: { eq: channel }, createdAt: { gt: getSnapshotRetainedSince(channel) }, resourceId: { eq: id } },
+    where: {
+      snapshotChannel: { eq: channel },
+      createdAt: { gt: getSnapshotRetainedSince(channel) },
+      resourceId: { eq: id },
+    },
   });
-  return resourceVersions.map(({ createdAt, reason, summary, version }) => ({
+  return resourceVersions.map(({ createdAt, snapshotReason, summary, version }) => ({
     channel,
     isCurrent: version === currentVersion,
-    reason: reason ?? undefined,
+    reason: snapshotReason ?? undefined,
     summary,
     takenAt: createdAt,
     version,

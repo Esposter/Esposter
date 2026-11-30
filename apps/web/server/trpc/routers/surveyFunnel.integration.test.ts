@@ -158,7 +158,7 @@ describe("surveyFunnel", () => {
         isDraft: false,
         model: { a: 1 },
         modelVersion: firstResponse.modelVersion,
-        pageNo: 0,
+        pageNumber: 0,
         participantToken: firstParticipant.token,
         resourceId: firstResponse.resourceId,
       }),

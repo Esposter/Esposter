@@ -35,7 +35,7 @@ sequenceDiagram
 
 `resourceActivities` belongs to its resource through a `resourceId` foreign key that cascades from the resource row. Its index on the resource, creation time and id makes a plain read return newest-first, with the id breaking ties.
 
-Each row carries `activityType` (`Created | Renamed | ContentSaved | Published | Unpublished | Duplicated | Restored`), `userId`, who wrote it as `apiKeyId` and `apiKeyName`, and per-type payload fields (`oldName`/`newName`, `publishVersion`). Every payload field is nullable: one table holds every type, and a `Renamed` has nothing to say about `publishVersion`.
+Each row carries `resourceActivityType` (`Created | Renamed | ContentSaved | Published | Unpublished | Duplicated | Restored`), `userId`, who wrote it as `apiKeyId` and `apiKeyName`, and per-type payload fields (`oldName`/`newName`, `publishVersion`). Every payload field is nullable: one table holds every type, and a `Renamed` has nothing to say about `publishVersion`.
 
 The API key fields are the key an agent wrote through, read off the request's context ([agent access](../../architecture/agent-access/design.md)), or, for the owner's own hand, a null `apiKeyId` and an empty `apiKeyName` — `writeResourceActivity` takes the context rather than a user id, so no write can forget to say who made it. The name is copied in as the key held it when it wrote, so an entry still reads after the key is renamed or deleted, and the blade adds it to the entry's detail.
 

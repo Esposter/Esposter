@@ -43,7 +43,7 @@ export const useSurveyResponse = (resourceId: string, participantToken: string) 
         id: seed,
         isDraft: !isSubmitting,
         model: answers,
-        pageNo: pageIndex,
+        pageNumber: pageIndex,
         participantToken,
         resourceId,
       });
@@ -52,7 +52,7 @@ export const useSurveyResponse = (resourceId: string, participantToken: string) 
     // Rather than an error banner over answers that are already safe. The same answers still submit a draft
     else if (
       JSON.stringify(answers) === JSON.stringify(storedSurveyResponse.model) &&
-      pageIndex <= storedSurveyResponse.pageNo &&
+      pageIndex <= storedSurveyResponse.pageNumber &&
       !(storedSurveyResponse.isDraft && isSubmitting)
     )
       return Promise.resolve(storedSurveyResponse);
@@ -62,7 +62,7 @@ export const useSurveyResponse = (resourceId: string, participantToken: string) 
         isDraft: !isSubmitting,
         model: answers,
         modelVersion: storedSurveyResponse.modelVersion,
-        pageNo: pageIndex,
+        pageNumber: pageIndex,
         participantToken,
         resourceId: storedSurveyResponse.resourceId,
       });
@@ -106,7 +106,7 @@ export const useSurveyResponse = (resourceId: string, participantToken: string) 
 
       return {
         answers: surveyAnswersSchema.parse(surveyResponse.model),
-        pageIndex: surveyResponse.pageNo,
+        pageIndex: surveyResponse.pageNumber,
         seed: surveyResponse.id,
       };
     })

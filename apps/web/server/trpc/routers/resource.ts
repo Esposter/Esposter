@@ -111,7 +111,9 @@ export const resourceRouter = router({
         scope: McpScope.Resources,
       },
     })
-    .mutation<ResourceInResource>(({ ctx, input }) => createResourceRow(ctx, input)),
+    .mutation<ResourceInResource>(({ ctx, input }) =>
+      createResourceRow(ctx, { name: input.name, resourceType: input.type }),
+    ),
   deleteResources: standardAuthedProcedure
     .input(deleteResourcesInputSchema)
     .meta({
@@ -150,13 +152,13 @@ export const resourceRouter = router({
       },
     })
     .mutation<ResourceInResource>(async ({ ctx }) => {
-      const { name, tags, type } = ctx.resource;
+      const { name, resourceType, tags } = ctx.resource;
       const newResource = await createResourceRow(
         ctx,
         {
           name: `${name.slice(0, RESOURCE_NAME_MAX_LENGTH - DUPLICATE_NAME_SUFFIX.length)}${DUPLICATE_NAME_SUFFIX}`,
+          resourceType,
           tags,
-          type,
         },
         ResourceActivityType.Duplicated,
       );
@@ -164,14 +166,14 @@ export const resourceRouter = router({
       // Object for every asset it references, under its own files directory, so deleting or unpublishing the original
       // Never strands it. Never leave a content-less orphan copy behind when the content clone fails
       await withResourceRollback(ctx, [newResource.id], async () => {
-        const content = await readResourceContent(ResourceDefinitionMap[type].contentSchema, ctx.resource.id);
+        const content = await readResourceContent(ResourceDefinitionMap[resourceType].contentSchema, ctx.resource.id);
         // The blob is written on first save, so missing content just means there is nothing to copy yet
         if (content === undefined) return;
 
         const clonedContent = await cloneContentAssets(ctx.db, ctx.user.id, content, ctx.resource.id, newResource.id);
         // The one content-write path, so the copy fires the same after-save hook the editor's save does — a
         // Duplicated TodoList's future due dates get their reminders scheduled rather than silently lost.
-        // No activityType: createResourceRow has already opened the copy's trail with its Duplicated entry, and
+        // No resourceActivityType: createResourceRow has already opened the copy's trail with its Duplicated entry, and
         // A ContentSaved beside it would claim the owner edited a copy they have not opened yet
         await saveResourceContent(ctx, { content: clonedContent, resource: newResource });
       });
@@ -225,9 +227,9 @@ export const resourceRouter = router({
       },
     })
     .query<ReadCritiqueResult>(async ({ ctx }) => {
-      const readFindings = ResourceCritiqueMap[ctx.resource.type];
+      const readFindings = ResourceCritiqueMap[ctx.resource.resourceType];
       if (!readFindings)
-        throw getInvalidOperationError(Operation.Read, ctx.resource.type, "the type declares no critique");
+        throw getInvalidOperationError(Operation.Read, ctx.resource.resourceType, "the type declares no critique");
 
       const findings = await readFindings(ctx.db, ctx.user.id, ctx.resource.id);
       return { contentVersion: ctx.resource.contentVersion, findings };
@@ -368,10 +370,10 @@ export const resourceRouter = router({
     .input(resourceFilterInputSchema.omit({ types: true }).prefault({}))
     .query<ResourceTypeCount[]>(({ ctx, input }) =>
       ctx.db
-        .select({ count: count(), type: resourcesInResource.type })
+        .select({ count: count(), type: resourcesInResource.resourceType })
         .from(resourcesInResource)
         .where(getResourcesWhere(ctx.db, ctx.user.id, input))
-        .groupBy(resourcesInResource.type)
+        .groupBy(resourcesInResource.resourceType)
         .orderBy(desc(count())),
     ),
   // Which versions exist comes from the version rows. Which published one is LIVE comes from the publication
@@ -448,7 +450,7 @@ export const resourceRouter = router({
         .returning();
       // Best-effort: a failed write loses the trail entries of this restore, never the restore.
       getSynchronizedFunction(writeResourceActivities)(ctx, {
-        activityType: ResourceActivityType.Restored,
+        resourceActivityType: ResourceActivityType.Restored,
         resourceIds: restoredResources.map(({ id }) => id),
       });
       const firstRestoredResource = restoredResources[0];
@@ -482,7 +484,7 @@ export const resourceRouter = router({
     })
     .mutation<RestoreSnapshotVersionResult>(async ({ ctx, input: { channel, id, version } }) => {
       const snapshotContent = await requireEntity(
-        readSnapshotVersionContent(ctx.db, ctx.resource, { channel, version }),
+        readSnapshotVersionContent(ctx.db, ctx.resource, { snapshotChannel: channel, version }),
         DatabaseEntityType.Resource,
         `${id}/${channel}/${version}`,
       );
@@ -499,7 +501,7 @@ export const resourceRouter = router({
       // The version preview reconstitute through
       const reappliedContent = omitDerivedContent(
         ctx.resource,
-        await reapplyLiveResourceContent(ctx.resource.type, ctx.resource, snapshotContent),
+        await reapplyLiveResourceContent(ctx.resource.resourceType, ctx.resource, snapshotContent),
       );
       // Nothing is copied: the save below reserves the objects the restored content names, so they stay alive, and they
       // Are this Resource's own objects, so a restore holds no second copy of any asset. A version's asset an eviction
@@ -512,12 +514,12 @@ export const resourceRouter = router({
       // An editor left open on this resource keeps the pre-restore draft and the version it cached, and its next
       // Autosave is rejected as stale until it reloads
       const restoredResource = await saveResourceContent(ctx, {
-        activityType: ResourceActivityType.Restored,
         content: reappliedContent,
         // The bump and the write stay in one transaction so a failed write rolls the contentVersion back —
         // A restore that did not land must never advance the version every client caches against
         contentVersion: ctx.resource.contentVersion,
         resource: ctx.resource,
+        resourceActivityType: ResourceActivityType.Restored,
       });
       return { resource: restoredResource, undoRevisionVersion };
     }),
@@ -578,12 +580,16 @@ export const resourceRouter = router({
       },
     })
     .mutation<UpdateResourceContentResult>(async ({ ctx, input: { contentVersion, operations } }) => {
-      requireAgentWritableOperations(ctx.resource.type, operations);
+      requireAgentWritableOperations(ctx.resource.resourceType, operations);
       const { resource, result: inverseOperations } = await updateResourceContent(
         ctx,
         ctx.resource,
         (storedContent) => {
-          const { document, inverses } = applyResourceContentPatches(ctx.resource.type, storedContent, operations);
+          const { document, inverses } = applyResourceContentPatches(
+            ctx.resource.resourceType,
+            storedContent,
+            operations,
+          );
           return { content: document, result: inverses };
         },
         contentVersion,

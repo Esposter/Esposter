@@ -144,7 +144,7 @@ watchImmediate([page, itemsPerPage, sortBy, filterKey], async () => {
       :get-row-props="
         (item) => getContextMenuProps(item.id, () => resourceIdActionItemsMap.get(item.id) ?? NO_ACTION_ITEMS)
       "
-      :group-by="isGroupedByType ? ResourceListItemPropertyNames.type : undefined"
+      :group-by="isGroupedByType ? ResourceListItemPropertyNames.resourceType : undefined"
       :is-pending
       is-resizable
       is-selectable
@@ -159,7 +159,10 @@ watchImmediate([page, itemsPerPage, sortBy, filterKey], async () => {
     >
       <template #cell="{ column, item, value }">
         <ResourceFavoriteToggle v-if="column.key === 'favorite'" :resource="item" />
-        <ResourceListTypeCell v-else-if="column.key === ResourceListItemPropertyNames.type" :type="item.type" />
+        <ResourceListTypeCell
+          v-else-if="column.key === ResourceListItemPropertyNames.resourceType"
+          :type="item.resourceType"
+        />
         <UiOverflowMenu
           v-else-if="column.key === 'actions'"
           :items="resourceIdActionItemsMap.get(item.id) ?? NO_ACTION_ITEMS"
@@ -168,7 +171,7 @@ watchImmediate([page, itemsPerPage, sortBy, filterKey], async () => {
         <template v-else>{{ value }}</template>
       </template>
       <template #group="{ items: groupItems }">
-        <ResourceListTypeCell :type="takeOne(groupItems).type" />
+        <ResourceListTypeCell :type="takeOne(groupItems).resourceType" />
         <span text-muted>{{ groupItems.length }}</span>
       </template>
       <template #empty>

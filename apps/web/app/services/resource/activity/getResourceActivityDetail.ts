@@ -5,12 +5,12 @@ import { exhaustiveGuard } from "@esposter/shared";
 
 // The one-line detail under each entry — "" when the type carries no payload worth spelling out
 export const getResourceActivityDetail = ({
-  activityType,
   newName,
   oldName,
   publishVersion,
+  resourceActivityType,
 }: ResourceActivityInResource): string => {
-  switch (activityType) {
+  switch (resourceActivityType) {
     case ResourceActivityType.ContentSaved:
     case ResourceActivityType.Created:
     case ResourceActivityType.Duplicated:
@@ -22,6 +22,6 @@ export const getResourceActivityDetail = ({
     case ResourceActivityType.Renamed:
       return oldName && newName ? `"${oldName}" → "${newName}"` : "";
     default:
-      return exhaustiveGuard(activityType);
+      return exhaustiveGuard(resourceActivityType);
   }
 };

@@ -14,8 +14,8 @@ import { Operation } from "@esposter/shared";
 // Can reach
 export const createResourceRow = async (
   ctx: AuthedContext,
-  values: { name: ResourceInResource["name"]; tags?: ResourceTags; type: ResourceType },
-  activityType:
+  values: { name: ResourceInResource["name"]; resourceType: ResourceType; tags?: ResourceTags },
+  resourceActivityType:
     | typeof ResourceActivityType.Created
     | typeof ResourceActivityType.Duplicated = ResourceActivityType.Created,
 ): Promise<ResourceInResource> => {
@@ -34,6 +34,6 @@ export const createResourceRow = async (
   // Awaited, unlike every other activity write: this is the one entry a caller can roll back over, and an
   // In-flight write would land after the cleanup's partition delete and resurrect it as an orphan. The write
   // Never rejects, so awaiting it costs latency and nothing else
-  await writeResourceActivity(ctx, { activityType, resourceId: newResource.id });
+  await writeResourceActivity(ctx, { resourceActivityType, resourceId: newResource.id });
   return newResource;
 };

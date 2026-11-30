@@ -22,7 +22,7 @@ const resourceStore = useResourceStore();
 const { isDuplicatePending, isPublicationPending, publication } = storeToRefs(resourceStore);
 const { deleteResource, duplicateResource, publishResource, renameResource, unpublishResource } = resourceStore;
 const { getContextMenuProps } = useContextMenu();
-const isPublishable = computed(() => checkHasCapability(resource.type, "publishable"));
+const isPublishable = computed(() => checkHasCapability(resource.resourceType, "publishable"));
 // The dialogs mount only while open so their fields start from the current resource every time
 const isRenameOpen = ref(false);
 const isShareOpen = ref(false);
@@ -38,7 +38,7 @@ const { exportFormats, importFormats } = usePortableFormats(() => resource);
 // Ask Claude is every type's, registered here because every type has this header: a line to a Claude Code session
 useCommands(() => [
   {
-    group: ResourceDefinitionMap[resource.type].title,
+    group: ResourceDefinitionMap[resource.resourceType].title,
     id: "ask-claude",
     meaning: UiIconMeaning.Terminal,
     run: () => {
@@ -81,10 +81,10 @@ const items = computed(() =>
 <template>
   <div flex gap-3 items-center>
     <div :="getContextMenuProps(resource.id, () => items)" flex flex-1 gap-3 min-w-0 items-center>
-      <ResourceTypeMark :type="resource.type" />
+      <ResourceTypeMark :type="resource.resourceType" />
       <div flex flex-col min-w-0>
         <h1 truncate ui-title>{{ resource.name }}</h1>
-        <span text-muted truncate>{{ ResourceDefinitionMap[resource.type].title }}</span>
+        <span text-muted truncate>{{ ResourceDefinitionMap[resource.resourceType].title }}</span>
       </div>
     </div>
     <div flex shrink-0 gap-1 items-center>

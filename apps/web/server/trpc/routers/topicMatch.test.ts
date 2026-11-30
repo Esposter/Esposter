@@ -158,7 +158,7 @@ describe("topicMatch", () => {
     const resourceId = v7();
     await context.db
       .insert(resourcesInResource)
-      .values({ id: resourceId, name: resourceId, type: ResourceType.Note, userId });
+      .values({ id: resourceId, name: resourceId, resourceType: ResourceType.Note, userId });
     await context.db.insert(bookmarksInApp).values({ path: `/${resourceId}`, resourceId, title: resourceId, userId });
     const read = await recordBookmarkRead(context);
     const write = recordStatements(context.db);
@@ -248,8 +248,8 @@ describe("topicMatch", () => {
     const bookedResourceId = v7();
     const binnedResourceId = v7();
     await context.db.insert(resourcesInResource).values([
-      { id: bookedResourceId, name: bookedResourceId, type: ResourceType.Note, userId },
-      { deletedAt: new Date(), id: binnedResourceId, name: binnedResourceId, type: ResourceType.Note, userId },
+      { id: bookedResourceId, name: bookedResourceId, resourceType: ResourceType.Note, userId },
+      { deletedAt: new Date(), id: binnedResourceId, name: binnedResourceId, resourceType: ResourceType.Note, userId },
     ]);
     await context.db.insert(bookmarksInApp).values([
       { path: `/${bookedResourceId}`, resourceId: bookedResourceId, title: bookedResourceId, userId },

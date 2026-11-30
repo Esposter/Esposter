@@ -18,7 +18,7 @@ export const getSnapshotVersionDeletes = (db: Context["db"], condition: SQL | un
         resourceVersionsInResource,
         and(
           eq(resourceVersionAssetsInResource.resourceId, resourceVersionsInResource.resourceId),
-          eq(resourceVersionAssetsInResource.channel, resourceVersionsInResource.channel),
+          eq(resourceVersionAssetsInResource.snapshotChannel, resourceVersionsInResource.snapshotChannel),
           eq(resourceVersionAssetsInResource.version, resourceVersionsInResource.version),
         ),
       )

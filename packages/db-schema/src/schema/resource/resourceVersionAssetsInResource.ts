@@ -15,20 +15,20 @@ export const resourceVersionAssetsInResource = sqliteTable(
   {
     // The lowercase hex SHA-256 of the asset's bytes, which is the name the asset is stored under
     assetHash: text().notNull(),
-    channel: createEnumColumn(SnapshotChannel).notNull(),
     resourceId: text().notNull(),
+    snapshotChannel: createEnumColumn(SnapshotChannel).notNull(),
     version: integer().notNull(),
   },
   {
-    extraConfig: ({ assetHash, channel, resourceId, version }) => [
+    extraConfig: ({ assetHash, resourceId, snapshotChannel, version }) => [
       // Also the index every read takes: a version's rows are replaced under the resource lock, and collection reads
       // A resource's rows by its id, which is the leading column
-      primaryKey({ columns: [resourceId, channel, version, assetHash] }),
+      primaryKey({ columns: [resourceId, snapshotChannel, version, assetHash] }),
       foreignKey({
-        columns: [resourceId, channel, version],
+        columns: [resourceId, snapshotChannel, version],
         foreignColumns: [
           resourceVersionsInResource.resourceId,
-          resourceVersionsInResource.channel,
+          resourceVersionsInResource.snapshotChannel,
           resourceVersionsInResource.version,
         ],
       }).onDelete("cascade"),

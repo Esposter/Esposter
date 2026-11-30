@@ -15,7 +15,7 @@ describe(useDashboardStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Dashboard });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Dashboard });
 
   beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });

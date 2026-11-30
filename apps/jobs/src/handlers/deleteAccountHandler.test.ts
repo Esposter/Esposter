@@ -194,7 +194,7 @@ describe(deleteAccountHandler, () => {
     const memberRoom = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
     await mockDb.insert(usersToRoomsInMessage).values({ roomId: memberRoom.id, userId });
     const ownedResource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Note, userId }).returning(),
+      await mockDb.insert(resourcesInResource).values({ name, resourceType: ResourceType.Note, userId }).returning(),
     );
     await seedBlob(StorageBucket.ResourceAssets, getContentBlobName(ownedResource.id));
     await seedBlob(StorageBucket.PublicUserAssets, getUserProfileImageBlobName(userId));

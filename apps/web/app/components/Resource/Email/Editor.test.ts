@@ -22,7 +22,8 @@ import { assert, beforeEach, describe, expect, test } from "vitest";
 describe("resourceEmailEditor", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
-  const createResource = () => createResourceListItem({ contentVersion: 0, id: resourceId, type: ResourceType.Email });
+  const createResource = () =>
+    createResourceListItem({ contentVersion: 0, id: resourceId, resourceType: ResourceType.Email });
   const html = "a";
   const message = "b";
 

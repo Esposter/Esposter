@@ -226,7 +226,7 @@ describe("resourceRouter", () => {
     expect(items.map(({ id }) => id).toSorted(EN_US_COMPARATOR.compare)).toStrictEqual(
       [dashboardResource.id, sheetResource.id].toSorted(EN_US_COMPARATOR.compare),
     );
-    expect(items.map(({ type }) => type).toSorted(EN_US_COMPARATOR.compare)).toStrictEqual(
+    expect(items.map(({ resourceType }) => resourceType).toSorted(EN_US_COMPARATOR.compare)).toStrictEqual(
       [ResourceType.Dashboard, ResourceType.Sheet].toSorted(EN_US_COMPARATOR.compare),
     );
   });
@@ -499,15 +499,15 @@ describe("resourceRouter", () => {
       .insert(resourceLinksInResource)
       .values(
         [consumer, binnedConsumer, deletingConsumer].map(({ id }) => ({
+          resourceLinkType: ResourceLinkType.Dataset,
           sourceId: id,
           targetId: source.id,
-          type: ResourceLinkType.Dataset,
         })),
       );
     await caller.deleteResources({ ids: [binnedConsumer.id] });
     const consumers = await caller.readResourceConsumers({ ids: [source.id, deletingConsumer.id] });
 
-    expect(consumers).toStrictEqual([{ id: consumer.id, name, type: ResourceType.Dashboard }]);
+    expect(consumers).toStrictEqual([{ id: consumer.id, name, resourceType: ResourceType.Dashboard }]);
   });
 
   // Another owner's reference never resolves to the caller's resource, and naming it would hand the caller its name
@@ -519,7 +519,7 @@ describe("resourceRouter", () => {
     const source = await sheetCaller.createResource({ name });
     await mockContext.db
       .insert(resourceLinksInResource)
-      .values({ sourceId: otherUserConsumer.id, targetId: source.id, type: ResourceLinkType.Dataset });
+      .values({ resourceLinkType: ResourceLinkType.Dataset, sourceId: otherUserConsumer.id, targetId: source.id });
     const consumers = await caller.readResourceConsumers({ ids: [source.id] });
 
     expect(consumers).toStrictEqual([]);
@@ -536,17 +536,17 @@ describe("resourceRouter", () => {
     const target = await sheetCaller.createResource({ name });
     const binnedTarget = await sheetCaller.createResource({ name });
     await mockContext.db.insert(resourceLinksInResource).values([
-      { sourceId: resource.id, targetId: target.id, type: ResourceLinkType.Dataset },
-      { sourceId: resource.id, targetId: target.id, type: ResourceLinkType.Survey },
-      { sourceId: resource.id, targetId: binnedTarget.id, type: ResourceLinkType.Dataset },
-      { sourceId: resource.id, targetId: otherUserTarget.id, type: ResourceLinkType.Dataset },
+      { resourceLinkType: ResourceLinkType.Dataset, sourceId: resource.id, targetId: target.id },
+      { resourceLinkType: ResourceLinkType.Survey, sourceId: resource.id, targetId: target.id },
+      { resourceLinkType: ResourceLinkType.Dataset, sourceId: resource.id, targetId: binnedTarget.id },
+      { resourceLinkType: ResourceLinkType.Dataset, sourceId: resource.id, targetId: otherUserTarget.id },
     ]);
     await caller.deleteResources({ ids: [binnedTarget.id] });
     const references = await caller.readResourceReferences({ id: resource.id });
 
     expect(references).toStrictEqual({
       consumers: [],
-      dependencies: [{ id: target.id, name, type: ResourceType.Sheet }],
+      dependencies: [{ id: target.id, name, resourceType: ResourceType.Sheet }],
       missingDependencyCount: 2,
     });
   });
@@ -564,7 +564,7 @@ describe("resourceRouter", () => {
     });
     const references = await callAgentTool<ResourceReferences>("resource_readResourceReferences", { id: sheet.id });
 
-    expect(references.consumers).toStrictEqual([{ id: emailResource.id, name, type: ResourceType.Email }]);
+    expect(references.consumers).toStrictEqual([{ id: emailResource.id, name, resourceType: ResourceType.Email }]);
   });
 
   test("a type without a critique is refused, naming the type", async () => {
@@ -680,7 +680,7 @@ describe("resourceRouter", () => {
       id: emailResource.id,
     });
 
-    expect(references.dependencies).toStrictEqual([{ id: sheet.id, name, type: ResourceType.Sheet }]);
+    expect(references.dependencies).toStrictEqual([{ id: sheet.id, name, resourceType: ResourceType.Sheet }]);
   });
 
   // A snapshot is stored bytes the owner keeps, and nothing else charges it: a server-side write raises an
@@ -726,7 +726,7 @@ describe("resourceRouter", () => {
     expect(duplicatedResource.id).not.toBe(webpageResource.id);
     expect(duplicatedBlobName).toBe(getResourceFileBlobName(duplicatedResource.id, getAssetHash(blobName)));
     expect(duplicatedResource.name).toBe(`${name}${DUPLICATE_NAME_SUFFIX}`);
-    expect(duplicatedResource.type).toBe(ResourceType.Webpage);
+    expect(duplicatedResource.resourceType).toBe(ResourceType.Webpage);
     expect(content).toStrictEqual(
       jsonDateParse(
         JSON.stringify(
@@ -997,7 +997,7 @@ describe("resourceRouter", () => {
     const resource = await caller.readResource({ id: createdResource.id });
 
     expect(resource.name).toStrictEqual(name);
-    expect(resource.type).toStrictEqual(ResourceType.Sheet);
+    expect(resource.resourceType).toStrictEqual(ResourceType.Sheet);
   });
 
   test("an agent renames and tags a resource", async () => {
@@ -1212,7 +1212,9 @@ describe("resourceRouter", () => {
     await waitForSynchronizedFunctions();
     const { items } = await caller.readActivities({ id: webpageResource.id });
 
-    expect(items.map(({ activityType }) => activityType).toSorted(EN_US_COMPARATOR.compare)).toStrictEqual(
+    expect(
+      items.map(({ resourceActivityType }) => resourceActivityType).toSorted(EN_US_COMPARATOR.compare),
+    ).toStrictEqual(
       [
         ResourceActivityType.ContentSaved,
         ResourceActivityType.Created,
@@ -1400,11 +1402,13 @@ describe("resourceRouter", () => {
     await dashboardCaller.updateResource({ id: dashboardResource.id, name: updatedName });
     await waitForSynchronizedFunctions();
     const { items } = await caller.readActivities({ id: dashboardResource.id });
-    const renamedActivity = items.find(({ activityType }) => activityType === ResourceActivityType.Renamed);
-
-    expect(items.map(({ activityType }) => activityType).toSorted(EN_US_COMPARATOR.compare)).toStrictEqual(
-      [ResourceActivityType.Renamed, ResourceActivityType.Created].toSorted(EN_US_COMPARATOR.compare),
+    const renamedActivity = items.find(
+      ({ resourceActivityType }) => resourceActivityType === ResourceActivityType.Renamed,
     );
+
+    expect(
+      items.map(({ resourceActivityType }) => resourceActivityType).toSorted(EN_US_COMPARATOR.compare),
+    ).toStrictEqual([ResourceActivityType.Renamed, ResourceActivityType.Created].toSorted(EN_US_COMPARATOR.compare));
     expect(renamedActivity?.oldName).toBe(name);
     expect(renamedActivity?.newName).toBe(updatedName);
   });
@@ -1418,7 +1422,7 @@ describe("resourceRouter", () => {
     await waitForSynchronizedFunctions();
     const { items } = await caller.readActivities({ id: dashboardResource.id });
 
-    expect(items.map(({ activityType }) => activityType)).toStrictEqual([
+    expect(items.map(({ resourceActivityType }) => resourceActivityType)).toStrictEqual([
       ResourceActivityType.Renamed,
       ResourceActivityType.Created,
     ]);
@@ -1435,7 +1439,7 @@ describe("resourceRouter", () => {
     const { items } = await caller.readActivities({ id: dashboardResource.id });
     const updatedResource = await caller.readResource({ id: dashboardResource.id });
 
-    expect(items.map(({ activityType }) => activityType)).toStrictEqual([ResourceActivityType.Created]);
+    expect(items.map(({ resourceActivityType }) => resourceActivityType)).toStrictEqual([ResourceActivityType.Created]);
     expect(updatedResource.name).toBe(name);
   });
 
@@ -1452,7 +1456,9 @@ describe("resourceRouter", () => {
     await waitForSynchronizedFunctions();
     const { items } = await caller.readActivities({ id: webpageResource.id });
 
-    expect(items.map(({ activityType }) => activityType).toSorted(EN_US_COMPARATOR.compare)).toStrictEqual(
+    expect(
+      items.map(({ resourceActivityType }) => resourceActivityType).toSorted(EN_US_COMPARATOR.compare),
+    ).toStrictEqual(
       [ResourceActivityType.ContentSaved, ResourceActivityType.Created].toSorted(EN_US_COMPARATOR.compare),
     );
   });
@@ -1484,7 +1490,7 @@ describe("resourceRouter", () => {
 
     expect(
       items
-        .filter(({ activityType }) => activityType === ResourceActivityType.ContentSaved)
+        .filter(({ resourceActivityType }) => resourceActivityType === ResourceActivityType.ContentSaved)
         .map(({ apiKeyId, apiKeyName }) => ({ apiKeyId, apiKeyName })),
     ).toStrictEqual([
       { apiKeyId: apiKey.id, apiKeyName: name },
@@ -1505,7 +1511,9 @@ describe("resourceRouter", () => {
     await waitForSynchronizedFunctions();
     const { items } = await caller.readActivities({ id: webpageResource.id });
 
-    expect(items.map(({ activityType }) => activityType).toSorted(EN_US_COMPARATOR.compare)).toStrictEqual(
+    expect(
+      items.map(({ resourceActivityType }) => resourceActivityType).toSorted(EN_US_COMPARATOR.compare),
+    ).toStrictEqual(
       [ResourceActivityType.ContentSaved, ResourceActivityType.ContentSaved, ResourceActivityType.Created].toSorted(
         EN_US_COMPARATOR.compare,
       ),

@@ -104,7 +104,7 @@ describe("datasetRouter", () => {
       id: v7(),
       isDraft: false,
       model: { a: 1 },
-      pageNo: 0,
+      pageNumber: 0,
       participantToken: "",
       resourceId: newSurvey.id,
     }));

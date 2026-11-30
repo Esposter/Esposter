@@ -25,7 +25,7 @@ export const setupTodoListResource = (name: string) => {
     resource = takeOne(
       await mockContext.db
         .insert(resourcesInResource)
-        .values({ name, type: ResourceType.TodoList, userId: authedContext.user.id })
+        .values({ name, resourceType: ResourceType.TodoList, userId: authedContext.user.id })
         .returning(),
     );
   });

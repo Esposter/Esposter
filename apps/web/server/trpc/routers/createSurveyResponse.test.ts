@@ -14,6 +14,7 @@ export const createSurveyResponse = (
   resourceId: ResourceInResource["id"],
   model: z.input<typeof surveyResponseModelSchema>,
   participantToken = "",
-) => surveyCaller.createSurveyResponse({ id: v7(), isDraft: false, model, pageNo: 0, participantToken, resourceId });
+) =>
+  surveyCaller.createSurveyResponse({ id: v7(), isDraft: false, model, pageNumber: 0, participantToken, resourceId });
 
 describe.todo("createSurveyResponse");

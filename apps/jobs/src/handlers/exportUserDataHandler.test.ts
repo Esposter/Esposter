@@ -44,17 +44,19 @@ describe(exportUserDataHandler, () => {
       await mockDb
         .select({
           blobName: dataExportsInUser.blobName,
+          dataExportStatus: dataExportsInUser.dataExportStatus,
           expiresAt: dataExportsInUser.expiresAt,
           failureReason: dataExportsInUser.failureReason,
           readyAt: dataExportsInUser.readyAt,
-          status: dataExportsInUser.status,
         })
         .from(dataExportsInUser)
         .where(eq(dataExportsInUser.id, dataExportId)),
     );
   const seedQueuedExport = async (userId: string) => {
     const dataExportId = v7();
-    await mockDb.insert(dataExportsInUser).values({ id: dataExportId, status: DataExportStatus.Queued, userId });
+    await mockDb
+      .insert(dataExportsInUser)
+      .values({ dataExportStatus: DataExportStatus.Queued, id: dataExportId, userId });
     return dataExportId;
   };
 
@@ -105,8 +107,8 @@ describe(exportUserDataHandler, () => {
       blobName: getDataExportBlobName(dataExportId),
       expiresAt: null,
       failureReason: `Invalid operation: Read, name: ${getFileBlobNames(room.id, file.id, filename).blobName}, is not in the bucket to stream into the archive`,
+      dataExportStatus: DataExportStatus.Failed,
       readyAt: null,
-      status: DataExportStatus.Failed,
     });
   });
 
@@ -120,7 +122,7 @@ describe(exportUserDataHandler, () => {
     await runUnit(() => exportUserDataHandler({ dataExportId }));
 
     const row = await readExportRow(dataExportId);
-    expect(row.status).toBe(DataExportStatus.Ready);
+    expect(row.dataExportStatus).toBe(DataExportStatus.Ready);
     assert.exists(row.readyAt);
     // Seven days, stated in milliseconds here rather than through the retention constant, so the test holds the number
     expect(row.expiresAt).toStrictEqual(
@@ -143,7 +145,7 @@ describe(exportUserDataHandler, () => {
     await exportUserDataHandler({ dataExportId });
 
     await expect(readBlobNames(StorageBucket.UserAssets)).resolves.toStrictEqual([getDataExportBlobName(dataExportId)]);
-    expect((await readExportRow(dataExportId)).status).toBe(DataExportStatus.Ready);
+    expect((await readExportRow(dataExportId)).dataExportStatus).toBe(DataExportStatus.Ready);
   });
 
   // A save keeps a reference to an asset that was never uploaded as the owner's data, so the export carries on past it
@@ -153,14 +155,14 @@ describe(exportUserDataHandler, () => {
     const userId = v7();
     await mockDb.insert(usersInAuth).values(createUser(userId));
     const resource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Note, userId }).returning(),
+      await mockDb.insert(resourcesInResource).values({ name, resourceType: ResourceType.Note, userId }).returning(),
     );
     await mockDb.insert(resourceWorkingAssetsInResource).values({ assetHash: "0".repeat(64), resourceId: resource.id });
     const dataExportId = await seedQueuedExport(userId);
 
     await exportUserDataHandler({ dataExportId });
 
-    expect((await readExportRow(dataExportId)).status).toBe(DataExportStatus.Ready);
+    expect((await readExportRow(dataExportId)).dataExportStatus).toBe(DataExportStatus.Ready);
   });
 
   // The account's deletion swept while the archive was still being written, before there was an object to remove

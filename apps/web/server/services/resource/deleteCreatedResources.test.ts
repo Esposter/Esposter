@@ -27,13 +27,13 @@ describe(deleteCreatedResources, () => {
     takeOne(
       await mockContext.db
         .insert(resourcesInResource)
-        .values({ name, type: ResourceType.Webpage, userId: ctx.user.id })
+        .values({ name, resourceType: ResourceType.Webpage, userId: ctx.user.id })
         .returning(),
     );
   const createActivity = async (resourceId: string) => {
     await mockContext.db
       .insert(resourceActivitiesInResource)
-      .values({ activityType: ResourceActivityType.Created, resourceId });
+      .values({ resourceActivityType: ResourceActivityType.Created, resourceId });
   };
   const readActivityIds = (resourceId: string) =>
     mockContext.db

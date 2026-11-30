@@ -39,7 +39,7 @@ export const readResourceListPage = async (
     name: resourcesInResource.name,
     nameMatch: search ? getResourceNameSearchMatch(search.expression) : sql`0`,
     negRank: search ? sql`-${search.hits.rank}` : sql`0`,
-    type: resourcesInResource.type,
+    resourceType: resourcesInResource.resourceType,
     updatedAt: resourcesInResource.updatedAt,
   } satisfies Record<ResourceListColumnKey, SQLWrapper>;
   const boundSort = createPageSort(columns, sort);

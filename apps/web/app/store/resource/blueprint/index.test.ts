@@ -32,7 +32,7 @@ describe(useBlueprintStore, () => {
   beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, type: ResourceType.Blueprint }),
+      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Blueprint }),
       favorite: null,
       publication: null,
     }));

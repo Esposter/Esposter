@@ -34,10 +34,10 @@ export const updateResourceContent = async <T>(
     const { content, result } = update(storedResourceContent);
     const savedResource = await getResultAsync(() =>
       saveResourceContent(ctx, {
-        activityType: ResourceActivityType.ContentSaved,
         content,
         contentVersion: attemptResource.contentVersion,
         resource: attemptResource,
+        resourceActivityType: ResourceActivityType.ContentSaved,
       }),
     ).match<ResourceInResource | undefined>(
       (updatedResource) => updatedResource,
@@ -53,6 +53,6 @@ export const updateResourceContent = async <T>(
     );
     if (savedResource) return { resource: savedResource, result };
 
-    latestResource = await requireOwnedResource(ctx, attemptResource.id, attemptResource.type);
+    latestResource = await requireOwnedResource(ctx, attemptResource.id, attemptResource.resourceType);
   }
 };

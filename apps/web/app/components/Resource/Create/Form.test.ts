@@ -29,7 +29,7 @@ describe("resourceCreateForm", () => {
     expect.hasAssertions();
 
     trpcMsw.whiteboard.createResource.mutation(() =>
-      createResourceListItem({ id: resourceId, name, type: ResourceType.Whiteboard }),
+      createResourceListItem({ id: resourceId, name, resourceType: ResourceType.Whiteboard }),
     );
     const form = await mountSuspended(ResourceCreateForm, { props: { type: ResourceType.Whiteboard } });
     await form.get("input").setValue(name);
@@ -41,7 +41,7 @@ describe("resourceCreateForm", () => {
     // The new resource opens on the Whiteboard editor, where a freshly created one has no content blob and so an empty
     // Canvas
     trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, type: ResourceType.Whiteboard }),
+      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Whiteboard }),
       favorite: null,
       publication: null,
     }));

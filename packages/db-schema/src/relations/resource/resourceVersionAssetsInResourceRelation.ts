@@ -6,13 +6,13 @@ export const resourceVersionAssetsInResourceRelation = defineRelationsPart(schem
     resourceVersion: r.one.resourceVersionsInResource({
       from: [
         r.resourceVersionAssetsInResource.resourceId,
-        r.resourceVersionAssetsInResource.channel,
+        r.resourceVersionAssetsInResource.snapshotChannel,
         r.resourceVersionAssetsInResource.version,
       ],
       optional: false,
       to: [
         r.resourceVersionsInResource.resourceId,
-        r.resourceVersionsInResource.channel,
+        r.resourceVersionsInResource.snapshotChannel,
         r.resourceVersionsInResource.version,
       ],
     }),

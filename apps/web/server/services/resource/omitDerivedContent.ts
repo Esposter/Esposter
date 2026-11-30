@@ -9,7 +9,8 @@ const DERIVED_CONTENT_TYPES = new Set<ResourceType>([ResourceType.Webpage]);
 // Out of it. An email's working copy does hold its compiled html, captured on every save, so a restore keeps it, since
 // Nothing re-derives it before the next publish
 export const omitDerivedContent = (resource: ResourceInResource, content: unknown): unknown => {
-  if (!DERIVED_CONTENT_TYPES.has(resource.type) || typeof content !== "object" || content === null) return content;
+  if (!DERIVED_CONTENT_TYPES.has(resource.resourceType) || typeof content !== "object" || content === null)
+    return content;
 
   const { html: _html, ...workingContent }: { html?: unknown } = content;
   return workingContent;

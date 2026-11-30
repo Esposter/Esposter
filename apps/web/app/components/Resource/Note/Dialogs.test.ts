@@ -25,7 +25,7 @@ describe("resourceNoteDialogs", () => {
   beforeEach(() => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, type: ResourceType.Note }),
+      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Note }),
       favorite: null,
       publication: null,
     }));
@@ -110,7 +110,7 @@ describe("resourceNoteDialogs", () => {
     const { promise: isContentSaved, resolve: onContentSaved } = Promise.withResolvers<void>();
     trpcMsw.note.saveResourceContent.mutation(() => {
       onContentSaved();
-      return createResourceListItem({ id: resourceId, type: ResourceType.Note });
+      return createResourceListItem({ id: resourceId, resourceType: ResourceType.Note });
     });
     trpcMsw.resource.readSnapshotHistory.query(() => []);
     await useReadOpenResource().readResource();

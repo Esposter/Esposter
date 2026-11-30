@@ -8,7 +8,7 @@ import { ItemMetadataPropertyNames } from "#shared/models/shared/ItemMetadataPro
 export const DeletedResourceColumnKey = { Actions: "actions", Retention: "retention" } as const;
 // The bin answers two questions the main list never asks: when did this go, and how long have I got
 export const DeletedResourceHeaders: UiDataTableColumn<ResourceListItem, keyof ResourceListItem>[] = [
-  { key: ResourceListItemPropertyNames.type, title: "Type" },
+  { key: ResourceListItemPropertyNames.resourceType, title: "Type" },
   { key: ResourceListItemPropertyNames.name, title: "Name" },
   { key: ItemMetadataPropertyNames.deletedAt, title: "Deleted At" },
   { isSortable: false, key: DeletedResourceColumnKey.Retention, title: "Retention" },

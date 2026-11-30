@@ -35,7 +35,12 @@ describe(useSurveyStore, () => {
   // A content save moves the row's version with its contentVersion, as the server's update does, so an answer names a
   // Version above the one held and arrives over it
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Survey, version: contentVersion });
+    createResourceListItem({
+      contentVersion,
+      id: resourceId,
+      resourceType: ResourceType.Survey,
+      version: contentVersion,
+    });
   let content: SurveyResource;
   // Typed with the input the handler receives, so a test can assert what a save actually wrote
   let saveResourceContent: ReturnType<typeof vi.fn<(options: { input: { content: unknown } }) => ResourceInResource>>;

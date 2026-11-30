@@ -16,14 +16,14 @@ import { ObjectNotStoredError } from "keyframe-store";
 // Internal error rather than being dressed up as a page that was never there.
 export const readSnapshotVersionContent = async <TType extends ResourceType>(
   db: Context["db"],
-  resource: { type: TType } & Pick<ResourceInResource, "id">,
-  { channel, version }: Pick<ResourceVersionInResource, "channel" | "version">,
+  resource: { resourceType: TType } & Pick<ResourceInResource, "id">,
+  { snapshotChannel, version }: Pick<ResourceVersionInResource, "snapshotChannel" | "version">,
 ): Promise<ResourceContent<TType> | undefined> => {
   const resourceVersion = await db.query.resourceVersionsInResource.findFirst({
     columns: { hash: true },
     where: {
-      channel: { eq: channel },
-      createdAt: { gt: getSnapshotRetainedSince(channel) },
+      snapshotChannel: { eq: snapshotChannel },
+      createdAt: { gt: getSnapshotRetainedSince(snapshotChannel) },
       resourceId: { eq: resource.id },
       version: { eq: version },
     },
@@ -42,6 +42,6 @@ export const readSnapshotVersionContent = async <TType extends ResourceType>(
     /* oxlint-disable-next-line no-restricted-properties -- the content schema owns date coercion, exactly as
        readResourceContent relies on */
     const json = JSON.parse(Buffer.from(plaintext).toString());
-    return getResourceContentSchema(resource.type).parse(json);
+    return getResourceContentSchema(resource.resourceType).parse(json);
   } else return undefined;
 };

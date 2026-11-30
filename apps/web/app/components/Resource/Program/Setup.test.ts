@@ -17,7 +17,7 @@ describe("resourceProgramSetup", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const surveyId = v7();
-  const resource = createResourceListItem({ id: resourceId, type: ResourceType.Program });
+  const resource = createResourceListItem({ id: resourceId, resourceType: ResourceType.Program });
 
   beforeEach(async () => {
     // The route's auth middleware reads the session as the nuxt pair (`useAuthSession` hands `useSession` a fetcher),

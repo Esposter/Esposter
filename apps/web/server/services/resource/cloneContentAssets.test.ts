@@ -74,15 +74,15 @@ describe(cloneContentAssets, () => {
     const { db } = await createOwnerDatabase(ownerId);
     await db
       .insert(resourcesInResource)
-      .values({ id: sourceResourceId, name: "name", type: ResourceType.Webpage, userId: ownerId });
+      .values({ id: sourceResourceId, name: "name", resourceType: ResourceType.Webpage, userId: ownerId });
     if (isPublished) {
       await db
         .insert(resourceVersionsInResource)
         .values({
-          channel: SnapshotChannel.Published,
           hash: "",
           plaintextBytes: 0,
           resourceId: sourceResourceId,
+          snapshotChannel: SnapshotChannel.Published,
           storedBytes: 0,
           version: publishVersion,
         });
@@ -92,8 +92,8 @@ describe(cloneContentAssets, () => {
         .values(
           [hash, otherHash, thirdHash].map((assetHash) => ({
             assetHash,
-            channel: SnapshotChannel.Published,
             resourceId: sourceResourceId,
+            snapshotChannel: SnapshotChannel.Published,
             version: publishVersion,
           })),
         );

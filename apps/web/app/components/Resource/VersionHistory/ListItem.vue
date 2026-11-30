@@ -28,7 +28,8 @@ const isHighlighted = computed(() => previewSnapshotVersionId.value === snapshot
 // A revision is a point to return to, and reconstituting one into a read-only render of every type is a
 // Surface that does not exist yet, so its row restores rather than previews
 const isPreviewable = computed(
-  () => snapshotVersion.channel === SnapshotChannel.Published && checkHasCapability(resource.type, "publishable"),
+  () =>
+    snapshotVersion.channel === SnapshotChannel.Published && checkHasCapability(resource.resourceType, "publishable"),
 );
 // What the row says it is: why it was taken and one line about what is in it. A bare version and a time is not
 // Something a person can choose between
@@ -69,7 +70,7 @@ const subtitle = computed(() =>
       <UiButtonLink
         :="activatorProps"
         aria-label="Open public link"
-        :to="RoutePath.View(resource.type, resource.id)"
+        :to="RoutePath.View(resource.resourceType, resource.id)"
         target="_blank"
         :variant="UiButtonVariant.Quiet"
         px-0

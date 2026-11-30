@@ -290,7 +290,7 @@ export const userRouter = router({
     const userId = ctx.user.id;
     const [insertedDataExport] = await ctx.db
       .insert(dataExportsInUser)
-      .values({ status: DataExportStatus.Queued, userId })
+      .values({ dataExportStatus: DataExportStatus.Queued, userId })
       .onConflictDoNothing()
       .returning();
     if (insertedDataExport) {

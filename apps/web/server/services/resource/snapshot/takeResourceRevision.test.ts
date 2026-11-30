@@ -51,7 +51,11 @@ describe(takeResourceRevision, () => {
   const { maxAgeMs, maxRetained } = SnapshotChannelDefinitionMap[SnapshotChannel.Revisions];
   const readResourceVersion = (version: number) =>
     mockContext.db.query.resourceVersionsInResource.findFirst({
-      where: { channel: { eq: SnapshotChannel.Revisions }, resourceId: { eq: resource.id }, version: { eq: version } },
+      where: {
+        resourceId: { eq: resource.id },
+        snapshotChannel: { eq: SnapshotChannel.Revisions },
+        version: { eq: version },
+      },
     });
 
   const todoList = setupTodoListResource(name);
@@ -82,7 +86,7 @@ describe(takeResourceRevision, () => {
 
     // A byte-for-byte copy: a revision is what the working copy *was*, never what today's schema makes of it
     await expect(
-      readSnapshotVersionContent(mockContext.db, resource, { channel: SnapshotChannel.Revisions, version: 1 }),
+      readSnapshotVersionContent(mockContext.db, resource, { snapshotChannel: SnapshotChannel.Revisions, version: 1 }),
     ).resolves.toStrictEqual({ items: [] });
     const snapshotVersions = await readSnapshotHistory(mockContext.db, resource.id, SnapshotChannel.Revisions);
     const resourceVersion = await readResourceVersion(1);
@@ -221,7 +225,7 @@ describe(takeResourceRevision, () => {
       [],
     );
     await expect(
-      readSnapshotVersionContent(mockContext.db, resource, { channel: SnapshotChannel.Revisions, version: 1 }),
+      readSnapshotVersionContent(mockContext.db, resource, { snapshotChannel: SnapshotChannel.Revisions, version: 1 }),
     ).resolves.toBeUndefined();
 
     await takeResourceRevision(ctx, resource, SnapshotReason.BeforeImport);

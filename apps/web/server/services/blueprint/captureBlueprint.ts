@@ -54,21 +54,24 @@ export const captureBlueprint = async (
       // To a resource with no content blob — the same state the source is in. Standing an empty object in
       // Instead would poison the whole manifest, since most types' schemas reject one and a single
       // Unparseable entry rejects every deploy
-      const content = await readResourceContent(ResourceDefinitionMap[resource.type].contentSchema, resource.id);
+      const content = await readResourceContent(
+        ResourceDefinitionMap[resource.resourceType].contentSchema,
+        resource.id,
+      );
       return {
-        content: rewriteIdsToAliases({ content, type: resource.type }, idAliasMap),
+        content: rewriteIdsToAliases({ content, type: resource.resourceType }, idAliasMap),
         key,
         name: resource.name,
-        type: resource.type,
+        type: resource.resourceType,
       };
     }),
   );
   const manifest: BlueprintResource = { entries, parameters: [] };
-  const newBlueprint = await createResourceRow(ctx, { name, type: ResourceType.Blueprint });
+  const newBlueprint = await createResourceRow(ctx, { name, resourceType: ResourceType.Blueprint });
   // The capture is a content write like any other, so it goes through the one path that emits the save event,
   // Records the activity and runs the type's after-save hook. Blueprint registers no hook today; routing it here
-  // Is what stops that from mattering the day it does. No activityType: createResourceRow already opened the trail with
-  // Its Created entry
+  // Is what stops that from mattering the day it does. No resourceActivityType: createResourceRow already opened the
+  // Trail with its Created entry
   // The manifest is the blueprint's entire content, so never leave a row pointing at a manifest that
   // Does not exist — nor, when the upload failed after committing, a manifest blob no row can reach
   await withResourceRollback(ctx, [newBlueprint.id], async () => {

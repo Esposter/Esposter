@@ -12,6 +12,7 @@ import { index, primaryKey, text } from "drizzle-orm/sqlite-core";
 export const resourceLinksInResource = sqliteTable(
   "resourceLinks",
   {
+    resourceLinkType: createEnumColumn(ResourceLinkType).notNull(),
     // The rows are the source's own projection, so they go with it — a soft delete keeps both
     sourceId: text()
       .notNull()
@@ -20,13 +21,12 @@ export const resourceLinksInResource = sqliteTable(
     // Would have that content's next save rewrite the dangling id and fail on the constraint. A link to a
     // Deleted target fails soft where it is read instead
     targetId: text().notNull(),
-    type: createEnumColumn(ResourceLinkType).notNull(),
   },
   {
-    extraConfig: ({ sourceId, targetId, type }) => [
-      primaryKey({ columns: [sourceId, type, targetId] }),
+    extraConfig: ({ resourceLinkType, sourceId, targetId }) => [
+      primaryKey({ columns: [sourceId, resourceLinkType, targetId] }),
       // The reverse lookup: everything using one target in one role
-      index("resourceLinks_target_index").on(targetId, type),
+      index("resourceLinks_target_index").on(targetId, resourceLinkType),
     ],
     schema: resourceSchema,
   },

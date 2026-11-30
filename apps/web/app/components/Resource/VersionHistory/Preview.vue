@@ -23,8 +23,8 @@ const snapshotVersion = computed(() => parseSnapshotVersionId(snapshotVersionId)
 // The type's own public renderer, matched against a runtime resource type the way the public view route
 // Matches its own route param — a type with no renderer previews nothing, and its rows never offer to
 const viewComponent = computed(() => {
-  const { type } = resource;
-  return checkHasCapability(type, "publishable") ? ViewComponentMap[type] : undefined;
+  const { resourceType } = resource;
+  return checkHasCapability(resourceType, "publishable") ? ViewComponentMap[resourceType] : undefined;
 });
 // The public renderer reads the published channel by version, so it can only be handed a published version — a
 // Revision's number would render whichever published snapshot happens to share it, and the two channels number

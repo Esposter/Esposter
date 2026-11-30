@@ -43,7 +43,7 @@ describe("todoListRouter", () => {
 
     const newResource = await caller.createResource({ name });
 
-    expect(newResource.type).toBe(ResourceType.TodoList);
+    expect(newResource.resourceType).toBe(ResourceType.TodoList);
 
     const todoListResource: TodoListResource = {
       items: [new TodoListItem({ name, steps: [{ completedAt: new Date(0), id: v7(), name }] })],

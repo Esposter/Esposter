@@ -15,7 +15,7 @@ import { describe, expect, test } from "vitest";
 
 describe(useProgramStatus, () => {
   const { trpcMsw } = setupMswTrpc();
-  const resource = createResourceListItem({ type: ResourceType.Program });
+  const resource = createResourceListItem({ resourceType: ResourceType.Program });
   const keyColumn = "keyColumn";
   const keyValue = "keyValue";
   const surveyId = v7();

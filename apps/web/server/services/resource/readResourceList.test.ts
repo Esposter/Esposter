@@ -26,7 +26,7 @@ describe(readResourceList, () => {
   const createResource = async (values: { name: string } & Partial<typeof resourcesInResource.$inferInsert>) => {
     const inserted = await mockDatabase.db
       .insert(resourcesInResource)
-      .values({ id: v7(), type: ResourceType.Note, userId, ...values })
+      .values({ id: v7(), resourceType: ResourceType.Note, userId, ...values })
       .returning({ id: resourcesInResource.id });
     return takeOne(inserted).id;
   };

@@ -179,7 +179,7 @@ describe(useVersionHistoryStore, () => {
   ])("restoring $name version leaves nothing to undo", async ({ edit, expected, openDraft, read, type }) => {
     expect.hasAssertions();
 
-    const resource = createResourceListItem({ type });
+    const resource = createResourceListItem({ resourceType: type });
     Object.assign(useRouter().currentRoute.value.params, { id: resource.id });
     trpcMsw.resource.readResource.query(() => ({ ...resource, favorite: null, publication: null }));
     trpcMsw.resource.restoreSnapshotVersion.mutation(() => ({ resource, undoRevisionVersion: undefined }));

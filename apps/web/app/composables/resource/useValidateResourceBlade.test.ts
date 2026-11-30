@@ -13,7 +13,7 @@ const showErrorMock = vi.hoisted(() => vi.fn<() => void>());
 mockNuxtImport("showError", () => showErrorMock);
 
 describe(useValidateResourceBlade, () => {
-  const resource = createResourceListItem({ type: ResourceType.Note });
+  const resource = createResourceListItem({ resourceType: ResourceType.Note });
 
   test("404s a blade the loaded resource's type does not have", () => {
     expect.hasAssertions();

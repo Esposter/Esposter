@@ -23,8 +23,8 @@ const detail = computed(() =>
   <li ui-row>
     <UiItemContent
       :description="detail"
-      :icon="ResourceActivityDefinitionMap[activity.activityType].icon"
-      :title="ResourceActivityDefinitionMap[activity.activityType].title"
+      :icon="ResourceActivityDefinitionMap[activity.resourceActivityType].icon"
+      :title="ResourceActivityDefinitionMap[activity.resourceActivityType].title"
     >
       <template #append>
         <NuxtTime text-muted shrink-0 :datetime="activity.createdAt" relative />

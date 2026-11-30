@@ -27,7 +27,7 @@ import { and, eq, isNull, lte, or } from "drizzle-orm";
 export const takeResourceRevision = async (
   ctx: AuthedContext,
   resource: ResourceInResource,
-  reason: SnapshotReason,
+  snapshotReason: SnapshotReason,
 ): Promise<number | undefined> => {
   const { id } = resource;
   // A missing content blob is "nothing to snapshot", never an error: a resource created and never saved
@@ -56,7 +56,7 @@ export const takeResourceRevision = async (
     .where(
       and(
         getOwnedLiveResourceWhere(resource.userId, id),
-        reason === SnapshotReason.Automatic
+        snapshotReason === SnapshotReason.Automatic
           ? or(
               isNull(resourcesInResource.revisionTakenAt),
               lte(resourcesInResource.revisionTakenAt, new Date(Date.now() - SNAPSHOT_INTERVAL_MS)),
@@ -71,7 +71,7 @@ export const takeResourceRevision = async (
   const writtenVersion = await writeSnapshotVersion(
     ctx.db,
     resource,
-    { channel: SnapshotChannel.Revisions, reason, version: revisionVersion },
+    { snapshotChannel: SnapshotChannel.Revisions, snapshotReason, version: revisionVersion },
     serializedContent,
   );
   await chargeSnapshotVersion(ctx.db, resource, writtenVersion);
@@ -84,7 +84,7 @@ export const takeResourceRevision = async (
       ctx.db,
       and(
         eq(resourceVersionsInResource.resourceId, id),
-        eq(resourceVersionsInResource.channel, SnapshotChannel.Revisions),
+        eq(resourceVersionsInResource.snapshotChannel, SnapshotChannel.Revisions),
         or(
           lte(resourceVersionsInResource.version, revisionVersion - maxRetained),
           lte(resourceVersionsInResource.createdAt, getSnapshotRetainedSince(SnapshotChannel.Revisions)),

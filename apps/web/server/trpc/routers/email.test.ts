@@ -49,7 +49,7 @@ describe("emailRouter", () => {
 
     const newResource = await caller.createResource({ name });
 
-    expect(newResource.type).toBe(ResourceType.Email);
+    expect(newResource.resourceType).toBe(ResourceType.Email);
 
     // The dataset binding and the save-time compiled html are part of the round-trip
     // So the schema provably preserves them

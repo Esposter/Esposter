@@ -41,7 +41,8 @@ export const getResourceBladeItems = (
 ): Item[] => {
   // A dataset a portable export already covers keeps that export, so the CSV command is for the rest
   const isDatasetExportable =
-    checkHasCapability(resource.type, "datasetProvider") && !checkHasCapability(resource.type, "portable");
+    checkHasCapability(resource.resourceType, "datasetProvider") &&
+    !checkHasCapability(resource.resourceType, "portable");
   const [renameItem, deleteItem] = getResourceEditDeleteItems({ onDelete: commands.delete, onEdit: commands.rename });
 
   return [

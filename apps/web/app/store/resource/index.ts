@@ -187,7 +187,7 @@ export const useResourceStore = defineStore("resource", () => {
         });
         return;
       case ContentSyncEffectType.RequestSave:
-        if (resource.value) await ResourceContentHookMap.Keep.run(resource.value.type);
+        if (resource.value) await ResourceContentHookMap.Keep.run(resource.value.resourceType);
         return;
       case ContentSyncEffectType.Send:
         sendContent(syncOpening, effect.snapshot, effect.version);
@@ -339,12 +339,12 @@ export const useResourceStore = defineStore("resource", () => {
     if (!resourceValue) return;
 
     const appliedBefore = appliedReadCount;
-    await ResourceContentHookMap.Reload.run(resourceValue.type);
+    await ResourceContentHookMap.Reload.run(resourceValue.resourceType);
     // The bytes the client held name the document the read replaced, so the next large save crosses whole
     contentBaseline = undefined;
     if (appliedReadCount === appliedBefore) return;
 
-    await ResourceContentHookMap.Adopt.run(resourceValue.type);
+    await ResourceContentHookMap.Adopt.run(resourceValue.resourceType);
   };
   // This resource's content was replaced underneath whatever blade is open — a restore is the one write that does that
   const reloadResourceContent = () => {
@@ -368,9 +368,9 @@ export const useResourceStore = defineStore("resource", () => {
     const resourceValue = resource.value;
     if (!resourceValue) return;
 
-    const { contentHash, contentSize, contentVersion, id, type } = resourceValue;
+    const { contentHash, contentSize, contentVersion, id, resourceType } = resourceValue;
     const readOpening = opening;
-    const resourceRouter = getResourceRouter(type);
+    const resourceRouter = getResourceRouter(resourceType);
     // A read crosses the way a save of the same document would: through the server while one body carries it,
     // Straight from R2 above that (openspec/specs/architecture/large-documents/design.md). The stored bytes are then
     // The delta baseline as well, so a session's first large save can already be a delta
@@ -383,9 +383,11 @@ export const useResourceStore = defineStore("resource", () => {
           const bytes = await readStoredResourceContent(resourceRouter, id);
           const storedContent: ContentBaseline = { bytes, hash: await getSha256Hex(bytes), id };
           const serializedContent = new TextDecoder().decode(bytes);
-          /* oxlint-disable-next-line no-restricted-properties -- the content schema owns date coercion, so free-text
-             ISO strings survive */
-          const content: unknown = ResourceDefinitionMap[type].contentSchema.parse(JSON.parse(serializedContent));
+          const content: unknown = ResourceDefinitionMap[resourceType].contentSchema.parse(
+            /* oxlint-disable-next-line no-restricted-properties -- the content schema owns date coercion, so free-text
+               ISO strings survive */
+            JSON.parse(serializedContent),
+          );
           return { content, storedContent };
         },
         {
@@ -490,8 +492,8 @@ export const useResourceStore = defineStore("resource", () => {
     const resourceValue = target ? getHeldResource(resourceRows.value, target.resourceId) : undefined;
     if (!target || !resourceValue) return;
 
-    const { id, type } = resourceValue;
-    const resourceRouter = getResourceRouter(type);
+    const { id, resourceType } = resourceValue;
+    const resourceRouter = getResourceRouter(resourceType);
     const contentBytes = new TextEncoder().encode(snapshot.json);
     writeOptimistic(
       async () => {
@@ -568,11 +570,11 @@ export const useResourceStore = defineStore("resource", () => {
     const resourceValue = resource.value;
     if (!resourceValue) return;
 
-    const { id, type } = resourceValue;
+    const { id, resourceType } = resourceValue;
     // The blade leaves the deleted resource at once, since every action it would send after this is refused
     navigateToExplorer();
     resourceWrite.writeOptimistic(
-      async () => createRowResponse(resourceTable, await getResourceRouter(type).deleteResource.mutate({ id })),
+      async () => createRowResponse(resourceTable, await getResourceRouter(resourceType).deleteResource.mutate({ id })),
       {
         entry: getDeleteResourcesEntry([id], new Date()),
         // The same undo the list's delete leaves, spent once the restore lands. A refused delete never removed the
@@ -614,10 +616,10 @@ export const useResourceStore = defineStore("resource", () => {
   };
   const publishResource = () => {
     const resourceValue = resource.value;
-    if (!resourceValue || !checkHasCapability(resourceValue.type, "publishable")) return;
+    if (!resourceValue || !checkHasCapability(resourceValue.resourceType, "publishable")) return;
 
-    const { id, name, type } = resourceValue;
-    const resourceRouter = getResourceRouter(type);
+    const { id, name, resourceType } = resourceValue;
+    const resourceRouter = getResourceRouter(resourceType);
     // Nothing is drawn ahead of the answer: the publication is the server's, so it arrives with its version
     getSynchronizedFunction(() =>
       trackPending(pendingPublicationCount, () =>
@@ -625,7 +627,10 @@ export const useResourceStore = defineStore("resource", () => {
           async () => {
             const newPublication = await resourceRouter.publishResource.mutate({ id });
             createNotification({
-              action: { handler: () => copyLinkToClipboard(RoutePath.View(type, id)), title: "Copy public link" },
+              action: {
+                handler: () => copyLinkToClipboard(RoutePath.View(resourceType, id)),
+                title: "Copy public link",
+              },
               severity: NotificationSeverity.Success,
               title: ResourceOperationTitleMap[ResourceOperationType.Published](name, newPublication.publishVersion),
             });
@@ -638,10 +643,10 @@ export const useResourceStore = defineStore("resource", () => {
   };
   const unpublishResource = () => {
     const resourceValue = resource.value;
-    if (!resourceValue || !checkHasCapability(resourceValue.type, "publishable")) return;
+    if (!resourceValue || !checkHasCapability(resourceValue.resourceType, "publishable")) return;
 
-    const { id, name, type } = resourceValue;
-    const resourceRouter = getResourceRouter(type);
+    const { id, name, resourceType } = resourceValue;
+    const resourceRouter = getResourceRouter(resourceType);
     const notificationId = createNotification({
       severity: NotificationSeverity.Success,
       title: ResourceOperationTitleMap[ResourceOperationType.Unpublished](name),

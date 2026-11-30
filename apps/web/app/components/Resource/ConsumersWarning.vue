@@ -21,10 +21,10 @@ const { consumers } = useReadResourceConsumers(ids);
       {{ ids.length === 1 ? "it" : "them" }} as missing until restored:
     </p>
     <ul mt-1 flex flex-col>
-      <li v-for="{ id, name, type } of consumers" :key="id" ui-row>
+      <li v-for="{ id, name, resourceType } of consumers" :key="id" ui-row>
         <UiItemContent
-          :description="ResourceDefinitionMap[type].title"
-          :icon="ResourceDefinitionMap[type].icon"
+          :description="ResourceDefinitionMap[resourceType].title"
+          :icon="ResourceDefinitionMap[resourceType].icon"
           :title="name"
         />
       </li>

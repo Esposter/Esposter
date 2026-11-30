@@ -53,7 +53,7 @@ describe(releaseResourceAssets, () => {
     writeSnapshotVersion(
       mockContext.db,
       resource,
-      { channel: SnapshotChannel.Revisions, reason: SnapshotReason.BeforeImport, version },
+      { snapshotChannel: SnapshotChannel.Revisions, snapshotReason: SnapshotReason.BeforeImport, version },
       serializedContent,
     );
   // Uploaded at the moment the clock reads, which is what a re-upload stamps onto the object
@@ -66,7 +66,7 @@ describe(releaseResourceAssets, () => {
         mockContext.db,
         and(
           eq(resourceVersionsInResource.resourceId, resource.id),
-          eq(resourceVersionsInResource.channel, SnapshotChannel.Revisions),
+          eq(resourceVersionsInResource.snapshotChannel, SnapshotChannel.Revisions),
           eq(resourceVersionsInResource.version, version),
         ),
       ),
@@ -88,7 +88,7 @@ describe(releaseResourceAssets, () => {
     resource = takeOne(
       await mockContext.db
         .insert(resourcesInResource)
-        .values({ name: "name", type: ResourceType.Webpage, userId: ctx.user.id })
+        .values({ name: "name", resourceType: ResourceType.Webpage, userId: ctx.user.id })
         .returning(),
     );
   });

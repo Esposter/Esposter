@@ -11,7 +11,7 @@ describe(getAssistantPrompt, () => {
   test("names the resource by its id and type, then the line", () => {
     expect.hasAssertions();
 
-    expect(getAssistantPrompt({ id, type: ResourceType.Note }, line)).toBe(
+    expect(getAssistantPrompt({ id, resourceType: ResourceType.Note }, line)).toBe(
       `In ${SITE_NAME}, the Note with id ${id}: ${line}`,
     );
   });

@@ -12,7 +12,7 @@ import { v7 } from "uuid";
 // Emitted after the primary write, where a failure costs one trail entry and never the user's mutation. The writer is
 // The context's user, and the key an agent came through or null for the owner's own hand
 export const writeResourceActivity = (ctx: AuthedContext, { resourceId, ...rest }: WriteResourceActivityInput) => {
-  if (rest.activityType !== ResourceActivityType.ContentSaved)
+  if (rest.resourceActivityType !== ResourceActivityType.ContentSaved)
     return writeResourceActivities(ctx, { ...rest, resourceIds: [resourceId] });
   return getResultAsync(async () => {
     const userId = ctx.user.id;
@@ -29,7 +29,7 @@ export const writeResourceActivity = (ctx: AuthedContext, { resourceId, ...rest 
       .where(
         and(
           eq(resourceActivitiesInResource.resourceId, resourceId),
-          eq(resourceActivitiesInResource.activityType, ResourceActivityType.ContentSaved),
+          eq(resourceActivitiesInResource.resourceActivityType, ResourceActivityType.ContentSaved),
           eq(resourceActivitiesInResource.userId, userId),
           apiKeyId === null
             ? isNull(resourceActivitiesInResource.apiKeyId)
@@ -42,11 +42,11 @@ export const writeResourceActivity = (ctx: AuthedContext, { resourceId, ...rest 
     await ctx.db.insert(resourceActivitiesInResource).select(
       ctx.db
         .select({
-          activityType: sql<ResourceActivityType>`${rest.activityType}`.as("activityType"),
           apiKeyId: sql<null | string>`${apiKeyId}`.as("apiKeyId"),
           apiKeyName: sql<string>`${apiKeyName}`.as("apiKeyName"),
           createdAt: epochMsSql(now).as("createdAt"),
           id: sql<string>`${v7()}`.as("id"),
+          resourceActivityType: sql<ResourceActivityType>`${rest.resourceActivityType}`.as("resourceActivityType"),
           resourceId: resourcesInResource.id,
           updatedAt: epochMsSql(now).as("updatedAt"),
           userId: sql<string>`${userId}`.as("userId"),

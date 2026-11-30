@@ -16,19 +16,20 @@ import { withResourceObjectLock } from "#server/services/resource/snapshot/withR
 // Is never claimed again (takeResourceRevision), so the row insert has no earlier row of its own to replace
 export const writeSnapshotVersion = (
   db: Context["db"],
-  resource: Pick<ResourceInResource, "id" | "type">,
+  resource: Pick<ResourceInResource, "id" | "resourceType">,
   {
-    channel,
-    reason,
+    snapshotChannel,
+    snapshotReason,
     version,
-  }: Partial<Pick<ResourceVersionInResource, "reason">> & Pick<ResourceVersionInResource, "channel" | "version">,
+  }: Partial<Pick<ResourceVersionInResource, "snapshotReason">> &
+    Pick<ResourceVersionInResource, "snapshotChannel" | "version">,
   serializedContent: string,
 ): Promise<WrittenVersion> => {
   const { id } = resource;
   // The object is put and its row inserted under the lease, so a collection cannot free the object between the two
   return withResourceObjectLock(db, id, async () => {
-    const prepared = await prepareSnapshotVersion(db, resource, channel, serializedContent);
-    await db.batch(getSnapshotVersionWrites(db, id, { channel, reason, version }, prepared));
+    const prepared = await prepareSnapshotVersion(db, resource, snapshotChannel, serializedContent);
+    await db.batch(getSnapshotVersionWrites(db, id, { snapshotChannel, snapshotReason, version }, prepared));
     return prepared.writtenVersion;
   });
 };

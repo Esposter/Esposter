@@ -46,10 +46,10 @@ describe("dashboardEditorSettings", () => {
   const loadDashboard = async (visuals: Visual[] = []) => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     saveResourceContent = vi.fn<SaveResourceContent>(() =>
-      createResourceListItem({ contentVersion: 1, id: resourceId, type: ResourceType.Dashboard }),
+      createResourceListItem({ contentVersion: 1, id: resourceId, resourceType: ResourceType.Dashboard }),
     );
     trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, type: ResourceType.Dashboard }),
+      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Dashboard }),
       favorite: null,
       publication: null,
     }));

@@ -22,7 +22,6 @@ import { z } from "zod";
 export const resourceActivitiesInResource = sqliteTable(
   "resourceActivities",
   {
-    activityType: createEnumColumn(ResourceActivityType).notNull(),
     // The API key an agent came through. Null for the owner's own hand, and once the key is revoked
     apiKeyId: text().references(() => apiKeysInAuth.id, { onDelete: "set null" }),
     // The key's name as it was when the entry was written, so the trail reads the same after the key is revoked
@@ -30,13 +29,14 @@ export const resourceActivitiesInResource = sqliteTable(
     id: text()
       .primaryKey()
       .$defaultFn(() => v7()),
-    // Per-activityType payload, so every field is optional beside the ones its type never sets
+    // Per activity type payload, so every field is optional beside the ones its type never sets
     newName: text(),
     oldName: text(),
     publishVersion: derived(
       { inputs: ["resourceId"], kind: DerivedKind.Inherited, prediction: DerivedPrediction.AnswerOnly },
       integer(),
     ),
+    resourceActivityType: createEnumColumn(ResourceActivityType).notNull(),
     resourceId: text()
       .notNull()
       .references(() => resourcesInResource.id, { onDelete: "cascade" }),

@@ -16,6 +16,7 @@ export const dataExportsInUser = sqliteTable(
   "dataExports",
   {
     blobName: text(),
+    dataExportStatus: createEnumColumn(DataExportStatus).notNull(),
     // DATA_EXPORT_RETENTION_MS after readyAt. The container's lifecycle rule deletes the blob on the same period.
     // A link is refused once this has passed, even while the blob still exists
     expiresAt: integer({ mode: "timestamp_ms" }),
@@ -29,18 +30,19 @@ export const dataExportsInUser = sqliteTable(
     requestedAt: integer({ mode: "timestamp_ms" })
       .notNull()
       .$defaultFn(() => new Date()),
-    status: createEnumColumn(DataExportStatus).notNull(),
     userId: text()
       .notNull()
       .references(() => usersInAuth.id, { onDelete: "cascade" }),
   },
   {
-    extraConfig: ({ status, userId }) => [
+    extraConfig: ({ dataExportStatus, userId }) => [
       // Bounds the work an account can start: a second request while one export is queued or building finds the first
       // One rather than inserting another row
-      uniqueIndex("dataExports_userId_status_unique")
+      uniqueIndex("dataExports_userId_dataExportStatus_unique")
         .on(userId)
-        .where(sql`${status} IN ('${sql.raw(DataExportStatus.Queued)}', '${sql.raw(DataExportStatus.Building)}')`),
+        .where(
+          sql`${dataExportStatus} IN ('${sql.raw(DataExportStatus.Queued)}', '${sql.raw(DataExportStatus.Building)}')`,
+        ),
       // The cascade from a user's deletion reads every export of that user, whatever its status, which the partial
       // Index above cannot serve
       index("dataExports_userId_index").on(userId),

@@ -43,7 +43,7 @@ describe("resourceSurveyEditor", () => {
   const resourceId = v7();
   const surveyDocument = createSurveyTestDocument([createSurveyTestPage([createSurveyTestQuestion("a")])]);
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Survey });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Survey });
   // Typed with the input the handler receives, so a test can assert what a save actually wrote
   let saveResourceContent: ReturnType<typeof vi.fn<(options: { input: { content: unknown } }) => ResourceInResource>>;
 

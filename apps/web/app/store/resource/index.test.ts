@@ -48,7 +48,8 @@ const { uploadFileToUrlMock } = vi.hoisted(() => ({
 }));
 vi.mock(import("#src/services/file/uploadFileToUrl"), () => ({ uploadFileToUrl: uploadFileToUrlMock }));
 // Sheet is not publishable and Note is, so the pair covers both sides of every capability gate below
-const createResource = (id: string, type: ResourceType = ResourceType.Sheet) => createResourceListItem({ id, type });
+const createResource = (id: string, type: ResourceType = ResourceType.Sheet) =>
+  createResourceListItem({ id, resourceType: type });
 // The unpublished answer the read carries, which is what a publishable type's test overrides
 type ReadResourceResult = { favorite: null; publication: null } & ReturnType<typeof createResource>;
 // The route is what the store loads from, so switching resources in a test is switching the route

@@ -98,7 +98,10 @@ watchImmediate([page, itemsPerPage, sortBy], async () => {
       flex-1
     >
       <template #cell="{ column, item, value }">
-        <ResourceListTypeCell v-if="column.key === ResourceListItemPropertyNames.type" :type="item.type" />
+        <ResourceListTypeCell
+          v-if="column.key === ResourceListItemPropertyNames.resourceType"
+          :type="item.resourceType"
+        />
         <NuxtTime
           v-else-if="column.key === ItemMetadataPropertyNames.deletedAt && item.deletedAt"
           :="RESOURCE_DATE_TIME_ATTRIBUTES"

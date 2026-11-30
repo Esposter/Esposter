@@ -8,7 +8,7 @@ export const resourceListSortKeySchema = z.enum([
   ResourceListItemPropertyNames.deletedAt,
   ResourceListItemPropertyNames.lastAccessedAt,
   ResourceListItemPropertyNames.name,
-  ResourceListItemPropertyNames.type,
+  ResourceListItemPropertyNames.resourceType,
   ResourceListItemPropertyNames.updatedAt,
 ]);
 export type ResourceListSortKey = z.infer<typeof resourceListSortKeySchema>;

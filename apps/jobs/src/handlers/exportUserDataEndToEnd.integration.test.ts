@@ -111,7 +111,10 @@ describe(exportUserDataHandler, () => {
 
     // The owned resource, with its working copy and the asset that copy embeds
     const resource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Blueprint, userId }).returning(),
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
     );
     const resourceAssetsBucket = getBucket(StorageBucket.ResourceAssets);
     await writeJsonBlob(resourceAssetsBucket, getContentBlobName(resource.id), content);
@@ -127,13 +130,15 @@ describe(exportUserDataHandler, () => {
 
     // The request writes the queued row the web procedure writes, and the event carries its id to the handler
     const dataExportId = v7();
-    await mockDb.insert(dataExportsInUser).values({ id: dataExportId, status: DataExportStatus.Queued, userId });
+    await mockDb
+      .insert(dataExportsInUser)
+      .values({ dataExportStatus: DataExportStatus.Queued, id: dataExportId, userId });
 
     await exportUserDataHandler({ dataExportId });
 
     const exportRow = takeOne(
       await mockDb
-        .select({ blobName: dataExportsInUser.blobName, status: dataExportsInUser.status })
+        .select({ blobName: dataExportsInUser.blobName, dataExportStatus: dataExportsInUser.dataExportStatus })
         .from(dataExportsInUser)
         .where(eq(dataExportsInUser.id, dataExportId)),
     );
@@ -142,7 +147,10 @@ describe(exportUserDataHandler, () => {
     assert.exists(archiveObject);
     const entries = unzipSync(new Uint8Array(await archiveObject.arrayBuffer()));
 
-    expect(exportRow).toStrictEqual({ blobName: getDataExportBlobName(dataExportId), status: DataExportStatus.Ready });
+    expect(exportRow).toStrictEqual({
+      blobName: getDataExportBlobName(dataExportId),
+      dataExportStatus: DataExportStatus.Ready,
+    });
     expect(Object.keys(entries).toSorted()).toStrictEqual(
       [
         "account.json",

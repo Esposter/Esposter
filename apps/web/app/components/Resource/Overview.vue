@@ -29,7 +29,7 @@ const { publication } = storeToRefs(resourceStore);
 const { updateResourceTags } = resourceStore;
 const isTagsEditorOpen = ref(false);
 const tagRows = computed(() => Object.entries(resource.tags));
-const isPublishable = computed(() => checkHasCapability(resource.type, "publishable"));
+const isPublishable = computed(() => checkHasCapability(resource.resourceType, "publishable"));
 // Every type has revisions, so the Status row is not the publishable types' alone: it says a version exists to
 // Return to, once one does. The version history panel is where they are chosen, so the number itself is never
 // Rendered — an owner picks a version by its time and its label, never by its ordinal. Read off the newest take's
@@ -37,7 +37,7 @@ const isPublishable = computed(() => checkHasCapability(resource.type, "publisha
 const hasRestorePoint = computed(() =>
   resource.revisionTakenAt ? resource.revisionTakenAt > getSnapshotRetainedSince(SnapshotChannel.Revisions) : false,
 );
-const publicUrl = computed(() => (publication.value ? RoutePath.View(resource.type, resource.id) : undefined));
+const publicUrl = computed(() => (publication.value ? RoutePath.View(resource.resourceType, resource.id) : undefined));
 // The page is keyed by resource id, so this instance only ever describes one resource. The count is read once the
 // Resource is published, and again on each publish made while the page is open. A failed count leaves the row out
 // Only a published resource has views, and only its row renders the count — reading it for a draft spends
@@ -46,10 +46,10 @@ const publicUrl = computed(() => (publication.value ? RoutePath.View(resource.ty
 // Called on the local `type` rather than read off `isPublishable`, because it is the type guard that narrows
 // The router to the one carrying `readResourceViewCount`
 const { data: viewCount, refresh: refreshViewCount } = useQuery(() => {
-  const { type } = resource;
-  if (!publication.value || !checkHasCapability(type, "publishable")) return Promise.resolve(undefined);
+  const { resourceType } = resource;
+  if (!publication.value || !checkHasCapability(resourceType, "publishable")) return Promise.resolve(undefined);
 
-  const { readResourceViewCount } = getResourceRouter(type);
+  const { readResourceViewCount } = getResourceRouter(resourceType);
   return readResourceViewCount.query({ id: resource.id });
 });
 watch(publication, async (newPublication) => {
@@ -74,8 +74,8 @@ watch(publication, async (newPublication) => {
       <div gap-x-6 gap-y-2 grid items-center cols="[auto_1fr] md:[auto_1fr_auto_1fr]">
         <span text-muted>Type</span>
         <div flex gap-2 items-center>
-          <span size-6 aria-hidden="true" :class="ResourceDefinitionMap[resource.type].icon" />
-          {{ ResourceDefinitionMap[resource.type].title }}
+          <span size-6 aria-hidden="true" :class="ResourceDefinitionMap[resource.resourceType].icon" />
+          {{ ResourceDefinitionMap[resource.resourceType].title }}
         </div>
         <span text-muted>Created</span>
         <div><NuxtTime :="RESOURCE_DATE_TIME_ATTRIBUTES" :datetime="resource.createdAt" /></div>

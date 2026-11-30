@@ -8,7 +8,7 @@ describe(omitDerivedContent, () => {
   test("leaves out the html a webpage baked at publish", () => {
     expect.hasAssertions();
 
-    const resource = { type: ResourceType.Webpage } as ResourceInResource;
+    const resource = { resourceType: ResourceType.Webpage } as ResourceInResource;
 
     expect(omitDerivedContent(resource, { html: "<html></html>", root: "root" })).toStrictEqual({ root: "root" });
   });
@@ -18,7 +18,7 @@ describe(omitDerivedContent, () => {
   test("keeps the compiled html an email's working copy holds", () => {
     expect.hasAssertions();
 
-    const resource = { type: ResourceType.Email } as ResourceInResource;
+    const resource = { resourceType: ResourceType.Email } as ResourceInResource;
     const content = { html: "<mjml></mjml>", root: "root" };
 
     expect(omitDerivedContent(resource, content)).toStrictEqual(content);

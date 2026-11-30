@@ -92,14 +92,14 @@ describe("surveyRouter", () => {
     surveyResponse: Awaited<ReturnType<typeof createSurveyResponse>>,
     answer: number,
     participantToken = "",
-    { isDraft = false, pageNo = 0 }: { isDraft?: boolean; pageNo?: number } = {},
+    { isDraft = false, pageNumber = 0 }: { isDraft?: boolean; pageNumber?: number } = {},
   ) =>
     caller.updateSurveyResponse({
       id: surveyResponse.id,
       isDraft,
       model: { a: answer },
       modelVersion: surveyResponse.modelVersion,
-      pageNo,
+      pageNumber,
       participantToken,
       resourceId: surveyResponse.resourceId,
     });
@@ -138,7 +138,7 @@ describe("surveyRouter", () => {
 
     const newResource = await caller.createResource({ name });
 
-    expect(newResource.type).toBe(ResourceType.Survey);
+    expect(newResource.resourceType).toBe(ResourceType.Survey);
 
     await saveSurveyContent(newResource.id, newResource.contentVersion, { document, settings });
     const content = await caller.readResourceContent({ id: newResource.id });
@@ -158,7 +158,7 @@ describe("surveyRouter", () => {
           id: seed,
           isDraft: false,
           model: { a: 0 },
-          pageNo: 0,
+          pageNumber: 0,
           participantToken: "",
           resourceId: newResource.id,
         }),
@@ -268,9 +268,9 @@ describe("surveyRouter", () => {
     const newResource = await createResponseSurvey();
     const newSurveyResponse = await createSurveyResponse(caller, newResource.id, { a: 0 });
     // Same answers, later page — a real progress write, so it is not a duplicate and the resume position advances
-    const updatedSurveyResponse = await updateSurveyResponse(newSurveyResponse, 0, "", { pageNo: 1 });
+    const updatedSurveyResponse = await updateSurveyResponse(newSurveyResponse, 0, "", { pageNumber: 1 });
 
-    expect(updatedSurveyResponse.pageNo).toBe(1);
+    expect(updatedSurveyResponse.pageNumber).toBe(1);
   });
 
   test("rejects a same-answer resubmit that does not advance the page", async () => {
@@ -281,14 +281,14 @@ describe("surveyRouter", () => {
       id: v7(),
       isDraft: false,
       model: { a: 0 },
-      pageNo: 2,
+      pageNumber: 2,
       participantToken: "",
       resourceId: newResource.id,
     });
 
     // Navigating back and re-saving unchanged answers must not regress the stored resume page
     await expect(
-      updateSurveyResponse(newSurveyResponse, 0, "", { pageNo: 1 }),
+      updateSurveyResponse(newSurveyResponse, 0, "", { pageNumber: 1 }),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new InvalidOperationError(Operation.Update, DatabaseEntityType.SurveyResponse, "duplicate model").message}]`,
     );
@@ -650,7 +650,7 @@ describe("surveyRouter", () => {
       id: v7(),
       isDraft: true,
       model: { a: 0 },
-      pageNo: 0,
+      pageNumber: 0,
       participantToken: "",
       resourceId: newResource.id,
     });
@@ -695,7 +695,7 @@ describe("surveyRouter", () => {
         id: v7(),
         isDraft: false,
         model: { rating: 9 },
-        pageNo: 0,
+        pageNumber: 0,
         participantToken: "",
         resourceId: survey.id,
       }),
@@ -720,7 +720,7 @@ describe("surveyRouter", () => {
         id: v7(),
         isDraft: true,
         model: {},
-        pageNo: 0,
+        pageNumber: 0,
         participantToken: "",
         resourceId: survey.id,
       }),
@@ -730,7 +730,7 @@ describe("surveyRouter", () => {
         id: v7(),
         isDraft: false,
         model: {},
-        pageNo: 0,
+        pageNumber: 0,
         participantToken: "",
         resourceId: survey.id,
       }),

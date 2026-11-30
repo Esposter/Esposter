@@ -19,11 +19,11 @@ export const getSnapshotVersionWrites = (
   db: Context["db"],
   resourceId: ResourceInResource["id"],
   {
-    channel,
-    reason,
+    snapshotChannel,
+    snapshotReason,
     version,
-  }: { channel: SnapshotChannel; version: number | SQL<number> } & UndefinedOnPartial<
-    Partial<Pick<ResourceVersionInResource, "reason">>
+  }: { snapshotChannel: SnapshotChannel; version: number | SQL<number> } & UndefinedOnPartial<
+    Partial<Pick<ResourceVersionInResource, "snapshotReason">>
   >,
   { assetHashes, summary, writtenVersion }: PreparedSnapshotVersion,
 ) => {
@@ -32,7 +32,17 @@ export const getSnapshotVersionWrites = (
   return [
     db
       .insert(resourceVersionsInResource)
-      .values({ baseHash, channel, hash, plaintextBytes, reason, resourceId, storedBytes, summary, version }),
+      .values({
+        baseHash,
+        hash,
+        plaintextBytes,
+        resourceId,
+        snapshotChannel,
+        snapshotReason,
+        storedBytes,
+        summary,
+        version,
+      }),
     ...(assetHashes.size > 0
       ? [
           db
@@ -41,9 +51,9 @@ export const getSnapshotVersionWrites = (
               db
                 .select({
                   assetHash: sql<string>`asset.value`.as("assetHash"),
-                  channel: sql<SnapshotChannel>`${channel}`.as("channel"),
                   createdAt: epochMsSql(now).as("createdAt"),
                   resourceId: sql<ResourceInResource["id"]>`${resourceId}`.as("resourceId"),
+                  snapshotChannel: sql<SnapshotChannel>`${snapshotChannel}`.as("snapshotChannel"),
                   updatedAt: epochMsSql(now).as("updatedAt"),
                   version: sql<number>`${version}`.as("version"),
                 })

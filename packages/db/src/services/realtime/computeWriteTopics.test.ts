@@ -223,7 +223,9 @@ describe(computeWriteTopics, () => {
     const bookmarkerId = v7();
     await insertUser(db, userId);
     await insertUser(db, bookmarkerId);
-    await db.insert(resourcesInResource).values({ id: resourceId, name: resourceId, type: ResourceType.Note, userId });
+    await db
+      .insert(resourcesInResource)
+      .values({ id: resourceId, name: resourceId, resourceType: ResourceType.Note, userId });
     await db.insert(bookmarksInApp).values({ path: "a", resourceId, title: "a", userId: bookmarkerId });
     const { database, statements } = recordStatements(db);
 

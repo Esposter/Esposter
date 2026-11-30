@@ -39,7 +39,7 @@ import { and, eq, exists, sql } from "drizzle-orm";
 // So a resource's reminders, schedules and derived state cannot depend on which door its content came through.
 export const saveResourceContent = async (
   ctx: AuthedContext,
-  { activityType, content, contentVersion, resource }: SaveResourceContentInput,
+  { content, contentVersion, resource, resourceActivityType }: SaveResourceContentInput,
 ): Promise<ResourceInResource> => {
   const { id } = resource;
   // Parsed here rather than at each door, because this is the door.
@@ -48,7 +48,7 @@ export const saveResourceContent = async (
   // A blueprint manifest carries content as `z.unknown()`.
   // So a deployed TodoList's `dueAt` is the ISO string its reminder scheduler calls `.getTime()` on.
   // A caller that already parsed pays an idempotent second pass.
-  const parsedContent: unknown = ResourceDefinitionMap[resource.type].contentSchema.parse(content);
+  const parsedContent: unknown = ResourceDefinitionMap[resource.resourceType].contentSchema.parse(content);
   // A save naming a version the row has moved past is refused before anything is written, so it takes no revision,
   // References no asset and is charged nothing. The update still checks the version as it writes, since the row can
   // Move after this resource was read and before that write
@@ -70,20 +70,20 @@ export const saveResourceContent = async (
   // What it buys is skipping the content download on the saves that obviously have no revision to take.
   // `takeResourceRevision` claims the interval in the row itself.
   if (
-    activityType === ResourceActivityType.ContentSaved &&
+    resourceActivityType === ResourceActivityType.ContentSaved &&
     (!resource.revisionTakenAt || Date.now() - resource.revisionTakenAt.getTime() >= SNAPSHOT_INTERVAL_MS)
   )
     await getResultAsync(() => takeResourceRevision(ctx, resource, SnapshotReason.Automatic)).match(
       noop,
       console.error,
     );
-  const getResourceLinkTargets = ResourceTypeGetLinkTargetsMap.get(resource.type);
+  const getResourceLinkTargets = ResourceTypeGetLinkTargetsMap.get(resource.resourceType);
   // Read before the write overwrites it, so an after-save hook can diff against it (undefined on the first write).
   // Only paid where a hook is registered, and best-effort like the hook itself.
   const [previousContent, storedResourceLinkTargets] = await Promise.all([
-    ResourceAfterSaveContentMap[resource.type]
+    ResourceAfterSaveContentMap[resource.resourceType]
       ? getResultAsync(() =>
-          readResourceContent(ResourceDefinitionMap[resource.type].contentSchema, id),
+          readResourceContent(ResourceDefinitionMap[resource.resourceType].contentSchema, id),
         ).match<unknown>(
           (priorContent) => priorContent,
           // An unreadable prior blob is no previous content, so the write it would diff against still goes through
@@ -92,7 +92,7 @@ export const saveResourceContent = async (
       : undefined,
     getResourceLinkTargets
       ? ctx.db.query.resourceLinksInResource.findMany({
-          columns: { targetId: true, type: true },
+          columns: { resourceLinkType: true, targetId: true },
           where: { sourceId: { eq: id } },
         })
       : [],
@@ -161,9 +161,11 @@ export const saveResourceContent = async (
         ctx.db
           .select({
             createdAt: epochMsSql(now).as("createdAt"),
+            resourceLinkType: sql<
+              ResourceLinkInResource["resourceLinkType"]
+            >`json_extract(link.value, '$.resourceLinkType')`.as("resourceLinkType"),
             sourceId: sql<ResourceInResource["id"]>`${id}`.as("sourceId"),
             targetId: sql<string>`json_extract(link.value, '$.targetId')`.as("targetId"),
-            type: sql<ResourceLinkInResource["type"]>`json_extract(link.value, '$.type')`.as("type"),
             updatedAt: epochMsSql(now).as("updatedAt"),
           })
           .from(sql`json_each(${JSON.stringify(resourceLinkTargets)}) AS link`)
@@ -270,7 +272,8 @@ export const saveResourceContent = async (
   await getResultAsync(() => releaseResourceAssets(ctx.db, id, removedAssetHashes)).match(noop, console.error);
   // Not awaited: a failure costs one activity row.
   // The coalescing scan it does would otherwise land on every write the user is waiting on.
-  if (activityType) getSynchronizedFunction(writeResourceActivity)(ctx, { activityType, resourceId: id });
+  if (resourceActivityType)
+    getSynchronizedFunction(writeResourceActivity)(ctx, { resourceActivityType, resourceId: id });
   runAfterSaveResourceContent(ctx, savedResource, parsedContent, previousContent);
   return savedResource;
 };

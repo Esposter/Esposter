@@ -37,7 +37,7 @@ describe("sheetRouter", () => {
 
     const newResource = await caller.createResource({ name });
 
-    expect(newResource.type).toBe(ResourceType.Sheet);
+    expect(newResource.resourceType).toBe(ResourceType.Sheet);
 
     const sheetResource = createSheetResource([], []);
     await caller.saveResourceContent({

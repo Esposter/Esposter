@@ -14,11 +14,11 @@ defineProps<Props>();
 <!-- Each row goes to the resource it names, leading with its type's mark -->
 <template>
   <ul flex flex-col>
-    <li v-for="{ id, name, type } of resources" :key="id">
+    <li v-for="{ id, name, resourceType } of resources" :key="id">
       <NuxtLink ui-item :to="RoutePath.Resource(id)">
         <UiItemContent
-          :description="ResourceDefinitionMap[type].title"
-          :icon="ResourceDefinitionMap[type].icon"
+          :description="ResourceDefinitionMap[resourceType].title"
+          :icon="ResourceDefinitionMap[resourceType].icon"
           :title="name"
         />
       </NuxtLink>

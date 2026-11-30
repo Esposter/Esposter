@@ -15,10 +15,10 @@ import { v7 } from "uuid";
 export const writeResourceActivities = (
   ctx: AuthedContext,
   {
-    activityType,
     newName,
     oldName,
     publishVersion,
+    resourceActivityType,
     resourceIds,
   }: { resourceIds: string[] } & Except<WriteResourceActivityInput, "resourceId">,
 ) =>
@@ -32,7 +32,6 @@ export const writeResourceActivities = (
       .select(
         ctx.db
           .select({
-            activityType: sql<ResourceActivityType>`${activityType}`.as("activityType"),
             apiKeyId: sql<null | string>`${ctx.apiKey?.id ?? null}`.as("apiKeyId"),
             apiKeyName: sql<string>`${ctx.apiKey?.name ?? ""}`.as("apiKeyName"),
             createdAt: epochMsSql(now).as("createdAt"),
@@ -40,6 +39,7 @@ export const writeResourceActivities = (
             newName: sql<null | string>`${newName ?? null}`.as("newName"),
             oldName: sql<null | string>`${oldName ?? null}`.as("oldName"),
             publishVersion: sql<null | number>`${publishVersion ?? null}`.as("publishVersion"),
+            resourceActivityType: sql<ResourceActivityType>`${resourceActivityType}`.as("resourceActivityType"),
             resourceId: sql<string>`json_extract(entry.value, '$.resourceId')`.as("resourceId"),
             updatedAt: epochMsSql(now).as("updatedAt"),
             userId: sql<string>`${ctx.user.id}`.as("userId"),

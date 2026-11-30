@@ -43,8 +43,8 @@ export const resolveSurveyResponseWrite = async (
   if (!survey.publication) throw getNotFoundError(DatabaseEntityType.ResourcePublication, surveyId);
   const publishedContent = await readSnapshotVersionContent(
     db,
-    { id: survey.id, type: ResourceType.Survey },
-    { channel: SnapshotChannel.Published, version: survey.publication.publishVersion },
+    { id: survey.id, resourceType: ResourceType.Survey },
+    { snapshotChannel: SnapshotChannel.Published, version: survey.publication.publishVersion },
   );
   if (publishedContent === undefined) throw getNotFoundError(DatabaseEntityType.Resource, surveyId);
 

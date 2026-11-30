@@ -22,13 +22,13 @@ import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/share
 // Document of pasted digests at one touch each the first time rather than on every write
 export const prepareSnapshotVersion = async (
   db: Context["db"],
-  resource: Pick<ResourceInResource, "id" | "type">,
+  resource: Pick<ResourceInResource, "id" | "resourceType">,
   channel: SnapshotChannel,
   serializedContent: string,
 ): Promise<PreparedSnapshotVersion> => {
   const { id } = resource;
   const keyframeStore = await createSnapshotKeyframeStore(id);
-  const summary = getSnapshotSummary(resource.type, serializedContent);
+  const summary = getSnapshotSummary(resource.resourceType, serializedContent);
   const assetHashes = getSnapshotAssetHashes(serializedContent);
   const urlAssetHashes = getSnapshotUrlAssetHashes(id, jsonDateParse(serializedContent));
   const [referencedAssetHashes, anchor] = await Promise.all([

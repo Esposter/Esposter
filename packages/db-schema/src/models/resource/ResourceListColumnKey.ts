@@ -8,7 +8,7 @@ export const ResourceListColumnKey = {
   Name: "name",
   NameMatch: "nameMatch",
   NegRank: "negRank",
-  Type: "type",
+  ResourceType: "resourceType",
   UpdatedAt: "updatedAt",
 } as const;
 export type ResourceListColumnKey = (typeof ResourceListColumnKey)[keyof typeof ResourceListColumnKey];

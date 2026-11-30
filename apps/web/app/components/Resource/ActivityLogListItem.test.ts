@@ -14,7 +14,7 @@ describe("resourceActivityLogListItem", () => {
 
     const name = "Assistant";
     const activity: ResourceActivityInResource = {
-      activityType: ResourceActivityType.ContentSaved,
+      resourceActivityType: ResourceActivityType.ContentSaved,
       apiKeyId: v7(),
       apiKeyName: name,
       createdAt: new Date(0),

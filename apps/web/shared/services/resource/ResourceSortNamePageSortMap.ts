@@ -16,8 +16,8 @@ export const ResourceSortNamePageSortMap = {
   [ResourceSortName.NameAsc]: { keys: ["name", "id"], order: SortOrder.Asc },
   [ResourceSortName.NameDesc]: { keys: ["name", "id"], order: SortOrder.Desc },
   [ResourceSortName.Relevance]: { keys: ["nameMatch", "negRank", "id"], order: SortOrder.Desc },
-  [ResourceSortName.TypeAsc]: { keys: ["type", "id"], order: SortOrder.Asc },
-  [ResourceSortName.TypeDesc]: { keys: ["type", "id"], order: SortOrder.Desc },
+  [ResourceSortName.TypeAsc]: { keys: ["resourceType", "id"], order: SortOrder.Asc },
+  [ResourceSortName.TypeDesc]: { keys: ["resourceType", "id"], order: SortOrder.Desc },
   [ResourceSortName.UpdatedAtAsc]: { keys: ["updatedAt", "id"], order: SortOrder.Asc },
   [ResourceSortName.UpdatedAtDesc]: { keys: ["updatedAt", "id"], order: SortOrder.Desc },
 } as const satisfies Record<ResourceSortName, PageSort<ResourceListColumnKey>>;

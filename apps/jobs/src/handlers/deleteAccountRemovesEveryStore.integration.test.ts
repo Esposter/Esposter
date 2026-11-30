@@ -179,14 +179,14 @@ describe(deleteAccountHandler, () => {
         // That belongs to it, and a resource the account does not own with the account's own activity on it, which is
         // Kept
         mockDb.insert(resourcesInResource).values([
-          { id: ownedResourceId, name, type: ResourceType.Note, userId },
-          { id: ownedSurveyId, name, type: ResourceType.Survey, userId },
-          { id: ownedProgramId, name, type: ResourceType.Program, userId },
-          { id: otherResourceId, name, type: ResourceType.Note, userId: otherUserId },
+          { id: ownedResourceId, name, resourceType: ResourceType.Note, userId },
+          { id: ownedSurveyId, name, resourceType: ResourceType.Survey, userId },
+          { id: ownedProgramId, name, resourceType: ResourceType.Program, userId },
+          { id: otherResourceId, name, resourceType: ResourceType.Note, userId: otherUserId },
         ]),
         mockDb.insert(resourceActivitiesInResource).values([
-          { activityType: ResourceActivityType.Created, resourceId: ownedResourceId, userId },
-          { activityType: ResourceActivityType.ContentSaved, resourceId: otherResourceId, userId },
+          { resourceActivityType: ResourceActivityType.Created, resourceId: ownedResourceId, userId },
+          { resourceActivityType: ResourceActivityType.ContentSaved, resourceId: otherResourceId, userId },
         ]),
         mockDb.insert(surveyResponsesInResource).values({ resourceId: ownedSurveyId }),
         mockDb
@@ -208,10 +208,10 @@ describe(deleteAccountHandler, () => {
     await mockDb
       .insert(resourceVersionsInResource)
       .values({
-        channel: SnapshotChannel.Published,
         hash,
         plaintextBytes: versionSize,
         resourceId: ownedResourceId,
+        snapshotChannel: SnapshotChannel.Published,
         storedBytes: versionSize,
         version: 0,
       });

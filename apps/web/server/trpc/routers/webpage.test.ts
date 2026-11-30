@@ -49,7 +49,7 @@ describe("webpageRouter", () => {
 
     const newResource = await caller.createResource({ name });
 
-    expect(newResource.type).toBe(ResourceType.Webpage);
+    expect(newResource.resourceType).toBe(ResourceType.Webpage);
 
     // The page is part of the round-trip so the schema provably preserves it
     const webpageEditor = new WebpageEditor({ description: "a" });
@@ -147,6 +147,6 @@ describe("webpageRouter", () => {
     });
     const consumers = await resourceCaller.readResourceConsumers({ ids: [newSurvey.id] });
 
-    expect(consumers).toStrictEqual([{ id: newResource.id, name, type: ResourceType.Webpage }]);
+    expect(consumers).toStrictEqual([{ id: newResource.id, name, resourceType: ResourceType.Webpage }]);
   });
 });

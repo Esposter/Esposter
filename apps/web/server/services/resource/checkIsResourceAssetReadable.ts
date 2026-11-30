@@ -24,8 +24,8 @@ export const checkIsResourceAssetReadable = async (
   const publishedAsset = await db.query.resourceVersionAssetsInResource.findFirst({
     where: {
       assetHash: { eq: hash },
-      channel: { eq: SnapshotChannel.Published },
       resourceId: { eq: resourceId },
+      snapshotChannel: { eq: SnapshotChannel.Published },
       version: { eq: access.publishVersion },
     },
   });

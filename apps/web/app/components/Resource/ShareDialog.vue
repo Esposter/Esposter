@@ -35,7 +35,7 @@ const roomId = ref("");
 const note = ref("");
 const { origin } = useRequestURL();
 const shareMessage = computed(() =>
-  getShareMessage(note.value, `${origin}${RoutePath.View(resource.type, resource.id)}`),
+  getShareMessage(note.value, `${origin}${RoutePath.View(resource.resourceType, resource.id)}`),
 );
 // A template expression cannot reach Temporal, which the template does not expose, so the zone is read in script
 const getTimeZone = () => Temporal.Now.timeZoneId();

@@ -16,7 +16,7 @@ export const findOwnedResource = (
     where: {
       deletedAt: isDeletedOnly ? { isNotNull: true } : { isNull: true },
       id: { eq: id },
-      ...(type === undefined ? {} : { type: { eq: type } }),
+      ...(type === undefined ? {} : { resourceType: { eq: type } }),
       userId: { eq: userId },
     },
   });

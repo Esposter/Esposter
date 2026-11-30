@@ -45,13 +45,13 @@ describe("userDataExportCard", () => {
   const baseDataExport: DataExportInUser = {
     blobName: "blobName",
     createdAt: epoch,
+    dataExportStatus: DataExportStatus.Queued,
     deletedAt: null,
     expiresAt: null,
     failureReason: null,
     id,
     readyAt: null,
     requestedAt: epoch,
-    status: DataExportStatus.Queued,
     updatedAt: epoch,
     userId: "userId",
     version: 0,
@@ -71,11 +71,11 @@ describe("userDataExportCard", () => {
 
   test.each([DataExportStatus.Queued, DataExportStatus.Building, DataExportStatus.Failed])(
     "withholds the link while the export is %s",
-    async (status) => {
+    async (dataExportStatus) => {
       expect.hasAssertions();
 
       const generateDataExportLink = vi.fn<(input: string) => string>(() => link);
-      trpcMsw.user.readDataExport.query(() => ({ ...baseDataExport, status }));
+      trpcMsw.user.readDataExport.query(() => ({ ...baseDataExport, dataExportStatus }));
       trpcMsw.user.generateDataExportLink.mutation(({ input }) => generateDataExportLink(input));
       const component = await mountCard();
       await flushPromises();
@@ -89,7 +89,11 @@ describe("userDataExportCard", () => {
   test("shows a failed export without the reason the build recorded", async () => {
     expect.hasAssertions();
 
-    trpcMsw.user.readDataExport.query(() => ({ ...baseDataExport, failureReason, status: DataExportStatus.Failed }));
+    trpcMsw.user.readDataExport.query(() => ({
+      ...baseDataExport,
+      dataExportStatus: DataExportStatus.Failed,
+      failureReason,
+    }));
     const component = await mountCard();
     await flushPromises();
 
@@ -103,9 +107,9 @@ describe("userDataExportCard", () => {
     const generateDataExportLink = vi.fn<(input: string) => string>(() => link);
     trpcMsw.user.readDataExport.query(() => ({
       ...baseDataExport,
+      dataExportStatus: DataExportStatus.Ready,
       expiresAt: nextDay,
       readyAt: epoch,
-      status: DataExportStatus.Ready,
     }));
     trpcMsw.user.generateDataExportLink.mutation(({ input }) => generateDataExportLink(input));
     const component = await mountCard();
@@ -124,9 +128,9 @@ describe("userDataExportCard", () => {
     // Expiry at the instant of the check is already expired, the server's own boundary
     trpcMsw.user.readDataExport.query(() => ({
       ...baseDataExport,
+      dataExportStatus: DataExportStatus.Ready,
       expiresAt: epoch,
       readyAt: epoch,
-      status: DataExportStatus.Ready,
     }));
     trpcMsw.user.generateDataExportLink.mutation(({ input }) => generateDataExportLink(input));
     const component = await mountCard();

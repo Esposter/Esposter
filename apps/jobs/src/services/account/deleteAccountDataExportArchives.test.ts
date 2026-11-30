@@ -41,19 +41,24 @@ describe(deleteAccountDataExportArchives, () => {
     const otherDataExportId = v7();
     await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     await mockDb.insert(dataExportsInUser).values([
-      { blobName: getDataExportBlobName(dataExportId), id: dataExportId, status: DataExportStatus.Ready, userId },
+      {
+        blobName: getDataExportBlobName(dataExportId),
+        dataExportStatus: DataExportStatus.Ready,
+        id: dataExportId,
+        userId,
+      },
       {
         blobName: getDataExportBlobName(secondDataExportId),
+        dataExportStatus: DataExportStatus.Ready,
         id: secondDataExportId,
-        status: DataExportStatus.Ready,
         userId,
       },
       // A queued export has no archive yet, so its row names no blob
-      { id: v7(), status: DataExportStatus.Queued, userId },
+      { id: v7(), dataExportStatus: DataExportStatus.Queued, userId },
       {
         blobName: getDataExportBlobName(otherDataExportId),
+        dataExportStatus: DataExportStatus.Ready,
         id: otherDataExportId,
-        status: DataExportStatus.Ready,
         userId: otherUserId,
       },
     ]);
@@ -78,11 +83,16 @@ describe(deleteAccountDataExportArchives, () => {
     await mockDb.insert(dataExportsInUser).values([
       {
         blobName: getDataExportBlobName(goneDataExportId),
+        dataExportStatus: DataExportStatus.Ready,
         id: goneDataExportId,
-        status: DataExportStatus.Ready,
         userId,
       },
-      { blobName: getDataExportBlobName(dataExportId), id: dataExportId, status: DataExportStatus.Ready, userId },
+      {
+        blobName: getDataExportBlobName(dataExportId),
+        dataExportStatus: DataExportStatus.Ready,
+        id: dataExportId,
+        userId,
+      },
     ]);
     await seedBlob(StorageBucket.UserAssets, getDataExportBlobName(dataExportId));
 

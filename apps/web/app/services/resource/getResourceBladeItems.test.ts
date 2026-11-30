@@ -28,7 +28,7 @@ const getOptions = () => ({
 });
 
 describe(getResourceBladeItems, () => {
-  const resource = createResourceListItem({ type: ResourceType.Program });
+  const resource = createResourceListItem({ resourceType: ResourceType.Program });
 
   // Unpublish takes a publication down, so it is offered only while there is one
   test("offers Unpublish only while the resource is published", () => {
@@ -57,7 +57,7 @@ describe(getResourceBladeItems, () => {
   test("offers Export CSV only for a dataset provider without a portable export", () => {
     expect.hasAssertions();
 
-    const sheet = createResourceListItem({ type: ResourceType.Sheet });
+    const sheet = createResourceListItem({ resourceType: ResourceType.Sheet });
 
     expect(getTitles(getResourceBladeItems(resource, getOptions()))).toStrictEqual([
       "Refresh",

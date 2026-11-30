@@ -87,7 +87,7 @@ describe("blueprintRouter", () => {
     const funnelContent = await programCaller.readResourceContent({ id: funnel.resource.id });
 
     expect(deployments).toHaveLength(2);
-    expect(funnel.resource.type).toBe(ResourceType.Program);
+    expect(funnel.resource.resourceType).toBe(ResourceType.Program);
     // The audience entry's alias resolved to its real created id
     expect(funnelContent?.emailId).toBe(audience.resource.id);
   });
@@ -157,7 +157,7 @@ describe("blueprintRouter", () => {
     });
     const deployment = takeOne(await caller.deployBlueprint({ id: blueprint.id, parameterValues: {} }));
 
-    expect(deployment.resource.type).toBe(ResourceType.Webpage);
+    expect(deployment.resource.resourceType).toBe(ResourceType.Webpage);
     await expect(webpageCaller.readResourceContent({ id: deployment.resource.id })).resolves.toBeUndefined();
   });
 
@@ -222,7 +222,7 @@ describe("blueprintRouter", () => {
     const funnelEntry = manifest.entries.find(({ name: entryName }) => entryName === "b");
     assert.exists(funnelEntry);
 
-    expect(blueprint.type).toBe(ResourceType.Blueprint);
+    expect(blueprint.resourceType).toBe(ResourceType.Blueprint);
     // The funnel's emailId pointed at the audience's id, now rewritten to that entry's alias token
     expect((funnelEntry.content as { emailId: string }).emailId).toBe(buildBlueprintEntryToken("a"));
   });

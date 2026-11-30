@@ -51,10 +51,13 @@ export const useResourceWrite = (refresh?: () => Promise<void>) => {
   return {
     // A rename or a tag edit sends only the fields it names, so the server's row keeps every other field as it is
     updateResource: (resource: ResourceInResource, patch: Partial<Pick<ResourceInResource, "name" | "tags">>) => {
-      const { id, type } = resource;
+      const { id, resourceType } = resource;
       writeResourceOptimistic(
         async () =>
-          createRowResponse(resourceTable, await getResourceRouter(type).updateResource.mutate({ id, ...patch })),
+          createRowResponse(
+            resourceTable,
+            await getResourceRouter(resourceType).updateResource.mutate({ id, ...patch }),
+          ),
         { entry: getResourcePatchEntry(id, patch) },
       );
     },

@@ -48,18 +48,18 @@ describe(deleteAccountOwnedResources, () => {
     const otherUserId = v7();
     await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
     const ownedResource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Note, userId }).returning(),
+      await mockDb.insert(resourcesInResource).values({ name, resourceType: ResourceType.Note, userId }).returning(),
     );
     const otherResource = takeOne(
       await mockDb
         .insert(resourcesInResource)
-        .values({ name, type: ResourceType.Note, userId: otherUserId })
+        .values({ name, resourceType: ResourceType.Note, userId: otherUserId })
         .returning(),
     );
     // The activity trail is the resource's own rows, so they cascade with its row
     await mockDb.insert(resourceActivitiesInResource).values([
-      { activityType: ResourceActivityType.Created, resourceId: ownedResource.id, userId },
-      { activityType: ResourceActivityType.Created, resourceId: otherResource.id, userId: otherUserId },
+      { resourceActivityType: ResourceActivityType.Created, resourceId: ownedResource.id, userId },
+      { resourceActivityType: ResourceActivityType.Created, resourceId: otherResource.id, userId: otherUserId },
     ]);
     await seedBlob(StorageBucket.ResourceAssets, getContentBlobName(ownedResource.id));
     await seedBlob(StorageBucket.ResourceAssets, getContentBlobName(otherResource.id));

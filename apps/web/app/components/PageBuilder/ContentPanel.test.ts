@@ -247,8 +247,8 @@ describe("pageBuilderContentPanel", () => {
   // A survey invite's picker over one published survey and one that is not, as the survey list answers its query
   const mountInvitePicker = async (kind: typeof emailKind | typeof webpageKind) => {
     const resourceId = v7();
-    const published = createResourceListItem({ type: ResourceType.Survey });
-    const unpublished = createResourceListItem({ type: ResourceType.Survey });
+    const published = createResourceListItem({ resourceType: ResourceType.Survey });
+    const unpublished = createResourceListItem({ resourceType: ResourceType.Survey });
     const publishedInList = { ...published, favorite: null, publication: createPublication(published.id) };
     const unpublishedInList = { ...unpublished, favorite: null, publication: null };
     trpcMsw.survey.readResources.query(({ input }) => ({
@@ -307,7 +307,7 @@ describe("pageBuilderContentPanel", () => {
     expect.hasAssertions();
 
     const resourceId = v7();
-    const survey = createResourceListItem({ type: ResourceType.Survey });
+    const survey = createResourceListItem({ resourceType: ResourceType.Survey });
     trpcMsw.survey.readResources.query(() => createEmptyPage());
     trpcMsw.resource.readResource.query(() => ({ ...survey, favorite: null, publication: null }));
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();

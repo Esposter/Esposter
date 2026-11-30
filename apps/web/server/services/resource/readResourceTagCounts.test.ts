@@ -32,9 +32,9 @@ describe(readResourceTagCounts, () => {
     expect.hasAssertions();
 
     await mockDatabase.db.insert(resourcesInResource).values([
-      { id: v7(), name: "A", tags: { budget: "2026", status: "" }, type: ResourceType.Note, userId },
-      { id: v7(), name: "B", tags: { budget: "2027" }, type: ResourceType.Note, userId },
-      { id: v7(), name: "C", tags: { review: "" }, type: ResourceType.Note, userId },
+      { id: v7(), name: "A", resourceType: ResourceType.Note, tags: { budget: "2026", status: "" }, userId },
+      { id: v7(), name: "B", resourceType: ResourceType.Note, tags: { budget: "2027" }, userId },
+      { id: v7(), name: "C", resourceType: ResourceType.Note, tags: { review: "" }, userId },
     ]);
 
     const counts = await readResourceTagCounts(mockDatabase.db, userId);

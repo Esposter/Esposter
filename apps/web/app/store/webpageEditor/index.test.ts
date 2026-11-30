@@ -29,7 +29,7 @@ describe(useWebpageEditorStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Webpage });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Webpage });
   let content: WebpageEditor;
   let savedContents: unknown[];
   let saveResourceContent: ReturnType<typeof vi.fn<() => ResourceInResource>>;

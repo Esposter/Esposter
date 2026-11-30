@@ -38,7 +38,8 @@ const activeBlade = computed(() => parseResourceBlade(routeBlade.value));
 // Scope's "Recently opened" group all read the rows this writes
 useRecordResourceAccess(resource);
 usePageMark(
-  () => resource.value && { id: resource.value.id, resourceType: resource.value.type, type: PageMarkType.Resource },
+  () =>
+    resource.value && { id: resource.value.id, resourceType: resource.value.resourceType, type: PageMarkType.Resource },
 );
 // The store is app-lifetime and this state is the blade's, so the page that opened the resource takes it down
 // Again. Keyed by the id it opened, because a page swap mounts the next resource's page first

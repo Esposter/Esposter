@@ -29,7 +29,7 @@ describe(useEmailEditorStore, () => {
   const resourceId = v7();
   const emptyRoot = { props: { lang: "", title: "" } };
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Email });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Email });
   let content: EmailEditor;
   let savedContents: unknown[];
   let saveResourceContent: ReturnType<typeof vi.fn<() => ResourceInResource>>;

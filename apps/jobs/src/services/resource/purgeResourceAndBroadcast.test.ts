@@ -52,7 +52,13 @@ describe(purgeResourceAndBroadcast, () => {
     const { id } = takeOne(
       await mockDb
         .insert(resourcesInResource)
-        .values({ createdAt: new Date(0), deletedAt: new Date(0), name: "name", type: ResourceType.Webpage, userId })
+        .values({
+          createdAt: new Date(0),
+          deletedAt: new Date(0),
+          name: "name",
+          resourceType: ResourceType.Webpage,
+          userId,
+        })
         .returning(),
     );
 

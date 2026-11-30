@@ -15,8 +15,8 @@ export const readBoundProgramIds = async (
   const boundPrograms = await db.query.resourcesInResource.findMany({
     columns: { id: true },
     where: {
-      resourceLinksInResource: { targetId: { eq: id }, type: { eq: ResourceLinkType.Survey } },
-      type: { eq: ResourceType.Program },
+      resourceLinksInResource: { resourceLinkType: { eq: ResourceLinkType.Survey }, targetId: { eq: id } },
+      resourceType: { eq: ResourceType.Program },
       userId: { eq: userId },
     },
   });

@@ -8,15 +8,15 @@ What content alone cannot answer is the reverse — which resources point at thi
 
 `resourceLinks`, in the `resource` schema (`packages/db-schema/src/schema/resource/resourceLinksInResource.ts`):
 
-| Column     | Type                              | Notes                                                                                 |
-| ---------- | --------------------------------- | ------------------------------------------------------------------------------------- |
-| `sourceId` | text, FK → resources, cascade     | the resource whose content holds the reference; its rows go with it when it is purged |
-| `type`     | `ResourceLinkType` text value set | the role: what the target is used as                                                  |
-| `targetId` | text, no reference                | the resource referred to                                                              |
+| Column             | Type                              | Notes                                                                                 |
+| ------------------ | --------------------------------- | ------------------------------------------------------------------------------------- |
+| `sourceId`         | text, FK → resources, cascade     | the resource whose content holds the reference; its rows go with it when it is purged |
+| `resourceLinkType` | `ResourceLinkType` text value set | the role: what the target is used as                                                  |
+| `targetId`         | text, no reference                | the resource referred to                                                              |
 
-The primary key is `(sourceId, type, targetId)`, and `resourceLinks_target_index` on `(targetId, type)` is the reverse lookup.
+The primary key is `(sourceId, resourceLinkType, targetId)`, and `resourceLinks_target_index` on `(targetId, resourceLinkType)` is the reverse lookup.
 
-- **The role names what the target is used as, never who uses it.** The source row's own `type` already says that, so the role is one of the `ResourceLinkType` values. The role is what keeps two links to one target apart: a Program whose audience is a Survey's responses holds a `Dataset` link to that survey, and only a `Survey` link means it issues the survey's participant tokens.
+- **The role names what the target is used as, never who uses it.** The source row's own `resourceLinkType` already says that, so the role is one of the `ResourceLinkType` values. The role is what keeps two links to one target apart: a Program whose audience is a Survey's responses holds a `Dataset` link to that survey, and only a `Survey` link means it issues the survey's participant tokens.
 - **`targetId` takes no foreign key.** It is projected from user-authored content on every save, so a `set null` on the target's deletion would have that content's next save write the dangling id back and fail on the constraint. A link to a deleted target stays, and its reader fails soft, as the content does.
 - **A soft delete keeps the links**, as it keeps the content: a recycle-binned Program still authorizes the tokens it already handed out. Purging the source cascades them away.
 

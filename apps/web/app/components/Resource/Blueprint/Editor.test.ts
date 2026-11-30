@@ -27,7 +27,7 @@ describe("resourceBlueprintEditor", () => {
   beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, type: ResourceType.Blueprint }),
+      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Blueprint }),
       favorite: null,
       publication: null,
     }));
@@ -88,7 +88,7 @@ describe("resourceBlueprintEditor", () => {
     trpcMsw.blueprint.saveResourceContent.mutation(async () => {
       signalSaveRequested();
       await saveReleased;
-      return createResourceListItem({ id: resourceId, type: ResourceType.Blueprint });
+      return createResourceListItem({ id: resourceId, resourceType: ResourceType.Blueprint });
     });
     const component = await mountSuspended(ResourceBlueprintEditor);
     const blueprintStore = useBlueprintStore();
@@ -138,7 +138,7 @@ describe("resourceBlueprintEditor", () => {
     trpcMsw.blueprint.saveResourceContent.mutation(() => {
       writes.push("save");
       onContentSaved();
-      return createResourceListItem({ id: resourceId, type: ResourceType.Blueprint });
+      return createResourceListItem({ id: resourceId, resourceType: ResourceType.Blueprint });
     });
     const component = await mountSuspended(ResourceBlueprintEditor);
     const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];

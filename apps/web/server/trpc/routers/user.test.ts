@@ -112,7 +112,7 @@ describe("userRouter", () => {
           expiresAt,
           readyAt: new Date(),
           requestedAt: new Date(),
-          status: DataExportStatus.Ready,
+          dataExportStatus: DataExportStatus.Ready,
           userId: ownerId,
         })
         .returning(),
@@ -581,7 +581,7 @@ describe("userRouter", () => {
     const dataExportEvents = QueueJobMessagesMap.get(QueueJob.ExportUserData);
     assert.exists(dataExportEvents);
 
-    expect(dataExport.status).toBe(DataExportStatus.Queued);
+    expect(dataExport.dataExportStatus).toBe(DataExportStatus.Queued);
     expect(dataExport.userId).toBe(userId);
     expect(dataExportEvents).toHaveLength(1);
     expect(takeOne(dataExportEvents)).toStrictEqual({ dataExportId: dataExport.id });
@@ -611,7 +611,7 @@ describe("userRouter", () => {
 
     const dataExport = await caller.requestDataExport();
 
-    expect(dataExport.status).toBe(DataExportStatus.Queued);
+    expect(dataExport.dataExportStatus).toBe(DataExportStatus.Queued);
     expect(QueueJobMessagesMap.get(QueueJob.ExportUserData)).toHaveLength(1);
   });
 
@@ -639,7 +639,7 @@ describe("userRouter", () => {
     const failedDataExport = takeOne(
       await mockContext.db
         .insert(dataExportsInUser)
-        .values({ failureReason: "a", requestedAt: new Date(1), status: DataExportStatus.Failed, userId })
+        .values({ failureReason: "a", requestedAt: new Date(1), dataExportStatus: DataExportStatus.Failed, userId })
         .returning(),
     );
 
@@ -661,10 +661,10 @@ describe("userRouter", () => {
   // The rows therefore produce the same message, and afterEach deletes each row's export before the next is inserted
   test.each([DataExportStatus.Building, DataExportStatus.Failed, DataExportStatus.Queued])(
     "generateDataExportLink fails with a %s export",
-    async (status) => {
+    async (dataExportStatus) => {
       expect.hasAssertions();
 
-      await mockContext.db.insert(dataExportsInUser).values({ id: refusedDataExportId, status, userId });
+      await mockContext.db.insert(dataExportsInUser).values({ dataExportStatus, id: refusedDataExportId, userId });
 
       await expect(caller.generateDataExportLink(refusedDataExportId)).rejects.toThrowErrorMatchingInlineSnapshot(
         `[TRPCError: ${new InvalidOperationError(Operation.Read, DatabaseEntityType.DataExport, refusedDataExportId).message}]`,

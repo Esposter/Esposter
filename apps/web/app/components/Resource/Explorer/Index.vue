@@ -43,6 +43,9 @@ const { isVersionHistoryOpen, previewSnapshotVersionId } = useVersionHistoryRout
       </div>
       <ResourceVersionHistory v-if="isVersionHistoryOpen" :resource />
     </div>
-    <component :is="ResourceDialogsComponentMap[resource.type]" v-if="ResourceDialogsComponentMap[resource.type]" />
+    <component
+      :is="ResourceDialogsComponentMap[resource.resourceType]"
+      v-if="ResourceDialogsComponentMap[resource.resourceType]"
+    />
   </div>
 </template>

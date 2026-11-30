@@ -69,7 +69,7 @@ export const createGetResourceLinkTargets = (schema: z.ZodType) => {
       const resourceLinkType = getResourceLinkType(node);
       // An empty id is the field's absence rather than a link, so it never reaches the uuid column
       if (resourceLinkType && typeof nodeValue === "string" && nodeValue) {
-        const resourceLinkTarget = { targetId: nodeValue, type: resourceLinkType };
+        const resourceLinkTarget = { resourceLinkType, targetId: nodeValue };
         keyResourceLinkTargetMap.set(getResourceLinkKey(resourceLinkTarget), resourceLinkTarget);
       }
       if (node.$ref) walk(resolveReference(node.$ref), nodeValue);

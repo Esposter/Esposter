@@ -37,7 +37,7 @@ describe("dashboardEditorContent", () => {
   const gridWidth = 970;
   const menuLabel = '[aria-label="Visual actions"]';
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Dashboard });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Dashboard });
 
   // Stubbed once for the file: an `unstubAllGlobals` after each test would also unstub the fetch `setupMswTrpc` stubs
   beforeAll(() => {

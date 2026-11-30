@@ -42,7 +42,7 @@ onUnmounted(() => {
       <!-- Only a publishable type has two channels to tell apart, so the filter exists where it means something and
         nowhere else — on every other type the timeline is revisions and nothing but -->
       <UiIconButton
-        v-if="checkHasCapability(resource.type, 'publishable')"
+        v-if="checkHasCapability(resource.resourceType, 'publishable')"
         :aria-pressed="isPublishedOnly"
         label="Published only"
         :meaning="UiIconMeaning.Filter"

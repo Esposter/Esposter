@@ -16,13 +16,15 @@ interface Props {
 }
 
 const { activeBlade, resource } = defineProps<Props>();
-const blade = computed(() => ResourceBladeDefinitionMap[resource.type].find(({ slug }) => slug === activeBlade));
+const blade = computed(() =>
+  ResourceBladeDefinitionMap[resource.resourceType].find(({ slug }) => slug === activeBlade),
+);
 // The type's own blade wins over its inline editor, and the two are mutually exclusive — one Suspense
 // Boundary renders whichever applies rather than two identical ones
 const contentComponent = computed(
   () =>
     blade.value?.component ??
-    (activeBlade === ResourceBladeType.Editor ? ResourceEditorComponentMap[resource.type] : undefined),
+    (activeBlade === ResourceBladeType.Editor ? ResourceEditorComponentMap[resource.resourceType] : undefined),
 );
 // The outlet's body pads and scrolls the blade, so a blade writes its content only. The editor is a full-bleed canvas
 // That lays out its own regions, and a blade that draws a table owns its own scroll, so each is drawn bare with its own
@@ -34,7 +36,7 @@ const isBodyBare = computed(() => activeBlade === ResourceBladeType.Editor || bl
   <div :class="isBodyBare ? 'contents' : ['ui-region-body', 'h-full', 'p-3']">
     <!-- The type's own Overview wraps the generic one; without an entry the generic one renders as-is -->
     <component
-      :is="ResourceOverviewComponentMap[resource.type] ?? ResourceOverview"
+      :is="ResourceOverviewComponentMap[resource.resourceType] ?? ResourceOverview"
       v-if="activeBlade === ResourceBladeType.Overview"
       :is-pending
       :resource

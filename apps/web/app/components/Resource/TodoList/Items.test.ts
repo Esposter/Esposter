@@ -24,7 +24,7 @@ describe("resourceTodoListItems", () => {
   const resourceId = v7();
   const itemName = "item";
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.TodoList });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.TodoList });
 
   beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });

@@ -84,12 +84,12 @@ describe("resourceWhiteboardEditor", () => {
     display.isMobile = false;
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, type: ResourceType.Whiteboard }),
+      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Whiteboard }),
       favorite: null,
       publication: null,
     }));
     trpcMsw.whiteboard.saveResourceContent.mutation(() =>
-      createResourceListItem({ contentVersion: 1, id: resourceId, type: ResourceType.Whiteboard }),
+      createResourceListItem({ contentVersion: 1, id: resourceId, resourceType: ResourceType.Whiteboard }),
     );
     const { readResource } = useReadOpenResource();
     await readResource();
@@ -638,7 +638,7 @@ describe("resourceWhiteboardEditor", () => {
     const savedElementIds: string[][] = [];
     trpcMsw.whiteboard.saveResourceContent.mutation(({ input }) => {
       savedElementIds.push(input.content.elements.map(({ id }) => id));
-      return createResourceListItem({ contentVersion: 1, id: resourceId, type: ResourceType.Whiteboard });
+      return createResourceListItem({ contentVersion: 1, id: resourceId, resourceType: ResourceType.Whiteboard });
     });
     await mountEditor([]);
     await flushPromises();

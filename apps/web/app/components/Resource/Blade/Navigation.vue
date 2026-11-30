@@ -13,7 +13,7 @@ interface Props {
 
 const { activeBlade, resource } = defineProps<Props>();
 const items = computed<UiTabLink[]>(() =>
-  getResourceBladeDefinitions(resource.type).map(({ icon, slug, title }) => ({
+  getResourceBladeDefinitions(resource.resourceType).map(({ icon, slug, title }) => ({
     icon,
     isCurrent: activeBlade === slug,
     title,

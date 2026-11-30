@@ -188,7 +188,10 @@ describe(buildUserDataArchive, () => {
     const publicBucket = getBucket(StorageBucket.PublicUserAssets);
     await publicBucket.put(getUserProfileImageBlobName(userId), attachmentBytes);
     const resource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Blueprint, userId }).returning(),
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
     );
     const resourceBucket = getBucket(StorageBucket.ResourceAssets);
     await writeJsonBlob(resourceBucket, getContentBlobName(resource.id), content);
@@ -466,10 +469,16 @@ describe(buildUserDataArchive, () => {
     const blobName = `${v7()}.zip`;
     await mockDb.insert(usersInAuth).values(createUser(userId));
     const publishedResource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Blueprint, userId }).returning(),
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
     );
     const unpublishedResource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Blueprint, userId }).returning(),
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
     );
     const resourcePublication = takeOne(
       await mockDb
@@ -499,7 +508,10 @@ describe(buildUserDataArchive, () => {
     const blobName = `${v7()}.zip`;
     await mockDb.insert(usersInAuth).values(createUser(userId));
     const resource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Blueprint, userId }).returning(),
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
     );
 
     await buildUserDataArchive(userId, blobName);
@@ -511,8 +523,8 @@ describe(buildUserDataArchive, () => {
       createdAt: resource.createdAt,
       id: resource.id,
       name,
+      resourceType: ResourceType.Blueprint,
       tags: {},
-      type: ResourceType.Blueprint,
     });
   });
 
@@ -523,24 +535,33 @@ describe(buildUserDataArchive, () => {
     const blobName = `${v7()}.zip`;
     await mockDb.insert(usersInAuth).values(createUser(userId));
     const linkingResource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Blueprint, userId }).returning(),
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
     );
     const linkedResource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Blueprint, userId }).returning(),
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
     );
     const unlinkedResource = takeOne(
-      await mockDb.insert(resourcesInResource).values({ name, type: ResourceType.Blueprint, userId }).returning(),
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
     );
     await mockDb
       .insert(resourceLinksInResource)
-      .values({ sourceId: linkingResource.id, targetId: linkedResource.id, type: ResourceLinkType.Email });
+      .values({ resourceLinkType: ResourceLinkType.Email, sourceId: linkingResource.id, targetId: linkedResource.id });
 
     await buildUserDataArchive(userId, blobName);
     const entries = await readArchiveEntries(blobName);
 
     // A link holds no token, so nothing is withheld from it, and the record is written as the row stores it
     expect(getEntryJson(entries, `resources/${linkingResource.id}/links.json`)).toStrictEqual([
-      { sourceId: linkingResource.id, targetId: linkedResource.id, type: ResourceLinkType.Email },
+      { resourceLinkType: ResourceLinkType.Email, sourceId: linkingResource.id, targetId: linkedResource.id },
     ]);
     expect(Object.keys(entries)).not.toContain(`resources/${unlinkedResource.id}/links.json`);
   });
@@ -731,7 +752,7 @@ describe(buildUserDataArchive, () => {
     const resource = takeOne(
       await mockDb
         .insert(resourcesInResource)
-        .values({ name, type: ResourceType.Blueprint, userId: otherUserId })
+        .values({ name, resourceType: ResourceType.Blueprint, userId: otherUserId })
         .returning(),
     );
     const resourceFavorite = takeOne(

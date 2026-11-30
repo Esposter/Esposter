@@ -13,7 +13,8 @@ import { beforeEach, describe, expect, test } from "vitest";
 describe("resourceEmailImportDialog", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
-  const createResource = () => createResourceListItem({ contentVersion: 0, id: resourceId, type: ResourceType.Email });
+  const createResource = () =>
+    createResourceListItem({ contentVersion: 0, id: resourceId, resourceType: ResourceType.Email });
 
   beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });

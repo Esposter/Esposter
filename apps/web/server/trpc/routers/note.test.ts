@@ -53,7 +53,7 @@ describe("noteRouter", () => {
 
     const newResource = await caller.createResource({ name });
 
-    expect(newResource.type).toBe(ResourceType.Note);
+    expect(newResource.resourceType).toBe(ResourceType.Note);
 
     await caller.saveResourceContent({ content: note, contentVersion: newResource.contentVersion, id: newResource.id });
     const content = await caller.readResourceContent({ id: newResource.id });

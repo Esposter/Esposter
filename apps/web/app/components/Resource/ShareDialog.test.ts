@@ -21,7 +21,7 @@ describe("resourceShareDialog", () => {
   const { trpcMsw } = setupMswTrpc();
   const room = createRoom("General");
   const userId = getMockSession().user.id;
-  const resource = { id: v7(), name: "Survey", type: ResourceType.Survey } as ResourceInResource;
+  const resource = { id: v7(), name: "Survey", resourceType: ResourceType.Survey } as ResourceInResource;
 
   // The Shared notice says the room has the message, so it shows once the server accepts the message rather than when
   // The share is sent

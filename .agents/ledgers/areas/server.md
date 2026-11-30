@@ -21,7 +21,8 @@
 - `apps/web/server/trpc` — `context.ts`, `createMockAuthSession.test.ts`, `createMockCaller.test.ts`, `createMockContext.test.ts`, `createMockDb.test.ts`, `createMockOtherUserCaller.test.ts`, `createMockUser.test.ts`, `createWakeCheckedCaller.test.ts`, `getMockCreateApiKey.test.ts`, `getMockRevokeOtherSessions.test.ts`, `getMockRevokeSession.test.ts`, `getMockSession.test.ts`, `index.ts`, `indexWithWakeCheck.test.ts`, `initTrpc.ts`, `liveTopicWakeCheck.harness.test.ts`, `liveTopicWakeCheck.test.ts`, `liveTopicWakeCheckGlobal.ts`, `optimisticWriteCrossCheck.harness.test.ts`, `optimisticWriteCrossCheck.test.ts`, `rootConfig.ts`
 - `apps/web/server/models`
 - `apps/web/server/composables`
-- `apps/web/server/db`
+- `apps/web/server/db/migrations`
+- `apps/web/server/db` — the rest
 - `apps/web/server/api`
 - `apps/web/server/plugins`
 - `apps/web/server/routes`

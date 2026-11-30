@@ -84,10 +84,10 @@ describe(saveResourceContent, () => {
   const readActivityTypes = async () =>
     (
       await mockContext.db
-        .select({ activityType: resourceActivitiesInResource.activityType })
+        .select({ resourceActivityType: resourceActivitiesInResource.resourceActivityType })
         .from(resourceActivitiesInResource)
         .where(eq(resourceActivitiesInResource.resourceId, resource.id))
-    ).map(({ activityType }) => activityType);
+    ).map(({ resourceActivityType }) => resourceActivityType);
   const { getMockBucket } = setupMockStorageBucket(StorageBucket.ResourceAssets);
   const name = "name";
   const surveyId = v7();
@@ -97,12 +97,12 @@ describe(saveResourceContent, () => {
     const program = takeOne(
       await ctx.db
         .insert(resourcesInResource)
-        .values({ name, type: ResourceType.Program, userId: ctx.user.id })
+        .values({ name, resourceType: ResourceType.Program, userId: ctx.user.id })
         .returning(),
     );
     await ctx.db
       .insert(resourceLinksInResource)
-      .values({ sourceId: program.id, targetId: surveyId, type: ResourceLinkType.Survey });
+      .values({ resourceLinkType: ResourceLinkType.Survey, sourceId: program.id, targetId: surveyId });
     return program;
   };
   const getStoredContentBytes = async () => (await getMockBucket().head(getContentBlobName(resource.id)))?.size;
@@ -115,7 +115,7 @@ describe(saveResourceContent, () => {
     ).reduce((total, { storedBytes }) => total + storedBytes, 0);
   const readResourceLinkTargets = (sourceId: ResourceInResource["id"]) =>
     ctx.db.query.resourceLinksInResource.findMany({
-      columns: { targetId: true, type: true },
+      columns: { resourceLinkType: true, targetId: true },
       where: { sourceId: { eq: sourceId } },
     });
   // The revision clock lives on the row, so a save that reuses the row it was handed last time never sees it
@@ -124,9 +124,9 @@ describe(saveResourceContent, () => {
     const latestResource = await ctx.db.query.resourcesInResource.findFirst({ where: { id: { eq: resource.id } } });
     assert.exists(latestResource);
     await saveResourceContent(ctx, {
-      activityType: ResourceActivityType.ContentSaved,
       content: newContent,
       resource: latestResource,
+      resourceActivityType: ResourceActivityType.ContentSaved,
     });
   };
   const readRevisionCount = async () =>
@@ -156,7 +156,7 @@ describe(saveResourceContent, () => {
     takeOne(
       await mockContext.db
         .insert(resourcesInResource)
-        .values({ name, type: ResourceType.Webpage, userId: ctx.user.id })
+        .values({ name, resourceType: ResourceType.Webpage, userId: ctx.user.id })
         .returning(),
     );
   const uploadAssetBlob = async (resourceId: ResourceInResource["id"], hash: string) => {
@@ -213,7 +213,7 @@ describe(saveResourceContent, () => {
 
     // The revision holds the content this save replaced, not the content it wrote — a point to return *to*
     await expect(
-      readSnapshotVersionContent(mockContext.db, resource, { channel: SnapshotChannel.Revisions, version: 1 }),
+      readSnapshotVersionContent(mockContext.db, resource, { snapshotChannel: SnapshotChannel.Revisions, version: 1 }),
     ).resolves.toStrictEqual(contentSchema.parse(jsonDateParse(JSON.stringify(content))));
     const snapshotVersions = await readSnapshotHistory(mockContext.db, resource.id, SnapshotChannel.Revisions);
     const snapshotVersion = takeOne(snapshotVersions);
@@ -254,10 +254,10 @@ describe(saveResourceContent, () => {
     expect.hasAssertions();
 
     const savedResource = await saveResourceContent(ctx, {
-      activityType: ResourceActivityType.ContentSaved,
       content,
       contentVersion: resource.contentVersion,
       resource,
+      resourceActivityType: ResourceActivityType.ContentSaved,
     });
     await waitForSynchronizedFunctions();
     const storedContent = await readResourceContent(contentSchema, resource.id);
@@ -410,7 +410,7 @@ describe(saveResourceContent, () => {
     ).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCError: ${STALE_CONTENT_VERSION_ERROR_MESSAGE}]`);
 
     await expect(readResourceLinkTargets(program.id)).resolves.toStrictEqual([
-      { targetId: surveyId, type: ResourceLinkType.Survey },
+      { resourceLinkType: ResourceLinkType.Survey, targetId: surveyId },
     ]);
   });
 
@@ -466,7 +466,7 @@ describe(saveResourceContent, () => {
     const dashboard = takeOne(
       await ctx.db
         .insert(resourcesInResource)
-        .values({ name, type: ResourceType.Dashboard, userId: ctx.user.id })
+        .values({ name, resourceType: ResourceType.Dashboard, userId: ctx.user.id })
         .returning(),
     );
 
@@ -477,12 +477,12 @@ describe(saveResourceContent, () => {
     });
 
     await expect(readResourceLinkTargets(dashboard.id)).resolves.toStrictEqual([
-      { targetId: sheetId, type: ResourceLinkType.Dataset },
+      { resourceLinkType: ResourceLinkType.Dataset, targetId: sheetId },
     ]);
   });
 
   // The one step a caller may opt out of, and only where `createResourceRow` has already opened the trail
-  test("records no activity without an activityType", async () => {
+  test("records no activity without a resourceActivityType", async () => {
     expect.hasAssertions();
 
     await saveResourceContent(ctx, { content, resource });
@@ -525,7 +525,7 @@ describe(saveResourceContent, () => {
     const whiteboard = takeOne(
       await mockContext.db
         .insert(resourcesInResource)
-        .values({ name, type: ResourceType.Whiteboard, userId: ctx.user.id })
+        .values({ name, resourceType: ResourceType.Whiteboard, userId: ctx.user.id })
         .returning(),
     );
 
@@ -599,7 +599,7 @@ describe(saveResourceContent, () => {
 
     await expect(
       saveResourceContent(ctx, {
-        activityType: ResourceActivityType.ContentSaved,
+        resourceActivityType: ResourceActivityType.ContentSaved,
         content: createWebpageContent(webpage.id, [assetHash]),
         contentVersion: webpage.contentVersion,
         resource: savedWebpage,

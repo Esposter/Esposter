@@ -46,14 +46,14 @@ describe("dashboardVisualPreviewActionsMenu", () => {
   const loadDashboard = async (visuals: Visual[]) => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, type: ResourceType.Dashboard }),
+      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Dashboard }),
       favorite: null,
       publication: null,
     }));
     trpcMsw.dashboard.readResourcePublication.query(() => undefined);
     trpcMsw.dashboard.readResourceContent.query(() => new Dashboard({ visuals }));
     trpcMsw.dashboard.saveResourceContent.mutation(() =>
-      createResourceListItem({ contentVersion: 1, id: resourceId, type: ResourceType.Dashboard }),
+      createResourceListItem({ contentVersion: 1, id: resourceId, resourceType: ResourceType.Dashboard }),
     );
     const { readResource } = useReadOpenResource();
     await readResource();

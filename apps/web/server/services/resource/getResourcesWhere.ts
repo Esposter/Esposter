@@ -43,7 +43,7 @@ export const getResourcesWhere = (
     tagName
       ? sql`exists (select 1 from json_each(${resourcesInResource.tags}) where json_each.key = ${tagName})`
       : undefined,
-    types && types.length > 0 ? inArray(resourcesInResource.type, types) : undefined,
+    types && types.length > 0 ? inArray(resourcesInResource.resourceType, types) : undefined,
     isAccessed === undefined ? undefined : isAccessed ? exists(accessQuery) : notExists(accessQuery),
     isFavorite === undefined ? undefined : isFavorite ? exists(favoriteQuery) : notExists(favoriteQuery),
     isPublished === undefined ? undefined : getPublicationWhere(db, resourcesInResource.id, isPublished),

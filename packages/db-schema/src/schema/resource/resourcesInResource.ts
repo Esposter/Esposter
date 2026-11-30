@@ -42,6 +42,7 @@ export const resourcesInResource = sqliteTable(
       .primaryKey()
       .$defaultFn(() => v7()),
     name: text().notNull(),
+    resourceType: createEnumColumn(ResourceType).notNull(),
     // When the last revision was taken, which is what throttles the automatic ones. The save clock cannot
     // Answer it: `updatedAt` moves on every autosave, so a continuously edited resource never looks idle and
     // Leaves no recovery points at all. Null until the first revision lands.
@@ -53,20 +54,19 @@ export const resourcesInResource = sqliteTable(
     // See openspec/specs/resource/resource-snapshots/design.md
     revisionVersion: derived(ANSWER_ONLY_COUNTER_DECLARATION, integer().notNull().default(0)),
     tags: text({ mode: "json" }).notNull().default({}).$type<ResourceTags>(),
-    type: createEnumColumn(ResourceType).notNull(),
     userId: text()
       .notNull()
       .references(() => usersInAuth.id, { onDelete: "cascade" }),
   },
   {
-    extraConfig: ({ createdAt, deletedAt, id, name, type, updatedAt, userId }) => [
+    extraConfig: ({ createdAt, deletedAt, id, name, resourceType, updatedAt, userId }) => [
       check("resources_name_length_check", createNameCheckSql(name, RESOURCE_NAME_MAX_LENGTH)),
       // Every owner's list is ordered by one of its columns with the id breaking ties, so each sort a list offers is an
       // Index led by the owner: the owner's rows, the cascade of a user's deletion and every count land on these too
       index("resources_userId_createdAt_id_index").on(userId, createdAt, id),
       index("resources_userId_deletedAt_id_index").on(userId, deletedAt, id),
       index("resources_userId_name_id_index").on(userId, name, id),
-      index("resources_userId_type_id_index").on(userId, type, id),
+      index("resources_userId_resourceType_id_index").on(userId, resourceType, id),
       index("resources_userId_updatedAt_id_index").on(userId, updatedAt, id),
     ],
     schema: resourceSchema,

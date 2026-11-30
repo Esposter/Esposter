@@ -43,9 +43,9 @@ describe(readCritiqueSources, () => {
     const unpublishedSurveyId = v7();
     const otherUsersSurveyId = v7();
     await db.insert(resourcesInResource).values([
-      { id: publishedSurveyId, name: "name", type: ResourceType.Survey, userId },
-      { id: unpublishedSurveyId, name: "name", type: ResourceType.Survey, userId },
-      { id: otherUsersSurveyId, name: "name", type: ResourceType.Survey, userId: otherUserId },
+      { id: publishedSurveyId, name: "name", resourceType: ResourceType.Survey, userId },
+      { id: unpublishedSurveyId, name: "name", resourceType: ResourceType.Survey, userId },
+      { id: otherUsersSurveyId, name: "name", resourceType: ResourceType.Survey, userId: otherUserId },
     ]);
     await db
       .insert(resourcePublicationsInResource)

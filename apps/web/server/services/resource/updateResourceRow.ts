@@ -33,9 +33,9 @@ export const updateResourceRow = async (
   // Best-effort: a failed write loses one trail entry, never the rename.
   if (updatedResource.name !== oldName)
     getSynchronizedFunction(writeResourceActivity)(ctx, {
-      activityType: ResourceActivityType.Renamed,
       newName: updatedResource.name,
       oldName,
+      resourceActivityType: ResourceActivityType.Renamed,
       resourceId: resource.id,
     });
   return updatedResource;

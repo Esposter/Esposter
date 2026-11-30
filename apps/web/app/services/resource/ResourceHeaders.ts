@@ -13,7 +13,7 @@ export const ResourceHeaders: UiDataTableColumn<ResourceListItem, keyof Resource
   // Cannot find is a star you do not use. Titled like every other column because the column chooser lists
   // Headers by title — a blank one is a checkbox with no way to tell what it toggles
   { isSortable: false, key: "favorite", title: "Favorite" },
-  { key: ResourceListItemPropertyNames.type, title: "Type" },
+  { key: ResourceListItemPropertyNames.resourceType, title: "Type" },
   { key: ResourceListItemPropertyNames.name, title: "Name" },
   {
     getValue: (item) => formatDate(item.createdAt, RESOURCE_DATE_FORMAT),

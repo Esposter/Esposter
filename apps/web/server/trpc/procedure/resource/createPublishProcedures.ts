@@ -73,8 +73,8 @@ export const createPublishProcedures = <TType extends ResourceType>(
   ): Promise<ResourceContent<TType>> => {
     const content = await readSnapshotVersionContent(
       db,
-      { id: resource.id, type },
-      { channel: SnapshotChannel.Published, version: publishVersion },
+      { id: resource.id, resourceType: type },
+      { snapshotChannel: SnapshotChannel.Published, version: publishVersion },
     );
     if (content === undefined) throw getNotFoundError(DatabaseEntityType.Resource, resource.id);
     // Reconstitution, not a plain read: a snapshot's frozen copy of what the type declares live is replaced
@@ -152,7 +152,7 @@ export const createPublishProcedures = <TType extends ResourceType>(
               ...getSnapshotVersionWrites(
                 ctx.db,
                 id,
-                { channel: SnapshotChannel.Published, version: publishVersion },
+                { snapshotChannel: SnapshotChannel.Published, version: publishVersion },
                 prepared,
               ),
             ]),
@@ -182,8 +182,8 @@ export const createPublishProcedures = <TType extends ResourceType>(
         await chargeSnapshotVersion(ctx.db, ctx.resource, prepared.writtenVersion);
         // Best-effort: a failed write loses one trail entry, never the publish.
         getSynchronizedFunction(writeResourceActivity)(ctx, {
-          activityType: ResourceActivityType.Published,
           publishVersion: publication.publishVersion,
+          resourceActivityType: ResourceActivityType.Published,
           resourceId: id,
         });
         await publishResourceOperation(ctx, {
@@ -205,7 +205,7 @@ export const createPublishProcedures = <TType extends ResourceType>(
         const [resource, [publication]] = await Promise.all([
           requireEntity(
             ctx.db.query.resourcesInResource.findFirst({
-              where: { deletedAt: { isNull: true }, id: { eq: input }, type: { eq: type } },
+              where: { deletedAt: { isNull: true }, id: { eq: input }, resourceType: { eq: type } },
             }),
             DatabaseEntityType.Resource,
             input,
@@ -253,7 +253,7 @@ export const createPublishProcedures = <TType extends ResourceType>(
           ctx.db,
           and(
             eq(resourceVersionsInResource.resourceId, id),
-            eq(resourceVersionsInResource.channel, SnapshotChannel.Published),
+            eq(resourceVersionsInResource.snapshotChannel, SnapshotChannel.Published),
             exists(
               ctx.db
                 .select({ one: sql`1` })
@@ -286,7 +286,7 @@ export const createPublishProcedures = <TType extends ResourceType>(
       await getResultAsync(() => releaseResourceAssets(ctx.db, id, assetHashes)).match(noop, console.error);
       // Best-effort: a failed write loses one trail entry, never the unpublish.
       getSynchronizedFunction(writeResourceActivity)(ctx, {
-        activityType: ResourceActivityType.Unpublished,
+        resourceActivityType: ResourceActivityType.Unpublished,
         resourceId: id,
       });
       await publishResourceOperation(ctx, {

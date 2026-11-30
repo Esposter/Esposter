@@ -37,7 +37,7 @@ Drizzle table `resources` (`packages/db-schema/src/schema/resource/resourcesInRe
 | Column           | Type                          | Notes                                                                                              |
 | ---------------- | ----------------------------- | -------------------------------------------------------------------------------------------------- |
 | `id`             | UUIDv7 PK                     | becomes the blob path prefix                                                                       |
-| `type`           | `ResourceType` text value set | one value per type in `ResourceDefinitionMap`                                                      |
+| `resourceType`   | `ResourceType` text value set | one value per type in `ResourceDefinitionMap`                                                      |
 | `name`           | text + length check           | `createNameSchema` pattern; ranked search reads the FTS5 index the triggers keep beside the table  |
 | `tags`           | JSON text, not null, `{}`     | free-form key/value labels, indexed beside the name; a tag filter reads its pairs with `json_each` |
 | `userId`         | FK → users, cascade           | owner; resources are single-owner                                                                  |

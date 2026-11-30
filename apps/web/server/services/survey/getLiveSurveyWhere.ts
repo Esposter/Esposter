@@ -8,5 +8,5 @@ import { ResourceType } from "@esposter/db-schema";
 export const getLiveSurveyWhere = (surveyId: ResourceInResource["id"]) => ({
   deletedAt: { isNull: true as const },
   id: { eq: surveyId },
-  type: { eq: ResourceType.Survey },
+  resourceType: { eq: ResourceType.Survey },
 });

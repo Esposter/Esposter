@@ -80,7 +80,7 @@ describe("resourceSurveyResponses", () => {
     // So the blade is opened on its survey, as the resource page does.
     const resourceStore = useResourceStore();
     const { applyResource } = resourceStore;
-    applyResource(createResourceListItem({ id: surveyId, type: ResourceType.Survey }), null, null);
+    applyResource(createResourceListItem({ id: surveyId, resourceType: ResourceType.Survey }), null, null);
     trpcMsw.survey.readSurveyResponseRecords.query(() => records);
     trpcMsw.survey.readResourceContent.query(() => ({
       document,

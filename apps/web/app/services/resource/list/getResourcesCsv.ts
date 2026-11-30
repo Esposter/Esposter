@@ -11,9 +11,9 @@ export const getResourcesCsv = (resources: ResourceInResource[]): string => {
   const headerRow = RESOURCES_CSV_HEADER_TITLES.map((title) => escapeCsvCell(title, CsvDelimiter.Comma)).join(
     CsvDelimiter.Comma,
   );
-  const dataRows = resources.map(({ createdAt, name, type, updatedAt }) =>
+  const dataRows = resources.map(({ createdAt, name, resourceType, updatedAt }) =>
     [
-      ResourceDefinitionMap[type].title,
+      ResourceDefinitionMap[resourceType].title,
       name,
       formatDate(createdAt, RESOURCE_DATE_FORMAT),
       formatDate(updatedAt, RESOURCE_DATE_FORMAT),

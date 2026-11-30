@@ -52,7 +52,7 @@ describe(purgeExpiredResources, () => {
     takeOne(
       await mockDb
         .insert(resourcesInResource)
-        .values({ createdAt: new Date(0), deletedAt, name, type: ResourceType.Webpage, userId })
+        .values({ createdAt: new Date(0), deletedAt, name, resourceType: ResourceType.Webpage, userId })
         .returning(),
     );
 

@@ -103,7 +103,7 @@ const isDeployBlocked = computed(() => deployReviews.value.some(({ isNameEmpty }
             <NuxtLink :to="RoutePath.Resource(deployed.id)" ui-item>
               <UiItemContent
                 :description="key"
-                :icon="ResourceDefinitionMap[deployed.type].icon"
+                :icon="ResourceDefinitionMap[deployed.resourceType].icon"
                 :title="deployed.name"
               />
             </NuxtLink>

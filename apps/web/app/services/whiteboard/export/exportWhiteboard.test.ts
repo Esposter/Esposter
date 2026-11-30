@@ -69,7 +69,7 @@ describe(exportWhiteboard, () => {
     const resourceStore = useResourceStore();
     const { applyResource } = resourceStore;
     applyResource(
-      createResourceListItem({ id: resourceId, name: resourceName, type: ResourceType.Whiteboard }),
+      createResourceListItem({ id: resourceId, name: resourceName, resourceType: ResourceType.Whiteboard }),
       null,
       null,
     );

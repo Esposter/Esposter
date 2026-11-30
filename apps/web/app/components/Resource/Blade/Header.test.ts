@@ -16,7 +16,7 @@ describe("resourceBladeHeader", () => {
 
     const group = ResourceDefinitionMap[type].title;
     const component = await mountSuspended(ResourceBladeHeader, {
-      props: { isPending: false, read: noop, resource: createResourceListItem({ type }) },
+      props: { isPending: false, read: noop, resource: createResourceListItem({ resourceType: type }) },
     });
 
     expect(component.find('[aria-label="Ask Claude"]').exists()).toBe(true);

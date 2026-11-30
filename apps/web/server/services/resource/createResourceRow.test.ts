@@ -48,7 +48,7 @@ describe(createResourceRow, () => {
     const promise = (async () => {
       const resource = await createResourceRow(createContext(writePromise, activityTables), {
         name,
-        type: ResourceType.Sheet,
+        resourceType: ResourceType.Sheet,
       });
       isReturned = true;
       return resource;

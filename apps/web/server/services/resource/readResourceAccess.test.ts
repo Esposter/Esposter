@@ -33,17 +33,17 @@ describe(readResourceAccess, () => {
         deletedAt: isDeleted ? createdAt : null,
         id: resourceId,
         name: "name",
-        type: ResourceType.Webpage,
+        resourceType: ResourceType.Webpage,
         userId: ownerId,
       });
     if (isPublished) {
       await db
         .insert(resourceVersionsInResource)
         .values({
-          channel: SnapshotChannel.Published,
           hash: "",
           plaintextBytes: 0,
           resourceId,
+          snapshotChannel: SnapshotChannel.Published,
           storedBytes: 0,
           version: publishVersion,
         });

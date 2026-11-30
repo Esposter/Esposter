@@ -23,7 +23,7 @@ export const exportUserDataHandler = async (body: unknown): Promise<void> => {
   // The row names the person whose stores the archive reads, so the message carries only the row
   const [buildingRow] = await getDb()
     .update(dataExportsInUser)
-    .set({ blobName, status: DataExportStatus.Building })
+    .set({ blobName, dataExportStatus: DataExportStatus.Building })
     .where(eq(dataExportsInUser.id, dataExportId))
     .returning({ userId: dataExportsInUser.userId });
   // A row its account's deletion removed has no one left to build for
@@ -37,7 +37,7 @@ export const exportUserDataHandler = async (body: unknown): Promise<void> => {
         .set({
           expiresAt: new Date(readyAt.epochMilliseconds + DATA_EXPORT_RETENTION_MS),
           readyAt: new Date(readyAt.epochMilliseconds),
-          status: DataExportStatus.Ready,
+          dataExportStatus: DataExportStatus.Ready,
         })
         .where(eq(dataExportsInUser.id, dataExportId))
         .returning({ id: dataExportsInUser.id });
@@ -49,7 +49,7 @@ export const exportUserDataHandler = async (body: unknown): Promise<void> => {
       console.error(`${QueueJob.ExportUserData} failed for ${dataExportId}`, error);
       await getDb()
         .update(dataExportsInUser)
-        .set({ failureReason: error.message, status: DataExportStatus.Failed })
+        .set({ dataExportStatus: DataExportStatus.Failed, failureReason: error.message })
         .where(eq(dataExportsInUser.id, dataExportId));
     },
   );

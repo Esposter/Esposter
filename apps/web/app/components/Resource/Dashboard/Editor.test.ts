@@ -66,7 +66,7 @@ describe("resourceDashboardEditor", () => {
   // The editor's grid is twelve columns across this width, the same as the grid's own suite
   const gridWidth = 970;
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Dashboard });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Dashboard });
   const barVisual = new Visual({ type: VisualType.Bar });
 
   beforeAll(() => {

@@ -113,7 +113,7 @@ export const surveyRouter = router({
       // Submit the draft
       else if (
         JSON.stringify(input.model) === JSON.stringify(surveyResponse.model) &&
-        input.pageNo <= surveyResponse.pageNo &&
+        input.pageNumber <= surveyResponse.pageNumber &&
         isUpdatedDraft === surveyResponse.isDraft
       )
         throw getInvalidOperationError(Operation.Update, DatabaseEntityType.SurveyResponse, "duplicate model");
@@ -133,7 +133,7 @@ export const surveyRouter = router({
           isDraft: isUpdatedDraft,
           model: input.model,
           modelVersion,
-          pageNo: input.pageNo,
+          pageNumber: input.pageNumber,
           participantTokenHash: participantTokenHash || surveyResponse.participantTokenHash,
         })
         .where(

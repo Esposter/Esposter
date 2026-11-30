@@ -669,7 +669,7 @@ describe(createResourceProcedures, () => {
     await dashboardCaller.publishResource({ id: newResource.id });
     const [revisionVersion, publishedVersion] = await mockContext.db.query.resourceVersionsInResource.findMany({
       columns: { hash: true },
-      orderBy: { channel: "desc" },
+      orderBy: { snapshotChannel: "desc" },
       where: { resourceId: { eq: newResource.id } },
     });
     const publishedEventCount = QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)?.length ?? 0;
@@ -816,7 +816,11 @@ describe(createResourceProcedures, () => {
     });
     const readPublishedVersion = () =>
       mockContext.db.query.resourceVersionsInResource.findFirst({
-        where: { channel: { eq: SnapshotChannel.Published }, resourceId: { eq: newResource.id }, version: { eq: 1 } },
+        where: {
+          resourceId: { eq: newResource.id },
+          snapshotChannel: { eq: SnapshotChannel.Published },
+          version: { eq: 1 },
+        },
       });
     const publishedVersion = await readPublishedVersion();
     deleteResourceAfterPut(newResource.id);
@@ -847,7 +851,7 @@ describe(createResourceProcedures, () => {
     );
     await expect(
       mockContext.db.query.resourceVersionsInResource.findMany({
-        where: { channel: { eq: SnapshotChannel.Published }, resourceId: { eq: newResource.id } },
+        where: { resourceId: { eq: newResource.id }, snapshotChannel: { eq: SnapshotChannel.Published } },
       }),
     ).resolves.toStrictEqual([]);
   });
@@ -1096,7 +1100,7 @@ describe(createResourceProcedures, () => {
         const newResource = await caller.createResource({ name });
 
         expect(newResource.name).toBe(name);
-        expect(newResource.type).toBe(type);
+        expect(newResource.resourceType).toBe(type);
         expect(newResource.contentVersion).toBe(0);
       });
 

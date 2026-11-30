@@ -33,11 +33,11 @@ const contextMenuProps = getContextMenuProps(resource.id, (): Item[] => [
 <!-- The resource as a card: its type's mark beside its name, and what it is and when it was last touched under that -->
 <template>
   <NuxtInvisibleLink :="contextMenuProps" :to="RoutePath.Resource(resource.id)" ui-card flex gap-3 min-w-0 items-center>
-    <span :class="ResourceDefinitionMap[resource.type].icon" aria-hidden="true" text-accent shrink-0 size-6 />
+    <span :class="ResourceDefinitionMap[resource.resourceType].icon" aria-hidden="true" text-accent shrink-0 size-6 />
     <span flex flex-col min-w-0>
       <span truncate>{{ resource.name }}</span>
       <span text-sm text-muted truncate>
-        {{ ResourceDefinitionMap[resource.type].title }} ·
+        {{ ResourceDefinitionMap[resource.resourceType].title }} ·
         <!-- Favorites are ordered by the resource's own recency, so only Recent has an open time to show -->
         <template v-if="resource.lastAccessedAt">
           opened <NuxtTime :datetime="resource.lastAccessedAt" relative />

@@ -17,7 +17,7 @@ describe("resourceWebpageSettings", () => {
   beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, type: ResourceType.Webpage }),
+      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Webpage }),
       favorite: null,
       publication: null,
     }));

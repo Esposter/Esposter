@@ -38,7 +38,7 @@ describe(useVisualStore, () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, type: ResourceType.Dashboard });
+    createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Dashboard });
   let content: Dashboard;
 
   beforeEach(async () => {
@@ -203,7 +203,7 @@ describe(useVisualStore, () => {
     const { promise: saveGate, resolve: releaseSave } = Promise.withResolvers<void>();
     const { promise: isSaveReached, resolve: onSaveReached } = Promise.withResolvers<void>();
     trpcMsw.resource.readResource.query(({ input }) => ({
-      ...createResourceListItem({ id: input.id, type: ResourceType.Dashboard }),
+      ...createResourceListItem({ id: input.id, resourceType: ResourceType.Dashboard }),
       favorite: null,
       publication: null,
     }));

@@ -17,7 +17,7 @@ export const readSnapshotAnchor = async (
   const anchorVersion = await db.query.resourceVersionsInResource.findFirst({
     columns: { hash: true, version: true },
     orderBy: { version: "desc" },
-    where: { baseHash: { eq: "" }, channel: { eq: channel }, resourceId: { eq: resourceId } },
+    where: { baseHash: { eq: "" }, resourceId: { eq: resourceId }, snapshotChannel: { eq: channel } },
   });
   if (!anchorVersion) return { anchoredBytes: 0, hash: "" };
 
@@ -27,7 +27,7 @@ export const readSnapshotAnchor = async (
     .where(
       and(
         eq(resourceVersionsInResource.resourceId, resourceId),
-        eq(resourceVersionsInResource.channel, channel),
+        eq(resourceVersionsInResource.snapshotChannel, channel),
         gt(resourceVersionsInResource.version, anchorVersion.version),
       ),
     );

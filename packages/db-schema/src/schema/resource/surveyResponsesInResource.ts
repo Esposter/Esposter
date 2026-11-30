@@ -19,9 +19,9 @@ export const surveyResponsesInResource = sqliteTable(
     isDraft: integer({ mode: "boolean" }).notNull().default(false),
     model: text({ mode: "json" }).notNull().default({}).$type<Record<string, unknown>>(),
     modelVersion: integer().notNull().default(0),
-    // Resume position, tracked apart from `model` so a question named "pageNo" can never collide with it.
+    // Resume position, tracked apart from `model` so a question named "pageNumber" can never collide with it.
     // 0 means the respondent never advanced past the first page.
-    pageNo: integer().notNull().default(0),
+    pageNumber: integer().notNull().default(0),
     // The SHA-256 of the program participant token an Identified response was given under, "" in Anonymous mode.
     // Only the hash is kept, so a response names its participant without holding the credential that opens it.
     participantTokenHash: text().notNull().default(""),

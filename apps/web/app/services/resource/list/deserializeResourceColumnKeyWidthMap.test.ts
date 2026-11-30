@@ -7,7 +7,7 @@ import { describe, expect, test } from "vitest";
 describe(deserializeResourceColumnKeyWidthMap, () => {
   const columnKeyWidthMap = {
     [ResourceListItemPropertyNames.name]: MIN_DATA_TABLE_COLUMN_WIDTH,
-    [ResourceListItemPropertyNames.type]: MAX_DATA_TABLE_COLUMN_WIDTH,
+    [ResourceListItemPropertyNames.resourceType]: MAX_DATA_TABLE_COLUMN_WIDTH,
   };
 
   test("reads back the widths it was written", () => {

@@ -30,7 +30,7 @@ describe("portableFormatMap", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const createResource = (contentVersion = 0) =>
-    createResourceListItem({ contentVersion, id: resourceId, name: TEST_LABEL, type: ResourceType.Email });
+    createResourceListItem({ contentVersion, id: resourceId, name: TEST_LABEL, resourceType: ResourceType.Email });
   const emailExportFormats = PortableFormatMap[ResourceType.Email];
   const exportFormat = (label: string) => {
     const format = emailExportFormats.find((candidate) => candidate.label === label);

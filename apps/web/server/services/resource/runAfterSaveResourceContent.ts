@@ -12,7 +12,7 @@ export const runAfterSaveResourceContent = (
   content: unknown,
   previousContent?: unknown,
 ): void => {
-  const afterSaveResourceContent = ResourceAfterSaveContentMap[resource.type];
+  const afterSaveResourceContent = ResourceAfterSaveContentMap[resource.resourceType];
   if (!afterSaveResourceContent) return;
   // Reached through a runtime resource type, the hook's parameters collapse to the intersection of every content shape.
   // Both contents were parsed by that same type's contentSchema on the way in.

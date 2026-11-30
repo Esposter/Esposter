@@ -22,7 +22,7 @@ describe(checkIsResourceObjectLockAcquired, () => {
     resource = takeOne(
       await db
         .insert(resourcesInResource)
-        .values({ name: "name", type: ResourceType.Webpage, userId: getMockSession().user.id })
+        .values({ name: "name", resourceType: ResourceType.Webpage, userId: getMockSession().user.id })
         .returning(),
     );
   });
