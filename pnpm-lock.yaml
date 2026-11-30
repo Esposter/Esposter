@@ -232,6 +232,9 @@ catalogs:
     '@hpcc-js/wasm-graphviz':
       specifier: ^1.30.0
       version: 1.30.0
+    '@huggingface/tokenizers':
+      specifier: ^0.2.0
+      version: 0.2.0
     '@huggingface/transformers':
       specifier: ^4.3.2
       version: 4.3.2
@@ -900,9 +903,9 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@huggingface/transformers':
+      '@huggingface/tokenizers':
         specifier: 'catalog:'
-        version: 4.3.2(@types/node@26.6.11)(onnxruntime-common@1.31.1)
+        version: 0.2.0
       '@jsonforms/core':
         specifier: 'catalog:'
         version: 3.8.0
@@ -2349,6 +2352,9 @@ importers:
       module-replacements:
         specifier: 'catalog:'
         version: 3.4.0
+      onnxruntime-common:
+        specifier: 'catalog:'
+        version: 1.31.1
       onnxruntime-node:
         specifier: 'catalog:'
         version: 1.31.1

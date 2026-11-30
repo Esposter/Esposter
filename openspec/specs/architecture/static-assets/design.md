@@ -60,6 +60,10 @@ Two rules hold for every tracked file under `apps/web/app/assets/` and `apps/web
 - **Audio is compressed.** No `.wav`, `.aiff` or `.flac` file is tracked there. A sound is an MP3, the format the dungeons' other music and sound effects already use. An uncompressed two-minute track runs toward the per-file limit that Workers static assets set, and its MP3 is a small fraction of its size.
 - **No bundled file is over the precache limit.** The service worker precaches the build's code, styles, images and fonts, the extensions `PRECACHE_EXTENSIONS` lists (`packages/unplugin-pwa-nuxt/src/services/constants.ts`), and leaves one of those past the limit out of its list with a warning (`apps/web/configuration/pwa.ts`). A bundled audio file is not a precache candidate, since no audio extension is listed, and a file a game or 3D engine loads by URL sits under `_nuxt/engine/`, which the app's `globIgnores` leaves out, so the page fetches either when it needs it; the test holds every served file to the limit regardless. An image past the limit is converted to lossless WebP, which keeps its pixels exact and which Phaser's `load.image` reads. The test names the limit once, in its `SIZE_LIMIT_BYTES`.
 
+A third limit covers what the build emits, including the files a dependency brings, which the test cannot see since git lists none of them:
+
+- **No served file is over Workers' per-asset cap.** Cloudflare refuses a static asset over 25 MiB, and wrangler is the one that checks it: CI's web build runs `wrangler deploy --dry-run`, so an asset over the cap fails on `ai/queue`, and the deploy dry-runs every Worker before it migrates anything. A file over the cap is runtime data too large to bundle, so it is hosted (Which place), and the runtime that reads it is pointed at the hosted url. `apps/web/public/.assetsignore` names what is kept out of the deploy until it is hosted: onnxruntime-web's asyncify wasm, until Image Studio loads it from the hosted bucket (`openspec/changes/image-studio-client-generation/tasks.md`, task 3.3).
+
 ## Rejected
 
 - **Every static file in `public/`.** It loses the content hash, the immutable cache and the build-time check, and every texture and tileset path becomes an unchecked string.
@@ -89,6 +93,7 @@ Two rules hold for every tracked file under `apps/web/app/assets/` and `apps/web
 | `apps/web/app/services/message/room/call/CallVirtualBackgroundDefinitions.ts` | The preset list, built from the value set, each URL read from `CallVirtualBackgroundUrlMap`            |
 | `apps/web/app/store/message/user/settings/callBackground.ts`                  | Resolves a saved preset id back to its URL                                                             |
 | `apps/web/public/`                                                            | The files whose URL is fixed, listed under Which place                                                 |
+| `apps/web/public/.assetsignore`                                               | What the deploy leaves out of the Worker's assets until it is hosted                                   |
 | `packages/hosted-assets/src/services/getHostedAssetUrl.ts`                    | The url an object is served at under an origin: its scope, then its sha256                             |
 | `scripts/src/services/hostedAssets/getHostedAssetProducts.ts`                 | The one declaration of the products the hosted bucket holds, each with its scope and its lock          |
 | `apps/web/public/pdfjs/images/`                                               | The renderer's annotation icons, copied from its install, with the notice of their licence beside them |

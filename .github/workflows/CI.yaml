@@ -51,6 +51,10 @@ jobs:
       # build
       - name: 📏 Check the server bundle size
         run: pnpm -C scripts server-bundle:check
+      # Wrangler's own checks of the deploy, uploading nothing: an asset over Cloudflare's 25 MiB cap fails here on the
+      # queue, before the review moves `main` and before a deploy migrates anything
+      - name: 🧪 Dry-run the web Worker's deploy
+        run: pnpm -C apps/web exec wrangler deploy --dry-run
 
   # One copy of the durations the last run recorded, handed to every shard: each shard splits the files by them, and a
   # shard that restored a newer save than its siblings would split differently, running a file twice or never

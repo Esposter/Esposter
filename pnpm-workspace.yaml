@@ -42,6 +42,7 @@ catalog:
   "@fission-ai/openspec": ^2.2.0
   "@fontsource/signika": ^5.3.0
   "@hpcc-js/wasm-graphviz": ^1.30.0
+  "@huggingface/tokenizers": ^0.2.0
   "@huggingface/transformers": ^4.3.2
   "@iconify-json/lucide": ^1.2.161
   "@iconify-json/mdi": ^1.2.3
@@ -309,6 +310,11 @@ packageExtensions:
   "three-globe":
     peerDependencies:
       "@types/three": "*"
+  # Transformers' build imports onnxruntime-common and declares only onnxruntime-web, so the global virtual store links
+  # no onnxruntime-common beside it. The scripts package, the one that runs transformers, provides it as the peer
+  "@huggingface/transformers":
+    peerDependencies:
+      onnxruntime-common: "*"
   "three-mesh-bvh":
     peerDependencies:
       "@types/three": "*"
@@ -318,11 +324,6 @@ packageExtensions:
   "three-stdlib":
     peerDependencies:
       "@types/three": "*"
-  # Transformers' bundle imports onnxruntime-common and declares only onnxruntime-web, so the global virtual store links
-  # no onnxruntime-common beside it. The app that bundles transformers provides it as the peer
-  "@huggingface/transformers":
-    peerDependencies:
-      onnxruntime-common: "*"
 
 permissions:
   "@nuxt/scripts":

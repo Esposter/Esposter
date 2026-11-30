@@ -72,7 +72,7 @@
     "@esposter/db": "workspace:*",
     "@esposter/db-schema": "workspace:*",
     "@esposter/shared": "workspace:*",
-    "@huggingface/transformers": "catalog:",
+    "@huggingface/tokenizers": "catalog:",
     "@jsonforms/core": "catalog:",
     "@lezer/highlight": "catalog:",
     "@modelcontextprotocol/sdk": "catalog:",
