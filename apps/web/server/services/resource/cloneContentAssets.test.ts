@@ -20,8 +20,8 @@ import {
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-// The charge every clone makes is asserted where a real database exists, in the duplicate router test, rather than
-// Faked into this one
+// The charge every clone makes is faked here, and no suite reads the owner's storage total after a duplicate, so the
+// Charge is asserted nowhere
 vi.mock(import("@esposter/db"), async (importOriginal) => {
   const original = await importOriginal();
   return {

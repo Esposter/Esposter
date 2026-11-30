@@ -29,7 +29,7 @@ describe(createResourceRow, () => {
     }) as unknown as AuthedContext;
 
   beforeEach(() => {
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
   });
 
   afterEach(() => {
