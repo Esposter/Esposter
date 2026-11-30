@@ -1,6 +1,5 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
-import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsKitSecretRite } from "#src/services/kit/checkIsKitSecretRite";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -9,27 +8,16 @@ import { endKitStatus } from "#src/services/kit/effects/endKitStatus";
 import { extendKitStatus } from "#src/services/kit/effects/extendKitStatus";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
+import {
+  DOLOROUS_STROKE_ATTACK_TAGS,
+  DOLOROUS_STROKE_SKILL_TAGS,
+  IRREPARABLE_ID,
+  UNFORGIVABLE_ID,
+} from "#src/services/weapon/passives/constants";
+import { getExtendedStatus } from "#src/services/weapon/passives/getExtendedStatus";
 import { takeOne } from "@esposter/shared";
 
 const PATH_OF_CONFLICT_ID = "pathOfConflict";
-const PATH_OF_CONFLICT_COOLDOWN_ID = "pathOfConflictCooldown";
-const UNFORGIVABLE_ID = "unforgivable";
-const IRREPARABLE_ID = "irreparable";
-const ATTACK_EXTENSION_COOLDOWN_ID = "dolorousStrokeAttackExtensionCooldown";
-const SKILL_EXTENSION_COOLDOWN_ID = "dolorousStrokeSkillExtensionCooldown";
-// The seconds between two extensions of either kind, the text's own figure, as gcsim's 0.1 s statuses hold them
-const EXTENSION_COOLDOWN_SECONDS = 0.1;
-const ATTACK_TAGS = new Set<AttackTag | undefined>([AttackTag.ChargedAttack, AttackTag.NormalAttack]);
-const SKILL_TAGS = new Set<AttackTag | undefined>([AttackTag.ElementalBurst, AttackTag.ElementalSkill]);
-
-// The status a hit of the given kind extends, with the cooldown its extensions keep: a normal or charged attack's
-// Irreparable, a skill's or burst's Unforgivable, and none for any other hit
-const getExtendedStatus = (attackTag: AttackTag | undefined): { cooldownId: string; id: string } | undefined => {
-  if (ATTACK_TAGS.has(attackTag)) return { cooldownId: ATTACK_EXTENSION_COOLDOWN_ID, id: IRREPARABLE_ID };
-  if (SKILL_TAGS.has(attackTag)) return { cooldownId: SKILL_EXTENSION_COOLDOWN_ID, id: UNFORGIVABLE_ID };
-  return undefined;
-};
-
 // Dolorous Stroke (Disaster and Remorse) at its rank: the wielder's Elemental Skill gives it Path of Conflict for the
 // Rank's seconds, and Unforgivable and Irreparable for the rank's shorter seconds, once every rank's cooldown, all
 // Three ended as it leaves the field. Unforgivable raises the DMG of its normal and charged attacks, and Irreparable of
@@ -48,18 +36,18 @@ export const createDolorousStrokePassiveModule = (params: number[]): PassiveModu
   return {
     getStrikeDamageBonus: ({ attackTag, combatant }, _enemy, party, effects) => {
       const { characterId } = combatant;
-      const multiplier = checkIsKitSecretRite(getDeployedCharacterIds(party)) ? 1 + secretRiteShare : 1;
-      if (ATTACK_TAGS.has(attackTag) && checkIsKitStatusActive(effects, characterId, UNFORGIVABLE_ID))
-        return attackDamageBonus * multiplier;
-      if (SKILL_TAGS.has(attackTag) && checkIsKitStatusActive(effects, characterId, IRREPARABLE_ID))
-        return skillDamageBonus * multiplier;
+      const getMultiplier = () => (checkIsKitSecretRite(getDeployedCharacterIds(party)) ? 1 + secretRiteShare : 1);
+      if (DOLOROUS_STROKE_ATTACK_TAGS.has(attackTag) && checkIsKitStatusActive(effects, characterId, UNFORGIVABLE_ID))
+        return attackDamageBonus * getMultiplier();
+      if (DOLOROUS_STROKE_SKILL_TAGS.has(attackTag) && checkIsKitStatusActive(effects, characterId, IRREPARABLE_ID))
+        return skillDamageBonus * getMultiplier();
       return 0;
     },
     onKitEvent: (event, { kitEffectState }, { characterId }) => {
       if (event.kind === KitEventKind.SkillUsed) {
         if (
           event.characterId !== characterId ||
-          !startKitCooldown(kitEffectState, characterId, PATH_OF_CONFLICT_COOLDOWN_ID, cooldownSeconds)
+          !startKitCooldown(kitEffectState, characterId, "pathOfConflictCooldown", cooldownSeconds)
         )
           return;
         addKitStatus(kitEffectState, characterId, {
@@ -84,11 +72,8 @@ export const createDolorousStrokePassiveModule = (params: number[]): PassiveModu
       )
         return;
       const extendedStatus = getExtendedStatus(event.attackTag);
-      if (
-        !extendedStatus ||
-        !startKitCooldown(kitEffectState, characterId, extendedStatus.cooldownId, EXTENSION_COOLDOWN_SECONDS)
-      )
-        return;
+      // The seconds between two extensions of either kind, the text's own figure, as gcsim's 0.1 s statuses hold them
+      if (!extendedStatus || !startKitCooldown(kitEffectState, characterId, extendedStatus.cooldownId, 0.1)) return;
       extendKitStatus(kitEffectState, characterId, extendedStatus.id, {
         maximumSeconds: Number.POSITIVE_INFINITY,
         seconds: extensionSeconds,

@@ -6,24 +6,21 @@ import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { createFallIntoPlacePassiveModule } from "#src/services/weapon/passives/createFallIntoPlacePassiveModule";
 import { createReaction } from "#src/services/weapon/passives/createReaction.test";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createFallIntoPlacePassiveModule, () => {
   const MOONSIGN_KIT: Kit = { ...TRAVELER_KIT, moonsignBenediction: { lunarReactionTypes: [] } };
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   const wielder: Combatant = createWielderCombatant();
   // Master Key with synthetic params: 40 Elemental Mastery for four seconds after a reaction, 30 more under
   // Ascendant Gleam

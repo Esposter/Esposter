@@ -5,10 +5,8 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { checkIsKitShielded } from "#src/services/kit/effects/checkIsKitShielded";
+import { checkIsCharacterOnField } from "#src/services/party/checkIsCharacterOnField";
 import { takeOne } from "@esposter/shared";
-
-const DESERT_WATCH_SKILL_SOURCE = "desertWatchSkill";
-const DESERT_WATCH_DAMAGE_SOURCE = "desertWatchDamage";
 
 // Desert Watch at its rank: an Elemental Skill hit the wielder deals, and damage it takes, each raise its ATK by the
 // Rank's amount for the rank's seconds, whether or not it is on the field. Its Max HP rises by the rank's last amount
@@ -20,12 +18,10 @@ export const createDesertWatchPassiveModule = (params: number[]): PassiveModule 
   const damageSeconds = takeOne(params, 3);
   const maximumHealthShare = takeOne(params, 4);
   return {
-    getPassiveBonuses: (combatant, _healthShare, deployedCombatants, effects) => {
-      const isOnField = deployedCombatants.find(({ characterId }) => characterId === combatant.characterId)?.isOnField;
-      return checkIsKitShielded(effects, isOnField ?? false)
+    getPassiveBonuses: (combatant, _healthShare, deployedCombatants, effects) =>
+      checkIsKitShielded(effects, checkIsCharacterOnField(deployedCombatants, combatant.characterId))
         ? []
-        : [{ amount: maximumHealthShare, attribute: Attribute.HealthPercent }];
-    },
+        : [{ amount: maximumHealthShare, attribute: Attribute.HealthPercent }],
     onKitEvent: (event, { kitEffectState }, combatant) => {
       if (
         event.kind === KitEventKind.DamageTaken &&
@@ -36,14 +32,14 @@ export const createDesertWatchPassiveModule = (params: number[]): PassiveModule 
           amount: skillAmount,
           attribute: Attribute.AttackPercent,
           secondsRemaining: skillSeconds,
-          source: DESERT_WATCH_SKILL_SOURCE,
+          source: "desertWatchSkill",
         });
       else if (event.kind === KitEventKind.PartyMemberStruck && event.struckCharacterId === combatant.characterId)
         buffKitMember(kitEffectState, combatant.characterId, {
           amount: damageAmount,
           attribute: Attribute.AttackPercent,
           secondsRemaining: damageSeconds,
-          source: DESERT_WATCH_DAMAGE_SOURCE,
+          source: "desertWatchDamage",
         });
     },
   };

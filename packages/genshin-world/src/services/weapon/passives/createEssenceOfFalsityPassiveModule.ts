@@ -11,7 +11,6 @@ import { takeOne } from "@esposter/shared";
 const SECRET_OF_LIES_ID = "secretOfLies";
 const MOON_OF_TRUTH_ID = "moonOfTruth";
 const LUNAR_BLOOM_REACTIONS = [{ reactionType: ReactionType.LunarBloom }];
-
 // Essence of Falsity at its rank: CRIT Rate rises by the rank's amount. An Elemental Skill its wielder uses gives it
 // Secret of lies, raising its Elemental Mastery by the first amount for the first seconds, and Lunar-Bloom DMG it deals
 // Gives it Moon of truth, raising its CRIT DMG by the second amount for the second seconds. While both stand, each

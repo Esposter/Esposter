@@ -4,8 +4,6 @@ import { Attribute } from "#src/models/character/Attribute";
 import { createChanceProcPassiveModule } from "#src/services/weapon/passives/createChanceProcPassiveModule";
 import { takeOne } from "@esposter/shared";
 
-const ECHOING_BALLAD_COOLDOWN_ID = "echoingBallad";
-
 // Skyward Harp's Echoing Ballad at its rank: its wielder's CRIT DMG is raised by the rank's percentage. A hit of the
 // Wielder's own attack has the rank's chance to queue a Physical small AoE at the rank's multiplier of ATK, once every
 // Rank's cooldown in seconds. A passive's own queued hit has no attack tag, so it queues nothing
@@ -14,7 +12,7 @@ export const createEchoingBalladPassiveModule = (params: number[]): PassiveModul
   ...createChanceProcPassiveModule({
     chance: takeOne(params, 1),
     checkIsProcAttack: (attackTag) => attackTag !== undefined,
-    cooldownId: ECHOING_BALLAD_COOLDOWN_ID,
+    cooldownId: "echoingBallad",
     cooldownSeconds: takeOne(params, 3),
     talentMultiplier: takeOne(params, 2),
   }),

@@ -1,37 +1,25 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { EVERNIGHT_DUET_NORMAL_ATTACK_SOURCE } from "#src/services/weapon/passives/constants";
 import { createEvernightDuetPassiveModule } from "#src/services/weapon/passives/createEvernightDuetPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { getBuff } from "#src/services/weapon/passives/getBuff.test";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-
 describe(createEvernightDuetPassiveModule, () => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   // Evernight Duet with synthetic params: 32% Elemental Skill DMG for four seconds after a normal attack, 24% Normal
   // Attack DMG for six seconds after an Elemental Skill
   const evernightDuetPassiveModule = createEvernightDuetPassiveModule([0.32, 4, 0.24, 6]);
   const wielder: Combatant = createWielderCombatant();
-  const createDamageTaken = (attackTag: AttackTag) => ({
-    attackTag,
-    enemy,
-    hit: wielder.kit.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  });
+  const createDamageTaken = (attackTag: AttackTag) => createWeaponDamageTaken(wielder, attackTag, enemy);
 
   test("a normal attack hit raises the wielder's Elemental Skill DMG and nothing else", () => {
     expect.hasAssertions();
@@ -66,7 +54,7 @@ describe(createEvernightDuetPassiveModule, () => {
       characterId: wielder.characterId,
       kind: "buff",
       secondsRemaining: 6,
-      source: "evernightDuetElementalSkill",
+      source: EVERNIGHT_DUET_NORMAL_ATTACK_SOURCE,
     });
     expect(
       evernightDuetPassiveModule.getStrikeDamageBonus?.(

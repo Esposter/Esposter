@@ -7,8 +7,6 @@ import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
 import { queueCooldownHit } from "#src/services/weapon/passives/queueCooldownHit";
 import { takeOne } from "@esposter/shared";
 
-const FALCONS_DEFIANCE_COOLDOWN_ID = "falconsDefianceCooldown";
-
 // Aquila Favonia's Falcon's Defiance at its rank: its ATK is a static line the rank carries, so the module
 // Prices nothing. A loss of HP naming no other character regenerates the wielder's HP by the rank's share of ATK and
 // Queues a hit at the rank's multiplier of ATK on the surrounding opponents, once every rank's cooldown in seconds. The
@@ -27,7 +25,7 @@ export const createFalconsDefiancePassiveModule = (params: number[]): PassiveMod
       )
         return;
       if (
-        !queueCooldownHit(context, combatant, FALCONS_DEFIANCE_COOLDOWN_ID, cooldownSeconds, {
+        !queueCooldownHit(context, combatant, "falconsDefianceCooldown", cooldownSeconds, {
           hitArea: SMALL_AOE_AREA,
           hitmarkSeconds: 0,
           poiseDamage: 0,

@@ -11,7 +11,6 @@ import { ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES } from "#src/services/weapon/passives
 import { takeOne } from "@esposter/shared";
 
 const CONSUMMATION_ID = "consummation";
-
 // Extinguishing Precept at its rank: its All Elemental DMG Bonus is a passive bonus on each element. After the wielder
 // Uses an Elemental Skill, it obtains Consummation for the rank's seconds, and its ATK rises by the rank's amount for
 // Each second that has passed since, up to the rank's stacks, doubled while the wielder is off the field. The stacks

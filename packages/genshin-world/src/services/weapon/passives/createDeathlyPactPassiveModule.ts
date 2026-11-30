@@ -5,9 +5,6 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addPassiveStack } from "#src/services/kit/effects/addPassiveStack";
 import { takeOne } from "@esposter/shared";
 
-const DEATHLY_PACT_ID = "deathlyPact";
-const DEATHLY_PACT_MAXIMUM_STACKS = 3;
-
 // Deathly Pact at its rank: each increase of the wielder's Bond of Life adds a stack of the rank's DMG bonus, up to
 // Three, and every stack runs the rank's seconds from the latest increase, so the stacks end together. The rank's CRIT
 // DMG line is a table line the weapon carries whatever its conditions, so this passive does not repeat it
@@ -23,8 +20,8 @@ export const createDeathlyPactPassiveModule = (params: number[]): PassiveModule 
       )
         return;
       addPassiveStack(kitEffectState, combatant.characterId, {
-        id: DEATHLY_PACT_ID,
-        maximumStacks: DEATHLY_PACT_MAXIMUM_STACKS,
+        id: "deathlyPact",
+        maximumStacks: 3,
         perStackBonuses: [{ amount: damageBonusPerStack, attribute: Attribute.AllDamageBonus }],
         seconds,
       });

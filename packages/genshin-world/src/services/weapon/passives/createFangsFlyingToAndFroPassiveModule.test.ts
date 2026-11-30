@@ -3,26 +3,20 @@ import type { KitContext } from "#src/models/kit/KitContext";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createFangsFlyingToAndFroPassiveModule } from "#src/services/weapon/passives/createFangsFlyingToAndFroPassiveModule";
+import { createSkillUsed } from "#src/services/weapon/passives/createSkillUsed.test";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 const createCombatant = (characterId: number, element: Element): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
-  characterId,
-  constellationCount: 0,
+  ...createKitCombatant(characterId, TRAVELER_KIT),
   element,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 1,
 });
 
 describe(createFangsFlyingToAndFroPassiveModule, () => {
@@ -31,8 +25,7 @@ describe(createFangsFlyingToAndFroPassiveModule, () => {
   // Fangs Flying To and Fro at its first rank: 20% Max HP for ten seconds after an Elemental Skill, once every fifteen,
   // And another 12% for each Hydro member of the party, 24% at most
   const passiveModule = createFangsFlyingToAndFroPassiveModule([0.15, 0.2, 10, 15, 0.12, 2]);
-  const useSkill = (context: KitContext) =>
-    passiveModule.onKitEvent?.({ characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed }, context, wielder);
+  const useSkill = (context: KitContext) => passiveModule.onKitEvent?.(createSkillUsed(), context, wielder);
   // The Max HP percentage the wielder reads on a team of it and members of the given elements
   const readHealthPercent = ({ kitEffectState }: KitContext, teamElements: Element[]) =>
     passiveModule

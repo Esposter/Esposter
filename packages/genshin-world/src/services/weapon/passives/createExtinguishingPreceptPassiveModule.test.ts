@@ -2,12 +2,11 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { DeployedCombatant } from "#src/models/kit/DeployedCombatant";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES } from "#src/services/weapon/passives/constants";
 import { createExtinguishingPreceptPassiveModule } from "#src/services/weapon/passives/createExtinguishingPreceptPassiveModule";
+import { createSkillUsed } from "#src/services/weapon/passives/createSkillUsed.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
@@ -18,7 +17,7 @@ describe(createExtinguishingPreceptPassiveModule, () => {
   const extinguishingPreceptPassiveModule = createExtinguishingPreceptPassiveModule([0.1, 0, 0.05, 4, 10]);
   const attackBonusPerSecond = 0.05;
   const wielder: Combatant = createWielderCombatant();
-  const skillUsed = { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed };
+  const skillUsed = createSkillUsed();
   const onField: DeployedCombatant[] = [createDeployedCombatant(wielder, { isOnField: true })];
   const offField: DeployedCombatant[] = [createDeployedCombatant(wielder, { isOnField: false })];
 

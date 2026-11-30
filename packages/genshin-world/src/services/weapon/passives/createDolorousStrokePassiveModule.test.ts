@@ -6,9 +6,6 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { FISCHL_CHARACTER_ID } from "#src/services/kit/characters/fischlKit";
 import { MONA_CHARACTER_ID } from "#src/services/kit/characters/monaKit";
 import { createKitTestContext, stepKitSecondsSendingExpiries } from "#src/services/kit/createKitTestContext.test";
@@ -17,13 +14,14 @@ import { getPassiveKit } from "#src/services/kit/getPassiveKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { createDolorousStrokePassiveModule } from "#src/services/weapon/passives/createDolorousStrokePassiveModule";
+import { createSkillUsed } from "#src/services/weapon/passives/createSkillUsed.test";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(createDolorousStrokePassiveModule, () => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
 
   // Dolorous Stroke at its first rank: an Elemental Skill gives Path of Conflict for 17 seconds, and Unforgivable and
   // Irreparable for three, once every 18; each raises its own attacks' DMG by 40%, and a hit of the other kind extends
@@ -40,8 +38,7 @@ describe(createDolorousStrokePassiveModule, () => {
   };
   const createContext = (characterIds: number[] = [TRAVELER_CHARACTER_ID]): KitContext =>
     createKitTestContext(wielder, { party: createParty(characterIds) });
-  const useSkill = (context: KitContext) =>
-    passiveModule.onKitEvent?.({ characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed }, context, wielder);
+  const useSkill = (context: KitContext) => passiveModule.onKitEvent?.(createSkillUsed(), context, wielder);
   const hitWith = (context: KitContext, attackTag: AttackTag) =>
     passiveModule.onKitEvent?.(
       { attackTag, element: undefined, enemy, kind: KitEventKind.EnemyHit, striker: wielder },

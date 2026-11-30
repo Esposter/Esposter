@@ -6,32 +6,32 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createEchoingBalladPassiveModule } from "#src/services/weapon/passives/createEchoingBalladPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createEchoingBalladPassiveModule, () => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   const wielder: Combatant = createWielderCombatant();
   // Skyward Harp with synthetic params: 10% CRIT DMG, a 50% chance, 150% ATK, and a three-second cooldown
   const echoingBalladPassiveModule = createEchoingBalladPassiveModule([0.1, 0.5, 1.5, 3]);
-  const createDamageTaken = (attackTag?: AttackTag): KitEvent => ({
-    ...(attackTag === undefined ? {} : { attackTag }),
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  });
+  const createDamageTaken = (attackTag?: AttackTag): KitEvent =>
+    attackTag === undefined
+      ? {
+          enemy,
+          hit: TRAVELER_KIT.plungeCollision,
+          isCritical: false,
+          isDefeated: false,
+          kind: KitEventKind.DamageTaken,
+          striker: wielder,
+        }
+      : createWeaponDamageTaken(wielder, attackTag, enemy);
 
   test("the rank's CRIT DMG is a passive bonus on the wielder", () => {
     expect.hasAssertions();

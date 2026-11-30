@@ -12,8 +12,6 @@ import { takeOne } from "@esposter/shared";
 
 const REMEDY_ID = "remedy";
 const REMEDY_CRITICAL_RATE_ID = "remedyCriticalRate";
-const REMEDY_MAXIMUM_STACKS = 3;
-
 // Dryas's Nocturne at its rank: Max HP rises by the rank's share for one, two or three Remedy stacks. A stack is held
 // For the rank's seconds from an Elemental Skill the wielder uses, from an increase of its Bond of Life, and for the
 // Rank's other seconds from a heal the wielder performs. With three stacks its Elemental Burst's CRIT Rate rises by the
@@ -25,6 +23,7 @@ export const createDryasNocturnePassiveModule = (params: number[]): PassiveModul
   const healSeconds = takeOne(params, 5);
   const criticalRate = takeOne(params, 6);
   const graceSeconds = takeOne(params, 7);
+  const maximumStacks = maxHealthShares.length;
   return {
     getPassiveBonuses: ({ characterId }, _healthShare, _deployedCombatants, effects) => {
       const stacks = countKitHolds(effects, characterId, REMEDY_ID);
@@ -37,27 +36,15 @@ export const createDryasNocturnePassiveModule = (params: number[]): PassiveModul
         : 0,
     onKitEvent: (event, { kitEffectState }, { characterId }) => {
       if (event.kind === KitEventKind.SkillUsed && event.characterId === characterId)
-        addKitHold(kitEffectState, characterId, {
-          id: REMEDY_ID,
-          maximum: REMEDY_MAXIMUM_STACKS,
-          seconds: skillSeconds,
-        });
+        addKitHold(kitEffectState, characterId, { id: REMEDY_ID, maximum: maximumStacks, seconds: skillSeconds });
       if (event.kind !== KitEventKind.HealthChanged) return;
       if (event.characterId === characterId && event.bondOfLifeShare > 0)
-        addKitHold(kitEffectState, characterId, {
-          id: REMEDY_ID,
-          maximum: REMEDY_MAXIMUM_STACKS,
-          seconds: bondOfLifeSeconds,
-        });
+        addKitHold(kitEffectState, characterId, { id: REMEDY_ID, maximum: maximumStacks, seconds: bondOfLifeSeconds });
       if (event.sourceCharacterId === characterId && event.healthShare > 0)
-        addKitHold(kitEffectState, characterId, {
-          id: REMEDY_ID,
-          maximum: REMEDY_MAXIMUM_STACKS,
-          seconds: healSeconds,
-        });
+        addKitHold(kitEffectState, characterId, { id: REMEDY_ID, maximum: maximumStacks, seconds: healSeconds });
     },
     onStep: ({ kitEffectState }, { characterId }) => {
-      if (countKitHolds(kitEffectState.effects, characterId, REMEDY_ID) >= REMEDY_MAXIMUM_STACKS) {
+      if (countKitHolds(kitEffectState.effects, characterId, REMEDY_ID) >= maximumStacks) {
         addKitStatus(kitEffectState, characterId, {
           id: REMEDY_CRITICAL_RATE_ID,
           secondsRemaining: Number.POSITIVE_INFINITY,

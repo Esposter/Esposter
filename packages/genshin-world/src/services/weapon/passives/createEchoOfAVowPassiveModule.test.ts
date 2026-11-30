@@ -1,25 +1,22 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
-import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { ECHO_OF_A_VOW_SOURCE } from "#src/services/weapon/passives/constants";
 import { createEchoOfAVowPassiveModule } from "#src/services/weapon/passives/createEchoOfAVowPassiveModule";
 import { createReaction } from "#src/services/weapon/passives/createReaction.test";
+import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
-const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const getBuffs = (effects: readonly KitEffect[]) => effects.filter(({ kind }) => kind === "buff");
 
 describe(createEchoOfAVowPassiveModule, () => {
-  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const enemy = createWeaponEnemy();
   const wielder: Combatant = createWielderCombatant();
   // Echo of a Vow with synthetic params: 50 Elemental Mastery for three seconds after a reaction, and 10% Stellar
   // Glimmer reaction DMG for two seconds after a Stellar Glimmer reaction
@@ -42,7 +39,7 @@ describe(createEchoOfAVowPassiveModule, () => {
         characterId: TRAVELER_CHARACTER_ID,
         kind: "buff",
         secondsRemaining: 3,
-        source: "echoOfAVow",
+        source: ECHO_OF_A_VOW_SOURCE,
       },
     ]);
   });
@@ -64,7 +61,7 @@ describe(createEchoOfAVowPassiveModule, () => {
         characterId: TRAVELER_CHARACTER_ID,
         kind: "buff",
         secondsRemaining: 3,
-        source: "echoOfAVow",
+        source: ECHO_OF_A_VOW_SOURCE,
       },
       {
         amount: 0.1,
@@ -72,7 +69,7 @@ describe(createEchoOfAVowPassiveModule, () => {
         characterId: TRAVELER_CHARACTER_ID,
         kind: "buff",
         secondsRemaining: 2,
-        source: "echoOfAVow",
+        source: ECHO_OF_A_VOW_SOURCE,
       },
     ]);
   });

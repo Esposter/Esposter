@@ -1,25 +1,17 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createFalconsDefiancePassiveModule } from "#src/services/weapon/passives/createFalconsDefiancePassiveModule";
+import { createHealthChanged } from "#src/services/weapon/passives/createHealthChanged.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
-const createEnemyStrikeLoss = () => ({
-  bondOfLifeShare: 0,
-  characterId: TRAVELER_CHARACTER_ID,
-  healthShare: -0.1,
-  healthShareBefore: 0.5,
-  isFallRefused: false,
-  kind: KitEventKind.HealthChanged,
-  overflowHealthShare: 0,
-});
+const createEnemyStrikeLoss = () => createHealthChanged({ healthShare: -0.1 });
 
 describe(createFalconsDefiancePassiveModule, () => {
   const ATTACK_BUFF = 0.25;

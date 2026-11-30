@@ -8,8 +8,6 @@ import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES } from "#src/services/weapon/passives/constants";
 import { takeOne, takeRandom } from "@esposter/shared";
 
-const DEBUT_COOLDOWN_ID = "debutCooldown";
-
 // The Widsith's Debut at its rank: when its wielder takes the field, a random theme song lasts for the rank's seconds,
 // The recitative raising ATK, the Aria all Elemental DMG and the Interlude Elemental Mastery, and the rank's cooldown
 // Holds off the next. The three themes are read from the rank's three values in turn
@@ -29,7 +27,7 @@ export const createDebutPassiveModule = (params: number[]): PassiveModule => {
       if (
         event.kind !== KitEventKind.CharacterSwapped ||
         event.characterId !== combatant.characterId ||
-        !startKitCooldown(context.kitEffectState, combatant.characterId, DEBUT_COOLDOWN_ID, cooldownSeconds)
+        !startKitCooldown(context.kitEffectState, combatant.characterId, "debutCooldown", cooldownSeconds)
       )
         return;
       const theme = takeRandom(themes, context.random);

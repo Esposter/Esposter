@@ -1,10 +1,9 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { ECHO_OF_A_VOW_SOURCE } from "#src/services/weapon/passives/constants";
 import { createReactionStellarBuffPassiveModule } from "#src/services/weapon/passives/createReactionStellarBuffPassiveModule";
 import { takeOne } from "@esposter/shared";
-
-const ECHO_OF_A_VOW_SOURCE = "echoOfAVow";
 
 // Echo of a Vow, Echoes of the Heart's passive at its rank: after its wielder causes a reaction, its Elemental Mastery
 // Rises by the rank's amount for its seconds, and after a Stellar Glimmer reaction the wielder triggers, its Stellar

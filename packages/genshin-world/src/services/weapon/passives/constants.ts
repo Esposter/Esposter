@@ -1,6 +1,7 @@
 import type { Attribute } from "#src/models/character/Attribute";
 import type { AttackArea } from "#src/models/kit/AttackArea";
 
+import { AttackTag } from "#src/models/combat/AttackTag";
 import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/ElementDamageBonusAttributeMap";
 
 // The area a passive's extra hit reaches about its wielder when the passive names a small AoE. The game's own area is
@@ -13,3 +14,18 @@ export const CHORD_HARMONIC_ID = "harmonic";
 export const ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES: readonly Attribute[] = Object.values(ElementDamageBonusAttributeMap);
 // The most stacks an Emblem a weapon's passive gives its wielder holds, the three levels its rows give a bonus for
 export const EMBLEM_MAXIMUM_STACKS = 3;
+// The status id and buff sources that a passive's suite asserts by value, imported rather than mirrored
+export const EAGLE_SPEAR_ID = "eagleSpear";
+export const ECHO_OF_A_VOW_SOURCE = "echoOfAVow";
+export const EVERNIGHT_DUET_NORMAL_ATTACK_SOURCE = "evernightDuetElementalSkill";
+// The statuses a Dolorous Stroke path raises, and the attack and skill tags whose hits extend each one
+export const IRREPARABLE_ID = "irreparable";
+export const UNFORGIVABLE_ID = "unforgivable";
+export const DOLOROUS_STROKE_ATTACK_TAGS = new Set<AttackTag | undefined>([
+  AttackTag.ChargedAttack,
+  AttackTag.NormalAttack,
+]);
+export const DOLOROUS_STROKE_SKILL_TAGS = new Set<AttackTag | undefined>([
+  AttackTag.ElementalBurst,
+  AttackTag.ElementalSkill,
+]);

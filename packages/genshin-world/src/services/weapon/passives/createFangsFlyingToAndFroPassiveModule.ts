@@ -10,8 +10,6 @@ import { countDeployedElements } from "#src/services/party/countDeployedElements
 import { takeOne } from "@esposter/shared";
 
 const FANGS_FLYING_TO_AND_FRO_ID = "fangsFlyingToAndFro";
-const FANGS_FLYING_TO_AND_FRO_COOLDOWN_ID = "fangsFlyingToAndFroCooldown";
-
 // Fangs Flying To and Fro (Waveriding Whirl) at its rank: an Elemental Skill its wielder uses raises its Max HP by the
 // Rank's amount for the rank's seconds, once every cooldown, and by the rank's further amount for each Hydro member of
 // The deployed team, the wielder among them, up to the rank's count, as gcsim's waveridingwhirl.go counts the party's
@@ -40,7 +38,7 @@ export const createFangsFlyingToAndFroPassiveModule = (params: number[]): Passiv
       if (
         event.kind !== KitEventKind.SkillUsed ||
         event.characterId !== characterId ||
-        !startKitCooldown(kitEffectState, characterId, FANGS_FLYING_TO_AND_FRO_COOLDOWN_ID, cooldownSeconds)
+        !startKitCooldown(kitEffectState, characterId, "fangsFlyingToAndFroCooldown", cooldownSeconds)
       )
         return;
       addKitStatus(kitEffectState, characterId, { id: FANGS_FLYING_TO_AND_FRO_ID, secondsRemaining: seconds });

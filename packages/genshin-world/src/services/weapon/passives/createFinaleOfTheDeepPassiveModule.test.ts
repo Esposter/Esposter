@@ -3,26 +3,18 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createFinaleOfTheDeepPassiveModule } from "#src/services/weapon/passives/createFinaleOfTheDeepPassiveModule";
+import { createHealthChanged } from "#src/services/weapon/passives/createHealthChanged.test";
+import { createSkillUsed } from "#src/services/weapon/passives/createSkillUsed.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const getBuffs = (effects: readonly KitEffect[], source: string) =>
   effects.filter((effect): effect is KitBuff => effect.kind === "buff" && effect.source === source);
-const clearHealth = (bondOfLifeShare: number) => ({
-  bondOfLifeShare,
-  characterId: TRAVELER_CHARACTER_ID,
-  healthShare: 0,
-  healthShareBefore: 0.5,
-  isFallRefused: false,
-  kind: KitEventKind.HealthChanged,
-  overflowHealthShare: 0,
-});
 
 describe(createFinaleOfTheDeepPassiveModule, () => {
   const wielder: Combatant = createWielderCombatant([{ attribute: Attribute.BaseHealth, value: 10000 }]);
@@ -30,7 +22,7 @@ describe(createFinaleOfTheDeepPassiveModule, () => {
   // Worth a fifth of Max HP once every six seconds, and 3% of the HP a Bond of Life cleared as flat ATK, at most 90,
   // For eight seconds after it is cleared
   const finaleOfTheDeepPassiveModule = createFinaleOfTheDeepPassiveModule([0.1, 12, 0.2, 0.03, 90, 8, 6]);
-  const skillUsed = { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed };
+  const skillUsed = createSkillUsed();
 
   test("an Elemental Skill raises the wielder's ATK by the rank's percentage for the rank's seconds, and grants a Bond of Life worth the rank's share of its Max HP", () => {
     expect.hasAssertions();
@@ -72,7 +64,7 @@ describe(createFinaleOfTheDeepPassiveModule, () => {
     const partyMember = getPartyMember(context.party, TRAVELER_CHARACTER_ID);
     partyMember.healthShare = 0.5;
     partyMember.bondOfLifeClearedShare = 0.25;
-    finaleOfTheDeepPassiveModule.onKitEvent?.(clearHealth(0.25), context, wielder);
+    finaleOfTheDeepPassiveModule.onKitEvent?.(createHealthChanged({ bondOfLifeShare: 0.25 }), context, wielder);
 
     const buffs = getBuffs(context.kitEffectState.effects, "finaleOfTheDeepCleared");
     expect(buffs.map(({ attribute, secondsRemaining }) => ({ attribute, secondsRemaining }))).toStrictEqual([
@@ -88,7 +80,7 @@ describe(createFinaleOfTheDeepPassiveModule, () => {
     const partyMember = getPartyMember(context.party, TRAVELER_CHARACTER_ID);
     partyMember.healthShare = 0.5;
     partyMember.bondOfLifeClearedShare = 1;
-    finaleOfTheDeepPassiveModule.onKitEvent?.(clearHealth(0.01), context, wielder);
+    finaleOfTheDeepPassiveModule.onKitEvent?.(createHealthChanged({ bondOfLifeShare: 0.01 }), context, wielder);
 
     expect(takeOne(getBuffs(context.kitEffectState.effects, "finaleOfTheDeepCleared")).amount).toBe(90);
   });
@@ -101,7 +93,7 @@ describe(createFinaleOfTheDeepPassiveModule, () => {
     partyMember.healthShare = 0.5;
     partyMember.bondOfLifeClearedShare = 0.25;
     finaleOfTheDeepPassiveModule.onKitEvent?.(
-      { ...clearHealth(0), bondOfLifeShare: 0, healthShare: 0.25 },
+      createHealthChanged({ bondOfLifeShare: 0, healthShare: 0.25 }),
       context,
       wielder,
     );
