@@ -11,11 +11,11 @@ import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { UiDialogSize } from "#src/models/ui/UiDialogSize";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { getDatasetTruncationText } from "#src/services/dataset/getDatasetTruncationText";
+import { readAllResourcePages } from "#src/services/resource/readAllResourcePages";
 import { datasetToDataSource } from "#src/services/resource/sheet/dataSource/datasetToDataSource";
 import { useAlertStore } from "#src/store/alert";
 import { useResourceStore } from "#src/store/resource/index";
 import { useSheetPortableDialogStore } from "#src/store/resource/sheet/portableDialog";
-import { MAX_READ_LIMIT } from "@esposter/shared";
 
 const isOpen = defineModel<boolean>({ default: false });
 const alertStore = useAlertStore();
@@ -38,13 +38,13 @@ const selectedSurveyId = ref("");
 const getImportTruncationMessage = (truncation: DatasetTruncation) =>
   `${getDatasetTruncationText(truncation)} — the remaining ${truncation.hiddenRows} were not imported`;
 const readSurveys = () =>
-  executeQuery(() => $trpc.survey.readResources.query({ limit: MAX_READ_LIMIT }), {
+  executeQuery(() => readAllResourcePages((cursor) => $trpc.survey.readResources.query({ cursor })), {
     isExclusive: true,
     key: "survey/readResources",
     onError: (error) => {
       readError.value = error.message;
     },
-    onSuccess: ({ items }) => {
+    onSuccess: (items) => {
       readError.value = "";
       surveys.value = items;
       // A survey deleted since the dialog last read the list is no longer one to import, so the choice of it is dropped

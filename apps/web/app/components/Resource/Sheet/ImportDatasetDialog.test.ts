@@ -1,16 +1,43 @@
 // @vitest-environment nuxt
+import type { ResourceListItem } from "#shared/models/resource/ResourceListItem";
+import type { PageCursor } from "@esposter/db-schema";
+
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
+import { findImportButton } from "#src/components/Resource/Sheet/findImportButton.test";
 import ResourceSheetImportDatasetDialog from "#src/components/Resource/Sheet/ImportDatasetDialog.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
+import { encodePageCursor } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { assert, describe, expect, test, vi } from "vitest";
+import { v7 } from "uuid";
+import { describe, expect, test, vi } from "vitest";
 
 describe("resourceSheetImportDatasetDialog", () => {
   const { trpcMsw } = setupMswTrpc();
+
+  // The survey list answers its read with the given surveys, and the promise it returns settles once it has answered
+  const answerSurveysRead = (surveys: ResourceListItem[]) => {
+    const { promise, resolve } = Promise.withResolvers<void>();
+    trpcMsw.survey.readResources.query(() => {
+      resolve();
+      return { items: surveys.map((survey) => ({ ...survey, favorite: null, publication: null })), nextCursor: "" };
+    });
+    return promise;
+  };
+  // Opens the dialog over the survey list once it is read, then picks the survey
+  const openAndPick = async (survey: ResourceListItem) => {
+    const isSurveysRead = answerSurveysRead([survey]);
+    const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
+    await wrapper.setProps({ modelValue: true });
+    await isSurveysRead;
+    await flushPromises();
+    wrapper.findComponent(UiSelect).vm.$emit("update:modelValue", survey.id);
+    await flushPromises();
+    return wrapper;
+  };
 
   // A failed import leaves the sheet as it was, so the dialog stays with the survey picked to try again
   test("stays open when the import fails", async () => {
@@ -19,27 +46,13 @@ describe("resourceSheetImportDatasetDialog", () => {
     setupWithDataSource();
     trpcMsw.resource.saveResourceRevision.mutation(() => 1);
     trpcMsw.resource.readSnapshotHistory.query(() => []);
-    const survey = createResourceListItem();
-    const { promise: isSurveysRead, resolve: onSurveysRead } = Promise.withResolvers<void>();
-    trpcMsw.survey.readResources.query(() => {
-      onSurveysRead();
-      return { items: [{ ...survey, favorite: null, publication: null }], nextCursor: "" };
-    });
     const { promise: isDatasetRead, resolve: onDatasetRead } = Promise.withResolvers<void>();
     trpcMsw.dataset.readDataset.query(() => {
       onDatasetRead();
       throw TEST_TRPC_ERROR;
     });
-    const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
-    await wrapper.setProps({ modelValue: true });
-    // Opening issues the read a turn later than a flush started now would cover, so the read's arrival is awaited
-    await isSurveysRead;
-    await flushPromises();
-    wrapper.findComponent(UiSelect).vm.$emit("update:modelValue", survey.id);
-    await flushPromises();
-    const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
-    assert.exists(importButton);
-    await importButton.trigger("click");
+    const wrapper = await openAndPick(createResourceListItem());
+    await findImportButton(wrapper).trigger("click");
     await isDatasetRead;
     await flushPromises();
 
@@ -52,12 +65,6 @@ describe("resourceSheetImportDatasetDialog", () => {
     expect.hasAssertions();
 
     setupWithDataSource();
-    const survey = createResourceListItem();
-    const { promise: isSurveysRead, resolve: onSurveysRead } = Promise.withResolvers<void>();
-    trpcMsw.survey.readResources.query(() => {
-      onSurveysRead();
-      return { items: [{ ...survey, favorite: null, publication: null }], nextCursor: "" };
-    });
     const { promise: isRevisionRejected, resolve: onRevisionRejected } = Promise.withResolvers<void>();
     trpcMsw.resource.saveResourceRevision.mutation(() => {
       onRevisionRejected();
@@ -65,15 +72,8 @@ describe("resourceSheetImportDatasetDialog", () => {
     });
     const readDataset = vi.fn<() => never>();
     trpcMsw.dataset.readDataset.query(readDataset);
-    const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
-    await wrapper.setProps({ modelValue: true });
-    await isSurveysRead;
-    await flushPromises();
-    wrapper.findComponent(UiSelect).vm.$emit("update:modelValue", survey.id);
-    await flushPromises();
-    const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
-    assert.exists(importButton);
-    await importButton.trigger("click");
+    const wrapper = await openAndPick(createResourceListItem());
+    await findImportButton(wrapper).trigger("click");
     await isRevisionRejected;
     await flushPromises();
 
@@ -81,14 +81,44 @@ describe("resourceSheetImportDatasetDialog", () => {
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
   });
 
+  // The survey list is read to its end, so a survey past the first page is still offered to import
+  test("offers the surveys on every page, not only the first", async () => {
+    expect.hasAssertions();
+
+    const nextPageCursor: PageCursor = { isBackward: false, values: [0, v7()] };
+    const [firstSurvey, lastSurvey] = [createResourceListItem(), createResourceListItem()];
+    const { promise: isLastPageRead, resolve: onLastPageRead } = Promise.withResolvers<void>();
+    trpcMsw.survey.readResources.query(
+      vi
+        .fn<() => unknown>()
+        .mockReturnValueOnce({
+          items: [{ ...firstSurvey, favorite: null, publication: null }],
+          nextCursor: encodePageCursor(nextPageCursor),
+        })
+        .mockImplementationOnce(() => {
+          onLastPageRead();
+          return { items: [{ ...lastSurvey, favorite: null, publication: null }], nextCursor: "" };
+        }),
+    );
+    const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
+    await wrapper.setProps({ modelValue: true });
+    await isLastPageRead;
+    await flushPromises();
+
+    expect(
+      wrapper
+        .findComponent(UiSelect)
+        .props("items")
+        .map(({ value }) => value),
+    ).toStrictEqual([firstSurvey.id, lastSurvey.id]);
+  });
+
   test("draws its actions in the footer", async () => {
     expect.hasAssertions();
 
     const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: true } });
-    const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
-    assert.exists(importButton);
 
-    expect(importButton.element.closest("[ui-region-footer]")).not.toBeNull();
+    expect(findImportButton(wrapper).element.closest("[ui-region-footer]")).not.toBeNull();
   });
 
   // A survey deleted after it was picked leaves the list on the next open, so its choice is dropped rather than left to
@@ -96,29 +126,13 @@ describe("resourceSheetImportDatasetDialog", () => {
   test("drops a picked survey the list no longer holds, so there is nothing left to import", async () => {
     expect.hasAssertions();
 
-    const survey = createResourceListItem();
-    const { promise: isSurveysRead, resolve: onSurveysRead } = Promise.withResolvers<void>();
-    trpcMsw.survey.readResources.query(() => {
-      onSurveysRead();
-      return { items: [{ ...survey, favorite: null, publication: null }], nextCursor: "" };
-    });
-    const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
-    await wrapper.setProps({ modelValue: true });
-    await isSurveysRead;
-    await flushPromises();
-    wrapper.findComponent(UiSelect).vm.$emit("update:modelValue", survey.id);
+    const wrapper = await openAndPick(createResourceListItem());
     await wrapper.setProps({ modelValue: false });
-    const { promise: isSurveysReread, resolve: onSurveysReread } = Promise.withResolvers<void>();
-    trpcMsw.survey.readResources.query(() => {
-      onSurveysReread();
-      return { items: [], nextCursor: "" };
-    });
+    const isSurveysReread = answerSurveysRead([]);
     await wrapper.setProps({ modelValue: true });
     await isSurveysReread;
     await flushPromises();
-    const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
-    assert.exists(importButton);
 
-    expect(importButton.attributes("disabled")).toBeDefined();
+    expect(findImportButton(wrapper).attributes("disabled")).toBeDefined();
   });
 });

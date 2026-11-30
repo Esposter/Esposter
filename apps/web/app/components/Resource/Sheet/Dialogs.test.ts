@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import ResourceSheetDialogs from "#src/components/Resource/Sheet/Dialogs.vue";
+import { findImportButton } from "#src/components/Resource/Sheet/findImportButton.test";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -8,7 +9,20 @@ import { useResourceStore } from "#src/store/resource/index";
 import { useSheetPortableDialogStore } from "#src/store/resource/sheet/portableDialog";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
-import { assert, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
+
+// Mounts the dialogs over a loaded sheet and opens the import preview of its data source
+const mountPreview = async () => {
+  setupWithDataSource();
+  const resourceStore = useResourceStore();
+  const { currentResourceId } = storeToRefs(resourceStore);
+  const sheetPortableDialogStore = useSheetPortableDialogStore();
+  const { openPreview } = sheetPortableDialogStore;
+  const wrapper = await mountSuspended(ResourceSheetDialogs);
+  openPreview(currentResourceId.value, createDataSource(), "");
+  await flushPromises();
+  return wrapper;
+};
 
 describe("resourceSheetDialogs", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -23,18 +37,10 @@ describe("resourceSheetDialogs", () => {
       onRevisionRejected();
       throw TEST_TRPC_ERROR;
     });
-    setupWithDataSource();
-    const resourceStore = useResourceStore();
-    const { currentResourceId } = storeToRefs(resourceStore);
+    const wrapper = await mountPreview();
     const sheetPortableDialogStore = useSheetPortableDialogStore();
     const { isPreviewOpen } = storeToRefs(sheetPortableDialogStore);
-    const { openPreview } = sheetPortableDialogStore;
-    const wrapper = await mountSuspended(ResourceSheetDialogs);
-    openPreview(currentResourceId.value, createDataSource(), "");
-    await flushPromises();
-    const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
-    assert.exists(importButton);
-    await importButton.trigger("click");
+    await findImportButton(wrapper).trigger("click");
     await isRevisionRejected;
     await flushPromises();
 
@@ -45,18 +51,9 @@ describe("resourceSheetDialogs", () => {
   test("draws the preview in the body and its actions in the footer", async () => {
     expect.hasAssertions();
 
-    setupWithDataSource();
-    const resourceStore = useResourceStore();
-    const { currentResourceId } = storeToRefs(resourceStore);
-    const sheetPortableDialogStore = useSheetPortableDialogStore();
-    const { openPreview } = sheetPortableDialogStore;
-    const wrapper = await mountSuspended(ResourceSheetDialogs);
-    openPreview(currentResourceId.value, createDataSource(), "");
-    await flushPromises();
-    const importButton = wrapper.findAll("button").find((button) => button.text() === "Import");
-    assert.exists(importButton);
+    const wrapper = await mountPreview();
 
     expect(wrapper.get("[ui-region-body]").find("table").exists()).toBe(true);
-    expect(importButton.element.closest("[ui-region-footer]")).not.toBeNull();
+    expect(findImportButton(wrapper).element.closest("[ui-region-footer]")).not.toBeNull();
   });
 });

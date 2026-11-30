@@ -2,6 +2,7 @@
 import { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSourceType";
 import { createDefaultSheetSettings } from "#shared/services/resource/sheet/createDefaultSheetSettings";
 import ResourceSheetSettings from "#src/components/Resource/Sheet/Settings.vue";
+import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { useSheetStore } from "#src/store/resource/sheet/index";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -48,6 +49,6 @@ describe("resourceSheetSettings", () => {
     await flushPromises();
 
     expect(component.find("input").exists()).toBe(false);
-    expect(component.text()).toContain("Nothing to set");
+    expect(component.findComponent(UiEmptyState).get("[ui-heading]").text()).toBe("Nothing to set");
   });
 });
