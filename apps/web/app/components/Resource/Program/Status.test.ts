@@ -81,12 +81,14 @@ describe("resourceProgramStatus", () => {
     await readResource();
   });
 
+  // The status a read answers with, for the rows and the partial flag a test sets
+  const createStatusResponse = (rows: ProgramStatusRow[], isRespondedPartial: boolean) => ({
+    isParticipantsPartial: false,
+    isRespondedPartial,
+    rows,
+  });
   const setStatus = (isRespondedPartial: boolean) => {
-    trpcMsw.program.readProgramStatus.query(() => ({
-      isParticipantsPartial: false,
-      isRespondedPartial,
-      rows: [statusRow],
-    }));
+    trpcMsw.program.readProgramStatus.query(() => createStatusResponse([statusRow], isRespondedPartial));
   };
 
   test("opens on the loaded status rows", async () => {
@@ -106,7 +108,7 @@ describe("resourceProgramStatus", () => {
     expect.hasAssertions();
 
     setSurveyMode(SurveyResponseMode.Anonymous);
-    trpcMsw.program.readProgramStatus.query(() => ({ isParticipantsPartial: false, isRespondedPartial: false, rows }));
+    trpcMsw.program.readProgramStatus.query(() => createStatusResponse(rows, false));
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
 
     expect(component.text()).toContain("Anonymous mode drops participant tokens");
@@ -119,7 +121,7 @@ describe("resourceProgramStatus", () => {
     let isFailing = true;
     trpcMsw.program.readProgramStatus.query(() => {
       if (isFailing) throw TEST_TRPC_ERROR;
-      return { isParticipantsPartial: false, isRespondedPartial: false, rows: [statusRow] };
+      return createStatusResponse([statusRow], false);
     });
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     expect(component.text()).toContain("The participants could not be loaded.");
@@ -170,7 +172,7 @@ describe("resourceProgramStatus", () => {
     const { promise: isStatusReread, resolve: onStatusReread } = Promise.withResolvers<void>();
     trpcMsw.program.readProgramStatus.query(() => {
       onStatusReread();
-      return { isParticipantsPartial: false, isRespondedPartial: false, rows: [statusRow] };
+      return createStatusResponse([statusRow], false);
     });
     await generateButton.trigger("click");
     await isStatusReread;
@@ -259,11 +261,7 @@ describe("resourceProgramStatus", () => {
       keyColumn,
       surveyId,
     }));
-    trpcMsw.program.readProgramStatus.query(() => ({
-      isParticipantsPartial: false,
-      isRespondedPartial: false,
-      rows: [],
-    }));
+    trpcMsw.program.readProgramStatus.query(() => createStatusResponse([], false));
     const component = await mountSuspended(ResourceProgramStatus, { route: RoutePath.Resource(resourceId) });
     await findButton(component, "Export invites").trigger("click");
     await confirmExport(component);

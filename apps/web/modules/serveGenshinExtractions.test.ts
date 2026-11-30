@@ -11,14 +11,11 @@ vi.mock(import("nuxt/kit"), async (importOriginal) => ({
   addServerHandler: vi.fn<typeof addServerHandler>(),
 }));
 
-// The module reads nothing of Nuxt but whether it runs under `nuxt dev` and where the server's directory is
-const createServeNuxt = (isDevelopment: boolean) => createNuxt(isDevelopment, "");
-
 describe("serveGenshinExtractions", () => {
   test("the app's server serves no game asset", async () => {
     expect.hasAssertions();
 
-    await serveGenshinExtractions({}, createServeNuxt(false));
+    await serveGenshinExtractions({}, createNuxt(false, ""));
 
     expect(addServerHandler).not.toHaveBeenCalled();
   });
@@ -26,7 +23,7 @@ describe("serveGenshinExtractions", () => {
   test("registers the scene exports' route under nuxt dev", async () => {
     expect.hasAssertions();
 
-    await serveGenshinExtractions({}, createServeNuxt(true));
+    await serveGenshinExtractions({}, createNuxt(true, ""));
 
     expect(addServerHandler).toHaveBeenCalledExactlyOnceWith({
       handler: join(Environment.Development, "genshinSceneExports.ts"),

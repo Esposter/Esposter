@@ -1,10 +1,8 @@
 // @vitest-environment nuxt
 import { EmailEditor } from "#shared/models/emailEditor/data/EmailEditor";
 import { TEST_ID, TEST_LABEL } from "#shared/services/pageBuilder/constants.test";
-import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
 import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
-import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
+import { parseEmail } from "#shared/services/pageBuilder/email/parseEmail.test";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
@@ -16,7 +14,7 @@ import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { ResourceType } from "@esposter/db-schema";
 import { downloadFile, takeOne } from "@esposter/shared";
 import { TRPCError } from "@trpc/server";
-import { parseMjmlDocument, renderMjmlDocument, serializeMjml } from "mjml-blocks";
+import { renderMjmlDocument, serializeMjml } from "mjml-blocks";
 import { v7 } from "uuid";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -25,18 +23,6 @@ vi.mock(import("@esposter/shared"), async (importOriginal) => ({
   downloadFile: vi.fn<typeof downloadFile>(),
 }));
 
-const parseEmail = (source: string) => {
-  const result = parseMjmlDocument(
-    source,
-    emailRegistry,
-    emailSchemas.bodyChildrenSchema,
-    noteRichText,
-    MAX_EMAIL_NODES,
-  );
-  if (!result.success) throw new Error("the test email should parse");
-
-  return result.data;
-};
 // The exports write each file as its text, so a download's body is the string the export gave
 const readDownloads = () => vi.mocked(downloadFile).mock.calls as [string, string, string][];
 

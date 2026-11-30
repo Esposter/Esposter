@@ -1,28 +1,12 @@
-import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
-import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
+import { parseEmail } from "#shared/services/pageBuilder/email/parseEmail.test";
 import { STARTER_EMAIL_SOURCE } from "#shared/services/pageBuilder/email/starterEmailSource";
 import { renderEmailCanvasVNodes } from "#src/services/pageBuilder/email/renderEmailCanvasVNodes";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { takeOne } from "@esposter/shared";
-import { parseMjmlDocument } from "mjml-blocks";
 import { describe, expect, test } from "vitest";
 import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
 
-const parseEmail = (source: string) => {
-  const result = parseMjmlDocument(
-    source,
-    emailRegistry,
-    emailSchemas.bodyChildrenSchema,
-    noteRichText,
-    MAX_EMAIL_NODES,
-  );
-  if (!result.success) throw new Error("the test email should parse");
-
-  return result.data;
-};
 const childrenOf = (vnode: VNode) => vnode.children as VNode[];
 const styleOf = (vnode: VNode) => vnode.props?.style as Record<string, string>;
 

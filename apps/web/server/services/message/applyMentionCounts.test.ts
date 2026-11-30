@@ -1,13 +1,9 @@
-import type { RoomObjectRpc } from "@esposter/db-schema";
-
 import { useRoomObject } from "#server/composables/realtime/useRoomObject";
+import { roomObject } from "#server/composables/realtime/useRoomObject.test";
 import { applyMentionCounts } from "#server/services/message/applyMentionCounts";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
 
-const { roomObject } = vi.hoisted(() => ({
-  roomObject: { requestDerivedCountReconcile: vi.fn<RoomObjectRpc["requestDerivedCountReconcile"]>() },
-}));
 vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
   useRoomObject: vi.fn<typeof useRoomObject>(() => roomObject as unknown as ReturnType<typeof useRoomObject>),
 }));

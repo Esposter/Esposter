@@ -3,6 +3,7 @@ import type { Column } from "#shared/models/resource/sheet/column/Column";
 import type { SheetResource } from "#shared/models/resource/sheet/SheetResource";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
+import { CSV_SHEET_SETTINGS } from "#server/trpc/routers/constants.test";
 import { setupResourceSuite } from "#server/trpc/routers/setupResourceSuite.test";
 import { sheetRouter } from "#server/trpc/routers/sheet";
 import { DateColumn } from "#shared/models/resource/sheet/column/DateColumn";
@@ -10,7 +11,6 @@ import { DateFormat } from "#shared/models/resource/sheet/column/DateFormat";
 import { NumberColumn } from "#shared/models/resource/sheet/column/NumberColumn";
 import { StringColumn } from "#shared/models/resource/sheet/column/StringColumn";
 import { CommandType } from "#shared/models/resource/sheet/commands/CommandType";
-import { CsvDelimiter } from "#shared/models/resource/sheet/csv/CsvDelimiter";
 import { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSourceType";
 import { Row } from "#shared/models/resource/sheet/datasource/Row";
 import { ResourceType } from "@esposter/db-schema";
@@ -20,7 +20,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 // The content of a Sheet of the given columns and rows, with the metadata and settings every Sheet carries
 const createSheetResource = (columns: Column[], rows: Row[]): SheetResource => ({
   data: { columns, metadata: { dataSourceType: DataSourceType.Csv, importedAt: new Date(0), name: "", size: 0 }, rows },
-  settings: { configuration: { delimiter: CsvDelimiter.Comma }, type: DataSourceType.Csv },
+  settings: CSV_SHEET_SETTINGS,
 });
 
 describe("sheetRouter", () => {

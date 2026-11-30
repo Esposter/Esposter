@@ -17,6 +17,7 @@ import { setupMockStorageBucket } from "#server/services/storage/setupMockStorag
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockCaller } from "#server/trpc/createMockCaller.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
+import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
@@ -126,9 +127,6 @@ describe("roomRouter", () => {
   // A caller signed in as a user who holds no membership of the room under test
   const createStrangerRoomCaller = async () =>
     createMockCaller(roomRouter, await createMockAuthSession(mockContext.db));
-  // A caller signed in as a member the test has already made, for the tests that act as that member
-  const createMemberRoomCaller = async (member: Awaited<ReturnType<typeof createRoomMember>>) =>
-    createMockCaller(roomRouter, await createMockAuthSession(mockContext.db, member));
   const readMembership = (roomId: string, userId: string) => readRoomMembership(mockContext.db, roomId, userId);
 
   // Sets the display name of a room's members, or only of the member a user id names
@@ -314,7 +312,7 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
-    const memberRoomCaller = await createMemberRoomCaller(member);
+    const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db, member);
 
     await expect(
       memberRoomCaller.generateProfileImageUploadUrl({ ...imageUpload, roomId: newRoom.id }),
@@ -522,7 +520,7 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
-    const memberRoomCaller = await createMemberRoomCaller(member);
+    const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db, member);
 
     await expect(memberRoomCaller.updateRoom({ id: newRoom.id, name })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: FORBIDDEN]`,
@@ -1062,7 +1060,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMemberRoomCaller(member);
+    const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db, member);
     const leftMembership = await memberRoomCaller.leaveRoom(newRoom.id);
 
     expect(leftMembership).toStrictEqual(await readMembership(newRoom.id, member.id));
@@ -1086,7 +1084,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMemberRoomCaller(member);
+    const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db, member);
     const removedMembership = await memberRoomCaller.leaveRoom(newRoom.id);
 
     const leaveEvent = {
@@ -1120,7 +1118,7 @@ describe("roomRouter", () => {
     const member = await createRoomMember(mockContext, newRoom.id);
     const joinedMembership = await readMembership(newRoom.id, member.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMemberRoomCaller(member);
+    const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db, member);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const removedMembership = await readMembership(newRoom.id, member.id);
 
@@ -1137,7 +1135,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMemberRoomCaller(member);
+    const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db, member);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const removedMembership = await readMembership(newRoom.id, member.id);
     const { items } = await roomCaller.readMembers({ roomId: newRoom.id });
@@ -1205,7 +1203,7 @@ describe("roomRouter", () => {
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
     vi.advanceTimersByTime(1);
-    const memberRoomCaller = await createMemberRoomCaller(member);
+    const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db, member);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const newCount = await roomCaller.readMembersCount({ roomId: newRoom.id });
 
@@ -1305,7 +1303,7 @@ describe("roomRouter", () => {
 
     const newRoom = await roomCaller.createRoom({ name });
     const member = await createRoomMember(mockContext, newRoom.id);
-    const memberRoomCaller = await createMemberRoomCaller(member);
+    const memberRoomCaller = await createMockOtherUserCaller(roomRouter, mockContext.db, member);
     await memberRoomCaller.leaveRoom(newRoom.id);
     const users = await roomCaller.readUsersByIds({ roomId: newRoom.id, userIds: [member.id] });
 

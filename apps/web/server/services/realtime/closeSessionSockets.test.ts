@@ -4,7 +4,7 @@ import type { useUserObject } from "#server/composables/realtime/useUserObject";
 import type { CallObjectRpc, RoomObjectRpc, UserObjectRpc } from "@esposter/db-schema";
 
 import { closeSessionSockets } from "#server/services/realtime/closeSessionSockets";
-import { setupMockDatabase } from "#server/services/realtime/setupMockDatabase.test";
+import { setupMockDb } from "@esposter/db-mock/vitest";
 import { roomsInMessage, usersInAuth, usersToRoomsInMessage } from "@esposter/db-schema";
 import { noop, takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
@@ -34,7 +34,7 @@ describe(closeSessionSockets, () => {
   const sessionId = v7();
   const ownerId = v7();
   const userId = v7();
-  const { getMockDatabase } = setupMockDatabase();
+  const { getMockDatabase } = setupMockDb();
 
   beforeEach(() => {
     userObject.readJoinedCallIds.mockResolvedValue([]);

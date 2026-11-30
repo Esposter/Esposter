@@ -1,5 +1,3 @@
-import type { MockDatabase } from "@esposter/db-mock";
-
 import { setMemberPermissionOverride } from "#server/services/room/rbac/setMemberPermissionOverride";
 import { getPermissions } from "@esposter/db";
 import { setupMockDb } from "@esposter/db-mock/vitest";
@@ -11,17 +9,16 @@ import {
   usersToRoomsInMessage,
 } from "@esposter/db-schema";
 import { v7 } from "uuid";
-import { beforeAll, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(setMemberPermissionOverride, () => {
   // The highest bit a stored bitfield carries. It is read back from D1 as text, so it is exact where a JS number is not
   const highestBit = 1n << 62n;
   const { getMockDatabase } = setupMockDb();
-  let mockDatabase: MockDatabase;
 
   // A room with one member and its @everyone role, which every member holds, so the override has a row to sit over
   const setupMember = async () => {
-    const { db } = mockDatabase;
+    const { db } = getMockDatabase();
     const ownerId = v7();
     const userId = v7();
     const roomId = v7();
@@ -37,16 +34,12 @@ describe(setMemberPermissionOverride, () => {
     return { roomId, userId };
   };
 
-  beforeAll(() => {
-    mockDatabase = getMockDatabase();
-  });
-
   test("a bit past the number range reads back exact after it is allowed", async () => {
     expect.hasAssertions();
 
     const { roomId, userId } = await setupMember();
 
-    const override = await setMemberPermissionOverride(mockDatabase.db, {
+    const override = await setMemberPermissionOverride(getMockDatabase().db, {
       allow: highestBit,
       deny: 0n,
       inherit: 0n,
@@ -55,7 +48,7 @@ describe(setMemberPermissionOverride, () => {
     });
 
     expect(override.map(({ allow, deny }) => ({ allow, deny }))).toStrictEqual([{ allow: highestBit, deny: 0n }]);
-    await expect(getPermissions(mockDatabase.db, userId, roomId)).resolves.toBe(
+    await expect(getPermissions(getMockDatabase().db, userId, roomId)).resolves.toBe(
       RoomPermission.ReadMessages | highestBit,
     );
   });
@@ -64,9 +57,15 @@ describe(setMemberPermissionOverride, () => {
     expect.hasAssertions();
 
     const { roomId, userId } = await setupMember();
-    await setMemberPermissionOverride(mockDatabase.db, { allow: highestBit, deny: 0n, inherit: 0n, roomId, userId });
+    await setMemberPermissionOverride(getMockDatabase().db, {
+      allow: highestBit,
+      deny: 0n,
+      inherit: 0n,
+      roomId,
+      userId,
+    });
 
-    const override = await setMemberPermissionOverride(mockDatabase.db, {
+    const override = await setMemberPermissionOverride(getMockDatabase().db, {
       allow: 0n,
       deny: highestBit,
       inherit: 0n,
@@ -75,16 +74,22 @@ describe(setMemberPermissionOverride, () => {
     });
 
     expect(override.map(({ allow, deny }) => ({ allow, deny }))).toStrictEqual([{ allow: 0n, deny: highestBit }]);
-    await expect(getPermissions(mockDatabase.db, userId, roomId)).resolves.toBe(RoomPermission.ReadMessages);
+    await expect(getPermissions(getMockDatabase().db, userId, roomId)).resolves.toBe(RoomPermission.ReadMessages);
   });
 
   test("a row with every bit returned to the roles is tombstoned, and the roles decide again", async () => {
     expect.hasAssertions();
 
     const { roomId, userId } = await setupMember();
-    await setMemberPermissionOverride(mockDatabase.db, { allow: highestBit, deny: 0n, inherit: 0n, roomId, userId });
+    await setMemberPermissionOverride(getMockDatabase().db, {
+      allow: highestBit,
+      deny: 0n,
+      inherit: 0n,
+      roomId,
+      userId,
+    });
 
-    const override = await setMemberPermissionOverride(mockDatabase.db, {
+    const override = await setMemberPermissionOverride(getMockDatabase().db, {
       allow: 0n,
       deny: 0n,
       inherit: highestBit,
@@ -94,6 +99,6 @@ describe(setMemberPermissionOverride, () => {
 
     // The row is kept as a tombstone, so a client holding it learns the override was removed
     expect(override.map(({ deletedAt }) => deletedAt !== null)).toStrictEqual([true]);
-    await expect(getPermissions(mockDatabase.db, userId, roomId)).resolves.toBe(RoomPermission.ReadMessages);
+    await expect(getPermissions(getMockDatabase().db, userId, roomId)).resolves.toBe(RoomPermission.ReadMessages);
   });
 });
