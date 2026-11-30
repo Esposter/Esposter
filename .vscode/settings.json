@@ -24,5 +24,8 @@
   "oxc.enable": true,
   "search.followSymlinks": false,
   "vize.formatting.enable": true,
-  "vize.typecheck.enable": false
+  "vize.typecheck.enable": false,
+  // @TODO: https://github.com/microsoft/vscode/issues/334285 — the classic workbench for everyone who opens the repo,
+  // In place of the modern UI VS Code now turns on by default. The option goes when the transition ends upstream
+  "workbench.experimental.modernUI": false
 }
