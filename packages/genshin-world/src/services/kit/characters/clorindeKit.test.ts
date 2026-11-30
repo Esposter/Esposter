@@ -14,6 +14,7 @@ import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const CLORINDE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, CLORINDE_CHARACTER_ID);
@@ -54,7 +55,7 @@ const castNightVigilAction = (
 };
 
 describe(createClorindeKitBehaviour, () => {
-  test("an active constellation's switch changes its character's kit", () => {
+  test("constellation 6 buffs CRIT Rate and CRIT DMG for 12 seconds when hunter's vigil is used", () => {
     expect.hasAssertions();
     const kitEffectState = castKitAction(CLORINDE_KIT.elementalSkill, createClorindeCombatant(6));
 
@@ -92,8 +93,8 @@ describe(createClorindeKitBehaviour, () => {
       burstCooldownSeconds: CLORINDE_KIT.burstCooldownSeconds,
       burstEnergyCost: CLORINDE_KIT.burstEnergyCost,
       chargedAttackStamina: CLORINDE_KIT.chargedAttackStamina,
-      fifthStrike: CLORINDE_KIT.normalAttacks[4]?.hits[0]?.talentMultiplier,
-      multipliers: CLORINDE_KIT.normalAttacks.slice(0, 2).map(({ hits }) => hits[0]?.talentMultiplier),
+      fifthStrike: takeOne(takeOne(CLORINDE_KIT.normalAttacks, 4).hits).talentMultiplier,
+      multipliers: CLORINDE_KIT.normalAttacks.slice(0, 2).map(({ hits }) => takeOne(hits).talentMultiplier),
     }).toStrictEqual({
       burstCooldownSeconds: 15,
       burstEnergyCost: 60,
@@ -103,7 +104,7 @@ describe(createClorindeKitBehaviour, () => {
     });
   });
 
-  test("lightfall strikes five times, the last at 121 frames within its 128-frame animation", () => {
+  test("lightfall strikes five times, the last at 121 frames", () => {
     expect.hasAssertions();
 
     expect({

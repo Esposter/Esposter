@@ -9,7 +9,8 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { MELEE_WEAPON_TYPES } from "#src/services/kit/constants";
+import { checkIsMeleeWeapon } from "#src/services/kit/checkIsMeleeWeapon";
+import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -29,7 +30,6 @@ const FIELD_OFFSET_METRES = 1.5;
 const FIELD_TICK_SECONDS = 1;
 // The field lasts from its hit for its seconds, which the table gives as 10, and a tenth of a second past its last tick
 const FIELD_TICK_MARGIN_SECONDS = 0.1;
-
 // Steady Breathing, from Ascension 1: a sword, claymore or polearm wielder the field infuses has its Normal ATK SPD
 // Raised by 8% for as long as the infusion holds, as gcsim v2.47.2 (MIT) chongyun/skill.go gives it with the infusion
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chongyun/skill.go
@@ -65,13 +65,11 @@ const RALLY_OF_FOUR_BLADES_CONSTELLATION = 6;
 const RALLY_OF_FOUR_BLADES_DAMAGE_BONUS = 0.15;
 
 const FROST_FIELD_ID = "chongyun-frost-field";
-
 // Whether an effect is Layered Frost's field
 const checkIsFrostField = (effect: KitEffect): effect is KitField =>
   effect.kind === "field" && effect.id === FROST_FIELD_ID;
 
 export const CHONGYUN_CHARACTER_ID = 10_000_036;
-
 // Chongyun's behaviour: Spirit Blade: Chonghua's Layered Frost casts its field, which infuses the active character and
 // The character a swap brings on while it stands, a press replacing the field standing, and from six constellations
 // Spirit Blade: Cloud-Parting Star calls Rally of Four Blades' fourth blade and deals its bonus. Rimechaser Blade, Ice
@@ -103,7 +101,7 @@ export const createChongyunKitBehaviour = ({
     { ascension }: Combatant,
     { characterId, weaponType }: Combatant,
   ): void => {
-    if (weaponType === undefined || !MELEE_WEAPON_TYPES.has(weaponType)) return;
+    if (!checkIsMeleeWeapon(weaponType)) return;
     addKitEffect(kitEffectState, {
       characterId,
       element: Element.Cryo,
@@ -174,27 +172,19 @@ export const createChongyunKitBehaviour = ({
         // A press ends the field standing, which disappears on the next step, and places its own as the press's hit is,
         // A metre and a half ahead of the body
         for (const effect of kitEffectState.effects) if (checkIsFrostField(effect)) effect.secondsRemaining = 0;
-        castKitField(
-          kitEffectState,
-          combatant.characterId,
-          {
-            x: body.position.x - Math.sin(body.facing) * FIELD_OFFSET_METRES,
-            z: body.position.z - Math.cos(body.facing) * FIELD_OFFSET_METRES,
+        castKitField(kitEffectState, combatant.characterId, createAheadBody(body, FIELD_OFFSET_METRES).position, {
+          ...(combatant.constellationCount >= ATMOSPHERIC_REVOLUTION_CONSTELLATION && {
+            cooldownMultiplier: ATMOSPHERIC_REVOLUTION_COOLDOWN_MULTIPLIER,
+          }),
+          id: FROST_FIELD_ID,
+          nextTickSeconds: skillHitmarkSeconds,
+          onTick: ({ activeCombatant, kitEffectState: tickEffectState }) => {
+            infuse(tickEffectState, combatant, activeCombatant);
           },
-          {
-            ...(combatant.constellationCount >= ATMOSPHERIC_REVOLUTION_CONSTELLATION && {
-              cooldownMultiplier: ATMOSPHERIC_REVOLUTION_COOLDOWN_MULTIPLIER,
-            }),
-            id: FROST_FIELD_ID,
-            nextTickSeconds: skillHitmarkSeconds,
-            onTick: ({ activeCombatant, kitEffectState: tickEffectState }) => {
-              infuse(tickEffectState, combatant, activeCombatant);
-            },
-            radius: FIELD_RADIUS,
-            secondsRemaining: fieldSeconds,
-            tickIntervalSeconds: FIELD_TICK_SECONDS,
-          },
-        );
+          radius: FIELD_RADIUS,
+          secondsRemaining: fieldSeconds,
+          tickIntervalSeconds: FIELD_TICK_SECONDS,
+        });
       },
     },
   };

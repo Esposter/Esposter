@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
@@ -21,7 +20,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { CHONGYUN_CHARACTER_ID, createChongyunKitBehaviour } from "#src/services/kit/characters/chongyunKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitState } from "#src/services/kit/createKitState";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKit } from "#src/services/kit/stepKit";
 import { createParty } from "#src/services/party/createParty";
@@ -78,14 +77,10 @@ const pressInput = (press: Pick<KitInput, "isBurstPressed" | "isSkillPressed">):
 
 describe(createChongyunKitBehaviour, () => {
   const kitBody = createKitBody({ x: 0, z: 0 });
-  // The effects an action's start adds, as the kit's effects hold them
-  const castEffects = (action: KitAction, combatant = createChongyunCombatant()): KitEffect[] => {
-    const context = createKitTestContext(combatant);
-    action.onStart?.(context);
-    return context.kitEffectState.effects;
-  };
   const castField = (combatant = createChongyunCombatant()): KitField | undefined =>
-    castEffects(CHONGYUN_KIT.elementalSkill, combatant).find((effect): effect is KitField => effect.kind === "field");
+    castKitAction(CHONGYUN_KIT.elementalSkill, combatant).effects.find(
+      (effect): effect is KitField => effect.kind === "field",
+    );
   const travelerCombatant: Combatant = {
     ...createChongyunCombatant(),
     characterId: TRAVELER_CHARACTER_ID,
@@ -126,7 +121,7 @@ describe(createChongyunKitBehaviour, () => {
 
   test("the field infuses the active character with Cryo each second from the hit, for the table's infusion seconds", () => {
     expect.hasAssertions();
-    const field = castEffects(CHONGYUN_KIT.elementalSkill).find(
+    const field = castKitAction(CHONGYUN_KIT.elementalSkill, createChongyunCombatant()).effects.find(
       (effect): effect is KitField => effect.kind === "field",
     );
     const kitEffectState: KitEffectState = { effects: [] };
@@ -273,7 +268,10 @@ describe(createChongyunKitBehaviour, () => {
     ],
   ])("%s", (_description, fieldConstellationCount, caster, position, cooldownMultiplier) => {
     expect.hasAssertions();
-    const field = castEffects(CHONGYUN_KIT.elementalSkill, createChongyunCombatant(0, fieldConstellationCount));
+    const field = castKitAction(
+      CHONGYUN_KIT.elementalSkill,
+      createChongyunCombatant(0, fieldConstellationCount),
+    ).effects;
     const context = createKitTestContext(caster, { body: createKitBody(position), kitEffectState: { effects: field } });
     const partyMember = { ...createPartyMember(), energy: 40 };
     stepKit(
@@ -294,7 +292,7 @@ describe(createChongyunKitBehaviour, () => {
     expect.hasAssertions();
     const combatant = createChongyunCombatant(0, 2);
     const context = createKitTestContext(combatant, {
-      kitEffectState: { effects: castEffects(CHONGYUN_KIT.elementalSkill, combatant) },
+      kitEffectState: { effects: castKitAction(CHONGYUN_KIT.elementalSkill, combatant).effects },
     });
     const partyMember = createPartyMember();
     stepKit(
@@ -340,7 +338,7 @@ describe(createChongyunKitBehaviour, () => {
   test("six constellations call a fourth blade at 77 frames, dealing 15% more to an enemy with less of its HP left", () => {
     expect.hasAssertions();
     const combatant = createChongyunCombatant(0, 6);
-    const fourthBlade = castEffects(CHONGYUN_KIT.elementalBurst, combatant).find(
+    const fourthBlade = castKitAction(CHONGYUN_KIT.elementalBurst, combatant).effects.find(
       (effect): effect is KitSummon => effect.kind === "summon",
     );
     const party = createParty([CHONGYUN_CHARACTER_ID]);

@@ -12,7 +12,6 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 const createDefenseShareBehaviour = (defenseShare: number): KitHitBehaviour => ({
   additiveBaseDamageBonus: ({ attributes }) => defenseShare * attributes.defense,
 });
-
 // Tamoto is cast where the body stands, and stands for the table's Tamoto Duration from its spawn. The record
 // Holds only that, so the kit adds each spawn, 19 frames in for the press and 34 for the hold (chiori/skill.go line 16)
 const TAMOTO_PRESS_SPAWN_SECONDS = toKitSeconds(19);
@@ -28,7 +27,6 @@ const castTamoto =
   };
 
 export const CHIORI_CHARACTER_ID = 10_000_094;
-
 // Chiori's behaviour: the upward sweep, Tamoto's attacks and Hiyoku: Twin Blades' strike each add their share of her
 // DEF to the damage their ATK share makes, and Fluttering Hasode's press and hold each cast Tamoto where she stands
 // Constellation 1 needs Tamoto's AoE raised by 50% and Fluttering Hasode's Geo follow-up, which are not built

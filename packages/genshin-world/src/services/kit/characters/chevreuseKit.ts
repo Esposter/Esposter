@@ -16,7 +16,6 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { getPartyMember } from "#src/services/party/getPartyMember";
 
 export const CHEVREUSE_CHARACTER_ID = 10_000_090;
-
 // Constellation 4: Ring of Bursting Grenades lets the next two holds within six seconds start with no cooldown.
 // Each hold it lets through spends one of the status's two shots.
 // The gcsim (MIT) chevreuse/burst.go and skill.go give it that way.
@@ -25,7 +24,6 @@ const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_SECONDS = 6;
 const CONSTELLATION_4_SHOTS = 2;
 const CONSTELLATION_4_STATUS_ID = "chevreuse-constellation-4";
-
 // Overloaded reactions set the Overcharged Ball going for the next hold, as gcsim's overcharged-ball subscription does,
 // Whoever triggers them, until a hold casts the ball
 const OVERCHARGED_BALL_STATUS_ID = "chevreuse-overcharged-ball";
@@ -58,7 +56,6 @@ const grantVerticalForce = ({
     });
   }
 };
-
 // A hold the Constellation 4 status lets through spends one of its shots, and cuts its cooldown back to none. A hold
 // Starts only once her skill is ready, so its cooldown was none before the start, and the cut takes all it runs
 const waiveHoldCooldown = ({ activeCombatant: combatant, kitEffectState, party }: KitContext): void => {
@@ -68,7 +65,6 @@ const waiveHoldCooldown = ({ activeCombatant: combatant, kitEffectState, party }
   const { skillCooldownSeconds } = getPartyMember(party, combatant.characterId);
   changeKitSkillCooldown(party, combatant.characterId, -skillCooldownSeconds);
 };
-
 // Chevreuse's behaviour: an Overloaded reaction sets the Overcharged Ball going, and the hold casts the ball in place
 // Of Its own shot while it is going, spending it. Constellation 4 is built: Ring of Bursting Grenades sets a status
 // That the Next two holds spend, and a hold it lets through starts with no cooldown. Constellation 1 needs the

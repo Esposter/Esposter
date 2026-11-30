@@ -7,6 +7,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { castKitField } from "#src/services/kit/effects/castKitField";
+import { checkHasKitField } from "#src/services/kit/effects/checkHasKitField";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { drainKitNightsoulPoints } from "#src/services/kit/effects/drainKitNightsoulPoints";
@@ -17,14 +18,12 @@ import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 
 export const CITLALI_CHARACTER_ID = 10_000_107;
-
 // Her Nightsoul points hold 100 at most. Her burst gives 24, and her skill's press enters the Blessing for 20 seconds
 // With its points plus 24, as gcsim (MIT) citlali/burst.go and skill.go do
 const NIGHTSOUL_MAXIMUM = 100;
 const NIGHTSOUL_BURST_POINTS = 24;
 const NIGHTSOUL_SKILL_POINTS = 24;
 const NIGHTSOUL_BLESSING_SECONDS = 20;
-
 // The Opal Fire takes effect in the Blessing at 50 points or more and drains 0.8 points every 6 frames, eight a second,
 // Until none is left, as gcsim (MIT) citlali/skill.go tryEnterOpalFireState and nightsoulPointReduceTask do. Itzpapa's
 // Frostfall Storm strikes every 59 frames from when it takes effect, as skill.go's itzpapaInterval and itzpapaHitTask
@@ -34,16 +33,15 @@ const OPAL_FIRE_DRAIN_POINTS = 0.8;
 const OPAL_FIRE_DRAIN_FRAMES = 6;
 const FROSTFALL_STORM_FRAMES = 59;
 const OPAL_FIRE_FIELD_ID = "citlali-opal-fire";
-
 // Constellation 2 gives Citlali 125 Elemental Mastery for good, as gcsim (MIT) citlali/cons.go's c2 gives her own share
 const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_SELF_ELEMENTAL_MASTERY = 125;
-
 // Citlali's behaviour: her skill's press enters the Nightsoul Blessing for 20 seconds with its points plus 24, and her
 // Burst gives 24 points. Built: the Opal Fire, and Itzpapa's Frostfall Storm, which strikes every enemy in its circle
 // Every 59 frames while the Opal Fire is on, its Cryo gauge sharing the Frostfall group's cooldown and its damage
-// Landing on every hit Constellation 2 gives Citlali her own 125 Elemental Mastery. Built: that share alone; the 250 it
-// Gives the active member while the Opal Shield or the Blessing stands waits on the Opal Shield, which is not built.
+// Landing on every hit. Constellation 2 gives Citlali her own 125 Elemental Mastery. Built: that share alone;
+// The 250 it gives the active member while the Opal Shield or the Blessing stands waits on the Opal Shield,
+// Which is not built.
 // Not built: Ascension 1 and 4, constellations 1, 4 and 6, among them Constellation 6, which lets the Opal Fire start
 // Below 50 points and outlast its points, Itzpapa's Opal Shield, and the skulls her burst summons on enemies within 7
 // Metres, which the burst's start cannot place since it reads no enemies but its target. Ascension 4's flat damage on
@@ -52,7 +50,6 @@ const CONSTELLATION_2_SELF_ELEMENTAL_MASTERY = 125;
 export const createCitlaliKitBehaviour = ({ readHit }: KitRecordReader): KitBehaviour => {
   // The Frostfall Storm as its record holds it, the strike every enemy in its circle takes on each storm
   const frostfallStormHit = readHit("frostfallStorm");
-
   // Strikes every living enemy in the Frostfall Storm's circle round the body, the circle gcsim centres on the player
   const strikeFrostfallStorm = (context: KitContext, combatant: Combatant) => {
     const { body, enemyMap } = context;
@@ -60,7 +57,6 @@ export const createCitlaliKitBehaviour = ({ readHit }: KitRecordReader): KitBeha
       if (enemy.health > 0 && checkIsInAttackArea(frostfallStormHit.hitArea, body, enemy))
         queueKitPassiveHit(context, combatant, frostfallStormHit, enemy);
   };
-
   // Puts the Opal Fire on the team's effects once Citlali is in the Blessing with 50 points or more and it is not on
   // Already, as gcsim's tryEnterOpalFireState does. It is a field ticking every frame, so its drain and its storms fall
   // On the frames gcsim queues them on, from the frame it takes effect
@@ -69,12 +65,7 @@ export const createCitlaliKitBehaviour = ({ readHit }: KitRecordReader): KitBeha
     const { characterId } = activeCombatant;
     if (!checkHasKitStatus(kitEffectState.effects, characterId, NIGHTSOUL_BLESSING_STATUS_ID)) return;
     if (countKitResource(kitEffectState.effects, characterId, NIGHTSOUL_POINTS_ID) < OPAL_FIRE_POINTS) return;
-    if (
-      kitEffectState.effects.some(
-        (effect) => effect.kind === "field" && effect.id === OPAL_FIRE_FIELD_ID && effect.characterId === characterId,
-      )
-    )
-      return;
+    if (checkHasKitField(kitEffectState.effects, characterId, OPAL_FIRE_FIELD_ID)) return;
     const opalFire = castKitField(
       kitEffectState,
       characterId,

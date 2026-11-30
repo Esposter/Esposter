@@ -91,7 +91,7 @@ describe(createCitlaliKitBehaviour, () => {
     ]).toStrictEqual([0.434072, 0.388136, 0.537712, 0.992, 0.7296, 5.376, 0.568288, 1.136335, 1.419344]);
   });
 
-  test("the strikes land 10 frames after their hitmarks, at 16, 16 and 36", () => {
+  test("the normal attacks hit at 26, 26 and 46 frames, in animations of 38, 39 and 52 frames", () => {
     expect.hasAssertions();
     expect(CITLALI_KIT.normalAttacks.map(({ hits }) => Math.round(takeOne(hits).hitmarkSeconds * 60))).toStrictEqual([
       26, 26, 46,
