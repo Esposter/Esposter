@@ -38,7 +38,7 @@ export const kitsCommand: SubCommandsDef[string] = defineCommand({
     name: "kits",
   },
   run: async ({ args }) => {
-    const characterIds = args.only ? parseNumbers(args.only, "only") : undefined;
+    const characterIds = args.only === undefined ? undefined : parseNumbers(args.only, "only");
     if (args.compare) {
       const inputs = await readKitInputs({
         characterIds,
