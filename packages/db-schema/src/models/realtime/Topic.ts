@@ -5,13 +5,13 @@ import {
   MAX_TABLE_COLUMNS,
   TOPIC_ID_MAX_LENGTH,
 } from "#src/services/realtime/constants";
+import { createUniquePrimitiveArraySchema } from "@esposter/shared";
 import { z } from "zod";
 
 // A blob a storage bucket holds, named `<bucket binding>:<key>` (the live queries design). A listing names the
 // Directory its prefix lies in, so a write beneath that directory matches it exactly. The bucket's root is the empty
 // Key, which every listing lies in, so a write publishes it and the schema accepts it
 export type BlobTopic = `${string}:${string}`;
-
 // A topic with the columns of its rows that a watch reads or a publish changes. A watch names the columns its read
 // References in the topic's table, and a publish the columns its write sets (with its `$onUpdate` columns). `undefined`
 // Names every column: a kind or a blob topic has no columns to name, and a row-set change (an insert or a delete)
@@ -20,13 +20,11 @@ export interface ColumnTopic {
   columns?: string[] | undefined;
   topic: Topic;
 }
-
 // A table's scope topic (the live queries design): `<table>:*` for every row of the table, or
 // `<table>:<column>=<value>` for the rows a scope value names. A secret's value is its digest, so the topic never
 // Carries the credential itself. A column is never part of the name: the columns a watch reads or a publish changes are
 // A `ColumnTopic`'s metadata
 export type ScopeTopic = `${string}:*` | `${string}:${string}=${string}`;
-
 // A piece of state a query reads and a mutation changes, named `<kind>:<id>` (the live queries design), by a scope
 // Topic the reads and writes of a table infer, or by a blob topic. A watch frame and the invalidation that answers it
 // Carry the name alone, never data, so a reader refetches through its own query
@@ -47,6 +45,8 @@ const blobTopicSchema = z
 
 export const topicSchema = z.union([kindTopicSchema, scopeTopicSchema, blobTopicSchema]) satisfies z.ZodType<Topic>;
 export const columnTopicSchema = z.object({
-  columns: z.array(z.string().min(1).max(TOPIC_ID_MAX_LENGTH)).max(MAX_TABLE_COLUMNS).optional(),
+  columns: createUniquePrimitiveArraySchema(z.string().min(1).max(TOPIC_ID_MAX_LENGTH))
+    .max(MAX_TABLE_COLUMNS)
+    .optional(),
   topic: topicSchema,
 }) satisfies z.ZodType<ColumnTopic>;

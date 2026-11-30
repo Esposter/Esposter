@@ -701,7 +701,7 @@ describe(CallObject, () => {
     ]);
     expect(readFrames(userSocket)).toStrictEqual([
       {
-        data: { authToken: "rtk-rejoined-token", callSessionId, canPublishMicrophone: true, type: "rejoin" },
+        data: { authToken: "rtk-rejoined-token", callSessionId, hasPublishMicrophone: true, type: "rejoin" },
         type: "joinCall",
       },
     ]);

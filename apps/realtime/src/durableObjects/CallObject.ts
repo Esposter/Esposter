@@ -708,7 +708,7 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
               data: {
                 authToken: addedParticipant.token,
                 callSessionId,
-                canPublishMicrophone: publishSources.includes(PublishSourceEnum.Microphone),
+                hasPublishMicrophone: publishSources.includes(PublishSourceEnum.Microphone),
                 type: "rejoin",
               },
               type: "joinCall",

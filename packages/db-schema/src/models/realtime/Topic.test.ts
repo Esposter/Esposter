@@ -1,6 +1,8 @@
 import { topicSchema } from "#src/models/realtime/Topic";
 import { StorageBucket } from "#src/models/storage/StorageBucket";
+import { usersToRoomsInMessage } from "#src/schema/message/usersToRoomsInMessage";
 import { getStorageBucketBindingName } from "#src/services/storage/getStorageBucketBindingName";
+import { getTableName } from "drizzle-orm";
 import { describe, expect, test } from "vitest";
 
 describe("topicSchema", () => {
@@ -16,8 +18,9 @@ describe("topicSchema", () => {
   test("a scope topic names a table's rows, and a column is not part of its name", () => {
     expect.hasAssertions();
 
-    expect(topicSchema.safeParse("message_usersToRooms:*").success).toBe(true);
-    expect(topicSchema.safeParse("message_usersToRooms:roomId= ").success).toBe(true);
-    expect(topicSchema.safeParse("message_usersToRooms.isHidden:*").success).toBe(false);
+    const tableName = getTableName(usersToRoomsInMessage);
+    expect(topicSchema.safeParse(`${tableName}:*`).success).toBe(true);
+    expect(topicSchema.safeParse(`${tableName}:roomId= `).success).toBe(true);
+    expect(topicSchema.safeParse(`${tableName}.isHidden:*`).success).toBe(false);
   });
 });

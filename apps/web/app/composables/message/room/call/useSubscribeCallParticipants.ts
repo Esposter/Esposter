@@ -21,7 +21,7 @@ export const useSubscribeCallParticipants = () => {
   return async (callSessionId: string) => {
     const unregisters = [
       onCallEvent("joinCall", (data) => {
-        if (data.type === "rejoin") rejoin(data.authToken, data.canPublishMicrophone);
+        if (data.type === "rejoin") rejoin(data.authToken, data.hasPublishMicrophone);
         else storeJoinedCallParticipant(callSessionId, data.participant);
       }),
       onCallEvent("leaveCall", ({ participant }) => {

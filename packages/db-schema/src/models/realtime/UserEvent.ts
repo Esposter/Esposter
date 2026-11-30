@@ -52,7 +52,7 @@ const memberRowEventSchema = selectUserToRoomInMessageSchema.pick({
 });
 // A member as the room's list shows one: the person and the membership row they joined with
 const joinRoomEventSchema = z.object({
-  data: memberRowEventSchema.extend({ user: publicUserSchema }),
+  data: z.object({ ...memberRowEventSchema.shape, user: publicUserSchema }),
   type: z.literal(RealtimeEventType.JoinRoom),
 });
 const leaveRoomEventSchema = z.object({ data: memberRowEventSchema, type: z.literal(RealtimeEventType.LeaveRoom) });

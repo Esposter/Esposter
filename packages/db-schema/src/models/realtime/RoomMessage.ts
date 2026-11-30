@@ -3,6 +3,7 @@ import type { LinkPreviewResponse } from "#src/models/message/linkPreview/LinkPr
 import { MessageType } from "#src/models/message/MessageType";
 import { fileEntitySchema } from "#src/models/streams/FileEntity";
 import { messagesInRoom } from "#src/objects/room/schema";
+import { createUniqueArraySchema } from "@esposter/shared";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { z } from "zod";
 
@@ -12,7 +13,7 @@ import { z } from "zod";
 export const roomMessageSchema = createSelectSchema(messagesInRoom, {
   createdAt: () => z.coerce.date(),
   deletedAt: () => z.coerce.date(),
-  files: () => z.array(fileEntitySchema),
+  files: () => createUniqueArraySchema(fileEntitySchema, "id"),
   id: (schema) => schema.positive(),
   linkPreviewResponse: () => z.custom<LinkPreviewResponse>(),
   mentions: () => z.array(z.string()),

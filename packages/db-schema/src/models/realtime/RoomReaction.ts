@@ -1,5 +1,6 @@
 import { emojiTagSchema } from "#src/models/message/emoji/EmojiTag";
 import { messageEmojisInRoom } from "#src/objects/room/schema";
+import { createUniquePrimitiveArraySchema } from "@esposter/shared";
 import { createSelectSchema } from "drizzle-orm/zod";
 import { z } from "zod";
 
@@ -7,6 +8,6 @@ import { z } from "zod";
 export const roomReactionSchema = createSelectSchema(messageEmojisInRoom, {
   emojiTag: () => emojiTagSchema,
   messageId: (schema) => schema.positive(),
-  userIds: () => z.array(z.string()),
+  userIds: () => createUniquePrimitiveArraySchema(z.string()),
 });
 export type RoomReaction = z.infer<typeof roomReactionSchema>;

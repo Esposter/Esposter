@@ -15,8 +15,8 @@ import type { FileEntity } from "#src/models/streams/FileEntity";
 import type { UserStatusInMessage } from "#src/schema/message/userStatusesInMessage";
 
 // The RPC surface of a RoomObject, the one contract its class in the realtime Worker and the web Worker's stubs share.
-// Every method trusts the actor it names: the caller authorises against D1 first. Reads return live rows only, so a
-// Deleted message is never read, and a write that names a message that is not there returns null rather than throwing
+// Reads return live rows only, so a Deleted message is never read, and a write that names a message that is not there
+// Answers nothing rather than throwing
 export interface RoomObjectRpc {
   // Adds the actor to the emoji's reactors on the message, creating the reaction if it is new
   addReaction: (input: { emojiTag: string; messageId: number }, actor: RoomActor) => null | RoomReaction;
