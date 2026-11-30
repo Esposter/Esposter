@@ -93,66 +93,66 @@ The critique is pure, so it has no retry. A survey lookup that fails leaves its 
 
 ## Key files
 
-| File                                                                            | Role                                                                                                              |
-| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `apps/web/shared/services/pageBuilder/critique/critiqueWebpage.ts`              | the critique: one pure function over a webpage document, from the page's own colours down through its nodes       |
-| `apps/web/shared/services/pageBuilder/critique/critiqueWebpageNodes.ts`         | the walk: each node's own checks, then its children's, through the children port                                  |
-| `apps/web/shared/services/pageBuilder/critique/checkTextContrast.ts`            | the contrast check: a text below the threshold, or one whose colours cannot be read                               |
-| `apps/web/shared/services/pageBuilder/critique/checkFixedWidth.ts`              | the fixed-width check at the phone width                                                                          |
-| `apps/web/shared/services/pageBuilder/critique/checkSurveyInvite.ts`            | the survey invite check, over the publish state a lookup answers                                                  |
-| `apps/web/shared/services/pageBuilder/critique/checkHasSurveyInvite.ts`         | the gate that asks whether a page holds an invite, so a survey lookup runs only for one                           |
-| `apps/web/shared/services/pageBuilder/critique/getEffectiveColors.ts`           | each node's background and text colour at the desktop breakpoint, inherited from its ancestors where it sets none |
-| `apps/web/shared/services/pageBuilder/critique/getEffectiveColor.ts`            | one colour: the node's own, read through the caller's reader, or else the one it inherits                         |
-| `apps/web/shared/services/pageBuilder/critique/getContrastRatio.ts`             | the WCAG contrast ratio of two colours, rounded to the fixed scale                                                |
-| `apps/web/shared/services/pageBuilder/critique/getRelativeLuminance.ts`         | the WCAG relative luminance of a colour                                                                           |
-| `apps/web/shared/services/pageBuilder/critique/getLinearChannel.ts`             | one sRGB channel on the linear scale its luminance is weighted on                                                 |
-| `apps/web/shared/services/pageBuilder/critique/getLengthInPixels.ts`            | a fixed width read in pixels, from px, rem and vw, or nothing for a length it cannot read                         |
-| `apps/web/shared/services/pageBuilder/critique/getNodeStyle.ts`                 | the style a node sets, or nothing for a node whose type holds none                                                |
-| `apps/web/shared/services/pageBuilder/critique/constants.ts`                    | the contrast threshold, the luminance weights, the page's default colours and the length units                    |
-| `apps/web/shared/services/pageBuilder/critique/critiqueWebpage.bench.ts`        | the bench of the critique's compute at the node limit                                                             |
-| `apps/web/shared/models/pageBuilder/CritiqueFinding.ts`                         | the findings the critique reports, one variant per kind                                                           |
-| `apps/web/shared/models/pageBuilder/CritiqueFindingKind.ts`                     | the kinds of finding: a failure, or a check that could not run                                                    |
-| `apps/web/shared/models/pageBuilder/CritiqueSources.ts`                         | what the critique reads from its caller: a colour reader and a survey lookup                                      |
-| `apps/web/shared/models/pageBuilder/EffectiveColors.ts`                         | the colours a node is drawn in, each absent where none could be read                                              |
-| `apps/web/shared/models/shared/SrgbColor.ts`                                    | a colour as its sRGB channels                                                                                     |
-| `apps/web/shared/models/pageBuilder/SurveyPublishState.ts`                      | a survey's publish state as a lookup answers it                                                                   |
-| `apps/web/shared/models/pageBuilder/WebpageDocument.ts`                         | the document the critique walks                                                                                   |
-| `apps/web/shared/models/pageBuilder/NodeStyle.ts`                               | the per-breakpoint, per-state style a node carries                                                                |
-| `apps/web/shared/models/pageBuilder/StyleBreakpoint.ts`                         | the breakpoints a node's style is set at                                                                          |
-| `apps/web/shared/models/pageBuilder/PageBuilderDevice.ts`                       | the device widths, whose narrowest bounds the fixed-width check                                                   |
-| `apps/web/shared/models/pageBuilder/SurveyInviteNode.ts`                        | the survey invite node whose survey the lookup checks                                                             |
-| `apps/web/shared/models/pageBuilder/WebpageRootProps.ts`                        | the page's language and tokens, whose tokens the critique does not resolve                                        |
-| `apps/web/shared/services/pageBuilder/webpageNodeChildren.ts`                   | the children port the walk goes through                                                                           |
-| `apps/web/shared/services/pageBuilder/getPresentDefinitions.ts`                 | the existing document walk the invite gate reuses                                                                 |
-| `apps/web/shared/services/pageBuilder/getNodeStyleCss.ts`                       | how a node's style becomes CSS, its breakpoints' media queries in the order the cascade applies them              |
-| `apps/web/shared/services/pageBuilder/constants.ts`                             | the device widths, the breakpoint order and the node limit the critique's compute is bounded by                   |
-| `apps/web/server/services/resource/ResourceCritiqueMap.ts`                      | the critique of each type that has one, keyed by resource type                                                    |
-| `apps/web/shared/models/resource/ReadCritiqueResult.ts`                         | the read tool's answer: the findings and the content version they were read at                                    |
-| `apps/web/server/trpc/routers/resource.ts`                                      | the generic resource router, which holds the read tool                                                            |
-| `apps/web/server/services/resource/readCritiqueSources.ts`                      | the server's sources: survey publish state for a page holding an invite, and no colour                            |
-| `apps/web/server/services/resource/readStoredResourceContent.ts`                | the saved content the read tool answers from                                                                      |
-| `apps/web/server/services/mcp/getMcpTools.ts`                                   | turns each procedure whose meta opts into MCP into a tool, so the read tool is listed under the Resources scope   |
-| `apps/web/app/composables/pageBuilder/usePageBuilderCritique.ts`                | the editor's critique: the open document's rows, with a survey lookup filled from the owner's published surveys   |
-| `apps/web/shared/services/pageBuilder/email/critique/critiqueEmail.ts`          | the email critique's entry: the body's background, then each node's checks and the headings in document order     |
-| `apps/web/shared/services/pageBuilder/email/critique/critiqueEmailNodes.ts`     | the email walk, which carries each node's background down its containers                                          |
-| `apps/web/shared/services/pageBuilder/email/critique/checkEmailLink.ts`         | a button or navbar link with no address or no text                                                                |
-| `apps/web/shared/services/pageBuilder/email/critique/readEmailHeadings.ts`      | the headings of each text block's rich text, in document order, and whether each holds any text                   |
-| `apps/web/shared/services/pageBuilder/email/critique/checkEmailHeadings.ts`     | the empty and the skipped-level headings, from the headings in document order                                     |
-| `apps/web/shared/services/pageBuilder/email/critique/checkEmailTextContrast.ts` | the contrast of a text against its background, read through the email's colour rules                              |
-| `apps/web/shared/services/pageBuilder/email/critique/getEmailTextColor.ts`      | a text's colour: its own, else black, and unchecked where a head default sets it                                  |
-| `apps/web/shared/services/pageBuilder/critique/checkColorContrast.ts`           | the contrast finding of a text's two colours, shared by the webpage's and the email's text checks                 |
-| `apps/web/shared/models/pageBuilder/EmailCritiqueSources.ts`                    | what the email critique reads from its caller: each colour, since an email has no survey invite                   |
-| `apps/web/app/composables/emailEditor/useEmailCritique.ts`                      | the open email's critique, unsaved edits included, as the findings the problems surface lists                     |
-| `apps/web/app/components/Resource/Email/Editor.vue`                             | the email editor, which lists the critique's findings beside the compile's messages in the bar                    |
-| `packages/mjml-blocks/src/services/constants.ts`                                | the all-types key a head's defaults are read under, which the text colour check looks up                          |
-| `apps/web/app/services/shared/readBrowserColor.ts`                              | a colour read off a probe element the browser computes its value on                                               |
-| `apps/web/app/services/shared/getCanvasSrgbColor.ts`                            | a colour the browser computes outside sRGB, read off a one-pixel canvas                                           |
-| `apps/web/app/services/shared/parseRgbColor.ts`                                 | a computed rgb colour as its channels, or nothing when it is translucent                                          |
-| `apps/web/app/components/Editor/Problems.vue`                                   | the problems surface: each finding as a row naming its node, and choosing a row selects that node                 |
-| `apps/web/app/components/PageBuilder/Bar.vue`                                   | the bar over the canvas, holding the device toggle and the problems surface wired to the node selection           |
-| `apps/web/app/components/PageBuilder/Editor.vue`                                | the page builder's arrangement on the editor shell, whose bar lists the webpage's findings                        |
-| `apps/web/app/store/pageBuilder/document.ts`                                    | the open, unsaved document the panel checks                                                                       |
-| `apps/web/app/store/pageBuilder/canvas.ts`                                      | the selection a finding's row sets                                                                                |
+| File                                                                            | Role                                                                                                                |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `apps/web/shared/services/pageBuilder/critique/critiqueWebpage.ts`              | the critique: one pure function over a webpage document, from the page's own colours down through its nodes         |
+| `apps/web/shared/services/pageBuilder/critique/critiqueWebpageNodes.ts`         | the walk: each node's own checks, then its children's, through the children port                                    |
+| `apps/web/shared/services/pageBuilder/critique/checkTextContrast.ts`            | the contrast check: a text below the threshold, or one whose colours cannot be read                                 |
+| `apps/web/shared/services/pageBuilder/critique/checkFixedWidth.ts`              | the fixed-width check at the phone width                                                                            |
+| `apps/web/shared/services/pageBuilder/critique/checkSurveyInvite.ts`            | the survey invite check, over the publish state a lookup answers                                                    |
+| `apps/web/shared/services/pageBuilder/critique/checkHasSurveyInvite.ts`         | the gate that asks whether a page holds an invite, so a survey lookup runs only for one                             |
+| `apps/web/shared/services/pageBuilder/critique/getEffectiveColors.ts`           | each node's background and text colour at the desktop breakpoint, inherited from its ancestors where it sets none   |
+| `apps/web/shared/services/pageBuilder/critique/getEffectiveColor.ts`            | one colour: the node's own (a blank value sets none), read through the caller's reader, or else the one it inherits |
+| `apps/web/shared/services/pageBuilder/critique/getContrastRatio.ts`             | the WCAG contrast ratio of two colours, rounded to the fixed scale                                                  |
+| `apps/web/shared/services/pageBuilder/critique/getRelativeLuminance.ts`         | the WCAG relative luminance of a colour                                                                             |
+| `apps/web/shared/services/pageBuilder/critique/getLinearChannel.ts`             | one sRGB channel on the linear scale its luminance is weighted on                                                   |
+| `apps/web/shared/services/pageBuilder/critique/getLengthInPixels.ts`            | a fixed width read in pixels, from px, rem and vw, or nothing for a length it cannot read                           |
+| `apps/web/shared/services/pageBuilder/critique/getNodeStyle.ts`                 | the style a node sets, or nothing for a node whose type holds none                                                  |
+| `apps/web/shared/services/pageBuilder/critique/constants.ts`                    | the contrast threshold, the luminance weights, the page's default colours and the length units                      |
+| `apps/web/shared/services/pageBuilder/critique/critiqueWebpage.bench.ts`        | the bench of the critique's compute at the node limit                                                               |
+| `apps/web/shared/models/pageBuilder/CritiqueFinding.ts`                         | the findings the critique reports, one variant per kind                                                             |
+| `apps/web/shared/models/pageBuilder/CritiqueFindingKind.ts`                     | the kinds of finding: a failure, or a check that could not run                                                      |
+| `apps/web/shared/models/pageBuilder/CritiqueSources.ts`                         | what the critique reads from its caller: a colour reader and a survey lookup                                        |
+| `apps/web/shared/models/pageBuilder/EffectiveColors.ts`                         | the colours a node is drawn in, each absent where none could be read                                                |
+| `apps/web/shared/models/shared/SrgbColor.ts`                                    | a colour as its sRGB channels                                                                                       |
+| `apps/web/shared/models/pageBuilder/SurveyPublishState.ts`                      | a survey's publish state as a lookup answers it                                                                     |
+| `apps/web/shared/models/pageBuilder/WebpageDocument.ts`                         | the document the critique walks                                                                                     |
+| `apps/web/shared/models/pageBuilder/NodeStyle.ts`                               | the per-breakpoint, per-state style a node carries                                                                  |
+| `apps/web/shared/models/pageBuilder/StyleBreakpoint.ts`                         | the breakpoints a node's style is set at                                                                            |
+| `apps/web/shared/models/pageBuilder/PageBuilderDevice.ts`                       | the device widths, whose narrowest bounds the fixed-width check                                                     |
+| `apps/web/shared/models/pageBuilder/SurveyInviteNode.ts`                        | the survey invite node whose survey the lookup checks                                                               |
+| `apps/web/shared/models/pageBuilder/WebpageRootProps.ts`                        | the page's language and tokens, whose tokens the critique does not resolve                                          |
+| `apps/web/shared/services/pageBuilder/webpageNodeChildren.ts`                   | the children port the walk goes through                                                                             |
+| `apps/web/shared/services/pageBuilder/getPresentDefinitions.ts`                 | the existing document walk the invite gate reuses                                                                   |
+| `apps/web/shared/services/pageBuilder/getNodeStyleCss.ts`                       | how a node's style becomes CSS, its breakpoints' media queries in the order the cascade applies them                |
+| `apps/web/shared/services/pageBuilder/constants.ts`                             | the device widths, the breakpoint order and the node limit the critique's compute is bounded by                     |
+| `apps/web/server/services/resource/ResourceCritiqueMap.ts`                      | the critique of each type that has one, keyed by resource type                                                      |
+| `apps/web/shared/models/resource/ReadCritiqueResult.ts`                         | the read tool's answer: the findings and the content version they were read at                                      |
+| `apps/web/server/trpc/routers/resource.ts`                                      | the generic resource router, which holds the read tool                                                              |
+| `apps/web/server/services/resource/readCritiqueSources.ts`                      | the server's sources: survey publish state for a page holding an invite, and no colour                              |
+| `apps/web/server/services/resource/readStoredResourceContent.ts`                | the saved content the read tool answers from                                                                        |
+| `apps/web/server/services/mcp/getMcpTools.ts`                                   | turns each procedure whose meta opts into MCP into a tool, so the read tool is listed under the Resources scope     |
+| `apps/web/app/composables/pageBuilder/usePageBuilderCritique.ts`                | the editor's critique: the open document's rows, with a survey lookup filled from the owner's published surveys     |
+| `apps/web/shared/services/pageBuilder/email/critique/critiqueEmail.ts`          | the email critique's entry: the body's background, then each node's checks and the headings in document order       |
+| `apps/web/shared/services/pageBuilder/email/critique/critiqueEmailNodes.ts`     | the email walk, which carries each node's background down its containers                                            |
+| `apps/web/shared/services/pageBuilder/email/critique/checkEmailLink.ts`         | a button or navbar link with no address or no text                                                                  |
+| `apps/web/shared/services/pageBuilder/email/critique/readEmailHeadings.ts`      | the headings of each text block's rich text, in document order, and whether each holds any text                     |
+| `apps/web/shared/services/pageBuilder/email/critique/checkEmailHeadings.ts`     | the empty and the skipped-level headings, from the headings in document order                                       |
+| `apps/web/shared/services/pageBuilder/email/critique/checkEmailTextContrast.ts` | the contrast of a text against its background, read through the email's colour rules                                |
+| `apps/web/shared/services/pageBuilder/email/critique/getEmailTextColor.ts`      | a text's colour: its own, else black, and unchecked where a head default sets it                                    |
+| `apps/web/shared/services/pageBuilder/critique/checkColorContrast.ts`           | the contrast finding of a text's two colours, shared by the webpage's and the email's text checks                   |
+| `apps/web/shared/models/pageBuilder/EmailCritiqueSources.ts`                    | what the email critique reads from its caller: each colour, since an email has no survey invite                     |
+| `apps/web/app/composables/emailEditor/useEmailCritique.ts`                      | the open email's critique, unsaved edits included, as the findings the problems surface lists                       |
+| `apps/web/app/components/Resource/Email/Editor.vue`                             | the email editor, which lists the critique's findings beside the compile's messages in the bar                      |
+| `packages/mjml-blocks/src/services/constants.ts`                                | the all-types key a head's defaults are read under, which the text colour check looks up                            |
+| `apps/web/app/services/shared/readBrowserColor.ts`                              | a colour read off a probe element the browser computes its value on                                                 |
+| `apps/web/app/services/shared/getCanvasSrgbColor.ts`                            | a colour the browser computes outside sRGB, read off a one-pixel canvas                                             |
+| `apps/web/app/services/shared/parseRgbColor.ts`                                 | a computed rgb colour as its channels, or nothing when it is translucent                                            |
+| `apps/web/app/components/Editor/Problems.vue`                                   | the problems surface: each finding as a row naming its node, and choosing a row selects that node                   |
+| `apps/web/app/components/PageBuilder/Bar.vue`                                   | the bar over the canvas, holding the device toggle and the problems surface wired to the node selection             |
+| `apps/web/app/components/PageBuilder/Editor.vue`                                | the page builder's arrangement on the editor shell, whose bar lists the webpage's findings                          |
+| `apps/web/app/store/pageBuilder/document.ts`                                    | the open, unsaved document the panel checks                                                                         |
+| `apps/web/app/store/pageBuilder/canvas.ts`                                      | the selection a finding's row sets                                                                                  |
 
 ## Notes
 
