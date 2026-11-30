@@ -109,7 +109,7 @@ export const emailRegionNameMap: Record<string, string> = {
 };
 export const emailPanelNameMap: Record<string, string> = {
   bar: "Email bar",
-  blocks: "Blocks",
+  [PAGE_BUILDER_PANEL_ID_MAP.Blocks]: PAGE_BUILDER_PANEL_NAME_MAP[PAGE_BUILDER_PANEL_ID_MAP.Blocks],
   content: PAGE_BUILDER_PANEL_NAME_MAP[PAGE_BUILDER_PANEL_ID_MAP.Content],
   [EMAIL_STRUCTURE_PANEL_ID]: "Structure",
   prompt: "Nothing selected",

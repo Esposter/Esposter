@@ -4,14 +4,13 @@ import { EmailValidationLevel } from "#shared/models/pageBuilder/EmailValidation
 import { PageBuilderDevice } from "#shared/models/pageBuilder/PageBuilderDevice";
 import { DEVICE_WIDTH_MAP } from "#shared/services/pageBuilder/constants";
 import { TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
-import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import ResourceEmailEditor from "#src/components/Resource/Email/Editor.vue";
 import UiEmptyState from "#src/components/Ui/EmptyState.vue";
+import { createEmailResourceListItem } from "#src/services/emailEditor/createEmailResourceListItem.test";
 import { TEST_ROOT_TEXT_ID, TEST_SECTION_ID, TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
 import { createEmailButtonSection } from "#src/services/pageBuilder/email/createEmailButtonSection.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
-import { ResourceType } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -22,14 +21,16 @@ import { assert, beforeEach, describe, expect, test } from "vitest";
 describe("resourceEmailEditor", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
-  const createResource = () =>
-    createResourceListItem({ contentVersion: 0, id: resourceId, resourceType: ResourceType.Email });
   const html = "a";
   const message = "b";
 
   beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
-    trpcMsw.resource.readResource.query(() => ({ ...createResource(), favorite: null, publication: null }));
+    trpcMsw.resource.readResource.query(() => ({
+      ...createEmailResourceListItem(resourceId),
+      favorite: null,
+      publication: null,
+    }));
     trpcMsw.email.readResourceContent.query(
       () => new EmailEditor({ content: [], root: { props: { lang: "", title: "" } } }),
     );

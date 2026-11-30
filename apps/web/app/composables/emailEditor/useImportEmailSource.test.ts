@@ -1,14 +1,11 @@
 // @vitest-environment nuxt
-import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
-import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
+import { parseEmail } from "#shared/services/pageBuilder/email/parseEmail.test";
 import { useImportEmailSource } from "#src/composables/emailEditor/useImportEmailSource";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { useAlertStore } from "#src/store/alert";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
-import { MjmlNodeType, parseMjmlDocument } from "mjml-blocks";
+import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -28,20 +25,12 @@ describe(useImportEmailSource, () => {
     "<mjml><mj-body><mj-section><mj-column><mj-button></mj-button></mj-column></mj-section></mj-body></mjml>";
   const TEST_INCLUDE_SOURCE = '<mjml><mj-head><mj-include path="a"></mj-include></mj-head><mj-body></mj-body></mjml>';
   const setupEmail = () => {
-    const result = parseMjmlDocument(
-      TEST_EXISTING_SOURCE,
-      emailRegistry,
-      emailSchemas.bodyChildrenSchema,
-      noteRichText,
-      MAX_EMAIL_NODES,
-    );
-    if (!result.success) throw new Error("the test email should parse");
-
+    const existingDocument = parseEmail(TEST_EXISTING_SOURCE);
     const resourceId = v7();
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
     const { setEmailDocument } = pageBuilderDocumentStore;
-    setEmailDocument(resourceId, emailKind, result.data);
-    return { existingDocument: result.data, resourceId };
+    setEmailDocument(resourceId, emailKind, existingDocument);
+    return { existingDocument, resourceId };
   };
 
   test("importing MJML replaces the email", () => {

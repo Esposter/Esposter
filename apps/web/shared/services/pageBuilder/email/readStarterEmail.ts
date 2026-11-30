@@ -1,21 +1,11 @@
-import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
-import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
+import { parseEmailSource } from "#shared/services/pageBuilder/email/parseEmailSource";
 import { STARTER_EMAIL_SOURCE } from "#shared/services/pageBuilder/email/starterEmailSource";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { parseMjmlDocument } from "mjml-blocks";
 
 // The document a new email is written from, read back from the MJML it is written in. The starter is ours, so a failure
 // To read it is a broken build, which the starter's own test catches before it ships
 export const readStarterEmail = () => {
-  const result = parseMjmlDocument(
-    STARTER_EMAIL_SOURCE,
-    emailRegistry,
-    emailSchemas.bodyChildrenSchema,
-    noteRichText,
-    MAX_EMAIL_NODES,
-  );
+  const result = parseEmailSource(STARTER_EMAIL_SOURCE);
   if (!result.success)
     throw new InvalidOperationError(
       Operation.Read,

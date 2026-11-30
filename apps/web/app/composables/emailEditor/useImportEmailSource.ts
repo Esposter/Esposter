@@ -1,20 +1,13 @@
 import type { z } from "zod";
 
-import { MAX_EMAIL_NODES } from "#shared/services/pageBuilder/email/constants";
-import { emailRegistry } from "#shared/services/pageBuilder/email/emailRegistry";
-import { emailSchemas } from "#shared/services/pageBuilder/email/emailSchemas";
-import { noteRichText } from "#shared/services/pageBuilder/email/noteRichText";
+import { parseEmailSource } from "#shared/services/pageBuilder/email/parseEmailSource";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useAlertStore } from "#src/store/alert";
 import { usePageBuilderHistoryStore } from "#src/store/pageBuilder/history";
 import { getResult, JsonPatchOperationType } from "@esposter/shared";
-import { parseMjmlDocument } from "mjml-blocks";
 
-// The one reading of a source by the email's types, so the field's check and the import take the same source
-const readEmailSource = (source: string) =>
-  getResult(() =>
-    parseMjmlDocument(source, emailRegistry, emailSchemas.bodyChildrenSchema, noteRichText, MAX_EMAIL_NODES),
-  );
+// A reading that throws is refused as well, so the field and the import answer it the same way
+const readEmailSource = (source: string) => getResult(() => parseEmailSource(source));
 
 // A refusal names the tag, attribute or value it is about, and one repeated across nodes is named once
 const getRefusalMessage = (error: z.ZodError) =>
