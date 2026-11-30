@@ -1,9 +1,12 @@
+import type { Artifact } from "#src/models/artifact/Artifact";
 import type { CookingRecipe } from "#src/models/cooking/CookingRecipe";
 import type { CraftingRecipe } from "#src/models/crafting/CraftingRecipe";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
 import type { HomeBlueprint } from "#src/models/home/HomeBlueprint";
 import type { HomeProgress } from "#src/models/home/HomeProgress";
 
+import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
+import { Attribute } from "#src/models/character/Attribute";
 import { CookingFoodType } from "#src/models/cooking/CookingFoodType";
 import { CookingQuality } from "#src/models/cooking/CookingQuality";
 import { CraftingRecipeKind } from "#src/models/crafting/CraftingRecipeKind";
@@ -82,6 +85,18 @@ export const HOME_PROGRESS: HomeProgress = {
   realmCurrency: 0,
   realmCurrencyAccruedAt: EPOCH,
   trustExp: 0,
+};
+// A rolled artifact as the bag holds it, the one the suites that take an artifact in or drop one share
+export const ROLLED_ARTIFACT: Artifact = {
+  experience: 0,
+  isLocked: false,
+  itemId: 101,
+  level: 0,
+  mainAffix: Attribute.Health,
+  minorAffixes: [{ attribute: Attribute.Attack, value: 10 }],
+  rarity: 1,
+  setId: 90_001,
+  slot: ArtifactSlot.FlowerOfLife,
 };
 
 describe.todo("constants");

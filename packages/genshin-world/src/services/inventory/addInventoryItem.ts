@@ -10,7 +10,7 @@ import {
   WEAPON_START_LEVEL,
   WEAPON_START_REFINEMENT,
 } from "#src/services/inventory/constants";
-import { countCategoryPieces } from "#src/services/inventory/countCategoryPieces";
+import { getTabRoom } from "#src/services/inventory/getTabRoom";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 
@@ -34,10 +34,7 @@ export const addInventoryItem = (
   const { items, nextId } = inventory;
   const { category } = definition;
   const categoryRoom = category === undefined ? undefined : itemRooms[category];
-  const tabRoom =
-    category === undefined || categoryRoom === undefined
-      ? Infinity
-      : categoryRoom - countCategoryPieces(items, category);
+  const tabRoom = category === undefined ? Infinity : getTabRoom(items, category, itemRooms);
   if (definition.category === ItemCategory.Weapon) {
     const addedCount = Math.max(Math.min(quantity, tabRoom), 0);
     const addedItems = Array.from({ length: addedCount }, (_value, index) => ({

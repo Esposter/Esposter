@@ -2,9 +2,8 @@ import type { Artifact } from "#src/models/artifact/Artifact";
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
-import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
-import { Attribute } from "#src/models/character/Attribute";
 import { addInventoryArtifact } from "#src/services/inventory/addInventoryArtifact";
+import { ROLLED_ARTIFACT } from "#src/services/inventory/constants.test";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
@@ -18,17 +17,7 @@ describe(addInventoryArtifact, () => {
     rarity: 1,
     stackLimit: 1,
   };
-  const artifact: Artifact = {
-    experience: 0,
-    isLocked: false,
-    itemId: 101,
-    level: 0,
-    mainAffix: Attribute.Health,
-    minorAffixes: [{ attribute: Attribute.Attack, value: 10 }],
-    rarity: 1,
-    setId: 90_001,
-    slot: ArtifactSlot.FlowerOfLife,
-  };
+  const artifact = ROLLED_ARTIFACT;
 
   const emptyInventory: Inventory = { items: [], nextId: 0, quickSwapItemIds: [] };
 

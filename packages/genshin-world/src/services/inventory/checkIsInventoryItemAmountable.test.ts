@@ -4,11 +4,11 @@ import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import { Attribute } from "#src/models/character/Attribute";
 import { DishTarget } from "#src/models/cooking/DishTarget";
 import { checkIsInventoryItemAmountable } from "#src/services/inventory/checkIsInventoryItemAmountable";
+import { DISH_ID } from "#src/services/inventory/constants.test";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsInventoryItemAmountable, () => {
-  const DISH_ID = 108_011;
   const healDishUse: DishUse = { heal: { flat: 0, healthShare: 0 }, target: DishTarget.Selected };
   const food: InventoryItem = {
     definition: { category: ItemCategory.Food, id: DISH_ID, name: "", rank: 0, rarity: 0, stackLimit: 99 },

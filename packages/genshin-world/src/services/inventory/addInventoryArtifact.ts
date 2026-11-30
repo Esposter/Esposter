@@ -4,7 +4,7 @@ import type { InventoryAddition } from "#src/models/inventory/InventoryAddition"
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
-import { countCategoryPieces } from "#src/services/inventory/countCategoryPieces";
+import { getTabRoom } from "#src/services/inventory/getTabRoom";
 import { ItemCategory } from "genshin-interface";
 
 // The bag after taking in one artifact as it was rolled, as the game takes a drop: an entry of its own holding the
@@ -17,9 +17,7 @@ export const addInventoryArtifact = (
   itemRooms: ItemCategoryRoomMap,
 ): InventoryAddition => {
   const { items, nextId } = inventory;
-  const categoryRoom = itemRooms[ItemCategory.Artifact];
-  const tabRoom =
-    categoryRoom === undefined ? Infinity : categoryRoom - countCategoryPieces(items, ItemCategory.Artifact);
+  const tabRoom = getTabRoom(items, ItemCategory.Artifact, itemRooms);
   if (tabRoom < 1) return { inventory, overflow: 1 };
   return {
     inventory: {

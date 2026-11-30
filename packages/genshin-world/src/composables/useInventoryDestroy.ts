@@ -10,10 +10,10 @@ import type { ComputedRef, MaybeRefOrGetter, Ref } from "vue";
 import { checkIsInventoryItemDestroyable } from "#src/services/inventory/checkIsInventoryItemDestroyable";
 import { CurrencyGameTextKeyMap } from "#src/services/inventory/CurrencyGameTextKeyMap";
 import { destroyInventoryItems } from "#src/services/inventory/destroyInventoryItems";
-import { DestroyQuickSelectGameTextKeyMap } from "#src/services/inventory/DestroyQuickSelectGameTextKeyMap";
 import { getDestroyReturns } from "#src/services/inventory/getDestroyReturns";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { getWalletCurrency } from "#src/services/inventory/getWalletCurrency";
+import { ItemCategoryDestroyQuickSelectMap } from "#src/services/inventory/ItemCategoryDestroyQuickSelectMap";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 import { computed, ref, toValue } from "vue";
 
@@ -78,7 +78,7 @@ export const useInventoryDestroy = ({
     }),
   );
   const quickSelects = computed(() =>
-    (DestroyQuickSelectGameTextKeyMap[category.value] ?? []).map(({ gameTextKey, rarity }) => ({
+    (ItemCategoryDestroyQuickSelectMap[category.value] ?? []).map(({ gameTextKey, rarity }) => ({
       label: toValue(gameText)[gameTextKey],
       rarity,
     })),

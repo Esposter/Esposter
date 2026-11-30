@@ -1,11 +1,9 @@
-import type { Artifact } from "#src/models/artifact/Artifact";
 import type { ReliquaryPieceEntry } from "#src/models/reliquary/ReliquaryPieceEntry";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
 
 import { englishNameText } from "#parity/englishNameText";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
-import { Attribute } from "#src/models/character/Attribute";
 import { Currency } from "#src/models/inventory/Currency";
 import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -21,6 +19,7 @@ import {
   WEAPON_START_LEVEL,
   WEAPON_START_REFINEMENT,
 } from "#src/services/inventory/constants";
+import { ROLLED_ARTIFACT } from "#src/services/inventory/constants.test";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { itemRooms } from "#src/store/itemRooms.fixture";
@@ -120,21 +119,9 @@ describe(pickUpDroppedItem, () => {
       startingMinorCount: 1,
     };
     const reliquaryPieceEntryMap = new Map([[pieceId, piece]]);
-    const artifact: Artifact = {
-      experience: 0,
-      isLocked: false,
-      itemId: 101,
-      level: 0,
-      mainAffix: Attribute.Health,
-      minorAffixes: [{ attribute: Attribute.Attack, value: 10 }],
-      rarity: 1,
-      setId: 90_001,
-      slot: ArtifactSlot.FlowerOfLife,
-    };
-
     expect(
       pickUpDroppedItem(
-        { artifact, count: 1, itemId: pieceId },
+        { artifact: ROLLED_ARTIFACT, count: 1, itemId: pieceId },
         EMPTY_INVENTORY,
         EMPTY_WALLET,
         names,
@@ -146,7 +133,7 @@ describe(pickUpDroppedItem, () => {
       inventory: {
         items: [
           {
-            artifact,
+            artifact: ROLLED_ARTIFACT,
             definition: {
               category: ItemCategory.Artifact,
               id: pieceId,
