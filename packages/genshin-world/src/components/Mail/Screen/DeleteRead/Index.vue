@@ -19,8 +19,8 @@ const isConfirming = ref(false);
 </script>
 
 <template>
-  <!-- The Delete Read pill and the dialog its press asks first, which sits over the screen and emits the delete once the
-    player confirms. The pill is disabled while no read mail is there to delete -->
+  <!-- The Delete Read pill and the dialog its press asks first, which sits over the screen and emits the delete once
+    the player confirms. The pill is disabled while no read mail is there to delete -->
   <ConfirmDialog
     v-if="isConfirming"
     aria-modal="true"

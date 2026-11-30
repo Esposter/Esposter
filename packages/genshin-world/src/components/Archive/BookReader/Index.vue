@@ -18,8 +18,8 @@ const emit = defineEmits<{ close: [] }>();
 
 <template>
   <!-- A volume the Archive's Books section opens: its title across the top and its text on one page, as the game's
-    reader sets it. Provisional: its size, place and colours are an estimate, which the book reader still in the roadmap's References sought list would replace, as the search
-    found none of the English client's reader -->
+    reader sets it. Provisional: its size, place and colours are an estimate, which the book reader still in the
+    roadmap's References sought list would replace, as the search found none of the English client's reader -->
   <GameScreen class="book-reader-screen">
     <ScreenHeader :game-text :title @close="emit('close')" />
     <p class="body">{{ body }}</p>
