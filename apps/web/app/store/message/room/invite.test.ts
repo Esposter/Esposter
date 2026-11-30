@@ -1,7 +1,6 @@
 // @vitest-environment nuxt
-import type { InviteInMessage } from "@esposter/db-schema";
-
 import { setupSession } from "#src/services/auth/setupSession.test";
+import { createInviteRow } from "#src/services/message/room/createInviteRow.test";
 import { getInviteLink } from "#src/services/message/room/invite/getInviteLink";
 import { inviteTable } from "#src/services/message/room/overlay/constants";
 import { createUser } from "#src/services/message/user/createUser.test";
@@ -19,20 +18,7 @@ describe(useInviteStore, () => {
   const creator = createUser({ name: "name" });
   const roomId = v7();
   setupSession(creator.id);
-  const createInviteRow = (overrides: Partial<InviteInMessage>): InviteInMessage => ({
-    createdAt: new Date(0),
-    deletedAt: null,
-    expiresAt: null,
-    id: "a".repeat(SECRET_TOKEN_LENGTH),
-    maxUses: 0,
-    roomId,
-    updatedAt: new Date(0),
-    userId: creator.id,
-    uses: 0,
-    version: 0,
-    ...overrides,
-  });
-  const invite = createInviteRow({});
+  const invite = createInviteRow({ roomId, userId: creator.id });
   const room = { id: roomId, isInvitePaused: false };
 
   // The link is the server's to mint, so it is held once the server issues it, and not before
@@ -65,7 +51,7 @@ describe(useInviteStore, () => {
   test("a create answers the link it replaces as a tombstone, which removes the link held before", async () => {
     expect.hasAssertions();
 
-    const freshInvite = createInviteRow({ id: "b".repeat(SECRET_TOKEN_LENGTH) });
+    const freshInvite = createInviteRow({ id: "b".repeat(SECRET_TOKEN_LENGTH), roomId, userId: creator.id });
     const replacedInvite = { ...invite, deletedAt: new Date(0), version: 1 };
     trpcMsw.invite.createInvite.mutation(() => ({
       invite: { ...freshInvite, user: creator },
@@ -123,8 +109,13 @@ describe(useInviteStore, () => {
   test("mints a fresh link in place of one that has lapsed", async () => {
     expect.hasAssertions();
 
-    const lapsedInvite = createInviteRow({ expiresAt: new Date(0), id: "b".repeat(SECRET_TOKEN_LENGTH) });
-    const freshInvite = createInviteRow({ id: "c".repeat(SECRET_TOKEN_LENGTH) });
+    const lapsedInvite = createInviteRow({
+      expiresAt: new Date(0),
+      id: "b".repeat(SECRET_TOKEN_LENGTH),
+      roomId,
+      userId: creator.id,
+    });
+    const freshInvite = createInviteRow({ id: "c".repeat(SECRET_TOKEN_LENGTH), roomId, userId: creator.id });
     trpcMsw.invite.readMyInvite.query(() => ({ ...lapsedInvite, deletedAt: new Date(0), version: 1 }));
     trpcMsw.invite.createInvite.mutation(() => ({ invite: { ...freshInvite, user: creator }, replacedInvites: [] }));
     const inviteStore = useInviteStore();

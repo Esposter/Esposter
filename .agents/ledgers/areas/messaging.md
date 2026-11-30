@@ -45,7 +45,7 @@
 - `apps/web/app/services/message/message`
 - `apps/web/app/services/message/moderation`, `apps/web/app/services/message/poll`, `apps/web/app/services/message/room/call`, `apps/web/app/services/message/room/invite`, `apps/web/app/services/message/room/list`
 - `apps/web/app/services/message/room/realtime`, `apps/web/app/services/message/room/role`
-- `apps/web/app/services/message/room` — `WebhookDialogActionMetaMap.ts`, `createRoom.test.ts`, `createUserToRoom.test.ts`, `createWebhook.test.ts`, `getDirectMessageName.test.ts`, `getDirectMessageName.ts`, setCurrentRoomId.test.ts, `setRoomUsers.ts`
+- `apps/web/app/services/message/room` — `WebhookDialogActionMetaMap.ts`, `createInviteRow.test.ts`, `createRoom.test.ts`, `createUserToRoom.test.ts`, `createWebhook.test.ts`, `getDirectMessageName.test.ts`, `getDirectMessageName.ts`, `setRoomUsers.ts`
 - `apps/web/app/services/message/room` — `checkIsRoomOwnerOf.ts`, `compareLastMessageAtDescending.ts`, `createRoomRole.test.ts`, `getMemberTopPosition.ts`
 - `apps/web/app/services/message` — `roomCategory`, `settings`, `shared`, `slashCommands`
 - `apps/web/app/services/message/user`

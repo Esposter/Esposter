@@ -63,16 +63,27 @@ describe("messageModelMemberActionDialogDisplayName", () => {
   };
 
   // The member is the target, not the actor, so the write carries their id beside the name typed for them
-  test("saves the typed name against the member the dialog was opened on", async () => {
+  test.each([
+    {
+      expected: expectedUpdate,
+      title: "saves the typed name against the member the dialog was opened on",
+      typed: newDisplayName,
+    },
+    {
+      expected: { displayName: "", roomId, targetUserId: user.id },
+      title: "clears the member's display name on an empty save",
+      typed: "",
+    },
+  ])("$title", async ({ expected, typed }) => {
     expect.hasAssertions();
 
     const { updateUserToRoom, written } = setupUpdate();
     const component = await mountDialog();
-    await component.get("input").setValue(newDisplayName);
+    await component.get("input").setValue(typed);
     await component.get("input").trigger("keydown", { key: "Enter" });
     await written;
 
-    expect(updateUserToRoom).toHaveBeenCalledExactlyOnceWith(expectedUpdate);
+    expect(updateUserToRoom).toHaveBeenCalledExactlyOnceWith(expected);
   });
 
   test("saves the typed name from the footer's Save", async () => {
@@ -85,18 +96,6 @@ describe("messageModelMemberActionDialogDisplayName", () => {
     await written;
 
     expect(updateUserToRoom).toHaveBeenCalledExactlyOnceWith(expectedUpdate);
-  });
-
-  test("clears the member's display name on an empty save", async () => {
-    expect.hasAssertions();
-
-    const { updateUserToRoom, written } = setupUpdate();
-    const component = await mountDialog();
-    await component.get("input").setValue("");
-    await component.get("input").trigger("keydown", { key: "Enter" });
-    await written;
-
-    expect(updateUserToRoom).toHaveBeenCalledExactlyOnceWith({ displayName: "", roomId, targetUserId: user.id });
   });
 
   // Blur and Save both save, so a save of the name as it stands must write nothing, or the account name shown on the
