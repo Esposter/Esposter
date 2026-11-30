@@ -1,8 +1,9 @@
 import type { FileEntry } from "#src/models/fleet/data/FileEntry";
 
+import { checkIsRecord } from "@esposter/shared";
+
 export const checkIsFileEntry = (value: unknown): value is FileEntry =>
-  typeof value === "object" &&
-  value !== null &&
+  checkIsRecord(value) &&
   "name" in value &&
   typeof value.name === "string" &&
   "size" in value &&
