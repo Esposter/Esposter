@@ -29,7 +29,7 @@ import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 import { computeEnemyStats } from "#src/services/enemy/computeEnemyStats";
 import { ENEMY_LAUNCHED_STATUS_ID, ENEMY_STAGGER_SECONDS } from "#src/services/enemy/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
+import { createSturdyEnemy, STURDY_HEALTH } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -60,17 +60,11 @@ describe(strikeEnemy, () => {
   const CHARACTER_ID = 1;
   const LEVEL = 90;
   const ATTACK = 100;
-  const STURDY_HEALTH = 1e9;
   const kind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);
   const { defense } = computeEnemyStats(enemyTables.enemyLevelCurves, kind, ENEMY_CAMP_MEMBER.level);
-  const createSturdyEnemy = (): Enemy => ({
-    ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-    health: STURDY_HEALTH,
-    maxHealth: STURDY_HEALTH,
-  });
 
   const createCryoEnemy = (): Enemy => {
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     applyElement(enemy.elementalState, Element.Cryo, 1, { auraDecayRateScale: 1 });
     return enemy;
   };
@@ -148,8 +142,8 @@ describe(strikeEnemy, () => {
         stat: ATTACK,
         talentMultiplier,
       });
-    const boostedEnemy = createSturdyEnemy();
-    const plainEnemy = createSturdyEnemy();
+    const boostedEnemy = createSturdyEnemy(enemyTables);
+    const plainEnemy = createSturdyEnemy(enemyTables);
 
     const boostedCombatant = createCombatantWithCriticalRate();
     const boostedContext = createKitTestContext(boostedCombatant, { enemyTables, random: () => 0 });
@@ -191,8 +185,8 @@ describe(strikeEnemy, () => {
         stat: ATTACK,
         talentMultiplier,
       });
-    const forcedEnemy = createSturdyEnemy();
-    const unforcedEnemy = createSturdyEnemy();
+    const forcedEnemy = createSturdyEnemy(enemyTables);
+    const unforcedEnemy = createSturdyEnemy(enemyTables);
 
     strikeEnemyWith(forcedEnemy, { ...TRAVELER_KIT.plungeCollision, isForcedCritical: true }, combatant);
     strikeEnemyWith(unforcedEnemy, TRAVELER_KIT.plungeCollision, combatant);
@@ -220,7 +214,7 @@ describe(strikeEnemy, () => {
     const strikeDamages = (seed: number): number[] => {
       const random = createSeededRandom(seed);
       return Array.from({ length: STRIKE_COUNT }, () => {
-        const enemy = createSturdyEnemy();
+        const enemy = createSturdyEnemy(enemyTables);
         const context = createKitTestContext(combatant, { enemyTables, random });
         strikeEnemy(enemy, TRAVELER_KIT.plungeCollision, combatant, context);
         return enemy.maxHealth - enemy.health;
@@ -234,7 +228,7 @@ describe(strikeEnemy, () => {
   test("a landed hit shows a spark where it struck", () => {
     expect.hasAssertions();
 
-    const enemy = { ...createSturdyEnemy(), position: { x: 2, z: -3 } };
+    const enemy = { ...createSturdyEnemy(enemyTables), position: { x: 2, z: -3 } };
     const combatant = createCombatant();
     const context = createKitTestContext(combatant, { enemyTables, random: NEVER_CRITICAL });
     strikeEnemy(enemy, TRAVELER_KIT.plungeCollision, combatant, context);
@@ -252,7 +246,7 @@ describe(strikeEnemy, () => {
   test("a landed hit shows its damage as a number", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const combatant = createCombatant();
     const context = createKitTestContext(combatant, { enemyTables, random: NEVER_CRITICAL });
     strikeEnemy(enemy, TRAVELER_KIT.plungeCollision, combatant, context);
@@ -265,7 +259,7 @@ describe(strikeEnemy, () => {
   test("deals a physical hit the damage of the general formula", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const { talentMultiplier } = TRAVELER_KIT.plungeCollision;
     const damage = getDamage({
       attackerLevel: LEVEL,
@@ -285,7 +279,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const ALL_DAMAGE_BONUS = 0.5;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const { talentMultiplier } = TRAVELER_KIT.plungeCollision;
     const damage = getDamage({
       attackerLevel: LEVEL,
@@ -312,7 +306,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const NORMAL_ATTACK_DAMAGE_BONUS = 0.5;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const kitHit = { ...TRAVELER_KIT.plungeCollision, attackTag: AttackTag.NormalAttack };
     const damage = getDamage({
       attackerLevel: LEVEL,
@@ -339,7 +333,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const CHARGED_ATTACK_DAMAGE_BONUS = 0.5;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const kitHit = { ...TRAVELER_KIT.plungeCollision, attackTag: AttackTag.ChargedAttack };
     const damage = getDamage({
       attackerLevel: LEVEL,
@@ -367,8 +361,8 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const kitHit = { ...TRAVELER_KIT.plungeCollision, attackTag: AttackTag.ElementalSkill };
-    const plainEnemy = createSturdyEnemy();
-    const boostedEnemy = createSturdyEnemy();
+    const plainEnemy = createSturdyEnemy(enemyTables);
+    const boostedEnemy = createSturdyEnemy(enemyTables);
     const plainCombatant = {
       ...createCombatant(),
       attributes: computeCharacterAttributes([{ attribute: Attribute.Attack, value: ATTACK }]),
@@ -401,9 +395,9 @@ describe(strikeEnemy, () => {
         { attribute: Attribute.PlungingAttackDamageBonus, value: PLUNGING_ATTACK_DAMAGE_BONUS },
       ]),
     };
-    const plainEnemy = createSturdyEnemy();
-    const plungingEnemy = createSturdyEnemy();
-    const normalEnemy = createSturdyEnemy();
+    const plainEnemy = createSturdyEnemy(enemyTables);
+    const plungingEnemy = createSturdyEnemy(enemyTables);
+    const normalEnemy = createSturdyEnemy(enemyTables);
 
     const plainCombatant = createCombatant();
     strikeEnemyWith(plainEnemy, normalHit, plainCombatant);
@@ -429,7 +423,7 @@ describe(strikeEnemy, () => {
 
     const ALL_DAMAGE_BONUS = 0.5;
     const kitHit = { ...takeOne(TRAVELER_KIT.elementalSkill.hits, 0), element: Element.Hydro };
-    const boostedEnemy = createSturdyEnemy();
+    const boostedEnemy = createSturdyEnemy(enemyTables);
     const boostedCombatant = {
       ...createCombatant(Element.Pyro),
       attributes: computeCharacterAttributes([
@@ -454,7 +448,7 @@ describe(strikeEnemy, () => {
   test("applies the element a hit deals over its character's own", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const kitHit = { ...takeOne(TRAVELER_KIT.elementalSkill.hits, 0), element: Element.Hydro };
     const combatant = createCombatant(Element.Pyro);
     strikeEnemyWith(enemy, kitHit, combatant);
@@ -466,7 +460,7 @@ describe(strikeEnemy, () => {
   test("applies an element on the first hit of its internal cooldown, keyed by attacker and tag", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const combatant = createCombatant(Element.Pyro);
     strikeEnemyWith(enemy, elementlessSkillHit(), combatant);
 
@@ -479,7 +473,7 @@ describe(strikeEnemy, () => {
   test("counts a hit under its tag's own internal cooldown group, which a standard group's reset does not restart", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const kitHit = {
       ...takeOne(TRAVELER_KIT.elementalSkill.hits, 0),
       internalCooldownTag: InternalCooldownTag.FurinaChevalmarin,
@@ -498,7 +492,7 @@ describe(strikeEnemy, () => {
   test("shatters a Freeze with a blunt hit, and deals the Shatter's damage", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     enemy.elementalState.auras.set(AuraType.Freeze, { decayRate: 0, gauge: 1, isImmutable: false });
     const kitHit = takeOne(TRAVELER_KIT.lowPlunge.hits, 0);
     const damage = getDamage({
@@ -520,7 +514,7 @@ describe(strikeEnemy, () => {
   test("amplifies a Hydro hit that Vaporizes a Pyro aura", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const pyroCombatant = createCombatant(Element.Pyro);
     strikeEnemyWith(enemy, takeOne(TRAVELER_KIT.elementalBurst.hits, 0), pyroCombatant);
     const healthBeforeHydro = enemy.health;
@@ -544,7 +538,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const OMEN_DAMAGE_TAKEN_BONUS = 0.42;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     addEnemyStatus(enemy, { damageTakenBonus: OMEN_DAMAGE_TAKEN_BONUS, id: "omen", secondsRemaining: 4 });
     const { talentMultiplier } = TRAVELER_KIT.plungeCollision;
     const damage = getDamage({
@@ -566,7 +560,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const HIT_DAMAGE_BONUS = 0.5845;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const hit: KitHit = { ...TRAVELER_KIT.plungeCollision, damageBonus: HIT_DAMAGE_BONUS };
     const damage = getDamage({
       attackerLevel: LEVEL,
@@ -586,7 +580,7 @@ describe(strikeEnemy, () => {
   test("gives the enemy a hit's status before the hit's damage is taken", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const hit: KitHit = {
       ...TRAVELER_KIT.plungeCollision,
       enemyStatus: () => ({ damageTakenBonus: 0.42, id: "omen", secondsRemaining: 4 }),
@@ -601,7 +595,7 @@ describe(strikeEnemy, () => {
   test("a launching hit that staggers an enemy leaves it launched while the stagger lasts", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const hit: KitHit = { ...TRAVELER_KIT.plungeCollision, isLaunching: true, poiseDamage: STURDY_HEALTH };
     const combatant = createCombatant();
     const context = createKitTestContext(combatant, { enemyTables, random: NEVER_CRITICAL });
@@ -619,7 +613,7 @@ describe(strikeEnemy, () => {
   ])("%s leaves an enemy unlaunched", (_title, launch) => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const combatant = createCombatant();
     const context = createKitTestContext(combatant, { enemyTables, random: NEVER_CRITICAL });
 
@@ -631,7 +625,7 @@ describe(strikeEnemy, () => {
   test("a launching hit that staggers an Air-immune enemy leaves it staggered and unlaunched", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     enemy.traits = { ...enemy.traits, isAirStaggerImmune: true };
     const hit: KitHit = { ...TRAVELER_KIT.plungeCollision, isLaunching: true, poiseDamage: STURDY_HEALTH };
     const combatant = createCombatant();
@@ -646,7 +640,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const ADDITIVE_BASE_DAMAGE_BONUS = 278;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const combatant = createCombatant();
     const hit: KitHit = {
       ...TRAVELER_KIT.plungeCollision,
@@ -672,7 +666,7 @@ describe(strikeEnemy, () => {
     const ELEMENTAL_MASTERY = 400;
     const BASE_DAMAGE_BONUS = 0.07;
     const REACTION_BONUS = 0.18;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const combatant: Combatant = {
       ...createCombatant(),
       attributes: computeCharacterAttributes([
@@ -720,7 +714,7 @@ describe(strikeEnemy, () => {
     const PARTY_CRITICAL_DAMAGE_BONUS = 0.5;
     const ELEVATION_BONUS = 0.15;
     const HIT_CRITICAL_DAMAGE_BONUS = 0.3;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const getPartyReactionBonus = vi.fn<NonNullable<Kit["getPartyReactionBonus"]>>(() => ({
       criticalDamageBonus: PARTY_CRITICAL_DAMAGE_BONUS,
       criticalRateBonus: 1,
@@ -788,7 +782,7 @@ describe(strikeEnemy, () => {
       const ELEMENTAL_MASTERY = 400;
       const BASE_DAMAGE_BONUS = 0.07;
       const REACTION_BONUS = 0.18;
-      const enemy = createSturdyEnemy();
+      const enemy = createSturdyEnemy(enemyTables);
       const combatant: Combatant = {
         ...createCombatant(),
         attributes: computeCharacterAttributes([
@@ -831,7 +825,7 @@ describe(strikeEnemy, () => {
     const PARTY_DAMAGE_BONUS = 0.2;
     const PARTY_CRITICAL_DAMAGE_BONUS = 0.5;
     const ELEVATION_BONUS = 0.15;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const getPartyReactionBonus = vi.fn<NonNullable<Kit["getPartyReactionBonus"]>>(() => ({
       criticalDamageBonus: PARTY_CRITICAL_DAMAGE_BONUS,
       criticalRateBonus: 1,
@@ -868,7 +862,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const HIT_CRITICAL_DAMAGE_BONUS = 0.2;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const combatant: Combatant = createCombatant();
     const hit: KitHit = {
       criticalDamageBonus: HIT_CRITICAL_DAMAGE_BONUS,
@@ -895,7 +889,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const PHYSICAL_RESISTANCE_REDUCTION = 0.2;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     addEnemyStatus(enemy, {
       damageTakenBonus: 0,
       id: "jade-shield",
@@ -920,7 +914,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const DEFENSE_REDUCTION = 0.15;
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     addEnemyStatus(enemy, { damageTakenBonus: 0, defenseReduction: DEFENSE_REDUCTION, id: "", secondsRemaining: 1 });
     const damage = getDamage({
       attackerLevel: LEVEL,
@@ -962,22 +956,22 @@ describe(strikeEnemy, () => {
   test("deals the enemy the poise of an Overloaded it triggers, breaking a minion's from a hit of none", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
-    const unreactedEnemy = createSturdyEnemy();
+    const unreactedEnemy = createSturdyEnemy(enemyTables);
     const kitHit = { ...elementlessSkillHit(), poiseDamage: 0 };
     const enemyCombatant = createCombatant(Element.Electro);
     strikeEnemyWith(enemy, kitHit, enemyCombatant);
     const unreactedCombatant = createCombatant(Element.Electro);
     strikeEnemyWith(unreactedEnemy, kitHit, unreactedCombatant);
 
-    expect([enemy.poise, unreactedEnemy.poise]).toStrictEqual([0, createSturdyEnemy().poise]);
+    expect([enemy.poise, unreactedEnemy.poise]).toStrictEqual([0, createSturdyEnemy(enemyTables).poise]);
   });
 
   test("breaks a Freeze under an Overloaded's blunt explosion, and shatters what is left", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     enemy.elementalState.auras.set(AuraType.Freeze, { decayRate: 0, gauge: 1, isImmutable: false });
     const kitHit = { ...elementlessSkillHit(), poiseDamage: 0 };
@@ -1006,7 +1000,7 @@ describe(strikeEnemy, () => {
   test("deals a source's second Overloaded within half a second no damage", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const combatant = createCombatant(Element.Electro);
     const skillHit = elementlessSkillHit();
@@ -1038,7 +1032,7 @@ describe(strikeEnemy, () => {
   test("returns a Swirl that lands to reach round the enemy, and none for a Swirl within a tenth of a second of it", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const combatant = createCombatant(Element.Anemo);
     const firstContext = createKitTestContext(combatant, { enemyTables, random: NEVER_CRITICAL });
@@ -1059,14 +1053,19 @@ describe(strikeEnemy, () => {
     const boostedCombatant = createCombatant();
     const boostedContext = createKitTestContext(boostedCombatant, { enemyTables, random: () => 0.5 });
     const boosted = strikeEnemy(
-      createSturdyEnemy(),
+      createSturdyEnemy(enemyTables),
       { ...TRAVELER_KIT.plungeCollision, criticalRateBonus: 0.6 },
       boostedCombatant,
       boostedContext,
     );
     const plainCombatant = createCombatant();
     const plainContext = createKitTestContext(plainCombatant, { enemyTables, random: () => 0.5 });
-    const plain = strikeEnemy(createSturdyEnemy(), TRAVELER_KIT.plungeCollision, plainCombatant, plainContext);
+    const plain = strikeEnemy(
+      createSturdyEnemy(enemyTables),
+      TRAVELER_KIT.plungeCollision,
+      plainCombatant,
+      plainContext,
+    );
 
     expect(boosted.isCritical).toBe(true);
     expect(plain.isCritical).toBe(false);

@@ -3,9 +3,11 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { Kit } from "#src/models/kit/Kit";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffect } from "#src/models/kit/KitEffect";
+import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitHitbox } from "#src/models/kit/KitHitbox";
 import type { KitStrike } from "#src/models/kit/KitStrike";
+import type { Mock } from "vitest";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -33,8 +35,9 @@ import { describe, expect, test, vi } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
+const ATTACK = 1000;
 
-const createCombatant = (onKitEvent: Kit["onKitEvent"], attack = 1000): Combatant => ({
+const createCombatant = (onKitEvent: Kit["onKitEvent"], attack = ATTACK): Combatant => ({
   ascension: 0,
   attributes: computeCharacterAttributes([{ attribute: Attribute.Attack, value: attack }]),
   characterId: TRAVELER_CHARACTER_ID,
@@ -44,6 +47,10 @@ const createCombatant = (onKitEvent: Kit["onKitEvent"], attack = 1000): Combatan
   kit: { ...TRAVELER_KIT, onKitEvent },
   level: 90,
 });
+
+// The kit events of one kind the mock saw, in the order it saw them
+const readKitEvents = (onKitEvent: Mock<NonNullable<Kit["onKitEvent"]>>, kind: KitEventKind): KitEvent[] =>
+  onKitEvent.mock.calls.map(([event]) => event).filter((event) => event.kind === kind);
 
 // Strikes one enemy with a hit, aimed at it through the target
 const strikeWithHit = (
@@ -84,7 +91,7 @@ describe(strikeKitEnemies, () => {
       defense,
       defenseIgnored,
       resistance: enemyKind.physicalResistance,
-      stat: 1000,
+      stat: ATTACK,
       talentMultiplier: KIT_HIT.talentMultiplier,
     });
 
@@ -124,9 +131,7 @@ describe(strikeKitEnemies, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     strikeWithHit({ ...KIT_HIT, element: Element.Pyro }, enemy, combatant, AttackTag.NormalAttack);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.EnemyHit),
-    ).toStrictEqual([
+    expect(readKitEvents(onKitEvent, KitEventKind.EnemyHit)).toStrictEqual([
       {
         attackTag: AttackTag.NormalAttack,
         element: Element.Pyro,
@@ -146,9 +151,7 @@ describe(strikeKitEnemies, () => {
     enemy.elementalState.auras.set(AuraType.Dendro, { decayRate: 0, gauge: 1, isImmutable: false });
     strikeWithHit({ ...KIT_HIT, element: Element.Pyro, gauge: 1 }, enemy, combatant, AttackTag.ElementalBurst);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.ReactionTriggered),
-    ).toStrictEqual([
+    expect(readKitEvents(onKitEvent, KitEventKind.ReactionTriggered)).toStrictEqual([
       {
         attackTag: AttackTag.ElementalBurst,
         enemy,
@@ -178,9 +181,7 @@ describe(strikeKitEnemies, () => {
     ];
     strikeKitEnemies(strikes, context);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.ReactionTriggered),
-    ).toStrictEqual([
+    expect(readKitEvents(onKitEvent, KitEventKind.ReactionTriggered)).toStrictEqual([
       {
         attackTag: undefined,
         enemy,
@@ -279,9 +280,7 @@ describe(strikeKitEnemies, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     strikeWithHit({ ...KIT_HIT, element: undefined, gauge: undefined }, enemy, combatant);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.EnemyHit),
-    ).toStrictEqual([
+    expect(readKitEvents(onKitEvent, KitEventKind.EnemyHit)).toStrictEqual([
       { attackTag: undefined, element: undefined, enemy, kind: KitEventKind.EnemyHit, striker: combatant },
     ]);
   });
@@ -293,9 +292,9 @@ describe(strikeKitEnemies, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     strikeWithHit({ ...KIT_HIT, weakPoint: true }, enemy, combatant);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.WeakPointHit),
-    ).toStrictEqual([{ enemy, kind: KitEventKind.WeakPointHit, striker: combatant }]);
+    expect(readKitEvents(onKitEvent, KitEventKind.WeakPointHit)).toStrictEqual([
+      { enemy, kind: KitEventKind.WeakPointHit, striker: combatant },
+    ]);
   });
 
   test("sends the team's kits no defeat for a hit that leaves its enemy standing", () => {
@@ -305,9 +304,7 @@ describe(strikeKitEnemies, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     strikeWithHit(KIT_HIT, enemy, combatant);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.EnemyDefeated),
-    ).toStrictEqual([]);
+    expect(readKitEvents(onKitEvent, KitEventKind.EnemyDefeated)).toStrictEqual([]);
   });
 
   test("sends the team's kits a defeat for a hit that takes its enemy's health to nothing", () => {
@@ -318,9 +315,9 @@ describe(strikeKitEnemies, () => {
     enemy.health = 1;
     strikeWithHit(KIT_HIT, enemy, combatant);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.EnemyDefeated),
-    ).toStrictEqual([{ enemy, kind: KitEventKind.EnemyDefeated, striker: combatant }]);
+    expect(readKitEvents(onKitEvent, KitEventKind.EnemyDefeated)).toStrictEqual([
+      { enemy, kind: KitEventKind.EnemyDefeated, striker: combatant },
+    ]);
   });
 
   test("sends the team's kits one defeat for a Stellar Swirl that takes an enemy the hit left standing to nothing", () => {
@@ -341,9 +338,9 @@ describe(strikeKitEnemies, () => {
     const hit = takeOne(TRAVELER_KIT.elementalSkill.hits, 0);
     strikeKitEnemies([{ body: context.body, combatant, hit, target: enemy }], context);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.EnemyDefeated),
-    ).toStrictEqual([{ enemy, kind: KitEventKind.EnemyDefeated, striker: combatant }]);
+    expect(readKitEvents(onKitEvent, KitEventKind.EnemyDefeated)).toStrictEqual([
+      { enemy, kind: KitEventKind.EnemyDefeated, striker: combatant },
+    ]);
   });
 
   test("an aimed hit on an enemy with weak points takes one, which the team's kits see", () => {
@@ -371,9 +368,7 @@ describe(strikeKitEnemies, () => {
     const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]), enemyTables });
     strikeKitEnemies([{ body: context.body, combatant, hit: KIT_HIT, isAimed: true, target: enemy }], context);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.WeakPointHit),
-    ).toStrictEqual([]);
+    expect(readKitEvents(onKitEvent, KitEventKind.WeakPointHit)).toStrictEqual([]);
   });
 
   test("a hit that is not aimed takes no weak point, even on an enemy that has them", () => {
@@ -384,9 +379,7 @@ describe(strikeKitEnemies, () => {
     const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]), enemyTables });
     strikeKitEnemies([{ body: context.body, combatant, hit: KIT_HIT, target: enemy }], context);
 
-    expect(
-      onKitEvent.mock.calls.map(([event]) => event).filter(({ kind }) => kind === KitEventKind.WeakPointHit),
-    ).toStrictEqual([]);
+    expect(readKitEvents(onKitEvent, KitEventKind.WeakPointHit)).toStrictEqual([]);
   });
 
   test("a strike's CRIT Rate hook raises its roll, so a roll above the base rate lands a critical hit", () => {
@@ -417,7 +410,7 @@ describe(strikeKitEnemies, () => {
     const combatant = {
       ...createCombatant(undefined),
       attributes: computeCharacterAttributes([
-        { attribute: Attribute.Attack, value: 1000 },
+        { attribute: Attribute.Attack, value: ATTACK },
         { attribute: Attribute.CriticalRate, value: 0.5 },
       ]),
     };
@@ -454,7 +447,7 @@ describe(strikeKitEnemies, () => {
       const combatant = {
         ...createCombatant(undefined),
         attributes: computeCharacterAttributes([
-          { attribute: Attribute.Attack, value: 1000 },
+          { attribute: Attribute.Attack, value: ATTACK },
           { attribute: Attribute.NormalAttackDamageBonus, value: normalAttackDamageBonus },
         ]),
       };
@@ -510,7 +503,7 @@ describe(strikeKitEnemies, () => {
     const striker = {
       ...createCombatant(undefined),
       attributes: computeCharacterAttributes([
-        { attribute: Attribute.Attack, value: 1000 },
+        { attribute: Attribute.Attack, value: ATTACK },
         { attribute: Attribute.CriticalRate, value: 0.5 },
       ]),
     };

@@ -16,8 +16,7 @@ import { addCrystallizeShards } from "#src/services/kit/addCrystallizeShards";
 import { addDendroCores } from "#src/services/kit/addDendroCores";
 import { addMoondrifts } from "#src/services/kit/addMoondrifts";
 import { addPolestarField } from "#src/services/kit/addPolestarField";
-import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { checkIsInKitHitbox } from "#src/services/kit/checkIsInKitHitbox";
+import { checkIsOutOfStrikeReach } from "#src/services/kit/checkIsOutOfStrikeReach";
 import { collectKitEnergyDrops } from "#src/services/kit/collectKitEnergyDrops";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { getElementCriticalDamageBonus } from "#src/services/kit/effects/getElementCriticalDamageBonus";
@@ -41,14 +40,6 @@ import { getPartyStellarReactionTypes } from "#src/services/party/getPartyStella
 import { getReactionParticleDrops } from "#src/services/party/getReactionParticleDrops";
 import { startPartyLunarReactions } from "#src/services/party/startPartyLunarReactions";
 import { strikeKitWildlife } from "#src/services/wildlife/strikeKitWildlife";
-
-// Whether a strike's reach misses an enemy: its target's hitbox, its target alone, or else its hit's area about the
-// Body
-const checkIsOutOfStrikeReach = ({ body, hit, hitbox, target }: KitStrike, enemy: Enemy): boolean => {
-  if (target === undefined) return !checkIsInAttackArea(hit.hitArea, body, enemy);
-  if (hitbox === undefined) return target !== enemy;
-  return !checkIsInKitHitbox(hitbox, target.position, enemy.position);
-};
 
 // A step's strikes landed on the standing enemies each reaches, its one target or every one within its area, each
 // Priced by its combatant as its buffs, the kit's own DMG Bonus and the deployed team's party strike bonuses raise it

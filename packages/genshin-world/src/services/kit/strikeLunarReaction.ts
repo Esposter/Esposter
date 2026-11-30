@@ -8,6 +8,7 @@ import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/Charact
 import { getLunarDamage } from "#src/services/combat/damage/getLunarDamage";
 import { LunarReactionElementMap } from "#src/services/combat/damage/LunarReactionElementMap";
 import { sumLunarContributions } from "#src/services/combat/damage/sumLunarContributions";
+import { checkIsEnemyStrikable } from "#src/services/enemy/checkIsEnemyStrikable";
 import { strikeReactionContributors } from "#src/services/kit/strikeReactionContributors";
 import { getPartyMoonsign } from "#src/services/party/getPartyMoonsign";
 import { takeOne } from "@esposter/shared";
@@ -25,6 +26,7 @@ export const strikeLunarReaction = (
   owner: Combatant | undefined,
   context: KitContext,
 ): boolean => {
+  if (!checkIsEnemyStrikable(enemy)) return false;
   const { characterIdCombatantMap, kitEffectState, party } = context;
   const element = LunarReactionElementMap[lunarReactionType];
   const moonsign = getPartyMoonsign(characterIdCombatantMap, kitEffectState.effects, party, context.body.position);

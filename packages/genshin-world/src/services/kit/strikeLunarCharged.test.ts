@@ -13,10 +13,11 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
+import { LUNAR_CONTRIBUTION_WEIGHTS } from "#src/services/combat/damage/constants";
 import { getLunarDamage } from "#src/services/combat/damage/getLunarDamage";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
+import { createSturdyEnemy, STURDY_HEALTH } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { IFA_CHARACTER_ID } from "#src/services/kit/characters/ifaKit";
@@ -34,9 +35,23 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 const IFA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, IFA_CHARACTER_ID);
 
+// The Hydro and the Electro a Lunar-Charged hit reads, each from the source it was applied by
+const applyLunarChargedAuras = (enemy: Enemy, hydroSourceId: number, electroSourceId: number): void => {
+  const lunarReactionTypes = [LunarReactionType.LunarCharged];
+  applyElement(enemy.elementalState, Element.Hydro, 1, {
+    auraDecayRateScale: 1,
+    lunarReactionTypes,
+    sourceId: hydroSourceId,
+  });
+  applyElement(enemy.elementalState, Element.Electro, 1, {
+    auraDecayRateScale: 1,
+    lunarReactionTypes,
+    sourceId: electroSourceId,
+  });
+};
+
 describe(strikeLunarCharged, () => {
   const LEVEL = 90;
-  const STURDY_HEALTH = 1e9;
   const SECOND_CHARACTER_ID = TRAVELER_CHARACTER_ID + 1;
   const createMember = (characterId: number, elementalMastery: number): Combatant => ({
     ascension: 0,
@@ -52,11 +67,6 @@ describe(strikeLunarCharged, () => {
   const getContribution = (elementalMastery: number): number =>
     getLunarDamage(LunarReactionType.LunarCharged, takeOne(CharacterLevelMultiplierMap, LEVEL), elementalMastery, 0, 0);
 
-  const createSturdyEnemy = (): Enemy => ({
-    ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-    health: STURDY_HEALTH,
-    maxHealth: STURDY_HEALTH,
-  });
   const createContext = (enemy: Enemy): KitContext =>
     createKitTestContext(takeOne(members), {
       characterIdCombatantMap: new Map(members.map((member) => [member.characterId, member])),
@@ -68,22 +78,13 @@ describe(strikeLunarCharged, () => {
   test("deals its contributors' damage, the largest weighted most, against Electro RES, taking 0.4U of each aura", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
-    const lunarReactionTypes = [LunarReactionType.LunarCharged];
-    applyElement(enemy.elementalState, Element.Hydro, 1, {
-      auraDecayRateScale: 1,
-      lunarReactionTypes,
-      sourceId: TRAVELER_CHARACTER_ID,
-    });
-    applyElement(enemy.elementalState, Element.Electro, 1, {
-      auraDecayRateScale: 1,
-      lunarReactionTypes,
-      sourceId: SECOND_CHARACTER_ID,
-    });
+    const enemy = createSturdyEnemy(enemyTables);
+    applyLunarChargedAuras(enemy, TRAVELER_CHARACTER_ID, SECOND_CHARACTER_ID);
     strikeLunarCharged(enemy, createContext(enemy));
 
     expect(STURDY_HEALTH - enemy.health).toBeCloseTo(
-      (0.6 * getContribution(100) + 0.3 * getContribution(0)) *
+      (takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 0) * getContribution(100) +
+        takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 1) * getContribution(0)) *
         getResistanceMultiplier(kind.elementResistances[Element.Electro]),
     );
     expect(enemy.elementalState.auras.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.4);
@@ -93,7 +94,7 @@ describe(strikeLunarCharged, () => {
   test("strikes nothing where no member's Electro or Hydro stands in the enemy's auras", () => {
     expect.hasAssertions();
 
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const lunarReactionTypes = [LunarReactionType.LunarCharged];
     applyElement(enemy.elementalState, Element.Hydro, 1, { auraDecayRateScale: 1, lunarReactionTypes });
     applyElement(enemy.elementalState, Element.Electro, 1, { auraDecayRateScale: 1, lunarReactionTypes });
@@ -108,18 +109,8 @@ describe(strikeLunarCharged, () => {
 
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const member: Combatant = { ...createMember(TRAVELER_CHARACTER_ID, 100), kit: { ...TRAVELER_KIT, onKitEvent } };
-    const enemy = { ...createSturdyEnemy(), health: 1 };
-    const lunarReactionTypes = [LunarReactionType.LunarCharged];
-    applyElement(enemy.elementalState, Element.Hydro, 1, {
-      auraDecayRateScale: 1,
-      lunarReactionTypes,
-      sourceId: TRAVELER_CHARACTER_ID,
-    });
-    applyElement(enemy.elementalState, Element.Electro, 1, {
-      auraDecayRateScale: 1,
-      lunarReactionTypes,
-      sourceId: TRAVELER_CHARACTER_ID,
-    });
+    const enemy = { ...createSturdyEnemy(enemyTables), health: 1 };
+    applyLunarChargedAuras(enemy, TRAVELER_CHARACTER_ID, TRAVELER_CHARACTER_ID);
     enemy.electroChargedCombatant = member;
 
     strikeLunarCharged(
@@ -146,18 +137,8 @@ describe(strikeLunarCharged, () => {
       ...createMember(TRAVELER_CHARACTER_ID, 0),
       kit: { ...TRAVELER_KIT, getPartyReactionBonus },
     };
-    const enemy = createSturdyEnemy();
-    const lunarReactionTypes = [LunarReactionType.LunarCharged];
-    applyElement(enemy.elementalState, Element.Hydro, 1, {
-      auraDecayRateScale: 1,
-      lunarReactionTypes,
-      sourceId: TRAVELER_CHARACTER_ID,
-    });
-    applyElement(enemy.elementalState, Element.Electro, 1, {
-      auraDecayRateScale: 1,
-      lunarReactionTypes,
-      sourceId: TRAVELER_CHARACTER_ID,
-    });
+    const enemy = createSturdyEnemy(enemyTables);
+    applyLunarChargedAuras(enemy, TRAVELER_CHARACTER_ID, TRAVELER_CHARACTER_ID);
     const context = createKitTestContext(member, {
       enemyMap: new Map([["", enemy]]),
       enemyTables,
@@ -179,18 +160,8 @@ describe(strikeLunarCharged, () => {
     const deployed = [...members, ifa];
     const kitEffectState = castKitAction(IFA_KIT.elementalSkill, ifa);
     castKitAction(IFA_KIT.elementalSkill, { ...ifa, characterId: SECOND_CHARACTER_ID }, kitEffectState);
-    const enemy = createSturdyEnemy();
-    const lunarReactionTypes = [LunarReactionType.LunarCharged];
-    applyElement(enemy.elementalState, Element.Hydro, 1, {
-      auraDecayRateScale: 1,
-      lunarReactionTypes,
-      sourceId: TRAVELER_CHARACTER_ID,
-    });
-    applyElement(enemy.elementalState, Element.Electro, 1, {
-      auraDecayRateScale: 1,
-      lunarReactionTypes,
-      sourceId: SECOND_CHARACTER_ID,
-    });
+    const enemy = createSturdyEnemy(enemyTables);
+    applyLunarChargedAuras(enemy, TRAVELER_CHARACTER_ID, SECOND_CHARACTER_ID);
     const context = createKitTestContext(takeOne(members), {
       characterIdCombatantMap: new Map(deployed.map((member) => [member.characterId, member])),
       enemyMap: new Map([["", enemy]]),
@@ -216,7 +187,8 @@ describe(strikeLunarCharged, () => {
     strikeLunarCharged(enemy, context);
 
     expect(STURDY_HEALTH - enemy.health).toBeCloseTo(
-      (0.6 * damageOf(100) + 0.3 * damageOf(0)) * getResistanceMultiplier(kind.elementResistances[Element.Electro]),
+      (takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 0) * damageOf(100) + takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 1) * damageOf(0)) *
+        getResistanceMultiplier(kind.elementResistances[Element.Electro]),
     );
   });
 });

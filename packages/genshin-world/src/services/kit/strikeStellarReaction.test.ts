@@ -11,7 +11,7 @@ import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/Charact
 import { LUNAR_CONTRIBUTION_WEIGHTS, STELLAR_SWIRL_ANEMO_COEFFICIENT } from "#src/services/combat/damage/constants";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
+import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -28,14 +28,6 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(strikeStellarReaction, () => {
   const LEVEL = 90;
-  const STURDY_HEALTH = 1e9;
-  // Sturdy, so a hit is not clamped to the health the camp member starts with
-  const createSturdyEnemy = () => ({
-    ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-    health: STURDY_HEALTH,
-    maxHealth: STURDY_HEALTH,
-  });
-
   const combatant: Combatant = {
     ascension: 0,
     attributes: computeCharacterAttributes([]),
@@ -48,7 +40,7 @@ describe(strikeStellarReaction, () => {
   const kind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);
   // The damage of a Stellar Swirl the creator makes on a fresh enemy, its one contributor
   const damageOfStellarSwirl = (creator: Combatant): number => {
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     strikeStellarReaction(
       enemy,
       Element.Anemo,
@@ -63,7 +55,7 @@ describe(strikeStellarReaction, () => {
 
   test("a Stellar reaction on an enemy already Dead strikes nothing", () => {
     expect.hasAssertions();
-    const enemy = { ...createSturdyEnemy(), health: 0, state: EnemyState.Dead };
+    const enemy = { ...createSturdyEnemy(enemyTables), health: 0, state: EnemyState.Dead };
     const context = createKitTestContext(combatant, { enemyTables });
 
     expect(
@@ -81,7 +73,7 @@ describe(strikeStellarReaction, () => {
 
   test("a Stellar Swirl's Anemo instance has a coefficient of 0.75", () => {
     expect.hasAssertions();
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const context = createKitTestContext(combatant, { enemyTables });
 
     strikeStellarReaction(
@@ -105,7 +97,7 @@ describe(strikeStellarReaction, () => {
 
   test("a contributor's Stellar Glimmer reaction DMG bonus raises its share of the reaction by that amount", () => {
     expect.hasAssertions();
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const context = createKitTestContext(combatant, { enemyTables });
     buffKitMember(context.kitEffectState, TRAVELER_CHARACTER_ID, {
       amount: 0.16,
@@ -142,7 +134,7 @@ describe(strikeStellarReaction, () => {
       kit: { ...TRAVELER_KIT, getPartyReactionBonus: () => ({ additiveBaseDamageBonus: 100 }) },
     };
     expect(damageOfStellarSwirl(bonused) - damageOfStellarSwirl(combatant)).toBeCloseTo(
-      100 * getResistanceMultiplier(getEnemyResistance(kind, createSturdyEnemy(), Element.Anemo)),
+      100 * getResistanceMultiplier(getEnemyResistance(kind, createSturdyEnemy(enemyTables), Element.Anemo)),
     );
   });
 
@@ -164,7 +156,7 @@ describe(strikeStellarReaction, () => {
     const stellarJubilee = { getBaseDamageBonus: () => 0.07, stellarReactionTypes: [StellarReactionType.StellarSwirl] };
     const holder: Combatant = { ...combatant, kit: { ...TRAVELER_KIT, stellarJubilee } };
     const teammate: Combatant = { ...holder, characterId: TRAVELER_CHARACTER_ID + 1 };
-    const enemy = createSturdyEnemy();
+    const enemy = createSturdyEnemy(enemyTables);
     const context = createKitTestContext(holder, {
       characterIdCombatantMap: new Map([
         [holder.characterId, holder],
