@@ -1,8 +1,6 @@
 /* oxlint-disable vitest/prefer-import-in-mock -- A partial fake: the typed module would load Phaser and its full
    store type; A partial fake: the typed store has members this test never reads; A partial fake: the typed sound has
    members this test never reads */
-import type { Types } from "phaser";
-
 import { ChestObjectProperty } from "#shared/generated/tiled/propertyTypes/class/ChestObjectProperty";
 import { ItemId } from "#shared/generated/tiled/propertyTypes/enum/ItemId";
 import { TilemapKey } from "#shared/generated/tiled/propertyTypes/enum/TilemapKey";
@@ -11,6 +9,7 @@ import { Chest } from "#shared/models/dungeons/data/world/Chest";
 import { getItem } from "#shared/services/dungeons/item/getItem";
 import { getPositionId } from "#src/services/dungeons/direction/getPositionId";
 import { chestInteractionEffect } from "#src/services/dungeons/scene/world/interaction/effect/chestInteractionEffect";
+import { createTiledObject } from "#src/services/dungeons/scene/world/interaction/effect/createTiledObject.test";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
 import { useDungeonsStore } from "#src/store/dungeons/index";
 import { Direction } from "grid-engine-headless";
@@ -32,18 +31,13 @@ vi.mock("#src/services/dungeons/sound/getDungeonsSoundEffect", () => ({
   getDungeonsSoundEffect: () => ({ play: () => undefined }),
 }));
 
-const getChestObject = (x: number, y: number): { x: number; y: number } & Types.Tilemaps.TiledObject => ({
-  id: 0,
-  name: "",
-  properties: [{ name: ChestObjectProperty.ItemId, type: "string", value: ItemId.Potion }],
-  type: "",
-  x,
-  y,
-});
+const getChestObject = (x: number, y: number) =>
+  createTiledObject(x, y, [{ name: ChestObjectProperty.ItemId, type: "string", value: ItemId.Potion }]);
 
 describe(chestInteractionEffect, () => {
   const scene = createSceneWithPlugins();
   const chestPosition = { x: 3, y: 4 };
+  const chestObject = getChestObject(chestPosition.x, chestPosition.y);
 
   beforeEach(() => {
     setActivePinia(createPinia());
@@ -60,7 +54,7 @@ describe(chestInteractionEffect, () => {
   test("opening a chest adds its item to the inventory and marks it opened", async () => {
     expect.hasAssertions();
 
-    const isHandled = await chestInteractionEffect(scene, [getChestObject(chestPosition.x, chestPosition.y)]);
+    const isHandled = await chestInteractionEffect(scene, [chestObject]);
 
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
@@ -76,7 +70,7 @@ describe(chestInteractionEffect, () => {
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
     save.value.player.inventory = [{ ...getItem(ItemId.Potion), quantity: 1 }];
-    await chestInteractionEffect(scene, [getChestObject(chestPosition.x, chestPosition.y)]);
+    await chestInteractionEffect(scene, [chestObject]);
 
     expect(save.value.player.inventory).toStrictEqual([{ ...getItem(ItemId.Potion), quantity: 2 }]);
   });
@@ -90,7 +84,7 @@ describe(chestInteractionEffect, () => {
       isOpened: true,
       itemId: ItemId.Potion,
     };
-    const isHandled = await chestInteractionEffect(scene, [getChestObject(chestPosition.x, chestPosition.y)]);
+    const isHandled = await chestInteractionEffect(scene, [chestObject]);
 
     expect(isHandled).toBe(true);
     expect(save.value.player.inventory).toStrictEqual([]);

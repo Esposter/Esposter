@@ -7,6 +7,7 @@ import { describe, expect, test } from "vitest";
 describe(checkIsInteractiveObjectPosition, () => {
   const playerPosition = { x: 3, y: 3 };
   const objectPosition = { x: 3, y: 4 };
+  const diagonalObjectPosition = { x: 2, y: 4 };
   const interactableDirectionMap: InteractableDirectionMap = {
     [Direction.Down]: true,
     [Direction.Left]: false,
@@ -26,7 +27,12 @@ describe(checkIsInteractiveObjectPosition, () => {
     expect.hasAssertions();
 
     expect(
-      checkIsInteractiveObjectPosition(playerPosition, Direction.Down, { x: 2, y: 4 }, interactableDirectionMap),
+      checkIsInteractiveObjectPosition(
+        playerPosition,
+        Direction.Down,
+        diagonalObjectPosition,
+        interactableDirectionMap,
+      ),
     ).toBe(false);
   });
 
@@ -42,7 +48,12 @@ describe(checkIsInteractiveObjectPosition, () => {
     expect.hasAssertions();
 
     expect(
-      checkIsInteractiveObjectPosition(playerPosition, Direction.DownLeft, { x: 2, y: 4 }, interactableDirectionMap),
+      checkIsInteractiveObjectPosition(
+        playerPosition,
+        Direction.DownLeft,
+        diagonalObjectPosition,
+        interactableDirectionMap,
+      ),
     ).toBe(false);
     expect(
       checkIsInteractiveObjectPosition(playerPosition, Direction.None, playerPosition, interactableDirectionMap),

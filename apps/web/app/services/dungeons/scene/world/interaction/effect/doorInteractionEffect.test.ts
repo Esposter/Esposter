@@ -2,7 +2,6 @@
    store type; A partial fake: the typed store has members this test never reads; A partial fake: the typed sound has
    members this test never reads */
 import type { TeleportTarget } from "#shared/generated/tiled/propertyTypes/class/TeleportTarget";
-import type { Types } from "phaser";
 
 import { TeleportObjectProperty } from "#shared/generated/tiled/propertyTypes/class/TeleportObjectProperty";
 import { TilemapKey } from "#shared/generated/tiled/propertyTypes/enum/TilemapKey";
@@ -11,6 +10,7 @@ import homeBuilding1 from "#src/assets/dungeons/scene/world/Home/HomeBuilding1/t
 import homeBuilding2 from "#src/assets/dungeons/scene/world/Home/HomeBuilding2/tilemap.json";
 import home from "#src/assets/dungeons/scene/world/Home/tilemap.json";
 import { CharacterId } from "#src/models/dungeons/scene/world/CharacterId";
+import { createTiledObject } from "#src/services/dungeons/scene/world/interaction/effect/createTiledObject.test";
 import { doorInteractionEffect } from "#src/services/dungeons/scene/world/interaction/effect/doorInteractionEffect";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
 import { useDungeonsStore } from "#src/store/dungeons/index";
@@ -34,18 +34,8 @@ vi.mock("#src/services/dungeons/sound/getDungeonsSoundEffect", () => ({
 vi.mock("phaser", () => ({ Cameras: { Scene2D: { Events: {} } } }));
 vi.mock("vue-phaserjs", () => ({ useCameraStore: () => ({ fadeIn: () => undefined, fadeOut: () => undefined }) }));
 
-const getDoorObject = (
-  x: number,
-  y: number,
-  teleportTarget: TeleportTarget,
-): { x: number; y: number } & Types.Tilemaps.TiledObject => ({
-  id: 0,
-  name: "",
-  properties: [{ name: TeleportObjectProperty.Target, type: "class", value: teleportTarget }],
-  type: "",
-  x,
-  y,
-});
+const getDoorObject = (x: number, y: number, teleportTarget: TeleportTarget) =>
+  createTiledObject(x, y, [{ name: TeleportObjectProperty.Target, type: "class", value: teleportTarget }]);
 
 describe(doorInteractionEffect, () => {
   const once = vi.fn<(event: unknown, listener: () => Promise<void>) => void>();
