@@ -1,14 +1,13 @@
 import type { Quest } from "#src/models/quest/Quest";
-import type { ReputationReward } from "#src/models/reputation/ReputationReward";
 
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
+import { REWARD } from "#src/services/reputation/constants.test";
 import { getFinishedReputationRewards } from "#src/services/reputation/getFinishedReputationRewards";
 import { describe, expect, test } from "vitest";
 
 describe(getFinishedReputationRewards, () => {
-  const REWARD: ReputationReward = { exp: 80, items: [{ count: 20_000, id: 202 }] };
   const QUEST_ID = 901;
   const TARGET_ID = "3";
   const OTHER_TARGET_ID = "4";

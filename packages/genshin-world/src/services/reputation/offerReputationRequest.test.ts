@@ -1,12 +1,11 @@
 import type { ReputationCity } from "#src/models/reputation/ReputationCity";
 
 import { REPUTATION_WEEKLY_CLAIM_LIMIT } from "#src/services/reputation/constants";
-import { now, weeklyReset } from "#src/services/reputation/constants.test";
+import { now, REWARD, weeklyReset } from "#src/services/reputation/constants.test";
 import { offerReputationRequest } from "#src/services/reputation/offerReputationRequest";
 import { describe, expect, test } from "vitest";
 
 describe(offerReputationRequest, () => {
-  const REWARD = { exp: 80, items: [{ count: 20_000, id: 202 }] };
   const OFFERABLE_QUEST_IDS = ["901", "902", "903"];
   const CITY: ReputationCity = {
     bounties: [],

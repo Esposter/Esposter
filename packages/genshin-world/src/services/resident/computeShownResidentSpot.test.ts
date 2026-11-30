@@ -1,12 +1,8 @@
-import type { ResidentSpot } from "#src/models/world/ResidentSpot";
-
 import { computeShownResidentSpot } from "#src/services/resident/computeShownResidentSpot";
+import { DAY_SPOT, NIGHT_SPOT } from "#src/services/resident/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeShownResidentSpot, () => {
-  const DAY_SPOT: ResidentSpot = { position: { x: 1, z: 2 }, rotation: 0 };
-  const NIGHT_SPOT: ResidentSpot = { position: { x: 3, z: 4 }, rotation: 1 };
-
   test("moves to the spot the clock gives when the resident is out of view", () => {
     expect.hasAssertions();
     expect(computeShownResidentSpot(DAY_SPOT, NIGHT_SPOT, false)).toStrictEqual(NIGHT_SPOT);
