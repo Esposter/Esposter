@@ -31,6 +31,8 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 describe(stepEnemy, () => {
+  const enemyCampMember = { ...ENEMY_CAMP_MEMBER, enemyKindId: EnemyKindId.StormterrorDvalin };
+
   test("an idle enemy notices a target within its aggro range and turns to it", () => {
     expect.hasAssertions();
 
@@ -156,7 +158,6 @@ describe(stepEnemy, () => {
   test("a shield stands again at full once its stagger passes", () => {
     expect.hasAssertions();
 
-    const enemyCampMember = { ...ENEMY_CAMP_MEMBER, enemyKindId: EnemyKindId.StormterrorDvalin };
     const enemy = createEnemy(enemyTables, [], enemyCampMember, "");
     enemy.shield = { health: 0, maxHealth: 100 };
     setEnemyState(enemy, EnemyState.Stagger);
@@ -176,7 +177,6 @@ describe(stepEnemy, () => {
   test("an enemy arriving home is healed with its shield restored", () => {
     expect.hasAssertions();
 
-    const enemyCampMember = { ...ENEMY_CAMP_MEMBER, enemyKindId: EnemyKindId.StormterrorDvalin };
     const enemy = createEnemy(enemyTables, [], enemyCampMember, "");
     enemy.shield = { health: 0, maxHealth: 100 };
     setEnemyState(enemy, EnemyState.Return);
@@ -205,7 +205,7 @@ describe(stepEnemy, () => {
     const moves: BossMove[] = [
       {
         atkPercent: 100,
-        name: "Test move",
+        name: "name",
         recoverySeconds: ENEMY_RECOVERY_SECONDS,
         windupSeconds: ENEMY_WINDUP_SECONDS * 2,
       },
@@ -225,18 +225,8 @@ describe(stepEnemy, () => {
 
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const moves: BossMove[] = [
-      {
-        atkPercent: 100,
-        name: "First test move",
-        recoverySeconds: ENEMY_STEP_SECONDS,
-        windupSeconds: ENEMY_WINDUP_SECONDS,
-      },
-      {
-        atkPercent: 100,
-        name: "Second test move",
-        recoverySeconds: ENEMY_RECOVERY_SECONDS,
-        windupSeconds: ENEMY_WINDUP_SECONDS,
-      },
+      { atkPercent: 100, name: "name", recoverySeconds: ENEMY_STEP_SECONDS, windupSeconds: ENEMY_WINDUP_SECONDS },
+      { atkPercent: 100, name: "name", recoverySeconds: ENEMY_RECOVERY_SECONDS, windupSeconds: ENEMY_WINDUP_SECONDS },
     ];
     setEnemyState(enemy, EnemyState.Recovery);
     stepEnemy(enemy, undefined, ENEMY_STEP_SECONDS, moves);

@@ -2,12 +2,9 @@ import type { CombatState } from "#src/models/combat/CombatState";
 import type { Enemy } from "#src/models/enemy/Enemy";
 
 import { CombatEvent } from "#src/models/combat/CombatEvent";
-import { COMBAT_CLEAR_SECONDS, ENGAGED_ENEMY_STATES } from "#src/services/enemy/constants";
+import { checkIsAnyAggravated } from "#src/services/enemy/checkIsAnyAggravated";
+import { COMBAT_CLEAR_SECONDS } from "#src/services/enemy/constants";
 
-const checkIsAnyAggravated = (enemies: Iterable<Enemy>): boolean => {
-  for (const { state } of enemies) if (ENGAGED_ENEMY_STATES.includes(state)) return true;
-  return false;
-};
 // One fixed step of the world's combat, written into the state in place. The party enters combat once an enemy is
 // Aggravated on it, and leaves once none has been for the grace period. It returns the change the step made, if any
 export const stepCombat = (

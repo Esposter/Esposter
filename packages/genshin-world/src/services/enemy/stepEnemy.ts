@@ -4,10 +4,10 @@ import type { GroundPoint } from "genshin-engine";
 
 import { EnemyEvent } from "#src/models/enemy/EnemyEvent";
 import { EnemyState } from "#src/models/enemy/EnemyState";
+import { checkHasArrivedWalking } from "#src/services/enemy/checkHasArrivedWalking";
 import {
   ENEMY_AGGRO_RANGE,
   ENEMY_ALERT_SECONDS,
-  ENEMY_ARRIVAL_DISTANCE,
   ENEMY_ATTACK_COOLDOWN_SECONDS,
   ENEMY_ATTACK_RANGE,
   ENEMY_ATTACK_REACH,
@@ -19,40 +19,15 @@ import {
   ENEMY_WALK_SPEED,
   ENEMY_WINDUP_SECONDS,
 } from "#src/services/enemy/constants";
+import { face } from "#src/services/enemy/face";
+import { getMove } from "#src/services/enemy/getMove";
 import { PoiseTypeSettingsMap } from "#src/services/enemy/PoiseTypeSettingsMap";
 import { setEnemyState } from "#src/services/enemy/setEnemyState";
+import { stepPoise } from "#src/services/enemy/stepPoise";
 import { runDownSeconds } from "#src/services/runDownSeconds";
 import { exhaustiveGuard } from "@esposter/shared";
 import { computeGroundDistance } from "genshin-engine";
 
-const face = (enemy: Enemy, point: GroundPoint): void => {
-  if (computeGroundDistance(point, enemy.position) === 0) return;
-  enemy.heading = Math.atan2(point.x - enemy.position.x, point.z - enemy.position.z);
-};
-// Walks an enemy at most `distance` toward a point, facing it, and returns whether it has arrived
-const walkToward = (enemy: Enemy, point: GroundPoint, distance: number): boolean => {
-  face(enemy, point);
-  const remaining = computeGroundDistance(point, enemy.position);
-  if (remaining <= Math.max(distance, ENEMY_ARRIVAL_DISTANCE)) {
-    enemy.position.x = point.x;
-    enemy.position.z = point.z;
-    return true;
-  }
-
-  enemy.position.x += ((point.x - enemy.position.x) / remaining) * distance;
-  enemy.position.z += ((point.z - enemy.position.z) / remaining) * distance;
-  return false;
-};
-
-const stepPoise = (enemy: Enemy, stepSeconds: number): void => {
-  const { length, refillPerSecond } = PoiseTypeSettingsMap[enemy.traits.poiseType];
-  if (enemy.poiseBrokenSeconds > 0) {
-    enemy.poiseBrokenSeconds = Math.max(0, runDownSeconds(enemy.poiseBrokenSeconds, stepSeconds));
-    if (enemy.poiseBrokenSeconds === 0) enemy.poise = length;
-  } else enemy.poise = Math.min(length, enemy.poise + refillPerSecond * stepSeconds);
-};
-// The move a boss is winding up or recovering from, which a common enemy, having no moves, never has
-const getMove = (enemy: Enemy, moves: readonly BossMove[]): BossMove | undefined => moves[enemy.moveIndex];
 // One fixed step of an enemy's AI, toward a target on the ground or none when nothing is there to fight, written into
 // The enemy in place. It returns what the world acts on: a strike that reached its target, or a death that has passed.
 // A boss passes its moves, which it makes in turn, so each windup and recovery lasts its own move's seconds
@@ -86,7 +61,11 @@ export const stepEnemy = (
 
       const targetDistance = computeGroundDistance(target, enemy.position);
       if (targetDistance > ENEMY_ATTACK_RANGE)
-        walkToward(enemy, target, Math.min(ENEMY_RUN_SPEED * stepSeconds, targetDistance - ENEMY_ATTACK_RANGE));
+        checkHasArrivedWalking(
+          enemy,
+          target,
+          Math.min(ENEMY_RUN_SPEED * stepSeconds, targetDistance - ENEMY_ATTACK_RANGE),
+        );
       else {
         face(enemy, target);
         if (enemy.attackCooldownSeconds === 0) setEnemyState(enemy, EnemyState.Windup);
@@ -106,7 +85,7 @@ export const stepEnemy = (
       }
 
       const patrolPoint = enemy.patrol[enemy.patrolIndex];
-      if (patrolPoint && walkToward(enemy, patrolPoint, ENEMY_WALK_SPEED * stepSeconds))
+      if (patrolPoint && checkHasArrivedWalking(enemy, patrolPoint, ENEMY_WALK_SPEED * stepSeconds))
         enemy.patrolIndex = (enemy.patrolIndex + 1) % enemy.patrol.length;
       return undefined;
     }
@@ -119,7 +98,7 @@ export const stepEnemy = (
       return undefined;
     case EnemyState.Return:
       // Home, it is healed, and its shield and poise restored, as the game heals an enemy that gives up
-      if (walkToward(enemy, enemy.home, ENEMY_RUN_SPEED * stepSeconds)) {
+      if (checkHasArrivedWalking(enemy, enemy.home, ENEMY_RUN_SPEED * stepSeconds)) {
         enemy.health = enemy.maxHealth;
         if (enemy.shield) enemy.shield.health = enemy.shield.maxHealth;
         enemy.poise = PoiseTypeSettingsMap[enemy.traits.poiseType].length;

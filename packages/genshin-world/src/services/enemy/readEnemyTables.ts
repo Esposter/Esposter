@@ -2,6 +2,7 @@ import type { EnemyTables } from "#src/models/enemy/EnemyTables";
 
 import { enemyDropFamilyKindRowSchema } from "#src/models/enemy/EnemyDropFamilyKindRow";
 import { enemyDropFamilyRowSchema } from "#src/models/enemy/EnemyDropFamilyRow";
+import { EnemyDropSourceType } from "#src/models/enemy/EnemyDropSource";
 import { enemyKindSchema } from "#src/models/enemy/EnemyKind";
 import { enemyLevelCurvesSchema } from "#src/models/enemy/EnemyLevelCurves";
 import { reactionPoiseSchema } from "#src/models/enemy/ReactionPoise";
@@ -40,7 +41,7 @@ export const readEnemyTables = async (gameDataBaseUrl: string): Promise<EnemyTab
   // A kind is joined to a drop family exactly when its drop source is one.
   // So the read refuses a family kind in no family, and a family row whose kind's article gives another source
   for (const { dropSource, id } of enemyKinds) {
-    const isFamilyKind = dropSource.type === "family";
+    const isFamilyKind = dropSource.type === EnemyDropSourceType.Family;
     if (enemyDropTableMap.has(id) !== isFamilyKind)
       throw new InvalidOperationError(
         Operation.Read,

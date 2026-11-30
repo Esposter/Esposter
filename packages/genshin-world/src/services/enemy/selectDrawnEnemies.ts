@@ -12,7 +12,14 @@ export const selectDrawnEnemies = (
   target: GroundPoint | undefined,
   capacity: number,
 ): Enemy[] => {
-  if (target === undefined) return [...enemies].slice(0, capacity);
+  if (target === undefined) {
+    const first: Enemy[] = [];
+    for (const enemy of enemies) {
+      if (first.length === capacity) break;
+      first.push(enemy);
+    }
+    return first;
+  }
   let drawn: { distance: number; enemy: Enemy }[] = [];
   for (const enemy of enemies) {
     const distance = computeGroundDistanceSquared(enemy.position, target);
