@@ -254,12 +254,11 @@ export const directMessageRouter = router({
     if (updatedRoom.userId !== room.userId)
       await notifyOnlineRoomMembers(roomId, { data: updatedRoom, type: "updateRoom" });
     const targetName = getResolvedDisplayName(removedUserToRoom.displayName, targetUser.name);
-    const actorName = await getRoomActorName(ctx.db, roomId, actorUser);
-    await createSystemRoomMessage(
-      roomId,
-      actorUser.id,
-      userId === actorUser.id ? `${targetName} left the group.` : `${targetName} was removed by ${actorName}.`,
-    ).match(noop, console.error);
+    const message =
+      userId === actorUser.id
+        ? `${targetName} left the group.`
+        : `${targetName} was removed by ${await getRoomActorName(ctx.db, roomId, actorUser)}.`;
+    await createSystemRoomMessage(roomId, actorUser.id, message).match(noop, console.error);
     // The answer is the membership the removal tombstoned, as a member's row reads it: the removed member's own
     // Settings stay Private to them
     return {
