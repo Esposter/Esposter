@@ -9,6 +9,7 @@ export const computeDeclarationName = (
     | ESTree.AssignmentTargetPropertyIdentifier
     | ESTree.AssignmentTargetPropertyProperty
     | ESTree.BindingProperty
+    | ESTree.ObjectMethodProperty
     | ESTree.ObjectProperty
     | ESTree.VariableDeclarator,
   sourceCode: SourceCode,

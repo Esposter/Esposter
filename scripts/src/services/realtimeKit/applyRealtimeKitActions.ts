@@ -1,3 +1,5 @@
+/* oxlint-disable no-await-in-loop -- Each step reads the last: createPreset and createWebhook need the app id createApp
+   returned, and the app id reaches ESC before the next step reads it */
 import type { CloudflareCredentials } from "#src/models/realtimeKit/CloudflareCredentials";
 import type { RealtimeKitAction } from "#src/models/realtimeKit/RealtimeKitAction";
 import type { RealtimeKitDesired } from "#src/models/realtimeKit/RealtimeKitDesired";
@@ -29,9 +31,6 @@ export const applyRealtimeKitActions = async (
     return appId;
   };
 
-  // @TODO: https://github.com/oxc-project/oxc/issues/30134 — the comment below becomes the directive's reason
-  // Each step reads the last: createPreset and createWebhook need the app id createApp returned, and the app id
-  // Reaches ESC before the next step reads it
   for (const action of actions)
     switch (action.kind) {
       case "createApp": {

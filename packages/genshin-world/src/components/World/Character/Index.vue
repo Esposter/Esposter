@@ -20,7 +20,7 @@ import type { Object3D, SkinnedMesh } from "three";
 
 import { useCanvasPointerLock } from "#src/composables/useCanvasPointerLock";
 import { Attribute } from "#src/models/character/Attribute";
-import { Element as ElementModel } from "#src/models/shared/Element";
+import { Element } from "#src/models/shared/Element";
 import { createSkinnedMeshFinder } from "#src/services/character/createSkinnedMeshFinder";
 import { CAMERA_FRAME_PRIORITY, FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createKitState } from "#src/services/kit/createKitState";
@@ -53,8 +53,6 @@ import {
 } from "genshin-engine";
 import { PerspectiveCamera, Vector2, Vector3 } from "three";
 
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
-// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // What the character is drawn on, which the scene places in the floating origin's group: it is stood at the body's
   // Feet in the world's own coordinates and turned the way the body faces
@@ -118,9 +116,8 @@ const { onBeforeRender } = useLoop();
 const ground = createGroundQuery(getGroundHeight, waterLevel);
 // Whether the character on the field has Anemo's resonance, which Impetuous Winds is, read as it is asked
 const checkIsImpetuousWinds = (): boolean =>
-  kitContext.characterIdCombatantMap
-    .get(getActiveCharacterId(party))
-    ?.elementalResonances.includes(ElementModel.Anemo) ?? false;
+  kitContext.characterIdCombatantMap.get(getActiveCharacterId(party))?.elementalResonances.includes(Element.Anemo) ??
+  false;
 const characterController = createCharacterController({
   ground,
   landmarkCollider,

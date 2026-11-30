@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { SkillGlyphs } from "#src/models/hud/SkillGlyphs";
-import type { Element as ElementModel } from "#src/models/shared/Element";
+import type { Element } from "#src/models/shared/Element";
 import type { Input } from "genshin-engine";
 import type { GameText } from "genshin-text";
 
@@ -19,14 +19,12 @@ import {
 } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
-// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The member on the field's burst: the seconds left of its cooldown and its whole cooldown, its energy and its cost
   burstCooldown: number;
   burstCooldownSeconds: number;
   // The element the burst's fill and charged disc are coloured in, none for a member the roster's table gives none
-  element?: ElementModel | undefined;
+  element?: Element | undefined;
   energy: number;
   energyCost: number;
   // The seconds left of the equipped gadget's cooldown, and its whole cooldown, none while no gadget is equipped

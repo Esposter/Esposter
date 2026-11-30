@@ -41,10 +41,10 @@ catalog:
   "@dxup/unimport": ^0.1.2
   "@fission-ai/openspec": ^2.2.0
   "@fontsource/signika": ^5.3.0
-  "@hpcc-js/wasm-graphviz": ^1.30.0
+  "@hpcc-js/wasm-graphviz": ^1.32.0
   "@huggingface/tokenizers": ^0.2.0
   "@huggingface/transformers": ^4.3.2
-  "@iconify-json/lucide": ^1.2.161
+  "@iconify-json/lucide": ^1.2.162
   "@iconify-json/mdi": ^1.2.3
   "@iconify-json/pixelarticons": ^1.2.10
   "@jsonforms/core": ^3.8.0
@@ -60,10 +60,10 @@ catalog:
   "@nuxt/kit": npm:@nuxt/kit-nightly@5x
   "@nuxt/nitro-server": npm:@nuxt/nitro-server-nightly@5x
   "@nuxt/schema": npm:@nuxt/schema-nightly@5x
-  "@nuxt/scripts": ^2.0.0-beta.17
+  "@nuxt/scripts": ^2.0.0-beta.18
   "@nuxt/test-utils": ^4.4.0
   "@nuxtjs/seo": ^6.1.0
-  "@oxlint/plugins": ^1.95.0
+  "@oxlint/plugins": ^1.96.0
   "@pinia/nuxt": ^1.0.3
   "@pulumi/cloudflare": ^6.24.0
   "@pulumi/github": ^6.15.1
@@ -85,8 +85,8 @@ catalog:
   "@tiptap/vue-3": ^3.35.1
   "@tresjs/cientos": ^5.13.0
   "@tresjs/core": ^5.12.0
-  "@trpc/client": ^11.32.2
-  "@trpc/server": ^11.32.2
+  "@trpc/client": ^11.35.1
+  "@trpc/server": ^11.35.1
   "@tsdown/css": ^0.23.7
   "@types/mjml": ^5.4.2
   "@types/node": ^26.6.11
@@ -108,19 +108,17 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  # @TODO: https://github.com/ubugeeei-prod/vize/issues/14148 — the next minor once the report is fixed; the tilde and the
-  # `vize` rule in renovate.json come off together
-  "@vizejs/native": ~0.815.0
-  "@vizejs/nuxt": ~0.815.0
-  "@vizejs/unplugin": ~0.815.0
-  "@vizejs/vite-plugin": ~0.815.0
+  "@vizejs/native": ^0.819.0
+  "@vizejs/nuxt": ^0.819.0
+  "@vizejs/unplugin": ^0.819.0
+  "@vizejs/vite-plugin": ^0.819.0
   "@vue/compiler-core": ^3.5.46
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
   "@vueuse/core": ^15.1.0
   "@vueuse/nuxt": ^15.1.0
   "@vueuse/router": ^15.1.0
-  apexcharts: ^8.9.2
+  apexcharts: ^8.10.0
   better-auth: ^1.7.29
   citty: ^0.2.2
   codemirror: ^6.0.2
@@ -140,7 +138,7 @@ catalog:
   link-preview-js: ^6.0.0
   linkifyjs: ^4.4.0
   lowlight: ^3.3.0
-  marked: ^18.3.0
+  marked: ^18.4.0
   mime-db: ^1.54.0
   miniflare: 5.20261127.1-beta
   minisearch: ^7.2.0
@@ -159,9 +157,9 @@ catalog:
   onnxruntime-common: ^1.31.1
   onnxruntime-node: ^1.31.1
   onnxruntime-web: ^1.31.1
-  oxc-parser: ^0.160.0
-  oxfmt: ^0.80.0
-  oxlint: ^1.95.0
+  oxc-parser: ^0.161.0
+  oxfmt: ^0.81.0
+  oxlint: ^1.96.0
   parse5: ^8.1.1
   pdfjs-dist: ^6.5.438
   phaser: ^4.2.1
@@ -182,10 +180,6 @@ catalog:
   tsdown: ^0.23.7
   tsrs: ^7.1.0-beta.tsrs6
   type-fest: ^6.0.3
-  # @TODO: https://github.com/vuejs/core/issues/15997 — the next major once compiler-sfc resolves imported prop types under it
-  # The app's Vue compiler, @vue/compiler-sfc, loads it to resolve a props type imported from another file. Nothing
-  # Typechecks or lints with it
-  typescript: ^6.0.3
   unicode-emoji-json: ^0.9.0
   unimport: ^7.0.3
   unocss: ^66.13.0
@@ -196,10 +190,9 @@ catalog:
   vite-plus: ^1.8.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  # @TODO: https://github.com/ubugeeei-prod/vize/issues/14148 — held with the family above, the same tilde and rule
-  vize: ~0.815.0
+  vize: ^0.819.0
   vue: ^3.5.46
-  vue-router: ^5.5.3
+  vue-router: ^5.6.0
   web-push: ^4.0.0
   wrangler: ^4.169.1
   write-excel-file: ^4.1.1
@@ -223,7 +216,7 @@ overrides:
   "@cloudflare/realtimekit>uuid": ^14.0.3
   # Arborist, lerna-lite's publish, sigstore's tuf and js-beautify's editorconfig still declare minimatch 10, below the
   # patched 11.0.1 of GHSA-g3hv-75wg-m249, which glob and map-workspaces already take: drop once those declare 11
-  "minimatch@<11.0.1": ^11.0.9
+  "minimatch@<11.0.1": ^11.0.10
   nitro: "catalog:"
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree, so the stable and nightly stacks each took their
   # own 0.140, 0.153, 0.154 or 0.155 copy, and `nuxt-nightly` split into peer variants that each declare a separate `NuxtApp`.

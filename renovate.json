@@ -31,19 +31,9 @@
       "matchPackageNames": ["vize", "@vizejs/native", "@vizejs/nuxt", "@vizejs/unplugin", "@vizejs/vite-plugin"]
     },
     {
-      "allowedVersions": "<0.816.0",
-      "description": "The next minor of the vize family breaks `nuxt build` for any SFC that imports from both `vue` and `#imports`: `@nuxt/image`'s NuxtImg.vue is one, and it fails with `[unimport] failed to find \"openBlock\" imported from \"#imports\"`. The family stays below that minor until the report is fixed, https://github.com/ubugeeei-prod/vize/issues/14148. Reproduced standalone: the held minor builds, and each release after it fails.",
-      "matchPackageNames": ["vize", "@vizejs/native", "@vizejs/nuxt", "@vizejs/unplugin", "@vizejs/vite-plugin"]
-    },
-    {
       "description": "`wrangler` depends on one exact `miniflare` build, and `@esposter/db-mock` runs the tests on `miniflare` directly, so the catalog holds `miniflare` at the exact version the installed `wrangler` names, beta tag included. A `miniflare` bump alone installs a second copy beside wrangler's, so the two move in one branch.",
       "groupName": "wrangler",
       "matchPackageNames": ["miniflare", "wrangler"]
-    },
-    {
-      "allowedVersions": "<7",
-      "description": "The app keeps `typescript` only for `@vue/compiler-sfc`, which loads its JavaScript API to resolve a props type imported from another file. The next major ships the native compiler with no such API at its main entry, so every component whose props import a type fails to compile. The cap lifts when compiler-sfc resolves those types under it (vuejs/core#15997).",
-      "matchPackageNames": ["typescript"]
     },
     {
       "allowedVersions": "<27",

@@ -33,6 +33,11 @@ const trpcNuxtModule: [string, ModuleOptions] = [
     router: { from: "#server/trpc/routers/index", name: "trpcRouter" },
   },
 ];
+// The compiler of every component, with the TresJS element list and its dev lint off
+const vizeNuxtModule: NonNullable<NuxtConfig["modules"]>[number] = [
+  "@vizejs/nuxt",
+  { compiler: { customElements: tresCustomElements }, lint: false },
+];
 // @TODO: https://github.com/vitest-dev/vitest/issues/11842 — add unplugin-pwa-nuxt to the Vitest branch below once a
 // Virtual id starting with `/` loads under Vitest on Windows. Unit tests need only the modules whose
 // `runtime/auto-imports` they actually exercise. The rest are SSR/build/styling concerns that don't run under Vitest
@@ -47,7 +52,7 @@ export const nonVitestModules: NonNullable<NuxtConfig["modules"]> = [
   "@nuxtjs/seo",
   "@pinia/nuxt",
   "@unocss/nuxt",
-  ["@vizejs/nuxt", { compiler: { customElements: tresCustomElements }, lint: false }],
+  vizeNuxtModule,
   "@vueuse/nuxt",
   NUXT_SECURITY_MODULE_PATH,
   TRESJS_NUXT_MODULE_PATH,
@@ -56,11 +61,15 @@ export const nonVitestModules: NonNullable<NuxtConfig["modules"]> = [
   UNPLUGIN_PWA_NUXT_MODULE_PATH,
 ];
 // Allowlist instead of subtract: add a module to the Vitest branch only when a test needs it (then re-run).
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14148 — the Vize module joins this branch once the hold lifts
-// `@vizejs/nuxt` gives a component's module the id `<file>.vue?vue&vize`, so `nuxt:component-name-plugin` and unhead's
-// `useSeoMeta` transform skip it. The held minor still gives that id. Its fix (vize#14055, pull request 14065) is in
-// 0.816.0, which the hold keeps out until vize#14148 is fixed. Once that release is taken, the app's
-// `typescript` dev dependency goes with `@vue/compiler-sfc`
+// The Vize module is in this branch, so a component test compiles through the compiler the build uses
 export const modules: NonNullable<NuxtConfig["modules"]> = process.env.VITEST
-  ? ["@nuxt/image", "@nuxt/scripts", "@nuxt/test-utils/module", "@pinia/nuxt", "@vueuse/nuxt", trpcNuxtModule]
+  ? [
+      "@nuxt/image",
+      "@nuxt/scripts",
+      "@nuxt/test-utils/module",
+      "@pinia/nuxt",
+      vizeNuxtModule,
+      "@vueuse/nuxt",
+      trpcNuxtModule,
+    ]
   : nonVitestModules;

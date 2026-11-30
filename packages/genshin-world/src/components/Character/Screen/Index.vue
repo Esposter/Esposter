@@ -10,7 +10,7 @@ import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoom
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { ReliquarySetData } from "#src/models/reliquary/ReliquarySetData";
-import type { Element as ElementModel } from "#src/models/shared/Element";
+import type { Element } from "#src/models/shared/Element";
 import type { GameText } from "genshin-text";
 
 import CharacterProfile from "#src/components/Character/Profile/Index.vue";
@@ -28,8 +28,6 @@ import { CharacterMenu, CharacterMenuTab, CloseButton, CloseButtonMark, GameScre
 import { GAME_CREAM, GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
 import { GameLanguage, GameTextKey } from "genshin-text";
 
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
-// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The character the screen opens on, the one on the field
   activeCharacterId: number;
@@ -68,7 +66,7 @@ interface Props {
   // The bonuses the Traveler holds from the elements it resonated with, once Welkin Moon's Homecoming is done
   travelerBonusLines: AttributeLine[];
   // The element the Traveler holds from the statue it resonated with last, none before any resonance
-  travelerElement?: ElementModel | undefined;
+  travelerElement?: Element | undefined;
   // The player's UID, which the Attributes tab draws at the foot of the frame, none until the host gives it
   uid?: number | undefined;
 }
@@ -77,7 +75,7 @@ interface Props {
 // Outside the game's own screen
 defineSlots<{
   default?: (props: { characterId: number }) => unknown;
-  scene?: (props: { element?: ElementModel; tab: CharacterMenuTab }) => unknown;
+  scene?: (props: { element?: Element; tab: CharacterMenuTab }) => unknown;
 }>();
 // The player's characters, across the screen's top in the order given, a character's activated constellation and a
 // Talent's raised level written back into them

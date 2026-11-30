@@ -46,8 +46,7 @@ export const buildWeaponRoots = async (): Promise<{ notes: string[]; publication
   const absentBlocks: string[] = [];
   for (const block of blocks)
     if (existsSync(join(INSTALLED_BLOCKS_DIRECTORY, block)))
-      // @TODO: https://github.com/oxc-project/oxc/issues/30134 — the comment below becomes the directive's reason
-      // One device: AnimeStudio reads one block at a time
+      // oxlint-disable-next-line no-await-in-loop -- One device: AnimeStudio reads one block at a time
       await exportBlockBySource(block, LAYOUT_ASSET_TYPES, AnimeStudioExportType.Json, layout);
     else absentBlocks.push(block);
   const sceneLayout = await readSceneLayout(layout);

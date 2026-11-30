@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
-import type { Element as ElementModel } from "#src/models/shared/Element";
+import type { Element } from "#src/models/shared/Element";
 import type { GameText } from "genshin-text";
 
 import GcgScreenDie from "#src/components/Gcg/Screen/Die/Index.vue";
 import { GcgDieFaceGameTextKeyMap } from "#src/services/gcg/GcgDieFaceGameTextKeyMap";
 
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
-// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The side's dice this round, each showing one face: one of the seven elements, or Omni
-  dice: (ElementModel | GcgDieFace)[];
+  dice: (Element | GcgDieFace)[];
   gameText: GameText;
   // The dice a Toss-Up being played has taken as its payment
   paidDiceIndices: number[];

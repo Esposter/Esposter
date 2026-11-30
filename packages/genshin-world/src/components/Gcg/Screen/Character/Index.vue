@@ -1,15 +1,13 @@
 <script setup lang="ts">
 import type { GcgAura } from "#src/models/gcg/GcgAura";
-import type { Element as ElementModel } from "#src/models/shared/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { formatGcgNumberLabel } from "#src/services/gcg/formatGcgNumberLabel";
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
-// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The aura the character holds: an element, or none
-  aura: ElementModel | GcgAura;
+  aura: Element | GcgAura;
   // The energy it holds toward its burst, and the most it can hold
   energy: number;
   // The game's label for the energy, or "" where it has no text id yet

@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
-import type { Element as ElementModel } from "#src/models/shared/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 
-// @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare
-// `globalThis.Element` as a type parameter (TS1005), so the import is aliased until a release no longer does
 interface Props {
   // The face the die shows: one of the seven elements, or Omni
-  face: ElementModel | GcgDieFace;
+  face: Element | GcgDieFace;
   isSelected: boolean;
   // The face's name in the game's words, which a screen reader reads the die by
   label: string;
