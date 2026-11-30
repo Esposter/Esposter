@@ -1,7 +1,7 @@
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
 
 import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { CloudflareEnvironment, HostedAssetOriginMap, StorageBucket } from "@esposter/db-schema";
 import { DATA_ROOT } from "@esposter/shared-node/cache";
 import { GameDataset } from "genshin-world/definitions";
@@ -9,15 +9,6 @@ import { dirname, join } from "node:path";
 
 // The lock's file name, which the keys file it renders names in its header
 export const GAME_DATA_LOCK_FILE_NAME = "gameDataLock.json";
-// The lock is the one committed file that names every published object, and the only one a publish rewrites
-export const GAME_DATA_LOCK_PATH: string = join(
-  REPOSITORY_ROOT,
-  "packages",
-  "genshin-world",
-  "src",
-  "generated",
-  GAME_DATA_LOCK_FILE_NAME,
-);
 // The lock's path from the repository root, as git names it
 export const GAME_DATA_LOCK_REPOSITORY_PATH = "packages/genshin-world/src/generated/gameDataLock.json";
 // The product name the lock keys render under, which prefixes the keys constants and their types (`GameDataKeys`,
@@ -31,6 +22,8 @@ export const GAME_DATA_PRODUCT: HostedAssetProduct = {
   scopes: Object.values(GameDataset),
   source: { kind: HostedAssetSourceKind.Records },
 };
+// The lock is the one committed file that names every published object, and the only one a publish rewrites
+export const GAME_DATA_LOCK_PATH: string = getHostedAssetLockFilePath(GAME_DATA_PRODUCT);
 // The nested keys a publish writes beside the lock, which code imports in place of the lock's own key strings
 export const GAME_DATA_KEYS_FILE_NAME = "gameDataKeys.ts";
 export const GAME_DATA_KEYS_PATH: string = join(dirname(GAME_DATA_LOCK_PATH), GAME_DATA_KEYS_FILE_NAME);

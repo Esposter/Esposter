@@ -1,5 +1,6 @@
 import type { R2BucketClient } from "#src/models/cloudflare/R2BucketClient";
 import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
+import type { DryRunOptions } from "#src/models/shared/DryRunOptions";
 import type { CloudflareEnvironment } from "@esposter/db-schema";
 import type { HostedAssetLock } from "hosted-assets";
 
@@ -17,7 +18,7 @@ export const repairHostedAssets = async (
   product: HostedAssetProduct,
   lock: HostedAssetLock,
   bucketClientMap: Record<CloudflareEnvironment, R2BucketClient>,
-  { isDryRun }: { isDryRun: boolean },
+  { isDryRun }: DryRunOptions,
 ): Promise<string> => {
   const copies = await planHostedAssetRepair(lock, bucketClientMap);
   if (copies.length === 0) return `${product.name}: nothing to copy`;
