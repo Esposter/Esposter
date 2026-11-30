@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { YOIMIYA_ID } from "#src/services/gcg/cards/constants";
 import { takeOne } from "@esposter/shared";
 

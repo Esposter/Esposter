@@ -4,13 +4,13 @@ import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgAura } from "#src/models/gcg/GcgAura";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 import { adventurersBandana } from "#src/services/gcg/cards/adventurersBandana";
 import { aquilaFavonia } from "#src/services/gcg/cards/aquilaFavonia";
 import {

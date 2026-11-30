@@ -4,7 +4,7 @@ import type { Reaction } from "#src/models/combat/Reaction";
 import { AuraType } from "#src/models/combat/AuraType";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { advanceElementalState } from "#src/services/combat/aura/advanceElementalState";
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { FREEZE_DECAY_RATE } from "#src/services/combat/aura/constants";

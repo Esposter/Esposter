@@ -2,7 +2,7 @@ import type { ImaginariumCastCandidate } from "#src/models/imaginarium/Imaginari
 import type { ImaginariumDifficulty } from "#src/models/imaginarium/ImaginariumDifficulty";
 import type { ImaginariumSeason } from "#src/models/imaginarium/ImaginariumSeason";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { IMAGINARIUM_INVITE_COMPANION_EVENT } from "#src/services/imaginarium/constants";
 import { takeImaginariumCompanionEvent } from "#src/services/imaginarium/takeImaginariumCompanionEvent";
 import { createSeededRandom } from "genshin-engine";

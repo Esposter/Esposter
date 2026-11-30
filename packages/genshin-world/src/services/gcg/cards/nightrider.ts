@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { OZ_ID } from "#src/services/gcg/cards/constants";
 import { oz } from "#src/services/gcg/cards/oz";
 import { createGcgSummonAfterDamage } from "#src/services/gcg/effects/createGcgSummonAfterDamage";

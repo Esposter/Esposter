@@ -1,6 +1,6 @@
 import type { ImaginariumSeason } from "#src/models/imaginarium/ImaginariumSeason";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { findImaginariumSeason } from "#src/services/imaginarium/findImaginariumSeason";
 import { GAME_TIME_ZONE } from "#src/services/time/constants";
 import { describe, expect, test } from "vitest";

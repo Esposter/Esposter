@@ -1,4 +1,4 @@
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 import type { TrialAvatar } from "#src/models/trial/TrialAvatar";
 
 // One season of the Imaginarium Theater: its id, the moments it begins and ends in the game's time zone, the

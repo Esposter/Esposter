@@ -9,8 +9,8 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { ELECTRO_REACTION_TYPES } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";

@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { ElementalMonument } from "#src/models/puzzle/ElementalMonument";
+import type { Element } from "#src/models/shared/Element";
 
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { lightElementalMonument } from "#src/services/puzzle/lightElementalMonument";

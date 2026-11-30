@@ -5,7 +5,7 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { checkIsElectroCharged } from "#src/services/combat/aura/checkIsElectroCharged";
 

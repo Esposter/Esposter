@@ -2,7 +2,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { getDomainDisorderSource } from "#src/services/domains/getDomainDisorderSource";
 import { triggerDomainDisorder } from "#src/services/domains/triggerDomainDisorder";
 import { createParty } from "#src/services/party/createParty";

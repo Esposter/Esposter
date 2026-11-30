@@ -1,11 +1,11 @@
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
 import { CUILEIN_ANBAR_ID, KEQING_ID } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";

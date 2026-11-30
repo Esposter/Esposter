@@ -1,7 +1,7 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
 
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // The elements an absorb check takes, in gcsim's AbsorbCheck priority, each with the auras that hold it as gcsim's
 // AuraContains reads them: Pyro in a Pyro or a Burning aura, and Cryo in a Cryo or a Freeze aura

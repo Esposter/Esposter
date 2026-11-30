@@ -1,7 +1,7 @@
-import type { Element } from "#src/models/Element";
 import type { EnergyDrop } from "#src/models/enemy/EnergyDrop";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { ParticleDrop } from "#src/models/party/ParticleDrop";
+import type { Element } from "#src/models/shared/Element";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";

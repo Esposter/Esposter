@@ -4,7 +4,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
 import { createNightsoulBlessingStart } from "#src/services/kit/createNightsoulBlessingStart";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";

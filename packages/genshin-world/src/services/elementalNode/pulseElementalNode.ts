@@ -1,6 +1,6 @@
 import type { Reaction } from "#src/models/combat/Reaction";
-import type { Element } from "#src/models/Element";
 import type { Enemy } from "#src/models/enemy/Enemy";
+import type { Element } from "#src/models/shared/Element";
 
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { ElementAuraTypeMap } from "#src/services/combat/aura/ElementAuraTypeMap";

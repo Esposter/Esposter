@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { addPyroScorpionToHand } from "#src/services/gcg/cards/addPyroScorpionToHand";
 import { SPIRIT_OF_OMENS_AWAKENING_ID } from "#src/services/gcg/cards/constants";
 import { takeOne } from "@esposter/shared";

@@ -1,6 +1,6 @@
 import type { Character } from "#src/models/character/Character";
 import type { StatTables } from "#src/models/character/StatTables";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 import type { GameText } from "genshin-text";
 import type { MaybeRefOrGetter } from "vue";
 

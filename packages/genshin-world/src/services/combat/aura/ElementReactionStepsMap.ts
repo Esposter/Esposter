@@ -2,7 +2,7 @@ import type { ReactionStep } from "#src/models/combat/ReactionStep";
 
 import { AuraType } from "#src/models/combat/AuraType";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // The reactions each element tries on a target, in the game's priority, what is left of the trigger after one going on
 // To the next. Electro-Charged is no step but Electro and Hydro left beside each other, and Burgeon and Hyperbloom are

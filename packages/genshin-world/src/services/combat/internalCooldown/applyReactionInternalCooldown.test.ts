@@ -1,7 +1,7 @@
 import type { InternalCooldown } from "#src/models/combat/InternalCooldown";
 
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { applyReactionInternalCooldown } from "#src/services/combat/internalCooldown/applyReactionInternalCooldown";
 import { describe, expect, test } from "vitest";
 

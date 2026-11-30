@@ -1,7 +1,7 @@
 import type { CharacterAttributes } from "#src/models/character/CharacterAttributes";
-import type { Element } from "#src/models/Element";
 import type { Kit } from "#src/models/kit/Kit";
 import type { ElementalResonance } from "#src/models/party/ElementalResonance";
+import type { Element } from "#src/models/shared/Element";
 import type { WeaponType } from "#src/models/weapon/WeaponType";
 
 // A character as its hits are priced from it: its attributes, its id, its element if it has one, its catalogue region

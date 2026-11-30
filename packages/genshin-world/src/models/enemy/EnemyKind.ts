@@ -1,9 +1,9 @@
 import type { EnemyDropSource } from "#src/models/enemy/EnemyDropSource";
 
-import { Element } from "#src/models/Element";
 import { enemyDropSourceSchema } from "#src/models/enemy/EnemyDropSource";
 import { EnemyFamily } from "#src/models/enemy/EnemyFamily";
 import { EnemyType } from "#src/models/enemy/EnemyType";
+import { Element } from "#src/models/shared/Element";
 import { z } from "zod";
 
 // A kind's row of the game's monster table: its family and type, its base stats and the level curve that scales each,

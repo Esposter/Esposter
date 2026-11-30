@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // Shadowsword: Galloping Frost, a summon for two usages that deals 1 Cryo DMG at the end phase (the wiki's Frosty
 // Assault)

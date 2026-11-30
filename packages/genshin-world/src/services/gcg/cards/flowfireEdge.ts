@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
+import { Element } from "#src/models/shared/Element";
 
 const FLOWFIRE_EDGE_USAGES = 3;
 

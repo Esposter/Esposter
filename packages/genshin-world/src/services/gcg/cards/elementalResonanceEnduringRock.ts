@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { addGcgShield } from "#src/services/gcg/effects/addGcgShield";
 import { checkCanPlayGcgElementalResonance } from "#src/services/gcg/effects/checkCanPlayGcgElementalResonance";
 import { takeOne } from "@esposter/shared";

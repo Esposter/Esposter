@@ -1,9 +1,9 @@
 import type { Attribute } from "#src/models/character/Attribute";
-import type { Element } from "#src/models/Element";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitReaction } from "#src/models/kit/KitReaction";
+import type { Element } from "#src/models/shared/Element";
 import type { Except } from "type-fest";
 
 import { priceReactionContributors } from "#src/services/kit/priceReactionContributors";

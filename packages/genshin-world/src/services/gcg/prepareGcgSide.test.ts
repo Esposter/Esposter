@@ -1,9 +1,9 @@
 import type { GcgDeck } from "#src/models/gcg/GcgDeck";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
+import { Element } from "#src/models/shared/Element";
 import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
 import { prepareGcgSide } from "#src/services/gcg/prepareGcgSide";
 import { readGcgStandardRule } from "#src/services/gcg/readGcgStandardRule";

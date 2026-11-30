@@ -2,8 +2,8 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
-import { Element } from "#src/models/Element";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
+import { Element } from "#src/models/shared/Element";
 import { BOUNTIFUL_CORE_REACH_RADIUS, HYPERBLOOM_HOMING_RADIUS } from "#src/services/combat/dendroCore/constants";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { landKitReactionReaches } from "#src/services/kit/landKitReactionReaches";

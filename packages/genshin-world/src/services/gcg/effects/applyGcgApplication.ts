@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
+import type { Element } from "#src/models/shared/Element";
 
 import { GcgAura } from "#src/models/gcg/GcgAura";
 import { GCG_AURA_ELEMENTS } from "#src/services/gcg/constants";

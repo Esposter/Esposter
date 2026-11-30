@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
+import type { Element } from "#src/models/shared/Element";
 
 import { checkIsEnemyAffectedByElement } from "#src/services/combat/aura/checkIsEnemyAffectedByElement";
 

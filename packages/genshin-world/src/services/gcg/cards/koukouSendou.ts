@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { TENGU_JUURAI_STORMCLUSTER_ID } from "#src/services/gcg/cards/constants";
 import { tenguJuuraiStormcluster } from "#src/services/gcg/cards/tenguJuuraiStormcluster";
 import { createGcgSummonAfterDamage } from "#src/services/gcg/effects/createGcgSummonAfterDamage";

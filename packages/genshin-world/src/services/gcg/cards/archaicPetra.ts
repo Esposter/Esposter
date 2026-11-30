@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ARCHAIC_PETRA_ID } from "#src/services/gcg/cards/constants";
 import { createGcgElementCostReduction } from "#src/services/gcg/effects/createGcgElementCostReduction";
 import { setGcgDiceFaces } from "#src/services/gcg/effects/setGcgDiceFaces";

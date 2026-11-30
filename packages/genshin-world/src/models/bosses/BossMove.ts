@@ -1,4 +1,4 @@
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 // One move a boss makes: its largest hit as a share of the boss's ATK, and how long its windup and its recovery last
 export interface BossMove {

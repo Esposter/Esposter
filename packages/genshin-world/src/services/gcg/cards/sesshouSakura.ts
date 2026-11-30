@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 const SESSHOU_SAKURA_DAMAGE = 1;
 const SESSHOU_SAKURA_MAX_USAGES = 6;

@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { switchGcgOpposingActive } from "#src/services/gcg/effects/switchGcgOpposingActive";
 
 // Astable Anemohypostasis Creation - 6308, Sucrose's elemental skill: 3 Anemo DMG, and the target is forcibly switched

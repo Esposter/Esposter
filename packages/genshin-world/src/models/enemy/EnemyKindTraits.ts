@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { EnergyDrop } from "#src/models/enemy/EnergyDrop";
 import type { PoiseType } from "#src/models/enemy/PoiseType";
+import type { Element } from "#src/models/shared/Element";
 
 // What the wiki gives of a kind: its poise and the energy it drops. The game's monster table holds the health
 // Thresholds each drop falls at (its hpDrops), but not which drop is an energy particle: the drop tables that name

@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { GcgReactionKind } from "#src/models/gcg/GcgReactionKind";
 import type { GcgRule } from "#src/models/gcg/GcgRule";
+import type { Element } from "#src/models/shared/Element";
 
 import { GcgReactionPairs } from "#src/services/gcg/constants";
 

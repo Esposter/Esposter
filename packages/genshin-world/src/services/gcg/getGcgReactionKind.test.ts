@@ -1,7 +1,7 @@
 import type { GcgRule } from "#src/models/gcg/GcgRule";
 
-import { Element } from "#src/models/Element";
 import { GcgReactionKind } from "#src/models/gcg/GcgReactionKind";
+import { Element } from "#src/models/shared/Element";
 import { getGcgReactionKind } from "#src/services/gcg/getGcgReactionKind";
 import { describe, expect, test } from "vitest";
 

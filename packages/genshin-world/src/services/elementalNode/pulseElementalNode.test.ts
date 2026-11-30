@@ -1,5 +1,5 @@
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import {
   ELEMENTAL_NODE_BUFFED_PULSE_GAUGE,

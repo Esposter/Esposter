@@ -20,7 +20,7 @@ import type { Object3D, SkinnedMesh } from "three";
 
 import { useCanvasPointerLock } from "#src/composables/useCanvasPointerLock";
 import { Attribute } from "#src/models/character/Attribute";
-import { Element as ElementModel } from "#src/models/Element";
+import { Element as ElementModel } from "#src/models/shared/Element";
 import { createSkinnedMeshFinder } from "#src/services/character/createSkinnedMeshFinder";
 import { CAMERA_FRAME_PRIORITY, FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createKitState } from "#src/services/kit/createKitState";

@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ARATAKI_ITTO_ID } from "#src/services/gcg/cards/constants";
 import { attachSuperlativeSuperstrength } from "#src/services/gcg/cards/superlativeSuperstrength";
 import { takeOne } from "@esposter/shared";

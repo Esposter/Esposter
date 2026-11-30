@@ -2,7 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitHit } from "#src/models/kit/KitHit";
 
 import { ChestSeal } from "#src/models/chest/ChestSeal";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { checkIsBluntHit } from "#src/services/kit/checkIsBluntHit";
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
 

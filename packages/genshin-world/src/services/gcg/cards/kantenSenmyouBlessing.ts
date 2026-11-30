@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
+import { Element } from "#src/models/shared/Element";
 import { CRYO_ELEMENTAL_INFUSION_ID, KANTEN_SENMYOU_BLESSING_ID } from "#src/services/gcg/cards/constants";
 import { checkIsGcgSwitchCost } from "#src/services/gcg/effects/checkIsGcgSwitchCost";
 import { takeOne } from "@esposter/shared";

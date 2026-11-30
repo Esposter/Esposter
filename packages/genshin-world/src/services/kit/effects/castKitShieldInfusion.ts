@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { Element } from "#src/models/shared/Element";
 
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";

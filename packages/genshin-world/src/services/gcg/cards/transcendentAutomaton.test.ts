@@ -1,7 +1,7 @@
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
-import { Element } from "#src/models/Element";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 import {
   BLUSTERING_BLADE_ID,
   TRANSCENDENT_AUTOMATON_ID,

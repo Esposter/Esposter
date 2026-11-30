@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
+import { Element } from "#src/models/shared/Element";
 
 // Niwabi Enshou: the character it is attached to deals one DMG more with each Physical DMG it converts to Pyro DMG, for
 // Three usages. Its Normal Attacks are the Physical DMG, so the +1 is taken on the conversion (the wiki's Niwabi

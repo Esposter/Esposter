@@ -1,5 +1,5 @@
 import type { ElementalState } from "#src/models/combat/ElementalState";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { computeSightElement } from "#src/services/elementalSight/computeSightElement";
 import { SIGHT_UNAFFECTED_COLOR } from "#src/services/elementalSight/constants";

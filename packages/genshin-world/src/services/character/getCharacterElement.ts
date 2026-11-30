@@ -1,5 +1,5 @@
 import type { CharacterData } from "#src/models/character/CharacterData";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 

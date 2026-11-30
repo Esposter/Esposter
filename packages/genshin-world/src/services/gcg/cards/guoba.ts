@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createGcgEndPhaseDamageSummon } from "#src/services/gcg/effects/createGcgEndPhaseDamageSummon";
 
 const GUOBA_DAMAGE = 2;

@@ -1,7 +1,7 @@
 import type { ImaginariumDifficulty } from "#src/models/imaginarium/ImaginariumDifficulty";
 import type { ImaginariumSeason } from "#src/models/imaginarium/ImaginariumSeason";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { getImaginariumSeasonDifficulties } from "#src/services/imaginarium/getImaginariumSeasonDifficulties";
 import { GAME_TIME_ZONE } from "#src/services/time/constants";
 import { describe, expect, test } from "vitest";

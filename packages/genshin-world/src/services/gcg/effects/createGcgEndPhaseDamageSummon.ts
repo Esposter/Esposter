@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
+import type { Element } from "#src/models/shared/Element";
 
 // A summon that deals its damage at End Phase and is spent after its usages, with an effect of its own run beside the
 // Damage

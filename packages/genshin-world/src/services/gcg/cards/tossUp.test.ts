@@ -3,8 +3,8 @@ import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgPlayChoice } from "#src/models/gcg/GcgPlayChoice";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 
-import { Element } from "#src/models/Element";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
+import { Element } from "#src/models/shared/Element";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
 import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
 import { tossUp } from "#src/services/gcg/cards/tossUp";

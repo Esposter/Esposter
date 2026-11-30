@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createGcgEndPhaseDamageSummon } from "#src/services/gcg/effects/createGcgEndPhaseDamageSummon";
 
 // Oceanic Mimic: Raptor, a summon for three usages that deals 1 Hydro DMG at the end phase (the wiki's Oceanid Mimic

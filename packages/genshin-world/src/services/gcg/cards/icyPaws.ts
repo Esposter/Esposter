@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { addGcgShield } from "#src/services/gcg/effects/addGcgShield";
 import { takeOne } from "@esposter/shared";
 

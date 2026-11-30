@@ -9,8 +9,8 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { Element, Elements } from "#src/models/Element";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
+import { Element, Elements } from "#src/models/shared/Element";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { castKitField } from "#src/services/kit/effects/castKitField";

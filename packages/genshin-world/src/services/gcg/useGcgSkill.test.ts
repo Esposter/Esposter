@@ -2,10 +2,10 @@ import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
-import { Element } from "#src/models/Element";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 import { MINTY_MEAT_ROLLS_ID, PYRO_SCORPION_ID, SWEEPING_TIME_ID } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { mintyMeatRolls } from "#src/services/gcg/cards/mintyMeatRolls";

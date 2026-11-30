@@ -1,7 +1,7 @@
-import type { Element } from "#src/models/Element";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { Party } from "#src/models/party/Party";
+import type { Element } from "#src/models/shared/Element";
 
 import { createKitFallRefusal } from "#src/services/kit/createKitFallRefusal";
 import { absorbKitShield } from "#src/services/kit/effects/absorbKitShield";

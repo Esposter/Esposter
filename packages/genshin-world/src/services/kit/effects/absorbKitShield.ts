@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitShield } from "#src/models/kit/KitShield";
+import type { Element } from "#src/models/shared/Element";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { absorbShieldDamage } from "#src/services/combat/shield/absorbShieldDamage";

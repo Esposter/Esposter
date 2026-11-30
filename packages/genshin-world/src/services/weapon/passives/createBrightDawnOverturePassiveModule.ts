@@ -3,8 +3,8 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
 import { addPassiveStack } from "#src/services/kit/effects/addPassiveStack";
 import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";

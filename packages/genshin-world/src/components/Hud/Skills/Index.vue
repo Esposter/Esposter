@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Element as ElementModel } from "#src/models/Element";
 import type { SkillGlyphs } from "#src/models/hud/SkillGlyphs";
+import type { Element as ElementModel } from "#src/models/shared/Element";
 import type { Input } from "genshin-engine";
 import type { GameText } from "genshin-text";
 

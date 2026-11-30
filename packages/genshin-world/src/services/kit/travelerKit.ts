@@ -2,7 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 
 // The Anemo set's constellations, which apply only while her statue is Anemo. The Traveler's kit is also the kit of

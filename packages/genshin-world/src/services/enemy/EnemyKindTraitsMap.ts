@@ -1,8 +1,8 @@
 import type { EnemyKindTraits } from "#src/models/enemy/EnemyKindTraits";
 
-import { Element } from "#src/models/Element";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { PoiseType } from "#src/models/enemy/PoiseType";
+import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
 import { STORMTERROR_SHIELD_HP_FRACTION } from "#src/services/bosses/constants";
 import { createParticleDrops } from "#src/services/enemy/createParticleDrops";

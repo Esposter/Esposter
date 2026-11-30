@@ -3,7 +3,7 @@ import type { Reaction } from "#src/models/combat/Reaction";
 
 import { AuraType } from "#src/models/combat/AuraType";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { applyBurningInternalCooldown } from "#src/services/combat/aura/applyBurningInternalCooldown";
 import { applyElement } from "#src/services/combat/aura/applyElement";
 import { checkIsElectroCharged } from "#src/services/combat/aura/checkIsElectroCharged";

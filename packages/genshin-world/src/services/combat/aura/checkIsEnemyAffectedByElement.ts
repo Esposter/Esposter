@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { Enemy } from "#src/models/enemy/Enemy";
+import type { Element } from "#src/models/shared/Element";
 
 import { ElementAuraTypeMap } from "#src/services/combat/aura/ElementAuraTypeMap";
 

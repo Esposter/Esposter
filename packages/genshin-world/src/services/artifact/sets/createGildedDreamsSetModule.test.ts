@@ -3,8 +3,8 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { GILDED_DREAMS_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createGildedDreamsSetModule } from "#src/services/artifact/sets/createGildedDreamsSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";

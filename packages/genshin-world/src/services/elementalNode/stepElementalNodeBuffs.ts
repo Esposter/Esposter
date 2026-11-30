@@ -1,6 +1,6 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
 
-import { Elements } from "#src/models/Element";
+import { Elements } from "#src/models/shared/Element";
 import { checkIsElementalNodeBuffed } from "#src/services/elementalNode/checkIsElementalNodeBuffed";
 import { ELEMENTAL_NODE_COOLDOWN_PULSES } from "#src/services/elementalNode/constants";
 import { getElementalNodeStatusId } from "#src/services/elementalNode/getElementalNodeStatusId";

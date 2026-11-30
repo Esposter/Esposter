@@ -1,6 +1,6 @@
 import type { EnergyRecipient } from "#src/models/combat/EnergyRecipient";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
 import { getEnergyGain } from "#src/services/combat/energy/getEnergyGain";
 import { describe, expect, test } from "vitest";

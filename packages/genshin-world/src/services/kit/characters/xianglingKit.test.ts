@@ -3,7 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { JEAN_CHARACTER_ID } from "#src/services/kit/characters/jeanKit";
 import { createXianglingKitBehaviour, XIANGLING_CHARACTER_ID } from "#src/services/kit/characters/xianglingKit";

@@ -1,5 +1,5 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
 import { XIAO_CHARACTER_ID } from "#src/services/kit/characters/xiaoKit";

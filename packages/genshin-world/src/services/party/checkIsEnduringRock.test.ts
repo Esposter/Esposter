@@ -1,6 +1,6 @@
 import type { Moondrift } from "#src/models/party/Moondrift";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { checkIsEnduringRock } from "#src/services/party/checkIsEnduringRock";
 import { MOONDRIFT_NEARBY_RADIUS } from "#src/services/party/constants";
 import { describe, expect, test } from "vitest";

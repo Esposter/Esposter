@@ -1,7 +1,7 @@
 import type { CharacterConstellationKit } from "#src/models/character/CharacterConstellationKit";
 import type { CharacterSkillKit } from "#src/models/character/CharacterSkillKit";
 import type { Constellation } from "#src/models/character/Constellation";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 // The constellations of the set the Traveler's element picks, once that element's set is unlocked: the skill set whose
 // Burst deals the element names the set by its id, and the constellation table holds that set under the same id. Until

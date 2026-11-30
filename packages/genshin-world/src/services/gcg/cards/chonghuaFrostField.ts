@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
+import { Element } from "#src/models/shared/Element";
 import { takeOne } from "@esposter/shared";
 
 // The weapon kinds Chonghua Frost Field converts the Physical DMG of: Sword, Claymore and Polearm

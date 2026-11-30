@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { GameTextKey } from "genshin-text";
 
 // Each element by the game's own word for it, as the character screen's band names the chosen character's element

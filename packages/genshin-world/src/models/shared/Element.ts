@@ -9,7 +9,6 @@ export const Element = {
   Pyro: "Fire",
 } as const;
 export type Element = (typeof Element)[keyof typeof Element];
-
 // In the order the game lays the elements out, as its loading row does. It is written out, since lint sorts an enum's
 // Members and the enum's own order is alphabetical
 export const Elements: Element[] = [

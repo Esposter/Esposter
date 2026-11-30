@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
+import type { Element } from "#src/models/shared/Element";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";

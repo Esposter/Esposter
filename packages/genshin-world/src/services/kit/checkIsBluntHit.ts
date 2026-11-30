@@ -1,7 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitHit } from "#src/models/kit/KitHit";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
 
 // Whether a kit hit is a blunt attack, as the wiki's Blunt Attacks reads it and as Shatter, the Rock seal and the Ores

@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
+import type { Element } from "#src/models/shared/Element";
 
 // Sets the first dice a side rolled to one element, as a roll-phase effect guarantees them
 export const setGcgDiceFaces = (side: GcgSideState, element: Element, count: number): void => {

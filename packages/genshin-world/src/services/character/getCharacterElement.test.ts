@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { getCharacterElement } from "#src/services/character/getCharacterElement";
 import { describe, expect, test } from "vitest";

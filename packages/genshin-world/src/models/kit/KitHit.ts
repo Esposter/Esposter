@@ -1,7 +1,6 @@
 import type { AttackTag } from "#src/models/combat/AttackTag";
 import type { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import type { StellarReactionType } from "#src/models/combat/StellarReactionType";
-import type { Element } from "#src/models/Element";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
 import type { AttackArea } from "#src/models/kit/AttackArea";
@@ -12,6 +11,7 @@ import type { KitLunarHit } from "#src/models/kit/KitLunarHit";
 import type { KitPartyHeal } from "#src/models/kit/KitPartyHeal";
 import type { KitStackedHit } from "#src/models/kit/KitStackedHit";
 import type { KitStrike } from "#src/models/kit/KitStrike";
+import type { Element } from "#src/models/shared/Element";
 
 // One hit of a kit's action: its gauge of its element if it has one, the element it deals when that is not its
 // Character's own, the cylinder it reaches, when its hitmark falls from the action's start, its internal cooldown tag,

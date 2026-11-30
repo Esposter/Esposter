@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { chainsOfWardingThunder } from "#src/services/gcg/cards/chainsOfWardingThunder";
 import { CHAINS_OF_WARDING_THUNDER_ID } from "#src/services/gcg/cards/constants";
 import { createGcgSummonAfterDamage } from "#src/services/gcg/effects/createGcgSummonAfterDamage";

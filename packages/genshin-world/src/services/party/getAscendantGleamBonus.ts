@@ -1,7 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ASCENDANT_GLEAM_MAXIMUM_REACTION_BONUS } from "#src/services/party/constants";
 import { exhaustiveGuard } from "@esposter/shared";
 

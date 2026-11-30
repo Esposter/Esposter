@@ -1,6 +1,6 @@
 import type { GcgRule } from "#src/models/gcg/GcgRule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { z } from "zod";
 
 // The standard rule's slice as the dump's rule and reaction tables wrote it, each reaction's element pair checked to be

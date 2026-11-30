@@ -1,7 +1,7 @@
-import type { Element } from "#src/models/Element";
 import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
+import type { Element } from "#src/models/shared/Element";
 
-import { Elements } from "#src/models/Element";
+import { Elements } from "#src/models/shared/Element";
 import {
   ELEMENTAL_NODE_ELEMENT_RESISTANCE_REDUCTION,
   ELEMENTAL_NODE_RESISTANCE_REDUCTION,

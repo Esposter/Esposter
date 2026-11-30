@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
+import type { Element } from "#src/models/shared/Element";
 
 import { GCG_DICE_LIMIT } from "#src/services/gcg/constants";
 

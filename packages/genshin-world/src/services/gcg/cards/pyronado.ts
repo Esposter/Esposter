@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { PYRONADO_FIELD_ID } from "#src/services/gcg/cards/constants";
 import { pyronadoField } from "#src/services/gcg/cards/pyronadoField";
 import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";

@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // Starward Sword, Keqing's elemental burst: 4 Electro DMG, and 3 Piercing DMG to each opposing character on standby
 // (the wiki's Starward Sword (Character Card Skill))

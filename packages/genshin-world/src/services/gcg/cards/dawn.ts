@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { PYRO_INFUSION_ID } from "#src/services/gcg/cards/constants";
 import { pyroInfusion } from "#src/services/gcg/cards/pyroInfusion";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";

@@ -1,5 +1,5 @@
-import { Element } from "#src/models/Element";
 import { SpecialResonance } from "#src/models/party/SpecialResonance";
+import { Element } from "#src/models/shared/Element";
 import { getElementalResonances } from "#src/services/party/getElementalResonances";
 import { describe, expect, test } from "vitest";
 

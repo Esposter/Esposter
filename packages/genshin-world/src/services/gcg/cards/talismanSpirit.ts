@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
+import { Element } from "#src/models/shared/Element";
 
 const TALISMAN_SPIRIT_DAMAGE = 1;
 const TALISMAN_SPIRIT_BONUS = 1;

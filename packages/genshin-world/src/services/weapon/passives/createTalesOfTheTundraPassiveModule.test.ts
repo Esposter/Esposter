@@ -1,5 +1,5 @@
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createParty } from "#src/services/party/createParty";
 import { getDeployedCombatants } from "#src/services/party/getDeployedCombatants";

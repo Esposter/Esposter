@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // Each element's mark colour as Party Setup draws it, measured off the mark's pixels in the party reference.
 // Only the four elements that frame shows are measured.

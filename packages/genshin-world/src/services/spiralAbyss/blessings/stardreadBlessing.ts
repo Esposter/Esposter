@@ -2,7 +2,7 @@ import type { Reaction } from "#src/models/combat/Reaction";
 import type { GroundPoint } from "genshin-engine";
 
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // The seconds a Stardread shockwave waits after it fires before it may fire again
 export const STARDREAD_COOLDOWN_SECONDS = 2;

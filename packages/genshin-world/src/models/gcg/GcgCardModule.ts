@@ -1,4 +1,3 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCard } from "#src/models/gcg/GcgCard";
 import type { GcgCostReduction } from "#src/models/gcg/GcgCostReduction";
 import type { GcgCostSubject } from "#src/models/gcg/GcgCostSubject";
@@ -9,6 +8,7 @@ import type { GcgPlayChoice } from "#src/models/gcg/GcgPlayChoice";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
+import type { Element } from "#src/models/shared/Element";
 
 // A card's behaviour, every hook optional. Each hook that acts on a card on the field receives that card's zone entry,
 // Which it reads and changes: a usage or round spent, a counter kept. A card with a usage limit or a duration is taken

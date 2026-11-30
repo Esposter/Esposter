@@ -1,6 +1,6 @@
 import type { MonumentPuzzle } from "#src/models/puzzle/MonumentPuzzle";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createMonument } from "#src/services/puzzle/createMonument.test";
 import { stepMonumentPuzzle } from "#src/services/puzzle/stepMonumentPuzzle";
 import { strikeElementalMonument } from "#src/services/puzzle/strikeElementalMonument";

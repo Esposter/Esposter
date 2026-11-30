@@ -1,5 +1,5 @@
 import CharacterScene from "#src/components/Character/Scene/Index.vue";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
 import { CharacterMenuTab } from "genshin-interface";
 import { describe, expect, test } from "vitest";

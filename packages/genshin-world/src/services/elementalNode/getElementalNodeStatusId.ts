@@ -1,4 +1,4 @@
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { ELEMENTAL_NODE_STATUS_ID } from "#src/services/elementalNode/constants";
 

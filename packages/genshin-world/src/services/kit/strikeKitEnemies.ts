@@ -6,9 +6,9 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { StellarReactionType } from "#src/models/combat/StellarReactionType";
-import { Element } from "#src/models/Element";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { STELLAR_SWIRL_ANEMO_COEFFICIENT } from "#src/services/combat/damage/constants";
 import { checkHasEnemyWeakPoints } from "#src/services/enemy/checkHasEnemyWeakPoints";
 import { checkIsEnemyStrikable } from "#src/services/enemy/checkIsEnemyStrikable";

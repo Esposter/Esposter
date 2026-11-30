@@ -8,13 +8,13 @@ import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgAura } from "#src/models/gcg/GcgAura";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
 import { bakeKurage } from "#src/services/gcg/cards/bakeKurage";
 import { capriciousVisage } from "#src/services/gcg/cards/capriciousVisage";

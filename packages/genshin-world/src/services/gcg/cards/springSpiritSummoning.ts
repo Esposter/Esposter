@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ICY_QUILL_ID } from "#src/services/gcg/cards/constants";
 import { icyQuill } from "#src/services/gcg/cards/icyQuill";
 import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";

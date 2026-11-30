@@ -1,7 +1,7 @@
 import type { ImaginariumDifficulty } from "#src/models/imaginarium/ImaginariumDifficulty";
 import type { ImaginariumSeason } from "#src/models/imaginarium/ImaginariumSeason";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { checkIsImaginariumCastEligible } from "#src/services/imaginarium/checkIsImaginariumCastEligible";
 import { describe, expect, test } from "vitest";
 

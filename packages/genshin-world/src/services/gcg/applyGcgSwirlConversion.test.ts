@@ -1,7 +1,7 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { applyGcgDamage } from "#src/services/gcg/applyGcgDamage";
 import { LARGE_WIND_SPIRIT_ID } from "#src/services/gcg/cards/constants";
 import { largeWindSpirit } from "#src/services/gcg/cards/largeWindSpirit";

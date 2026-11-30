@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
+import type { Element } from "#src/models/shared/Element";
 
 import { checkCanPlayGcgElementalResonance } from "#src/services/gcg/effects/checkCanPlayGcgElementalResonance";
 import { createGcgDice } from "#src/services/gcg/effects/createGcgDice";

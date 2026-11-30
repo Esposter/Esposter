@@ -1,8 +1,8 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
+import { Element } from "#src/models/shared/Element";
 import { DAWN_WINERY_ID, ICICLE_ID, LEAVE_IT_TO_ME_ID } from "#src/services/gcg/cards/constants";
 import { dawnWinery } from "#src/services/gcg/cards/dawnWinery";
 import { icicle } from "#src/services/gcg/cards/icicle";

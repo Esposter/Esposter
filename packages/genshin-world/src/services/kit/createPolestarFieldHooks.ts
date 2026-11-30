@@ -1,8 +1,8 @@
 import type { KitField } from "#src/models/kit/KitField";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { getStellarConductElementalDamageBonus } from "#src/services/combat/damage/getStellarConductElementalDamageBonus";
 import {
   POLESTAR_BUFF_SOURCE,

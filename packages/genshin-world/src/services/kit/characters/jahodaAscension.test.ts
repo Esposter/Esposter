@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import {
   getJahodaConstellationFourEnergy,
   getJahodaElementEffects,

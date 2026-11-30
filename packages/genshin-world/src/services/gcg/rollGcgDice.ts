@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
+import type { Element } from "#src/models/shared/Element";
 
 import { GCG_DIE_FACES } from "#src/services/gcg/constants";
 import { takeRandom } from "@esposter/shared";

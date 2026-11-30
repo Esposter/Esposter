@@ -1,5 +1,5 @@
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // The element each aura shows as. Quicken is Dendro and Electro at once, so it names no one element and is none
 export const AuraElementMap: Partial<Record<AuraType, Element>> = {

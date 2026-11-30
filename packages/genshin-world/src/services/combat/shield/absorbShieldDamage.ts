@@ -1,6 +1,6 @@
 import type { Shield } from "#src/models/combat/Shield";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ELEMENTAL_SHIELD_ABSORPTION, GEO_SHIELD_ABSORPTION } from "#src/services/combat/shield/constants";
 
 // Damage taken on a shield, its health written in place, and the damage left over for the character. Each point of

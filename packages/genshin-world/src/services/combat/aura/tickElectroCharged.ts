@@ -3,7 +3,7 @@ import type { Reaction } from "#src/models/combat/Reaction";
 
 import { AuraType } from "#src/models/combat/AuraType";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ELECTRO_CHARGED_TICK_GAUGE } from "#src/services/combat/aura/constants";
 
 // A tick of Electro-Charged, its gauge taken in place from the Electro and the Hydro, each that has more than it to

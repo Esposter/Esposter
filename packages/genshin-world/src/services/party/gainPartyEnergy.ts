@@ -1,8 +1,8 @@
 import type { EnergyRecipient } from "#src/models/combat/EnergyRecipient";
-import type { Element } from "#src/models/Element";
 import type { EnergyDrop } from "#src/models/enemy/EnergyDrop";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { Party } from "#src/models/party/Party";
+import type { Element } from "#src/models/shared/Element";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { getEnergyGain } from "#src/services/combat/energy/getEnergyGain";

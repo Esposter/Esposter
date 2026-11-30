@@ -1,6 +1,6 @@
 import type { ElementalMonument } from "#src/models/puzzle/ElementalMonument";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createElementalState } from "#src/services/combat/aura/createElementalState";
 import { describe } from "vitest";
 

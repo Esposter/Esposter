@@ -1,7 +1,7 @@
 import type { CharacterConstellationKit } from "#src/models/character/CharacterConstellationKit";
 import type { CharacterSkillKit } from "#src/models/character/CharacterSkillKit";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { getTravelerConstellations } from "#src/services/character/getTravelerConstellations";
 import { describe, expect, test } from "vitest";
 

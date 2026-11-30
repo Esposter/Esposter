@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // The nebula each element's character stands over, its tint at the centre and at the edge of the scene. Geo's is
 // Sampled from the Xilonen frame of session-2.mp4 at 156 seconds. The others are measured off a clip of each element,

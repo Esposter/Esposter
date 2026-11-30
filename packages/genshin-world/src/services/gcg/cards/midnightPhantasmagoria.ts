@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // Midnight Phantasmagoria, Fischl's elemental burst: 4 Electro DMG, and 2 Piercing DMG to each opposing character on
 // Standby (the wiki's Midnight Phantasmagoria (Character Card Skill))

@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
+import type { Element } from "#src/models/shared/Element";
 
 const CHARACTERS_NEEDED = 2;
 

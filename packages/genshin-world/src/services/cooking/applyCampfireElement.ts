@@ -1,4 +1,4 @@
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { CAMPFIRE_LIGHTING_ELEMENT, CAMPFIRE_PUTTING_OUT_ELEMENTS } from "#src/services/cooking/constants";
 

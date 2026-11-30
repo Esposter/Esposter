@@ -5,12 +5,12 @@ import type { CharacterTalentKit } from "#src/models/character/CharacterTalentKi
 import type { Constellation } from "#src/models/character/Constellation";
 import type { StatTables } from "#src/models/character/StatTables";
 import type { TalentUpgradeMap } from "#src/models/character/TalentUpgradeMap";
-import type { Element as ElementModel } from "#src/models/Element";
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { ReliquarySetData } from "#src/models/reliquary/ReliquarySetData";
+import type { Element as ElementModel } from "#src/models/shared/Element";
 import type { GameText } from "genshin-text";
 
 import CharacterProfile from "#src/components/Character/Profile/Index.vue";

@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createGcgInfusion } from "#src/services/gcg/effects/createGcgInfusion";
 
 const CRYO_ELEMENTAL_INFUSION_ROUNDS = 1;

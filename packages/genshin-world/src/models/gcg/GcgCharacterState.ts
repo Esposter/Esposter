@@ -1,7 +1,7 @@
-import type { Element } from "#src/models/Element";
 import type { GcgAura } from "#src/models/gcg/GcgAura";
 import type { GcgCharacter } from "#src/models/gcg/GcgCharacter";
 import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
+import type { Element } from "#src/models/shared/Element";
 
 // A character in one duel: the card it is, and what the duel holds for it: its HP, its energy toward its burst, its
 // Aura, its shield points, whether a Frozen status keeps it from its skills until the round ends, whether it was

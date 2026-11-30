@@ -2,7 +2,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import {
   BANE_OF_ALL_EVIL_ID,
   LEMNISCATIC_WIND_CYCLING_ID,

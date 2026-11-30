@@ -4,7 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { Party } from "#src/models/party/Party";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { SPRAWLING_GREENERY_SECONDS } from "#src/services/party/constants";
 import { ReactionElementalMasteryMap } from "#src/services/party/ReactionElementalMasteryMap";

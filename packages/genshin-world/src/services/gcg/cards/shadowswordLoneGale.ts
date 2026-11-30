@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // Shadowsword: Lone Gale, a summon for two usages that deals 1 Anemo DMG at the end phase (the wiki's Blustering Blade)
 const LONE_GALE_DAMAGE = 1;

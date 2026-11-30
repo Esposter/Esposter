@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCost } from "#src/models/gcg/GcgCost";
 import type { GcgCostReduction } from "#src/models/gcg/GcgCostReduction";
+import type { Element } from "#src/models/shared/Element";
 
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 

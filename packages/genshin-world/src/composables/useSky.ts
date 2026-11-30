@@ -1,5 +1,4 @@
-import type { SkyOptions } from "#src/models/SkyOptions";
-import type { GameClock } from "genshin-engine";
+import type { GameClock, SkyKeyframe, SkyTargets, WindUniforms } from "genshin-engine";
 
 import { CLOUD_DRIFT_PER_WIND } from "#src/services/constants";
 import { useLoop, useTres } from "@tresjs/core";
@@ -14,6 +13,15 @@ import {
   sampleSkyState,
 } from "genshin-engine";
 
+interface SkyOptions {
+  // Whether the clock stands still this frame, as a tool holding the witness's clock asks, so one view draws one frame
+  checkIsHeld?: () => boolean;
+  skyKeyframes: readonly SkyKeyframe[];
+  skyTargets: SkyTargets;
+  startMinutes: number;
+  tilt: number;
+  windUniforms: WindUniforms;
+}
 // The sky as the scene's background, and the game's clock running under it: every frame the day moves on by the
 // Frame's time, the keyframes are sampled at the new minute, and the result is written into everything the sky
 // Lights, and the clouds drift with the wind. The clock is handed back for the tuning panel and the clock control to

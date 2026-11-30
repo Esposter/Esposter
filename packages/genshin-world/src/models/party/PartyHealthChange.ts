@@ -1,5 +1,5 @@
 import type { AttackTag } from "#src/models/combat/AttackTag";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 // A change to a party member's HP as it took effect: the member, the share of its Max HP it gained, or lost as a
 // Negative share, never past all of it or below none, the share of a heal that went past all of it, the character whose

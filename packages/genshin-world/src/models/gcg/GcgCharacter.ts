@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
+import type { Element } from "#src/models/shared/Element";
 
 // A character card as the duel reads it: its id, its name and description text ids (the words are in the card game's
 // Chunk), its element, its HP, its maximum energy, the kind of weapon it wields (the weapon tag the card names, or

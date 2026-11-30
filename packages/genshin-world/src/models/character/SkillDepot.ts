@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { z } from "zod";
 
 // One of a character's skill sets by the game's own id: its skill's cooldown and charges, and its burst's cooldown,

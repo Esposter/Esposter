@@ -1,5 +1,5 @@
 import type { ElementalState } from "#src/models/combat/ElementalState";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { AuraElementMap } from "#src/services/combat/aura/AuraElementMap";
 

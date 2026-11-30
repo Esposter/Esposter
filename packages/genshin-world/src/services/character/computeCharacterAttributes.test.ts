@@ -1,6 +1,6 @@
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
 import { SpecialResonance } from "#src/models/party/SpecialResonance";
+import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { describe, expect, test } from "vitest";
 

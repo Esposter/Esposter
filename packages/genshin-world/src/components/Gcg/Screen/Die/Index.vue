@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Element as ElementModel } from "#src/models/Element";
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
+import type { Element as ElementModel } from "#src/models/shared/Element";
 
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 

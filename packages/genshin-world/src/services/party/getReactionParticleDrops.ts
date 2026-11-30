@@ -3,8 +3,8 @@ import type { ElementalResonance } from "#src/models/party/ElementalResonance";
 import type { ParticleDrop } from "#src/models/party/ParticleDrop";
 import type { Party } from "#src/models/party/Party";
 
-import { Element } from "#src/models/Element";
 import { ParticleSource } from "#src/models/party/ParticleSource";
+import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
 import { HIGH_VOLTAGE_REACTION_TYPES } from "#src/services/party/constants";
 import { ParticleSourceCooldownSecondsMap } from "#src/services/party/ParticleSourceCooldownSecondsMap";

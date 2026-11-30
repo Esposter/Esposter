@@ -7,7 +7,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { copyKitBody } from "#src/services/kit/copyKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";

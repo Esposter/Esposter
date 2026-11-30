@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { GENERALS_GLORY_ID, GENERALS_WAR_BANNER_ID } from "#src/services/gcg/cards/constants";
 import { generalsGlory } from "#src/services/gcg/cards/generalsGlory";
 import { generalsWarBanner } from "#src/services/gcg/cards/generalsWarBanner";

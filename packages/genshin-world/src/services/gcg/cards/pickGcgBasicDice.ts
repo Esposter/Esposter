@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
-import { Elements } from "#src/models/Element";
+import { Elements } from "#src/models/shared/Element";
 import { takeRandom } from "@esposter/shared";
 
 // Picks count different basic Elemental Dice from the duel's random source, each taken one leaving the choice

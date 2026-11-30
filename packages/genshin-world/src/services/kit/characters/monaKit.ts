@@ -13,8 +13,8 @@ import { AmplifyingReactionType } from "#src/models/combat/AmplifyingReactionTyp
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
-import { Element } from "#src/models/Element";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { checkIsKitSecretRite } from "#src/services/kit/checkIsKitSecretRite";
 import { checkIsKitHexerei } from "#src/services/kit/countKitHexereiMembers";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";

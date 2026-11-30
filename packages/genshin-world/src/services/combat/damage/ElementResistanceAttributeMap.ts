@@ -1,5 +1,5 @@
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // The attribute each element's RES is summed into, which a hit of that element is resisted by
 export const ElementResistanceAttributeMap: Readonly<Record<Element, Attribute>> = {

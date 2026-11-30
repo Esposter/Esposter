@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { computeTravelerElement } from "#src/services/statue/computeTravelerElement";
 import { describe, expect, test } from "vitest";
 

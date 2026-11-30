@@ -1,9 +1,9 @@
-import { Element, Elements } from "#src/models/Element";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import { GcgReactionKind } from "#src/models/gcg/GcgReactionKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element, Elements } from "#src/models/shared/Element";
 
 // The faces a die shows when rolled: each of the seven elements and Omni, each equally likely
 export const GCG_DIE_FACES: (Element | GcgDieFace)[] = [...Elements, GcgDieFace.Omni];

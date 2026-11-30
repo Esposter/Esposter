@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
+import type { Element } from "#src/models/shared/Element";
 
 import { applyGcgApplication } from "#src/services/gcg/effects/applyGcgApplication";
 import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";

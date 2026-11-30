@@ -1,4 +1,4 @@
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 import type { WeaponType } from "#src/models/weapon/WeaponType";
 
 // The field member's figures the HUD's health and skill buttons show, read off the world each frame: the HP and level

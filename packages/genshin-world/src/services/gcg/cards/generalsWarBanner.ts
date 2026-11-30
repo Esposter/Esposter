@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 const GENERALS_WAR_BANNER_ROUNDS = 2;
 const GENERALS_WAR_BANNER_MAX_ROUNDS = 3;

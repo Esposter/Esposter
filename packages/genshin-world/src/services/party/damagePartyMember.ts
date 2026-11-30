@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { FallRefusal } from "#src/models/party/FallRefusal";
 import type { Party } from "#src/models/party/Party";
+import type { Element } from "#src/models/shared/Element";
 
 import { PARTY_FALL_SECONDS } from "#src/services/party/constants";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";

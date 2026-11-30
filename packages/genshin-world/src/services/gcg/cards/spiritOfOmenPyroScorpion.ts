@@ -2,9 +2,9 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 import { addPyroScorpionToHand } from "#src/services/gcg/cards/addPyroScorpionToHand";
 import { addScorpionBlessingStack } from "#src/services/gcg/cards/addScorpionBlessingStack";
 import { BURNING_ASSAULT_ID } from "#src/services/gcg/cards/constants";

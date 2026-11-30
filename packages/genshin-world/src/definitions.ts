@@ -50,7 +50,6 @@ export { choiceTalkLineSchema } from "#src/models/dialogue/ChoiceTalkLine";
 export { talkSchema } from "#src/models/dialogue/Talk";
 export { TalkLineKind } from "#src/models/dialogue/TalkLineKind";
 export { DomainKind } from "#src/models/domains/DomainKind";
-export { Element } from "#src/models/Element";
 export { enemyDropFamilyRowSchema } from "#src/models/enemy/EnemyDropFamilyRow";
 export { EnemyFamily } from "#src/models/enemy/EnemyFamily";
 export { enemyKindSchema } from "#src/models/enemy/EnemyKind";
@@ -103,6 +102,7 @@ export { SceneGroupMemberKind } from "#src/models/sceneGroup/SceneGroupMemberKin
 export { sceneGroupsSchema } from "#src/models/sceneGroup/SceneGroups";
 export { SceneGroupSource } from "#src/models/sceneGroup/SceneGroupSource";
 export { sceneNpcBornSchema } from "#src/models/sceneNpcBorn/SceneNpcBorn";
+export { Element } from "#src/models/shared/Element";
 export { AbyssBenedictionIcon } from "#src/models/spiralAbyss/AbyssBenedictionIcon";
 export { AbyssBenedictionScope } from "#src/models/spiralAbyss/AbyssBenedictionScope";
 export { AbyssStarConditionKind } from "#src/models/spiralAbyss/AbyssStarConditionKind";

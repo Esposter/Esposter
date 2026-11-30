@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CharacterMenuTab } from "genshin-interface";
 
-import { Element as ElementModel } from "#src/models/Element";
+import { Element as ElementModel } from "#src/models/shared/Element";
 import { ElementNebulaMap } from "#src/services/character/ElementNebulaMap";
 
 // @TODO: https://github.com/ubugeeei-prod/vize/issues/14147 — a script naming `Element` makes vize's helper declare

@@ -1,5 +1,5 @@
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createParty } from "#src/services/party/createParty";

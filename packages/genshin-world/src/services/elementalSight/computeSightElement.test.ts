@@ -1,7 +1,7 @@
 import type { ElementalState } from "#src/models/combat/ElementalState";
 
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createElementalState } from "#src/services/combat/aura/createElementalState";
 import { computeSightElement } from "#src/services/elementalSight/computeSightElement";
 import { describe, expect, test } from "vitest";

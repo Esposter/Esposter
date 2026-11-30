@@ -1,8 +1,8 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
+import { Element } from "#src/models/shared/Element";
 import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
 import { GcgTextLoaderMap } from "#src/services/gcg/GcgTextLoaderMap";
 import { prepareGcgSide } from "#src/services/gcg/prepareGcgSide";

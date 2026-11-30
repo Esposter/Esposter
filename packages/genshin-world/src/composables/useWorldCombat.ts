@@ -1,6 +1,5 @@
 import type { AttributeLine } from "#src/models/character/AttributeLine";
 import type { StatTables } from "#src/models/character/StatTables";
-import type { Element } from "#src/models/Element";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyDrops } from "#src/models/enemy/EnemyDrops";
 import type { EnemyTables } from "#src/models/enemy/EnemyTables";
@@ -9,6 +8,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
+import type { Element } from "#src/models/shared/Element";
 import type { WildlifePlace } from "#src/models/wildlife/WildlifePlace";
 import type { Ref } from "vue";
 

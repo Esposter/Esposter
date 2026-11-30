@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { SEARING_ONSLAUGHT_ID } from "#src/services/gcg/cards/constants";
 import { takeOne } from "@esposter/shared";
 

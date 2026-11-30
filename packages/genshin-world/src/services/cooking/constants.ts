@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { WeatherKind } from "genshin-engine";
 
 // The most dishes one batch of Auto Cook makes at once, and the most units of one processing a queue holds

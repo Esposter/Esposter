@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyKind } from "#src/models/enemy/EnemyKind";
+import type { Element } from "#src/models/shared/Element";
 
 // An enemy's RES to an element, or its Physical RES, as its statuses leave it: its kind's less each status's reduction
 // Of it

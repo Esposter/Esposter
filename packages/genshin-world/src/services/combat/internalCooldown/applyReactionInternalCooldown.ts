@@ -1,6 +1,6 @@
 import type { InternalCooldown } from "#src/models/combat/InternalCooldown";
 import type { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { applyKeyedInternalCooldown } from "#src/services/combat/internalCooldown/applyKeyedInternalCooldown";
 import { TransformativeReactionInternalCooldownGroupMap } from "#src/services/combat/internalCooldown/TransformativeReactionInternalCooldownGroupMap";

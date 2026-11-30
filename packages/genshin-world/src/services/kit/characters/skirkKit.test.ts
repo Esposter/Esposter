@@ -6,7 +6,7 @@ import type { KitStance } from "#src/models/kit/KitStance";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createSkirkKitBehaviour, SKIRK_CHARACTER_ID } from "#src/services/kit/characters/skirkKit";

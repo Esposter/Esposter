@@ -1,6 +1,6 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { getElementCriticalDamageBonus } from "#src/services/kit/effects/getElementCriticalDamageBonus";
 import { describe, expect, test } from "vitest";
 

@@ -1,6 +1,6 @@
 import type { Shield } from "#src/models/combat/Shield";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { absorbShieldDamage } from "#src/services/combat/shield/absorbShieldDamage";
 import { describe, expect, test } from "vitest";
 

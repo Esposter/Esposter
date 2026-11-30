@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 
 // The Wolf Within: for two rounds, after the character it is attached to uses a Normal Attack or an Elemental Skill, 2
 // Electro DMG is dealt to the opposing active character (the wiki's Lightning Fang (Character Card Skill))

@@ -1,7 +1,7 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import type { GcgCostSubject } from "#src/models/gcg/GcgCostSubject";
 import type { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import type { Element } from "#src/models/shared/Element";
 
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";

@@ -1,6 +1,6 @@
 import type { BurstColors } from "#src/models/hud/BurstColors";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ElementSightColorMap } from "#src/services/elementalSight/ElementSightColorMap";
 
 // The burst button's tones for each element. Measured on `world-pickup.mkv`: the Anemo fill's bright tone, solved as

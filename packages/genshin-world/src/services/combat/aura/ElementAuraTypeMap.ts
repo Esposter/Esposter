@@ -1,5 +1,5 @@
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // The aura each element leaves on a target. Anemo and Geo leave none
 export const ElementAuraTypeMap: Partial<Record<Element, AuraType>> = {

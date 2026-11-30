@@ -1,5 +1,5 @@
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ELEMENTAL_MONUMENT_LIT_SECONDS } from "#src/services/puzzle/constants";
 import { createMonument } from "#src/services/puzzle/createMonument.test";
 import { stepElementalMonument } from "#src/services/puzzle/stepElementalMonument";

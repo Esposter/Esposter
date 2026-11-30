@@ -2,8 +2,8 @@ import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
+import { Element } from "#src/models/shared/Element";
 import { createGcgDuel } from "#src/services/gcg/createGcgDuel";
 import { playGcgCard } from "#src/services/gcg/playGcgCard";
 import { prepareGcgSide } from "#src/services/gcg/prepareGcgSide";

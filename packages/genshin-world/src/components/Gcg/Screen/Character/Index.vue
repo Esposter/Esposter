@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Element as ElementModel } from "#src/models/Element";
 import type { GcgAura } from "#src/models/gcg/GcgAura";
+import type { Element as ElementModel } from "#src/models/shared/Element";
 
 import { formatGcgNumberLabel } from "#src/services/gcg/formatGcgNumberLabel";
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";

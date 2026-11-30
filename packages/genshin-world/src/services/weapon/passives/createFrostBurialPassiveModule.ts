@@ -1,6 +1,6 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { checkIsEnemyAffectedByElement } from "#src/services/combat/aura/checkIsEnemyAffectedByElement";
 import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
 import { createAttackCooldownHitPassiveModule } from "#src/services/weapon/passives/createAttackCooldownHitPassiveModule";

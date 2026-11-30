@@ -1,7 +1,7 @@
-import { Element } from "#src/models/Element";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 import { z } from "zod";
 
 // One line of a cost as a deck slice writes it: dice of an element, or a Matching, Unaligned or energy cost with no

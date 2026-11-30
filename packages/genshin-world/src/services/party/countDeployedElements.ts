@@ -1,4 +1,4 @@
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 // How many of the deployed members are drawn in one of the given elements, none for a combatant built with no team
 export const countDeployedElements = (

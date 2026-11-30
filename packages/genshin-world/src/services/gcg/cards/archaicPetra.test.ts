@@ -3,10 +3,10 @@ import type { GcgCostSubject } from "#src/models/gcg/GcgCostSubject";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 
-import { Element } from "#src/models/Element";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
+import { Element } from "#src/models/shared/Element";
 import { archaicPetra } from "#src/services/gcg/cards/archaicPetra";
 import { ARCHAIC_PETRA_ID } from "#src/services/gcg/cards/constants";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";

@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { addPartyTeam } from "#src/services/party/addPartyTeam";
 import { createParty } from "#src/services/party/createParty";
 import { deployPartyTeam } from "#src/services/party/deployPartyTeam";

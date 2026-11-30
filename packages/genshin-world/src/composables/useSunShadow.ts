@@ -1,4 +1,6 @@
-import type { SunShadowOptions } from "#src/models/SunShadowOptions";
+import type { Enemy } from "#src/models/enemy/Enemy";
+import type { Locomotion, SunLight } from "genshin-engine";
+import type { Object3D } from "three";
 
 import { BODY_SHADOW_CASCADES, SHADOW_FRAME_PRIORITY } from "#src/services/constants";
 import { checkEnemiesMoved } from "#src/services/shadow/checkEnemiesMoved";
@@ -7,6 +9,15 @@ import { useLoop } from "@tresjs/core";
 import { checkSunTurned, FOLLOW_CAMERA_PIVOT_SHARE } from "genshin-engine";
 import { Matrix4, Vector3 } from "three";
 
+interface SunShadowOptions {
+  enemyMap: Map<string, Enemy>;
+  // The character's body, whose moves redraw the shadow it casts where a character stands on the field, read each frame
+  // Since the body is given only once the character's locomotion has loaded
+  getCharacterBody: () => Object3D | undefined;
+  // How the character on the body moves, whose body's height lifts the cascades' anchor to the camera's pivot
+  getCharacterLocomotion: () => Locomotion | undefined;
+  sunLight: SunLight;
+}
 // The sun's cascades are drawn only when something they show has turned: the sun, the character's body or an enemy.
 // They are centred on the camera's pivot above the body, not the view, so an orbit draws nothing, and a walk draws the
 // Nearest two once the body has moved, and each once its anchor has moved a step of its map. Each frame that decides

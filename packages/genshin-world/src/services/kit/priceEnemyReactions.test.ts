@@ -6,7 +6,7 @@ import { AmplifyingReactionType } from "#src/models/combat/AmplifyingReactionTyp
 import { AuraType } from "#src/models/combat/AuraType";
 import { CatalyzeReactionType } from "#src/models/combat/CatalyzeReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { getAmplifyingMultiplier } from "#src/services/combat/damage/getAmplifyingMultiplier";

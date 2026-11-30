@@ -2,7 +2,7 @@ import type { DomainDisorder } from "#src/models/domains/DomainDisorder";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { involvesElement } from "#src/services/domains/involvesElement";
 
 // The reactions each element takes part in, by the wiki's element pairs: the Elemental Reaction table

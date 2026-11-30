@@ -1,8 +1,8 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { EnemyType } from "#src/models/enemy/EnemyType";
 import { PoiseType } from "#src/models/enemy/PoiseType";
+import { Element } from "#src/models/shared/Element";
 import { EnemyKindTraitsMap } from "#src/services/enemy/EnemyKindTraitsMap";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyKindTraits } from "#src/services/enemy/getEnemyKindTraits";

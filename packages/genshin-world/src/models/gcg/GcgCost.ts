@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCostKind } from "#src/models/gcg/GcgCostKind";
+import type { Element } from "#src/models/shared/Element";
 
 // One line of a skill's cost: the count it takes, and for dice of one element, that element
 export type GcgCost =

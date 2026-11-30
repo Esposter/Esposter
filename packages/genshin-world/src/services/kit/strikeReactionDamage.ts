@@ -1,7 +1,7 @@
-import type { Element } from "#src/models/Element";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { Element } from "#src/models/shared/Element";
 
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";

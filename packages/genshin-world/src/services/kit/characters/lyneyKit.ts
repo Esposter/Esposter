@@ -7,7 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { countDeployedElements } from "#src/services/party/countDeployedElements";
 

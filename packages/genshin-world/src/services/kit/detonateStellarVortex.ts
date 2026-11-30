@@ -1,7 +1,7 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { STELLAR_VORTEX_LEVEL_TWO_STACKS } from "#src/services/combat/damage/constants";
 import { getStellarVortexCoefficient } from "#src/services/combat/damage/getStellarVortexCoefficient";
 import { checkIsEnemyStrikable } from "#src/services/enemy/checkIsEnemyStrikable";

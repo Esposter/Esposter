@@ -1,5 +1,5 @@
 import type { ReactionType } from "#src/models/combat/ReactionType";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 // A reaction a target took: the element its damage is dealt in, none for Shattered's physical damage or a reaction that
 // Deals none, the ids of the characters whose share stood in the Hydro a Lunar-Crystallize consumed, as it consumed it,

@@ -1,7 +1,7 @@
 import type { KitHit } from "#src/models/kit/KitHit";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { checkIsBluntHit } from "#src/services/kit/checkIsBluntHit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";

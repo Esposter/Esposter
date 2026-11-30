@@ -1,6 +1,6 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
+import type { Element } from "#src/models/shared/Element";
 
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { ELECTRO_CHARACTER, PREPARED_SKILL } from "#src/services/gcg/constants.test";

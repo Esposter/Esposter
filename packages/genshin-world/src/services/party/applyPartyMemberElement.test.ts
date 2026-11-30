@@ -1,5 +1,5 @@
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { advanceElementalState } from "#src/services/combat/aura/advanceElementalState";
 import { applyPartyMemberElement } from "#src/services/party/applyPartyMemberElement";

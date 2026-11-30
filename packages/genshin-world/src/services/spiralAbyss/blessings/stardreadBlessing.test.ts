@@ -1,7 +1,7 @@
 import type { Reaction } from "#src/models/combat/Reaction";
 
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import {
   applyStardreadShockwave,
   STARDREAD_COOLDOWN_SECONDS,

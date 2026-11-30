@@ -1,7 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 
 const RAINBOW_BLADEWORK_DAMAGE = 1;
 const RAINBOW_BLADEWORK_USAGES = 3;

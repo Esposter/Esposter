@@ -1,9 +1,9 @@
-import type { Element } from "#src/models/Element";
 import type { GcgCard } from "#src/models/gcg/GcgCard";
 import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import type { GcgPreparedSkill } from "#src/models/gcg/GcgPreparedSkill";
 import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
+import type { Element } from "#src/models/shared/Element";
 
 // One side of a duel: its characters and which is active, its dice this round, its draw pile and hand by card id, the
 // Card ids its deck was built with, copies and all, and the definitions of its deck's cards, its supports, summons and

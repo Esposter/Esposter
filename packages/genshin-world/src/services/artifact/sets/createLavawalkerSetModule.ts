@@ -1,7 +1,7 @@
 import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createAuraDamageSetModule } from "#src/services/artifact/sets/createAuraDamageSetModule";
 import { takeOne } from "@esposter/shared";
 

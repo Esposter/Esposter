@@ -1,6 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { CUILEIN_ANBAR_ID } from "#src/services/gcg/cards/constants";
 import { cuileinAnbar } from "#src/services/gcg/cards/cuileinAnbar";
 import { createGcgSummonAfterDamage } from "#src/services/gcg/effects/createGcgSummonAfterDamage";

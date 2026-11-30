@@ -6,7 +6,7 @@ import { attributeLineSchema } from "#src/models/character/AttributeLine";
 import { BodyType } from "#src/models/character/BodyType";
 import { characterAscensionPhaseSchema } from "#src/models/character/CharacterAscensionPhase";
 import { growAttributeSchema } from "#src/models/character/GrowAttribute";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { z } from "zod";
 

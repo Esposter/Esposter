@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { z } from "zod";
 
 // An Elemental Monument's element and whether it is timed, as its place gives them. Either is provisional where the

@@ -1,9 +1,9 @@
 import type { GcgCost } from "#src/models/gcg/GcgCost";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 
-import { Element } from "#src/models/Element";
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
+import { Element } from "#src/models/shared/Element";
 import { payGcgCost } from "#src/services/gcg/payGcgCost";
 import { describe, expect, test } from "vitest";
 

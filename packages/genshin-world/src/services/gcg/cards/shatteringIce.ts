@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { SHATTERING_ICE_ID } from "#src/services/gcg/cards/constants";
 import { checkCanPlayGcgElementalResonance } from "#src/services/gcg/effects/checkCanPlayGcgElementalResonance";
 import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";

@@ -1,6 +1,6 @@
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { GCG_DIE_FACES } from "#src/services/gcg/constants";
 import { rethrowGcgDice } from "#src/services/gcg/effects/rethrowGcgDice";
 import { takeOne } from "@esposter/shared";

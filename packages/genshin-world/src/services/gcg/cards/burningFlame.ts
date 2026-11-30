@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { GCG_BURNING_FLAME_MAX_USAGES } from "#src/services/gcg/constants";
 
 const BURNING_FLAME_DAMAGE = 1;

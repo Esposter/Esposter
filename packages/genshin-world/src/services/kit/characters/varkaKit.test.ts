@@ -1,5 +1,5 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createVarkaKitBehaviour, VARKA_CHARACTER_ID } from "#src/services/kit/characters/varkaKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { takeOne } from "@esposter/shared";

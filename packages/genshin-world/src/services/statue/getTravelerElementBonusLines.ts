@@ -1,7 +1,7 @@
 import type { AttributeLine } from "#src/models/character/AttributeLine";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { RegionIdTravelerElementMap } from "#src/services/statue/RegionIdTravelerElementMap";
 
 // The stat each element adds to the Traveler once Welkin Moon's Homecoming is done, as the wiki's Traveler page gives

@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { GCG_CRYSTALLIZE_SHIELD } from "#src/services/gcg/constants";
 import { addGcgShield } from "#src/services/gcg/effects/addGcgShield";
 import { takeOne } from "@esposter/shared";

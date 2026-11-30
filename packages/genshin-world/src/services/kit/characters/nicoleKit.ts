@@ -10,8 +10,8 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { Element } from "#src/models/Element";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 import { ALBEDO_CHARACTER_ID } from "#src/services/kit/characters/albedoKit";
 import { KLEE_CHARACTER_ID } from "#src/services/kit/characters/kleeKit";

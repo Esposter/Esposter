@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { GCG_DENDRO_CORE_MAX_USAGES } from "#src/services/gcg/constants";
 
 const DENDRO_CORE_BONUS = 2;

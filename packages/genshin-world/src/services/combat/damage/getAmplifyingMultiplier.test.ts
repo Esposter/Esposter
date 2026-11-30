@@ -1,5 +1,5 @@
 import { AmplifyingReactionType } from "#src/models/combat/AmplifyingReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { getAmplifyingMultiplier } from "#src/services/combat/damage/getAmplifyingMultiplier";
 import { describe, expect, test } from "vitest";
 

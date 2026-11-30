@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // Provisional: the colour a thing with an element on it shows, the game's own hue for each element as its interface
 // Paints the element's name (the persona plugin's nameplates keep the same table).

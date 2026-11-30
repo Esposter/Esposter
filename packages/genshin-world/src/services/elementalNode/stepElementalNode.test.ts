@@ -1,6 +1,6 @@
 import type { ElementalNode } from "#src/models/elementalNode/ElementalNode";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { stepElementalNode } from "#src/services/elementalNode/stepElementalNode";
 import { describe, expect, test } from "vitest";

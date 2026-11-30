@@ -1,6 +1,6 @@
 import type { BossMove } from "#src/models/bosses/BossMove";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enemy/constants";
 
 // The Wayward Hermetic Spiritspeaker's attacks from its wiki page, in the order the page lists them

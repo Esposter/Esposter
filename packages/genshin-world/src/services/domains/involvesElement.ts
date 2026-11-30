@@ -1,5 +1,5 @@
 import type { Reaction } from "#src/models/combat/Reaction";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 import { ReactionType } from "#src/models/combat/ReactionType";
 

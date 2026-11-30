@@ -1,11 +1,11 @@
 import type { Reaction } from "#src/models/combat/Reaction";
 import type { TransformativeReaction } from "#src/models/combat/TransformativeReaction";
-import type { Element } from "#src/models/Element";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyKind } from "#src/models/enemy/EnemyKind";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { EnemyReactionPricing } from "#src/models/kit/EnemyReactionPricing";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { Element } from "#src/models/shared/Element";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AmplifyingReactionType } from "#src/models/combat/AmplifyingReactionType";

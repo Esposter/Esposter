@@ -1,7 +1,7 @@
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
-import { Element } from "#src/models/Element";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { Element } from "#src/models/shared/Element";
 import { PYRO_SCORPION_ID } from "#src/services/gcg/cards/constants";
 import { BURNING_ASSAULT_SKILL, pyroScorpion } from "#src/services/gcg/cards/spiritOfOmenPyroScorpion";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";

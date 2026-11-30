@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { createGcgElementalResonance } from "#src/services/gcg/effects/createGcgElementalResonance";
 
 // Elemental Resonance: Woven Ice: a Cryo die is created.

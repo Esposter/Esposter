@@ -1,5 +1,5 @@
 import type { ElementalState } from "#src/models/combat/ElementalState";
-import type { Element } from "#src/models/Element";
+import type { Element } from "#src/models/shared/Element";
 
 // An Elemental Monument in the world: the element it is lit by, the elements and reactions that reach it, kept in its
 // Own Elemental state, and whether it is lit. A timed monument goes out a while after it was lit, and an untimed one

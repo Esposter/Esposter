@@ -5,7 +5,7 @@ import type { Reaction } from "#src/models/combat/Reaction";
 import { AuraType } from "#src/models/combat/AuraType";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { ReactionType } from "#src/models/combat/ReactionType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { addAuraSource } from "#src/services/combat/aura/addAuraSource";
 import { applyAura } from "#src/services/combat/aura/applyAura";
 import { applyReactionAura } from "#src/services/combat/aura/applyReactionAura";

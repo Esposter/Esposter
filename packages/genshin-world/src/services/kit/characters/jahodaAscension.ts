@@ -1,4 +1,4 @@
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // Measured: gcsim (MIT, v2.47.2) jahoda/asc.go and cons.go. Ascension 1 reads the team's most common element of the
 // Four, the first of them in gcsim's order on a tie, and its effect: Pyro scales the robots' damage, Hydro the heals,

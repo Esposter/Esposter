@@ -4,7 +4,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 
 import { AuraType } from "#src/models/combat/AuraType";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 // Measured: gcsim (MIT) emilie/cons.go, Constellation 2's Dendro RES cut of 30% for 10 seconds on each enemy the
 // Skill's hits strike, whose damage is not zero

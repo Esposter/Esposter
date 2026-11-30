@@ -1,5 +1,5 @@
-import type { Element } from "#src/models/Element";
 import type { KitEventKind } from "#src/models/kit/KitEventKind";
+import type { Element } from "#src/models/shared/Element";
 import type { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
 
 // Particles or orbs reached the party: the member on the field who collected them, how many of them and which of the

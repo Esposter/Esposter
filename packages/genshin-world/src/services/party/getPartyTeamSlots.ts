@@ -1,8 +1,8 @@
 import type { Character } from "#src/models/character/Character";
 import type { CharacterData } from "#src/models/character/CharacterData";
-import type { Element } from "#src/models/Element";
 import type { PartyTeam } from "#src/models/party/PartyTeam";
 import type { PartyTeamSlot } from "#src/models/party/PartyTeamSlot";
+import type { Element } from "#src/models/shared/Element";
 
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { PARTY_TEAM_SIZE } from "#src/services/party/constants";

@@ -3,10 +3,10 @@ import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import type { Seelie } from "#src/models/puzzle/Seelie";
 
-import { Element } from "#src/models/Element";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { SeelieState } from "#src/models/puzzle/SeelieState";
 import { TimeTrialChallengeState } from "#src/models/puzzle/TimeTrialChallengeState";
+import { Element } from "#src/models/shared/Element";
 import { SEELIE_FOLLOW_DISTANCE, TIME_TRIAL_MARKER_REACH_DISTANCE } from "#src/services/puzzle/constants";
 import { strikeTimeTrialTarget } from "#src/services/puzzle/strikeTimeTrialTarget";
 import { useWorldPuzzlesStore } from "#src/store/puzzles";

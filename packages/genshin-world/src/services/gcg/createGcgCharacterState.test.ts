@@ -2,8 +2,8 @@ import type { GcgCharacter } from "#src/models/gcg/GcgCharacter";
 import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { SetFieldType } from "type-fest";
 
-import { Element } from "#src/models/Element";
 import { GcgAura } from "#src/models/gcg/GcgAura";
+import { Element } from "#src/models/shared/Element";
 import { describe } from "vitest";
 
 // A character in one duel for a suite to read: a Hydro character of 10 HP and 3 maximum energy.

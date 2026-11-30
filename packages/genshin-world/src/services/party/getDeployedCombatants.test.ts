@@ -1,7 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";

@@ -4,7 +4,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { Moondrift } from "#src/models/party/Moondrift";
 import type { GroundPoint } from "genshin-engine";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 import { checkIsEnduringRock } from "#src/services/party/checkIsEnduringRock";
 import {

@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { Element } from "#src/models/Element";
+import { Element } from "#src/models/shared/Element";
 
 const SACRED_CRYO_PEARL_DAMAGE = 1;
 const SACRED_CRYO_PEARL_PIERCING_DAMAGE = 1;

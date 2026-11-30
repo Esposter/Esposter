@@ -2,8 +2,8 @@ import type { AttributeLine } from "#src/models/character/AttributeLine";
 import type { ElementalResonance } from "#src/models/party/ElementalResonance";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { Element } from "#src/models/Element";
 import { SpecialResonance } from "#src/models/party/SpecialResonance";
+import { Element } from "#src/models/shared/Element";
 
 // The attribute lines each resonance adds to every member of the deployed team while it holds it, summed in with the
 // Members' own by computeCharacterAttributes. Each figure is the game's as the Elemental Resonance page of the Genshin

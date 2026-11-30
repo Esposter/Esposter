@@ -7,11 +7,11 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
-import { Element } from "#src/models/Element";
 import { attackAreaSchema } from "#src/models/kit/AttackArea";
 import { kitParameterSchema } from "#src/models/kit/record/KitParameter";
 import { kitPartyHealRecordSchema } from "#src/models/kit/record/KitPartyHealRecord";
 import { kitStackedHitRecordSchema } from "#src/models/kit/record/KitStackedHitRecord";
+import { Element } from "#src/models/shared/Element";
 import { z } from "zod";
 
 // One hit of a kit's record short of a bubble, which a bubble's explosion is: the cylinder it reaches, and while an
