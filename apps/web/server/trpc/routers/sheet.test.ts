@@ -11,7 +11,7 @@ import { DateFormat } from "#shared/models/resource/sheet/column/DateFormat";
 import { NumberColumn } from "#shared/models/resource/sheet/column/NumberColumn";
 import { StringColumn } from "#shared/models/resource/sheet/column/StringColumn";
 import { CommandType } from "#shared/models/resource/sheet/commands/CommandType";
-import { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSourceType";
+import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import { Row } from "#shared/models/resource/sheet/datasource/Row";
 import { ResourceType } from "@esposter/db-schema";
 import { jsonDateParse } from "@esposter/shared";
@@ -19,7 +19,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 
 // The content of a Sheet of the given columns and rows, with the metadata and settings every Sheet carries
 const createSheetResource = (columns: Column[], rows: Row[]): SheetResource => ({
-  data: { columns, metadata: { dataSourceType: DataSourceType.Csv, importedAt: new Date(0), name: "", size: 0 }, rows },
+  data: createDataSource(columns, rows),
   settings: CSV_SHEET_SETTINGS,
 });
 

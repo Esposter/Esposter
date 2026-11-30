@@ -20,7 +20,7 @@ import { surveyRouter } from "#server/trpc/routers/survey";
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { StringColumn } from "#shared/models/resource/sheet/column/StringColumn";
-import { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSourceType";
+import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import { Row } from "#shared/models/resource/sheet/datasource/Row";
 import { DatabaseEntityType } from "@esposter/db-schema";
 import { MAX_READ_LIMIT, NotFoundError } from "@esposter/shared";
@@ -59,11 +59,7 @@ describe("datasetRouter", () => {
   const setupSheet = async (rows: Row[] = [new Row({ data: { [columnName]: value } })]) => {
     const newResource = await sheetCaller.createResource({ name });
     const content: SheetResource = {
-      data: {
-        columns: [new StringColumn({ name: columnName, sourceName: columnName })],
-        metadata: { dataSourceType: DataSourceType.Csv, importedAt: new Date(0), name, size: 0 },
-        rows,
-      },
+      data: createDataSource([new StringColumn({ name: columnName, sourceName: columnName })], rows),
       settings: CSV_SHEET_SETTINGS,
     };
     await sheetCaller.saveResourceContent({ content, contentVersion: 0, id: newResource.id });

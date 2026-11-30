@@ -1,20 +1,16 @@
-import type { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
-import type { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSourceType";
-
-import { datasetProviderTypeSchema } from "#shared/models/dataset/DatasetProviderType";
-import { dataSourceTypeSchema } from "#shared/models/resource/sheet/datasource/DataSourceType";
+import { metadataDataSourceTypeSchema } from "#shared/models/resource/sheet/datasource/MetadataDataSourceType";
 import { MAX_RESOURCE_CONTENT_SIZE } from "#shared/services/resource/constants";
 import { z } from "zod";
 
 export interface Metadata {
-  dataSourceType: DatasetProviderType | DataSourceType;
+  dataSourceType: z.infer<typeof metadataDataSourceTypeSchema>;
   importedAt: Date;
   name: string;
   size: number;
 }
 
 export const metadataSchema = z.object({
-  dataSourceType: z.union([dataSourceTypeSchema, datasetProviderTypeSchema]),
+  dataSourceType: metadataDataSourceTypeSchema,
   importedAt: z.coerce.date(),
   name: z.string().max(MAX_RESOURCE_CONTENT_SIZE),
   size: z.int().nonnegative(),

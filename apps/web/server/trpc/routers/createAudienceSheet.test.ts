@@ -5,7 +5,7 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 
 import { AUDIENCE_KEY_COLUMN, CSV_SHEET_SETTINGS } from "#server/trpc/routers/constants.test";
 import { StringColumn } from "#shared/models/resource/sheet/column/StringColumn";
-import { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSourceType";
+import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import { Row } from "#shared/models/resource/sheet/datasource/Row";
 import { describe } from "vitest";
 
@@ -17,11 +17,10 @@ export const createAudienceSheet = async (
 ): Promise<ResourceInResource> => {
   const newResource = await sheetCaller.createResource({ name });
   const sheetResource: SheetResource = {
-    data: {
-      columns: [new StringColumn({ name: AUDIENCE_KEY_COLUMN })],
-      metadata: { dataSourceType: DataSourceType.Csv, importedAt: new Date(0), name: "", size: 0 },
-      rows: keyValues.map((keyValue) => new Row({ data: { [AUDIENCE_KEY_COLUMN]: keyValue } })),
-    },
+    data: createDataSource(
+      [new StringColumn({ name: AUDIENCE_KEY_COLUMN })],
+      keyValues.map((keyValue) => new Row({ data: { [AUDIENCE_KEY_COLUMN]: keyValue } })),
+    ),
     settings: CSV_SHEET_SETTINGS,
   };
   await sheetCaller.saveResourceContent({
