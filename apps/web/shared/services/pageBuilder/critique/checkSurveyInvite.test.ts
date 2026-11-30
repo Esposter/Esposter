@@ -6,10 +6,10 @@ import { createTestSurveyInviteNode } from "#shared/services/pageBuilder/critiqu
 import { describe, expect, test } from "vitest";
 
 describe(checkSurveyInvite, () => {
+  const invite = createTestSurveyInviteNode(TEST_ID, TEST_SURVEY_ID);
+
   test("an invite to an unpublished survey is reported", () => {
     expect.hasAssertions();
-
-    const invite = createTestSurveyInviteNode(TEST_ID, TEST_SURVEY_ID);
 
     expect(checkSurveyInvite(invite, () => SurveyPublishState.Unpublished)).toStrictEqual([
       { kind: CritiqueFindingKind.UnpublishedSurvey, nodeId: TEST_ID },
@@ -19,8 +19,6 @@ describe(checkSurveyInvite, () => {
   test("a survey lookup that fails leaves the invite unchecked", () => {
     expect.hasAssertions();
 
-    const invite = createTestSurveyInviteNode(TEST_ID, TEST_SURVEY_ID);
-
     expect(checkSurveyInvite(invite, () => SurveyPublishState.Unreadable)).toStrictEqual([
       { kind: CritiqueFindingKind.UncheckedSurvey, nodeId: TEST_ID },
     ]);
@@ -28,8 +26,6 @@ describe(checkSurveyInvite, () => {
 
   test("an invite to a published survey is not reported", () => {
     expect.hasAssertions();
-
-    const invite = createTestSurveyInviteNode(TEST_ID, TEST_SURVEY_ID);
 
     expect(
       checkSurveyInvite(invite, (surveyId) =>

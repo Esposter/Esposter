@@ -16,6 +16,7 @@ import {
   createTestSectionNode,
   createTestSurveyInviteNode,
   createTestTextNode,
+  TEST_CRITIQUE_SOURCES,
   TEST_DARK_VALUE,
   TEST_GREY_VALUE,
   TEST_LIGHT_VALUE,
@@ -25,6 +26,8 @@ import { critiqueWebpage } from "#shared/services/pageBuilder/critique/critiqueW
 import { describe, expect, test } from "vitest";
 
 describe(critiqueWebpage, () => {
+  const baseSources: Pick<CritiqueSources, "readColor"> = { readColor: (value) => TEST_VALUE_COLOR_MAP.get(value) };
+
   test("text is checked against the background its section sets", () => {
     expect.hasAssertions();
 
@@ -35,10 +38,7 @@ describe(critiqueWebpage, () => {
       },
     });
     const document: WebpageDocument = { content: [section], root: TEST_ROOT };
-    const sources: CritiqueSources = {
-      lookupSurveyPublishState: () => SurveyPublishState.Published,
-      readColor: (value) => TEST_VALUE_COLOR_MAP.get(value),
-    };
+    const sources: CritiqueSources = { ...baseSources, lookupSurveyPublishState: () => SurveyPublishState.Published };
 
     expect(critiqueWebpage(document, sources)).toStrictEqual([]);
   });
@@ -54,10 +54,7 @@ describe(critiqueWebpage, () => {
     });
     const invite = createTestSurveyInviteNode(TEST_THIRD_ID, TEST_SURVEY_ID);
     const document: WebpageDocument = { content: [section, invite], root: TEST_ROOT };
-    const sources: CritiqueSources = {
-      lookupSurveyPublishState: () => SurveyPublishState.Unpublished,
-      readColor: (value) => TEST_VALUE_COLOR_MAP.get(value),
-    };
+    const sources: CritiqueSources = { ...baseSources, lookupSurveyPublishState: () => SurveyPublishState.Unpublished };
 
     expect(critiqueWebpage(document, sources).map(({ kind, nodeId }) => ({ kind, nodeId }))).toStrictEqual([
       { kind: CritiqueFindingKind.WideFixedWidth, nodeId: TEST_ID },
@@ -73,12 +70,7 @@ describe(critiqueWebpage, () => {
       [StyleBreakpoint.Base]: { [StyleState.Default]: { color: TEST_GREY_VALUE } },
     });
     const document: WebpageDocument = { content: [text], root: TEST_ROOT };
-    const sources: CritiqueSources = {
-      lookupSurveyPublishState: () => SurveyPublishState.Published,
-      readColor: () => undefined,
-    };
-
-    expect(critiqueWebpage(document, sources)).toStrictEqual([
+    expect(critiqueWebpage(document, TEST_CRITIQUE_SOURCES)).toStrictEqual([
       { kind: CritiqueFindingKind.UncheckedContrast, nodeId: TEST_OTHER_ID },
     ]);
   });

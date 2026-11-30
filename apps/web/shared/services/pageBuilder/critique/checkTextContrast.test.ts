@@ -8,10 +8,10 @@ import { createTestTextNode, TEST_GREY_COLOR } from "#shared/services/pageBuilde
 import { describe, expect, test } from "vitest";
 
 describe(checkTextContrast, () => {
+  const text = createTestTextNode(TEST_ID, {});
+
   test("low-contrast text is reported with its node", () => {
     expect.hasAssertions();
-
-    const text = createTestTextNode(TEST_ID, {});
 
     expect(checkTextContrast(text, { background: PAGE_BACKGROUND_COLOR, textColor: TEST_GREY_COLOR })).toStrictEqual([
       { contrastRatio: 1.6059285649, kind: CritiqueFindingKind.LowContrast, nodeId: TEST_ID },
@@ -23,7 +23,6 @@ describe(checkTextContrast, () => {
 
     // The grey whose relative luminance is 0.175, so its ratio with black is exactly 4.5 to 1
     const exactRatioGrey: SrgbColor = [0.4553306431077955, 0.4553306431077955, 0.4553306431077955];
-    const text = createTestTextNode(TEST_ID, {});
 
     expect(checkTextContrast(text, { background: [0, 0, 0], textColor: exactRatioGrey })).toStrictEqual([]);
   });
@@ -33,8 +32,6 @@ describe(checkTextContrast, () => {
     ["background", { textColor: PAGE_TEXT_COLOR }],
   ])("an unreadable %s is reported unchecked", (_description, colors) => {
     expect.hasAssertions();
-
-    const text = createTestTextNode(TEST_ID, {});
 
     expect(checkTextContrast(text, colors)).toStrictEqual([
       { kind: CritiqueFindingKind.UncheckedContrast, nodeId: TEST_ID },

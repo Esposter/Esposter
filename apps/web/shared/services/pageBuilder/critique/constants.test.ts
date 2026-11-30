@@ -1,3 +1,4 @@
+import type { CritiqueSources } from "#shared/models/pageBuilder/CritiqueSources";
 import type { NodeStyle } from "#shared/models/pageBuilder/NodeStyle";
 import type { SectionNode } from "#shared/models/pageBuilder/SectionNode";
 import type { SurveyInviteNode } from "#shared/models/pageBuilder/SurveyInviteNode";
@@ -6,6 +7,7 @@ import type { WebpagePlaceableNode } from "#shared/models/pageBuilder/WebpagePla
 import type { SrgbColor } from "#shared/models/shared/SrgbColor";
 
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
+import { SurveyPublishState } from "#shared/models/pageBuilder/SurveyPublishState";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_EDIT_CONTENT, TEST_LABEL } from "#shared/services/pageBuilder/constants.test";
 import { describe } from "vitest";
@@ -21,6 +23,10 @@ export const TEST_VALUE_COLOR_MAP = new Map<string, SrgbColor>([
   [TEST_GREY_VALUE, TEST_GREY_COLOR],
   [TEST_LIGHT_VALUE, [245 / 255, 245 / 255, 245 / 255]],
 ]);
+export const TEST_CRITIQUE_SOURCES: CritiqueSources = {
+  lookupSurveyPublishState: () => SurveyPublishState.Published,
+  readColor: () => undefined,
+};
 export const createTestTextNode = (id: string, style: NodeStyle): TextNode => ({
   props: { content: TEST_EDIT_CONTENT, elementId: "", id, style },
   type: WebpageNodeType.Text,
