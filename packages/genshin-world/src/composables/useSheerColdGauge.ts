@@ -1,3 +1,4 @@
+import type { HeatSource } from "#src/models/sheerCold/HeatSource";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LocomotionPhase, WeatherKind } from "genshin-engine";
 import type { Object3D } from "three";
@@ -8,11 +9,14 @@ interface SheerColdGaugeOptions {
   catalogue: Catalogue;
   // The ratio of anti-cold the character on the field holds the gauge's fill down with
   getAntiColdRatio: () => number;
-  // The character on the field, whose maximum health and locomotion phase the gauge reads, undefined before it has
-  // Loaded
-  getCharacter: () => { maxHealth: number; phase: LocomotionPhase } | undefined;
   // The character's body, whose position the gauge is read at, undefined until the body is given
   getCharacterBody: () => Object3D | undefined;
+  // The maximum health of the character on the field, which the gauge's damage is a share of, undefined while the
+  // Member has no combatant built
+  getMaxHealth: () => number | undefined;
+  // The locomotion phase of the character on the field, which the gauge reads its swimming off, undefined before the
+  // Character is mounted
+  getPhase: () => LocomotionPhase | undefined;
   // The weather of the area the camera stands in
   getWeather: () => WeatherKind;
   // The damage of each interval once the gauge is full
@@ -26,20 +30,20 @@ interface SheerColdGaugeOptions {
 export const useSheerColdGauge = ({
   catalogue,
   getAntiColdRatio,
-  getCharacter,
   getCharacterBody,
+  getMaxHealth,
+  getPhase,
   getWeather,
   onColdDamage,
   onSheerCold,
 }: SheerColdGaugeOptions) => {
+  const heatSources: readonly HeatSource[] = [];
   const sheerCold = useSheerCold(
     catalogue,
-    () => {
-      const character = getCharacter();
-      const characterBody = getCharacterBody();
-      return characterBody && character ? { ...character, position: characterBody.position } : undefined;
-    },
-    () => [],
+    getPhase,
+    getMaxHealth,
+    () => getCharacterBody()?.position,
+    () => heatSources,
     getAntiColdRatio,
     getWeather,
     onColdDamage,

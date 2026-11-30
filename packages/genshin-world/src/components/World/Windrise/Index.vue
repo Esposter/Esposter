@@ -163,7 +163,9 @@ interface Props {
   gameDataBaseUrl: string;
   getAntiColdRatio: () => number;
   // Where the locomotion phase of the character on the field is read, which the Sheer Cold gauge reads its swimming off
-  getCharacter: () => { maxHealth: number; phase: LocomotionPhase } | undefined;
+  getPhase: () => LocomotionPhase | undefined;
+  // Where the maximum health of the character on the field is read, which the Sheer Cold gauge's damage is a share of
+  getMaxHealth: () => number | undefined;
   // The world's ground at a point in its own coordinates, which everything placed in the world stands on
   getGroundHeight: (x: number, z: number) => number;
   // The world's clock, which each defeat and each camp's load is read against
@@ -231,8 +233,9 @@ const {
   fishingProps,
   gameDataBaseUrl,
   getAntiColdRatio,
-  getCharacter,
   getGroundHeight,
+  getMaxHealth,
+  getPhase,
   heldMinutes,
   isHeld,
   isPaused,
@@ -410,8 +413,9 @@ const areaWeather = useAreaWeather(origin, catalogue);
 useSheerColdGauge({
   catalogue,
   getAntiColdRatio,
-  getCharacter,
   getCharacterBody: () => characterBody,
+  getMaxHealth,
+  getPhase,
   getWeather: () => areaWeather.value,
   onColdDamage: (damage) => emit("coldDamage", damage),
   onSheerCold: (value) => emit("sheerCold", value),

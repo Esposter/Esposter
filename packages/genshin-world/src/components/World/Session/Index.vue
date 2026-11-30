@@ -955,12 +955,10 @@ const { stepFrame } = useWorldFrame({
 });
 // The locked jump landmark the HUD points to
 const { pointedLandmark } = useWorldPointedLandmark({ mapCamera });
-// The character on the field's locomotion and max HP, which the sheer cold gauge reads each frame
-const getCharacter = () => {
-  const phase = character.value?.phase;
-  const maxHealth = getMemberMaxHealth(activeCharacterId.value);
-  return phase && maxHealth !== undefined ? { maxHealth, phase } : undefined;
-};
+// The character on the field's locomotion phase and max HP, read each frame through their getters by the sheer cold
+// Gauge, which takes no step while either is missing
+const getPhase = () => character.value?.phase;
+const getMaxHealth = () => getMemberMaxHealth(activeCharacterId.value);
 const getAntiColdRatio = () => getTeamAntiColdRatio(kitContext.kitEffectState.effects);
 // The max health the Blessing screen heals a member up to, zero while the member has no combatant built
 const getStatueMaxHealth = (characterId: number) => getMemberMaxHealth(characterId) ?? 0;
@@ -1106,7 +1104,8 @@ useWorldSaveSync({
         :catalogue
         :character-body="cameraPose || witness || !locomotion ? undefined : characterBody"
         :character-locomotion="locomotion"
-        :get-character
+        :get-phase
+        :get-max-health
         :get-anti-cold-ratio
         :character-id-pack-reader-map
         :create-terrain-worker
