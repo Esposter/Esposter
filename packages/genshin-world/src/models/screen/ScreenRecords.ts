@@ -8,8 +8,8 @@ import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
 import type { HomeBlueprint } from "#src/models/home/HomeBlueprint";
 import type { PaimonsBargainsRotation } from "#src/models/shop/PaimonsBargainsRotation";
 import type { ShopGood } from "#src/models/shop/ShopGood";
+import type { CharacterTrialTables } from "#src/models/trial/CharacterTrialTables";
 import type { WishScheduleEvent } from "#src/models/wish/WishScheduleEvent";
-import type { CharacterTrialTables } from "#src/services/trial/readCharacterTrials";
 
 // The records a screen open over the world reads, each read the first time its screen opens and held after, so the
 // World's first frame reads none of them

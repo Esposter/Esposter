@@ -1,10 +1,10 @@
 import type { CharacterData } from "#src/models/character/CharacterData";
+import type { CharacterTrialTables } from "#src/models/trial/CharacterTrialTables";
 import type { Trial } from "#src/models/trial/Trial";
 import type { TrialArena } from "#src/models/world/TrialArena";
 import type { TrialRoster } from "#src/models/world/TrialRoster";
 import type { WorldChallengeStep } from "#src/models/world/WorldChallengeStep";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
-import type { CharacterTrialTables } from "#src/services/trial/readCharacterTrials";
 import type { Object3D } from "three";
 import type { Ref } from "vue";
 

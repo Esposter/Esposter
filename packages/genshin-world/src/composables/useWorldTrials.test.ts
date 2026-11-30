@@ -1,8 +1,8 @@
 import type { Kit } from "#src/models/kit/Kit";
+import type { CharacterTrialTables } from "#src/models/trial/CharacterTrialTables";
 import type { Trial } from "#src/models/trial/Trial";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
-import type { CharacterTrialTables } from "#src/services/trial/readCharacterTrials";
 
 import { useWorldTrials } from "#src/composables/useWorldTrials";
 import { CombatTalent } from "#src/models/character/CombatTalent";

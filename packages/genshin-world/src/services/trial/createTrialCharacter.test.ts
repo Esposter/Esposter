@@ -66,29 +66,18 @@ describe(createTrialCharacter, () => {
     characterDataMap: CHARACTER_DATA_MAP,
     weaponDataMap: WEAPON_DATA_MAP,
   };
+  const BASE_ARTIFACT = {
+    experience: 100,
+    isLocked: false,
+    level: 4,
+    mainAffix: Attribute.AttackPercent,
+    minorAffixes: [{ attribute: Attribute.Attack, value: 4.67 }],
+    rarity: 4,
+    setId: 9001,
+  };
   const ARTIFACTS = [
-    {
-      experience: 100,
-      isLocked: false,
-      itemId: 91,
-      level: 4,
-      mainAffix: Attribute.AttackPercent,
-      minorAffixes: [{ attribute: Attribute.Attack, value: 4.67 }],
-      rarity: 4,
-      setId: 9001,
-      slot: ArtifactSlot.FlowerOfLife,
-    },
-    {
-      experience: 100,
-      isLocked: false,
-      itemId: 92,
-      level: 4,
-      mainAffix: Attribute.AttackPercent,
-      minorAffixes: [{ attribute: Attribute.Attack, value: 4.67 }],
-      rarity: 4,
-      setId: 9001,
-      slot: ArtifactSlot.PlumeOfDeath,
-    },
+    { ...BASE_ARTIFACT, itemId: 91, slot: ArtifactSlot.FlowerOfLife },
+    { ...BASE_ARTIFACT, itemId: 92, slot: ArtifactSlot.PlumeOfDeath },
   ];
 
   test("the trial character is at the trial's level", () => {
