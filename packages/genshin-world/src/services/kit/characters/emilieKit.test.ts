@@ -10,6 +10,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createEmilieKitBehaviour, EMILIE_CHARACTER_ID } from "#src/services/kit/characters/emilieKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
@@ -30,15 +31,13 @@ const createEmilieCombatant = (
   ascension: number,
   attributeValues: Parameters<typeof computeCharacterAttributes>[0],
   constellationCount = 0,
-): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes(attributeValues),
-  characterId: EMILIE_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: EMILIE_KIT,
-  level: 90,
-});
+): Combatant =>
+  createKitCombatant(EMILIE_CHARACTER_ID, EMILIE_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes(attributeValues),
+    constellationCount,
+    level: 90,
+  });
 
 describe(createEmilieKitBehaviour, () => {
   const ATTACK = 2000;

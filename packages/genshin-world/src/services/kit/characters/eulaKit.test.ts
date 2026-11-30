@@ -10,6 +10,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createEulaKitBehaviour, EULA_CHARACTER_ID } from "#src/services/kit/characters/eulaKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -20,16 +21,13 @@ import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const EULA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, EULA_CHARACTER_ID);
-const createEulaCombatant = (constellationCount = 0): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: EULA_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: EULA_KIT,
-  level: 90,
-  weaponType: WeaponType.Claymore,
-});
+const createEulaCombatant = (constellationCount = 0): Combatant =>
+  createKitCombatant(EULA_CHARACTER_ID, EULA_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    constellationCount,
+    level: 90,
+    weaponType: WeaponType.Claymore,
+  });
 
 // A kit effect state holding the given number of Grimheart stacks
 const createGrimheartState = (stacks: number): KitEffectState => {
@@ -39,8 +37,10 @@ const createGrimheartState = (stacks: number): KitEffectState => {
   return kitEffectState;
 };
 
+const GRIMHEART_STACK_ID_PREFIX = "eula-grimheart-stack";
+
 const countGrimheartStacks = (kitEffectState: KitEffectState): number =>
-  kitEffectState.effects.filter((effect) => effect.kind === "status" && effect.id.startsWith("eula-grimheart-stack"))
+  kitEffectState.effects.filter((effect) => effect.kind === "status" && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX))
     .length;
 
 // Icetide Vortex's hold, with the stacks it finds, as Eula at the ascension stood
@@ -85,7 +85,7 @@ describe(createEulaKitBehaviour, () => {
     // The second strike falls inside the press's 0.3 seconds of ICD, so only the one stack is gained
     expect(
       kitEffectState.effects.filter(
-        (effect) => effect.kind === "status" && effect.id.startsWith("eula-grimheart-stack"),
+        (effect) => effect.kind === "status" && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
       ),
     ).toHaveLength(1);
 
@@ -97,7 +97,9 @@ describe(createEulaKitBehaviour, () => {
     if (icewhirls?.kind !== "summon") throw new Error("the hold casts no Icewhirl summon");
     expect(icewhirls.hits).toHaveLength(1);
     expect(
-      kitEffectState.effects.some((effect) => effect.kind === "status" && effect.id.startsWith("eula-grimheart-stack")),
+      kitEffectState.effects.some(
+        (effect) => effect.kind === "status" && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
+      ),
     ).toBe(false);
   });
 
@@ -168,16 +170,14 @@ describe(createEulaKitBehaviour, () => {
 
     expect(castBurstStacks(3, 1)).toBe(1);
   });
-});
 
-describe("wellspring of War-Lust's cooldown reset", () => {
-  test("a passive takes effect at its ascension phase", () => {
+  test("wellspring of War-Lust's cooldown reset: a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
 
     expect(castBurstSkillCooldown(4)).toBe(0);
   });
 
-  test("a passive does not take effect below its ascension phase", () => {
+  test("wellspring of War-Lust's cooldown reset: a passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
 
     expect(castBurstSkillCooldown(3)).toBe(1);

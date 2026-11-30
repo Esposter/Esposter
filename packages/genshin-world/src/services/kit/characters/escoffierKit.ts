@@ -1,24 +1,17 @@
-import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitEffect } from "#src/models/kit/KitEffect";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
-import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { Element } from "#src/models/shared/Element";
+import { getAscension4Status } from "#src/services/kit/characters/escoffier/getAscension4Status";
+import { getConstellation1CriticalDamage } from "#src/services/kit/characters/escoffier/getConstellation1CriticalDamage";
+import { startConstellation1 } from "#src/services/kit/characters/escoffier/startConstellation1";
 import { copyKitBody } from "#src/services/kit/copyKitBody";
-import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
-import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { getBuffedAttack } from "#src/services/kit/effects/getBuffedAttack";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
-import { getKitHitElement } from "#src/services/kit/getKitHitElement";
-import { countDeployedElements } from "#src/services/party/countDeployedElements";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 
@@ -38,67 +31,8 @@ const BURST_HEAL_FIELD_ID = "escoffier-scoring-cuts-heal";
 const REHAB_DIET_SCALING = 1.3824;
 const REHAB_DIET_FIELD_ID = "escoffier-rehab-diet";
 const REHAB_DIET_ASCENSION = 1;
-// Measured: gcsim v2.47.2 (MIT) escoffier/asc.go, Ascension 4's Hydro and Cryo RES shred by how many Hydro or Cryo
-// Members the team holds, 0 to 55%, for 12 seconds, on each enemy her skill and burst hit
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/escoffier/asc.go
-const ASCENSION_4 = 4;
-const ASCENSION_4_RES_SHREDS = [0, 0.05, 0.1, 0.15, 0.55];
-const ASCENSION_4_SECONDS = 12;
-const ASCENSION_4_STATUS_ID = "escoffier-ascension-4-res-shred";
-const CONSTELLATION_1 = 1;
-const CONSTELLATION_1_CRITICAL_DAMAGE = 0.6;
-const CONSTELLATION_1_SECONDS = 15;
-const CONSTELLATION_1_STATUS_ID = "escoffier-constellation-1-cryo-crit-dmg";
-const CRYO_HYDRO_ELEMENTS: readonly Element[] = [Element.Cryo, Element.Hydro];
-
-// Whether the deployed team holds members of Cryo and Hydro alone, and at least one of them
-const checkIsCryoHydroTeam = (deployedElements: readonly (Element | undefined)[] | undefined): boolean =>
-  deployedElements !== undefined &&
-  deployedElements.length > 0 &&
-  countDeployedElements(deployedElements, CRYO_HYDRO_ELEMENTS) === deployedElements.length;
-
-// Constellation 1's window, which her skill and burst open for 15 seconds on an Ascension 4 Escoffier and a team of
-// Cryo and Hydro members, as gcsim v2.47.2 (MIT) escoffier/cons.go's c1 does at the end of each, and the wiki states
-// The same window https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/escoffier/cons.go
-const startConstellation1 = (combatant: Combatant, kitEffectState: KitEffectState): void => {
-  if (
-    combatant.constellationCount < CONSTELLATION_1 ||
-    combatant.ascension < ASCENSION_4 ||
-    !checkIsCryoHydroTeam(combatant.deployedElements)
-  )
-    return;
-  addKitStatus(kitEffectState, combatant.characterId, {
-    id: CONSTELLATION_1_STATUS_ID,
-    secondsRemaining: CONSTELLATION_1_SECONDS,
-  });
-};
-
-// The CRIT DMG a Cryo strike gets from the window open on the Escoffier that owns it, read as the strike is priced
-const getConstellation1CriticalDamage = (
-  ownerCharacterId: number,
-  striker: Combatant,
-  hit: KitHit,
-  effects: readonly KitEffect[],
-): number =>
-  getKitHitElement(hit, striker) === Element.Cryo &&
-  checkIsKitStatusActive(effects, ownerCharacterId, CONSTELLATION_1_STATUS_ID)
-    ? CONSTELLATION_1_CRITICAL_DAMAGE
-    : 0;
-
-// The RES shred a hit of hers applies to the enemy it strikes, as the team stands
-const getAscension4Status = (combatant: Combatant): EnemyStatus | undefined => {
-  const shred = ASCENSION_4_RES_SHREDS[countDeployedElements(combatant.deployedElements, CRYO_HYDRO_ELEMENTS)];
-  if (combatant.ascension < ASCENSION_4 || !shred) return undefined;
-  return {
-    damageTakenBonus: 0,
-    id: ASCENSION_4_STATUS_ID,
-    resistanceReduction: { [Element.Cryo]: shred, [Element.Hydro]: shred },
-    secondsRemaining: ASCENSION_4_SECONDS,
-  };
-};
 
 export const ESCOFFIER_CHARACTER_ID = 10_000_112;
-
 // Escoffier's behaviour outside the passives and constellations that wait: Low-Temperature Cooking casts its Frosty
 // Parfait ticks and, outside the Aligned interval, its Surging Blade, and Scoring Cuts sets going its heal and, from
 // Ascension 1, Rehab Diet and the Cryo and Hydro RES shred of Ascension 4 are built. Her Constellations wait on the

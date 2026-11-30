@@ -24,6 +24,7 @@ import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { landKitHits } from "#src/services/kit/landKitHits";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { startNextKitAction } from "#src/services/kit/startNextKitAction";
+import { withMoonsignBenediction } from "#src/services/kit/withMoonsignBenediction.test";
 import { createParty } from "#src/services/party/createParty";
 import { createPartyMember } from "#src/services/party/createPartyMember";
 import { takeOne } from "@esposter/shared";
@@ -31,12 +32,6 @@ import { createStamina, LocomotionState, STAMINA_MAX } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 const ZIBAI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, ZIBAI_CHARACTER_ID);
-
-// A combatant whose kit is a Moonsign benediction, the member a team's Ascendant Gleam counts
-const withMoonsignBenediction = (combatant: Combatant): Combatant => ({
-  ...combatant,
-  kit: { ...combatant.kit, moonsignBenediction: { getBaseDamageBonus: () => 0, lunarReactionTypes: [] } },
-});
 
 describe(createZibaiKitBehaviour, () => {
   const MAX_HEALTH = 10_000;

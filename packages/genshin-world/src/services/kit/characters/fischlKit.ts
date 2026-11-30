@@ -1,4 +1,3 @@
-import type { Reaction } from "#src/models/combat/Reaction";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitBody } from "#src/models/kit/KitBody";
@@ -8,10 +7,8 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { Element } from "#src/models/shared/Element";
-import { ELECTRO_REACTION_TYPES } from "#src/services/kit/constants";
+import { checkIsElectroReaction } from "#src/services/kit/characters/fischl/checkIsElectroReaction";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
@@ -45,13 +42,7 @@ const EVERNIGHT_RAVEN_CONSTELLATION = 6;
 
 const OZ_SUMMON_ID = "fischl-oz";
 
-// Whether a reaction is Electro-related: one that always holds Electro, or a Swirl or Crystallize of Electro
-const checkIsElectroReaction = ({ element, reactionType }: Reaction): boolean =>
-  ELECTRO_REACTION_TYPES.has(reactionType) ||
-  ((reactionType === ReactionType.Swirl || reactionType === ReactionType.Crystallize) && element === Element.Electro);
-
 export const FISCHL_CHARACTER_ID = 10_000_031;
-
 // Fischl's behaviour: Nightrider casts Oz, landing its summon's hit, raised from two constellations, before its
 // Attacks, and Midnight Phantasmagoria casts the full Oz, or the Oz a swap spawns early, and from four constellations
 // Its extra hit and her heal. One Oz stands at a time, a new one ending the one standing, attacking every tick from its

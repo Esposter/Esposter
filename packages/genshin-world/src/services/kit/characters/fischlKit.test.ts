@@ -14,6 +14,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createFischlKitBehaviour, FISCHL_CHARACTER_ID } from "#src/services/kit/characters/fischlKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -24,15 +25,13 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const FISCHL_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, FISCHL_CHARACTER_ID);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const createFischlCombatant = (ascension = 0, constellationCount = 0): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: FISCHL_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: FISCHL_KIT,
-  level: 90,
-});
+const createFischlCombatant = (ascension = 0, constellationCount = 0): Combatant =>
+  createKitCombatant(FISCHL_CHARACTER_ID, FISCHL_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    constellationCount,
+    level: 90,
+  });
 
 // The multipliers of the hits the summons on the team other than Oz land
 const castHits = (kitEffectState: KitEffectState): number[] =>

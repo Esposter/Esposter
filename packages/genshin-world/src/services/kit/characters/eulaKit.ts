@@ -1,7 +1,6 @@
 import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
@@ -11,7 +10,10 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
+import { clearGrimheartStacks } from "#src/services/kit/characters/eula/clearGrimheartStacks";
+import { GRIMHEART_MAX_STACKS } from "#src/services/kit/characters/eula/constants";
+import { countGrimheartStacks } from "#src/services/kit/characters/eula/countGrimheartStacks";
+import { gainGrimheartStack } from "#src/services/kit/characters/eula/gainGrimheartStack";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -26,8 +28,6 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 // Only strikes that gain a stack
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/eula/skill.go
 const GRIMHEART_ICD_SECONDS = 0.3;
-const GRIMHEART_STACK_IDS = ["eula-grimheart-stack-0", "eula-grimheart-stack-1"];
-const GRIMHEART_MAX_STACKS = 2;
 const GRIMHEART_ICD_ID = "eula-grimheart-icd";
 const ICEWHIRL_SHRED_ID = "eula-icewhirl-shred";
 // Measured: gcsim (MIT) eula/eula.go, Constellation 1's Physical DMG Bonus of 30% for 6 seconds per Grimheart stack
@@ -52,25 +52,7 @@ const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_STARTING_STACKS = 5;
 const CONSTELLATION_6_EXTRA_STACK_CHANCE = 0.5;
 
-const checkIsGrimheartStack = (effect: KitEffect, characterId: number): boolean =>
-  effect.kind === "status" && effect.characterId === characterId && GRIMHEART_STACK_IDS.includes(effect.id);
-
-const countGrimheartStacks = (effects: readonly KitEffect[], characterId: number): number =>
-  effects.filter((effect) => checkIsGrimheartStack(effect, characterId)).length;
-
-// Each Grimheart stack gained refreshes every stack's seconds, as gcsim refreshes its one duration, and two is the most
-const gainGrimheartStack = (kitEffectState: KitEffectState, combatant: Combatant, seconds: number): void => {
-  const count = Math.min(countGrimheartStacks(kitEffectState.effects, combatant.characterId) + 1, GRIMHEART_MAX_STACKS);
-  for (const id of GRIMHEART_STACK_IDS.slice(0, count))
-    addKitStatus(kitEffectState, combatant.characterId, { id, secondsRemaining: seconds });
-};
-
-const clearGrimheartStacks = (kitEffectState: KitEffectState, characterId: number): void => {
-  removeKitEffects(kitEffectState, (effect) => checkIsGrimheartStack(effect, characterId));
-};
-
 export const EULA_CHARACTER_ID = 10_000_051;
-
 // Eula's behaviour: Icetide Vortex's press gains her a Grimheart stack, and its hold spends her stacks into one
 // Icewhirl each, shredding the RES of the enemies they strike. Glacial Illumination lights the Lightfall Sword, which
 // Gains a stack from each of her strikes and explodes priced by them, early on a swap of characters. Her Ascension 1

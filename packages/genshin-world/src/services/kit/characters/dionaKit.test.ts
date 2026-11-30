@@ -10,6 +10,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createDionaKitBehaviour, DIONA_CHARACTER_ID } from "#src/services/kit/characters/dionaKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -18,16 +19,13 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const DIONA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, DIONA_CHARACTER_ID);
-const createDionaCombatant = (constellationCount = 0): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: DIONA_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: DIONA_KIT,
-  level: 90,
-  weaponType: WeaponType.Bow,
-});
+const createDionaCombatant = (constellationCount = 0): Combatant =>
+  createKitCombatant(DIONA_CHARACTER_ID, DIONA_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    constellationCount,
+    level: 90,
+    weaponType: WeaponType.Bow,
+  });
 
 // The shield an action's start sets on the team
 const castShield = (action: KitAction, combatant = createDionaCombatant()): KitShield => {
@@ -52,6 +50,12 @@ const readSignatureMixEnemyStatuses = (ascension: number) => {
   );
 };
 
+// The buffs on a character, each as its attribute and amount
+const readBuffs = (effects: KitEffectState["effects"], characterId: number) =>
+  effects
+    .filter((effect): effect is KitBuff => effect.kind === "buff" && effect.characterId === characterId)
+    .map(({ amount, attribute }) => ({ amount, attribute }));
+
 describe(createDionaKitBehaviour, () => {
   const holdAction = DIONA_KIT.elementalSkillHolds?.[0]?.action;
 
@@ -72,10 +76,8 @@ describe(createDionaKitBehaviour, () => {
 
     expect(constellationShield.health / tapShield.health).toBeCloseTo(1.15);
   });
-});
 
-describe("drunkards' Farce", () => {
-  test("a passive takes effect at its ascension phase", () => {
+  test("drunkards' Farce: a passive takes effect at its ascension phase", () => {
     expect.hasAssertions();
     const statuses = readSignatureMixEnemyStatuses(4);
 
@@ -90,20 +92,12 @@ describe("drunkards' Farce", () => {
     );
   });
 
-  test("a passive does not take effect below its ascension phase", () => {
+  test("drunkards' Farce: a passive does not take effect below its ascension phase", () => {
     expect.hasAssertions();
 
     expect(readSignatureMixEnemyStatuses(3).every((status) => status === undefined)).toBe(true);
   });
-});
 
-// The buffs on a character, each as its attribute and amount
-const readBuffs = (effects: KitEffectState["effects"], characterId: number) =>
-  effects
-    .filter((effect): effect is KitBuff => effect.kind === "buff" && effect.characterId === characterId)
-    .map(({ amount, attribute }) => ({ amount, attribute }));
-
-describe("cat's Tail Closing Time", () => {
   const ABOVE_HALF_CHARACTER_ID = 1;
   const AT_HALF_CHARACTER_ID = 2;
   // Diona casts Signature Mix at the constellation on a team of herself and two members, one above half its HP and one
@@ -119,7 +113,7 @@ describe("cat's Tail Closing Time", () => {
     return context.kitEffectState.effects;
   };
 
-  test("each member gains Elemental Mastery above half its HP and Incoming Healing Bonus at or below it", () => {
+  test("cat's Tail Closing Time: each member gains Elemental Mastery above half its HP and Incoming Healing Bonus at or below it", () => {
     expect.hasAssertions();
     const effects = readTickEffects(6);
 
@@ -134,7 +128,7 @@ describe("cat's Tail Closing Time", () => {
     ]);
   });
 
-  test("a team below constellation 6 gains no buff", () => {
+  test("cat's Tail Closing Time: a team below constellation 6 gains no buff", () => {
     expect.hasAssertions();
     const effects = readTickEffects(5);
 

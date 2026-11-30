@@ -1,20 +1,17 @@
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
-import { AttackTag } from "#src/models/combat/AttackTag";
-import { createKitBody } from "#src/services/kit/createKitBody";
+import { createDragonOnStart } from "#src/services/kit/characters/durin/createDragonOnStart";
+import { endWindow } from "#src/services/kit/characters/durin/endWindow";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
-import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
+import { endKitStatus } from "#src/services/kit/effects/endKitStatus";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 
 export const DURIN_CHARACTER_ID = 10_000_123;
-
 // Measured: gcsim (MIT) durin/skill.go, the recasts' Denial and Confirmation both last 30 seconds, and the black one
 // Sets the burst to As the Stars Smolder until a white recast ends it. A recast also gives the skill's energy, once
 // Every six seconds https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/durin
@@ -22,35 +19,6 @@ const BLACK_STATUS_SECONDS = 30;
 const BLACK_STATUS_ID = "denial-of-darkness";
 const SKILL_ENERGY_ICD_SECONDS = 6;
 const SKILL_ENERGY_ICD_STATUS_ID = "durin-skill-energy-icd";
-
-const DRAGON_SUMMON_ID = "durin-dragon";
-
-// A burst's Dragon, cast on its target, ends the one of the same character, and its DoT ticks on its schedule. The
-// Record holds gcsim's (MIT) durin/burst.go ticks: the white burst's 20 on the primary target and the black's 16, each
-// 1U of Pyro with no poise, each rounded up to a whole frame with its travel after it
-// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/durin
-const createDragonOnStart =
-  (hits: KitHit[]): KitAction["onStart"] =>
-  ({ activeCombatant: combatant, body, kitEffectState }, target) => {
-    for (const effect of kitEffectState.effects)
-      if (
-        effect.kind === "summon" &&
-        effect.id === DRAGON_SUMMON_ID &&
-        effect.combatant.characterId === combatant.characterId
-      )
-        effect.secondsRemaining = 0;
-    castKitSummon(kitEffectState, target ? createKitBody(target.position) : body, combatant, hits, {
-      attackTag: AttackTag.ElementalBurst,
-      id: DRAGON_SUMMON_ID,
-    });
-  };
-
-// The recasts end the window's stance, as gcsim deletes the window when either is cast
-const endWindow = ({ activeCombatant: combatant, kitEffectState }: KitContext): void => {
-  for (const effect of kitEffectState.effects)
-    if (effect.kind === "stance" && effect.characterId === combatant.characterId) effect.secondsRemaining = 0;
-};
-
 // Durin's behaviour: Tap E opens the window's stance, whose normal attack is Denial of Darkness, the black recast, and
 // Whose skill press is the chain's Confirmation of Purity, the white recast, each recast ending the window and giving
 // The skill's energy. Denial of Darkness sets the burst to its black variant, As the Stars Smolder, until Confirmation
@@ -111,13 +79,7 @@ export const createDurinKitBehaviour = ({
         onStart: (start) => {
           endWindow(start);
           gainRecastEnergy(start);
-          for (const effect of start.kitEffectState.effects)
-            if (
-              effect.kind === "status" &&
-              effect.id === BLACK_STATUS_ID &&
-              effect.characterId === start.activeCombatant.characterId
-            )
-              effect.secondsRemaining = 0;
+          endKitStatus(start.kitEffectState, start.activeCombatant.characterId, BLACK_STATUS_ID);
         },
       },
     ],

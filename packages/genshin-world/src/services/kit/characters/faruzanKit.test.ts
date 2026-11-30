@@ -8,6 +8,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createFaruzanKitBehaviour, FARUZAN_CHARACTER_ID } from "#src/services/kit/characters/faruzanKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -16,16 +17,12 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const FARUZAN_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, FARUZAN_CHARACTER_ID);
-const createFaruzanCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: FARUZAN_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: FARUZAN_KIT,
-  level: 90,
-  weaponType: WeaponType.Bow,
-});
+const createFaruzanCombatant = (): Combatant =>
+  createKitCombatant(FARUZAN_CHARACTER_ID, FARUZAN_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+    weaponType: WeaponType.Bow,
+  });
 
 // The Dazzling Polyhedron's field lifetime, in seconds, for a Faruzan at the given constellation
 const getDazzlingPolyhedronSeconds = (constellationCount: number): number => {

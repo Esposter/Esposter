@@ -7,23 +7,22 @@ import { Attribute } from "#src/models/character/Attribute";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createFlinsKitBehaviour, FLINS_CHARACTER_ID } from "#src/services/kit/characters/flinsKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { landKitHits } from "#src/services/kit/landKitHits";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { withMoonsignBenediction } from "#src/services/kit/withMoonsignBenediction.test";
 import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
 
 const FLINS_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, FLINS_CHARACTER_ID);
-const createFlinsCombatant = (constellationCount: number): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: FLINS_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: FLINS_KIT,
-  level: 90,
-  weaponType: WeaponType.Polearm,
-});
+const createFlinsCombatant = (constellationCount: number): Combatant =>
+  createKitCombatant(FLINS_CHARACTER_ID, FLINS_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    constellationCount,
+    level: 90,
+    weaponType: WeaponType.Polearm,
+  });
 
 // The landed hits of the burst at the context, every hit's hitmark having fallen
 const countBurstLandedHits = (context: KitContext): number => {
@@ -31,12 +30,6 @@ const countBurstLandedHits = (context: KitContext): number => {
   landKitHits(FLINS_KIT.elementalBurst.hits, 0, Number.POSITIVE_INFINITY, landedHits, context);
   return landedHits.length;
 };
-
-// A combatant whose kit is a Moonsign benediction, the member a team's Ascendant Gleam counts
-const withBenediction = (combatant: Combatant): Combatant => ({
-  ...combatant,
-  kit: { ...combatant.kit, moonsignBenediction: { getBaseDamageBonus: () => 0, lunarReactionTypes: [] } },
-});
 
 // Flins with his ATK at 1000, at the ascension, as the passive bonus reads him
 const getPassiveBonuses = (ascension: number) =>
@@ -120,10 +113,10 @@ describe(createFlinsKitBehaviour, () => {
     expect(countBurstLandedHits(createKitTestContext(flins))).toBe(4);
 
     // Two Moonsign benedictions deployed make Ascendant Gleam, which lands the two further middle hits too
-    const gleamFlins = withBenediction(flins);
+    const gleamFlins = withMoonsignBenediction(flins);
     const gleamContext = createKitTestContext(gleamFlins, {
       characterIdCombatantMap: new Map([
-        [10_000_002, withBenediction({ ...flins, characterId: 10_000_002 })],
+        [10_000_002, withMoonsignBenediction({ ...flins, characterId: 10_000_002 })],
         [FLINS_CHARACTER_ID, gleamFlins],
       ]),
       party: createParty([FLINS_CHARACTER_ID, 10_000_002]),

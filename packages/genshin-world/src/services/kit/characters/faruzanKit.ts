@@ -7,47 +7,30 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
+import { createOffsetBody } from "#src/services/kit/characters/faruzan/createOffsetBody";
 import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 
-// Measured: gcsim v2.47.2 (MIT) faruzan/burst.go, the three gadgets' places, offset from the body at the cast as
-// Gcsim's CalcOffsetPoint places them: the top right, the top left, then the bottom middle, cycled through by each
+// Measured: gcsim v2.47.2 (MIT) faruzan/burst.go, the three gadgets' places, offset from the body at the cast.
+// The places come from CalcOffsetPoint: the top right, the top left, then the bottom middle, cycled through by each
 // Pulse https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/faruzan/burst.go
 const WHIRLWIND_GADGET_OFFSETS: readonly { forward: number; lateral: number }[] = [
   { forward: 10.5, lateral: 5.19 },
   { forward: 10.5, lateral: -5.19 },
   { forward: 1.5, lateral: 0 },
 ];
-
 // Measured: gcsim v2.47.2 (MIT) faruzan/burst.go, Prayerful Wind's Gift's Anemo DMG Bonus, refreshed by each Pulse and
 // Given at the cast too
 const PRAYERFUL_WIND_SOURCE = "faruzan-prayerful-wind";
-
 // The Wind's Secret Ways' Perfidious Wind's Ruin, which the initial hit and each Whirlwind Pulse give the enemies they
 // Reach
 const PERFIDIOUS_WIND_RUIN_ID = "faruzan-perfidious-wind-ruin";
-
 // Constellation 2, Overzealous Intellect: the Dazzling Polyhedron lasts this many seconds longer
 const CONSTELLATION_2_EXTRA_POLYHEDRON_SECONDS = 6;
 
 export const FARUZAN_CHARACTER_ID = 10_000_076;
-
-// A body the given metres ahead of another at its facing, and the given metres across it, as gcsim's offsets place a
-// Point: forward runs along the facing's bearing, and across it lies the bearing a quarter turn to the right of that
-const createOffsetBody = (
-  { facing, height, position }: KitBody,
-  { forward, lateral }: { forward: number; lateral: number },
-): KitBody => ({
-  facing,
-  height,
-  position: {
-    x: position.x - Math.sin(facing) * forward + Math.cos(facing) * lateral,
-    z: position.z - Math.cos(facing) * forward - Math.sin(facing) * lateral,
-  },
-});
-
 // Faruzan's behaviour: The Wind's Secret Ways' initial hit shreds the enemies it reaches, and its cast places the
 // Dazzling Polyhedron, whose Whirlwind Pulses shred each enemy they reach and give the party Prayerful Wind's Anemo DMG
 // Bonus. The Manifest Gale and Pressurized Collapse, her partial aimed shot, her particles, her passive, and
@@ -80,7 +63,6 @@ export const createFaruzanKitBehaviour = ({ readHit, readParameter, readSeconds 
     secondsRemaining: prayerfulWindSeconds,
     source: PRAYERFUL_WIND_SOURCE,
   };
-
   // The Dazzling Polyhedron's field is placed where the burst is cast, and its gadgets are placed from that
   // Cast's body. Its ticks are the Whirlwind Pulses, each cast from the gadget its count cycles to, and it lingers past
   // Its seconds

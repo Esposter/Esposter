@@ -11,12 +11,10 @@ import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 // Them https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/dori/burst.go
 const CONNECTOR_FIELD_RADIUS = 10;
 const CONNECTOR_AHEAD_METRES = 5;
-
 // Constellation 1 raises the After-Sales Service Rounds by one, as gcsim (MIT) dori/cons.go's c1 does
 const CONSTELLATION_1 = 1;
 
 export const DORI_CHARACTER_ID = 10_000_068;
-
 // Dori's behaviour: Alcazarzaray's Exactitude casts the Connector's field ahead of her, each of whose ticks strikes as
 // A summon from where it was cast. Her healing, energy regeneration, self-infusion and passives are not built: the
 // Healing and energy wait on a field that heals on its own clock, and the self-infusion and the passives wait on hooks

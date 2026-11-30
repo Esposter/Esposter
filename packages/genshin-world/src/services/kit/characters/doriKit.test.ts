@@ -6,22 +6,19 @@ import { Attribute } from "#src/models/character/Attribute";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createDoriKitBehaviour, DORI_CHARACTER_ID } from "#src/services/kit/characters/doriKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const DORI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, DORI_CHARACTER_ID);
-const createDoriCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: DORI_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: DORI_KIT,
-  level: 90,
-  weaponType: WeaponType.Claymore,
-});
+const createDoriCombatant = (): Combatant =>
+  createKitCombatant(DORI_CHARACTER_ID, DORI_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+    weaponType: WeaponType.Claymore,
+  });
 
 describe(createDoriKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {

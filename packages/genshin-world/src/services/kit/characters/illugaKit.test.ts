@@ -29,6 +29,7 @@ import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { withMoonsignBenediction } from "#src/services/kit/withMoonsignBenediction.test";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
@@ -49,13 +50,6 @@ const createTeamContext = (illuga: Combatant) => {
   });
   return { context, traveler };
 };
-
-// A combatant whose kit is a Moonsign benediction, the member a team's Ascendant Gleam counts
-const withBenediction = (combatant: Combatant, constellationCount: number): Combatant => ({
-  ...combatant,
-  constellationCount,
-  kit: { ...combatant.kit, moonsignBenediction: { getBaseDamageBonus: () => 0, lunarReactionTypes: [] } },
-});
 
 const createEnemyGeoHit = (striker: Combatant): KitEvent => ({
   element: Element.Geo,
@@ -285,13 +279,13 @@ describe(createIllugaKitBehaviour, () => {
     ILLUGA_KIT.onStep?.(context, illuga, 0.1);
     expect(elementalMastery()).toBeUndefined();
 
-    context.characterIdCombatantMap.set(ILLUGA_CHARACTER_ID, withBenediction(illuga, 0));
-    context.characterIdCombatantMap.set(TRAVELER_CHARACTER_ID, withBenediction(traveler, 0));
-    ILLUGA_KIT.onStep?.(context, withBenediction(illuga, 0), 0.1);
+    context.characterIdCombatantMap.set(ILLUGA_CHARACTER_ID, withMoonsignBenediction(illuga, 0));
+    context.characterIdCombatantMap.set(TRAVELER_CHARACTER_ID, withMoonsignBenediction(traveler, 0));
+    ILLUGA_KIT.onStep?.(context, withMoonsignBenediction(illuga, 0), 0.1);
     expect(elementalMastery()?.amount).toBe(50);
 
     context.kitEffectState.effects = context.kitEffectState.effects.filter((effect) => effect.kind !== "buff");
-    ILLUGA_KIT.onStep?.(context, withBenediction(illuga, 6), 0.1);
+    ILLUGA_KIT.onStep?.(context, withMoonsignBenediction(illuga, 6), 0.1);
     expect(elementalMastery()?.amount).toBe(80);
   });
 });
