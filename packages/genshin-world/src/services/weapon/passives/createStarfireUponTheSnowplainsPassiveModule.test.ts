@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -13,10 +12,10 @@ import { createKitTestContext } from "#src/services/kit/createKitTestContext.tes
 import { createReaction } from "#src/services/weapon/passives/createReaction.test";
 import { createStarfireUponTheSnowplainsPassiveModule } from "#src/services/weapon/passives/createStarfireUponTheSnowplainsPassiveModule";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
+import { getBuffs } from "#src/services/weapon/passives/getBuffs.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const getBuffs = (effects: readonly KitEffect[]) => effects.filter(({ kind }) => kind === "buff");
 
 describe(createStarfireUponTheSnowplainsPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
