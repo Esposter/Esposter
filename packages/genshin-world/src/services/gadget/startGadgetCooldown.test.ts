@@ -1,24 +1,10 @@
-import type { GadgetRow } from "#src/models/gadget/GadgetRow";
-
-import { GadgetKind } from "#src/models/gadget/GadgetKind";
+import { createGadgetRow } from "#src/services/gadget/createGadgetRow.test";
 import { startGadgetCooldown } from "#src/services/gadget/startGadgetCooldown";
 import { describe, expect, test } from "vitest";
 
 describe(startGadgetCooldown, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
-  const gadget: GadgetRow = {
-    cooldownGroup: 2,
-    cooldownOnFailSeconds: 5,
-    cooldownSeconds: 30,
-    gatherItemId: 0,
-    id: 220003,
-    isEquipable: true,
-    kind: GadgetKind.Detector,
-    maxCountByPlayer: 0,
-    maxCountInScene: 0,
-    maxPoints: 0,
-    region: "",
-  };
+  const gadget = createGadgetRow({ cooldownGroup: 2, cooldownOnFailSeconds: 5 });
 
   test("a use that works starts the cooldown of its group", () => {
     expect.hasAssertions();

@@ -1,25 +1,11 @@
-import type { GadgetRow } from "#src/models/gadget/GadgetRow";
-
-import { GadgetKind } from "#src/models/gadget/GadgetKind";
+import { createGadgetRow } from "#src/services/gadget/createGadgetRow.test";
 import { quickUseGadget } from "#src/services/gadget/quickUseGadget";
 import { describe, expect, test } from "vitest";
 
 describe(quickUseGadget, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
   const GROUP_ID = 3;
-  const gadget: GadgetRow = {
-    cooldownGroup: GROUP_ID,
-    cooldownOnFailSeconds: 5,
-    cooldownSeconds: 30,
-    gatherItemId: 0,
-    id: 1001,
-    isEquipable: true,
-    kind: GadgetKind.Detector,
-    maxCountByPlayer: 0,
-    maxCountInScene: 0,
-    maxPoints: 0,
-    region: "",
-  };
+  const gadget = createGadgetRow({ cooldownGroup: GROUP_ID, cooldownOnFailSeconds: 5, id: 1001 });
 
   test("z uses the equipped gadget", () => {
     expect.hasAssertions();

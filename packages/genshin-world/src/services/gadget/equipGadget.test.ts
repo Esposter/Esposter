@@ -1,22 +1,6 @@
-import type { GadgetRow } from "#src/models/gadget/GadgetRow";
-
-import { GadgetKind } from "#src/models/gadget/GadgetKind";
+import { createGadgetRow } from "#src/services/gadget/createGadgetRow.test";
 import { equipGadget } from "#src/services/gadget/equipGadget";
 import { describe, expect, test } from "vitest";
-
-const createGadget = (id: number, isEquipable: boolean): GadgetRow => ({
-  cooldownGroup: 0,
-  cooldownOnFailSeconds: 0,
-  cooldownSeconds: 30,
-  gatherItemId: 0,
-  id,
-  isEquipable,
-  kind: GadgetKind.Detector,
-  maxCountByPlayer: 0,
-  maxCountInScene: 0,
-  maxPoints: 0,
-  region: "",
-});
 
 describe(equipGadget, () => {
   const EQUIPABLE_GADGET_ID = 1001;
@@ -29,7 +13,10 @@ describe(equipGadget, () => {
     expect.hasAssertions();
 
     expect(
-      equipGadget({ items: [], nextId: 0, quickSwapItemIds: [] }, createGadget(EQUIPABLE_GADGET_ID, true)),
+      equipGadget(
+        { items: [], nextId: 0, quickSwapItemIds: [] },
+        createGadgetRow({ id: EQUIPABLE_GADGET_ID, isEquipable: true }),
+      ),
     ).toStrictEqual({ equippedGadgetItemId: EQUIPABLE_GADGET_ID, items: [], nextId: 0, quickSwapItemIds: [] });
   });
 
@@ -38,7 +25,7 @@ describe(equipGadget, () => {
 
     const inventory = { equippedGadgetItemId: OTHER_GADGET_ID, items: [], nextId: 0, quickSwapItemIds: [] };
 
-    expect(equipGadget(inventory, createGadget(NOT_EQUIPABLE_GADGET_ID, false))).toStrictEqual({
+    expect(equipGadget(inventory, createGadgetRow({ id: NOT_EQUIPABLE_GADGET_ID, isEquipable: false }))).toStrictEqual({
       equippedGadgetItemId: OTHER_GADGET_ID,
       items: [],
       nextId: 0,
