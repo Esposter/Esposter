@@ -128,11 +128,7 @@ describe(createKiraraKitBehaviour, () => {
 // The DMG Bonus Pupillary Variance gives a hit of hers from her Max HP, for the given attack, with her at the given
 // Ascension
 const readStrikeDamageBonus = (ascension: number, attackTag: AttackTag): number => {
-  const combatant = {
-    ...createKiraraCombatant(),
-    ascension,
-    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  };
+  const combatant = { ...createKiraraCombatant(), ascension };
   return (
     KIRARA_KIT.getStrikeDamageBonus?.(
       { attackTag, body: createKitBody({ x: 0, z: 0 }), combatant, hit: takeOne(KIRARA_KIT.elementalSkill.hits) },

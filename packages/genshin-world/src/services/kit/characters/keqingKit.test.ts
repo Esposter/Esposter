@@ -32,7 +32,6 @@ const createKeqingCombatant = (): Combatant => ({
   weaponType: WeaponType.Sword,
 });
 
-// The buffs a reaction event gives the kit's owner, the striker being whichever character dealt the hit
 // The fields of a buff a test names, so the others it holds are not compared
 const pickBuffTerms = ({ amount, attribute, secondsRemaining }: KitBuff) => ({ amount, attribute, secondsRemaining });
 
@@ -43,10 +42,16 @@ const castStarwardSword = (ascension: number): KitBuff[] => {
   return kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
 };
 
-// The effects the Lightning Stiletto's recast by Keqing at the ascension adds
-const castRecast = (ascension: number): KitEffectState["effects"] => {
+// The Lightning Stiletto's recast, the follow-up Stellar Restoration's second press starts
+const getRecast = () => {
   const recast = KEQING_KIT.elementalSkillChain?.followUps[0];
   if (!recast) throw new Error("Stellar Restoration has no recast");
+  return recast;
+};
+
+// The effects the Lightning Stiletto's recast by Keqing at the ascension adds
+const castRecast = (ascension: number): KitEffectState["effects"] => {
+  const recast = getRecast();
   const kitEffectState: KitEffectState = { effects: [] };
   recast.onStart?.(createKitTestContext({ ...createKeqingCombatant(), ascension }, { kitEffectState }));
   return kitEffectState.effects;
@@ -55,6 +60,7 @@ const castRecast = (ascension: number): KitEffectState["effects"] => {
 describe(createKeqingKitBehaviour, () => {
   const KEQING_ENEMY = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
 
+  // The buffs a reaction event gives the kit's owner, the striker being whichever character dealt the hit
   const getReactionBuffs = (combatant: Combatant, striker: Combatant, reactions: Reaction[]): KitBuff[] => {
     const kitEffectState: KitEffectState = { effects: [] };
     KEQING_KIT.onKitEvent?.(
@@ -141,8 +147,7 @@ describe(createKeqingKitBehaviour, () => {
 
   test("constellation 1's recast adds an Electro hit of 50% ATK as it starts and one at its hitmark", () => {
     expect.hasAssertions();
-    const recast = KEQING_KIT.elementalSkillChain?.followUps[0];
-    if (!recast) throw new Error("Stellar Restoration has no recast");
+    const recast = getRecast();
     const combatant = { ...createKeqingCombatant(), constellationCount: 1 };
     const context = createKitTestContext(combatant, {
       enemyMap: new Map([["enemy", KEQING_ENEMY]]),
@@ -159,8 +164,7 @@ describe(createKeqingKitBehaviour, () => {
 
   test("a recast below constellation 1 adds no Electro hit", () => {
     expect.hasAssertions();
-    const recast = KEQING_KIT.elementalSkillChain?.followUps[0];
-    if (!recast) throw new Error("Stellar Restoration has no recast");
+    const recast = getRecast();
     const context = createKitTestContext(createKeqingCombatant(), {
       enemyMap: new Map([["enemy", KEQING_ENEMY]]),
       kitEffectState: { effects: [] },

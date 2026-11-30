@@ -112,6 +112,16 @@ describe(createKazuhaKitBehaviour, () => {
   });
 });
 
+// The Pyro Damage Bonus a Swirl's Poetics buff gives a member, for its eight seconds
+const createPoeticsBuff = (characterId: number, amount: number) => ({
+  amount,
+  attribute: Attribute.PyroDamageBonus,
+  characterId,
+  kind: "buff",
+  secondsRemaining: 8,
+  source: "kazuha-poetics-of-fuubutsu",
+});
+
 describe("poetics of Fuubutsu", () => {
   const TEAMMATE_CHARACTER_ID = 1;
 
@@ -151,14 +161,7 @@ describe("poetics of Fuubutsu", () => {
     expect.hasAssertions();
 
     expect(readSwirlBuffs(4, 1000)).toStrictEqual(
-      [KAZUHA_CHARACTER_ID, TEAMMATE_CHARACTER_ID].map((characterId) => ({
-        amount: 0.0004 * 1000,
-        attribute: Attribute.PyroDamageBonus,
-        characterId,
-        kind: "buff",
-        secondsRemaining: 8,
-        source: "kazuha-poetics-of-fuubutsu",
-      })),
+      [KAZUHA_CHARACTER_ID, TEAMMATE_CHARACTER_ID].map((characterId) => createPoeticsBuff(characterId, 0.0004 * 1000)),
     );
   });
 
@@ -186,14 +189,9 @@ describe("poetics of Fuubutsu", () => {
         kind: "buff",
         secondsRemaining: 8,
       },
-      ...[KAZUHA_CHARACTER_ID, TEAMMATE_CHARACTER_ID].map((characterId) => ({
-        amount: 0.0004 * 100,
-        attribute: Attribute.PyroDamageBonus,
-        characterId,
-        kind: "buff",
-        secondsRemaining: 8,
-        source: "kazuha-poetics-of-fuubutsu",
-      })),
+      ...[KAZUHA_CHARACTER_ID, TEAMMATE_CHARACTER_ID].map((characterId) =>
+        createPoeticsBuff(characterId, 0.0004 * 100),
+      ),
     ]);
   });
 });

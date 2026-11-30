@@ -1,22 +1,17 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
-import type { KitSummon } from "#src/models/kit/KitSummon";
 
-import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { Element } from "#src/models/shared/Element";
 import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/ElementDamageBonusAttributeMap";
+import { addInfusion } from "#src/services/kit/characters/kazuha/addInfusion";
+import { castConstellation2Field } from "#src/services/kit/characters/kazuha/castConstellation2Field";
+import { CONSTELLATION_2 } from "#src/services/kit/characters/kazuha/constants";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
-import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
-import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
 import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
@@ -33,61 +28,12 @@ const ABSORB_FIELD_LINGER_SECONDS = 0.1;
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kazuha/cons.go
 const PRESS_AND_HOLD_CONSTELLATION = 1;
 const COOLDOWN_CONSTELLATION_MULTIPLIER = 0.9;
-// Measured: gcsim (MIT) kazuha/cons.go, from Constellation 6 each Chihayaburu or Kazuha Slash gives Kazuha an Anemo
-// Infusion for 5 seconds, which infuses his normal, charged and plunging attacks
-const INFUSION_CONSTELLATION = 6;
-const INFUSION_SECONDS = 5;
-// Measured: gcsim (MIT) kazuha/cons.go, from Constellation 2 the Autumn Whirlwind's field, 9 metres round where he cast
-// It, checks every half second: the active member within it gains 200 Elemental Mastery for a second, and Kazuha too
-// When he is off the field. Its effects do not stack, so each check restarts the one before it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kazuha/cons.go
-const CONSTELLATION_2 = 2;
-const CONSTELLATION_2_RADIUS = 9;
-const CONSTELLATION_2_CHECK_SECONDS = 0.5;
-const CONSTELLATION_2_ELEMENTAL_MASTERY = 200;
-const CONSTELLATION_2_SECONDS = 1;
-const CONSTELLATION_2_FIELD_ID = "kazuha-autumn-whirlwind-constellation-2";
-const CONSTELLATION_2_SOURCE = "kazuha-constellation-2";
 // Poetics of Fuubutsu, Kazuha's Ascension 4 passive as its text gives it: a Swirl he triggers gives each party member
 // An Elemental DMG Bonus to the absorbed element of 0.04% for every point of his Elemental Mastery, for 8 seconds
 const ASCENSION_4 = 4;
 const POETICS_ELEMENTAL_DAMAGE_BONUS_SHARE = 0.0004;
 const POETICS_SECONDS = 8;
 const POETICS_SOURCE = "kazuha-poetics-of-fuubutsu";
-// Kazuha's Anemo infusion from Constellation 6 lasts for the seconds after each press, hold or slash that gives it
-const addInfusion = ({ activeCombatant: combatant, kitEffectState }: KitContext): void => {
-  if (combatant.constellationCount < INFUSION_CONSTELLATION) return;
-  addKitEffect(kitEffectState, {
-    characterId: combatant.characterId,
-    element: Element.Anemo,
-    kind: "infusion",
-    secondsRemaining: INFUSION_SECONDS,
-  });
-};
-
-// Constellation 2's field, cast with the Autumn Whirlwind and standing as long as it: each check gives the active
-// Member, and Kazuha too when he is off the field, Elemental Mastery for a second while the active member stands within
-// Its circle
-const castConstellation2Field = (kitEffectState: KitEffectState, characterId: number, whirlwind: KitSummon): void => {
-  const field = castKitField(kitEffectState, characterId, whirlwind.body.position, {
-    id: CONSTELLATION_2_FIELD_ID,
-    nextTickSeconds: 0,
-    onTick: ({ activeCombatant, body, kitEffectState: tickState }) => {
-      if (!checkIsInKitField(field, body.position)) return;
-      const buff = {
-        amount: CONSTELLATION_2_ELEMENTAL_MASTERY,
-        attribute: Attribute.ElementalMastery,
-        secondsRemaining: CONSTELLATION_2_SECONDS,
-        source: CONSTELLATION_2_SOURCE,
-      };
-      buffKitMember(tickState, activeCombatant.characterId, buff);
-      if (activeCombatant.characterId !== characterId) buffKitMember(tickState, characterId, buff);
-    },
-    radius: CONSTELLATION_2_RADIUS,
-    secondsRemaining: whirlwind.secondsRemaining,
-    tickIntervalSeconds: CONSTELLATION_2_CHECK_SECONDS,
-  });
-};
 
 export const KAZUHA_CHARACTER_ID = 10_000_047;
 

@@ -21,9 +21,9 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KOKOMI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, KOKOMI_CHARACTER_ID);
 
-const createKokomiCombatant = (maxHealth = 10_000): Combatant => ({
+const createKokomiCombatant = (): Combatant => ({
   ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: maxHealth }]),
+  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
   characterId: KOKOMI_CHARACTER_ID,
   constellationCount: 0,
   elementalResonances: [],
@@ -44,13 +44,19 @@ const readBakeKurageSeconds = (ascension: number): number | undefined => {
   return findField()?.secondsRemaining;
 };
 
+// The garment Nereid's Ascension starts, the stance it holds among the effects
+const readGarment = (effects: KitEffectState["effects"]) => {
+  const garment = effects.find((effect) => effect.kind === "stance");
+  if (garment?.kind !== "stance") throw new Error("Nereid's Ascension starts no garment");
+  return garment;
+};
+
 // The energy Kokomi holds after her garment's normal attack strikes at each of the given seconds, one strike per time
 const readGarmentEnergy = (constellationCount: number, strikeSeconds: number[]): number => {
   const combatant = { ...createKokomiCombatant(), constellationCount };
   const context = createKitTestContext(combatant);
   KOKOMI_KIT.elementalBurst.onStart?.(context);
-  const garment = context.kitEffectState.effects.find((effect) => effect.kind === "stance");
-  if (garment?.kind !== "stance") throw new Error("Nereid's Ascension starts no garment");
+  const garment = readGarment(context.kitEffectState.effects);
   const hit = garment.combatant.kit.normalAttacks[0]?.hits[0];
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   let elapsedSeconds = 0;
@@ -122,8 +128,7 @@ describe(createKokomiKitBehaviour, () => {
     const context = createKitTestContext(combatant);
 
     KOKOMI_KIT.elementalBurst.onStart?.(context);
-    const garment = context.kitEffectState.effects.find((effect) => effect.kind === "stance");
-    if (garment?.kind !== "stance") throw new Error("Nereid's Ascension starts no garment");
+    const garment = readGarment(context.kitEffectState.effects);
     const [firstNormalAttack] = garment.combatant.kit.normalAttacks;
     const bonus = firstNormalAttack?.hits[0]?.additiveBaseDamageBonus?.(combatant);
 
@@ -190,8 +195,7 @@ describe("song of Pearls", () => {
     };
     const context = createKitTestContext(combatant);
     KOKOMI_KIT.elementalBurst.onStart?.(context);
-    const garment = context.kitEffectState.effects.find((effect) => effect.kind === "stance");
-    if (garment?.kind !== "stance") throw new Error("Nereid's Ascension starts no garment");
+    const garment = readGarment(context.kitEffectState.effects);
     const [firstNormalAttack] = garment.combatant.kit.normalAttacks;
     return firstNormalAttack?.hits[0]?.additiveBaseDamageBonus?.(combatant) ?? 0;
   };

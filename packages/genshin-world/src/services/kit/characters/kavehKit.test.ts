@@ -88,23 +88,22 @@ describe(createKavehKitBehaviour, () => {
     });
   });
 
-  test("an active constellation's switch changes its character's kit", () => {
-    expect.hasAssertions();
-    const combatant = { ...createKavehCombatant(), constellationCount: 2 };
-    const kitEffectState: KitEffectState = { effects: [] };
-    KAVEH_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
+  test.each([
+    [2, 0.15],
+    [1, 0],
+  ])(
+    "with %i constellations, his Normal Attack SPD bonus under Painted Dome is %s",
+    (constellationCount, expectedBonus) => {
+      expect.hasAssertions();
+      const combatant = { ...createKavehCombatant(), constellationCount };
+      const kitEffectState: KitEffectState = { effects: [] };
+      KAVEH_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
 
-    expect(KAVEH_KIT.getNormalAttackSpeedBonus?.(createKitTestContext(combatant, { kitEffectState }))).toBe(0.15);
-  });
-
-  test("an inactive constellation changes nothing", () => {
-    expect.hasAssertions();
-    const combatant = { ...createKavehCombatant(), constellationCount: 1 };
-    const kitEffectState: KitEffectState = { effects: [] };
-    KAVEH_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-
-    expect(KAVEH_KIT.getNormalAttackSpeedBonus?.(createKitTestContext(combatant, { kitEffectState }))).toBe(0);
-  });
+      expect(KAVEH_KIT.getNormalAttackSpeedBonus?.(createKitTestContext(combatant, { kitEffectState }))).toBe(
+        expectedBonus,
+      );
+    },
+  );
 
   test("a Constellation 4 Kaveh's Bloom DMG bonus is 60% on the Bloom he makes, and none on another reaction", () => {
     expect.hasAssertions();

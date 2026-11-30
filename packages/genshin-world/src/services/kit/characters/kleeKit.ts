@@ -8,8 +8,13 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
-import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
+import { addExplosiveFrags } from "#src/services/kit/characters/klee/addExplosiveFrags";
+import {
+  EXPLOSIVE_SPARK_DAMAGE_BONUS,
+  EXPLOSIVE_SPARK_ID,
+  EXPLOSIVE_SPARK_SOURCE,
+} from "#src/services/kit/characters/klee/constants";
+import { rollExplosiveSpark } from "#src/services/kit/characters/klee/rollExplosiveSpark";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -33,17 +38,6 @@ const BLAZING_DELIGHT_PYRO_DAMAGE_BONUS = 0.1;
 const BLAZING_DELIGHT_SECONDS = 25;
 const BLAZING_DELIGHT_SOURCE = "Blazing Delight";
 const SPARKS_ID = "klee-sparks";
-// Explosive Spark, from Ascension 1, gives Klee a 50% chance on each hit of her normal attacks and Jumpy Dumpty to
-// Obtain a spark, rolled no more than once each 5 seconds. A spark lasts 30 seconds, and her next charged attack spends
-// It for no stamina and 50% more Pyro DMG, as gcsim v2.47.2 (MIT) klee/asc.go and charge.go give it
-const EXPLOSIVE_SPARK_ASCENSION = 1;
-const EXPLOSIVE_SPARK_CHANCE = 0.5;
-const EXPLOSIVE_SPARK_COOLDOWN_SECONDS = 5;
-const EXPLOSIVE_SPARK_COOLDOWN_ID = "klee-explosive-spark-cooldown";
-const EXPLOSIVE_SPARK_DAMAGE_BONUS = 0.5;
-const EXPLOSIVE_SPARK_ID = "klee-explosive-spark";
-const EXPLOSIVE_SPARK_SECONDS = 30;
-const EXPLOSIVE_SPARK_SOURCE = "Explosive Spark";
 // The seconds past the charged attack's hit its spark's damage bonus lasts, so the step that lands the hit still has it
 const CHARGED_ATTACK_LINGER_SECONDS = 0.1;
 
@@ -54,49 +48,10 @@ const SPARKLING_BURST_ASCENSION = 4;
 const SPARKLING_BURST_ENERGY = 2;
 const SPARKLING_BURST_COOLDOWN_SECONDS = 0.6;
 const SPARKLING_BURST_COOLDOWN_ID = "klee-sparkling-burst-cooldown";
-// Explosive Frags, from Constellation 2, lowers the DEF of each enemy a Jumpy Dumpty mine strikes by 23.3% for 10
-// Seconds, as gcsim v2.47.2 (MIT) klee/skill.go's mine callback and klee/cons.go give it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/klee/cons.go
-const EXPLOSIVE_FRAGS_CONSTELLATION = 2;
-const EXPLOSIVE_FRAGS_DEFENSE_REDUCTION = 0.233;
-const EXPLOSIVE_FRAGS_ID = "klee-explosive-frags";
-const EXPLOSIVE_FRAGS_SECONDS = 10;
 // Jumpy Dumpty's three bounces come before its two mines in its record, as gcsim queues them
 const JUMPY_DUMPTY_BOUNCE_COUNT = 3;
 
 export const KLEE_CHARACTER_ID = 10_000_029;
-
-// Each hit of her normal attacks or Jumpy Dumpty rolls for a spark once a strike of Klee's with Ascension 1 lands,
-// Unless the roll is on cooldown, which the roll starts only when it passes
-const rollExplosiveSpark = ({ kitEffectState, random }: KitContext, { combatant }: KitStrike): void => {
-  if (
-    combatant.ascension < EXPLOSIVE_SPARK_ASCENSION ||
-    checkHasKitStatus(kitEffectState.effects, KLEE_CHARACTER_ID, EXPLOSIVE_SPARK_COOLDOWN_ID) ||
-    random() >= EXPLOSIVE_SPARK_CHANCE
-  )
-    return;
-  addKitStatus(kitEffectState, KLEE_CHARACTER_ID, {
-    id: EXPLOSIVE_SPARK_COOLDOWN_ID,
-    secondsRemaining: EXPLOSIVE_SPARK_COOLDOWN_SECONDS,
-  });
-  // A spark already standing is not refreshed, as gcsim's status is not
-  if (checkHasKitStatus(kitEffectState.effects, KLEE_CHARACTER_ID, EXPLOSIVE_SPARK_ID)) return;
-  addKitStatus(kitEffectState, KLEE_CHARACTER_ID, {
-    id: EXPLOSIVE_SPARK_ID,
-    secondsRemaining: EXPLOSIVE_SPARK_SECONDS,
-  });
-};
-
-// Explosive Frags' DEF cut on an enemy a mine strikes, from Constellation 2, as the status refreshes rather than stacks
-const addExplosiveFrags = ({ combatant }: KitStrike, enemy: Enemy): void => {
-  if (combatant.constellationCount < EXPLOSIVE_FRAGS_CONSTELLATION) return;
-  addEnemyStatus(enemy, {
-    damageTakenBonus: 0,
-    defenseReduction: EXPLOSIVE_FRAGS_DEFENSE_REDUCTION,
-    id: EXPLOSIVE_FRAGS_ID,
-    secondsRemaining: EXPLOSIVE_FRAGS_SECONDS,
-  });
-};
 
 // Klee's behaviour: each strike's and the charged attack's bomb, Jumpy Dumpty's bounces and mines and Sparks 'n'
 // Splash's sparks land from summons, the sparks' while she stays on the field, with Sparkly Explosion and Blazing
@@ -117,12 +72,13 @@ export const createKleeKitBehaviour = ({
   const jumpyDumptyHits = readHits("jumpyDumpty", { onStrike: rollExplosiveSpark }).map((hit, index) =>
     index < JUMPY_DUMPTY_BOUNCE_COUNT
       ? hit
-      : Object.assign(hit, {
+      : {
+          ...hit,
           onStrike: (context: KitContext, strike: KitStrike, enemy: Enemy) => {
             rollExplosiveSpark(context, strike);
             addExplosiveFrags(strike, enemy);
           },
-        }),
+        },
   );
   const sparkHits = readHits("spark");
   // The burst stands from its start for its seconds

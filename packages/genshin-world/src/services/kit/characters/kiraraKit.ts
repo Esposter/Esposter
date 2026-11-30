@@ -1,14 +1,10 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitActionBehaviour } from "#src/models/kit/KitActionBehaviour";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
-import type { Party } from "#src/models/party/Party";
 
-import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
-import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
+import { buffTeamElementalDamage } from "#src/services/kit/characters/kirara/buffTeamElementalDamage";
 import { castKitShieldInfusion } from "#src/services/kit/effects/castKitShieldInfusion";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { takeOne } from "@esposter/shared";
@@ -32,31 +28,6 @@ const PUPILLARY_VARIANCE_BURST_DAMAGE_BONUS = 0.003;
 const PUPILLARY_VARIANCE_HEALTH_UNIT = 1000;
 
 export const KIRARA_CHARACTER_ID = 10_000_061;
-
-// Constellation 6, Countless Sights to See: her skill and burst give the team 12% of each element's DMG Bonus
-// For 15 seconds, applied to the whole deployed party as buffKitTeam applies it, since the kit has no nearby check
-const CONSTELLATION_6_DAMAGE_BONUS = 0.12;
-const CONSTELLATION_6_SECONDS = 15;
-const CONSTELLATION_6_ELEMENTAL_DAMAGE_ATTRIBUTES = [
-  Attribute.AnemoDamageBonus,
-  Attribute.CryoDamageBonus,
-  Attribute.DendroDamageBonus,
-  Attribute.ElectroDamageBonus,
-  Attribute.GeoDamageBonus,
-  Attribute.HydroDamageBonus,
-  Attribute.PyroDamageBonus,
-];
-
-const buffTeamElementalDamage = (kitEffectState: KitEffectState, party: Party, combatant: Combatant): void => {
-  if (combatant.constellationCount < 6) return;
-
-  for (const attribute of CONSTELLATION_6_ELEMENTAL_DAMAGE_ATTRIBUTES)
-    buffKitTeam(kitEffectState, party, {
-      amount: CONSTELLATION_6_DAMAGE_BONUS,
-      attribute,
-      secondsRemaining: CONSTELLATION_6_SECONDS,
-    });
-};
 
 // Kirara's behaviour: Tail-Flicking Flying Kick, its press and each hold, cast her shield and the 0.1 second Dendro
 // Self-infusion as they start, and Secret Art: Surprise Dispatch sets its Cat Grass Cardamoms, the detonated ones first

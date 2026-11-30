@@ -21,7 +21,7 @@ import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 const KLEE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, KLEE_CHARACTER_ID);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
@@ -180,7 +180,8 @@ describe(createKleeKitBehaviour, () => {
     const rollBombHit = (random: number): KitEffect[] => {
       const kitEffectState = castKitAction(takeOne(KLEE_KIT.normalAttacks, 0), combatant);
       const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
-      const [bombHit] = summon?.hits ?? [];
+      assert.exists(summon);
+      const [bombHit] = summon.hits;
       const context = createKitTestContext(combatant, { kitEffectState, random: () => random });
       bombHit?.onStrike?.(
         context,

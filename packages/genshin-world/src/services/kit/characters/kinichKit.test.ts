@@ -39,6 +39,9 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const createEnemyAt = (x: number, z: number): Enemy =>
   createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x, z } }, "");
 
+// Kinich three metres east of the enemy at the origin, pressing his skill at it, the blind spot's side drawn from the
+// Given random source. The blind spot lies a quarter turn either side of his bearing from that enemy: a draw below
+// One half puts it at z = 3, one half or above at z = -3
 const createBlessingContext = (random: () => number) => {
   const target = createEnemyAt(0, 0);
   const context = createKitTestContext(createKinichCombatant(), {
@@ -55,10 +58,8 @@ const countKinichPoints = (context: ReturnType<typeof createBlessingContext>) =>
   countKitResource(context.kitEffectState.effects, KINICH_CHARACTER_ID, NIGHTSOUL_POINTS_ID);
 
 describe(createKinichKitBehaviour, () => {
-  // Kinich three metres east of the enemy at the origin, pressing his skill at it, the blind spot's side drawn from the
-  // Given random source. The blind spot lies a quarter turn either side of his bearing from that enemy: a draw below
-  // One half puts it at z = 3, one half or above at z = -3
   const OTHER_CHARACTER_ID = 10_000_107;
+  const BLIND_SPOT_POSITION = { x: 0, z: -3 };
 
   test("reads each talent multiplier, cooldown and cost from his proud skill groups, to four decimal places", () => {
     expect.hasAssertions();
@@ -93,18 +94,7 @@ describe(createKinichKitBehaviour, () => {
     const rolls = [0, 0.5, 0.99, 0.49, 0.75];
     const kitEffectState: KitEffectState = { effects: [] };
     KINICH_KIT.elementalBurst.onStart?.(
-      createKitTestContext(
-        {
-          ascension: 0,
-          attributes: computeCharacterAttributes([]),
-          characterId: KINICH_CHARACTER_ID,
-          constellationCount: 0,
-          elementalResonances: [],
-          kit: KINICH_KIT,
-          level: 90,
-        },
-        { kitEffectState, random: () => rolls.shift() ?? 0 },
-      ),
+      createKitTestContext(createKinichCombatant(), { kitEffectState, random: () => rolls.shift() ?? 0 }),
     );
     const ajaw = takeOne(kitEffectState.effects);
     assert(ajaw.kind === "summon");
@@ -144,8 +134,9 @@ describe(createKinichKitBehaviour, () => {
     expect.hasAssertions();
     const context = createKitTestContext(createKinichCombatant());
     KINICH_KIT.elementalSkill.onStart?.(context);
-    const [loopShot] =
-      findKitStance(context.kitEffectState.effects, KINICH_CHARACTER_ID)?.combatant.kit.normalAttacks ?? [];
+    const stance = findKitStance(context.kitEffectState.effects, KINICH_CHARACTER_ID);
+    assert.exists(stance);
+    const [loopShot] = stance.combatant.kit.normalAttacks;
     loopShot?.onStart?.(context);
     expect(countKinichPoints(context)).toBe(3);
   });
@@ -154,7 +145,7 @@ describe(createKinichKitBehaviour, () => {
     expect.hasAssertions();
     const context = createBlessingContext(() => 0.9);
     stepKitSeconds(context, toKitSeconds(15));
-    context.body.position = { x: 0, z: -3 };
+    context.body.position = BLIND_SPOT_POSITION;
     stepKitSeconds(context, toKitSeconds(45));
     expect(countKinichPoints(context)).toBeCloseTo(6);
   });
@@ -170,7 +161,7 @@ describe(createKinichKitBehaviour, () => {
     expect.hasAssertions();
     const context = createBlessingContext(() => 0.1);
     stepKitSeconds(context, toKitSeconds(15));
-    context.body.position = { x: 0, z: -3 };
+    context.body.position = BLIND_SPOT_POSITION;
     stepKitSeconds(context, toKitSeconds(45));
     expect(countKinichPoints(context)).toBeCloseTo(2);
   });
@@ -179,7 +170,7 @@ describe(createKinichKitBehaviour, () => {
     expect.hasAssertions();
     const context = createBlessingContext(() => 0.9);
     stepKitSeconds(context, toKitSeconds(15));
-    context.body.position = { x: 0, z: -3 };
+    context.body.position = BLIND_SPOT_POSITION;
     context.activeCombatant = { ...createKinichCombatant(), characterId: OTHER_CHARACTER_ID };
     stepKitSeconds(context, toKitSeconds(45));
     expect(countKinichPoints(context)).toBeCloseTo(2);
@@ -189,11 +180,11 @@ describe(createKinichKitBehaviour, () => {
     expect.hasAssertions();
     const context = createBlessingContext(() => 0.9);
     stepKitSeconds(context, toKitSeconds(15));
-    context.body.position = { x: 0, z: -3 };
+    context.body.position = BLIND_SPOT_POSITION;
     stepKitSeconds(context, toKitSeconds(30));
     context.body.position = { x: 3, z: 0 };
     stepKitSeconds(context, toKitSeconds(15));
-    context.body.position = { x: 0, z: -3 };
+    context.body.position = BLIND_SPOT_POSITION;
     stepKitSeconds(context, toKitSeconds(60));
     expect(countKinichPoints(context)).toBeCloseTo(8);
   });
