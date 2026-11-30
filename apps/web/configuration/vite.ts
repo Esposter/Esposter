@@ -23,8 +23,9 @@ export const TOLERATED_BUILD_WARNINGS: readonly Partial<BuildLog>[] = [
   // Vite's notice for a chunk over 500 kB has no code. No build budget reads the web app's chunks
   // (`openspec/deferred/architecture/bundle-budgets/design.md`), so the size is information until one does
   { message: "Some chunks are larger than 500 kB", plugin: "builtin:vite-reporter" },
-  // Unocss resolves `uno.css` a second time, and that second resolve gets the first occurrence, so the sheet is
-  // Emitted once either way
+  // @TODO: https://github.com/unocss/unocss/issues/5483 — the client and server environments build at once, and
+  // Unocss's global build plugin keeps one map of resolved sheets across both, so the server's one `uno.css` import
+  // Reads as a second. Both write the same sheet. The entry goes when a release keeps the map per environment
   { message: "is being imported multiple times", plugin: "unocss:global:build:scan" },
 ];
 const isToleratedBuildWarning = (log: BuildLog) =>
