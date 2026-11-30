@@ -52,6 +52,12 @@ const getNotificationTitles = () => {
   const { displayNotifications } = storeToRefs(notificationStore);
   return displayNotifications.value.map(({ title }) => title);
 };
+// The status a read answers with, for the rows and the partial flag a test sets
+const createStatusResponse = (rows: ProgramStatusRow[], isRespondedPartial: boolean) => ({
+  isParticipantsPartial: false,
+  isRespondedPartial,
+  rows,
+});
 // The blade renders inside the shell's Suspense boundary, which is what shows a skeleton while it resolves —
 // So the blade awaits everything it renders from in setup rather than mounting empty behind its own flag
 describe("resourceProgramStatus", () => {
@@ -81,12 +87,6 @@ describe("resourceProgramStatus", () => {
     await readResource();
   });
 
-  // The status a read answers with, for the rows and the partial flag a test sets
-  const createStatusResponse = (rows: ProgramStatusRow[], isRespondedPartial: boolean) => ({
-    isParticipantsPartial: false,
-    isRespondedPartial,
-    rows,
-  });
   const setStatus = (isRespondedPartial: boolean) => {
     trpcMsw.program.readProgramStatus.query(() => createStatusResponse([statusRow], isRespondedPartial));
   };
