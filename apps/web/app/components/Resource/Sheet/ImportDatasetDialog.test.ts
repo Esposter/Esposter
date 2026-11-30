@@ -1,5 +1,6 @@
 // @vitest-environment nuxt
 import type { ResourceListItem } from "#shared/models/resource/ResourceListItem";
+import type { ResourceListPage } from "#shared/models/resource/ResourceListPage";
 import type { PageCursor } from "@esposter/db-schema";
 
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
@@ -7,6 +8,7 @@ import { findImportButton } from "#src/components/Resource/Sheet/findImportButto
 import ResourceSheetImportDatasetDialog from "#src/components/Resource/Sheet/ImportDatasetDialog.vue";
 import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
+import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { encodePageCursor } from "@esposter/db-schema";
@@ -90,14 +92,14 @@ describe("resourceSheetImportDatasetDialog", () => {
     const { promise: isLastPageRead, resolve: onLastPageRead } = Promise.withResolvers<void>();
     trpcMsw.survey.readResources.query(
       vi
-        .fn<() => unknown>()
+        .fn<() => ResourceListPage>()
         .mockReturnValueOnce({
-          items: [{ ...firstSurvey, favorite: null, publication: null }],
+          items: [{ ...firstSurvey, favorite: null }],
           nextCursor: encodePageCursor(nextPageCursor),
         })
         .mockImplementationOnce(() => {
           onLastPageRead();
-          return { items: [{ ...lastSurvey, favorite: null, publication: null }], nextCursor: "" };
+          return { items: [{ ...lastSurvey, favorite: null }], nextCursor: "" };
         }),
     );
     const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
@@ -105,12 +107,10 @@ describe("resourceSheetImportDatasetDialog", () => {
     await isLastPageRead;
     await flushPromises();
 
-    expect(
-      wrapper
-        .findComponent(UiSelect)
-        .props("items")
-        .map(({ value }) => value),
-    ).toStrictEqual([firstSurvey.id, lastSurvey.id]);
+    expect(wrapper.findComponent({ name: "UiSelect" }).props("items")).toStrictEqual([
+      { meaning: UiIconMeaning.Survey, title: firstSurvey.name, value: firstSurvey.id },
+      { meaning: UiIconMeaning.Survey, title: lastSurvey.name, value: lastSurvey.id },
+    ]);
   });
 
   test("draws its actions in the footer", async () => {
