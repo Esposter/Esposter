@@ -1,4 +1,3 @@
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
@@ -6,16 +5,13 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { checkHasKitField } from "#src/services/kit/effects/checkHasKitField";
-import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { WAVESPLITTER_ID } from "#src/services/weapon/passives/constants";
+import { countWavesplitterStacks } from "#src/services/weapon/passives/countWavesplitterStacks";
 import { takeOne } from "@esposter/shared";
 
-const WAVESPLITTER_ID = "wavesplitter";
 const WAVESPLITTER_CLOCK_ID = "wavesplitterClock";
 // The most stacks Wavesplitter holds, as its text gives
 const WAVESPLITTER_MAXIMUM_STACKS = 5;
-
-const countWavesplitterStacks = (effects: readonly KitEffect[], characterId: number): number =>
-  findKitStatus(effects, characterId, WAVESPLITTER_ID)?.stacks ?? 0;
 
 // Wavesplitter at its rank: a clock ticks every interval from the start of the battle, and on each tick its wielder is
 // On the field, she gains a stack, up to five. Each stack raises the DMG she deals by the rank's first share and the

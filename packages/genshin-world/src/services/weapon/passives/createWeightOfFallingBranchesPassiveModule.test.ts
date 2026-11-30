@@ -1,6 +1,3 @@
-import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitContext } from "#src/models/kit/KitContext";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
@@ -9,19 +6,15 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { createParty } from "#src/services/party/createParty";
 import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWeaponStrike } from "#src/services/weapon/passives/createWeaponStrike.test";
 import { createWeightOfFallingBranchesPassiveModule } from "#src/services/weapon/passives/createWeightOfFallingBranchesPassiveModule";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
+import { readAttributeTotal } from "#src/services/weapon/passives/readAttributeTotal.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-
-const readAttributeTotal = (context: KitContext, wielder: Combatant, attribute: Attribute): number =>
-  getBuffedCombatant(wielder, context.kitEffectState.effects, context.party, context.characterIdCombatantMap).attributes
-    .attributeTotalMap[attribute];
 
 describe(createWeightOfFallingBranchesPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");

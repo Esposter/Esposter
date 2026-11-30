@@ -1,18 +1,14 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
-import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
+import { checkIsWanderingStrikerAttack } from "#src/services/weapon/passives/checkIsWanderingStrikerAttack";
 import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
 import { queueCooldownHit } from "#src/services/weapon/passives/queueCooldownHit";
 import { takeOne } from "@esposter/shared";
 
 const WANDERING_STRIKER_COOLDOWN_ID = "wanderingStrikerCooldown";
-
-const checkIsWanderingStrikerAttack = (attackTag: AttackTag | undefined): boolean =>
-  checkIsNormalOrChargedAttack(attackTag) || attackTag === AttackTag.PlungingAttack;
 
 // Wandering Striker at its rank: a Normal, Charged or Plunging Attack hit its wielder lands releases an Accursed
 // Spirit, a small AoE at the rank's multiplier of ATK on the enemy it struck, once every the rank's cooldown
@@ -27,12 +23,7 @@ export const createWanderingStrikerPassiveModule = (params: number[], { heals }:
   return {
     getStrikeDamageBonus: () => damageBonus,
     onKitEvent: (event, context, combatant) => {
-      if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
-        !checkIsWanderingStrikerAttack(event.attackTag)
-      )
-        return;
+      if (!checkIsOwnDamageTaken(event, combatant) || !checkIsWanderingStrikerAttack(event.attackTag)) return;
       if (
         !queueCooldownHit(
           context,

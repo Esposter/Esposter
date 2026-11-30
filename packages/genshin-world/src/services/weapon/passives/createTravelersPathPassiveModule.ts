@@ -1,8 +1,8 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
@@ -21,8 +21,7 @@ export const createTravelersPathPassiveModule = (params: number[]): PassiveModul
   return {
     onKitEvent: (event, { kitEffectState, party }, combatant) => {
       if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
+        !checkIsOwnDamageTaken(event, combatant) ||
         combatant.characterId !== TRAVELER_CHARACTER_ID ||
         !startKitCooldown(kitEffectState, combatant.characterId, TRAVELERS_PATH_COOLDOWN_ID, cooldownSeconds)
       )

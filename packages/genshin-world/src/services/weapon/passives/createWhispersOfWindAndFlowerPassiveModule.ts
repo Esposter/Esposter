@@ -2,7 +2,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { takeOne } from "@esposter/shared";
@@ -18,10 +18,7 @@ export const createWhispersOfWindAndFlowerPassiveModule = (params: number[]): Pa
   const elementalMastery = takeOne(params, 2);
   return {
     onKitEvent: (event, { kitEffectState }, combatant) => {
-      const isSkillHit =
-        event.kind === KitEventKind.DamageTaken &&
-        event.striker.characterId === combatant.characterId &&
-        event.attackTag === AttackTag.ElementalSkill;
+      const isSkillHit = checkIsOwnDamageTaken(event, combatant) && event.attackTag === AttackTag.ElementalSkill;
       if (!isSkillHit && !checkIsOwnReactionTriggered(event, combatant)) return;
       buffKitMember(kitEffectState, combatant.characterId, {
         amount: attackPercentage,

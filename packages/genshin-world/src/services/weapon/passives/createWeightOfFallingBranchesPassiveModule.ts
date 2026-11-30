@@ -2,7 +2,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { takeOne } from "@esposter/shared";
 
@@ -23,12 +23,7 @@ export const createWeightOfFallingBranchesPassiveModule = (params: number[]): Pa
   return {
     getStrikeCriticalRateBonus: (strike) => (strike.attackTag === AttackTag.PlungingAttack ? criticalRate : 0),
     onKitEvent: (event, { kitEffectState }, combatant) => {
-      if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
-        event.attackTag !== AttackTag.PlungingAttack
-      )
-        return;
+      if (!checkIsOwnDamageTaken(event, combatant) || event.attackTag !== AttackTag.PlungingAttack) return;
       for (const attribute of PLUNGE_DAMAGE_ATTRIBUTES)
         buffKitMember(kitEffectState, combatant.characterId, {
           amount: damageBonus,

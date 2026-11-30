@@ -1,8 +1,8 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { queueCooldownHit } from "#src/services/weapon/passives/queueCooldownHit";
 import { takeOne } from "@esposter/shared";
 
@@ -23,12 +23,7 @@ export const createWayOfSunfirePassiveModule = (params: number[]): PassiveModule
         ? damageBonus
         : 0,
     onKitEvent: (event, context, combatant) => {
-      if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
-        event.attackTag !== AttackTag.ChargedAttack
-      )
-        return;
+      if (!checkIsOwnDamageTaken(event, combatant) || event.attackTag !== AttackTag.ChargedAttack) return;
       if (
         queueCooldownHit(
           context,

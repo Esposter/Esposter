@@ -4,7 +4,6 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -13,6 +12,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWhitemoonBristlePassiveModule } from "#src/services/weapon/passives/createWhitemoonBristlePassiveModule";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
@@ -28,16 +28,11 @@ describe(createWhitemoonBristlePassiveModule, () => {
   // Instances or 2 seconds, once every 2 seconds
   const whitemoonBristlePassiveModule = createWhitemoonBristlePassiveModule([0.1, 0.5, 3, 2, 2]);
   const wielder: Combatant = createWielderCombatant([{ attribute: Attribute.ElementalMastery, value: 100 }]);
-  const elementalHit = { ...TRAVELER_KIT.plungeCollision, element: Element.Pyro };
-  const createDamageTaken = (attackTag: AttackTag, hit = TRAVELER_KIT.plungeCollision) => ({
-    attackTag,
-    enemy,
-    hit,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  });
+  const elementalNormalAttackHit = {
+    ...createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+    hit: { ...TRAVELER_KIT.plungeCollision, element: Element.Pyro },
+  };
+  const elementalSkillHit = createWeaponDamageTaken(wielder, AttackTag.ElementalSkill, enemy);
   // The base damage Foliar Incision adds to a strike of the attack tag, read through the kit's context
   const readBaseDamageBonus = (context: KitContext, attackTag: AttackTag) =>
     whitemoonBristlePassiveModule.getStrikeAdditiveBaseDamageBonus?.(
@@ -52,11 +47,7 @@ describe(createWhitemoonBristlePassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    whitemoonBristlePassiveModule.onKitEvent?.(
-      createDamageTaken(AttackTag.NormalAttack, elementalHit),
-      context,
-      wielder,
-    );
+    whitemoonBristlePassiveModule.onKitEvent?.(elementalNormalAttackHit, context, wielder);
 
     expect(
       [AttackTag.NormalAttack, AttackTag.ElementalSkill].map((attackTag) => readBaseDamageBonus(context, attackTag)),
@@ -67,11 +58,7 @@ describe(createWhitemoonBristlePassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    whitemoonBristlePassiveModule.onKitEvent?.(
-      createDamageTaken(AttackTag.NormalAttack, elementalHit),
-      context,
-      wielder,
-    );
+    whitemoonBristlePassiveModule.onKitEvent?.(elementalNormalAttackHit, context, wielder);
 
     expect(readBaseDamageBonus(context, AttackTag.ChargedAttack)).toBe(0);
   });
@@ -80,7 +67,11 @@ describe(createWhitemoonBristlePassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    whitemoonBristlePassiveModule.onKitEvent?.(createDamageTaken(AttackTag.NormalAttack), context, wielder);
+    whitemoonBristlePassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
 
     expect(readBaseDamageBonus(context, AttackTag.NormalAttack)).toBe(0);
   });
@@ -89,12 +80,7 @@ describe(createWhitemoonBristlePassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    const elementalSkillHit = createDamageTaken(AttackTag.ElementalSkill);
-    whitemoonBristlePassiveModule.onKitEvent?.(
-      createDamageTaken(AttackTag.NormalAttack, elementalHit),
-      context,
-      wielder,
-    );
+    whitemoonBristlePassiveModule.onKitEvent?.(elementalNormalAttackHit, context, wielder);
     for (let instance = 0; instance < 2; instance++)
       whitemoonBristlePassiveModule.onKitEvent?.(elementalSkillHit, context, wielder);
     const createBonus = () => readBaseDamageBonus(context, AttackTag.ElementalSkill);
@@ -108,11 +94,7 @@ describe(createWhitemoonBristlePassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    whitemoonBristlePassiveModule.onKitEvent?.(
-      createDamageTaken(AttackTag.NormalAttack, elementalHit),
-      context,
-      wielder,
-    );
+    whitemoonBristlePassiveModule.onKitEvent?.(elementalNormalAttackHit, context, wielder);
     stepKitSeconds(context, 2.1);
 
     expect(readBaseDamageBonus(context, AttackTag.NormalAttack)).toBe(0);
@@ -122,10 +104,9 @@ describe(createWhitemoonBristlePassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    const elementalNormalAttackHit = createDamageTaken(AttackTag.NormalAttack, elementalHit);
     whitemoonBristlePassiveModule.onKitEvent?.(elementalNormalAttackHit, context, wielder);
     for (let instance = 0; instance < 3; instance++)
-      whitemoonBristlePassiveModule.onKitEvent?.(createDamageTaken(AttackTag.ElementalSkill), context, wielder);
+      whitemoonBristlePassiveModule.onKitEvent?.(elementalSkillHit, context, wielder);
     whitemoonBristlePassiveModule.onKitEvent?.(elementalNormalAttackHit, context, wielder);
     const createBonus = () => readBaseDamageBonus(context, AttackTag.NormalAttack);
     const bonusInsideCooldown = createBonus();

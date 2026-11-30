@@ -3,6 +3,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitHold } from "#src/services/kit/effects/addKitHold";
 import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
@@ -34,8 +35,7 @@ export const createTurquoiseHuntPassiveModule = (params: number[]): PassiveModul
     onKitEvent: (event, { kitEffectState }, combatant) => {
       const { characterId } = combatant;
       if (
-        event.kind === KitEventKind.DamageTaken &&
-        event.striker.characterId === characterId &&
+        checkIsOwnDamageTaken(event, combatant) &&
         event.attackTag === AttackTag.ElementalSkill &&
         startKitCooldown(kitEffectState, characterId, SKILL_COOLDOWN_ID, skillCooldownSeconds)
       )

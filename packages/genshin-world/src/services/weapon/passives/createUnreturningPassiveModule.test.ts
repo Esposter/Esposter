@@ -4,7 +4,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -12,6 +11,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext, readBuffTuples } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createUnreturningPassiveModule } from "#src/services/weapon/passives/createUnreturningPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
@@ -23,13 +23,8 @@ describe(createUnreturningPassiveModule, () => {
   // Synthetic params, not the weapon's row: its Movement SPD, ATK and seconds, read from the params' three numbers
   const unreturningPassiveModule = createUnreturningPassiveModule([0.2, 0.3, 3]);
   const createDamageTaken = (attackTag: AttackTag, weakPoint: boolean) => ({
-    attackTag,
-    enemy,
+    ...createWeaponDamageTaken(wielder, attackTag, enemy),
     hit: { ...TRAVELER_KIT.plungeCollision, weakPoint },
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
   });
 
   test("a charged attack hit on a weak point raises movement speed and ATK for three seconds", () => {

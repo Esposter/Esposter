@@ -2,7 +2,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -26,10 +26,10 @@ export const createViperBalladPassiveModule = (params: number[]): PassiveModule 
   const cooldownSeconds = takeOne(params, 2);
   const seconds = takeOne(params, 3);
   return {
-    onKitEvent: (event, { kitEffectState, party }, { characterId }) => {
+    onKitEvent: (event, { kitEffectState, party }, combatant) => {
+      const { characterId } = combatant;
       if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== characterId ||
+        !checkIsOwnDamageTaken(event, combatant) ||
         (event.attackTag !== AttackTag.ElementalSkill && event.attackTag !== AttackTag.ElementalBurst) ||
         checkIsKitStatusActive(kitEffectState.effects, characterId, THUS_LIED_THE_VIPER_ID) ||
         !startKitCooldown(kitEffectState, characterId, HYMN_OF_THE_PURE_COOLDOWN_ID, cooldownSeconds)
