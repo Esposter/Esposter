@@ -66,7 +66,7 @@ describe("resourceSurveyFieldDropdown", () => {
       const activator = component.get('[role="combobox"]');
       await activator.trigger("click");
       await flushPromises();
-      const [, , last] = component.findAll('[role="option"]');
+      const last = component.findAll('[role="option"]').at(2);
       await last?.trigger("click");
       await flushPromises();
 
