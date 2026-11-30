@@ -15,7 +15,7 @@ import { SITE_NAME } from "@esposter/shared";
       </p>
       <p text-muted>
         Made by
-        <NuxtLink text-info no-underline hover:underline target="_blank" :to="LINKEDIN_PROFILE_URL"
+        <NuxtLink external text-info no-underline hover:underline target="_blank" :to="LINKEDIN_PROFILE_URL"
         >Jimmy Chen</NuxtLink>
       </p>
     </div>
