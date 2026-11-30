@@ -16,12 +16,8 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { MIRROR_STATUS_ID } from "#src/services/kit/characters/alhaitham/constants";
-import {
-  ALHAITHAM_CHARACTER_ID,
-  createAlhaithamKitBehaviour,
-  MIRROR_REGEN_TASK_ID,
-} from "#src/services/kit/characters/alhaithamKit";
+import { MIRROR_REGEN_TASK_ID, MIRROR_STATUS_ID } from "#src/services/kit/characters/alhaitham/constants";
+import { ALHAITHAM_CHARACTER_ID, createAlhaithamKitBehaviour } from "#src/services/kit/characters/alhaithamKit";
 import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";

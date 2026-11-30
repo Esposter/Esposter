@@ -16,7 +16,11 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { addConstellation2Buff } from "#src/services/kit/characters/alhaitham/addConstellation2Buff";
 import { addConstellation6Buffs } from "#src/services/kit/characters/alhaitham/addConstellation6Buffs";
-import { HELD_UNTIL_SWAP_SECONDS, MIRROR_DECAY_FIELD_ID } from "#src/services/kit/characters/alhaitham/constants";
+import {
+  HELD_UNTIL_SWAP_SECONDS,
+  MIRROR_DECAY_FIELD_ID,
+  MIRROR_REGEN_TASK_ID,
+} from "#src/services/kit/characters/alhaitham/constants";
 import { findKitField } from "#src/services/kit/characters/alhaitham/findKitField";
 import { getMirrorCount } from "#src/services/kit/characters/alhaitham/getMirrorCount";
 import { getSkillMirrorGain } from "#src/services/kit/characters/alhaitham/getSkillMirrorGain";
@@ -46,7 +50,6 @@ const CONSTELLATION_1_ICD_STATUS_ID = "alhaitham-c1-cut-icd";
 const CONSTELLATION_2 = 2;
 const CONSTELLATION_4 = 4;
 const CONSTELLATION_6 = 6;
-export const MIRROR_REGEN_TASK_ID = "alhaitham-mirror-regen";
 const PROJECTION_ICD_STATUS_ID = "alhaitham-projection-icd";
 const ASCENSION_1_ICD_STATUS_ID = "alhaitham-a1-icd";
 const CONSTELLATION_4_LOSS_SOURCE = "alhaitham-c4-loss";
