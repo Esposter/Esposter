@@ -16,6 +16,12 @@ Every tree, bush, rock and flower the game places SHALL stand at its recorded pl
 - **WHEN** the plants of the area are drawn
 - **THEN** the oak is drawn once, as its landmark, and not as a scattered plant
 
+#### Scenario: The oak's geometry is built once for its landmark and its impostor
+
+- **GIVEN** the oak of Windrise drawn as its landmark and its placed trees drawn as its impostor
+- **WHEN** both are mounted
+- **THEN** the oak's branch and leaf geometry is built once and shared, with one owner that disposes it
+
 ### Requirement: A tree shows its mesh near and its impostor far
 
 A tree SHALL show its full mesh near the eye and its impostor far from it.
