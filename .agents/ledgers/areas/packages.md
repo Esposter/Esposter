@@ -360,7 +360,8 @@
 - `packages/db-schema/scripts`
 - `packages/db-schema/src/generated`
 - `packages/db-schema/src/models/Database.ts`, `packages/db-schema/src/models/DatabaseSchema.ts`, `packages/db-schema/src/models/SqliteTable.ts`, `packages/db-schema/src/models/cloudflare`, `packages/db-schema/src/models/message/poll`, `packages/db-schema/src/models/pagination`, `packages/db-schema/src/models/post`, `packages/db-schema/src/models/queue`
-- `packages/db-schema/src/models` — `realtime`, `social`, `storage`, `streams`, `todoReminder`
+- `packages/db-schema/src/models` — `realtime`
+- `packages/db-schema/src/models` — `social`, `storage`, `streams`, `todoReminder`
 - `packages/db-schema/src/objects` — the rest
 - `packages/db-schema/src/objects/user`
 - `packages/db-schema/src/services/tombstone`
