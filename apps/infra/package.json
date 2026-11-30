@@ -41,6 +41,7 @@
   "dependencies": {
     "@esposter/db-schema": "workspace:*",
     "@esposter/shared": "workspace:*",
+    "@esposter/shared-node": "workspace:*",
     "@pulumi/cloudflare": "catalog:",
     "@pulumi/github": "catalog:"
   },

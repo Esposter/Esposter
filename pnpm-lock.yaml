@@ -747,6 +747,9 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@esposter/shared-node':
+        specifier: workspace:*
+        version: link:../../packages/shared-node
       '@pulumi/cloudflare':
         specifier: 'catalog:'
         version: 6.24.0(supports-color@10.2.2)(typescript@6.0.3)
