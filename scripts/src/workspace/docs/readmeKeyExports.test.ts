@@ -1,4 +1,5 @@
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { getWorkspacePackagePath } from "#src/services/shared/getWorkspacePackagePath";
 import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackages";
 import { readEntryExportNames } from "#src/services/workspace/readEntryExportNames";
 import { readKeyExportNames } from "#src/services/workspace/readKeyExportNames";
@@ -17,25 +18,30 @@ describe("readmeKeyExports", () => {
     () => {
       expect.hasAssertions();
 
-      const unexported = readWorkspacePackages(REPOSITORY_ROOT).flatMap(({ manifest, path }) => {
-        const readmePath = join(REPOSITORY_ROOT, path, "README.md");
-        if (!existsSync(readmePath)) return [];
+      const unexported = readWorkspacePackages(REPOSITORY_ROOT).flatMap(
+        ({ directory, manifest, workspaceDirectory }) => {
+          const path = getWorkspacePackagePath(workspaceDirectory, directory);
+          const readmePath = join(REPOSITORY_ROOT, path, "README.md");
+          if (!existsSync(readmePath)) return [];
 
-        const names = readKeyExportNames(readFileSync(readmePath, "utf8"));
-        if (names.length === 0) return [];
+          const names = readKeyExportNames(readFileSync(readmePath, "utf8"));
+          if (names.length === 0) return [];
 
-        // A package with subpath entries names some exports under them, so each script source arm's exports count
-        const sources = Object.values(manifest.exports ?? {}).flatMap((arm) =>
-          typeof arm === "string" || arm.source === undefined || !SCRIPT_PATH_REGEX.test(arm.source)
-            ? []
-            : [arm.source],
-        );
-        const sourceDirectory = join(REPOSITORY_ROOT, path, "src");
-        const exported = new Set(
-          sources.flatMap((source) => [...readEntryExportNames(join(REPOSITORY_ROOT, path, source), sourceDirectory)]),
-        );
-        return names.filter((name) => !exported.has(name)).map((name) => `${manifest.name} -> ${name}`);
-      });
+          // A package with subpath entries names some exports under them, so each script source arm's exports count
+          const sources = Object.values(manifest.exports ?? {}).flatMap((arm) =>
+            typeof arm === "string" || arm.source === undefined || !SCRIPT_PATH_REGEX.test(arm.source)
+              ? []
+              : [arm.source],
+          );
+          const sourceDirectory = join(REPOSITORY_ROOT, path, "src");
+          const exported = new Set(
+            sources.flatMap((source) => [
+              ...readEntryExportNames(join(REPOSITORY_ROOT, path, source), sourceDirectory),
+            ]),
+          );
+          return names.filter((name) => !exported.has(name)).map((name) => `${manifest.name} -> ${name}`);
+        },
+      );
 
       expect(unexported).toStrictEqual([]);
     },

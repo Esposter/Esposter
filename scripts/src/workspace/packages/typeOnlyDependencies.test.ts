@@ -4,6 +4,7 @@ import type { Node } from "oxc-parser";
 import { getImportedPackageName } from "#src/services/dependencies/score/getImportedPackageName";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { getChildren } from "#src/services/shared/getChildren";
+import { getWorkspacePackagePath } from "#src/services/shared/getWorkspacePackagePath";
 import { parseSourceUnlinked } from "#src/services/shared/parseSourceUnlinked";
 import { readVueSegments } from "#src/services/shared/readVueSegments";
 import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackages";
@@ -37,7 +38,10 @@ const readHeldNames = (manifest: PackageManifest) =>
 const readPackages = (checkIsKept: (manifest: PackageManifest) => boolean) =>
   readWorkspacePackages(REPOSITORY_ROOT)
     .filter(({ manifest }) => checkIsKept(manifest))
-    .map(({ manifest, path }) => ({ manifest, packagePath: path }));
+    .map(({ directory, manifest, workspaceDirectory }) => ({
+      manifest,
+      packagePath: getWorkspacePackagePath(workspaceDirectory, directory),
+    }));
 
 /**
  * A private package is built into one artifact, so its `dependencies` are the names its code loads and its

@@ -1,5 +1,6 @@
 import { AGENTS_FILE, README_FILE } from "#src/services/package/new/constants";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { getWorkspacePackagePath } from "#src/services/shared/getWorkspacePackagePath";
 import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackages";
 import { getUnnamedMemberPaths } from "#src/services/workspace/getUnnamedMemberPaths";
 import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
@@ -18,7 +19,9 @@ describe("packageInventories", () => {
 
     const unnamedPackagePaths = getUnnamedMemberPaths(
       readRepositoryFile(filename),
-      workspacePackages.map(({ path }) => path),
+      workspacePackages.map(({ directory, workspaceDirectory }) =>
+        getWorkspacePackagePath(workspaceDirectory, directory),
+      ),
       { allowDeeperPaths: false },
     );
 
@@ -29,7 +32,8 @@ describe("packageInventories", () => {
     expect.hasAssertions();
 
     const lines = readRepositoryFile(README_FILE).split("\n");
-    const mismatches = workspacePackages.flatMap(({ manifest, path }) => {
+    const mismatches = workspacePackages.flatMap(({ directory, manifest, workspaceDirectory }) => {
+      const path = getWorkspacePackagePath(workspaceDirectory, directory);
       const row = lines.find((line) => line.split("|")[1]?.includes(`\`${path}\``));
       if (!row) return [`${path}: no row`];
 

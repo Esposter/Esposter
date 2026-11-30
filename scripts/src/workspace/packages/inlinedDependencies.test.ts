@@ -1,6 +1,7 @@
 import { getImporterVersions } from "#src/services/outdatedDependencies/lock/getImporterVersions";
 import { readLockfileTree } from "#src/services/outdatedDependencies/lock/readLockfileTree";
 import { LOCKFILE_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { getWorkspacePackagePath } from "#src/services/shared/getWorkspacePackagePath";
 import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackages";
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
@@ -21,8 +22,8 @@ describe("inlinedDependencies", () => {
     const ROOT_IMPORTER = ".";
     const tree = readLockfileTree(readFileSync(LOCKFILE_PATH, "utf8"));
     const rootVersions = getImporterVersions(tree, ROOT_IMPORTER);
-    const mismatches = readWorkspacePackages(REPOSITORY_ROOT).flatMap(({ manifest, path }) => {
-      const packageVersions = getImporterVersions(tree, path);
+    const mismatches = readWorkspacePackages(REPOSITORY_ROOT).flatMap(({ directory, manifest, workspaceDirectory }) => {
+      const packageVersions = getImporterVersions(tree, getWorkspacePackagePath(workspaceDirectory, directory));
       return Object.entries(manifest.inlinedDependencies ?? {}).flatMap(([dependencyName, recordedVersion]) => {
         const resolvedVersion = packageVersions.get(dependencyName) ?? rootVersions.get(dependencyName);
         const recorded = [recordedVersion].flat();

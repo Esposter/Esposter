@@ -1,7 +1,6 @@
 import type { WorkspacePackage } from "#src/models/shared/WorkspacePackage";
 import type { PackageManifest } from "@esposter/configuration";
 
-import { getWorkspacePackagePath } from "#src/services/shared/getWorkspacePackagePath";
 import { getBuildDirectories } from "#src/services/worktree/create/getBuildDirectories";
 import { describe, expect, test } from "vitest";
 
@@ -9,12 +8,7 @@ const createWorkspacePackage = (
   directory: string,
   workspaceDirectory: string,
   manifest: PackageManifest,
-): WorkspacePackage => ({
-  directory,
-  manifest,
-  path: getWorkspacePackagePath(workspaceDirectory, directory),
-  workspaceDirectory,
-});
+): WorkspacePackage => ({ directory, manifest, workspaceDirectory });
 
 describe(getBuildDirectories, () => {
   test("builds the workspace packages the scripts package depends on that have a build, and no other", () => {
