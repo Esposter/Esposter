@@ -132,8 +132,9 @@ describe("programRouter", () => {
   test("generates one token per distinct audience key value", async () => {
     expect.hasAssertions();
 
-    // The blank key values are skipped and the duplicate collapses — one token per distinct participant
-    const { program } = await setupIdentifiedProgram([...keyValues, "a"]);
+    // The blank key values are skipped and the duplicates collapse, the padded one included — one token per distinct
+    // Participant, since a key is read trimmed
+    const { program } = await setupIdentifiedProgram([...keyValues, "a", "a "]);
     const { participants } = await caller.generateProgramParticipants({ id: program.id });
 
     expect(participants.map(({ keyValue: participantKeyValue }) => participantKeyValue)).toStrictEqual(["a", "b"]);

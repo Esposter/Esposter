@@ -15,7 +15,7 @@ import {
   programParticipantsInResource,
   ResourceType,
 } from "@esposter/db-schema";
-import { checkIsBlankText, chunk, generateSecretToken, hashSecretToken, settleAll } from "@esposter/shared";
+import { chunk, generateSecretToken, hashSecretToken, normalizeString, settleAll } from "@esposter/shared";
 import { v7 } from "uuid";
 
 // Idempotent by the audience key value: re-running after the audience grows issues only the missing participants and
@@ -41,15 +41,12 @@ export const generateProgramParticipants = async (
   // One credential per distinct key value — the same recipient twice in the audience is one participant
   const newKeyValues = new Set<string>();
   for (const row of rows) {
-    const keyValue = row[keyColumn];
+    const cell = row[keyColumn];
+    // A cell is normalised as the regenerate input is, so a padded cell and its bare key are one participant
+    const keyValue = typeof cell === "string" ? normalizeString(cell) : "";
     // A cell longer than any identifier is not a key, so it is left out rather than issued a credential no later
     // Request could name
-    if (
-      typeof keyValue === "string" &&
-      !checkIsBlankText(keyValue) &&
-      keyValue.length <= PROGRAM_PARTICIPANT_KEY_VALUE_MAX_LENGTH &&
-      !existingKeyValues.has(keyValue)
-    )
+    if (keyValue && keyValue.length <= PROGRAM_PARTICIPANT_KEY_VALUE_MAX_LENGTH && !existingKeyValues.has(keyValue))
       newKeyValues.add(keyValue);
   }
   // Only the hash is stored. The credential leaves in this run's answer alone, and no later read can return it again
