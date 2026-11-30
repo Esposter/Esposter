@@ -62,7 +62,7 @@ Two rules hold for every tracked file under `apps/web/app/assets/` and `apps/web
 
 A third limit covers what the build emits, including the files a dependency brings, which the test cannot see since git lists none of them:
 
-- **No served file is over Workers' per-asset cap.** Cloudflare refuses a static asset over 25 MiB, and wrangler is the one that checks it: CI's web build runs `wrangler deploy --dry-run`, so an asset over the cap fails on `ai/queue`, and the deploy dry-runs every Worker before it migrates anything. A file over the cap is runtime data too large to bundle, so it is hosted (Which place), and the runtime that reads it is pointed at the hosted url. `apps/web/public/.assetsignore` names what is kept out of the deploy until it is hosted: onnxruntime-web's asyncify wasm, until Image Studio loads it from the hosted bucket (`openspec/changes/image-studio-client-generation/tasks.md`, task 3.3).
+- **No served file is over Workers' per-asset cap.** Cloudflare refuses a static asset over 25 MiB, and wrangler is the one that checks it: the deploy dry-runs every Worker before it migrates anything, on `ai/queue`'s dev deploy first, so an asset over the cap stops a deploy while the schema and the running Workers still agree. A file over the cap is runtime data too large to bundle, so it is hosted (Which place), and the runtime that reads it is pointed at the hosted url. `apps/web/public/.assetsignore` names what is kept out of the deploy until it is hosted: onnxruntime-web's asyncify wasm, until Image Studio loads it from the hosted bucket (`openspec/changes/image-studio-client-generation/tasks.md`, task 3.3).
 
 ## Rejected
 

@@ -64,7 +64,6 @@
     "ai:sweep:skill-docs": "node src/sweeps/skillDocs/index.ts",
     "ai:sweep:status": "node src/sweeps/ledgerStatus/index.ts",
     "ai:sweep:unpaged-limits": "node src/sweeps/unpagedLimits/index.ts",
-    "ai:sweep:unresolved-components": "node src/sweeps/unresolvedComponents/index.ts",
     "ai:sweep:unterminated-results": "node src/sweeps/unterminatedResults/index.ts",
     "ai:todos:report": "node src/todos/report/index.ts",
     "ai:triage:label": "node src/triage/index.ts",

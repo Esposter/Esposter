@@ -17,7 +17,6 @@
 - `scripts/src/services/sweeps/skillDocs`
 - `scripts/src/services/sweeps/unpagedLimits`
 - `scripts/src/services/sweeps/motionTokens`
-- `scripts/src/services/sweeps/unresolvedComponents`
 - `scripts/src/services/outdatedDependencies/distTag`, `scripts/src/services/outdatedDependencies/githubActions`, `scripts/src/services/outdatedDependencies/lock`, `scripts/src/services/outdatedDependencies/manifest`, `scripts/src/services/outdatedDependencies/npm`
 - `scripts/src/services/outdatedDependencies/pnpm`, `scripts/src/services/outdatedDependencies/print`, `scripts/src/services/outdatedDependencies/reference`
 - `scripts/src/services/outdatedDependencies/registry`, `scripts/src/services/outdatedDependencies/renovate`, `scripts/src/services/outdatedDependencies/tag`, `scripts/src/services/outdatedDependencies/workspace`

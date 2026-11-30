@@ -87,7 +87,6 @@
     "ai:sweep:skill-docs": "pnpm -C scripts ai:sweep:skill-docs",
     "ai:sweep:status": "pnpm -C scripts ai:sweep:status",
     "ai:sweep:unpaged-limits": "pnpm -C scripts ai:sweep:unpaged-limits",
-    "ai:sweep:unresolved-components": "pnpm -C scripts ai:sweep:unresolved-components",
     "ai:sweep:unterminated-results": "pnpm -C scripts ai:sweep:unterminated-results",
     "ai:todos:report": "pnpm -C scripts ai:todos:report",
     "ai:triage:label": "pnpm -C scripts ai:triage:label",

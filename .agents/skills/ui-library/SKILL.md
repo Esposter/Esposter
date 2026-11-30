@@ -70,7 +70,7 @@ What exists, what each is built on and its keyboard contract are the architectur
 - **A date is `UiDateField`, a span of days `UiDateRangeField`, and events in time `UiEventCalendar`** — what they are built on and what a call site hands them: `references/dates.md`.
 - **A button whose write waits on the server says so through `is-pending`**, never a hand-drawn spinner or a flag folded into `:disabled` (`references/buttons.md`); a file field's pick binds it too, enforced by `restrictedFileFieldSyntaxes.ts`.
 - **A list a read fills is loading until a read settles, never empty** — gated on the read's own state, never on `items.length === 0` (`references/loading-states.md`).
-- **A fixed region starts past the dock**: subtract `--dock-inset-inline-start` and `--dock-inset-block-end`, never a bar's height; a `fixed` `left-0` is banned by `restrictedFixedSyntaxes.ts`.
+- **A fixed region starts past the dock**: subtract `--dock-inset-inline-start` and `--dock-inset-block-end`, never a bar's height, and never `left-0`, which sits under the dock's rail.
 - **A page that scrolls inside its own regions passes `is-viewport-height` to its layout**; every other page scrolls the window (`references/app-shell.md`).
 - **A page with a drawer places `AppDrawerButton` in its header** — the one way a narrow screen opens a drawer (`references/app-shell.md`).
 - **A page that is one of a kind of thing declares its mark** with `usePageMark` while mounted (`references/app-shell.md`).

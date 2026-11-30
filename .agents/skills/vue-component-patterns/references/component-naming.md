@@ -2,7 +2,7 @@
 
 Read when creating, renaming or moving a component file, when a directory of components gets crowded, or when a tag renders empty with no error. The headline rule — the folder path is the prefix, never repeat it in the filename — is in `SKILL.md`.
 
-Nuxt builds the auto-import name from the directory words plus the filename words: `Foo/Group/ItemCard.vue` → `FooGroupItemCard`, `Foo/Group/ItemCardHeader.vue` → `FooGroupItemCardHeader`. `Index.vue` contributes nothing, so a folder's own root component is `Group/Index.vue` → `FooGroup`. A tag that names no component Nuxt registers renders an empty element with no error; `pnpm ai:sweep:unresolved-components` lists each one.
+Nuxt builds the auto-import name from the directory words plus the filename words: `Foo/Group/ItemCard.vue` → `FooGroupItemCard`, `Foo/Group/ItemCardHeader.vue` → `FooGroupItemCardHeader`. `Index.vue` contributes nothing, so a folder's own root component is `Group/Index.vue` → `FooGroup`. A tag that names no component Nuxt registers would render an empty element with no error, so the typecheck refuses it (`checkUnknownComponents` in `packages/configuration/tsconfig.vue.json`).
 
 ## Fold a shared prefix into a folder
 
