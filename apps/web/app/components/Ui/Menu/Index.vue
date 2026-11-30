@@ -20,7 +20,7 @@ interface Props {
 // Light-dismissing it and opening it again
 // @TODO: https://github.com/ubugeeei-prod/vize/issues/14056 — `strictComponentAttrs` reads `$attrs` as forwarded when
 // It is bound or spread, not when `mergeProps` takes it, so the trigger's leading `...$attrs` types the call site's
-// Attributes as the button's. `mergeProps` writes every key it holds anyway. The spread and this @TODO go when the
+// Attributes as the button's. `mergeProps` writes every key it holds anyway. The spread and this note go when the
 // Hold on vize#14148 lifts (`renovate.json`), since the release the hold lifts to has this fix (pull request 14069)
 defineOptions({ inheritAttrs: false });
 defineSlots<{ default: () => VNode }>();

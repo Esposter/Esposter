@@ -56,8 +56,9 @@ const noteRules = computed(() => [
   >
     <template #default="{ formId }">
       <!--
-        The message is the room's to accept, so the notice shows once the server has accepted it. A refused share shows its
-        error. The caller's own message goes into their own room: RBAC, rate limits and the message pipeline apply unchanged
+        The message is the room's to accept, so the notice shows once the server has accepted it. A refused share shows
+        its error. The caller's own message goes into their own room: RBAC, rate limits and the message pipeline apply
+        unchanged
       -->
       <div v-if="isLoadingRooms" flex flex-col gap-2>
         <UiSkeleton h-8 shrink-0 />

@@ -133,7 +133,8 @@ useEventListener("keydown", (event) => {
   <!-- A talk run over the world: the line written out a character at a time, a click, F or Space going on, the replies
        Chosen by a click or by F on the one lit, the opening line's quest talks and duel among them, and auto-play
        Holding each whole line before going on until replies are on offer. Only the Auto control is drawn, at the
-       Screen's top left, its no-Skip form waiting on the `dialogue-auto-skip.mkv` entry of the roadmap's References sought -->
+       Screen's top left, its no-Skip form waiting on the `dialogue-auto-skip.mkv` entry of the roadmap's References
+       Sought -->
   <GameScreen class="dialogue-talk">
     <DialogueScreen
       :choices

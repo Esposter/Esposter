@@ -50,7 +50,7 @@ describe("surveyFunnel", () => {
   const customerKeyValue = "keyValue";
   // Three customers is the smallest audience exhibiting responded / not-responded / rejected, and a key value
   // Long enough that the "never leaks the participant list" assertions have a needle worth searching for
-  const customers = [customerKeyValue, `${customerKeyValue} `, `${customerKeyValue}  `];
+  const customers = [customerKeyValue, `${customerKeyValue}1`, `${customerKeyValue}2`];
 
   beforeAll(async () => {
     mockContext = await createMockContext();

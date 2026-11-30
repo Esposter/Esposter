@@ -25,7 +25,7 @@
     - `getLoraLayer` accepts any rank, so a hostile LoRA file can hold the page for minutes.
   - **The seeded sample** is `sitting/sample.txt`, with `sitting/sample.clean.txt` its clean form, in `sitting/sample-batches/`. None of its 50 batches is read yet. It runs the same readers and fixers, then `pnpm ai:sweep:sampled sitting/sample.clean.txt <fixers dir>` writes the `Sampled:` trailers.
 
-  Handoff, 2026-11-30 (Mac session). Both sittings are read and recorded: the clean cells landed as `d3f1d37bdd` (touched) and `b7771bf717` (sample). The fixer files are in `sitting/touched-fixers/` and `sitting/sample-fixers/`, each settled one beside its `<n>.result.jsonl`. Settled: touched 01, 04, 08, 13, 14, 24, 25 and sample 06, 08, 09, 10, 11. In flight when this was written (check each `.result.jsonl` covers every finding before treating it as done): touched 02, 03, 05, 11, 15, 17, 19, 22, 23, 26, 27. Not started: touched 06, 07, 09, 10, 12, 16, 18, 20, 21 and sample 01, 02, 03, 04, 05, 07, one haiku fixer per two or three files under `sample-fixer.md`. Then `pnpm ai:sweep:sampled sitting/sample.clean.txt sitting/sample-fixers` writes the Sampled trailers for a record commit, and the sitting folder and `sitting.tar.gz` are deleted in it. The fixers' open outcomes, each to be fixed or decided rather than left:
+  Handoff (Mac session). Both sittings are read and recorded: the clean cells landed as `d3f1d37bdd` (touched) and `b7771bf717` (sample). The fixer files are in `sitting/touched-fixers/` and `sitting/sample-fixers/`, each settled one beside its `<n>.result.jsonl`. Settled: touched 01, 04, 08, 13, 14, 24, 25 and sample 06, 08, 09, 10, 11. In flight when this was written (check each `.result.jsonl` covers every finding before treating it as done): touched 02, 03, 05, 11, 15, 17, 19, 22, 23, 26, 27. Not started: touched 06, 07, 09, 10, 12, 16, 18, 20, 21 and sample 01, 02, 03, 04, 05, 07, one haiku fixer per two or three files under `sample-fixer.md`. Then `pnpm ai:sweep:sampled sitting/sample.clean.txt sitting/sample-fixers` writes the Sampled trailers for a record commit, and the sitting folder and `sitting.tar.gz` are deleted in it. The fixers' open outcomes, each to be fixed or decided rather than left:
 
   ## From touched fixer 13+14 (results in sitting/touched-fixers/13,14.result.jsonl)
   - pagination: readBookmarks (bookmark.ts:29) whole list; readDataset (dataset.ts:10) capped rows; readSurveyResponseRecords (survey.ts:76); readPointsLeaderboard (achievement.ts:87). Decide paging vs named exemption in pagination design.
@@ -39,8 +39,8 @@
 
   ## From touched fixer 24+25
   - `.agents/ledgers` area unit ~945 KB: split into reader-sized units (area list, lead).
-  - scripts/src/oxlint/sequentialLoops.test.ts:4,50 and testing.test.ts:30 suite-title convention.
-  - .agents/ledgers/pagination.md:10 needs a tested sweep script (find recipe).
+  - scripts/src/oxlint/sequentialLoops.test.ts and testing.test.ts:30 suite-title convention.
+  - .agents/ledgers/pagination.md needs a tested sweep script (find recipe).
   - image-diffusion SessionTensor.ts names vs Python converter constants: cross-check test or generator.
   - Release.yaml:50 shared probe composite; Deploy.yaml:29 branch resolved once (verify only by release/deploy run).
 
@@ -62,9 +62,9 @@
 
   ## From sample fixer 06+10+11
   - useRestoreResources.ts:19 row-keyed pending in the overlay write registry.
-  - packages/configuration/package.json:55 dxup plugins to the root (lockfile re-resolve).
+  - packages/configuration/package.json dxup plugins to the root (lockfile re-resolve).
   - genshin-world computeInteractionPrompts.ts:17 per-frame buffer (bench at two scales).
-  - lint red: scripts/src/services/genshinAssets/shared/getPathHash.ts:5 lowercase comment start (from d671f0f303).
+  - lint red: scripts/src/services/genshinAssets/shared/getPathHash.ts lowercase comment start (from d671f0f303).
 
 - [ ] 2.2 For each question whose sample found a defect, write the find recipe or lint rule for it and sample again; read the question unit by unit only where the defect has no mechanical shape. Verified by `pnpm ai:sweep:status` listing no open unit.
 - [ ] 2.3 Archive this change once `pnpm ai:sweep:status` lists no open unit. Verified by `pnpm exec openspec archive architecture-ledger-refresh --yes` succeeding.

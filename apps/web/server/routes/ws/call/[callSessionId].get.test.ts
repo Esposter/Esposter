@@ -14,9 +14,13 @@ vi.mock(import("#server/services/message/call/checkIsCallConnectionAdmitted"), (
   checkIsCallConnectionAdmitted: vi.fn<typeof checkIsCallConnectionAdmitted>(),
 }));
 
-const callSessionId = "abcdefghijkl";
-
 describe("ws/call/[callSessionId]", () => {
+  const callSessionId = "abcdefghijkl";
+  const createEvent = () =>
+    createSocketEvent(`https://esposter.com/ws/call/${callSessionId}?deviceId=33333333-3333-7333-8333-333333333333`, {
+      callSessionId,
+    });
+
   test("refuses a socket with no session", async () => {
     expect.hasAssertions();
 
@@ -45,8 +49,3 @@ describe("ws/call/[callSessionId]", () => {
     ]);
   });
 });
-
-const createEvent = () =>
-  createSocketEvent(`https://esposter.com/ws/call/${callSessionId}?deviceId=33333333-3333-7333-8333-333333333333`, {
-    callSessionId,
-  });

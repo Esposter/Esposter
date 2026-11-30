@@ -41,8 +41,7 @@ const saveStateDefinition = computed<ResourceSaveStateDefinition>(
         <span sr-only md:not-sr-only>{{ saveStateDefinition.title }}</span>
         <NuxtTime
           v-if="saveState === ResourceSaveState.Saved"
-          hidden
-          md:inline
+          class="hidden md:inline"
           :datetime="resource.updatedAt"
           relative
         />

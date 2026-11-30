@@ -13,9 +13,13 @@ vi.mock(import("#server/db/index"), () => ({ db: {} as unknown as typeof db }));
 vi.mock(import("#server/services/auth/readSession"), () => ({ readSession: vi.fn<typeof readSession>() }));
 vi.mock(import("#server/services/room/assertIsMember"), () => ({ assertIsMember: vi.fn<typeof assertIsMember>() }));
 
-const roomId = "11111111-1111-7111-8111-111111111111";
-
 describe("ws/room/[roomId]", () => {
+  const roomId = "11111111-1111-7111-8111-111111111111";
+  const createEvent = () =>
+    createSocketEvent(`https://esposter.com/ws/room/${roomId}?deviceId=33333333-3333-7333-8333-333333333333`, {
+      roomId,
+    });
+
   test("refuses a socket with no session", async () => {
     expect.hasAssertions();
 
@@ -44,6 +48,3 @@ describe("ws/room/[roomId]", () => {
     ]);
   });
 });
-
-const createEvent = () =>
-  createSocketEvent(`https://esposter.com/ws/room/${roomId}?deviceId=33333333-3333-7333-8333-333333333333`, { roomId });

@@ -429,7 +429,7 @@ describe("surveyRouter", () => {
     expect.hasAssertions();
 
     // Two recipients of the same program: both tokens are valid, but a response belongs to exactly one
-    const { participants, survey } = await setupIdentifiedSurvey([keyValue, `${keyValue} `]);
+    const { participants, survey } = await setupIdentifiedSurvey([keyValue, `${keyValue}1`]);
     const [firstParticipant, secondParticipant] = participants;
     assert.exists(firstParticipant);
     assert.exists(secondParticipant);

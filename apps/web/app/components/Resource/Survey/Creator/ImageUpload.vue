@@ -18,8 +18,8 @@ const imageLink = computed(() => {
 <template>
   <div flex flex-col gap-2>
     <!--
-      The picture is uploaded as it is picked, and its url written to the question once the upload lands. A rejected file
-      leaves the question as it was
+      The picture is uploaded as it is picked, and its url written to the question once the upload lands. A rejected
+      file leaves the question as it was
     -->
     <UiFileField
       :accept="IMAGE_UPLOAD_MIME_TYPES.join(',')"
