@@ -1,12 +1,10 @@
-import type { Combatant } from "#src/models/kit/Combatant";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { BERSERKER_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createBerserkerSetModule } from "#src/services/artifact/sets/createBerserkerSetModule";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { takeOne } from "@esposter/shared";
 import { assert, describe, expect, test } from "vitest";
@@ -18,15 +16,7 @@ describe(createBerserkerSetModule, () => {
   const berserkerSetData = statTables.artifactSetDataMap.get(BERSERKER_ARTIFACT_SET_ID);
   assert.exists(berserkerSetData);
   const berserkerSetModule = createBerserkerSetModule(takeOne(berserkerSetData.bonuses, 1));
-  const wearer: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 1,
-  };
+  const wearer = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
 
   test.each([
     ["24% more CRIT Rate below 70% of its Max HP", 0.69, [{ amount: 0.24, attribute: Attribute.CriticalRate }]],

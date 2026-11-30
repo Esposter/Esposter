@@ -11,10 +11,9 @@ import { takeOne } from "@esposter/shared";
 const EXILE_FIELD_ID = "exile";
 // Measured: the wiki's The Exile, its energy every 2 seconds, the first tick 2 seconds after the burst
 const EXILE_TICK_INTERVAL_SECONDS = 2;
-
 // The Exile's four-piece bonus, its energy and its seconds in the set table's order.
 // A burst its wearer uses regenerates that energy for every other deployed member on each tick of an edgeless field.
-// The field runs for the bonus's seconds.
+// The field runs the bonus's seconds plus the summon linger, so its last tick lands.
 // The energy is flat, as Energy Recharge does not raise it.
 // A burst while the field still ticks, its wearer's or another wearer's, starts no second one.
 // This follows gcsim (MIT) exile.go, which rejects it.

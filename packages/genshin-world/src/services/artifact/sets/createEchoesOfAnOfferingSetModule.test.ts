@@ -7,13 +7,13 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ECHOES_OF_AN_OFFERING_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createEchoesOfAnOfferingSetModule } from "#src/services/artifact/sets/createEchoesOfAnOfferingSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
@@ -26,17 +26,13 @@ import { describe, expect, test } from "vitest";
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const createWearer = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
-  characterId: TRAVELER_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: getPassiveKit(KIT, [
-    createEchoesOfAnOfferingSetModule(getArtifactSetBonus(statTables, ECHOES_OF_AN_OFFERING_ARTIFACT_SET_ID, 4)),
-  ]),
-  level: 1,
-});
+const createWearer = (): Combatant =>
+  createKitCombatant(
+    TRAVELER_CHARACTER_ID,
+    getPassiveKit(KIT, [
+      createEchoesOfAnOfferingSetModule(getArtifactSetBonus(statTables, ECHOES_OF_AN_OFFERING_ARTIFACT_SET_ID, 4)),
+    ]),
+  );
 const landNormalAttack = (context: ReturnType<typeof createKitTestContext>) => {
   emitKitEvent({ action: takeOne(KIT.normalAttacks, 0), kind: KitEventKind.NormalAttackLanded }, context);
 };

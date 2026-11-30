@@ -3,13 +3,12 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { takeOne } from "@esposter/shared";
 
 const DESERT_PAVILION_CHRONICLE_STATUS_ID = "desertPavilionChronicle";
-
 // Desert Pavilion Chronicle. Its four-piece bonus, once a Charged Attack its wearer deals hits an opponent, raises the
 // Wearer's normal Attack SPD by the table's first param and its Normal, Charged and Plunging Attack DMG by the second
 // For the third param's seconds, a later hit restarting them
@@ -34,12 +33,7 @@ export const createDesertPavilionChronicleSetModule = (bonus: ArtifactSetBonus):
         ? damageBonus
         : 0,
     onKitEvent: (event, context, combatant) => {
-      if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
-        event.attackTag !== AttackTag.ChargedAttack
-      )
-        return;
+      if (!checkIsOwnDamageTaken(event, combatant) || event.attackTag !== AttackTag.ChargedAttack) return;
       addKitStatus(context.kitEffectState, combatant.characterId, {
         id: DESERT_PAVILION_CHRONICLE_STATUS_ID,
         secondsRemaining: seconds,

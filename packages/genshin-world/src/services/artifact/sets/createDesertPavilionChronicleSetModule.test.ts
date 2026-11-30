@@ -3,7 +3,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { DESERT_PAVILION_CHRONICLE_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createDesertPavilionChronicleSetModule } from "#src/services/artifact/sets/createDesertPavilionChronicleSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
@@ -18,6 +17,7 @@ import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKi
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createParty } from "#src/services/party/createParty";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { describe, expect, test } from "vitest";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
@@ -41,19 +41,7 @@ describe(createDesertPavilionChronicleSetModule, () => {
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.NormalAttack), enemy, party, kitEffectState.effects),
     ).toBe(0);
-    onKitEvent?.(
-      {
-        attackTag: AttackTag.ChargedAttack,
-        enemy,
-        hit: KIT.plungeCollision,
-        isCritical: false,
-        isDefeated: false,
-        kind: KitEventKind.DamageTaken,
-        striker: wearer,
-      },
-      context,
-      wearer,
-    );
+    onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.ChargedAttack, enemy), context, wearer);
     expect(
       getPassiveBonuses?.(wearer, 1, [createDeployedCombatant(wearer, { isOnField: true })], kitEffectState.effects),
     ).toStrictEqual([{ amount: 0.1, attribute: Attribute.NormalAttackSpeed }]);

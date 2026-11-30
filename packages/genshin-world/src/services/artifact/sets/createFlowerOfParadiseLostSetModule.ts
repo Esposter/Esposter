@@ -11,7 +11,6 @@ import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { takeOne } from "@esposter/shared";
 
 const FLOWER_OF_PARADISE_LOST_STACKS_ID = "flowerOfParadiseLostStacks";
-
 // Flower of Paradise Lost's four-piece.
 // Its first three params raise the DMG its wearer's own Bloom, Hyperbloom and Burgeon deal.
 // Its eighth raises the DMG its own Lunar-Bloom deals.

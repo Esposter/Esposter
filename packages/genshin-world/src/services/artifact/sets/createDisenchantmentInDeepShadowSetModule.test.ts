@@ -2,6 +2,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { StellarReactionType } from "#src/models/combat/StellarReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { Element } from "#src/models/shared/Element";
 import { DISENCHANTMENT_IN_DEEP_SHADOW_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
@@ -20,6 +21,7 @@ import { createKitTestContext } from "#src/services/kit/createKitTestContext.tes
 import { getPassiveKit } from "#src/services/kit/getPassiveKit";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
@@ -27,17 +29,18 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createDisenchantmentInDeepShadowSetModule, () => {
+  const wearer = createKitCombatant(
+    TRAVELER_CHARACTER_ID,
+    getPassiveKit(KIT, [
+      createDisenchantmentInDeepShadowSetModule(
+        getArtifactSetBonus(statTables, DISENCHANTMENT_IN_DEEP_SHADOW_ARTIFACT_SET_ID, 4),
+      ),
+    ]),
+  );
+
   test("the wearer's own Superconduct reaction DMG is raised by 80%, and another member's is not", () => {
     expect.hasAssertions();
 
-    const wearer = createKitCombatant(
-      TRAVELER_CHARACTER_ID,
-      getPassiveKit(KIT, [
-        createDisenchantmentInDeepShadowSetModule(
-          getArtifactSetBonus(statTables, DISENCHANTMENT_IN_DEEP_SHADOW_ARTIFACT_SET_ID, 4),
-        ),
-      ]),
-    );
     const other = createKitCombatant(OTHER_CHARACTER_ID, KIT);
     const party = createParty([TRAVELER_CHARACTER_ID, OTHER_CHARACTER_ID]);
     const context = createKitTestContext(wearer, {
@@ -66,17 +69,23 @@ describe(createDisenchantmentInDeepShadowSetModule, () => {
     ).toBe(0);
   });
 
+  test("the wearer's own Stellar-Conduct reaction DMG is raised by the set's third param", () => {
+    expect.hasAssertions();
+
+    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+
+    expect(
+      wearer.kit.getPartyReactionBonus?.(
+        wearer,
+        { combatant: wearer, element: Element.Cryo, enemy, reactionType: StellarReactionType.StellarConduct },
+        createKitTestContext(wearer),
+      )?.damageBonus,
+    ).toBe(takeOne(getArtifactSetBonus(statTables, DISENCHANTMENT_IN_DEEP_SHADOW_ARTIFACT_SET_ID, 4).params, 2));
+  });
+
   test("the wearer's attacks on an enemy under Superconduct gain 16% CRIT Rate, and on any other enemy gain none", () => {
     expect.hasAssertions();
 
-    const wearer = createKitCombatant(
-      TRAVELER_CHARACTER_ID,
-      getPassiveKit(KIT, [
-        createDisenchantmentInDeepShadowSetModule(
-          getArtifactSetBonus(statTables, DISENCHANTMENT_IN_DEEP_SHADOW_ARTIFACT_SET_ID, 4),
-        ),
-      ]),
-    );
     const party = createParty([TRAVELER_CHARACTER_ID]);
     const kitEffectState: KitEffectState = { effects: [] };
     const strike = createKitStrike(wearer, AttackTag.NormalAttack);

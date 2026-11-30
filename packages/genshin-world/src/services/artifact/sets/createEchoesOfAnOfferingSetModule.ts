@@ -13,7 +13,6 @@ import { takeOne } from "@esposter/shared";
 const VALLEY_RITE_ID = "echoesOfAnOfferingValleyRite";
 const VALLEY_RITE_ODDS_ID = "echoesOfAnOfferingValleyRiteOdds";
 const VALLEY_RITE_COOLDOWN_ID = "echoesOfAnOfferingValleyRiteCooldown";
-
 // Echoes of an Offering. Its four-piece bonus gives a Normal Attack that lands a chance (the first param) to raise its
 // Own DMG by the second param of its wearer's ATK. Each check that fails while the wearer is on the field raises the
 // Next chance by the fourth param. The Valley Rite clears the third param's seconds after it lands, and a check is made

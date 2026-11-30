@@ -9,7 +9,6 @@ import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { takeOne } from "@esposter/shared";
 
 const ADVENTURER_FIELD_ID = "adventurer";
-
 // Adventurer's four-piece bonus, its seconds, its tick interval and the share of its wearer's Max HP each tick
 // Restores, in the set table's order. A chest opened in the world restores that share to its wearer on each tick of a
 // Field with no edge, for those seconds, raised by the Healing Bonuses as every heal is. Only a wearer's kit carries

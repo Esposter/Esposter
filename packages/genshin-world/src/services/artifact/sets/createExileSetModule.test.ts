@@ -1,4 +1,3 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBurstUsedEvent } from "#src/models/kit/KitBurstUsedEvent";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { Party } from "#src/models/party/Party";
@@ -7,9 +6,9 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { EXILE_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createExileSetModule } from "#src/services/artifact/sets/createExileSetModule";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
@@ -19,16 +18,6 @@ import { assert, describe, expect, test } from "vitest";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-
-const createPartyCombatant = (characterId: number): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
-  characterId,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 1,
-});
 
 const createBurstUsedEvent = (characterId: number): KitBurstUsedEvent => ({
   characterId,
@@ -41,8 +30,8 @@ describe(createExileSetModule, () => {
   assert.exists(exileSetData);
   const exileSetModule = createExileSetModule(takeOne(exileSetData.bonuses, 1));
   const PARTY_CHARACTER_IDS = [1, 2];
-  const wearer = createPartyCombatant(takeOne(PARTY_CHARACTER_IDS, 0));
-  const ally = createPartyCombatant(takeOne(PARTY_CHARACTER_IDS, 1));
+  const wearer = createKitCombatant(takeOne(PARTY_CHARACTER_IDS, 0), TRAVELER_KIT);
+  const ally = createKitCombatant(takeOne(PARTY_CHARACTER_IDS, 1), TRAVELER_KIT);
   // The energy the wearer and the other member hold after each of the given seconds, the team's effects stepped through
   // Them at the world's fixed step
   const stepEnergies = (kitEffectState: KitEffectState, party: Party, secondsList: number[]) =>

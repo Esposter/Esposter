@@ -9,7 +9,6 @@ import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { takeOne } from "@esposter/shared";
 
 const BLOODSTAINED_CHIVALRY_STATUS_ID = "bloodstainedChivalry";
-
 // Bloodstained Chivalry.
 // Its four-piece bonus starts once its wearer defeats an opponent while it is the active character.
 // The bonus raises the DMG of its Charged Attacks by the table's second param.

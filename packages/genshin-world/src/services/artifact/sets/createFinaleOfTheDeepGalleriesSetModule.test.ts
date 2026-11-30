@@ -2,7 +2,6 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { FINALE_OF_THE_DEEP_GALLERIES_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createFinaleOfTheDeepGalleriesSetModule } from "#src/services/artifact/sets/createFinaleOfTheDeepGalleriesSetModule";
 import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetBonus.test";
@@ -17,6 +16,7 @@ import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKi
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { describe, expect, test } from "vitest";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
@@ -26,16 +26,6 @@ const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_
 describe(createFinaleOfTheDeepGalleriesSetModule, () => {
   const wearer = createKitCombatant(TRAVELER_CHARACTER_ID, KIT);
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  const damageDealtBy = (attackTag: AttackTag) =>
-    ({
-      attackTag,
-      enemy,
-      hit: KIT.plungeCollision,
-      isCritical: false,
-      isDefeated: false,
-      kind: KitEventKind.DamageTaken,
-      striker: wearer,
-    }) as const;
 
   test("raises Normal Attack and Elemental Burst DMG by 60% each while its wearer has no Elemental Energy, from four pieces", () => {
     expect.hasAssertions();
@@ -65,7 +55,7 @@ describe(createFinaleOfTheDeepGalleriesSetModule, () => {
     );
 
     getPartyMember(party, TRAVELER_CHARACTER_ID).energy = 0;
-    onKitEvent?.(damageDealtBy(AttackTag.NormalAttack), context, wearer);
+    onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.NormalAttack, enemy), context, wearer);
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalBurst), enemy, party, kitEffectState.effects),
     ).toBe(0);
@@ -82,7 +72,7 @@ describe(createFinaleOfTheDeepGalleriesSetModule, () => {
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.ElementalBurst), enemy, party, kitEffectState.effects),
     ).toBeCloseTo(0.6);
 
-    onKitEvent?.(damageDealtBy(AttackTag.ElementalBurst), context, wearer);
+    onKitEvent?.(createWeaponDamageTaken(wearer, AttackTag.ElementalBurst, enemy), context, wearer);
     expect(
       getStrikeDamageBonus?.(createKitStrike(wearer, AttackTag.NormalAttack), enemy, party, kitEffectState.effects),
     ).toBe(0);

@@ -38,11 +38,12 @@ const createWearer = (energyRecharge: number): Combatant => {
 };
 
 describe(createEmblemOfSeveredFateSetModule, () => {
+  const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
+  const party = createParty([TRAVELER_CHARACTER_ID]);
+
   test("raises the Elemental Burst DMG by 25% of the wearer's Energy Recharge from four pieces", () => {
     expect.hasAssertions();
 
-    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    const party = createParty([TRAVELER_CHARACTER_ID]);
     const { getStrikeDamageBonus } = createEmblemOfSeveredFateSetModule(
       getArtifactSetBonus(statTables, EMBLEM_OF_SEVERED_FATE_ARTIFACT_SET_ID, 4),
     );
@@ -57,8 +58,6 @@ describe(createEmblemOfSeveredFateSetModule, () => {
   test("caps the Elemental Burst DMG it raises at 75%", () => {
     expect.hasAssertions();
 
-    const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    const party = createParty([TRAVELER_CHARACTER_ID]);
     const { getStrikeDamageBonus } = createEmblemOfSeveredFateSetModule(
       getArtifactSetBonus(statTables, EMBLEM_OF_SEVERED_FATE_ARTIFACT_SET_ID, 4),
     );

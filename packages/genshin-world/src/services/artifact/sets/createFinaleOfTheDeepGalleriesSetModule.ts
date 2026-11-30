@@ -2,7 +2,7 @@ import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -10,7 +10,6 @@ import { takeOne } from "@esposter/shared";
 
 const FINALE_NORMAL_ATTACK_PAUSE_ID = "finaleNormalAttackPause";
 const FINALE_ELEMENTAL_BURST_PAUSE_ID = "finaleElementalBurstPause";
-
 // Finale of the Deep Galleries.
 // Its four-piece bonus raises the Normal Attack and Elemental Burst DMG of its wearer by the first param each.
 // It does so only while the wearer has no Elemental Energy.
@@ -31,7 +30,7 @@ export const createFinaleOfTheDeepGalleriesSetModule = (bonus: ArtifactSetBonus)
       return 0;
     },
     onKitEvent: (event, context, combatant) => {
-      if (event.kind !== KitEventKind.DamageTaken || event.striker.characterId !== combatant.characterId) return;
+      if (!checkIsOwnDamageTaken(event, combatant)) return;
       if (event.attackTag === AttackTag.NormalAttack)
         addKitStatus(context.kitEffectState, combatant.characterId, {
           id: FINALE_ELEMENTAL_BURST_PAUSE_ID,
