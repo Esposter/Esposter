@@ -16,6 +16,8 @@
 - `scripts/src/services/sweeps/ledgerCoverage` — `getTouchedLedgerSample.test.ts`, `getTouchedLedgerSample.ts`, `getUnitFiles.test.ts`, `getUnitFiles.ts`, `getUnitPaths.ts`, `getUnmatchedLedgerEvents.ts`, `matchLedgerJudgement.test.ts`, `matchLedgerJudgement.ts`, `normalizeLedgerUnit.ts`, `parseLedgerSample.ts`, `readChangedPaths.ts`, `readFileSize.ts`, `readLedgerAreas.ts`, `readLedgerEvents.ts`, `readLedgerFiles.ts`, `readLedgerIndex.ts`, `readLedgerSample.ts`, `readLedgerSampleDirectory.ts`, `readLedgerStatus.ts`, `readLedgerUnitAreas.ts`, `readLedgerUnits.ts`, `readLedgerUnitsByLedger.ts`, `readOpenspecFolderUnits.test.ts`, `readOpenspecFolderUnits.ts`, `readPartitionUnits.test.ts`, `readPartitionUnits.ts`, `readQuestionUnits.ts`, `readRangeChangedPaths.ts`, `readTrackedFiles.ts`, `readTrackedQuestionUnits.ts`
 - `scripts/src/services/sweeps/skillDocs`
 - `scripts/src/services/sweeps/unpagedLimits`
+- `scripts/src/services/sweeps/motionTokens`
+- `scripts/src/services/sweeps/unresolvedComponents`
 - `scripts/src/services/outdatedDependencies/distTag`, `scripts/src/services/outdatedDependencies/githubActions`, `scripts/src/services/outdatedDependencies/lock`, `scripts/src/services/outdatedDependencies/manifest`, `scripts/src/services/outdatedDependencies/npm`
 - `scripts/src/services/outdatedDependencies/pnpm`, `scripts/src/services/outdatedDependencies/print`, `scripts/src/services/outdatedDependencies/reference`
 - `scripts/src/services/outdatedDependencies/registry`, `scripts/src/services/outdatedDependencies/renovate`, `scripts/src/services/outdatedDependencies/tag`, `scripts/src/services/outdatedDependencies/workspace`
