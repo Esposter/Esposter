@@ -12,7 +12,6 @@ import {
 import { getConstellation6Stacks } from "#src/services/kit/characters/mona/getConstellation6Stacks";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
-import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 
 // Constellation 6, run each step she sprints on the field: a sprint's first step starts the clock, and each second the
 // Clock Runs out while she still sprints adds a stack, which refreshes the buff's eight seconds
@@ -20,13 +19,10 @@ export const stepConstellation6Sprint = ({ activeCombatant: combatant, kitEffect
   const { characterId } = combatant;
   const { effects } = kitEffectState;
   const isSprinting = checkIsKitStatusActive(effects, characterId, CONSTELLATION_6_SPRINT_STATUS_ID);
-  const sprintStatus = findKitStatus(effects, characterId, CONSTELLATION_6_SPRINT_STATUS_ID);
-  if (sprintStatus) sprintStatus.secondsRemaining = CONSTELLATION_6_SPRINT_GRACE_SECONDS;
-  else
-    addKitStatus(kitEffectState, characterId, {
-      id: CONSTELLATION_6_SPRINT_STATUS_ID,
-      secondsRemaining: CONSTELLATION_6_SPRINT_GRACE_SECONDS,
-    });
+  addKitStatus(kitEffectState, characterId, {
+    id: CONSTELLATION_6_SPRINT_STATUS_ID,
+    secondsRemaining: CONSTELLATION_6_SPRINT_GRACE_SECONDS,
+  });
   if (!isSprinting) {
     addKitStatus(kitEffectState, characterId, {
       id: CONSTELLATION_6_CLOCK_STATUS_ID,
