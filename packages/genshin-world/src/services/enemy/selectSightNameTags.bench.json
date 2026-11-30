@@ -1,15 +1,15 @@
 {
   "files": [
     {
-      "filepath": "src/services/elementalSight/selectSightNameTags.bench.ts",
+      "filepath": "src/services/enemy/selectSightNameTags.bench.ts",
       "groups": [
         {
           "benchmarks": [
             {
-              "mean": 0.21260399999991933,
+              "mean": 0.19705839999996896,
               "name": "select",
-              "p99": 0.32919422000133636,
-              "rme": 23.19182399160706,
+              "p99": 0.298779469999663,
+              "rme": 27.259238536179552,
               "sampleCount": 10
             }
           ],
@@ -18,10 +18,10 @@
         {
           "benchmarks": [
             {
-              "mean": 21.35449179999996,
+              "mean": 4.83905429999977,
               "name": "select",
-              "p99": 130.00826874999993,
-              "rme": 142.821471804013,
+              "p99": 21.115116839999878,
+              "rme": 94.81138352074633,
               "sampleCount": 10
             }
           ],

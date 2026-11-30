@@ -3,10 +3,10 @@ import type { ElementalSight } from "#src/models/sight/ElementalSight";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { SIGHT_REACH, SIGHT_SPREAD_SPEED } from "#src/services/elementalSight/constants";
-import { selectSightNameTags } from "#src/services/elementalSight/selectSightNameTags";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { selectSightNameTags } from "#src/services/enemy/selectSightNameTags";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { PerspectiveCamera, Vector3 } from "three";
 import { describe, test } from "vitest";

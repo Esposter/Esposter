@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 96ec2b9883f
+- Commit: 3916ecfeb3
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -19,10 +19,10 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task   | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ------ | ------- | --------- | ------- | -------- | ------- |
-| select | 1.00×   | 0.2126    | ±23.19% | 0.3292   | 10      |
+| select | 1.00×   | 0.1971    | ±27.26% | 0.2988   | 10      |
 
 ## selectSightNameTags > 3450 enemies
 
-| task   | vs base | mean (ms) | ±rme     | p99 (ms) | samples |
-| ------ | ------- | --------- | -------- | -------- | ------- |
-| select | 1.00×   | 21.3545   | ±142.82% | 130.0083 | 10      |
+| task   | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
+| ------ | ------- | --------- | ------- | -------- | ------- |
+| select | 1.00×   | 4.8391    | ±94.81% | 21.1151  | 10      |

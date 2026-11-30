@@ -5,7 +5,7 @@ import type { ElementalSight } from "#src/models/sight/ElementalSight";
 import type { SightNameTag } from "#src/models/sight/SightNameTag";
 import type { Camera, Vector3 } from "three";
 
-import { selectSightNameTags } from "#src/services/elementalSight/selectSightNameTags";
+import { selectSightNameTags } from "#src/services/enemy/selectSightNameTags";
 import { useRafFn } from "@vueuse/core";
 
 interface Props {
