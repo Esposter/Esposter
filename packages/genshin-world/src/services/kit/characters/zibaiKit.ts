@@ -1,10 +1,10 @@
 import type { KitActionBehaviour } from "#src/models/kit/KitActionBehaviour";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsInLunarPhaseShift } from "#src/services/kit/characters/zibai/checkIsInLunarPhaseShift";
 import { checkIsAscendantGleam } from "#src/services/kit/checkIsAscendantGleam";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
@@ -29,13 +29,6 @@ const MOONSIGN_RADIANCE_COOLDOWN_SECONDS = 4;
 const SPIRIT_STEED_STRIDE_RADIANCE = 70;
 const SPIRIT_STEED_STRIDE_COUNT_STATUS_ID = "spirit-steed-stride";
 const SPIRIT_STEED_STRIDES_PER_SHIFT = 4;
-
-// Whether Zibai's Lunar Phase Shift stands on her. Spirit Steed's Stride costs no cooldown within it.
-// Radiance alone gates it, as gcsim v2.47.2 has no Zibai to read a cooldown from, and the cooldown her cast left
-// Running on the party does not hold it back
-const checkIsInLunarPhaseShift = ({ activeCombatant: { characterId }, kitEffectState }: KitContext): boolean =>
-  findKitStance(kitEffectState.effects, characterId) !== undefined;
-
 // Zibai's behaviour: Heaven and Earth Made Manifest enters the Lunar Phase Shift for its record's seconds.
 // That is at most 15, as the wiki gives it, where her normal attacks and charged attack are Geo.
 // Her skill is Spirit Steed's Stride.

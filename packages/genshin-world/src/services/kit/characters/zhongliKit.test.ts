@@ -5,9 +5,12 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
-import { Elements } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
-import { createZhongliKitBehaviour, ZHONGLI_CHARACTER_ID } from "#src/services/kit/characters/zhongliKit";
+import {
+  createZhongliKitBehaviour,
+  JADE_SHIELD_STATUS,
+  ZHONGLI_CHARACTER_ID,
+} from "#src/services/kit/characters/zhongliKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { absorbKitShield } from "#src/services/kit/effects/absorbKitShield";
 import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
@@ -123,13 +126,7 @@ describe(createZhongliKitBehaviour, () => {
     expect(summonCount).toBe(2);
     expect(shieldHealth).toBeCloseTo(1232.4108 + 0.128 * 10_000);
     expect(cutStrikes.map(({ hit }) => hit.enemyStatus?.(combatant, combatant.attributes.maxHealth))).toStrictEqual(
-      Array.from({ length: 3 }, () => ({
-        damageTakenBonus: 0,
-        id: "zhongli-jade-shield",
-        physicalResistanceReduction: 0.2,
-        resistanceReduction: Object.fromEntries(Elements.map((element) => [element, 0.2])),
-        secondsRemaining: 1,
-      })),
+      Array.from({ length: 3 }, () => JADE_SHIELD_STATUS),
     );
     expect(stepKitTestEffects(0.5, context)).toStrictEqual([]);
   });

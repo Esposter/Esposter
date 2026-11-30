@@ -272,7 +272,6 @@ describe("cliffbreaker's Banner's DMG Increase", () => {
   // A teammate of Yun Jin's in the element given, with Yun Jin's kit standing in for its own, which none of
   // These tests reads
   const OTHER_CHARACTER_ID = 1;
-
   const BURST_HIT_SECONDS = takeOne(YUNJIN_KIT.elementalBurst.hits).hitmarkSeconds;
   const NORMAL_ATTACK_HIT = takeOne(takeOne(YUNJIN_KIT.normalAttacks).hits);
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
