@@ -76,6 +76,7 @@
     "ai:sweep:duplicate-prose": "pnpm -C scripts ai:sweep:duplicate-prose",
     "ai:sweep:file-organization": "pnpm -C scripts ai:sweep:file-organization",
     "ai:sweep:genshin-evidence": "pnpm -C scripts ai:sweep:genshin-evidence",
+    "ai:sweep:genshin-recording-wait": "pnpm -C scripts ai:sweep:genshin-recording-wait",
     "ai:sweep:kit-design": "pnpm -C scripts ai:sweep:kit-design",
     "ai:sweep:record": "pnpm -C scripts ai:sweep:record",
     "ai:sweep:repeated-list-items": "pnpm -C scripts ai:sweep:repeated-list-items",

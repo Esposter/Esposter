@@ -27,8 +27,8 @@ const poolRarityCellsMap = computed(() => Map.groupBy(pool, ({ rarity }) => rari
 
 <template>
   <!-- The Details popup the wish screen's Details opens: the open banner's Pool by rarity, its Epitomized Path on
-    the weapon Wish, over the wish screen until its close is clicked. Provisional: its place and size wait on a
-    recording of the English Client's popup at 1080 high -->
+    the weapon Wish, over the wish screen until its close is clicked. Provisional: its place and size wait on the wish popups clip in the
+    roadmap's References sought list, of the English Client at 1080 high -->
   <div class="wish-details" role="dialog" :aria-label="title">
     <div class="panel">
       <p class="title">{{ title }}</p>

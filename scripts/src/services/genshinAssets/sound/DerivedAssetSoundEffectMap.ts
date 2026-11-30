@@ -37,7 +37,8 @@ export const DerivedAssetSoundEffectMap: Record<DerivedAssetComponent, Record<st
   [DerivedAssetComponent.HiisiIsland]: {},
   [DerivedAssetComponent.Hud]: {},
   [DerivedAssetComponent.HypostyleDesert]: {},
-  // Inazuma City's sounds wait on a recording that names them, as a city's do, so it has none yet
+  // Inazuma City's sounds wait on the city sounds clip in the roadmap's
+  // References sought list, as a city's do, so it has none yet
   [DerivedAssetComponent.Inazuma]: {},
   [DerivedAssetComponent.Kannazuka]: {},
   [DerivedAssetComponent.LandOfLowerSetekh]: {},
@@ -45,7 +46,8 @@ export const DerivedAssetSoundEffectMap: Record<DerivedAssetComponent, Record<st
   [DerivedAssetComponent.LempoIsle]: {},
   [DerivedAssetComponent.LiffeyRegion]: {},
   [DerivedAssetComponent.Lisha]: {},
-  // Liyue Harbor's sounds wait on a recording that names them, as a city's do, so it has none yet
+  // Liyue Harbor's sounds wait on the city sounds clip in the roadmap's
+  // References sought list, as a city's do, so it has none yet
   [DerivedAssetComponent.Liyue]: {},
   [DerivedAssetComponent.Login]: { door: { pattern: MINIMUM_PACKAGE_NAME, sounds: LOGIN_DOOR_SOUNDS } },
   [DerivedAssetComponent.LokapalaJungle]: {},

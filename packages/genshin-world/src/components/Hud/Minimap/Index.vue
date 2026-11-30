@@ -179,7 +179,7 @@ watch(
   transform-origin: 50% 100%;
 }
 
-/* Provisional: the near Oculus's mark is a pale gold dot until the owed recording shows the game's icon */
+/* Provisional: the near Oculus's mark is a pale gold dot until the minimap clip in the roadmap's References sought list shows the game's icon */
 .oculus {
   fill: rgb(255 210 127);
 }

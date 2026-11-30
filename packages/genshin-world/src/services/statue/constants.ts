@@ -17,7 +17,7 @@ export const AUTO_RECOVER_THRESHOLD_DEFAULT_PERCENT = 50;
 // The Adventure Rank EXP each Oculus gives when it is collected, as the wiki's Adventure EXP page states it
 export const OCULUS_ADVENTURE_EXP = 60;
 // The distance an Oculus is touched from to be found, and the distance one shows on the minimap from, both provisional
-// Until the owed recording of the minimap re-measures them
+// Until the minimap clip in the roadmap's References sought list re-measures them
 export const OCULUS_TOUCH_RADIUS = 2;
 export const OCULUS_MINIMAP_DISTANCE = 40;
 // The Oculus stand-in's radius and colour, until its model lands

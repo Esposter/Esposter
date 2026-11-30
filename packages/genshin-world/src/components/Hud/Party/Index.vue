@@ -103,7 +103,7 @@ const rows = computed(() =>
   align-items: center;
 }
 
-/* Provisional: the prompt's place under the team and its look wait on a recording of the English client at 1080 high */
+/* Provisional: the prompt's place under the team and its look wait on the party prompt clip in the roadmap's References sought list, of the English client at 1080 high */
 .prompt {
   position: absolute;
   top: 100%;

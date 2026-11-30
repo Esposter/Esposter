@@ -1753,7 +1753,7 @@ useWorldSaveSync({
 </template>
 
 <style scoped>
-/* Provisional: where the game's hint sits and how long it stays wait on a recording of the English client at 1080 high */
+/* Provisional: where the game's hint sits and how long it stays wait on the bag-full hint clip in the roadmap's References sought list, of the English client at 1080 high */
 .bag-full-hint {
   position: absolute;
   top: 50%;

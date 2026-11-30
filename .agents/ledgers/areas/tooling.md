@@ -7,6 +7,7 @@
 - `scripts/src/services/sweeps` — `staleNames`, `todos`
 - `scripts/src/services/sweeps/duplicateLiteral`
 - `scripts/src/services/sweeps/genshinEvidence`
+- `scripts/src/services/sweeps/genshinRecordingWait`
 - `scripts/src/services/sweeps/unterminatedResults` — `checkIsBindingTerminated.ts`, `checkIsInScope.ts`, `checkIsResultCall.ts`, `checkIsSubjectOfParent.ts`, `constants.ts`, `getScope.ts`, `getUnterminatedResults.test.ts`, `getUnterminatedResults.ts`, `getValueChain.ts`
 - `scripts/src/services/sweeps/unterminatedResults` — `getBindingName.ts`, `maskOutsideScript.ts`
 - `scripts/src/services/sweeps` — `blankCssComments.ts`, `checkIsNamedExportKind.ts`, `constants.ts`, `getDescendants.ts`, `getNamedExports.test.ts`, `getNamedExports.ts`, `readDeletedPaths.test.ts`, `readDeletedPaths.ts`, `readSweepFilePaths.platform.bench.ts`, `readSweepFilePaths.platform.bench.win32.json`, `readSweepFilePaths.platform.bench.win32.md`, `readSweepFilePaths.ts`, `readVendoredSkillDirectories.ts`, `readVendoredSkillNames.ts`

@@ -53,6 +53,7 @@
     "ai:sweep:duplicate-prose": "node src/sweeps/duplicateProse/index.ts",
     "ai:sweep:file-organization": "node src/sweeps/fileOrganization/index.ts",
     "ai:sweep:genshin-evidence": "node src/sweeps/genshinEvidence/index.ts",
+    "ai:sweep:genshin-recording-wait": "node src/sweeps/genshinRecordingWait/index.ts",
     "ai:sweep:kit-design": "node src/sweeps/kitDesign/index.ts",
     "ai:sweep:record": "node src/sweeps/ledgerRecord/index.ts",
     "ai:sweep:repeated-list-items": "node src/sweeps/repeatedListItems/index.ts",
