@@ -43,6 +43,7 @@ Each direction's full statement, with the pointers it carries, is `references/se
 - **Pausing the compute queue along with other work** — only the user stops the queue; a feature lane's stop never does.
 - **Keeping noise levels past `MUSIC_DECIMALS`** — it moves the listening score by hundredths of a decibel.
 - **Gating an image on its compare, or on a reference** — every screen and variant gets an image written by `approve`, since an image is a snapshot of the render and not a judgement of the game; the score is a report (`references/approval.md`).
+- **A fixed `Provisional (<item>)` marker that one exact check reads, in place of the wording recipe.** No rung: the marker is placed by judging that a value is provisional, and a provisional value written without one is invisible to any exact check, so the wording recipe (`scripts/src/services/sweeps/genshinRecordingWait/`) stays, and a wait is fixed by naming its roadmap item (`.agents/ledgers/genshin-parity.md`, item 1).
 
 ## Rules
 

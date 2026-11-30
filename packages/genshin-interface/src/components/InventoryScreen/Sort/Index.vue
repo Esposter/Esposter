@@ -37,7 +37,8 @@ defineProps<Props>();
 
 <style scoped>
 /* The filter and the sort's dropdown on an equipment tab, measured off the bag's recording at 1080 high. The
-   dropdown is the game's own pill, its list drawn by the browser until its open motion is measured */
+   dropdown is the game's own pill, its list drawn by the browser until its open motion is measured off
+   `bag-sort.mkv` in the roadmap's References sought list */
 .order {
   top: calc(var(--unit) * 992);
   left: calc(var(--unit) * 483);

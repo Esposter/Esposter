@@ -108,8 +108,9 @@ useDestroyFocus(() => isConfirming);
 <template>
   <!-- The bag, the B key's: its nine tabs across the head in the game's order, the open tab's room beside the way back,
        Its grid of seven columns, the entry chosen with its detail panel, and the sort along the foot. Provisional: the
-       Weapon tab's icon is under the recording's webcam, the grid's entries' art waits on the game's own icons, and
-       the panel's stats and footer wait on the bag panel clip in the roadmap's References sought list -->
+       Weapon tab's icon is under the recording's webcam, so it waits on `bag-weapon-tab.png` in the roadmap's
+       References sought list; the grid's entries' art waits on the game's own icons, and the panel's stats and footer
+       wait on `bag-panel.mkv` in the same list -->
   <div class="inventory-screen">
     <div class="bag" :inert="isConfirming">
       <p class="title" role="heading" aria-level="1">{{ title }}</p>
