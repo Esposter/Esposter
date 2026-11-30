@@ -1,0 +1,4 @@
+schema: spec-driven
+affected_areas: [infra]
+skip_specs: true
+x-model: claude-haiku-5-5
