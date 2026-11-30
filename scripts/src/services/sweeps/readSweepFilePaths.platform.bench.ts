@@ -9,9 +9,9 @@ import { describe, test } from "vitest";
 // Directories the listing names, while the whole tree is dominated by git's walk of its untracked files
 const IS_CI = Boolean(process.env.CI);
 const IS_ENABLED = false;
-const isBenchable = IS_ENABLED && !IS_CI;
+const IS_BENCHABLE = IS_ENABLED && !IS_CI;
 
-describe.skipIf(!isBenchable)(readSweepFilePaths, () => {
+describe.skipIf(!IS_BENCHABLE)(readSweepFilePaths, () => {
   test("list the tracked and untracked files a pathspec matches", async ({ bench }) => {
     await bench.compare(
       bench("narrow pathspec", () => {

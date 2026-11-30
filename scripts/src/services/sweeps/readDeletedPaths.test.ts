@@ -34,4 +34,14 @@ describe(readDeletedPaths, () => {
       readDeletedPaths([`${GONE_DIRECTORY}/${KEPT_FILENAME}`, `${GONE_DIRECTORY}/${DELETED_FILENAME}`], getRoot()),
     ).toStrictEqual(new Set([`${GONE_DIRECTORY}/${DELETED_FILENAME}`, `${GONE_DIRECTORY}/${KEPT_FILENAME}`]));
   });
+
+  test("names every listed path under a directory that a file has replaced", () => {
+    expect.hasAssertions();
+
+    writeFileSync(join(getRoot(), GONE_DIRECTORY), "");
+
+    expect(readDeletedPaths([`${GONE_DIRECTORY}/${KEPT_FILENAME}`], getRoot())).toStrictEqual(
+      new Set([`${GONE_DIRECTORY}/${KEPT_FILENAME}`]),
+    );
+  });
 });

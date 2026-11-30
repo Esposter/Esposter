@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, posix } from "node:path";
 
 // A listed path is deleted when its directory no longer holds its name, and a directory that is gone deletes every
@@ -10,7 +10,10 @@ export const readDeletedPaths = (paths: readonly string[], root: string): Set<st
   const directoryEntryNamesMap = new Map(
     Array.from(new Set(paths.map((path) => posix.dirname(path))), (directory): [string, Set<string>] => {
       const directoryPath = join(root, directory);
-      return [directory, new Set(existsSync(directoryPath) ? readdirSync(directoryPath) : [])];
+      return [
+        directory,
+        new Set(statSync(directoryPath, { throwIfNoEntry: false })?.isDirectory() ? readdirSync(directoryPath) : []),
+      ];
     }),
   );
   return new Set(

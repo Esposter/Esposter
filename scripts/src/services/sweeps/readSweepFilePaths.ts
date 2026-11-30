@@ -25,12 +25,7 @@ export const readSweepFilePaths = (...pathspecs: string[]): string[] => {
   const vendoredSkillDirectories = readVendoredSkillDirectories();
   const listedPaths = getNonEmptyLines(
     runGit(["ls-files", "--cached", "--others", "--exclude-standard", ...pathspecs]),
-  ).filter(
-    (path) =>
-      !path.includes("node_modules/") &&
-      !path.includes("/.nuxt/") &&
-      !vendoredSkillDirectories.some((directory) => path.startsWith(directory)),
-  );
+  ).filter((path) => !vendoredSkillDirectories.some((directory) => path.startsWith(directory)));
   const deletedPaths = readDeletedPaths(listedPaths, REPOSITORY_ROOT);
   return listedPaths.filter((path) => !deletedPaths.has(path));
 };

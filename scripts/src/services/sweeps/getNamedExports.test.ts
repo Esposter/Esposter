@@ -1,3 +1,4 @@
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { getNamedExports } from "#src/services/sweeps/getNamedExports";
 import { describe, expect, test } from "vitest";
 
@@ -33,6 +34,6 @@ describe(getNamedExports, () => {
   test("reports nothing for a re-export or an indented line", () => {
     expect.hasAssertions();
 
-    expect(getNamedExports(`export * from "./other";\n  export const nested = 1;`)).toStrictEqual([]);
+    expect(getNamedExports(`export * from "${TEST_FILENAME}";\n  export const name = 1;`)).toStrictEqual([]);
   });
 });
