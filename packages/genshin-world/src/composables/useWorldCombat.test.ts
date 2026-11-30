@@ -21,6 +21,7 @@ import { IMPETUOUS_WINDS_STAMINA_CONSUMPTION_MULTIPLIER, REVIVE_HEALTH_SHARE } f
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { SHEER_COLD_DAMAGE_INTERVAL_SECONDS, SHEER_COLD_MAXIMUM } from "#src/services/sheerCold/constants";
+import { getSheerColdDamage } from "#src/services/sheerCold/getSheerColdDamage";
 import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
 import { useWorldPartyStore } from "#src/store/party";
 import { useWorldSessionStore } from "#src/store/session";
@@ -191,11 +192,12 @@ describe(useWorldCombat, () => {
     castKitShield(kitContext, TRAVELER_CHARACTER_ID, { health: SHIELD_HEALTH, secondsRemaining: 10 });
     // A full gauge's one interval, as the gauge steps it: still full, and dealing the interval's damage
     const sheerCold: SheerCold = { damageSeconds: 0, value: SHEER_COLD_MAXIMUM };
-    const damage = stepSheerCold(
+    const intervals = stepSheerCold(
       sheerCold,
-      { antiColdRatio: 0, isHeated: false, isInCold: true, isSnowstorm: false, isSwimming: false, maxHealth },
+      { antiColdRatio: 0, isHeated: false, isInCold: true, isSnowstorm: false, isSwimming: false },
       SHEER_COLD_DAMAGE_INTERVAL_SECONDS,
     );
+    const damage = getSheerColdDamage(intervals, maxHealth);
 
     coldDamageParty(damage);
 

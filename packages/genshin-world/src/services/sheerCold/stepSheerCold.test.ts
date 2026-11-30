@@ -5,14 +5,12 @@ import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
 import { describe, expect, test } from "vitest";
 
 describe(stepSheerCold, () => {
-  const maxHealth = 1000;
   const inCold: SheerColdStep = {
     antiColdRatio: 0,
     isHeated: false,
     isInCold: true,
     isSnowstorm: false,
     isSwimming: false,
-    maxHealth,
   };
   const outOfCold: SheerColdStep = {
     antiColdRatio: 0,
@@ -20,7 +18,6 @@ describe(stepSheerCold, () => {
     isInCold: false,
     isSnowstorm: false,
     isSwimming: false,
-    maxHealth,
   };
   const heated: SheerColdStep = {
     antiColdRatio: 0,
@@ -28,7 +25,6 @@ describe(stepSheerCold, () => {
     isInCold: true,
     isSnowstorm: false,
     isSwimming: false,
-    maxHealth,
   };
 
   test("fill the gauge in the subzero climate", () => {
@@ -103,29 +99,25 @@ describe(stepSheerCold, () => {
     expect(filled.value).toBe(100);
   });
 
-  test("deal its share of damage for each interval it stays full", () => {
+  test("count each interval it stays full", () => {
     expect.hasAssertions();
 
     const sheerCold: SheerCold = { damageSeconds: 0, value: 100 };
-    const damage = stepSheerCold(sheerCold, inCold, 2);
 
-    // Two intervals at 160 HP each: 1% of the 1000 max HP and 150 HP flat
-    expect(damage).toBeCloseTo(320);
+    expect(stepSheerCold(sheerCold, inCold, 2)).toBe(2);
     expect(sheerCold.damageSeconds).toBe(0);
   });
 
-  test("carry a part interval into the next step before dealing damage", () => {
+  test("carry a part interval into the next step before counting it", () => {
     expect.hasAssertions();
 
     const sheerCold: SheerCold = { damageSeconds: 0, value: 100 };
-    const firstDamage = stepSheerCold(sheerCold, inCold, 0.5);
 
-    expect(firstDamage).toBe(0);
-    // One interval at 160 HP: 1% of the 1000 max HP and 150 HP flat
-    expect(stepSheerCold(sheerCold, inCold, 0.5)).toBeCloseTo(160);
+    expect(stepSheerCold(sheerCold, inCold, 0.5)).toBe(0);
+    expect(stepSheerCold(sheerCold, inCold, 0.5)).toBe(1);
   });
 
-  test("deal no damage while the gauge is not full", () => {
+  test("count no interval while the gauge is not full", () => {
     expect.hasAssertions();
 
     const sheerCold: SheerCold = { damageSeconds: 0, value: 0 };
