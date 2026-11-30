@@ -97,18 +97,9 @@ export const useSurveyListEditor = <T extends object>(modelValue: Ref<T[]>, opti
     if (event.altKey) event.stopPropagation();
 
     const ids = rows.value.map((row) => row.id);
-    const { target } = event;
-    await reorderByKey(
-      event,
-      ids,
-      id,
-      (keyedOrder) => {
-        moveItem(id, keyedOrder.indexOf(id));
-      },
-      () => {
-        if (target instanceof HTMLElement) target.focus();
-      },
-    );
+    await reorderByKey(event, ids, id, (keyedOrder) => {
+      moveItem(id, keyedOrder.indexOf(id));
+    });
   };
 
   return { addFromText, addItems, addText, announcement, errors, moveItem, onRowKeydown, removeItem, rows, updateItem };

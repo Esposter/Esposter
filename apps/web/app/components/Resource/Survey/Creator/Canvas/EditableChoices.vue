@@ -70,10 +70,7 @@ const onChoiceKeydown = async (event: KeyboardEvent, index: number) => {
   const choice = currentChoices.at(index);
   if (choice === undefined) return;
 
-  const { target } = event;
-  await reorderByKey(event, currentChoices, choice, writeChoices, () => {
-    if (target instanceof HTMLElement) target.focus();
-  });
+  await reorderByKey(event, currentChoices, choice, writeChoices);
 };
 </script>
 

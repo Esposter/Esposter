@@ -22,22 +22,26 @@ export const useReorder = () => {
     } else announcement.value = message;
   };
   // A key's move of one value within its group: the new order goes to onReorder and is read out, and focus goes back to
-  // The value once it is drawn in its new place, since a moved element loses focus on the way. Undefined when no key
-  // Moved it
+  // The value once it is drawn in its new place, since a moved element loses focus on the way. The focus returns to the
+  // Event's target unless focusValue names another place. Undefined when no key moved it
   const reorderByKey = <T>(
     event: KeyboardEvent,
     values: T[],
     value: T,
     onReorder: (keyedOrder: T[]) => void,
-    focusValue: () => void,
+    focusValue?: () => void,
   ) => {
     const keyedOrder = getKeyedOrder(event, values, values.indexOf(value));
     if (!keyedOrder) return undefined;
 
+    const { target } = event;
     event.preventDefault();
     onReorder(keyedOrder);
     announce(keyedOrder, value);
-    return nextTick(focusValue);
+    return nextTick(() => {
+      if (focusValue) focusValue();
+      else if (target instanceof HTMLElement) target.focus();
+    });
   };
   return { announcement, reorderByKey };
 };

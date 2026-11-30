@@ -16,10 +16,7 @@ export const useDataTableReorder = <T extends { id: string }>(
     if (!checkIsReorderActive() || !(event.target instanceof HTMLElement)) return;
     const id = event.target.closest<HTMLElement>("[data-reorder-id]")?.dataset.reorderId;
     if (id === undefined) return;
-    const focusedElement = event.target;
-    await reorderByKey(event, pageIds.value, id, onReorder, () => {
-      focusedElement.focus();
-    });
+    await reorderByKey(event, pageIds.value, id, onReorder);
   };
   return { announcement, onReorderKeydown, reorderProps };
 };
