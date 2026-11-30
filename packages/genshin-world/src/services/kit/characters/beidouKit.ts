@@ -1,7 +1,6 @@
 import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitStrike } from "#src/models/kit/KitStrike";
@@ -10,6 +9,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { checkIsTargeStanding } from "#src/services/kit/characters/beidou/checkIsTargeStanding";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -26,6 +26,7 @@ const DISCHARGE_INTERVAL_SECONDS = 1;
 // Enemies within reach of it the cut for the frames its record holds
 // https://genshin-impact.fandom.com/wiki/Bane_of_Evil
 const BANE_OF_EVIL_CONSTELLATION = 6;
+export const BANE_OF_EVIL_STATUS_ID = "beidou-bane-of-evil";
 // Stunning Revenge, from Constellation 4: a hit Beidou takes while she is on the field gives her normal attacks an
 // Extra Electro hit of 20% of her ATK after each hit they land, for 10 seconds. gcsim v2.47.2 (MIT) beidou/cons.go
 // Gives the status, its 10 seconds and the 20%, and its hit one per attack, and the table's 30 poise and 1U of Electro
@@ -35,14 +36,6 @@ const CONSTELLATION_4_STATUS_ID = "beidou-constellation-4";
 const CONSTELLATION_4_SECONDS = 10;
 const CONSTELLATION_4_DAMAGE_MULTIPLIER = 0.2;
 const CONSTELLATION_4_POISE_DAMAGE = 30;
-
-// Whether an effect is the Thunderbeast's Targe of a character's, still standing: the Targe is her summon that follows
-// The body on the field
-const checkIsTargeStanding = (effect: KitEffect, characterId: number): boolean =>
-  effect.kind === "summon" &&
-  effect.isFollowing === true &&
-  effect.combatant.characterId === characterId &&
-  effect.secondsRemaining >= 0;
 
 export const BEIDOU_CHARACTER_ID = 10_000_024;
 
@@ -68,7 +61,7 @@ export const createBeidouKitBehaviour = ({
   const tidecallerHitmarkSeconds = takeOne(kit.elementalSkill.hits).hitmarkSeconds;
   const baneOfEvilStatus: EnemyStatus = {
     damageTakenBonus: 0,
-    id: "beidou-bane-of-evil",
+    id: BANE_OF_EVIL_STATUS_ID,
     resistanceReduction: { [Element.Electro]: 0.15 },
     secondsRemaining: readSeconds("baneOfEvil"),
   };

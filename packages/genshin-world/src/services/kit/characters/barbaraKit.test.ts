@@ -14,6 +14,7 @@ import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { MELODY_LOOP_TICK_INTERVAL_SECONDS } from "#src/services/kit/characters/barbara/constants";
 import { BARBARA_CHARACTER_ID, createBarbaraKitBehaviour } from "#src/services/kit/characters/barbaraKit";
 import { JEAN_CHARACTER_ID } from "#src/services/kit/characters/jeanKit";
 import { createKitTestContext, stepKitSecondsSendingExpiries } from "#src/services/kit/createKitTestContext.test";
@@ -33,7 +34,8 @@ const BARBARA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, BARBARA_CHA
 // The Melody Loop among the team's effects, found by the interval it ticks on
 const findMelodyLoop = (kitEffectState: KitEffectState): KitField | undefined =>
   kitEffectState.effects.find(
-    (effect): effect is KitField => effect.kind === "field" && effect.tickIntervalSeconds === 5,
+    (effect): effect is KitField =>
+      effect.kind === "field" && effect.tickIntervalSeconds === MELODY_LOOP_TICK_INTERVAL_SECONDS,
   );
 
 // Barbara casting Let the Show Begin♪ as the combatant, the context and the effects it leaves

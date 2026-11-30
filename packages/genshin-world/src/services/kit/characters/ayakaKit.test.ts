@@ -187,7 +187,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation takes effect at its constellation phase", () => {
     expect.hasAssertions();
-    const combatant: Combatant = { ...createAyakaCombatant(6) };
+    const combatant: Combatant = createAyakaCombatant(6);
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState, random: () => 1 });
     expect(readStrikeDamageBonus(combatant, kitEffectState, AttackTag.ChargedAttack, chargedHit)).toBe(2.98);
@@ -214,7 +214,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation does not take effect below its constellation phase", () => {
     expect.hasAssertions();
-    const combatant: Combatant = { ...createAyakaCombatant(5) };
+    const combatant: Combatant = createAyakaCombatant(5);
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState, random: () => 1 });
 
@@ -229,7 +229,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation's DEF cut takes effect at its constellation phase", () => {
     expect.hasAssertions();
-    const combatant: Combatant = { ...createAyakaCombatant(4) };
+    const combatant: Combatant = createAyakaCombatant(4);
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [] } });
     AYAKA_KIT.elementalBurst.onStart?.(context);
     const strikes = stepKitTestEffects(7, context);
@@ -241,7 +241,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation's DEF cut does not take effect below its constellation phase", () => {
     expect.hasAssertions();
-    const combatant: Combatant = { ...createAyakaCombatant(3) };
+    const combatant: Combatant = createAyakaCombatant(3);
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [] } });
     AYAKA_KIT.elementalBurst.onStart?.(context);
     const strikes = stepKitTestEffects(7, context);
@@ -253,7 +253,7 @@ describe(createAyakaKitBehaviour, () => {
 
   test("a constellation's DEF cut does not take effect on a hit that deals no damage", () => {
     expect.hasAssertions();
-    const combatant: Combatant = { ...createAyakaCombatant(4) };
+    const combatant: Combatant = createAyakaCombatant(4);
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [] } });
     AYAKA_KIT.elementalBurst.onStart?.(context);
     const strikes = stepKitTestEffects(7, context);

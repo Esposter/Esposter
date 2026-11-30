@@ -1,16 +1,18 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitContext } from "#src/models/kit/KitContext";
-import type { KitEffect } from "#src/models/kit/KitEffect";
-import type { KitField } from "#src/models/kit/KitField";
 import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
-import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsMelodyLoopLive } from "#src/services/kit/characters/barbara/checkIsMelodyLoopLive";
+import {
+  MELODY_LOOP_TICK_INTERVAL_SECONDS,
+  VITALITY_BURST_CONSTELLATION,
+  VITALITY_BURST_COOLDOWN_MULTIPLIER,
+} from "#src/services/kit/characters/barbara/constants";
+import { createMelodyLoopTick } from "#src/services/kit/characters/barbara/createMelodyLoopTick";
+import { findLiveMelodyLoop } from "#src/services/kit/characters/barbara/findLiveMelodyLoop";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
-import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
@@ -22,10 +24,6 @@ import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 
-// The Melody Loop's regeneration on the character on the field as it starts and every 5 seconds after, the four heals
-// The wiki's Let the Show Begin♪ notes give, as gcsim v2.47.2 (MIT) barbara/skill.go ticks it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/barbara/skill.go
-const MELODY_LOOP_TICK_INTERVAL_SECONDS = 5;
 // Encore, from Ascension 4, lengthens the Melody Loop a second for each particle the character on the field collects,
 // Up to five seconds, as gcsim v2.47.2 (MIT) barbara/asc.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/barbara/asc.go
@@ -33,13 +31,6 @@ const ASCENSION_4 = 4;
 const ENCORE_MAX_EXTENSION_SECONDS = 5;
 const ENCORE_SECONDS_PER_PARTICLE = 1;
 const ENCORE_STATUS_ID = "barbara-encore";
-// Vitality Burst, from two constellations, cuts the skill's cooldown by 15% and gives a 15% Hydro DMG Bonus for the
-// Melody Loop's duration, as the wiki's constellation page gives it, to each party member but Barbara, as the bonus of
-// Gcsim v2.47.2 (MIT) barbara/cons.go does
-// https://genshin-impact.fandom.com/wiki/Vitality_Burst
-const VITALITY_BURST_CONSTELLATION = 2;
-const VITALITY_BURST_COOLDOWN_MULTIPLIER = 0.85;
-const VITALITY_BURST_HYDRO_DAMAGE_BONUS = 0.15;
 // Dedicating Everything to You, from six constellations: a fallen member of the team, while Barbara is in the party but
 // Not on the field, is revived to all of its HP, once every fifteen minutes, as the wiki's constellation page gives it
 const DEDICATING_EVERYTHING_TO_YOU_CONSTELLATION = 6;
@@ -59,37 +50,6 @@ const GLEEFUL_SONGS_STATUS_ID = "barbara-gleeful-songs";
 const ATTENTIVENESS_CONSTELLATION = 4;
 const ATTENTIVENESS_ENERGY = 1;
 const ATTENTIVENESS_MAX_ENERGY = 5;
-
-// The Melody Loop the striker cast that stands on the team: a field it cast that ticks on the loop's interval, which
-// Its burst's single heal does not
-const findLiveMelodyLoop = (striker: Combatant, effects: readonly KitEffect[]): KitField | undefined =>
-  effects.find(
-    (effect): effect is KitField =>
-      effect.kind === "field" &&
-      effect.characterId === striker.characterId &&
-      effect.tickIntervalSeconds === MELODY_LOOP_TICK_INTERVAL_SECONDS &&
-      effect.secondsRemaining > 0,
-  );
-const checkIsMelodyLoopLive = (striker: Combatant, effects: readonly KitEffect[]): boolean =>
-  findLiveMelodyLoop(striker, effects) !== undefined;
-
-// The Melody Loop's tick, written for Barbara as she cast it, with its heal in HP. Each heals the character on the
-// Field by the regeneration, and the first gives every other member of the team Vitality Burst's Hydro DMG Bonus from
-// Two constellations, for the loop's seconds
-const createMelodyLoopTick =
-  (owner: Combatant, regenerationHeal: number, loopSeconds: number) =>
-  (context: KitContext, tickIndex: number): void => {
-    const { activeCombatant, kitEffectState, party } = context;
-    changeKitMemberHealth(context, owner, activeCombatant.characterId, regenerationHeal);
-    if (tickIndex > 0 || owner.constellationCount < VITALITY_BURST_CONSTELLATION) return;
-    for (const characterId of getDeployedCharacterIds(party))
-      if (characterId !== owner.characterId)
-        buffKitMember(kitEffectState, characterId, {
-          amount: VITALITY_BURST_HYDRO_DAMAGE_BONUS,
-          attribute: Attribute.HydroDamageBonus,
-          secondsRemaining: loopSeconds,
-        });
-  };
 
 export const BARBARA_CHARACTER_ID = 10_000_014;
 

@@ -1,21 +1,24 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitBody } from "#src/models/kit/KitBody";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { castMichiyukuHagetsu } from "#src/services/kit/characters/ayato/castMichiyukuHagetsu";
+import { ASCENSION_4, MICHIYUKU_HAGETSU_ID, NAMISEN_STATUS_ID } from "#src/services/kit/characters/ayato/constants";
+import { countNamisenStacks } from "#src/services/kit/characters/ayato/countNamisenStacks";
+import { getNamisenStacksMax } from "#src/services/kit/characters/ayato/getNamisenStacksMax";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
+import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
+import { endKitStatus } from "#src/services/kit/effects/endKitStatus";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
-import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
-import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";
 
 // Soukai Kanka lasts six seconds from the cast, and a second cast restarts it, as gcsim (MIT) ayato/skill.go gives it
@@ -30,51 +33,15 @@ const CONSTELLATION_6_HIT_MULTIPLIER = 4.5;
 // Them
 const ASCENSION_1 = 1;
 const ASCENSION_1_CAST_STACKS = 2;
-const NAMISEN_STACKS_MAX = 4;
 const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_DAMAGE_BONUS = 0.4;
 const CONSTELLATION_1_HEALTH_SHARE = 0.5;
-const CONSTELLATION_2 = 2;
-const CONSTELLATION_2_NAMISEN_STACKS_MAX = 5;
 const CONSTELLATION_6 = 6;
 // A stack or a mark a kit holds until the swap ends it, as gcsim's Namisen stacks last while he stays on the field
 const HELD_UNTIL_SWAP_SECONDS = Number.POSITIVE_INFINITY;
-const NAMISEN_STATUS_ID = "ayato-namisen";
-// Kamisato Art: Michiyuku Hagetsu, from Ascension 4, gives Ayato 2 Energy each second he is off the field while his
-// Energy is under 40, as gcsim v2.47.2 (MIT) ayato/asc.go gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayato/asc.go
-const ASCENSION_4 = 4;
-const MICHIYUKU_HAGETSU_ENERGY = 2;
-const MICHIYUKU_HAGETSU_ENERGY_CEILING = 40;
-const MICHIYUKU_HAGETSU_ID = "ayato-michiyuku-hagetsu";
 const CONSTELLATION_6_STATUS_ID = "ayato-constellation-6";
 
-// The Namisen stacks a character carries, and the most it can
-const countNamisenStacks = (effects: readonly KitEffect[], characterId: number): number =>
-  findKitStatus(effects, characterId, NAMISEN_STATUS_ID)?.stacks ?? 0;
-const getNamisenStacksMax = (combatant: Combatant): number =>
-  combatant.constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_NAMISEN_STACKS_MAX : NAMISEN_STACKS_MAX;
-
 export const AYATO_CHARACTER_ID = 10_000_066;
-
-// Michiyuku Hagetsu's field follows the whole world, as the energy is given to Ayato wherever he stands off the field
-const castMichiyukuHagetsu = (kitEffectState: KitEffectState, combatant: Combatant): void => {
-  castKitField(
-    kitEffectState,
-    combatant.characterId,
-    { x: 0, z: 0 },
-    {
-      id: MICHIYUKU_HAGETSU_ID,
-      nextTickSeconds: 1,
-      onTick: ({ party }) => {
-        if (getPartyMember(party, combatant.characterId).energy < MICHIYUKU_HAGETSU_ENERGY_CEILING)
-          gainPartyMemberEnergy(party, combatant, MICHIYUKU_HAGETSU_ENERGY);
-      },
-      secondsRemaining: Number.POSITIVE_INFINITY,
-      tickIntervalSeconds: 1,
-    },
-  );
-};
 
 // Ayato's behaviour: Kamisato Art: Kyouka enters Soukai Kanka, whose three Shunsuiken strikes take the Namisen stacks,
 // And Kamisato Art: Suiyuu casts its garden, which follows the body and rains its blades on its ticks. Ascension 1,
@@ -131,9 +98,8 @@ export const createAyatoKitBehaviour = ({
           secondsRemaining: HELD_UNTIL_SWAP_SECONDS,
           stacks: stacks + 1,
         });
-      const constellation6 = findKitStatus(effectState.effects, characterId, CONSTELLATION_6_STATUS_ID);
-      if (!constellation6) return;
-      constellation6.secondsRemaining = 0;
+      if (!checkIsKitStatusActive(effectState.effects, characterId, CONSTELLATION_6_STATUS_ID)) return;
+      endKitStatus(effectState, characterId, CONSTELLATION_6_STATUS_ID);
       castKitSummon(effectState, body, combatant, constellation6Hits, { attackTag: AttackTag.NormalAttack });
     },
     talentMultiplier,

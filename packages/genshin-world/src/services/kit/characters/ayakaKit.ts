@@ -1,13 +1,18 @@
-import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
-import type { KitEffect } from "#src/models/kit/KitEffect";
-import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
+import { checkIsUsurahiButouOn } from "#src/services/kit/characters/ayaka/checkIsUsurahiButouOn";
+import {
+  CONSTELLATION_6,
+  USURAHI_BUTOU_CLEAR_SECONDS,
+  USURAHI_BUTOU_DAMAGE_BONUS,
+  USURAHI_BUTOU_RECHARGE_SECONDS,
+  USURAHI_BUTOU_STATUS_ID,
+} from "#src/services/kit/characters/ayaka/constants";
+import { withFrostflakeDefenceReduction } from "#src/services/kit/characters/ayaka/withFrostflakeDefenceReduction";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -39,48 +44,14 @@ const ASCENSION_1 = 1;
 const AMATSUMI_KUNITSUMI_SANCTIFICATION_DAMAGE_BONUS = 0.3;
 const AMATSUMI_KUNITSUMI_SANCTIFICATION_SECONDS = 6;
 const AMATSUMI_KUNITSUMI_SANCTIFICATION_STATUS_ID = "ayaka-amatsumi-kunitsumi-sanctification";
-// Constellation 4, from gcsim v2.47.2 (MIT) ayaka/cons.go: an opponent Kamisato Art: Soumetsu's storms damage has its
-// DEF reduced by 30% for 6 seconds, which the defence multiplier reads as an enemy status
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayaka/cons.go
-const CONSTELLATION_4 = 4;
-const CONSTELLATION_4_DEFENCE_REDUCTION = 0.3;
-const CONSTELLATION_4_SECONDS = 6;
-const CONSTELLATION_4_STATUS_ID = "ayaka-frostflake-defence-reduction";
-// Constellation 6, Dance of Suigetsu, from gcsim v2.47.2 (MIT) ayaka/cons.go: the first Charged Attack hit on an enemy
-// Clears usurahi Butou's 298% DMG bonus 0.5 seconds on, and it returns 10 seconds after that clear
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayaka/cons.go
-const CONSTELLATION_6 = 6;
-const USURAHI_BUTOU_DAMAGE_BONUS = 2.98;
-const USURAHI_BUTOU_CLEAR_SECONDS = 0.5;
-const USURAHI_BUTOU_RECHARGE_SECONDS = 10;
-const USURAHI_BUTOU_STATUS_ID = "ayaka-usurahi-butou-recharge";
-
 export const AYAKA_CHARACTER_ID = 10_000_002;
 
 // Kamisato Ayaka's behaviour: Kamisato Art: Soumetsu casts its storm, a summon standing where she cast it and priced by
 // Her, and from two constellations Blizzard Blade Seki no To's two smaller storms beside it, and Kamisato Art: Senho
 // Infuses her attacks with Cryo as she sprints. Constellation 1 cuts Hyouka's running cooldown on her normal and
 // Charged hits. Senho's Cryo application and movement, and A4's effect, are not built. Constellations 4 and 6 are
-// Built: 4's DEF reduction is an enemy status on the storm hits, and 6's charged attack bonus runs on its own clear and
-// Recharge Constellation 4's DEF cut, on each storm hit that deals an enemy damage, is applied once that damage lands,
-// As gcsim's callback does
-const getFrostflakeDefenceReduction = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
-  constellationCount >= CONSTELLATION_4
-    ? {
-        damageTakenBonus: 0,
-        defenseReduction: CONSTELLATION_4_DEFENCE_REDUCTION,
-        id: CONSTELLATION_4_STATUS_ID,
-        secondsRemaining: CONSTELLATION_4_SECONDS,
-      }
-    : undefined;
-const withFrostflakeDefenceReduction = (hits: KitHit[]): KitHit[] =>
-  hits.map((hit) => ({ ...hit, enemyStatusAfterDamage: getFrostflakeDefenceReduction }));
-// Usurahi Butou stays on until a Charged Attack's first hit starts its status, and through the 0.5 seconds the status's
-// Clear takes, so the status's time left above the recharge is when the bonus still applies
-const checkIsUsurahiButouOn = (effects: readonly KitEffect[], characterId: number): boolean => {
-  const status = findKitStatus(effects, characterId, USURAHI_BUTOU_STATUS_ID);
-  return !status || status.secondsRemaining > USURAHI_BUTOU_RECHARGE_SECONDS;
-};
+// Built: 4's DEF reduction is an enemy status on the storm hits, and 6's charged attack bonus runs on its own clear
+// And recharge.
 // Constellation 1's roll on a hit of her normal or charged attack, read as the hit strikes an enemy
 const snowsweptSakuraHit: KitHitBehaviour = {
   onStrike: ({ kitEffectState, party, random }, { combatant }) => {

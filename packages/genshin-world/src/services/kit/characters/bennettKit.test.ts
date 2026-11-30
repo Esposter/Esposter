@@ -10,7 +10,12 @@ import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
-import { BENNETT_CHARACTER_ID } from "#src/services/kit/characters/bennettKit";
+import {
+  BENNETT_CHARACTER_ID,
+  BENNETT_FIELD_RADIUS,
+  BENNETT_FIELD_TICK_INTERVAL_SECONDS,
+  createBennettKitBehaviour,
+} from "#src/services/kit/characters/bennettKit";
 import { MONA_CHARACTER_ID } from "#src/services/kit/characters/monaKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitState } from "#src/services/kit/createKitState";
@@ -34,11 +39,12 @@ const createFantasticVoyageField = (centre: GroundPoint): KitEffect => ({
   kind: "field",
   nextTickSeconds: 1,
   onTick: () => {},
-  radius: 6,
+  radius: BENNETT_FIELD_RADIUS,
   secondsRemaining: 10,
   tickIndex: 0,
-  tickIntervalSeconds: 1,
+  tickIntervalSeconds: BENNETT_FIELD_TICK_INTERVAL_SECONDS,
 });
+// The effects Bennett's field leaves on the team at its first tick, for the character on it at the health share given
 const readFirstFieldTick = (
   combatant: Combatant,
   fieldCharacterId: number,
@@ -59,7 +65,7 @@ const readFirstFieldTick = (
   return kitEffectState.effects.filter(({ kind }) => kind !== "field");
 };
 
-describe("bennett kit", () => {
+describe(createBennettKitBehaviour, () => {
   const MAX_HEALTH = 10_000;
   const BASE_ATTACK = 200;
   const createBennettCombatant = (): Combatant => ({
@@ -115,8 +121,8 @@ describe("bennett kit", () => {
   };
 
   const NO_EFFECT_STATE = { ascension: 0, body: { x: 0, z: 0 }, effects: [] };
-
-  // The effects Bennett's field leaves on the team at its first tick, for the character on it at the health share given
+  const body = { x: 0, z: 0 };
+  const field = createFantasticVoyageField(body);
 
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
     expect.hasAssertions();
@@ -274,8 +280,6 @@ describe("bennett kit", () => {
 
   test("at Ascension 4 outside Fantastic Voyage's field, only Rekindle's cut applies to a passion overload", () => {
     expect.hasAssertions();
-    const body = { x: 0, z: 0 };
-    const field = createFantasticVoyageField(body);
 
     expect(
       releaseSkill(0.1, { ascension: 4, body: { x: 50, z: 0 }, effects: [field] }).partyMember.skillCooldownSeconds,
@@ -284,8 +288,6 @@ describe("bennett kit", () => {
 
   test("under its own field at Ascension 4, the Level 2 hold plays without the launch, in 175 frames, and otherwise in 343", () => {
     expect.hasAssertions();
-    const body = { x: 0, z: 0 };
-    const field = createFantasticVoyageField(body);
 
     expect(releaseSkill(1.2, { ascension: 4, body, effects: [field] }).action?.seconds).toBeCloseTo(175 / 60, 5);
     expect(releaseSkill(1.2, { ascension: 3, body, effects: [field] }).action?.seconds).toBeCloseTo(343 / 60, 5);
@@ -313,8 +315,6 @@ describe("bennett kit", () => {
 
   test("the Ascension 4 passive, Fearnaught, takes effect at its ascension phase", () => {
     expect.hasAssertions();
-    const body = { x: 0, z: 0 };
-    const field = createFantasticVoyageField(body);
 
     expect(releaseSkill(0.1, { ascension: 4, body, effects: [field] }).partyMember.skillCooldownSeconds).toBeCloseTo(
       2,
@@ -324,8 +324,6 @@ describe("bennett kit", () => {
 
   test("the Ascension 4 passive, Fearnaught, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
-    const body = { x: 0, z: 0 };
-    const field = createFantasticVoyageField(body);
 
     expect(releaseSkill(0.1, { ascension: 3, body, effects: [field] }).partyMember.skillCooldownSeconds).toBeCloseTo(
       4,

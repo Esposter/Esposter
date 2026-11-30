@@ -187,6 +187,19 @@ describe(createAyatoKitBehaviour, () => {
     ]);
   });
 
+  test("constellation 6 sets its extra pair off once, on the first enemy struck, however many a step strikes", () => {
+    expect.hasAssertions();
+    const combatant = createAyatoCombatant(0, 6);
+    const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
+    const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
+    const context = createKitTestContext(combatant, { kitEffectState });
+    const strike = { body: kitBody, combatant, hit: shunsuikenHit };
+    shunsuikenHit.onStrike?.(context, strike, createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""));
+    shunsuikenHit.onStrike?.(context, strike, createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""));
+
+    expect(kitEffectState.effects.filter((effect) => effect.kind === "summon")).toHaveLength(1);
+  });
+
   test("suiyuu's field follows the body and strikes from its first tick at 101 frames, every 30 frames", () => {
     expect.hasAssertions();
     const kitEffectState = castAction(AYATO_KIT.elementalBurst);
@@ -213,11 +226,7 @@ describe(createAyatoKitBehaviour, () => {
       { body: kitBody, combatant, hit: shunsuikenHit },
       createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
     );
-    AYATO_KIT.onKitEvent?.(
-      { characterId: KUKI_CHARACTER_ID, kind: KitEventKind.CharacterSwapped, previousCharacterId: AYATO_CHARACTER_ID },
-      context,
-      combatant,
-    );
+    leaveField(context, combatant);
 
     expect(kitEffectState.effects.find((effect) => effect.kind === "status")?.secondsRemaining).toBe(0);
   });

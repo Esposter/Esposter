@@ -13,7 +13,11 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { BEIDOU_CHARACTER_ID, createBeidouKitBehaviour } from "#src/services/kit/characters/beidouKit";
+import {
+  BANE_OF_EVIL_STATUS_ID,
+  BEIDOU_CHARACTER_ID,
+  createBeidouKitBehaviour,
+} from "#src/services/kit/characters/beidouKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
@@ -187,7 +191,7 @@ describe(createBeidouKitBehaviour, () => {
           movedBody,
           {
             damageTakenBonus: 0,
-            id: "beidou-bane-of-evil",
+            id: BANE_OF_EVIL_STATUS_ID,
             resistanceReduction: { [Element.Electro]: 0.15 },
             secondsRemaining: 1.5,
           },
@@ -226,8 +230,7 @@ describe(createBeidouKitBehaviour, () => {
   test("constellation 4 adds no extra hit before she takes damage", () => {
     expect.hasAssertions();
     const combatant = createBeidouCombatant(4);
-    const { kitEffectState } = createKitTestContext(combatant);
-    expect(getStunningRevengeHit(combatant, combatant, kitEffectState)).toBeUndefined();
+    expect(getStunningRevengeHit(combatant, combatant, createKitTestContext(combatant).kitEffectState)).toBeUndefined();
   });
 
   test("constellation 4 takes no damage off the field, when another member is the one on it", () => {
