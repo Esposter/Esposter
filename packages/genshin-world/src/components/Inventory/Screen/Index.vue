@@ -18,6 +18,7 @@ import type { Wallet } from "#src/models/inventory/Wallet";
 import type { InventoryCell, InventoryWeaponDetails } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
+import { useInventoryDestroy } from "#src/composables/useInventoryDestroy";
 import { Currency } from "#src/models/inventory/Currency";
 import { equipGadget } from "#src/services/gadget/equipGadget";
 import { checkIsInventoryItemAmountable } from "#src/services/inventory/checkIsInventoryItemAmountable";
@@ -28,11 +29,6 @@ import { EQUIPMENT_CATEGORIES, INVENTORY_CURRENCIES, PRECIOUS_CURRENCIES } from 
 import { countCategoryPieces } from "#src/services/inventory/countCategoryPieces";
 import { CurrencyGameTextKeyMap } from "#src/services/inventory/CurrencyGameTextKeyMap";
 import { CurrencyRarityMap } from "#src/services/inventory/CurrencyRarityMap";
-import { destroyInventoryItems } from "#src/services/inventory/destroyInventoryItems";
-import { DestroyQuickSelectGameTextKeyMap } from "#src/services/inventory/DestroyQuickSelectGameTextKeyMap";
-import { getDestroyReturns } from "#src/services/inventory/getDestroyReturns";
-import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
-import { getWalletCurrency } from "#src/services/inventory/getWalletCurrency";
 import { InventorySortGameTextKeyMap } from "#src/services/inventory/InventorySortGameTextKeyMap";
 import { ItemCategoryGameTextKeyMap } from "#src/services/inventory/ItemCategoryGameTextKeyMap";
 import { toggleInventoryArtifactLock } from "#src/services/inventory/toggleInventoryArtifactLock";
@@ -107,8 +103,6 @@ const emit = defineEmits<{
 }>();
 const category = ref(initialCategory);
 const selectedId = ref(initialSelectedId);
-const isDestroying = ref(false);
-const isConfirming = ref(false);
 // The entries ticked for a destroy, by id, across the bag's tabs until the mode is left
 const chosenIds = ref<string[]>([]);
 // The gadgets the game lets the player equip to the quick-use slot, by their item ids
@@ -197,34 +191,6 @@ const cells = computed((): InventoryCell[] => {
   }));
   return [...currencyCells, ...itemCells];
 });
-// The destroy mode's counts and names: the chosen entries across the bag, and the bag's entries it may destroy
-const destroyableCount = computed(() => inventory.items.filter((item) => checkIsInventoryItemDestroyable(item)).length);
-const destroySelectedLabel = computed(() =>
-  fillGameTextValues(gameText[GameTextKey.InventoryDestroySelected], chosenIds.value.length, destroyableCount.value),
-);
-const chosenItems = computed(() => inventory.items.filter(({ id }) => chosenIds.value.includes(String(id))));
-const chosenNames = computed(() => chosenItems.value.map(({ definition: { name } }) => name));
-// The materials the chosen entries return, each named as the game names it, with its count, summed by material
-const recoveredNames = computed(() =>
-  getDestroyReturns(chosenItems.value).map(({ count, id }) => {
-    const currency = getWalletCurrency(id);
-    const name =
-      currency === undefined
-        ? getItemDefinition(id, names, materialDataMap).name
-        : gameText[CurrencyGameTextKeyMap[currency]];
-    return `${name} x${count}`;
-  }),
-);
-const quickSelects = computed(() =>
-  (DestroyQuickSelectGameTextKeyMap[category.value] ?? []).map(({ gameTextKey, rarity }) => ({
-    label: gameText[gameTextKey],
-    rarity,
-  })),
-);
-const toggleDestroy = () => {
-  isDestroying.value = !isDestroying.value;
-  chosenIds.value = [];
-};
 // The bag with the gadget of the entry equipped to the quick-use slot, where the game lets it be equipped
 const quickUse = (id: string) => {
   const item = inventory.items.find((entry) => String(entry.id) === id);
@@ -233,28 +199,30 @@ const quickUse = (id: string) => {
 };
 // The bag with the artifact of the entry locked or unlocked, which keeps it out of fodder
 const toggleLock = (id: string) => emit("update:inventory", toggleInventoryArtifactLock(inventory, Number(id)));
-const chooseCell = (id: string) => {
-  chosenIds.value = chosenIds.value.includes(id)
-    ? chosenIds.value.filter((chosenId) => chosenId !== id)
-    : [...chosenIds.value, id];
-};
-// Chooses every entry of the rarity the bag may destroy on the open tab, and keeps what is already chosen
-const quickSelect = (rarity: number) => {
-  const rarityIds = cells.value.filter((cell) => cell.isDestroyable && cell.rarity === rarity).map(({ id }) => id);
-  chosenIds.value = [...new Set([...chosenIds.value, ...rarityIds])];
-};
-// The destruction the chosen entries make, undefined where the bag cannot take what they return whole
-// The dialog holds its OK off then, under the game's bag-full line
-const destruction = computed(() =>
-  destroyInventoryItems(inventory, wallet, chosenIds.value.map(Number), names, materialDataMap, itemRooms),
-);
-const confirmDestroy = () => {
-  if (!destruction.value) return;
-  emit("destroy", destruction.value);
-  isConfirming.value = false;
-  isDestroying.value = false;
-  chosenIds.value = [];
-};
+const {
+  chooseCell,
+  chosenNames,
+  confirmDestroy,
+  destroySelectedLabel,
+  destruction,
+  isConfirming,
+  isDestroying,
+  quickSelect,
+  quickSelects,
+  recoveredNames,
+  toggleDestroy,
+} = useInventoryDestroy({
+  category,
+  cells,
+  chosenIds,
+  gameText: () => gameText,
+  inventory: () => inventory,
+  itemRooms: () => itemRooms,
+  materialDataMap: () => materialDataMap,
+  names: () => names,
+  onDestroy: (inventoryDestruction) => emit("destroy", inventoryDestruction),
+  wallet: () => wallet,
+});
 const currencies = computed(() =>
   INVENTORY_CURRENCIES.map((currency) => ({
     id: currency,
@@ -283,10 +251,9 @@ const currencies = computed(() =>
       :destroy-cannot-label="gameText[GameTextKey.InventoryDestroyCannot]"
       :destroy-confirm-button-label="gameText[GameTextKey.InventoryDestroyConfirmButton]"
       :destroy-confirm-list-label="gameText[GameTextKey.InventoryDestroyConfirmList]"
-      :destroy-full-label="gameText[GameTextKey.BagFull]"
-      :is-destroy-full="chosenIds.length > 0 && destruction === undefined"
       :destroy-confirm-title="gameText[GameTextKey.InventoryDestroyConfirmTitle]"
       :destroy-confirm-warning-label="gameText[GameTextKey.InventoryDestroyConfirmWarning]"
+      :destroy-full-label="gameText[GameTextKey.BagFull]"
       :destroy-label="gameText[GameTextKey.InventoryDestroy]"
       :destroy-names="chosenNames"
       :destroy-recovered-label="gameText[GameTextKey.InventoryDestroyRecovered]"
@@ -295,6 +262,7 @@ const currencies = computed(() =>
       :destroy-tip-label="gameText[GameTextKey.InventoryDestroyTip]"
       :details-label="gameText[GameTextKey.BagDetails]"
       :is-confirming
+      :is-destroy-full="chosenIds.length > 0 && destruction === undefined"
       :is-destroying
       :is-sortable="EQUIPMENT_CATEGORIES.includes(category)"
       :lock-label="gameText[GameTextKey.ArtifactActionLock]"
