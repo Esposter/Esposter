@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import ResourceSurveyCreatorCanvasEditableText from "#src/components/Resource/Survey/Creator/Canvas/EditableText.vue";
+import ResourceSurveyCreatorCanvasEditableText from "#src/components/Resource/Survey/Creator/Canvas/Editable/Text.vue";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe, expect, test } from "vitest";
 
