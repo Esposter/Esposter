@@ -22,7 +22,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The entries drawn dimmed, by their id
   dimmedEntryIds?: ReadonlySet<number> | undefined;
-  // The game's words in the reader's language
   gameText: GameText;
   // The defeats of each Living Being the Archive counts, by its entry's id
   killsMap: ArchiveKills;

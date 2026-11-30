@@ -7,7 +7,6 @@ import { GameButton, GameButtonKind } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The domain's level, with the state the player finds it in at their rank and today
   level: DomainLevelRow;

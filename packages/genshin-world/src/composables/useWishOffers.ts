@@ -16,7 +16,6 @@ import { computed } from "vue";
 interface WishOffersSource {
   // The open banner's kind, whose Fate is bought and whose draws are offered
   bannerKind: ComputedRef<BannerKind | undefined>;
-  // The game's words in the reader's language
   getGameText: () => GameText;
   // Each kind's counters, which the beginners' wish and the offers read
   pityMap: Ref<Readonly<Record<BannerKind, WishPity>>>;

@@ -4,7 +4,6 @@ import type { GameText } from "genshin-text";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the controls cannot be used at this moment
   isActionLocked: boolean;

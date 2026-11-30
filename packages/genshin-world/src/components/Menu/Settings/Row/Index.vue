@@ -14,7 +14,6 @@ import MenuSettingsRowTrack from "#src/components/Menu/Settings/Row/Track/Index.
 import { SettingsRowKind } from "#src/models/menu/SettingsRowKind";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The options the open list offers, each with whether it is the setting now and the choice that sets it
   options: SettingsOption[];

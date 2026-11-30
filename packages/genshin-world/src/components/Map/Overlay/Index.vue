@@ -37,7 +37,6 @@ interface Props {
   catalogue: Catalogue;
   // The areas whose exploration the map counts, each area's progress shown on its name once the area is filled in
   explorationAreas: ExplorationArea[];
-  // The game's words in the reader's language
   gameText: GameText;
   landmarks: PlaceLandmark[];
   // The game's names by text id in the reader's language, which the subarea labels are named from

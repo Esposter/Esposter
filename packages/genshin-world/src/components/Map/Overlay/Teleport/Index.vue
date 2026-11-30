@@ -19,7 +19,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The regions and their areas, which the chosen landmark's area is named from
   catalogue: Catalogue;
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

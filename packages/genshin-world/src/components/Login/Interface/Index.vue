@@ -37,7 +37,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The paths of mainland China's age rating badge, which its client keeps in the corner of every stage
   ageRating: LoginAgeRating;
-  // The game's words in the reader's language
   gameText: GameText;
   // The page's clips as the fit sampled them, which the screen plays at each stage
   interfaceClips: LoginInterfaceClips;

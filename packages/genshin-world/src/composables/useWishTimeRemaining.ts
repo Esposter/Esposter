@@ -10,7 +10,6 @@ import { computed } from "vue";
 interface WishTimeRemainingSource {
   // The open banner's id, whose event window is counted down
   bannerId: Ref<string | undefined>;
-  // The game's words in the reader's language
   getGameText: () => GameText;
   // The world's clock as the screen shows it, which the window is left by
   getNow: () => Temporal.Instant;

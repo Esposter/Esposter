@@ -9,7 +9,6 @@ import MenuNamecardDialog from "#src/components/Menu/NamecardDialog/Index.vue";
 import MenuWorldLevelDialog from "#src/components/Menu/WorldLevelDialog/Index.vue";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Which dialog or prompt is open over the menu, its flags held by the menu, whose inert state waits on them
   isBirthdayDialogOpen: boolean;

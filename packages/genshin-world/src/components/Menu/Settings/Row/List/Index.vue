@@ -8,7 +8,6 @@ import { SettingsRowKind } from "#src/models/menu/SettingsRowKind";
 import { getLanguageDisplayName } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The Graphics Quality's words for the tier the setting holds
   qualityValue: string;

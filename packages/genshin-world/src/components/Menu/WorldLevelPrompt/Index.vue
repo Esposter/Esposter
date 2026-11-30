@@ -9,7 +9,6 @@ import { GameTextKey, splitGameTextColors } from "genshin-text";
 interface Props {
   // The World Level now and the one the change sets, and whether the change lowers it
   adjustPrompt: WorldLevelAdjustPrompt;
-  // The game's words in the reader's language
   gameText: GameText;
   // A state every choice is drawn in, forced by a fixture; a reader's pointer sets it itself
   interactionState?: InteractionState | undefined;

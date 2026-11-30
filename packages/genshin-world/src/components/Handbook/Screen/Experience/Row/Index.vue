@@ -9,7 +9,6 @@ import { CHECK_MARK_PATH } from "genshin-interface/constants";
 interface Props {
   // The commission this row shows
   commission: HandbookCommission;
-  // The game's words in the reader's language
   gameText: GameText;
   // The row's place in the list, top to bottom, which sets how far down it stands
   index: number;

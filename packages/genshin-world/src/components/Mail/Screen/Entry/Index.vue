@@ -15,7 +15,6 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 interface Props {
   // The held mails that are the Traveler's birthday mails, which the Gift Mail Box keeps once claimed
   birthdayMailIds: ReadonlySet<number>;
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether this mail is the one the screen shows, which its tab is then marked as
   isSelected: boolean;

@@ -17,7 +17,6 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 interface Props {
   // The character whose weapon the panel shows, the one it wields at its level and phase
   character: Character;
-  // The game's words in the reader's language
   gameText: GameText;
   // The names the stat tables cite, in the reader's language, by their text id
   nameText: Readonly<Record<string, string>>;

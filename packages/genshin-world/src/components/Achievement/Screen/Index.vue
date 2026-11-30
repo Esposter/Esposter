@@ -16,7 +16,6 @@ import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-te
 interface Props {
   achievements: readonly Achievement[];
   categories: readonly AchievementCategory[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The category the list opens on, the first category when absent
   initialCategoryId?: number | undefined;

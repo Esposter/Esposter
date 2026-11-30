@@ -7,7 +7,6 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 import { ref } from "vue";
 
 interface WishResultsSource {
-  // The game's words in the reader's language
   getGameText: () => GameText;
   // The names the stat tables cite by text id, in the reader's language
   getNameText: () => Readonly<Record<string, string>>;

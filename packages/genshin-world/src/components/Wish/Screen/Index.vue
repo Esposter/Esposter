@@ -27,7 +27,6 @@ import { GameScreen, WishScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The world's clock as a draw reads it at the moment the draw is made
   getWorldNow: () => Temporal.Instant;

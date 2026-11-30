@@ -5,7 +5,6 @@ import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the player is choosing the dice a Toss-Up being played rerolls
   isChoosingReroll: boolean;

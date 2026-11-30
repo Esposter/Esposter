@@ -8,7 +8,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The domain this row shows, with the one action the player can take with it
   domain: HandbookDomain;
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

@@ -35,7 +35,6 @@ interface Props {
   downCharacterIds: ReadonlySet<number>;
   // The Adventure Rank steps of the expedition limit, from the game's player level table
   expeditionLimitAdds: ExpeditionLimitAdd[];
-  // The game's words in the reader's language
   gameText: GameText;
   itemRooms: ItemCategoryRoomMap;
   // The game's material table by item id, whose rarity colours each reward's slot

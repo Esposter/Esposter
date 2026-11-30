@@ -7,7 +7,6 @@ import { GameScreen } from "genshin-interface";
 import { GameTextKey, getGameTextWords } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The cast as it stands: the tension held on the bar and the zone it is held in, or none while no line is out
   view?: { tension: number; zone: FishingZone } | undefined;

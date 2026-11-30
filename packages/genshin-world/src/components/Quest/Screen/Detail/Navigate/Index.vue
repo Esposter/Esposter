@@ -6,7 +6,6 @@ import { QuestGlyphMap } from "#src/services/quest/QuestGlyphMap";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The quest the button navigates to
   questId: string;

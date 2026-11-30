@@ -16,7 +16,6 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 interface Props {
   // The series of the category, each with the quests it lists under its own row
   chapters: { chapter: QuestChapter; chapterQuests: Quest[] }[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The category the section lists the quests of, under its heading
   questCategory: QuestCategory;

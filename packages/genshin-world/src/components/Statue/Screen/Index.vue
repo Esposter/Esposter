@@ -14,7 +14,6 @@ import { BlessingScreen, GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The level of a character by its id, which its member's tab shows; none while the host does not know it
   getLevel?: ((characterId: number) => number | undefined) | undefined;

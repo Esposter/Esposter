@@ -8,7 +8,6 @@ interface Props {
   encounterPointLimit: number;
   // The daily Encounter Points held, as whole points, which the panel's count shows
   encounterPoints: number;
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether a Long-Term Encounter Point can be converted now, so its button is enabled
   isLongTermEncounterPointUsable: boolean;

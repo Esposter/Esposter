@@ -42,7 +42,6 @@ interface Props {
   artifactDropTables: ArtifactDropTables;
   // The party's characters who can craft, the one picked cooking each craft's talent
   crafters: CraftingCell[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The world's clock as a craft reads it at the moment the craft is made
   getWorldNow: () => Temporal.Instant;

@@ -10,7 +10,6 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 interface Props {
   // The base ATK at the held phase, which the stat row beside the header reads
   baseAttackText: string;
-  // The game's words in the reader's language
   gameText: GameText;
   // The level the weapon's phase caps at, which its EXP line stops at
   maxLevel: number;

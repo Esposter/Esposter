@@ -10,7 +10,6 @@ interface Props {
   activeIndex: number;
   // The side's characters in the order it holds them, each with whether a click on it does something for the player now
   characters: { character: GcgCharacterState; isChoosable: boolean }[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The characters' names in the reader's language, by their game text ids
   textMap: Readonly<Record<string, string>>;

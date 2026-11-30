@@ -8,7 +8,6 @@ import { GameScreen, WorshipScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The name of an item in the reader's language, by its id
   getItemName: (itemId: number) => string;

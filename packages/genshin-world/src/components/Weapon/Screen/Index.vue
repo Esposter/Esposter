@@ -36,7 +36,6 @@ interface Props {
   enhancementOres: readonly ExpMaterial[];
   // The bag entry of the weapon the screen opens on, which holds the weapon's level, EXP, ascension and refinement
   entryId: number;
-  // The game's words in the reader's language
   gameText: GameText;
   itemRooms: ItemCategoryRoomMap;
   // The game's material table by item id, which the ores and the refinement material are named from

@@ -5,7 +5,6 @@ import type { GameText } from "genshin-text";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The entries the player has met, by section
   progressMap: ArchiveProgress;

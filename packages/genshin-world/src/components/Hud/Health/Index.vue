@@ -4,7 +4,6 @@ import type { GameText } from "genshin-text";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The member on the field's HP, its Max HP and its level
   health: number;

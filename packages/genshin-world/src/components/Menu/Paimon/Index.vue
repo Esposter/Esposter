@@ -41,7 +41,6 @@ interface Props {
   checkIsBuilt: (screenKind: TitledScreenKind) => boolean;
   // The main quests the player has finished, which the systems a quest opens are gated on
   finishedMainQuestIds: ReadonlySet<number>;
-  // The game's words in the reader's language
   gameText: GameText;
   // A state every entry is drawn in, forced by a fixture; a reader's pointer sets it itself
   interactionState?: InteractionState | undefined;

@@ -6,7 +6,6 @@ import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-i
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

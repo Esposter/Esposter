@@ -10,7 +10,6 @@ import { computed } from "vue";
 interface WishEpitomizedPathSource {
   // The open banner's kind, which the weapon wish's path is shown on
   bannerKind: ComputedRef<BannerKind | undefined>;
-  // The game's words in the reader's language
   getGameText: () => GameText;
   // Each kind's counters, whose weapon wish's Fate Points toward its charted weapon the path shows
   pityMap: Ref<Readonly<Record<BannerKind, WishPity>>>;

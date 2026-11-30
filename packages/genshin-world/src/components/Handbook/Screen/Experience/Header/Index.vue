@@ -5,7 +5,6 @@ import { CHECK_MARK_PATH } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

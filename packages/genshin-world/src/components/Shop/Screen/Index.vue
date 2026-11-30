@@ -28,7 +28,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The Adventure Rank the player has reached, which opens the goods that show from it
   adventureRank: number;
-  // The game's words in the reader's language
   gameText: GameText;
   // The world's clock as a purchase reads it at the moment the purchase is made
   getWorldNow: () => Temporal.Instant;

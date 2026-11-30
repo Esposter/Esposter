@@ -49,7 +49,6 @@ interface Props {
   forgeRecipeMap: ReadonlyMap<number, ForgeRecipe>;
   // The widget config's gadgets, whose equipable ones the gadget tab offers to equip to the quick-use slot
   gadgetRows: readonly GadgetRow[];
-  // The game's words in the reader's language
   gameText: GameText;
   homeProgress: HomeProgress;
   // The tab the bag opens on

@@ -7,7 +7,6 @@ import { GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The reader's language, under whose client's title logo mainland China's licence is shown
   language: GameLanguage;

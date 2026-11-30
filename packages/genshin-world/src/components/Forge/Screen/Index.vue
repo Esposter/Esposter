@@ -38,7 +38,6 @@ interface Props {
   // The Adventure Rank each queue at the blacksmith opens at, the first queue's at rank one, as the game's forge update
   // Table holds them
   forgeQueuePlayerLevels: readonly number[];
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the player is in the Serenitea Pot's realm, which refuses a recipe that takes a Magical Crystal Chunk
   isInRealm: boolean;

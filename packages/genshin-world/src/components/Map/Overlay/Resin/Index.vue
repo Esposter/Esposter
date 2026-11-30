@@ -8,7 +8,6 @@ import { regenerateOriginalResin } from "#src/services/originalResin/regenerateO
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The world's clock as the map shows it, which the Original Resin the top bar counts is read at
   now: Temporal.Instant;

@@ -32,7 +32,6 @@ interface Props {
   // The seconds left of the equipped gadget's cooldown, and its whole cooldown, none while no gadget is equipped
   gadgetCooldown: number;
   gadgetCooldownSeconds?: number | undefined;
-  // The game's words in the reader's language
   gameText: GameText;
   input: Input;
   // Whether the main pointer is a finger, which lays the buttons out as the touch layout does, beside its action

@@ -8,7 +8,6 @@ import MenuSettingsRowButton from "#src/components/Menu/Settings/Row/Button/Inde
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The toggle row this button draws, whose setting it flips and whose on or off word it shows
   row: Extract<SettingsRow, { kind: typeof SettingsRowKind.Toggle }>;

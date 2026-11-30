@@ -10,7 +10,6 @@ import { HandbookTabGameTextKeyMap } from "#src/services/handbook/HandbookTabGam
 interface Props {
   // The Domains tab's rows, top to bottom: each domain with the one action the player can take with it
   domains: HandbookDomain[];
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

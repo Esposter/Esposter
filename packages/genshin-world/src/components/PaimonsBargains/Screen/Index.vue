@@ -52,7 +52,6 @@ interface Props {
   adventureRank: number;
   // The characters of the game's roster by id, whose names and data a character on offer is shown and joined from
   characterDataMap: ReadonlyMap<number, CharacterData>;
-  // The game's words in the reader's language
   gameText: GameText;
   // The world's clock as a purchase reads it at the moment the purchase is made
   getWorldNow: () => Temporal.Instant;

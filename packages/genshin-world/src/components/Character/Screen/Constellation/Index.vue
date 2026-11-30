@@ -15,7 +15,6 @@ interface Props {
   character: Character;
   // The constellations each character's set holds, by its id, the ones its Activate button presses the next of
   characterIdConstellationsMap: ReadonlyMap<number, Constellation[]>;
-  // The game's words in the reader's language
   gameText: GameText;
   // The names the stat tables and the constellation sets cite, in the reader's language, by their text id
   nameText: Readonly<Record<string, string>>;

@@ -18,7 +18,6 @@ import { GAME_GOLD } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the World Level can be lowered or restored at all, and whether it is lowered; the button is drawn only when
   // It can

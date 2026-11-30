@@ -10,7 +10,6 @@ import {
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

@@ -13,7 +13,6 @@ interface WishCardSource {
   banner: ComputedRef<Banner | undefined>;
   // The open banner's kind, which the card and its five-star notice are read by
   bannerKind: ComputedRef<BannerKind | undefined>;
-  // The game's words in the reader's language
   getGameText: () => GameText;
   // The character trials, each offered on the banner whose featured five-star is its character
   getTrials: () => readonly Trial[];

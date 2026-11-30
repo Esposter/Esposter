@@ -30,7 +30,6 @@ interface Props {
   battleTotal: number;
   // The duel as the engine holds it: its side the player steers and the other the opponent's
   duel: GcgDuel;
-  // The game's words in the reader's language
   gameText: GameText;
   // The side the player steers
   playerSideIndex: number;

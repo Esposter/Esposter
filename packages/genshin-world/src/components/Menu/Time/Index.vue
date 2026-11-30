@@ -14,7 +14,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The world's clock minute of the day, which stays where it is while the screen is open, as the menus hold the clock
   clockMinutes: number;
-  // The game's words in the reader's language
   gameText: GameText;
   // The advance the dial opens at, in minutes: none as the game opens it, and the pointer turns it from there
   initialAdvance?: number | undefined;

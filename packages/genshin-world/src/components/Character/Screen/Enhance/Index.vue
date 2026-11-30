@@ -26,7 +26,6 @@ interface Props {
   artifactSlot: ArtifactSlot;
   // The character whose worn artifact in that slot is enhanced
   character: Character;
-  // The game's words in the reader's language
   gameText: GameText;
   // The game's tables the artifact's rarity, its level cap and the EXP each material gives are read from
   statTables: StatTables;

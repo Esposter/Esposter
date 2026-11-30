@@ -18,7 +18,6 @@ interface Props {
   artifactSlot: ArtifactSlot;
   // The character whose slot the chosen artifact is worn in
   character: Character;
-  // The game's words in the reader's language
   gameText: GameText;
   itemRooms: ItemCategoryRoomMap;
   // The names the stat tables cite, in the reader's language, by their text id

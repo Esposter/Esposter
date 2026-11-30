@@ -19,7 +19,6 @@ import {
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   input: Input;
   // Where the navigated objective stands from the character, none while the tracker's quest is not navigated to or no

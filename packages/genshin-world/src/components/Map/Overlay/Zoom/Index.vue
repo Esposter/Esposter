@@ -7,7 +7,6 @@ import { MAP_ZOOM_DRAWING_HEIGHT, MAP_ZOOM_TRACK_HEIGHT, MAP_ZOOM_TRACK_TOP } fr
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

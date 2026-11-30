@@ -8,7 +8,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The world's frame, whose stamina the meter fills by and whose pivot it stands beside
   frame: HudFrame;
-  // The game's words in the reader's language
   gameText: GameText;
   // The party's stamina pool, the meter's whole arc
   maxStamina: number;

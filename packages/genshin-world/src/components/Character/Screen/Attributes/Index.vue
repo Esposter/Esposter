@@ -30,7 +30,6 @@ interface Props {
   elementMarkPath: string;
   // The Friendship Level the character has reached, which the panel's Friendship row draws, none until given
   friendshipLevel?: number | undefined;
-  // The game's words in the reader's language
   gameText: GameText;
   // The game's material table by item id, which the materials an ascension takes are named from
   materialDataMap: ReadonlyMap<number, MaterialData>;

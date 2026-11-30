@@ -9,7 +9,6 @@ import { GameScreen } from "genshin-interface";
 import { GAME_WHITE } from "genshin-interface/constants";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the world behind the screen is blurred and washed, which the screen opts into
   isWorldBlurred?: true | undefined;

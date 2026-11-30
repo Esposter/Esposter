@@ -8,7 +8,6 @@ import { GameButton, GameButtonKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether a read mail is there to delete, without which the Delete Read pill is disabled
   hasDeletableMail: boolean;

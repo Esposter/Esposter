@@ -45,7 +45,6 @@ interface Props {
   friendshipLevelMap?: ReadonlyMap<number, number> | undefined;
   // Where the host serves the game's published data, which the Profile tab reads its character's record from
   gameDataBaseUrl: string;
-  // The game's words in the reader's language
   gameText: GameText;
   // The tab the screen opens on, Attributes as the game's C opens it
   initialTab: CharacterMenuTab;

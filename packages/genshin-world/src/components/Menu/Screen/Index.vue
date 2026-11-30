@@ -25,7 +25,6 @@ interface Props {
   alertedIcons: (MenuEntryIcon | MenuFrameIcon)[];
   // The main quests the player has finished, which the Paimon menu's entries open on
   finishedMainQuestIds: ReadonlySet<number>;
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the World Level can be lowered or restored now, and whether it is lowered
   isWorldLevelAdjustable: boolean;

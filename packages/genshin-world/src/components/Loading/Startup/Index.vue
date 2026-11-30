@@ -9,7 +9,6 @@ import { GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // How far the world's own loading has gone, from 0 to 1. The packs' download is shown on the launch loading bar
   progress: number;

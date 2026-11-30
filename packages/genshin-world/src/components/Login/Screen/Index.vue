@@ -33,7 +33,6 @@ interface Props {
   bloomStructure?: GameBloomStructure | undefined;
   // Where the hosted game data is read from, whose lock names the music's recordings
   gameDataBaseUrl: string;
-  // The game's words in the reader's language
   gameText: GameText;
   // The glide held still at this many metres scrolled, for a reference taken at one moment of the title's loop
   heldScrolled?: number | undefined;

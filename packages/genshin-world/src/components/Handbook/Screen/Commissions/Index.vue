@@ -14,7 +14,6 @@ interface Props {
   encounterPointLimit: number;
   // The daily Encounter Points held, as whole points, which the panel's count shows
   encounterPoints: number;
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the Adventure Encounters panel is open at the player's Adventure Rank, so its stage rewards show
   isAdventureEncountersUnlocked: boolean;

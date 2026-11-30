@@ -25,7 +25,6 @@ interface Props {
   gameDataBaseUrl: string;
   // The duel of the card game's own table the resident offers, by its game id there
   gameId: number;
-  // The game's words in the reader's language
   gameText: GameText;
   // The reader's game language, whose card game words the duel loads
   language: GameLanguage;

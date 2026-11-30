@@ -14,7 +14,6 @@ interface Props {
   blessing?: AbyssPeriodBlessing | undefined;
   // The floors the entry offers, each with its chambers, which a floor's button opens
   floors: AbyssFloor[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The names in the reader's language, each by its text id
   nameText: TextChunk;

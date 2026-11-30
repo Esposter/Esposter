@@ -10,7 +10,6 @@ import { GameTextKey } from "genshin-text";
 
 interface Props {
   achievement: Achievement;
-  // The game's words in the reader's language
   gameText: GameText;
   // The progress of the achievements by their ids, which the row reads its count and whether it is finished from
   progressMap: ReadonlyMap<number, AchievementProgress>;

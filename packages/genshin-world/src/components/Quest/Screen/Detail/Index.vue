@@ -14,7 +14,6 @@ import { QuestGlyphMap } from "#src/services/quest/QuestGlyphMap";
 import { OrnamentDivider } from "genshin-interface";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The quest selected, whose step, journal and rewards the pane shows
   quest: Quest;

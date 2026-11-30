@@ -8,7 +8,6 @@ import { SettingsTab } from "#src/models/menu/SettingsTab";
 import { getTrackValue } from "#src/services/menu/getTrackValue";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The range, the volume or the slider the track shows, which the row's own kind reads its value from
   row: SettingsTrackRow;

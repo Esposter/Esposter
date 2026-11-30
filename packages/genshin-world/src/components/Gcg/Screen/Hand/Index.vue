@@ -10,7 +10,6 @@ interface Props {
   armedHandIndex?: number | undefined;
   // The side's hand, its cards in the order it holds them
   cards: GcgCard[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The Toss-Up card being played, by its hand index
   rerollHandIndex?: number | undefined;

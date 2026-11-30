@@ -5,7 +5,6 @@ import { GAME_CREAM, GAME_GOLD } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

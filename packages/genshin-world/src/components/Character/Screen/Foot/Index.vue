@@ -6,7 +6,6 @@ import { GAME_CREAM, GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The tab the screen shows, whose Training Guide and UID the foot draws on the Attributes tab alone
   tab: CharacterMenuTab;

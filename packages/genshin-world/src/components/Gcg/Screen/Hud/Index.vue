@@ -6,7 +6,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The battle of the challenge the duel is, as the counter names it in the reader's language
   battleLabel: string;
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

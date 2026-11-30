@@ -21,7 +21,6 @@ interface Props {
   camera: MapCamera;
   // The regions and their areas, whose drawn outlines the minimap shows
   catalogue: Catalogue;
-  // The game's words in the reader's language
   gameText: GameText;
   // The HUD's fitted rects, the minimap's back and its marks among them
   interfaceRects: HudInterfaceRects;

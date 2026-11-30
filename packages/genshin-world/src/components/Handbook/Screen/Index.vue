@@ -27,7 +27,6 @@ interface Props {
   encounterPointLimit: number;
   // The daily Encounter Points held, as whole points, which the panel's count shows
   encounterPoints: number;
-  // The game's words in the reader's language
   gameText: GameText;
   // The panel's rewards, in the game's order
   investigationRewards: HandbookReward[];

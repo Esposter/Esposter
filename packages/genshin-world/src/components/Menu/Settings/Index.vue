@@ -23,7 +23,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The quality tier the device was given, which the row's words mark as the default
   defaultQualityTier: QualityTier;
-  // The game's words in the reader's language
   gameText: GameText;
   // The reader's own game language, whose words the game text given is
   language: GameLanguage;

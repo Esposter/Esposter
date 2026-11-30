@@ -22,7 +22,6 @@ interface Props {
   adventureRank: number;
   // The icons that carry a red dot; the profile's pencil shows its dot when its icon is one of them, and none is []
   alertedIcons: (MenuEntryIcon | MenuFrameIcon)[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The namecard the player equipped by its item id, 0 for none, and the held namecards the profile can show
   namecardItemId: number;

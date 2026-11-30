@@ -24,7 +24,6 @@ import { GAME_CREAM, GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
 import { fillLinePlaceholders, GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether the resident offers a duel of the card game with the reply it opens with, once that opening line is whole
   isDuelOffered: boolean;

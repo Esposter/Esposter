@@ -19,7 +19,6 @@ interface Props {
   birthdayMailIds: ReadonlySet<number>;
   // The selected mail with its row, which its title, sender, date, text and items are read from
   entry: MailEntry;
-  // The game's words in the reader's language
   gameText: GameText;
   // The materials' rows by their item id, which an item's name and rarity are read from
   materialDataMap: ReadonlyMap<number, MaterialData>;

@@ -15,7 +15,6 @@ import { GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   itemRooms: ItemCategoryRoomMap;
   // The game's material table by item id, which each result and ingredient is defined from

@@ -14,7 +14,6 @@ interface Props {
   commissions: HandbookCommission[];
   // The panel's ring and bar: how many of its investigations are done out of how many
   completedCount: number;
-  // The game's words in the reader's language
   gameText: GameText;
   // The panel's rewards, in the game's order
   investigationRewards: HandbookReward[];

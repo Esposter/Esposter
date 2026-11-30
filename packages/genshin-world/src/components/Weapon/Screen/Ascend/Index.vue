@@ -14,7 +14,6 @@ interface Props {
   baseAttackText: string;
   // The next phase's materials, handed on to the materials cards
   costs: WeaponAscendCost[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The level the weapon's phase caps at, which the header's current level is drawn against
   maxLevel: number;

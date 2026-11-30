@@ -8,7 +8,6 @@ import { GameTextKey, splitGameTextColors } from "genshin-text";
 interface Props {
   // The series whose rewards the pane lists
   chapter: QuestChapter;
-  // The game's words in the reader's language
   gameText: GameText;
 }
 

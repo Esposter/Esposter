@@ -19,7 +19,6 @@ import { GameTextKey, splitGameTextColors } from "genshin-text";
 interface Props {
   // The tables the strongbox's artifact is rolled from
   artifactDropTables: ArtifactDropTables;
-  // The game's words in the reader's language
   gameText: GameText;
   // The bag the offering takes its artifacts from and takes its strongbox's artifact into
   inventory: Inventory;

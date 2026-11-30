@@ -18,7 +18,6 @@ import { GameLanguageGameClientMap } from "#src/services/splash/GameLanguageGame
 import { GAME_WHITE } from "genshin-interface/constants";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The reader's language, whose client's splashes the opening shows
   language: GameLanguage;

@@ -14,7 +14,6 @@ interface Props {
   choices: AbyssBenedictionChoice[];
   // The floor the title names; the title is absent until the screen is given it
   floor?: number | undefined;
-  // The game's words in the reader's language
   gameText: GameText;
   // The Benediction the pointer rests on, drawn lit at rest as the game lights it; a fixture sets the one its reference
   // Shows

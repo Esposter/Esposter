@@ -20,7 +20,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The character on the field, who cooks the dish and whose talent may add to it
   avatarId: number;
-  // The game's words in the reader's language
   gameText: GameText;
   // The place of the pointer held still for a shot, where the indicator does not sweep; it sweeps from the opening when
   // None is given

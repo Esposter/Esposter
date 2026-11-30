@@ -9,7 +9,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The commission this row shows
   commission: HandbookDayCommission;
-  // The game's words in the reader's language
   gameText: GameText;
   // The row's place in the list, top to bottom, which sets how far down it stands
   index: number;

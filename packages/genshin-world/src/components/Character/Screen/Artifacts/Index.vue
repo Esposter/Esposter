@@ -25,7 +25,6 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   // The character whose artifacts the panel shows and whose pieces are locked, unequipped and held
   character: Character;
-  // The game's words in the reader's language
   gameText: GameText;
   itemRooms: ItemCategoryRoomMap;
   // The names the stat tables cite, in the reader's language, by their text id

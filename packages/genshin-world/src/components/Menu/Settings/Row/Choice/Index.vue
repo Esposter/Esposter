@@ -7,7 +7,6 @@ import type { GameText } from "genshin-text";
 import MenuSettingsRowButton from "#src/components/Menu/Settings/Row/Button/Index.vue";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // The choice row this button draws, whose getValue gives the words it shows
   row: Extract<SettingsRow, { kind: typeof SettingsRowKind.Choice }>;

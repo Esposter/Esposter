@@ -47,7 +47,6 @@ interface Props {
   frame: HudFrame;
   // The whole cooldown of the equipped gadget, none while no gadget is equipped
   gadgetCooldownSeconds?: number | undefined;
-  // The game's words in the reader's language
   gameText: GameText;
   input: Input;
   // The prompts beside the character, drawn as a row each beside the centre, absent where the HUD shows no list

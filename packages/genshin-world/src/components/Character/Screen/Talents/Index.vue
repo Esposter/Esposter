@@ -21,7 +21,6 @@ interface Props {
   character: Character;
   // The kit each character's combat talents are read from, the proud skill group each of them names
   characterTalentKits: CharacterTalentKit[];
-  // The game's words in the reader's language
   gameText: GameText;
   // The game's material table by item id, which the materials a talent's next level takes are named from
   materialDataMap: ReadonlyMap<number, MaterialData>;

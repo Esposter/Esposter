@@ -7,7 +7,6 @@ import { GameScreen } from "genshin-interface";
 interface Props {
   // The volume's text in the reader's language, its lines kept as the game breaks them
   body: string;
-  // The game's words in the reader's language
   gameText: GameText;
   // The volume's title in the reader's language
   title: string;

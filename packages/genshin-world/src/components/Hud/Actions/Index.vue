@@ -20,7 +20,6 @@ import {
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   input: Input;
   // The kind of weapon the member on the field wields, whose normal attack's glyph the attack button carries and which

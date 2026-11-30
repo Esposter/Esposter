@@ -24,7 +24,6 @@ interface Options {
   cells: ComputedRef<InventoryCell[]>;
   // The entries ticked for a destroy, by id, across the bag's tabs until the mode is left
   chosenIds: Ref<string[]>;
-  // The game's words in the reader's language
   gameText: MaybeRefOrGetter<GameText>;
   // The bag's items, which the destroy mode counts, names and destroys
   inventory: MaybeRefOrGetter<Inventory>;

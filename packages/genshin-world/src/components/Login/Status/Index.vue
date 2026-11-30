@@ -8,7 +8,6 @@ import { ORNAMENT_MIDDLE_PATH } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The game's words in the reader's language
   gameText: GameText;
   // Whether a pack's download stopped on a file that failed its attempts, which the foot says with a retry in place of
   // The bar's share
