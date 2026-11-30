@@ -41,10 +41,6 @@ const isAdjustPromptOpen = ref(false);
 const adjustPrompt = computed(() =>
   computeWorldLevelAdjustPrompt(worldLevel + Number(isWorldLevelLowered), { isLowered: isWorldLevelLowered }),
 );
-const confirmAdjustment = () => {
-  isAdjustPromptOpen.value = false;
-  emit("toggleWorldLevel");
-};
 // The dividers above and below the body, each a hairline ending in a star and a diamond at either side
 const dividerTops = [74, 583];
 // The button waits while the last change's cooldown runs, read as the dialog opens, at each look at the clock while it
@@ -131,7 +127,10 @@ onMounted(() => {
       :adjust-prompt
       :game-text
       @close="isAdjustPromptOpen = false"
-      @confirm="confirmAdjustment()"
+      @confirm="
+        isAdjustPromptOpen = false;
+        emit('toggleWorldLevel');
+      "
     />
   </GameScreen>
 </template>
