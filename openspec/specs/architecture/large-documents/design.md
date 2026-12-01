@@ -37,7 +37,7 @@ Nowhere else does the server hold a large document: carrying one from the browse
 
 A resource's content is JSON, not a file, and nearly every save carries it inline as the `saveResourceContent` mutation's input. A document can outgrow one request body, though: a Sheet imported from a multi-megabyte CSV parses fine in the browser, and the security module's request size limiter answers an oversized POST with a 413 **before it reads the body**, which the browser, still uploading, sees as a reset connection with no status at all. So a large save takes the same presigned upload flow as an attachment, with a commit that reads what was uploaded.
 
-`saveContent` in the resource store already serializes the document for its dirty check, and that serialization chooses the transport:
+`saveContent` in the resource store already serializes the document for its dirty check, and the send that follows takes that serialization and chooses the transport:
 
 | The save                                                 | Transport                                                                                |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -111,15 +111,16 @@ No generic transport abstraction sits above them, because resource content is th
 
 ## Key files
 
-| File                                                                     | Role                                                               |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `apps/web/app/store/resource/index.ts`                                   | picks each read's and save's transport by size, holds the baseline |
-| `apps/web/app/services/resource/readStoredResourceContent.ts`            | reads a large document straight from R2                            |
-| `apps/web/app/services/resource/saveStagedResourceContent.ts`            | stages a large save through a reserved presigned PUT               |
-| `apps/web/app/services/resource/saveResourceContentDelta.ts`             | sends an edit as a delta against the stored bytes                  |
-| `apps/web/server/trpc/procedure/resource/createResourceProcedures.ts`    | signs the read and write urls every resource type gets             |
-| `apps/web/server/services/resource/saveResourceContent.ts`               | validates, then writes the object with its hash and size           |
-| `apps/web/app/services/resource/sheet/dataSource/reconcileDataSource.ts` | carries a replaced sheet's identities into an import               |
+| File                                                                     | Role                                                     |
+| ------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `apps/web/app/store/resource/index.ts`                                   | picks each read's transport by size, holds the baseline  |
+| `apps/web/app/composables/resource/useSendContent.ts`                    | picks each save's transport by size                      |
+| `apps/web/app/services/resource/readStoredResourceContent.ts`            | reads a large document straight from R2                  |
+| `apps/web/app/services/resource/saveStagedResourceContent.ts`            | stages a large save through a reserved presigned PUT     |
+| `apps/web/app/services/resource/saveResourceContentDelta.ts`             | sends an edit as a delta against the stored bytes        |
+| `apps/web/server/trpc/procedure/resource/createResourceProcedures.ts`    | signs the read and write urls every resource type gets   |
+| `apps/web/server/services/resource/saveResourceContent.ts`               | validates, then writes the object with its hash and size |
+| `apps/web/app/services/resource/sheet/dataSource/reconcileDataSource.ts` | carries a replaced sheet's identities into an import     |
 
 ## Sources
 

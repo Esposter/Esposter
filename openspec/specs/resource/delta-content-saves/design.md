@@ -24,7 +24,7 @@ flowchart TD
 
 ## The baseline is the server's bytes
 
-The content blob holds the serialization of the _parsed_ document, and a content schema's transforms (string normalization, for one) can make it differ from what the client sent. So every save — inline, staged or delta — writes `contentHash`, the SHA-256 of the stored JSON (what the blob's zstd frame decodes to), on the `resources` row in the transaction that writes the blob, and hands the row back. The store keeps the bytes it sent as its baseline only when their hash is that one; otherwise its next large save goes in full, and the one after that has a baseline again. Loading a large document seeds the baseline without any comparison: it is read straight from R2 ([large documents](../../architecture/large-documents/design.md)), so the bytes read are the stored bytes, and a session's first large save is already a delta. The baseline is not reactive and not persisted, since nothing renders it.
+The content blob holds the serialization of the _parsed_ document, and a content schema's transforms (string normalization, for one) can make it differ from what the client sent. So every save — inline, staged or delta — writes `contentHash`, the SHA-256 of the stored JSON (what the blob's zstd frame decodes to), on the `resources` row in the transaction that writes the blob, and hands the row back. The store keeps the bytes it sent as its baseline only when their hash is that one; otherwise its next large save goes in full, and the one after that has a baseline again. Loading a large document seeds the baseline without any comparison: it is read straight from R2 ([large documents](../../architecture/large-documents/design.md)), so the bytes read are the stored bytes, and a session's first large save is already a delta. The baseline is not persisted, since nothing renders it, and it sits in a shallow ref so its bytes are never proxied.
 
 ## A mismatch is not an error the owner sees
 
@@ -47,7 +47,8 @@ What a delta does not change is the server's work: it reads, parses, validates a
 
 | File                                                            | Role                                                              |
 | --------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `apps/web/app/store/resource/index.ts`                          | keeps the baseline and chooses inline, delta or staged            |
+| `apps/web/app/store/resource/index.ts`                          | keeps the baseline                                                |
+| `apps/web/app/composables/resource/useSendContent.ts`           | chooses inline, delta or staged for each save                     |
 | `apps/web/app/services/resource/saveResourceContentDelta.ts`    | encodes and commits a delta, or answers undefined for a full save |
 | `apps/web/app/services/resource/encodeContentDelta.ts`          | one worker per delta, terminated after it                         |
 | `apps/web/app/workers/resource/contentDelta.worker.ts`          | loads the generated module and compresses off the main thread     |

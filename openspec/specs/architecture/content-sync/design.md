@@ -4,7 +4,7 @@ Every resource type writes its content through `useResourceStore().saveContent`,
 
 ## How it works
 
-Each opening of a resource holds one value of `ContentSyncState`, a discriminated union on `ContentSyncKind`. Every input is an event: the person's edit, a save asked for, a save's answer or refusal, a row the watch brings, a content read, and the notice's two answers. `reduceContentSync` is a pure function from a state and an event to the next state and a list of effects. The store's driver runs the effects in order — send a save, read the row, read the content, apply a read, ask the editor for its content — and turns each answer back into an event.
+Each opening of a resource holds one value of `ContentSyncState`, a discriminated union on `ContentSyncKind`. Every input is an event: the person's edit, a save asked for, a save's answer or refusal, a row the watch brings, a content read, and the notice's two answers. `reduceContentSync` is a pure function from a state and an event to the next state and a list of effects. The store's driver runs the effects in order — send a save, read the row, read the content, apply a read, ask the editor for its content — and turns each answer back into an event. `runContentSyncEffects` does the running: each effect goes to the one member of the store's `ContentSyncEffectRunner` that performs it, and the save's write is `useSendContent`, which reports its answer back to the opening it was issued under.
 
 ```mermaid
 flowchart TD
@@ -14,7 +14,7 @@ flowchart TD
   EV["one event"] --> R["reduceContentSync<br/>pure: state + event"]
   R --> S["the next state<br/>Unread, Synced, Dirty, Saving, Adopting, Conflict, Failed"]
   R --> FX["effects, in order"]
-  FX --> DRIVER["the store's driver<br/>send, read the row, read the content, apply, ask the editor"]
+  FX --> DRIVER["runContentSyncEffects<br/>each effect to the store's reads, or to the save's write"]
   DRIVER -->|"each answer"| EV
   S --> UI["saveState and the notice"]
 ```
@@ -39,14 +39,18 @@ The reducer is constant time per event, and the driver keeps one machine for the
 
 ## Key files
 
-| File                                                                             | Role                                                                   |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `apps/web/app/models/resource/contentSync/ContentSyncState.ts`                   | the union of states, one interface per kind                            |
-| `apps/web/app/models/resource/contentSync/ContentSyncEvent.ts`                   | every event an opening's content can meet                              |
-| `apps/web/app/models/resource/contentSync/ContentSyncEffect.ts`                  | the effects the reducer asks the driver to run                         |
-| `apps/web/app/services/resource/contentSync/reduceContentSync.ts`                | the reducer                                                            |
-| `apps/web/app/services/resource/contentSync/checkContentSyncTransitions.test.ts` | the invariants, held across every event from every state               |
-| `apps/web/app/store/resource/index.ts`                                           | the driver: one machine per opening, its effects and the derived state |
+| File                                                                             | Role                                                                                           |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `apps/web/app/models/resource/contentSync/ContentSyncState.ts`                   | the union of states, one interface per kind                                                    |
+| `apps/web/app/models/resource/contentSync/ContentSyncEvent.ts`                   | every event an opening's content can meet                                                      |
+| `apps/web/app/models/resource/contentSync/ContentSyncEffect.ts`                  | the effects the reducer asks the driver to run                                                 |
+| `apps/web/app/models/resource/contentSync/ContentSyncEffectRunner.ts`            | the store's reads and the save's write, one member per effect the runner routes to             |
+| `apps/web/app/services/resource/contentSync/reduceContentSync.ts`                | the reducer                                                                                    |
+| `apps/web/app/services/resource/contentSync/runContentSyncEffects.ts`            | runs one opening's effects in order, and only its sends once the blade has moved on            |
+| `apps/web/app/services/resource/contentSync/runContentSyncEffect.ts`             | routes one effect to the runner member that performs it                                        |
+| `apps/web/app/composables/resource/useSendContent.ts`                            | the save's write: its optimistic entry, the send, and its answer or refusal as an event        |
+| `apps/web/app/services/resource/contentSync/checkContentSyncTransitions.test.ts` | the invariants, held across every event from every state                                       |
+| `apps/web/app/store/resource/index.ts`                                           | the driver's state: one machine per opening, the reads the runner calls, and the derived state |
 
 ## Sources
 

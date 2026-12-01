@@ -1,8 +1,8 @@
 import type { ResourceContent } from "#shared/models/resource/ResourceContent";
 import type { ContentBaseline } from "#src/models/resource/ContentBaseline";
-import type { ContentSnapshot } from "#src/models/resource/contentSync/ContentSnapshot";
 import type { ContentSync } from "#src/models/resource/contentSync/ContentSync";
 import type { ContentSyncEffect } from "#src/models/resource/contentSync/ContentSyncEffect";
+import type { ContentSyncEffectRunner } from "#src/models/resource/contentSync/ContentSyncEffectRunner";
 import type { ContentSyncEvent } from "#src/models/resource/contentSync/ContentSyncEvent";
 import type { ResourceSave } from "#src/models/resource/ResourceSave";
 import type {
@@ -19,7 +19,7 @@ import { MAX_REQUEST_SIZE } from "#shared/services/app/constants";
 import { checkIsUuidV7 } from "#shared/services/id/checkIsUuidV7";
 import { ResourceOperationTitleMap } from "#shared/services/notification/ResourceOperationTitleMap";
 import { checkHasCapability } from "#shared/services/resource/checkHasCapability";
-import { MAX_RESOURCE_CONTENT_SIZE, STALE_CONTENT_VERSION_ERROR_MESSAGE } from "#shared/services/resource/constants";
+import { MAX_RESOURCE_CONTENT_SIZE } from "#shared/services/resource/constants";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
 import { ContentSyncEffectType } from "#src/models/resource/contentSync/ContentSyncEffect";
 import { ContentSyncEventType } from "#src/models/resource/contentSync/ContentSyncEvent";
@@ -29,22 +29,19 @@ import { AwaitedReason } from "#src/models/shared/AwaitedReason";
 import { getFileSize } from "#src/services/file/getFileSize";
 import { GO_TO_RESOURCE_TITLE, RESTORE_ACTION_TITLE } from "#src/services/resource/constants";
 import { reduceContentSync } from "#src/services/resource/contentSync/reduceContentSync";
+import { runContentSyncEffects } from "#src/services/resource/contentSync/runContentSyncEffects";
 import { copyLinkToClipboard } from "#src/services/resource/copyLinkToClipboard";
 import { favoriteTable, publicationTable, resourceTable } from "#src/services/resource/overlay/constants";
 import { getDeleteResourcesEntry } from "#src/services/resource/overlay/getDeleteResourcesEntry";
 import { getHeldResource } from "#src/services/resource/overlay/getHeldResource";
 import { getPublicationPatchEntry } from "#src/services/resource/overlay/getPublicationPatchEntry";
-import { getSaveResourceEntry } from "#src/services/resource/overlay/getSaveResourceEntry";
 import { readStoredResourceContent } from "#src/services/resource/readStoredResourceContent";
 import { ResourceContentHookMap } from "#src/services/resource/ResourceContentHookMap";
-import { saveResourceContentDelta } from "#src/services/resource/saveResourceContentDelta";
-import { saveStagedResourceContent } from "#src/services/resource/saveStagedResourceContent";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
 import { createArrival } from "#src/services/shared/overlay/createArrival";
 import { createRowResponse } from "#src/services/shared/overlay/createRowResponse";
 import { rethrowFailedRead } from "#src/services/shared/rethrowFailedRead";
 import { trackPending } from "#src/services/shared/trackPending";
-import { getRequestBodyByteLength } from "#src/services/trpc/getRequestBodyByteLength";
 import { useNotificationStore } from "#src/store/notification";
 import { useOverlayStore } from "#src/store/overlay";
 import { getRouteParam } from "#src/util/router/getRouteParam";
@@ -64,7 +61,6 @@ import {
 // Them. Blade-scoped: the store is app-lifetime, this state is not, so the page clears it on unmount
 export const useResourceStore = defineStore("resource", () => {
   const { $trpc } = useNuxtApp();
-  const userId = useSessionUserId();
   const overlayStore = useOverlayStore();
   const { arrive, view, writeAwaited, writeOptimistic } = overlayStore;
   const resourceRows = view(resourceTable);
@@ -125,9 +121,9 @@ export const useResourceStore = defineStore("resource", () => {
   const contentReadRunScope = useRunScope();
   const contentReadKey = Symbol("readContent");
   // The stored bytes this client holds — read straight from R2, or sent by a save whose hash the server
-  // Confirmed — which is what a large document's next save is compressed against. Not reactive and not persisted:
-  // Nothing renders it, and a reload reads the bytes afresh
-  let contentBaseline: ContentBaseline | undefined;
+  // Confirmed — which is what a large document's next save is compressed against. Not persisted, and nothing renders
+  // It, so a shallow ref holds the bytes as they are, and a reload reads them afresh
+  const contentBaseline = shallowRef<ContentBaseline>();
   // Where the open content stands with the server, as one state of the content sync machine. Every rule about which
   // Save goes, which row is another writer's and when content may replace an edit is the reducer's; this store only
   // Runs the effects it asks for (openspec/specs/architecture/content-sync/design.md)
@@ -168,45 +164,16 @@ export const useResourceStore = defineStore("resource", () => {
     setContentSync({ ...target, state });
     return effects;
   };
-  const runContentSyncEffect = async (syncOpening: symbol, effect: ContentSyncEffect) => {
-    switch (effect.type) {
-      // A read applies its own content before its effects reach here
-      case ContentSyncEffectType.ApplyRead:
-        return;
-      case ContentSyncEffectType.ReadContent:
-        await adoptContent();
-        return;
-      case ContentSyncEffectType.ReadRow:
-        await readOpenResource(executeReloadQuery, {
-          isUnwatched: true,
-          key: reloadKey,
-          onRead: applyResource,
-          runScope: reloadRunScope,
-        });
-        return;
-      case ContentSyncEffectType.RequestSave:
-        if (resource.value) await ResourceContentHookMap.Keep.run(resource.value.resourceType);
-        return;
-      case ContentSyncEffectType.Send:
-        sendContent(syncOpening, effect.snapshot, effect.version);
-        return;
-      default:
-        exhaustiveGuard(effect);
-    }
-  };
-  // An opening the blade has moved on from has no screen to read into or ask for content, so only its sends still run
-  const runContentSyncEffects = async (syncOpening: symbol, effects: ContentSyncEffect[]) => {
-    const runnableEffects =
-      syncOpening === contentSync.value.opening
-        ? effects
-        : effects.filter(({ type }) => type === ContentSyncEffectType.Send);
-    // oxlint-disable-next-line no-await-in-loop -- Order is the contract: an effect acts on what the one before it left
-    for (const effect of runnableEffects) await runContentSyncEffect(syncOpening, effect);
-  };
-  const runContentSyncEffectsInBackground = getSynchronizedFunction(runContentSyncEffects);
+  // The effects a transition asks for run in order through the runner declared below, judged against the opening on
+  // Screen now
+  const runEffects = (syncOpening: symbol, effects: ContentSyncEffect[]) =>
+    runContentSyncEffects(syncOpening, contentSync.value.opening, effects, contentSyncRunner);
+  const runContentSyncEffectsInBackground = getSynchronizedFunction(runEffects);
   const dispatchContentSync = (event: ContentSyncEvent, syncOpening = contentSync.value.opening) => {
     runContentSyncEffectsInBackground(syncOpening, reduceOpening(syncOpening, event));
   };
+  // The one write a send effect issues. Its answer comes back to its opening through dispatchContentSync
+  const sendContent = useSendContent(contentBaseline, contentSync, findContentSync, dispatchContentSync);
   // A new opening takes its own identity and an unread machine, so nothing the one before it issued reaches it. A save
   // The old opening still has in flight keeps its machine until it settles
   const startOpening = () => {
@@ -323,7 +290,7 @@ export const useResourceStore = defineStore("resource", () => {
 
     resourceId.value = "";
     startOpening();
-    contentBaseline = undefined;
+    contentBaseline.value = undefined;
   };
   // The content the machine asked for is read: the row first, then each content store re-reads through the hook
   // Registry, and an editor holding its own copy adopts it only when the read applied. The stages are sequential
@@ -337,7 +304,7 @@ export const useResourceStore = defineStore("resource", () => {
     const appliedBefore = appliedReadCount;
     await ResourceContentHookMap.Reload.run(resourceValue.resourceType);
     // The bytes the client held name the document the read replaced, so the next large save crosses whole
-    contentBaseline = undefined;
+    contentBaseline.value = undefined;
     if (appliedReadCount === appliedBefore) return;
 
     await ResourceContentHookMap.Adopt.run(resourceValue.resourceType);
@@ -345,10 +312,7 @@ export const useResourceStore = defineStore("resource", () => {
   // This resource's content was replaced underneath whatever blade is open — a restore is the one write that does that
   const reloadResourceContent = () => {
     const syncOpening = contentSync.value.opening;
-    return runContentSyncEffects(
-      syncOpening,
-      reduceOpening(syncOpening, { type: ContentSyncEventType.ReloadRequested }),
-    );
+    return runEffects(syncOpening, reduceOpening(syncOpening, { type: ContentSyncEventType.ReloadRequested }));
   };
   // Counted so an adoption can tell whether its read applied, without a flag that outlives it
   let appliedReadCount = 0;
@@ -403,7 +367,7 @@ export const useResourceStore = defineStore("resource", () => {
             if (!effects.some(({ type: effectType }) => effectType === ContentSyncEffectType.ApplyRead)) return;
 
             appliedReadCount++;
-            if (storedContent) contentBaseline = storedContent;
+            if (storedContent) contentBaseline.value = storedContent;
             /* oxlint-disable typescript/no-unsafe-type-assertion -- the content read is the resource type TType the
                caller names, which the store's runtime type cannot carry to the compiler; the union of every type's
                content write takes the one argument each arm accepts, so the input is named as never where it is
@@ -448,15 +412,29 @@ export const useResourceStore = defineStore("resource", () => {
         version: newResource.contentVersion,
       });
   };
+  // The store's own reads and writes that the content-sync effects run through. The runner keeps only their order, so
+  // It holds none of the store's state (openspec/specs/architecture/content-sync/design.md)
+  const contentSyncRunner: ContentSyncEffectRunner = {
+    adoptContent,
+    getResourceType: () => resource.value?.resourceType,
+    readRow: () =>
+      readOpenResource(executeReloadQuery, {
+        isUnwatched: true,
+        key: reloadKey,
+        onRead: applyResource,
+        runScope: reloadRunScope,
+      }),
+    send: sendContent,
+  };
   // Taking theirs: the other version is adopted and the unsaved edit is dropped with the content it was an edit of
   const takeOtherSave = () => {
     const syncOpening = contentSync.value.opening;
-    return runContentSyncEffects(syncOpening, reduceOpening(syncOpening, { type: ContentSyncEventType.TheirsTaken }));
+    return runEffects(syncOpening, reduceOpening(syncOpening, { type: ContentSyncEventType.TheirsTaken }));
   };
   // Keeping mine: the local document is written over the other version as the newest, which stays in history
   const keepUnwrittenContent = () => {
     const syncOpening = contentSync.value.opening;
-    return runContentSyncEffects(syncOpening, reduceOpening(syncOpening, { type: ContentSyncEventType.MineKept }));
+    return runEffects(syncOpening, reduceOpening(syncOpening, { type: ContentSyncEventType.MineKept }));
   };
   // The content is already on screen, so the save gives its caller nothing to await. Only content read for this
   // Resource is written: a debounced autosave can fire after a read swapped in another resource but before the content
@@ -481,67 +459,6 @@ export const useResourceStore = defineStore("resource", () => {
     // When the save goes out behind another
     const snapshotContent = byteLength < MAX_REQUEST_SIZE ? structuredClone(toRawDeep(content)) : undefined;
     dispatchContentSync({ snapshot: { content: snapshotContent, json }, type: ContentSyncEventType.SaveRequested });
-  };
-  // The one write the machine asks for. Its answer, or its refusal, is the machine's to judge
-  const sendContent = (syncOpening: symbol, snapshot: ContentSnapshot, contentVersion: number) => {
-    const target = findContentSync(syncOpening);
-    const resourceValue = target ? getHeldResource(resourceRows.value, target.resourceId) : undefined;
-    if (!target || !resourceValue) return;
-
-    const { id, resourceType } = resourceValue;
-    const resourceRouter = getResourceRouter(resourceType);
-    const contentBytes = new TextEncoder().encode(snapshot.json);
-    writeOptimistic(
-      async () => {
-        const sent = { contentVersion, id };
-        const input = { content: snapshot.content, ...sent };
-        const baseline = contentBaseline?.id === id ? contentBaseline : undefined;
-        // A body the server's request size limiter would refuse goes as a delta against the stored bytes when this
-        // Client holds them, and staged through R2 otherwise. The body is measured as the transformer
-        // Writes it, never as the content's own JSON, which is smaller — but only once the JSON alone is under the
-        // Limit, since the body is never smaller than it
-        const savedResource =
-          contentBytes.byteLength >= MAX_REQUEST_SIZE || getRequestBodyByteLength(input) >= MAX_REQUEST_SIZE
-            ? ((baseline && (await saveResourceContentDelta(resourceRouter, contentBytes, baseline, sent))) ??
-              (await saveStagedResourceContent(resourceRouter, contentBytes, sent)))
-            : /* oxlint-disable typescript/no-unsafe-type-assertion -- the content read is the resource type TType the
-                 caller names, which the store's runtime type cannot carry to the compiler; the union of every type's
-                 content write takes the one argument each arm accepts, so the input is named as never where it is
-                 saved */
-              await resourceRouter.saveResourceContent.mutate(input as never);
-        // oxlint-enable typescript/no-unsafe-type-assertion
-        // The server stores its own serialization of the parsed document, which a content schema's transforms can
-        // Make differ from what was sent, so the sent bytes become the baseline only when their hash is the one stored
-        const contentHash = await getSha256Hex(contentBytes);
-        contentBaseline =
-          savedResource.contentHash === contentHash ? { bytes: contentBytes, hash: contentHash, id } : undefined;
-        dispatchContentSync(
-          {
-            hash: savedResource.contentHash,
-            type: ContentSyncEventType.SaveAcknowledged,
-            version: savedResource.contentVersion,
-          },
-          syncOpening,
-        );
-        return createRowResponse(resourceTable, savedResource);
-      },
-      {
-        // A content save shows no change, so its entry only reads the rows its answer names
-        entry: getSaveResourceEntry(id, userId.value),
-        onError: (error) => {
-          const isStale = error.message === STALE_CONTENT_VERSION_ERROR_MESSAGE;
-          // A stale refusal is another writer's save, which the notice offers as a choice while the resource is
-          // Open. One the blade has moved on from has no notice to show it, so the edit it did not save is told instead
-          if (!isStale) createErrorNotification(error);
-          else if (contentSync.value.opening !== syncOpening)
-            createNotification({
-              severity: NotificationSeverity.Warning,
-              title: `"${resourceValue.name}" was modified elsewhere, so your last edit to it was not saved`,
-            });
-          dispatchContentSync({ isStale, type: ContentSyncEventType.SaveRejected }, syncOpening);
-        },
-      },
-    );
   };
   // An editor's own check refused the save before it reached saveContent, so no write was issued and the state reads
   // Not saved
