@@ -1,6 +1,5 @@
 import type { CraftingRecipe } from "#src/models/crafting/CraftingRecipe";
 import type { Inventory } from "#src/models/inventory/Inventory";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { CraftingRecipeKind } from "#src/models/crafting/CraftingRecipeKind";
@@ -8,27 +7,18 @@ import { Currency } from "#src/models/inventory/Currency";
 import { computeCraftableCount } from "#src/services/crafting/computeCraftableCount";
 import { ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
-
-const createDefinition = (id: number): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit: 99,
-});
 
 describe(computeCraftableCount, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const MATERIAL_ID = 112_002;
   const CRYSTAL_CORE_ID = 100_085;
-  const materialDefinition = createDefinition(MATERIAL_ID);
-  const crystalCoreDefinition = createDefinition(CRYSTAL_CORE_ID);
+  const materialDefinition = createItemDefinition(MATERIAL_ID);
+  const crystalCoreDefinition = createItemDefinition(CRYSTAL_CORE_ID);
   const recipe: CraftingRecipe = {
     combineType: 1,
     id: 11_002,
@@ -79,7 +69,7 @@ describe(computeCraftableCount, () => {
     const inventory: Inventory = {
       items: [
         { definition: materialDefinition, id: 0, quantity: 5 },
-        { definition: createDefinition(CATALYST_ID), id: 1, quantity: 7 },
+        { definition: createItemDefinition(CATALYST_ID), id: 1, quantity: 7 },
       ],
       nextId: 2,
       quickSwapItemIds: [],

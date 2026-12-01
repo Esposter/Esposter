@@ -1,21 +1,11 @@
 import type { CraftingRecipe } from "#src/models/crafting/CraftingRecipe";
 import type { Inventory } from "#src/models/inventory/Inventory";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { CraftingRecipeKind } from "#src/models/crafting/CraftingRecipeKind";
 import { CONDENSED_RESIN_ITEM_ID, ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { learnCraftingRecipe } from "#src/services/crafting/learnCraftingRecipe";
-import { ItemCategory } from "genshin-interface";
+import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
 import { describe, expect, test } from "vitest";
-
-const createDefinition = (id: number): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit: 99,
-});
 
 describe(learnCraftingRecipe, () => {
   const INSTRUCTION_ID = 221_007;
@@ -32,7 +22,7 @@ describe(learnCraftingRecipe, () => {
     resultItemId: CONDENSED_RESIN_ITEM_ID,
     unlockItemIds: [INSTRUCTION_ID],
   };
-  const instruction = createDefinition(INSTRUCTION_ID);
+  const instruction = createItemDefinition(INSTRUCTION_ID);
   const emptyProgress = { learnedRecipeIds: [] };
 
   test("using an instruction teaches its recipe", () => {
@@ -54,7 +44,7 @@ describe(learnCraftingRecipe, () => {
     expect.hasAssertions();
 
     const inventory: Inventory = {
-      items: [{ definition: createDefinition(OTHER_INSTRUCTION_ID), id: 0, quantity: 1 }],
+      items: [{ definition: createItemDefinition(OTHER_INSTRUCTION_ID), id: 0, quantity: 1 }],
       nextId: 1,
       quickSwapItemIds: [],
     };

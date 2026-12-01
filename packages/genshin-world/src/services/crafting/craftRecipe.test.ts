@@ -1,6 +1,5 @@
 import type { CraftingRecipe } from "#src/models/crafting/CraftingRecipe";
 import type { Inventory } from "#src/models/inventory/Inventory";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 import type { Wallet } from "#src/models/inventory/Wallet";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
@@ -9,21 +8,12 @@ import { Currency } from "#src/models/inventory/Currency";
 import { CONDENSED_RESIN_ITEM_ID, ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { craftRecipe } from "#src/services/crafting/craftRecipe";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
 import { itemRooms } from "#src/store/itemRooms.fixture";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
-
-const createDefinition = (id: number, stackLimit = 99): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit,
-});
 
 describe(craftRecipe, () => {
   const ADVENTURE_RANK = 10;
@@ -33,9 +23,9 @@ describe(craftRecipe, () => {
   const CRYSTAL_CORE_ID = 100_085;
   const INSTRUCTION_ID = 221_007;
   const CONDENSED_RESIN_STACK_LIMIT = 5;
-  const materialDefinition = createDefinition(MATERIAL_ID);
-  const resultDefinition = createDefinition(RESULT_ID);
-  const condensedResinDefinition = createDefinition(CONDENSED_RESIN_ITEM_ID, CONDENSED_RESIN_STACK_LIMIT);
+  const materialDefinition = createItemDefinition(MATERIAL_ID);
+  const resultDefinition = createItemDefinition(RESULT_ID);
+  const condensedResinDefinition = createItemDefinition(CONDENSED_RESIN_ITEM_ID, CONDENSED_RESIN_STACK_LIMIT);
   const tierRecipe: CraftingRecipe = {
     combineType: 1,
     id: 11_002,
@@ -64,7 +54,7 @@ describe(craftRecipe, () => {
     unlockItemIds: [INSTRUCTION_ID],
   };
   const learnedProgress = { learnedRecipeIds: [condensedResinRecipe.id] };
-  const crystalCore = createDefinition(CRYSTAL_CORE_ID);
+  const crystalCore = createItemDefinition(CRYSTAL_CORE_ID);
   const craftingState = (inventory: Inventory, wallet: Wallet, progress = learnedProgress) => ({
     adventureRank: ADVENTURE_RANK,
     inventory,
@@ -100,7 +90,7 @@ describe(craftRecipe, () => {
     expect.hasAssertions();
 
     const CATALYST_ID = 112_005;
-    const catalystDefinition = createDefinition(CATALYST_ID);
+    const catalystDefinition = createItemDefinition(CATALYST_ID);
     const conversionRecipe: CraftingRecipe = {
       ...tierRecipe,
       combineType: 9,
