@@ -12,7 +12,7 @@ import { PROVISIONAL_LOCOMOTION } from "#src/services/world/locomotion/constants
 // The speed the clip's root settles at as it falls.
 // - Its capsule is as tall as the character whose avatar gives its scale, by that character's height in the dump's
 //   Configuration, and it swims where water reaches seven tenths of that height. Provisional: the wiki gives deep
-//   Water's threshold varying with the character's height, and seven tenths keeps the old provisional depth's share
+//   Water's threshold varying with the character's height, and seven tenths of that height stands in for it
 export const BodyTypeLocomotionMap = {
   [BodyType.MediumFemale]: {
     ...PROVISIONAL_LOCOMOTION,
