@@ -1,5 +1,5 @@
-/* A slider's line, which a backed slider and an unbacked one share: it takes the pointer, which sets its level, and the arrow
-   Keys once it has the focus. The knob is a diamond at its share of the line */
+/* A slider's line, which a backed slider and an unbacked one share: it takes the pointer, which sets its level, and
+   the arrow Keys once it has the focus. The knob is a diamond at its share of the line */
 .slider {
   position: absolute;
   top: calc(var(--unit) * 24.5);

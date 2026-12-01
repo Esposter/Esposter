@@ -74,7 +74,8 @@
   text-align: center;
 }
 
-/* A slot's name is read aloud over the whole slot, its art not drawn; it is clear so only its slot is the thing clicked */
+/* A slot's name is read aloud over the whole slot, its art not drawn; it is clear so only its slot is the thing
+   clicked */
 .cell-name {
   position: absolute;
   inset: 0;

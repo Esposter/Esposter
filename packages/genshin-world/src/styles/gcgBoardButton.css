@@ -1,8 +1,8 @@
-/* The board's buttons: the end-round token, the synchro, the confirm bar's buttons and the concede. The pill look of the
-   synchro and the confirm's buttons is here, the end-round's and the concede's own. Each button rests at the screen's
-   `--rest-duration`, lights its outline at `--hover-duration` under a pointer's hover (guarded by `(hover: hover)`) and on
-   focus, and presses to a dimmed face. The concede draws its hover from `ringButton.css`, which a component pulls before
-   this sheet, so it takes only the rest and the press here */
+/* The board's buttons: the end-round token, the synchro, the confirm bar's buttons and the concede. The pill look of
+   the synchro and the confirm's buttons is here, the end-round's and the concede's own. Each button rests at the
+   screen's `--rest-duration`, lights its outline at `--hover-duration` under a pointer's hover (guarded by
+   `(hover: hover)`) and on focus, and presses to a dimmed face. The concede draws its hover from `ringButton.css`,
+   which a component pulls before this sheet, so it takes only the rest and the press here */
 .end-round,
 .synchro,
 .confirm button,

@@ -74,9 +74,10 @@
   cursor: pointer;
 }
 
-/* Lit as a row is, a tint over the green's own box behind its words: on a pointer's hover only, so a tap leaves none, and on
-   focus or the forced hover; pressed at once. The two tints are GAME_ROW_HOVER and GAME_ROW_PRESS of genshin-interface's
-   constants, restated because this sheet is plain CSS. Provisional, as the handbook hover clip in the roadmap's References sought list has yet to show one under the pointer */
+/* Lit as a row is, a tint over the green's own box behind its words: on a pointer's hover only, so a tap leaves
+   none, and on focus or the forced hover; pressed at once. The two tints are GAME_ROW_HOVER and GAME_ROW_PRESS of
+   genshin-interface's constants, restated because this sheet is plain CSS. Provisional, as the handbook hover clip
+   in the roadmap's References sought list has yet to show one under the pointer */
 @media (hover: hover) {
   .commission-claim:enabled:hover,
   .encounter-points-use:enabled:hover,
