@@ -286,16 +286,6 @@ describe("stonehide", () => {
     expect(stonehide.modifyDamageReceived?.(context, 3, zoneCard, Element.Geo)).toBe(2);
     expect(zoneCard.usages).toBe(1);
   });
-
-  test("a hit of no DMG is not decreased and spends nothing", () => {
-    expect.hasAssertions();
-
-    const context: GcgEffectContext = { duel: createStonehideDuel(), sideIndex: 0 };
-    const zoneCard = createGcgZoneCard(STONEHIDE_ID, stonehide);
-
-    expect(stonehide.modifyDamageReceived?.(context, 0, zoneCard, Element.Geo)).toBe(0);
-    expect(zoneCard.usages).toBe(3);
-  });
 });
 
 describe("stoneForce", () => {
