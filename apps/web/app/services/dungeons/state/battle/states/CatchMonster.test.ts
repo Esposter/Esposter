@@ -1,6 +1,5 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the typed state machine has members this test
-   never reads; A partial fake: the typed store has members this test never reads; A partial fake: the typed module
-   would load Phaser and its full store type */
+/* oxlint-disable vitest/prefer-import-in-mock -- limit: a partial fake: the typed state machine and store have members
+   this test never reads, and the typed module would load Phaser and its full store type */
 import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { Save } from "#shared/models/dungeons/data/Save";
