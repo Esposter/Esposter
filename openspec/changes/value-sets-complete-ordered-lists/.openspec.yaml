@@ -1,0 +1,4 @@
+schema: spec-driven
+affected_areas: [value-sets, clicker, esbabbler, user, resource, auth, genshin, responsive]
+x-model: claude-haiku-5-5
+skip_specs: true
