@@ -12,15 +12,15 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 // An enemy standing the given distance along x from the character, under the id given
 const createEnemyAt = (id: string, x: number) =>
   createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id, position: { x, z: 0 } }, "");
+// The ids the draw takes, read from the first slots of its buffer
+const draw = (enemies: Enemy[], target: GroundPoint | undefined, capacity: number) => {
+  const drawn: Enemy[] = [];
+  const count = selectDrawnEnemies(enemies, target, capacity, drawn, []);
+  return drawn.slice(0, count).map(({ id }) => id);
+};
 
 describe(selectDrawnEnemies, () => {
   const CHARACTER_POINT = { x: 0, z: 0 };
-  // The ids the draw takes, read from the first slots of its buffer
-  const draw = (enemies: Enemy[], target: GroundPoint | undefined, capacity: number) => {
-    const drawn: Enemy[] = [];
-    const count = selectDrawnEnemies(enemies, target, capacity, drawn, []);
-    return drawn.slice(0, count).map(({ id }) => id);
-  };
 
   test("an enemy beside the character is drawn when more are loaded than the draw holds", () => {
     expect.hasAssertions();

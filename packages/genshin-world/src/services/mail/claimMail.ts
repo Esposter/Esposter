@@ -1,7 +1,5 @@
-import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
-import type { Wallet } from "#src/models/inventory/Wallet";
 import type { Mail } from "#src/models/mail/Mail";
 import type { MailboxState } from "#src/models/mail/MailboxState";
 import type { MailSave } from "#src/models/mail/MailSave";

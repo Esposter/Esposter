@@ -4,11 +4,11 @@ import type { GroundPoint } from "genshin-engine";
 import { takeOne } from "@esposter/shared";
 import { computeGroundDistanceSquared } from "genshin-engine";
 
-// How many enemies the draw takes this frame, at most its capacity, the nearest to the character first. They are written
-// Into the first slots of the caller's `drawn`, with their distances in `distances`, and the slots past the count are
-// Stale. Neither buffer is ever truncated, so a frame's draw allocates nothing. The map holds every camp of every loaded
-// Region, so the nearest are kept in one pass, each inserted in order rather than sorting them all. While no character
-// Stands in the world there is no nearest, so the map's own order decides
+// How many enemies the draw takes this frame, at most its capacity, the nearest to the character first. They are
+// Written into the first slots of the caller's `drawn`, with their distances in `distances`, and the slots past the
+// Count are stale. Neither buffer is ever truncated, so a frame's draw allocates nothing. The map holds every camp of
+// Every loaded region, so the nearest are kept in one pass, each inserted in order rather than sorting them all. While
+// No character stands in the world there is no nearest, so the map's own order decides
 export const selectDrawnEnemies = (
   enemies: Iterable<Enemy>,
   target: GroundPoint | undefined,
