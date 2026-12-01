@@ -14,7 +14,7 @@ import { clearedDomainSaveSchema } from "#src/models/domains/ClearedDomainSave";
 import { bossDefeatSaveSchema } from "#src/models/enemy/BossDefeatSave";
 import { enemyRespawnSaveSchema } from "#src/models/enemy/EnemyRespawnSave";
 import { clearedCampSchema } from "#src/models/exploration/ClearedCamp";
-import { fishingCatchesSaveSchema } from "#src/models/fishing/FishingCatchesSave";
+import { fishingCatchesSaveSchema } from "#src/models/fishing/fishingCatchesSaveSchema";
 import { forgingSaveSchema } from "#src/models/forging/ForgingSave";
 import { companionshipExpSaveSchema } from "#src/models/friendship/CompanionshipExpSave";
 import { minedOutcropSaveSchema } from "#src/models/gathering/MinedOutcropSave";

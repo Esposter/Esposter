@@ -6,7 +6,6 @@ export interface FishProficient {
   gear: FishProficientGear[];
   id: number;
 }
-
 // One reel gear of a proficiency: the number it is reached at, and how fast the tension rises and falls while the reel
 // Is held and released inside the zone (`inSpeed`) and outside it (`outSpeed`)
 interface FishProficientGear {
