@@ -46,4 +46,4 @@ Adding a query means checking its filter and its order against the index list of
 
 ## A table the tombstone purge deletes from gets a partial index on deletedAt
 
-A table in `OVERLAY_TOMBSTONE_TABLES` gets `createTombstoneIndex(<noun>, deletedAt)` in its `extraConfig`. The purge's `deletedAt IS NOT NULL` predicate is the index's own, so the nightly delete reads only the expired tombstones, never a live row. `apps/web/server/db/overlayTombstoneTables.test.ts` names every listed table without one, so a table registered without the index fails there.
+A table gets `createTombstoneIndex(<noun>, deletedAt)` in its `extraConfig`, and that call is what puts it in `OVERLAY_TOMBSTONE_TABLES` (`packages/db-schema/src/generated/schema.ts`, read off the calls by `pnpm registry:gen`), so every listed table has the index from its definition. The purge's `deletedAt IS NOT NULL` predicate is the index's own, so the nightly delete reads only the expired tombstones, never a live row.
