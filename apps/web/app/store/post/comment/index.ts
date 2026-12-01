@@ -21,8 +21,7 @@ import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useDerivedStore } from "#src/store/derived/index";
 import { useUserStore } from "#src/store/message/user/index";
 import { useOverlayStore } from "#src/store/overlay";
-import { EMPTY_TEXT_REGEX } from "#src/util/text/constants";
-import { getResultAsync, noop } from "@esposter/shared";
+import { checkIsBlankText, getResultAsync, noop, readHtmlText } from "@esposter/shared";
 import { v7 } from "uuid";
 
 export const useCommentStore = defineStore("post/comment", () => {
@@ -106,7 +105,7 @@ export const useCommentStore = defineStore("post/comment", () => {
   // Counts start at zero, so both are predicted; a reply under a parent not held is drawn only by its answer, since no
   // Value it inherits is known. `onRefused` hands the composer its text back
   const createComment = (input: Except<CreateCommentInput, "id">, onRefused?: () => void) => {
-    if (EMPTY_TEXT_REGEX.test(input.description)) return;
+    if (checkIsBlankText(readHtmlText(input.description))) return;
 
     const user = session.value?.user;
     // Signed out while composing, so nothing is sent and the composer keeps its text
