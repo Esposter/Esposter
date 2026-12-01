@@ -14,12 +14,14 @@ export const readLiveSurvey = async (
   db: Context["db"],
   surveyId: ResourceInResource["id"],
 ): Promise<{ publication: null | ResourcePublicationInResource } & ResourceInResource> => {
-  const survey = await db.query.resourcesInResource.findFirst({ where: getLiveSurveyWhere(surveyId) });
+  const [survey, [publication]] = await Promise.all([
+    db.query.resourcesInResource.findFirst({ where: getLiveSurveyWhere(surveyId) }),
+    db
+      .select()
+      .from(resourcePublicationsInResource)
+      .where(getLivePublicationWhere(eq(resourcePublicationsInResource.resourceId, surveyId)))
+      .limit(1),
+  ]);
   if (!survey) throw getNotFoundError(DatabaseEntityType.Resource, surveyId);
-  const [publication] = await db
-    .select()
-    .from(resourcePublicationsInResource)
-    .where(getLivePublicationWhere(eq(resourcePublicationsInResource.resourceId, surveyId)))
-    .limit(1);
   return { ...survey, publication: publication ?? null };
 };

@@ -14,8 +14,6 @@ export const resolveSurveyResponseRead = async (
   surveyId: ResourceInResource["id"],
   participantToken: string,
 ): Promise<SurveyResponseInResource["participantTokenHash"]> => {
-  await readLiveSurvey(db, surveyId);
-
-  const { responseMode } = await readSurveySettings(surveyId);
+  const [, { responseMode }] = await Promise.all([readLiveSurvey(db, surveyId), readSurveySettings(surveyId)]);
   return SurveyResponseModeValidatorMap[responseMode](db, surveyId, participantToken);
 };

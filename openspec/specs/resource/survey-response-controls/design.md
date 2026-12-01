@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 - **Public read** — `readPublishedResourceContent` merges the live settings into its response through `reapplyLiveResourceContent` ([resource snapshots](../resource-snapshots/design.md)). The published model snapshot itself stays immutable; only the settings beside it are live.
-- **Server enforcement** — both response mutations call `resolveSurveyResponseWrite`, which rejects with a conflict error when the survey is closed. Client state can never bypass it. This costs one blob read per submission; submissions are rate-limited and low-volume, so there is no caching until it is measured.
+- **Server enforcement** — both response mutations call `resolveSurveyResponseWrite`, which rejects with a conflict error when the survey is closed. Client state can never bypass it. This costs two blob reads per submission, the live settings and the published snapshot it is checked against; submissions are rate-limited and low-volume, so there is no caching until it is measured.
 - **Owner UX** — the toggle lives on the Survey Overview's Collection card next to publish status; the closed message is an inline field (normalized, capped by `MAX_CLOSED_MESSAGE_LENGTH`) shown only while closed.
 - **Respondent UX** — a closed survey renders a `UiEmptyState` titled with the survey's name and carrying the owner's message, or a default when none is set.
 

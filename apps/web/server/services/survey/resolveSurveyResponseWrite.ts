@@ -22,9 +22,10 @@ export const resolveSurveyResponseWrite = async (
   participantToken: string,
   { isDraft, model }: Pick<CreateSurveyResponseInput, "isDraft" | "model">,
 ): Promise<SurveyResponseInResource["participantTokenHash"]> => {
-  const survey = await readLiveSurvey(db, surveyId);
-
-  const { isAcceptingResponses, responseMode } = await readSurveySettings(surveyId);
+  const [survey, { isAcceptingResponses, responseMode }] = await Promise.all([
+    readLiveSurvey(db, surveyId),
+    readSurveySettings(surveyId),
+  ]);
   if (!isAcceptingResponses)
     throw getInvalidOperationError(
       Operation.Create,
