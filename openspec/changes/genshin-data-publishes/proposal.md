@@ -8,6 +8,6 @@ Touched-sweep fixers found game facts the code holds by hand: level coefficient 
 
 - Each fact is added to its slice's builder under `scripts/src/services/genshinAssets` or `scripts/src/services/gameData`, published, and the lock committed.
 - Each reader reads the published record, and the hand-kept copy is deleted in the same change.
-- The tasks are ordered easiest first: a builder field and a rename before a new dataset, and those before the two items that wait on something off the repository.
+- The tasks are ordered easiest first: a builder field and a rename before a new dataset,.
 
 No new behaviour: every value read is the one the code holds today, unless the dump shows the held value was wrong, which the task then says.

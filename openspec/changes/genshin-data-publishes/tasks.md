@@ -20,8 +20,3 @@ Each task is done when its slice is published (the `genshin-data` skill), its re
 ## 3. A value the dump settles
 
 - [x] 3.1 Settle Sucrose's absorbed-element field duration (talent 436's data against gcsim's 10 seconds) and Tartaglia's Hydrospout interval (gcsim's 3.9 seconds against the game's 4) from the dump, in each kit's design, as the roadmap's "Kit values a source contradicts" item does. Verify: the two kit suites.
-
-## 4. Waiting on something off the repository
-
-- [ ] 4.1 Regenerate `PUBLISHER_RING_BANDS` (`splash/constants.ts`, ~line 89), sampler output pasted into an authored file, into `src/generated/` from the ring raster, which lives off the repository. Verify: the splash suites.
-- [ ] 4.2 Publish Image Studio's LoRA slots with the converted model and read them from its lock where `imageStudioLoraSlots.ts` holds them, once the converter writes them. Verify: the Image Studio suites.
