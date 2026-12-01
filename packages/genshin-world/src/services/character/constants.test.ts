@@ -1,6 +1,6 @@
 import { Currency } from "#src/models/inventory/Currency";
-import { createMaterialDefinition } from "#src/services/character/createMaterialDefinition.test";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { describe } from "vitest";
 
 // The bag and the wallet the talent suites upgrade a talent from: five of the material its upgrades cost, and 500 Mora

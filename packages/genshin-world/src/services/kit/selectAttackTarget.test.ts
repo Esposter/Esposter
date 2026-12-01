@@ -10,6 +10,7 @@ import { selectAttackTarget } from "#src/services/kit/selectAttackTarget";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
+
 describe(selectAttackTarget, () => {
   const BODY: KitBody = createKitBody({ x: 0, z: 0 });
 

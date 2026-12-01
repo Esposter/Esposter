@@ -4,7 +4,7 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import { CraftingRecipeKind } from "#src/models/crafting/CraftingRecipeKind";
 import { CONDENSED_RESIN_ITEM_ID, ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { learnCraftingRecipe } from "#src/services/crafting/learnCraftingRecipe";
-import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { describe, expect, test } from "vitest";
 
 describe(learnCraftingRecipe, () => {
@@ -22,7 +22,7 @@ describe(learnCraftingRecipe, () => {
     resultItemId: CONDENSED_RESIN_ITEM_ID,
     unlockItemIds: [INSTRUCTION_ID],
   };
-  const instruction = createItemDefinition(INSTRUCTION_ID);
+  const instruction = createMaterialDefinition(INSTRUCTION_ID);
   const emptyProgress = { learnedRecipeIds: [] };
 
   test("using an instruction teaches its recipe", () => {
@@ -44,7 +44,7 @@ describe(learnCraftingRecipe, () => {
     expect.hasAssertions();
 
     const inventory: Inventory = {
-      items: [{ definition: createItemDefinition(OTHER_INSTRUCTION_ID), id: 0, quantity: 1 }],
+      items: [{ definition: createMaterialDefinition(OTHER_INSTRUCTION_ID), id: 0, quantity: 1 }],
       nextId: 1,
       quickSwapItemIds: [],
     };

@@ -1,8 +1,8 @@
 import { collectProcessingJobs } from "#src/services/cooking/collectProcessingJobs";
-import { createMaterialDefinition } from "#src/services/cooking/createMaterialDefinition.test";
 import { createProcessingRecipe } from "#src/services/cooking/createProcessingRecipe.test";
 import { EMPTY_INVENTORY } from "#src/services/inventory/constants";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
 

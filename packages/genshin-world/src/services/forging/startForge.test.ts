@@ -1,6 +1,5 @@
 import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ForgeRecipeKind } from "#src/models/forging/ForgeRecipeKind";
@@ -14,26 +13,17 @@ import { readForgeDailyPointCap } from "#src/services/forging/readForgeDailyPoin
 import { startForge } from "#src/services/forging/startForge";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { VENTI_CHARACTER_ID } from "#src/services/kit/characters/ventiKit";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
 import { itemRooms } from "#src/store/itemRooms.fixture";
-import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
 
 const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 const { forgeQueuePlayerLevels } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const dailyPointCap = await readForgeDailyPointCap(GAME_DATA_LOCAL_BASE_URL);
-
-const createDefinition = (id: number): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit: 99,
-});
 
 describe(startForge, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
@@ -47,11 +37,11 @@ describe(startForge, () => {
     orders: [],
   };
   const createInventory = (ingredientCount: number) => ({
-    items: [{ definition: createDefinition(INGREDIENT_ID), id: 1, quantity: ingredientCount }],
+    items: [{ definition: createMaterialDefinition(INGREDIENT_ID), id: 1, quantity: ingredientCount }],
     nextId: 2,
     quickSwapItemIds: [],
   });
-  const definitions = new Map([[INGREDIENT_ID, createDefinition(INGREDIENT_ID)]]);
+  const definitions = new Map([[INGREDIENT_ID, createMaterialDefinition(INGREDIENT_ID)]]);
   const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 100 };
   const startArguments = {
     adventureRank: 2,
@@ -164,10 +154,10 @@ describe(startForge, () => {
 
     const chunkRecipe = { ...recipe, materials: [{ count: 1, id: MAGICAL_CRYSTAL_CHUNK_ITEM_ID }] };
     const chunkDefinitions = new Map([
-      [MAGICAL_CRYSTAL_CHUNK_ITEM_ID, createDefinition(MAGICAL_CRYSTAL_CHUNK_ITEM_ID)],
+      [MAGICAL_CRYSTAL_CHUNK_ITEM_ID, createMaterialDefinition(MAGICAL_CRYSTAL_CHUNK_ITEM_ID)],
     ]);
     const chunkInventory = {
-      items: [{ definition: createDefinition(MAGICAL_CRYSTAL_CHUNK_ITEM_ID), id: 1, quantity: 3 }],
+      items: [{ definition: createMaterialDefinition(MAGICAL_CRYSTAL_CHUNK_ITEM_ID), id: 1, quantity: 3 }],
       nextId: 2,
       quickSwapItemIds: [],
     };
@@ -203,7 +193,7 @@ describe(startForge, () => {
       seconds: 10,
     };
     const weaponInventory = {
-      items: [{ definition: createDefinition(INGREDIENT_ID), id: 1, quantity: 100 }],
+      items: [{ definition: createMaterialDefinition(INGREDIENT_ID), id: 1, quantity: 100 }],
       nextId: 2,
       quickSwapItemIds: [],
     };

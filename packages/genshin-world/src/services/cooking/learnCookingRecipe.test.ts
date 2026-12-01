@@ -1,7 +1,7 @@
 import { createCookingRecipe } from "#src/services/cooking/createCookingRecipe.test";
-import { createMaterialDefinition } from "#src/services/cooking/createMaterialDefinition.test";
 import { learnCookingRecipe } from "#src/services/cooking/learnCookingRecipe";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { describe, expect, test } from "vitest";
 
 describe(learnCookingRecipe, () => {

@@ -1,9 +1,9 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { MASTERLESS_STELLA_FORTUNA_ID } from "#src/services/character/constants";
-import { createMaterialDefinition } from "#src/services/character/createMaterialDefinition.test";
 import { createTestCharacter } from "#src/services/character/createTestCharacter.test";
 import { liftCharacterLevel } from "#src/services/character/liftCharacterLevel";
 import { readStatTables } from "#src/services/character/readStatTables";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { describe, expect, test } from "vitest";
 
 const { masterlessLevelLiftMap } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);

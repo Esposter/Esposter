@@ -28,6 +28,7 @@ describe(infuseKitHit, () => {
     const normalHit = takeOne(takeOne(DILUC_KIT.normalAttacks).hits);
     const skillHit = takeOne(DILUC_KIT.elementalSkill.hits);
     const collisionHit = DILUC_KIT.plungeCollision;
+
     expect([normalHit, skillHit, collisionHit].map((hit) => infuseKitHit(hit, PYRO_INFUSION))).toStrictEqual([
       { ...normalHit, element: Element.Pyro, gauge: 1 },
       skillHit,

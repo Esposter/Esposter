@@ -1,10 +1,10 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Currency } from "#src/models/inventory/Currency";
-import { createMaterialDefinition } from "#src/services/character/createMaterialDefinition.test";
 import { createTestCharacter } from "#src/services/character/createTestCharacter.test";
 import { levelUpCharacter } from "#src/services/character/levelUpCharacter";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { describe, expect, test } from "vitest";
 
 const { characterExpMaterials: expMaterials, characterExpToNext: expToNext } =

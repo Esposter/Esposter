@@ -8,7 +8,7 @@ import { Currency } from "#src/models/inventory/Currency";
 import { CONDENSED_RESIN_ITEM_ID, ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { craftRecipe } from "#src/services/crafting/craftRecipe";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
-import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { describe, expect, test } from "vitest";
@@ -23,9 +23,9 @@ describe(craftRecipe, () => {
   const CRYSTAL_CORE_ID = 100_085;
   const INSTRUCTION_ID = 221_007;
   const CONDENSED_RESIN_STACK_LIMIT = 5;
-  const materialDefinition = createItemDefinition(MATERIAL_ID);
-  const resultDefinition = createItemDefinition(RESULT_ID);
-  const condensedResinDefinition = createItemDefinition(CONDENSED_RESIN_ITEM_ID, CONDENSED_RESIN_STACK_LIMIT);
+  const materialDefinition = createMaterialDefinition(MATERIAL_ID);
+  const resultDefinition = createMaterialDefinition(RESULT_ID);
+  const condensedResinDefinition = createMaterialDefinition(CONDENSED_RESIN_ITEM_ID, CONDENSED_RESIN_STACK_LIMIT);
   const tierRecipe: CraftingRecipe = {
     combineType: 1,
     id: 11_002,
@@ -54,7 +54,7 @@ describe(craftRecipe, () => {
     unlockItemIds: [INSTRUCTION_ID],
   };
   const learnedProgress = { learnedRecipeIds: [condensedResinRecipe.id] };
-  const crystalCore = createItemDefinition(CRYSTAL_CORE_ID);
+  const crystalCore = createMaterialDefinition(CRYSTAL_CORE_ID);
   const craftingState = (inventory: Inventory, wallet: Wallet, progress = learnedProgress) => ({
     adventureRank: ADVENTURE_RANK,
     inventory,
@@ -90,7 +90,7 @@ describe(craftRecipe, () => {
     expect.hasAssertions();
 
     const CATALYST_ID = 112_005;
-    const catalystDefinition = createItemDefinition(CATALYST_ID);
+    const catalystDefinition = createMaterialDefinition(CATALYST_ID);
     const conversionRecipe: CraftingRecipe = {
       ...tierRecipe,
       combineType: 9,

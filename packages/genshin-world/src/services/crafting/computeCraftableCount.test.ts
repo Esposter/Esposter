@@ -7,7 +7,7 @@ import { Currency } from "#src/models/inventory/Currency";
 import { computeCraftableCount } from "#src/services/crafting/computeCraftableCount";
 import { ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
-import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { readResinParam } from "#src/services/originalResin/readResinParam";
 import { describe, expect, test } from "vitest";
 
@@ -17,8 +17,8 @@ describe(computeCraftableCount, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const MATERIAL_ID = 112_002;
   const CRYSTAL_CORE_ID = 100_085;
-  const materialDefinition = createItemDefinition(MATERIAL_ID);
-  const crystalCoreDefinition = createItemDefinition(CRYSTAL_CORE_ID);
+  const materialDefinition = createMaterialDefinition(MATERIAL_ID);
+  const crystalCoreDefinition = createMaterialDefinition(CRYSTAL_CORE_ID);
   const recipe: CraftingRecipe = {
     combineType: 1,
     id: 11_002,
@@ -69,7 +69,7 @@ describe(computeCraftableCount, () => {
     const inventory: Inventory = {
       items: [
         { definition: materialDefinition, id: 0, quantity: 5 },
-        { definition: createItemDefinition(CATALYST_ID), id: 1, quantity: 7 },
+        { definition: createMaterialDefinition(CATALYST_ID), id: 1, quantity: 7 },
       ],
       nextId: 2,
       quickSwapItemIds: [],

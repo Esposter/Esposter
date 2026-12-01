@@ -1,21 +1,10 @@
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
-
 import { checkIsItemCountsHeld } from "#src/services/inventory/checkIsItemCountsHeld";
-import { ItemCategory } from "genshin-interface";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { describe, expect, test } from "vitest";
-
-const createDefinition = (id: number): ItemDefinition => ({
-  category: ItemCategory.Material,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit: 99,
-});
 
 describe(checkIsItemCountsHeld, () => {
   const ITEM_ID = 104_323;
-  const createBag = (quantity: number) => [{ definition: createDefinition(ITEM_ID), id: 1, quantity }];
+  const createBag = (quantity: number) => [{ definition: createMaterialDefinition(ITEM_ID), id: 1, quantity }];
 
   test("should hold a set that names one item twice when the bag covers their sum", () => {
     expect.hasAssertions();
