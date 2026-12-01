@@ -50,8 +50,9 @@ describe(useDerivedStore, () => {
     expect(getDerived(tableName, postId)?.likeCount).toBe(3);
   });
 
-  // A read is answered on the server's side of every write already kept there, so a pending write's prediction laid over
-  // It would count the write twice. The answer waits for the row's last pending write, and lands as that write settles
+  // A read is answered on the server's side of every write already kept there, so a pending write's prediction laid
+  // Over it would count the write twice. The answer waits for the row's last pending write, and lands as that write
+  // Settles
   test("a read answered during a pending write lands as the write settles", async () => {
     expect.hasAssertions();
 
