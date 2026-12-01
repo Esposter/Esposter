@@ -45,7 +45,7 @@ A site that fails the first question never gets a directive: the second site of 
 
 **The settled lint decisions stand.** No type-aware rule of our own, no roster in a rule, `oxc/no-map-spread` off and `typescript/no-unsafe-type-assertion` kept. That last rule is the one that makes an irreducible cast visible and reasoned; switching it off would let casts go unexplained, which is the cost it exists to prevent.
 
-**Each part lands whole and no part leaves the lint slower.** A rule lands on the whole tree with every site it reports fixed in the same change, as the plugin page requires, and a part that touches a rule's cost compares the `Calls` column of the timings table before and after, since time moves with the machine.
+**Each part lands whole and no part adds a noticeable share to the lint.** A rule lands on the whole tree with every site it reports fixed in the same change, as the plugin page requires, and a part that touches a rule's cost reads the `Calls` column of the timings table and the rule's milliseconds against the whole pass, since a rule is judged by what it adds in absolute time and not by its ratio to a native rule it replaces.
 
 ## The parts
 
