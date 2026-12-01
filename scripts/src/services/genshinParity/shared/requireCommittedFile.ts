@@ -1,7 +1,6 @@
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { existsSync } from "node:fs";
-import { relative } from "node:path";
 
 // A reference's committed file at a path, which must be on disk.
 // One missing is refused with the path to add it at, and the advice that says how.
@@ -10,7 +9,7 @@ export const requireCommittedFile = (referenceId: string, path: string, kind: st
     throw new InvalidOperationError(
       Operation.Read,
       referenceId,
-      `has no committed ${kind} at ${relative(REPOSITORY_ROOT, path)}: ${advice}`,
+      `has no committed ${kind} at ${toRepositoryPath(path)}: ${advice}`,
     );
   return path;
 };

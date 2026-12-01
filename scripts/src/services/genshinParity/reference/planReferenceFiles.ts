@@ -6,11 +6,9 @@ import { getPrimaryReferenceId } from "#src/services/genshinParity/reference/get
 import { getVariantEntries } from "#src/services/genshinParity/reference/getVariantEntries";
 import { getFixtureReferenceFilePath } from "#src/services/genshinParity/shared/getFixtureReferenceFilePath";
 import { getFlatReferenceFilePath } from "#src/services/genshinParity/shared/getFlatReferenceFilePath";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { join, relative } from "node:path";
-
-const toRepositoryPath = (path: string): string => relative(REPOSITORY_ROOT, path).replaceAll("\\", "/");
+import { join } from "node:path";
 
 // Where each reference the map names is committed.
 // Each fixture variant with a reference has its primary one beside its snapshot.

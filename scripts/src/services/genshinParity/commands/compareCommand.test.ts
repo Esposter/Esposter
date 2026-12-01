@@ -11,8 +11,9 @@ import { REFERENCE_MANIFEST_PATH } from "#src/services/genshinParity/shared/cons
 import { getPlannedReferencePath } from "#src/services/genshinParity/shared/getPlannedReferencePath";
 import { getReferencePlateFilePath } from "#src/services/genshinParity/shared/getReferencePlateFilePath";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { runCommand } from "citty";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinParity/reference/compareScreen"), () => ({
@@ -147,7 +148,7 @@ describe("compareCommand", () => {
     await runCommand(genshinParityCommand, { rawArgs: ["compare", "--all"] });
 
     expect(vi.mocked(compareScreen)).not.toHaveBeenCalled();
-    expect(error).toHaveBeenCalledWith(`missing committed image: login-door: ${join("missing", "login-door.webp")}`);
+    expect(error).toHaveBeenCalledWith("missing committed image: login-door: missing/login-door.webp");
     expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith({}, ParityReportRun.Full);
     expect(process.exitCode).toBe(1);
   });
@@ -176,7 +177,7 @@ describe("compareCommand", () => {
 
     expect(vi.mocked(compareScreen).mock.calls.map(([referenceId]) => referenceId)).toStrictEqual(["login-door"]);
     expect(error).toHaveBeenCalledWith(
-      `missing committed image: plate-door: ${relative(REPOSITORY_ROOT, getReferencePlateFilePath("plate-door"))}`,
+      `missing committed image: plate-door: ${toRepositoryPath(getReferencePlateFilePath("plate-door"))}`,
     );
     expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith(
       { "login-door": loginDoorScore },

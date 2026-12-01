@@ -4,10 +4,10 @@ import type { ParityReference } from "#src/models/genshinParity/shared/ParityRef
 import { VerifyOutcome } from "#src/models/genshinParity/reference/VerifyOutcome";
 import { verifyReference } from "#src/services/genshinParity/reference/verifyReference";
 import { verifyReferences } from "#src/services/genshinParity/reference/verifyReferences";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 // These checks return before any frame is cut, so they need no FFmpeg
@@ -40,7 +40,7 @@ describe(verifyReference, () => {
 
     await expect(verifyReference("a", SOURCE, REFERENCE, pathsOf(missingPath))).resolves.toStrictEqual({
       id: "a",
-      message: `no committed image at ${relative(REPOSITORY_ROOT, missingPath)}`,
+      message: `no committed image at ${toRepositoryPath(missingPath)}`,
       outcome: VerifyOutcome.Fail,
     });
   });

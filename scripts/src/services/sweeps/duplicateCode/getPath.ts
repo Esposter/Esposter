@@ -1,5 +1,3 @@
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { relative, sep } from "node:path";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 
-export const getPath = (sourceId: string, line: number): string =>
-  `${relative(REPOSITORY_ROOT, sourceId).split(sep).join("/")}:${line}`;
+export const getPath = (sourceId: string, line: number): string => `${toRepositoryPath(sourceId)}:${line}`;

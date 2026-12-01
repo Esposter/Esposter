@@ -26,13 +26,13 @@ import { getPlannedReferencePath } from "#src/services/genshinParity/shared/getP
 import { getReferencePlateFilePath } from "#src/services/genshinParity/shared/getReferencePlateFilePath";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { roundHundredths } from "#src/services/genshinParity/shared/roundHundredths";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseWholeCount } from "#src/services/shared/parseWholeCount";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { getResultAsync, withFinalizerAsync } from "@esposter/shared";
 import { defineCommand } from "citty";
 import { WITNESS_LAYOUT_FILE_NAME } from "genshin-world/sceneExport";
 import { existsSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 
 // The worst cells a comparison names by default, the grid's most-differing cells
 const DEFAULT_CELL_COUNT = "10";
@@ -189,7 +189,7 @@ export const compareCommand: SubCommandsDef[string] = defineCommand({
     if (!args.witness) await writeParityScores(scores, args.all ? ParityReportRun.Full : ParityReportRun.Subset);
     // A missing committed image or plate fails the run, so it is named once the scores of the others are written
     for (const { id, path } of missingImages)
-      console.error(`missing committed image: ${id}: ${relative(REPOSITORY_ROOT, path)}`);
+      console.error(`missing committed image: ${id}: ${toRepositoryPath(path)}`);
     if (missingImages.length > 0) process.exitCode = 1;
   },
 });

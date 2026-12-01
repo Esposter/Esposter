@@ -5,12 +5,11 @@ import {
 } from "#src/services/serverBundle/constants";
 import { readServerBundle } from "#src/services/serverBundle/readServerBundle";
 import { toMebibytes } from "#src/services/serverBundle/toMebibytes";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { runCommand } from "#src/services/timing/runCommand";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
 import { existsSync } from "node:fs";
-import { relative } from "node:path";
 
 await runCommand(
   defineCommand({
@@ -19,7 +18,7 @@ await runCommand(
       name: "server-bundle:check",
     },
     run: () => {
-      const bundleName = relative(REPOSITORY_ROOT, SERVER_BUNDLE_DIRECTORY).replaceAll("\\", "/");
+      const bundleName = toRepositoryPath(SERVER_BUNDLE_DIRECTORY);
       if (!existsSync(SERVER_BUNDLE_DIRECTORY))
         throw new InvalidOperationError(Operation.Read, bundleName, "it has no build, so build the app first");
 

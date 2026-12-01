@@ -10,9 +10,9 @@ import { getOutsideRegion } from "#src/services/genshinParity/reference/getOutsi
 import { measureMeanDifference } from "#src/services/genshinParity/reference/measureMeanDifference";
 import { parseRecordingSource } from "#src/services/genshinParity/reference/parseRecordingSource";
 import { readImageSize } from "#src/services/genshinParity/reference/readImageSize";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { existsSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 
 // Checks one reference against the frame its source names: its rectangles must lie within its file, then the frame is
 // Cut from the recording and the two are measured over the reference's region. A missing image fails the check, and a
@@ -29,7 +29,7 @@ export const checkReference = async (
   if (!existsSync(referencePath))
     return {
       id: referenceId,
-      message: `no committed image at ${relative(REPOSITORY_ROOT, referencePath)}`,
+      message: `no committed image at ${toRepositoryPath(referencePath)}`,
       outcome: VerifyOutcome.Fail,
     };
   const file = await readImageSize(referencePath);
