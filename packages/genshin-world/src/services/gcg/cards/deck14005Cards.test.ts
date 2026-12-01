@@ -33,6 +33,14 @@ const TEST_RULE = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
 // A random source that throws the Cryo face for every die it rolls
 const cryoRandom = (): number => (GCG_DIE_FACES.indexOf(Element.Cryo) + 0.5) / GCG_DIE_FACES.length;
 
+const floralBrushSkill = (): GcgSkill => ({
+  costs: [],
+  effect: "Char_Skill_17012",
+  energyGain: 1,
+  id: 17_012,
+  kind: GcgSkillKind.ElementalSkill,
+});
+
 describe("cuileinAnbar", () => {
   const FULL_HP = 10;
   const COLLEI_ID = 1701;
@@ -58,14 +66,6 @@ describe("cuileinAnbar", () => {
 });
 
 describe("floralBrush", () => {
-  const FLORAL_BRUSH_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_17012",
-    energyGain: 1,
-    id: 17_012,
-    kind: GcgSkillKind.ElementalSkill,
-  };
-
   const FULL_HP = 10;
   const COLLEI_ID = 1701;
   const OPPOSING_CHARACTER_ID = 1203;
@@ -77,21 +77,13 @@ describe("floralBrush", () => {
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: COLLEI_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: OPPOSING_CHARACTER_ID } })]),
     ]);
-    runGcgSkillUse({ duel, sideIndex: 0 }, FLORAL_BRUSH_SKILL);
+    runGcgSkillUse({ duel, sideIndex: 0 }, floralBrushSkill());
 
     expect(takeOne(duel.sides, 1).characters.map(({ hp }) => hp)).toStrictEqual([FULL_HP - 3]);
   });
 });
 
 describe("gamblersEarrings", () => {
-  const FLORAL_BRUSH_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_17012",
-    energyGain: 1,
-    id: 17_012,
-    kind: GcgSkillKind.ElementalSkill,
-  };
-
   const COLLEI_ID = 1701;
   const OPPOSING_CHARACTER_ID = 1203;
   const OTHER_CHARACTER_ID = 1401;
@@ -111,7 +103,7 @@ describe("gamblersEarrings", () => {
         createGcgCharacterState({ character: { element: Element.Dendro, id: KEQING_ID } }),
       ]),
     ]);
-    runGcgSkillUse({ duel, sideIndex: 0 }, FLORAL_BRUSH_SKILL);
+    runGcgSkillUse({ duel, sideIndex: 0 }, floralBrushSkill());
 
     expect(takeOne(duel.sides, 0).dice).toStrictEqual([GcgDieFace.Omni, GcgDieFace.Omni]);
   });
@@ -132,7 +124,7 @@ describe("gamblersEarrings", () => {
         createGcgCharacterState({ character: { element: Element.Dendro, id: KEQING_ID } }),
       ]),
     ]);
-    runGcgSkillUse({ duel, sideIndex: 0 }, FLORAL_BRUSH_SKILL);
+    runGcgSkillUse({ duel, sideIndex: 0 }, floralBrushSkill());
 
     expect(takeOne(duel.sides, 0).dice).toStrictEqual([]);
   });
@@ -164,14 +156,6 @@ describe("gamblersEarrings", () => {
 });
 
 describe("instructorsCap", () => {
-  const FLORAL_BRUSH_SKILL: GcgSkill = {
-    costs: [],
-    effect: "Char_Skill_17012",
-    energyGain: 1,
-    id: 17_012,
-    kind: GcgSkillKind.ElementalSkill,
-  };
-
   const FULL_HP = 10;
   const COLLEI_ID = 1701;
   const OPPOSING_CHARACTER_ID = 1203;
@@ -193,7 +177,7 @@ describe("instructorsCap", () => {
         },
       ]),
     ]);
-    runGcgSkillUse({ duel, sideIndex: 0 }, FLORAL_BRUSH_SKILL);
+    runGcgSkillUse({ duel, sideIndex: 0 }, floralBrushSkill());
 
     expect(takeOne(duel.sides, 0).dice).toStrictEqual([Element.Dendro]);
   });
@@ -210,7 +194,7 @@ describe("instructorsCap", () => {
       ]),
       createSideState([createGcgCharacterState({ character: { element: Element.Dendro, id: OPPOSING_CHARACTER_ID } })]),
     ]);
-    runGcgSkillUse({ duel, sideIndex: 0 }, FLORAL_BRUSH_SKILL);
+    runGcgSkillUse({ duel, sideIndex: 0 }, floralBrushSkill());
 
     expect(takeOne(duel.sides, 0).dice).toStrictEqual([]);
   });
@@ -234,7 +218,7 @@ describe("instructorsCap", () => {
     ]);
     for (let use = 0; use < 4; use++) {
       takeOne(takeOne(duel.sides, 1).characters).aura = Element.Pyro;
-      runGcgSkillUse({ duel, sideIndex: 0 }, FLORAL_BRUSH_SKILL);
+      runGcgSkillUse({ duel, sideIndex: 0 }, floralBrushSkill());
     }
 
     expect(takeOne(duel.sides, 0).dice).toStrictEqual([Element.Dendro, Element.Dendro, Element.Dendro]);
