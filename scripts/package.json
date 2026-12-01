@@ -48,6 +48,7 @@
     "ai:sweep:batch": "node src/sweeps/ledgerBatch/index.ts",
     "ai:sweep:composable-without-reactivity": "node src/sweeps/composableWithoutReactivity/index.ts",
     "ai:sweep:constant-scope": "node src/sweeps/constantScope/index.ts",
+    "ai:sweep:directives": "node src/sweeps/directives/index.ts",
     "ai:sweep:duplicate-code": "node src/sweeps/duplicateCode/index.ts",
     "ai:sweep:duplicate-literal": "node src/sweeps/duplicateLiteral/index.ts",
     "ai:sweep:duplicate-prose": "node src/sweeps/duplicateProse/index.ts",

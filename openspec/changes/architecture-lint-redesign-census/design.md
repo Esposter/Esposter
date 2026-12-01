@@ -22,7 +22,7 @@ The copy is built from the commit and never from the working tree, so a half-fin
 
 The static directive count reads comments through a parser rather than a text search, so a directive quoted inside a lint-rule fixture is not counted. Reasons are compared with whitespace collapsed, since a long reason wraps across the lines of a block comment and the same reason would otherwise differ by its line breaks.
 
-The probe reuses the copy. It rewrites each `off` entry of the root configuration to the severity the category would give it and counts what reports. An entry with findings is a deliberate suppression and its count says how deliberate. An entry with none is a candidate for deletion that a planted violation must still confirm, because a stale rule name also reports nothing.
+The probe reuses the copy. It turns each `off` rule on as an error with a command-line flag, which overrides the configuration's setting without editing the configuration, and counts what reports. An entry with findings is a deliberate suppression and its count says how deliberate. An entry with none is a candidate for deletion that a planted violation must still confirm, because a stale rule name also reports nothing.
 
 ## Decisions
 

@@ -1,6 +1,8 @@
 # Tooling
 
 - `scripts/src/services/sweeps/constantScope`, `scripts/src/services/sweeps/controlCharacters`
+- `scripts/src/services/sweeps/directives` — `addDirectiveToCount.ts`, `attributeSelectorFinding.ts`, `buildCopy.ts`, `checkIsGeneratedPath.ts`, `checkIsReportedCode.ts`, `constants.ts`, `countFindingSplit.ts`, `createJunction.ts`, `exportTree.ts`, `formatCensusReport.ts`, `formatDirectiveSection.ts`, `formatFindingSection.test.ts`, `formatFindingSection.ts`, `formatProbeSection.ts`, `formatReasonSection.ts`, `formatSplitCount.ts`, `formatTable.ts`, `lintCopy.ts`, `listChildDirectories.ts`, `listScriptPaths.ts`, `mirrorFolder.ts`, `mirrorLink.ts`, `mirrorNodeModules.ts`, `neutraliseDirectives.ts`, `neutraliseText.ts`, `normaliseReason.ts`, `parseDirectiveComment.ts`, `parseLintOutput.ts`, `probeOffEntries.ts`, `rankReasons.test.ts`, `rankReasons.ts`
+- `scripts/src/services/sweeps/directives` — `readBanMessages.ts`, `readConfigObject.ts`, `readDirectiveCensus.test.ts`, `readDirectiveCensus.ts`, `readDirectiveKeywordPaths.ts`, `readDirectives.test.ts`, `readDirectives.ts`, `readFileComments.ts`, `readFileDirectives.ts`, `readLinkPaths.ts`, `readMessageText.ts`, `readNodeModulesPaths.ts`, `readOffLiteral.ts`, `readOffRuleEntries.ts`, `readPropertyKey.ts`, `readPropertyValue.ts`, `readRootConfigObject.ts`, `readScriptComments.ts`, `readScriptFiles.ts`, `readSelectorBanEntries.ts`, `readStringConstants.ts`, `readVariableInit.ts`, `removeCopy.test.ts`, `removeCopy.ts`, `removeLink.ts`, `resolveDirectiveScope.ts`, `stripCommentGutter.ts`, `tallyDirectives.ts`, `tallyFindings.test.ts`, `tallyFindings.ts`, `toLintCode.ts`, `toReasonCounts.ts`
 - `scripts/src/services/sweeps/duplicateCode`
 - `scripts/src/services/sweeps/duplicateProse`, `scripts/src/services/sweeps/fileOrganization`, `scripts/src/services/sweeps/gcsimLinks`
 - `scripts/src/services/sweeps/hoverGuard`, `scripts/src/services/sweeps/repeatedListItems`, `scripts/src/services/sweeps/restatedGameColours`, `scripts/src/services/sweeps/runOnBullets`, `scripts/src/services/sweeps/sharedExportConsumers`
@@ -35,6 +37,7 @@
 - `scripts/src/services/updateNode`
 - `scripts/src/models/benchTypes`, `scripts/src/models/bundleSizes`, `scripts/src/models/ci`, `scripts/src/models/citations`, `scripts/src/models/cloudflare`
 - `scripts/src/models/dependencies`, `scripts/src/models/dependencyAdmission`, `scripts/src/models/dependencyGraph`, `scripts/src/models/devSeed`
+- `scripts/src/models/sweeps/directives`
 - `scripts/src/models/fleet`, `scripts/src/models/format`
 - `scripts/src/models/hostedAssets`
 - `scripts/src/models/gameData`, `scripts/src/models/gameVersion`, `scripts/src/models/genshinAssets/achievements`, `scripts/src/models/genshinAssets/adventureRank`, `scripts/src/models/genshinAssets/archive`

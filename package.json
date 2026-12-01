@@ -71,6 +71,7 @@
     "ai:sweep:batch": "pnpm -C scripts ai:sweep:batch",
     "ai:sweep:composable-without-reactivity": "pnpm -C scripts ai:sweep:composable-without-reactivity",
     "ai:sweep:constant-scope": "pnpm -C scripts ai:sweep:constant-scope",
+    "ai:sweep:directives": "pnpm -C scripts ai:sweep:directives",
     "ai:sweep:duplicate-code": "pnpm -C scripts ai:sweep:duplicate-code",
     "ai:sweep:duplicate-literal": "pnpm -C scripts ai:sweep:duplicate-literal",
     "ai:sweep:duplicate-prose": "pnpm -C scripts ai:sweep:duplicate-prose",
