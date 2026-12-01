@@ -7,7 +7,7 @@ export const MISSING_RETURN_TYPE =
 export const QUERY_VERB_REGEX: RegExp = /^(?:generate|read|search)[A-Z]/u;
 
 export const QUERY_VERB_MESSAGE =
-  "A query names its verb: `read*` for a fetch, `search*` for a ranked query, `generate*` for a minted credential — never a bare noun or a `get*`, which is derivation rather than a round trip. See the trpc skill.";
+  "A query names its verb: `read*` for a fetch, `search*` for a ranked query, `generate*` for a minted credential — never a bare noun or a `get*`, which is derivation rather than a round trip. A query that answers `void` is a signal, not a read, so it is not named for one. See the trpc skill.";
 // Every key a tRPC client proxy resolves off `Function.prototype` instead of descending the router, plus the
 // Thenable pair an `await` reads — the language's own vocabulary rather than a list of the repo's names
 export const PROTOTYPE_KEYS: ReadonlySet<string> = new Set(["apply", "bind", "call", "catch", "then"]);

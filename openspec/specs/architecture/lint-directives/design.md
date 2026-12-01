@@ -2,7 +2,7 @@
 
 A disable directive is an exception the repository records in the code, so each one has to say what forces it. This page owns the kinds a reason opens with, the admission test a directive passes before it is written, and the exemption shapes that take a whole file or a whole class of files out of a rule without a directive in each line. The lint check that holds the form is in the `comments` plugin, and the template half is a workspace test. Where a rule's ban is written is the [enforcement ladder](../enforcement-ladder/design.md); the spellings a directive takes per pass are in [the lint toolchain](../lint-toolchain/design.md).
 
-**Status.** The kind check is written and tested in the `comments` plugin, and its root setting is off in `oxlint.config.ts`. Turning it on waits for three directives that still have no kind, each with a decision the handoff in the change's `tasks.md` (2.2) sets out. Until it is on, a reason is read against the kinds by review, and the workspace test that reads template reasons checks them the same way.
+**Status.** The kind check is on for the whole tree in `oxlint.config.ts`, and every script and template directive opens with a kind. The directives that fitted none were each a rule that misread the code or a fixable cause, and were settled that way: a `void` query is a signal the verb rule skips, a harness failure throws the repository's own operation error, a game's published numbers are not math constants for `genshin-world`'s tests, and a vote's press is one store action so no template calls a delete.
 
 ## The admission test
 

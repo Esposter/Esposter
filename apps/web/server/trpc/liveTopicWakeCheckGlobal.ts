@@ -1,4 +1,4 @@
-import { pluralize } from "@esposter/shared";
+import { InvalidOperationError, Operation, pluralize } from "@esposter/shared";
 import { checkIsFullRun, getWakeGaps, getWakeRecordDirectory, readWakeRecords } from "@esposter/shared-node/wake-check";
 import { rmSync } from "node:fs";
 
@@ -26,10 +26,7 @@ const liveTopicWakeCheckGlobal = () => {
       /* oxlint-disable-next-line no-restricted-properties -- runtime: Vitest starts a global setup with the arguments
          of the run, and whether the run is whole is read from them */
       const args = process.argv.slice(2);
-      if (checkIsFullRun(args))
-        /* oxlint-disable-next-line error-handling/no-bare-error -- the run's failure names the procedures no suite
-           calls, which no operation or entity describes */
-        throw new Error(message);
+      if (checkIsFullRun(args)) throw new InvalidOperationError(Operation.Read, "live topic wake check", message);
       console.warn(message);
     }
   };

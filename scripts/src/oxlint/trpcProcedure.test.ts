@@ -137,6 +137,9 @@ describe("trpcProcedure", () => {
     },
     { name: "getQuery", source: `export const a = { ${VERB_GET}A: p.${QUERY}<number>(() => 1) };`, violations: 1 },
     { name: "nounQuery", source: `export const a = { a: p.${QUERY}<number>(() => 1) };`, violations: 1 },
+    // A query answering `void` reads nothing, so it is a signal named for the write its event carries
+    { name: "voidQuery", source: `export const a = { ${VERB_CREATE}A: p.${QUERY}<void>(() => {}) };`, violations: 0 },
+    { name: "bareVoidQuery", source: `export const a = { a: p.${QUERY}<void>(() => {}) };`, violations: 0 },
     // A mutation is named for its action, and only a query is a read
     {
       name: "verbMutation",

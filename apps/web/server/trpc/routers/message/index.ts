@@ -87,8 +87,8 @@ const baseMessageRouter = router({
     .mutation<RoomMessage>(({ ctx, input: { timeZone: _timeZone, ...input } }) =>
       createUserMessage(ctx.db, getRoomActor(ctx), input),
     ),
-  // Typing earns no achievement.
-  // oxlint-disable-next-line trpc-procedure/require-query-verb -- a mutation runs achievements on every keystroke
+  // A signal, not a read or a persisted write: it answers nothing and stores nothing, so it is a query, which a
+  // Mutation's write machinery (the achievement check) would only slow on every keystroke.
   createTyping: getMemberProcedure(roomIdSchema, "roomId")
     .meta({ staticReason: "The room object pushes who is typing to its sockets as a typed event" })
     // Query, not mutation: emitting has no ordering/concurrency concerns.

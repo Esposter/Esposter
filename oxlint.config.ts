@@ -152,6 +152,9 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     },
     // A test's double stands in for a class instance without its constructor, which is what the rule reports
     { files: ["**/*.test.ts", "**/*.fixture.ts"], rules: { "typescript/no-unsafe-class-instance-assignment": "off" } },
+    // The game's published numbers are not math constants: a talent multiplier of 0.434 is not LOG10E, and the tests
+    // Quote them as the game gives them
+    { files: ["packages/genshin-world/**/*.test.ts"], rules: { "oxc/approx-constant": "off" } },
     // Three's node classes are declared on a base whose instance is an intersection, which the rule does not read as
     // A subclass, so each site carried its own directive. The defect is one upstream one, so the rule is off for the
     // Trees that build on three instead, and the entry goes with the defect, which upstream closed as not planned
@@ -356,6 +359,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "comments/no-padded-comment": "error",
     "comments/no-repeated-disable-next-line": "error",
     "comments/no-trailing-comment": "error",
+    "comments/require-directive-kind": "error",
     "comments/require-directive-reason": "error",
     complexity: "off",
     curly: ["error", "multi"],
