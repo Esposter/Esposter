@@ -3,8 +3,6 @@ import { reviveGcgCharacter } from "#src/services/gcg/effects/reviveGcgCharacter
 import { describe, expect, test } from "vitest";
 
 describe(reviveGcgCharacter, () => {
-  const MAX_HP = 10;
-
   test("a defeated character comes back with the HP given, up to its maximum, and a standing one is left as it was", () => {
     expect.hasAssertions();
 
@@ -15,6 +13,6 @@ describe(reviveGcgCharacter, () => {
     reviveGcgCharacter(highRevival, 20);
     reviveGcgCharacter(standing, 1);
 
-    expect([lowRevival.hp, highRevival.hp, standing.hp]).toStrictEqual([1, MAX_HP, 7]);
+    expect([lowRevival.hp, highRevival.hp, standing.hp]).toStrictEqual([1, 10, 7]);
   });
 });

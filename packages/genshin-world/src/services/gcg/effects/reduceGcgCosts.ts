@@ -3,6 +3,7 @@ import type { GcgCostReduction } from "#src/models/gcg/GcgCostReduction";
 import type { Element } from "#src/models/shared/Element";
 
 import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
+import { checkIsGcgCostMatched } from "#src/services/gcg/effects/checkIsGcgCostMatched";
 
 // The costs with a reduction taken off the first lines its element matches, a line's count going to none when the
 // Reduction covers it. A reduction without an element matches any die a cost asks for, and a Matching line matches the
@@ -22,11 +23,4 @@ export const reduceGcgCosts = (costs: GcgCost[], reduction: GcgCostReduction, ma
       return { ...cost, count: cost.count - reducedCount };
     })
     .filter((cost) => cost.count > 0);
-};
-
-const checkIsGcgCostMatched = (cost: GcgCost, reduction: GcgCostReduction, matchingElement: Element): boolean => {
-  if (reduction.kind !== undefined && cost.kind !== reduction.kind) return false;
-  if (reduction.element === undefined) return true;
-  if (cost.kind === GcgCostKind.Dice) return cost.element === reduction.element;
-  return cost.kind === GcgCostKind.Matching && matchingElement === reduction.element;
 };

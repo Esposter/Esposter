@@ -17,7 +17,6 @@ const OCEANIC_MIMIC_KINDS: [number, GcgCardModule][] = [
   [OCEANIC_MIMIC_RAPTOR_ID, oceanicMimicRaptor],
   [OCEANIC_MIMIC_FROG_ID, oceanicMimicFrog],
 ];
-
 // Summons the given number of Oceanic Mimics, each of the kind fewest on the side's field, so the summons differ where
 // They can. The game chooses the kinds at random, and this rule stands in for that choice as a provisional call
 export const summonGcgOceanicMimics = (side: GcgSideState, count: number): void => {
