@@ -1,13 +1,8 @@
-import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
+import { now, weeklyReset } from "#src/services/time/constants.test";
 import { countWeeklyClaims } from "#src/services/weekly/countWeeklyClaims";
 import { describe, expect, test } from "vitest";
 
 describe(countWeeklyClaims, () => {
-  // The epoch is a Thursday, so the Monday that starts its week is four days on, at the server's 04:00 reset
-  const epoch = Temporal.Instant.fromEpochMilliseconds(0);
-  const weeklyReset = epoch.add({ hours: 24 * 4 - GAME_DAY_START_HOUR });
-  const now = weeklyReset.add({ hours: 24 * 2 });
-
   test("counts the claims made since the week's reset, one at the reset among them", () => {
     expect.hasAssertions();
 

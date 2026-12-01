@@ -1,6 +1,6 @@
 import { checkIsReputationWeeklyLimitReached } from "#src/services/reputation/checkIsReputationWeeklyLimitReached";
 import { REPUTATION_WEEKLY_CLAIM_LIMIT } from "#src/services/reputation/constants";
-import { now, weeklyReset } from "#src/services/reputation/constants.test";
+import { now, weeklyReset } from "#src/services/time/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsReputationWeeklyLimitReached, () => {

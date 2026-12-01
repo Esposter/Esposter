@@ -1,5 +1,13 @@
+import {
+  WEEKLY_BOSS_BILLET_ITEM_IDS,
+  WEEKLY_BOSS_DREAM_SOLVENT_ITEM_ID,
+  WEEKLY_BOSS_GEM_ITEM_IDS,
+  WEEKLY_BOSS_MORA,
+  WEEKLY_BOSS_TALENT_ITEM_IDS,
+} from "#src/services/bosses/constants";
 import { drawWeeklyBossReward } from "#src/services/bosses/drawWeeklyBossReward";
 import { MORA_ITEM_ID } from "#src/services/inventory/constants";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 // A random draw that always returns the value given, so each chance lands or misses as the value is set against it
@@ -14,11 +22,11 @@ describe(drawWeeklyBossReward, () => {
     expect.hasAssertions();
 
     expect(drawWeeklyBossReward(LOWEST_WORLD_LEVEL, constantRandom(0))).toStrictEqual([
-      { count: 6375, id: MORA_ITEM_ID },
-      { count: 1, id: 101101 },
-      { count: 2, id: 104121 },
-      { count: 1, id: 104122 },
-      { count: 1, id: 113021 },
+      { count: takeOne(WEEKLY_BOSS_MORA, 0), id: MORA_ITEM_ID },
+      { count: 1, id: takeOne(WEEKLY_BOSS_BILLET_ITEM_IDS, 0) },
+      { count: 2, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 0), 0) },
+      { count: 1, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 1), 0) },
+      { count: 1, id: WEEKLY_BOSS_DREAM_SOLVENT_ITEM_ID },
     ]);
   });
 
@@ -26,9 +34,9 @@ describe(drawWeeklyBossReward, () => {
     expect.hasAssertions();
 
     expect(drawWeeklyBossReward(LOWEST_WORLD_LEVEL, constantRandom(0.99))).toStrictEqual([
-      { count: 6375, id: MORA_ITEM_ID },
-      { count: 3, id: 104151 },
-      { count: 2, id: 104152 },
+      { count: takeOne(WEEKLY_BOSS_MORA, 0), id: MORA_ITEM_ID },
+      { count: 3, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 0), 2) },
+      { count: 2, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 1), 2) },
     ]);
   });
 
@@ -36,12 +44,12 @@ describe(drawWeeklyBossReward, () => {
     expect.hasAssertions();
 
     expect(drawWeeklyBossReward(DOMAIN_LEVEL_THREE_WORLD_LEVEL, constantRandom(0))).toStrictEqual([
-      { count: 7100, id: MORA_ITEM_ID },
-      { count: 1, id: 113003 },
-      { count: 1, id: 101101 },
-      { count: 2, id: 104121 },
-      { count: 1, id: 104122 },
-      { count: 1, id: 113021 },
+      { count: takeOne(WEEKLY_BOSS_MORA, 2), id: MORA_ITEM_ID },
+      { count: 1, id: takeOne(WEEKLY_BOSS_TALENT_ITEM_IDS, 0) },
+      { count: 1, id: takeOne(WEEKLY_BOSS_BILLET_ITEM_IDS, 0) },
+      { count: 2, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 0), 0) },
+      { count: 1, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 1), 0) },
+      { count: 1, id: WEEKLY_BOSS_DREAM_SOLVENT_ITEM_ID },
     ]);
   });
 
@@ -49,12 +57,12 @@ describe(drawWeeklyBossReward, () => {
     expect.hasAssertions();
 
     expect(drawWeeklyBossReward(HIGHEST_WORLD_LEVEL, constantRandom(0.99))).toStrictEqual([
-      { count: 8100, id: MORA_ITEM_ID },
-      { count: 2, id: 113005 },
-      { count: 4, id: 104151 },
-      { count: 3, id: 104152 },
-      { count: 1, id: 104153 },
-      { count: 1, id: 104154 },
+      { count: takeOne(WEEKLY_BOSS_MORA, 5), id: MORA_ITEM_ID },
+      { count: 2, id: takeOne(WEEKLY_BOSS_TALENT_ITEM_IDS, 2) },
+      { count: 4, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 0), 2) },
+      { count: 3, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 1), 2) },
+      { count: 1, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 2), 2) },
+      { count: 1, id: takeOne(takeOne(WEEKLY_BOSS_GEM_ITEM_IDS, 3), 2) },
     ]);
   });
 });

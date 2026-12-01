@@ -1,8 +1,9 @@
 import type { ReputationCity } from "#src/models/reputation/ReputationCity";
 
 import { REPUTATION_WEEKLY_CLAIM_LIMIT } from "#src/services/reputation/constants";
-import { now, REWARD, weeklyReset } from "#src/services/reputation/constants.test";
+import { REWARD } from "#src/services/reputation/constants.test";
 import { offerReputationRequest } from "#src/services/reputation/offerReputationRequest";
+import { now, weeklyReset } from "#src/services/time/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(offerReputationRequest, () => {

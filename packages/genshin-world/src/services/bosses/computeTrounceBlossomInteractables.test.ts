@@ -4,6 +4,7 @@ import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { computeTrounceBlossomInteractables } from "#src/services/bosses/computeTrounceBlossomInteractables";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 describe(computeTrounceBlossomInteractables, () => {
@@ -12,7 +13,7 @@ describe(computeTrounceBlossomInteractables, () => {
   const gameText = { [GameTextKey.TrounceBlossom]: "Test Blossom" };
   const getGroundHeight = () => GROUND_HEIGHT;
   const now = Temporal.Instant.fromEpochMilliseconds(0);
-  const SPAWN_KEY = "camp-1|member-1";
+  const SPAWN_KEY = v7();
 
   test("a defeated normal boss's blossom is claimable at its place until it is claimed", () => {
     expect.hasAssertions();

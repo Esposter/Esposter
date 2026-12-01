@@ -1,7 +1,8 @@
 import type { ReputationBountyHunt } from "#src/models/reputation/ReputationBountyHunt";
 
 import { claimWeeklyReputationBounty } from "#src/services/reputation/claimWeeklyReputationBounty";
-import { BOUNTY_REWARD, CITY, now, weeklyReset } from "#src/services/reputation/constants.test";
+import { BOUNTY_REWARD, CITY } from "#src/services/reputation/constants.test";
+import { now, weeklyReset } from "#src/services/time/constants.test";
 import { describe, expect, test } from "vitest";
 
 describe(claimWeeklyReputationBounty, () => {
