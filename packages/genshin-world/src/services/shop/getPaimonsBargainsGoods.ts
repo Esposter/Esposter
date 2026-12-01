@@ -1,10 +1,7 @@
-import type {
-  PaimonsBargainsGood,
-  PaimonsBargainsPrice,
-  PaimonsBargainsRotation,
-} from "#src/models/shop/PaimonsBargainsRotation";
+import type { PaimonsBargainsGood, PaimonsBargainsRotation } from "#src/models/shop/PaimonsBargainsRotation";
 
 import { getPaimonsBargainsOffer } from "#src/services/shop/getPaimonsBargainsOffer";
+import { toGood } from "#src/services/shop/toGood";
 import { takeOne } from "@esposter/shared";
 
 // The goods Paimon's Bargains offers in the game-time month `now` falls in: each character of the month's pair as the
@@ -24,12 +21,3 @@ export const getPaimonsBargainsGoods = (
     ),
   };
 };
-
-const toGood = (goodsId: number, price: PaimonsBargainsPrice, itemId: number): PaimonsBargainsGood => ({
-  buyLimit: price.buyLimit,
-  costs: price.costs,
-  goodsId,
-  itemCount: 1,
-  itemId,
-  refresh: price.refresh,
-});

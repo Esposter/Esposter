@@ -2,11 +2,8 @@ import type { PaimonsBargainsRotation } from "#src/models/shop/PaimonsBargainsRo
 
 import { ShopRefresh } from "#src/models/shop/ShopRefresh";
 import { getPaimonsBargainsOffer } from "#src/services/shop/getPaimonsBargainsOffer";
+import { monthInstant } from "#src/services/shop/monthInstant.test";
 import { describe, expect, test } from "vitest";
-
-// The middle of a game-time month, in each of the twelve months of one year
-const monthInstant = (month: number): Temporal.Instant =>
-  Temporal.ZonedDateTime.from({ day: 15, month, timeZone: "+08:00", year: 2026 }).toInstant();
 
 describe(getPaimonsBargainsOffer, () => {
   const rotation: PaimonsBargainsRotation = {

@@ -2,6 +2,7 @@ import type { PaimonsBargainsRotation } from "#src/models/shop/PaimonsBargainsRo
 
 import { ShopRefresh } from "#src/models/shop/ShopRefresh";
 import { getPaimonsBargainsGoods } from "#src/services/shop/getPaimonsBargainsGoods";
+import { monthInstant } from "#src/services/shop/monthInstant.test";
 import { describe, expect, test } from "vitest";
 
 describe(getPaimonsBargainsGoods, () => {
@@ -26,10 +27,7 @@ describe(getPaimonsBargainsGoods, () => {
     expect.hasAssertions();
 
     // January's pair is the fourth, and its weapon set Blackcliff, the odd month's
-    const { characterGoods, weaponGoods } = getPaimonsBargainsGoods(
-      rotation,
-      Temporal.ZonedDateTime.from({ day: 15, month: 1, timeZone: "+08:00", year: 2026 }).toInstant(),
-    );
+    const { characterGoods, weaponGoods } = getPaimonsBargainsGoods(rotation, monthInstant(1));
 
     expect(characterGoods).toStrictEqual([
       {

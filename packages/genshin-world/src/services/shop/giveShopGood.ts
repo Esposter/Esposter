@@ -22,5 +22,5 @@ export const giveShopGood = (
     return { inventory, wallet: { ...wallet, [itemCurrency]: wallet[itemCurrency] + good.itemCount } };
   const addition = addInventoryItem(inventory, getGoodItemDefinition(good.itemId), good.itemCount, itemRooms);
   if (addition.overflow > 0) return undefined;
-  return { inventory: addition.inventory, wallet };
+  else return { inventory: addition.inventory, wallet };
 };
