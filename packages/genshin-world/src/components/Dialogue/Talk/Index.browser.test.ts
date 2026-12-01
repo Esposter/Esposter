@@ -23,6 +23,8 @@ describe("dialogueTalk", () => {
     npcIds: [],
     startLineId: "line",
   };
+  const renderProps = { gameText: ENGLISH_GAME_TEXT, isDuelOffered: false };
+  const questOffer = { icon: DialogueChoiceIcon.Quest, talkId: "quest", textId: "title" };
 
   // A one-line talk whose line names the player and their twin's own word, held whole from its first frame, so what is
   // Drawn is the line the game shows: the Traveler's title as the login fills it, then the female twin's word
@@ -32,8 +34,7 @@ describe("dialogueTalk", () => {
     const travelerTitle = fillLinePlaceholders(ENGLISH_GAME_TEXT[GameTextKey.Traveler], "", LOGIN_TRAVELER_GENDER);
     await render(DialogueTalk, {
       props: {
-        gameText: ENGLISH_GAME_TEXT,
-        isDuelOffered: false,
+        ...renderProps,
         offers: [],
         startProgress: { isRevealed: true, lineId: "line" },
         talk,
@@ -53,9 +54,8 @@ describe("dialogueTalk", () => {
     const onBegin = vi.fn<(talkId: string) => void>();
     await render(DialogueTalk, {
       props: {
-        gameText: ENGLISH_GAME_TEXT,
-        isDuelOffered: false,
-        offers: [{ icon: DialogueChoiceIcon.Quest, talkId: "quest", textId: "title" }],
+        ...renderProps,
+        offers: [questOffer],
         onBegin,
         startProgress: { isRevealed: true, lineId: "line" },
         talk,
@@ -83,9 +83,8 @@ describe("dialogueTalk", () => {
     };
     await render(DialogueTalk, {
       props: {
-        gameText: ENGLISH_GAME_TEXT,
-        isDuelOffered: false,
-        offers: [{ icon: DialogueChoiceIcon.Quest, talkId: "quest", textId: "title" }],
+        ...renderProps,
+        offers: [questOffer],
         startProgress: { isRevealed: true, lineId: "first" },
         talk: twoLineTalk,
         textMap: { first: "Hello.", sara: "Sara", second: "Goodbye.", title: "A Quest" },

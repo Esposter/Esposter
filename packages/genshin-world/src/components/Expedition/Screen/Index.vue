@@ -84,16 +84,22 @@ const context = computed<ExpeditionContext>(() => ({
   now,
   unlockedStatuePointIds,
 }));
-const openPlaces = computed(() =>
-  places.filter((candidate) => pinPositions.has(candidate.id) && checkIsExpeditionPlaceOpen(candidate, context.value)),
+const openPins = computed(() =>
+  places.flatMap((candidate) => {
+    const position = pinPositions.get(candidate.id);
+    return position && checkIsExpeditionPlaceOpen(candidate, context.value) ? [{ place: candidate, position }] : [];
+  }),
 );
+const openPlaces = computed(() => openPins.value.map(({ place: openPlace }) => openPlace));
 const getExpeditionAt = (placeId: number): Expedition | undefined =>
   expeditions.value.find((expedition) => expedition.placeId === placeId);
+const getOpenPlaceAt = (placeId: number): ExpeditionPlace | undefined =>
+  openPlaces.value.find(({ id }) => id === placeId);
 const pickedPlace = computed(() => openPlaces.value.find(({ id }) => id === place.value));
 const pickedExpedition = computed(() => (pickedPlace.value ? getExpeditionAt(pickedPlace.value.id) : undefined));
 // The length a send takes, which the picker opens on: the length picked while the place offers it, else its first
 const pickedHours = computed(() => computeExpeditionHours(pickedPlace.value?.durations ?? [], hours.value));
-// An expedition returned is claimed and one still out is recalled, while a place with none out is sent to
+// An expedition returned is claimed and one still out is recalled; a place with none out is sent a character.
 // The talents of the character sent shorten the time it takes in the place's region, so the return is read with them
 const getActionKind = (expeditionPlace: ExpeditionPlace, expedition: Expedition | undefined): ExpeditionActionKind => {
   if (!expedition) return ExpeditionActionKind.Send;
@@ -106,18 +112,18 @@ const getActionKind = (expeditionPlace: ExpeditionPlace, expedition: Expedition 
     ? ExpeditionActionKind.Claim
     : ExpeditionActionKind.Recall;
 };
-const actionLabels: Record<ExpeditionActionKind, string> = {
+const actionKindLabelMap: Record<ExpeditionActionKind, string> = {
   [ExpeditionActionKind.Claim]: gameText[GameTextKey.ExpeditionClaim],
   [ExpeditionActionKind.Recall]: gameText[GameTextKey.ExpeditionRecall],
   [ExpeditionActionKind.Send]: gameText[GameTextKey.ExpeditionSelectCharacter],
 };
 const pins = computed<ExpeditionPin[]>(() =>
-  openPlaces.value.map(({ id, nameTextId }) => ({
+  openPins.value.map(({ place: { id, nameTextId }, position: { x, y } }) => ({
     awayLabel: getExpeditionAt(id) ? gameText[GameTextKey.ExpeditionExploring] : "",
     id,
     label: gameText[nameTextId],
-    x: pinPositions.get(id)?.x ?? 0,
-    y: pinPositions.get(id)?.y ?? 0,
+    x,
+    y,
   })),
 );
 const detail = computed<ExpeditionPlaceDetail | undefined>(() => {
@@ -128,7 +134,7 @@ const detail = computed<ExpeditionPlaceDetail | undefined>(() => {
   const duration = picked.durations.find(({ hours: durationHours }) => durationHours === pickedHours.value);
   return {
     actionKind,
-    actionLabel: actionLabels[actionKind],
+    actionLabel: actionKindLabelMap[actionKind],
     description: gameText[picked.descriptionTextId],
     durations: expedition
       ? []
@@ -194,7 +200,7 @@ const confirmRecall = (): void => {
       :rewards-label="gameText[GameTextKey.ExpeditionRewards]"
       :title="gameText[GameTextKey.ExpeditionTitle]"
       @claim="(placeId) => {
-        const target = openPlaces.find(({ id }) => id === placeId);
+        const target = getOpenPlaceAt(placeId);
         const expedition = getExpeditionAt(placeId);
         if (!target || !expedition) return;
         const claimed = claimExpedition(
@@ -219,7 +225,7 @@ const confirmRecall = (): void => {
       @close="emit('close')"
       @recall="(placeId) => (recallPlaceId = placeId)"
       @send="(placeId, characterId, sentHours) => {
-        const target = openPlaces.find(({ id }) => id === placeId);
+        const target = getOpenPlaceAt(placeId);
         if (!target) return;
         const sent = sendExpedition(expeditions, characterId, target, sentHours, {
           ...context,

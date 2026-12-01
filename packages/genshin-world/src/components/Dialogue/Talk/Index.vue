@@ -44,7 +44,6 @@ const isAutoPlaying = ref(false);
 // The reply lit, -1 for none: as the game does, a reply is lit only by the pointer over it or the arrows
 const selectedChoiceIndex = ref(-1);
 // Time since the line on screen was shown, which writes it out, and then since it was whole, which auto-play holds it
-// For
 const elapsedMs = ref(0);
 const talkLine = computed(() => (progress.value.lineId ? getTalkLine(talk, progress.value.lineId) : undefined));
 // The Traveler's title as the login fills it, which stands for the player's nickname and the login's twin for their
@@ -119,7 +118,7 @@ useRafFn(({ delta }) => {
 // When replies are on offer, and the arrows move the light between them
 useEventListener("keydown", (event) => {
   const choice = choices.value[selectedChoiceIndex.value];
-  if (event.code === "ArrowDown" || event.code === "ArrowUp") {
+  if (["ArrowDown", "ArrowUp"].includes(event.code)) {
     const step = event.code === "ArrowDown" ? 1 : -1;
     selectedChoiceIndex.value = Math.max(Math.min(selectedChoiceIndex.value + step, choices.value.length - 1), 0);
   } else if (choice && checkIsActionKey(InputAction.Interact, event.code)) choose(choice.id);

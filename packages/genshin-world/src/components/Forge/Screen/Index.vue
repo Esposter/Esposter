@@ -268,7 +268,8 @@ const pickRecipe = (id: number) => {
 </template>
 
 <style scoped>
-/* The still is 1920 by 886, so its frame spans 2340.4 units at the height's unit, rounded up to the width the unit fits */
+/* The still is 1920 by 886, so its frame spans 2340.4 units at the height's unit, rounded up to the width the unit
+   fits */
 .forge-screen {
   --game-design-width: 2341;
 }

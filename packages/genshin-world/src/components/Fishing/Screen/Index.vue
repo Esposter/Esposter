@@ -52,7 +52,8 @@ const getChallengeWords = (key: GameTextKey) => getGameTextWords(props.gameText[
 </template>
 
 <style scoped>
-/* The reel's bar in the game's own pixels: the unfilled brown, the yellow fill to the zone, and a pale arrow tip at each end */
+/* The reel's bar in the game's own pixels: the unfilled brown, the yellow fill to the zone, and a pale arrow tip at
+   each end */
 .fishing-bar {
   position: absolute;
   top: calc(var(--unit) * 131);
@@ -92,7 +93,8 @@ const getChallengeWords = (key: GameTextKey) => getGameTextWords(props.gameText[
   background: #ffcc30;
 }
 
-/* The zone is a pale-bordered box the bar's height inside, its right end a pointed cap: a pale point over the zone's brown point */
+/* The zone is a pale-bordered box the bar's height inside, its right end a pointed cap: a pale point over the zone's
+   brown point */
 .fishing-zone {
   position: absolute;
   top: calc(var(--unit) * -4.5);
