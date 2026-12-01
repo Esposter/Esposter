@@ -26,5 +26,4 @@ export const getTsdownConfigurationNuxtModule = (excludedExports: string[]): Use
     ],
     exports: { exclude: ["runtime/**/services/**", ...excludedExports] },
     root: "src",
-    unbundle: true,
   });

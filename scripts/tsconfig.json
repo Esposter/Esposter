@@ -1,7 +1,7 @@
 {
   "extends": "../packages/configuration/tsconfig.node.json",
   // The scripts are a private tool nothing consumes as declarations, so their exports skip isolatedDeclarations
-  "compilerOptions": { "isolatedDeclarations": false, "types": ["node"] },
+  "compilerOptions": { "isolatedDeclarations": false },
   "include": [
     "../packages/configuration/types/*.d.ts",
     "../packages/genshin-world/auto-imports.d.ts",
