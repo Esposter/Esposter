@@ -6,6 +6,8 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 import { describe, expect, test, vi } from "vitest";
 
 describe(damagePartyMember, () => {
+  const baseHealthChange = { bondOfLifeShare: 0, characterId: 1, healthShareBefore: 1, overflowHealthShare: 0 };
+
   test("takes the share from its HP, leaves it standing and records the loss", () => {
     expect.hasAssertions();
 
@@ -13,16 +15,7 @@ describe(damagePartyMember, () => {
     damagePartyMember(party, 1, 0.25);
 
     expect({ healthChanges: party.healthChanges, partyMember: getPartyMember(party, 1) }).toStrictEqual({
-      healthChanges: [
-        {
-          bondOfLifeShare: 0,
-          characterId: 1,
-          healthShare: -0.25,
-          healthShareBefore: 1,
-          isFallRefused: false,
-          overflowHealthShare: 0,
-        },
-      ],
+      healthChanges: [{ ...baseHealthChange, healthShare: -0.25, isFallRefused: false }],
       partyMember: { ...createPartyMember(), healthShare: 0.75 },
     });
   });
@@ -58,19 +51,10 @@ describe(damagePartyMember, () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    damagePartyMember(party, 1, 1, { fallRefusal: { healthShare: 0.1, refuses: () => true } });
+    damagePartyMember(party, 1, 1, { fallRefusal: { checkIsFallRefused: () => true, healthShare: 0.1 } });
 
     expect({ healthChanges: party.healthChanges, partyMember: getPartyMember(party, 1) }).toStrictEqual({
-      healthChanges: [
-        {
-          bondOfLifeShare: 0,
-          characterId: 1,
-          healthShare: -0.9,
-          healthShareBefore: 1,
-          isFallRefused: true,
-          overflowHealthShare: 0,
-        },
-      ],
+      healthChanges: [{ ...baseHealthChange, healthShare: -0.9, isFallRefused: true }],
       partyMember: { ...createPartyMember(), healthShare: 0.1 },
     });
   });
@@ -79,9 +63,9 @@ describe(damagePartyMember, () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    const refuses = vi.fn<() => boolean>(() => true);
-    damagePartyMember(party, 1, 0.25, { fallRefusal: { healthShare: 0.1, refuses } });
+    const checkIsFallRefused = vi.fn<() => boolean>(() => true);
+    damagePartyMember(party, 1, 0.25, { fallRefusal: { checkIsFallRefused, healthShare: 0.1 } });
 
-    expect(refuses).not.toHaveBeenCalled();
+    expect(checkIsFallRefused).not.toHaveBeenCalled();
   });
 });

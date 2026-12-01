@@ -330,7 +330,7 @@ describe(stepActiveKit, () => {
       fieldCharacterId: TRAVELER_CHARACTER_ID,
     });
     damagePartyMember(context.party, TRAVELER_CHARACTER_ID, 1, {
-      fallRefusal: { healthShare: 0.1, refuses: () => true },
+      fallRefusal: { checkIsFallRefused: () => true, healthShare: 0.1 },
     });
     stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, createControls());
 

@@ -11,9 +11,10 @@ import { getPlayedTalentLevels } from "#src/services/character/getPlayedTalentLe
 import { DATA_FETCH_RETRY_MS } from "#src/services/constants";
 import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { createParty } from "#src/services/party/createParty";
-import { createWorldParty, replaceWorldParty } from "#src/services/party/createWorldParty";
+import { createWorldParty } from "#src/services/party/createWorldParty";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
+import { replaceWorldParty } from "#src/services/party/replaceWorldParty";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { useTimeoutFn } from "@vueuse/core";

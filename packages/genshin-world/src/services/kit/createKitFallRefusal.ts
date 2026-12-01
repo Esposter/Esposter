@@ -9,6 +9,6 @@ export const createKitFallRefusal = (
   kitEffectState: KitEffectState,
   maxHealth: number,
 ): FallRefusal => ({
+  checkIsFallRefused: () => combatant.kit.refusesFall?.(combatant, kitEffectState) === true,
   healthShare: FALL_REFUSED_HP / maxHealth,
-  refuses: () => combatant.kit.refusesFall?.(combatant, kitEffectState) === true,
 });

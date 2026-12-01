@@ -12,6 +12,7 @@ import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { addSprawlingGreeneryBuffs } from "#src/services/party/addSprawlingGreeneryBuffs";
+import { SPRAWLING_GREENERY_SECONDS } from "#src/services/party/constants";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
@@ -23,7 +24,7 @@ const createSprawlingGreeneryBuff = (amount: number, characterId: number): KitBu
   attribute: Attribute.ElementalMastery,
   characterId,
   kind: "buff",
-  secondsRemaining: 6,
+  secondsRemaining: SPRAWLING_GREENERY_SECONDS,
   source: `Sprawling Greenery ${amount}`,
 });
 

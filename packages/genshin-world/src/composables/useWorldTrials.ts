@@ -16,7 +16,7 @@ import { resolveDomainChallenge } from "#src/services/domains/resolveDomainChall
 import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { computeStandingPose } from "#src/services/map/computeStandingPose";
 import { createParty } from "#src/services/party/createParty";
-import { createWorldParty } from "#src/services/party/createWorldParty";
+import { replaceWorldParty } from "#src/services/party/replaceWorldParty";
 import { claimTrialStageReward } from "#src/services/trial/claimTrialStageReward";
 import { TRIAL_PROVISIONAL_TIME_LIMIT_MILLISECONDS } from "#src/services/trial/constants";
 import { createTrialCharacter } from "#src/services/trial/createTrialCharacter";
@@ -114,7 +114,7 @@ export const useWorldTrials = ({
       party: { ...party },
     };
     characters.value = [character];
-    Object.assign(party, createWorldParty(createParty([character.id])));
+    replaceWorldParty(party, createParty([character.id]));
     characterIdKitMap.value = kits;
     trialArena.value = { character, elapsedMilliseconds: 0, returnPose, stageId: stage.id };
     return true;

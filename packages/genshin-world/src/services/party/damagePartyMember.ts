@@ -28,7 +28,7 @@ export const damagePartyMember = (
   if (partyMember.healthShare === 0 || lostHealthShare <= 0) return;
   const previousHealthShare = partyMember.healthShare;
   const remainingHealthShare = previousHealthShare - lostHealthShare;
-  const isFallRefused = remainingHealthShare <= 0 && fallRefusal?.refuses() === true;
+  const isFallRefused = remainingHealthShare <= 0 && fallRefusal?.checkIsFallRefused() === true;
   partyMember.healthShare = isFallRefused ? fallRefusal.healthShare : Math.max(0, remainingHealthShare);
   const isFall = partyMember.healthShare === 0;
   party.healthChanges.push({

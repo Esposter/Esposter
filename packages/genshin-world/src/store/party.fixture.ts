@@ -4,7 +4,7 @@ import type { Party } from "#src/models/party/Party";
 
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createParty } from "#src/services/party/createParty";
-import { replaceWorldParty } from "#src/services/party/createWorldParty";
+import { replaceWorldParty } from "#src/services/party/replaceWorldParty";
 import { useWorldPartyStore } from "#src/store/party";
 
 // The party store holding exactly this roster, for a suite that tests a feature reading it. Called after the session is

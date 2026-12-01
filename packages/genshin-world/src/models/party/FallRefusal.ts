@@ -2,6 +2,6 @@
 // And the refusal holds, the member is left at the share of its Max HP the refusal keeps. The refusal's check is only
 // Made then, as it may start a cooldown
 export interface FallRefusal {
+  checkIsFallRefused: () => boolean;
   healthShare: number;
-  refuses: () => boolean;
 }
