@@ -4,6 +4,7 @@ import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { computeUnlockedJumpLandmarks } from "#src/services/map/computeUnlockedJumpLandmarks";
 import { MAP_REFERENCE_ZOOM_METRES } from "#src/services/map/constants";
 import { readMapSubareaLabels } from "#src/services/map/readMapSubareaLabels";
+import { readResinParam } from "#src/services/originalResin/readResinParam";
 import { readCatalogue } from "#src/services/world/readCatalogue";
 import { readRegionLandmarks } from "#src/services/world/readRegionLandmarks";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
@@ -19,6 +20,7 @@ const jumpLandmarks = (
   await Promise.all(catalogue.regions.map(({ id }) => readRegionLandmarks("regions", id)))
 ).flatMap(({ landmarks }) => landmarks);
 const landmarks = computeUnlockedJumpLandmarks(jumpLandmarks, new Set(jumpLandmarks.map(({ id }) => id)), new Set());
+const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 export const props = {
   camera: { facing: 0, x: -1094.6, yaw: 0, z: -2699.7 },
@@ -30,6 +32,7 @@ export const props = {
   nameText: await NameTextLoaderMap[GameLanguage.English](GAME_DATA_LOCAL_BASE_URL),
   now: Temporal.Now.instant(),
   recordedDoingIds: new Set(),
+  resinParam,
   subareaLabels: await readMapSubareaLabels(GAME_DATA_LOCAL_BASE_URL),
   wallet: EMPTY_WALLET,
 };
