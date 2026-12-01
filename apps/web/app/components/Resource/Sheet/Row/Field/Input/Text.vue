@@ -4,6 +4,7 @@ import type { StringColumn } from "#shared/models/resource/sheet/column/StringCo
 
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { FieldInputTypeMap } from "#src/services/resource/sheet/column/FieldInputTypeMap";
+import { checkIsBlankText } from "@esposter/shared";
 
 interface Props {
   column: NumberColumn | StringColumn;
@@ -15,7 +16,8 @@ const { column } = defineProps<Props>();
 const textValue = computed({
   get: () => (modelValue.value === null ? "" : String(modelValue.value)),
   set: (value) => {
-    modelValue.value = column.type === ColumnType.Number ? (value ? Number(value) : null) : value || null;
+    modelValue.value =
+      column.type === ColumnType.Number ? (value ? Number(value) : null) : checkIsBlankText(value) ? null : value;
   },
 });
 </script>
