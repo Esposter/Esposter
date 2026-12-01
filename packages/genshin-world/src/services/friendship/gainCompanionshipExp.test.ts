@@ -11,11 +11,18 @@ describe(gainCompanionshipExp, () => {
   const SECOND_CHARACTER_ID = 2;
   const BENCHED_CHARACTER_ID = 3;
   const GAIN_EXP = 5;
-  const TOP_EXP = 30;
+  const TOP_EXP = 9;
   const FRIENDSHIP_LEVELS: FriendshipLevels = [
     { exp: 0, level: 1 },
-    { exp: 10, level: 2 },
-    { exp: TOP_EXP, level: 3 },
+    { exp: 1, level: 2 },
+    { exp: 2, level: 3 },
+    { exp: 3, level: 4 },
+    { exp: 4, level: 5 },
+    { exp: 5, level: 6 },
+    { exp: 6, level: 7 },
+    { exp: 7, level: 8 },
+    { exp: 8, level: 9 },
+    { exp: TOP_EXP, level: 10 },
   ];
   const CHARACTER: Character = {
     artifacts: [],
