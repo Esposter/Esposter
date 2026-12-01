@@ -20,30 +20,30 @@ import { computed } from "vue";
 
 vi.mock(import("#src/services/commission/readCommissionSlices"));
 
-const COMMISSION_IDS = [2, 3, 4, 5];
-
-const createSlice = (): CommissionSlice => ({
-  bonuses: [],
-  rewardTiers: [],
-  tasks: COMMISSION_IDS.map((id) => ({
-    centerPosition: `Event_${id}`,
-    enterDistance: 40,
-    exitDistance: 60,
-    finishKind: CommissionFinishKind.Monster,
-    finishProgress: 8,
-    id,
-    kind: CommissionKind.Scene,
-    nameTextId: String(id),
-    newGroupIds: [],
-    oldGroupIds: [],
-    poolId: 3001,
-    preferredRegion: "liyue",
-    questId: "",
-    rewardTier: 2,
-  })),
-});
-
 describe(useWorldCommissions, () => {
+  const COMMISSION_IDS = [2, 3, 4, 5];
+
+  const createSlice = (): CommissionSlice => ({
+    bonuses: [],
+    rewardTiers: [],
+    tasks: COMMISSION_IDS.map((id) => ({
+      centerPosition: `Event_${id}`,
+      enterDistance: 40,
+      exitDistance: 60,
+      finishKind: CommissionFinishKind.Monster,
+      finishProgress: 8,
+      id,
+      kind: CommissionKind.Scene,
+      nameTextId: String(id),
+      newGroupIds: [],
+      oldGroupIds: [],
+      poolId: 3001,
+      preferredRegion: "liyue",
+      questId: "",
+      rewardTier: 2,
+    })),
+  });
+
   const RANK = 12;
   const CRIMSON_AGATE_ID = "107010";
 

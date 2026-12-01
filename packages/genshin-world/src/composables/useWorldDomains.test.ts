@@ -52,40 +52,41 @@ const createDomainEntrance = (): DomainEntranceLandmark => ({
 
 // A boss in the arena's camp, staggered by its shield's break
 const createBrokenBoss = (campId: string): Enemy => createTestBoss({ campId, poise: 0, state: EnemyState.Stagger });
-// The level each entry's challenge runs in the tests: one Stormterror Dvalin wave, which its one defeat ends
-const stormterrorLevel: DomainChallengeLevel = {
-  defeatTarget: 1,
-  timeLimitSeconds: Number.POSITIVE_INFINITY,
-  waves: [[{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin, name: "Stormterror Dvalin" }]],
-};
-
-const createDomains = (clock = createWorldClock(Temporal.Instant.fromEpochMilliseconds(0))) => {
-  // The challenge levels the tests enter, made up with the one enemy each fight needs: the weekly boss's at rank 40,
-  // And the Domain of Forgery's at rank 15 that the day tests open
-  const domainChallengeLevels: DomainChallengeLevelMap = {
-    "2": { "15": stormterrorLevel },
-    "1006": { "40": stormterrorLevel },
-  };
-  const { events } = startTestWorldSession({ getWorldNow: clock.getWorldNow, worldNow: clock.worldNow });
-  startTestAdventureRank(40);
-  const worldMapStore = useWorldMapStore();
-  const entrance = createDomainEntrance();
-  worldMapStore.jumpLandmarks = [entrance];
-  worldMapStore.unlockedLandmarkIds = new Set([entrance.id]);
-  const jumpTo = vi.spyOn(worldMapStore, "jumpTo").mockImplementation(() => {});
-  const worldScreenStore = useWorldScreenStore();
-  const closeScreen = vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(() => {});
-  startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
-  const domains = useWorldDomains({
-    clearedDomainIds: shallowRef(new Set<string>()),
-    domainChallengeLevels: shallowRef(domainChallengeLevels),
-    kitEffectState: { effects: [] },
-    random: () => 0.5,
-  });
-  return { closeScreen, domains, events, jumpTo };
-};
 
 describe(useWorldDomains, () => {
+  // The level each entry's challenge runs in the tests: one Stormterror Dvalin wave, which its one defeat ends
+  const stormterrorLevel: DomainChallengeLevel = {
+    defeatTarget: 1,
+    timeLimitSeconds: Number.POSITIVE_INFINITY,
+    waves: [[{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin, name: "Stormterror Dvalin" }]],
+  };
+
+  const createDomains = (clock = createWorldClock(Temporal.Instant.fromEpochMilliseconds(0))) => {
+    // The challenge levels the tests enter, made up with the one enemy each fight needs: the weekly boss's at rank 40,
+    // And the Domain of Forgery's at rank 15 that the day tests open
+    const domainChallengeLevels: DomainChallengeLevelMap = {
+      "2": { "15": stormterrorLevel },
+      "1006": { "40": stormterrorLevel },
+    };
+    const { events } = startTestWorldSession({ getWorldNow: clock.getWorldNow, worldNow: clock.worldNow });
+    startTestAdventureRank(40);
+    const worldMapStore = useWorldMapStore();
+    const entrance = createDomainEntrance();
+    worldMapStore.jumpLandmarks = [entrance];
+    worldMapStore.unlockedLandmarkIds = new Set([entrance.id]);
+    const jumpTo = vi.spyOn(worldMapStore, "jumpTo").mockImplementation(() => {});
+    const worldScreenStore = useWorldScreenStore();
+    const closeScreen = vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(() => {});
+    startTestWorldParty({ party: createParty([TRAVELER_CHARACTER_ID]) });
+    const domains = useWorldDomains({
+      clearedDomainIds: shallowRef(new Set<string>()),
+      domainChallengeLevels: shallowRef(domainChallengeLevels),
+      kitEffectState: { effects: [] },
+      random: () => 0.5,
+    });
+    return { closeScreen, domains, events, jumpTo };
+  };
+
   const domainEntrance = createDomainEntrance();
   // A Domain of Forgery open on Mondays, and on Sundays like every one
   const forgeryEntrance: DomainEntranceLandmark = { ...domainEntrance, domainKind: DomainKind.Forgery, entryId: 2 };
