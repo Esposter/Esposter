@@ -54,11 +54,29 @@ export const useDerivedStore = defineStore("derived", () => {
       getHeldDerived(table, id)?.values,
     );
   };
+  const checkIsCountPending = ({ id }: PostCountsRow) =>
+    pendingPredictions.value.some(({ predictions }) =>
+      predictions.some((prediction) => prediction.table === POST_DERIVED_TABLE && prediction.id === id),
+    );
+  // A read is answered on the server's side of every write already kept there, so a prediction still pending on its row
+  // Would count such a write twice. The answer waits, and lands as the row's last pending prediction settles. It is no
+  // State, since nothing draws from it until it lands
+  let deferredCounts: PostCountsRow[] = [];
+  const landDeferredCounts = () => {
+    const readyCounts = deferredCounts.filter((count) => !checkIsCountPending(count));
+    deferredCounts = deferredCounts.filter((count) => checkIsCountPending(count));
+    arriveCounts(readyCounts);
+  };
+  const arriveReadCounts = (counts: PostCountsRow[]) => {
+    deferredCounts = [...deferredCounts, ...counts];
+    landDeferredCounts();
+  };
   const predict = (token: object, predictions: DerivedFieldPrediction[]) => {
     pendingPredictions.value = [...pendingPredictions.value, { predictions, token }];
   };
   const settle = (token: object) => {
     pendingPredictions.value = pendingPredictions.value.filter((pending) => pending.token !== token);
+    landDeferredCounts();
   };
   // The counts a read answers, held at their row's version. Reads are chunked at the cap, one chunk at a time, since
   // Chunks issued together would join one batch and one request again
@@ -71,7 +89,7 @@ export const useDerivedStore = defineStore("derived", () => {
       ),
       1,
     );
-    arriveCounts(reads.flat());
+    arriveReadCounts(reads.flat());
   });
   // Sent with no caller waiting: the batched read logs its own failure and reads again
   const refreshDerivedInBackground = getSynchronizedFunction(refreshDerived);

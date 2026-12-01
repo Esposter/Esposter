@@ -290,13 +290,14 @@ An answer SHALL replace the held value of each derived field it carries, at the 
 
 ### Requirement: A displayed derived value is the held value plus the predictions still pending
 
-Every display of a derived value SHALL show the held value plus the predictions still pending for it, so that a read that lands while a write is pending keeps the prediction until the write settles.
+Every display of a derived value SHALL show the held value plus the predictions still pending for it. A read of a row that still has a pending prediction SHALL wait for that prediction to settle and land as the row's last pending prediction settles, since the read is answered on the server's side of every write already kept there and would count such a write twice.
 
-#### Scenario: A read landing during a pending write keeps the prediction
+#### Scenario: A read answered during a pending write lands as the write settles
 
-- **GIVEN** a predicted count with its write still pending
-- **WHEN** a read of the same post's counts lands before the write settles
-- **THEN** the shown count still includes the prediction
+- **GIVEN** a predicted count with its write still pending, and a read of the same post's counts answered at a version that already includes the write
+- **WHEN** the read answers before the write settles
+- **THEN** the shown count is the held count with the prediction, with the write counted once
+- **AND** when the write settles, the read lands and the shown count is the read's count
 
 ### Requirement: A derived value read from the server applies under the version rule of the overlay
 

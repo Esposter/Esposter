@@ -50,6 +50,27 @@ describe(useDerivedStore, () => {
     expect(getDerived(tableName, postId)?.likeCount).toBe(3);
   });
 
+  // A read is answered on the server's side of every write already kept there, so a pending write's prediction laid over
+  // It would count the write twice. The answer waits for the row's last pending write, and lands as that write settles
+  test("a read answered during a pending write lands as the write settles", async () => {
+    expect.hasAssertions();
+
+    trpcMsw.derived.readFields.query(() => [{ commentCount: 0, id: postId, likeCount: 0, version: countVersion + 1 }]);
+    const derivedStore = useDerivedStore();
+    const { arriveDerived, getDerived, predict, refreshDerivedInBackground, settle } = derivedStore;
+    arriveDerived(tableName, postId, countVersion, { commentCount: 0, likeCount: 1 });
+    predict(pendingWrite, [{ change: { by: -1 }, field: "likeCount", id: postId, table: tableName }]);
+
+    refreshDerivedInBackground([postId]);
+    await waitForSynchronizedFunctions();
+
+    expect(getDerived(tableName, postId)?.likeCount).toBe(0);
+
+    settle(pendingWrite);
+
+    expect(getDerived(tableName, postId)?.likeCount).toBe(0);
+  });
+
   // A count moves in the write that raises its post's version, so a read that was answered before a newer count landed
   // Holds an older version, and it does not put that count back
   test("an older read never overwrites a newer held value", () => {
