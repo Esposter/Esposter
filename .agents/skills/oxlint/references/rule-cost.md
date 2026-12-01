@@ -4,7 +4,7 @@ Read when writing or reviewing a selector-ban entry or a JS plugin rule, or when
 
 ## Measure before and after
 
-- **The `Calls` column of `--debug=timings` is the measure; `Time (ms)` is not.** Calls are the same on every run of the same tree, and time moves with the machine's load. A one-off config (`vp lint -c <scratch>.json --debug=timings`) with only the rule under study runs it over the whole repository in seconds.
+- **The `Calls` column of `--debug=timings` is the stable measure for comparing a rule with itself; `Time (ms)` moves with the machine's load.** Calls are the same on every run of the same tree. A one-off config (`vp lint -c <scratch>.json --debug=timings`) with only the rule under study runs it over the whole repository in seconds.
 - **Compare a change by time only A/B on one machine, alternating the two versions** a few rounds, and keep it only when it wins. A rewrite that is better on paper can lose on the repository's real sizes: a linear dependency walk for the sort rules ran slower than the quadratic scan it replaced, because the repository's objects are small, and it was reverted.
 
 - **Judge a rule's cost by what it adds to the pass, in absolute time, with common sense about the scale.** A plugin rule written in JavaScript is a large multiple of a native rule it replaces, and a multiple of a near-zero time says nothing: read the rule's milliseconds off the table against the whole pass. A rule that adds a rounding error to a pass of tens of seconds is not a bottleneck and is kept on its merits; one that adds a noticeable share earns the cheap gates below first. The alternating A/B comparison chooses between two versions of one rule, not between a rule and the native one it replaces.
