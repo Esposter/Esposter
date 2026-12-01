@@ -4,7 +4,8 @@ import type { KitHitRecord } from "#src/models/kit/record/KitHitRecord";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { GameDataset } from "#src/models/data/GameDataset";
 import { kitRecordSchema } from "#src/models/kit/record/KitRecord";
-import { COMBAT_TALENT_ORDER, TALENT_START_LEVELS } from "#src/services/character/constants";
+import { TALENT_START_LEVELS } from "#src/services/character/constants";
+import { createTalentLevelMap } from "#src/services/character/createTalentLevelMap";
 import { readCharacterTalentKits } from "#src/services/character/readCharacterTalentKits";
 import { readGameDataEntry } from "#src/services/data/readGameDataEntry";
 import { createKitRecordResolver } from "#src/services/kit/build/createKitRecordResolver";
@@ -27,7 +28,7 @@ export const readCharacterKitRecord = async (characterId: number) => {
   if (!talentGroupIds) throw new InvalidOperationError(Operation.Read, `${characterId}`, "no talent groups");
   const { toParameter } = createKitRecordResolver(
     talentMultiplierMap,
-    Object.fromEntries(COMBAT_TALENT_ORDER.map((talent) => [talentGroupIds[talent], TALENT_START_LEVELS[talent]])),
+    createTalentLevelMap(talentGroupIds, TALENT_START_LEVELS),
   );
   // A frame count of the record, which its kit plays in seconds
   const readFrame = (name: string): number => {

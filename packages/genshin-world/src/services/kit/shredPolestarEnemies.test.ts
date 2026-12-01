@@ -44,15 +44,20 @@ describe(shredPolestarEnemies, () => {
   };
   const STELLAR_CONDUCT = { element: Element.Cryo, reactionType: ReactionType.StellarConduct };
   const ORIGIN = { x: 0, z: 0 };
-
-  test("a field lowers the enemies' Physical RES by 40%", () => {
-    expect.hasAssertions();
-
-    const enemy = createEnemyAt(3);
+  // A field at the origin over an enemy at the given x, with the enemy's Physical RES read before the field stands
+  const setUpField = (x: number) => {
+    const enemy = createEnemyAt(x);
     const enemyKind = getEnemyKind(enemyTables.enemyKindMap, enemy.enemyKindId);
     const before = getEnemyResistance(enemyKind, enemy, undefined);
     const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]) });
     addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    return { before, context, enemy, enemyKind };
+  };
+
+  test("a field lowers the enemies' Physical RES by 40%", () => {
+    expect.hasAssertions();
+
+    const { before, context, enemy, enemyKind } = setUpField(3);
 
     stepKit(context, 1);
 
@@ -62,11 +67,7 @@ describe(shredPolestarEnemies, () => {
   test("an enemy outside the field keeps its Physical RES", () => {
     expect.hasAssertions();
 
-    const enemy = createEnemyAt(30);
-    const enemyKind = getEnemyKind(enemyTables.enemyKindMap, enemy.enemyKindId);
-    const before = getEnemyResistance(enemyKind, enemy, undefined);
-    const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]) });
-    addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    const { before, context, enemy, enemyKind } = setUpField(30);
 
     stepKit(context, 1);
 
@@ -76,11 +77,7 @@ describe(shredPolestarEnemies, () => {
   test("a standing field refreshes an enemy's reduction on each step rather than doubling it", () => {
     expect.hasAssertions();
 
-    const enemy = createEnemyAt(3);
-    const enemyKind = getEnemyKind(enemyTables.enemyKindMap, enemy.enemyKindId);
-    const before = getEnemyResistance(enemyKind, enemy, undefined);
-    const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]) });
-    addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    const { before, context, enemy, enemyKind } = setUpField(3);
 
     stepKit(context, 2);
 

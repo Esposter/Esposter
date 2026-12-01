@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 
 describe(readCreateKitBehaviour, () => {
   // An id no character holds, so no behaviour module is listed for it
-  const UNLISTED_CHARACTER_ID = 1;
+  const UNLISTED_CHARACTER_ID = -1;
 
   test("gives a character with no behaviour module of its own a behaviour that returns nothing", async () => {
     expect.hasAssertions();

@@ -78,7 +78,6 @@ export const startNextKitAction = (
       return startKitAction(kitState, burstAction, landedHits, context);
     }
   }
-
   // A press inside a skill chain's window plays its follow-up whatever the cooldown, which the chain's first press set
   // A skill whose cooldown the kit's effects waive starts whatever it is, as a constellation's status lets Xianyun do
   const isSkillReady =

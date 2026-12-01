@@ -28,6 +28,7 @@ import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
 import { applyEnemyElement } from "#src/services/kit/applyEnemyElement";
 import { checkIsBluntHit } from "#src/services/kit/checkIsBluntHit";
+import { consumeKitStackedHit } from "#src/services/kit/consumeKitStackedHit";
 import { dealKitEnemyDamage } from "#src/services/kit/dealKitEnemyDamage";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { getDeployedReactionBonuses } from "#src/services/kit/getDeployedReactionBonuses";
@@ -35,7 +36,6 @@ import { getDirectLunarDamage } from "#src/services/kit/getDirectLunarDamage";
 import { getDirectStellarDamage } from "#src/services/kit/getDirectStellarDamage";
 import { getKitHitElement } from "#src/services/kit/getKitHitElement";
 import { priceEnemyReactions } from "#src/services/kit/priceEnemyReactions";
-import { readKitStackedHit } from "#src/services/kit/readKitStackedHit";
 import { SHATTERING_ICE_CRITICAL_RATE_BONUS } from "#src/services/party/constants";
 import { ID_SEPARATOR } from "@esposter/shared";
 
@@ -72,7 +72,7 @@ export const strikeEnemy = (
   );
   if (status) addEnemyStatus(enemy, { ...status });
   // A stacked hit's multiplier and poise are read from the enemy's stacks, which the hit then consumes
-  const { poiseDamage, talentMultiplier } = readKitStackedHit(enemy, kitHit);
+  const { poiseDamage, talentMultiplier } = consumeKitStackedHit(enemy, kitHit);
   // Shattering Ice's CRIT Rate reads the enemy as the hit finds it, before its Freeze shatters or its element lands
   const isShatteringIceTarget =
     combatant.elementalResonances.includes(Element.Cryo) &&

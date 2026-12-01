@@ -14,11 +14,11 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createLisaKitBehaviour, LISA_CHARACTER_ID } from "#src/services/kit/characters/lisaKit";
+import { consumeKitStackedHit } from "#src/services/kit/consumeKitStackedHit";
 import { createKitState } from "#src/services/kit/createKitState";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { readKitStackedHit } from "#src/services/kit/readKitStackedHit";
 import { stepKit } from "#src/services/kit/stepKit";
 import { strikeEnemy } from "#src/services/kit/strikeEnemy";
 import { createParty } from "#src/services/party/createParty";
@@ -170,7 +170,7 @@ describe(createLisaKitBehaviour, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     enemy.statuses = [{ damageTakenBonus: 0, id: "conductive", secondsRemaining: Infinity, stacks: 2 }];
 
-    const read = readKitStackedHit(enemy, hit);
+    const read = consumeKitStackedHit(enemy, hit);
 
     expect(read).toStrictEqual({ poiseDamage: 240, talentMultiplier: expect.closeTo(4.24, 2) });
     expect(enemy.statuses).toStrictEqual([]);

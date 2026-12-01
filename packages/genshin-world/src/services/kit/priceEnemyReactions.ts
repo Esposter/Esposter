@@ -49,22 +49,16 @@ export const priceEnemyReactions = (
   const pendingReactions = [...reactions];
   for (const reaction of pendingReactions) {
     const { element: reactionElement, reactionType } = reaction;
+    const readPartyDamageBonus = () =>
+      getDeployedReactionBonuses({ combatant, element: reactionElement, enemy, reactionType }, context).damageBonus;
     if (
       (reactionType === AmplifyingReactionType.Melt || reactionType === AmplifyingReactionType.Vaporize) &&
       element !== undefined
-    ) {
-      const partyBonus = getDeployedReactionBonuses(
-        { combatant, element: reactionElement, enemy, reactionType },
-        context,
-      );
-      amplifyingMultiplier = getAmplifyingMultiplier(reactionType, element, elementalMastery, partyBonus.damageBonus);
-    } else if (reactionType === CatalyzeReactionType.Aggravate || reactionType === CatalyzeReactionType.Spread) {
-      const partyBonus = getDeployedReactionBonuses(
-        { combatant, element: reactionElement, enemy, reactionType },
-        context,
-      );
-      additiveBaseDamageBonus += getCatalyzeBonus(reactionType, level, elementalMastery, partyBonus.damageBonus);
-    } else if (
+    )
+      amplifyingMultiplier = getAmplifyingMultiplier(reactionType, element, elementalMastery, readPartyDamageBonus());
+    else if (reactionType === CatalyzeReactionType.Aggravate || reactionType === CatalyzeReactionType.Spread)
+      additiveBaseDamageBonus += getCatalyzeBonus(reactionType, level, elementalMastery, readPartyDamageBonus());
+    else if (
       (reactionType === TransformativeReactionType.Overloaded ||
         reactionType === TransformativeReactionType.Superconduct ||
         reactionType === TransformativeReactionType.ElectroCharged ||

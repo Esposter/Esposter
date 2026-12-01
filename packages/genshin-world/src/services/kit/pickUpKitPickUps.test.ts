@@ -27,7 +27,7 @@ describe(pickUpKitPickUps, () => {
   };
   const createPickUp = (x: number, secondsRemaining: number): KitPickUp => ({
     characterId: TRAVELER_CHARACTER_ID,
-    id: "snack",
+    id: "id",
     kind: "pickUp",
     onPickedUp: vi.fn<KitPickUp["onPickedUp"]>(),
     pickableSeconds: PICKABLE_SECONDS,

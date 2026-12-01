@@ -27,6 +27,8 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(priceEnemyReactions, () => {
   const LEVEL = 90;
+  const ELEMENTAL_MASTERY = 100;
+  const PARTY_DAMAGE_BONUS = 0.6;
   const kind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);
   const swirl = { element: Element.Pyro, reactionType: TransformativeReactionType.Swirl };
 
@@ -158,53 +160,40 @@ describe(priceEnemyReactions, () => {
     );
   });
 
-  test("a Melt its strike triggers takes its creator's party reaction DMG Bonus inside its Elemental Mastery term", () => {
-    expect.hasAssertions();
+  test.each([
+    [
+      "a Melt",
+      { element: Element.Pyro, reactionType: AmplifyingReactionType.Melt },
+      "amplifyingMultiplier",
+      getAmplifyingMultiplier(AmplifyingReactionType.Melt, Element.Pyro, ELEMENTAL_MASTERY, PARTY_DAMAGE_BONUS),
+    ],
+    [
+      "an Aggravate",
+      { element: Element.Electro, reactionType: CatalyzeReactionType.Aggravate },
+      "additiveBaseDamageBonus",
+      getCatalyzeBonus(CatalyzeReactionType.Aggravate, LEVEL, ELEMENTAL_MASTERY, PARTY_DAMAGE_BONUS),
+    ],
+  ] as const)(
+    "%s its strike triggers takes its creator's party reaction DMG Bonus inside its Elemental Mastery term",
+    (_name, reaction, priced, expected) => {
+      expect.hasAssertions();
 
-    const elementalMastery = 100;
-    const creator = {
-      ...createCombatant({ ...TRAVELER_KIT, getPartyReactionBonus: () => ({ damageBonus: 0.6 }) }),
-      attributes: computeCharacterAttributes([{ attribute: Attribute.ElementalMastery, value: elementalMastery }]),
-    };
-    const context = createKitTestContext(creator, { enemyTables });
-    const melt = { element: Element.Pyro, reactionType: AmplifyingReactionType.Melt };
+      const creator = {
+        ...createCombatant({ ...TRAVELER_KIT, getPartyReactionBonus: () => ({ damageBonus: PARTY_DAMAGE_BONUS }) }),
+        attributes: computeCharacterAttributes([{ attribute: Attribute.ElementalMastery, value: ELEMENTAL_MASTERY }]),
+      };
+      const context = createKitTestContext(creator, { enemyTables });
 
-    const { amplifyingMultiplier } = priceEnemyReactions(
-      kind,
-      createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-      [melt],
-      creator,
-      Element.Pyro,
-      context,
-    );
+      const pricing = priceEnemyReactions(
+        kind,
+        createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
+        [reaction],
+        creator,
+        reaction.element,
+        context,
+      );
 
-    expect(amplifyingMultiplier).toBeCloseTo(
-      getAmplifyingMultiplier(AmplifyingReactionType.Melt, Element.Pyro, elementalMastery, 0.6),
-    );
-  });
-
-  test("an Aggravate its strike triggers takes its creator's party reaction DMG Bonus inside its Elemental Mastery term", () => {
-    expect.hasAssertions();
-
-    const elementalMastery = 100;
-    const creator = {
-      ...createCombatant({ ...TRAVELER_KIT, getPartyReactionBonus: () => ({ damageBonus: 0.6 }) }),
-      attributes: computeCharacterAttributes([{ attribute: Attribute.ElementalMastery, value: elementalMastery }]),
-    };
-    const context = createKitTestContext(creator, { enemyTables });
-    const aggravate = { element: Element.Electro, reactionType: CatalyzeReactionType.Aggravate };
-
-    const { additiveBaseDamageBonus } = priceEnemyReactions(
-      kind,
-      createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
-      [aggravate],
-      creator,
-      Element.Electro,
-      context,
-    );
-
-    expect(additiveBaseDamageBonus).toBeCloseTo(
-      getCatalyzeBonus(CatalyzeReactionType.Aggravate, LEVEL, elementalMastery, 0.6),
-    );
-  });
+      expect(pricing[priced]).toBeCloseTo(expected);
+    },
+  );
 });
