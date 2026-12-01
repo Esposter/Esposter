@@ -9,13 +9,30 @@ The root lint configuration SHALL hold no entry that changes what lint reports: 
 - **GIVEN** a switched-off rule that a planted violation shows would never fire
 - **WHEN** the configuration is trimmed
 - **THEN** the entry is deleted
-- **AND** the rule is not turned on
+- **AND** the rule is left at what the enabled categories give it, which is nothing for a stale name
 
 #### Scenario: An entry voided by a bare rule name
 
 - **GIVEN** a prefixed rule entry that a bare entry of the same rule overrides
 - **WHEN** the configuration is trimmed
 - **THEN** the voiding entry is respelled with its prefix so the prefixed one takes effect
+
+### Requirement: The configuration states only what departs from the default
+
+Every entry of the root lint configuration SHALL differ from what the enabled categories and the tool's defaults already give: a rule the categories enable is not listed as on, and a rule they leave off is not listed as off, so an entry marks a decision.
+
+#### Scenario: An entry that restates what the categories give
+
+- **GIVEN** an entry that switches a rule on with no options when the enabled categories already enable it
+- **WHEN** the configuration is trimmed
+- **THEN** the entry is deleted
+- **AND** the rule reports exactly what it did
+
+#### Scenario: An entry that departs from the default
+
+- **GIVEN** an entry that carries options, switches off a rule the categories enable, or enables a rule of a local plugin
+- **WHEN** the configuration is trimmed
+- **THEN** the entry stays
 
 ### Requirement: A selector ban a native rule expresses is replaced by it
 

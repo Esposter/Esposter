@@ -44,6 +44,8 @@ Each local plugin is re-read against the plugin gates: has a review or sweep wri
 
 **A deletion is preceded by a planted violation.** A stale or misspelled rule name reports nothing, exactly like a rule nothing violates. Rejected: deleting every zero-hit entry from the census alone, which would delete a working ban whose only crime is that the tree obeys it.
 
+**A configuration states only what departs from the default.** A rule the enabled categories already switch on needs no `"error"` entry, and each such entry is one more line a reader takes for a decision. Local plugin rules, which no category covers, keep theirs, and an entry that carries options, switches off an enabled rule or narrows a scope marks a real departure. The same holds for every other configuration in the repository. Rejected: listing every rule explicitly so the file reads as the whole policy, which hides the few rules that are decisions among the hundreds that are not.
+
 **A native rule replaces an entry only when planted cases agree.** Two rules with the same name for a ban can disagree on edge cases, and a message the repository wrote to name its own helpers is part of the ban. Rejected: replacing every entry a native rule resembles.
 
 **The subject-type check is a suite, not a lint rule.** It reads the lists as data, which the selector-ban suites already do, and the enforcement ladder prefers the cheapest primitive that holds the rule. Rejected: a rule over the lists' source, which would parse selectors a second time.
