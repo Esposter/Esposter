@@ -1,6 +1,5 @@
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { readFileSync, writeFileSync } from "node:fs";
-import { relative } from "node:path";
 
 // Rewrite a file only when the edit changed it, and say which node floor it now carries
 export const updateNodeFloorFile = (path: string, version: string, setFloor: (text: string) => string): void => {
@@ -9,5 +8,5 @@ export const updateNodeFloorFile = (path: string, version: string, setFloor: (te
   if (updatedText === text) return;
 
   writeFileSync(path, updatedText);
-  console.info(`✔ ${relative(REPOSITORY_ROOT, path)} node → >=${version}`);
+  console.info(`✔ ${toRepositoryPath(path)} node → >=${version}`);
 };

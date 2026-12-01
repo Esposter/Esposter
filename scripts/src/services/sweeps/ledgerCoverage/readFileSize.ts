@@ -1,6 +1,7 @@
 import type { UnitSize } from "#src/models/sweeps/ledgerCoverage/UnitSize";
 
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { splitNonBlankLines } from "#src/services/shared/splitNonBlankLines";
 import { BINARY_BYTE } from "#src/services/sweeps/constants";
 import { checkHoldsBinaryByte } from "#src/services/sweeps/ledgerCoverage/checkHoldsBinaryByte";
 import { UNIT_CODE_FILE_REGEX } from "#src/services/sweeps/ledgerCoverage/constants";
@@ -19,11 +20,5 @@ export const readFileSize = (file: string): UnitSize => {
   const contents = readFileSync(path);
   if (contents.includes(BINARY_BYTE)) return { files: 0, lines: 0 };
 
-  return {
-    files: 1,
-    lines: contents
-      .toString("utf8")
-      .split("\n")
-      .filter((line) => line.trim()).length,
-  };
+  return { files: 1, lines: splitNonBlankLines(contents.toString("utf8")).length };
 };
