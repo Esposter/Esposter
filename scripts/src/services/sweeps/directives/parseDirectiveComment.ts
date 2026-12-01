@@ -8,7 +8,6 @@ import { stripCommentGutter } from "#src/services/sweeps/directives/stripComment
 
 const REASON_SEPARATOR = "--";
 const NOT_FOUND_INDEX = -1;
-
 // A comment that opens with a directive, or undefined for one that only mentions a directive somewhere in its prose
 export const parseDirectiveComment = (comment: Comment): ParsedDirective | undefined => {
   const groups = DIRECTIVE_REGEX.exec(stripCommentGutter(comment.value).trimStart())?.groups;

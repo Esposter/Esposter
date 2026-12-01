@@ -4,7 +4,6 @@ import { CENSUS_EXPORT_NAME, DIRECTIVE_KEYWORD_PATTERN } from "#src/services/swe
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 const COMMITTED_PREFIX = "HEAD:";
-
 // The committed files whose text names a directive keyword, since only those are rewritten in the copy
 export const readDirectiveKeywordPaths = (root: string): string[] => {
   const result = spawnGit(["grep", "-lIz", "-E", DIRECTIVE_KEYWORD_PATTERN, "HEAD", "--"], root);

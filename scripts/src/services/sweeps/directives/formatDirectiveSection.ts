@@ -12,7 +12,6 @@ const formatCountRow = (rule: string, { block, file, line, total }: DirectiveSco
   `${file}`,
   `${total}`,
 ];
-
 // The directives by rule and scope, the bare ones beneath them, and the files the parser could not read
 export const formatDirectiveSection = ({ bareDirectives, directivesByRule, unparsedPaths }: CensusReport): string[] => {
   const rows = directivesByRule.map(({ rule, ...count }) => formatCountRow(rule, count));

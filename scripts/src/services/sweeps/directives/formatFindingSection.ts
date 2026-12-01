@@ -8,7 +8,6 @@ const formatEntryCounts = ({ generated, handWritten, list, message }: SelectorEn
   const counts = generated + handWritten === 0 ? "clean" : formatSplitCount({ generated, handWritten });
   return `    ${counts}  ${list ? `${list}: ${message}` : message}`;
 };
-
 // Every rule's findings, then the selector-ban entries beneath them
 export const formatFindingSection = (findings: RuleFindings[], selectorEntries: SelectorEntryFindings[]): string[] => [
   ...findings.map(({ code, ...counts }) => `  ${formatSplitCount(counts)}  ${code}`),

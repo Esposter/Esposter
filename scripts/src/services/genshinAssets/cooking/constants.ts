@@ -9,7 +9,6 @@ export const COMPOUND_TABLE_NAME = "CompoundExcelConfigData";
 export const BUFF_TABLE_NAME = "BuffExcelConfigData";
 // The use an item carries to learn the cook recipe it names as its first parameter, one item for each recipe
 export const UNLOCK_COOK_RECIPE_USE_OP = "ITEM_USE_UNLOCK_COOK_RECIPE";
-// oxlint-disable typescript/no-inferrable-types -- isolatedDeclarations demands each regex's annotation
 // The ability a dish's heal buff names, which heals by a share of its target's Max HP and a flat amount, the buff's
 // Description writing both as `X%+Y`, then any alternatives the game lists in full-width parentheses
 export const HEAL_BUFF_ABILITY_NAME = "ReHP_Ins&Con";
