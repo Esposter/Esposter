@@ -50,7 +50,8 @@ const emit = defineEmits<{ click: [] }>();
   letter-spacing: inherit;
 }
 
-/* The star the value's panel begins at, and a fainter one before it. Provisional: the second's strength is estimated, and waits on the settings menu clip in the roadmap's References sought list */
+/* The star the value's panel begins at, and a fainter one before it. Provisional: the second's strength is estimated,
+   and waits on the settings menu clip in the roadmap's References sought list */
 .star {
   position: absolute;
   top: calc(var(--unit) * 4);

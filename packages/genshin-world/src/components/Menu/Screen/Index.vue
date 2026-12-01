@@ -39,7 +39,6 @@ interface Props {
   worldLevel: number;
   worldLevelChangedAt?: Temporal.Instant | undefined;
 }
-
 // Each built screen, by its kind, as its host draws it with what it needs and closes it by setting the world back
 const slots = defineSlots<Partial<Record<TitledScreenKind, () => VNode>>>();
 const screenKind = defineModel<ScreenKind>("screenKind", { required: true });
@@ -56,7 +55,7 @@ const checkIsBuilt = (titledScreenKind: TitledScreenKind) => Boolean(slots[title
 
 <template>
   <!-- The screen open over the world: the Paimon menu, a built screen its host draws, or the placeholder of one the
-       World does not have yet under its title, every one closing back to the world -->
+       world does not have yet under its title, every one closing back to the world -->
   <MenuPaimon
     v-if="screenKind === ScreenKind.PaimonMenu"
     :account-avatar-url

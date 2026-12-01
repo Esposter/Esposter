@@ -11,7 +11,6 @@ interface Props {
   // The game's words in the reader's language, which each tab's name is drawn in
   gameText: GameText;
 }
-
 // The tab the screen shows, which a tab's own press chooses
 const tab = defineModel<SettingsTab>("tab", { required: true });
 defineProps<Props>();
@@ -77,20 +76,21 @@ defineProps<Props>();
 }
 
 /* The last two tabs, Resources and Other, are dimmer than the rest: estimated off the clip's tab column
-   (`yt-5EmJX_RyuY8-menu-settings`, 1920 wide), where they are barely above the sand behind them, and their opacity waits on the settings menu clip in the roadmap's References sought list */
+   (`yt-5EmJX_RyuY8-menu-settings`, 1920 wide), where they are barely above the sand behind them, and their opacity
+   waits on the settings menu clip in the roadmap's References sought list */
 .tab.dimmed {
   opacity: 0.5;
 }
 
-/* The open tab is held selected by GameButton's row tint, which the game does not draw here: the reference's Graphics tab
-   Has no band behind its name, only the light below, so the tint is turned off on the tabs. Measured on the clip's sidebar
-   (`yt-5EmJX_RyuY8-menu-settings`, 1920 wide), where the band scored the sidebar's cell at 5% */
+/* The open tab is held selected by GameButton's row tint, which the game does not draw here: the reference's Graphics
+   tab has no band behind its name, only the light below, so the tint is turned off on the tabs. Measured on the clip's
+   sidebar (`yt-5EmJX_RyuY8-menu-settings`, 1920 wide), where the band scored the sidebar's cell at 5% */
 .tabs .tab[aria-selected="true"]::before {
   opacity: 0;
 }
 
 /* Provisional: the light the open tab's name trails to its right, behind its last letters, solved from the clip's glow
-   Over its world, without the sparkles that drift along it */
+   over its world, without the sparkles that drift along it */
 .name {
   position: relative;
 }

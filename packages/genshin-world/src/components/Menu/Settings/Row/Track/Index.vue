@@ -11,10 +11,8 @@ interface Props {
   gameText: GameText;
   // The range, the volume or the slider the track shows, which the row's own kind reads its value from
   row: SettingsTrackRow;
-  // The tab the row is on, under which the Audio tab draws a volume's speaker
   tab: SettingsTab;
 }
-
 // The settings the track shows and changes, which the host keeps on this device
 const settings = defineModel<GenshinSettings>("settings", { required: true });
 defineProps<Props>();
@@ -33,8 +31,9 @@ const formatTrackValue = (trackRow: SettingsTrackRow): string =>
 </template>
 
 <style scoped>
-/* A volume's speaker, its number in a faint box and its slider, the knob a diamond at its share of the line. Provisional:
-   Their sizes and places are estimated off the clip's Audio tab at 178 seconds, and wait on the settings menu clip in the roadmap's References sought list */
+/* A volume's speaker, its number in a faint box and its slider, the knob a diamond at its share of the line.
+   Provisional: their sizes and places are estimated off the clip's Audio tab at 178 seconds, and wait on the settings
+   menu clip in the roadmap's References sought list */
 .speaker {
   position: absolute;
   top: calc(var(--unit) * 11.5);

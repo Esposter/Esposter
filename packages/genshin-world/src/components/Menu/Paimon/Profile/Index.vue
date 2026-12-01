@@ -10,25 +10,20 @@ import MenuPaimonProfileInfo from "#src/components/Menu/Paimon/Profile/Info/Inde
 import MenuPaimonProfileNamecard from "#src/components/Menu/Paimon/Profile/Namecard/Index.vue";
 import { MenuFrameIcon } from "#src/models/menu/MenuFrameIcon";
 import { MenuFrameGlyphMap } from "#src/services/menu/MenuFrameGlyphMap";
+import { checkIsBlankText } from "@esposter/shared";
 import { GameTextKey } from "genshin-text";
 
 interface Props {
-  // The signed-in account's avatar and name, which the profile card shows in place of the Traveler's disc and the
-  // Default name when the player is signed out
   accountAvatarUrl?: string | undefined;
   accountName: string;
-  // The Adventure EXP's share of the rank's bar, and the rank and World Level the profile card shows
   adventureExpProgress: number;
   adventureRank: number;
   // The icons that carry a red dot; the profile's pencil shows its dot when its icon is one of them, and none is []
   alertedIcons: (MenuEntryIcon | MenuFrameIcon)[];
   gameText: GameText;
-  // The namecard the player equipped by its item id, 0 for none, and the held namecards the profile can show
   namecardItemId: number;
   namecards: ProfileNamecard[];
-  // The signature the profile shows under the name, when the profile has one
   signature?: string | undefined;
-  // The Traveler's birthday once it is set, which the row shows; until then the row offers the button that sets it
   travelerBirthday?: TravelerBirthdaySave | undefined;
   // The World Level the row shows
   worldLevel: number;
@@ -48,7 +43,7 @@ defineExpose({ focusWorldLevelInfo: () => info.value?.focusWorldLevelInfo() });
   <div class="card" />
   <NuxtImg v-if="accountAvatarUrl" :alt="accountName" class="avatar-image" :src="accountAvatarUrl" />
   <div v-else class="avatar" />
-  <p class="name">{{ accountName || gameText[GameTextKey.PlayerDefaultName] }}</p>
+  <p class="name">{{ checkIsBlankText(accountName) ? gameText[GameTextKey.PlayerDefaultName] : accountName }}</p>
   <div class="edit">
     <span v-if="alertedIcons.includes(MenuFrameIcon.Edit)" class="alert" aria-hidden="true" />
   </div>
@@ -66,7 +61,7 @@ defineExpose({ focusWorldLevelInfo: () => info.value?.focusWorldLevelInfo() });
   <p class="world-level value">{{ worldLevel }}</p>
   <MenuPaimonProfileInfo ref="info" :label="gameText[GameTextKey.WorldLevel]" @open="emit('openWorldLevel')" />
   <p v-if="!equippedNamecard" class="signature">
-    {{ signature || gameText[GameTextKey.FriendNoSignature] }}
+    {{ checkIsBlankText(signature) ? gameText[GameTextKey.FriendNoSignature] : signature }}
   </p>
   <p class="birthday">{{ gameText[GameTextKey.Birthday] }}</p>
   <p v-if="travelerBirthday" class="birthday-value value">{{ travelerBirthday.month }}/{{ travelerBirthday.day }}</p>
@@ -207,7 +202,7 @@ defineExpose({ focusWorldLevelInfo: () => info.value?.focusWorldLevelInfo() });
 }
 
 /* Provisional: the name's top and size are read beside the card's avatar, to be fitted to the whole frame by the parity
-   Compare. The frame's name is the recording's player, so the page draws the Traveler's default name in its place */
+   compare. The frame's name is the recording's player, so the page draws the Traveler's default name in its place */
 .name {
   position: absolute;
   top: calc(var(--unit) * 52);
@@ -239,14 +234,16 @@ defineExpose({ focusWorldLevelInfo: () => info.value?.focusWorldLevelInfo() });
   top: calc(var(--unit) * 301);
 }
 
-/* The birthday's date, or the dash that sets it once: it sits on the Birthday row, its value right aligned as the rank's is */
+/* The birthday's date, or the dash that sets it once: it sits on the Birthday row, its value right aligned as the
+   rank's is */
 .birthday-value {
   position: absolute;
   top: calc(var(--unit) * 301);
   margin: 0;
 }
 
-/* The signature line under the name, at the reference's left edge and cap line; the namecard's button takes its place when a namecard is equipped */
+/* The signature line under the name, at the reference's left edge and cap line; the namecard's button takes its place
+   when a namecard is equipped */
 .signature {
   position: absolute;
   top: calc(var(--unit) * 105);
@@ -258,8 +255,8 @@ defineExpose({ focusWorldLevelInfo: () => info.value?.focusWorldLevelInfo() });
   line-height: 1;
 }
 
-/* The rank's and the Birthday's values end 33 units short of the panel's right edge, and the World Level's 18 units left of its
-   Info disc, as the frame sets them */
+/* The rank's and the Birthday's values end 33 units short of the panel's right edge, and the World Level's 18 units
+   left of its info disc, as the frame sets them */
 .value {
   left: calc(var(--unit) * 776);
   font-size: calc(var(--unit) * 29.5);

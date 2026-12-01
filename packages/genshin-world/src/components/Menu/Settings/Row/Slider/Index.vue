@@ -15,7 +15,6 @@ interface Props {
   // Does not back, which is drawn at its value and moves by no pointer or key
   row: SettingsTrackRow;
 }
-
 // The settings the slider sets, which the host keeps on this device
 const settings = defineModel<GenshinSettings>("settings", { required: true });
 const { row } = defineProps<Props>();

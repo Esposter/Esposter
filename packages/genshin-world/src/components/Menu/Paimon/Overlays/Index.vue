@@ -14,14 +14,12 @@ interface Props {
   isBirthdayDialogOpen: boolean;
   isExitPrompted: boolean;
   isNamecardDialogOpen: boolean;
-  // Whether the World Level can be lowered or restored at all, and whether it is lowered, for its dialog's button
   isWorldLevelAdjustable: boolean;
   isWorldLevelDialogOpen: boolean;
   isWorldLevelLowered: boolean;
   // The namecard the player equipped by its item id, and the held namecards the picker offers
   namecardItemId: number;
   namecards: ProfileNamecard[];
-  // The server's clock minus this machine's, which the World Level's cooldown is read against
   serverClockOffsetMs?: number | undefined;
   // The World Level, and when it last changed, for the cooldown its dialog's button waits on
   worldLevel: number;

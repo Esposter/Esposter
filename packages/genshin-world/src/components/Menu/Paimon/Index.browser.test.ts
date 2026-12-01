@@ -24,6 +24,8 @@ const dotOf = (name: string) => page.getByRole("button", { exact: true, name }).
 describe("menuPaimon", () => {
   const birthday = { day: 13, month: 10 };
   const travelerName = "Aether";
+  const namecard = { itemId: 1, name: travelerName };
+  const namecards = [namecard];
   // The main quests the systems a quest opens wait on, all finished, as a player who has opened every system has them
   const openedQuestIds = new Set([ADVENTURER_HANDBOOK_UNLOCK_QUEST_ID, CO_OP_UNLOCK_QUEST_ID, WISH_UNLOCK_QUEST_ID]);
 
@@ -49,31 +51,23 @@ describe("menuPaimon", () => {
     await expect.element(page.getByRole("img", { name: travelerName })).toHaveAttribute("src", "a");
   });
 
-  test("a signed-out reader sees the default name", async () => {
+  test.each(["", " "])("a name of %j shows the default name", async (accountName) => {
     expect.hasAssertions();
 
-    await render(MenuPaimon, { props });
+    await render(MenuPaimon, { props: { ...props, accountName } });
 
     await expect
       .element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.PlayerDefaultName], { exact: true }))
       .toBeInTheDocument();
   });
 
-  test("a profile field appears once its system is built", async () => {
+  test("the rank and World Level are drawn", async () => {
     expect.hasAssertions();
 
     await render(MenuPaimon, { props });
 
     await expect.element(page.getByText(String(props.adventureRank), { exact: true })).toBeInTheDocument();
     await expect.element(page.getByText(String(props.worldLevel), { exact: true })).toBeInTheDocument();
-  });
-
-  test("a profile field stays out until its system is built", async () => {
-    expect.hasAssertions();
-
-    await render(MenuPaimon, { props });
-
-    await expect.element(page.getByText(/^\d{6,}$/u)).not.toBeInTheDocument();
   });
 
   test("community and Feedback show as disabled entries", async () => {
@@ -236,34 +230,29 @@ describe("menuPaimon", () => {
   });
 
   // The menu behind an open dialog is inert, so Tab walks the dialog's own stops and never lands on the menu's entries.
-  // The months and the cross are the birthday dialog's stops, and the Tab after the cross
+  // The months or the namecards and the cross are the dialog's stops, and the Tab after the cross
   // Is the one that would reach the menu
-  test("tab from the birthday dialog never reaches the menu behind it", async () => {
+  test.each([
+    {
+      count: BIRTHDAY_MONTHS.length + 2,
+      dialog: "birthday",
+      props,
+      trigger: ENGLISH_GAME_TEXT[GameTextKey.BirthdaySet],
+    },
+    {
+      count: namecards.length + 2,
+      dialog: "namecard",
+      props: { ...props, namecardItemId: namecard.itemId, namecards },
+      trigger: namecard.name,
+    },
+  ])("tab from the $dialog dialog never reaches the menu behind it", async ({ count, props: rowProps, trigger }) => {
     expect.hasAssertions();
 
-    await render(MenuPaimon, { props });
+    await render(MenuPaimon, { props: rowProps });
     const menu = document.querySelector(".menu");
-    await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.BirthdaySet] }).click();
+    await page.getByRole("button", { exact: true, name: trigger }).click();
 
-    for (let index = 0; index < BIRTHDAY_MONTHS.length + 2; index++) {
-      await userEvent.tab();
-
-      expect(menu?.contains(document.activeElement)).toBe(false);
-    }
-  });
-
-  // The namecards and the cross are the namecard dialog's stops, and the Tab after the cross
-  // Is the one that would reach the menu
-  test("tab from the namecard dialog never reaches the menu behind it", async () => {
-    expect.hasAssertions();
-
-    const namecard = { itemId: 1, name: travelerName };
-    const namecards = [namecard];
-    await render(MenuPaimon, { props: { ...props, namecardItemId: namecard.itemId, namecards } });
-    const menu = document.querySelector(".menu");
-    await page.getByRole("button", { exact: true, name: namecard.name }).click();
-
-    for (let index = 0; index < namecards.length + 2; index++) {
+    for (let index = 0; index < count; index++) {
       await userEvent.tab();
 
       expect(menu?.contains(document.activeElement)).toBe(false);
@@ -285,12 +274,22 @@ describe("menuPaimon", () => {
   test("a profile's signature is shown in place of the no-signature line", async () => {
     expect.hasAssertions();
 
-    const signature = "Ask me about the tide";
+    const signature = "signature";
     await render(MenuPaimon, { props: { ...props, signature } });
 
     await expect.element(page.getByText(signature, { exact: true })).toBeInTheDocument();
     await expect
       .element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.FriendNoSignature], { exact: true }))
       .not.toBeInTheDocument();
+  });
+
+  test("a blank signature shows the no-signature line", async () => {
+    expect.hasAssertions();
+
+    await render(MenuPaimon, { props: { ...props, signature: " " } });
+
+    await expect
+      .element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.FriendNoSignature], { exact: true }))
+      .toBeInTheDocument();
   });
 });

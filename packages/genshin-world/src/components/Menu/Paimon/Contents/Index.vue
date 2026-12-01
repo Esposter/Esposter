@@ -16,7 +16,6 @@ interface Props {
   alertedIcons: (MenuEntryIcon | MenuFrameIcon)[];
   // Whether an entry's screen is built, the test that draws an entry disabled
   checkIsBuilt: (screenKind: TitledScreenKind) => boolean;
-  // The main quests the player has finished, which the systems a quest opens are gated on
   finishedMainQuestIds: ReadonlySet<number>;
   gameText: GameText;
 }

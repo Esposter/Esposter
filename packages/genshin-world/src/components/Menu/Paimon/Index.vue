@@ -31,7 +31,6 @@ interface Props {
   // Default name when the player is signed out
   accountAvatarUrl?: string | undefined;
   accountName: string;
-  // The Adventure EXP's share of the rank's bar, and the rank and World Level the profile card shows
   adventureExpProgress: number;
   adventureRank: number;
   // The icons that carry a red dot, the news the player has not seen, among the entries, the links, the side bar and
@@ -50,7 +49,6 @@ interface Props {
   // The namecard the player equipped by its item id, 0 for none, and the held namecards the profile can show
   namecardItemId: number;
   namecards: ProfileNamecard[];
-  // The server's clock minus this machine's, which the World Level's cooldown is read against
   serverClockOffsetMs?: number | undefined;
   // The signature the profile shows under the name, when the profile has one
   signature?: string | undefined;
@@ -220,21 +218,24 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* The reference is the 2026 frame at 25 seconds, 1920 by 1080, with the game's window pillarboxed 150 pixels in; the page places
-   the menu at that window's left edge, so its layout is in the frame's own pixels, a unit being one, and its icons are traced from
-   the 1440 high still, each of whose pixels the frame draws at 0.79 of one, so an icon's box reads `--reference-pixel` */
+/* The reference is the 2026 frame at 25 seconds, 1920 by 1080, with the game's window pillarboxed 150 pixels in; the
+   page places the menu at that window's left edge, so its layout is in the frame's own pixels, a unit being one, and
+   its icons are traced from the 1440 high still, each of whose pixels the frame draws at 0.79 of one, so an icon's box
+   reads `--reference-pixel` */
 .paimon-menu {
   --reference-pixel: calc(var(--unit) * 0.79);
   color: #ece5d7;
 }
 
-/* The menu's own pieces, placed against the screen as if the wrapper that makes them inert under the dialog were not there */
+/* The menu's own pieces, placed against the screen as if the wrapper that makes them inert under the dialog were not
+   there */
 .menu {
   display: contents;
 }
 
 /* The opening fades the side bar in and the panel in once PAIMON_MENU_PANEL_DELAY_MS has passed; closing runs the same
-   Two in reverse, the panel first. The layer takes no pointer, its children do, so the side bar under it still answers */
+   two in reverse, the panel first. The layer takes no pointer, its children do, so the side bar under it still
+   answers */
 .panel-layer {
   position: absolute;
   inset: 0;
@@ -290,7 +291,7 @@ onBeforeUnmount(() => {
 }
 
 /* The panel is translucent over the world down its feet, which the page does not draw, so its colour is a gradient
-   Measured down the reference's gap columns between the tiles, top to bottom */
+   measured down the reference's gap columns between the tiles, top to bottom */
 .panel {
   position: absolute;
   top: 0;

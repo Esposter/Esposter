@@ -9,7 +9,6 @@ interface Props {
 defineProps<Props>();
 const emit = defineEmits<{ close: [] }>();
 const backButton = useTemplateRef("backButton");
-
 // The menu's focus starts on Back when it opens, so the button is reached through this
 defineExpose({ focusBack: () => backButton.value?.focus() });
 </script>
@@ -26,7 +25,8 @@ defineExpose({ focusBack: () => backButton.value?.focus() });
 </template>
 
 <style scoped>
-/* Provisional: the interface hover clip in the roadmap's References sought list has yet to show Back hovered or pressed, so it is drawn with no state of its own */
+/* Provisional: the interface hover clip in the roadmap's References sought list has yet to show Back hovered or
+   pressed, so it is drawn with no state of its own */
 .back {
   position: absolute;
   top: calc(var(--unit) * 19.5);

@@ -11,7 +11,6 @@ import {
 interface Props {
   // The label of the row the list opens under, which names the list
   label: string;
-  // The options the open list offers, each with whether it is the setting now and the choice that sets it
   options: SettingsOption[];
 }
 
@@ -37,8 +36,8 @@ defineProps<Props>();
 <style scoped src="genshin-interface/styles/rowTint.css"></style>
 
 <style scoped>
-/* The list an open row shows under it, each option a row's glass and the chosen one a tan panel. Provisional: the list's
-   Place and the chosen option's colour, which the clip shows only with the list closed */
+/* The list an open row shows under it, each option a row's glass and the chosen one a tan panel. Provisional: the
+   list's place and the chosen option's colour, which the clip shows only with the list closed */
 .options {
   display: flex;
   flex-direction: column;
@@ -46,7 +45,7 @@ defineProps<Props>();
 }
 
 /* Provisional: an option is lit as a row is, a tint over its box behind its words (`rowTint.css`), hovered or
-   Focused, and pressed at once. The chosen option keeps its own tan, which the tint does not hold */
+   focused, and pressed at once. The chosen option keeps its own tan, which the tint does not hold */
 .option {
   --row-press: v-bind(GAME_ROW_PRESS);
   --row-tint: v-bind(GAME_ROW_HOVER);

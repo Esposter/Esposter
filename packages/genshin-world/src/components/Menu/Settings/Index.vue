@@ -27,7 +27,6 @@ interface Props {
   // The reader's own game language, whose words the game text given is
   language: GameLanguage;
 }
-
 // The settings the screen shows and changes, which the host keeps on this device
 const settings = defineModel<GenshinSettings>("settings", { required: true });
 const tab = defineModel<SettingsTab>("tab", { default: SettingsTab.Graphics });
@@ -60,10 +59,10 @@ onMounted(() => {
 
 <template>
   <!-- The game's settings over the blurred world: the breadcrumb of the screen's name and its tab in the header,
-    the tabs Down the left and the open tab's rows on the right under their headings, scrolling under the header
-    with a thumb Beside them. A row is its label with its value: the graphics quality and the game language open a
-    list of the World's own, a volume the world backs sets its level, and every other row is drawn disabled at the
-    value the clip Shows -->
+    the tabs down the left and the open tab's rows on the right under their headings, scrolling under the header
+    with a thumb beside them. A row is its label with its value: the graphics quality and the game language open a
+    list of the world's own, a volume the world backs sets its level, and every other row is drawn disabled at the
+    value the clip shows -->
   <GameScreen class="settings" role="dialog" aria-modal="true" :aria-label="shownGameText[GameTextKey.Settings]">
     <div class="header" />
     <svg class="small-gear" aria-hidden="true" viewBox="0 0 27 27">
@@ -114,16 +113,17 @@ onMounted(() => {
 
 <style scoped>
 /* Measured on the English PC client's settings in the world at 1920 wide (`yt-5EmJX_RyuY8-menu-settings`), where a unit
-   Is a pixel; the gear, the breadcrumb and the close mark keep the wiki's still at 1680 wide, where a unit is 0.875 of its
-   Pixels. Everything the page draws is translucent over the blurred world, which it has no copy of: the header's veil,
-   The rows' glass and the tabs' words take their colour and alpha from the two stills' different worlds behind them */
+   is a pixel; the gear, the breadcrumb and the close mark keep the wiki's still at 1680 wide, where a unit is 0.875 of
+   its pixels. Everything the page draws is translucent over the blurred world, which it has no copy of: the header's
+   veil, the rows' glass and the tabs' words take their colour and alpha from the two stills' different worlds behind
+   them */
 .settings {
   --reference-pixel: calc(var(--unit) / 0.875);
   color: #ece5d7;
 }
 
 /* Provisional: a dark veil, 0.4 opaque at the top and gone by 106, solved from the clip's header over its world and the
-   Wiki still's over its own, which agree on it to a level */
+   wiki still's over its own, which agree on it to a level */
 .header {
   position: absolute;
   top: 0;
@@ -161,7 +161,7 @@ onMounted(() => {
 }
 
 /* The close mark's disc in its translucent ring, the close button's box at the mark's own place. Its rest colour is the
-   Mark's cream; the disc lights behind it under the pointer or the keyboard's focus, as a Disc does */
+   mark's cream; the disc lights behind it under the pointer or the keyboard's focus, as a disc does */
 .close {
   position: absolute;
   padding: 0;
@@ -172,9 +172,10 @@ onMounted(() => {
   color: #ece5d7;
 }
 
-/* The mark is placed at the button's padding box, inside its ring, so it is moved out by the ring's width to sit concentric
-   With the ring, as the reference's disc does. Measured on the clip's close button (`yt-5EmJX_RyuY8-menu-settings`, 1920
-   Wide), where the cream disc sat a ring's width right and down of the ring's centre */
+/* The mark is placed at the button's padding box, inside its ring, so it is moved out by the ring's width to sit
+   concentric with the ring, as the reference's disc does. Measured on the clip's close button
+   (`yt-5EmJX_RyuY8-menu-settings`, 1920 wide), where the cream disc sat a ring's width right and down of the ring's
+   centre */
 .close-glyph {
   color: inherit;
   translate: calc(var(--unit) * -5.5) calc(var(--unit) * -5.5);

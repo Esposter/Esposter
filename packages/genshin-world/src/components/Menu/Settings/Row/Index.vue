@@ -67,8 +67,9 @@ defineProps<Props>();
 
 <style scoped>
 /* The row's glass, lighter over its label and a tan panel under its value from 977 across, solved from the clip's rows
-   Over the world between them. Its colour is 240 231 215: the clip's pill interior reads 226 217 202 over the same world.
-   Provisional: the faint shadow round its edge, read off the clip's column through a row against the world beside it */
+   over the world between them. Its colour is 240 231 215: the clip's pill interior reads 226 217 202 over the same
+   world. Provisional: the faint shadow round its edge, read off the clip's column through a row against the world
+   beside it */
 .row {
   position: relative;
   flex: none;
@@ -86,9 +87,9 @@ defineProps<Props>();
 }
 
 /* Provisional: the white rim a row takes under the pointer or the keyboard's focus, about 4 across and centred on its
-   Edge, read off the clip's rows lit one at a time from 176 to 179 seconds. A pointer's hover is guarded by
+   edge, read off the clip's rows lit one at a time from 176 to 179 seconds. A pointer's hover is guarded by
    `(hover: hover)` and the focus is a child's `:focus-visible`, so a touch screen leaves no rim after a tap or a drag
-   That focuses one */
+   that focuses one */
 @media (hover: hover) {
   .row:hover {
     box-shadow: var(--lit-shadow);
