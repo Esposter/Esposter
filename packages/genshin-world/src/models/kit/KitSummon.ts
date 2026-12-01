@@ -17,7 +17,6 @@ export interface KitSummon extends KitSwapEndable {
   combatant: Combatant;
   elapsedSeconds: number;
   hits: KitHit[];
-  // The name its character's kit finds it by among the team's effects, if the kit reads it again
   id?: string;
   // Whether the fall of its character, the one that cast it, ends it
   isEndedOnFall?: true;

@@ -14,6 +14,8 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 
 // A live effect on the deployed team, kept in the field's list and ticked each step, until its seconds run out
+// Its id, where it has one, is the name its character's kit finds it by among the team's effects,
+// So that a kit reading the effects again finds it by that name
 export type KitEffect =
   | KitAntiCold
   | KitBubble

@@ -35,5 +35,5 @@ export const createTravelerKitBehaviour = (): KitBehaviour => ({
   },
   getPassiveBonuses: (combatant) =>
     checkIsAnemoTraveler(combatant, 2) ? [{ amount: 0.16, attribute: Attribute.EnergyRecharge }] : [],
-  skill: { hits: [{ takesWielderElement: true }] },
+  skill: { hits: [{ isTakingWielderElement: true }] },
 });

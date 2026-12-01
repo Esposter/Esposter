@@ -1,5 +1,4 @@
-// What happens in combat that a kit's passives and constellations answer. Each member's `Kit<Name>Event` file says what
-// It tells the deployed team's kits
+// Each combat event a kit can answer, by the name its `Kit<Name>Event` file is filed under
 export const KitEventKind = {
   BurstUsed: "BurstUsed",
   CharacterSwapped: "CharacterSwapped",

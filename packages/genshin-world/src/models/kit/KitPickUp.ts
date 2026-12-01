@@ -7,7 +7,6 @@ import type { GroundPoint } from "genshin-engine";
 // Hears as the effect expiring
 export interface KitPickUp {
   characterId: number;
-  // The name its character's kit finds it by among the team's effects
   id: string;
   kind: "pickUp";
   // What picking it up does, given the combat state the character on the field picked it up in and the pick-up itself

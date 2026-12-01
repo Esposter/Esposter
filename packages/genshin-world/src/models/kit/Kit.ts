@@ -82,9 +82,8 @@ export interface Kit {
     | undefined;
   // The flat base damage, CRIT DMG, CRIT Rate and DMG Bonus a deployed member's kit adds to a strike another member
   // Lands on, given the member whose kit it is, the strike as priced, the enemy it lands on, the deployed team, the
-  // Effects on
-  // It and the team's built combatants by id, which a member's current attributes are read from. A member's own strikes
-  // Are priced by its own hooks, not this one. The defence it ignores joins the hit's defenseIgnored
+  // Effects on it and the team's built combatants by id, which a member's current attributes are read from. A member's
+  // Own strikes are priced by its own hooks, not this one. The defence it ignores joins the hit's defenseIgnored
   getPartyStrikeBonus?:
     | ((
         member: Combatant,

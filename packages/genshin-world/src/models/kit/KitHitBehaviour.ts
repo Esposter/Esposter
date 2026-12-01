@@ -12,6 +12,6 @@ export interface KitHitBehaviour extends Partial<
 > {
   bubbleOmenId?: EnemyStatus["id"];
   healPartyChance?: KitPartyHeal["chance"];
+  isTakingWielderElement?: boolean;
   stackedHitStatusId?: KitStackedHit["statusId"];
-  takesWielderElement?: boolean;
 }
