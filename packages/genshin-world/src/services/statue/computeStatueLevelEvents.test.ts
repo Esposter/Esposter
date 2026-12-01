@@ -23,6 +23,6 @@ describe(computeStatueLevelEvents, () => {
   test("a region with no city in the joined city table emits nothing", () => {
     expect.hasAssertions();
 
-    expect(computeStatueLevelEvents("unmapped-region", 0, 1, { mondstadt: 1 })).toStrictEqual([]);
+    expect(computeStatueLevelEvents("-1", 0, 1, { mondstadt: 1 })).toStrictEqual([]);
   });
 });

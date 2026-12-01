@@ -1,3 +1,6 @@
+import { Element } from "#src/models/shared/Element";
+import { RegionId } from "#src/models/shared/RegionId";
+
 // The most the statues raise the party's maximum stamina to, whatever the regions have reached
 export const MAXIMUM_STAMINA_CAP = 240;
 // The Restorative Power a statue unlocked adds to the pool, the Statues of the New Moon among them
@@ -24,7 +27,10 @@ export const OCULUS_MINIMAP_DISTANCE = 40;
 export const OCULUS_STAND_IN_COLOR = 0xffd27f;
 export const OCULUS_STAND_IN_RADIUS = 0.6;
 // Mondstadt's Oculi, the only region's published so far, the region the world reads its Oculus places for
-export const OCULUS_REGION_ID = "mondstadt";
+export const OCULUS_REGION_ID = RegionId.Mondstadt;
 // Provisional: the minimap mark's share of the minimap's radius.
 // Until the minimap clip in the roadmap's References sought list measures the Oculus's Own mark
 export const OCULUS_MARK_RADIUS_SHARE = 0.04;
+// Anemo and Pyro the Traveler holds before the quest is done, so their bonuses come with it rather than with a
+// Resonance
+export const ELEMENTS_HELD_BEFORE_HOMECOMING: Element[] = [Element.Anemo, Element.Pyro];

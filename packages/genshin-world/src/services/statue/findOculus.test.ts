@@ -8,11 +8,11 @@ import { describe, expect, test } from "vitest";
 
 describe(findOculus, () => {
   const OCULUS_ID = "1";
+  const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 0, levels: LEVELS };
+  const progressAtLevelOne: OfferingProgress<StatueLevel> = { ...progress, level: 1 };
 
   test("touching an Oculus collects it and gives Adventure EXP", () => {
     expect.hasAssertions();
-
-    const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 0, levels: LEVELS };
 
     expect(findOculus(new Set(), OCULUS_ID, progress)).toStrictEqual({
       adventureExp: OCULUS_ADVENTURE_EXP,
@@ -24,9 +24,7 @@ describe(findOculus, () => {
   test("a found Oculus is held until the Worship Statue offers it", () => {
     expect.hasAssertions();
 
-    const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 1, levels: LEVELS };
-
-    const { foundOculusIds, progress: nextProgress } = findOculus(new Set(), OCULUS_ID, progress);
+    const { foundOculusIds, progress: nextProgress } = findOculus(new Set(), OCULUS_ID, progressAtLevelOne);
 
     expect(foundOculusIds).toStrictEqual(new Set([OCULUS_ID]));
     expect(nextProgress).toStrictEqual({ heldCounts: { [OCULUS_ITEM_ID]: 1 }, level: 1, levels: LEVELS });
@@ -34,8 +32,6 @@ describe(findOculus, () => {
 
   test("an Oculus found in an unstarted region is held until the region starts", () => {
     expect.hasAssertions();
-
-    const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 0, levels: LEVELS };
 
     const { foundOculusIds, progress: nextProgress } = findOculus(new Set(), OCULUS_ID, progress);
 
@@ -47,12 +43,11 @@ describe(findOculus, () => {
     expect.hasAssertions();
 
     const foundOculusIds = new Set([OCULUS_ID]);
-    const progress: OfferingProgress<StatueLevel> = { heldCounts: {}, level: 1, levels: LEVELS };
 
-    expect(findOculus(foundOculusIds, OCULUS_ID, progress)).toStrictEqual({
+    expect(findOculus(foundOculusIds, OCULUS_ID, progressAtLevelOne)).toStrictEqual({
       adventureExp: 0,
       foundOculusIds,
-      progress,
+      progress: progressAtLevelOne,
     });
   });
 });

@@ -8,8 +8,8 @@ import { describe, expect, test } from "vitest";
 describe(computeMaximumStamina, () => {
   const levels: StatueLevel[] = [
     { items: [], level: 1, rewards: [], staminaShare: 0 },
-    { items: [{ itemCount: 1, itemId: 107_001 }], level: 2, rewards: [], staminaShare: 7 },
-    { items: [{ itemCount: 2, itemId: 107_001 }], level: 3, rewards: [], staminaShare: 8 },
+    { items: [], level: 2, rewards: [], staminaShare: 7 },
+    { items: [], level: 3, rewards: [], staminaShare: 8 },
   ];
 
   test("the controller's start, raised by the levels each region has reached", () => {
@@ -27,12 +27,7 @@ describe(computeMaximumStamina, () => {
   test("the maximum never passes the cap, whatever the regions reach", () => {
     expect.hasAssertions();
 
-    const cappingLevel: StatueLevel = {
-      items: [{ itemCount: 2, itemId: 107_001 }],
-      level: 3,
-      rewards: [],
-      staminaShare: MAXIMUM_STAMINA_CAP,
-    };
+    const cappingLevel: StatueLevel = { items: [], level: 3, rewards: [], staminaShare: MAXIMUM_STAMINA_CAP };
     const regions = [{ heldCounts: {}, level: 3, levels: [cappingLevel] }];
 
     expect(computeMaximumStamina(regions)).toBe(MAXIMUM_STAMINA_CAP);

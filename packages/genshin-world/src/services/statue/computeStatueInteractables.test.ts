@@ -12,7 +12,7 @@ describe(computeStatueInteractables, () => {
     const GROUND_HEIGHT = 3;
     const WORSHIP_NAME = "Worship Statue";
     const statue: StatueLandmark = {
-      areaId: "mondstadt",
+      areaId: "areaId",
       heightOffset: 0,
       id: "windrise-statue-of-the-seven",
       kind: LandmarkKind.StatueOfTheSeven,

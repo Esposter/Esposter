@@ -1,11 +1,8 @@
+import type { AdvancedAutoRecoverDwell } from "#src/models/statue/AdvancedAutoRecoverDwell";
 import type { AutoRecoverDwell } from "#src/models/statue/AutoRecoverDwell";
 
 import { AUTO_RECOVER_DWELL_SECONDS } from "#src/services/statue/constants";
 
-interface AdvancedAutoRecoverDwell {
-  dwell: AutoRecoverDwell;
-  isDue: boolean;
-}
 // Advances a stand by a statue's base by a frame's seconds.
 // A stand is due once, when it reaches the dwell, so its revive and heal run one time.
 // A step away from the statue ends the stand, and the next one runs its own.
