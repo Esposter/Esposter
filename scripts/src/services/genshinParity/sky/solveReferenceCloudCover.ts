@@ -2,10 +2,11 @@
    browsers run at once and one that fails leaves the opened ones to close; Each step reads the last: each round's
    heights are solved under the shares the last solved, and the shares are solved again under the heights just solved */
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
-import type { SetCloudCover } from "#src/models/genshinParity/sky/SetCloudCover";
 import type { SetCloudHeights } from "#src/models/genshinParity/sky/SetCloudHeights";
 import type { Page } from "playwright";
 
+import { cloudBandNamesSchema } from "#src/models/genshinParity/sky/CloudBandNames";
+import { cloudHeightsSchema } from "#src/models/genshinParity/sky/CloudHeights";
 import { CLOUDS_WIDTH } from "#src/services/genshinParity/shared/constants";
 import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { openWitnessPage } from "#src/services/genshinParity/shared/openWitnessPage";
@@ -73,7 +74,7 @@ export const solveReferenceCloudCover = async (
         );
         const referenceLuminance = await readLuminance(image);
         // Our sky drawn with no cloud, which each guess's clouds are read against (`computeDrawnClouds`)
-        const bandNames = await readPageFunction<ReturnType<SetCloudCover>>(page, "setSceneCloudCover");
+        const bandNames = await readPageFunction(page, "setSceneCloudCover", cloudBandNamesSchema);
         await page.evaluate(
           (clearCovers) => {
             window.setSceneCloudCover(clearCovers);
@@ -103,8 +104,8 @@ export const solveReferenceCloudCover = async (
       }
       const [first] = skies;
       if (!first) return { heights: {}, references: [], residual: 0 };
-      const bands = await readPageFunction<ReturnType<SetCloudCover>>(first.page, "setSceneCloudCover");
-      let heights = await readPageFunction<ReturnType<SetCloudHeights>>(first.page, "setSceneCloudHeights");
+      const bands = await readPageFunction(first.page, "setSceneCloudCover", cloudBandNamesSchema);
+      let heights = await readPageFunction(first.page, "setSceneCloudHeights", cloudHeightsSchema);
       const toCovers = (logits: readonly number[]): Record<string, number> =>
         Object.fromEntries(bands.map((band, index) => [band, toShare(logits[index] ?? 0)]));
       const toHeights = (point: readonly number[]): Record<string, [number, number]> =>

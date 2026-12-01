@@ -18,7 +18,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { showMessages } = vi.hoisted(() => ({ showMessages: vi.fn<() => Promise<void>>(() => Promise.resolve()) }));
 
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 // The dialog is UI over the scene, so only the messages it is asked to show are recorded
 vi.mock("#src/store/dungeons/world/dialog", () => ({ useWorldDialogStore: () => ({ showMessages }) }));

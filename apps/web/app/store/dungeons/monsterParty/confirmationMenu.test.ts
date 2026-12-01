@@ -1,6 +1,3 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed dungeons store would load Phaser
-   and its full store type, and the text animation drives Phaser's scene */
-
 import { Save } from "#shared/models/dungeons/data/Save";
 import { SceneMode } from "#src/models/dungeons/scene/monsterParty/SceneMode";
 import { PlayerSpecialInput } from "#src/models/dungeons/UI/input/PlayerSpecialInput";
@@ -14,9 +11,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- runtime: a partial fake, since the typed module would load
-   Phaser and its full store type */
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 // Text animation drives Phaser's scene, and the dialog store only reaches it once a message is shown, which these tests
 // Never do

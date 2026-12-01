@@ -1,8 +1,8 @@
-import type { TeleportTarget } from "#shared/generated/tiled/propertyTypes/class/TeleportTarget";
 import type { Effect } from "#src/models/dungeons/scene/world/interaction/Effect";
 
 import { DungeonsKeys } from "#shared/generated/hostedAssetKeys/dungeonsKeys";
 import { TeleportObjectProperty } from "#shared/generated/tiled/propertyTypes/class/TeleportObjectProperty";
+import { teleportTargetSchema } from "#src/models/dungeons/tilemap/TeleportTarget";
 import { getPositionAfterDirectionMovement } from "#src/services/dungeons/direction/getPositionAfterDirectionMovement";
 import { getDoorPosition } from "#src/services/dungeons/scene/world/interaction/getDoorPosition";
 import { getInteractiveObject } from "#src/services/dungeons/scene/world/interaction/getInteractiveObject";
@@ -19,9 +19,10 @@ export const doorInteractionEffect: Effect = (scene, teleportObjects) => {
   const teleportObject = getInteractiveObject(teleportObjects);
   if (!teleportObject) return false;
 
-  const teleportTargetTiledObjectProperty = getTiledObjectProperty<TeleportTarget>(
+  const teleportTargetTiledObjectProperty = getTiledObjectProperty(
     teleportObject.properties,
     TeleportObjectProperty.Target,
+    teleportTargetSchema,
   );
   const cameraStore = useCameraStore();
   const { fadeIn, fadeOut } = cameraStore;

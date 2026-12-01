@@ -1,5 +1,3 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module would load Phaser and its
-   full store type; A partial fake: the typed tilemap has members this test never reads */
 import type { Tilemaps } from "phaser";
 
 import { LayerName } from "#shared/generated/tiled/layers/Home/LayerName";
@@ -9,9 +7,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- runtime: a partial fake, since the typed module would load
-   Phaser and its full store type */
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 describe(createTilemapMetadata, () => {
   beforeEach(() => {

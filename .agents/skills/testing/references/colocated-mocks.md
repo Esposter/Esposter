@@ -62,6 +62,7 @@ const bar = await getFoo(BarType.Baz);
 
 - Typed `vi.mock(import(...))` enforces type compatibility — casts stay in the mock file, never in individual tests.
 - If a double does not satisfy the type it stands in for (a Workers binding's private members, say), fix the double first. Use `as unknown as` in the mock `.test.ts` only when the type's private members make structural compatibility impossible.
+- **A store's double is a `defineStore` of the real store's id**, its actions spies typed against the real store's members, so a module mock's type holds and no suite casts. The id repeats the real store's on purpose, which `pinia/no-duplicate-store-ids` is off for in test files. A suite asserting on an action imports its spy by name, since Pinia wraps the actions a store returns and a wrapper is not a spy.
 - **Never import a mocked export from the `.test` file in tests** — reach it through the real module path. Only a double the real module has no export for (a method of a Proxy, such as `useSession`) is imported from the mock file by name.
 
 ## `db` mock exception — getter pattern stays inline

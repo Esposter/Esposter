@@ -1,8 +1,9 @@
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { FogSample } from "#src/models/genshinParity/sky/FogSample";
 import type { Vector } from "#src/models/shared/Vector";
-import type { SceneFog } from "genshin-world/parity/models/SceneFog";
 
+import { sceneSkySchema } from "#src/models/genshinParity/sky/SceneSky";
+import { sceneFogSchema } from "#src/models/genshinParity/witness/SceneFog";
 import { getToneSlope } from "#src/services/genshinParity/display/getToneSlope";
 import { computePixelPoint } from "#src/services/genshinParity/shared/computePixelPoint";
 import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
@@ -54,12 +55,8 @@ export const solveReferenceFog = async (
       targets: { depth = new Float32Array(), part = new Float32Array() },
       width,
     } = await readWitnessTargets(page, [WitnessTarget.Depth, WitnessTarget.Part]);
-    const sky = await readPageFunction<{
-      matrixWorld: number[];
-      projectionMatrixInverse: number[];
-      sunDirection: Vector;
-    }>(page, "getSceneSky");
-    const fog = await readPageFunction<SceneFog>(page, "getSceneFog");
+    const sky = await readPageFunction(page, "getSceneSky", sceneSkySchema);
+    const fog = await readPageFunction(page, "getSceneFog", sceneFogSchema);
     await setPageWitnessView(page, { isAlone: true });
     const litShot = await readRawRgb(await page.screenshot(), width, height);
     const referenceShot = await readRawRgb(image, width, height);

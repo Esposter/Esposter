@@ -5,6 +5,7 @@ import type { Vector } from "#src/models/shared/Vector";
 import type { WitnessView } from "genshin-world/parity/models/witness/WitnessView";
 import type { Page } from "playwright";
 
+import { witnessCameraSchema } from "#src/models/genshinParity/witness/WitnessCamera";
 import { ATMOSPHERE_SPLIT_BLOCK_SIZES } from "#src/services/genshinParity/passes/constants";
 import { solveReferenceCamera } from "#src/services/genshinParity/passes/solveReferenceCamera";
 import { LUMINANCE } from "#src/services/genshinParity/shared/constants";
@@ -50,7 +51,7 @@ export const readSkyComparison = async (
 }> => {
   const camera = ParityReferenceMap[referenceId]?.landmarks
     ? toPageCamera((await solveReferenceCamera(page, referenceId, component)).pose)
-    : await readPageFunction<NonNullable<WitnessView["camera"]>>(page, "getSceneCamera");
+    : await readPageFunction(page, "getSceneCamera", witnessCameraSchema);
   await setPageWitnessView(page, { camera });
   const { computeClouds, computeElevationCoverage, skyMask, width } = await readCloudSky(page, {
     checkIsScored,

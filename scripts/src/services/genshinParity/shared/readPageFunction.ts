@@ -1,7 +1,19 @@
 import type { Page } from "playwright";
+import type { z } from "zod";
 
-// The value of a function the witness page exposes on its window, called with no arguments
-export const readPageFunction = <T>(page: Page, name: string): Promise<T> =>
-  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- runtime: the window's function is untyped across
-     the page boundary, and T is the type the caller states for what it returns */
-  page.evaluate((functionName) => (Reflect.get(window, functionName) as () => T)(), name);
+import { getResult, InvalidOperationError, Operation } from "@esposter/shared";
+
+// The value of a function the witness page exposes on its window, called with no arguments and parsed by the schema its
+// Caller reads it by, so a page that answers in another shape is refused where the value is read
+export const readPageFunction = async <T>(page: Page, name: string, schema: z.ZodType<T>): Promise<T> => {
+  const value = await page.evaluate(
+    (functionName): unknown => Reflect.apply(Reflect.get(window, functionName), window, []),
+    name,
+  );
+  return getResult(() => schema.parse(value)).match(
+    (parsedValue) => parsedValue,
+    (error) => {
+      throw new InvalidOperationError(Operation.Read, name, error.message);
+    },
+  );
+};

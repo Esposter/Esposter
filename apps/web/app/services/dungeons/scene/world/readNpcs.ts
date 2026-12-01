@@ -1,9 +1,9 @@
-import type { NpcId } from "#shared/generated/tiled/propertyTypes/enum/NpcId";
 import type { Position } from "grid-engine-headless";
 
 import { NpcObjectProperty } from "#shared/generated/tiled/propertyTypes/class/NpcObjectProperty";
 import { NpcPathObjectProperty } from "#shared/generated/tiled/propertyTypes/class/NpcPathObjectProperty";
 import { ObjectType } from "#shared/generated/tiled/propertyTypes/class/ObjectType";
+import { npcIdSchema } from "#shared/models/dungeons/keys/NpcId";
 import { SpritesheetKey } from "#shared/models/dungeons/keys/spritesheet/SpritesheetKey";
 import { CharacterId } from "#src/models/dungeons/scene/world/CharacterId";
 import { Npc } from "#src/models/dungeons/scene/world/Npc";
@@ -14,6 +14,7 @@ import { useNpcStore } from "#src/store/dungeons/world/npc";
 import { useWorldSceneStore } from "#src/store/dungeons/world/scene";
 import { ID_SEPARATOR, NotFoundError } from "@esposter/shared";
 import { Direction } from "grid-engine-headless";
+import { z } from "zod";
 
 export const readNpcs = () => {
   const npcStore = useNpcStore();
@@ -34,11 +35,15 @@ export const readNpcs = () => {
     const npcPath: Record<number, Position> = { 0: { x: npcObject.x, y: npcObject.y } };
 
     for (const { properties, x, y } of npcPathObjects) {
-      const indexTiledObjectProperty = getTiledObjectProperty<number>(properties, NpcPathObjectProperty.Index);
+      const indexTiledObjectProperty = getTiledObjectProperty(
+        properties,
+        NpcPathObjectProperty.Index,
+        z.int().nonnegative(),
+      );
       npcPath[indexTiledObjectProperty.value] = { x, y };
     }
 
-    const idTiledObjectProperty = getTiledObjectProperty<NpcId>(npcObject.properties, NpcObjectProperty.Id);
+    const idTiledObjectProperty = getTiledObjectProperty(npcObject.properties, NpcObjectProperty.Id, npcIdSchema);
     const { frame, id, ...rest } = getNpc(idTiledObjectProperty.value);
     // The sheet has one side pose, facing right, and no left-facing set, so left walks the same frames and the
     // Character component flips them for it

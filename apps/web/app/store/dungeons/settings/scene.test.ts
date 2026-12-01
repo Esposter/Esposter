@@ -3,7 +3,7 @@ import { getInitialSettings } from "#shared/models/dungeons/data/settings/Settin
 import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";
 import { TextSpeedSetting } from "#shared/models/dungeons/data/settings/TextSpeedSetting";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
-import { useDungeonsStore } from "#src/store/dungeons/index";
+import { saveDungeons } from "#src/store/dungeons/index.test";
 import { getRowPosition } from "#src/store/dungeons/settings/getRowPosition.test";
 import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { useSettingsSceneStore } from "#src/store/dungeons/settings/scene";
@@ -12,13 +12,9 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- runtime: a partial fake, since the typed module would load
-   Phaser and its full store type */
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 describe(useSettingsSceneStore, () => {
-  const dungeonsStore = useDungeonsStore();
-  const { saveDungeons } = dungeonsStore;
   // The scene is only read for special inputs, which these tests never send
   const scene = createSceneWithPlugins();
 

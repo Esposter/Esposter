@@ -17,9 +17,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- runtime: a partial fake, since the typed module would load
-   Phaser and its full store type */
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 // The scene switch belongs to Phaser, so only its calls are recorded
 vi.mock(import("#src/services/dungeons/scene/transitionFrom"), async () => {

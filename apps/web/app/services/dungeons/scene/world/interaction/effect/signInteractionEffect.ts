@@ -6,6 +6,7 @@ import { getInteractiveObject } from "#src/services/dungeons/scene/world/interac
 import { getTiledObjectProperty } from "#src/services/dungeons/tilemap/getTiledObjectProperty";
 import { useWorldDialogStore } from "#src/store/dungeons/world/dialog";
 import { Direction } from "grid-engine-headless";
+import { z } from "zod";
 
 export const signInteractionEffect: Effect = async (scene, signObjects) => {
   const signObject = getInteractiveObject(signObjects, {
@@ -18,7 +19,11 @@ export const signInteractionEffect: Effect = async (scene, signObjects) => {
 
   const worldDialogStore = useWorldDialogStore();
   const { showMessages } = worldDialogStore;
-  const messageTiledObjectProperty = getTiledObjectProperty<string>(signObject.properties, SignObjectProperty.Message);
+  const messageTiledObjectProperty = getTiledObjectProperty(
+    signObject.properties,
+    SignObjectProperty.Message,
+    z.string(),
+  );
   await showMessages(scene, [new DialogMessage({ text: messageTiledObjectProperty.value })]);
   return true;
 };

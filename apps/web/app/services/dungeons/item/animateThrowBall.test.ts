@@ -13,7 +13,7 @@ import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 // The throw's easing and tweens are Phaser's, and the skip path plays none of them
 vi.mock("phaser", () => ({}));

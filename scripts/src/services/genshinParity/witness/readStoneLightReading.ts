@@ -1,8 +1,9 @@
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { StoneLightPixel } from "#src/models/genshinParity/witness/StoneLightPixel";
 import type { StoneLightReading } from "#src/models/genshinParity/witness/StoneLightReading";
-import type { SceneFog } from "genshin-world/parity/models/SceneFog";
 
+import { sceneSkySchema } from "#src/models/genshinParity/sky/SceneSky";
+import { sceneFogSchema } from "#src/models/genshinParity/witness/SceneFog";
 import { computePixelPoint } from "#src/services/genshinParity/shared/computePixelPoint";
 import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { readPageFunction } from "#src/services/genshinParity/shared/readPageFunction";
@@ -20,6 +21,7 @@ import { ID_SEPARATOR } from "@esposter/shared";
 import { computeStoneHarmonics, computeStoneRampCoordinate, STONE_HARMONIC_COUNT } from "genshin-engine";
 import { WitnessTarget } from "genshin-world/sceneExport";
 import { Matrix3, Matrix4, Vector3 } from "three";
+import { z } from "zod";
 
 // A pixel's bin: its depth band (`STONE_LIGHT_DEPTH_BANDS`), its height band (`STONE_HEIGHT_BANDS`), its ramp
 // Coordinate in this many steps, and how far its face turns up in this many, so each bin holds faces the light and the
@@ -65,12 +67,11 @@ export const readStoneLightReading = async (
         WitnessTarget.Part,
         WitnessTarget.Shadow,
       ]);
-      const sky = await readPageFunction<{ matrixWorld: number[]; projectionMatrixInverse: number[] }>(
-        page,
-        "getSceneSky",
+      const sky = await readPageFunction(page, "getSceneSky", sceneSkySchema);
+      const fog = await readPageFunction(page, "getSceneFog", sceneFogSchema);
+      const whiteBalance = new Matrix3().fromArray(
+        await readPageFunction(page, "getSceneWhiteBalance", z.array(z.number())),
       );
-      const fog = await readPageFunction<SceneFog>(page, "getSceneFog");
-      const whiteBalance = new Matrix3().fromArray(await readPageFunction<number[]>(page, "getSceneWhiteBalance"));
       const { direction } = await page.evaluate(() => window.setSceneLights({}));
       const source = isSelf
         ? await shootWitnessFamilies(page, await readWitnessFamilies(page), { height, width })

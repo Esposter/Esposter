@@ -19,7 +19,7 @@ import { ok } from "neverthrow";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 // Sound plays through Phaser's scene, which is not run here
 vi.mock("#src/services/dungeons/sound/getDungeonsSoundEffect", () => ({

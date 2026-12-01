@@ -1,8 +1,8 @@
-import type { ItemId } from "#shared/generated/tiled/propertyTypes/enum/ItemId";
 import type { Effect } from "#src/models/dungeons/scene/world/interaction/Effect";
 
 import { DungeonsKeys } from "#shared/generated/hostedAssetKeys/dungeonsKeys";
 import { ChestObjectProperty } from "#shared/generated/tiled/propertyTypes/class/ChestObjectProperty";
+import { itemIdSchema } from "#shared/models/dungeons/item/ItemId";
 import { getItem } from "#shared/services/dungeons/item/getItem";
 import { DialogMessage } from "#src/models/dungeons/UI/dialog/DialogMessage";
 import { getPositionId } from "#src/services/dungeons/direction/getPositionId";
@@ -23,7 +23,11 @@ export const chestInteractionEffect: Effect = async (scene, chestObjects) => {
   const { showMessages } = worldDialogStore;
   const inventorySceneStore = useInventorySceneStore();
   const { inventory } = storeToRefs(inventorySceneStore);
-  const itemIdTiledObjectProperty = getTiledObjectProperty<ItemId>(chestObject.properties, ChestObjectProperty.ItemId);
+  const itemIdTiledObjectProperty = getTiledObjectProperty(
+    chestObject.properties,
+    ChestObjectProperty.ItemId,
+    itemIdSchema,
+  );
   const positionId = getPositionId(chestObject);
   const chest = worldData.value.chestMap[positionId];
   if (!chest || chest.isOpened) {

@@ -6,6 +6,7 @@ import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { ObjectgroupName } from "#shared/generated/tiled/layers/ObjectgroupName";
 import { TeleportObjectProperty } from "#shared/generated/tiled/propertyTypes/class/TeleportObjectProperty";
+import { teleportIdSchema } from "#shared/models/dungeons/keys/TeleportId";
 import { getObjectUnitPosition } from "#src/services/dungeons/tilemap/getObjectUnitPosition";
 import { getTiledObjectProperty } from "#src/services/dungeons/tilemap/getTiledObjectProperty";
 import { NotFoundError } from "@esposter/shared";
@@ -20,7 +21,7 @@ export const getDoorPosition = (
   const { layers, tileheight, tilewidth }: TiledMapData = scene.cache.tilemap.get(tilemapKey).data;
   const doorObjects = layers.find((layer) => layer.name === ObjectgroupName.Door)?.objects ?? [];
   for (const { properties, x, y } of doorObjects) {
-    const idTiledObjectProperty = getTiledObjectProperty<TeleportTarget["id"]>(properties, TeleportObjectProperty.Id);
+    const idTiledObjectProperty = getTiledObjectProperty(properties, TeleportObjectProperty.Id, teleportIdSchema);
     if (idTiledObjectProperty.value === doorId)
       return getObjectUnitPosition({ tileHeight: tileheight, tileWidth: tilewidth }, { x, y });
   }

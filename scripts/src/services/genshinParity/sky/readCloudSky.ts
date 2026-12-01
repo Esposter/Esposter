@@ -1,5 +1,6 @@
 import type { Page } from "playwright";
 
+import { sceneSkySchema } from "#src/models/genshinParity/sky/SceneSky";
 import { blurGrey } from "#src/services/genshinParity/shared/blurGrey";
 import { CLOUD_ELEVATION_BANDS, LUMINANCE } from "#src/services/genshinParity/shared/constants";
 import { readPageFunction } from "#src/services/genshinParity/shared/readPageFunction";
@@ -35,10 +36,7 @@ export const readCloudSky = async (
 }> => {
   await setPageWitnessView(page, {});
   const { part, width } = await readWitnessPartTarget(page);
-  const sceneSky = await readPageFunction<{ matrixWorld: number[]; projectionMatrixInverse: number[] }>(
-    page,
-    "getSceneSky",
-  );
+  const sceneSky = await readPageFunction(page, "getSceneSky", sceneSkySchema);
   const projectionInverse = new Matrix4().fromArray(sceneSky.projectionMatrixInverse);
   const world = new Matrix4().fromArray(sceneSky.matrixWorld);
   // Each pixel's height over the horizon in degrees

@@ -1,8 +1,9 @@
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { SetCloudCover } from "#src/models/genshinParity/sky/SetCloudCover";
 import type { SkyReading } from "#src/models/genshinParity/sky/SkyReading";
-import type { Vector } from "#src/models/shared/Vector";
 
+import { cloudBandNamesSchema } from "#src/models/genshinParity/sky/CloudBandNames";
+import { sceneSkySchema } from "#src/models/genshinParity/sky/SceneSky";
 import { getToneSlope } from "#src/services/genshinParity/display/getToneSlope";
 import { openWitnessPage } from "#src/services/genshinParity/shared/openWitnessPage";
 import { readPageFunction } from "#src/services/genshinParity/shared/readPageFunction";
@@ -33,12 +34,7 @@ export const readSky = async (referenceId: string, witness: DerivedAssetComponen
     async () => {
       const { computeClouds, readLuminance, skyMask, width } = await readCloudSky(page, { checkIsScored, height });
       const clouds = computeClouds(await readLuminance(image));
-      const sky = await readPageFunction<{
-        matrixWorld: number[];
-        moonDirection: Vector;
-        projectionMatrixInverse: number[];
-        sunDirection: Vector;
-      }>(page, "getSceneSky");
+      const sky = await readPageFunction(page, "getSceneSky", sceneSkySchema);
       const projectionInverse = new Matrix4().fromArray(sky.projectionMatrixInverse);
       const world = new Matrix4().fromArray(sky.matrixWorld);
       const data = await readRawRgb(image, width, height);
@@ -57,7 +53,7 @@ export const readSky = async (referenceId: string, witness: DerivedAssetComponen
           const color = getPixelSceneColor(data, pixel);
           pixels.push({ color, direction: direction.toArray(), pixel, slope: getToneSlope(color) });
         }
-      const bands = await readPageFunction<ReturnType<SetCloudCover>>(page, "setSceneCloudCover");
+      const bands = await readPageFunction(page, "setSceneCloudCover", cloudBandNamesSchema);
       await page.evaluate(
         (covers) => window.setSceneCloudCover(covers),
         Object.fromEntries(bands.map((band) => [band, 0])),

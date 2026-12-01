@@ -158,6 +158,8 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
       ],
       rules: { "typescript/no-unsafe-type-assertion": "off" },
     },
+    // A test's store double stands in for the real store by its id, which a module mock's type asks it to carry
+    { files: ["**/*.test.ts"], rules: { "pinia/no-duplicate-store-ids": "off" } },
     // A test's double stands in for a class instance without its constructor, which is what the rule reports
     { files: ["**/*.test.ts", "**/*.fixture.ts"], rules: { "typescript/no-unsafe-class-instance-assignment": "off" } },
     // The game's published numbers are not math constants: a talent multiplier of 0.434 is not LOG10E, and the tests

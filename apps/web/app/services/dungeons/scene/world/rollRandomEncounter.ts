@@ -1,8 +1,8 @@
-import type { Area } from "#shared/generated/tiled/propertyTypes/enum/Area";
 import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { LayerName } from "#shared/generated/tiled/layers/Home/LayerName";
 import { EncounterObjectProperty } from "#shared/generated/tiled/propertyTypes/class/EncounterObjectProperty";
+import { areaSchema } from "#shared/models/dungeons/keys/Area";
 import { SceneKey } from "#src/models/dungeons/keys/SceneKey";
 import { getEncounterArea } from "#src/services/dungeons/area/getEncounterArea";
 import { createEncounteredMonster } from "#src/services/dungeons/monster/createEncounteredMonster";
@@ -32,7 +32,7 @@ export const rollRandomEncounter = (scene: SceneWithPlugins) => {
   const properties = layerMap.value?.get(LayerName.Encounter)?.layer.properties;
   if (!properties) throw new NotFoundError(rollRandomEncounter.name, LayerName.Encounter);
 
-  const areaTiledObjectProperty = getTiledObjectProperty<Area>(properties, EncounterObjectProperty.Area);
+  const areaTiledObjectProperty = getTiledObjectProperty(properties, EncounterObjectProperty.Area, areaSchema);
   const encounterArea = getEncounterArea(areaTiledObjectProperty.value);
   const randomEncounterableMonster = getWeightedRandomValue(encounterArea.encounterableMonsters);
   const randomMonster = createEncounteredMonster(randomEncounterableMonster.key, randomEncounterableMonster.level);

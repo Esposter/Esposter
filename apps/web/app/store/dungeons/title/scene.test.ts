@@ -5,15 +5,14 @@ import { PlayerTitleMenuOption } from "#src/models/dungeons/scene/title/menu/Pla
 import { PlayerSpecialInput } from "#src/models/dungeons/UI/input/PlayerSpecialInput";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
 import { useDungeonsStore } from "#src/store/dungeons/index";
+import { fadeSwitchToScene } from "#src/store/dungeons/index.test";
 import { useTitleSceneStore } from "#src/store/dungeons/title/scene";
 import { NotFoundError } from "@esposter/shared";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- runtime: a partial fake, since the typed module would load
-   Phaser and its full store type */
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 const getOptionPosition = (option: PlayerTitleMenuOption) => {
   const titleSceneStore = useTitleSceneStore();
@@ -38,7 +37,6 @@ describe(useTitleSceneStore, () => {
     setActivePinia(createPinia());
     const dungeonsStore = useDungeonsStore();
     const { dungeons, save } = storeToRefs(dungeonsStore);
-    const { fadeSwitchToScene } = dungeonsStore;
     dungeons.value.save = undefined;
     save.value = new Save();
     vi.mocked(fadeSwitchToScene).mockClear();
@@ -49,7 +47,6 @@ describe(useTitleSceneStore, () => {
 
     const dungeonsStore = useDungeonsStore();
     const { dungeons, save } = storeToRefs(dungeonsStore);
-    const { fadeSwitchToScene } = dungeonsStore;
     const storedSave = new Save();
     storedSave.tilemapKey = TilemapKey.HomeBuilding1;
     dungeons.value.save = storedSave;
@@ -67,7 +64,6 @@ describe(useTitleSceneStore, () => {
 
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
-    const { fadeSwitchToScene } = dungeonsStore;
     const saveBeforeOption = save.value;
     selectOption(PlayerTitleMenuOption.Continue);
     const titleSceneStore = useTitleSceneStore();
@@ -83,7 +79,6 @@ describe(useTitleSceneStore, () => {
 
     const dungeonsStore = useDungeonsStore();
     const { dungeons, save } = storeToRefs(dungeonsStore);
-    const { fadeSwitchToScene } = dungeonsStore;
     const storedSave = new Save();
     storedSave.tilemapKey = TilemapKey.HomeBuilding2;
     dungeons.value.save = storedSave;
@@ -102,7 +97,6 @@ describe(useTitleSceneStore, () => {
 
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
-    const { fadeSwitchToScene } = dungeonsStore;
     const saveBeforeOption = save.value;
     selectOption(PlayerTitleMenuOption.Settings);
     const titleSceneStore = useTitleSceneStore();

@@ -36,9 +36,7 @@ vi.mock(import("#src/services/dungeons/item/createCaptureResult"), () => ({
 }));
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-/* oxlint-disable-next-line vitest/prefer-import-in-mock -- runtime: a partial fake, since the typed module would load
-   Phaser and its full store type */
-vi.mock("#src/store/dungeons/index", () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
 
 describe("catchMonster", () => {
   const scene = createSceneWithPlugins();
