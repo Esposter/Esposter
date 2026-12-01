@@ -2,19 +2,25 @@
 import type { LikeInPost } from "@esposter/db-schema";
 
 import PostVoteButton from "#src/components/Post/VoteButton.vue";
+import { useSession } from "#src/services/auth/authClient.test";
 import { createPost } from "#src/services/post/createPost.test";
-import { useLikeStore } from "#src/store/post/like";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
+import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { v7 } from "uuid";
+import { beforeEach, describe, expect, test } from "vitest";
 
 const createViewerLike = (value: LikeInPost["value"]) => ({ value }) as LikeInPost;
 
 // One button serves both directions, so the branch that decides between casting, switching and withdrawing
 // A vote is written once — and a wrong branch here fires a create against the likes primary key
 describe("postVoteButton", () => {
-  // The store outlives the test, so a spy left on it collects the next case's clicks too
-  afterEach(() => {
-    vi.restoreAllMocks();
+  const { trpcMsw } = setupMswTrpc();
+  const userId = v7();
+
+  // A vote is the signed-in viewer's, so each press is written as theirs
+  beforeEach(() => {
+    useSession.mockReturnValue({ value: { data: { user: { id: userId } } } });
   });
 
   test.each([
@@ -27,22 +33,37 @@ describe("postVoteButton", () => {
   ])("$expectedAction on a $value vote over $viewerLike", async ({ expectedAction, value, viewerLike }) => {
     expect.hasAssertions();
 
-    const likeStore = useLikeStore();
-    const createLike = vi.spyOn(likeStore, "createLike").mockResolvedValue();
-    const deleteLike = vi.spyOn(likeStore, "deleteLike").mockResolvedValue();
-    const updateLike = vi.spyOn(likeStore, "updateLike").mockResolvedValue();
     const post = createPost({ viewerLike });
+    const like: LikeInPost = {
+      createdAt: new Date(0),
+      deletedAt: expectedAction === "deleteLike" ? new Date(0) : null,
+      postId: post.id,
+      updatedAt: new Date(0),
+      userId,
+      value,
+      version: 1,
+    };
+    const answer = () => ({ like, postCounts: [{ commentCount: 0, id: post.id, likeCount: 0, version: 2 }] });
+    const calls: unknown[] = [];
+    trpcMsw.like.createLike.mutation(({ input }) => {
+      calls.push(["createLike", input]);
+      return answer();
+    });
+    trpcMsw.like.deleteLike.mutation(({ input }) => {
+      calls.push(["deleteLike", input]);
+      return answer();
+    });
+    trpcMsw.like.updateLike.mutation(({ input }) => {
+      calls.push(["updateLike", input]);
+      return answer();
+    });
+    trpcMsw.derived.readFields.query(() => []);
     const component = await mountSuspended(PostVoteButton, { props: { post, value } });
     await component.find("button").trigger("click");
+    await waitForSynchronizedFunctions();
 
-    expect({
-      createLike: createLike.mock.calls,
-      deleteLike: deleteLike.mock.calls,
-      updateLike: updateLike.mock.calls,
-    }).toStrictEqual({
-      createLike: expectedAction === "createLike" ? [[{ postId: post.id, value }]] : [],
-      deleteLike: expectedAction === "deleteLike" ? [[post.id]] : [],
-      updateLike: expectedAction === "updateLike" ? [[{ postId: post.id, value }]] : [],
-    });
+    expect(calls).toStrictEqual([
+      [expectedAction, expectedAction === "deleteLike" ? post.id : { postId: post.id, value }],
+    ]);
   });
 });

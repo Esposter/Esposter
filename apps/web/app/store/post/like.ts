@@ -1,6 +1,7 @@
 import type { CreateLikeInput } from "#shared/models/db/post/CreateLikeInput";
 import type { DeleteLikeInput } from "#shared/models/db/post/DeleteLikeInput";
 import type { UpdateLikeInput } from "#shared/models/db/post/UpdateLikeInput";
+import type { PostInPostWithRelations } from "@esposter/db-schema";
 
 import { useSessionUserId } from "#src/composables/auth/useSessionUserId";
 import { likeTable } from "#src/services/post/overlay/constants";
@@ -75,6 +76,13 @@ export const useLikeStore = defineStore("post/like", () => {
       { entry: getLikePatchEntry(userId.value, postId, { deletedAt: new Date() }), onError: onVoteRefused(postId) },
     );
   };
+  // One press on a vote button: the viewer's vote in this direction is withdrawn, one in the other direction is
+  // Switched, and none is cast, so a press writes a vote once and never creates over the row it holds
+  const toggleLike = (post: PostInPostWithRelations, value: CreateLikeInput["value"]) => {
+    if (post.viewerLike?.value === value) deleteLike(post.id);
+    else if (post.viewerLike) updateLike({ postId: post.id, value });
+    else createLike({ postId: post.id, value });
+  };
 
-  return { createLike, deleteLike, updateLike };
+  return { createLike, deleteLike, toggleLike, updateLike };
 });
