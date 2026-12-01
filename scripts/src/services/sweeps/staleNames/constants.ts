@@ -1,4 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` needs the annotation the regex would infer */
 import { CACHE_DIRECTORY } from "#src/services/shared/constants";
 import { join } from "node:path";
 
@@ -17,4 +16,4 @@ export const SOURCE_WORD_CACHE_PATH: string = join(CACHE_DIRECTORY, "sourceWords
 // Bumped whenever what a word is changes or an entry's shape does. A cache of another version is read as empty: it
 // Holds the words of comments, which vouch for the names they cite, or entries lacking the code words or the comments
 // This version reads
-export const SOURCE_WORD_CACHE_VERSION: number = 5;
+export const SOURCE_WORD_CACHE_VERSION = 5;

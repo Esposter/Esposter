@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this template
-   literal would otherwise infer */
 import type { Options } from "unplugin-auto-import/types";
 
 // The agent tree is stored once here. `.claude` is a symlink alias pointing at it, so Claude Code resolves its skills

@@ -184,8 +184,6 @@ export const PLATFORM_VOICE_DEVICE_LADDER_MAP: Partial<Record<NodeJS.Platform, V
 // The runtime names the provider that raised a failure by its source path, in either separator. A failure the GPU
 // Provider raises — a device lost under load — is the rung's, and the line reads on the rung below; the CPU provider
 // Is deterministic, so a failure it raises is the line's and would recur on every rung
-/* oxlint-disable-next-line typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex
-   would otherwise infer */
 export const GPU_PROVIDER_FAILURE_REGEX: RegExp = new RegExp(
   String.raw`providers[\\/](?:${VOICE_GPU_DEVICE}|${VOICE_VOCODER_GPU_DEVICE})`,
   "u",

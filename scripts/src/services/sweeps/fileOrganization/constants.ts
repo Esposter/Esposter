@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex would
-   otherwise infer */
 import { NamedExportKind } from "#src/models/sweeps/NamedExportKind";
 
 export const TYPE_KINDS: readonly NamedExportKind[] = [NamedExportKind.Interface, NamedExportKind.Type];

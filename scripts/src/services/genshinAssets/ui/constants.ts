@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex or a template
-   literal would otherwise infer */
 import { ScreenMatchMode } from "#src/models/genshinAssets/ui/ScreenMatchMode";
 import { UiScaleMode } from "#src/models/genshinAssets/ui/UiScaleMode";
 import { PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";

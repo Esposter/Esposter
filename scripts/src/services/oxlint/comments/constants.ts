@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex would
-   otherwise infer */
 import { PRINT_WIDTH } from "@esposter/configuration/oxfmt";
 
 export const MESSAGE =

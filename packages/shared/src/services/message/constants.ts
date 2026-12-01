@@ -1,4 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- the annotation is what --isolatedDeclarations needs */
 export const MENTION_ID_ATTRIBUTE = "data-id";
 export const MENTION_ITEM_TYPE_ATTRIBUTE = "data-mention-type";
 export const MENTION_LABEL_ATTRIBUTE = "data-label";

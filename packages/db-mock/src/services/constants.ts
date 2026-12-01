@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotations the regex constants
-   would otherwise infer */
 import { CloudflareCoreDatabaseIdMap, CloudflareEnvironment } from "@esposter/db-schema";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

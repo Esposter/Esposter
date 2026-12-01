@@ -10,14 +10,24 @@ Fix it by making that path's value a promise (`return Promise.resolve({ status: 
 
 That fix restores the return type but not the rejection path: without `async`, a throw in the synchronous part of the body escapes at the call site instead of rejecting the returned promise, so a caller that only attaches `.catch()` never sees it. When the function is written to throw for its callers to handle as a rejection, keep `async` and disable `require-await` on it with that reason.
 
-## The `no-inferrable-types` autofix strips an annotation `--isolatedDeclarations` needs
+## `annotations/no-inferrable-types` stands in for the stock rule, which fights `--isolatedDeclarations`
 
-A template literal with a substitution is not an expression the declaration emitter can write a type for, so an
-exported const initialized by one fails `TS9010` in every `packages/*` library the moment its `: string` annotation
-goes — and `typescript/no-inferrable-types` reports that annotation and `--fix` deletes it. The annotation is
-redundant to the linter and mandatory to the typecheck, so it goes back with a directive rather than being argued
-with, and a lint pass that autofixed it is not done until the typecheck has run over the same tree. A regex
-literal is the other initializer that needs it, and takes the same directive.
+A package built with `isolatedDeclarations` must annotate an exported declaration whose initializer the declaration
+emitter cannot type from the declaration alone, so the stock `typescript/no-inferrable-types` reported annotations the
+typecheck required, and each carried a directive. The stock rule is off and the local `annotations` plugin
+(`scripts/src/oxlint/annotations.ts`) runs a rule of the same name that reads the same table of initializers and leaves
+exactly the annotations the compiler asks for: a regular expression, a call, `new`, `!x`, `Infinity` or `NaN`, and
+`void 0` on an exported `const`, `let`, parameter of an exported function or class property; and an interpolated
+template on an exported `const`, where it stays a literal type. A template on a `let`, a parameter or a mutable
+property widens to `string`, and a plain literal or a signed one is typed directly, so those annotations are
+redundant and reported, as is every annotation on a declaration that is not exported.
+
+The set is the checker's own: a fixture of each initializer, compiled under the setting, lists which ones fail with
+`TS9010`, `TS9011` or `TS9012`. A literal type such as `"a"` is reported only on a `const`, where removing it changes
+nothing; on a `let` or a parameter default it keeps the value narrower than the `string` it would infer, which the
+stock rule reports and its fix would widen. The one case syntax cannot see is a property of a class that is not
+exported but whose type escapes through an export; the rule exempts every class property that is not private for that
+reason.
 
 ## The `unicorn/prefer-spread` autofix turns a typed array's copy into a number array
 

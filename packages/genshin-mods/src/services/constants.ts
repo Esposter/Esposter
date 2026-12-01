@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a template literal
-   or a pattern would otherwise infer */
 // The game's own interface gold, the accent wherever the persona publishes no character
 export const ACCENT_COLOR = "#d3bc8e";
 // The prompt cache's lifetime, which the engine chooses and does not report: an hour on a subscription

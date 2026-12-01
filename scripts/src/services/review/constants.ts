@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex literal
-   would otherwise leave out */
 import { ReviewSessionRole } from "#src/models/review/ReviewSessionRole";
 
 // The label of the issues the review opens for the findings it owes. It is the review's own, outside the triage roles,

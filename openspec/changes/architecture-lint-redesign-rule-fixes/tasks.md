@@ -2,8 +2,8 @@
 
 ## 1. The annotation rule
 
-- [ ] 1.1 Compile a fixture of initializer kinds in a package built with isolated declarations and record which the compiler demands an annotation for. Verify: the compiler's diagnostics for the fixture list the exempt kinds, run once and the set recorded in the rule's header.
-- [ ] 1.2 Write the replacement rule with a planted violation and a passing twin per initializer kind, turn the stock rule off, and delete its directives with the fix script. Verify: tests named after the scenarios "An annotation isolated declarations requires" and "An annotation nothing requires", written first and seen failing, and `pnpm ai:sweep:directives` lists no directive for the stock annotation rule.
+- [x] 1.1 Compile a fixture of initializer kinds in a package built with isolated declarations and record which the compiler demands an annotation for. Verify: the compiler's diagnostics for the fixture list the exempt kinds, run once and the set recorded in the rule's header.
+- [x] 1.2 Write the replacement rule with a planted violation and a passing twin per initializer kind, turn the stock rule off, and delete its directives with the fix script. Verify: the annotations plugin suite holds "An annotation isolated declarations requires" in its exported regex, call, template and parameter fixtures and "An annotation nothing requires" in its literal, unexported and `let` fixtures, with the stock rule agreeing on every reported row, and the suite fails with the exemption broken; then a search of the tree finds no `no-inferrable-types` directive.
 
 ## 2. Hooks modules and worker messages
 

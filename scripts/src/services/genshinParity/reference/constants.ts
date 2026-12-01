@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex literal
-   would otherwise infer */
 import type { ParityApproval } from "#src/models/genshinParity/shared/ParityApproval";
 
 import { ParityApprovalMeasure } from "#src/models/genshinParity/reference/ParityApprovalMeasure";

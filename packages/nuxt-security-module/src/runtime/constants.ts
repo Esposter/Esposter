@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- isolatedDeclarations demands the annotation this regex would
-   otherwise infer */
 import type { SecurityHeaders } from "#src/models/SecurityHeaders";
 
 // The package's name, which prefixes every runtime hook the module calls and is the module's `meta.name`

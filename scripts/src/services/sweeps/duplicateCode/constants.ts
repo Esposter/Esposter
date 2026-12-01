@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex would
-   otherwise infer */
 import type { WiringBlock } from "#src/models/sweeps/duplicateCode/WiringBlock";
 
 // The code trees the scan reads, relative to the repository root: every tree of code the repository owns. The

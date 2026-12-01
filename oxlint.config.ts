@@ -279,6 +279,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
   ],
   plugins: ["import", "oxc", "promise", "typescript", "unicorn", "vitest", "vue"],
   rules: {
+    "annotations/no-inferrable-types": "error",
     "class-methods-use-this": "off",
     "comments/no-capitalized-identifier": "error",
     "comments/no-over-width-comment": "error",
@@ -467,6 +468,9 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "typescript/no-dynamic-delete": "off",
     "typescript/no-empty-interface": "off",
     "typescript/no-empty-object-type": ["error", { allowInterfaces: "with-single-extends" }],
+    // The stock rule reports the annotations `isolatedDeclarations` asks for, so `annotations/no-inferrable-types` runs
+    // In its place
+    "typescript/no-inferrable-types": "off",
     "typescript/no-invalid-void-type": "off",
     "typescript/no-redundant-type-constituents": "off",
     "typescript/no-restricted-types": [

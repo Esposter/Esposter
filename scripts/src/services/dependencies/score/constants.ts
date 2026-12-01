@@ -70,5 +70,4 @@ export const CLIENT_BUNDLE_REPORT_PATH = ".nuxt/analyze/client.json";
 // The reason a catalog package the client build does not contain is given, in place of its bundle bytes
 export const NOT_IN_CLIENT_SKIP_REASON = "not in client";
 // A module id's query, such as the hash Vite appends, which is no part of the file's own path
-// oxlint-disable-next-line typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation
 export const QUERY_REGEX: RegExp = /\?.*$/u;

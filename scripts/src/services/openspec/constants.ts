@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex or a template
-   literal would otherwise infer */
 import { ARCHIVE_FOLDER, PROPOSALS_DIRECTORY } from "#src/services/proposals/constants";
 import { LEDGER_DIRECTORY } from "#src/services/sweeps/constants";
 

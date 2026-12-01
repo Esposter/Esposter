@@ -6,8 +6,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Busy, So the page is asked for port by port rather than assumed to be on one. The first port is `GENSHIN_PARITY_PORT`
 // When it Is set, read at the call so a caller's environment is the one searched
 export const resolveParityPageRoot = async (
-  /* oxlint-disable-next-line typescript/no-inferrable-types -- isolatedDeclarations demands the annotation
-     this default would otherwise infer */
   firstPort: number = Number(process.env.GENSHIN_PARITY_PORT ?? PARITY_DEFAULT_PORT),
 ): Promise<string> => {
   for (let port = firstPort; port < firstPort + PARITY_PORT_COUNT; port++) {

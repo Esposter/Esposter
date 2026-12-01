@@ -42,7 +42,6 @@ export const CHARACTER_TERMS_FILE_NAMES: readonly string[] = [
 ];
 // What a Shift-JIS reading of Chinese text turns up and Japanese terms never hold: the half-width katakana a GBK lead
 // Byte reads as, and the private-use letters its highest lead bytes map to
-// oxlint-disable-next-line typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation
 export const CHARACTER_TERMS_NOT_JAPANESE_REGEX: RegExp = /[\uE000-\uF8FF\uFF61-\uFF9F]/u;
 // The languages the official packs name their models in, which a folder of several models is matched to its character
 // By: the Chinese and English names the packs carry, and the Japanese of MMD's own convention

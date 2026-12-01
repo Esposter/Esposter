@@ -16,7 +16,6 @@ export const PNG_IHDR_TYPE_OFFSET = 12;
 // A chunk's length, type and CRC take twelve bytes beside its data
 export const PNG_CHUNK_OVERHEAD_BYTES = 12;
 // A PNG keyword is one to seventy-nine Latin-1 characters, one byte each
-// oxlint-disable-next-line typescript/no-inferrable-types -- isolatedDeclarations demands this annotation
 export const PNG_KEYWORD_REGEX: RegExp = /^[\u0020-\u00FF]{1,79}$/u;
 // The CRC-32 polynomial PNG chunks end with, in its reflected form
 export const PNG_CRC_POLYNOMIAL = 0xedb88320;

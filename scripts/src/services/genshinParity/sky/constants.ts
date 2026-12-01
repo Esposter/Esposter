@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex or a number
-   would otherwise infer */
 // The terms the game's sky gradient blends, the top and bottom colours away from the sun and toward it, whose weights
 // Sum to one at every ray, so a sky shows darker than the tone curve's black at none only where they stand under none
 export const SKY_GRADIENT_TERMS = ["zenithBack", "zenith", "horizonBack", "horizon"] as const;
@@ -23,7 +21,7 @@ export const DEPTH_BANDS: readonly number[] = [0, 10, 20, 40, 80, 160, 320, 640]
 // The open top band each solve closes DEPTH_BANDS with: the fog's ends at 1280 m, so its pixels past that stand in no
 // Band, and the stone light's is open to any depth
 const FOG_TOP_DEPTH_BAND = 1280;
-const STONE_LIGHT_TOP_DEPTH_BAND: number = Infinity;
+const STONE_LIGHT_TOP_DEPTH_BAND = Infinity;
 // The table each solve bins by: DEPTH_BANDS closed by its own open top band
 export const FOG_DEPTH_BANDS: readonly number[] = [...DEPTH_BANDS, FOG_TOP_DEPTH_BAND];
 export const STONE_LIGHT_DEPTH_BANDS: readonly number[] = [...DEPTH_BANDS, STONE_LIGHT_TOP_DEPTH_BAND];

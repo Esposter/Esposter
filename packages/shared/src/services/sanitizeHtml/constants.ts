@@ -1,4 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- the annotation is what --isolatedDeclarations needs */
 import { html } from "parse5";
 
 // The namespace every element this filter keeps is read in: an element in another one is unwrapped, never rendered

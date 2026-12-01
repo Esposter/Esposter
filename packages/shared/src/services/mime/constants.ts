@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex literal
-   would otherwise infer */
 // The media type a Content-Type value leads with, up to its parameters or the whitespace after it
 export const MEDIA_TYPE_REGEX: RegExp = /^\s*(?<mediaType>[^;\s]*)(?:;|\s|$)/u;
 // A path's separators, which Windows paths use as well as posix ones

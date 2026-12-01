@@ -34,8 +34,6 @@ export const GAME_DATA_INDEX_KEYS_NAME = `${GAME_DATA_PRODUCT_NAME}IndexKeys`;
 // It holds every object the lock names, as prod does.
 export const GAME_DATA_DEV_BASE_URL: string = HostedAssetOriginMap[CloudflareEnvironment.Development];
 // The catalogue's record, which `genshin:data authored` publishes and `fitAreaOutlines` publishes outlined.
-/* oxlint-disable-next-line typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this
-   template literal would otherwise infer */
 export const CATALOGUE_KEY: string = `${GameDataset.Catalogue}/catalogue`;
 // The login's age rating, the one authored record of a dataset a fit otherwise publishes, so it is published as its key
 export const AGE_RATING_KEY = "login/ageRating";

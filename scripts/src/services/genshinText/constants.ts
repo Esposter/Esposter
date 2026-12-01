@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- isolated declarations need a template literal's type written;
-   `isolatedDeclarations` demands the annotation this pattern would otherwise infer */
 import type { ProvenanceSource } from "#src/models/provenance/ProvenanceSource";
 
 import { GAME_EXECUTABLE_PATH, PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";

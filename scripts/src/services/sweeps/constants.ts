@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this template
-   literal would otherwise infer */
 import { AGENT_DIRECTORY } from "@esposter/configuration/constants";
 import { KIBIBYTE } from "@esposter/shared";
 

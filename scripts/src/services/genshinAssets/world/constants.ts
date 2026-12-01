@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation each constant here
-   would otherwise infer */
 import type { ProvenanceSource } from "#src/models/provenance/ProvenanceSource";
 
 import { PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";

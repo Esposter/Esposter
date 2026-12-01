@@ -1,4 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation */
 import { EXTRACTED_DIRECTORY } from "#src/services/genshinAssets/shared/constants";
 import { GameDataset } from "genshin-world/definitions";
 import { join } from "node:path";

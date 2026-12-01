@@ -162,7 +162,6 @@ export const COOKING_ZONE_RADIUS_Y = 90;
 export const MISMATCH_RATIO_BAR = 0.01;
 // The matcher's message for a shot that differs from its image, then the pixels that differ and their ratio
 export const MISMATCH_MESSAGE = "Screenshot does not match the stored reference.";
-// oxlint-disable-next-line typescript/no-inferrable-types -- demands the annotation this regex would otherwise infer
 export const MISMATCH_DETAIL_REGEX: RegExp = /(?<pixels>\d+) pixels \(ratio (?<ratio>[\d.]+)\) differ/u;
 // The matcher's message for a shot with no image beside it
 export const MISSING_IMAGE_MESSAGE = "No existing reference screenshot found";

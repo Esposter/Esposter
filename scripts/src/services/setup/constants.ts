@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation a regex or a template
-   literal would otherwise infer */
 import type { SetupLogin } from "#src/models/setup/SetupLogin";
 import type { SetupTool } from "#src/models/setup/SetupTool";
 
