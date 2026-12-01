@@ -28,7 +28,6 @@ export const toGcgDeck = (
   return {
     cardIds: deckRow.cardList,
     cards: cardIds.map((cardId) => toCard(findRow(cardRows, cardId, "card"), skillRows, costTypes)),
-    characterIds: deckRow.characterList,
     characters,
   };
 };

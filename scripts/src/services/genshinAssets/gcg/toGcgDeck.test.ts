@@ -60,7 +60,6 @@ describe(toGcgDeck, () => {
           nameTextId: CARD_NAME_TEXT_ID,
         },
       ],
-      characterIds: [CHARACTER_ID],
       characters: [
         {
           descriptionTextId: CHARACTER_DESCRIPTION_TEXT_ID,
@@ -188,7 +187,6 @@ describe(toGcgDeck, () => {
     expect(toGcgDeck(deckRow, [characterRow], [skillRow], [], [], [])).toStrictEqual({
       cardIds: [],
       cards: [],
-      characterIds: [CHARACTER_ID],
       characters: [
         {
           descriptionTextId: CHARACTER_DESCRIPTION_TEXT_ID,

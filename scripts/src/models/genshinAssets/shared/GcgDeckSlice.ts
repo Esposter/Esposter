@@ -5,6 +5,5 @@ import type { GcgDeckSliceCharacter } from "#src/models/genshinAssets/shared/Gcg
 export interface GcgDeckSlice {
   cardIds: number[];
   cards: GcgDeckSliceCard[];
-  characterIds: number[];
   characters: GcgDeckSliceCharacter[];
 }

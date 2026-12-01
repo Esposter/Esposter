@@ -30,7 +30,6 @@ export const gcgDeckSchema = z.object({
       weapon: z.enum(GcgWeaponKind).optional(),
     }),
   ),
-  characterIds: z.array(z.int().positive()),
   characters: z.array(
     z.object({
       descriptionTextId: z.int().positive(),
