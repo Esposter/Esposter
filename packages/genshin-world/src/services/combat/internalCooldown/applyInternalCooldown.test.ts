@@ -1,10 +1,7 @@
-import type { InternalCooldown } from "#src/models/combat/InternalCooldown";
-
 import { applyInternalCooldown } from "#src/services/combat/internalCooldown/applyInternalCooldown";
 import { DEFAULT_INTERNAL_COOLDOWN_GROUP } from "#src/services/combat/internalCooldown/constants";
+import { createInternalCooldown } from "#src/services/combat/internalCooldown/createInternalCooldown";
 import { describe, expect, test } from "vitest";
-
-const createInternalCooldown = (): InternalCooldown => ({ hitIndex: 0, startSeconds: -Infinity });
 
 describe(applyInternalCooldown, () => {
   test("applies the 1st, 4th and 7th of seven hits inside the timer, as Yoimiya's arrows melt", () => {

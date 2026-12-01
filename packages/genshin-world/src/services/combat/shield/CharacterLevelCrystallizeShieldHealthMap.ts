@@ -1,6 +1,5 @@
-// A Crystallize shield's health before elemental mastery, by the level of the character who crystallized it. A
-// Character stands at level 95 or 100 only past 90, and at no level between them
-export const CrystallizeShieldHealthMap: Record<number, number> = {
+// A Crystallize shield's health before elemental mastery, by the level of the character who crystallized it
+export const CharacterLevelCrystallizeShieldHealthMap: Record<number, number> = {
   1: 91.1791,
   2: 98.707667,
   3: 106.23622,
