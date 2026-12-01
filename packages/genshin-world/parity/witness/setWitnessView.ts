@@ -4,11 +4,9 @@ import type { SceneWitness } from "#src/models/scene/SceneWitness";
 import { applyLeafHalf } from "#parity/witness/applyLeafHalf";
 import { readUserData } from "#src/services/scene/readUserData";
 import { InvalidOperationError, Operation } from "@esposter/shared";
+import { SETTLE_FRAME_COUNT } from "genshin-interface/constants";
 import { PerspectiveCamera, Vector3 } from "three";
 
-// The animation frames waited for after a view is set: the view is drawn in the frame between them, which settles it,
-// Since the witness resolves edges with no temporal history and its clock is held
-const SETTLE_FRAME_COUNT = 2;
 // How far the drawn eye may stand from the pose set, in metres, before the view is refused
 const POSE_TOLERANCE = 1e-3;
 // Sets the witness render's view, holding the scene's clock, and waits for the frame that draws it. The scene's own
