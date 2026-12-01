@@ -14,7 +14,6 @@ import { computeGroundDistance } from "genshin-engine";
 
 // The x, y and z of each point a trail is worked out in, one set reused for every trail a frame draws
 const trailPoints = new Float32Array(SIGHT_TRAIL_POINT_CAPACITY * 3);
-
 // A trail's points as a strip of two vertices each, the pair across the trail at its width and as bright as the trail's
 // Fade leaves it there, from the vertex and index it starts at. Each segment between two pairs is two triangles
 const writeTrail = (
@@ -53,7 +52,6 @@ const writeTrail = (
     indices[offset + 5] = first + 3;
   }
 };
-
 // The trails the sight draws from the character's position to each end while it is on, written into the ribbon. Returns
 // The number of the ribbon's indices written, which is none while the sight is off or no character stands
 export const writeSightTrails = (
