@@ -22,7 +22,7 @@ The first run of item 3 settled these, by file, since the area list names no uni
 - `packages/genshin-world/src/services/weapon/constants.ts`: `EXP_PER_MORA` (ten EXP to one Mora) and `FODDER_EXP_SHARE` (0.8) are the wiki's Weapon EXP page's rates, and no weapon table of the dump holds either. "TrainingGuideExpCostConfigData" prices each EXP item at one Mora a point of its EXP, which is not the enhancement's ten points to a Mora, and the dump's 0.8 in a training-guide table, "TrainingGuideGlobalExcelConfigData", sits in an obfuscated field that cannot be named. Both stay, their comments naming the wiki.
 - `packages/genshin-world/src/services/gathering/OreItemIdBreakPoiseMap.ts`: refuted, since no table in the dump has a poise key, so its values are the wiki's Mineral page only.
 - `packages/genshin-world/src/services/wish`: refuted, since "GachaRestrictConfigData" is the dump's only gacha table and holds no rates, so the banners' rates are the wiki's.
-- `packages/genshin-world/src/models/quest/QuestId.ts`: refuted, since the list is the set of quests the app carries, each row a choice, and each quest's data is read from the dump by `QuestLoaderMap`.
+- `packages/genshin-world/src/models/quest/QuestId.ts`: refuted, since the list is the set of quests the app carries, each row a choice, and each quest's data is read from the hosted game data by `readQuests`.
 - `scripts/src/services/genshinAssets/trials/wikiTrialBuilds.ts`: the wiki's Character Trial pages by date, cited to each page, not checked against the dump.
 - `packages/genshin-world/src/services/artifact/constants.ts`: its wiki weights are not checked against the dump.
 

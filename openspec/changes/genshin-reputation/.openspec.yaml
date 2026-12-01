@@ -27,7 +27,6 @@ x-touches:
     "packages/genshin-world/src/store/quests.ts",
     "packages/genshin-world/src/store/map.test.ts",
     "packages/genshin-world/src/models/quest/**",
-    "packages/genshin-world/src/services/quest/QuestLoaderMap.ts",
     "packages/genshin-world/src/services/exploration/**",
     "packages/genshin-world/src/models/exploration/**",
     "packages/genshin-text/src/models/GameTextKey.ts",

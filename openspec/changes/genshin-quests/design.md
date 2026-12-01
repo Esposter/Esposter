@@ -39,7 +39,6 @@ These need the English PC client at 1080 high, published screenshots and recordi
 | `packages/genshin-world/src/components/World/Session/Index.vue`  | Starts the quests, hands each doing to them and reports the finishes      |
 | `packages/genshin-world/src/models/world/RegionData.ts`          | Gains the go-to places the carried quests name                            |
 | `packages/genshin-world/src/models/quest/QuestId.ts`             | Grows by a line for each quest carried                                    |
-| `packages/genshin-world/src/services/quest/QuestLoaderMap.ts`    | Gains a line for each quest carried                                       |
 | `packages/genshin-world/src/services/quest/readQuestChapters.ts` | Reads the chapters the dump builds, for the screen and the starts         |
 | `scripts/src/services/genshinText/buildQuestChapters.ts`         | Builds the carried series from the chapter, city, quest and reward tables |
 | `scripts/src/services/genshinText/readQuestGuideNpcId.ts`        | Reads the NPC a step's guide names, by shape, for the carried step        |
