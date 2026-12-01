@@ -1,9 +1,9 @@
 // How long the game takes to write out each character of a line, a space taking none: three lines of the English
 // Client at 60 frames a second, the capture yt-9I7XyJ2Z5RI-dialogue-npc-60.mp4, write 1.79 to 1.81 frames a character
 export const TALK_REVEAL_MS_PER_CHARACTER = 30;
-// Provisional: how long auto-play holds a whole line that has no voice before it goes on.
+// Provisional: how long auto-play holds a revealed line with no replies before it goes on by itself.
 // Until the dialogue auto-skip clip in the roadmap's References sought list times it.
-// It is the one the reveal is timed off, going on by the player's press
+// A press goes on without waiting out the hold
 export const TALK_AUTO_PLAY_HOLD_MS = 1500;
 // The reply a resident's talk offers a duel of the card game with, which no talk line holds: choosing it leaves the
 // Talk for the duel instead of going on down a branch
