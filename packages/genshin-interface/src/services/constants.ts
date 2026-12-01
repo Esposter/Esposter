@@ -1,5 +1,7 @@
 import type { CanvasRect } from "#src/models/CanvasRect";
 
+import { InterfaceClipProperties } from "#src/models/InterfaceClipProperty";
+
 // The stars a weapon's ascension phases show, from none to the last one
 export const ASCENSION_PHASE_COUNT = 6;
 // The game's own face first, for a reader who has it installed, since it is a commercial face nothing may ship; then
@@ -24,7 +26,8 @@ export const GAME_CANVAS_INSET = "min(var(--unit) * 71, (100cqw - min(100cqh * 1
 // The mobile client draws its whole interface a quarter larger than the PC client, its canvas 1280 by 720 where the
 // PC's is 1600 by 900, fitted to the smaller axis as the PC's is. Its HP bar, the 512 by 20 container at half scale,
 // Puts the canvas 720 high on five phone recordings from 16:9 to 20:9 and 1280 wide on three tablets at 4:3 and
-// 1.44:1, and the Paimon button, the quest toggle and the chat button stand 71 of its screen units in
+// 1.44:1, and the Paimon button, the quest toggle and the chat button stand 71 of its screen units in from the canvas's
+// Side they are anchored to
 export const MOBILE_INTERFACE_SCALE = 1.25;
 // The canvas as a rect of its own, the full screen's: a piece whose parent rect is this one is laid on the canvas
 export const GAME_CANVAS_RECT: CanvasRect = {
@@ -98,7 +101,8 @@ export const APPROVE_ENVIRONMENT_VARIABLE = "GENSHIN_PARITY_APPROVE";
 // The key the prompts' selected row is marked with, the game's default for Pick Up and Interact
 export const INTERACTION_KEY_LABEL = "F";
 // Each constellation ring's top left from the panel's top left, in units, read off the reference's six rings: their
-// Centres sit 111 units apart down the panel, bowing right at the middle and back left at the ends
+// Centres sit 111 units apart down the panel, except 111.75 between the second and third, bowing right at the
+// Middle and back left at the ends
 export const CONSTELLATION_NODE_PLACES: readonly { left: number; top: number }[] = [
   { left: 15.25, top: 116 },
   { left: 69.25, top: 227 },
@@ -130,7 +134,7 @@ export const GAME_ROW_PRESS = "rgb(255 255 255 / 0.3)";
 // The dialogue sets its own slate, `DIALOGUE_REPLY_REST`, since its reference's pill is not a black over the world.
 // Its hover and press are provisional.
 // The interface hover clip in the roadmap's References sought list has yet to show a reply under the pointer.
-// They are the look a lit reply took before the kind: a white pill with its words slate.
+// They are a white pill with its words slate.
 export const GAME_REPLY_REST = "rgb(0 0 0 / 0.26)";
 export const GAME_REPLY_HOVER = "rgb(255 255 255 / 0.85)";
 export const GAME_REPLY_HOVER_INK = "#3b4255";
@@ -162,3 +166,9 @@ export const MISMATCH_MESSAGE = "Screenshot does not match the stored reference.
 export const MISMATCH_DETAIL_REGEX: RegExp = /(?<pixels>\d+) pixels \(ratio (?<ratio>[\d.]+)\) differ/u;
 // The matcher's message for a shot with no image beside it
 export const MISSING_IMAGE_MESSAGE = "No existing reference screenshot found";
+// Widened to strings, so a property a fit wrote can be looked up in it
+export const INTERFACE_CLIP_PROPERTY_NAMES: readonly string[] = InterfaceClipProperties;
+// Frames passed before each capture, so a render that settles only after a frame or two is seen, not taken for stable
+// On the first pair that agree
+export const SETTLE_FRAME_COUNT = 2;
+export const ONE_STAR_FACE = "linear-gradient(#7e7e7d, #838383 30%, #909090 60%, #909090 77%)";

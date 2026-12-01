@@ -23,7 +23,7 @@ const canvasRect = computed(() => toCanvasRect(rect));
 const style = computed(() => {
   const [pivotX, pivotY] = canvasRect.value.pivot;
   return {
-    ...toCanvasRectStyle(canvasRect.value, parent === GAME_CANVAS_RECT),
+    ...toCanvasRectStyle(canvasRect.value, { isOnCanvas: parent === GAME_CANVAS_RECT }),
     scale: rect.scale?.join(" "),
     transformOrigin: `${pivotX * 100}% ${(1 - pivotY) * 100}%`,
   };

@@ -8,7 +8,7 @@ import { toAxis } from "#src/services/toAxis";
 // That piece's whole box
 export const toCanvasRectStyle = (
   rect: CanvasRect,
-  isOnCanvas = false,
+  { isOnCanvas = false }: { isOnCanvas?: boolean } = {},
 ): { position: "absolute" } & Record<"bottom" | "height" | "left" | "width", string> => {
   const { anchorMax, anchorMin, size } = rect;
   const { offsetMin } = computeRectOffsets(rect);

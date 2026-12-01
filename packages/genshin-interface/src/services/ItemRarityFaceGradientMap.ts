@@ -1,3 +1,5 @@
+import { ONE_STAR_FACE } from "#src/services/constants";
+
 // The gradient that lights an item's face from its foot up, by its rarity in stars.
 // The item tile draws it, and so does the Archive's tile for a four or five star weapon.
 // The two star face is provisional.
@@ -7,8 +9,6 @@
 // Tile's three star stops (the offsets measured at the same four heights, from 0% to 77%).
 // Zero and one share the grey one star face: the materials table gives an expedition's exchange items no stars.
 // Yet the game draws them as one
-const ONE_STAR_FACE = "linear-gradient(#7e7e7d, #838383 30%, #909090 60%, #909090 77%)";
-
 export const ItemRarityFaceGradientMap: Readonly<Record<number, string>> = {
   0: ONE_STAR_FACE,
   1: ONE_STAR_FACE,
