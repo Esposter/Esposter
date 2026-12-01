@@ -10,7 +10,7 @@ describe(computeBountyTrailEnds, () => {
     bountyId: 3,
     isTargetDefeated: false,
     regionId: 7,
-    spawn: [100, 0, 200],
+    spawn: [1, 0, 2],
     targetEnemyKindId: EnemyKindId.HilichurlFighter,
   };
 
@@ -23,6 +23,6 @@ describe(computeBountyTrailEnds, () => {
   test("a placed bounty target is the end its trail runs to, at its spawn point", () => {
     expect.hasAssertions();
 
-    expect(computeBountyTrailEnds([createReputationBountyCamp(HUNT, 1)])).toStrictEqual([{ x: 100, z: 200 }]);
+    expect(computeBountyTrailEnds([createReputationBountyCamp(HUNT, 1)])).toStrictEqual([{ x: 1, z: 2 }]);
   });
 });

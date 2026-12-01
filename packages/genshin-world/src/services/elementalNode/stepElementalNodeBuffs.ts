@@ -10,7 +10,7 @@ import { getElementalNodeStatusId } from "#src/services/elementalNode/getElement
 export const stepElementalNodeBuffs = (enemy: Enemy): void => {
   for (const element of Elements) {
     const statusId = getElementalNodeStatusId(element);
-    if (checkIsElementalNodeBuffed(enemy, element) || !enemy.statuses.some(({ id }) => id === statusId)) continue;
+    if (!enemy.statuses.some(({ id }) => id === statusId) || checkIsElementalNodeBuffed(enemy, element)) continue;
     enemy.statuses = enemy.statuses.filter(({ id }) => id !== statusId);
     enemy.elementalNodePulsesLeft = ELEMENTAL_NODE_COOLDOWN_PULSES;
   }

@@ -1,8 +1,8 @@
 import { computeSightTrail } from "#src/services/elementalSight/computeSightTrail";
 import { SIGHT_REACH, SIGHT_TRAIL_POINT_CAPACITY, SIGHT_TRAIL_STEP } from "#src/services/elementalSight/constants";
+import { getGroundHeight } from "#src/services/elementalSight/getGroundHeight.test";
 import { describe, expect, test } from "vitest";
 
-const getGroundHeight = (x: number, z: number) => x + z;
 const createPoints = () => new Float32Array(SIGHT_TRAIL_POINT_CAPACITY * 3);
 
 describe(computeSightTrail, () => {
