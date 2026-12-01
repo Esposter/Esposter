@@ -213,6 +213,7 @@
 - `scripts` — the rest
 - `scripts/src/animeStudio`, `scripts/src/benchTypes`, `scripts/src/bundleSizes`, `scripts/src/ci`, `scripts/src/citations`, `scripts/src/crossOS`, `scripts/src/dependencies`, `scripts/src/dependencyGraph`, `scripts/src/devSeed`, `scripts/src/fleet`, `scripts/src/format`, `scripts/src/gameData`, `scripts/src/gameVersion`, `scripts/src/genshin`
 - `scripts/src/globeLandMask`, `scripts/src/identifiers`, `scripts/src/land`, `scripts/src/machine`, `scripts/src/models/genshinAssets/kits/gcsim/GcsimGravityRipple.ts`, `scripts/src/models/genshinParity/radiance`, `scripts/src/package`, `scripts/src/precheck`, `scripts/src/proposals`, `scripts/src/realtimeKit`, `scripts/src/recreation`, `scripts/src/refreshLockfile`, `scripts/src/resume`
+- `scripts/src/imageStudio`, `scripts/src/services/imageStudio`
 - `scripts/src` — the rest
 - `scripts/src/services` — `benchTypes`, `bundleSizes`, `ci`
 - `scripts/src/derived`
