@@ -43,7 +43,6 @@ export const BONUS_CLAUSE_ATTRIBUTE_MAP: Record<string, Attribute> = {
 export const BONUS_CLAUSE_SEPARATOR_REGEX: RegExp = /[+，]/u;
 export const BONUS_FLAT_CLAUSE_REGEX: RegExp = /^(?<flat>\d+)$/u;
 export const BONUS_PERCENT_CLAUSE_REGEX: RegExp = /^(?<name>.+?)(?:提升)?(?<percent>\d+)%$/u;
-// oxlint-enable typescript/no-inferrable-types
 // The use a dish's item carries to add its buff, and the target each use names: the selected character, alive or down,
 // Or the party
 export const ADD_SERVER_BUFF_USE_OP = "ITEM_USE_ADD_SERVER_BUFF";
