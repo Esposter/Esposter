@@ -1,3 +1,5 @@
+import type { ResourceFilterValues } from "#src/models/resource/list/ResourceFilterValues";
+
 import { ResourceUpdatedFilter } from "#src/models/resource/list/ResourceUpdatedFilter";
 import { UNFILTERED_RESOURCE_FILTER_VALUES } from "#src/services/resource/list/constants.test";
 import { getResourceFilterKey } from "#src/services/resource/list/getResourceFilterKey";
