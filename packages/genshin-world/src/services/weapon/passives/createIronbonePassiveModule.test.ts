@@ -1,6 +1,7 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -45,7 +46,7 @@ describe(createIronbonePassiveModule, () => {
         amount: 0.16,
         attribute: Attribute.EnergyRecharge,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 5,
         source: "ironbone",
       },

@@ -1,6 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -45,7 +46,8 @@ export const createHonedFlowPassiveModule = (params: number[]): PassiveModule =>
       if (stacks === 0) return;
       removeKitEffects(
         kitEffectState,
-        (effect) => effect.kind === "status" && effect.characterId === characterId && effect.id === WAVESPIKE_ID,
+        (effect) =>
+          effect.kind === KitEffectKind.Status && effect.characterId === characterId && effect.id === WAVESPIKE_ID,
       );
       buffKitMember(kitEffectState, characterId, {
         amount: stacks * normalAttackDamageBonus,

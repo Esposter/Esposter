@@ -4,6 +4,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { addSearingEmberStack } from "#src/services/kit/characters/diluc/addSearingEmberStack";
 import { checkIsConstellation6Buffed } from "#src/services/kit/characters/diluc/checkIsConstellation6Buffed";
@@ -85,7 +86,7 @@ export const createDilucKitBehaviour = ({
         addKitEffect(kitEffectState, {
           characterId: combatant.characterId,
           element: Element.Pyro,
-          kind: "infusion",
+          kind: KitEffectKind.Infusion,
           secondsRemaining,
         });
         if (hasA4)

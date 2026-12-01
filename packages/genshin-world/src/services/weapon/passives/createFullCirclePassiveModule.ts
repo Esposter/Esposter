@@ -1,6 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
@@ -46,7 +47,7 @@ export const createFullCirclePassiveModule = (params: number[]): PassiveModule =
       }
       if (
         event.kind !== KitEventKind.EffectExpired ||
-        event.effect.kind !== "status" ||
+        event.effect.kind !== KitEffectKind.Status ||
         event.effect.characterId !== characterId ||
         event.effect.id !== WAX_AND_WANE_DECAY_ID
       )

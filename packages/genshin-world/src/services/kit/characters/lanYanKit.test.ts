@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createLanYanKitBehaviour, LAN_YAN_CHARACTER_ID } from "#src/services/kit/characters/lanYanKit";
@@ -79,7 +80,7 @@ describe(createLanYanKitBehaviour, () => {
         amount: 60,
         attribute: Attribute.ElementalMastery,
         characterId: LAN_YAN_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 12,
         source: "lanyan-c4",
       },

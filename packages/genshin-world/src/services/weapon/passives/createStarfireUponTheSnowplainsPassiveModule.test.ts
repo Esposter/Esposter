@@ -3,6 +3,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -39,7 +40,7 @@ describe(createStarfireUponTheSnowplainsPassiveModule, () => {
         amount: 0.25,
         attribute: Attribute.AttackPercent,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 3,
         source: "starfireUponTheSnowplains",
       },
@@ -61,7 +62,7 @@ describe(createStarfireUponTheSnowplainsPassiveModule, () => {
         amount: 0.25,
         attribute: Attribute.AttackPercent,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 3,
         source: "starfireUponTheSnowplains",
       },
@@ -69,7 +70,7 @@ describe(createStarfireUponTheSnowplainsPassiveModule, () => {
         amount: 0.5,
         attribute: Attribute.StellarGlimmerReactionDamageBonus,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 2,
         source: "starfireUponTheSnowplains",
       },

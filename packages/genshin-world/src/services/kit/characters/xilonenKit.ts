@@ -4,6 +4,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { exitNightsoulBlessing } from "#src/services/kit/characters/xilonen/exitNightsoulBlessing";
 import { removeBladeRollerStance } from "#src/services/kit/characters/xilonen/removeBladeRollerStance";
@@ -103,7 +104,7 @@ export const createXilonenKitBehaviour = ({ readStance }: KitRecordReader): KitB
           exitNightsoulBlessing(kitEffectState, characterId);
       } else if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "status" &&
+        event.effect.kind === KitEffectKind.Status &&
         event.effect.characterId === characterId &&
         event.effect.id === NIGHTSOUL_BLESSING_STATUS_ID
       )

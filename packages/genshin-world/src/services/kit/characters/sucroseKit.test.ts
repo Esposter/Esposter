@@ -7,6 +7,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -37,7 +38,7 @@ const createSucroseCombatant = (ascension = 0, constellationCount = 0, elemental
 });
 
 const findTickField = (effects: KitEffect[]): KitField => {
-  const field = effects.find((effect): effect is KitField => effect.kind === "field");
+  const field = effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
   if (!field) throw new Error("The burst casts no field");
   return field;
 };
@@ -126,7 +127,7 @@ describe(createSucroseKitBehaviour, () => {
         amount: 50,
         attribute: Attribute.ElementalMastery,
         characterId: GANYU_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
         source: "sucrose-swirl",
       },
@@ -159,7 +160,7 @@ describe(createSucroseKitBehaviour, () => {
         amount: 80,
         attribute: Attribute.ElementalMastery,
         characterId: GANYU_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
         source: "sucrose-skill-burst",
       },

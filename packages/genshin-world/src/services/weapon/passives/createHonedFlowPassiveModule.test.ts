@@ -3,6 +3,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitStatus } from "#src/models/kit/KitStatus";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
@@ -16,7 +17,8 @@ import { describe, expect, test } from "vitest";
 
 // The stacks a character's Wavespike holds, read from the status that counts them
 const getWavespikeStacks = (effects: readonly KitEffect[]) =>
-  effects.find((effect): effect is KitStatus => effect.kind === "status" && effect.stacks !== undefined)?.stacks;
+  effects.find((effect): effect is KitStatus => effect.kind === KitEffectKind.Status && effect.stacks !== undefined)
+    ?.stacks;
 
 describe(createHonedFlowPassiveModule, () => {
   const wielder = createWielderCombatant();

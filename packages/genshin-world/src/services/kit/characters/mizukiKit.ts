@@ -6,6 +6,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { Element } from "#src/models/shared/Element";
@@ -86,10 +87,12 @@ export const createMizukiKitBehaviour = ({ kit, readHit, readSeconds }: KitRecor
     removeKitEffects(
       kitEffectState,
       (effect) =>
-        effect.kind === "status" && effect.characterId === characterId && effect.id === DREAMDRIFTER_STATUS_ID,
+        effect.kind === KitEffectKind.Status &&
+        effect.characterId === characterId &&
+        effect.id === DREAMDRIFTER_STATUS_ID,
     );
     for (const effect of kitEffectState.effects)
-      if (effect.kind === "summon" && effect.id === DREAMDRIFTER_CLOUDS_ID)
+      if (effect.kind === KitEffectKind.Summon && effect.id === DREAMDRIFTER_CLOUDS_ID)
         effect.hits = effect.hits.filter(
           ({ hitmarkSeconds }) => hitmarkSeconds - cloudTravelSeconds <= effect.elapsedSeconds,
         );

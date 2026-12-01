@@ -4,6 +4,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsFearnaughtActive } from "#src/services/kit/characters/bennett/checkIsFearnaughtActive";
 import { getPassiveBonuses } from "#src/services/kit/characters/bennett/getPassiveBonuses";
@@ -87,7 +88,7 @@ export const createBennettKitBehaviour = ({ readParameter, readSeconds }: KitRec
         addKitEffect(kitEffectState, {
           characterId,
           element: Element.Pyro,
-          kind: "infusion",
+          kind: KitEffectKind.Infusion,
           secondsRemaining: fieldBuffSeconds,
         });
     };

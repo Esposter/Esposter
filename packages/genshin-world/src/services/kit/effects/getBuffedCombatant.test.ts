@@ -3,6 +3,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -43,19 +44,25 @@ describe(getBuffedCombatant, () => {
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 100 }]),
     };
     const effects: KitEffect[] = [
-      { amount: 30, attribute: Attribute.Attack, characterId: CHARACTER_ID, kind: "buff", secondsRemaining: 1 },
+      {
+        amount: 30,
+        attribute: Attribute.Attack,
+        characterId: CHARACTER_ID,
+        kind: KitEffectKind.Buff,
+        secondsRemaining: 1,
+      },
       {
         amount: 0.2,
         attribute: Attribute.PyroDamageBonus,
         characterId: CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 1,
       },
       {
         amount: 0.5,
         attribute: Attribute.PyroDamageBonus,
         characterId: OTHER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 1,
       },
     ];
@@ -77,12 +84,18 @@ describe(getBuffedCombatant, () => {
       ]),
     };
     const effects: KitEffect[] = [
-      { amount: 0.5, attribute: Attribute.AttackPercent, characterId: CHARACTER_ID, kind: "buff", secondsRemaining: 1 },
+      {
+        amount: 0.5,
+        attribute: Attribute.AttackPercent,
+        characterId: CHARACTER_ID,
+        kind: KitEffectKind.Buff,
+        secondsRemaining: 1,
+      },
       {
         amount: 0.25,
         attribute: Attribute.DefensePercent,
         characterId: CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 1,
       },
     ];
@@ -101,7 +114,15 @@ describe(getBuffedCombatant, () => {
     };
     const flatBuffed = getBuffedCombatant(
       combatant,
-      [{ amount: 500, attribute: Attribute.Health, characterId: CHARACTER_ID, kind: "buff", secondsRemaining: 1 }],
+      [
+        {
+          amount: 500,
+          attribute: Attribute.Health,
+          characterId: CHARACTER_ID,
+          kind: KitEffectKind.Buff,
+          secondsRemaining: 1,
+        },
+      ],
       party,
       new Map(),
     );
@@ -115,7 +136,7 @@ describe(getBuffedCombatant, () => {
           amount: 0.5,
           attribute: Attribute.HealthPercent,
           characterId: CHARACTER_ID,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 1,
         },
       ],
@@ -135,7 +156,12 @@ describe(getBuffedCombatant, () => {
       attributes: computeCharacterAttributes([{ attribute: Attribute.Attack, value: 100 }]),
       elementalResonances: [Element.Geo],
     };
-    const shield: KitEffect = { characterId: OTHER_CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 };
+    const shield: KitEffect = {
+      characterId: OTHER_CHARACTER_ID,
+      health: 100,
+      kind: KitEffectKind.Shield,
+      secondsRemaining: 12,
+    };
     const damageOf = (buffed: Combatant): number => {
       const enemy = {
         ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
@@ -213,7 +239,15 @@ describe(getBuffedCombatant, () => {
 
     const buffed = getBuffedCombatant(
       combatant,
-      [{ amount: 500, attribute: Attribute.Health, characterId: CHARACTER_ID, kind: "buff", secondsRemaining: 1 }],
+      [
+        {
+          amount: 500,
+          attribute: Attribute.Health,
+          characterId: CHARACTER_ID,
+          kind: KitEffectKind.Buff,
+          secondsRemaining: 1,
+        },
+      ],
       party,
       new Map(),
     );
@@ -241,7 +275,15 @@ describe(getBuffedCombatant, () => {
 
     const buffed = getBuffedCombatant(
       combatant,
-      [{ amount: 50, attribute: Attribute.Attack, characterId: CHARACTER_ID, kind: "buff", secondsRemaining: 1 }],
+      [
+        {
+          amount: 50,
+          attribute: Attribute.Attack,
+          characterId: CHARACTER_ID,
+          kind: KitEffectKind.Buff,
+          secondsRemaining: 1,
+        },
+      ],
       party,
       new Map(),
     );

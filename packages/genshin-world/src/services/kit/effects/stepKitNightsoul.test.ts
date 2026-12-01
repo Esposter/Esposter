@@ -1,5 +1,6 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -75,7 +76,7 @@ describe(stepKitNightsoul, () => {
     expect(countKitResource(kitEffectState.effects, CHARACTER_ID, NIGHTSOUL_POINTS_ID)).toBe(30);
 
     kitEffectState.effects = kitEffectState.effects.filter(
-      (effect) => effect.kind !== "status" || effect.id !== NIGHTSOUL_BLESSING_STATUS_ID,
+      (effect) => effect.kind !== KitEffectKind.Status || effect.id !== NIGHTSOUL_BLESSING_STATUS_ID,
     );
     stepKitNightsoul(1, kitEffectState);
 

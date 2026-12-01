@@ -2,6 +2,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitShield } from "#src/models/kit/KitShield";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
@@ -19,23 +20,27 @@ describe(absorbKitShield, () => {
   test("absorbs damage up to its health and gives back the rest, and is spent when its health runs out", () => {
     expect.hasAssertions();
 
-    const effects: KitShield[] = [{ characterId: CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 }];
+    const effects: KitShield[] = [
+      { characterId: CHARACTER_ID, health: 100, kind: KitEffectKind.Shield, secondsRemaining: 12 },
+    ];
 
     expect(absorbKitShield(effects, combatant, 40, undefined)).toBe(0);
     expect(absorbKitShield(effects, combatant, 80, undefined)).toBe(20);
-    expect(effects).toStrictEqual([{ characterId: CHARACTER_ID, health: 0, kind: "shield", secondsRemaining: 0 }]);
+    expect(effects).toStrictEqual([
+      { characterId: CHARACTER_ID, health: 0, kind: KitEffectKind.Shield, secondsRemaining: 0 },
+    ]);
   });
 
   test("takes a strike on the character on the field from a shield another character cast", () => {
     expect.hasAssertions();
 
     const effects: KitShield[] = [
-      { characterId: OTHER_CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 },
+      { characterId: OTHER_CHARACTER_ID, health: 100, kind: KitEffectKind.Shield, secondsRemaining: 12 },
     ];
 
     expect(absorbKitShield(effects, combatant, 40, undefined)).toBe(0);
     expect(effects).toStrictEqual([
-      { characterId: OTHER_CHARACTER_ID, health: 60, kind: "shield", secondsRemaining: 12 },
+      { characterId: OTHER_CHARACTER_ID, health: 60, kind: KitEffectKind.Shield, secondsRemaining: 12 },
     ]);
   });
 
@@ -43,14 +48,14 @@ describe(absorbKitShield, () => {
     expect.hasAssertions();
 
     const effects: KitShield[] = [
-      { characterId: OTHER_CHARACTER_ID, health: 30, kind: "shield", secondsRemaining: 12 },
-      { characterId: CHARACTER_ID, health: 20, kind: "shield", secondsRemaining: 12 },
+      { characterId: OTHER_CHARACTER_ID, health: 30, kind: KitEffectKind.Shield, secondsRemaining: 12 },
+      { characterId: CHARACTER_ID, health: 20, kind: KitEffectKind.Shield, secondsRemaining: 12 },
     ];
 
     expect(absorbKitShield(effects, combatant, 80, undefined)).toBe(50);
     expect(effects).toStrictEqual([
-      { characterId: OTHER_CHARACTER_ID, health: 0, kind: "shield", secondsRemaining: 0 },
-      { characterId: CHARACTER_ID, health: 0, kind: "shield", secondsRemaining: 0 },
+      { characterId: OTHER_CHARACTER_ID, health: 0, kind: KitEffectKind.Shield, secondsRemaining: 0 },
+      { characterId: CHARACTER_ID, health: 0, kind: KitEffectKind.Shield, secondsRemaining: 0 },
     ]);
   });
 
@@ -59,18 +64,23 @@ describe(absorbKitShield, () => {
 
     const kitEffectState: KitEffectState = {
       effects: [
-        { characterId: CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 },
-        { characterId: OTHER_CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 },
+        { characterId: CHARACTER_ID, health: 100, kind: KitEffectKind.Shield, secondsRemaining: 12 },
+        { characterId: OTHER_CHARACTER_ID, health: 100, kind: KitEffectKind.Shield, secondsRemaining: 12 },
       ],
     };
-    addKitEffect(kitEffectState, { characterId: CHARACTER_ID, health: 50, kind: "shield", secondsRemaining: 12 });
+    addKitEffect(kitEffectState, {
+      characterId: CHARACTER_ID,
+      health: 50,
+      kind: KitEffectKind.Shield,
+      secondsRemaining: 12,
+    });
     const otherCombatant = { ...combatant, characterId: OTHER_CHARACTER_ID };
 
     expect(absorbKitShield(kitEffectState.effects, otherCombatant, 40, undefined)).toBe(0);
     expect(kitEffectState.effects).toStrictEqual([
-      { characterId: CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 0 },
-      { characterId: OTHER_CHARACTER_ID, health: 60, kind: "shield", secondsRemaining: 12 },
-      { characterId: CHARACTER_ID, health: 10, kind: "shield", secondsRemaining: 12 },
+      { characterId: CHARACTER_ID, health: 100, kind: KitEffectKind.Shield, secondsRemaining: 0 },
+      { characterId: OTHER_CHARACTER_ID, health: 60, kind: KitEffectKind.Shield, secondsRemaining: 12 },
+      { characterId: CHARACTER_ID, health: 10, kind: KitEffectKind.Shield, secondsRemaining: 12 },
     ]);
   });
 });

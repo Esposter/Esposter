@@ -5,6 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -92,7 +93,7 @@ describe(createJahodaKitBehaviour, () => {
     const { context, partner } = createMoonsignTeamContext(constellationCount, isPartnerMoonsign);
     JAHODA_KIT.elementalSkill.onStart?.(context);
     const [pursuit] = context.kitEffectState.effects;
-    if (pursuit?.kind !== "field") throw new Error("The press casts no pursuit");
+    if (pursuit?.kind !== KitEffectKind.Field) throw new Error("The press casts no pursuit");
     return { context, partner, pursuit };
   };
 
@@ -193,7 +194,7 @@ describe(createJahodaKitBehaviour, () => {
 
     const [summon] = kitEffectState.effects;
 
-    expect(summon?.kind === "summon" && takeOne(summon.hits)).toStrictEqual({
+    expect(summon?.kind === KitEffectKind.Summon && takeOne(summon.hits)).toStrictEqual({
       element: Element.Anemo,
       gauge: 1,
       hitArea: { angle: 2 * Math.PI, height: 5, radius: 5 },
@@ -215,7 +216,7 @@ describe(createJahodaKitBehaviour, () => {
           amount: 0.05,
           attribute: Attribute.CriticalRate,
           characterId,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 20,
           source: JAHODA_CONSTELLATION_6_SOURCE,
         },
@@ -223,7 +224,7 @@ describe(createJahodaKitBehaviour, () => {
           amount: 0.4,
           attribute: Attribute.CriticalDamage,
           characterId,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 20,
           source: JAHODA_CONSTELLATION_6_SOURCE,
         },
@@ -316,7 +317,7 @@ describe(createJahodaKitBehaviour, () => {
         amount: 100,
         attribute: Attribute.ElementalMastery,
         characterId: JAHODA_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 6,
         source: JAHODA_ASCENSION_4_SOURCE,
       },
@@ -403,9 +404,9 @@ describe(createJahodaKitBehaviour, () => {
     for (let frame = 0; frame < 400; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
     JAHODA_KIT.elementalSkill.onStart?.(context);
     const secondPursuit = context.kitEffectState.effects.find(
-      (effect) => effect.kind === "field" && effect.id === PURSUIT_FIELD_ID,
+      (effect) => effect.kind === KitEffectKind.Field && effect.id === PURSUIT_FIELD_ID,
     );
-    if (secondPursuit?.kind !== "field") throw new Error("The second press casts no pursuit");
+    if (secondPursuit?.kind !== KitEffectKind.Field) throw new Error("The second press casts no pursuit");
     fillFlaskUntilDrained(secondPursuit, context);
     for (let frame = 0; frame < 1300; frame++) strikes.push(...stepKitTestEffects(FIXED_STEP_SECONDS, context));
 

@@ -10,6 +10,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import {
   ASCENSION_1,
@@ -112,7 +113,7 @@ const pickRadishTarget = (context: KitContext, yueguiCentre: GroundPoint): Groun
 // Ascension 4's heal chain runs on the active character each interval for its seconds, a newer radish heal replacing it
 const startA4Heal = (context: KitContext, combatant: Combatant): void => {
   const { kitEffectState } = context;
-  removeKitEffects(kitEffectState, (effect) => effect.kind === "field" && effect.id === A4_HEAL_ID);
+  removeKitEffects(kitEffectState, (effect) => effect.kind === KitEffectKind.Field && effect.id === A4_HEAL_ID);
   castKitField(
     kitEffectState,
     combatant.characterId,
@@ -349,7 +350,10 @@ export const createYaoyaoKitBehaviour = ({
       if (event.kind !== KitEventKind.CharacterSwapped || event.previousCharacterId !== combatant.characterId) return;
       const burst = findKitStatus(context.kitEffectState.effects, combatant.characterId, BURST_STATUS_ID);
       if (burst) burst.secondsRemaining = 0;
-      removeKitEffects(context.kitEffectState, (effect) => effect.kind === "field" && effect.id === JUMPING_YUEGUI_ID);
+      removeKitEffects(
+        context.kitEffectState,
+        (effect) => effect.kind === KitEffectKind.Field && effect.id === JUMPING_YUEGUI_ID,
+      );
     },
     skill: {
       // Raphanus Sky Cluster schedules the Yuegui's spawn, two metres ahead of where Yaoyao's body stands when it

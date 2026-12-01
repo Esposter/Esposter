@@ -9,6 +9,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
@@ -28,9 +29,9 @@ import { takeOne } from "@esposter/shared";
 import { assert, describe, expect, test, vi } from "vitest";
 
 // The team's effects the gated passive is given, a non-empty list so only that list itself passes the gate
-const { GATED_EFFECTS } = vi.hoisted(() => ({
-  GATED_EFFECTS: [{ characterId: 1, id: "id", kind: "status", secondsRemaining: 1 }] satisfies KitEffect[],
-}));
+const GATED_EFFECTS = [
+  { characterId: 1, id: "id", kind: KitEffectKind.Status, secondsRemaining: 1 },
+] satisfies KitEffect[];
 
 // Adds a passive whose strike damage bonus is gated on the team's effects being the list the test passes, keeping the
 // Real passives as they are

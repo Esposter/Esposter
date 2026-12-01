@@ -2,6 +2,7 @@ import type { KitActionBehaviour } from "#src/models/kit/KitActionBehaviour";
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { gainKitResource } from "#src/services/kit/effects/gainKitResource";
@@ -44,7 +45,10 @@ export const createNeferKitBehaviour = ({ readParameter, readStance }: KitRecord
           PHANTASM_PERFORMANCES_PER_SHADOW_DANCE,
         );
         if (performances >= PHANTASM_PERFORMANCES_PER_SHADOW_DANCE)
-          removeKitEffects(kitEffectState, (effect) => effect.kind === "stance" && effect.characterId === characterId);
+          removeKitEffects(
+            kitEffectState,
+            (effect) => effect.kind === KitEffectKind.Stance && effect.characterId === characterId,
+          );
       },
     },
   });

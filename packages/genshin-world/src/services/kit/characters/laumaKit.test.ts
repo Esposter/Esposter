@@ -9,6 +9,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -128,7 +129,7 @@ describe(createLaumaKitBehaviour, () => {
     context.party.verdantDew.count = 2;
     holdAction?.onStart?.(context);
     const lunarHits = context.kitEffectState.effects.flatMap((effect) =>
-      effect.kind === "summon" ? effect.hits.filter(({ lunarHit }) => lunarHit) : [],
+      effect.kind === KitEffectKind.Summon ? effect.hits.filter(({ lunarHit }) => lunarHit) : [],
     );
 
     expect({
@@ -197,7 +198,7 @@ describe("cleansing for the Spring", () => {
     const context = createKitTestContext({ ...createCombatant(500), ascension: 4 });
     LAUMA_KIT.elementalSkill.onStart?.(context);
     const sanctuary = takeOne(
-      context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"),
+      context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
     );
 
     expect(sanctuary.attackTag).toBe(AttackTag.ElementalSkill);

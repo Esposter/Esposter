@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -45,7 +46,7 @@ describe(createIsshinArtClarityPassiveModule, () => {
         amount: 0.15,
         attribute: Attribute.AttackPercent,
         characterId: wielder.characterId,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
         source: "isshinArtClarity",
       });
@@ -69,7 +70,7 @@ describe(createIsshinArtClarityPassiveModule, () => {
     );
 
     expect(context.strikes).toHaveLength(1);
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "buff")).toHaveLength(1);
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toHaveLength(1);
   });
 
   test("an attack by another character draws no gale", () => {

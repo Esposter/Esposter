@@ -14,6 +14,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -55,14 +56,16 @@ const stepGravitySecond = (field: KitField | undefined, context: KitContext): vo
 
 // The field a skill's press put into the effects, if it put one there
 const findField = (kitEffectState: KitEffectState): KitField | undefined =>
-  kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+  kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
 
 // The team's buffs that still run, other than her HP buff, as the attribute, the amount and whose they are
 const readTeamBuffs = (kitEffectState: KitEffectState) =>
   kitEffectState.effects
     .filter(
       (effect): effect is KitBuff =>
-        effect.kind === "buff" && effect.secondsRemaining > 0 && effect.attribute !== Attribute.HealthPercent,
+        effect.kind === KitEffectKind.Buff &&
+        effect.secondsRemaining > 0 &&
+        effect.attribute !== Attribute.HealthPercent,
     )
     .map(({ amount, attribute, characterId }) => ({ amount, attribute, characterId }));
 
@@ -192,7 +195,9 @@ describe(createColumbinaKitBehaviour, () => {
       createKitTestContext(combatant, { characterIdCombatantMap, kitEffectState, party: createParty(characterIds) }),
       0,
     );
-    const summon = kitEffectState.effects.find((effect: KitEffect): effect is KitSummon => effect.kind === "summon");
+    const summon = kitEffectState.effects.find(
+      (effect: KitEffect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
     return summon?.hits[0]?.hitArea.radius;
   };
 
@@ -264,7 +269,9 @@ describe(createColumbinaKitBehaviour, () => {
     // The body moves off the press's spot, so a tick reading the body rather than the centre would land off it
     context.body.position.x = 1;
     field?.onTick(context, 0);
-    const summons = kitEffectState.effects.filter((effect: KitEffect): effect is KitSummon => effect.kind === "summon");
+    const summons = kitEffectState.effects.filter(
+      (effect: KitEffect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(
       summons.map((summon) => ({
@@ -410,7 +417,7 @@ describe(createColumbinaKitBehaviour, () => {
     for (let second = 0; second < GRAVITY_SECONDS_PER_RIPPLE; second++)
       feedGravitySecond(field, context, pressed, LunarReactionType.LunarCrystallize);
 
-    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === KitEffectKind.Shield);
 
     expect({
       characterId: shield?.characterId,
@@ -428,7 +435,7 @@ describe(createColumbinaKitBehaviour, () => {
     for (let second = 0; second < GRAVITY_SECONDS_PER_RIPPLE; second++)
       feedGravitySecond(field, context, pressed, LunarReactionType.LunarCrystallize);
 
-    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === KitEffectKind.Shield);
 
     expect(shield?.health).toBeCloseTo(0.12 * 1.4 * pressed.attributes.maxHealth);
   });
@@ -439,14 +446,14 @@ describe(createColumbinaKitBehaviour, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     pressSkill(kitEffectState, 2);
     const healthBuff = kitEffectState.effects.find(
-      (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.HealthPercent,
+      (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.HealthPercent,
     );
 
     expect(healthBuff).toStrictEqual({
       amount: 0.4,
       attribute: Attribute.HealthPercent,
       characterId: COLUMBINA_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 8,
       source: CONSTELLATION_2_HEALTH_SOURCE,
     });

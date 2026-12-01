@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -13,7 +14,7 @@ import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 const createExpiry = (id: string): KitEvent => ({
-  effect: { characterId: TRAVELER_CHARACTER_ID, id, kind: "status", secondsRemaining: 0, stacks: 6 },
+  effect: { characterId: TRAVELER_CHARACTER_ID, id, kind: KitEffectKind.Status, secondsRemaining: 0, stacks: 6 },
   kind: KitEventKind.EffectExpired,
 });
 

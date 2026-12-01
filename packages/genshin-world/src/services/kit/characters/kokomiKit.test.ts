@@ -5,6 +5,7 @@ import type { KitField } from "#src/models/kit/KitField";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -38,7 +39,8 @@ const readBakeKurageSeconds = (ascension: number): number | undefined => {
   const combatant = { ...createKokomiCombatant(), ascension };
   const context = createKitTestContext(combatant);
   KOKOMI_KIT.elementalSkill.onStart?.(context);
-  const findField = () => context.kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+  const findField = () =>
+    context.kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
   const field = findField();
   if (field) field.secondsRemaining = 1;
   KOKOMI_KIT.elementalBurst.onStart?.(context);
@@ -47,8 +49,8 @@ const readBakeKurageSeconds = (ascension: number): number | undefined => {
 
 // The garment Nereid's Ascension starts, the stance it holds among the effects
 const readGarment = (effects: KitEffectState["effects"]) => {
-  const garment = effects.find((effect) => effect.kind === "stance");
-  if (garment?.kind !== "stance") throw new Error("Nereid's Ascension starts no garment");
+  const garment = effects.find((effect) => effect.kind === KitEffectKind.Stance);
+  if (garment?.kind !== KitEffectKind.Stance) throw new Error("Nereid's Ascension starts no garment");
   return garment;
 };
 

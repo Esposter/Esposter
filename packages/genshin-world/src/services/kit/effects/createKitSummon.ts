@@ -4,6 +4,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 import type { Except } from "type-fest";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { copyKitBody } from "#src/services/kit/copyKitBody";
 
@@ -24,7 +25,7 @@ export const createKitSummon = (
   combatant,
   elapsedSeconds: 0,
   hits,
-  kind: "summon",
+  kind: KitEffectKind.Summon,
   nextHitIndex: 0,
   ...fields,
   secondsRemaining,

@@ -12,6 +12,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { addConstellation2Buff } from "#src/services/kit/characters/alhaitham/addConstellation2Buff";
@@ -281,7 +282,7 @@ export const createAlhaithamKitBehaviour = ({
       if (event.kind !== KitEventKind.CharacterSwapped || event.previousCharacterId !== combatant.characterId) return;
       setMirrorCount(kitEffectState, combatant.characterId, 0);
       for (const effect of kitEffectState.effects)
-        if (effect.kind === "field" && effect.id === MIRROR_REGEN_TASK_ID) effect.secondsRemaining = 0;
+        if (effect.kind === KitEffectKind.Field && effect.id === MIRROR_REGEN_TASK_ID) effect.secondsRemaining = 0;
     },
     plungeCollision: mirrorSourceHitBehaviour,
     plunges: {

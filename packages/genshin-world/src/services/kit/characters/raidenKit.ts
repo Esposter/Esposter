@@ -6,6 +6,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import {
@@ -66,13 +67,15 @@ const CONSTELLATION_6_COOLDOWN_SECONDS = 1;
 // Whether a Musou Isshin stance her character holds stands among the team's effects
 const checkIsMusouIsshinStanding = (effects: readonly KitEffect[], characterId: number): boolean =>
   effects.some(
-    (effect) => effect.kind === "stance" && effect.characterId === characterId && effect.secondsRemaining > 0,
+    (effect) =>
+      effect.kind === KitEffectKind.Stance && effect.characterId === characterId && effect.secondsRemaining > 0,
   );
 // Whether she holds the Eye, or her skill's task is about to give it
 const checkHasEye = (effects: readonly KitEffect[], characterId: number): boolean =>
   checkHasKitStatus(effects, characterId, EYE_STATUS_ID) ||
   effects.some(
-    (effect) => effect.kind === "field" && effect.characterId === characterId && effect.id === EYE_PENDING_TASK_ID,
+    (effect) =>
+      effect.kind === KitEffectKind.Field && effect.characterId === characterId && effect.id === EYE_PENDING_TASK_ID,
   );
 // Measured: gcsim (MIT) raiden/asc.go, Ascension 4's 0.6% more energy restored by Musou Isshin for each whole 1% of
 // Energy Recharge past 100%, and its 0.4% Electro DMG Bonus for each 1% of it
@@ -141,7 +144,10 @@ export const createRaidenKitBehaviour = ({
         const stacks = spendKitResource(kitEffectState, characterId, RESOLVE_RESOURCE_ID);
         removeKitEffects(
           kitEffectState,
-          (effect) => effect.kind === "status" && effect.characterId === characterId && effect.id === RESTORE_COUNT_ID,
+          (effect) =>
+            effect.kind === KitEffectKind.Status &&
+            effect.characterId === characterId &&
+            effect.id === RESTORE_COUNT_ID,
         );
         const damageBonus = checkHasEye(kitEffectState.effects, characterId) ? eyeBurstDamageBonus : 0;
         castKitSummon(
@@ -234,7 +240,11 @@ export const createRaidenKitBehaviour = ({
         // Musou Isshin ends, and Constellation 6's second off the other members' burst cooldowns on the strikes that
         // Restore energy
         // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/raiden/cons.go
-        if (effect.kind !== "stance" || effect.characterId !== characterId || constellationCount < CONSTELLATION_4)
+        if (
+          effect.kind !== KitEffectKind.Stance ||
+          effect.characterId !== characterId ||
+          constellationCount < CONSTELLATION_4
+        )
           return;
         for (const memberId of otherMemberIds) {
           const member = characterIdCombatantMap.get(memberId);

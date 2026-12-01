@@ -7,6 +7,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { castEffects } from "#src/services/kit/castEffects.test";
@@ -35,16 +36,18 @@ const createKukiCombatant = (ascension = 0, constellationCount = 0, elementalMas
 });
 
 const castSummon = (action: KitAction): KitSummon | undefined =>
-  castEffects(action, createKukiCombatant()).find((effect): effect is KitSummon => effect.kind === "summon");
+  castEffects(action, createKukiCombatant()).find(
+    (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+  );
 
 const ringsOf = (effects: readonly KitEffect[]): KitField[] =>
   effects.filter(
-    (effect): effect is KitField => effect.kind === "field" && Number.isFinite(effect.tickIntervalSeconds),
+    (effect): effect is KitField => effect.kind === KitEffectKind.Field && Number.isFinite(effect.tickIntervalSeconds),
   );
 
 const ringSeconds = (constellationCount: number): number =>
   castEffects(KUKI_KIT.elementalSkill, createKukiCombatant(0, constellationCount))
-    .filter((effect): effect is KitField => effect.kind === "field")
+    .filter((effect): effect is KitField => effect.kind === KitEffectKind.Field)
     .find((field) => Number.isFinite(field.tickIntervalSeconds))?.secondsRemaining ?? 0;
 
 describe(createKukiKitBehaviour, () => {
@@ -115,7 +118,9 @@ describe(createKukiKitBehaviour, () => {
     const context = createKitTestContext(createKukiCombatant());
     getPartyMember(context.party, KUKI_CHARACTER_ID).healthShare = 0.5;
     ring?.onTick(context, 0);
-    const tickSummon = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tickSummon = context.kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(ring?.nextTickSeconds).toBeCloseTo(113 / 60);
     expect(ring?.tickIntervalSeconds).toBeCloseTo(90 / 60);
@@ -155,7 +160,7 @@ describe(createKukiKitBehaviour, () => {
 
     const drain = castEffects(KUKI_KIT.elementalSkill, createKukiCombatant()).find(
       (effect): effect is KitField =>
-        effect.kind === "field" && effect.tickIntervalSeconds === Number.POSITIVE_INFINITY,
+        effect.kind === KitEffectKind.Field && effect.tickIntervalSeconds === Number.POSITIVE_INFINITY,
     );
     const drainTo = (healthShare: number): number => {
       const context = createKitTestContext(createKukiCombatant());

@@ -4,6 +4,7 @@ import type { KitCrystallizeShard } from "#src/models/kit/KitCrystallizeShard";
 import type { KitShield } from "#src/models/kit/KitShield";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -39,7 +40,7 @@ describe(pickUpCrystallizeShards, () => {
     characterId: OTHER_CHARACTER_ID,
     element,
     health: 1000,
-    kind: "crystallizeShard",
+    kind: KitEffectKind.CrystallizeShard,
     position: { x, z: 0 },
     secondsRemaining,
   });
@@ -60,13 +61,18 @@ describe(pickUpCrystallizeShards, () => {
   test("grants a shard's Crystallize shield in reach, overwriting the team's last one and keeping a character's own", () => {
     expect.hasAssertions();
 
-    const ownShield: KitShield = { characterId: OTHER_CHARACTER_ID, health: 500, kind: "shield", secondsRemaining: 12 };
+    const ownShield: KitShield = {
+      characterId: OTHER_CHARACTER_ID,
+      health: 500,
+      kind: KitEffectKind.Shield,
+      secondsRemaining: 12,
+    };
     const crystallizeShield: KitShield = {
       characterId: CHARACTER_ID,
       element: Element.Pyro,
       health: 800,
       isCrystallize: true,
-      kind: "shield",
+      kind: KitEffectKind.Shield,
       secondsRemaining: 10,
     };
     const shard = createShard(Element.Hydro, CRYSTALLIZE_SHARD_PICKUP_RADIUS);
@@ -84,7 +90,7 @@ describe(pickUpCrystallizeShards, () => {
         element: Element.Hydro,
         health: 1000,
         isCrystallize: true,
-        kind: "shield",
+        kind: KitEffectKind.Shield,
         secondsRemaining: CRYSTALLIZE_SHIELD_SECONDS,
       },
     ]);
@@ -122,7 +128,7 @@ describe(pickUpCrystallizeShards, () => {
           element: Element.Hydro,
           health: 1000,
           isCrystallize: true,
-          kind: "shield",
+          kind: KitEffectKind.Shield,
           secondsRemaining: CRYSTALLIZE_SHIELD_SECONDS,
         },
       },

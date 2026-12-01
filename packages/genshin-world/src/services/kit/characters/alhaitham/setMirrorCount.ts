@@ -1,5 +1,6 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import {
   HELD_UNTIL_SWAP_SECONDS,
@@ -20,9 +21,13 @@ export const setMirrorCount = (kitEffectState: KitEffectState, characterId: numb
       status.secondsRemaining = 0;
     }
     for (const effect of kitEffectState.effects) {
-      if (effect.kind === "infusion" && effect.characterId === characterId && effect.element === Element.Dendro)
+      if (
+        effect.kind === KitEffectKind.Infusion &&
+        effect.characterId === characterId &&
+        effect.element === Element.Dendro
+      )
         effect.secondsRemaining = 0;
-      if (effect.kind === "field" && effect.id === MIRROR_DECAY_FIELD_ID) effect.secondsRemaining = 0;
+      if (effect.kind === KitEffectKind.Field && effect.id === MIRROR_DECAY_FIELD_ID) effect.secondsRemaining = 0;
     }
     return;
   }
@@ -34,7 +39,7 @@ export const setMirrorCount = (kitEffectState: KitEffectState, characterId: numb
   addKitEffect(kitEffectState, {
     characterId,
     element: Element.Dendro,
-    kind: "infusion",
+    kind: KitEffectKind.Infusion,
     secondsRemaining: HELD_UNTIL_SWAP_SECONDS,
   });
 };

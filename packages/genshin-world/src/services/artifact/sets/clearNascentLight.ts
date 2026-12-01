@@ -1,5 +1,6 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsKitHoldId } from "#src/services/kit/effects/checkIsKitHoldId";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 
@@ -13,7 +14,7 @@ export const clearNascentLight = (
   removeKitEffects(
     kitEffectState,
     (effect) =>
-      (effect.kind === "status" && effect.characterId === characterId && effect.id === nascentLightId) ||
+      (effect.kind === KitEffectKind.Status && effect.characterId === characterId && effect.id === nascentLightId) ||
       checkIsKitHoldId(effect, characterId, increaseId),
   );
 };

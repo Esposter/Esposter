@@ -9,6 +9,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { CONSTELLATION_2, CONSTELLATION_4 } from "#src/services/kit/constants";
@@ -43,7 +44,7 @@ const LUPUS_FULGURIS_RECHARGE_SECONDS = 10;
 // Whether an effect is a buff on Razor from one of his own sources: his Electro Sigils, whose Energy Recharge holds
 // Each sigil's share of it, or the Wolf Within's Electro RES, which marks Lightning Fang standing
 const checkIsRazorBuff = (effect: KitEffect, characterId: number, source: string): effect is KitBuff =>
-  effect.kind === "buff" && effect.characterId === characterId && effect.source === source;
+  effect.kind === KitEffectKind.Buff && effect.characterId === characterId && effect.source === source;
 
 export const RAZOR_CHARACTER_ID = 10_000_020;
 
@@ -139,7 +140,7 @@ export const createRazorKitBehaviour = ({
   const checkIsLupusFulgurisCharging = (characterId: number, effects: readonly KitEffect[]): boolean =>
     effects.some(
       (effect) =>
-        effect.kind === "summon" &&
+        effect.kind === KitEffectKind.Summon &&
         effect.combatant.characterId === characterId &&
         effect.hits.some((hit) => lupusFulgurisHits.includes(hit)),
     );
@@ -204,7 +205,9 @@ export const createRazorKitBehaviour = ({
       removeKitEffects(
         kitEffectState,
         (effect) =>
-          (effect.kind === "field" && effect.id === WOLF_WITHIN_ID && effect.characterId === combatant.characterId) ||
+          (effect.kind === KitEffectKind.Field &&
+            effect.id === WOLF_WITHIN_ID &&
+            effect.characterId === combatant.characterId) ||
           checkIsRazorBuff(effect, combatant.characterId, LIGHTNING_FANG_SOURCE),
       );
     },

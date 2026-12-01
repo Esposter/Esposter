@@ -3,6 +3,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -18,7 +19,7 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const getStackSeconds = (context: KitContext) =>
   context.kitEffectState.effects
-    .filter((effect) => effect.kind === "buff" && effect.source?.startsWith(PRESS_THE_ADVANTAGE_SOURCE))
+    .filter((effect) => effect.kind === KitEffectKind.Buff && effect.source?.startsWith(PRESS_THE_ADVANTAGE_SOURCE))
     .map(({ secondsRemaining }) => Math.round(secondsRemaining))
     .toSorted((firstSeconds, secondSeconds) => firstSeconds - secondSeconds);
 
@@ -38,7 +39,7 @@ describe(createPressTheAdvantagePassiveModule, () => {
 
     expect(
       context.kitEffectState.effects
-        .filter((effect) => effect.kind === "buff")
+        .filter((effect) => effect.kind === KitEffectKind.Buff)
         .map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
     ).toStrictEqual([{ amount: 0.2, attribute: Attribute.AttackPercent, secondsRemaining: 4 }]);
   });

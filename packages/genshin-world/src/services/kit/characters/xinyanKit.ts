@@ -8,6 +8,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { SHIELD_LEVEL_ONE, SHIELD_LEVEL_STATUS_ID } from "#src/services/kit/characters/xinyan/constants";
@@ -131,7 +132,7 @@ export const createXinyanKitBehaviour = ({
     });
     if (level < SHIELD_LEVEL_THREE) return;
     for (const effect of kitEffectState.effects)
-      if (effect.kind === "field" && effect.id === SHIELD_DOT_FIELD_ID) effect.secondsRemaining = 0;
+      if (effect.kind === KitEffectKind.Field && effect.id === SHIELD_DOT_FIELD_ID) effect.secondsRemaining = 0;
     const centre = { x: body.position.x, z: body.position.z };
     castKitField(kitEffectState, characterId, centre, {
       id: SHIELD_DOT_FIELD_ID,
@@ -172,14 +173,17 @@ export const createXinyanKitBehaviour = ({
     onKitEvent: (event, { kitEffectState }, combatant) => {
       if (
         event.kind !== KitEventKind.EffectExpired ||
-        event.effect.kind !== "shield" ||
+        event.effect.kind !== KitEffectKind.Shield ||
         event.effect.characterId !== combatant.characterId ||
         kitEffectState.effects.some(
           (effect) => checkIsKitShieldLive(effect) && effect.characterId === combatant.characterId,
         )
       )
         return;
-      removeKitEffects(kitEffectState, (effect) => effect.kind === "buff" && effect.source === ROCK_N_ROLL_SOURCE);
+      removeKitEffects(
+        kitEffectState,
+        (effect) => effect.kind === KitEffectKind.Buff && effect.source === ROCK_N_ROLL_SOURCE,
+      );
     },
     skill: {
       hits: [

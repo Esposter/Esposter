@@ -4,6 +4,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -70,7 +71,7 @@ export const createKaeyaKitBehaviour = ({ kit, readHits, readSeconds }: KitRecor
         removeKitEffects(
           kitEffectState,
           (effect) =>
-            effect.kind === "summon" &&
+            effect.kind === KitEffectKind.Summon &&
             effect.id === GLACIAL_WALTZ_ID &&
             effect.combatant.characterId === combatant.characterId,
         );

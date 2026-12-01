@@ -7,6 +7,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -79,7 +80,7 @@ describe(createOroronKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castEffects(ORORON_KIT.elementalBurst, createOroronCombatant()).find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
 
     expect(ORORON_KIT.burstEnergyCost).toBe(60);
@@ -94,7 +95,7 @@ describe(createOroronKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castEffects(ORORON_KIT.elementalBurst, createOroronCombatant(0, 4)).find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
 
     expect(field?.tickIntervalSeconds).toBeCloseTo(0.75);
@@ -104,11 +105,13 @@ describe(createOroronKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castEffects(ORORON_KIT.elementalBurst, createOroronCombatant()).find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(createKitTestContext(createOroronCombatant(), { kitEffectState }), 0);
-    const tickSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tickSummon = kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(tickSummon?.hits.map(({ hitmarkSeconds }) => hitmarkSeconds)).toStrictEqual([0]);
   });
@@ -123,7 +126,7 @@ describe(createOroronKitBehaviour, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const amounts = [0, 1, 2, 3].map(() => {
       ritualHit.onStrike?.(context, { body: context.body, combatant, hit: ritualHit }, enemy);
-      return context.kitEffectState.effects.find((effect) => effect.kind === "buff")?.amount;
+      return context.kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Buff)?.amount;
     });
 
     expect(amounts).toStrictEqual([0.16, 0.24, 0.32, 0.32]);

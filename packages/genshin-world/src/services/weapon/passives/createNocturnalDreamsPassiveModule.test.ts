@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -37,7 +38,7 @@ describe(createNocturnalDreamsPassiveModule, () => {
       amount: 90,
       attribute: Attribute.ElementalMastery,
       characterId: wielder.characterId,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 10,
       source: "nocturnalDreamsChargedAttack",
     });
@@ -58,7 +59,7 @@ describe(createNocturnalDreamsPassiveModule, () => {
       amount: 60,
       attribute: Attribute.ElementalMastery,
       characterId: wielder.characterId,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 10,
       source: "nocturnalDreamsSkill",
     });

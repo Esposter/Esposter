@@ -1,5 +1,6 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { spendKitResource } from "#src/services/kit/effects/spendKitResource";
@@ -11,6 +12,8 @@ export const exitKitNightsoulBlessing = (kitEffectState: KitEffectState, charact
   removeKitEffects(
     kitEffectState,
     (effect) =>
-      effect.kind === "status" && effect.characterId === characterId && effect.id === NIGHTSOUL_BLESSING_STATUS_ID,
+      effect.kind === KitEffectKind.Status &&
+      effect.characterId === characterId &&
+      effect.id === NIGHTSOUL_BLESSING_STATUS_ID,
   );
 };

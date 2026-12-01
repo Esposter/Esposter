@@ -6,6 +6,7 @@ import type { KitStance } from "#src/models/kit/KitStance";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -18,9 +19,9 @@ import { describe, expect, test } from "vitest";
 
 const SKIRK_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, SKIRK_CHARACTER_ID);
 const findStance = (kitEffectState: KitEffectState): KitStance | undefined =>
-  kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance");
+  kitEffectState.effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance);
 const findField = (kitEffectState: KitEffectState): KitField | undefined =>
-  kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+  kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
 
 describe(createSkirkKitBehaviour, () => {
   // The Seven-Phase Flash state a Tap of Havoc: Warp turns Skirk into, entered by the field's tick 19 frames on

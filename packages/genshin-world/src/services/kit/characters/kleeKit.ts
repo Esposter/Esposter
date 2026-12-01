@@ -7,6 +7,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addExplosiveFrags } from "#src/services/kit/characters/klee/addExplosiveFrags";
 import {
@@ -116,7 +117,9 @@ export const createKleeKitBehaviour = ({
         removeKitEffects(
           kitEffectState,
           (effect) =>
-            effect.kind === "status" && effect.characterId === KLEE_CHARACTER_ID && effect.id === EXPLOSIVE_SPARK_ID,
+            effect.kind === KitEffectKind.Status &&
+            effect.characterId === KLEE_CHARACTER_ID &&
+            effect.id === EXPLOSIVE_SPARK_ID,
         );
         buffKitMember(kitEffectState, KLEE_CHARACTER_ID, {
           amount: EXPLOSIVE_SPARK_DAMAGE_BONUS,

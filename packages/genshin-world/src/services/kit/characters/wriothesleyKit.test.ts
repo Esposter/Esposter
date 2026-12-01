@@ -6,6 +6,7 @@ import type { KitStatus } from "#src/models/kit/KitStatus";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -44,7 +45,9 @@ const findWriothesleyStatus = (context: KitContext, id: string): KitStatus | und
 
 // The ATK share Prosecution Edict's buff gives him, if it has one
 const readProsecutionEdictAttackShare = ({ kitEffectState: { effects } }: KitContext): number | undefined =>
-  effects.find((effect): effect is KitBuff => effect.kind === "buff" && effect.source === PROSECUTION_EDICT_ID)?.amount;
+  effects.find(
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === PROSECUTION_EDICT_ID,
+  )?.amount;
 
 // His health share, which a drain or a heal moves
 const readHealthShare = (context: KitContext): number =>
@@ -137,7 +140,7 @@ describe(createWriothesleyKitBehaviour, () => {
       characterId: WRIOTHESLEY_CHARACTER_ID,
       id: ICEFANG_RUSH_ID,
       isEndedOnSwap: true,
-      kind: "status",
+      kind: KitEffectKind.Status,
       secondsRemaining: toKitSeconds(10 * 60 + 1),
     });
 
@@ -194,7 +197,7 @@ describe(createWriothesleyKitBehaviour, () => {
     expect(particle).toStrictEqual({
       characterId: WRIOTHESLEY_CHARACTER_ID,
       id: PARTICLE_DELAY_ID,
-      kind: "status",
+      kind: KitEffectKind.Status,
       secondsRemaining: toKitSeconds(100),
       stacks: 1,
     });

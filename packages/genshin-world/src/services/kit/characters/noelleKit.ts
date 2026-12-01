@@ -4,6 +4,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import {
@@ -64,7 +65,9 @@ export const createNoelleKitBehaviour = ({
       striker.constellationCount >= I_GOT_YOUR_BACK_CONSTELLATION &&
       effects.some(
         (effect) =>
-          effect.kind === "infusion" && effect.characterId === striker.characterId && effect.element === Element.Geo,
+          effect.kind === KitEffectKind.Infusion &&
+          effect.characterId === striker.characterId &&
+          effect.element === Element.Geo,
       )
         ? 1
         : breastplateHealChance,
@@ -91,7 +94,7 @@ export const createNoelleKitBehaviour = ({
           characterId: combatant.characterId,
           element: Element.Geo,
           isConverted: true,
-          kind: "infusion",
+          kind: KitEffectKind.Infusion,
           secondsRemaining: sweepingTimeSeconds,
         });
       },

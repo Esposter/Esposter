@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { PERMUTATION_SOURCE } from "#src/services/kit/characters/ineffa/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -15,14 +16,16 @@ export const movePermutation = (event: KitEvent, kitEffectState: KitEffectState,
   if (event.kind !== KitEventKind.CharacterSwapped) return;
   const permutation = kitEffectState.effects.find(
     (effect): effect is KitBuff =>
-      effect.kind === "buff" && effect.characterId === combatant.characterId && effect.source === PERMUTATION_SOURCE,
+      effect.kind === KitEffectKind.Buff &&
+      effect.characterId === combatant.characterId &&
+      effect.source === PERMUTATION_SOURCE,
   );
   if (!permutation) return;
   if (event.previousCharacterId !== combatant.characterId)
     removeKitEffects(
       kitEffectState,
       (effect) =>
-        effect.kind === "buff" &&
+        effect.kind === KitEffectKind.Buff &&
         effect.source === PERMUTATION_SOURCE &&
         effect.characterId === event.previousCharacterId,
     );

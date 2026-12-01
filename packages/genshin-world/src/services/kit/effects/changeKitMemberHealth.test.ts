@@ -3,6 +3,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
@@ -29,12 +30,18 @@ describe(changeKitMemberHealth, () => {
     [SOURCE_ID, source],
   ]);
   const effects: KitEffect[] = [
-    { amount: 0.25, attribute: Attribute.HealingBonus, characterId: SOURCE_ID, kind: "buff", secondsRemaining: 1 },
+    {
+      amount: 0.25,
+      attribute: Attribute.HealingBonus,
+      characterId: SOURCE_ID,
+      kind: KitEffectKind.Buff,
+      secondsRemaining: 1,
+    },
     {
       amount: 0.75,
       attribute: Attribute.IncomingHealingBonus,
       characterId: MEMBER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 1,
     },
   ];
@@ -93,7 +100,13 @@ describe(changeKitMemberHealth, () => {
     const party = createParty([SOURCE_ID, MEMBER_ID]);
     const healthBuffEffects: KitEffect[] = [
       ...effects,
-      { amount: 4000, attribute: Attribute.Health, characterId: MEMBER_ID, kind: "buff", secondsRemaining: 1 },
+      {
+        amount: 4000,
+        attribute: Attribute.Health,
+        characterId: MEMBER_ID,
+        kind: KitEffectKind.Buff,
+        secondsRemaining: 1,
+      },
     ];
     changeKitMemberHealth(
       createKitTestContext(source, { characterIdCombatantMap, kitEffectState: { effects: healthBuffEffects }, party }),

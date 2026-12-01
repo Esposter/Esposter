@@ -9,6 +9,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -39,7 +40,7 @@ const createTartagliaCombatant = (ascension = 0, constellationCount = 0): Combat
 // The multipliers of the hits the summons on the team land
 const readStrikeMultipliers = ({ kitEffectState }: KitContext): number[] =>
   kitEffectState.effects.flatMap((effect) =>
-    effect.kind === "summon" ? effect.hits.map(({ talentMultiplier }) => talentMultiplier) : [],
+    effect.kind === KitEffectKind.Summon ? effect.hits.map(({ talentMultiplier }) => talentMultiplier) : [],
   );
 
 describe(createTartagliaKitBehaviour, () => {
@@ -51,7 +52,7 @@ describe(createTartagliaKitBehaviour, () => {
     TARTAGLIA_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
     return {
       kitEffectState,
-      stance: kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance"),
+      stance: kitEffectState.effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance),
     };
   };
   const meleeKit =
@@ -86,7 +87,7 @@ describe(createTartagliaKitBehaviour, () => {
       ...meleeKit.chargedAttack.hits.map(({ talentMultiplier }) => talentMultiplier),
       ...meleeKit.elementalBurst.hits.map(({ talentMultiplier }) => talentMultiplier),
       ...rangedBurstEffectState.effects.flatMap((effect) =>
-        effect.kind === "summon" ? effect.hits.map(({ talentMultiplier }) => talentMultiplier) : [],
+        effect.kind === KitEffectKind.Summon ? effect.hits.map(({ talentMultiplier }) => talentMultiplier) : [],
       ),
     ];
 
@@ -202,7 +203,9 @@ describe(createTartagliaKitBehaviour, () => {
       context,
       combatant,
     );
-    const blast = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const blast = context.kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(enemy.statuses).toStrictEqual([]);
     expect(blast?.hits.map(({ hitmarkSeconds, talentMultiplier }) => [hitmarkSeconds, talentMultiplier])).toStrictEqual(
@@ -241,7 +244,9 @@ describe(createTartagliaKitBehaviour, () => {
     const [riptide] = enemy.statuses;
     if (riptide)
       TARTAGLIA_KIT.onKitEvent?.({ enemy, kind: KitEventKind.StatusTicked, status: riptide }, context, combatant);
-    const flash = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const flash = context.kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(riptide?.tickIntervalSeconds).toBe(3.9);
     expect(flash?.hits.map(({ poiseDamage }) => poiseDamage)).toStrictEqual([20, 20, 20]);
@@ -263,7 +268,7 @@ describe(createTartagliaKitBehaviour, () => {
     const context = createKitTestContext(combatant, { kitEffectState });
     if (riptide)
       TARTAGLIA_KIT.onKitEvent?.({ enemy, kind: KitEventKind.StatusTicked, status: riptide }, context, combatant);
-    const slash = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const slash = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(slash?.attackTag).toBe(AttackTag.ElementalSkill);
   });
@@ -275,7 +280,9 @@ describe(createTartagliaKitBehaviour, () => {
     const context = createKitTestContext(combatant);
     const target = { ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), position: { x: 0, z: -9 } };
     TARTAGLIA_KIT.elementalBurst.onStart?.(context, target);
-    const flashOfHavoc = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const flashOfHavoc = context.kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
     stepKitEffects(4 / 60, context);
 
     expect(flashOfHavoc?.body.position).toStrictEqual({ x: 0, z: -9 });

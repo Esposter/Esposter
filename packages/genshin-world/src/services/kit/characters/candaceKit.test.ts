@@ -11,6 +11,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -34,7 +35,7 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const CANDACE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, CANDACE_CHARACTER_ID);
 const countSummons = (kitEffectState: KitEffectState): number =>
-  kitEffectState.effects.filter((effect) => effect.kind === "summon").length;
+  kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon).length;
 
 const swapTo = (kitEffectState: KitEffectState, combatant: Combatant, incoming: Combatant): void =>
   CANDACE_KIT.onKitEvent?.(
@@ -80,7 +81,7 @@ describe(createCandaceKitBehaviour, () => {
   // Constellations
   const getPrayerSeconds = (constellationCount: number): number | undefined =>
     castKitAction(CANDACE_KIT.elementalBurst, createCandaceCombatant(constellationCount)).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     )?.secondsRemaining;
 
   const createCandaceCombatant = (constellationCount = 0): Combatant =>
@@ -135,7 +136,7 @@ describe(createCandaceKitBehaviour, () => {
     expect.hasAssertions();
 
     const shield = castKitAction(CANDACE_KIT.elementalSkill, createCandaceCombatant()).effects.find(
-      (effect): effect is KitShield => effect.kind === "shield",
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
     );
 
     expect({ health: shield?.health, secondsRemaining: shield?.secondsRemaining }).toStrictEqual({
@@ -149,7 +150,7 @@ describe(createCandaceKitBehaviour, () => {
 
     const [hold] = CANDACE_KIT.elementalSkillHolds ?? [];
     const shield = castKitAction(hold?.action ?? CANDACE_KIT.elementalSkill, createCandaceCombatant()).effects.find(
-      (effect): effect is KitShield => effect.kind === "shield",
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
     );
 
     expect({
@@ -175,7 +176,7 @@ describe(createCandaceKitBehaviour, () => {
     const swordMember = createCombatant(KUKI_CHARACTER_ID, WeaponType.Sword);
     const bowMember = createCombatant(KUKI_CHARACTER_ID + 1, WeaponType.Bow);
     const kitEffectState = castKitAction(CANDACE_KIT.elementalBurst, combatant);
-    const prayer = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+    const prayer = kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
     for (const activeCombatant of [swordMember, bowMember])
       prayer?.onTick(
         createKitTestContext(activeCombatant, {
@@ -185,7 +186,9 @@ describe(createCandaceKitBehaviour, () => {
         }),
         0,
       );
-    const infusions = kitEffectState.effects.filter((effect): effect is KitInfusion => effect.kind === "infusion");
+    const infusions = kitEffectState.effects.filter(
+      (effect): effect is KitInfusion => effect.kind === KitEffectKind.Infusion,
+    );
 
     expect(infusions.map(({ characterId, element }) => ({ characterId, element }))).toStrictEqual([
       { characterId: KUKI_CHARACTER_ID, element: Element.Hydro },
@@ -199,11 +202,11 @@ describe(createCandaceKitBehaviour, () => {
     const swordMember = createCombatant(KUKI_CHARACTER_ID, WeaponType.Sword);
     const kitEffectState = castKitAction(CANDACE_KIT.elementalBurst, combatant);
     for (let swap = 0; swap < 4; swap++) swapTo(kitEffectState, combatant, swordMember);
-    const wave = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const wave = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect({
       infusedCharacterIds: kitEffectState.effects
-        .filter((effect): effect is KitInfusion => effect.kind === "infusion")
+        .filter((effect): effect is KitInfusion => effect.kind === KitEffectKind.Infusion)
         .map(({ characterId }) => characterId),
       waves: countSummons(kitEffectState),
       waveShare: takeOne(wave?.hits ?? []).additiveBaseDamageBonus?.(combatant),

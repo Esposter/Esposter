@@ -7,6 +7,7 @@ import type { PartyMoonsign } from "#src/models/party/PartyMoonsign";
 import type { GroundPoint } from "genshin-engine";
 
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { ASCENDANT_GLEAM_STATUS_ID } from "#src/services/party/constants";
 import { getAscendantGleamBonus } from "#src/services/party/getAscendantGleamBonus";
@@ -44,7 +45,8 @@ export const getPartyMoonsign = (
   const ascendantGleam =
     level === MoonsignLevel.AscendantGleam
       ? effects.find(
-          (effect): effect is KitStatus => effect.kind === "status" && effect.id === ASCENDANT_GLEAM_STATUS_ID,
+          (effect): effect is KitStatus =>
+            effect.kind === KitEffectKind.Status && effect.id === ASCENDANT_GLEAM_STATUS_ID,
         )
       : undefined;
   const litCombatant = ascendantGleam && characterIdCombatantMap.get(ascendantGleam.characterId);

@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { MARTIAL_ARTIST_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createMartialArtistSetModule } from "#src/services/artifact/sets/createMartialArtistSetModule";
@@ -45,7 +46,7 @@ describe(createMartialArtistSetModule, () => {
 
     expect(
       kitEffectState.effects
-        .filter((effect): effect is KitBuff => effect.kind === "buff")
+        .filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff)
         .map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
     ).toStrictEqual([
       { amount: 0.25, attribute: Attribute.NormalAttackDamageBonus, secondsRemaining: 8 },

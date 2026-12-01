@@ -6,6 +6,7 @@ import type { KitShield } from "#src/models/kit/KitShield";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -80,12 +81,15 @@ describe(createBaizhuKitBehaviour, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     BAIZHU_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
     const elementalMasteryBuff = kitEffectState.effects.find(
-      (effect) => effect.kind === "buff" && effect.attribute === Attribute.ElementalMastery,
+      (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.ElementalMastery,
     );
 
     expect(BAIZHU_KIT.getSkillChargeBonus?.(combatant)).toBe(1);
     expect(
-      elementalMasteryBuff?.kind === "buff" && [elementalMasteryBuff.amount, elementalMasteryBuff.secondsRemaining],
+      elementalMasteryBuff?.kind === KitEffectKind.Buff && [
+        elementalMasteryBuff.amount,
+        elementalMasteryBuff.secondsRemaining,
+      ],
     ).toStrictEqual([80, 15]);
   });
 
@@ -99,7 +103,7 @@ describe(createBaizhuKitBehaviour, () => {
     expect(BAIZHU_KIT.getSkillChargeBonus?.(createBaizhuCombatant(0))).toBe(0);
     expect(
       kitEffectState.effects.some(
-        (effect) => effect.kind === "buff" && effect.attribute === Attribute.ElementalMastery,
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.ElementalMastery,
       ),
     ).toBe(false);
   });
@@ -140,7 +144,7 @@ describe(createBaizhuKitBehaviour, () => {
     expect.hasAssertions();
 
     const kitEffectState = castKitAction(BAIZHU_KIT.elementalBurst, createBaizhuCombatant());
-    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === KitEffectKind.Shield);
 
     expect({
       explosionHitMultiplier: shield?.explosion?.hit.talentMultiplier,
@@ -152,7 +156,7 @@ describe(createBaizhuKitBehaviour, () => {
     expect.hasAssertions();
 
     const shield = castKitAction(BAIZHU_KIT.elementalBurst, createBaizhuCombatant()).effects.find(
-      (effect): effect is KitShield => effect.kind === "shield",
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
     );
 
     expect(shield?.health).toBeCloseTo(0.008 * MAX_HEALTH + 77.03752, 6);

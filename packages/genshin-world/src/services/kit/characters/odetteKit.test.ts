@@ -9,6 +9,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { StellarReactionType } from "#src/models/combat/StellarReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -36,12 +37,12 @@ const { readFrame } = await readCharacterKitRecord(ODETTE_CHARACTER_ID);
 // The vortex's id and its stacks, shaped as the effects read for a test to compare
 const shapeEffects = (context: KitContext) =>
   context.kitEffectState.effects.map((effect) =>
-    effect.kind === "summon" ? { id: effect.id, stacks: effect.stacks } : effect.kind,
+    effect.kind === KitEffectKind.Summon ? { id: effect.id, stacks: effect.stacks } : effect.kind,
   );
 
 // The Dance Double a summon leaves on the effects, and the frames each of its hits falls at from its summon
 const checkIsDanceDouble = (effect: KitEffect): effect is KitSummon =>
-  effect.kind === "summon" && effect.id === DANCE_DOUBLE_ID;
+  effect.kind === KitEffectKind.Summon && effect.id === DANCE_DOUBLE_ID;
 const findDanceDoubles = (kitEffectState: KitEffectState) =>
   kitEffectState.effects.filter((effect) => checkIsDanceDouble(effect));
 const toHitFrames = ({ hits }: KitSummon) => hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));
@@ -117,7 +118,9 @@ describe(createOdetteKitBehaviour, () => {
 
     expect(
       effects.map((effect) =>
-        effect.kind === "summon" ? { id: effect.id, secondsRemaining: effect.secondsRemaining } : effect.kind,
+        effect.kind === KitEffectKind.Summon
+          ? { id: effect.id, secondsRemaining: effect.secondsRemaining }
+          : effect.kind,
       ),
     ).toStrictEqual([{ id: STELLAR_VORTEX_ID, secondsRemaining: STELLAR_VORTEX_FRAMES / 60 }]);
   });

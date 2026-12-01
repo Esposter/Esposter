@@ -3,6 +3,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitField } from "#src/models/kit/KitField";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsLionsFangAfter } from "#src/services/kit/characters/jean/checkIsLionsFangAfter";
 import { checkIsLionsFangField } from "#src/services/kit/characters/jean/checkIsLionsFangField";
 import {
@@ -26,7 +27,7 @@ export const createLionsFangStep =
     const activeCharacterId = activeCombatant.characterId;
     const isInside = checkIsInKitField(field, body.position);
     const leavingCharacterIds = kitEffectState.effects.flatMap((effect) =>
-      effect.kind === "buff" &&
+      effect.kind === KitEffectKind.Buff &&
       effect.source === LIONS_FANG_FIELD_SOURCE &&
       (!isInside || effect.characterId !== activeCharacterId)
         ? [effect.characterId]

@@ -2,6 +2,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitShield } from "#src/models/kit/KitShield";
 import type { Except } from "type-fest";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
@@ -14,7 +15,7 @@ export const castKitShield = (
   characterId: number,
   shield: Except<KitShield, "characterId" | "kind">,
 ): KitShield => {
-  const kitShield: KitShield = { ...shield, characterId, kind: "shield" };
+  const kitShield: KitShield = { ...shield, characterId, kind: KitEffectKind.Shield };
   addKitEffect(context.kitEffectState, kitShield);
   emitKitEvent({ kind: KitEventKind.ShieldCast, shield: kitShield }, context);
   return kitShield;

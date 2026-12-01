@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -57,7 +58,7 @@ const endFieldOf = (combatant: Combatant): KitEffect[] => {
   CHONGYUN_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
   const [field] = kitEffectState.effects;
   const enemy = { ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""), position: { x: 0, z: -5 } };
-  if (field?.kind === "field")
+  if (field?.kind === KitEffectKind.Field)
     CHONGYUN_KIT.onKitEvent?.(
       { effect: field, kind: KitEventKind.EffectExpired },
       createKitTestContext(combatant, { enemyMap: new Map([["", enemy]]), kitEffectState }),
@@ -80,7 +81,7 @@ describe(createChongyunKitBehaviour, () => {
   const kitBody = createKitBody({ x: 0, z: 0 });
   const castField = (combatant = createChongyunCombatant()): KitField | undefined =>
     castKitAction(CHONGYUN_KIT.elementalSkill, combatant).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
   const travelerCombatant: Combatant = {
     ...createChongyunCombatant(),
@@ -126,7 +127,7 @@ describe(createChongyunKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castKitAction(CHONGYUN_KIT.elementalSkill, createChongyunCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(createKitTestContext(createChongyunCombatant(), { kitEffectState }), 0);
@@ -136,7 +137,7 @@ describe(createChongyunKitBehaviour, () => {
     expect(field?.tickIntervalSeconds).toBe(1);
     expect(field?.secondsRemaining).toBeCloseTo(10 + 36 / 60 + 0.1);
     expect(kitEffectState.effects).toStrictEqual([
-      { characterId: CHONGYUN_CHARACTER_ID, element: Element.Cryo, kind: "infusion", secondsRemaining: 2 },
+      { characterId: CHONGYUN_CHARACTER_ID, element: Element.Cryo, kind: KitEffectKind.Infusion, secondsRemaining: 2 },
     ]);
   });
 
@@ -177,7 +178,7 @@ describe(createChongyunKitBehaviour, () => {
       {
         characterId: CHONGYUN_CHARACTER_ID,
         element: Element.Cryo,
-        kind: "infusion",
+        kind: KitEffectKind.Infusion,
         normalAttackSpeedBonus: 0.08,
         secondsRemaining: 2,
       },
@@ -201,7 +202,7 @@ describe(createChongyunKitBehaviour, () => {
     );
 
     expect(kitEffectState.effects.filter(({ kind }) => kind === "infusion")).toStrictEqual([
-      { characterId: TRAVELER_CHARACTER_ID, element: Element.Cryo, kind: "infusion", secondsRemaining: 2 },
+      { characterId: TRAVELER_CHARACTER_ID, element: Element.Cryo, kind: KitEffectKind.Infusion, secondsRemaining: 2 },
     ]);
   });
 
@@ -220,7 +221,7 @@ describe(createChongyunKitBehaviour, () => {
         createKitTestContext(combatant, { enemyMap: new Map([["", enemy]]), kitEffectState }),
         combatant,
       );
-    const blade = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const blade = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
     const [bladeHit] = blade?.hits ?? [];
 
     expect(field?.secondsRemaining).toBe(0);
@@ -241,7 +242,9 @@ describe(createChongyunKitBehaviour, () => {
       context,
       combatant,
     );
-    const blades = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const blades = context.kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(
       blades?.hits.map(({ hitmarkSeconds, talentMultiplier }) => [Math.round(hitmarkSeconds * 60), talentMultiplier]),
@@ -352,7 +355,7 @@ describe(createChongyunKitBehaviour, () => {
 
     const combatant = createChongyunCombatant(0, 6);
     const fourthBlade = castKitAction(CHONGYUN_KIT.elementalBurst, combatant).effects.find(
-      (effect): effect is KitSummon => effect.kind === "summon",
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
     );
     const party = createParty([CHONGYUN_CHARACTER_ID]);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -374,13 +377,15 @@ describe(createChongyunKitBehaviour, () => {
     const combatant = createChongyunCombatant(0);
 
     expect(tickFieldOn(combatant, castField(combatant))).toStrictEqual([
-      { characterId: CHONGYUN_CHARACTER_ID, element: Element.Cryo, kind: "infusion", secondsRemaining: 2 },
+      { characterId: CHONGYUN_CHARACTER_ID, element: Element.Cryo, kind: KitEffectKind.Infusion, secondsRemaining: 2 },
     ]);
   });
 
   test("the Ascension 4 passive, Rimechaser Blade, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
 
-    expect(endFieldOf(createChongyunCombatant(3)).filter((effect) => effect.kind === "summon")).toStrictEqual([]);
+    expect(
+      endFieldOf(createChongyunCombatant(3)).filter((effect) => effect.kind === KitEffectKind.Summon),
+    ).toStrictEqual([]);
   });
 });

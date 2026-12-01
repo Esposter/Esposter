@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKinichKitBehaviour, KINICH_CHARACTER_ID } from "#src/services/kit/characters/kinichKit";
@@ -94,7 +95,7 @@ describe(createKinichKitBehaviour, () => {
       createKitTestContext(createKinichCombatant(), { kitEffectState, random: () => rolls.shift() ?? 0 }),
     );
     const ajaw = takeOne(kitEffectState.effects);
-    assert(ajaw.kind === "summon");
+    assert(ajaw.kind === KitEffectKind.Summon);
 
     expect(ajaw.attackTag).toBe(AttackTag.ElementalBurst);
     expect(ajaw.hits.map(({ hitmarkSeconds }) => hitmarkSeconds * 60)).toStrictEqual([253, 398, 548, 698, 843, 993]);

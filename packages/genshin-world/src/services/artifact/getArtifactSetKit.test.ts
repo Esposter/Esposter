@@ -9,6 +9,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WildlifeKind } from "#src/models/wildlife/WildlifeKind";
 import {
@@ -134,7 +135,7 @@ describe(getArtifactSetKit, () => {
         amount: 120,
         attribute: Attribute.ElementalMastery,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
         source: "Instructor",
       },

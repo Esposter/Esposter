@@ -13,6 +13,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -44,9 +45,9 @@ import { assert, describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const NILOU_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NILOU_CHARACTER_ID);
 const findStance = (kitEffectState: KitEffectState): KitStance | undefined =>
-  kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance");
+  kitEffectState.effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance);
 const findField = (kitEffectState: KitEffectState): KitField | undefined =>
-  kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+  kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
 // The statuses and buffs the team's effects hold, in the order they were added
 const findStatuses = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "status");
 const findBuffs = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "buff");
@@ -300,7 +301,7 @@ describe(createNilouKitBehaviour, () => {
       [NILOU_CHARACTER_ID, ALHAITHAM_CHARACTER_ID, YELAN_CHARACTER_ID].map((characterId) => ({
         characterId,
         id: GOLDEN_CHALICE_BOUNTY_STATUS_ID,
-        kind: "status",
+        kind: KitEffectKind.Status,
         secondsRemaining: 30,
       })),
     );
@@ -344,7 +345,7 @@ describe(createNilouKitBehaviour, () => {
         amount: 100,
         attribute: Attribute.ElementalMastery,
         characterId,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 10,
         source: GOLDEN_CHALICE_BOUNTY_STATUS_ID,
       })),
@@ -489,7 +490,12 @@ describe(createNilouKitBehaviour, () => {
       energyAtConstellation3: getPartyMember(constellation3Context.party, NILOU_CHARACTER_ID).energy,
     }).toStrictEqual({
       burstStatuses: [
-        { characterId: NILOU_CHARACTER_ID, id: CONSTELLATION_4_BURST_STATUS_ID, kind: "status", secondsRemaining: 8 },
+        {
+          characterId: NILOU_CHARACTER_ID,
+          id: CONSTELLATION_4_BURST_STATUS_ID,
+          kind: KitEffectKind.Status,
+          secondsRemaining: 8,
+        },
       ],
       burstStatusesAtConstellation3: [],
       energy: 15,

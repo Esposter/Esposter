@@ -4,6 +4,7 @@ import type { KitShield } from "#src/models/kit/KitShield";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -73,7 +74,7 @@ export const createNighttimeWhispersInTheEchoingWoodsSetModule = (bonus: Artifac
         holdIncrease(kitEffectState, characterId, event.shield.secondsRemaining);
       else if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "shield" &&
+        event.effect.kind === KitEffectKind.Shield &&
         event.effect.isCrystallize &&
         isOnField
       )

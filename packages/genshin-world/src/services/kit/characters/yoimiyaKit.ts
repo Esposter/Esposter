@@ -3,6 +3,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
@@ -115,7 +116,7 @@ export const createYoimiyaKitBehaviour = ({
         removeKitEffects(
           kitEffectState,
           (effect) =>
-            effect.kind === "status" &&
+            effect.kind === KitEffectKind.Status &&
             effect.characterId === characterId &&
             effect.id === AUROUS_BLAZE_PENDING_STATUS_ID,
         );

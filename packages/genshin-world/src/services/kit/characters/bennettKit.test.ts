@@ -7,6 +7,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -36,7 +37,7 @@ const BENNETT_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, BENNETT_CHA
 const createFantasticVoyageField = (centre: GroundPoint): KitEffect => ({
   centre,
   characterId: BENNETT_CHARACTER_ID,
-  kind: "field",
+  kind: KitEffectKind.Field,
   nextTickSeconds: 1,
   onTick: () => {},
   radius: BENNETT_FIELD_RADIUS,
@@ -158,7 +159,7 @@ describe(createBennettKitBehaviour, () => {
         amount: 0.56 * BASE_ATTACK,
         attribute: Attribute.Attack,
         characterId: BENNETT_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 126 / 60,
       },
     ]);
@@ -186,7 +187,7 @@ describe(createBennettKitBehaviour, () => {
         amount: (0.56 + 0.2) * BASE_ATTACK,
         attribute: Attribute.Attack,
         characterId: BENNETT_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 126 / 60,
       },
     ]);
@@ -226,17 +227,22 @@ describe(createBennettKitBehaviour, () => {
         amount: (0.56 + 0.2) * BASE_ATTACK,
         attribute: Attribute.Attack,
         characterId: BENNETT_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 126 / 60,
       },
       {
         amount: 0.15,
         attribute: Attribute.PyroDamageBonus,
         characterId: BENNETT_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 126 / 60,
       },
-      { characterId: BENNETT_CHARACTER_ID, element: Element.Pyro, kind: "infusion", secondsRemaining: 126 / 60 },
+      {
+        characterId: BENNETT_CHARACTER_ID,
+        element: Element.Pyro,
+        kind: KitEffectKind.Infusion,
+        secondsRemaining: 126 / 60,
+      },
     ]);
   });
 
@@ -255,14 +261,14 @@ describe(createBennettKitBehaviour, () => {
         amount: (0.56 + 0.2) * BASE_ATTACK,
         attribute: Attribute.Attack,
         characterId: MONA_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 126 / 60,
       },
       {
         amount: 0.15,
         attribute: Attribute.PyroDamageBonus,
         characterId: MONA_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 126 / 60,
       },
     ]);

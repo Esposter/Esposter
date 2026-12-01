@@ -2,6 +2,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -70,7 +71,9 @@ export const createBygoneAzureTeardropPassiveModule = (params: number[]): Passiv
       removeKitEffects(
         kitEffectState,
         (effect) =>
-          effect.kind === "status" && effect.characterId === characterId && effect.id === AZURE_TEARDROP_RISE_ID,
+          effect.kind === KitEffectKind.Status &&
+          effect.characterId === characterId &&
+          effect.id === AZURE_TEARDROP_RISE_ID,
       );
     },
   };

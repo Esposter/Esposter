@@ -7,6 +7,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -64,7 +65,13 @@ describe(getPartyMoonsign, () => {
     expect.hasAssertions();
 
     const effects: KitEffect[] = [
-      { amount: 100, attribute: Attribute.ElementalMastery, characterId: 1, kind: "buff", secondsRemaining: 1 },
+      {
+        amount: 100,
+        attribute: Attribute.ElementalMastery,
+        characterId: 1,
+        kind: KitEffectKind.Buff,
+        secondsRemaining: 1,
+      },
     ];
 
     expect(getPartyMoonsign(characterIdCombatantMap, effects, party)).toStrictEqual({
@@ -82,7 +89,7 @@ describe(getPartyMoonsign, () => {
     expect.hasAssertions();
 
     const effects: KitEffect[] = [
-      { characterId: 3, id: ASCENDANT_GLEAM_STATUS_ID, kind: "status", secondsRemaining: 1 },
+      { characterId: 3, id: ASCENDANT_GLEAM_STATUS_ID, kind: KitEffectKind.Status, secondsRemaining: 1 },
     ];
 
     expect({

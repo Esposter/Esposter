@@ -1,5 +1,6 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 
@@ -8,7 +9,7 @@ export const spendKitResource = (kitEffectState: KitEffectState, characterId: nu
   const held = countKitResource(kitEffectState.effects, characterId, id);
   removeKitEffects(
     kitEffectState,
-    (effect) => effect.kind === "status" && effect.characterId === characterId && effect.id === id,
+    (effect) => effect.kind === KitEffectKind.Status && effect.characterId === characterId && effect.id === id,
   );
   return held;
 };

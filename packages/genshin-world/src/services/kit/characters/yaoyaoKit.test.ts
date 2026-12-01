@@ -6,6 +6,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -44,25 +45,25 @@ const stepFrames = (context: KitContext, frames: number): void => {
 // The Yuegui her skill spawns: the field whose throws repeat on an interval
 const findYuegui = (context: KitContext): KitField | undefined =>
   context.kitEffectState.effects.find(
-    (effect): effect is KitField => effect.kind === "field" && Number.isFinite(effect.tickIntervalSeconds),
+    (effect): effect is KitField => effect.kind === KitEffectKind.Field && Number.isFinite(effect.tickIntervalSeconds),
   );
 
 // Every radish on the field, in the order they were thrown
 const findRadishes = (context: KitContext): KitSummon[] =>
-  context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon");
+  context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
 const findRadish = (context: KitContext): KitSummon | undefined => findRadishes(context)[0];
 
 // The Yuegui Moonjade Descent spawns behind her, each one of its spawns adding one to those on the field
 const findJumpingYuegui = (context: KitContext): KitField[] =>
   context.kitEffectState.effects.filter(
-    (effect): effect is KitField => effect.kind === "field" && effect.id === "yaoyao-jumping-yuegui",
+    (effect): effect is KitField => effect.kind === KitEffectKind.Field && effect.id === "yaoyao-jumping-yuegui",
   );
 
 // The buffs on the field for an attribute, in the order they were added
 const findBuffs = (context: KitContext, attribute: Attribute): KitBuff[] =>
   context.kitEffectState.effects.filter(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === attribute,
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.attribute === attribute,
   );
 
 describe(createYaoyaoKitBehaviour, () => {
@@ -371,14 +372,12 @@ describe(createYaoyaoKitBehaviour, () => {
 
     stepFrames(context, 1);
     const buff = context.kitEffectState.effects.find(
-      (effect) => effect.kind === "buff" && effect.attribute === Attribute.DendroDamageBonus,
+      (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.DendroDamageBonus,
     );
 
-    expect(buff?.kind === "buff" ? [buff.amount, buff.characterId, buff.secondsRemaining] : undefined).toStrictEqual([
-      0.15,
-      YAOYAO_CHARACTER_ID,
-      8,
-    ]);
+    expect(
+      buff?.kind === KitEffectKind.Buff ? [buff.amount, buff.characterId, buff.secondsRemaining] : undefined,
+    ).toStrictEqual([0.15, YAOYAO_CHARACTER_ID, 8]);
   });
 
   test("constellation 1 restores 15 stamina to the party's pool on a radish heal, once each 5 seconds", () => {

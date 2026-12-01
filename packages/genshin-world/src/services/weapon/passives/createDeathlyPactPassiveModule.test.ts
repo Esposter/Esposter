@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -12,7 +13,7 @@ import { describe, expect, test } from "vitest";
 
 const readBuffs = (effects: readonly KitEffect[]) =>
   effects
-    .filter((effect) => effect.kind === "buff")
+    .filter((effect) => effect.kind === KitEffectKind.Buff)
     .map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining }));
 
 describe(createDeathlyPactPassiveModule, () => {

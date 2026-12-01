@@ -2,6 +2,7 @@ import type { Reaction } from "#src/models/combat/Reaction";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { addPolestarField } from "#src/services/kit/addPolestarField";
@@ -11,7 +12,7 @@ import { describe, expect, test } from "vitest";
 // Summarises each effect: a field by the fields a Polestar Field is read by, any other effect by its kind alone
 const summarise = (kitEffectState: KitEffectState) =>
   kitEffectState.effects.map((effect) =>
-    effect.kind === "field"
+    effect.kind === KitEffectKind.Field
       ? {
           centre: effect.centre,
           characterId: effect.characterId,
@@ -70,12 +71,14 @@ describe(addPolestarField, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     addPolestarField(kitEffectState, ODETTE_CHARACTER_ID, [STELLAR_CONDUCT], POSITION);
-    for (const effect of kitEffectState.effects) if (effect.kind === "field") effect.secondsRemaining = 1;
+    for (const effect of kitEffectState.effects) if (effect.kind === KitEffectKind.Field) effect.secondsRemaining = 1;
 
     addPolestarField(kitEffectState, ODETTE_CHARACTER_ID, [STELLAR_CONDUCT], POSITION);
 
     expect(
-      kitEffectState.effects.map((effect) => (effect.kind === "field" ? effect.secondsRemaining : effect.kind)),
+      kitEffectState.effects.map((effect) =>
+        effect.kind === KitEffectKind.Field ? effect.secondsRemaining : effect.kind,
+      ),
     ).toStrictEqual([7]);
   });
 
@@ -84,12 +87,14 @@ describe(addPolestarField, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     addPolestarField(kitEffectState, ODETTE_CHARACTER_ID, [STELLAR_CONDUCT], POSITION);
-    for (const effect of kitEffectState.effects) if (effect.kind === "field") effect.secondsRemaining = 1;
+    for (const effect of kitEffectState.effects) if (effect.kind === KitEffectKind.Field) effect.secondsRemaining = 1;
 
     addPolestarField(kitEffectState, ODETTE_CHARACTER_ID, [STELLAR_CONDUCT], { x: 30, z: 4 });
 
     expect(
-      kitEffectState.effects.map((effect) => (effect.kind === "field" ? effect.secondsRemaining : effect.kind)),
+      kitEffectState.effects.map((effect) =>
+        effect.kind === KitEffectKind.Field ? effect.secondsRemaining : effect.kind,
+      ),
     ).toStrictEqual([1, 7]);
   });
 

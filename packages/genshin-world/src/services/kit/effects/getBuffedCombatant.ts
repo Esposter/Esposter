@@ -4,6 +4,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { Party } from "#src/models/party/Party";
 import type { GroundPoint } from "genshin-engine";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { DAMAGE_BONUS_ATTRIBUTES } from "#src/services/combat/damage/constants";
 import { applyCombatantBonuses } from "#src/services/kit/effects/applyCombatantBonuses";
 import { checkIsEnduringRock } from "#src/services/party/checkIsEnduringRock";
@@ -24,7 +25,7 @@ export const getBuffedCombatant = (
   position?: GroundPoint,
 ): Combatant => {
   const buffs = effects.filter(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.characterId === combatant.characterId,
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.characterId === combatant.characterId,
   );
   const passiveBonuses =
     combatant.kit.getPassiveBonuses?.(

@@ -16,6 +16,7 @@ import { AuraType } from "#src/models/combat/AuraType";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { StellarReactionType } from "#src/models/combat/StellarReactionType";
 import { EnemyFamily } from "#src/models/enemy/EnemyFamily";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -206,7 +207,7 @@ describe(strikeKitEnemies, () => {
       amount: 100,
       attribute: Attribute.ElementalMastery,
       characterId: TRAVELER_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 5,
     };
     const context = createKitTestContext(hookCombatant, {
@@ -435,7 +436,7 @@ describe(strikeKitEnemies, () => {
         amount: 1,
         characterId: TRAVELER_CHARACTER_ID,
         element: Element.Cryo,
-        kind: "elementCriticalDamage",
+        kind: KitEffectKind.ElementCriticalDamage,
         secondsRemaining: 1,
       },
     ];

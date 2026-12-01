@@ -5,6 +5,7 @@ import type { KitReactionTriggeredEvent } from "#src/models/kit/KitReactionTrigg
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { INSTRUCTOR_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createInstructorSetModule } from "#src/services/artifact/sets/createInstructorSetModule";
@@ -54,7 +55,7 @@ describe(createInstructorSetModule, () => {
         amount: 120,
         attribute: Attribute.ElementalMastery,
         characterId,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
         source: "Instructor",
       })),

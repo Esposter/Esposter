@@ -6,6 +6,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { castMichiyukuHagetsu } from "#src/services/kit/characters/ayato/castMichiyukuHagetsu";
 import { MICHIYUKU_HAGETSU_ID, NAMISEN_STATUS_ID } from "#src/services/kit/characters/ayato/constants";
@@ -140,7 +141,7 @@ export const createAyatoKitBehaviour = ({
       if (event.kind !== KitEventKind.CharacterSwapped) return;
       if (event.characterId === combatant.characterId)
         for (const effect of kitEffectState.effects)
-          if (effect.kind === "field" && effect.id === MICHIYUKU_HAGETSU_ID) effect.secondsRemaining = 0;
+          if (effect.kind === KitEffectKind.Field && effect.id === MICHIYUKU_HAGETSU_ID) effect.secondsRemaining = 0;
       if (event.previousCharacterId !== combatant.characterId) return;
       const namisen = findKitStatus(kitEffectState.effects, combatant.characterId, NAMISEN_STATUS_ID);
       if (namisen) namisen.secondsRemaining = 0;

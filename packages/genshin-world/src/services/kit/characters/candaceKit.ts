@@ -10,6 +10,7 @@ import type { KitShield } from "#src/models/kit/KitShield";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsMeleeWeapon } from "#src/services/kit/checkIsMeleeWeapon";
@@ -49,7 +50,7 @@ const CONSTELLATION_2_SOURCE = "candace-constellation-2";
 const findPrayerField = (effects: readonly KitEffect[], characterId: number): KitField | undefined =>
   effects.find(
     (effect): effect is KitField =>
-      effect.kind === "field" && effect.characterId === characterId && effect.id === PRAYER_FIELD_ID,
+      effect.kind === KitEffectKind.Field && effect.characterId === characterId && effect.id === PRAYER_FIELD_ID,
   );
 // The Prayer's infusion on a party member with a sword, claymore or polearm, as its field's tick and a swap give it
 const infuse = (kitEffectState: KitEffectState, { characterId, weaponType }: Combatant): void => {
@@ -57,7 +58,7 @@ const infuse = (kitEffectState: KitEffectState, { characterId, weaponType }: Com
   addKitEffect(kitEffectState, {
     characterId,
     element: Element.Hydro,
-    kind: "infusion",
+    kind: KitEffectKind.Infusion,
     secondsRemaining: INFUSION_SECONDS,
   });
 };

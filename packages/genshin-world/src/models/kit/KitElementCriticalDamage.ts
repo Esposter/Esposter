@@ -1,3 +1,4 @@
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { Element } from "#src/models/shared/Element";
 
 // A CRIT DMG bonus on one character's strikes of one element, added to the CRIT DMG each of them is priced from, for
@@ -6,7 +7,7 @@ export interface KitElementCriticalDamage {
   amount: number;
   characterId: number;
   element: Element;
-  kind: "elementCriticalDamage";
+  kind: typeof KitEffectKind.ElementCriticalDamage;
   secondsRemaining: number;
   source?: string;
 }

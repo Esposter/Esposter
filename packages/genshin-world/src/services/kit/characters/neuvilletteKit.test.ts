@@ -4,6 +4,7 @@ import type { KitHealthChangedEvent } from "#src/models/kit/KitHealthChangedEven
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -126,7 +127,9 @@ describe("the burst's droplets", () => {
       dropletCounts.push(
         context.kitEffectState.effects.filter(
           (effect) =>
-            effect.kind === "field" && effect.id === SOURCEWATER_DROPLET_FIELD_ID && effect.secondsRemaining > 0,
+            effect.kind === KitEffectKind.Field &&
+            effect.id === SOURCEWATER_DROPLET_FIELD_ID &&
+            effect.secondsRemaining > 0,
         ).length,
       );
     }
@@ -164,7 +167,8 @@ const createHealEvent = (): KitHealthChangedEvent => ({
 
 const countDroplets = (context: KitContext): number =>
   context.kitEffectState.effects.filter(
-    (effect) => effect.kind === "field" && effect.id === SOURCEWATER_DROPLET_FIELD_ID && effect.secondsRemaining > 0,
+    (effect) =>
+      effect.kind === KitEffectKind.Field && effect.id === SOURCEWATER_DROPLET_FIELD_ID && effect.secondsRemaining > 0,
   ).length;
 
 describe("constellation 4's droplet on a heal", () => {

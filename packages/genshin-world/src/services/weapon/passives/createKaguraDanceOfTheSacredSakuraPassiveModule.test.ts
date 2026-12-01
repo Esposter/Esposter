@@ -5,6 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { StellarReactionType } from "#src/models/combat/StellarReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -23,8 +24,8 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 const readPyroDamageBonus = ({ kitEffectState }: KitContext): number =>
   kitEffectState.effects
-    .filter((effect) => effect.kind === "buff" && effect.attribute === Attribute.PyroDamageBonus)
-    .reduce((sum, effect) => sum + (effect.kind === "buff" ? effect.amount : 0), 0);
+    .filter((effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.PyroDamageBonus)
+    .reduce((sum, effect) => sum + (effect.kind === KitEffectKind.Buff ? effect.amount : 0), 0);
 
 describe(createKaguraDanceOfTheSacredSakuraPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");

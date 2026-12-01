@@ -1,5 +1,6 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { FLOAT_RESIDUE } from "#src/services/floatResidue";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -28,7 +29,7 @@ export const createOppidanAmbushPassiveModule = (params: number[]): PassiveModul
     onKitEvent: (event, { kitEffectState }, { characterId }) => {
       if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "status" &&
+        event.effect.kind === KitEffectKind.Status &&
         event.effect.characterId === characterId &&
         event.effect.id === OPPIDAN_AMBUSH_HOLD_ID
       )

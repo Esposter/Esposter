@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { OCEAN_HUED_CLAM_ARTIFACT_SET_ID, OCEAN_HUED_CLAM_FOAM_ID } from "#src/services/artifact/constants";
 import { createOceanHuedClamSetModule } from "#src/services/artifact/sets/createOceanHuedClamSetModule";
@@ -59,7 +60,9 @@ const createHeal = (healthShare: number, sourceCharacterId: number): KitEvent =>
   sourceCharacterId,
 });
 const countFoams = (kitEffectState: KitEffectState) =>
-  kitEffectState.effects.filter((effect) => effect.kind === "field" && effect.id === OCEAN_HUED_CLAM_FOAM_ID).length;
+  kitEffectState.effects.filter(
+    (effect) => effect.kind === KitEffectKind.Field && effect.id === OCEAN_HUED_CLAM_FOAM_ID,
+  ).length;
 
 describe(createOceanHuedClamSetModule, () => {
   const kind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);

@@ -4,6 +4,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -67,12 +68,12 @@ describe(createPurifyingCrownPassiveModule, () => {
       context,
     );
 
-    expect(context.kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual([
+    expect(context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual([
       {
         amount: 0.24,
         attribute: Attribute.AttackPercent,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 20,
         source: PURIFYING_CROWN_SOURCE,
       },

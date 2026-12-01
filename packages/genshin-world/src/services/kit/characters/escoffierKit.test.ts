@@ -7,6 +7,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -34,7 +35,7 @@ const getShred = (ascension: number, deployedElements: (Element | undefined)[]):
   const combatant = { ...createEscoffierCombatant(ascension), deployedElements };
   const kitEffectState: KitEffectState = { effects: [] };
   ESCOFFIER_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+  const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
   return summon?.hits[0]?.enemyStatus?.(combatant, combatant.attributes.maxHealth)?.resistanceReduction?.[Element.Cryo];
 };
 
@@ -68,7 +69,7 @@ const readOwnCriticalDamageBonus = (context: KitContext, element: Element): numb
 const castScoringCutsFieldIds = (ascension: number): (string | undefined)[] => {
   const context = createKitTestContext(createEscoffierCombatant(ascension));
   ESCOFFIER_KIT.elementalBurst.onStart?.(context);
-  return context.kitEffectState.effects.flatMap((effect) => (effect.kind === "field" ? [effect.id] : []));
+  return context.kitEffectState.effects.flatMap((effect) => (effect.kind === KitEffectKind.Field ? [effect.id] : []));
 };
 
 describe(createEscoffierKitBehaviour, () => {

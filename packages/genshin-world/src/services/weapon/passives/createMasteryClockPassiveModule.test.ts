@@ -3,6 +3,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
@@ -15,7 +16,7 @@ import { describe, expect, test } from "vitest";
 // The buff a character has on the team's effects, if it has one
 const findBuff = (context: KitContext, characterId: number): KitBuff | undefined =>
   context.kitEffectState.effects.find(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.characterId === characterId,
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.characterId === characterId,
   );
 
 describe(createMasteryClockPassiveModule, () => {
@@ -53,7 +54,7 @@ describe(createMasteryClockPassiveModule, () => {
     const context = createTeamContext(wielder, other);
     stepSeconds(context, jinnisWhisper, 20.5);
 
-    expect(context.kitEffectState.effects.filter((effect) => effect.kind === "buff")).toHaveLength(2);
+    expect(context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toHaveLength(2);
     // Twelve seconds, less the 29 sixtieths of a second run since the tick at about twenty seconds
     expect(findBuff(context, TRAVELER_CHARACTER_ID)?.secondsRemaining).toBeCloseTo(11.5167);
   });

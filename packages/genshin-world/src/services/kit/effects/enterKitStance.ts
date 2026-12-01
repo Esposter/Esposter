@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitStanceActions } from "#src/models/kit/KitStanceActions";
 import type { KitSwapEndable } from "#src/models/kit/KitSwapEndable";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { tagKitHits } from "#src/services/kit/tagKitHits";
@@ -23,7 +24,7 @@ export const enterKitStance = (
     combatant: { ...combatant, kit: tagKitHits({ ...combatant.kit, ...actions }) },
     elapsedSeconds: 0,
     ...(isEndedOnSwap && { isEndedOnSwap }),
-    kind: "stance",
+    kind: KitEffectKind.Stance,
     secondsRemaining,
   });
   if (resource)

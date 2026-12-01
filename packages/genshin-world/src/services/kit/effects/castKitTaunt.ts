@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { Except } from "type-fest";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 
 // A taunt cast onto the team's effects where its body stands, priced by the combatant that cast it as it stood then. It
@@ -19,7 +20,7 @@ export const castKitTaunt = (
     combatant,
     ...(explosion && { explosion }),
     health,
-    kind: "taunt",
+    kind: KitEffectKind.Taunt,
     secondsRemaining,
   });
 };

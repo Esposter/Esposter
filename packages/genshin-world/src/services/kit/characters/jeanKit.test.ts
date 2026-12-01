@@ -8,6 +8,7 @@ import type { KitPartyMemberStruckEvent } from "#src/models/kit/KitPartyMemberSt
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -164,7 +165,7 @@ describe(createJeanKitBehaviour, () => {
           amount: 0.4,
           attribute: Attribute.AnemoDamageBonus,
           characterId: JEAN_CHARACTER_ID,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 46 / 60,
         },
       ],
@@ -226,7 +227,9 @@ describe(createJeanKitBehaviour, () => {
 
     expect(
       context.kitEffectState.effects.flatMap((effect) =>
-        effect.kind === "buff" ? [[effect.characterId, effect.attribute, effect.amount, effect.secondsRemaining]] : [],
+        effect.kind === KitEffectKind.Buff
+          ? [[effect.characterId, effect.attribute, effect.amount, effect.secondsRemaining]]
+          : [],
       ),
     ).toStrictEqual([
       [JEAN_CHARACTER_ID, Attribute.MovementSpeed, 0.15, 15],

@@ -14,6 +14,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsLunarReactionType } from "#src/services/combat/checkIsLunarReactionType";
@@ -252,7 +253,7 @@ const applyConstellation2 = (context: KitContext, combatant: Combatant, reaction
   const { amountPerMaxHealth, attribute, source } = CONSTELLATION_2_TEAM_BUFFS[reactionType];
   for (const effect of context.kitEffectState.effects)
     if (
-      effect.kind === "buff" &&
+      effect.kind === KitEffectKind.Buff &&
       effect.source !== undefined &&
       effect.source !== source &&
       CONSTELLATION_2_TEAM_SOURCES.has(effect.source)
@@ -428,7 +429,7 @@ export const createColumbinaKitBehaviour = ({
         // Skill stands, and keeps its ticks. A press with none standing starts from no gravity
         const standingField = kitEffectState.effects.find(
           (effect): effect is KitField =>
-            effect.kind === "field" &&
+            effect.kind === KitEffectKind.Field &&
             effect.id === COLUMBINA_SKILL_FIELD_ID &&
             effect.characterId === combatant.characterId,
         );

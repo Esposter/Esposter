@@ -7,6 +7,7 @@ import type { KitEvent } from "#src/models/kit/KitEvent";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -59,7 +60,9 @@ const createEnemyGeoHit = (striker: Combatant): KitEvent => ({
 const findDefenseBuff = (context: KitContext, characterId: number) =>
   context.kitEffectState.effects.find(
     (effect): effect is KitBuff =>
-      effect.kind === "buff" && effect.characterId === characterId && effect.attribute === Attribute.Defense,
+      effect.kind === KitEffectKind.Buff &&
+      effect.characterId === characterId &&
+      effect.attribute === Attribute.Defense,
   );
 
 const priceStrike = (context: KitContext, illuga: Combatant, striker: Combatant, element: Element) =>
@@ -252,7 +255,8 @@ describe(createIllugaKitBehaviour, () => {
     const { context, traveler } = createTeamContext(illuga);
     ILLUGA_KIT.elementalBurst.onStart?.(context);
     context.activeCombatant = traveler;
-    const summonCount = () => context.kitEffectState.effects.filter((effect) => effect.kind === "summon").length;
+    const summonCount = () =>
+      context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon).length;
 
     for (let hit = 0; hit < 6; hit++) emitKitEvent(createEnemyGeoHit(traveler), context);
 
@@ -286,7 +290,7 @@ describe(createIllugaKitBehaviour, () => {
     const elementalMastery = () =>
       context.kitEffectState.effects.find(
         (effect): effect is KitBuff =>
-          effect.kind === "buff" &&
+          effect.kind === KitEffectKind.Buff &&
           effect.characterId === TRAVELER_CHARACTER_ID &&
           effect.attribute === Attribute.ElementalMastery,
       );
@@ -301,7 +305,9 @@ describe(createIllugaKitBehaviour, () => {
 
     expect(elementalMastery()?.amount).toBe(50);
 
-    context.kitEffectState.effects = context.kitEffectState.effects.filter((effect) => effect.kind !== "buff");
+    context.kitEffectState.effects = context.kitEffectState.effects.filter(
+      (effect) => effect.kind !== KitEffectKind.Buff,
+    );
     ILLUGA_KIT.onStep?.(context, withMoonsignBenediction(illuga, 6), 0.1);
 
     expect(elementalMastery()?.amount).toBe(80);

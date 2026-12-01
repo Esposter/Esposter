@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 
@@ -14,7 +15,7 @@ export const collectDelayedKitEnergy = (
 ): void => {
   if (
     event.kind !== KitEventKind.EffectExpired ||
-    event.effect.kind !== "status" ||
+    event.effect.kind !== KitEffectKind.Status ||
     event.effect.characterId !== combatant.characterId ||
     event.effect.id !== id
   )

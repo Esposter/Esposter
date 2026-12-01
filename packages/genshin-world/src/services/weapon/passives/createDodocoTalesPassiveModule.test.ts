@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { createDodocoTalesPassiveModule } from "#src/services/weapon/passives/createDodocoTalesPassiveModule";
 import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
@@ -30,7 +31,7 @@ describe(createDodocoTalesPassiveModule, () => {
       amount: 0.32,
       attribute: Attribute.ChargedAttackDamageBonus,
       characterId: wielder.characterId,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 6,
       source: "dodocoTalesNormalAttack",
     });
@@ -48,7 +49,7 @@ describe(createDodocoTalesPassiveModule, () => {
       amount: 0.16,
       attribute: Attribute.AttackPercent,
       characterId: wielder.characterId,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 6,
       source: "dodocoTalesChargedAttack",
     });

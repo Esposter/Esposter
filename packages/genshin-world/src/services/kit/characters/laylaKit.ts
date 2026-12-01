@@ -7,6 +7,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsLaylaShieldLive } from "#src/services/kit/characters/layla/checkIsLaylaShieldLive";
@@ -277,7 +278,7 @@ export const createLaylaKitBehaviour = ({
           addNightStars(kitEffectState, combatant, 2, SKILL_NIGHT_STAR_ICD);
       } else if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "shield" &&
+        event.effect.kind === KitEffectKind.Shield &&
         event.effect.characterId === LAYLA_CHARACTER_ID
       ) {
         // The shield's end clears the Night Stars, unless Shooting Stars are firing, and ends its tick
@@ -295,7 +296,9 @@ export const createLaylaKitBehaviour = ({
           removeKitEffects(
             tick.kitEffectState,
             (effect) =>
-              effect.kind === "status" && effect.characterId === characterId && effect.id === LAYLA_DAWN_STAR_ID,
+              effect.kind === KitEffectKind.Status &&
+              effect.characterId === characterId &&
+              effect.id === LAYLA_DAWN_STAR_ID,
           );
         });
       }

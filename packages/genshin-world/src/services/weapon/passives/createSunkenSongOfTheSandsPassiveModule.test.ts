@@ -5,6 +5,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -21,7 +22,7 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const readMemberBuffs = (effects: readonly KitEffect[], characterId: number) =>
   effects.flatMap((effect) =>
-    effect.kind === "buff" && effect.characterId === characterId
+    effect.kind === KitEffectKind.Buff && effect.characterId === characterId
       ? [{ amount: effect.amount, attribute: effect.attribute, secondsRemaining: effect.secondsRemaining }]
       : [],
   );

@@ -1,5 +1,6 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -59,7 +60,7 @@ describe(createIwakuraSuccessionPassiveModule, () => {
         effect: {
           characterId: TRAVELER_CHARACTER_ID,
           id: SUCCESSION_ENERGY_ID,
-          kind: "status",
+          kind: KitEffectKind.Status,
           secondsRemaining: 0,
           stacks: 8,
         },

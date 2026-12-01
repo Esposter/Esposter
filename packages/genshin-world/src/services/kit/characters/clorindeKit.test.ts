@@ -6,6 +6,7 @@ import type { Party } from "#src/models/party/Party";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
@@ -52,7 +53,7 @@ const castNightVigilAction = (
   const stance = findKitStance(kitEffectState.effects, CLORINDE_CHARACTER_ID)?.combatant;
   if (stance === undefined) return [];
   pickAction(stance)?.onStart?.(createKitTestContext(stance, { kitEffectState, party }));
-  return kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon");
+  return kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 };
 
 describe(createClorindeKitBehaviour, () => {
@@ -62,21 +63,25 @@ describe(createClorindeKitBehaviour, () => {
     const kitEffectState = castKitAction(CLORINDE_KIT.elementalSkill, createClorindeCombatant(6));
 
     expect(
-      kitEffectState.effects.find((effect) => effect.kind === "buff" && effect.attribute === Attribute.CriticalRate),
+      kitEffectState.effects.find(
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.CriticalRate,
+      ),
     ).toStrictEqual({
       amount: 0.1,
       attribute: Attribute.CriticalRate,
       characterId: CLORINDE_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 12,
     });
     expect(
-      kitEffectState.effects.find((effect) => effect.kind === "buff" && effect.attribute === Attribute.CriticalDamage),
+      kitEffectState.effects.find(
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.CriticalDamage,
+      ),
     ).toStrictEqual({
       amount: 0.7,
       attribute: Attribute.CriticalDamage,
       characterId: CLORINDE_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 12,
     });
   });
@@ -86,7 +91,7 @@ describe(createClorindeKitBehaviour, () => {
 
     const kitEffectState = castKitAction(CLORINDE_KIT.elementalSkill, createClorindeCombatant(5));
 
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "buff")).toHaveLength(0);
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toHaveLength(0);
   });
 
   test("reads the burst's cooldown and cost, the charged attack's stamina and the strikes' multipliers from her proud skill groups", () => {
@@ -183,7 +188,7 @@ describe(createClorindeKitBehaviour, () => {
       amount: 0.2,
       attribute: Attribute.HealthPercent,
       characterId: CLORINDE_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 10,
     };
     const unbuffed = createClorindeParty(0.5, 0.1);

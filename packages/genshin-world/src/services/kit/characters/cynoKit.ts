@@ -13,6 +13,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import {
@@ -96,7 +97,7 @@ const addDayOfTheJackal = (kitEffectState: KitEffectState, characterId: number, 
 const findJudicationField = (effects: readonly KitEffect[], characterId: number): KitField | undefined =>
   effects.find(
     (effect): effect is KitField =>
-      effect.kind === "field" && effect.characterId === characterId && effect.id === JUDICATION_FIELD_ID,
+      effect.kind === KitEffectKind.Field && effect.characterId === characterId && effect.id === JUDICATION_FIELD_ID,
   );
 const checkIsC4Reaction = ({ element, reactionType }: Reaction): boolean =>
   ELECTRO_REACTION_TYPES.has(reactionType) || (reactionType === ReactionType.Swirl && element === Element.Electro);
@@ -316,9 +317,11 @@ export const createCynoKitBehaviour = ({
         if (event.previousCharacterId !== characterId) return;
         const buff = kitEffectState.effects.find(
           (effect) =>
-            effect.kind === "buff" && effect.characterId === characterId && effect.source === BURST_BUFF_SOURCE,
+            effect.kind === KitEffectKind.Buff &&
+            effect.characterId === characterId &&
+            effect.source === BURST_BUFF_SOURCE,
         );
-        if (buff?.kind === "buff") buff.secondsRemaining = 0;
+        if (buff?.kind === KitEffectKind.Buff) buff.secondsRemaining = 0;
         const judication = findJudicationField(kitEffectState.effects, characterId);
         if (judication) judication.secondsRemaining = 0;
         return;

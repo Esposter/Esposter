@@ -6,6 +6,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -57,7 +58,9 @@ const triggerSwirl = (combatant: Combatant, context: KitContext): void =>
 const getDarumaRadii = (ascension: number): number[] => {
   const context = createKitTestContext(createSayuCombatant(ascension));
   SAYU_KIT.elementalBurst.onStart?.(context);
-  const summon = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+  const summon = context.kitEffectState.effects.find(
+    (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+  );
   return summon?.hits.map((hit) => hit.hitArea.radius) ?? [];
 };
 

@@ -12,6 +12,7 @@ import type { Party } from "#src/models/party/Party";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -49,7 +50,7 @@ const countNightStars = (kitEffectState: KitEffectState) =>
 // The Dawn Star statuses the team holds, one on each deployed member
 const findDawnStars = (kitEffectState: KitEffectState): KitStatus[] =>
   kitEffectState.effects.filter(
-    (effect): effect is KitStatus => effect.kind === "status" && effect.id === LAYLA_DAWN_STAR_ID,
+    (effect): effect is KitStatus => effect.kind === KitEffectKind.Status && effect.id === LAYLA_DAWN_STAR_ID,
   );
 
 const sendSkillUsed = (context: KitContext) =>
@@ -74,7 +75,7 @@ const stepRecordingCasts = (context: KitContext, frames: number, fromFrame = 0) 
   for (let frame = 1; frame <= frames; frame++) {
     stepKitEffects(FIXED_STEP_SECONDS, context);
     for (const effect of context.kitEffectState.effects)
-      if (effect.kind === "summon" && !seenHits.has(effect.hits)) {
+      if (effect.kind === KitEffectKind.Summon && !seenHits.has(effect.hits)) {
         seenHits.add(effect.hits);
         casts.push({ frame: fromFrame + frame, hit: takeOne(effect.hits, 0), summon: effect });
       }
@@ -160,7 +161,7 @@ describe(createLaylaKitBehaviour, () => {
     expect.hasAssertions();
 
     const shield = castKitAction(LAYLA_KIT.elementalSkill, createLaylaCombatant()).effects.find(
-      (effect): effect is KitShield => effect.kind === "shield",
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
     );
 
     expect({ health: shield?.health, secondsRemaining: shield?.secondsRemaining }).toStrictEqual({
@@ -176,9 +177,9 @@ describe(createLaylaKitBehaviour, () => {
     LAYLA_KIT.elementalSkill.onStart?.(
       createKitTestContext({ ...createLaylaCombatant(), constellationCount: 1 }, { kitEffectState }),
     );
-    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === KitEffectKind.Shield);
     const baseShield = castKitAction(LAYLA_KIT.elementalSkill, createLaylaCombatant()).effects.find(
-      (effect): effect is KitShield => effect.kind === "shield",
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
     );
 
     expect(shield?.health).toBeCloseTo((baseShield?.health ?? 0) * 1.2);
@@ -191,9 +192,9 @@ describe(createLaylaKitBehaviour, () => {
     LAYLA_KIT.elementalSkill.onStart?.(
       createKitTestContext({ ...createLaylaCombatant(), constellationCount: 0 }, { kitEffectState }),
     );
-    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+    const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === KitEffectKind.Shield);
     const baseShield = castKitAction(LAYLA_KIT.elementalSkill, createLaylaCombatant()).effects.find(
-      (effect): effect is KitShield => effect.kind === "shield",
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
     );
 
     expect(shield?.health).toBe(baseShield?.health);
@@ -203,7 +204,7 @@ describe(createLaylaKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castKitAction(LAYLA_KIT.elementalBurst, createLaylaCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
 
     expect({
@@ -289,7 +290,7 @@ describe(createLaylaKitBehaviour, () => {
     stepKitSeconds(context, 0.62);
 
     const starlightSlug = context.kitEffectState.effects.find(
-      (effect): effect is KitSummon => effect.kind === "summon",
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
     );
     assert.exists(starlightSlug);
     const [strike] = starlightSlug.hits;
@@ -398,9 +399,11 @@ describe(createLaylaKitBehaviour, () => {
     expect.hasAssertions();
 
     const kitEffectState = castKitAction(LAYLA_KIT.elementalBurst, createLaylaCombatant());
-    const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+    const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
     field?.onTick(createKitTestContext(createLaylaCombatant(), { kitEffectState }), 0);
-    const slugStrike = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon")?.hits[0];
+    const slugStrike = kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    )?.hits[0];
     const buffedStriker: Combatant = {
       ...createLaylaCombatant(),
       attributes: computeCharacterAttributes([

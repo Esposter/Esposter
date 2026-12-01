@@ -1,6 +1,7 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyStatus } from "#src/models/enemy/EnemyStatus";
 import type { Combatant } from "#src/models/kit/Combatant";
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitHit } from "#src/models/kit/KitHit";
 
 // A bubble holding an enemy for the seconds left of it, which bursts once when the enemy takes a hit with poise damage
@@ -11,7 +12,7 @@ export interface KitBubble {
   enemy: Enemy;
   explosion: KitHit;
   isBurst?: true;
-  kind: "bubble";
+  kind: typeof KitEffectKind.Bubble;
   omen: EnemyStatus;
   secondsRemaining: number;
 }

@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { GILDED_DREAMS_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
@@ -33,7 +34,7 @@ const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_
 // The buffs the wearer carries from the set
 const getGildedBuffs = (kitEffectState: KitEffectState): KitBuff[] =>
   kitEffectState.effects.filter(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.source === GILDED_DREAMS_SOURCE,
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === GILDED_DREAMS_SOURCE,
   );
 
 describe(createGildedDreamsSetModule, () => {

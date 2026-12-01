@@ -8,6 +8,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { clearGrimheartStacks } from "#src/services/kit/characters/eula/clearGrimheartStacks";
@@ -127,7 +128,10 @@ export const createEulaKitBehaviour = ({
         // A fresh cast takes the Sword's stacks from zero, as the cast resets them, Constellation 6 starting it with
         // Five
         spendKitResource(kitEffectState, characterId, LIGHTFALL_STACKS_RESOURCE_ID);
-        removeKitEffects(kitEffectState, (effect) => effect.kind === "summon" && effect.id === LIGHTFALL_SUMMON_ID);
+        removeKitEffects(
+          kitEffectState,
+          (effect) => effect.kind === KitEffectKind.Summon && effect.id === LIGHTFALL_SUMMON_ID,
+        );
         // Ascension 4 gains a Grimheart stack, which gcsim keeps only while the Grimheart it adds to is up
         if (combatant.ascension >= ASCENSION_4 && countGrimheartStacks(kitEffectState.effects, characterId) > 0)
           gainGrimheartStack(kitEffectState, combatant, grimheartSeconds);

@@ -7,6 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsMeleeWeapon } from "#src/services/kit/checkIsMeleeWeapon";
@@ -67,7 +68,7 @@ const RALLY_OF_FOUR_BLADES_DAMAGE_BONUS = 0.15;
 const FROST_FIELD_ID = "chongyun-frost-field";
 // Whether an effect is Layered Frost's field
 const checkIsFrostField = (effect: KitEffect): effect is KitField =>
-  effect.kind === "field" && effect.id === FROST_FIELD_ID;
+  effect.kind === KitEffectKind.Field && effect.id === FROST_FIELD_ID;
 
 export const CHONGYUN_CHARACTER_ID = 10_000_036;
 // Chongyun's behaviour: Spirit Blade: Chonghua's Layered Frost casts its field, which infuses the active character and
@@ -105,7 +106,7 @@ export const createChongyunKitBehaviour = ({
     addKitEffect(kitEffectState, {
       characterId,
       element: Element.Cryo,
-      kind: "infusion",
+      kind: KitEffectKind.Infusion,
       ...(ascension >= STEADY_BREATHING_ASCENSION && {
         normalAttackSpeedBonus: STEADY_BREATHING_NORMAL_ATTACK_SPEED_BONUS,
       }),

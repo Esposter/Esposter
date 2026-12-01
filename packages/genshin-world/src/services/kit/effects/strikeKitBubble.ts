@@ -4,6 +4,7 @@ import type { KitBubble } from "#src/models/kit/KitBubble";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitHit } from "#src/models/kit/KitHit";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { burstKitBubble } from "#src/services/kit/effects/burstKitBubble";
 
@@ -17,7 +18,8 @@ export const strikeKitBubble = (
 ): void => {
   if (kitHit.poiseDamage > 0) {
     const bubble = kitEffectState.effects.find(
-      (effect): effect is KitBubble => effect.kind === "bubble" && effect.enemy === enemy && !effect.isBurst,
+      (effect): effect is KitBubble =>
+        effect.kind === KitEffectKind.Bubble && effect.enemy === enemy && !effect.isBurst,
     );
     if (bubble) burstKitBubble(bubble);
   }
@@ -26,7 +28,7 @@ export const strikeKitBubble = (
       combatant,
       enemy,
       explosion: kitHit.bubble.explosion,
-      kind: "bubble",
+      kind: KitEffectKind.Bubble,
       omen: { ...kitHit.bubble.omen },
       secondsRemaining: kitHit.bubble.secondsRemaining,
     });

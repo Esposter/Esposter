@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
@@ -53,7 +54,7 @@ describe(createEvernightDuetPassiveModule, () => {
       amount: 0.24,
       attribute: Attribute.NormalAttackDamageBonus,
       characterId: wielder.characterId,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 6,
       source: EVERNIGHT_DUET_NORMAL_ATTACK_SOURCE,
     });

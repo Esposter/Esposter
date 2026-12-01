@@ -1,3 +1,4 @@
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { Element } from "#src/models/shared/Element";
 import type { GroundPoint } from "genshin-engine";
 
@@ -8,7 +9,7 @@ export interface KitCrystallizeShard {
   characterId: number;
   element: Element;
   health: number;
-  kind: "crystallizeShard";
+  kind: typeof KitEffectKind.CrystallizeShard;
   position: GroundPoint;
   secondsRemaining: number;
 }

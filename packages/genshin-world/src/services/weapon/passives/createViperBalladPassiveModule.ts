@@ -2,6 +2,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
@@ -45,7 +46,10 @@ export const createViperBalladPassiveModule = (params: number[]): PassiveModule 
       }
       removeKitEffects(
         kitEffectState,
-        (effect) => effect.kind === "status" && effect.characterId === characterId && effect.id === HYMN_OF_THE_PURE_ID,
+        (effect) =>
+          effect.kind === KitEffectKind.Status &&
+          effect.characterId === characterId &&
+          effect.id === HYMN_OF_THE_PURE_ID,
       );
       addKitStatus(kitEffectState, characterId, { id: THUS_LIED_THE_VIPER_ID, secondsRemaining: seconds });
       buffKitTeam(kitEffectState, party, {

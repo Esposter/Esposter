@@ -6,6 +6,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
@@ -159,7 +160,7 @@ describe(createAyakaKitBehaviour, () => {
     AYAKA_KIT.onSprint?.(context, kitState, FIXED_STEP_SECONDS);
 
     expect(kitEffectState.effects).toStrictEqual([
-      { characterId: AYAKA_CHARACTER_ID, element: Element.Cryo, kind: "infusion", secondsRemaining: 5 },
+      { characterId: AYAKA_CHARACTER_ID, element: Element.Cryo, kind: KitEffectKind.Infusion, secondsRemaining: 5 },
     ]);
   });
 

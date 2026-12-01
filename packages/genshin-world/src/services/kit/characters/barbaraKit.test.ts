@@ -6,6 +6,7 @@ import type { Party } from "#src/models/party/Party";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -36,7 +37,7 @@ const BARBARA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, BARBARA_CHA
 const findMelodyLoop = (kitEffectState: KitEffectState): KitField | undefined =>
   kitEffectState.effects.find(
     (effect): effect is KitField =>
-      effect.kind === "field" && effect.tickIntervalSeconds === MELODY_LOOP_TICK_INTERVAL_SECONDS,
+      effect.kind === KitEffectKind.Field && effect.tickIntervalSeconds === MELODY_LOOP_TICK_INTERVAL_SECONDS,
   );
 
 // Barbara casting Let the Show Begin♪ as the combatant, the context and the effects it leaves
@@ -259,7 +260,7 @@ describe(createBarbaraKitBehaviour, () => {
           amount: 0.15,
           attribute: Attribute.HydroDamageBonus,
           characterId: JEAN_CHARACTER_ID,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 15 + 1 / 60,
         },
       ],

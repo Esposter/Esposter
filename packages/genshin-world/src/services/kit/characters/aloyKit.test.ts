@@ -4,6 +4,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -91,7 +92,7 @@ describe(createAloyKitBehaviour, () => {
       {
         characterId: ALOY_CHARACTER_ID,
         id: COIL_RESOURCE_ID,
-        kind: "status",
+        kind: KitEffectKind.Status,
         secondsRemaining: Number.POSITIVE_INFINITY,
         stacks: 3,
       },
@@ -100,8 +101,8 @@ describe(createAloyKitBehaviour, () => {
     strike();
 
     expect(kitEffectState.effects).toStrictEqual([
-      { characterId: ALOY_CHARACTER_ID, element: Element.Cryo, kind: "infusion", secondsRemaining: 10 },
-      { characterId: ALOY_CHARACTER_ID, id: RUSHING_ICE_STATUS_ID, kind: "status", secondsRemaining: 10 },
+      { characterId: ALOY_CHARACTER_ID, element: Element.Cryo, kind: KitEffectKind.Infusion, secondsRemaining: 10 },
+      { characterId: ALOY_CHARACTER_ID, id: RUSHING_ICE_STATUS_ID, kind: KitEffectKind.Status, secondsRemaining: 10 },
     ]);
 
     const effectsInRushingIce = [...kitEffectState.effects];

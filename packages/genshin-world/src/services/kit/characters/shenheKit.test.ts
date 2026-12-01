@@ -9,6 +9,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -53,7 +54,7 @@ const castField = (ascension: number, constellationCount = 0): KitField => {
   SHENHE_KIT.elementalBurst.onStart?.(
     createKitTestContext({ ...createShenheCombatant(ascension), constellationCount }, { kitEffectState }),
   );
-  return takeOne(kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
+  return takeOne(kitEffectState.effects.filter((effect): effect is KitField => effect.kind === KitEffectKind.Field));
 };
 // The effects a field's tick adds, from a field cast by a combatant of the given ascension
 const tickField = (ascension: number, tickIndex: number): KitEffect[] => {
@@ -63,7 +64,7 @@ const tickField = (ascension: number, tickIndex: number): KitEffect[] => {
 };
 
 const tickSummon = (tickIndex: number): KitSummon | undefined =>
-  tickField(0, tickIndex).find((effect): effect is KitSummon => effect.kind === "summon");
+  tickField(0, tickIndex).find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
 // Shenhe with a base ATK of 1000, which her Icy Quill's DMG bonus reads at its ratio
 const createShenheWithAttack = (): Combatant => ({
@@ -179,12 +180,14 @@ describe(createShenheKitBehaviour, () => {
       0,
     );
 
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "elementCriticalDamage")).toStrictEqual([
+    expect(
+      kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.ElementCriticalDamage),
+    ).toStrictEqual([
       {
         amount: 0.15,
         characterId: SHENHE_CHARACTER_ID,
         element: Element.Cryo,
-        kind: "elementCriticalDamage",
+        kind: KitEffectKind.ElementCriticalDamage,
         secondsRemaining: 117 / 60,
         source: "shenhe-burst-constellation-2",
       },
@@ -200,23 +203,25 @@ describe(createShenheKitBehaviour, () => {
     field.onTick(createKitTestContext(combatant, { kitEffectState }), 0);
     field.onTick(createKitTestContext(combatant, { kitEffectState }), 1);
 
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "elementCriticalDamage")).toHaveLength(1);
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.ElementCriticalDamage)).toHaveLength(
+      1,
+    );
   });
 
   test("a Constellation 0 field gives no CRIT DMG", () => {
     expect.hasAssertions();
-    expect(tickField(0, 0).filter((effect) => effect.kind === "elementCriticalDamage")).toStrictEqual([]);
+    expect(tickField(0, 0).filter((effect) => effect.kind === KitEffectKind.ElementCriticalDamage)).toStrictEqual([]);
   });
 
   test("the field's Cryo DMG Bonus comes from Ascension 1, for the active character", () => {
     expect.hasAssertions();
-    expect(tickField(0, 0).filter((effect) => effect.kind === "buff")).toStrictEqual([]);
-    expect(tickField(1, 0).filter((effect) => effect.kind === "buff")).toStrictEqual([
+    expect(tickField(0, 0).filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual([]);
+    expect(tickField(1, 0).filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual([
       {
         amount: 0.15,
         attribute: Attribute.CryoDamageBonus,
         characterId: SHENHE_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 117 / 60,
         source: "shenhe-burst-cryo",
       },
@@ -452,7 +457,10 @@ describe(createShenheKitBehaviour, () => {
 
     expect(mantra()).toBe(50);
 
-    removeKitEffects(kitEffectState, (effect) => effect.kind === "status" && effect.id === SKYFROST_MANTRA_STATUS_ID);
+    removeKitEffects(
+      kitEffectState,
+      (effect) => effect.kind === KitEffectKind.Status && effect.id === SKYFROST_MANTRA_STATUS_ID,
+    );
     emitKitEvent(hit, createQuillContext(kitEffectState, shenhe, member));
 
     expect(mantra()).toBe(1);

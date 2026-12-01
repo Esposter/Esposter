@@ -1,5 +1,6 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { BOUNDLESS_BLESSING_CLOCK_ID, BOUNDLESS_BLESSING_ID } from "#src/services/weapon/passives/constants";
 
@@ -9,8 +10,14 @@ export const clearBoundlessBlessing = (kitEffectState: KitEffectState, character
   removeKitEffects(
     kitEffectState,
     (effect) =>
-      (effect.kind === "field" && effect.characterId === characterId && effect.id === BOUNDLESS_BLESSING_CLOCK_ID) ||
-      (effect.kind === "status" && effect.characterId === characterId && effect.id === BOUNDLESS_BLESSING_ID) ||
-      (effect.kind === "buff" && effect.characterId === characterId && effect.source === BOUNDLESS_BLESSING_ID),
+      (effect.kind === KitEffectKind.Field &&
+        effect.characterId === characterId &&
+        effect.id === BOUNDLESS_BLESSING_CLOCK_ID) ||
+      (effect.kind === KitEffectKind.Status &&
+        effect.characterId === characterId &&
+        effect.id === BOUNDLESS_BLESSING_ID) ||
+      (effect.kind === KitEffectKind.Buff &&
+        effect.characterId === characterId &&
+        effect.source === BOUNDLESS_BLESSING_ID),
   );
 };

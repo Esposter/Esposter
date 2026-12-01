@@ -9,6 +9,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -33,7 +34,7 @@ const NILOU_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NILOU_CHARACT
 const createCore = (reactionType: TransformativeReactionType, characterId = TRAVELER_CHARACTER_ID): KitDendroCore => ({
   characterId,
   coreKind: DendroCoreKind.Bloom,
-  kind: "dendroCore",
+  kind: KitEffectKind.DendroCore,
   position: { x: 0, z: 0 },
   reactionType,
   secondsRemaining: 0,

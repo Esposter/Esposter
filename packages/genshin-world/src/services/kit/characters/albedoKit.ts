@@ -3,6 +3,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addFatalReckoningStack } from "#src/services/kit/characters/albedo/addFatalReckoningStack";
 import { SOLAR_ISOTOMA_ID } from "#src/services/kit/characters/albedo/constants";
@@ -204,7 +205,7 @@ export const createAlbedoKitBehaviour = ({
             source: FLOWER_OF_EDEN_SOURCE,
           });
         for (const effect of kitEffectState.effects)
-          if (effect.kind === "summon" && effect.id === SOLAR_ISOTOMA_ID) effect.secondsRemaining = 0;
+          if (effect.kind === KitEffectKind.Summon && effect.id === SOLAR_ISOTOMA_ID) effect.secondsRemaining = 0;
         // Constellation 4's clock starts at the hitmark, the Solar Isotoma's spawn, so its first check runs 0.3 seconds
         // After it
         if (combatant.constellationCount >= ALBEDO_CONSTELLATION_4)

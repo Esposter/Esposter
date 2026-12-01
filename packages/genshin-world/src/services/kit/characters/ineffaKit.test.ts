@@ -14,6 +14,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -98,7 +99,7 @@ const readBurstShieldsAfter = (frames: number): KitShield[] => {
   const kitEffectState = castKitAction(INEFFA_KIT.elementalBurst, combatant);
   const context = createKitTestContext(combatant, { enemyTables, kitEffectState });
   for (let frame = 0; frame < frames; frame++) stepKitEffects(1 / 60, context);
-  return kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield");
+  return kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield);
 };
 
 // Casts Ineffa's skill with an enemy at her feet, steps the kit by the frames given and lands every strike as it comes,
@@ -132,7 +133,7 @@ describe(createIneffaKitBehaviour, () => {
   const castBirgitta = (action: KitAction, effects: KitEffect[] = []): KitSummon =>
     takeOne(
       castKitAction(action, createIneffaCombatant(), { effects }).effects.filter(
-        (effect): effect is KitSummon => effect.kind === "summon" && effect.id === BIRGITTA_ID,
+        (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon && effect.id === BIRGITTA_ID,
       ),
     );
 
@@ -199,7 +200,9 @@ describe(createIneffaKitBehaviour, () => {
     const skillBirgitta = castBirgitta(INEFFA_KIT.elementalSkill);
     const birgittas = castKitAction(INEFFA_KIT.elementalBurst, createIneffaCombatant(), {
       effects: [skillBirgitta],
-    }).effects.filter((effect): effect is KitSummon => effect.kind === "summon" && effect.id === BIRGITTA_ID);
+    }).effects.filter(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon && effect.id === BIRGITTA_ID,
+    );
 
     expect(skillBirgitta.secondsRemaining).toBe(0);
     expect(birgittas.map(({ spawnSeconds }) => Math.round((spawnSeconds ?? 0) * 60))).toStrictEqual([68, 111]);
@@ -212,12 +215,16 @@ describe(createIneffaKitBehaviour, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const context = createKitTestContext(combatant, { kitEffectState });
     INEFFA_KIT.elementalSkill.onStart?.(context);
-    const field = takeOne(kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
+    const field = takeOne(
+      kitEffectState.effects.filter((effect): effect is KitField => effect.kind === KitEffectKind.Field),
+    );
 
     expect(field.nextTickSeconds).toBeCloseTo(4 / 60);
 
     field.onTick(context, 0);
-    const shield = takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield"));
+    const shield = takeOne(
+      kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield),
+    );
 
     expect(shield.health).toBeCloseTo(2.21184 * combatant.attributes.attack + 1386.6759);
     expect(shield.secondsRemaining).toBe(20);
@@ -240,9 +247,13 @@ describe(createIneffaKitBehaviour, () => {
       secondsRemaining: 100,
       source: "test",
     });
-    const field = takeOne(kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
+    const field = takeOne(
+      kitEffectState.effects.filter((effect): effect is KitField => effect.kind === KitEffectKind.Field),
+    );
     field.onTick(context, 0);
-    const shield = takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield"));
+    const shield = takeOne(
+      kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield),
+    );
 
     expect(shield.health).toBeCloseTo(2.21184 * 2000 + 1386.6759);
   });
@@ -371,7 +382,7 @@ describe(createIneffaKitBehaviour, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     INEFFA_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
     return kitEffectState.effects.filter(
-      (effect): effect is KitBuff => effect.kind === "buff" && effect.source === PERMUTATION_SOURCE,
+      (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === PERMUTATION_SOURCE,
     );
   };
 
@@ -383,7 +394,7 @@ describe(createIneffaKitBehaviour, () => {
         amount: 0.06 * 1000,
         attribute: Attribute.ElementalMastery,
         characterId: INEFFA_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 20,
         source: PERMUTATION_SOURCE,
       },
@@ -415,7 +426,7 @@ describe(createIneffaKitBehaviour, () => {
       );
     const holders = (): number[] =>
       kitEffectState.effects.flatMap((effect) =>
-        effect.kind === "buff" && effect.source === PERMUTATION_SOURCE ? [effect.characterId] : [],
+        effect.kind === KitEffectKind.Buff && effect.source === PERMUTATION_SOURCE ? [effect.characterId] : [],
       );
 
     swapTo(OTHER_CHARACTER_ID, INEFFA_CHARACTER_ID);

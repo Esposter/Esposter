@@ -9,6 +9,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -43,7 +44,7 @@ const createSaraCombatant = (ascension = 0, constellationCount = 0): Combatant =
   weaponType: WeaponType.Bow,
 });
 
-const checkIsSummon = (effect: KitEffect): effect is KitSummon => effect.kind === "summon";
+const checkIsSummon = (effect: KitEffect): effect is KitSummon => effect.kind === KitEffectKind.Summon;
 
 describe(createKujouSaraKitBehaviour, () => {
   const kitBody = createKitBody({ x: 0, z: 0 });
@@ -80,7 +81,7 @@ describe(createKujouSaraKitBehaviour, () => {
 
     castEffects(SARA_KIT.chargedAttack, createSaraCombatant(1), kitEffectState);
     const ambush = kitEffectState.effects.find((effect) => checkIsSummon(effect));
-    const cover = kitEffectState.effects.find((effect): effect is KitStatus => effect.kind === "status");
+    const cover = kitEffectState.effects.find((effect): effect is KitStatus => effect.kind === KitEffectKind.Status);
 
     expect(takeOne(ambush?.hits ?? []).hitmarkSeconds).toBeCloseTo(150 / 60);
     expect(cover?.secondsRemaining).toBe(0);
@@ -111,7 +112,7 @@ describe(createKujouSaraKitBehaviour, () => {
       { body: kitBody, combatant, hit },
       createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
     );
-    const atkBonus = kitEffectState.effects.find((effect): effect is KitBuff => effect.kind === "buff");
+    const atkBonus = kitEffectState.effects.find((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff);
 
     expect(atkBonus?.amount).toBeCloseTo(0.4296 * 1000);
     expect(atkBonus?.attribute).toBe(Attribute.Attack);

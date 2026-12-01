@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -30,7 +31,7 @@ const AYATO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, AYATO_CHARACT
 
 // The stance Kamisato Art: Kyouka leaves on the team, and the Shunsuiken strike at an index of its string
 const findStance = (kitEffectState: KitEffectState): KitStance | undefined =>
-  kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance");
+  kitEffectState.effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance);
 const getShunsuikenHit = (kitEffectState: KitEffectState, index: number): KitHit =>
   takeOne(findStance(kitEffectState)?.combatant.kit.normalAttacks[index]?.hits ?? []);
 
@@ -151,7 +152,7 @@ describe(createAyatoKitBehaviour, () => {
     const kitEffectState = castKitAction(AYATO_KIT.elementalSkill, combatant);
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
     const explosion = kitEffectState.effects.find(
-      (effect): effect is KitField => effect.kind === "field" && effect.radius === Number.POSITIVE_INFINITY,
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field && effect.radius === Number.POSITIVE_INFINITY,
     );
     const castStacks = readStacks(shunsuikenHit, combatant);
     explosion?.onTick(createKitTestContext(combatant, { kitEffectState }), 0);
@@ -173,7 +174,9 @@ describe(createAyatoKitBehaviour, () => {
       { body: kitBody, combatant, hit: shunsuikenHit },
       createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
     );
-    const extraStrikes = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const extraStrikes = kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(
       extraStrikes?.hits.map(({ hitmarkSeconds, talentMultiplier }) => [
@@ -197,16 +200,18 @@ describe(createAyatoKitBehaviour, () => {
     shunsuikenHit.onStrike?.(context, strike, createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""));
     shunsuikenHit.onStrike?.(context, strike, createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""));
 
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "summon")).toHaveLength(1);
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon)).toHaveLength(1);
   });
 
   test("suiyuu's field follows the body and strikes from its first tick at 101 frames, every 30 frames", () => {
     expect.hasAssertions();
 
     const kitEffectState = castKitAction(AYATO_KIT.elementalBurst, createAyatoCombatant());
-    const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+    const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
     field?.onTick(createKitTestContext(createAyatoCombatant(), { kitEffectState }), 0);
-    const tickSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tickSummon = kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect({
       hitmarkFrames: Math.round(takeOne(tickSummon?.hits ?? []).hitmarkSeconds * 60),
@@ -230,7 +235,7 @@ describe(createAyatoKitBehaviour, () => {
     );
     leaveField(context, combatant);
 
-    expect(kitEffectState.effects.find((effect) => effect.kind === "status")?.secondsRemaining).toBe(0);
+    expect(kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Status)?.secondsRemaining).toBe(0);
   });
 
   test("the Ascension 4 passive, Kamisato Art: Michiyuku Hagetsu, takes effect at its ascension phase", () => {

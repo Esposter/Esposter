@@ -5,6 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AuraType } from "#src/models/combat/AuraType";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -99,14 +100,14 @@ describe(strikePartyMember, () => {
     const damage = computeEnemyStrikeDamage(enemyTables, enemy, combatant);
     const shieldHealth = damage / 2;
     const kitEffectState: KitEffectState = {
-      effects: [{ characterId: CHARACTER_ID, health: shieldHealth, kind: "shield", secondsRemaining: 12 }],
+      effects: [{ characterId: CHARACTER_ID, health: shieldHealth, kind: KitEffectKind.Shield, secondsRemaining: 12 }],
     };
 
     strikePartyMember(enemyTables, party, enemy, combatant, kitEffectState, characterIdCombatantMap);
 
     expect(getPartyMember(party, CHARACTER_ID).healthShare).toBeCloseTo(1 - (damage - shieldHealth) / MAX_HEALTH);
     expect(kitEffectState.effects).toStrictEqual([
-      { characterId: CHARACTER_ID, health: 0, kind: "shield", secondsRemaining: 0 },
+      { characterId: CHARACTER_ID, health: 0, kind: KitEffectKind.Shield, secondsRemaining: 0 },
     ]);
   });
 
@@ -137,7 +138,7 @@ describe(strikePartyMember, () => {
           characterId: CHARACTER_ID,
           element: Element.Cryo,
           health: shieldHealth,
-          kind: "shield",
+          kind: KitEffectKind.Shield,
           secondsRemaining: 12,
         },
       ],
@@ -155,7 +156,7 @@ describe(strikePartyMember, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const damage = computeEnemyStrikeDamage(enemyTables, enemy, combatant);
     const kitEffectState: KitEffectState = {
-      effects: [{ characterId: 2, health: damage * 3, kind: "shield", secondsRemaining: 12 }],
+      effects: [{ characterId: 2, health: damage * 3, kind: KitEffectKind.Shield, secondsRemaining: 12 }],
     };
 
     expect(
@@ -192,7 +193,7 @@ describe(strikePartyMember, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const damage = computeEnemyStrikeDamage(enemyTables, enemy, combatant);
     const kitEffectState: KitEffectState = {
-      effects: [{ characterId: CHARACTER_ID, health: damage * 3, kind: "shield", secondsRemaining: 12 }],
+      effects: [{ characterId: CHARACTER_ID, health: damage * 3, kind: KitEffectKind.Shield, secondsRemaining: 12 }],
     };
 
     const struckEvents = strikePartyMember(

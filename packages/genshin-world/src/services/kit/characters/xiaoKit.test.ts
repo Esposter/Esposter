@@ -3,6 +3,7 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createXiaoKitBehaviour, XIAO_CHARACTER_ID } from "#src/services/kit/characters/xiaoKit";
@@ -67,7 +68,9 @@ describe(createXiaoKitBehaviour, () => {
       XIAO_KIT.elementalBurst.onStart?.(context);
       // Tamer of Demons gives its last 5% at 12 seconds, and the burst stands until 57 frames past 15
       stepKitTestEffectsForSeconds(13, context);
-      const buff = context.kitEffectState.effects.find((effect): effect is KitBuff => effect.kind === "buff");
+      const buff = context.kitEffectState.effects.find(
+        (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff,
+      );
       stepKitTestEffectsForSeconds(3, context);
 
       expect(buff?.amount).toBe(tamerOfDemonsBonus);
@@ -101,7 +104,7 @@ describe(createXiaoKitBehaviour, () => {
     XIAO_KIT.elementalBurst.onStart?.(context);
     stepKitTestEffectsForSeconds(1, context);
 
-    expect(context.kitEffectState.effects.some((effect) => effect.kind === "infusion")).toBe(true);
+    expect(context.kitEffectState.effects.some((effect) => effect.kind === KitEffectKind.Infusion)).toBe(true);
   });
 
   test.each([

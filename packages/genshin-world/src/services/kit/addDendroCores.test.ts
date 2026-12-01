@@ -5,6 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import {
@@ -47,7 +48,7 @@ describe(addDendroCores, () => {
       {
         characterId: TRAVELER_CHARACTER_ID,
         coreKind: DendroCoreKind.Bloom,
-        kind: "dendroCore",
+        kind: KitEffectKind.DendroCore,
         position: dropPosition,
         reactionType: TransformativeReactionType.Bloom,
         secondsRemaining: DENDRO_CORE_DROP_SECONDS + DENDRO_CORE_LIFETIME_SECONDS,
@@ -82,7 +83,7 @@ describe(addDendroCores, () => {
         {
           characterId: TRAVELER_CHARACTER_ID,
           id: GOLDEN_CHALICE_BOUNTY_STATUS_ID,
-          kind: "status",
+          kind: KitEffectKind.Status,
           secondsRemaining: bountySecondsRemaining,
         },
       ],
@@ -93,7 +94,7 @@ describe(addDendroCores, () => {
       {
         characterId: TRAVELER_CHARACTER_ID,
         coreKind,
-        kind: "dendroCore",
+        kind: KitEffectKind.DendroCore,
         position: dropPosition,
         reactionType: TransformativeReactionType.Bloom,
         secondsRemaining,

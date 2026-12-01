@@ -7,6 +7,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -118,7 +119,7 @@ describe(createYoimiyaKitBehaviour, () => {
 
     expect(
       kitEffectState.effects.flatMap((effect) =>
-        effect.kind === "summon"
+        effect.kind === KitEffectKind.Summon
           ? effect.hits.map(({ hitmarkSeconds, talentMultiplier }) => [
               effect.attackTag,
               hitmarkSeconds,
@@ -143,7 +144,7 @@ describe(createYoimiyaKitBehaviour, () => {
           amount: 0.04,
           attribute: Attribute.PyroDamageBonus,
           characterId: YOIMIYA_CHARACTER_ID,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 3,
           source: "yoimiya-a1",
         },
@@ -166,7 +167,7 @@ describe(createYoimiyaKitBehaviour, () => {
     YOIMIYA_KIT.onKitEvent?.(arrow, context, combatant);
     YOIMIYA_KIT.onKitEvent?.(arrow, context, combatant);
 
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual(expectedBuffs);
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual(expectedBuffs);
   });
 
   test("a Constellation 1 switch lengthens the Aurous Blaze it marks by 4 seconds", () => {
@@ -242,7 +243,7 @@ describe(createYoimiyaKitBehaviour, () => {
 
     expect([
       marked.statuses.map(({ id, secondsRemaining }) => [id, secondsRemaining]),
-      kitEffectState.effects.filter((effect) => effect.kind === "buff"),
+      kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff),
     ]).toStrictEqual([[["yoimiya-aurous-blaze", 10]], []]);
   });
 

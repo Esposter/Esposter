@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitNightsoulPointsConsumedEvent } from "#src/models/kit/KitNightsoulPointsConsumedEvent";
 import type { KitNightsoulPointsGainedEvent } from "#src/models/kit/KitNightsoulPointsGainedEvent";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -22,7 +23,8 @@ type NightsoulStepEvent = KitEffectExpiredEvent | KitNightsoulPointsConsumedEven
 export const stepKitNightsoul = (stepSeconds: number, kitEffectState: KitEffectState): NightsoulStepEvent[] => {
   const events: NightsoulStepEvent[] = [];
   for (const effect of kitEffectState.effects) {
-    if (effect.kind !== "status" || effect.id !== NIGHTSOUL_BLESSING_STATUS_ID || !effect.nightsoulRate) continue;
+    if (effect.kind !== KitEffectKind.Status || effect.id !== NIGHTSOUL_BLESSING_STATUS_ID || !effect.nightsoulRate)
+      continue;
     const { characterId, nightsoulRate } = effect;
     if (nightsoulRate.perSecond > 0) {
       const points = gainKitNightsoulPoints(
@@ -44,7 +46,7 @@ export const stepKitNightsoul = (stepSeconds: number, kitEffectState: KitEffectS
   }
   for (const effect of kitEffectState.effects)
     if (
-      effect.kind === "status" &&
+      effect.kind === KitEffectKind.Status &&
       effect.id === NIGHTSOUL_POINTS_ID &&
       !findKitStatus(kitEffectState.effects, effect.characterId, NIGHTSOUL_BLESSING_STATUS_ID)
     )

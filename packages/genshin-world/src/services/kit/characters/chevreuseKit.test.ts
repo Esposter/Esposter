@@ -5,6 +5,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -31,7 +32,7 @@ const createChevreuseCombatant = (): Combatant =>
 // The Attack buff a Pyro or Electro member of the party holds, from when the Overcharged Ball is fired
 const getAttackBuff = (kitEffectState: KitEffectState): number =>
   kitEffectState.effects.find(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.AttackPercent,
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.AttackPercent,
   )?.amount ?? 0;
 
 // Chevreuse, a Pyro character with 10,000 Max HP, fires the Overcharged Ball from a hold with the Overloaded reaction

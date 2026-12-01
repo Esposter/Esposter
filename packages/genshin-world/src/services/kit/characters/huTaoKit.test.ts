@@ -11,6 +11,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -50,7 +51,7 @@ const createHuTaoParty = (healthShare: number) => {
 
 const getCriticalRateBuffs = (kitEffectState: KitEffectState) =>
   kitEffectState.effects.filter(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.CriticalRate,
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.CriticalRate,
   );
 
 // The CRIT Rate buffs on Hu Tao after she loses HP the given number of times, leaving her at the given share of
@@ -92,7 +93,7 @@ const takeLethalHits = (constellationCount: number, hits: number) => {
 const getParamitaChargedAttackHit = (combatant: Combatant): KitHit => {
   const kitEffectState: KitEffectState = { effects: [] };
   HU_TAO_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  const stance = kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance");
+  const stance = kitEffectState.effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance);
   const hit = stance?.combatant.kit.chargedAttack.hits[0];
   if (!hit) throw new Error("Guide to Afterlife held no charged attack hit");
   return hit;
@@ -126,7 +127,7 @@ describe(createHuTaoKitBehaviour, () => {
     amount: 1,
     attribute: Attribute.CriticalRate,
     characterId: HU_TAO_CHARACTER_ID,
-    kind: "buff",
+    kind: KitEffectKind.Buff,
     secondsRemaining: 10,
     source: CONSTELLATION_6_SOURCE,
   };
@@ -143,10 +144,10 @@ describe(createHuTaoKitBehaviour, () => {
 
     HU_TAO_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
 
-    const buff = kitEffectState.effects.find((effect): effect is KitBuff => effect.kind === "buff");
+    const buff = kitEffectState.effects.find((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff);
     if (!buff) throw new Error("Guide to Afterlife gave no ATK buff");
-    const stance = kitEffectState.effects.find((effect) => effect.kind === "stance");
-    const infusion = kitEffectState.effects.find((effect) => effect.kind === "infusion");
+    const stance = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Stance);
+    const infusion = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Infusion);
 
     expect(stance?.secondsRemaining).toBe(infusion?.secondsRemaining);
     expect(infusion?.element).toBe(Element.Pyro);
@@ -215,7 +216,7 @@ describe(createHuTaoKitBehaviour, () => {
         combatant,
       );
 
-    const tick = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tick = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(tick?.target).toBe(enemy);
   });
@@ -247,7 +248,7 @@ describe(createHuTaoKitBehaviour, () => {
       party: createParty([HU_TAO_CHARACTER_ID, TEAMMATE_CHARACTER_ID]),
     });
     HU_TAO_KIT.elementalSkill.onStart?.(context);
-    const stance = kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance");
+    const stance = kitEffectState.effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance);
     if (!stance) throw new Error("Guide to Afterlife held no stance");
     HU_TAO_KIT.onKitEvent?.({ effect: stance, kind: KitEventKind.EffectExpired }, context, combatant);
     return getCriticalRateBuffs(kitEffectState);
@@ -261,7 +262,7 @@ describe(createHuTaoKitBehaviour, () => {
         amount: 0.12,
         attribute: Attribute.CriticalRate,
         characterId: TEAMMATE_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
         source: "hu-tao-a1",
       },
@@ -349,7 +350,7 @@ describe(createHuTaoKitBehaviour, () => {
           amount: 10_000,
           attribute: Attribute.Health,
           characterId: HU_TAO_CHARACTER_ID,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 10,
         },
       ],
@@ -381,7 +382,7 @@ describe(createHuTaoKitBehaviour, () => {
       amount: 10_000,
       attribute: Attribute.Health,
       characterId: HU_TAO_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 10,
     };
     // The buff raises Hu Tao's Max HP as Blood Blossom is applied, and is gone by the time the enemy ticks
@@ -403,7 +404,7 @@ describe(createHuTaoKitBehaviour, () => {
     tickEnemyStatuses([enemy], bloodBlossom.tickIntervalSeconds ?? 0, outbox);
     for (const event of outbox) HU_TAO_KIT.onKitEvent?.(event, tickContext, combatant);
 
-    const tick = tickState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tick = tickState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(tick?.hits.map((hit) => hit.additiveBaseDamageBonus?.(combatant))).toStrictEqual([
       expect.closeTo(0.1 * (combatant.attributes.maxHealth + healthBuff.amount), 2),
@@ -456,7 +457,7 @@ describe(createHuTaoKitBehaviour, () => {
         amount: 0.12,
         attribute: Attribute.CriticalRate,
         characterId: TEAMMATE_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 15,
         source: "hu-tao-c4",
       },

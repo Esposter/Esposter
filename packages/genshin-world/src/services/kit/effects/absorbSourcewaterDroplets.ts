@@ -1,6 +1,7 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { GroundPoint } from "genshin-engine";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { SOURCEWATER_DROPLET_FIELD_ID } from "#src/services/kit/constants";
 
 // Ends up to `maximum` of a character's Sourcewater Droplets inside the area `checkIsInArea` takes, in the order they
@@ -15,7 +16,7 @@ export const absorbSourcewaterDroplets = (
   for (const effect of kitEffectState.effects) {
     if (absorbed >= maximum) break;
     if (
-      effect.kind === "field" &&
+      effect.kind === KitEffectKind.Field &&
       effect.characterId === characterId &&
       effect.id === SOURCEWATER_DROPLET_FIELD_ID &&
       effect.secondsRemaining > 0 &&

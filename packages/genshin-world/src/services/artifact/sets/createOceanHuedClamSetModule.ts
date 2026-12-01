@@ -5,6 +5,7 @@ import type { KitField } from "#src/models/kit/KitField";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { EnemyState } from "#src/models/enemy/EnemyState";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { OCEAN_HUED_CLAM_FOAM_ID } from "#src/services/artifact/constants";
 import { LINGER_SECONDS } from "#src/services/kit/constants";
@@ -24,7 +25,9 @@ const OCEAN_HUED_CLAM_GATHERED_HP_ID = "oceanHuedClamGatheredHp";
 const OCEAN_HUED_CLAM_FOAM_RADIUS = 6;
 
 const findSeaDyedFoam = (effects: readonly KitEffect[]): KitField | undefined =>
-  effects.find((effect): effect is KitField => effect.kind === "field" && effect.id === OCEAN_HUED_CLAM_FOAM_ID);
+  effects.find(
+    (effect): effect is KitField => effect.kind === KitEffectKind.Field && effect.id === OCEAN_HUED_CLAM_FOAM_ID,
+  );
 // The foam's burst, which deals the share of the HP gathered on its wearer as Physical DMG to each standing enemy
 // Within its radius of the active character as it pops, and empties the gathered HP
 const createSeaDyedFoamBurst =

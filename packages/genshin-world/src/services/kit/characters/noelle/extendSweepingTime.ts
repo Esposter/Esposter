@@ -2,6 +2,7 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitInfusion } from "#src/models/kit/KitInfusion";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import {
   MUST_BE_SPOTLESS_MAX_SECONDS,
@@ -18,11 +19,13 @@ import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 export const extendSweepingTime = (kitEffectState: KitEffectState, characterId: number): void => {
   const buff = kitEffectState.effects.find(
     (effect): effect is KitBuff =>
-      effect.kind === "buff" && effect.characterId === characterId && effect.source === SWEEPING_TIME_SOURCE,
+      effect.kind === KitEffectKind.Buff &&
+      effect.characterId === characterId &&
+      effect.source === SWEEPING_TIME_SOURCE,
   );
   const infusion = kitEffectState.effects.find(
     (effect): effect is KitInfusion =>
-      effect.kind === "infusion" &&
+      effect.kind === KitEffectKind.Infusion &&
       effect.characterId === characterId &&
       effect.isConverted === true &&
       effect.element === Element.Geo,

@@ -4,6 +4,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -112,7 +113,7 @@ describe(createHeizouKitBehaviour, () => {
 
     expect(
       context.kitEffectState.effects.flatMap((effect) =>
-        effect.kind === "summon"
+        effect.kind === KitEffectKind.Summon
           ? effect.hits.map(({ element, hitmarkSeconds, talentMultiplier }) => [
               element,
               hitmarkSeconds,
@@ -160,7 +161,7 @@ describe("penetrative reasoning", () => {
         amount: 80,
         attribute: Attribute.ElementalMastery,
         characterId: TEAMMATE_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 10,
         source: "heizou-a4",
       },

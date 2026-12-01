@@ -1,5 +1,6 @@
 import type { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import type { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { GroundPoint } from "genshin-engine";
 
 // A Dendro Core a Bloom left by its enemy, which bursts as its seconds run out: the character whose stats price the
@@ -9,7 +10,7 @@ export interface KitDendroCore {
   characterId: number;
   // Which kind of Dendro Core this is, by what left it
   coreKind: DendroCoreKind;
-  kind: "dendroCore";
+  kind: typeof KitEffectKind.DendroCore;
   position: GroundPoint;
   reactionType: TransformativeReactionType;
   secondsRemaining: number;

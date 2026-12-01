@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -19,7 +20,9 @@ const getStacks = (effects: Parameters<typeof findKitStatus>[0]) =>
 const getMaximumBuffs = (effects: Parameters<typeof findKitStatus>[0]) =>
   effects.filter(
     (effect) =>
-      effect.kind === "buff" && effect.source === EAGLE_SPEAR_ID && effect.attribute === Attribute.AllDamageBonus,
+      effect.kind === KitEffectKind.Buff &&
+      effect.source === EAGLE_SPEAR_ID &&
+      effect.attribute === Attribute.AllDamageBonus,
   );
 
 describe(createEagleSpearOfJusticePassiveModule, () => {
@@ -39,14 +42,14 @@ describe(createEagleSpearOfJusticePassiveModule, () => {
     expect(getStacks(context.kitEffectState.effects)).toBe(1);
 
     const attackBuff = context.kitEffectState.effects.find(
-      (effect) => effect.kind === "buff" && effect.source === EAGLE_SPEAR_ID,
+      (effect) => effect.kind === KitEffectKind.Buff && effect.source === EAGLE_SPEAR_ID,
     );
 
     expect(attackBuff).toStrictEqual({
       amount: 0.05,
       attribute: Attribute.AttackPercent,
       characterId: TRAVELER_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 6,
       source: EAGLE_SPEAR_ID,
     });
@@ -85,7 +88,7 @@ describe(createEagleSpearOfJusticePassiveModule, () => {
         amount: 0.15,
         attribute: Attribute.AllDamageBonus,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 6,
         source: EAGLE_SPEAR_ID,
       },

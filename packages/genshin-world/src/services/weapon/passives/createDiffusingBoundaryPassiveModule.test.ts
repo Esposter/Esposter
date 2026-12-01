@@ -4,6 +4,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
@@ -18,7 +19,12 @@ describe(createDiffusingBoundaryPassiveModule, () => {
   const enemy = createWeaponEnemy();
   const wielder: Combatant = createWielderCombatant();
   const deployed = (isOnField: boolean): DeployedCombatant[] => [createDeployedCombatant(wielder, { isOnField })];
-  const liveShield: KitEffect = { characterId: OTHER_CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 5 };
+  const liveShield: KitEffect = {
+    characterId: OTHER_CHARACTER_ID,
+    health: 100,
+    kind: KitEffectKind.Shield,
+    secondsRemaining: 5,
+  };
 
   // Diffusing Boundary at its first rank: while the wielder is protected by a shield, its Normal and Charged Attacks
   // Deal 20% more DMG and take 8% more CRIT Rate

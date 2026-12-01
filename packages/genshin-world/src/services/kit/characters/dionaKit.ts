@@ -5,6 +5,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitShield } from "#src/models/kit/KitShield";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addConstellation6Buffs } from "#src/services/kit/characters/diona/addConstellation6Buffs";
@@ -112,7 +113,7 @@ export const createDionaKitBehaviour = ({ kit, readHits, readParameter }: KitRec
     onKitEvent: (event, { party }, combatant) => {
       if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "field" &&
+        event.effect.kind === KitEffectKind.Field &&
         event.effect.id === SIGNATURE_MIX_FIELD_ID &&
         event.effect.characterId === combatant.characterId &&
         combatant.constellationCount >= SIGNATURE_MIX_CONSTELLATION

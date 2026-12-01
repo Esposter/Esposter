@@ -11,6 +11,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   FLASK_ABSORBED_STATUS_PREFIX,
   FLASK_GAUGE_STATUS_ID,
@@ -180,8 +181,8 @@ export const createJahodaKitBehaviour = ({
     removeKitEffects(
       kitEffectState,
       (effect) =>
-        (effect.kind === "field" && (effect.id === PURSUIT_FIELD_ID || effect.id === DRAIN_FIELD_ID)) ||
-        (effect.kind === "status" &&
+        (effect.kind === KitEffectKind.Field && (effect.id === PURSUIT_FIELD_ID || effect.id === DRAIN_FIELD_ID)) ||
+        (effect.kind === KitEffectKind.Status &&
           (effect.id === FLASK_GAUGE_STATUS_ID || effect.id.startsWith(FLASK_ABSORBED_STATUS_PREFIX))),
     );
     // Measured: gcsim (MIT, v2.47.2) jahoda/cons.go, Constellation 6: a full flask's drain at Ascendant

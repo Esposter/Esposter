@@ -6,6 +6,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -23,7 +24,7 @@ const createSprawlingGreeneryBuff = (amount: number, characterId: number): KitBu
   amount,
   attribute: Attribute.ElementalMastery,
   characterId,
-  kind: "buff",
+  kind: KitEffectKind.Buff,
   secondsRemaining: SPRAWLING_GREENERY_SECONDS,
   source: `Sprawling Greenery ${amount}`,
 });

@@ -8,6 +8,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
@@ -74,7 +75,7 @@ const createTalisman = ({ constellationCount }: Combatant, secondsRemaining: num
 const checkIsHeraldStanding = (characterId: number, effects: readonly KitEffect[]): boolean =>
   effects.some(
     (effect) =>
-      effect.kind === "summon" &&
+      effect.kind === KitEffectKind.Summon &&
       effect.isFollowing === true &&
       effect.combatant.characterId === characterId &&
       effect.secondsRemaining > 0,

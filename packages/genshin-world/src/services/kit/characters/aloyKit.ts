@@ -4,6 +4,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { addCryoStacks } from "#src/services/kit/characters/aloy/addCryoStacks";
 import { ASCENSION_4_MAX_STACKS } from "#src/services/kit/characters/aloy/constants";
@@ -57,7 +58,7 @@ export const createAloyKitBehaviour = ({ readSeconds }: KitRecordReader): KitBeh
     addKitEffect(kitEffectState, {
       characterId: combatant.characterId,
       element: Element.Cryo,
-      kind: "infusion",
+      kind: KitEffectKind.Infusion,
       secondsRemaining: rushingIceSeconds,
     });
     addKitStatus(kitEffectState, combatant.characterId, {

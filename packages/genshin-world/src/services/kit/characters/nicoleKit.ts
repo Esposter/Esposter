@@ -3,6 +3,7 @@ import type { KitHitbox } from "#src/models/kit/KitHitbox";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { ALBEDO_CHARACTER_ID } from "#src/services/kit/characters/albedoKit";
@@ -104,7 +105,10 @@ export const createNicoleKitBehaviour = ({ readParameter }: KitRecordReader): Ki
       // Her burst clears any status it left, and starts its own one frame after its hit, which then counts its
       // Projections
       onStart: ({ activeCombatant: combatant, kitEffectState }) => {
-        removeKitEffects(kitEffectState, (effect) => effect.kind === "status" && effect.id === BURST_STATUS_ID);
+        removeKitEffects(
+          kitEffectState,
+          (effect) => effect.kind === KitEffectKind.Status && effect.id === BURST_STATUS_ID,
+        );
         scheduleKitTask(kitEffectState, combatant.characterId, toKitSeconds(BURST_STATUS_FRAMES), (tick) => {
           addKitStatus(tick.kitEffectState, combatant.characterId, {
             id: BURST_STATUS_ID,
@@ -144,7 +148,7 @@ export const createNicoleKitBehaviour = ({ readParameter }: KitRecordReader): Ki
           removeKitEffects(
             context.kitEffectState,
             (effect) =>
-              effect.kind === "buff" &&
+              effect.kind === KitEffectKind.Buff &&
               effect.characterId === previousCharacterId &&
               effect.source === ASCENSION_1_SOURCE,
           );
@@ -224,7 +228,7 @@ export const createNicoleKitBehaviour = ({ readParameter }: KitRecordReader): Ki
         removeKitEffects(
           kitEffectState,
           (effect) =>
-            effect.kind === "buff" &&
+            effect.kind === KitEffectKind.Buff &&
             (effect.source === SKILL_BUFF_SOURCE ||
               effect.source === ASCENSION_1_SOURCE ||
               effect.source === CONSTELLATION_2_SOURCE),

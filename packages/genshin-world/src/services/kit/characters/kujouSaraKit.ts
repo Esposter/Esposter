@@ -10,6 +10,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { C6_CRITICAL_DAMAGE, KUJOU_SARA_C6_MARK_ID } from "#src/services/kit/characters/kujouSara/constants";
 import { getMarkedElectroCriticalDamage } from "#src/services/kit/characters/kujouSara/getMarkedElectroCriticalDamage";
 import { ASCENSION_4 } from "#src/services/kit/constants";
@@ -170,7 +171,7 @@ export const createKujouSaraKitBehaviour = ({ readHit, readHits, readParameter }
         const cover: KitStatus = {
           characterId: combatant.characterId,
           id: COVER_ID,
-          kind: "status",
+          kind: KitEffectKind.Status,
           secondsRemaining: COVER_SECONDS,
         };
         addKitEffect(kitEffectState, cover);

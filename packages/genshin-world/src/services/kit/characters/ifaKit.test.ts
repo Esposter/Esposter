@@ -6,6 +6,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -111,13 +112,13 @@ describe(createIfaKitBehaviour, () => {
 
     expect(
       kitEffectState.effects.find(
-        (effect) => effect.kind === "buff" && effect.attribute === Attribute.ElementalMastery,
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.ElementalMastery,
       ),
     ).toStrictEqual({
       amount: 100,
       attribute: Attribute.ElementalMastery,
       characterId: IFA_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 15,
     });
   });
@@ -129,7 +130,7 @@ describe(createIfaKitBehaviour, () => {
 
     expect(
       kitEffectState.effects.find(
-        (effect) => effect.kind === "buff" && effect.attribute === Attribute.ElementalMastery,
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.ElementalMastery,
       ),
     ).toBeUndefined();
   });

@@ -1,6 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createCharacterSwapped } from "#src/services/kit/createCharacterSwapped.test";
@@ -28,7 +29,7 @@ describe(createDebutPassiveModule, () => {
 
     expect(
       context.kitEffectState.effects
-        .filter((effect) => effect.kind === "buff")
+        .filter((effect) => effect.kind === KitEffectKind.Buff)
         .map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
     ).toStrictEqual([{ amount: 0.2, attribute: Attribute.AttackPercent, secondsRemaining: 3 }]);
   });
@@ -45,7 +46,7 @@ describe(createDebutPassiveModule, () => {
 
     expect(
       context.kitEffectState.effects
-        .filter((effect) => effect.kind === "buff")
+        .filter((effect) => effect.kind === KitEffectKind.Buff)
         .map(({ amount, attribute }) => ({ amount, attribute })),
     ).toStrictEqual(ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES.map((attribute) => ({ amount: 0.15, attribute })));
   });
@@ -66,7 +67,9 @@ describe(createDebutPassiveModule, () => {
     );
 
     expect(
-      context.kitEffectState.effects.filter((effect) => effect.kind === "buff").map(({ attribute }) => attribute),
+      context.kitEffectState.effects
+        .filter((effect) => effect.kind === KitEffectKind.Buff)
+        .map(({ attribute }) => attribute),
     ).toStrictEqual([Attribute.AttackPercent]);
   });
 });

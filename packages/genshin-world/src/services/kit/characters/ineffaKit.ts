@@ -8,6 +8,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -140,7 +141,7 @@ export const createIneffaKitBehaviour = ({
     discharges: KitHit[],
   ): void => {
     for (const effect of kitEffectState.effects)
-      if (effect.kind === "summon" && effect.id === BIRGITTA_ID) effect.secondsRemaining = 0;
+      if (effect.kind === KitEffectKind.Summon && effect.id === BIRGITTA_ID) effect.secondsRemaining = 0;
     castKitSummon(kitEffectState, body, combatant, discharges, {
       attackTag: AttackTag.ElementalSkill,
       id: BIRGITTA_ID,
@@ -194,7 +195,7 @@ export const createIneffaKitBehaviour = ({
       // Birgitta's particle lands as its delay runs out, of Electro, distributed by the party's energy as a drop is
       if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "status" &&
+        event.effect.kind === KitEffectKind.Status &&
         event.effect.characterId === combatant.characterId &&
         event.effect.id === BIRGITTA_PARTICLE_DELAY_ID
       )

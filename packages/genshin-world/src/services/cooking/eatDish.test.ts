@@ -5,6 +5,7 @@ import type { Party } from "#src/models/party/Party";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { DishTarget } from "#src/models/cooking/DishTarget";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
 import { eatDish } from "#src/services/cooking/eatDish";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
@@ -118,7 +119,9 @@ describe(eatDish, () => {
     eatAntiCold({ ratio: -0.3, seconds: 900 });
     eatAntiCold({ ratio: -0.5, seconds: 1500 });
 
-    expect(kitEffectState.effects).toStrictEqual([{ kind: "antiCold", ratio: -0.5, secondsRemaining: 1500 }]);
+    expect(kitEffectState.effects).toStrictEqual([
+      { kind: KitEffectKind.AntiCold, ratio: -0.5, secondsRemaining: 1500 },
+    ]);
   });
 
   test("a bonus dish lasts as its description says", () => {
@@ -138,7 +141,7 @@ describe(eatDish, () => {
         amount: 0.06,
         attribute: Attribute.CriticalRate,
         characterId: EATER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 300,
         source: "Critical_Team",
       },

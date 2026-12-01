@@ -5,6 +5,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -190,7 +191,9 @@ describe(createAmberKitBehaviour, () => {
 
     AMBER_KIT.elementalBurst.onStart?.(context);
 
-    const buffs = context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+    const buffs = context.kitEffectState.effects.filter(
+      (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff,
+    );
 
     expect(
       buffs.map(({ amount, attribute, characterId, secondsRemaining }) => [

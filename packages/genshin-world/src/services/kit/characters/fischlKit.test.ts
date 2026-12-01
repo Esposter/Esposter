@@ -7,6 +7,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -36,21 +37,23 @@ const createFischlCombatant = (ascension = 0, constellationCount = 0): Combatant
 // The multipliers of the hits the summons on the team other than Oz land
 const castHits = (kitEffectState: KitEffectState): number[] =>
   kitEffectState.effects.flatMap((effect) =>
-    effect.kind === "summon" && effect.id === undefined ? effect.hits.map((hit) => hit.talentMultiplier) : [],
+    effect.kind === KitEffectKind.Summon && effect.id === undefined
+      ? effect.hits.map((hit) => hit.talentMultiplier)
+      : [],
   );
 
 // The summons an action's start casts, as the kit's effects hold them
 const castSummons = (action: KitAction, combatant = createFischlCombatant()): KitSummon[] => {
   const kitEffectState: KitEffectState = { effects: [] };
   action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  return kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon");
+  return kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 };
 
 // The team's effects with the skill's Oz standing, spawned
 const castStandingOz = (combatant: Combatant): KitEffectState => {
   const kitEffectState: KitEffectState = { effects: [] };
   FISCHL_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  for (const effect of kitEffectState.effects) if (effect.kind === "summon") effect.elapsedSeconds = 1;
+  for (const effect of kitEffectState.effects) if (effect.kind === KitEffectKind.Summon) effect.elapsedSeconds = 1;
   return kitEffectState;
 };
 
@@ -171,7 +174,7 @@ describe(createFischlKitBehaviour, () => {
     expect(castHits(kitEffectState)).toStrictEqual([0.8]);
     expect(
       kitEffectState.effects.flatMap((effect) =>
-        effect.kind === "summon" && effect.id === undefined ? [effect.attackTag] : [],
+        effect.kind === KitEffectKind.Summon && effect.id === undefined ? [effect.attackTag] : [],
       ),
     ).toStrictEqual([AttackTag.ElementalSkill]);
   });
@@ -225,7 +228,9 @@ describe(createFischlKitBehaviour, () => {
       createKitTestContext(combatant, { activeCombatant: travelerCombatant, kitEffectState }),
       combatant,
     );
-    const [burstOz, swapOz] = kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon");
+    const [burstOz, swapOz] = kitEffectState.effects.filter(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(burstOz?.secondsRemaining).toBe(0);
     expect(swapOz?.spawnSeconds).toBeCloseTo(1 / 60);

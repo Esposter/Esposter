@@ -4,6 +4,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
@@ -23,7 +24,7 @@ describe(healKitParty, () => {
     characterId: NOELLE_CHARACTER_ID,
     element: undefined,
     health: 1000,
-    kind: "shield",
+    kind: KitEffectKind.Shield,
     secondsRemaining: 12,
   };
 

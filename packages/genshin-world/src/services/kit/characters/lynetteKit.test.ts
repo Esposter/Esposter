@@ -4,6 +4,7 @@ import type { KitField } from "#src/models/kit/KitField";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -71,7 +72,7 @@ describe(createLynetteKitBehaviour, () => {
   test("magic trick: astonishing shift's bogglecat box ticks every 59 frames from 122", () => {
     expect.hasAssertions();
 
-    const field = castBurst().effects.find((effect): effect is KitField => effect.kind === "field");
+    const field = castBurst().effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
 
     expect({ nextTickSeconds: field?.nextTickSeconds, tickIntervalSeconds: field?.tickIntervalSeconds }).toStrictEqual({
       nextTickSeconds: 122 / 60,
@@ -98,7 +99,7 @@ describe(createLynetteKitBehaviour, () => {
       }),
     );
     return kitEffectState.effects.filter(
-      (effect) => effect.kind === "buff" && effect.attribute === Attribute.AttackPercent,
+      (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.AttackPercent,
     );
   };
 
@@ -110,7 +111,7 @@ describe(createLynetteKitBehaviour, () => {
         amount: 0.08 + 2 * 0.04,
         attribute: Attribute.AttackPercent,
         characterId,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 10,
         source: "lynette-sophisticated-synergy",
       })),

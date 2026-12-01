@@ -1,3 +1,4 @@
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { consumeKitResource } from "#src/services/kit/effects/consumeKitResource";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -57,7 +58,7 @@ describe(consumeKitResource, () => {
       characterId: CHARACTER_ID,
       id: RESOURCE_ID,
       isEndedOnSwap: true,
-      kind: "status",
+      kind: KitEffectKind.Status,
       nightsoulRate: { maximum: 90, perSecond: -1 },
       secondsRemaining: 16,
       stacks: 7,

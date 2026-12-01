@@ -8,6 +8,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -40,7 +41,7 @@ const createGorouCombatant = (characterId = GOROU_CHARACTER_ID): Combatant =>
     weaponType: WeaponType.Bow,
   });
 
-const checkIsField = (effect: KitEffect): effect is KitField => effect.kind === "field";
+const checkIsField = (effect: KitEffect): effect is KitField => effect.kind === KitEffectKind.Field;
 
 // Gorou at the constellation, with the given combatants beside him on the team, the Geo ones counted for Crunch and
 // Constellation 6
@@ -68,7 +69,7 @@ const readFieldCentre = (kitEffectState: KitEffectState): GroundPoint =>
 // The team DEF buffs Juuga's cast gives as Gorou stands at the ascension
 const getA1Buffs = (ascension: number): KitEffect[] =>
   castKitAction(GOROU_KIT.elementalBurst, { ...createGorouCombatant(), ascension }).effects.filter(
-    (effect) => effect.kind === "buff" && effect.source === "gorou-a1",
+    (effect) => effect.kind === KitEffectKind.Buff && effect.source === "gorou-a1",
   );
 
 // Gorou with 1,000 DEF and the 10,000 base HP his combatant has, at the ascension
@@ -118,7 +119,7 @@ describe(createGorouKitBehaviour, () => {
     expect.hasAssertions();
 
     const crystalCollapse = castKitAction(GOROU_KIT.elementalBurst, createGorouCombatant()).effects.find(
-      (effect): effect is KitSummon => effect.kind === "summon",
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
     );
     const multipliers = [
       ...GOROU_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
@@ -161,7 +162,7 @@ describe(createGorouKitBehaviour, () => {
         amount: 206.16,
         attribute: Attribute.Defense,
         characterId: GOROU_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 2,
         source: "gorou-defense",
       },
@@ -169,7 +170,7 @@ describe(createGorouKitBehaviour, () => {
         amount: 0.15,
         attribute: Attribute.GeoDamageBonus,
         characterId: GOROU_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 2,
         source: "gorou-crunch",
       },
@@ -202,7 +203,7 @@ describe(createGorouKitBehaviour, () => {
     expect.hasAssertions();
 
     const crystalCollapse = castKitAction(GOROU_KIT.elementalBurst, createGorouCombatant()).effects.find(
-      (effect): effect is KitSummon => effect.kind === "summon",
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
     );
 
     expect(crystalCollapse?.isFollowing).toBe(true);
@@ -219,7 +220,7 @@ describe(createGorouKitBehaviour, () => {
         amount: 0.25,
         attribute: Attribute.DefensePercent,
         characterId: GOROU_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 12,
         source: "gorou-a1",
       },

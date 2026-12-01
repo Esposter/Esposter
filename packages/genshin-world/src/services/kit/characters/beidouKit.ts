@@ -7,6 +7,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsTargeStanding } from "#src/services/kit/characters/beidou/checkIsTargeStanding";
@@ -78,7 +79,7 @@ export const createBeidouKitBehaviour = ({
       !effects.some((effect) => checkIsTargeStanding(effect, combatant.characterId)) ||
       effects.some(
         (effect) =>
-          effect.kind === "summon" &&
+          effect.kind === KitEffectKind.Summon &&
           effect.secondsRemaining > 0 &&
           effect.hits.some((summonHit) => dischargeHits.has(summonHit)),
       )

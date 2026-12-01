@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -63,7 +64,7 @@ describe(createEulaKitBehaviour, () => {
 
   const countGrimheartStacks = (kitEffectState: KitEffectState): number =>
     kitEffectState.effects.filter(
-      (effect) => effect.kind === "status" && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
+      (effect) => effect.kind === KitEffectKind.Status && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
     ).length;
 
   // Glacial Illumination cast with the stacks found, as Eula at the ascension stood, and the stacks it leaves her
@@ -91,7 +92,7 @@ describe(createEulaKitBehaviour, () => {
     // The second strike falls inside the press's 0.3 seconds of ICD, so only the one stack is gained
     expect(
       kitEffectState.effects.filter(
-        (effect) => effect.kind === "status" && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
+        (effect) => effect.kind === KitEffectKind.Status && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
       ),
     ).toHaveLength(1);
 
@@ -99,13 +100,13 @@ describe(createEulaKitBehaviour, () => {
     if (!hold?.action.onStart) throw new Error("Icetide Vortex's hold has no start");
     hold.action.onStart(context);
 
-    const icewhirls = kitEffectState.effects.find((effect) => effect.kind === "summon");
-    if (icewhirls?.kind !== "summon") throw new Error("the hold casts no Icewhirl summon");
+    const icewhirls = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Summon);
+    if (icewhirls?.kind !== KitEffectKind.Summon) throw new Error("the hold casts no Icewhirl summon");
 
     expect(icewhirls.hits).toHaveLength(1);
     expect(
       kitEffectState.effects.some(
-        (effect) => effect.kind === "status" && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
+        (effect) => effect.kind === KitEffectKind.Status && effect.id.startsWith(GRIMHEART_STACK_ID_PREFIX),
       ),
     ).toBe(false);
   });
@@ -125,7 +126,7 @@ describe(createEulaKitBehaviour, () => {
     );
 
     const [explosion] = kitEffectState.effects;
-    if (explosion?.kind !== "summon") throw new Error("the swap casts no explosion");
+    if (explosion?.kind !== KitEffectKind.Summon) throw new Error("the swap casts no explosion");
 
     expect(explosion.hits[0]?.hitmarkSeconds).toBeCloseTo(35 / 60);
   });
@@ -160,13 +161,13 @@ describe(createEulaKitBehaviour, () => {
   test("the Ascension 1 passive, Roiling Rime, takes effect at its ascension phase", () => {
     expect.hasAssertions();
 
-    expect(castHold(1, 2).effects.filter((effect) => effect.kind === "summon")).toHaveLength(2);
+    expect(castHold(1, 2).effects.filter((effect) => effect.kind === KitEffectKind.Summon)).toHaveLength(2);
   });
 
   test("the Ascension 1 passive, Roiling Rime, does not take effect below its ascension phase", () => {
     expect.hasAssertions();
 
-    expect(castHold(0, 2).effects.filter((effect) => effect.kind === "summon")).toHaveLength(1);
+    expect(castHold(0, 2).effects.filter((effect) => effect.kind === KitEffectKind.Summon)).toHaveLength(1);
   });
 
   test("the Ascension 4 passive, Wellspring of War-Lust, takes effect at its ascension phase", () => {

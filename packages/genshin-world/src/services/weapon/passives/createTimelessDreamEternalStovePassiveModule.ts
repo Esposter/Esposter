@@ -4,6 +4,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { takeOne } from "@esposter/shared";
@@ -14,7 +15,7 @@ const ETERNAL_STOVE_SOURCE = "eternalStove";
 const getEnergyRecharge = (combatant: Combatant, effects: readonly KitEffect[]): number => {
   const energyRechargeBuffs = effects.filter(
     (effect): effect is KitBuff =>
-      effect.kind === "buff" &&
+      effect.kind === KitEffectKind.Buff &&
       effect.characterId === combatant.characterId &&
       effect.attribute === Attribute.EnergyRecharge,
   );

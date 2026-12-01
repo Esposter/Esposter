@@ -3,6 +3,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { RETRACING_BOLIDE_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createRetracingBolideSetModule } from "#src/services/artifact/sets/createRetracingBolideSetModule";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -19,7 +20,12 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 describe(createRetracingBolideSetModule, () => {
   const wearer = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
   const deployed = (isOnField: boolean): DeployedCombatant[] => [createDeployedCombatant(wearer, { isOnField })];
-  const liveShield: KitEffect = { characterId: OTHER_CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 5 };
+  const liveShield: KitEffect = {
+    characterId: OTHER_CHARACTER_ID,
+    health: 100,
+    kind: KitEffectKind.Shield,
+    secondsRemaining: 5,
+  };
   const shieldedBonuses = [
     { amount: 0.4, attribute: Attribute.NormalAttackDamageBonus },
     { amount: 0.4, attribute: Attribute.ChargedAttackDamageBonus },

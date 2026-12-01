@@ -5,6 +5,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -38,7 +39,7 @@ const getFieldSeconds = (constellationCount: number): number => {
   ROSARIA_KIT.elementalBurst.onStart?.(
     createKitTestContext(createRosariaCombatant(constellationCount), { kitEffectState }),
   );
-  const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+  const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
   if (!field) throw new Error("Rites of Termination placed no field");
   return field.secondsRemaining;
 };
@@ -50,7 +51,7 @@ const strikeFirstSkillHit = (ascension: number) => {
   ROSARIA_KIT.elementalSkill.onStart?.(context);
   const hit = takeOne(ROSARIA_KIT.elementalSkill.hits);
   hit.onStrike?.(context, { body: context.body, combatant, hit }, createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""));
-  return context.kitEffectState.effects.filter((effect) => effect.kind === "buff");
+  return context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff);
 };
 
 describe(createRosariaKitBehaviour, () => {
@@ -66,10 +67,14 @@ describe(createRosariaKitBehaviour, () => {
 
     const context = createKitTestContext(createRosariaCombatant(0));
     ROSARIA_KIT.elementalBurst.onStart?.(context);
-    const field = context.kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+    const field = context.kitEffectState.effects.find(
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
+    );
     context.body.position.x = 1;
     field?.onTick(context, 0);
-    const tickSummon = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tickSummon = context.kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(tickSummon?.body.position).toStrictEqual({ x: 0, z: 0 });
   });
@@ -84,12 +89,12 @@ describe(createRosariaKitBehaviour, () => {
     });
     ROSARIA_KIT.elementalBurst.onStart?.(context);
 
-    expect(context.kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual([
+    expect(context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual([
       {
         amount: 0.06,
         attribute: Attribute.CriticalRate,
         characterId: TEAMMATE_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 10,
       },
     ]);
@@ -103,7 +108,7 @@ describe(createRosariaKitBehaviour, () => {
     });
     ROSARIA_KIT.elementalBurst.onStart?.(context);
 
-    expect(context.kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual([]);
+    expect(context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual([]);
   });
 });
 
@@ -116,7 +121,7 @@ describe("regina Probationum", () => {
         amount: 0.12,
         attribute: Attribute.CriticalRate,
         characterId: ROSARIA_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 5,
         source: "rosaria-regina-probationum",
       },

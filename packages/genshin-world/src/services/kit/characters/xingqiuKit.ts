@@ -10,6 +10,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsRaincutter } from "#src/services/kit/characters/xingqiu/checkIsRaincutter";
@@ -102,7 +103,7 @@ export const createXingqiuKitBehaviour = ({
         : undefined,
   });
   const checkIsSwordRainWave = (effect: KitEffect): effect is KitSummon =>
-    effect.kind === "summon" && effect.hits.includes(swordHit);
+    effect.kind === KitEffectKind.Summon && effect.hits.includes(swordHit);
   // The Rain Swords' Hydro on the enemies round the body on the field, from their first tick every interval until their
   // End
   const createRainSwordsTicks = (firstTickSeconds: number, endSeconds: number): KitHit[] =>

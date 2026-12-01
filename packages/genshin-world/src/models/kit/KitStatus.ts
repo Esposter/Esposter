@@ -1,3 +1,4 @@
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitNightsoulRate } from "#src/models/kit/KitNightsoulRate";
 import type { KitSwapEndable } from "#src/models/kit/KitSwapEndable";
 
@@ -8,7 +9,7 @@ export interface KitStatus extends KitSwapEndable {
   // The seconds the status has run past the seconds it started with, if a passive extends it up to a cap
   extendedSeconds?: number;
   id: string;
-  kind: "status";
+  kind: typeof KitEffectKind.Status;
   // The Nightsoul points a Nightsoul's Blessing gains or drains each second it lasts, if it has any
   nightsoulRate?: KitNightsoulRate | undefined;
   secondsRemaining: number;

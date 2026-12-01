@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -48,12 +49,14 @@ describe(createXinyanKitBehaviour, () => {
   const castBurstSummon = (combatant: Combatant): KitSummon | undefined => {
     const kitEffectState: KitEffectState = { effects: [] };
     XINYAN_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    return kitEffectState.effects.find((effect: KitEffect): effect is KitSummon => effect.kind === "summon");
+    return kitEffectState.effects.find(
+      (effect: KitEffect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
   };
 
   const shieldLevelAfter = (ascension: number, strikeCount: number): number | undefined =>
     castSkill(createXinyanCombatant(ascension), strikeCount).effects.find(
-      (effect): effect is KitStatus => effect.kind === "status" && effect.id === "xinyan-shield-level",
+      (effect): effect is KitStatus => effect.kind === KitEffectKind.Status && effect.id === "xinyan-shield-level",
     )?.stacks;
 
   test("reads each talent multiplier from its proud skill groups", () => {
@@ -89,7 +92,9 @@ describe(createXinyanKitBehaviour, () => {
 
     const combatant = createXinyanCombatant();
     // A recast shield ends the one it replaces without removing it yet, so the newest one is the standing shield
-    const shield = castSkill(combatant, 3).effects.findLast((effect): effect is KitShield => effect.kind === "shield");
+    const shield = castSkill(combatant, 3).effects.findLast(
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
+    );
 
     expect(shield?.health).toBeCloseTo(692.8066 + 1.44 * combatant.attributes.defense);
   });
@@ -109,13 +114,16 @@ describe("\"...Now That's Rock 'N' Roll!\"", () => {
     });
     XINYAN_KIT.elementalSkill.onStart?.(context);
     if (isShieldBroken) {
-      const shield = takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield"));
+      const shield = takeOne(
+        kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield),
+      );
       shield.secondsRemaining = 0;
       XINYAN_KIT.onKitEvent?.({ effect: shield, kind: KitEventKind.EffectExpired }, context, combatant);
     }
     return kitEffectState.effects
       .filter(
-        (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.PhysicalDamageBonus,
+        (effect): effect is KitBuff =>
+          effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.PhysicalDamageBonus,
       )
       .map(({ amount, characterId }) => [characterId, amount]);
   };

@@ -4,6 +4,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { CHIORI_CHARACTER_ID, createChioriKitBehaviour } from "#src/services/kit/characters/chioriKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -26,7 +27,7 @@ const createChioriCombatant = (defense: number): Combatant => ({
 const castSummons = (action: KitAction, combatant: Combatant): KitSummon[] => {
   const context = createKitTestContext(combatant);
   action.onStart?.(context);
-  return context.kitEffectState.effects.filter((effect) => effect.kind === "summon");
+  return context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon);
 };
 
 describe(createChioriKitBehaviour, () => {

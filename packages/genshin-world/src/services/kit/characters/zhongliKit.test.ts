@@ -5,6 +5,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createZhongliKitBehaviour, ZHONGLI_CHARACTER_ID } from "#src/services/kit/characters/zhongliKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -31,7 +32,7 @@ const createZhongliCombatant = (ascension: number, constellationCount: number): 
 const castSummons = (action: KitAction, combatant: Combatant): KitSummon[] => {
   const kitEffectState: KitEffectState = { effects: [] };
   action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  return kitEffectState.effects.filter((effect) => effect.kind === "summon");
+  return kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon);
 };
 
 describe(createZhongliKitBehaviour, () => {
@@ -101,7 +102,9 @@ describe(createZhongliKitBehaviour, () => {
       }
 
       expect(
-        kitEffectState.effects.flatMap((effect) => (effect.kind === "summon" ? [effect.elapsedSeconds] : [])),
+        kitEffectState.effects.flatMap((effect) =>
+          effect.kind === KitEffectKind.Summon ? [effect.elapsedSeconds] : [],
+        ),
       ).toStrictEqual(elapsedSeconds);
     },
   );
@@ -116,8 +119,8 @@ describe(createZhongliKitBehaviour, () => {
     stepKitEffects(1, context);
     holdAction.onStart?.(context);
     const cutStrikes = stepKitTestEffects(0.8, context).filter(({ hit }) => hit.enemyStatus);
-    const shieldHealth = kitEffectState.effects.find((effect) => effect.kind === "shield")?.health;
-    const summonCount = kitEffectState.effects.filter((effect) => effect.kind === "summon").length;
+    const shieldHealth = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Shield)?.health;
+    const summonCount = kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon).length;
     absorbKitShield(
       kitEffectState.effects.filter((effect) => checkIsKitShieldLive(effect)),
       combatant,
@@ -152,11 +155,11 @@ describe(createZhongliKitBehaviour, () => {
       ZHONGLI_KIT.elementalBurst.onStart?.(
         createKitTestContext(createZhongliCombatant(0, constellationCount), { kitEffectState }),
       );
-      const meteor = takeOne(kitEffectState.effects.filter((effect) => effect.kind === "summon"));
+      const meteor = takeOne(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon));
 
       expect(meteor.body.position).toStrictEqual({ x: 0, z: -5 });
       expect(takeOne(meteor.hits).hitArea.radius).toBe(radius);
-      expect(kitEffectState.effects.filter((effect) => effect.kind === "shield")).toHaveLength(shieldCount);
+      expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Shield)).toHaveLength(shieldCount);
     },
   );
 });

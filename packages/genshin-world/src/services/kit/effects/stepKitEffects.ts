@@ -2,6 +2,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { stepKitBubble } from "#src/services/kit/effects/stepKitBubble";
 import { stepKitField } from "#src/services/kit/effects/stepKitField";
 import { stepKitNightsoul } from "#src/services/kit/effects/stepKitNightsoul";
@@ -14,9 +15,9 @@ import { runDownSeconds } from "#src/services/runDownSeconds";
 // The strike an effect lands as it ends, if it lands one: a taunt's, a bubble's or a shield's explosion, a shield's
 // From the body on the field
 const endKitEffect = (effect: KitEffect, { body }: KitContext): KitStrike | undefined => {
-  if (effect.kind === "taunt") return stepKitTaunt(effect);
-  if (effect.kind === "bubble") return stepKitBubble(effect);
-  if (effect.kind === "shield") return stepKitShield(effect, body.position);
+  if (effect.kind === KitEffectKind.Taunt) return stepKitTaunt(effect);
+  if (effect.kind === KitEffectKind.Bubble) return stepKitBubble(effect);
+  if (effect.kind === KitEffectKind.Shield) return stepKitShield(effect, body.position);
   return undefined;
 };
 // The effects on the team run on by a step, written in place in three walks: each effect's seconds run down and a
@@ -34,14 +35,15 @@ export const stepKitEffects = (stepSeconds: number, context: KitContext): void =
   expiredEffects.length = 0;
   for (const effect of kitEffectState.effects) {
     effect.secondsRemaining = runDownSeconds(effect.secondsRemaining, stepSeconds);
-    if (effect.kind === "stance") effect.elapsedSeconds += stepSeconds;
+    if (effect.kind === KitEffectKind.Stance) effect.elapsedSeconds += stepSeconds;
   }
-  for (const effect of kitEffectState.effects) if (effect.kind === "field") stepKitField(effect, stepSeconds, context);
+  for (const effect of kitEffectState.effects)
+    if (effect.kind === KitEffectKind.Field) stepKitField(effect, stepSeconds, context);
   // A tick may have written a new list, which the last walk steps and drops from
   const { effects } = kitEffectState;
   let keptCount = 0;
   for (const effect of effects) {
-    if (effect.kind !== "summon") {
+    if (effect.kind !== KitEffectKind.Summon) {
       const strike = endKitEffect(effect, context);
       if (strike) strikes.push(strike);
     }

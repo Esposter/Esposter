@@ -3,6 +3,7 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
@@ -15,7 +16,7 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const getBuffs = (effects: readonly KitEffect[], source: string) =>
-  effects.filter((effect): effect is KitBuff => effect.kind === "buff" && effect.source === source);
+  effects.filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === source);
 
 describe(createFinaleOfTheDeepPassiveModule, () => {
   const wielder: Combatant = createWielderCombatant([{ attribute: Attribute.BaseHealth, value: 10000 }]);
@@ -36,7 +37,7 @@ describe(createFinaleOfTheDeepPassiveModule, () => {
         amount: 0.1,
         attribute: Attribute.AttackPercent,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 12,
         source: "finaleOfTheDeep",
       },

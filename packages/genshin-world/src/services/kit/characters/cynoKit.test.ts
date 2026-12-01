@@ -10,6 +10,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -28,9 +29,9 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const CYNO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, CYNO_CHARACTER_ID);
 const findStance = (kitEffectState: KitEffectState): KitStance | undefined =>
-  kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance");
+  kitEffectState.effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance);
 const findField = (kitEffectState: KitEffectState): KitField | undefined =>
-  kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+  kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
 
 describe(createCynoKitBehaviour, () => {
   test("an active constellation's switch changes its character's kit", () => {
@@ -113,12 +114,12 @@ describe(createCynoKitBehaviour, () => {
     expect.hasAssertions();
 
     const kitEffectState = castKitAction(CYNO_KIT.elementalBurst, createCynoCombatant());
-    const buff = kitEffectState.effects.find((effect) => effect.kind === "buff");
+    const buff = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Buff);
 
     expect({
       normalAttacks: findStance(kitEffectState)?.combatant.kit.normalAttacks.length,
-      statAmount: buff?.kind === "buff" ? buff.amount : undefined,
-      statAttribute: buff?.kind === "buff" ? buff.attribute : undefined,
+      statAmount: buff?.kind === KitEffectKind.Buff ? buff.amount : undefined,
+      statAttribute: buff?.kind === KitEffectKind.Buff ? buff.attribute : undefined,
     }).toStrictEqual({ normalAttacks: 5, statAmount: 100, statAttribute: Attribute.ElementalMastery });
     expect(findStance(kitEffectState)?.secondsRemaining).toBeCloseTo(10 + 112 / 60, 3);
   });
@@ -154,7 +155,9 @@ describe(createCynoKitBehaviour, () => {
     field?.onTick(createKitTestContext(combatant, { kitEffectState }), 0);
 
     expect({
-      endseer: kitEffectState.effects.some((effect) => effect.kind === "status" && effect.id === "cyno-endseer"),
+      endseer: kitEffectState.effects.some(
+        (effect) => effect.kind === KitEffectKind.Status && effect.id === "cyno-endseer",
+      ),
       nextTickFrames: Math.round((field?.nextTickSeconds ?? 0) * 60),
     }).toStrictEqual({ endseer: true, nextTickFrames: 328 });
   });
@@ -230,10 +233,10 @@ describe(createCynoKitBehaviour, () => {
     const context = createKitTestContext(combatant, { kitEffectState });
     hit.onStrike?.(context, { body: context.body, combatant, hit }, enemy);
     hit.onStrike?.(context, { body: context.body, combatant, hit }, enemy);
-    const bonus = kitEffectState.effects.find((effect) => effect.kind === "buff");
+    const bonus = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Buff);
 
-    expect(bonus?.kind === "buff" ? bonus.attribute : undefined).toBe(Attribute.ElectroDamageBonus);
-    expect(bonus?.kind === "buff" ? bonus.amount : undefined).toBeCloseTo(0.1, 3);
+    expect(bonus?.kind === KitEffectKind.Buff ? bonus.attribute : undefined).toBe(Attribute.ElectroDamageBonus);
+    expect(bonus?.kind === KitEffectKind.Buff ? bonus.amount : undefined).toBeCloseTo(0.1, 3);
   });
 
   test("a constellation 4 reaction restores 3 energy to each other member, up to five times a burst", () => {

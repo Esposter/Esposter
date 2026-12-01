@@ -5,6 +5,7 @@ import type { Party } from "#src/models/party/Party";
 
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { DENDRO_CORE_LIFETIME_SECONDS, HYPERBLOOM_FLIGHT_SECONDS } from "#src/services/combat/dendroCore/constants";
 import { DendroCoreElementReactionTypeMap } from "#src/services/combat/dendroCore/DendroCoreElementReactionTypeMap";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
@@ -26,7 +27,7 @@ export const strikeKitDendroCores = (
   if (target || reactionType === undefined || (hit.gauge ?? 0) <= 0) return;
   for (const effect of kitEffectState.effects) {
     if (
-      effect.kind !== "dendroCore" ||
+      effect.kind !== KitEffectKind.DendroCore ||
       effect.coreKind === DendroCoreKind.Bountiful ||
       effect.reactionType !== TransformativeReactionType.Bloom ||
       effect.secondsRemaining > DENDRO_CORE_LIFETIME_SECONDS ||

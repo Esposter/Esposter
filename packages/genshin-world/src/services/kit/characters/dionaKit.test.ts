@@ -7,6 +7,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createDionaKitBehaviour, DIONA_CHARACTER_ID } from "#src/services/kit/characters/dionaKit";
@@ -32,7 +33,9 @@ const createDionaCombatant = (constellationCount = 0): Combatant =>
 const castShield = (action: KitAction, combatant = createDionaCombatant()): KitShield => {
   const context = createKitTestContext(combatant);
   action.onStart?.(context);
-  const shield = context.kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+  const shield = context.kitEffectState.effects.find(
+    (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
+  );
   if (!shield) throw new Error("Icy Paws sets no shield");
   return shield;
 };
@@ -44,7 +47,7 @@ const readSignatureMixEnemyStatuses = (ascension: number) => {
   const context = createKitTestContext(combatant);
   DIONA_KIT.elementalBurst.onStart?.(context);
   const ticks = takeOne(
-    context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"),
+    context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
   ).hits;
   return [takeOne(DIONA_KIT.elementalBurst.hits), ...ticks].map((hit) =>
     hit.enemyStatus?.(combatant, combatant.attributes.maxHealth),
@@ -54,7 +57,7 @@ const readSignatureMixEnemyStatuses = (ascension: number) => {
 // The buffs on a character, each as its attribute and amount
 const readBuffs = (effects: KitEffectState["effects"], characterId: number) =>
   effects
-    .filter((effect): effect is KitBuff => effect.kind === "buff" && effect.characterId === characterId)
+    .filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.characterId === characterId)
     .map(({ amount, attribute }) => ({ amount, attribute }));
 
 describe(createDionaKitBehaviour, () => {

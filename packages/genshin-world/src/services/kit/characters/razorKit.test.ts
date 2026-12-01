@@ -4,6 +4,7 @@ import type { KitEnergyParticleCollectedEvent } from "#src/models/kit/KitEnergyP
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -92,9 +93,9 @@ describe(createRazorKitBehaviour, () => {
     const partyMember = getPartyMember(party, RAZOR_CHARACTER_ID);
     for (let press = 0; press < 4; press++) RAZOR_KIT.elementalSkill.onStart?.(context);
 
-    expect(kitEffectState.effects.flatMap((effect) => (effect.kind === "buff" ? [effect.amount] : []))).toStrictEqual([
-      0.2 * 3,
-    ]);
+    expect(
+      kitEffectState.effects.flatMap((effect) => (effect.kind === KitEffectKind.Buff ? [effect.amount] : [])),
+    ).toStrictEqual([0.2 * 3]);
 
     takeOne(RAZOR_KIT.elementalSkillHolds ?? []).action.onStart?.(context);
     stepKitEffects(54 / 60, context);
@@ -198,9 +199,9 @@ describe(createRazorKitBehaviour, () => {
       });
 
       expect(strikes.map(({ hit }) => [hit.element, hit.talentMultiplier])).toStrictEqual(lightningStrikes);
-      expect(kitEffectState.effects.flatMap((effect) => (effect.kind === "buff" ? [effect.amount] : []))).toStrictEqual(
-        sigilEnergyRecharges,
-      );
+      expect(
+        kitEffectState.effects.flatMap((effect) => (effect.kind === KitEffectKind.Buff ? [effect.amount] : [])),
+      ).toStrictEqual(sigilEnergyRecharges);
     },
   );
 
@@ -251,7 +252,7 @@ describe(createRazorKitBehaviour, () => {
 
     expect(
       kitEffectState.effects.flatMap((effect) =>
-        effect.kind === "buff" ? [[effect.attribute, effect.amount, effect.secondsRemaining]] : [],
+        effect.kind === KitEffectKind.Buff ? [[effect.attribute, effect.amount, effect.secondsRemaining]] : [],
       ),
     ).toStrictEqual([[Attribute.AllDamageBonus, 0.1, 8]]);
   });

@@ -3,6 +3,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -92,7 +93,7 @@ export const createKeqingKitBehaviour = ({ kit }: KitRecordReader): KitBehaviour
       // The particle lands as its delay runs out, of Electro, distributed by the party's energy as a drop is
       if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "status" &&
+        event.effect.kind === KitEffectKind.Status &&
         event.effect.characterId === combatant.characterId &&
         event.effect.id === CONSTELLATION_2_PARTICLE_DELAY_ID
       )
@@ -129,7 +130,7 @@ export const createKeqingKitBehaviour = ({ kit }: KitRecordReader): KitBehaviour
             addKitEffect(kitEffectState, {
               characterId: combatant.characterId,
               element: Element.Electro,
-              kind: "infusion",
+              kind: KitEffectKind.Infusion,
               secondsRemaining: THUNDERING_PENANCE_SECONDS,
             });
           if (recastHit && combatant.constellationCount >= CONSTELLATION_1) addConstellation1Hits(context, recastHit);

@@ -1,6 +1,7 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { checkIsRestartedBy } from "#src/services/kit/effects/checkIsRestartedBy";
 
 // Adds an effect to the field's list, the game restarting what it is given again rather than stacking it.
@@ -8,10 +9,10 @@ import { checkIsRestartedBy } from "#src/services/kit/effects/checkIsRestartedBy
 // Its explosion, if it has one, goes off then.
 // A Crystallize shield overwrites the team's one Crystallize shield alone, beside every character's own.
 export const addKitEffect = (kitEffectState: KitEffectState, effect: KitEffect): void => {
-  if (effect.kind === "shield")
+  if (effect.kind === KitEffectKind.Shield)
     for (const earlier of kitEffectState.effects)
       if (
-        earlier.kind === "shield" &&
+        earlier.kind === KitEffectKind.Shield &&
         Boolean(earlier.isCrystallize) === Boolean(effect.isCrystallize) &&
         (effect.isCrystallize || earlier.characterId === effect.characterId)
       )

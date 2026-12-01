@@ -3,6 +3,7 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitSwapEndable } from "#src/models/kit/KitSwapEndable";
 
@@ -22,7 +23,7 @@ export interface KitSummon extends KitSwapEndable {
   isEndedOnFall?: true;
   // Whether the summon moves with the body on the field, standing where that body stands on each step, whoever it is
   isFollowing?: true;
-  kind: "summon";
+  kind: typeof KitEffectKind.Summon;
   // The index of its next hit to land, its hits being in the order their hitmarks fall
   nextHitIndex: number;
   // Run as the character on the field starts a normal attack, if the summon coordinates with the normal attacks of

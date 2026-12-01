@@ -7,6 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ElementResistanceAttributes } from "#src/services/combat/damage/ElementResistanceAttributeMap";
 import { castShockEffect } from "#src/services/kit/characters/ningguang/castShockEffect";
@@ -78,7 +79,9 @@ export const createNingguangKitBehaviour = ({ readHit, readHits, readSeconds }: 
     };
   });
   const checkIsJadeScreen = (effect: KitEffect, characterId: number): effect is KitSummon =>
-    effect.kind === "summon" && effect.combatant.characterId === characterId && effect.hits.includes(jadeScreenHit);
+    effect.kind === KitEffectKind.Summon &&
+    effect.combatant.characterId === characterId &&
+    effect.hits.includes(jadeScreenHit);
   // Shatters the screen Ningguang has standing, if any, and returns it. From two constellations the shatter sets Shock
   // Effect going unless one already stands
   const shatterJadeScreen = ({

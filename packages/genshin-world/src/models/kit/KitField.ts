@@ -1,4 +1,5 @@
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { GroundPoint } from "genshin-engine";
 
@@ -16,7 +17,7 @@ export interface KitField {
   // Whether several fields of its name stand at once, each kept on its own as gcsim keeps a Sourcewater Droplet, so
   // That a cast under the name does not restart the one standing
   isStacked?: true;
-  kind: "field";
+  kind: typeof KitEffectKind.Field;
   nextTickSeconds: number;
   // What the field does with each event that reaches it, as the Starlight Prism counts the elements applied inside it
   onEvent?: ((event: KitEvent, field: KitField) => void) | undefined;

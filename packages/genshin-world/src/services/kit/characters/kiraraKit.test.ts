@@ -6,6 +6,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -74,7 +75,7 @@ describe(createKiraraKitBehaviour, () => {
 
     const effectState: KitEffectState = { effects: [] };
     KIRARA_KIT.elementalSkill.onStart?.(createKitTestContext(createKiraraCombatant(), { kitEffectState: effectState }));
-    const shield = effectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
+    const shield = effectState.effects.find((effect): effect is KitShield => effect.kind === KitEffectKind.Shield);
 
     expect(shield?.health).toBeCloseTo(0.1 * 10_000 + 962.2313);
     expect(shield?.secondsRemaining).toBe(12);
@@ -85,7 +86,7 @@ describe(createKiraraKitBehaviour, () => {
 
     const effectState: KitEffectState = { effects: [] };
     KIRARA_KIT.elementalBurst.onStart?.(createKitTestContext(createKiraraCombatant(), { kitEffectState: effectState }));
-    const mines = effectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const mines = effectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(mines?.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60))).toStrictEqual([
       180, 180, 800, 818, 836, 854,
@@ -107,13 +108,13 @@ describe(createKiraraKitBehaviour, () => {
 
     expect(
       kitEffectState.effects.find(
-        (effect) => effect.kind === "buff" && effect.attribute === Attribute.HydroDamageBonus,
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.HydroDamageBonus,
       ),
     ).toStrictEqual({
       amount: 0.12,
       attribute: Attribute.HydroDamageBonus,
       characterId: KIRARA_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 15,
     });
   });
@@ -127,7 +128,7 @@ describe(createKiraraKitBehaviour, () => {
 
     expect(
       kitEffectState.effects.find(
-        (effect) => effect.kind === "buff" && effect.attribute === Attribute.HydroDamageBonus,
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.HydroDamageBonus,
       ),
     ).toBeUndefined();
   });

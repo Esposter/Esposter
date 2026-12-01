@@ -2,10 +2,11 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { describe, expect, test, vi } from "vitest";
 
-const checkIsField = (effect: KitEffect): effect is KitField => effect.kind === "field";
+const checkIsField = (effect: KitEffect): effect is KitField => effect.kind === KitEffectKind.Field;
 const getField = ({ centre, id, secondsRemaining }: KitField) => ({ centre, id, secondsRemaining });
 // The fields a kit effect state holds, each read as its centre, id and seconds remaining
 const getFields = (kitEffectState: KitEffectState) =>

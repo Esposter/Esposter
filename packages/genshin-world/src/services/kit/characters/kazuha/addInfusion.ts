@@ -1,5 +1,6 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { INFUSION_CONSTELLATION, INFUSION_SECONDS } from "#src/services/kit/characters/kazuha/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
@@ -10,7 +11,7 @@ export const addInfusion = ({ activeCombatant: combatant, kitEffectState }: KitC
   addKitEffect(kitEffectState, {
     characterId: combatant.characterId,
     element: Element.Anemo,
-    kind: "infusion",
+    kind: KitEffectKind.Infusion,
     secondsRemaining: INFUSION_SECONDS,
   });
 };

@@ -3,6 +3,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { BOUNTIFUL_CORE_REACH_RADIUS, HYPERBLOOM_HOMING_RADIUS } from "#src/services/combat/dendroCore/constants";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
@@ -18,7 +19,7 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 export const burstKitDendroCores = (expiredEffects: readonly KitEffect[], context: KitContext): void => {
   const { characterIdCombatantMap, enemyMap, kitEffectState, party } = context;
   for (const effect of expiredEffects) {
-    if (effect.kind !== "dendroCore") continue;
+    if (effect.kind !== KitEffectKind.DendroCore) continue;
     const { characterId, coreKind, position, reactionType } = effect;
     const combatant = characterIdCombatantMap.get(characterId);
     if (

@@ -9,6 +9,7 @@ import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import {
   ASCENSION_1,
@@ -214,7 +215,8 @@ export const createAinoKitBehaviour = ({ kit, readHit, readParameter, readSecond
         activeCombatant.characterId !== combatant.characterId &&
         event.striker.characterId === activeCombatant.characterId &&
         kitEffectState.effects.some(
-          (effect) => effect.kind === "field" && effect.id === BURST_FIELD_ID && effect.secondsRemaining > 0,
+          (effect) =>
+            effect.kind === KitEffectKind.Field && effect.id === BURST_FIELD_ID && effect.secondsRemaining > 0,
         ) &&
         startKitCooldown(
           kitEffectState,

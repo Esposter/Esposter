@@ -6,6 +6,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { DAMAGE_BONUS_ATTRIBUTES } from "#src/services/combat/damage/constants";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
@@ -83,7 +84,9 @@ describe(createIansanKitBehaviour, () => {
   const extremeForceBuffs = (context: KitContext) =>
     context.kitEffectState.effects.filter(
       (effect): effect is KitBuff =>
-        effect.kind === "buff" && effect.characterId === OTHER_CHARACTER_ID && effect.source === CONSTELLATION_6_SOURCE,
+        effect.kind === KitEffectKind.Buff &&
+        effect.characterId === OTHER_CHARACTER_ID &&
+        effect.source === CONSTELLATION_6_SOURCE,
     );
 
   test("reads each talent multiplier, cooldown and cost from her proud skill groups, to four decimal places", () => {

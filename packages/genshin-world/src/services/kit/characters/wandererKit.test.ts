@@ -3,6 +3,7 @@ import type { KitStance } from "#src/models/kit/KitStance";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
@@ -59,7 +60,7 @@ describe(createWandererKitBehaviour, () => {
     expect.hasAssertions();
 
     const stance = castKitAction(WANDERER_KIT.elementalSkill, createWandererCombatant()).effects.find(
-      (effect): effect is KitStance => effect.kind === "stance",
+      (effect): effect is KitStance => effect.kind === KitEffectKind.Stance,
     );
 
     expect({

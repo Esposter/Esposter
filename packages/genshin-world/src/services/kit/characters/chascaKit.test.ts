@@ -4,6 +4,7 @@ import type { KitInput } from "#src/models/kit/KitInput";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -37,8 +38,8 @@ const toFrames = (seconds: number) => Math.round(seconds * 60);
 
 // The shells Galesplitting casts, which its start puts on the team's effects as one summon
 const readShells = ({ kitEffectState }: KitContext) => {
-  const summon = kitEffectState.effects.find((effect) => effect.kind === "summon");
-  return summon?.kind === "summon" ? summon.hits : [];
+  const summon = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Summon);
+  return summon?.kind === KitEffectKind.Summon ? summon.hits : [];
 };
 
 // The seconds stepped as the world steps them: the team's cooldowns, then its effects, then each deployed kit's own

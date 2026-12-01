@@ -7,6 +7,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { buffConstellation6CriticalRate } from "#src/services/kit/characters/huTao/buffConstellation6CriticalRate";
@@ -138,7 +139,7 @@ export const createHuTaoKitBehaviour = ({
       if (event.kind === KitEventKind.EffectExpired) {
         if (
           combatant.ascension < ASCENSION_1 ||
-          event.effect.kind !== "stance" ||
+          event.effect.kind !== KitEffectKind.Stance ||
           event.effect.characterId !== combatant.characterId
         )
           return;
@@ -233,7 +234,7 @@ export const createHuTaoKitBehaviour = ({
           characterId: combatant.characterId,
           element: Element.Pyro,
           isEndedOnSwap: true,
-          kind: "infusion",
+          kind: KitEffectKind.Infusion,
           secondsRemaining: paramitaSeconds,
         });
         buffKitMember(kitEffectState, combatant.characterId, {

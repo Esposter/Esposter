@@ -9,6 +9,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { EnergyDropKind } from "#src/models/shared/EnergyDropKind";
@@ -55,19 +56,27 @@ const createDamageTaken = (hit: KitHit): KitDamageTakenEvent => ({
 });
 // The Resolve stacks she holds among the team's effects
 const readResolveStacks = ({ effects }: KitEffectState): number | undefined =>
-  effects.find((effect): effect is KitStatus => effect.kind === "status" && effect.id === RESOLVE_RESOURCE_ID)?.stacks;
+  effects.find(
+    (effect): effect is KitStatus => effect.kind === KitEffectKind.Status && effect.id === RESOLVE_RESOURCE_ID,
+  )?.stacks;
 
 // The team's effects once the burst is cast with the Resolve stacks given, and the Musou Isshin stance it takes
 const castBurst = (stacks: number): { kitEffectState: KitEffectState; stance?: KitStance | undefined } => {
   const kitEffectState: KitEffectState = {
     effects: [
-      { characterId: RAIDEN_CHARACTER_ID, id: RESOLVE_RESOURCE_ID, kind: "status", secondsRemaining: 1, stacks },
+      {
+        characterId: RAIDEN_CHARACTER_ID,
+        id: RESOLVE_RESOURCE_ID,
+        kind: KitEffectKind.Status,
+        secondsRemaining: 1,
+        stacks,
+      },
     ],
   };
   RAIDEN_KIT.elementalBurst.onStart?.(createKitTestContext(createRaidenCombatant(), { kitEffectState }));
   return {
     kitEffectState,
-    stance: kitEffectState.effects.find((effect): effect is KitStance => effect.kind === "stance"),
+    stance: kitEffectState.effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance),
   };
 };
 
@@ -76,8 +85,8 @@ describe(createRaidenKitBehaviour, () => {
     expect.hasAssertions();
 
     const { kitEffectState, stance } = castBurst(1);
-    const summon = kitEffectState.effects.find((effect) => effect.kind === "summon");
-    if (summon?.kind !== "summon") throw new Error("the burst casts no Musou no Hitotachi");
+    const summon = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Summon);
+    if (summon?.kind !== KitEffectKind.Summon) throw new Error("the burst casts no Musou no Hitotachi");
 
     expect(summon.hits[0]?.talentMultiplier).toBeCloseTo(4.008 + 0.03888);
     expect(stance?.combatant.kit.normalAttacks[0]?.hits[0]?.talentMultiplier).toBeCloseTo(0.447374 + 0.007262);
@@ -155,7 +164,9 @@ describe(createRaidenKitBehaviour, () => {
     expect.hasAssertions();
 
     const kitEffectState: KitEffectState = {
-      effects: [{ characterId: RAIDEN_CHARACTER_ID, id: EYE_STATUS_ID, kind: "status", secondsRemaining: 1 }],
+      effects: [
+        { characterId: RAIDEN_CHARACTER_ID, id: EYE_STATUS_ID, kind: KitEffectKind.Status, secondsRemaining: 1 },
+      ],
     };
     const combatant = createRaidenCombatant();
     const context = createKitTestContext(combatant, { kitEffectState });
@@ -164,7 +175,7 @@ describe(createRaidenKitBehaviour, () => {
     RAIDEN_KIT.onKitEvent?.(event, context, combatant);
     RAIDEN_KIT.onKitEvent?.(event, context, combatant);
 
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "summon")).toHaveLength(1);
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon)).toHaveLength(1);
   });
 });
 
@@ -176,7 +187,9 @@ describe("constellation 2", () => {
     const party = createParty([RAIDEN_CHARACTER_ID]);
     const combatant = { ...createRaidenCombatant(), constellationCount: 2 };
     const { kitEffectState } = castBurst(0);
-    const summon = takeOne(kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"));
+    const summon = takeOne(
+      kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
+    );
     const strike = { body: summon.body, combatant, hit: takeOne(summon.hits) };
 
     expect(RAIDEN_KIT.getStrikeDefenceIgnored?.(strike, enemy, party, kitEffectState.effects)).toBe(0.6);

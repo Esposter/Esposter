@@ -7,6 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsElectroReaction } from "#src/services/kit/characters/fischl/checkIsElectroReaction";
 import { createKitBody } from "#src/services/kit/createKitBody";
@@ -77,7 +78,7 @@ export const createFischlKitBehaviour = ({ readHit, readHitFields, readSeconds }
     { firstTickSeconds, hits, spawnSeconds }: { firstTickSeconds: number; hits: KitHit[]; spawnSeconds: number },
   ): void => {
     for (const effect of kitEffectState.effects)
-      if (effect.kind === "summon" && effect.id === OZ_SUMMON_ID) effect.secondsRemaining = 0;
+      if (effect.kind === KitEffectKind.Summon && effect.id === OZ_SUMMON_ID) effect.secondsRemaining = 0;
     const seconds =
       combatant.constellationCount >= EVERNIGHT_RAVEN_CONSTELLATION
         ? ozSeconds + evernightRavenExtraSeconds
@@ -126,7 +127,7 @@ export const createFischlKitBehaviour = ({ readHit, readHitFields, readSeconds }
         if (event.previousCharacterId !== characterId) return;
         const pendingOz = effects.find(
           (effect): effect is KitSummon =>
-            effect.kind === "summon" &&
+            effect.kind === KitEffectKind.Summon &&
             effect.id === OZ_SUMMON_ID &&
             effect.spawnSeconds === burstOzSpawnSeconds &&
             effect.elapsedSeconds < effect.spawnSeconds,

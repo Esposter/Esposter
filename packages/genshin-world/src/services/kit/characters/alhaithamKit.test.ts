@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -33,7 +34,7 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 // The Mirrors a character holds, as the status the kit keeps them in
 const readMirrors = (kitEffectState: KitEffectState): number =>
   kitEffectState.effects.find(
-    (effect): effect is KitStatus => effect.kind === "status" && effect.id === MIRROR_STATUS_ID,
+    (effect): effect is KitStatus => effect.kind === KitEffectKind.Status && effect.id === MIRROR_STATUS_ID,
   )?.stacks ?? 0;
 
 // The first hit of the summon the burst casts, which its strikes are dealt by, as the combatant stands
@@ -41,7 +42,8 @@ const getBurstHit = (combatant: Combatant): KitHit => {
   const context = createKitTestContext(combatant);
   ALHAITHAM_KIT.elementalBurst.onStart?.(context);
   return takeOne(
-    context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon")?.hits ?? [],
+    context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon)?.hits ??
+      [],
   );
 };
 
@@ -51,7 +53,8 @@ const getFirstStrikeHit = (): KitHit => takeOne(takeOne(ALHAITHAM_KIT.normalAtta
 // Ticks the field of a delayed effect, one that makes its Mirrors once its delay has passed
 const tickField = (kitEffectState: KitEffectState, delayFrames: number, combatant: Combatant): void => {
   const field = kitEffectState.effects.find(
-    (effect): effect is KitField => effect.kind === "field" && Math.round(effect.nextTickSeconds * 60) === delayFrames,
+    (effect): effect is KitField =>
+      effect.kind === KitEffectKind.Field && Math.round(effect.nextTickSeconds * 60) === delayFrames,
   );
   field?.onTick(createKitTestContext(combatant, { kitEffectState }), 0);
 };
@@ -124,7 +127,9 @@ describe(createAlhaithamKitBehaviour, () => {
     expect({
       after: readMirrors(kitEffectState),
       before,
-      infusions: kitEffectState.effects.filter((effect) => effect.kind === "infusion").map(({ element }) => element),
+      infusions: kitEffectState.effects
+        .filter((effect) => effect.kind === KitEffectKind.Infusion)
+        .map(({ element }) => element),
     }).toStrictEqual({ after: 2, before: 0, infusions: [Element.Dendro] });
   });
 
@@ -150,7 +155,9 @@ describe(createAlhaithamKitBehaviour, () => {
     const strike = { body: kitBody, combatant, hit };
     hit.onStrike?.(context, strike, enemy);
     hit.onStrike?.(context, strike, enemy);
-    const summons = kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon");
+    const summons = kitEffectState.effects.filter(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(summons.map(({ hits }) => hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60)))).toStrictEqual([
       [28, 37],
@@ -169,7 +176,7 @@ describe(createAlhaithamKitBehaviour, () => {
     const hit = getFirstStrikeHit();
     hit.onStrike?.(context, { body: kitBody, combatant, hit }, enemy);
     const [projectionHit] = takeOne(
-      kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"),
+      kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
     ).hits;
     projectionHit?.onStrike?.(
       context,
@@ -197,7 +204,7 @@ describe(createAlhaithamKitBehaviour, () => {
     const hit = getFirstStrikeHit();
     hit.onStrike?.(context, { body: kitBody, combatant, hit }, enemy);
     const [projectionHit] = takeOne(
-      kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"),
+      kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
     ).hits;
     projectionHit?.onStrike?.(context, { body: kitBody, combatant, hit: getFirstStrikeHit() }, enemy);
 
@@ -212,14 +219,18 @@ describe(createAlhaithamKitBehaviour, () => {
     tickField(kitEffectState, 15, combatant);
     const mirrorsBeforeBurst = readMirrors(kitEffectState);
     ALHAITHAM_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    const burstSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const burstSummon = kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect({
       burstHits: burstSummon?.hits.length,
       mirrorsAfterBurst: readMirrors(kitEffectState),
       mirrorsBeforeBurst,
       regenFrames: kitEffectState.effects
-        .filter((effect): effect is KitField => effect.kind === "field" && effect.id === MIRROR_REGEN_TASK_ID)
+        .filter(
+          (effect): effect is KitField => effect.kind === KitEffectKind.Field && effect.id === MIRROR_REGEN_TASK_ID,
+        )
         .map(({ nextTickSeconds }) => Math.round(nextTickSeconds * 60)),
     }).toStrictEqual({ burstHits: 8, mirrorsAfterBurst: 0, mirrorsBeforeBurst: 2, regenFrames: [184] });
   });
@@ -241,7 +252,8 @@ describe(createAlhaithamKitBehaviour, () => {
     );
 
     expect({
-      infusionSeconds: kitEffectState.effects.find((effect) => effect.kind === "infusion")?.secondsRemaining,
+      infusionSeconds: kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Infusion)
+        ?.secondsRemaining,
       mirrors: readMirrors(kitEffectState),
     }).toStrictEqual({ infusionSeconds: 0, mirrors: 0 });
   });

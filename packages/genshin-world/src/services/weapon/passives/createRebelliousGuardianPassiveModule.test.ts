@@ -1,6 +1,7 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -29,14 +30,14 @@ describe(createRebelliousGuardianPassiveModule, () => {
       {
         characterId: TRAVELER_CHARACTER_ID,
         health: 0.3 * wielder.attributes.maxHealth,
-        kind: "shield",
+        kind: KitEffectKind.Shield,
         secondsRemaining: 10,
       },
       {
         amount: 0.2,
         attribute: Attribute.AllDamageBonus,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 10,
         source: "rebelliousGuardian",
       },

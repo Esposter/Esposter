@@ -16,6 +16,7 @@ import { AuraType } from "#src/models/combat/AuraType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { WorldEffectKind } from "#src/models/effects/WorldEffectKind";
 import { EnemyState } from "#src/models/enemy/EnemyState";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { TALENT_START_LEVELS, TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -158,7 +159,12 @@ describe(stepActiveKit, () => {
 
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const offFieldCombatant = createKitCombatant(FISCHL_CHARACTER_ID, { ...TRAVELER_KIT, onKitEvent });
-    const status: KitStatus = { characterId: FISCHL_CHARACTER_ID, id: "", kind: "status", secondsRemaining: 0 };
+    const status: KitStatus = {
+      characterId: FISCHL_CHARACTER_ID,
+      id: "",
+      kind: KitEffectKind.Status,
+      secondsRemaining: 0,
+    };
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT), offFieldCombatant], {
       effects: [status],
       fieldCharacterId: FISCHL_CHARACTER_ID,
@@ -359,7 +365,7 @@ describe(stepActiveKit, () => {
           characterId: TRAVELER_CHARACTER_ID,
           combatant: { ...combatant, kit: { ...TRAVELER_KIT, normalAttacks: [stanceAttack] } },
           elapsedSeconds: 0,
-          kind: "stance",
+          kind: KitEffectKind.Stance,
           secondsRemaining: 1,
         },
       ],
@@ -379,7 +385,7 @@ describe(stepActiveKit, () => {
       amount: 0,
       attribute: Attribute.Attack,
       characterId: FISCHL_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 1,
     };
     const context = createContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT), offFieldCombatant], {
@@ -389,7 +395,7 @@ describe(stepActiveKit, () => {
           combatant: offFieldCombatant,
           elapsedSeconds: 0,
           isEndedOnSwap: true,
-          kind: "stance",
+          kind: KitEffectKind.Stance,
           secondsRemaining: 1,
         },
         { ...keptBuff, isEndedOnSwap: true },
@@ -397,7 +403,7 @@ describe(stepActiveKit, () => {
           characterId: FISCHL_CHARACTER_ID,
           element: Element.Pyro,
           isEndedOnSwap: true,
-          kind: "infusion",
+          kind: KitEffectKind.Infusion,
           secondsRemaining: 1,
         },
         {
@@ -406,7 +412,7 @@ describe(stepActiveKit, () => {
           elapsedSeconds: 0,
           hits: [takeOne(takeOne(TRAVELER_KIT.normalAttacks).hits)],
           isEndedOnSwap: true,
-          kind: "summon",
+          kind: KitEffectKind.Summon,
           nextHitIndex: 0,
           secondsRemaining: 1,
         },
@@ -446,7 +452,14 @@ describe(stepActiveKit, () => {
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const kit: Kit = { ...TRAVELER_KIT, normalAttacks: [lateAttack], onKitEvent };
     const context = createStrikeContext([createKitCombatant(TRAVELER_CHARACTER_ID, kit)], {
-      effects: [{ characterId: TRAVELER_CHARACTER_ID, element: Element.Cryo, kind: "infusion", secondsRemaining: 1 }],
+      effects: [
+        {
+          characterId: TRAVELER_CHARACTER_ID,
+          element: Element.Cryo,
+          kind: KitEffectKind.Infusion,
+          secondsRemaining: 1,
+        },
+      ],
     });
     // A landing's action or its kind of attack and element, the one its event carries
     const readLandings = () =>

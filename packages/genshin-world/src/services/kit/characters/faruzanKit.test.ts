@@ -5,6 +5,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
@@ -30,7 +31,7 @@ const getDazzlingPolyhedronSeconds = (constellationCount: number): number => {
   const field = castKitAction(FARUZAN_KIT.elementalBurst, {
     ...createFaruzanCombatant(),
     constellationCount,
-  }).effects.find((effect): effect is KitField => effect.kind === "field");
+  }).effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
 
   return field?.secondsRemaining ?? 0;
 };
@@ -76,7 +77,7 @@ describe(createFaruzanKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castKitAction(FARUZAN_KIT.elementalBurst, createFaruzanCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
 
     expect(field?.nextTickSeconds).toBe(3);
@@ -100,12 +101,12 @@ describe(createFaruzanKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castKitAction(FARUZAN_KIT.elementalBurst, createFaruzanCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(createKitTestContext(createFaruzanCombatant(), { kitEffectState }), 0);
-    const pulse = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
-    const buff = kitEffectState.effects.find((effect) => effect.kind === "buff");
+    const pulse = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
+    const buff = kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Buff);
 
     expect(pulse?.body.position.x).toBeCloseTo(5.19);
     expect(pulse?.body.position.z).toBeCloseTo(-10.5);
@@ -113,7 +114,7 @@ describe(createFaruzanKitBehaviour, () => {
       amount: 0.18,
       attribute: Attribute.AnemoDamageBonus,
       characterId: FARUZAN_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 4,
       source: "faruzan-prayerful-wind",
     });
@@ -126,13 +127,13 @@ describe(createFaruzanKitBehaviour, () => {
     const benchedParty = createParty([FARUZAN_CHARACTER_ID]);
     benchedParty.characterIdMemberMap.set(benchedCharacterId, createPartyMember());
     const field = castKitAction(FARUZAN_KIT.elementalBurst, createFaruzanCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(createKitTestContext(createFaruzanCombatant(), { kitEffectState, party: benchedParty }), 0);
 
     const buffedCharacterIds = kitEffectState.effects.flatMap((effect) =>
-      effect.kind === "buff" ? [effect.characterId] : [],
+      effect.kind === KitEffectKind.Buff ? [effect.characterId] : [],
     );
 
     expect(buffedCharacterIds).toStrictEqual([FARUZAN_CHARACTER_ID]);

@@ -6,6 +6,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -51,7 +52,9 @@ const landCriticalChargedAttacks = (ascension: number, criticalHitCount = 1): [n
   });
   KLEE_KIT.chargedAttack.onStart?.(context);
   const bomb = takeOne(
-    takeOne(context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon")).hits,
+    takeOne(
+      context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
+    ).hits,
   );
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   for (let index = 0; index < criticalHitCount; index++)
@@ -67,7 +70,7 @@ const landCriticalChargedAttacks = (ascension: number, criticalHitCount = 1): [n
 };
 
 const statusIds = (effects: KitEffect[]): string[] =>
-  effects.flatMap((effect) => (effect.kind === "status" ? [effect.id] : []));
+  effects.flatMap((effect) => (effect.kind === KitEffectKind.Status ? [effect.id] : []));
 
 describe(createKleeKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups, to the wiki's two decimal places", () => {
@@ -79,7 +82,7 @@ describe(createKleeKitBehaviour, () => {
       const kitEffectState: KitEffectState = { effects: [] };
       action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
       return kitEffectState.effects.flatMap((effect) =>
-        effect.kind === "summon" ? effect.hits.map(({ talentMultiplier }) => talentMultiplier) : [],
+        effect.kind === KitEffectKind.Summon ? effect.hits.map(({ talentMultiplier }) => talentMultiplier) : [],
       );
     };
     const multipliers = [
@@ -159,7 +162,7 @@ describe(createKleeKitBehaviour, () => {
           amount: 0.1,
           attribute: Attribute.PyroDamageBonus,
           characterId,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 25,
           source: "Blazing Delight",
         })),
@@ -187,7 +190,7 @@ describe(createKleeKitBehaviour, () => {
     const combatant = { ...createKleeCombatant(0), ascension: 1 };
     const rollBombHit = (random: number): KitEffect[] => {
       const kitEffectState = castKitAction(takeOne(KLEE_KIT.normalAttacks, 0), combatant);
-      const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+      const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
       assert.exists(summon);
       const [bombHit] = summon.hits;
       const context = createKitTestContext(combatant, { kitEffectState, random: () => random });
@@ -208,21 +211,28 @@ describe(createKleeKitBehaviour, () => {
 
     const combatant = { ...createKleeCombatant(0), ascension: 1 };
     const kitEffectState: KitEffectState = {
-      effects: [{ characterId: KLEE_CHARACTER_ID, id: "klee-explosive-spark", kind: "status", secondsRemaining: 30 }],
+      effects: [
+        {
+          characterId: KLEE_CHARACTER_ID,
+          id: "klee-explosive-spark",
+          kind: KitEffectKind.Status,
+          secondsRemaining: 30,
+        },
+      ],
     };
     const multiplier = KLEE_KIT.getChargedAttackStaminaMultiplier?.(
       createKitTestContext(combatant, { kitEffectState }),
     );
     castKitAction(KLEE_KIT.chargedAttack, combatant, kitEffectState);
     const pyroBonus = kitEffectState.effects.flatMap((effect) =>
-      effect.kind === "buff" && effect.attribute === Attribute.PyroDamageBonus ? [effect.amount] : [],
+      effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.PyroDamageBonus ? [effect.amount] : [],
     );
 
-    expect([multiplier, pyroBonus, kitEffectState.effects.some((effect) => effect.kind === "status")]).toStrictEqual([
-      0,
-      [0.5],
-      false,
-    ]);
+    expect([
+      multiplier,
+      pyroBonus,
+      kitEffectState.effects.some((effect) => effect.kind === KitEffectKind.Status),
+    ]).toStrictEqual([0, [0.5], false]);
   });
 });
 

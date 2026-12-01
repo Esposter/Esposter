@@ -9,6 +9,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -47,20 +48,22 @@ const createNaviaTeamMember = (element: Element): DeployedCombatant =>
   createDeployedCombatant({ ...createNaviaCombatant(), element }, { isOnField: false });
 
 const getStatus = (kitEffectState: KitEffectState, id: string): KitStatus | undefined =>
-  kitEffectState.effects.find((effect): effect is KitStatus => effect.kind === "status" && effect.id === id);
+  kitEffectState.effects.find(
+    (effect): effect is KitStatus => effect.kind === KitEffectKind.Status && effect.id === id,
+  );
 // An internal cooldown runs out as its seconds do, which a test stands in for by ending it
 const endCooldown = (kitEffectState: KitEffectState, id: string): void => {
   const status = getStatus(kitEffectState, id);
   if (status) status.secondsRemaining = 0;
 };
 const countSummons = (kitEffectState: KitEffectState): number =>
-  kitEffectState.effects.filter((effect) => effect.kind === "summon").length;
+  kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon).length;
 const readShrapnel = (kitEffectState: KitEffectState): number =>
   getStatus(kitEffectState, SHRAPNEL_STATUS_ID)?.stacks ?? 0;
 
 const getBlastHit = (): KitHit => takeOne(NAVIA_KIT.elementalBurst.hits);
 const getCannonSummon = (kitEffectState: KitEffectState): KitSummon =>
-  takeOne(kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"));
+  takeOne(kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon));
 
 // The Geo RES cut a burst hit applies to an enemy, from a constellation count
 const shredAt = (constellationCount: number) => {
@@ -74,13 +77,13 @@ const startAction = (action: KitAction, kitEffectState: KitEffectState, combatan
 
 // The summons a shot left, in the order they were cast: the blade first, then any cannon shot the blade fired
 const readSummons = (kitEffectState: KitEffectState): KitSummon[] =>
-  kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon");
+  kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
 // The infusions Rosula Shardshot's press leaves on Navia at the ascension
 const castShotInfusions = (ascension: number): KitInfusion[] => {
   const kitEffectState: KitEffectState = { effects: [] };
   startAction(NAVIA_KIT.elementalSkill, kitEffectState, { ...createNaviaCombatant(), ascension });
-  return kitEffectState.effects.filter((effect): effect is KitInfusion => effect.kind === "infusion");
+  return kitEffectState.effects.filter((effect): effect is KitInfusion => effect.kind === KitEffectKind.Infusion);
 };
 
 describe(createNaviaKitBehaviour, () => {
@@ -200,7 +203,7 @@ describe(createNaviaKitBehaviour, () => {
     expect(getStatus(kitEffectState, BURST_SHRAPNEL_ICD_STATUS_ID)).toStrictEqual({
       characterId: NAVIA_CHARACTER_ID,
       id: BURST_SHRAPNEL_ICD_STATUS_ID,
-      kind: "status",
+      kind: KitEffectKind.Status,
       secondsRemaining: 2.4,
     });
   });
@@ -218,7 +221,9 @@ describe(createNaviaKitBehaviour, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     startAction(NAVIA_KIT.elementalSkill, kitEffectState);
-    const blade = takeOne(kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"));
+    const blade = takeOne(
+      kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
+    );
     startAction(NAVIA_KIT.elementalSkill, kitEffectState);
     const bladeCount = countSummons(kitEffectState);
     endCooldown(kitEffectState, ARKHE_ICD_STATUS_ID);
@@ -320,7 +325,7 @@ describe("undisclosed Distribution Channels", () => {
         characterId: NAVIA_CHARACTER_ID,
         damageBonus: 0.4,
         element: Element.Geo,
-        kind: "infusion",
+        kind: KitEffectKind.Infusion,
         secondsRemaining: 4,
       },
     ]);

@@ -7,6 +7,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -48,8 +49,8 @@ describe(createQiqiKitBehaviour, () => {
   const castHerald = (): { field?: KitField | undefined; summon?: KitSummon | undefined } => {
     const effects = castEffects(QIQI_KIT.elementalSkill, createQiqiCombatant());
     return {
-      field: effects.find((effect): effect is KitField => effect.kind === "field"),
-      summon: effects.find((effect): effect is KitSummon => effect.kind === "summon"),
+      field: effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field),
+      summon: effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
     };
   };
 
@@ -266,7 +267,9 @@ describe(createQiqiKitBehaviour, () => {
     const combatant = createQiqiCombatant(0, 1);
     const context = createKitTestContext(combatant);
     QIQI_KIT.elementalSkill.onStart?.(context);
-    const herald = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const herald = context.kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
     QIQI_KIT.onKitEvent?.(
       {
         enemy: createTalismanEnemy(),
@@ -351,7 +354,7 @@ describe(createQiqiKitBehaviour, () => {
         amount: 0.2,
         attribute: Attribute.HealingBonus,
         characterId: QIQI_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
       },
     ]);

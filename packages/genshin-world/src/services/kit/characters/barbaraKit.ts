@@ -3,6 +3,7 @@ import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsMelodyLoopLive } from "#src/services/kit/characters/barbara/checkIsMelodyLoopLive";
 import {
@@ -114,7 +115,7 @@ export const createBarbaraKitBehaviour = ({ readHits, readParameter, readSeconds
     onKitEvent: (event, { activeCombatant, kitEffectState, party }, combatant) => {
       if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "status" &&
+        event.effect.kind === KitEffectKind.Status &&
         event.effect.id === GLEEFUL_SONGS_STATUS_ID &&
         event.effect.characterId === combatant.characterId
       )

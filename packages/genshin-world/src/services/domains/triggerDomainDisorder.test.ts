@@ -2,6 +2,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { getDomainDisorderSource } from "#src/services/domains/getDomainDisorderSource";
 import { triggerDomainDisorder } from "#src/services/domains/triggerDomainDisorder";
@@ -18,7 +19,7 @@ describe(triggerDomainDisorder, () => {
     amount: 0.1,
     attribute: Attribute.HydroDamageBonus,
     characterId: CHARACTER_ID,
-    kind: "buff",
+    kind: KitEffectKind.Buff,
     secondsRemaining: 10,
     source: getDomainDisorderSource(WATER, 0),
   };
@@ -112,7 +113,7 @@ describe(triggerDomainDisorder, () => {
         amount: 0.5,
         attribute: Attribute.AnemoDamageBonus,
         characterId: CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 10,
         source: getDomainDisorderSource(SWIRL, 0),
       },

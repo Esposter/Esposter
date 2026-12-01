@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { Party } from "#src/models/party/Party";
 
 import { DishTarget } from "#src/models/cooking/DishTarget";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { takeInventoryItems } from "#src/services/inventory/takeInventoryItems";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
@@ -59,7 +60,7 @@ export const eatDish = (
   }
   if (dishUse.antiCold !== undefined)
     addKitEffect(kitEffectState, {
-      kind: "antiCold",
+      kind: KitEffectKind.AntiCold,
       ratio: dishUse.antiCold.ratio,
       secondsRemaining: dishUse.antiCold.seconds,
     });

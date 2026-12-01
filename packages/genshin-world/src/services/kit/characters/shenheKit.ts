@@ -7,6 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
@@ -93,7 +94,9 @@ const empowerSpringSpiritSummoning = ({ activeCombatant, kitEffectState }: KitCo
   removeKitEffects(
     kitEffectState,
     (effect) =>
-      effect.kind === "status" && effect.characterId === characterId && effect.id === SKYFROST_MANTRA_STATUS_ID,
+      effect.kind === KitEffectKind.Status &&
+      effect.characterId === characterId &&
+      effect.id === SKYFROST_MANTRA_STATUS_ID,
   );
   addKitStatus(kitEffectState, characterId, {
     id: SKYFROST_EMPOWERMENT_STATUS_ID,
@@ -116,7 +119,8 @@ const spendIcyQuillTrigger = (kitEffectState: KitEffectState, characterId: numbe
   else
     removeKitEffects(
       kitEffectState,
-      (effect) => effect.kind === "status" && effect.characterId === characterId && effect.id === ICY_QUILL_STATUS_ID,
+      (effect) =>
+        effect.kind === KitEffectKind.Status && effect.characterId === characterId && effect.id === ICY_QUILL_STATUS_ID,
     );
 };
 // Shenhe's behaviour: Divine Maiden's Deliverance casts its field ahead of her, whose DoT ticks give the enemies within
@@ -179,7 +183,7 @@ export const createShenheKitBehaviour = ({
                 amount: BURST_CONSTELLATION_2_CRIT_DAMAGE,
                 characterId: activeCombatant.characterId,
                 element: Element.Cryo,
-                kind: "elementCriticalDamage",
+                kind: KitEffectKind.ElementCriticalDamage,
                 secondsRemaining: fieldTickIntervalSeconds,
                 source: BURST_CONSTELLATION_2_CRIT_DAMAGE_SOURCE,
               });

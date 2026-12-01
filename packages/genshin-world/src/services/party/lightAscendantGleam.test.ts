@@ -2,6 +2,7 @@ import type { Kit } from "#src/models/kit/Kit";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -30,12 +31,17 @@ describe(lightAscendantGleam, () => {
     expect.hasAssertions();
 
     const kitEffectState: KitEffectState = {
-      effects: [{ characterId: 3, id: ASCENDANT_GLEAM_STATUS_ID, kind: "status", secondsRemaining: 1 }],
+      effects: [{ characterId: 3, id: ASCENDANT_GLEAM_STATUS_ID, kind: KitEffectKind.Status, secondsRemaining: 1 }],
     };
     lightAscendantGleam(kitEffectState, outsiderCombatant, characterIdCombatantMap, party);
 
     expect(kitEffectState.effects).toStrictEqual([
-      { characterId: 4, id: ASCENDANT_GLEAM_STATUS_ID, kind: "status", secondsRemaining: ASCENDANT_GLEAM_SECONDS },
+      {
+        characterId: 4,
+        id: ASCENDANT_GLEAM_STATUS_ID,
+        kind: KitEffectKind.Status,
+        secondsRemaining: ASCENDANT_GLEAM_SECONDS,
+      },
     ]);
   });
 

@@ -1,5 +1,7 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
+
 // The first source of a passive's stacks, named by its prefix and a count, that no buff of its character holds, so each
 // Stack runs on a timer of its own. None once every one of the passive's maximum stacks holds its source
 export const getFreeStackSource = (
@@ -10,7 +12,9 @@ export const getFreeStackSource = (
 ): string | undefined => {
   const liveSources = new Set(
     effects.flatMap((effect) =>
-      effect.kind === "buff" && effect.characterId === characterId && effect.source?.startsWith(sourcePrefix)
+      effect.kind === KitEffectKind.Buff &&
+      effect.characterId === characterId &&
+      effect.source?.startsWith(sourcePrefix)
         ? [effect.source]
         : [],
     ),

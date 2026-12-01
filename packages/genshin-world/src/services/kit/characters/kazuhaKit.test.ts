@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -55,7 +56,7 @@ describe(createKazuhaKitBehaviour, () => {
     KAZUHA_KIT.elementalSkill.onStart?.(createKitTestContext(createKazuhaCombatant(6), { kitEffectState }));
 
     expect(kitEffectState.effects).toStrictEqual([
-      { characterId: KAZUHA_CHARACTER_ID, element: Element.Anemo, kind: "infusion", secondsRemaining: 5 },
+      { characterId: KAZUHA_CHARACTER_ID, element: Element.Anemo, kind: KitEffectKind.Infusion, secondsRemaining: 5 },
     ]);
   });
 
@@ -65,7 +66,7 @@ describe(createKazuhaKitBehaviour, () => {
     const context = createKitTestContext(createKazuhaCombatant(2));
     KAZUHA_KIT.elementalBurst.onStart?.(context);
     const constellationField = context.kitEffectState.effects[2];
-    if (constellationField?.kind !== "field") throw new Error("The burst casts no constellation 2 field");
+    if (constellationField?.kind !== KitEffectKind.Field) throw new Error("The burst casts no constellation 2 field");
     constellationField.onTick(context, 0);
 
     expect(readBuffTuples(context.kitEffectState.effects)).toStrictEqual([[Attribute.ElementalMastery, 200, 1]]);
@@ -77,7 +78,7 @@ describe(createKazuhaKitBehaviour, () => {
     const context = createKitTestContext(createKazuhaCombatant(2));
     KAZUHA_KIT.elementalBurst.onStart?.(context);
     const constellationField = context.kitEffectState.effects[2];
-    if (constellationField?.kind !== "field") throw new Error("The burst casts no constellation 2 field");
+    if (constellationField?.kind !== KitEffectKind.Field) throw new Error("The burst casts no constellation 2 field");
     context.body = createKitBody({ x: 10, z: 0 });
     constellationField.onTick(context, 0);
 
@@ -100,7 +101,8 @@ describe(createKazuhaKitBehaviour, () => {
     const context = createKitTestContext(createKazuhaCombatant(), { enemyMap: new Map([[enemy.id, enemy]]) });
     KAZUHA_KIT.elementalBurst.onStart?.(context);
     const [whirlwind, absorbField] = context.kitEffectState.effects;
-    if (whirlwind?.kind !== "summon" || absorbField?.kind !== "field") throw new Error("The burst casts no whirlwind");
+    if (whirlwind?.kind !== KitEffectKind.Summon || absorbField?.kind !== KitEffectKind.Field)
+      throw new Error("The burst casts no whirlwind");
     // The first tick has landed, so only the four still to come take the absorbed element's tick
     whirlwind.elapsedSeconds = takeOne(whirlwind.hits).hitmarkSeconds;
     const absorb = (element: Element) => {
@@ -123,7 +125,7 @@ const createPoeticsBuff = (characterId: number, amount: number) => ({
   amount,
   attribute: Attribute.PyroDamageBonus,
   characterId,
-  kind: "buff",
+  kind: KitEffectKind.Buff,
   secondsRemaining: 8,
   source: "kazuha-poetics-of-fuubutsu",
 });
@@ -192,7 +194,7 @@ describe("poetics of Fuubutsu", () => {
         amount: 100,
         attribute: Attribute.ElementalMastery,
         characterId: KAZUHA_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
       },
       ...[KAZUHA_CHARACTER_ID, TEAMMATE_CHARACTER_ID].map((characterId) =>

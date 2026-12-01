@@ -3,6 +3,7 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   ASCENSION_1_AMOUNT,
   ASCENSION_1_SOURCE,
@@ -34,7 +35,7 @@ export const upgradeAscensionBuff = (
   const { kitEffectState, party } = context;
   const skillBuff = kitEffectState.effects.find(
     (effect): effect is KitBuff =>
-      effect.kind === "buff" && effect.characterId === characterId && effect.source === SKILL_BUFF_SOURCE,
+      effect.kind === KitEffectKind.Buff && effect.characterId === characterId && effect.source === SKILL_BUFF_SOURCE,
   );
   const buffSeconds = Math.min(seconds, skillBuff?.secondsRemaining ?? 0);
   if (buffSeconds <= 0) return;

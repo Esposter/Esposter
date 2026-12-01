@@ -8,6 +8,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -80,7 +81,7 @@ const drainKaeya = (combatant: Combatant, context: KitContext, remainingHealthSh
 const getShields = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "shield");
 
 const getSummons = (kitEffectState: KitEffectState) =>
-  kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon");
+  kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
 // An enemy Kaeya's team defeats with a strike, as the kit hears it
 const defeatEnemy = (combatant: Combatant, context: KitContext) =>
@@ -213,7 +214,7 @@ describe("kaeya kit", () => {
         characterId: KAEYA_CHARACTER_ID,
         element: Element.Cryo,
         health: 0.3 * combatant.attributes.maxHealth,
-        kind: "shield",
+        kind: KitEffectKind.Shield,
         secondsRemaining: 20,
       },
     ]);

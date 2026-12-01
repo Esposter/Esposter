@@ -4,6 +4,7 @@ import type { KitStatus } from "#src/models/kit/KitStatus";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
@@ -20,7 +21,7 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 // The stacks of the one status that counts them, as Hymn of the Pure is held
 const getHymnStacks = (context: KitContext) =>
   context.kitEffectState.effects.find(
-    (effect): effect is KitStatus => effect.kind === "status" && effect.stacks !== undefined,
+    (effect): effect is KitStatus => effect.kind === KitEffectKind.Status && effect.stacks !== undefined,
   )?.stacks;
 
 describe(createViperBalladPassiveModule, () => {

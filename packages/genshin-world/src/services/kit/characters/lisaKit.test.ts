@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -73,7 +74,7 @@ const readDischargeEnemyStatuses = (ascension: number) => {
   const context = createKitTestContext(combatant);
   LISA_KIT.elementalBurst.onStart?.(context);
   const summon = takeOne(
-    context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"),
+    context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
   );
   return summon.hits.map((hit) => hit.enemyStatus?.(combatant, combatant.attributes.maxHealth));
 };

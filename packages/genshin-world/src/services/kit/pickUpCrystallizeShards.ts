@@ -1,6 +1,7 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { GroundPoint } from "genshin-engine";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import {
   CRYSTALLIZE_SHARD_PICKUP_DELAY_SECONDS,
@@ -19,7 +20,7 @@ import { computeGroundDistance } from "genshin-engine";
 export const pickUpCrystallizeShards = (context: KitContext, fieldCharacterId: number, body: GroundPoint): void => {
   for (const effect of context.kitEffectState.effects) {
     if (
-      effect.kind !== "crystallizeShard" ||
+      effect.kind !== KitEffectKind.CrystallizeShard ||
       effect.secondsRemaining <= 0 ||
       effect.secondsRemaining > CRYSTALLIZE_SHARD_SECONDS - CRYSTALLIZE_SHARD_PICKUP_DELAY_SECONDS ||
       computeGroundDistance(effect.position, body) > CRYSTALLIZE_SHARD_PICKUP_RADIUS

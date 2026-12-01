@@ -8,6 +8,7 @@ import type { KitShield } from "#src/models/kit/KitShield";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -40,7 +41,9 @@ const createDahliaCombatant = (constellationCount = 0): Combatant => ({
 // Radiant Psalter's burst started, returning the field its task is held in
 const startRadiantPsalterBurst = (context: KitContext) => {
   DAHLIA_KIT.elementalBurst.onStart?.(context);
-  return takeOne(context.kitEffectState.effects.filter((effect): effect is KitField => effect.kind === "field"));
+  return takeOne(
+    context.kitEffectState.effects.filter((effect): effect is KitField => effect.kind === KitEffectKind.Field),
+  );
 };
 // The shield Radiant Psalter places once its task runs, read off the field its task is held in
 const castRadiantPsalterShield = (constellationCount: number): KitShield => {
@@ -48,7 +51,7 @@ const castRadiantPsalterShield = (constellationCount: number): KitShield => {
   const kitEffectState: KitEffectState = { effects: [] };
   const context = createKitTestContext(combatant, { kitEffectState });
   startRadiantPsalterBurst(context).onTick(context, 0);
-  return takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield"));
+  return takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield));
 };
 
 describe(createDahliaKitBehaviour, () => {
@@ -127,7 +130,9 @@ describe(createDahliaKitBehaviour, () => {
     expect(field.nextTickSeconds).toBeCloseTo(31 / 60);
 
     field.onTick(context, 0);
-    const shield = takeOne(kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield"));
+    const shield = takeOne(
+      kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield),
+    );
 
     expect(shield.health).toBeCloseTo(0.0336 * combatant.attributes.maxHealth + 323.5577);
     expect(shield.secondsRemaining).toBe(12);

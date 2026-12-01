@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -27,7 +28,7 @@ describe(createXianyunKitBehaviour, () => {
     amount: 0.2,
     attribute: Attribute.AttackPercent,
     characterId: XIANYUN_CHARACTER_ID,
-    kind: "buff",
+    kind: KitEffectKind.Buff,
     secondsRemaining: 15,
     source: "xianyun-constellation-2",
   };

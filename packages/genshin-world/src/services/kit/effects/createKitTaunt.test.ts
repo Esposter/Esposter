@@ -1,6 +1,7 @@
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { AMBER_CHARACTER_ID } from "#src/services/kit/characters/amberKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
@@ -28,7 +29,7 @@ export const createKitTaunt = (health: number, secondsRemaining: number): KitTau
     talentMultiplier: 1.232,
   },
   health,
-  kind: "taunt",
+  kind: KitEffectKind.Taunt,
   secondsRemaining,
 });
 

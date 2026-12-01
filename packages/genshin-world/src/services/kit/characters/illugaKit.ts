@@ -4,6 +4,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import {
@@ -125,7 +126,7 @@ export const createIllugaKitBehaviour = ({ readParameter }: KitRecordReader): Ki
         removeKitEffects(
           kitEffectState,
           (effect) =>
-            effect.kind === "status" &&
+            effect.kind === KitEffectKind.Status &&
             effect.characterId === combatant.characterId &&
             effect.id === AEDON_STACKS_STATUS_ID,
         );

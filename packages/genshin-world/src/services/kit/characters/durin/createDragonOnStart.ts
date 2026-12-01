@@ -2,6 +2,7 @@ import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitHit } from "#src/models/kit/KitHit";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { DRAGON_SUMMON_ID } from "#src/services/kit/characters/durin/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -15,7 +16,7 @@ export const createDragonOnStart =
   ({ activeCombatant: combatant, body, kitEffectState }, target) => {
     for (const effect of kitEffectState.effects)
       if (
-        effect.kind === "summon" &&
+        effect.kind === KitEffectKind.Summon &&
         effect.id === DRAGON_SUMMON_ID &&
         effect.combatant.characterId === combatant.characterId
       )

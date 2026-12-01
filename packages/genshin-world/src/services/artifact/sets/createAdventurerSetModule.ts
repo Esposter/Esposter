@@ -1,6 +1,7 @@
 import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { UNBOUNDED_FIELD_RADIUS } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
@@ -24,7 +25,7 @@ export const createAdventurerSetModule = ({ params }: ArtifactSetBonus): Passive
       kitEffectState.effects = kitEffectState.effects.filter(
         (effect) =>
           !(
-            effect.kind === "field" &&
+            effect.kind === KitEffectKind.Field &&
             effect.id === ADVENTURER_FIELD_ID &&
             effect.characterId === combatant.characterId
           ),
@@ -33,7 +34,7 @@ export const createAdventurerSetModule = ({ params }: ArtifactSetBonus): Passive
         centre: { x: position.x, z: position.z },
         characterId: combatant.characterId,
         id: ADVENTURER_FIELD_ID,
-        kind: "field",
+        kind: KitEffectKind.Field,
         nextTickSeconds: tickIntervalSeconds,
         onTick: (context) => {
           const maxHealth = getKitMaxHealth(

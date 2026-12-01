@@ -7,6 +7,7 @@ import type { KitHealthChangedEvent } from "#src/models/kit/KitHealthChangedEven
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -32,7 +33,7 @@ const createEnemyAt = (x: number): Enemy => ({
 });
 
 const getFieldIds = ({ effects }: KitEffectState): (string | undefined)[] =>
-  effects.flatMap((effect) => (effect.kind === "field" ? [effect.id] : []));
+  effects.flatMap((effect) => (effect.kind === KitEffectKind.Field ? [effect.id] : []));
 
 describe(createFurinaKitBehaviour, () => {
   const createFurinaCombatant = (combatant: Partial<Combatant> = {}): Combatant => ({
@@ -101,7 +102,7 @@ describe(createFurinaKitBehaviour, () => {
     // Mademoiselle Crabaletta attacks first, 18 frames for the bubble and 71.6 for its first tick
     stepKitSeconds(context, 90 / KIT_FRAMES_PER_SECOND);
     const attack = kitEffectState.effects.find(
-      (effect) => effect.kind === "summon" && effect.id === "furina-salon-attack",
+      (effect) => effect.kind === KitEffectKind.Summon && effect.id === "furina-salon-attack",
     );
 
     expect(
@@ -111,7 +112,9 @@ describe(createFurinaKitBehaviour, () => {
       { characterId: TEAMMATE_CHARACTER_ID, healthShare: expect.closeTo(-0.036, 5) },
     ]);
     expect(
-      attack?.kind === "summon" ? attack.hits.map((hit) => hit.additiveBaseDamageBonus?.(furina)) : undefined,
+      attack?.kind === KitEffectKind.Summon
+        ? attack.hits.map((hit) => hit.additiveBaseDamageBonus?.(furina))
+        : undefined,
     ).toStrictEqual([expect.closeTo(0.08288 * 1.2 * MAX_HEALTH, 2)]);
   });
 
@@ -154,13 +157,15 @@ describe(createFurinaKitBehaviour, () => {
     stepKitSeconds(context, 10 / KIT_FRAMES_PER_SECOND);
     const teammateHydroBonus = kitEffectState.effects.find(
       (effect) =>
-        effect.kind === "buff" &&
+        effect.kind === KitEffectKind.Buff &&
         effect.characterId === TEAMMATE_CHARACTER_ID &&
         effect.attribute === Attribute.HydroDamageBonus,
     );
 
     expect([afterFirst, withinDebounce, readFanfare()]).toStrictEqual([10, 10, 20]);
-    expect(teammateHydroBonus?.kind === "buff" ? teammateHydroBonus.amount : undefined).toBeCloseTo(20 * 0.0007);
+    expect(teammateHydroBonus?.kind === KitEffectKind.Buff ? teammateHydroBonus.amount : undefined).toBeCloseTo(
+      20 * 0.0007,
+    );
   });
 
   // Endless Waltz heals every member 2% of Max HP every two seconds while another's heal past full HP on the character
@@ -229,8 +234,9 @@ describe(createFurinaKitBehaviour, () => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const strike = (): void => hit.onStrike?.(context, { body: context.body, combatant, hit }, enemy);
     const countArkheHits = (): number =>
-      kitEffectState.effects.filter((effect) => effect.kind === "summon" && effect.attackTag === AttackTag.NormalAttack)
-        .length;
+      kitEffectState.effects.filter(
+        (effect) => effect.kind === KitEffectKind.Summon && effect.attackTag === AttackTag.NormalAttack,
+      ).length;
     strike();
     strike();
     const inOusia = countArkheHits();
@@ -252,9 +258,9 @@ describe(createFurinaKitBehaviour, () => {
     FURINA_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 90 / KIT_FRAMES_PER_SECOND);
     const attack = context.kitEffectState.effects.find(
-      (effect) => effect.kind === "summon" && effect.id === "furina-salon-attack",
+      (effect) => effect.kind === KitEffectKind.Summon && effect.id === "furina-salon-attack",
     );
-    if (attack?.kind !== "summon") throw new Error("the Salon's attack is not cast");
+    if (attack?.kind !== KitEffectKind.Summon) throw new Error("the Salon's attack is not cast");
     return attack.hits.map(({ damageBonus }) => damageBonus ?? 0);
   };
 
@@ -266,9 +272,9 @@ describe(createFurinaKitBehaviour, () => {
     FURINA_KIT.chargedAttack.onStart?.(context);
     stepKitSeconds(context, 40 / KIT_FRAMES_PER_SECOND);
     const singer = context.kitEffectState.effects.find(
-      (effect) => effect.kind === "field" && effect.id === "furina-singer",
+      (effect) => effect.kind === KitEffectKind.Field && effect.id === "furina-singer",
     );
-    if (singer?.kind !== "field") throw new Error("the Singer's field is not set going");
+    if (singer?.kind !== KitEffectKind.Field) throw new Error("the Singer's field is not set going");
     return singer.tickIntervalSeconds;
   };
 

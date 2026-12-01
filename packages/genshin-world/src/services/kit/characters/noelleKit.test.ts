@@ -8,6 +8,7 @@ import type { KitInfusion } from "#src/models/kit/KitInfusion";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -31,16 +32,18 @@ const NOELLE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NOELLE_CHARA
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
 const getSweepingTimeBuff = (context: KitContext): KitBuff =>
-  takeOne(context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff"));
+  takeOne(context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff));
 const getSweepingTimeInfusion = (context: KitContext): KitInfusion =>
-  takeOne(context.kitEffectState.effects.filter((effect): effect is KitInfusion => effect.kind === "infusion"));
+  takeOne(
+    context.kitEffectState.effects.filter((effect): effect is KitInfusion => effect.kind === KitEffectKind.Infusion),
+  );
 // The ATK share and the Geo infusion Sweeping Time leaves on her, the share read off the DEF it is given
 const createSweepingTimeEffects = (defence: number): KitEffect[] => [
   {
     amount: 0.4 * defence,
     attribute: Attribute.Attack,
     characterId: NOELLE_CHARACTER_ID,
-    kind: "buff",
+    kind: KitEffectKind.Buff,
     secondsRemaining: 15 + 80 / 60,
     source: SWEEPING_TIME_SOURCE,
   },
@@ -48,7 +51,7 @@ const createSweepingTimeEffects = (defence: number): KitEffect[] => [
     characterId: NOELLE_CHARACTER_ID,
     element: Element.Geo,
     isConverted: true,
-    kind: "infusion",
+    kind: KitEffectKind.Infusion,
     secondsRemaining: 15 + 80 / 60,
   },
 ];
@@ -128,7 +131,7 @@ describe(createNoelleKitBehaviour, () => {
         characterId: NOELLE_CHARACTER_ID,
         element: Element.Geo,
         health: 1.6 * combatant.attributes.defense + 769.7851,
-        kind: "shield",
+        kind: KitEffectKind.Shield,
         secondsRemaining: 12,
       },
     ]);
@@ -161,14 +164,14 @@ describe(createNoelleKitBehaviour, () => {
         amount: 100,
         attribute: Attribute.Defense,
         characterId: NOELLE_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 1,
       },
       {
         characterId: NOELLE_CHARACTER_ID,
         element: Element.Geo,
         health: 1.6 * (DEFENSE + 100) + 769.7851,
-        kind: "shield",
+        kind: KitEffectKind.Shield,
         secondsRemaining: 12,
       },
     ]);
@@ -191,7 +194,7 @@ describe(createNoelleKitBehaviour, () => {
         amount: 100,
         attribute: Attribute.Defense,
         characterId: NOELLE_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 1,
       },
       ...createSweepingTimeEffects(DEFENSE + 100),
@@ -206,7 +209,7 @@ describe(createNoelleKitBehaviour, () => {
       characterId: combatant.characterId,
       element: Element.Geo,
       isConverted: true,
-      kind: "infusion",
+      kind: KitEffectKind.Infusion,
       secondsRemaining: 10,
     };
     const { healParty } = takeOne(NOELLE_KIT.elementalSkill.hits);
@@ -295,13 +298,13 @@ describe(createNoelleKitBehaviour, () => {
 
     expect(
       shieldedContext.kitEffectState.effects.find(
-        (effect) => effect.kind === "shield" && effect.characterId === NOELLE_CHARACTER_ID,
+        (effect) => effect.kind === KitEffectKind.Shield && effect.characterId === NOELLE_CHARACTER_ID,
       ),
     ).toStrictEqual({
       characterId: NOELLE_CHARACTER_ID,
       element: Element.Cryo,
       health: 4 * (DEFENSE + 100),
-      kind: "shield",
+      kind: KitEffectKind.Shield,
       secondsRemaining: 20,
     });
   });
@@ -316,12 +319,17 @@ describe(createNoelleKitBehaviour, () => {
     NOELLE_KIT.onKitEvent?.(DRAIN_ON_NOELLE, shieldedContext, shieldedContext.activeCombatant);
 
     expect(shieldedContext.kitEffectState.effects).toStrictEqual([
-      { characterId: NOELLE_CHARACTER_ID, id: DEVOTION_COOLDOWN_STATUS_ID, kind: "status", secondsRemaining: 60 },
+      {
+        characterId: NOELLE_CHARACTER_ID,
+        id: DEVOTION_COOLDOWN_STATUS_ID,
+        kind: KitEffectKind.Status,
+        secondsRemaining: 60,
+      },
       {
         characterId: NOELLE_CHARACTER_ID,
         element: Element.Cryo,
         health: 4 * DEFENSE,
-        kind: "shield",
+        kind: KitEffectKind.Shield,
         secondsRemaining: 20,
       },
     ]);

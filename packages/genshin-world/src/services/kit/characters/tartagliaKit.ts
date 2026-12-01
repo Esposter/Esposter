@@ -6,6 +6,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
@@ -155,7 +156,7 @@ export const createTartagliaKitBehaviour = ({
       const meleeStance = findKitStance(kitEffectState.effects, characterId);
       if (event.kind === KitEventKind.EffectExpired) {
         const { effect } = event;
-        if (effect.kind !== "stance" || effect.characterId !== characterId) return;
+        if (effect.kind !== KitEffectKind.Stance || effect.characterId !== characterId) return;
         const partyMember = getPartyMember(party, characterId);
         const havocAnnihilation = findKitStatus(kitEffectState.effects, characterId, HAVOC_ANNIHILATION_STATUS_ID);
         if (havocAnnihilation) {

@@ -1,6 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -36,7 +37,7 @@ export const createSeaShantyPassiveModule = (params: number[]): PassiveModule =>
     onKitEvent: (event, context, combatant) => {
       if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "status" &&
+        event.effect.kind === KitEffectKind.Status &&
         event.effect.id === STOIC_ENERGY_ID &&
         event.effect.characterId === combatant.characterId
       )

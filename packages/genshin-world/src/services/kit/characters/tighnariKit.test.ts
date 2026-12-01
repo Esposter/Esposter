@@ -6,6 +6,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -38,7 +39,7 @@ const createTighnariCombatant = (ascension: number, elementalMastery: number): C
 });
 
 const readBuffs = (context: KitContext): KitBuff[] =>
-  context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+  context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff);
 
 describe(createTighnariKitBehaviour, () => {
   const OTHER_CHARACTER_ID = 10_000_042;

@@ -8,6 +8,7 @@ import type { Stamina } from "genshin-engine";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -522,7 +523,7 @@ describe(stepKit, () => {
               amount: 0.2,
               attribute: Attribute.NormalAttackSpeed,
               characterId: TRAVELER_CHARACTER_ID,
-              kind: "buff",
+              kind: KitEffectKind.Buff,
               secondsRemaining: 1,
             },
           ],
@@ -553,7 +554,7 @@ describe(stepKit, () => {
               {
                 characterId: TRAVELER_CHARACTER_ID,
                 element: Element.Cryo,
-                kind: "infusion",
+                kind: KitEffectKind.Infusion,
                 normalAttackSpeedBonus,
                 secondsRemaining: 1,
               },

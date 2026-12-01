@@ -3,6 +3,7 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
@@ -46,7 +47,7 @@ describe(createBoundlessBlessingPassiveModule, () => {
     expect(getStacks(context.kitEffectState.effects)).toBe(1);
 
     const buffs = context.kitEffectState.effects.filter(
-      (effect): effect is KitBuff => effect.kind === "buff" && effect.source === BOUNDLESS_BLESSING_ID,
+      (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === BOUNDLESS_BLESSING_ID,
     );
 
     expect(buffs.map(({ attribute }) => attribute)).toStrictEqual(ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES);
@@ -88,7 +89,7 @@ describe(createBoundlessBlessingPassiveModule, () => {
     stepKitSeconds(context, 8);
 
     expect(getStacks(context.kitEffectState.effects)).toBeUndefined();
-    expect(context.kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual([]);
+    expect(context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual([]);
   });
 
   test("a fall clears the stacks", () => {

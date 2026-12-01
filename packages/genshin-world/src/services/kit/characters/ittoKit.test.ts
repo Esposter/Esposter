@@ -5,6 +5,7 @@ import type { KitStatus } from "#src/models/kit/KitStatus";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -46,7 +47,8 @@ const createIttoCombatant = (): Combatant => ({
 // The stacks of Superlative Superstrength Itto holds among the team's effects
 const readSuperstrengthStacks = ({ effects }: KitEffectState): number | undefined =>
   effects.find(
-    (effect): effect is KitStatus => effect.kind === "status" && effect.id === "itto-superlative-superstrength",
+    (effect): effect is KitStatus =>
+      effect.kind === KitEffectKind.Status && effect.id === "itto-superlative-superstrength",
   )?.stacks;
 
 // Lands each of Itto's four strikes once
@@ -75,7 +77,7 @@ describe(createIttoKitBehaviour, () => {
         attribute: Attribute.Attack,
         characterId: ITTO_CHARACTER_ID,
         isEndedOnSwap: true,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: ROYAL_DESCENT_SECONDS,
       },
       {
@@ -83,7 +85,7 @@ describe(createIttoKitBehaviour, () => {
         element: Element.Geo,
         isConverted: true,
         isEndedOnSwap: true,
-        kind: "infusion",
+        kind: KitEffectKind.Infusion,
         normalAttackSpeedBonus: 0.1,
         secondsRemaining: ROYAL_DESCENT_SECONDS,
       },
@@ -103,13 +105,19 @@ describe(createIttoKitBehaviour, () => {
     ITTO_KIT.elementalBurst.onStart?.(context);
 
     expect(context.kitEffectState.effects).toStrictEqual([
-      { amount: 100, attribute: Attribute.Defense, characterId: ITTO_CHARACTER_ID, kind: "buff", secondsRemaining: 1 },
+      {
+        amount: 100,
+        attribute: Attribute.Defense,
+        characterId: ITTO_CHARACTER_ID,
+        kind: KitEffectKind.Buff,
+        secondsRemaining: 1,
+      },
       {
         amount: ROYAL_DESCENT_DEFENSE_SHARE * 100,
         attribute: Attribute.Attack,
         characterId: ITTO_CHARACTER_ID,
         isEndedOnSwap: true,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: ROYAL_DESCENT_SECONDS,
       },
       {
@@ -117,7 +125,7 @@ describe(createIttoKitBehaviour, () => {
         element: Element.Geo,
         isConverted: true,
         isEndedOnSwap: true,
-        kind: "infusion",
+        kind: KitEffectKind.Infusion,
         normalAttackSpeedBonus: 0.1,
         secondsRemaining: ROYAL_DESCENT_SECONDS,
       },
@@ -174,7 +182,7 @@ describe(createIttoKitBehaviour, () => {
 
     expect(readSuperstrengthStacks(kitEffectState)).toBeUndefined();
     expect(kitEffectState.effects.map(({ kind, secondsRemaining }) => ({ kind, secondsRemaining }))).toStrictEqual([
-      { kind: "stance", secondsRemaining: chargedAttack.seconds },
+      { kind: KitEffectKind.Stance, secondsRemaining: chargedAttack.seconds },
     ]);
     expect(chargedAttack.seconds).toBe(toKitSeconds(THREE_STACK_KESAGIRI.animationFrames));
   });
@@ -188,7 +196,7 @@ describe(createIttoKitBehaviour, () => {
     ITTO_KIT.elementalSkill.onStart?.(context);
     const [ushi] = kitEffectState.effects;
 
-    expect(ushi?.kind === "taunt" && [ushi.health, ushi.secondsRemaining]).toStrictEqual([
+    expect(ushi?.kind === KitEffectKind.Taunt && [ushi.health, ushi.secondsRemaining]).toStrictEqual([
       combatant.attributes.maxHealth,
       toKitSeconds(takeOne(ittoRecord.skill.hits).hitmarkFrames) + readRecordParameter("ushiSeconds"),
     ]);
@@ -212,14 +220,16 @@ describe(createIttoKitBehaviour, () => {
     const { kitEffectState } = context;
     ITTO_KIT.elementalSkill.onStart?.(context);
     const ushi = takeOne(kitEffectState.effects);
-    assert(ushi.kind === "taunt");
+    assert(ushi.kind === KitEffectKind.Taunt);
     for (let index = 0; index < 2; index++)
       ITTO_KIT.onKitEvent?.({ damage: 1, kind: KitEventKind.TauntDamaged, taunt: ushi }, context, combatant);
 
     expect(readSuperstrengthStacks(kitEffectState)).toBe(1);
     expect(
       kitEffectState.effects.flatMap((effect) =>
-        effect.kind === "status" && effect.id === "itto-ushi-damaged-cooldown" ? [effect.secondsRemaining] : [],
+        effect.kind === KitEffectKind.Status && effect.id === "itto-ushi-damaged-cooldown"
+          ? [effect.secondsRemaining]
+          : [],
       ),
     ).toStrictEqual([2]);
   });

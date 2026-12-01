@@ -5,6 +5,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -38,7 +39,7 @@ const createEnemyAt = (id: string) =>
 const checkHasSeeds = (enemy: { statuses: { id: string }[] }) =>
   enemy.statuses.some(({ id }) => id === SEEDS_OF_SKANDHA_STATUS_ID);
 const getField = (effects: readonly { kind: string }[]) =>
-  effects.find((effect): effect is KitField => effect.kind === "field");
+  effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
 
 describe(createNahidaKitBehaviour, () => {
   test("reads the strikes', charged attack's, plunges' and skill's multipliers from her proud skill groups", () => {
@@ -327,7 +328,7 @@ describe("illusory Heart's field", () => {
     expect(window).toStrictEqual({
       characterId: NAHIDA_CHARACTER_ID,
       id: WINDOW_STATUS_ID,
-      kind: "status",
+      kind: KitEffectKind.Status,
       secondsRemaining: 1,
     });
   });

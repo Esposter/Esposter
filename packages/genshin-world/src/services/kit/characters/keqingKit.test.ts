@@ -6,6 +6,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -39,7 +40,7 @@ const castStarwardSword = (ascension: number): KitBuff[] => {
   const kitEffectState: KitEffectState = { effects: [] };
   const combatant = { ...createKeqingCombatant(), ascension };
   KEQING_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  return kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+  return kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff);
 };
 
 // The Lightning Stiletto's recast, the follow-up Stellar Restoration's second press starts
@@ -68,7 +69,7 @@ describe(createKeqingKitBehaviour, () => {
       createKitTestContext(combatant, { kitEffectState }),
       combatant,
     );
-    return kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+    return kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff);
   };
 
   // Ascension 4's Starward Sword buffs
@@ -130,7 +131,7 @@ describe(createKeqingKitBehaviour, () => {
 
     expect(
       kitEffectState.effects
-        .filter((effect): effect is KitBuff => effect.kind === "buff")
+        .filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff)
         .map((buff) => pickBuffTerms(buff)),
     ).toStrictEqual(
       Array.from({ length: 4 }, () => ({ amount: 0.06, attribute: Attribute.ElectroDamageBonus, secondsRemaining: 8 })),
@@ -187,7 +188,7 @@ describe("thundering Penance", () => {
     expect.hasAssertions();
 
     expect(castRecast(1)).toStrictEqual([
-      { characterId: KEQING_CHARACTER_ID, element: Element.Electro, kind: "infusion", secondsRemaining: 5 },
+      { characterId: KEQING_CHARACTER_ID, element: Element.Electro, kind: KitEffectKind.Infusion, secondsRemaining: 5 },
     ]);
   });
 

@@ -3,6 +3,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitField } from "#src/models/kit/KitField";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
@@ -17,7 +18,7 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 const createField = (nextTickSeconds: number, tickIntervalSeconds: number, onTick: KitField["onTick"]): KitField => ({
   centre: { x: 0, z: 0 },
   characterId: TRAVELER_CHARACTER_ID,
-  kind: "field",
+  kind: KitEffectKind.Field,
   nextTickSeconds,
   onTick,
   radius: Number.POSITIVE_INFINITY,
@@ -48,7 +49,7 @@ describe(stepKitField, () => {
     const field: KitField = {
       centre: { x: 0, z: 0 },
       characterId: TRAVELER_CHARACTER_ID,
-      kind: "field",
+      kind: KitEffectKind.Field,
       nextTickSeconds: 2,
       onTick: (_context, tickIndex) => {
         ticks.push(tickIndex);

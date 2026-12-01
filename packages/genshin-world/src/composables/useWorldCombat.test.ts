@@ -4,6 +4,7 @@ import type { SheerCold } from "#src/models/sheerCold/SheerCold";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { useWorldCombat } from "#src/composables/useWorldCombat";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -174,7 +175,9 @@ describe(useWorldCombat, () => {
       health: TAUNT_HEALTH,
       secondsRemaining: TAUNT_SECONDS,
     });
-    const taunt = kitContext.kitEffectState.effects.find((effect): effect is KitTaunt => effect.kind === "taunt");
+    const taunt = kitContext.kitEffectState.effects.find(
+      (effect): effect is KitTaunt => effect.kind === KitEffectKind.Taunt,
+    );
     assert.exists(taunt);
     strikeParty(enemy, taunt);
     const unbuffedLoss = TAUNT_HEALTH - taunt.health;

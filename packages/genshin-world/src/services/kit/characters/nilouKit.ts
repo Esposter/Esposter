@@ -8,6 +8,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { DendroCoreKind } from "#src/models/kit/DendroCoreKind";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
@@ -201,7 +202,7 @@ export const createNilouKitBehaviour = ({
       }
       if (event.kind !== KitEventKind.CharacterSwapped || event.previousCharacterId !== combatant.characterId) return;
       for (const effect of kitEffectState.effects)
-        if (effect.kind === "field" && effect.id === PIROUETTE_END_TASK_ID) effect.secondsRemaining = 0;
+        if (effect.kind === KitEffectKind.Field && effect.id === PIROUETTE_END_TASK_ID) effect.secondsRemaining = 0;
     },
     // Pirouette replaces the string with the sword dance and the skill with the first Whirling Steps. A press of the
     // Skill within it is blocked by the cooldown the cast set, as a stance's skill press is not exempted from one, so

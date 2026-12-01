@@ -6,6 +6,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -24,7 +25,7 @@ const YAE_MIKO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, YAE_MIKO_C
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const getTotemLevels = (effects: KitEffect[]): number[] =>
   effects
-    .filter((effect): effect is KitSummon => effect.kind === "summon" && effect.id === "yae-sesshou-sakura")
+    .filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon && effect.id === "yae-sesshou-sakura")
     .map((totem) => takeOne(totem.hits).talentMultiplier);
 
 const createYaeMikoCombatant = (): Combatant =>
@@ -57,7 +58,9 @@ const castBurstSkillCooldown = (ascension: number): number => {
 const castTotem = (combatant: Combatant): { kitEffectState: KitEffectState; totem: KitSummon } => {
   const kitEffectState: KitEffectState = { effects: [] };
   YAE_MIKO_KIT.elementalSkill.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  const totem = takeOne(kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"));
+  const totem = takeOne(
+    kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
+  );
   return { kitEffectState, totem };
 };
 // The DMG Bonus a strike of a totem cast by Yae Miko at the ascension with 100 Elemental Mastery takes
@@ -103,7 +106,7 @@ describe(createYaeMikoKitBehaviour, () => {
 
     let effects: KitEffect[] = [];
     for (let cast = 0; cast < 4; cast++) effects = castSkill(effects);
-    const live = effects.filter((effect) => effect.kind === "summon" && effect.secondsRemaining > 0);
+    const live = effects.filter((effect) => effect.kind === KitEffectKind.Summon && effect.secondsRemaining > 0);
 
     expect(live).toHaveLength(3);
     expect(getTotemLevels(live)).toStrictEqual([0.7584, 0.948, 0.948]);
@@ -114,11 +117,13 @@ describe(createYaeMikoKitBehaviour, () => {
 
     const effects = castBurst(castSkill(castSkill([])));
     const thunderbolts = effects.find(
-      (effect): effect is KitSummon => effect.kind === "summon" && effect.id === undefined,
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon && effect.id === undefined,
     );
 
     expect(thunderbolts?.hits).toHaveLength(2);
-    expect(effects.filter((effect) => effect.kind === "summon" && effect.secondsRemaining > 0)).toHaveLength(1);
+    expect(
+      effects.filter((effect) => effect.kind === KitEffectKind.Summon && effect.secondsRemaining > 0),
+    ).toHaveLength(1);
   });
 });
 
@@ -183,7 +188,7 @@ describe("constellation 6", () => {
     YAE_MIKO_KIT.elementalBurst.onStart?.(context);
     const thunderbolt = takeOne(
       kitEffectState.effects.filter(
-        (effect): effect is KitSummon => effect.kind === "summon" && effect.id === undefined,
+        (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon && effect.id === undefined,
       ),
     );
     const strike = {

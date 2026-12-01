@@ -14,6 +14,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { DAMAGE_BONUS_ATTRIBUTES } from "#src/services/combat/damage/constants";
 import {
@@ -95,10 +96,12 @@ const getSingerIntervalCut = (combatant: Combatant, maxHealth: number): number =
 // Drops a summon's tasks once a later summon has taken over from it
 const endSalon = (kitEffectState: KitEffectState, characterId: number): void => {
   const checkIsSalonEffect = (effect: KitEffect): boolean =>
-    (effect.kind === "field" &&
+    (effect.kind === KitEffectKind.Field &&
       effect.characterId === characterId &&
       (effect.id?.startsWith(SALON_MEMBER_FIELD_ID_PREFIX) || effect.id === SINGER_FIELD_ID)) ||
-    (effect.kind === "summon" && effect.combatant.characterId === characterId && effect.id === SALON_ATTACK_SUMMON_ID);
+    (effect.kind === KitEffectKind.Summon &&
+      effect.combatant.characterId === characterId &&
+      effect.id === SALON_ATTACK_SUMMON_ID);
   for (const effect of kitEffectState.effects) if (checkIsSalonEffect(effect)) effect.secondsRemaining = 0;
   removeKitEffects(kitEffectState, checkIsSalonEffect);
 };
@@ -168,7 +171,11 @@ const startEndlessWaltz = (
     return;
   if (!checkIsKitStatusActive(kitEffectState.effects, characterId, ENDLESS_WALTZ_STATUS_ID)) {
     for (const effect of kitEffectState.effects)
-      if (effect.kind === "field" && effect.characterId === characterId && effect.id === ENDLESS_WALTZ_FIELD_ID)
+      if (
+        effect.kind === KitEffectKind.Field &&
+        effect.characterId === characterId &&
+        effect.id === ENDLESS_WALTZ_FIELD_ID
+      )
         effect.secondsRemaining = 0;
     castEndlessWaltz(kitEffectState, combatant, body.position);
   }
@@ -470,15 +477,17 @@ export const createFurinaKitBehaviour = ({
         const { characterId, constellationCount } = combatant;
         for (const effect of kitEffectState.effects)
           if (
-            (effect.kind === "status" && effect.characterId === characterId && effect.id === FANFARE_STATUS_ID) ||
-            (effect.kind === "buff" && effect.source === FANFARE_BUFF_SOURCE)
+            (effect.kind === KitEffectKind.Status &&
+              effect.characterId === characterId &&
+              effect.id === FANFARE_STATUS_ID) ||
+            (effect.kind === KitEffectKind.Buff && effect.source === FANFARE_BUFF_SOURCE)
           )
             effect.secondsRemaining = 0;
         scheduleKitTask(kitEffectState, characterId, fanfareStartSeconds, (tick) => {
           const fanfareStatus: KitStatus = {
             characterId,
             id: FANFARE_STATUS_ID,
-            kind: "status",
+            kind: KitEffectKind.Status,
             secondsRemaining: fanfareSeconds,
             stacks: 0,
           };

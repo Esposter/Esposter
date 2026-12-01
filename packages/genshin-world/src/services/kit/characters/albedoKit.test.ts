@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -55,14 +56,15 @@ const createDamageTaken = (position: { x: number; z: number }): KitDamageTakenEv
 const castSolarIsotoma = (): KitSummon =>
   takeOne(
     castEffects(ALBEDO_KIT.elementalSkill, createAlbedoCombatant()).filter(
-      (effect): effect is KitSummon => effect.kind === "summon",
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
     ),
   );
 const createStandingSolarIsotoma = (): KitSummon => ({ ...castSolarIsotoma(), elapsedSeconds: 1 });
 // The Elemental Mastery buffs Albedo's burst gives the team as it is cast beside a standing Solar Isotoma
 const tectonicTideBuffs = (combatant: Combatant): KitBuff[] =>
   castEffects(ALBEDO_KIT.elementalBurst, combatant, { effects: [createStandingSolarIsotoma()] }).filter(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.ElementalMastery,
+    (effect): effect is KitBuff =>
+      effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.ElementalMastery,
   );
 
 // The DMG Bonus a Transient Blossom of Albedo's at the ascension takes on an enemy under half its HP
@@ -76,7 +78,9 @@ const getBlossomDamageBonus = (ascension: number): number | undefined => {
     combatant,
   );
   const blossom = takeOne(
-    kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon" && effect !== solarIsotoma),
+    kitEffectState.effects.filter(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon && effect !== solarIsotoma,
+    ),
   );
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   return ALBEDO_KIT.getStrikeDamageBonus?.(
@@ -94,7 +98,7 @@ const strikeInsideField = (context: KitContext, combatant: Combatant): void => {
 };
 // The last summon the effects hold, which a burst's start puts there as it casts its Fatal Blossoms
 const findLastSummon = (effects: KitEffect[]): KitSummon | undefined =>
-  effects.findLast((effect): effect is KitSummon => effect.kind === "summon");
+  effects.findLast((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
 // Constellation 4's plunging attack bonus, read off the active member's buffed attributes as its hits are priced. The
 // Solar Isotoma is cast from the origin and stands from its spawn, 0.42 seconds in, and gcsim checks its field
@@ -128,7 +132,7 @@ const createConstellation4Fixture = (constellationCount = 4, teammate?: Combatan
   // The characters the plunging attack bonus is a buff on, and the seconds each buff has left
   const getPlungingBuffs = () =>
     kitEffectState.effects.flatMap((effect) =>
-      effect.kind === "buff" && effect.attribute === Attribute.PlungingAttackDamageBonus ? [effect] : [],
+      effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.PlungingAttackDamageBonus ? [effect] : [],
     );
   return { cast, getPlungingBonus, getPlungingBuffs, hold };
 };
@@ -140,7 +144,7 @@ describe(createAlbedoKitBehaviour, () => {
     const [fatalBlossom] =
       castEffects(ALBEDO_KIT.elementalBurst, createAlbedoCombatant(), {
         effects: [createStandingSolarIsotoma()],
-      }).findLast((effect): effect is KitSummon => effect.kind === "summon")?.hits ?? [];
+      }).findLast((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon)?.hits ?? [];
     const multipliers = [
       ...ALBEDO_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...ALBEDO_KIT.chargedAttack.hits.map((hit) => hit.talentMultiplier),
@@ -179,7 +183,7 @@ describe(createAlbedoKitBehaviour, () => {
       combatant,
     );
     const blossom = kitEffectState.effects.findLast(
-      (effect): effect is KitSummon => effect.kind === "summon" && effect !== solarIsotoma,
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon && effect !== solarIsotoma,
     );
     const [blossomHit] = blossom?.hits ?? [];
 
@@ -231,7 +235,7 @@ describe(createAlbedoKitBehaviour, () => {
 
     const blossomSummon = castEffects(ALBEDO_KIT.elementalBurst, createAlbedoCombatant(), {
       effects: [createStandingSolarIsotoma()],
-    }).findLast((effect): effect is KitSummon => effect.kind === "summon");
+    }).findLast((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
     const hitmarks = blossomSummon?.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));
 
     expect(hitmarks).toStrictEqual([145, 150, 155, 160, 165, 170, 175]);
@@ -245,7 +249,8 @@ describe(createAlbedoKitBehaviour, () => {
     ALBEDO_KIT.onKitEvent?.(createDamageTaken({ x: 0, z: 0 }), context, combatant);
 
     const defenseBuff = castEffects(ALBEDO_KIT.elementalSkill, combatant).find(
-      (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.DefensePercent,
+      (effect): effect is KitBuff =>
+        effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.DefensePercent,
     );
 
     expect(getPartyMember(context.party, ALBEDO_CHARACTER_ID).energy).toBeCloseTo(1.2);
@@ -262,7 +267,7 @@ describe(createAlbedoKitBehaviour, () => {
     expect(getPartyMember(context.party, ALBEDO_CHARACTER_ID).energy).toBe(0);
     expect(
       castEffects(ALBEDO_KIT.elementalSkill, combatant).filter(
-        (effect) => effect.kind === "buff" && effect.attribute === Attribute.DefensePercent,
+        (effect) => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.DefensePercent,
       ),
     ).toStrictEqual([]);
   });
@@ -307,7 +312,7 @@ describe(createAlbedoKitBehaviour, () => {
       amount: 0.5,
       attribute: Attribute.DefensePercent,
       characterId: ALBEDO_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 20,
     };
     const kitEffectState: KitEffectState = { effects: [createStandingSolarIsotoma(), defenseBuff] };

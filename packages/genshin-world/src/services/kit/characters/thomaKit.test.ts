@@ -7,6 +7,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -41,7 +42,7 @@ const createThomaCombatant = (): Combatant => ({
 // Starts a normal attack on the field: each summon that answers one is set off
 const startNormalAttack = (context: KitContext): void => {
   for (const effect of context.kitEffectState.effects)
-    if (effect.kind === "summon") effect.onNormalAttackStart?.(context);
+    if (effect.kind === KitEffectKind.Summon) effect.onNormalAttackStart?.(context);
 };
 
 // Casts the burst on the context, and returns it
@@ -63,21 +64,21 @@ const readShieldHealth = (
       characterId: THOMA_CHARACTER_ID,
       element: Element.Pyro,
       health: standingShieldHealth,
-      kind: "shield",
+      kind: KitEffectKind.Shield,
       secondsRemaining: 8,
     });
   startBurst(context);
   startNormalAttack(context);
   const fieryCollapse = context.kitEffectState.effects.find(
-    (effect) => effect.kind === "summon" && effect.hits.length > 0,
+    (effect) => effect.kind === KitEffectKind.Summon && effect.hits.length > 0,
   );
-  const hit = fieryCollapse?.kind === "summon" ? fieryCollapse.hits[0] : undefined;
+  const hit = fieryCollapse?.kind === KitEffectKind.Summon ? fieryCollapse.hits[0] : undefined;
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   if (hit)
     for (let index = 0; index < strikeCount; index++)
       hit.onStrike?.(context, { body: context.body, combatant: context.activeCombatant, hit }, enemy);
   return context.kitEffectState.effects.flatMap((effect) =>
-    effect.kind === "shield" && effect.secondsRemaining > 0 ? [effect.health] : [],
+    effect.kind === KitEffectKind.Shield && effect.secondsRemaining > 0 ? [effect.health] : [],
   );
 };
 
@@ -87,22 +88,24 @@ const readFieryCollapseAdditiveBaseDamage = (ascension: number): number | undefi
   const context = startBurst(createKitTestContext(combatant));
   startNormalAttack(context);
   const fieryCollapse = context.kitEffectState.effects.find(
-    (effect) => effect.kind === "summon" && effect.hits.length > 0,
+    (effect) => effect.kind === KitEffectKind.Summon && effect.hits.length > 0,
   );
-  return fieryCollapse?.kind === "summon" ? fieryCollapse.hits[0]?.additiveBaseDamageBonus?.(combatant) : undefined;
+  return fieryCollapse?.kind === KitEffectKind.Summon
+    ? fieryCollapse.hits[0]?.additiveBaseDamageBonus?.(combatant)
+    : undefined;
 };
 
 const readOoyoroiSeconds = (constellationCount: number): number | undefined => {
   const combatant = { ...createThomaCombatant(), constellationCount };
   const context = startBurst(createKitTestContext(combatant));
-  return context.kitEffectState.effects.find((effect) => effect.kind === "summon")?.secondsRemaining;
+  return context.kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Summon)?.secondsRemaining;
 };
 
 const readEnergy = (constellationCount: number): number => {
   const combatant = { ...createThomaCombatant(), constellationCount };
   const context = startBurst(createKitTestContext(combatant));
   for (const effect of context.kitEffectState.effects)
-    if (effect.kind === "status" && effect.id === CONSTELLATION_4_ENERGY_STATUS_ID)
+    if (effect.kind === KitEffectKind.Status && effect.id === CONSTELLATION_4_ENERGY_STATUS_ID)
       THOMA_KIT.onKitEvent?.({ effect, kind: KitEventKind.EffectExpired }, context, combatant);
   return getPartyMember(context.party, THOMA_CHARACTER_ID).energy;
 };
@@ -129,10 +132,10 @@ describe(createThomaKitBehaviour, () => {
         characterId: THOMA_CHARACTER_ID,
         element: Element.Pyro,
         health: 0.072 * 10_000 + 693.33484,
-        kind: "shield",
+        kind: KitEffectKind.Shield,
         secondsRemaining: 8,
       },
-      { characterId: THOMA_CHARACTER_ID, element: Element.Pyro, kind: "infusion", secondsRemaining: 0.5 },
+      { characterId: THOMA_CHARACTER_ID, element: Element.Pyro, kind: KitEffectKind.Infusion, secondsRemaining: 0.5 },
     ]);
   });
 
@@ -145,7 +148,7 @@ describe(createThomaKitBehaviour, () => {
 
     expect(
       context.kitEffectState.effects.map((effect) =>
-        effect.kind === "summon"
+        effect.kind === KitEffectKind.Summon
           ? [
               effect.secondsRemaining,
               effect.hits.map(({ element, gauge, hitmarkSeconds, talentMultiplier }) => [
@@ -182,7 +185,7 @@ describe(createThomaKitBehaviour, () => {
       amount: 0.5,
       attribute: Attribute.HealthPercent,
       characterId: THOMA_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 8,
     };
 
@@ -206,7 +209,7 @@ describe(createThomaKitBehaviour, () => {
 
     expect([readBlazingBlessingStatuses(5), readBlazingBlessingStatuses(6)]).toStrictEqual([
       [],
-      [{ characterId: THOMA_CHARACTER_ID, id: "thoma-c6-damage", kind: "status", secondsRemaining: 6 }],
+      [{ characterId: THOMA_CHARACTER_ID, id: "thoma-c6-damage", kind: KitEffectKind.Status, secondsRemaining: 6 }],
     ]);
   });
 

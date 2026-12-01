@@ -4,6 +4,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TENACITY_OF_THE_MILLELITH_ARTIFACT_SET_ID } from "#src/services/artifact/constants";
 import { createTenacityOfTheMillelithSetModule } from "#src/services/artifact/sets/createTenacityOfTheMillelithSetModule";
@@ -52,7 +53,7 @@ describe(createTenacityOfTheMillelithSetModule, () => {
 
     expect(
       kitEffectState.effects
-        .filter((effect): effect is KitBuff => effect.kind === "buff")
+        .filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff)
         .map(({ amount, attribute, characterId, secondsRemaining }) => ({
           amount,
           attribute,

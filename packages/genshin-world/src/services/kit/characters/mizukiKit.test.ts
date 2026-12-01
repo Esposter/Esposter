@@ -5,6 +5,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { DREAMDRIFTER_STATUS_ID } from "#src/services/kit/characters/mizuki/constants";
@@ -30,7 +31,7 @@ const createMizukiCombatant = (): Combatant => ({
 
 // The summon her skill's press casts, which carries the clouds that have not yet landed or been cancelled
 const readCloudSummon = ({ kitEffectState }: KitContext): KitSummon | undefined =>
-  kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+  kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
 const readCloudFrames = (context: KitContext): number[] =>
   (readCloudSummon(context)?.hits ?? []).map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));

@@ -11,6 +11,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkHasPaleHymn } from "#src/services/kit/characters/lauma/checkHasPaleHymn";
@@ -207,7 +208,11 @@ export const createLaumaKitBehaviour = ({ readHitFields, readHits, readParameter
       const { characterId } = combatant;
       if (event.kind === KitEventKind.EffectExpired) {
         const { effect } = event;
-        if (effect.kind === "status" && effect.id === PALE_HYMN_GAIN_ID && effect.characterId === characterId)
+        if (
+          effect.kind === KitEffectKind.Status &&
+          effect.id === PALE_HYMN_GAIN_ID &&
+          effect.characterId === characterId
+        )
           gainBurstPaleHymn(kitEffectState, characterId);
       } else if (event.kind === KitEventKind.ReactionTriggered) {
         const reactionCount = event.reactions.filter(({ reactionType }) =>

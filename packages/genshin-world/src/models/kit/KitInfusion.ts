@@ -1,3 +1,4 @@
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitSwapEndable } from "#src/models/kit/KitSwapEndable";
 import type { Element } from "#src/models/shared/Element";
 
@@ -10,7 +11,7 @@ export interface KitInfusion extends KitSwapEndable {
   // Whether the infusion converts the attacks it infuses, so each hit with a converted poise or reach deals that
   // Instead
   isConverted?: true;
-  kind: "infusion";
+  kind: typeof KitEffectKind.Infusion;
   // The share the infusion raises its character's Normal ATK SPD by, if it raises it, which plays each normal attack's
   // Seconds and hitmarks that much faster
   normalAttackSpeedBonus?: number;

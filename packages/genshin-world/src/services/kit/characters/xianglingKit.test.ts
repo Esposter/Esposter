@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { JEAN_CHARACTER_ID } from "#src/services/kit/characters/jeanKit";
@@ -112,7 +113,7 @@ describe(createXianglingKitBehaviour, () => {
           amount: 20,
           attribute: Attribute.Attack,
           characterId: XIANGLING_CHARACTER_ID,
-          kind: "buff",
+          kind: KitEffectKind.Buff,
           secondsRemaining: 10,
           source: "Chili Pepper",
         },
@@ -180,7 +181,7 @@ describe(createXianglingKitBehaviour, () => {
         amount: 0.15,
         attribute: Attribute.PyroDamageBonus,
         characterId,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 14,
         source: "Condensed Pyronado",
       })),

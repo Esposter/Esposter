@@ -11,6 +11,7 @@ import type { Mock } from "vitest";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -100,7 +101,7 @@ const countDamageTaken = (onKitEvent: Mock<NonNullable<Kit["onKitEvent"]>>): num
 // The buffs a character holds among the kit's effects, in the order they were given
 const getBuffs = (context: KitContext, characterId: number): KitBuff[] =>
   context.kitEffectState.effects.filter(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.characterId === characterId,
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.characterId === characterId,
   );
 
 const emitSwap = (context: KitContext, characterId: number, previousCharacterId: number): void => {
@@ -239,7 +240,9 @@ describe(createNicoleKitBehaviour, () => {
     expect(context.kitEffectState.effects.filter(({ kind }) => kind === "shield")).toStrictEqual([]);
 
     stepKitSeconds(context, 1 / 60);
-    const shields = context.kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield");
+    const shields = context.kitEffectState.effects.filter(
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
+    );
 
     expect(shields.map(({ characterId, element, health }) => ({ characterId, element, health }))).toStrictEqual([
       {
@@ -256,7 +259,9 @@ describe(createNicoleKitBehaviour, () => {
     const context = createKitTestContext(createNicoleCombatant(1000));
     castSkillWithBuff(context);
 
-    const shields = context.kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield");
+    const shields = context.kitEffectState.effects.filter(
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
+    );
 
     expect(shields.map(({ health }) => health)).toStrictEqual([2.21184 * 2000 + 1386.6697]);
   });
@@ -271,7 +276,9 @@ describe(createNicoleKitBehaviour, () => {
     NICOLE_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 8 / 60);
 
-    const buffs = context.kitEffectState.effects.filter((effect): effect is KitBuff => effect.kind === "buff");
+    const buffs = context.kitEffectState.effects.filter(
+      (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff,
+    );
 
     expect(buffs.map(({ amount, attribute, characterId }) => ({ amount, attribute, characterId }))).toStrictEqual([
       { amount: expected, attribute: Attribute.Attack, characterId: NICOLE_CHARACTER_ID },
@@ -463,7 +470,7 @@ describe(createNicoleKitBehaviour, () => {
     expect({ amount: ascension.amount, attribute: ascension.attribute, kind: ascension.kind }).toStrictEqual({
       amount: 300,
       attribute: Attribute.Attack,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
     });
     expect(ascension.secondsRemaining).toBeCloseTo(skill.secondsRemaining);
   });

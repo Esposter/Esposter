@@ -1,5 +1,6 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   HAUNTED_NIGHT_STATUS_ID,
   NIGHTINGALE_SONG_EXTRA_STATUS_ID,
@@ -22,7 +23,7 @@ export const consumeKitNightingaleStacks = (
     removeKitEffects(
       kitEffectState,
       (effect) =>
-        effect.kind === "status" &&
+        effect.kind === KitEffectKind.Status &&
         effect.characterId === characterId &&
         [HAUNTED_NIGHT_STATUS_ID, NIGHTINGALE_SONG_EXTRA_STATUS_ID, NIGHTINGALE_SONG_STATUS_ID].includes(effect.id),
     );

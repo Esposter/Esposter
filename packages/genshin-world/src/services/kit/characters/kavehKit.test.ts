@@ -5,6 +5,7 @@ import type { KitStance } from "#src/models/kit/KitStance";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -79,7 +80,7 @@ describe(createKavehKitBehaviour, () => {
   test("painted dome sets a stance of twelve seconds, whose first strike reaches 3.6 metres where his own reaches 2.7", () => {
     expect.hasAssertions();
 
-    const stance = castBurst().effects.find((effect): effect is KitStance => effect.kind === "stance");
+    const stance = castBurst().effects.find((effect): effect is KitStance => effect.kind === KitEffectKind.Stance);
 
     expect({
       burstStanceRadius: stance?.combatant.kit.normalAttacks[0]?.hits[0]?.hitArea.radius,
@@ -152,14 +153,14 @@ describe(createKavehKitBehaviour, () => {
         amount: 0.5,
         attribute: Attribute.DendroResistance,
         characterId: KAVEH_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 3,
       },
       {
         amount: 0.25,
         attribute: Attribute.IncomingHealingBonus,
         characterId: KAVEH_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 3,
       },
     ]);

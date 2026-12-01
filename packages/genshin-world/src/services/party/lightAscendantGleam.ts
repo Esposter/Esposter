@@ -3,6 +3,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { Party } from "#src/models/party/Party";
 
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";
 import { ASCENDANT_GLEAM_SECONDS, ASCENDANT_GLEAM_STATUS_ID } from "#src/services/party/constants";
@@ -23,7 +24,10 @@ export const lightAscendantGleam = (
     getMoonsignLevel(characterIdCombatantMap, party) !== MoonsignLevel.AscendantGleam
   )
     return;
-  removeKitEffects(kitEffectState, (effect) => effect.kind === "status" && effect.id === ASCENDANT_GLEAM_STATUS_ID);
+  removeKitEffects(
+    kitEffectState,
+    (effect) => effect.kind === KitEffectKind.Status && effect.id === ASCENDANT_GLEAM_STATUS_ID,
+  );
   addKitStatus(kitEffectState, characterId, {
     id: ASCENDANT_GLEAM_STATUS_ID,
     secondsRemaining: ASCENDANT_GLEAM_SECONDS,

@@ -1,6 +1,7 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsAmountReached } from "#src/services/checkIsAmountReached";
 import { addExtremeForce } from "#src/services/kit/characters/iansan/addExtremeForce";
@@ -199,13 +200,16 @@ export const createIansanKitBehaviour = (): KitBehaviour => ({
     // That Constellation 2 gave runs on Precise Movement, so it ends with it
     if (
       event.kind === KitEventKind.EffectExpired &&
-      event.effect.kind === "status" &&
+      event.effect.kind === KitEffectKind.Status &&
       event.effect.characterId === characterId &&
       event.effect.id === NIGHTSOUL_BLESSING_STATUS_ID
     ) {
       endKitStatus(kitEffectState, characterId, PRECISE_MOVEMENT_ID);
       endKitStatus(kitEffectState, characterId, BURST_RESTORE_ID);
-      removeKitEffects(kitEffectState, (effect) => effect.kind === "buff" && effect.source === CONSTELLATION_2_SOURCE);
+      removeKitEffects(
+        kitEffectState,
+        (effect) => effect.kind === KitEffectKind.Buff && effect.source === CONSTELLATION_2_SOURCE,
+      );
     }
     // Ascension 1 arms its four points on a gain or consumption of her points while she is on the field, as gcsim's
     // Nightsoul generate and consume callbacks do, and holds the arming for 2.8 seconds once it has

@@ -3,6 +3,7 @@ import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsInLunarPhaseShift } from "#src/services/kit/characters/zibai/checkIsInLunarPhaseShift";
 import { checkIsAscendantGleam } from "#src/services/kit/checkIsAscendantGleam";
@@ -64,7 +65,9 @@ export const createZibaiKitBehaviour = ({ readParameter, readStance }: KitRecord
       removeKitEffects(
         kitEffectState,
         (effect) =>
-          effect.kind === "status" && effect.characterId === characterId && effect.id === MOONSIGN_RADIANCE_STATUS_ID,
+          effect.kind === KitEffectKind.Status &&
+          effect.characterId === characterId &&
+          effect.id === MOONSIGN_RADIANCE_STATUS_ID,
       );
       const strides = gainKitResource(
         kitEffectState,
@@ -74,7 +77,10 @@ export const createZibaiKitBehaviour = ({ readParameter, readStance }: KitRecord
         SPIRIT_STEED_STRIDES_PER_SHIFT,
       );
       if (strides >= SPIRIT_STEED_STRIDES_PER_SHIFT)
-        removeKitEffects(kitEffectState, (effect) => effect.kind === "stance" && effect.characterId === characterId);
+        removeKitEffects(
+          kitEffectState,
+          (effect) => effect.kind === KitEffectKind.Stance && effect.characterId === characterId,
+        );
     },
   };
   const lunarPhaseShift = readStance("lunarPhaseShift", {

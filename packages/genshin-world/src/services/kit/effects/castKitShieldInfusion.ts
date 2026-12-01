@@ -2,6 +2,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { Element } from "#src/models/shared/Element";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
@@ -33,7 +34,7 @@ export const castKitShieldInfusion = (
   addKitEffect(kitEffectState, {
     characterId: combatant.characterId,
     element,
-    kind: "infusion",
+    kind: KitEffectKind.Infusion,
     secondsRemaining: infusionSeconds,
   });
 };

@@ -7,6 +7,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { SHRAPNEL_STATUS_ID } from "#src/services/kit/characters/navia/constants";
 import { countShrapnel } from "#src/services/kit/characters/navia/countShrapnel";
@@ -139,7 +140,7 @@ export const createNaviaKitBehaviour = ({ readHits, readParameter }: KitRecordRe
           characterId,
           damageBonus: UNDISCLOSED_DISTRIBUTION_CHANNELS_DAMAGE_BONUS,
           element: Element.Geo,
-          kind: "infusion",
+          kind: KitEffectKind.Infusion,
           secondsRemaining: UNDISCLOSED_DISTRIBUTION_CHANNELS_SECONDS,
         });
       const shrapnel = findKitStatus(kitEffectState.effects, characterId, SHRAPNEL_STATUS_ID);

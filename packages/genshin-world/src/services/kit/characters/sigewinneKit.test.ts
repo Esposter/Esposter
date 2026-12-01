@@ -4,6 +4,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { createSigewinneKitBehaviour, SIGEWINNE_CHARACTER_ID } from "#src/services/kit/characters/sigewinneKit";
@@ -32,7 +33,7 @@ const createSigewinneCombatant = (health: number): Combatant => ({
 const castSummons = (action: KitAction, combatant: Combatant): KitSummon[] => {
   const context = createKitTestContext(combatant);
   action.onStart?.(context);
-  return context.kitEffectState.effects.filter((effect) => effect.kind === "summon");
+  return context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Summon);
 };
 
 describe(createSigewinneKitBehaviour, () => {
@@ -136,7 +137,7 @@ describe(createSigewinneKitBehaviour, () => {
         amount: 0.08,
         attribute: Attribute.HydroDamageBonus,
         characterId: SIGEWINNE_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 18,
         source: "sigewinne-semi-strict-bedrest",
       },

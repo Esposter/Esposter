@@ -7,6 +7,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4, LINGER_SECONDS } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
@@ -57,7 +58,7 @@ export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }:
   const dashHit = takeOne(dashHits);
   // Whether an effect is the summon one of Xiao's dashes lands from
   const checkIsDash = (effect: KitEffect, characterId: number): effect is KitSummon =>
-    effect.kind === "summon" &&
+    effect.kind === KitEffectKind.Summon &&
     effect.combatant.characterId === characterId &&
     effect.hits.some((hit) => dashHits.includes(hit));
   // The dash lands from a summon cast where Xiao stands, so its start can choose its bonus. From Ascension 4 that
@@ -87,7 +88,7 @@ export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }:
       element: Element.Anemo,
       isConverted: true,
       isEndedOnSwap: true,
-      kind: "infusion",
+      kind: KitEffectKind.Infusion,
       secondsRemaining: baneOfAllEvilSeconds,
     };
     addKitEffect(kitEffectState, infusion);

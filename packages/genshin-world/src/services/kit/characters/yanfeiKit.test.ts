@@ -9,6 +9,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
@@ -42,7 +43,7 @@ const landCriticalChargedAttack = (ascension: number, criticalHitCount = 1) => {
   YANFEI_KIT.chargedAttack.onStart?.(context);
   const readSummonHits = () =>
     context.kitEffectState.effects
-      .filter((effect): effect is KitSummon => effect.kind === "summon")
+      .filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon)
       .flatMap(({ hits }) => hits);
   const hit = takeOne(readSummonHits());
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -62,11 +63,11 @@ const landCriticalChargedAttack = (ascension: number, criticalHitCount = 1) => {
 
 // The seal statuses of the effects held, as the kit counts them
 const countSealStatuses = (effects: KitEffect[]): number =>
-  effects.filter((effect) => effect.kind === "status" && effect.id.startsWith("yanfei-seal")).length;
+  effects.filter((effect) => effect.kind === KitEffectKind.Status && effect.id.startsWith("yanfei-seal")).length;
 
 // The summons the kit holds, in the order they were cast
 const readSummons = (context: KitContext): KitSummon[] =>
-  context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon");
+  context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
 // The CRIT Rate a strike of hers gains on an enemy at the health share given
 const getStrikeCriticalRateBonus = (strike: KitStrike, healthShare: number): number => {
@@ -100,8 +101,8 @@ describe(createYanfeiKitBehaviour, () => {
 
     const kitEffectState: KitEffectState = {
       effects: [
-        { characterId: YANFEI_CHARACTER_ID, id: "yanfei-seal-0", kind: "status", secondsRemaining: 10 },
-        { characterId: YANFEI_CHARACTER_ID, id: "yanfei-seal-1", kind: "status", secondsRemaining: 10 },
+        { characterId: YANFEI_CHARACTER_ID, id: "yanfei-seal-0", kind: KitEffectKind.Status, secondsRemaining: 10 },
+        { characterId: YANFEI_CHARACTER_ID, id: "yanfei-seal-1", kind: KitEffectKind.Status, secondsRemaining: 10 },
       ],
     };
 
@@ -110,7 +111,7 @@ describe(createYanfeiKitBehaviour, () => {
     expect(countSealStatuses(kitEffectState.effects)).toBe(0);
 
     const [summon] = kitEffectState.effects;
-    if (summon?.kind !== "summon") throw new Error("the charged attack casts no summon");
+    if (summon?.kind !== KitEffectKind.Summon) throw new Error("the charged attack casts no summon");
 
     // Two seals give the charge's 3.5 metres, which the targeting area's 5 metres are added to
     expect(summon.hits[0]?.hitArea.radius).toBeCloseTo(8.5);
@@ -205,7 +206,9 @@ describe("done deal's shield", () => {
 
     const context = createKitTestContext(createYanfeiCombatant(4));
     YANFEI_KIT.elementalBurst.onStart?.(context);
-    const shields = context.kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === "shield");
+    const shields = context.kitEffectState.effects.filter(
+      (effect): effect is KitShield => effect.kind === KitEffectKind.Shield,
+    );
 
     expect(
       shields.map(({ element, health, secondsRemaining }) => ({ element, health, secondsRemaining })),
@@ -218,6 +221,6 @@ describe("done deal's shield", () => {
     const context = createKitTestContext(createYanfeiCombatant(3));
     YANFEI_KIT.elementalBurst.onStart?.(context);
 
-    expect(context.kitEffectState.effects.filter((effect) => effect.kind === "shield")).toStrictEqual([]);
+    expect(context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Shield)).toStrictEqual([]);
   });
 });

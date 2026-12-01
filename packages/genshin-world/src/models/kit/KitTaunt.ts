@@ -1,5 +1,6 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBody } from "#src/models/kit/KitBody";
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { KitHit } from "#src/models/kit/KitHit";
 
 // An entity placed where its character cast it that draws the enemies' strikes while it stands, with the health they
@@ -10,6 +11,6 @@ export interface KitTaunt {
   combatant: Combatant;
   explosion?: KitHit;
   health: number;
-  kind: "taunt";
+  kind: typeof KitEffectKind.Taunt;
   secondsRemaining: number;
 }

@@ -2,6 +2,7 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   CONSTELLATION_2_MAXIMUM,
   CONSTELLATION_2_SOURCE,
@@ -14,7 +15,7 @@ export const addConstellation2Stack = ({ kitEffectState }: KitContext, { combata
   if (combatant.constellationCount < CONSTELLATION_2) return;
   const earlier = kitEffectState.effects.find(
     (effect): effect is KitBuff =>
-      effect.kind === "buff" &&
+      effect.kind === KitEffectKind.Buff &&
       effect.characterId === combatant.characterId &&
       effect.source === CONSTELLATION_2_SOURCE,
   );

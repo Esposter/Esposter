@@ -2,6 +2,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { createAfterSkillAttackDamageSetModule } from "#src/services/artifact/sets/createAfterSkillAttackDamageSetModule";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -34,7 +35,7 @@ describe(createAfterSkillAttackDamageSetModule, () => {
         amount: 0.25,
         attribute: Attribute.NormalAttackDamageBonus,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
         source: "Set",
       },
@@ -42,7 +43,7 @@ describe(createAfterSkillAttackDamageSetModule, () => {
         amount: 0.25,
         attribute: Attribute.ChargedAttackDamageBonus,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 8,
         source: "Set",
       },

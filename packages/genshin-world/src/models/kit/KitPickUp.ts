@@ -1,4 +1,5 @@
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import type { GroundPoint } from "genshin-engine";
 
 // A pick-up a character's kit leaves in the world for the seconds left of it, which the character on the field picks up
@@ -8,7 +9,7 @@ import type { GroundPoint } from "genshin-engine";
 export interface KitPickUp {
   characterId: number;
   id: string;
-  kind: "pickUp";
+  kind: typeof KitEffectKind.PickUp;
   // What picking it up does, given the combat state the character on the field picked it up in and the pick-up itself
   onPickedUp: (context: KitContext, pickUp: KitPickUp) => void;
   // The seconds left of it from which it may be picked up: its full seconds less the delay before it may be

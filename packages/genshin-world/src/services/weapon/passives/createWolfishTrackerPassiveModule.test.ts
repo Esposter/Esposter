@@ -4,6 +4,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -40,13 +41,13 @@ describe(createWolfishTrackerPassiveModule, () => {
     const context = createKitTestContext(wielder);
     wolfishTrackerPassiveModule.onKitEvent?.(createNormalAttackDamageTaken(weakEnemy), context, wielder);
 
-    const buff = context.kitEffectState.effects.find((effect) => effect.kind === "buff");
+    const buff = context.kitEffectState.effects.find((effect) => effect.kind === KitEffectKind.Buff);
 
     expect(buff).toStrictEqual({
       amount: 0.5,
       attribute: Attribute.AttackPercent,
       characterId: TRAVELER_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 12,
       source: "wolfishTracker",
     });
@@ -69,6 +70,6 @@ describe(createWolfishTrackerPassiveModule, () => {
     stepKitSeconds(context, 20);
     wolfishTrackerPassiveModule.onKitEvent?.(createNormalAttackDamageTaken(weakEnemy), context, wielder);
 
-    expect(context.kitEffectState.effects.filter((effect) => effect.kind === "buff")).toHaveLength(0);
+    expect(context.kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toHaveLength(0);
   });
 });

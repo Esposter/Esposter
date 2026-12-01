@@ -2,6 +2,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
@@ -41,7 +42,7 @@ describe("stepKitEffects", () => {
             talentMultiplier: 1,
           },
         ],
-        kind: "summon",
+        kind: KitEffectKind.Summon,
         nextHitIndex: 0,
         secondsRemaining,
       };
@@ -104,7 +105,7 @@ describe("stepKitEffects", () => {
       );
     });
     const checkIsCopyPresent = () =>
-      kitEffectState.effects.some((effect) => effect.kind === "field" && effect.id === "copy");
+      kitEffectState.effects.some((effect) => effect.kind === KitEffectKind.Field && effect.id === "copy");
 
     stepKitSeconds(context, 359 / 60);
     const presentAt359 = [

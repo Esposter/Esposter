@@ -1,4 +1,5 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
@@ -18,7 +19,7 @@ describe(infuseKitHit, () => {
   const PYRO_INFUSION = {
     characterId: DILUC_CHARACTER_ID,
     element: Element.Pyro,
-    kind: "infusion",
+    kind: KitEffectKind.Infusion,
     secondsRemaining: 1,
   } as const;
 
@@ -58,7 +59,7 @@ describe(infuseKitHit, () => {
         characterId: NOELLE_CHARACTER_ID,
         element: Element.Geo,
         isConverted: true,
-        kind: "infusion",
+        kind: KitEffectKind.Infusion,
         secondsRemaining: 1,
       }).poiseDamage,
     ).toBeCloseTo(132.25, 2);
@@ -75,7 +76,7 @@ describe(infuseKitHit, () => {
         damageBonus: 0.5845,
         element: Element.Anemo,
         isConverted: true,
-        kind: "infusion",
+        kind: KitEffectKind.Infusion,
         secondsRemaining: 1,
       }),
     ).toStrictEqual({

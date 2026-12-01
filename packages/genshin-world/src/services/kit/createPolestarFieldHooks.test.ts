@@ -5,6 +5,7 @@ import type { KitEvent } from "#src/models/kit/KitEvent";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -31,7 +32,7 @@ const createEnemyAt = (x: number) => createKitEnemy(enemyTables, { x, z: 0 });
 // The DMG Bonus each buff of an attribute gives, in the order they were added
 const buffAmounts = (kitEffectState: KitEffectState, attribute: Attribute) =>
   kitEffectState.effects.flatMap((effect) =>
-    effect.kind === "buff" && effect.attribute === attribute ? [effect.amount] : [],
+    effect.kind === KitEffectKind.Buff && effect.attribute === attribute ? [effect.amount] : [],
   );
 
 describe(createPolestarFieldHooks, () => {

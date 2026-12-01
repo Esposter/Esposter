@@ -8,6 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -109,11 +110,11 @@ describe(createYelanKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castKitAction(YELAN_KIT.elementalBurst, createYelanCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(createKitTestContext(createYelanCombatant(), { kitEffectState }), 0);
-    const throws = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const throws = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(field?.secondsRemaining).toBeCloseTo(
       toKitSeconds(takeOne(yelanRecord.burst.hits).hitmarkFrames) +
@@ -147,11 +148,11 @@ describe(createYelanKitBehaviour, () => {
       return kitEffectState.effects;
     };
     const field = castKitAction(YELAN_KIT.elementalBurst, createYelanCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
 
-    expect(strike([]).filter((effect) => effect.kind === "summon")).toStrictEqual([]);
-    expect(strike(field ? [field] : []).filter((effect) => effect.kind === "summon")).toHaveLength(1);
+    expect(strike([]).filter((effect) => effect.kind === KitEffectKind.Summon)).toStrictEqual([]);
+    expect(strike(field ? [field] : []).filter((effect) => effect.kind === KitEffectKind.Summon)).toHaveLength(1);
   });
 
   test("yelan's Breakthrough Barb is rolled on each Lingering Lifeline hit", () => {
@@ -193,7 +194,8 @@ describe(createYelanKitBehaviour, () => {
     const context = createKitTestContext(combatant, { kitEffectState });
     const readDamageBonus = (): number | undefined =>
       kitEffectState.effects.find(
-        (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.AllDamageBonus,
+        (effect): effect is KitBuff =>
+          effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.AllDamageBonus,
       )?.amount;
     stepYelanSeconds(context, takeOne(YELAN_KIT.elementalBurst.hits).hitmarkSeconds + 0.5);
     const firstSecond = readDamageBonus();
@@ -218,7 +220,7 @@ describe(createYelanKitBehaviour, () => {
     const context = createKitTestContext(combatant, { kitEffectState });
     stepYelanSeconds(context, takeOne(YELAN_KIT.elementalBurst.hits).hitmarkSeconds + 2.5);
 
-    expect(kitEffectState.effects.filter((effect) => effect.kind === "buff")).toStrictEqual([]);
+    expect(kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff)).toStrictEqual([]);
   });
 });
 

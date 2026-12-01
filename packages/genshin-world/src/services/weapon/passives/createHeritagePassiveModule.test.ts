@@ -3,6 +3,7 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createCharacterSwapped } from "#src/services/kit/createCharacterSwapped.test";
@@ -13,7 +14,7 @@ import { describe, expect, test } from "vitest";
 
 const getAttackBuffs = (kitEffectState: KitEffectState): KitBuff[] =>
   kitEffectState.effects.filter(
-    (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.AttackPercent,
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.attribute === Attribute.AttackPercent,
   );
 
 describe(createHeritagePassiveModule, () => {

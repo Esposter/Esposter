@@ -5,6 +5,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
@@ -47,23 +48,27 @@ describe(createColleiKitBehaviour, () => {
     const kitEffectState = castTrumpCardKitty(4);
 
     expect(
-      kitEffectState.effects.find((effect) => effect.kind === "buff" && effect.characterId === JEAN_CHARACTER_ID),
+      kitEffectState.effects.find(
+        (effect) => effect.kind === KitEffectKind.Buff && effect.characterId === JEAN_CHARACTER_ID,
+      ),
     ).toStrictEqual({
       amount: 60,
       attribute: Attribute.ElementalMastery,
       characterId: JEAN_CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 12,
     });
     expect(
-      kitEffectState.effects.some((effect) => effect.kind === "buff" && effect.characterId === COLLEI_CHARACTER_ID),
+      kitEffectState.effects.some(
+        (effect) => effect.kind === KitEffectKind.Buff && effect.characterId === COLLEI_CHARACTER_ID,
+      ),
     ).toBe(false);
   });
 
   test("an inactive constellation changes nothing", () => {
     expect.hasAssertions();
 
-    expect(castTrumpCardKitty(3).effects.some((effect) => effect.kind === "buff")).toBe(false);
+    expect(castTrumpCardKitty(3).effects.some((effect) => effect.kind === KitEffectKind.Buff)).toBe(false);
   });
 
   test("reads each talent multiplier from its proud skill groups", () => {
@@ -111,14 +116,16 @@ describe(createColleiKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castKitAction(COLLEI_KIT.elementalBurst, createColleiCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(
       createKitTestContext(createColleiCombatant(), { characterIdCombatantMap: new Map(), kitEffectState }),
       0,
     );
-    const tickSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tickSummon = kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(Math.round(takeOne(COLLEI_KIT.elementalBurst.hits).hitmarkSeconds * 60)).toBe(25);
     expect(Math.round((field?.nextTickSeconds ?? 0) * 60)).toBe(68);
@@ -130,7 +137,7 @@ describe(createColleiKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castKitAction(COLLEI_KIT.elementalBurst, createColleiCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
 
     expect(Math.round((field?.secondsRemaining ?? 0) * 60)).toBe(403);

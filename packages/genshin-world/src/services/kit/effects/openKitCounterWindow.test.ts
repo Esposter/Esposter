@@ -3,6 +3,7 @@ import type { KitEvent } from "#src/models/kit/KitEvent";
 import type { KitHealthChangedEvent } from "#src/models/kit/KitHealthChangedEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
@@ -30,7 +31,7 @@ describe(openKitCounterWindow, () => {
   const WINDOW = {
     characterId: TRAVELER_CHARACTER_ID,
     id: WINDOW_ID,
-    kind: "status",
+    kind: KitEffectKind.Status,
     secondsRemaining: WINDOW_SECONDS,
   };
   const combatant: Combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);

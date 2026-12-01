@@ -5,6 +5,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addBloodlineDamage } from "#src/services/kit/characters/itto/addBloodlineDamage";
@@ -155,7 +156,7 @@ export const createIttoKitBehaviour = ({
           element: Element.Geo,
           isConverted: true,
           isEndedOnSwap: true,
-          kind: "infusion",
+          kind: KitEffectKind.Infusion,
           normalAttackSpeedBonus: BURST_NORMAL_ATTACK_SPEED_BONUS,
           secondsRemaining: royalDescentSeconds,
         });
@@ -235,7 +236,7 @@ export const createIttoKitBehaviour = ({
       // Team Constellation 4's buff
       if (
         event.kind === KitEventKind.EffectExpired &&
-        event.effect.kind === "infusion" &&
+        event.effect.kind === KitEffectKind.Infusion &&
         event.effect.characterId === characterId &&
         event.effect.isConverted === true &&
         combatant.constellationCount >= CONSTELLATION_4
@@ -249,9 +250,9 @@ export const createIttoKitBehaviour = ({
           });
       if (event.kind !== KitEventKind.EffectExpired) return;
       const { effect } = event;
-      if (effect.kind === "taunt" && effect.combatant.characterId === characterId)
+      if (effect.kind === KitEffectKind.Taunt && effect.combatant.characterId === characterId)
         gainSuperstrength(kitEffectState, combatant, 1);
-      else if (effect.kind === "stance" && effect.characterId === characterId) {
+      else if (effect.kind === KitEffectKind.Stance && effect.characterId === characterId) {
         const stacks = countKitResource(kitEffectState.effects, characterId, SUPERSTRENGTH_RESOURCE_ID);
         if (stacks > 0) addKesagiriStance(kitEffectState, combatant, stacks);
       }
@@ -272,7 +273,7 @@ export const createIttoKitBehaviour = ({
       ],
       onStart: ({ activeCombatant: combatant, body, characterIdCombatantMap, kitEffectState, party }, target) => {
         for (const effect of kitEffectState.effects)
-          if (effect.kind === "taunt" && effect.combatant.characterId === combatant.characterId)
+          if (effect.kind === KitEffectKind.Taunt && effect.combatant.characterId === combatant.characterId)
             effect.secondsRemaining = 0;
         castKitTaunt(kitEffectState, { ...body, position: target?.position ?? body.position }, combatant, {
           health: ushiHealthShare * getKitMaxHealth(combatant, kitEffectState.effects, party, characterIdCombatantMap),

@@ -8,6 +8,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { Element, Elements } from "#src/models/shared/Element";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
@@ -84,7 +85,7 @@ export const createZhongliKitBehaviour = ({
   const topazMeteor = readHit("topazMeteor", burstHitBehaviour);
   // Whether an effect is one of a character's Stone Steles: the summon a press's or a hold's stele lands from
   const checkIsStele = (effect: KitEffect, characterId: number): effect is KitSummon =>
-    effect.kind === "summon" &&
+    effect.kind === KitEffectKind.Summon &&
     effect.combatant.characterId === characterId &&
     (effect.hits === pressSteleHits || effect.hits === holdSteleHits);
   // The Jade Shield: a Geo shield on the team of the table's flat health and share of Zhongli's Max HP, for its

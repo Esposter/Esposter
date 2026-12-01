@@ -3,6 +3,7 @@ import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -13,7 +14,7 @@ import { createWielderCombatant } from "#src/services/weapon/passives/createWiel
 import { describe, expect, test } from "vitest";
 
 const getBuffs = (effects: readonly KitEffect[], source: string) =>
-  effects.filter((effect): effect is KitBuff => effect.kind === "buff" && effect.source === source);
+  effects.filter((effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === source);
 const clearHealth = (bondOfLifeShare: number) => ({
   bondOfLifeShare,
   characterId: TRAVELER_CHARACTER_ID,

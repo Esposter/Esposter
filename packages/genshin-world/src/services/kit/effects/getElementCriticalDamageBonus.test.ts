@@ -1,5 +1,6 @@
 import type { KitEffect } from "#src/models/kit/KitEffect";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { getElementCriticalDamageBonus } from "#src/services/kit/effects/getElementCriticalDamageBonus";
 import { describe, expect, test } from "vitest";
@@ -8,7 +9,7 @@ const createElementCriticalDamage = (characterId: number, element: Element, amou
   amount,
   characterId,
   element,
-  kind: "elementCriticalDamage",
+  kind: KitEffectKind.ElementCriticalDamage,
   secondsRemaining: 1,
 });
 

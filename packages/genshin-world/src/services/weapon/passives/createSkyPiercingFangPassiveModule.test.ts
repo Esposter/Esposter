@@ -3,6 +3,7 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -35,7 +36,7 @@ describe(createSkyPiercingFangPassiveModule, () => {
 
     expect(
       context.kitEffectState.effects
-        .filter((effect) => effect.kind === "buff")
+        .filter((effect) => effect.kind === KitEffectKind.Buff)
         .map(({ amount, attribute, secondsRemaining }) => ({ amount, attribute, secondsRemaining })),
     ).toStrictEqual([
       { amount: 0.2, attribute: Attribute.MovementSpeed, secondsRemaining: 4 },

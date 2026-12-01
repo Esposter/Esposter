@@ -7,6 +7,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -25,7 +26,7 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const createEnemyAt = (x: number): Enemy =>
   createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x, z: 0 } }, "");
 
-const checkIsSummon = (effect: KitEffect): effect is KitSummon => effect.kind === "summon";
+const checkIsSummon = (effect: KitEffect): effect is KitSummon => effect.kind === KitEffectKind.Summon;
 
 describe(createPruneKitBehaviour, () => {
   const combatant: Combatant = {

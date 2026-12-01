@@ -7,6 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsStellarVortex } from "#src/services/kit/characters/odette/checkIsStellarVortex";
 import { STELLAR_VORTEX_ID } from "#src/services/kit/characters/odette/constants";
@@ -73,7 +74,7 @@ export const createOdetteKitBehaviour = ({ kit, readHit, readSeconds }: KitRecor
     { firstTickSeconds, spawnSeconds }: { firstTickSeconds: number; spawnSeconds: number },
   ): void => {
     for (const effect of kitEffectState.effects)
-      if (effect.kind === "summon" && effect.id === DANCE_DOUBLE_ID) effect.secondsRemaining = 0;
+      if (effect.kind === KitEffectKind.Summon && effect.id === DANCE_DOUBLE_ID) effect.secondsRemaining = 0;
     castKitSummon(kitEffectState, body, combatant, createDanceDoubleHits(firstAttack, firstTickSeconds, spawnSeconds), {
       attackTag: AttackTag.ElementalSkill,
       id: DANCE_DOUBLE_ID,

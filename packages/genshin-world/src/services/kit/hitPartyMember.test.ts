@@ -3,6 +3,7 @@ import type { KitShield } from "#src/models/kit/KitShield";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -29,7 +30,12 @@ describe(hitPartyMember, () => {
     expect.hasAssertions();
 
     const party = createParty([CHARACTER_ID]);
-    const shield: KitShield = { characterId: SOURCE_CHARACTER_ID, health: 50, kind: "shield", secondsRemaining: 10 };
+    const shield: KitShield = {
+      characterId: SOURCE_CHARACTER_ID,
+      health: 50,
+      kind: KitEffectKind.Shield,
+      secondsRemaining: 10,
+    };
 
     hitPartyMember(party, combatant, { effects: [shield] }, characterIdCombatantMap, 100);
 
@@ -41,12 +47,17 @@ describe(hitPartyMember, () => {
     expect.hasAssertions();
 
     const party = createParty([CHARACTER_ID]);
-    const shield: KitShield = { characterId: SOURCE_CHARACTER_ID, health: 50, kind: "shield", secondsRemaining: 10 };
+    const shield: KitShield = {
+      characterId: SOURCE_CHARACTER_ID,
+      health: 50,
+      kind: KitEffectKind.Shield,
+      secondsRemaining: 10,
+    };
     const buff: KitBuff = {
       amount: 0.25,
       attribute: Attribute.ShieldStrength,
       characterId: CHARACTER_ID,
-      kind: "buff",
+      kind: KitEffectKind.Buff,
       secondsRemaining: 12,
     };
 

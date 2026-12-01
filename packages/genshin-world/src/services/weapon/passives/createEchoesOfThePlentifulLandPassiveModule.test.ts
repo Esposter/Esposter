@@ -1,4 +1,5 @@
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -36,7 +37,7 @@ describe(createEchoesOfThePlentifulLandPassiveModule, () => {
             amount: 1000,
             attribute: Attribute.Health,
             characterId: TRAVELER_CHARACTER_ID,
-            kind: "buff",
+            kind: KitEffectKind.Buff,
             secondsRemaining: 1,
           },
         ],

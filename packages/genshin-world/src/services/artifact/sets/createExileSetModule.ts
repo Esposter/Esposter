@@ -1,6 +1,7 @@
 import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { LINGER_SECONDS, UNBOUNDED_FIELD_RADIUS } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
@@ -25,14 +26,14 @@ export const createExileSetModule = ({ params }: ArtifactSetBonus): PassiveModul
       if (
         event.kind !== KitEventKind.BurstUsed ||
         event.characterId !== combatant.characterId ||
-        kitEffectState.effects.some((effect) => effect.kind === "field" && effect.id === EXILE_FIELD_ID)
+        kitEffectState.effects.some((effect) => effect.kind === KitEffectKind.Field && effect.id === EXILE_FIELD_ID)
       )
         return;
       addKitEffect(kitEffectState, {
         centre: { x: position.x, z: position.z },
         characterId: combatant.characterId,
         id: EXILE_FIELD_ID,
-        kind: "field",
+        kind: KitEffectKind.Field,
         nextTickSeconds: EXILE_TICK_INTERVAL_SECONDS,
         onTick: ({ characterIdCombatantMap, party }) => {
           for (const characterId of getDeployedCharacterIds(party)) {

@@ -3,6 +3,7 @@ import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsUsurahiButouOn } from "#src/services/kit/characters/ayaka/checkIsUsurahiButouOn";
 import {
@@ -115,7 +116,7 @@ export const createAyakaKitBehaviour = ({ kit, readHits }: KitRecordReader): Kit
       addKitEffect(kitEffectState, {
         characterId: combatant.characterId,
         element: Element.Cryo,
-        kind: "infusion",
+        kind: KitEffectKind.Infusion,
         secondsRemaining: SENHO_INFUSION_SECONDS,
       });
     },

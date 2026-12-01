@@ -6,6 +6,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AuraType } from "#src/models/combat/AuraType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -23,7 +24,7 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const LYNEY_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, LYNEY_CHARACTER_ID);
 const getSummonHitmarkSeconds = (kitEffectState: KitEffectState): number | undefined => {
-  const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+  const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
   return summon?.hits[0]?.hitmarkSeconds;
 };
 
@@ -122,7 +123,7 @@ describe(createLyneyKitBehaviour, () => {
     const combatant = { ...createLyneyCombatant(), constellationCount: 4 };
     const kitEffectState: KitEffectState = { effects: [] };
     LYNEY_KIT.chargedAttack.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(
       summon?.hits[0]?.enemyStatus?.(combatant, combatant.attributes.maxHealth)?.resistanceReduction,
@@ -135,7 +136,7 @@ describe(createLyneyKitBehaviour, () => {
     const combatant = { ...createLyneyCombatant(), constellationCount: 3 };
     const kitEffectState: KitEffectState = { effects: [] };
     LYNEY_KIT.chargedAttack.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(summon?.hits[0]?.enemyStatus?.(combatant, combatant.attributes.maxHealth)).toBeUndefined();
   });

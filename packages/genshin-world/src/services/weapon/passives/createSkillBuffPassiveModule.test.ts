@@ -1,4 +1,5 @@
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
@@ -27,7 +28,7 @@ describe(createSkillBuffPassiveModule, () => {
         amount: 0.2,
         attribute: Attribute.AttackPercent,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 10,
         source: "busybodysRunningLight",
       },
@@ -35,7 +36,7 @@ describe(createSkillBuffPassiveModule, () => {
         amount: 0.1,
         attribute: Attribute.MovementSpeed,
         characterId: TRAVELER_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 10,
         source: "busybodysRunningLight",
       },

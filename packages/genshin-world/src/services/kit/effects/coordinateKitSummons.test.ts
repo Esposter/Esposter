@@ -2,6 +2,7 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
@@ -34,7 +35,7 @@ describe(coordinateKitSummons, () => {
           combatant,
           elapsedSeconds: 0,
           hits: [],
-          kind: "summon",
+          kind: KitEffectKind.Summon,
           nextHitIndex: 0,
           onNormalAttackStart,
           secondsRemaining: 15,

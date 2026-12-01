@@ -1,5 +1,6 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsKitSecretRite } from "#src/services/kit/checkIsKitSecretRite";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -61,7 +62,12 @@ export const createDolorousStrokePassiveModule = (params: number[]): PassiveModu
       }
       if (event.kind === KitEventKind.EffectExpired) {
         const { effect } = event;
-        if (effect.kind !== "status" || effect.characterId !== characterId || effect.id !== PATH_OF_CONFLICT_ID) return;
+        if (
+          effect.kind !== KitEffectKind.Status ||
+          effect.characterId !== characterId ||
+          effect.id !== PATH_OF_CONFLICT_ID
+        )
+          return;
         for (const id of [UNFORGIVABLE_ID, IRREPARABLE_ID]) endKitStatus(kitEffectState, characterId, id);
         return;
       }

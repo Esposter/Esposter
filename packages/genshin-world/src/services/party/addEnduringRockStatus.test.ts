@@ -3,6 +3,7 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -43,7 +44,12 @@ describe(addEnduringRockStatus, () => {
     kit: TRAVELER_KIT,
     level: LEVEL,
   };
-  const shield: KitEffect = { characterId: CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 };
+  const shield: KitEffect = {
+    characterId: CHARACTER_ID,
+    health: 100,
+    kind: KitEffectKind.Shield,
+    secondsRemaining: 12,
+  };
 
   test("lowers the Geo RES an enemy struck under a live shield has by 20% for 15 seconds, and the hit reads it", () => {
     expect.hasAssertions();

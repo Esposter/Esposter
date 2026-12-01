@@ -5,6 +5,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { CONSTELLATION_1, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
@@ -78,7 +79,7 @@ const addConstellation6CriticalDamage = ({ characterIdCombatantMap, kitEffectSta
       amount,
       characterId,
       element: Element.Geo,
-      kind: "elementCriticalDamage",
+      kind: KitEffectKind.ElementCriticalDamage,
       secondsRemaining: CONSTELLATION_6_SECONDS,
       source: CONSTELLATION_6_SOURCE,
     });
@@ -170,7 +171,7 @@ export const createGorouKitBehaviour = ({
       onStart: (context) => {
         const { activeCombatant: combatant, body, characterIdCombatantMap, kitEffectState, party } = context;
         for (const effect of kitEffectState.effects)
-          if (effect.kind === "field" && effect.id === WAR_BANNER_ID) effect.secondsRemaining = 0;
+          if (effect.kind === KitEffectKind.Field && effect.id === WAR_BANNER_ID) effect.secondsRemaining = 0;
         castKitField(kitEffectState, combatant.characterId, body.position, {
           id: JUUGA_ID,
           isFollowing: true,
@@ -220,7 +221,7 @@ export const createGorouKitBehaviour = ({
         checkIsKitStatusActive(context.kitEffectState.effects, combatant.characterId, CONSTELLATION_1_ICD_ID) ||
         !context.kitEffectState.effects.some(
           (effect) =>
-            effect.kind === "field" &&
+            effect.kind === KitEffectKind.Field &&
             (effect.id === WAR_BANNER_ID || effect.id === JUUGA_ID) &&
             effect.secondsRemaining > 0 &&
             checkIsInKitField({ centre: effect.centre, radius: BANNER_RADIUS }, event.enemy.position),
@@ -240,7 +241,7 @@ export const createGorouKitBehaviour = ({
         const { activeCombatant: combatant, body, kitEffectState } = context;
         if (combatant.constellationCount >= CONSTELLATION_6) addConstellation6CriticalDamage(context);
         const isJuugaStanding = kitEffectState.effects.some(
-          (effect) => effect.kind === "field" && effect.id === JUUGA_ID && effect.secondsRemaining > 0,
+          (effect) => effect.kind === KitEffectKind.Field && effect.id === JUUGA_ID && effect.secondsRemaining > 0,
         );
         if (isJuugaStanding) return;
         castKitField(kitEffectState, combatant.characterId, createAheadBody(body, SKILL_OFFSET_METRES).position, {

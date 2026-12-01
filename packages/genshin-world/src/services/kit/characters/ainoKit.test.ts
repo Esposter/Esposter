@@ -10,6 +10,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -183,7 +184,7 @@ describe(createAinoKitBehaviour, () => {
 
     const { context, field, kitEffectState } = castBurstInTeam(1, ASCENDANT_TEAM);
     field?.onTick(context, 0);
-    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(summon?.hits[0]?.hitArea.radius).toBe(14);
   });
@@ -204,7 +205,7 @@ describe(createAinoKitBehaviour, () => {
 
     // The first tick drops the first ball at its first tick's seconds, so the ball lands ten frames on from its drop
     stepKitTestEffects(2.1, context);
-    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(summon?.hits[0]?.hitmarkSeconds).toBeCloseTo(10 / 60);
   });
@@ -214,7 +215,7 @@ describe(createAinoKitBehaviour, () => {
 
     const { context, field, kitEffectState } = castBurstInTeam(0, [AINO_CHARACTER_ID]);
     field?.onTick(context, 0);
-    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(summon?.hits[0]?.internalCooldownTag).toBe(InternalCooldownTag.ElementalBurst);
   });
@@ -224,7 +225,7 @@ describe(createAinoKitBehaviour, () => {
 
     const { context, field, kitEffectState } = castBurstInTeam(1, ASCENDANT_TEAM);
     field?.onTick(context, 0);
-    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const summon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon);
 
     expect(summon?.hits[0]?.internalCooldownTag).toBe(InternalCooldownTag.AinoBurstMoonHit);
   });
@@ -307,7 +308,7 @@ describe(createAinoKitBehaviour, () => {
     expect.hasAssertions();
 
     const { aino, context, kitEffectState, teammate } = createTeammateTeam(2);
-    for (const effect of kitEffectState.effects) if (effect.kind === "field") effect.secondsRemaining = 0;
+    for (const effect of kitEffectState.effects) if (effect.kind === KitEffectKind.Field) effect.secondsRemaining = 0;
     strikeEnemy(context, teammate, aino);
 
     expect(context.strikes).toHaveLength(0);

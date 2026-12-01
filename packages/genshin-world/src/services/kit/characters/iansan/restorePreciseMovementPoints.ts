@@ -1,5 +1,6 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   PRECISE_MOVEMENT_ARMED_ID,
   PRECISE_MOVEMENT_ARMED_POINTS,
@@ -17,7 +18,9 @@ export const restorePreciseMovementPoints = (kitEffectState: KitEffectState, cha
   removeKitEffects(
     kitEffectState,
     (effect) =>
-      effect.kind === "status" && effect.characterId === characterId && effect.id === PRECISE_MOVEMENT_ARMED_ID,
+      effect.kind === KitEffectKind.Status &&
+      effect.characterId === characterId &&
+      effect.id === PRECISE_MOVEMENT_ARMED_ID,
   );
   return PRECISE_MOVEMENT_ARMED_POINTS;
 };

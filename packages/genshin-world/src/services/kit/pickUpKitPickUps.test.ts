@@ -3,6 +3,7 @@ import type { KitPickUp } from "#src/models/kit/KitPickUp";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -28,7 +29,7 @@ describe(pickUpKitPickUps, () => {
   const createPickUp = (x: number, secondsRemaining: number): KitPickUp => ({
     characterId: TRAVELER_CHARACTER_ID,
     id: "id",
-    kind: "pickUp",
+    kind: KitEffectKind.PickUp,
     onPickedUp: vi.fn<KitPickUp["onPickedUp"]>(),
     pickableSeconds: PICKABLE_SECONDS,
     position: { x, z: 0 },

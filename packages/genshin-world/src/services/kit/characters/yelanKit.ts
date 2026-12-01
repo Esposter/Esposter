@@ -7,6 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import {
   ASCENSION_1,
   ASCENSION_4,
@@ -172,7 +173,9 @@ export const createYelanKitBehaviour = ({ kit, readHits, readParameter }: KitRec
             if (random() < BREAKTHROUGH_BARB_CHANCE)
               gainKitResource(kitEffectState, combatant.characterId, BREAKTHROUGH_BARB_ID, 1, 1);
             if (
-              !kitEffectState.effects.some((effect) => effect.kind === "field" && effect.id === DEPTH_CLARION_DICE_ID)
+              !kitEffectState.effects.some(
+                (effect) => effect.kind === KitEffectKind.Field && effect.id === DEPTH_CLARION_DICE_ID,
+              )
             )
               return;
             castExquisiteThrowVolley(context, body, combatant);

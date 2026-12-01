@@ -10,6 +10,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
@@ -56,7 +57,8 @@ const createShieldAbsorbedEvent = (characterId: number, struckCharacterId: numbe
 // The bonus the team's buffs give an attribute as they stand
 const getAttributeBonus = (kitEffectState: KitEffectState, attribute: Attribute): number =>
   kitEffectState.effects.reduce(
-    (total, effect) => (effect.kind === "buff" && effect.attribute === attribute ? total + effect.amount : total),
+    (total, effect) =>
+      effect.kind === KitEffectKind.Buff && effect.attribute === attribute ? total + effect.amount : total,
     0,
   );
 
@@ -170,12 +172,12 @@ describe(createDilucKitBehaviour, () => {
     DILUC_KIT.elementalBurst.onStart?.(createKitTestContext(createCombatant(4), { kitEffectState }));
 
     expect(kitEffectState.effects.filter(({ kind }) => kind !== "summon")).toStrictEqual([
-      { characterId: DILUC_CHARACTER_ID, element: Element.Pyro, kind: "infusion", secondsRemaining: 12 },
+      { characterId: DILUC_CHARACTER_ID, element: Element.Pyro, kind: KitEffectKind.Infusion, secondsRemaining: 12 },
       {
         amount: 0.2,
         attribute: Attribute.PyroDamageBonus,
         characterId: DILUC_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 12,
       },
     ]);
@@ -188,7 +190,7 @@ describe(createDilucKitBehaviour, () => {
     DILUC_KIT.elementalBurst.onStart?.(createKitTestContext(createCombatant(3), { kitEffectState }));
 
     expect(kitEffectState.effects.filter(({ kind }) => kind !== "summon")).toStrictEqual([
-      { characterId: DILUC_CHARACTER_ID, element: Element.Pyro, kind: "infusion", secondsRemaining: 8 },
+      { characterId: DILUC_CHARACTER_ID, element: Element.Pyro, kind: KitEffectKind.Infusion, secondsRemaining: 8 },
     ]);
   });
 
@@ -317,7 +319,7 @@ describe(createDilucKitBehaviour, () => {
     const context = createKitTestContext(createCombatant(0));
     DILUC_KIT.elementalBurst.onStart?.(context);
     const phoenix = takeOne(
-      context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === "summon"),
+      context.kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
     );
 
     expect(phoenix.body.position.z).toBeCloseTo(-1, 5);

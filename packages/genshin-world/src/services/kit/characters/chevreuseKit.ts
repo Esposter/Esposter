@@ -3,6 +3,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { ASCENSION_4, CONSTELLATION_4 } from "#src/services/kit/constants";
@@ -106,7 +107,7 @@ export const createChevreuseKitBehaviour = (): KitBehaviour => ({
         onStart: (context) => {
           removeKitEffects(
             context.kitEffectState,
-            (effect) => effect.kind === "status" && effect.id === OVERCHARGED_BALL_STATUS_ID,
+            (effect) => effect.kind === KitEffectKind.Status && effect.id === OVERCHARGED_BALL_STATUS_ID,
           );
           // Vertical Force Coordination, from Ascension 4, gives the Pyro and Electro members of the party 1% ATK for
           // Every 1,000 of Chevreuse's Max HP, up to 40%, for 30 seconds when the Overcharged Ball is fired,

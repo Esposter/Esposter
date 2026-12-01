@@ -2,6 +2,7 @@ import type { Enemy } from "#src/models/enemy/Enemy";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { ENEMY_AGGRO_RANGE } from "#src/services/enemy/constants";
 import { computeGroundDistance } from "genshin-engine";
 
@@ -11,7 +12,7 @@ export const selectEnemyTaunt = (enemy: Enemy, effects: readonly KitEffect[]): K
   let selectedTaunt: KitTaunt | undefined;
   let selectedDistance = ENEMY_AGGRO_RANGE;
   for (const effect of effects) {
-    if (effect.kind !== "taunt" || effect.secondsRemaining <= 0 || effect.health <= 0) continue;
+    if (effect.kind !== KitEffectKind.Taunt || effect.secondsRemaining <= 0 || effect.health <= 0) continue;
     const distance = computeGroundDistance(effect.body.position, enemy.position);
     if (distance <= selectedDistance) {
       selectedTaunt = effect;

@@ -9,6 +9,7 @@ import type { KitTaunt } from "#src/models/kit/KitTaunt";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { KitEffectKind } from "#src/models/kit/KitEffectKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -43,14 +44,14 @@ const createGanyuCombatant = (ascension = 0, constellationCount = 0): Combatant 
 // The buffs a field's tick gives the active character, from the field its caster of the given ascension cast
 const getTickBuffs = (ascension: number): KitEffect[] => {
   const field = castKitAction(GANYU_KIT.elementalBurst, createGanyuCombatant(ascension)).effects.find(
-    (effect): effect is KitField => effect.kind === "field",
+    (effect): effect is KitField => effect.kind === KitEffectKind.Field,
   );
   const kitEffectState: KitEffectState = { effects: [] };
   field?.onTick(
     createKitTestContext(createGanyuCombatant(), { characterIdCombatantMap: new Map(), kitEffectState }),
     0,
   );
-  return kitEffectState.effects.filter((effect) => effect.kind === "buff");
+  return kitEffectState.effects.filter((effect) => effect.kind === KitEffectKind.Buff);
 };
 
 describe(createGanyuKitBehaviour, () => {
@@ -126,7 +127,7 @@ describe(createGanyuKitBehaviour, () => {
         amount: 0.2,
         attribute: Attribute.CriticalRate,
         characterId: GANYU_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 5,
         source: "ganyu-undivided-heart",
       },
@@ -153,7 +154,7 @@ describe(createGanyuKitBehaviour, () => {
     expect.hasAssertions();
 
     const taunt = castKitAction(GANYU_KIT.elementalSkill, createGanyuCombatant()).effects.find(
-      (effect): effect is KitTaunt => effect.kind === "taunt",
+      (effect): effect is KitTaunt => effect.kind === KitEffectKind.Taunt,
     );
 
     expect(taunt?.secondsRemaining).toBeCloseTo(373 / KIT_FRAMES_PER_SECOND);
@@ -164,7 +165,7 @@ describe(createGanyuKitBehaviour, () => {
     expect.hasAssertions();
 
     const field = castKitAction(GANYU_KIT.elementalBurst, createGanyuCombatant()).effects.find(
-      (effect): effect is KitField => effect.kind === "field",
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(
@@ -175,7 +176,9 @@ describe(createGanyuKitBehaviour, () => {
     expect(field?.tickIntervalSeconds).toBeCloseTo(18 / KIT_FRAMES_PER_SECOND);
     expect(field?.radius).toBe(10);
 
-    const tickSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tickSummon = kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(tickSummon?.hits[0]?.hitmarkSeconds).toBeCloseTo(8 / KIT_FRAMES_PER_SECOND);
   });
@@ -188,7 +191,7 @@ describe(createGanyuKitBehaviour, () => {
         amount: 0.2,
         attribute: Attribute.CryoDamageBonus,
         characterId: GANYU_CHARACTER_ID,
-        kind: "buff",
+        kind: KitEffectKind.Buff,
         secondsRemaining: 1,
         source: "ganyu-harmony",
       },
@@ -206,10 +209,14 @@ describe(createGanyuKitBehaviour, () => {
 
     const context = createKitTestContext(createGanyuCombatant());
     GANYU_KIT.elementalBurst.onStart?.(context);
-    const field = context.kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
+    const field = context.kitEffectState.effects.find(
+      (effect): effect is KitField => effect.kind === KitEffectKind.Field,
+    );
     context.body.position.x = 1;
     field?.onTick(context, 0);
-    const tickSummon = context.kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
+    const tickSummon = context.kitEffectState.effects.find(
+      (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
+    );
 
     expect(tickSummon?.body.position).toStrictEqual({ x: 0, z: 0 });
   });
