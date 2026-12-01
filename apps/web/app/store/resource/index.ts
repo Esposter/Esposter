@@ -173,7 +173,14 @@ export const useResourceStore = defineStore("resource", () => {
     runContentSyncEffectsInBackground(syncOpening, reduceOpening(syncOpening, event));
   };
   // The one write a send effect issues. Its answer comes back to its opening through dispatchContentSync
-  const sendContent = useSendContent(contentBaseline, contentSync, findContentSync, dispatchContentSync);
+  const sendContent = useSendContent({
+    contentBaseline,
+    contentSync,
+    dispatch: dispatchContentSync,
+    findContentSync,
+    getResourceRouter,
+    resourceRows,
+  });
   // A new opening takes its own identity and an unread machine, so nothing the one before it issued reaches it. A save
   // The old opening still has in flight keeps its machine until it settles
   const startOpening = () => {

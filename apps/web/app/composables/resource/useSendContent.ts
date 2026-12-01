@@ -20,18 +20,25 @@ import { NotificationSeverity } from "@esposter/db-schema";
 
 // The one write a save sends, issued by the content-sync runner for the opening it belongs to. Its answer, or its
 // Refusal, is reported back to that opening as an event, which the machine judges, so the driver never handles either
-export const useSendContent = (
-  contentBaseline: ShallowRef<ContentBaseline | undefined>,
-  contentSync: ShallowRef<ContentSync>,
-  findContentSync: (syncOpening: symbol) => ContentSync | undefined,
-  dispatch: (event: ContentSyncEvent, syncOpening: symbol) => void,
-) => {
+export const useSendContent = ({
+  contentBaseline,
+  contentSync,
+  dispatch,
+  findContentSync,
+  getResourceRouter,
+  resourceRows,
+}: {
+  contentBaseline: ShallowRef<ContentBaseline | undefined>;
+  contentSync: ShallowRef<ContentSync>;
+  dispatch: (event: ContentSyncEvent, syncOpening: symbol) => void;
+  findContentSync: (syncOpening: symbol) => ContentSync | undefined;
+  getResourceRouter: ReturnType<typeof useResourceRouter>;
+  resourceRows: ComputedRef<readonly { id: string; version?: number }[]>;
+}) => {
   const notificationStore = useNotificationStore();
   const { createErrorNotification, createNotification } = notificationStore;
   const overlayStore = useOverlayStore();
-  const { view, writeOptimistic } = overlayStore;
-  const resourceRows = view(resourceTable);
-  const getResourceRouter = useResourceRouter();
+  const { writeOptimistic } = overlayStore;
   const userId = useSessionUserId();
   return (syncOpening: symbol, snapshot: ContentSnapshot, contentVersion: number) => {
     const target = findContentSync(syncOpening);

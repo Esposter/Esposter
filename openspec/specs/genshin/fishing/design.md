@@ -27,7 +27,7 @@ stateDiagram-v2
 
 ## The read
 
-`pnpm -C scripts genshin:assets fishing` publishes eight records to the fishing dataset of the [hosted game data](../hosted-game-data/design.md): the points, the fish, the rods and the pools described here, and the baits, skills, proficiencies and rewards, which none of the rules below reads:
+`pnpm -C scripts genshin:assets fishing` publishes ten records to the fishing dataset of the [hosted game data](../hosted-game-data/design.md): the points, the fish, the rods and the pools described here, `fishing/unlock`, the Serenitea Pot item and the quest that open fishing, and the baits, skills, proficiencies, rewards and props, which none of the rules below reads:
 
 - **Points.** The official map's Fishing Point label, placed by the fit that already carries the statues and waypoints into the game's coordinates ([spawned places](../spawned-places/design.md)), carried into its region's axes by the same step as the chests, and filed by region.
 - **Fish and rods.** Every fish's hit points, attract and flee ranges, bite timeout, feeler range, moving zone and item, and every rod's base attack, multiplier, accuracy and maximum, read by the table's own names (`{data-root}/genshin-dump-backup-6.6/ExcelBinOutput/FishExcelConfigData.json` holds `hp`, `attractRange`, `fleeRange`, `biteTimeout` and `bonusWidth`; `{data-root}/genshin-dump-backup-6.6/ExcelBinOutput/FishRodExcelConfigData.json` holds `baseAttack`, `attackMag`, `attackAcc` and `maxAttack`).
