@@ -70,7 +70,7 @@ const playResonance = (module: GcgCardModule, elements: Element[]) => {
     winnerSideIndex: undefined,
   };
   const context: GcgEffectContext = { duel, sideIndex: 0 };
-  const isPlayable = module.canPlay?.(context, undefined) === true;
+  const isPlayable = module.checkIsPlayable?.(context, undefined) === true;
   if (isPlayable) module.play?.(context, undefined);
   return { dice: takeOne(duel.sides, 0).dice, isPlayable };
 };

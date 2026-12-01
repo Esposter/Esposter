@@ -76,7 +76,9 @@ describe("mushroomPizza", () => {
     const side = createSide();
     side.characters[TARGET_INDEX]?.statuses.push({ cardId: LOTUS_FLOWER_CRISP_ID, counter: 0, rounds: 1, usages: 1 });
 
-    expect(mushroomPizza.canPlay?.({ duel: createDuel([side, createSide()]), sideIndex: 0 }, TARGET_INDEX)).toBe(false);
+    expect(
+      mushroomPizza.checkIsPlayable?.({ duel: createDuel([side, createSide()]), sideIndex: 0 }, TARGET_INDEX),
+    ).toBe(false);
   });
 
   test("should be played on a character that holds no food this Round", () => {
@@ -84,6 +86,8 @@ describe("mushroomPizza", () => {
 
     const side = createSide();
 
-    expect(mushroomPizza.canPlay?.({ duel: createDuel([side, createSide()]), sideIndex: 0 }, TARGET_INDEX)).toBe(true);
+    expect(
+      mushroomPizza.checkIsPlayable?.({ duel: createDuel([side, createSide()]), sideIndex: 0 }, TARGET_INDEX),
+    ).toBe(true);
   });
 });

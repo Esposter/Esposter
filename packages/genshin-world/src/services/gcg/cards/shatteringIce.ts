@@ -13,7 +13,8 @@ const SHATTERING_ICE_BONUS = 2;
 // Elemental Resonance: Shattering Ice). It is played with two Cryo characters on its side, as the Elemental Resonance
 // Group is
 export const shatteringIce: GcgCardModule = {
-  canPlay: ({ duel, sideIndex }) => checkCanPlayGcgElementalResonance(takeOne(duel.sides, sideIndex), Element.Cryo),
+  checkIsPlayable: ({ duel, sideIndex }) =>
+    checkCanPlayGcgElementalResonance(takeOne(duel.sides, sideIndex), Element.Cryo),
   initialRounds: 1,
   initialUsages: 1,
   modifyDamageDealt: (_context, damage, zoneCard) => {

@@ -23,13 +23,13 @@ describe("lotusFlowerCrisp", () => {
     ]);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
 
-    expect(lotusFlowerCrisp.canPlay?.(context, 1)).toBe(true);
+    expect(lotusFlowerCrisp.checkIsPlayable?.(context, 1)).toBe(true);
 
     lotusFlowerCrisp.play?.(context, 1);
     const statuses = takeOne(takeOne(duel.sides, 0).characters, 1).statuses;
 
     expect(statuses.map(({ cardId }) => cardId)).toStrictEqual([LOTUS_FLOWER_CRISP_ID]);
-    expect(lotusFlowerCrisp.canPlay?.(context, 1)).toBe(false);
+    expect(lotusFlowerCrisp.checkIsPlayable?.(context, 1)).toBe(false);
     expect(lotusFlowerCrisp.modifyDamageReceived?.(context, 5, takeOne(statuses, 0), Element.Pyro)).toBe(2);
     expect(takeOne(statuses, 0).usages).toBe(0);
   });
@@ -48,7 +48,7 @@ describe("friedEgg", () => {
     ]);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
 
-    expect(friedEgg.canPlay?.(context, 1)).toBe(true);
+    expect(friedEgg.checkIsPlayable?.(context, 1)).toBe(true);
 
     friedEgg.play?.(context, 1);
     const side = takeOne(duel.sides, 0);
@@ -74,6 +74,9 @@ describe("friedEgg", () => {
     const context: GcgEffectContext = { duel, sideIndex: 0 };
     friedEgg.play?.(context, 1);
 
-    expect([friedEgg.canPlay?.(context, 2), friedEgg.canPlay?.(context, 0)]).toStrictEqual([false, false]);
+    expect([friedEgg.checkIsPlayable?.(context, 2), friedEgg.checkIsPlayable?.(context, 0)]).toStrictEqual([
+      false,
+      false,
+    ]);
   });
 });

@@ -8,7 +8,7 @@ import { checkIsGcgFoodEatable } from "#src/services/gcg/effects/checkIsGcgFoodE
 // Jueyun Guoba: the target character's next Normal Attack this round deals one DMG more, and a character eats one food
 // A round
 export const jueyunGuoba: GcgCardModule = {
-  canPlay: ({ duel, sideIndex }, targetIndex) => checkIsGcgFoodEatable(duel, sideIndex, targetIndex),
+  checkIsPlayable: ({ duel, sideIndex }, targetIndex) => checkIsGcgFoodEatable(duel, sideIndex, targetIndex),
   initialRounds: 1,
   initialUsages: 1,
   modifyDamageDealt: (context, damage, zoneCard) => {

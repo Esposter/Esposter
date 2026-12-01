@@ -15,7 +15,7 @@ import type { Element } from "#src/models/shared/Element";
 // Off the field once its usages or rounds run out, so its hooks set those, and do not remove it. The damage a skill
 // Deals passes the additive hooks, then the multiplying ones, so a doubling is taken after every bonus
 export interface GcgCardModule {
-  canPlay?: (context: GcgEffectContext, targetIndex: number | undefined) => boolean;
+  checkIsPlayable?: (context: GcgEffectContext, targetIndex: number | undefined) => boolean;
   // Whether a card on a side's field is spent by what the side holds now, for a card that lasts while another card or a
   // Shield does, rather than while a usage or round lasts. The side is read after its cards are pruned by usages and
   // Rounds

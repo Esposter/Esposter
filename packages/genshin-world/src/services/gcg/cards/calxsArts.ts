@@ -7,7 +7,7 @@ const CALXS_ARTS_STANDBY_LIMIT = 2;
 // Calx's Arts: one energy shifts from each of at most two standing characters on standby to the active character, while
 // It has room for it
 export const calxsArts: GcgCardModule = {
-  canPlay: ({ duel, sideIndex }) => {
+  checkIsPlayable: ({ duel, sideIndex }) => {
     const side = takeOne(duel.sides, sideIndex);
     const active = side.characters.at(side.activeIndex);
     return (

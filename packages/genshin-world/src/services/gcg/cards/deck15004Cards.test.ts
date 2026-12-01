@@ -788,7 +788,7 @@ describe("elementalResonanceWovenStone", () => {
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
     ]);
 
-    const isPlayable = elementalResonanceWovenStone.canPlay?.({ duel, sideIndex: 0 }, undefined);
+    const isPlayable = elementalResonanceWovenStone.checkIsPlayable?.({ duel, sideIndex: 0 }, undefined);
     elementalResonanceWovenStone.play?.({ duel, sideIndex: 0 }, undefined);
 
     expect({ dice: attacker.dice, isPlayable }).toStrictEqual({ dice: [Element.Geo], isPlayable: true });
@@ -803,7 +803,7 @@ describe("elementalResonanceWovenStone", () => {
       createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
     ]);
 
-    expect(elementalResonanceWovenStone.canPlay?.({ duel, sideIndex: 0 }, undefined)).toBe(false);
+    expect(elementalResonanceWovenStone.checkIsPlayable?.({ duel, sideIndex: 0 }, undefined)).toBe(false);
   });
 });
 

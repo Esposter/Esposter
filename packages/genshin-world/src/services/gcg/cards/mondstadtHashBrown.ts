@@ -6,7 +6,7 @@ import { takeOne } from "@esposter/shared";
 
 // Mondstadt Hash Brown: the target character heals for two HP, and at most one food is eaten a round
 export const mondstadtHashBrown: GcgCardModule = {
-  canPlay: ({ duel, sideIndex }, targetIndex) =>
+  checkIsPlayable: ({ duel, sideIndex }, targetIndex) =>
     targetIndex !== undefined &&
     takeOne(duel.sides, sideIndex).characters.at(targetIndex) !== undefined &&
     !takeOne(duel.sides, sideIndex).usedCardIds.includes(MONDSTADT_HASH_BROWN_ID),

@@ -13,7 +13,6 @@ const gcgDeckCostSchema = z.union([
     kind: z.enum([GcgCostKind.Energy, GcgCostKind.Matching, GcgCostKind.Unaligned]),
   }),
 ]);
-
 // A deck's slice, written from the game's tables and checked against its shapes before a duel reads it
 export const gcgDeckSchema = z.object({
   cardIds: z.array(z.int().positive()),

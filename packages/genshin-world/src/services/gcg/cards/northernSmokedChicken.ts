@@ -10,7 +10,7 @@ import { checkIsGcgFoodEatable } from "#src/services/gcg/effects/checkIsGcgFoodE
 // Northern Smoked Chicken: the target character's next Normal Attack this round costs one Unaligned die less, and a
 // Character eats one food a round
 export const northernSmokedChicken: GcgCardModule = {
-  canPlay: ({ duel, sideIndex }, targetIndex) => checkIsGcgFoodEatable(duel, sideIndex, targetIndex),
+  checkIsPlayable: ({ duel, sideIndex }, targetIndex) => checkIsGcgFoodEatable(duel, sideIndex, targetIndex),
   initialRounds: 1,
   initialUsages: 1,
   onCostPaid: (_context, subject, zoneCard) => {

@@ -8,7 +8,7 @@ import { takeOne } from "@esposter/shared";
 // An Elemental Resonance event: a die of its element is created, and the card is played only with two characters of
 // That element on the side
 export const createGcgElementalResonance = (element: Element): GcgCardModule => ({
-  canPlay: ({ duel, sideIndex }) => checkCanPlayGcgElementalResonance(takeOne(duel.sides, sideIndex), element),
+  checkIsPlayable: ({ duel, sideIndex }) => checkCanPlayGcgElementalResonance(takeOne(duel.sides, sideIndex), element),
   play: ({ duel, sideIndex }) => {
     createGcgDice(takeOne(duel.sides, sideIndex), element, 1);
   },

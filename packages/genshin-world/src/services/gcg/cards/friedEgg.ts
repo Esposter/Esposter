@@ -10,7 +10,7 @@ import { takeOne } from "@esposter/shared";
 // Fried Egg, a food: a defeated target is revived to 1 HP and healed for 1 HP more, and the food is held as a status
 // Until the round ends. One character a round is revived this way, and a food-holding character eats no other food
 export const friedEgg: GcgCardModule = {
-  canPlay: ({ duel, sideIndex }, targetIndex) => {
+  checkIsPlayable: ({ duel, sideIndex }, targetIndex) => {
     const side = takeOne(duel.sides, sideIndex);
     const character = targetIndex === undefined ? undefined : side.characters.at(targetIndex);
     return (

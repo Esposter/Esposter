@@ -37,7 +37,7 @@ export const playGcgCard = (
   const module = card && GcgCardIdModuleMap.get(card.id);
   if (!card || !module || !checkCanPlaceGcgCard(side, card, targetIndex)) return GcgActionResult.Unavailable;
   const context: GcgEffectContext = { duel, sideIndex };
-  if (module.canPlay && !module.canPlay(context, targetIndex)) return GcgActionResult.Unavailable;
+  if (module.checkIsPlayable && !module.checkIsPlayable(context, targetIndex)) return GcgActionResult.Unavailable;
   const payment = payGcgSubjectCost(context, side.activeIndex, { card, skill: undefined }, card.costs, paidDiceIndices);
   if (payment !== GcgActionResult.Done) return payment;
   side.hand = side.hand.filter((_cardId, index) => index !== handIndex);

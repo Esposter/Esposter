@@ -173,7 +173,7 @@ describe("thunderAndEternity", () => {
       createSideState([]),
     ]);
 
-    expect(thunderAndEternity.canPlay?.({ duel: inazuma, sideIndex: 0 }, undefined)).toBe(true);
+    expect(thunderAndEternity.checkIsPlayable?.({ duel: inazuma, sideIndex: 0 }, undefined)).toBe(true);
 
     const mixed = createDuel([
       createSideState([
@@ -183,7 +183,7 @@ describe("thunderAndEternity", () => {
       createSideState([]),
     ]);
 
-    expect(thunderAndEternity.canPlay?.({ duel: mixed, sideIndex: 0 }, undefined)).toBe(false);
+    expect(thunderAndEternity.checkIsPlayable?.({ duel: mixed, sideIndex: 0 }, undefined)).toBe(false);
   });
 });
 
@@ -809,7 +809,7 @@ describe("theShrinesSacredShade", () => {
     ]);
     const context: GcgEffectContext = { duel, sideIndex: 0 };
 
-    expect(theShrinesSacredShade.canPlay?.(context, 0)).toBe(true);
+    expect(theShrinesSacredShade.checkIsPlayable?.(context, 0)).toBe(true);
     expect(theShrinesSacredShade.skillOnPlay?.(context, 0)).toStrictEqual(TENKO);
   });
 

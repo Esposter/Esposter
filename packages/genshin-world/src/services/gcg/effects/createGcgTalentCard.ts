@@ -7,8 +7,8 @@ import { takeOne } from "@esposter/shared";
 export const createGcgTalentCard = (
   characterId: number,
   skillId: number,
-): Pick<GcgCardModule, "canPlay" | "skillOnPlay"> => ({
-  canPlay: ({ duel, sideIndex }, targetIndex) => {
+): Pick<GcgCardModule, "checkIsPlayable" | "skillOnPlay"> => ({
+  checkIsPlayable: ({ duel, sideIndex }, targetIndex) => {
     const side = takeOne(duel.sides, sideIndex);
     return (
       targetIndex !== undefined &&

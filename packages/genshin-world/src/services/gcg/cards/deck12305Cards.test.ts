@@ -326,7 +326,7 @@ describe("mysticalAbandon", () => {
     shenhe.character.skills = [SPRING_SPIRIT_SUMMONING];
     const context = { duel: createDuel([createSideState([shenhe]), createSideState([])]), sideIndex: 0 };
 
-    expect(mysticalAbandon.canPlay?.(context, 0)).toBe(true);
+    expect(mysticalAbandon.checkIsPlayable?.(context, 0)).toBe(true);
     expect(mysticalAbandon.skillOnPlay?.(context, 0)).toStrictEqual(SPRING_SPIRIT_SUMMONING);
   });
 });
@@ -465,7 +465,7 @@ describe("conquerorOfEvilGuardianYaksha", () => {
     xiao.character.skills = [BANE_OF_ALL_EVIL];
     const context = { duel: createDuel([createSideState([xiao]), createSideState([])]), sideIndex: 0 };
 
-    expect(conquerorOfEvilGuardianYaksha.canPlay?.(context, 0)).toBe(true);
+    expect(conquerorOfEvilGuardianYaksha.checkIsPlayable?.(context, 0)).toBe(true);
     expect(conquerorOfEvilGuardianYaksha.skillOnPlay?.(context, 0)).toStrictEqual(BANE_OF_ALL_EVIL);
   });
 
@@ -681,8 +681,8 @@ describe("shatteringIce", () => {
       createSideState([]),
     ]);
 
-    expect(shatteringIce.canPlay?.({ duel: one, sideIndex: 0 }, undefined)).toBe(false);
-    expect(shatteringIce.canPlay?.({ duel: two, sideIndex: 0 }, undefined)).toBe(true);
+    expect(shatteringIce.checkIsPlayable?.({ duel: one, sideIndex: 0 }, undefined)).toBe(false);
+    expect(shatteringIce.checkIsPlayable?.({ duel: two, sideIndex: 0 }, undefined)).toBe(true);
   });
 
   test("the active character deals 2 more DMG to her next instance, and no more", () => {

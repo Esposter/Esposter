@@ -7,8 +7,8 @@ import { takeOne } from "@esposter/shared";
 // A card that shifts one equipment of a kind from one of its side's characters to the character chosen, which holds
 // None of that kind. A weapon moves only to a character of its weapon type, and an artifact to any other. The moved
 // Equipment's once-a-round limit is reset, so it may be used again on its new character
-export const createGcgEquipmentShift = (kind: GcgCardKind): Pick<GcgCardModule, "canPlay" | "play"> => ({
-  canPlay: ({ duel, sideIndex }, targetIndex) =>
+export const createGcgEquipmentShift = (kind: GcgCardKind): Pick<GcgCardModule, "checkIsPlayable" | "play"> => ({
+  checkIsPlayable: ({ duel, sideIndex }, targetIndex) =>
     findGcgShiftSource(takeOne(duel.sides, sideIndex), kind, targetIndex) !== undefined,
   play: ({ duel, sideIndex }, targetIndex) => {
     const side = takeOne(duel.sides, sideIndex);

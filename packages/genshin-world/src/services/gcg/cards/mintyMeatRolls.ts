@@ -11,7 +11,7 @@ import { takeOne } from "@esposter/shared";
 // Minty Meat Rolls: until the round ends, the target character's next three Normal Attacks cost one Unaligned die less,
 // As A status the target holds, and it eats no other food this round
 export const mintyMeatRolls: GcgCardModule = {
-  canPlay: ({ duel, sideIndex }, targetIndex) => checkIsGcgFoodEatable(duel, sideIndex, targetIndex),
+  checkIsPlayable: ({ duel, sideIndex }, targetIndex) => checkIsGcgFoodEatable(duel, sideIndex, targetIndex),
   initialRounds: 1,
   initialUsages: 3,
   onCostPaid: (_context, _subject, zoneCard) => {

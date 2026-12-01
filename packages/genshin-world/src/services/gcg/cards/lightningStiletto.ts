@@ -9,7 +9,7 @@ import { takeOne } from "@esposter/shared";
 // The game's text marks it a combat action, so the Duel passes the turn after it, as `playGcgCard` reads
 // `isCombatAction`
 export const lightningStiletto: GcgCardModule = {
-  canPlay: ({ duel, sideIndex }) =>
+  checkIsPlayable: ({ duel, sideIndex }) =>
     takeOne(duel.sides, sideIndex).characters.some(({ character, hp }) => character.id === KEQING_ID && hp > 0),
   isCombatAction: true,
   skillOnPlay: () => ({
