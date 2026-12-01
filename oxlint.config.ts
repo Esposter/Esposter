@@ -145,9 +145,17 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         "unicorn/no-hex-escape": "off",
       },
     },
-    // A test's mocks and fakes are shaped for each consumer, which the rule reads as an unchecked assertion
+    // A test's mocks and fakes are shaped for each consumer, which the rule reads as an unchecked assertion, and so are
+    // The fixtures, the `test/` folders' setup and the mock package that stands in for the platform
     {
-      files: ["**/*.test.ts", "**/*.test-d.ts", "**/*.bench.ts"],
+      files: [
+        "**/*.test.ts",
+        "**/*.test-d.ts",
+        "**/*.bench.ts",
+        "**/*.fixture.ts",
+        "**/test/**/*.ts",
+        "packages/db-mock/src/**/*.ts",
+      ],
       rules: { "typescript/no-unsafe-type-assertion": "off" },
     },
     // A test's double stands in for a class instance without its constructor, which is what the rule reports

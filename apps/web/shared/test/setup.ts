@@ -123,8 +123,6 @@ if (!checkIsServer() && "__NUXT_VITEST_ENVIRONMENT__" in window && window.__NUXT
     // Its store belongs to, and the app calls actions on its own stores whenever it likes (a plugin's head-render or
     // `afterEach` hook), so a suite holding a second Pinia of its own reads the app's from that moment on.
     // `@pinia/nuxt` types `$pinia` only for the app's own tsconfig, so `shared/` reads it as `unknown`
-    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the augmentation is missing from this
-       tsconfig */
     const $pinia = useNuxtApp().$pinia as Pinia;
     for (const store of $pinia._s.values()) store.$dispose();
     $pinia.state.value = {};

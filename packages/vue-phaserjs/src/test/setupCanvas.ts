@@ -10,8 +10,6 @@ import { vi } from "vitest";
    deprecated; the copy only forwards the call */
 const createElement = window.document.createElement.bind(window.document);
 // The cast is needed: tsrs requires `lang` on the context, and TypeScript's DOM lib lacks it, so no literal fits both.
-/* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: a fake context: the DOM lib's type has no
-   `lang`, which tsrs requires, so the literal fits neither the lib's type nor tsrs's */
 const mockCanvasContext = {
   arc: noop,
   arcTo: noop,
