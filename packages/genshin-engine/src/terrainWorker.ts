@@ -4,6 +4,7 @@
 // Reaches
 export * from "#src/models/terrain/GroundLayer";
 export * from "#src/random/createSeededRandom";
+export * from "#src/services/shared/takeOne";
 export * from "#src/terrain/computeTerrainTile";
 export * from "#src/terrain/createGroundLayerWeights";
 export * from "#src/terrain/createGroundPaintColor";

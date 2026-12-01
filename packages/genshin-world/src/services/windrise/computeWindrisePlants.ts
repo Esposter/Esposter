@@ -11,13 +11,13 @@ import {
   UP,
 } from "#src/services/windrise/constants";
 import { getSlope } from "#src/services/windrise/getSlope";
-import { takeOne } from "@esposter/shared";
 import {
   computeScatterPoints,
   createSeededRandom,
   getTerrainTileColumn,
   getTerrainTileRow,
   GroundLayer,
+  takeOne,
 } from "genshin-engine/terrainWorker";
 import { Color, MathUtils, Matrix4, Quaternion, Vector3 } from "three";
 

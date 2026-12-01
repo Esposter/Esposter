@@ -94,7 +94,7 @@ The edges are emitted by `packages/genshin-world/src/store/pickups.ts`, `useWorl
 | File                                                            | Role                                                                                                             |
 | :-------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
 | `packages/genshin-engine/package.json`                          | The package's entry: its export map names the barrel the build writes, which the world imports every module from |
-| `packages/genshin-engine/src/terrainWorker.ts`                  | The terrain worker's entry: the generators it runs alone                                                         |
+| `packages/genshin-engine/src/terrainWorker.ts`                  | The terrain worker's entry: the generators it runs and the typed read they share, alone                          |
 | `packages/genshin-engine/src/renderer/createGenshinRenderer.ts` | The renderer every scene draws through                                                                           |
 | `packages/genshin-engine/src/streaming/createTileStreamer.ts`   | The tile streamer, run the same over a worker pool or a test                                                     |
 | `packages/genshin-world/src/workers/terrainTile.worker.ts`      | The worker the ground's tiles are generated in                                                                   |

@@ -4,8 +4,7 @@ import { getTerrainBlendShare } from "#src/services/world/getTerrainBlendShare";
 import { getTerrainPieceBounds } from "#src/services/world/getTerrainPieceBounds";
 import { getTerrainPieceSignedDistance } from "#src/services/world/getTerrainPieceSignedDistance";
 import { getTerrainSeamShare } from "#src/services/world/getTerrainSeamShare";
-import { takeOne } from "@esposter/shared";
-import { fileByCell } from "genshin-engine/terrainWorker";
+import { fileByCell, takeOne } from "genshin-engine/terrainWorker";
 
 // The height of a region's pieces laid over a base. Inside a piece's domain the ground is that piece's surface alone,
 // And where no piece stands it is the base's. A piece's share is set by `getTerrainBlendShare`: an outer edge no other
