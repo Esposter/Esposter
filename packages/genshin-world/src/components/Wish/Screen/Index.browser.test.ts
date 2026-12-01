@@ -31,7 +31,7 @@ describe("wishScreen", () => {
     expect.hasAssertions();
 
     const character = featuredCharacterOf();
-    const trial: Trial = { characterId: character.id, level: 85, trialId: 1022 };
+    const trial: Trial = { characterId: character.id, level: 0, trialId: 0 };
     const onStartTrial = vi.fn<(trial: Trial) => void>();
     await render(WishScreen, { attrs: { onStartTrial }, props: { ...props, trials: [trial], wishHistory: [] } });
 

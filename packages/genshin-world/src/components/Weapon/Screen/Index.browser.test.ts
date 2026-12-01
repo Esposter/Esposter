@@ -29,7 +29,7 @@ import {
   GameLanguageGameTextLoaderMap,
   GameTextKey,
 } from "genshin-text";
-import { assert, describe, expect, test, vi } from "vitest";
+import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
 
@@ -37,6 +37,16 @@ const levelTextOf = (level: number, maxLevel: number) =>
   fillGameTextValues(ENGLISH_GAME_TEXT[GameTextKey.LevelFormat], `${level}/${maxLevel}`);
 
 describe("weaponScreen", () => {
+  const onUpdateInventory = vi.fn<(inventory: Inventory) => void>();
+  const onUpdateWallet = vi.fn<(wallet: Wallet) => void>();
+  // The screen's two writers, which each render takes, so a test reads back only the spy it varies
+  const writers = { "onUpdate:inventory": onUpdateInventory, "onUpdate:wallet": onUpdateWallet };
+
+  beforeEach(() => {
+    onUpdateInventory.mockClear();
+    onUpdateWallet.mockClear();
+  });
+
   const weaponName = props.nameText[weaponData.nameTextId] ?? "";
   // The Enhance header names the level alone, where the Ascend header sets it over the cap
   const levelText = fillGameTextValues(ENGLISH_GAME_TEXT[GameTextKey.LevelFormat], "1");
@@ -104,15 +114,8 @@ describe("weaponScreen", () => {
   test("enhance is refused when the wallet is short of Mora", async () => {
     expect.hasAssertions();
 
-    const onUpdateInventory = vi.fn<(inventory: Inventory) => void>();
-    const onUpdateWallet = vi.fn<(wallet: Wallet) => void>();
     await render(WeaponScreenContainer, {
-      props: {
-        ...props,
-        "onUpdate:inventory": onUpdateInventory,
-        "onUpdate:wallet": onUpdateWallet,
-        wallet: { ...props.wallet, [Currency.Mora]: 0 },
-      },
+      props: { ...props, ...writers, wallet: { ...props.wallet, [Currency.Mora]: 0 } },
     });
 
     await page.getByText(oreName, { exact: true }).first().click();
@@ -127,11 +130,7 @@ describe("weaponScreen", () => {
   test("enhance applies the chosen ores and fodder", async () => {
     expect.hasAssertions();
 
-    const onUpdateInventory = vi.fn<(inventory: Inventory) => void>();
-    const onUpdateWallet = vi.fn<(wallet: Wallet) => void>();
-    await render(WeaponScreenContainer, {
-      props: { ...props, "onUpdate:inventory": onUpdateInventory, "onUpdate:wallet": onUpdateWallet },
-    });
+    await render(WeaponScreenContainer, { props: { ...props, ...writers } });
 
     await page.getByText(oreName, { exact: true }).first().click();
     await page.getByText(fodderName, { exact: true }).first().click();
@@ -198,16 +197,7 @@ describe("weaponScreen", () => {
   test("ascend spends the phase's Mora and items", async () => {
     expect.hasAssertions();
 
-    const onUpdateInventory = vi.fn<(inventory: Inventory) => void>();
-    const onUpdateWallet = vi.fn<(wallet: Wallet) => void>();
-    await render(WeaponScreenContainer, {
-      props: {
-        ...props,
-        ...variants.ascend,
-        "onUpdate:inventory": onUpdateInventory,
-        "onUpdate:wallet": onUpdateWallet,
-      },
-    });
+    await render(WeaponScreenContainer, { props: { ...props, ...variants.ascend, ...writers } });
 
     await page.getByText(ENGLISH_GAME_TEXT[GameTextKey.WeaponAscend], { exact: true }).last().click();
 
@@ -230,17 +220,7 @@ describe("weaponScreen", () => {
   test("ascend is refused below the Adventure Rank", async () => {
     expect.hasAssertions();
 
-    const onUpdateInventory = vi.fn<(inventory: Inventory) => void>();
-    const onUpdateWallet = vi.fn<(wallet: Wallet) => void>();
-    await render(WeaponScreenContainer, {
-      props: {
-        ...props,
-        ...variants.ascend,
-        adventureRank: 0,
-        "onUpdate:inventory": onUpdateInventory,
-        "onUpdate:wallet": onUpdateWallet,
-      },
-    });
+    await render(WeaponScreenContainer, { props: { ...props, ...variants.ascend, adventureRank: 0, ...writers } });
 
     await page.getByText(ENGLISH_GAME_TEXT[GameTextKey.WeaponAscend], { exact: true }).last().click();
 
@@ -252,16 +232,7 @@ describe("weaponScreen", () => {
   test("refine adds a rank for a copy and the rank's Mora", async () => {
     expect.hasAssertions();
 
-    const onUpdateInventory = vi.fn<(inventory: Inventory) => void>();
-    const onUpdateWallet = vi.fn<(wallet: Wallet) => void>();
-    await render(WeaponScreenContainer, {
-      props: {
-        ...props,
-        ...variants.refine,
-        "onUpdate:inventory": onUpdateInventory,
-        "onUpdate:wallet": onUpdateWallet,
-      },
-    });
+    await render(WeaponScreenContainer, { props: { ...props, ...variants.refine, ...writers } });
 
     await page.getByText(copyLevelText, { exact: true }).click();
     await page.getByText(ENGLISH_GAME_TEXT[GameTextKey.WeaponRefine], { exact: true }).last().click();

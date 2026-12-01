@@ -33,7 +33,7 @@ defineProps<Props>();
   text-align: left;
 }
 
-/* The round cream button beside Enhance, its glyph left undrawn */
+/* The round cream button beside Enhance */
 .sparkle-button {
   position: absolute;
   top: calc(var(--reference-pixel) * 772);
