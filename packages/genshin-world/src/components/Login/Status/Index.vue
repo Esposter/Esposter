@@ -59,8 +59,8 @@ const percentText = computed(() =>
 
 <style scoped>
 /* Measured from the English client's login screen at 1080 high, each line's middle over the screen's foot, in the
-   Foot the game's Bottom lays out: the words 118 units up, in the middle of its 58 unit loading row (LoadingDesc), the
-   Share 83 and the bar 60. Riding in the foot, they stay at the screen's bottom on any window */
+   foot the game's Bottom lays out: the words 118 units up, in the middle of its 58 unit loading row (LoadingDesc), the
+   share 83 and the bar 60. Riding in the foot, they stay at the screen's bottom on any window */
 .login-status {
   position: absolute;
   inset: 0;
@@ -70,7 +70,7 @@ const percentText = computed(() =>
 }
 
 /* The row fades over 250 ms once the bar's 250 ms fold is done: gone half a second after loading ends, as the English
-   Recording at 4 frames a second shows */
+   recording at 4 frames a second shows */
 .done {
   opacity: 0;
   transition: opacity 250ms linear 250ms;

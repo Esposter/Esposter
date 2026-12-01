@@ -29,14 +29,11 @@ import { fillLinePlaceholders, GameTextKey } from "genshin-text";
 import { PCFShadowMap } from "three";
 
 interface Props {
-  // The shape of the bloom's chain, where a reference tests one of the game's other shapes, the game's own by default
   bloomStructure?: GameBloomStructure | undefined;
   // Where the hosted game data is read from, whose lock names the music's recordings
   gameDataBaseUrl: string;
   gameText: GameText;
-  // The glide held still at this many metres scrolled, for a reference taken at one moment of the title's loop
   heldScrolled?: number | undefined;
-  // Whether the scene draws the game's bloom, which a reference of the frame without it turns off to read the bloom by
   isBloomed?: false | undefined;
   // Whether a pack's download stopped on a file that failed its attempts, which the bar's foot says with a retry
   isDownloadFailed: boolean;

@@ -355,14 +355,9 @@ const doorFrameMaterial = createStoneMaterial(stone.door, loginStoneLight);
 const doorMaterial = createStoneMaterial(stone.doorPanel, loginStoneLight, doorLightNode);
 // The door's frame and panel lean their normals by the detail their exports' normal map gives them
 // (`LOGIN_DOOR_NORMAL_DETAIL_*`)
-doorFrameMaterial.normalNode = createNormalDetailNode(
-  LOGIN_DOOR_NORMAL_DETAIL_WAVELENGTH,
-  LOGIN_DOOR_NORMAL_DETAIL_AMPLITUDE,
-);
-doorMaterial.normalNode = createNormalDetailNode(
-  LOGIN_DOOR_NORMAL_DETAIL_WAVELENGTH,
-  LOGIN_DOOR_NORMAL_DETAIL_AMPLITUDE,
-);
+const doorNormalNode = createNormalDetailNode(LOGIN_DOOR_NORMAL_DETAIL_WAVELENGTH, LOGIN_DOOR_NORMAL_DETAIL_AMPLITUDE);
+doorFrameMaterial.normalNode = doorNormalNode;
+doorMaterial.normalNode = doorNormalNode;
 // The door's front painted with its panel's raised bands and its feet's gilding over its stone
 const doorAlbedo = createLoginDoorRelief(door)
   .mul(color(stone.door.albedo))
@@ -623,11 +618,10 @@ onUnmounted(() => {
       />
     </template>
   </primitive>
-  <!-- The door turns to face the camera coming up the walkway from -z, and stands only once it is due and has come -->
-  <!-- Within the walkway's far end, on the copy the glide comes to rest on: the title's frames show no door at all. -->
-  <!-- Until then it is drawn at no size and never culled, so its pipelines compile while the scene loads rather
-    than -->
-  <!-- Stalling the frame it rises on -->
+  <!-- The door turns to face the camera coming up the walkway from -z, and stands only once it is due and has come
+    within the walkway's far end, on the copy the glide comes to rest on: the title's frames show no door at all. Until
+    then it is drawn at no size and never culled, so its pipelines compile while the scene loads rather than stalling
+    the frame it rises on -->
   <TresGroup :position="doorPosition" :rotation="doorRotation" :scale="isDoorRising ? 1 : 0">
     <primitive :object="doorPieceGroup" />
   </TresGroup>
