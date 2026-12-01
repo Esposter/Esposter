@@ -1,13 +1,20 @@
-/* oxlint-disable sorting/sort-objects -- Discord's order, which the has-filter menu lists */
 export const FilterTypeHas = {
-  Link: "Link",
   Embed: "Embed",
   File: "File",
-  Image: "Image",
-  Video: "Video",
-  Sound: "Sound",
   Forward: "Forward",
+  Image: "Image",
+  Link: "Link",
+  Sound: "Sound",
+  Video: "Video",
 } as const;
 export type FilterTypeHas = (typeof FilterTypeHas)[keyof typeof FilterTypeHas];
-
-export const FilterTypeHases: readonly FilterTypeHas[] = Object.values(FilterTypeHas);
+// Discord's order, which the has-filter menu lists
+export const FilterTypeHases = [
+  FilterTypeHas.Link,
+  FilterTypeHas.Embed,
+  FilterTypeHas.File,
+  FilterTypeHas.Image,
+  FilterTypeHas.Video,
+  FilterTypeHas.Sound,
+  FilterTypeHas.Forward,
+] as const;

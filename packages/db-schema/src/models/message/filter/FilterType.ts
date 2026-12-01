@@ -1,19 +1,28 @@
-/* oxlint-disable sorting/sort-objects -- Discord's filter order, which the search menu lists */
 import { z } from "zod";
 
 export const FilterType = {
+  After: "After",
   AuthorType: "AuthorType",
-  From: "From",
-  In: "In",
-  Mentions: "Mentions",
-  Has: "Has",
   Before: "Before",
   During: "During",
-  After: "After",
+  From: "From",
+  Has: "Has",
+  In: "In",
+  Mentions: "Mentions",
   Pinned: "Pinned",
 } as const;
 export type FilterType = (typeof FilterType)[keyof typeof FilterType];
+// Discord's filter order, which the search menu lists
+export const FilterTypes = [
+  FilterType.AuthorType,
+  FilterType.From,
+  FilterType.In,
+  FilterType.Mentions,
+  FilterType.Has,
+  FilterType.Before,
+  FilterType.During,
+  FilterType.After,
+  FilterType.Pinned,
+] as const;
 
-export const filterTypeSchema = z.enum(FilterType) satisfies z.ZodType<FilterType>;
-
-export const FilterTypes: readonly FilterType[] = Object.values(FilterType);
+export const filterTypeSchema = z.enum(FilterTypes) satisfies z.ZodType<FilterType>;
