@@ -1,4 +1,5 @@
 import { parseDirectoryListing } from "#src/services/fleet/data/parseDirectoryListing";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test } from "vitest";
 
 describe(parseDirectoryListing, () => {
@@ -11,5 +12,15 @@ describe(parseDirectoryListing, () => {
     };
 
     expect(parseDirectoryListing(JSON.stringify(listing))).toStrictEqual(listing);
+  });
+
+  test("refuses a directory that climbs out of the parity directory", () => {
+    expect.hasAssertions();
+
+    const listing = { directory: `../${TEST_FILENAME}`, files: [] };
+
+    expect(() => parseDirectoryListing(JSON.stringify(listing))).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: listing, the peer's listing line is malformed]`,
+    );
   });
 });

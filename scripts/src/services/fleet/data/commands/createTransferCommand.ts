@@ -1,12 +1,12 @@
 import type { SubCommandsDef } from "citty";
 
 import { TransferDirection } from "#src/models/fleet/data/TransferDirection";
-import { DATA_FOLDERS } from "#src/services/fleet/data/constants";
+import { DATA_FOLDERS, PEERS_FILE_PATH } from "#src/services/fleet/data/constants";
 import { getParityDirectory } from "#src/services/fleet/data/getParityDirectory";
 import { readPeer } from "#src/services/fleet/data/readPeer";
 import { resolveFolders } from "#src/services/fleet/data/resolveFolders";
 import { syncPeer } from "#src/services/fleet/data/syncPeer";
-import { getResultAsync, InvalidOperationError, noop, Operation, SITE_NAME } from "@esposter/shared";
+import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
 import { posix } from "node:path";
 
@@ -26,11 +26,7 @@ export const createTransferCommand = (direction: TransferDirection, description:
           "A subfolder of the peer's parity directory, such as game: where a push lands, and what a pull copies from",
         type: "string",
       },
-      peer: {
-        description: `The peer's name in ~/.${SITE_NAME.toLowerCase()}/peers.json`,
-        required: true,
-        type: "positional",
-      },
+      peer: { description: `The peer's name in ${PEERS_FILE_PATH}`, required: true, type: "positional" },
       source: {
         default: "",
         description: "A local folder in place of the parity directory: what a push copies from, and where a pull lands",

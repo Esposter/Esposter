@@ -5,7 +5,7 @@ import { createInterface } from "node:readline";
 export const readStdinLines = async (): Promise<string[]> => {
   const lines: string[] = [];
   for await (const line of createInterface({ crlfDelay: Infinity, input: process.stdin }))
-    // A stdin line passes whole, since blank lines are the caller's to drop
+    // The loop drops blank lines and passes every other line whole
     if (line) lines.push(line);
   return lines;
 };

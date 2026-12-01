@@ -1,5 +1,6 @@
 import type { SubCommandsDef } from "citty";
 
+import { FleetDataVerb } from "#src/models/fleet/data/FleetDataVerb";
 import { DATA_FOLDERS, DEFAULT_PARITY_DIRECTORY } from "#src/services/fleet/data/constants";
 import { getManifest } from "#src/services/fleet/data/getManifest";
 import { getParityDirectory } from "#src/services/fleet/data/getParityDirectory";
@@ -16,7 +17,7 @@ export const manifestCommand: SubCommandsDef[string] = defineCommand({
     },
     folders: { default: DATA_FOLDERS.join(","), description: "The comma-separated folders to digest", type: "string" },
   },
-  meta: { description: "Print the directory digests of the game data as JSON", name: "manifest" },
+  meta: { description: "Print the directory digests of the game data as JSON", name: FleetDataVerb.Manifest },
   run: async ({ args }) => {
     (
       await getResultAsync(() => getManifest(args.directory || getParityDirectory(), resolveFolders(args.folders)))

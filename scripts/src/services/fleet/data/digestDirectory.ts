@@ -1,20 +1,10 @@
-import type { ChildDigest } from "#src/models/fleet/data/ChildDigest";
-import type { FileEntry } from "#src/models/fleet/data/FileEntry";
 import type { Manifest } from "#src/models/fleet/data/Manifest";
+import type { OpenDirectory } from "#src/models/fleet/data/OpenDirectory";
 
 import { getDirectoryDigest } from "#src/services/fleet/data/getDirectoryDigest";
 import { readDirectory } from "#src/services/fleet/data/readDirectory";
 import { join, posix } from "node:path";
 
-// A directory the walk has read: its child digests gather as its subdirectories finish, and its unread ones wait by
-// Name
-interface OpenDirectory {
-  children: ChildDigest[];
-  directory: string;
-  files: FileEntry[];
-  name: string;
-  unread: string[];
-}
 // Digests a directory and every directory under it, recording each in the manifest and returning its own digest. The
 // Walk Holds one path of open directories at a time, so a directory is recorded once its subtree is, and before its
 // Sibling

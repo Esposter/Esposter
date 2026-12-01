@@ -1,11 +1,12 @@
 import { parsePeers } from "#src/services/fleet/data/parsePeers";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test } from "vitest";
 
 describe(parsePeers, () => {
   const PEER = {
     host: "192.168.0.2",
-    identityFile: "~/.ssh/fleet",
-    parityDirectory: "~/data",
+    identityFile: `~/.ssh/${TEST_FILENAME}`,
+    parityDirectory: `~/${TEST_FILENAME}`,
     repository: "/repo",
     user: "me",
   };

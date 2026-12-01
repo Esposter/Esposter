@@ -1,6 +1,7 @@
 import type { DirectoryListing } from "#src/models/fleet/data/DirectoryListing";
 import type { Peer } from "#src/models/fleet/data/Peer";
 
+import { FleetDataVerb } from "#src/models/fleet/data/FleetDataVerb";
 import { getFleetCommand } from "#src/services/fleet/data/getFleetCommand";
 import { parseDirectoryListing } from "#src/services/fleet/data/parseDirectoryListing";
 import { readRemoteLines } from "#src/services/fleet/data/readRemoteLines";
@@ -14,7 +15,7 @@ export const readRemoteListings = async function* (
 ): AsyncGenerator<DirectoryListing> {
   for await (const line of readRemoteLines(
     peer,
-    getFleetCommand(peer, "files", remoteDirectory, " --stdin"),
+    getFleetCommand(peer, FleetDataVerb.Files, remoteDirectory, " --stdin"),
     "its file listing could not be read over ssh",
     directories.join("\n"),
   ))

@@ -1,3 +1,4 @@
+import { FleetDataVerb } from "#src/models/fleet/data/FleetDataVerb";
 import { TransferDirection } from "#src/models/fleet/data/TransferDirection";
 import { createTransferCommand } from "#src/services/fleet/data/commands/createTransferCommand";
 import { filesCommand } from "#src/services/fleet/data/commands/filesCommand";
@@ -15,11 +16,11 @@ await runCommand(
       name: "ai:fleet:data",
     },
     subCommands: {
-      files: filesCommand,
-      manifest: manifestCommand,
+      [FleetDataVerb.Files]: filesCommand,
+      [FleetDataVerb.Manifest]: manifestCommand,
       pull: createTransferCommand(TransferDirection.Pull, "Copy the files this machine lacks from a peer"),
       push: createTransferCommand(TransferDirection.Push, "Copy the files a peer lacks from this machine"),
-      stamps: stampsCommand,
+      [FleetDataVerb.Stamps]: stampsCommand,
     },
   }),
 );

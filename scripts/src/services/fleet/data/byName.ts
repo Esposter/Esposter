@@ -1,1 +1,2 @@
-export const byName = <T extends { name: string }>(left: T, right: T): number => (left.name < right.name ? -1 : 1);
+export const byName = <T extends { name: string }>(firstNamed: T, secondNamed: T): number =>
+  firstNamed.name < secondNamed.name ? -1 : 1;

@@ -1,6 +1,7 @@
 import type { Peer } from "#src/models/fleet/data/Peer";
 import type { StampEntry } from "#src/models/fleet/data/StampEntry";
 
+import { FleetDataVerb } from "#src/models/fleet/data/FleetDataVerb";
 import { getFleetCommand } from "#src/services/fleet/data/getFleetCommand";
 import { parseStampEntry } from "#src/services/fleet/data/parseStampEntry";
 import { readRemoteLines } from "#src/services/fleet/data/readRemoteLines";
@@ -12,7 +13,7 @@ export const readRemoteStamps = async (peer: Peer, remoteDirectory: string, path
   const stamps: StampEntry[] = [];
   for await (const line of readRemoteLines(
     peer,
-    getFleetCommand(peer, "stamps", remoteDirectory, ""),
+    getFleetCommand(peer, FleetDataVerb.Stamps, remoteDirectory, ""),
     "its provenance stamps could not be read over ssh",
     paths.join("\n"),
   ))

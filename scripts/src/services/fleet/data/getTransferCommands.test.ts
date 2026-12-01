@@ -2,18 +2,19 @@ import type { Peer } from "#src/models/fleet/data/Peer";
 
 import { TransferDirection } from "#src/models/fleet/data/TransferDirection";
 import { getTransferCommands } from "#src/services/fleet/data/getTransferCommands";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { getSystemTarPath } from "#src/services/shared/getSystemTarPath";
 import { describe, expect, test } from "vitest";
 
 describe(getTransferCommands, () => {
   const PEER: Peer = {
     host: "192.168.0.2",
-    identityFile: "/keys/fleet",
-    parityDirectory: "~/data",
-    repository: "/repo",
+    identityFile: `/keys/${TEST_FILENAME}`,
+    parityDirectory: `~/${TEST_FILENAME}`,
+    repository: `/${TEST_FILENAME}`,
     user: "me",
   };
-  const LOCAL_DIRECTORY = "/local";
+  const LOCAL_DIRECTORY = `/${TEST_FILENAME}`;
 
   test("a pull archives on the peer over ssh and unpacks here", () => {
     expect.hasAssertions();
@@ -23,13 +24,13 @@ describe(getTransferCommands, () => {
     expect(source).toStrictEqual({
       args: [
         "-i",
-        "/keys/fleet",
+        `/keys/${TEST_FILENAME}`,
         "-o",
         "IdentitiesOnly=yes",
         "-o",
         "BatchMode=yes",
         "me@192.168.0.2",
-        `tar -c -f - -C "$HOME"/'data' -T -`,
+        `tar -c -f - -C "$HOME"/'${TEST_FILENAME}' -T -`,
       ],
       file: "ssh",
     });
@@ -46,7 +47,7 @@ describe(getTransferCommands, () => {
       file: getSystemTarPath(),
     });
     expect(target.file).toBe("ssh");
-    expect(target.args.at(-1)).toBe(`tar -x -f - -C "$HOME"/'data'`);
+    expect(target.args.at(-1)).toBe(`tar -x -f - -C "$HOME"/'${TEST_FILENAME}'`);
   });
 
   test("leaves out the identity file when the peer names none", () => {

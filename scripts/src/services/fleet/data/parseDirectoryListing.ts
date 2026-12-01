@@ -1,21 +1,15 @@
 import type { DirectoryListing } from "#src/models/fleet/data/DirectoryListing";
 
-import { checkIsFileEntry } from "#src/services/fleet/data/checkIsFileEntry";
+import { directoryListingSchema } from "#src/models/fleet/data/DirectoryListing";
+import { checkIsContainedPath } from "#src/services/fleet/data/checkIsContainedPath";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
-// One line of a peer's listing, checked before its files are compared with this machine's
+// One line of a peer's listing, checked before its files are compared with this machine's, and a directory outside the
+// Parity directory refused before this machine reads it
 export const parseDirectoryListing = (line: string): DirectoryListing => {
-  const value: unknown = parseMachineJson(line);
-  if (
-    typeof value !== "object" ||
-    value === null ||
-    !("directory" in value) ||
-    typeof value.directory !== "string" ||
-    !("files" in value) ||
-    !Array.isArray(value.files) ||
-    !value.files.every((file) => checkIsFileEntry(file))
-  )
+  const result = directoryListingSchema.safeParse(parseMachineJson(line));
+  if (!result.success || !checkIsContainedPath(result.data.directory))
     throw new InvalidOperationError(Operation.Read, "listing", "the peer's listing line is malformed");
-  return { directory: value.directory, files: value.files };
+  return result.data;
 };

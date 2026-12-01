@@ -1,5 +1,6 @@
 import type { SubCommandsDef } from "citty";
 
+import { FleetDataVerb } from "#src/models/fleet/data/FleetDataVerb";
 import { printDirectoryFiles } from "#src/services/fleet/data/commands/printDirectoryFiles";
 import { readStdinLines } from "#src/services/fleet/data/commands/readStdinLines";
 import { getParityDirectory } from "#src/services/fleet/data/getParityDirectory";
@@ -13,7 +14,10 @@ export const filesCommand: SubCommandsDef[string] = defineCommand({
     directory: { description: "The parity directory the named directories are under", type: "string" },
     stdin: { description: "Read the directories from stdin, one per line, instead of as arguments", type: "boolean" },
   },
-  meta: { description: "Print the direct files of each named directory, one JSON line each", name: "files" },
+  meta: {
+    description: "Print the direct files of each named directory, one JSON line each",
+    name: FleetDataVerb.Files,
+  },
   run: async ({ args }) => {
     // Stdin is read only when asked for, since a piped one that stays open would hang a command that never reads it
     const directories = args.stdin ? await readStdinLines() : args._;

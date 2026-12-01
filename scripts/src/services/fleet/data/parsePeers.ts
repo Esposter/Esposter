@@ -4,7 +4,6 @@ import { readField } from "#src/services/fleet/data/readField";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
-const PEER_FIELDS: readonly string[] = ["host", "identityFile", "parityDirectory", "repository", "user"];
 // The peers file: a map from each peer's name to its host, user, key, repository and parity directory
 export const parsePeers = (text: string): Record<string, Peer> => {
   const value: unknown = parseMachineJson(text);
@@ -15,15 +14,12 @@ export const parsePeers = (text: string): Record<string, Peer> => {
     if (typeof entry !== "object" || entry === null)
       throw new InvalidOperationError(Operation.Read, name, "the peer is not an object");
     const values = new Map<string, unknown>(Object.entries(entry));
-    const [host, identityFile, parityDirectory, repository, user] = PEER_FIELDS.map((field) =>
-      readField(name, values, field),
-    );
     peers[name] = {
-      host: host ?? "",
-      identityFile: identityFile ?? "",
-      parityDirectory: parityDirectory ?? "",
-      repository: repository ?? "",
-      user: user ?? "",
+      host: readField(name, values, "host"),
+      identityFile: readField(name, values, "identityFile"),
+      parityDirectory: readField(name, values, "parityDirectory"),
+      repository: readField(name, values, "repository"),
+      user: readField(name, values, "user"),
     };
   }
   return peers;

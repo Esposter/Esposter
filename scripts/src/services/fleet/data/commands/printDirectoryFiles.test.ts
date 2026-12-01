@@ -1,14 +1,15 @@
 import type { MockInstance } from "vitest";
 
 import { printDirectoryFiles } from "#src/services/fleet/data/commands/printDirectoryFiles";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(printDirectoryFiles, () => {
-  const EXTRACTED = "extracted/login";
-  const OUTSIDE = "../outside";
+  const EXTRACTED = TEST_FILENAME;
+  const OUTSIDE = `../${TEST_FILENAME}`;
 
   let info: MockInstance<typeof console.info>;
   let parityDirectory: string;
@@ -21,7 +22,7 @@ describe(printDirectoryFiles, () => {
     rootDirectory = mkdtempSync(join(tmpdir(), "print-directory-files-"));
     parityDirectory = join(rootDirectory, "parity");
     mkdirSync(join(parityDirectory, EXTRACTED), { recursive: true });
-    mkdirSync(join(rootDirectory, "outside"));
+    mkdirSync(join(rootDirectory, TEST_FILENAME));
     info = vi.spyOn(console, "info").mockReturnValue(undefined);
   });
 
@@ -34,7 +35,7 @@ describe(printDirectoryFiles, () => {
     expect.hasAssertions();
 
     await expect(printDirectoryFiles(parityDirectory, [EXTRACTED, OUTSIDE])).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: ../outside, is not a directory inside the parity directory]`,
+      `[InvalidOperationError: Invalid operation: Read, name: ../a, is not a directory inside the parity directory]`,
     );
     expect(printed()).toStrictEqual([]);
   });

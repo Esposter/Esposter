@@ -1,14 +1,15 @@
 import { getDirectoryDigest } from "#src/services/fleet/data/getDirectoryDigest";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test } from "vitest";
 
 describe(getDirectoryDigest, () => {
-  const FILE = { mtime: 1, name: "a.png", size: 2 };
+  const FILE = { mtime: 1, name: TEST_FILENAME, size: 2 };
   const CHILD = { digest: "b", name: "sub" };
 
   test("does not depend on the order the files and directories are listed in", () => {
     expect.hasAssertions();
 
-    const other = { mtime: 1, name: "b.png", size: 2 };
+    const other = { mtime: 1, name: `${TEST_FILENAME}2`, size: 2 };
 
     expect(getDirectoryDigest([FILE, other], [CHILD])).toBe(getDirectoryDigest([other, FILE], [CHILD]));
   });
