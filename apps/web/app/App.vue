@@ -38,10 +38,6 @@ const dockInsetClass = computed(() => {
         <AppCommandPalette />
         <AppShortcutsDialog />
         <!-- The host carries the call's engine, so it loads once the page is idle rather than with the entry -->
-        <!-- @TODO: https://github.com/ubugeeei-prod/vize/issues/14187 — drop the directive below once the content
-             mapper's declaration keeps the hydration strategies Nuxt's `LazyComponent` intersects in; it fails the
-             typecheck once it suppresses nothing -->
-        <!-- @vue-expect-error -->
         <LazyMessageContentCallPictureInPictureHost v-if="session" hydrate-on-idle />
         <MessageModelUserSettingsDialog v-if="session" />
       </div>

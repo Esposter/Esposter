@@ -157,8 +157,8 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     { files: ["packages/genshin-world/**/*.test.ts"], rules: { "oxc/approx-constant": "off" } },
     // Three's node classes are declared on a base whose instance is an intersection, which the rule does not read as
     // A subclass, so each site carried its own directive. The defect is one upstream one, so the rule is off for the
-    // Trees that build on three instead, and the entry goes with the defect, which upstream closed as not planned
-    // @TODO: https://github.com/typescript-eslint/typescript-eslint/issues/13214
+    // Trees that build on three instead. Upstream closed it as not planned, so the entry stays:
+    // https://github.com/typescript-eslint/typescript-eslint/issues/13214
     {
       files: [
         "apps/web/app/composables/visual/useFluidSimulator.ts",

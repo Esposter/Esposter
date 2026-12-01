@@ -31,7 +31,7 @@ The stock rule asks every `postMessage` call for a target origin. A worker's mes
 
 ### The graphics library's assignment defect
 
-A dozen-odd directives cite one upstream typing defect (typescript-eslint issue 13214) in how three.js's node classes are assigned. The first task re-tests the defect against the current type-aware backend. If it is fixed, every directive is deleted. If it stands, one scoped entry for the trees that build on that library replaces the directives, carrying an `@TODO` with the upstream issue and the cost named: the rule is off for non-graphics code in those packages too. A scoped override is chosen over per-site directives only when the cause is one defect, since it makes the expiry one deletion.
+A dozen-odd directives cite one upstream typing defect (typescript-eslint issue 13214) in how three.js's node classes are assigned. The first task re-tests the defect against the current type-aware backend. If it is fixed, every directive is deleted. If it stands, one scoped entry for the trees that build on that library replaces the directives, citing the upstream issue in a plain comment (upstream closed it as not planned, so no `@TODO`) and with the cost named: the rule is off for non-graphics code in those packages too. A scoped override is chosen over per-site directives only when the cause is one defect, since it makes the expiry one deletion.
 
 ### The long tail
 
