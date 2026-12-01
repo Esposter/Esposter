@@ -1,6 +1,7 @@
 import type { DumpedMainQuest } from "#src/models/genshinText/DumpedMainQuest";
 
 import { toShrineKeySources } from "#src/services/genshinAssets/puzzles/toShrineKeySources";
+import { GameDataset } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 const createQuest = (id: number, rewardIdList?: number[]): DumpedMainQuest => ({
@@ -43,7 +44,7 @@ describe(toShrineKeySources, () => {
     expect(
       toShrineKeySources({ englishTextMap, materials, quests: [createQuest(9201, [9101])], rewards }).objects,
     ).toStrictEqual({
-      "shrineKeySources/mondstadt": [
+      [`${GameDataset.ShrineKeySources}/mondstadt`]: [
         { id: "quest-9201-9001", keyItemId: 9001, keyRegion: "mondstadt", questId: 9201, rewardId: 9101 },
       ],
     });
@@ -73,6 +74,6 @@ describe(toShrineKeySources, () => {
     });
 
     expect({ notes: notes.length, objects }).toStrictEqual({ notes: 1, objects: {} });
-    expect(notes[0]).toContain("Testland");
+    expect(notes[0]).toBe("quest 9202 gives a Testland Shrine of Depths key, a region the map does not know; left out");
   });
 });

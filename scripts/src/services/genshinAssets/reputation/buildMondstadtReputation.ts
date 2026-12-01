@@ -11,10 +11,9 @@ import {
   MONDSTADT_BOUNTY_TARGET_NAMES,
 } from "#src/services/genshinAssets/reputation/constants";
 import { readMonsterNames } from "#src/services/genshinAssets/reputation/readMonsterNames";
+import { readReputationReward } from "#src/services/genshinAssets/reputation/readReputationReward";
 import { toBountyTargetIds } from "#src/services/genshinAssets/reputation/toBountyTargetIds";
 import { toReputationQuests } from "#src/services/genshinAssets/reputation/toReputationQuests";
-import { toReputationReward } from "#src/services/genshinAssets/reputation/toReputationReward";
-import { readReward } from "#src/services/genshinAssets/rewards/readReward";
 import { readRewardMap } from "#src/services/genshinAssets/rewards/readRewardMap";
 import { MONDSTADT_CITY_ID } from "#src/services/genshinAssets/statues/constants";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
@@ -42,7 +41,7 @@ export const buildMondstadtReputation = (): Record<string, unknown> => {
     level: levelRow.level,
     nextLevelExp: levelRow.nextLevelExp,
     requestGroupId: levelRow.requestGroupId,
-    reward: toReputationReward(readReward(rewardMap, levelRow.rewardId, `level ${levelRow.level}`), city.virtualItemId),
+    reward: readReputationReward(rewardMap, levelRow.rewardId, `level ${levelRow.level}`, city.virtualItemId),
   }));
   const quests = toReputationQuests(
     readExcelTable<ExcelReputationQuestRow>("ReputationQuestExcelConfigData").filter(
@@ -58,8 +57,10 @@ export const buildMondstadtReputation = (): Record<string, unknown> => {
       groupId: requestRow.groupId,
       questId: requestRow.questId,
       requestId: requestRow.requestId,
-      reward: toReputationReward(
-        readReward(rewardMap, requestRow.rewardId, `request ${requestRow.requestId}`),
+      reward: readReputationReward(
+        rewardMap,
+        requestRow.rewardId,
+        `request ${requestRow.requestId}`,
         city.virtualItemId,
       ),
       weight: requestRow.weight,
@@ -71,10 +72,7 @@ export const buildMondstadtReputation = (): Record<string, unknown> => {
       difficulty: bountyRow.difficulty ?? DEFAULT_HUNTING_DIFFICULTY,
       id: bountyRow.id,
       regionId: bountyRow.regionId,
-      reward: toReputationReward(
-        readReward(rewardMap, bountyRow.finishRewardId, `bounty ${bountyRow.id}`),
-        city.virtualItemId,
-      ),
+      reward: readReputationReward(rewardMap, bountyRow.finishRewardId, `bounty ${bountyRow.id}`, city.virtualItemId),
     }));
   // Each difficulty's possible targets, the wiki's names resolved to monsters, and the hunting regions the bounties
   // Name, kept only where the dump places one, since a region it leaves unplaced spawns no target
@@ -94,8 +92,10 @@ export const buildMondstadtReputation = (): Record<string, unknown> => {
     .map((exploreRow) => ({
       exploreId: exploreRow.exploreId,
       exploreProgress: exploreRow.exploreProgress,
-      reward: toReputationReward(
-        readReward(rewardMap, exploreRow.rewardId, `exploration ${exploreRow.exploreId}`),
+      reward: readReputationReward(
+        rewardMap,
+        exploreRow.rewardId,
+        `exploration ${exploreRow.exploreId}`,
         city.virtualItemId,
       ),
     }));

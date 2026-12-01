@@ -2,6 +2,7 @@ import type { PropKind } from "#src/models/genshinAssets/props/PropKind";
 
 import { PropShape } from "#src/models/genshinAssets/props/PropShape";
 import { buildPropRecord } from "#src/services/genshinAssets/props/buildPropRecord";
+import { GameDataset } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 describe(buildPropRecord, () => {
@@ -11,7 +12,7 @@ describe(buildPropRecord, () => {
     expect.hasAssertions();
 
     expect(buildPropRecord(kind, { boxes: [[0, 0, 0, 1, 1, 1]], shape: PropShape.Hull }).objects).toStrictEqual({
-      "props/a": { boxes: [[0, 0, 0, 1, 1, 1]], shape: PropShape.Hull },
+      [`${GameDataset.Props}/a`]: { boxes: [[0, 0, 0, 1, 1, 1]], shape: PropShape.Hull },
     });
   });
 
