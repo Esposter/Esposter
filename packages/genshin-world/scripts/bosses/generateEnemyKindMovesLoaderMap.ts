@@ -1,7 +1,6 @@
-import formatterConfiguration from "@esposter/configuration/oxfmt";
-import { globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { writeGeneratedModule } from "#scripts/shared/writeGeneratedModule";
+import { globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { format } from "oxfmt";
 
 const BOSS_MODULE_DIRECTORY = "services/bosses";
 const GENERATED_DIRECTORY = join("src", "generated", "enemyKindMovesLoaderMap");
@@ -52,10 +51,5 @@ export const generateEnemyKindMovesLoaderMap = async (packageDirectory: string):
     "};",
     "",
   ].join("\n");
-  const { code } = await format(MAP_FILE_NAME, text, formatterConfiguration);
-  // The folder is the generator's alone, so it is cleared first, as the kit map's is
-  const generatedDirectory = join(packageDirectory, GENERATED_DIRECTORY);
-  rmSync(generatedDirectory, { force: true, recursive: true });
-  mkdirSync(generatedDirectory, { recursive: true });
-  writeFileSync(join(generatedDirectory, MAP_FILE_NAME), code);
+  await writeGeneratedModule(packageDirectory, GENERATED_DIRECTORY, MAP_FILE_NAME, text);
 };

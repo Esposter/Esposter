@@ -1716,7 +1716,7 @@ useWorldSaveSync({
       :inventory
       :is-in-realm="false"
       :item-rooms
-      :material-data-map="materialDataMap"
+      :material-data-map
       :names="nameText"
       :now="forgeNow"
       :party-character-ids="deployedCharacterIds"
