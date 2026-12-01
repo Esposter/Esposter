@@ -13,7 +13,6 @@ const weeklyBossLevelSchema = z.object({
   enemyLevel: z.int().positive(),
   recommendedRank: z.int().positive(),
 }) satisfies z.ZodType<WeeklyBossLevel>;
-
 // A weekly boss's trounce domain, its levels lowest dungeon first
 export interface WeeklyBossDomain {
   levels: WeeklyBossLevel[];
@@ -22,6 +21,5 @@ export interface WeeklyBossDomain {
 const weeklyBossDomainSchema = z.object({
   levels: z.array(weeklyBossLevelSchema),
 }) satisfies z.ZodType<WeeklyBossDomain>;
-
 // The weekly bosses' trounce domains by their entrance's entry id, as the domains dataset publishes them
 export const weeklyBossDomainsSchema = z.record(z.string(), weeklyBossDomainSchema);

@@ -9,7 +9,6 @@ export interface DomainChallengeLevel {
   // The defeats the level asks for within its time limit
   defeatTarget: number;
   timeLimitSeconds: number;
-  // Each wave's enemy groups, the wave held as its groups' members
   waves: DomainChallengeEnemy[][];
 }
 
