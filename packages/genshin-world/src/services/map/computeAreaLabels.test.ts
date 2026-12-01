@@ -1,8 +1,6 @@
-import type { StatueLandmark } from "#src/models/world/StatueLandmark";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeAreaLabels } from "#src/services/map/computeAreaLabels";
+import { GALESONG_HILL_STATUE } from "#src/services/map/constants.test";
 import { readCatalogue } from "#src/services/world/readCatalogue";
 import { describe, expect, test } from "vitest";
 
@@ -18,16 +16,7 @@ describe(computeAreaLabels, () => {
   test("names the area its unlocked landmark stands in, and no other", () => {
     expect.hasAssertions();
 
-    const landmark: StatueLandmark = {
-      areaId: "galesong-hill",
-      heightOffset: 0,
-      id: "",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 0, z: 0 },
-      rotation: 0,
-    };
-
-    expect(computeAreaLabels(catalogue, [landmark]).map(({ id }) => id)).toStrictEqual(["galesong-hill"]);
+    expect(computeAreaLabels(catalogue, [GALESONG_HILL_STATUE]).map(({ id }) => id)).toStrictEqual(["galesong-hill"]);
   });
 
   test("the map lists Snezhnaya's areas by the game's names", () => {
@@ -39,14 +28,7 @@ describe(computeAreaLabels, () => {
       "flamefeather-valley",
       "volkodlak-tundra",
       "white-birch-snowgrave",
-    ].map((areaId): StatueLandmark => ({
-      areaId,
-      heightOffset: 0,
-      id: "",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 0, z: 0 },
-      rotation: 0,
-    }));
+    ].map((areaId) => ({ ...GALESONG_HILL_STATUE, areaId }));
 
     expect(computeAreaLabels(catalogue, landmarks).map(({ name }) => name)).toStrictEqual([
       "Everfrozen Earth",

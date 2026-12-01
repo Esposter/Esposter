@@ -3,18 +3,18 @@ import { createStatue } from "#src/services/shared/createStatue.test";
 import { describe, expect, test } from "vitest";
 
 describe(findPointedLandmark, () => {
-  test("a locked waypoint 29 metres away is pointed to", () => {
+  test("a locked statue 29 metres away is pointed to", () => {
     expect.hasAssertions();
 
-    const statue = createStatue("near", 29);
+    const statue = createStatue("", 29);
 
     expect(findPointedLandmark([statue], { x: 0, z: 0 }, undefined)).toStrictEqual(statue);
   });
 
-  test("a locked waypoint 31 metres away is not pointed to", () => {
+  test("a locked statue 31 metres away is not pointed to", () => {
     expect.hasAssertions();
 
-    expect(findPointedLandmark([createStatue("far", 31)], { x: 0, z: 0 }, undefined)).toBeUndefined();
+    expect(findPointedLandmark([createStatue("", 31)], { x: 0, z: 0 }, undefined)).toBeUndefined();
   });
 
   test("the pointer holds until the player passes 40 metres", () => {

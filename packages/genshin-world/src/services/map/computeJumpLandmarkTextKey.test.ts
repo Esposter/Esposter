@@ -15,7 +15,7 @@ describe(computeJumpLandmarkTextKey, () => {
     expect.hasAssertions();
 
     const entrance: DomainEntranceLandmark = {
-      areaId: "windrise",
+      areaId: "",
       arrival,
       domainKind: DomainKind.Trounce,
       entryId: 1006,
@@ -34,7 +34,7 @@ describe(computeJumpLandmarkTextKey, () => {
     expect.hasAssertions();
 
     const waypoint: WaypointLandmark = {
-      areaId: "windrise",
+      areaId: "",
       arrival,
       heightOffset: 0,
       id: "",
@@ -50,7 +50,7 @@ describe(computeJumpLandmarkTextKey, () => {
     expect.hasAssertions();
 
     const statue: StatueLandmark = {
-      areaId: "windrise",
+      areaId: "",
       heightOffset: 0,
       id: "",
       kind: LandmarkKind.StatueOfTheSeven,

@@ -1,7 +1,5 @@
-import type { StatueLandmark } from "#src/models/world/StatueLandmark";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { GALESONG_HILL_STATUE } from "#src/services/map/constants.test";
 import { findLandmarkArea } from "#src/services/map/findLandmarkArea";
 import { readCatalogue } from "#src/services/world/readCatalogue";
 import { describe, expect, test } from "vitest";
@@ -12,29 +10,13 @@ describe(findLandmarkArea, () => {
   test("names the area a chosen landmark stands in, as its teleport panel does", () => {
     expect.hasAssertions();
 
-    const statue: StatueLandmark = {
-      areaId: "galesong-hill",
-      heightOffset: 0,
-      id: "",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 0, z: 0 },
-      rotation: 0,
-    };
-
-    expect(findLandmarkArea(catalogue, statue)?.name).toBe("Galesong Hill");
+    expect(findLandmarkArea(catalogue, GALESONG_HILL_STATUE)?.name).toBe("Galesong Hill");
   });
 
   test("names no area for a landmark whose area the catalogue lacks", () => {
     expect.hasAssertions();
 
-    const statue: StatueLandmark = {
-      areaId: "no-such-area",
-      heightOffset: 0,
-      id: "",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 0, z: 0 },
-      rotation: 0,
-    };
+    const statue = { ...GALESONG_HILL_STATUE, areaId: "no-such-area" };
 
     expect(findLandmarkArea(catalogue, statue)).toBeUndefined();
   });

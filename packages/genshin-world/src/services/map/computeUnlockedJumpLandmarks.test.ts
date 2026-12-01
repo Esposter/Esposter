@@ -10,7 +10,7 @@ import { describe, expect, test } from "vitest";
 describe(computeUnlockedJumpLandmarks, () => {
   const ARRIVAL = { heightOffset: 0, position: { x: 1, z: 2 }, rotation: 0 };
   const domainEntrance: Landmark = {
-    areaId: "area-1",
+    areaId: "",
     arrival: ARRIVAL,
     domainKind: DomainKind.Blessing,
     entryId: 1,
