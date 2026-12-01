@@ -64,8 +64,12 @@ export const nitro: NonNullable<NuxtConfig["nitro"]> = {
       }
     },
   },
-  // The Workers runtime has no Temporal, and server modules read it as they load, so it is installed before the entry
-  polyfills: ["temporal-polyfill/global"],
+  // The Workers runtime has no Temporal, and server modules read it as they load, so it is installed before the entry.
+  // Vue's feature flags are defined before it loads too, which the dev server's external copy of Vue is not given
+  polyfills: [
+    "temporal-polyfill/global",
+    createRequire(import.meta.url).resolve("../server/polyfills/vueFeatureFlags.ts"),
+  ],
   preset: "cloudflare_module",
   // A package polyfill is served from its own install under `/polyfills/`, so its version is the lockfile's
   publicAssets: [

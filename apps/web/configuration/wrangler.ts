@@ -44,6 +44,9 @@ export const getEnvironmentWrangler = (environment: CloudflareEnvironment) => {
         ),
       },
     ],
+    // @TODO: no upstream issue — nitrojs/nitro: the dev runner drops a binding whose `script_name` is another Worker
+    // And exposes no `cloudflare.miniflareOptions` to pass them through, so `env.CALL`, `ROOM`, `TOPIC` and `USER` are
+    // Absent under `pnpm dev` and the runner warns. Related, not the same: https://github.com/nitrojs/nitro/issues/4621
     durable_objects: {
       bindings: [
         { class_name: "CallObject", name: "CALL", script_name: realtimeWorkerName },
