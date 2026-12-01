@@ -6,7 +6,7 @@
 - [ ] 1.2 Land the [rule fixes](../architecture-lint-redesign-rule-fixes/tasks.md). Verify: the census lists no directive whose reason says the rule misreads the code, and every task of that change is ticked.
 - [ ] 1.3 Land the [loop dependency rule](../architecture-lint-redesign-loop-dependency/tasks.md). Verify: the census lists no loop directive whose shape the rule recognises, and every task of that change is ticked.
 - [ ] 1.4 Land the [configuration trim](../architecture-lint-redesign-config-trim/tasks.md). Verify: the census probe lists no dead `off` entry, and every task of that change is ticked.
-- [ ] 1.5 Land the [directive policy](../architecture-lint-redesign-directive-policy/tasks.md). Verify: the root lint passes with the kind check on the whole tree, and every task of that change is ticked.
+- [x] 1.5 Land the [directive policy](../archive/2026-12-01-architecture-lint-redesign-directive-policy/tasks.md). Verify: the root lint passes with the kind check on the whole tree, and every task of that change is ticked.
 
 ## 2. Closing the program
 
