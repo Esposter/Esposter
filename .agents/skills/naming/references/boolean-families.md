@@ -10,6 +10,10 @@ The prefix roster itself is in `SKILL.md`; this page separates the two families 
 `is*` is a stored boolean; `check*` is a call that returns one. That is what makes callability unambiguous —
 `checkIsManageable(...)` is always a call, `isManageable` is always a value.
 
+**`check*` names a predicate, never a function that acts.** A call that changes state and reports whether it did —
+`startKitCooldown` starting a cooldown unless one runs, `recordGcgRoundUse` recording a use unless the round has one —
+keeps its verb: a `check*` name on it would read as a question with no side effect and hide the write.
+
 **`getIs*` is not an alternative spelling of `check*`.** A boolean is a derivation, so `get*` reads as if it also
 applied, and the family grows unnoticed. It does not apply: `check*` wins for
 anything whose call returns a boolean, whatever produces it — a `getIs*`/`getHas*` declarator is a lint error
