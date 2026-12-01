@@ -10,9 +10,9 @@ const getMeasureDetails = (name: string) =>
     .map(({ detail }) => detail);
 
 describe(measureLoadStep, () => {
-  const VALUE = 1;
+  const VALUE = 0;
 
-  const MESSAGE = "failed";
+  const MESSAGE = " ";
 
   test("keeps a resolved step's result and measures it", async () => {
     expect.hasAssertions();
