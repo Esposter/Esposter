@@ -57,7 +57,13 @@ export const priceEnemyReactions = (
     )
       amplifyingMultiplier = getAmplifyingMultiplier(reactionType, element, elementalMastery, readPartyDamageBonus());
     else if (reactionType === CatalyzeReactionType.Aggravate || reactionType === CatalyzeReactionType.Spread)
-      additiveBaseDamageBonus += getCatalyzeBonus(reactionType, level, elementalMastery, readPartyDamageBonus());
+      additiveBaseDamageBonus += getCatalyzeBonus(
+        reactionType,
+        level,
+        elementalMastery,
+        context.levelCoefficientTables.characterLevelMultiplierMap,
+        readPartyDamageBonus(),
+      );
     else if (
       (reactionType === TransformativeReactionType.Overloaded ||
         reactionType === TransformativeReactionType.Superconduct ||

@@ -21,7 +21,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { burstKitDendroCores } from "#src/services/kit/burstKitDendroCores";
 import { NILOU_CHARACTER_ID } from "#src/services/kit/characters/nilouKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -75,7 +75,13 @@ describe(burstKitDendroCores, () => {
     burstKitDendroCores([createCore(TransformativeReactionType.Bloom)], createContext([near, far]));
 
     expect(getDamage(near)).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Bloom, LEVEL, 0, dendroResistance),
+      getTransformativeDamage(
+        TransformativeReactionType.Bloom,
+        LEVEL,
+        0,
+        dendroResistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+      ),
     );
     expect(far.health).toBe(STURDY_HEALTH);
   });
@@ -94,10 +100,22 @@ describe(burstKitDendroCores, () => {
     );
 
     expect(getDamage(near)).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Bloom, LEVEL, 0, dendroResistance),
+      getTransformativeDamage(
+        TransformativeReactionType.Bloom,
+        LEVEL,
+        0,
+        dendroResistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+      ),
     );
     expect(getDamage(inner)).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Bloom, LEVEL, 0, dendroResistance),
+      getTransformativeDamage(
+        TransformativeReactionType.Bloom,
+        LEVEL,
+        0,
+        dendroResistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+      ),
     );
     expect(far.health).toBe(STURDY_HEALTH);
   });
@@ -127,10 +145,23 @@ describe(burstKitDendroCores, () => {
     burstKitDendroCores([createCore(TransformativeReactionType.Bloom)], createContext([bloomEnemy], party, [nilou]));
 
     expect(getDamage(bountifulEnemy)).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Bloom, LEVEL, 0, dendroResistance, ascension4Bonus),
+      getTransformativeDamage(
+        TransformativeReactionType.Bloom,
+        LEVEL,
+        0,
+        dendroResistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+        ascension4Bonus,
+      ),
     );
     expect(getDamage(bloomEnemy)).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Bloom, LEVEL, 0, dendroResistance),
+      getTransformativeDamage(
+        TransformativeReactionType.Bloom,
+        LEVEL,
+        0,
+        dendroResistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+      ),
     );
   });
 
@@ -161,7 +192,13 @@ describe(burstKitDendroCores, () => {
     const nearest = createSturdyEnemy(enemyTables, 10);
     const beside = createSturdyEnemy(enemyTables, 11);
     const apart = createSturdyEnemy(enemyTables, 13);
-    const hyperbloomDamage = getTransformativeDamage(TransformativeReactionType.Hyperbloom, LEVEL, 0, dendroResistance);
+    const hyperbloomDamage = getTransformativeDamage(
+      TransformativeReactionType.Hyperbloom,
+      LEVEL,
+      0,
+      dendroResistance,
+      levelCoefficientTables.characterLevelMultiplierMap,
+    );
 
     burstKitDendroCores([createCore(TransformativeReactionType.Hyperbloom)], createContext([apart, beside, nearest]));
 

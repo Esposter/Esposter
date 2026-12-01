@@ -1,3 +1,4 @@
+import type { LevelCoefficientTables } from "#src/models/combat/LevelCoefficientTables";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyTables } from "#src/models/enemy/EnemyTables";
 import type { ImaginariumKitFight } from "#src/models/imaginarium/ImaginariumKitFight";
@@ -51,6 +52,7 @@ export const runImaginariumKitFight = (
   performers: readonly Combatant[],
   enemies: readonly Enemy[],
   enemyTables: EnemyTables,
+  levelCoefficientTables: LevelCoefficientTables,
   timeLimitMilliseconds: number,
 ): ImaginariumKitFight => {
   const party = createParty(performers.map(({ characterId }) => characterId));
@@ -88,6 +90,7 @@ export const runImaginariumKitFight = (
     expiredEffects: [],
     isSkillHeld: false,
     kitEffectState: { effects: [] },
+    levelCoefficientTables,
     locomotionState: LocomotionState.Idle,
     oreStrikes: [],
     outbox: [],

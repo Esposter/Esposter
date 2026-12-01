@@ -37,6 +37,7 @@ export const priceTransformativeReaction = (
       resistance,
       partyBonus.damageBonus,
       partyBonus.additiveBaseDamageBonus,
+      context.levelCoefficientTables.characterLevelMultiplierMap,
     )
   );
 };

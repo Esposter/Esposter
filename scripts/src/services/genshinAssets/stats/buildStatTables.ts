@@ -1,5 +1,6 @@
 import type { ExcelAvatarLevelRow } from "#src/models/genshinAssets/stats/ExcelAvatarLevelRow";
 import type { ExcelCurveRow } from "#src/models/genshinAssets/stats/ExcelCurveRow";
+import type { ExcelElementCoeffRow } from "#src/models/genshinAssets/stats/ExcelElementCoeffRow";
 import type { ExcelForgeUpdateRow } from "#src/models/genshinAssets/stats/ExcelForgeUpdateRow";
 import type { ExcelMaterialRow } from "#src/models/genshinAssets/stats/ExcelMaterialRow";
 import type { ExcelProudSkillRow } from "#src/models/genshinAssets/stats/ExcelProudSkillRow";
@@ -14,6 +15,7 @@ import {
   ARTIFACT_EXP_ITEM_USE,
   AVATAR_LEVEL_TABLE_NAME,
   CHARACTER_EXP_ITEM_USE,
+  ELEMENT_COEFF_TABLE_NAME,
   WEAPON_EXP_ITEM_USE,
 } from "#src/services/genshinAssets/stats/constants";
 import { getArtifactMainAffixCurves } from "#src/services/genshinAssets/stats/getArtifactMainAffixCurves";
@@ -33,6 +35,7 @@ import { toArtifactSlotMainPropDepotMap } from "#src/services/genshinAssets/stat
 import { toCharacterExpToNext } from "#src/services/genshinAssets/stats/toCharacterExpToNext";
 import { toForgeQueuePlayerLevels } from "#src/services/genshinAssets/stats/toForgeQueuePlayerLevels";
 import { toGrowCurves } from "#src/services/genshinAssets/stats/toGrowCurves";
+import { toLevelCoefficients } from "#src/services/genshinAssets/stats/toLevelCoefficients";
 import { toTalentTables } from "#src/services/genshinAssets/stats/toTalentTables";
 import { toTalentUpgradeMap } from "#src/services/genshinAssets/stats/toTalentUpgradeMap";
 import { toWeaponLevelRequiredExps } from "#src/services/genshinAssets/stats/toWeaponLevelRequiredExps";
@@ -76,6 +79,7 @@ export const buildStatTables = (): { notes: string[]; publication: HostedAssetPu
     characterTalentKits,
     forgeQueuePlayerLevels: toForgeQueuePlayerLevels(readExcelTable<ExcelForgeUpdateRow>("ForgeUpdateExcelConfigData")),
     itemRooms: getItemCategoryRoomMap(),
+    levelCoefficients: toLevelCoefficients(readExcelTable<ExcelElementCoeffRow>(ELEMENT_COEFF_TABLE_NAME)),
     masterlessLevelLifts: getMasterlessLevelLifts(),
     resin: getResinParam(),
     talentUpgrades: toTalentUpgradeMap(proudSkillRows, combatGroupIds),

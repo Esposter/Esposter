@@ -5,7 +5,6 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { Element } from "#src/models/shared/Element";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { getLunarReactionDamage } from "#src/services/combat/damage/getLunarReactionDamage";
 import { sumLunarContributions } from "#src/services/combat/damage/sumLunarContributions";
 import { checkIsEnemyStrikable } from "#src/services/enemy/checkIsEnemyStrikable";
@@ -53,7 +52,7 @@ export const strikeStellarReaction = (
     price: (level, attributeTotalMap) =>
       getLunarReactionDamage(
         coefficient,
-        takeOne(CharacterLevelMultiplierMap, level),
+        takeOne(context.levelCoefficientTables.characterLevelMultiplierMap, level),
         attributeTotalMap[Attribute.ElementalMastery],
         baseDamageBonus,
         attributeTotalMap[Attribute.StellarGlimmerReactionDamageBonus] + (bonuses?.damageBonus ?? 0),

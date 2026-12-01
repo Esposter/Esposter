@@ -104,6 +104,7 @@ export const landReactionReach = (
             resistance,
             damageBonus,
             additiveBaseDamageBonus + reactionAdditiveBaseDamageBonus,
+            context.levelCoefficientTables.characterLevelMultiplierMap,
           ) *
           amplifyingMultiplier;
     enemyStrikeResultMap.set(enemy, {

@@ -83,3 +83,7 @@ export const RESIN_PARAM_CONST_NAME = "CONST_VALUE_RESIN_PARAM";
 export const ARTIFACT_ROOM_CONST_NAME = "CONST_VALUE_RELIQUARY_ITEM_LIMIT";
 export const FURNISHING_ROOM_CONST_NAME = "CONST_VALUE_FURNITURE_ITEM_LIMIT";
 export const WEAPON_ROOM_CONST_NAME = "CONST_VALUE_WEAPON_ITEM_LIMIT";
+// The game's element coefficient table, whose rows hold each level's reaction, enemy and Crystallize shield multipliers
+export const ELEMENT_COEFF_TABLE_NAME = "ElementCoeffExcelConfigData";
+// The highest level a character or an enemy reaches, which the element coefficient table is read up to
+export const LEVEL_COEFFICIENT_MAX_LEVEL = 100;

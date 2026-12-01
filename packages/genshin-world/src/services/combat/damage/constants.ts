@@ -51,5 +51,3 @@ export const STELLAR_VORTEX_LEVEL_TWO_COEFFICIENT = 3;
 // The Base Reaction Coefficient of a Stellar Swirl's Anemo instance, the wiki's Damage page for the indirect Stellar
 // Glimmer
 export const STELLAR_SWIRL_ANEMO_COEFFICIENT = 0.75;
-// The highest level an enemy's reaction multiplier shares with the characters' table, which it parts from at the next
-export const SHARED_LEVEL_LIMIT = 57;

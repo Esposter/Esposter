@@ -6,7 +6,6 @@ import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { LUNAR_CONTRIBUTION_WEIGHTS } from "#src/services/combat/damage/constants";
 import { getLunarDamage } from "#src/services/combat/damage/getLunarDamage";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
@@ -16,7 +15,7 @@ import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeMoondriftHarmonyHits } from "#src/services/kit/strikeMoondriftHarmonyHits";
 import { takeOne } from "@esposter/shared";
@@ -50,7 +49,13 @@ describe(strikeMoondriftHarmonyHits, () => {
     expect(healthBefore).toBe(STURDY_HEALTH);
     expect(STURDY_HEALTH - enemy.health).toBeCloseTo(
       takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 0) *
-        getLunarDamage(LunarReactionType.LunarCrystallize, takeOne(CharacterLevelMultiplierMap, LEVEL), 0, 0, 0) *
+        getLunarDamage(
+          LunarReactionType.LunarCrystallize,
+          takeOne(levelCoefficientTables.characterLevelMultiplierMap, LEVEL),
+          0,
+          0,
+          0,
+        ) *
         getResistanceMultiplier(kind.elementResistances[Element.Geo]),
     );
     expect(enemy.moondriftHarmonyHits).toStrictEqual([]);

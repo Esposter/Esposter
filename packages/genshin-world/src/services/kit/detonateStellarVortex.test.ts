@@ -1,7 +1,6 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { LUNAR_CONTRIBUTION_WEIGHTS } from "#src/services/combat/damage/constants";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -11,7 +10,7 @@ import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { detonateStellarVortex } from "#src/services/kit/detonateStellarVortex";
 import { createKitSummon } from "#src/services/kit/effects/createKitSummon";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -36,7 +35,7 @@ describe(detonateStellarVortex, () => {
   };
   // The one contributor's damage at the coefficient, weighted as the first place is, against the enemy's Cryo RES
   const getExpectedDamage = (coefficient: number, enemy: ReturnType<typeof explode>) =>
-    takeOne(CharacterLevelMultiplierMap, LEVEL) *
+    takeOne(levelCoefficientTables.characterLevelMultiplierMap, LEVEL) *
     coefficient *
     takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 0) *
     getResistanceMultiplier(getEnemyResistance(kind, enemy, Element.Cryo));

@@ -3098,6 +3098,12 @@
       "scope": "stats/itemRooms",
       "sha256": "39e4b038477747419b5018595fceaceaa012921eab8e59a7610dd30f096ea9bd"
     },
+    "stats/levelCoefficients": {
+      "bytes": 11775,
+      "extension": ".json",
+      "scope": "stats/levelCoefficients",
+      "sha256": "6e7b186659ca3156c1fd200e29377ac0260ea9f0fc2f4dae1b462f002518ce07"
+    },
     "stats/masterlessLevelLifts": {
       "bytes": 78,
       "extension": ".json",

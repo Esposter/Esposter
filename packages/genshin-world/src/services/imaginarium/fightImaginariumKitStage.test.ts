@@ -15,6 +15,7 @@ import { BEIDOU_CHARACTER_ID } from "#src/services/kit/characters/beidouKit";
 import { BENNETT_CHARACTER_ID } from "#src/services/kit/characters/bennettKit";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
+import { levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { describe, expect, test } from "vitest";
 
@@ -76,6 +77,7 @@ describe(fightImaginariumKitStage, () => {
       createPerformers(),
       createStageEnemies(STAGE_LEVEL),
       enemyTables,
+      levelCoefficientTables,
       TIME_LIMIT_MILLISECONDS,
     );
 
@@ -97,6 +99,7 @@ describe(fightImaginariumKitStage, () => {
         createPerformers(),
         createStageEnemies(STAGE_LEVEL),
         enemyTables,
+        levelCoefficientTables,
         TIME_LIMIT_MILLISECONDS,
       ),
     ).toStrictEqual({ isFought: false, principalCast });
@@ -110,6 +113,7 @@ describe(fightImaginariumKitStage, () => {
       createPerformers(),
       createStageEnemies(FAR_ABOVE_LEVEL),
       enemyTables,
+      levelCoefficientTables,
       SHORT_TIME_LIMIT_MILLISECONDS,
     );
 
@@ -128,6 +132,7 @@ describe(fightImaginariumKitStage, () => {
       createPerformers(),
       createStageEnemies(RECAST_LEVEL),
       enemyTables,
+      levelCoefficientTables,
       RECAST_TIME_LIMIT_MILLISECONDS,
     );
 

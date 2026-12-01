@@ -4,7 +4,6 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { getLunarDamage } from "#src/services/combat/damage/getLunarDamage";
 import { LunarReactionElementMap } from "#src/services/combat/damage/LunarReactionElementMap";
 import { sumLunarContributions } from "#src/services/combat/damage/sumLunarContributions";
@@ -39,7 +38,7 @@ export const strikeLunarReaction = (
     price: (level, attributeTotalMap, partyDamageBonus) =>
       getLunarDamage(
         lunarReactionType,
-        takeOne(CharacterLevelMultiplierMap, level),
+        takeOne(context.levelCoefficientTables.characterLevelMultiplierMap, level),
         attributeTotalMap[Attribute.ElementalMastery],
         moonsign.baseDamageBonusMap[lunarReactionType] ?? 0,
         moonsign.reactionBonus + partyDamageBonus,

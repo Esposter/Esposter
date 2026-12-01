@@ -1,3 +1,4 @@
+import type { LevelCoefficientTables } from "#src/models/combat/LevelCoefficientTables";
 import type { WorldEffect } from "#src/models/effects/WorldEffect";
 import type { DroppedItem } from "#src/models/enemy/DroppedItem";
 import type { Enemy } from "#src/models/enemy/Enemy";
@@ -33,6 +34,8 @@ export interface KitContext {
   // On a hit it takes
   isSkillHeld: boolean;
   kitEffectState: KitEffectState;
+  // The level coefficients the reactions, shields and catalyzes scale by, read from the game data as the world opens
+  levelCoefficientTables: LevelCoefficientTables;
   // The active character's locomotion state as the step's input gives it, which a kit reads to tell a dash or a jump
   // From standing
   locomotionState: LocomotionState;

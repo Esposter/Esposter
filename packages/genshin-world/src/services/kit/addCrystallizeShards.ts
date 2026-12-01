@@ -31,6 +31,7 @@ export const addCrystallizeShards = (
   combatant: Combatant,
   reactions: readonly Reaction[],
   random: () => number,
+  crystallizeShieldHealthMap: Readonly<Record<number, number>>,
 ): void => {
   for (const { element, reactionType } of reactions) {
     if (reactionType !== ReactionType.Crystallize || element === undefined) continue;
@@ -40,6 +41,7 @@ export const addCrystallizeShards = (
       health: getCrystallizeShieldHealth(
         combatant.level,
         combatant.attributes.attributeTotalMap[Attribute.ElementalMastery],
+        crystallizeShieldHealthMap,
       ),
       kind: KitEffectKind.CrystallizeShard,
       position: getEnemyDropPoint(position, random),

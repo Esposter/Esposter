@@ -2,6 +2,7 @@ import type { StatTables } from "#src/models/character/StatTables";
 
 import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { parseStatTables } from "#src/services/character/parseStatTables";
+import { readLevelCoefficientTables } from "#src/services/combat/readLevelCoefficientTables";
 import { readGameData } from "#src/services/data/readGameData";
 import { z } from "zod";
 
@@ -17,6 +18,7 @@ export const readStatTables = async (gameDataBaseUrl: string): Promise<StatTable
     characterGrowCurves,
     characters,
     forgeQueuePlayerLevels,
+    levelCoefficientTables,
     masterlessLevelLifts,
     weaponEnhancementOres,
     weaponGrowCurves,
@@ -31,6 +33,7 @@ export const readStatTables = async (gameDataBaseUrl: string): Promise<StatTable
     readGameData(gameDataBaseUrl, GameDataKeys.stats.characterGrowCurves, z.unknown()),
     readGameData(gameDataBaseUrl, GameDataKeys.stats.characters, z.unknown()),
     readGameData(gameDataBaseUrl, GameDataKeys.stats.forgeQueuePlayerLevels, z.unknown()),
+    readLevelCoefficientTables(gameDataBaseUrl),
     readGameData(gameDataBaseUrl, GameDataKeys.stats.masterlessLevelLifts, z.unknown()),
     readGameData(gameDataBaseUrl, GameDataKeys.stats.weaponEnhancementOres, z.unknown()),
     readGameData(gameDataBaseUrl, GameDataKeys.stats.weaponGrowCurves, z.unknown()),
@@ -46,6 +49,7 @@ export const readStatTables = async (gameDataBaseUrl: string): Promise<StatTable
     characterGrowCurves,
     characters,
     forgeQueuePlayerLevels,
+    levelCoefficientTables,
     masterlessLevelLifts,
     weaponEnhancementOres,
     weaponGrowCurves,

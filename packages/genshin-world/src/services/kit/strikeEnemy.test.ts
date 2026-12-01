@@ -34,7 +34,7 @@ import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { RADIANCE_STELLAR_CONDUCT_STATUS_ID } from "#src/services/kit/constants";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeEnemy } from "#src/services/kit/strikeEnemy";
@@ -502,7 +502,13 @@ describe(strikeEnemy, () => {
       stat: ATTACK,
       talentMultiplier: kitHit.talentMultiplier,
     });
-    const shatterDamage = getTransformativeDamage(ReactionType.Shattered, LEVEL, 0, kind.physicalResistance);
+    const shatterDamage = getTransformativeDamage(
+      ReactionType.Shattered,
+      LEVEL,
+      0,
+      kind.physicalResistance,
+      levelCoefficientTables.characterLevelMultiplierMap,
+    );
 
     const combatant = { ...createCombatant(), weaponType: WeaponType.Sword };
     strikeEnemyWith(enemy, kitHit, combatant);
@@ -987,8 +993,15 @@ describe(strikeEnemy, () => {
       LEVEL,
       0,
       kind.elementResistances[Element.Pyro],
+      levelCoefficientTables.characterLevelMultiplierMap,
     );
-    const shatterDamage = getTransformativeDamage(ReactionType.Shattered, LEVEL, 0, kind.physicalResistance);
+    const shatterDamage = getTransformativeDamage(
+      ReactionType.Shattered,
+      LEVEL,
+      0,
+      kind.physicalResistance,
+      levelCoefficientTables.characterLevelMultiplierMap,
+    );
 
     const combatant = createCombatant(Element.Electro);
     strikeEnemyWith(enemy, kitHit, combatant);
@@ -1018,6 +1031,7 @@ describe(strikeEnemy, () => {
       LEVEL,
       0,
       kind.elementResistances[Element.Pyro],
+      levelCoefficientTables.characterLevelMultiplierMap,
     );
 
     strikeEnemyWith(enemy, skillHit, combatant);

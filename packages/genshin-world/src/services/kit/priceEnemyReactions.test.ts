@@ -17,7 +17,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { priceEnemyReactions } from "#src/services/kit/priceEnemyReactions";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
@@ -53,7 +53,14 @@ describe(priceEnemyReactions, () => {
     const { transformativeDamage } = priceEnemyReactions(kind, enemy, [swirl], creator, Element.Pyro, context);
 
     expect(transformativeDamage).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Swirl, LEVEL, 0, kind.elementResistances[Element.Pyro], 0.6),
+      getTransformativeDamage(
+        TransformativeReactionType.Swirl,
+        LEVEL,
+        0,
+        kind.elementResistances[Element.Pyro],
+        levelCoefficientTables.characterLevelMultiplierMap,
+        0.6,
+      ),
     );
   });
 
@@ -100,10 +107,23 @@ describe(priceEnemyReactions, () => {
     );
 
     expect(hydroSwirlDamage).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Swirl, LEVEL, 0, kind.elementResistances[Element.Hydro], 0.6),
+      getTransformativeDamage(
+        TransformativeReactionType.Swirl,
+        LEVEL,
+        0,
+        kind.elementResistances[Element.Hydro],
+        levelCoefficientTables.characterLevelMultiplierMap,
+        0.6,
+      ),
     );
     expect(pyroSwirlDamage).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Swirl, LEVEL, 0, kind.elementResistances[Element.Pyro]),
+      getTransformativeDamage(
+        TransformativeReactionType.Swirl,
+        LEVEL,
+        0,
+        kind.elementResistances[Element.Pyro],
+        levelCoefficientTables.characterLevelMultiplierMap,
+      ),
     );
   });
 
@@ -136,9 +156,24 @@ describe(priceEnemyReactions, () => {
     );
 
     expect(markedDamage).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Swirl, LEVEL, 0, resistance, 0.6),
+      getTransformativeDamage(
+        TransformativeReactionType.Swirl,
+        LEVEL,
+        0,
+        resistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+        0.6,
+      ),
     );
-    expect(unmarkedDamage).toBeCloseTo(getTransformativeDamage(TransformativeReactionType.Swirl, LEVEL, 0, resistance));
+    expect(unmarkedDamage).toBeCloseTo(
+      getTransformativeDamage(
+        TransformativeReactionType.Swirl,
+        LEVEL,
+        0,
+        resistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+      ),
+    );
   });
 
   test("a transformative reaction its strike triggers takes its creator's party reaction flat base before the enemy's RES", () => {
@@ -155,7 +190,13 @@ describe(priceEnemyReactions, () => {
     const { transformativeDamage } = priceEnemyReactions(kind, enemy, [swirl], creator, Element.Pyro, context);
 
     expect(transformativeDamage).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Swirl, LEVEL, 0, resistance) +
+      getTransformativeDamage(
+        TransformativeReactionType.Swirl,
+        LEVEL,
+        0,
+        resistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+      ) +
         100 * getResistanceMultiplier(resistance),
     );
   });
@@ -171,7 +212,13 @@ describe(priceEnemyReactions, () => {
       "an Aggravate",
       { element: Element.Electro, reactionType: CatalyzeReactionType.Aggravate },
       "additiveBaseDamageBonus",
-      getCatalyzeBonus(CatalyzeReactionType.Aggravate, LEVEL, ELEMENTAL_MASTERY, PARTY_DAMAGE_BONUS),
+      getCatalyzeBonus(
+        CatalyzeReactionType.Aggravate,
+        LEVEL,
+        ELEMENTAL_MASTERY,
+        levelCoefficientTables.characterLevelMultiplierMap,
+        PARTY_DAMAGE_BONUS,
+      ),
     ],
   ] as const)(
     "%s its strike triggers takes its creator's party reaction DMG Bonus inside its Elemental Mastery term",

@@ -1,3 +1,4 @@
+import type { LevelCoefficientTables } from "#src/models/combat/LevelCoefficientTables";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { EnemyTables } from "#src/models/enemy/EnemyTables";
 import type { ImaginariumMember } from "#src/models/imaginarium/ImaginariumMember";
@@ -16,6 +17,7 @@ export const fightImaginariumKitStage = (
   performers: readonly Combatant[],
   enemies: readonly Enemy[],
   enemyTables: EnemyTables,
+  levelCoefficientTables: LevelCoefficientTables,
   timeLimitMilliseconds: number,
 ): ImaginariumStageFight => {
   if (!checkIsImaginariumStageReady(principalCast)) return { isFought: false, principalCast };
@@ -23,6 +25,7 @@ export const fightImaginariumKitStage = (
     performers,
     enemies,
     enemyTables,
+    levelCoefficientTables,
     timeLimitMilliseconds,
   );
   return fightImaginariumStage(

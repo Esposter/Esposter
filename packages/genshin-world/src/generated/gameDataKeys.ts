@@ -579,6 +579,7 @@ export const GameDataKeys = {
     characterTalentKits: "stats/characterTalentKits",
     forgeQueuePlayerLevels: "stats/forgeQueuePlayerLevels",
     itemRooms: "stats/itemRooms",
+    levelCoefficients: "stats/levelCoefficients",
     masterlessLevelLifts: "stats/masterlessLevelLifts",
     resin: "stats/resin",
     talentUpgrades: "stats/talentUpgrades",

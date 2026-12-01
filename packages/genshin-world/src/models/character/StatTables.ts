@@ -3,6 +3,7 @@ import type { ArtifactRarityData } from "#src/models/artifact/ArtifactRarityData
 import type { ArtifactSetData } from "#src/models/artifact/ArtifactSetData";
 import type { CharacterData } from "#src/models/character/CharacterData";
 import type { MasterlessLevelLift } from "#src/models/character/MasterlessLevelLift";
+import type { LevelCoefficientTables } from "#src/models/combat/LevelCoefficientTables";
 import type { ExpMaterial } from "#src/models/inventory/ExpMaterial";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
 
@@ -24,6 +25,8 @@ export interface StatTables {
   characterGrowCurveMap: ReadonlyMap<string, readonly number[]>;
   // The Adventure Rank each queue at the blacksmith opens at, the first queue's at rank one
   forgeQueuePlayerLevels: readonly number[];
+  // The level coefficients the combat's reactions, shields and catalyzes scale by, each table keyed by level
+  levelCoefficientTables: LevelCoefficientTables;
   // The lifts past a level cap with Masterless Stella Fortuna, each by the level it lifts from
   masterlessLevelLiftMap: ReadonlyMap<number, MasterlessLevelLift>;
   weaponDataMap: ReadonlyMap<number, WeaponData>;

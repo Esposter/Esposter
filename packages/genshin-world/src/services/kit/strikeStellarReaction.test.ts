@@ -6,7 +6,6 @@ import { StellarReactionType } from "#src/models/combat/StellarReactionType";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { Element } from "#src/models/shared/Element";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { LUNAR_CONTRIBUTION_WEIGHTS, STELLAR_SWIRL_ANEMO_COEFFICIENT } from "#src/services/combat/damage/constants";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -15,7 +14,7 @@ import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeStellarReaction } from "#src/services/kit/strikeStellarReaction";
@@ -81,7 +80,7 @@ describe(strikeStellarReaction, () => {
 
     // The one contributor's level multiplier at the coefficient, weighted as the first place is, against the Anemo RES
     expect(enemy.maxHealth - enemy.health).toBeCloseTo(
-      takeOne(CharacterLevelMultiplierMap, LEVEL) *
+      takeOne(levelCoefficientTables.characterLevelMultiplierMap, LEVEL) *
         0.75 *
         takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 0) *
         getResistanceMultiplier(getEnemyResistance(kind, enemy, Element.Anemo)),
@@ -113,7 +112,7 @@ describe(strikeStellarReaction, () => {
     // The buffed share, with its reaction bonus of sixteen per cent added to the Elemental Mastery's bonus, which is
     // Nil at zero
     expect(enemy.maxHealth - enemy.health).toBeCloseTo(
-      takeOne(CharacterLevelMultiplierMap, LEVEL) *
+      takeOne(levelCoefficientTables.characterLevelMultiplierMap, LEVEL) *
         0.75 *
         takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 0) *
         (1 + 0.16) *
@@ -176,7 +175,7 @@ describe(strikeStellarReaction, () => {
     );
 
     expect(enemy.maxHealth - enemy.health).toBeCloseTo(
-      takeOne(CharacterLevelMultiplierMap, LEVEL) *
+      takeOne(levelCoefficientTables.characterLevelMultiplierMap, LEVEL) *
         0.75 *
         (1 + 0.07 + 0.07) *
         takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 0) *

@@ -18,6 +18,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { addCrystallizeShards } from "#src/services/kit/addCrystallizeShards";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
+import { levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
 
@@ -40,13 +41,14 @@ describe(addCrystallizeShards, () => {
       combatant,
       [{ element: Element.Hydro, reactionType: ReactionType.Swirl }, hydroCrystallize],
       () => 0.25,
+      levelCoefficientTables.crystallizeShieldHealthMap,
     );
 
     expect(kitEffectState.effects).toStrictEqual([
       {
         characterId: TRAVELER_CHARACTER_ID,
         element: Element.Hydro,
-        health: getCrystallizeShieldHealth(LEVEL, 0),
+        health: getCrystallizeShieldHealth(LEVEL, 0, levelCoefficientTables.crystallizeShieldHealthMap),
         kind: KitEffectKind.CrystallizeShard,
         position: { x: 3 + ENEMY_CAPSULE_RADIUS + ENEMY_DROP_OFFSET, z: expect.closeTo(4) },
         secondsRemaining: CRYSTALLIZE_SHARD_DROP_SECONDS + CRYSTALLIZE_SHARD_SECONDS,
@@ -59,7 +61,14 @@ describe(addCrystallizeShards, () => {
 
     const kitEffectState: KitEffectState = { effects: [] };
     for (let index = 0; index <= CRYSTALLIZE_SHARD_LIMIT; index += 1)
-      addCrystallizeShards(kitEffectState, enemy, combatant, [hydroCrystallize], () => 0);
+      addCrystallizeShards(
+        kitEffectState,
+        enemy,
+        combatant,
+        [hydroCrystallize],
+        () => 0,
+        levelCoefficientTables.crystallizeShieldHealthMap,
+      );
 
     expect(kitEffectState.effects.map(({ secondsRemaining }) => secondsRemaining)).toStrictEqual([
       CRYSTALLIZE_EXCESS_SHARD_SECONDS,

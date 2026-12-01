@@ -28,7 +28,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { landReactionReach } from "#src/services/kit/landReactionReach";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { NATLAN_REGION_ID } from "#src/services/natlan/constants";
@@ -63,7 +63,13 @@ describe(landReactionReach, () => {
 
   const context = createKitTestContext(combatant, { enemyTables });
   const getReactionDamage = (reactionType: TransformativeReactionType, element: Element): number =>
-    getTransformativeDamage(reactionType, LEVEL, 0, kind.elementResistances[element]);
+    getTransformativeDamage(
+      reactionType,
+      LEVEL,
+      0,
+      kind.elementResistances[element],
+      levelCoefficientTables.characterLevelMultiplierMap,
+    );
 
   test("reads each deployed member's party reaction bonus with the reaction a combatant makes and the world it lands in", () => {
     expect.hasAssertions();
@@ -100,7 +106,13 @@ describe(landReactionReach, () => {
     landReactionReach(bloomContext, origin, [origin, near], bloom, blooming);
 
     expect(near.maxHealth - near.health).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Bloom, LEVEL, 0, resistance) +
+      getTransformativeDamage(
+        TransformativeReactionType.Bloom,
+        LEVEL,
+        0,
+        resistance,
+        levelCoefficientTables.characterLevelMultiplierMap,
+      ) +
         100 * getResistanceMultiplier(resistance),
     );
   });
@@ -140,7 +152,14 @@ describe(landReactionReach, () => {
     landReactionReach(bloomContext, origin, [origin, near], bloom, blooming);
 
     expect(near.maxHealth - near.health).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Bloom, LEVEL, 0, kind.elementResistances[Element.Dendro], 0.6),
+      getTransformativeDamage(
+        TransformativeReactionType.Bloom,
+        LEVEL,
+        0,
+        kind.elementResistances[Element.Dendro],
+        levelCoefficientTables.characterLevelMultiplierMap,
+        0.6,
+      ),
     );
   });
 

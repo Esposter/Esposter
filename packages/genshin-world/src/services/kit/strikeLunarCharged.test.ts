@@ -12,7 +12,6 @@ import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { applyElement } from "#src/services/combat/aura/applyElement";
-import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { LUNAR_CONTRIBUTION_WEIGHTS } from "#src/services/combat/damage/constants";
 import { getLunarDamage } from "#src/services/combat/damage/getLunarDamage";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
@@ -23,7 +22,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { IFA_CHARACTER_ID } from "#src/services/kit/characters/ifaKit";
 import { RESCUE_ESSENTIALS_CAP, RESCUE_ESSENTIALS_LUNAR_CHARGED_DAMAGE_BONUS } from "#src/services/kit/constants";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeLunarCharged } from "#src/services/kit/strikeLunarCharged";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
@@ -66,7 +65,13 @@ describe(strikeLunarCharged, () => {
   const members = [createMember(TRAVELER_CHARACTER_ID, 0), createMember(SECOND_CHARACTER_ID, 100)];
   const kind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);
   const getContribution = (elementalMastery: number): number =>
-    getLunarDamage(LunarReactionType.LunarCharged, takeOne(CharacterLevelMultiplierMap, LEVEL), elementalMastery, 0, 0);
+    getLunarDamage(
+      LunarReactionType.LunarCharged,
+      takeOne(levelCoefficientTables.characterLevelMultiplierMap, LEVEL),
+      elementalMastery,
+      0,
+      0,
+    );
 
   const createContext = (enemy: Enemy): KitContext =>
     createKitTestContext(takeOne(members), {
@@ -181,7 +186,7 @@ describe(strikeLunarCharged, () => {
     const damageOf = (elementalMastery: number) =>
       getLunarDamage(
         LunarReactionType.LunarCharged,
-        takeOne(CharacterLevelMultiplierMap, LEVEL),
+        takeOne(levelCoefficientTables.characterLevelMultiplierMap, LEVEL),
         elementalMastery,
         baseDamageBonusMap[LunarReactionType.LunarCharged] ?? 0,
         reactionBonus + RESCUE_ESSENTIALS_CAP * RESCUE_ESSENTIALS_LUNAR_CHARGED_DAMAGE_BONUS,

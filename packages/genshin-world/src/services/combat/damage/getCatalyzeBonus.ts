@@ -1,7 +1,6 @@
 import type { CatalyzeReactionType } from "#src/models/combat/CatalyzeReactionType";
 
 import { CatalyzeReactionCoefficientMap } from "#src/services/combat/damage/CatalyzeReactionCoefficientMap";
-import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { CATALYZE_ELEMENTAL_MASTERY_CURVE } from "#src/services/combat/damage/constants";
 import { getElementalMasteryBonus } from "#src/services/combat/damage/getElementalMasteryBonus";
 import { takeOne } from "@esposter/shared";
@@ -12,8 +11,9 @@ export const getCatalyzeBonus = (
   catalyzeReactionType: CatalyzeReactionType,
   level: number,
   elementalMastery: number,
+  characterLevelMultiplierMap: Readonly<Record<number, number>>,
   reactionBonus = 0,
 ): number =>
   CatalyzeReactionCoefficientMap[catalyzeReactionType] *
-  takeOne(CharacterLevelMultiplierMap, level) *
+  takeOne(characterLevelMultiplierMap, level) *
   (1 + getElementalMasteryBonus(elementalMastery, CATALYZE_ELEMENTAL_MASTERY_CURVE) + reactionBonus);

@@ -9,7 +9,8 @@ export interface ExcelProudSkillRow {
   descTextMapHash: number;
   level: number;
   lifeEffectParams: string[];
-  lifeEffectType: string;
+  // Absent on a row with no life effect, which is most of the table
+  lifeEffectType?: string;
   nameTextMapHash: number;
   paramDescList: number[];
   paramList: number[];

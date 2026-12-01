@@ -154,7 +154,14 @@ export const strikeKitEnemies = (strikes: KitStrike[], context: KitContext): voi
         context,
       );
       addSprawlingGreeneryBuffs(kitEffectState, party, pricedCombatant, reactions);
-      addCrystallizeShards(kitEffectState, enemy, pricedCombatant, reactions, random);
+      addCrystallizeShards(
+        kitEffectState,
+        enemy,
+        pricedCombatant,
+        reactions,
+        random,
+        context.levelCoefficientTables.crystallizeShieldHealthMap,
+      );
       addMoondrifts(party, enemy, pricedCombatant, reactions, body.position);
       addDendroCores(kitEffectState, enemy, pricedCombatant, reactions, random);
       startPartyLunarReactions(party, reactions);

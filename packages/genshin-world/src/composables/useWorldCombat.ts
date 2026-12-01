@@ -147,6 +147,7 @@ export const useWorldCombat = ({
     isSkillHeld: false,
     // Reactive as a shallow object, so the HUD's Max HP follows the team's effects as they start and lapse
     kitEffectState: shallowReactive<KitEffectState>({ effects: [] }),
+    levelCoefficientTables: statTables.levelCoefficientTables,
     locomotionState: LocomotionState.Idle,
     oreStrikes: [],
     outbox: [],

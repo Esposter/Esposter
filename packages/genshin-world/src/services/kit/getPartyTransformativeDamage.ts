@@ -12,6 +12,7 @@ export const getPartyTransformativeDamage = (
   resistance: number,
   damageBonus: number,
   additiveBaseDamageBonus: number,
+  levelMultiplierMap: Readonly<Record<number, number>>,
 ): number =>
-  getTransformativeDamage(reactionType, level, elementalMastery, resistance, damageBonus) +
+  getTransformativeDamage(reactionType, level, elementalMastery, resistance, levelMultiplierMap, damageBonus) +
   additiveBaseDamageBonus * getResistanceMultiplier(resistance);

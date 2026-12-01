@@ -17,7 +17,7 @@ import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeElementalTicks } from "#src/services/kit/strikeElementalTicks";
 import { describe, expect, test, vi } from "vitest";
@@ -43,6 +43,7 @@ describe(strikeElementalTicks, () => {
     LEVEL,
     0,
     kind.elementResistances[Element.Electro],
+    levelCoefficientTables.characterLevelMultiplierMap,
   );
 
   const createContext = (enemies: Enemy[]): KitContext =>
@@ -93,6 +94,7 @@ describe(strikeElementalTicks, () => {
       LEVEL,
       0,
       kind.elementResistances[Element.Pyro],
+      levelCoefficientTables.characterLevelMultiplierMap,
     );
     burning.burningCombatant = combatant;
     burning.elementalReactions.push(BURNING_TICK);
@@ -144,7 +146,14 @@ describe(strikeElementalTicks, () => {
     );
 
     expect(burning.maxHealth - burning.health).toBeCloseTo(
-      getTransformativeDamage(TransformativeReactionType.Burning, LEVEL, 0, kind.elementResistances[Element.Pyro], 0.4),
+      getTransformativeDamage(
+        TransformativeReactionType.Burning,
+        LEVEL,
+        0,
+        kind.elementResistances[Element.Pyro],
+        levelCoefficientTables.characterLevelMultiplierMap,
+        0.4,
+      ),
     );
   });
 
