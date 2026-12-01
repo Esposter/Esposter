@@ -1,6 +1,6 @@
 # Directive policy
 
-This last part of the [lint redesign](../architecture-lint-redesign-program/design.md) turns the admission test into something the lint holds. Every directive that is left has survived the test, so its reason can be required to say why.
+This last part of the [lint redesign](../../architecture-lint-redesign-program/design.md) turns the admission test into something the lint holds. Every directive that is left has survived the test, so its reason can be required to say why.
 
 ## How it works
 
