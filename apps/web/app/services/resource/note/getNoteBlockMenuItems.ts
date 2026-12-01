@@ -13,6 +13,7 @@ export const getNoteBlockMenuItems = (
 ): Item[] => [
   {
     active: editor?.isActive("paragraph"),
+    aliases: ["p", "text"],
     icon: "i-mdi:format-paragraph",
     onClick: () => {
       editor?.chain().focus().setParagraph().run();
@@ -28,6 +29,7 @@ export const getNoteBlockMenuItems = (
     ] as const
   ).map(({ icon, level }) => ({
     active: editor?.isActive("heading", { level }),
+    aliases: [`h${level}`],
     icon,
     onClick: () => {
       editor?.chain().focus().toggleHeading({ level }).run();
@@ -38,6 +40,7 @@ export const getNoteBlockMenuItems = (
     ? [
         {
           active: editor?.isActive("taskList"),
+          aliases: ["todo"],
           icon: "i-mdi:format-list-checks",
           onClick: () => {
             editor?.chain().focus().toggleTaskList().run();
@@ -48,6 +51,7 @@ export const getNoteBlockMenuItems = (
     : []),
   {
     active: editor?.isActive("blockquote"),
+    aliases: ["quote"],
     icon: "i-mdi:format-quote-close",
     onClick: () => {
       editor?.chain().focus().toggleBlockquote().run();

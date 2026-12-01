@@ -6,6 +6,8 @@ import type { Promisable } from "type-fest";
 export type Item = {
   [key: string]: unknown;
   active?: boolean | undefined;
+  // The short words a reader types to find the item in a search, beside its title, such as `h1` for Heading 1
+  aliases?: string[];
   badges?: { count: number; icon: string }[];
   // The actions a menu keeps under this one, shown and hidden by it: an item with children is a group's heading and
   // Runs nothing itself. One level deep

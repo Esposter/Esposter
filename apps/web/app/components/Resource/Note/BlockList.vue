@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { NoteSlashItem } from "#src/models/resource/note/NoteSlashItem";
+import type { Item } from "#src/models/shared/Item";
 import type { SuggestionProps } from "@tiptap/suggestion";
 
 import { SuggestionTrigger } from "#src/models/shared/SuggestionTrigger";
 import { getSuggestionListTitle } from "#src/services/message/getSuggestionListTitle";
 import { takeOne } from "@esposter/shared";
 
-const { command, items } = defineProps<Pick<SuggestionProps<NoteSlashItem>, "command" | "items" | "query">>();
+const { command, items } = defineProps<Pick<SuggestionProps<Item>, "command" | "items" | "query">>();
 const selectItem = (index: number) => {
   const item = takeOne(items, index);
   command(item);

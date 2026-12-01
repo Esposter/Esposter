@@ -27,7 +27,7 @@ flowchart LR
 - **Items are read off the menus, not listed twice.** The block items live in `getNoteBlockMenuItems`, not the menu bar, and the slash menu takes those with the composer's shared `getListMenuItems`. The Code Block and Divider items exist only in the slash menu, since the menu bar has no room for them and the inline Code button is a different command.
 - **The menu bar puts the block items first.** Paragraph, the headings, Task List and Blockquote, then the Table and Image items, form the first group, then a divider, the text marks and inline Code, then a divider and the two lists. Both menus share the one block group, so its order is set once.
 - **The slash menu's order follows the menu bar's**: blocks, then lists, then the code block and divider, rather than the proposal's table order, so the two menus read the same way.
-- **Aliases live in one constant map keyed by title** (`NoteSlashAliasMap`). A block with no entry is found by its title alone.
+- **Aliases are declared on the item they describe.** An item's `aliases` is an optional member of `Item`, set where the item is defined: the block items in `getNoteBlockMenuItems`, the shared list items in `getListMenuItems`, and the Code Block and Divider in `getNoteSlashItems`. The note's search reads `item.aliases`, and an item with none is found by its title alone. The message composer draws the shared list items too but does not search by their aliases, so the data lives on the item while only the note's search reads it.
 - **The command deletes the typed `/query` first, then runs the item's own `onClick`** at the emptied line, so a slash command and a menu click run the same code.
 - **`Item.onClick`'s event is optional.** A suggestion runs an item with no pointer or key event, so the type says so rather than passing a placeholder.
 - **The popover passes its own title, `BLOCKS`.** It shares the `/` character, `SuggestionTrigger.Slash`, with the composer's slash commands, so a title keyed by the trigger would head both `COMMANDS`; each list hands `getSuggestionListTitle` its title instead.
@@ -44,12 +44,12 @@ flowchart LR
 | `apps/web/app/services/resource/note/NoteSlashSuggestion.ts`      | trigger, items, command and render of the suggestion               |
 | `apps/web/app/services/resource/note/getNoteSlashItems.ts`        | the slash items, read off the menus plus the two slash-only blocks |
 | `apps/web/app/services/resource/note/getNoteBlockMenuItems.ts`    | the Note's block items, shared by the menu bar and the slash menu  |
-| `apps/web/app/services/resource/note/NoteSlashAliasMap.ts`        | the aliases a reader types, keyed by title                         |
 | `apps/web/app/components/Resource/Note/BlockList.vue`             | the list drawn in the caret popover                                |
 | `apps/web/app/components/Resource/Note/Editor.vue`                | adds the extension and hosts the suggestion list                   |
 | `apps/web/app/components/Resource/Note/EditorMenuBar.vue`         | the menu bar, built from `getNoteBlockMenuItems`                   |
 | `apps/web/app/models/shared/SuggestionTrigger.ts`                 | the `Slash` trigger the Note shares with the slash commands        |
-| `apps/web/app/models/resource/note/NoteSlashItem.ts`              | the item type: a menu item with its aliases                        |
+| `apps/web/app/models/shared/Item.ts`                              | the item type, with the optional `aliases` a search reads          |
+| `apps/web/app/services/richTextEditor/getListMenuItems.ts`        | the list items the composer shares, with their aliases             |
 
 ## Sources
 

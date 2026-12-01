@@ -6,6 +6,7 @@ import type { Editor } from "@tiptap/core";
 export const getListMenuItems = (editor: Editor | undefined): Item[] => [
   {
     active: editor?.isActive("bulletList"),
+    aliases: ["bullet", "ul"],
     icon: "i-mdi:format-list-bulleted",
     onClick: () => {
       editor?.chain().focus().toggleBulletList().run();
@@ -14,6 +15,7 @@ export const getListMenuItems = (editor: Editor | undefined): Item[] => [
   },
   {
     active: editor?.isActive("orderedList"),
+    aliases: ["number", "ol"],
     icon: "i-mdi:format-list-numbered",
     onClick: () => {
       editor?.chain().focus().toggleOrderedList().run();
