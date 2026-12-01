@@ -389,3 +389,5 @@ The References sought are the items below that name a clip or still file (a `.mk
   Asset: fishing-area prop meshes and textures | needed by: Fishing, the fishing-area props in each region | form: mesh, texture | seen in: the four regions' fishing points | source: each region's exported witness-layout meshes; cannot be shipped (game art) | note: a generated stand-in per prop stands in until task 3.12
 
   Asset: pet meshes (the cat and the dog) | needed by: Wildlife's pet kind, genshin-wildlife task 5.1 | form: mesh | seen in: the world's pets | source: the asset index's cat and dog model names; cannot be shipped (game art) | note: none drawn until the pet kind lands
+
+- [ ] **Data publishes.** Game facts the code holds by hand wait on one `genshin-data` pass, ordered easiest first in the open change [genshin-data-publishes](../genshin-data-publishes/tasks.md), which any machine with the dump claims through `pnpm ai:fleet:next`.

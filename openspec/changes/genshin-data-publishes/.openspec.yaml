@@ -1,0 +1,20 @@
+schema: spec-driven
+affected_areas: [genshin]
+x-phase: 0
+x-model: claude-haiku-5-5
+x-touches:
+  [
+    "scripts/src/services/genshinAssets/**",
+    "scripts/src/services/gameData/**",
+    "packages/genshin-world/src/generated/gameDataLock.json",
+    "packages/genshin-world/src/services/combat/**",
+    "packages/genshin-world/src/services/map/constants.ts",
+    "packages/genshin-world/src/services/fishing/constants.ts",
+    "packages/genshin-world/src/services/forging/**",
+    "packages/genshin-world/src/models/home/HomeArea.ts",
+    "packages/genshin-world/src/services/friendship/constants.ts",
+    "packages/genshin-world/src/models/gcg/gcgDeckSchema.ts",
+    "packages/genshin-world/src/services/reputation/**",
+    "packages/genshin-world/src/services/splash/constants.ts",
+    "apps/web/app/services/imageStudio/imageStudioLoraSlots.ts",
+  ]
