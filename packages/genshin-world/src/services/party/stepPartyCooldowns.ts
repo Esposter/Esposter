@@ -9,6 +9,7 @@ import { runDownSeconds } from "#src/services/runDownSeconds";
 // Too, as the game's do. A cooldown is written only while it runs, so a team at rest writes nothing, where the world's
 // Reactive party would pay a reactive write for each unchanged zero every step
 export const stepPartyCooldowns = (party: Party, stepSeconds: number): void => {
+  const { step } = party;
   for (const characterId of getDeployedCharacterIds(party)) {
     const partyMember = getPartyMember(party, characterId);
     if (partyMember.burstCooldownSeconds > 0)
@@ -17,15 +18,9 @@ export const stepPartyCooldowns = (party: Party, stepSeconds: number): void => {
       partyMember.skillCooldownSeconds = Math.max(0, runDownSeconds(partyMember.skillCooldownSeconds, stepSeconds));
   }
   // The team's particle cooldowns run off in the same step, each written only while it runs
-  for (const [particleSource, cooldownSeconds] of party.step.particleCooldownSecondsMap)
+  for (const [particleSource, cooldownSeconds] of step.particleCooldownSecondsMap)
     if (cooldownSeconds > 0)
-      party.step.particleCooldownSecondsMap.set(
-        particleSource,
-        Math.max(0, runDownSeconds(cooldownSeconds, stepSeconds)),
-      );
-  if (party.step.nightsoulBurstCooldownSeconds > 0)
-    party.step.nightsoulBurstCooldownSeconds = Math.max(
-      0,
-      runDownSeconds(party.step.nightsoulBurstCooldownSeconds, stepSeconds),
-    );
+      step.particleCooldownSecondsMap.set(particleSource, Math.max(0, runDownSeconds(cooldownSeconds, stepSeconds)));
+  if (step.nightsoulBurstCooldownSeconds > 0)
+    step.nightsoulBurstCooldownSeconds = Math.max(0, runDownSeconds(step.nightsoulBurstCooldownSeconds, stepSeconds));
 };
