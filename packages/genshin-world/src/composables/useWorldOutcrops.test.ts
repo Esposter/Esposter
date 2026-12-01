@@ -51,7 +51,7 @@ describe(useWorldOutcrops, () => {
   // Camp's level of 1
   const WORLD_LEVEL = 8;
   const SPAWNED_LEVEL = 73;
-  const CAMP_ID = "outcrop-1";
+  const CAMP_ID = computeOutcropCampId(1);
   const FRIENDSHIP_LEVELS: FriendshipLevels = [
     { exp: 0, level: 1 },
     { exp: 1000, level: 2 },
