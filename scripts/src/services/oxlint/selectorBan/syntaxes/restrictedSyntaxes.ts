@@ -199,14 +199,14 @@ export const RESTRICTED_SYNTAXES: SelectorBanList = {
         "CallExpression[callee.name='computed'] :matches(CallExpression[callee.object.name='Date'][callee.property.name='now'], NewExpression[callee.name='Date'][arguments.length=0])",
     },
     {
-      // A field holding spaces is not blank, so a blank test on its raw value takes a space for text, and a `||` beside
-      // It does the same. The test reads the trimmed value through `checkIsBlankText`, which a component may call where
-      // It may not trim. A call is not matched, since the predicate is the trim already. Where a raw empty is the
-      // Meaning (an id, A sentinel, an untrimmed line) the directive names that on its line
+      // The empty string is the one empty value of an app-owned string, so every test for it is one shape, its
+      // Truthiness, and a comparison with it gives that shape up. A field holding spaces is not blank, so text a
+      // Person typed reads through `checkIsBlankText`, which a component may call where it may not trim. A
+      // Comparison survives only where falsy values diverge (a union holding `0` or `false`), and the
+      // Directive names that on its line
       message:
-        "Test a blank text value with `checkIsBlankText(value)` from `@esposter/shared` — a field holding spaces is not blank. Where a raw empty is the meaning (an id, a sentinel, an untrimmed line), disable this on the line with that reason. See the string-utils skill.",
-      selector:
-        "BinaryExpression[operator=/^[!=]==?$/][right.value=''][left.type!='CallExpression'], BinaryExpression[operator=/^[!=]==?$/][left.value=''][right.type!='CallExpression']",
+        'Check the empty string by truthiness — `if (value)`, `!value`, `.filter(Boolean)` — never compare it with `""`. Text a person typed reads through `checkIsBlankText(value)` from `@esposter/shared`, since a field holding spaces is not blank. Where falsy values diverge (a union holding `0` or `false`), disable this on the line with that reason. See the absent-values skill.',
+      selector: "BinaryExpression[operator=/^[!=]==?$/]:matches([right.value=''], [left.value=''])",
     },
   ],
   files: SCRIPT_FILES,

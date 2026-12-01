@@ -134,6 +134,19 @@ describe("restrictedSyntaxes", () => {
         filePath: "blankNormalized.ts",
         name: "blankNormalized",
         source: `if (normalizeString(value) === "") return;`,
+        violations: 1,
+      },
+      {
+        filePath: "blankTrimmedFilter.ts",
+        name: "blankTrimmedFilter",
+        source: `export const lines = values.filter((line) => line.trim() !== "");`,
+        violations: 1,
+      },
+      { filePath: "emptyTruthy.ts", name: "emptyTruthy", source: `if (!value) return;`, violations: 0 },
+      {
+        filePath: "emptyFilterBoolean.ts",
+        name: "emptyFilterBoolean",
+        source: `export const names = values.filter(Boolean);`,
         violations: 0,
       },
       {
