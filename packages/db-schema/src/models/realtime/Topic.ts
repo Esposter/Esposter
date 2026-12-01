@@ -1,7 +1,7 @@
 import { TopicKind } from "#src/models/realtime/TopicKind";
 import {
+  BLOB_BINDING_NAMES,
   BLOB_KEY_MAX_LENGTH,
-  blobBindingNames,
   MAX_TABLE_COLUMNS,
   TOPIC_ID_MAX_LENGTH,
 } from "#src/services/realtime/constants";
@@ -41,7 +41,7 @@ const scopeTopicSchema = z
 
 const blobTopicSchema = z
   .templateLiteral([z.string().min(1), ":", z.string().max(BLOB_KEY_MAX_LENGTH)])
-  .refine((topic) => blobBindingNames.has(topic.slice(0, topic.indexOf(":"))));
+  .refine((topic) => BLOB_BINDING_NAMES.has(topic.slice(0, topic.indexOf(":"))));
 
 export const topicSchema = z.union([kindTopicSchema, scopeTopicSchema, blobTopicSchema]) satisfies z.ZodType<Topic>;
 export const columnTopicSchema = z.object({

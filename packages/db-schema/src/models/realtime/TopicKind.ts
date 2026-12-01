@@ -22,3 +22,4 @@ export const TopicKind = {
   Webhook: "webhook",
 } as const;
 export type TopicKind = (typeof TopicKind)[keyof typeof TopicKind];
+export const TopicKinds: readonly TopicKind[] = Object.values(TopicKind);

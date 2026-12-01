@@ -12,6 +12,6 @@ export const mergeColumnTopics = (columnTopics: ColumnTopic[]): ColumnTopic[] =>
     columnsMap.set(topic, unionColumns(columnsSoFar, columns));
   }
   return [...columnsMap]
-    .toSorted(([first], [second]) => Number(first > second) - Number(first < second))
+    .toSorted(([firstTopic], [secondTopic]) => Number(firstTopic > secondTopic) - Number(firstTopic < secondTopic))
     .map(([topic, columns]) => getColumnTopic(topic, columns));
 };

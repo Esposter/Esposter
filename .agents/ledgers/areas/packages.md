@@ -30,8 +30,10 @@
 - `packages/db-schema/src/services/derived`
 - `packages/db-schema/src/services/queue`
 - `packages/db-schema/src/services` — `realtime`, `resource`, `room`, `shared`
+- `packages/db-schema/src/services/shared` — `getReadColumns.ts`
 - `packages/db-schema/src/services` — `social`, `storage`
 - `packages/db-schema/src/services/realtime` — `createEventSchema.ts`
+- `packages/db-schema/src/services/realtime` — `collapseGroups.ts`, `getCoarseTopic.ts`, `getKindTopicOf.ts`
 - `packages/db-schema/src/services/user`, `packages/db-schema/src/services/zod`
 - `packages/db-schema/src/schema/achievement`, `packages/db-schema/src/schema/app`, `packages/db-schema/src/schema/auth`, `packages/db-schema/src/schema/message`, `packages/db-schema/src/schema/notification`, `packages/db-schema/src/schema/post`
 - `packages/db-schema/src/schema/resource`, `packages/db-schema/src/schema/social`, `packages/db-schema/src/schema/storage`, `packages/db-schema/src/schema/user`

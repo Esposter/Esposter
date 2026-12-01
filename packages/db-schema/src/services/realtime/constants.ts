@@ -42,6 +42,6 @@ export const SOCKET_IDENTITY_HEADER = {
   userId: `${SOCKET_IDENTITY_HEADER_PREFIX}user-id`,
 } as const;
 // The bucket part of a blob topic is a binding a storage bucket names, derived from the buckets rather than listed here
-export const blobBindingNames = new Set(
+export const BLOB_BINDING_NAMES = new Set(
   StorageBuckets.map((storageBucket) => getStorageBucketBindingName(storageBucket)),
 );
