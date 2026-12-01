@@ -15,6 +15,7 @@ import { LOGIN_GLIDE_TITLE_SPEED } from "#src/services/login/scene/constants";
 import { GameLanguageTitleLogoMap } from "#src/services/splash/GameLanguageTitleLogoMap";
 import { readTitleLogoPath } from "#src/services/splash/readTitleLogoPath";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
+import { getHostedAssetUrl } from "hosted-assets";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 
@@ -98,9 +99,16 @@ describe("gameOpening", () => {
 
       const requestRealFrame = window.requestAnimationFrame.bind(window);
       const realFetch = window.fetch.bind(window);
-      const fetchSpy = vi.fn<typeof fetch>((input, init) => realFetch(input, init));
+      const packIndexUrl = getHostedAssetUrl(
+        GAME_DATA_LOCAL_BASE_URL,
+        getGameDataRecord(GameDataKeys.characterPackIndex.index),
+      );
+      const { promise: packIndexRequested, resolve: resolvePackIndexRequested } = Promise.withResolvers<void>();
+      const fetchSpy = vi.fn<typeof fetch>((input, init) => {
+        if (input === packIndexUrl) resolvePackIndexRequested();
+        return realFetch(input, init);
+      });
       vi.stubGlobal("fetch", fetchSpy);
-      const packIndexUrl = `${GAME_DATA_LOCAL_BASE_URL}/${GameDataKeys.characterPackIndex.index}/${getGameDataRecord(GameDataKeys.characterPackIndex.index).sha256}.json`;
       const { promise: held, resolve: resolveHeld } = Promise.withResolvers<void>();
       // The scene steps its frames by the time performance.now reads, so that clock is faked with the frame clock: left
       // Real, a machine that draws its frames faster covers less of the faked advance and the door never forms in it
@@ -140,10 +148,9 @@ describe("gameOpening", () => {
       expect(fetchSpy.mock.calls.map(([url]) => url)).not.toContain(packIndexUrl);
 
       loginScreen?.click();
-      await nextTick();
-
-      expect(fetchSpy.mock.calls.map(([url]) => url)).toContain(packIndexUrl);
-
+      // The click's download requests the pack index once the hosted cache's open and lookup settle; a click that
+      // Started no download leaves this unresolved and the test fails on its timeout
+      await packIndexRequested;
       await held;
 
       const lastStep = LOGIN_STATUS_STEPS.at(-1);
