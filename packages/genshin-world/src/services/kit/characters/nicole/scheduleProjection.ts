@@ -4,8 +4,8 @@ import type { KitEnemyHitEvent } from "#src/models/kit/KitEnemyHitEvent";
 import type { KitHitbox } from "#src/models/kit/KitHitbox";
 
 import { PROJECTION_FRAMES, PROJECTION_HIT_AREA } from "#src/services/kit/characters/nicole/constants";
+import { checkIsKitHexerei } from "#src/services/kit/checkIsKitHexerei";
 import { checkIsKitSecretRite } from "#src/services/kit/checkIsKitSecretRite";
-import { checkIsKitHexerei } from "#src/services/kit/countKitHexereiMembers";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { strikeKitEnemies } from "#src/services/kit/strikeKitEnemies";

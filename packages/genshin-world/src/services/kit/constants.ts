@@ -108,7 +108,8 @@ export const POLESTAR_BUFF_SOURCE = "polestar";
 // State a kit reads its character's Radiance from, as gcsim's PolestarFieldKey status each think of the field gives
 // Every character while the player stands in its area (pkg/reactable/stellarconduct_gadget.go:160)
 export const RADIANCE_STELLAR_CONDUCT_STATUS_ID = "radiance-stellar-conduct";
-// Stellar Swirls a vortex takes before it explodes at once: three after its level-up (gcsim sswMaxStacks)
+// Stellar Swirls a vortex takes before it explodes at once: six, the third stack being its level-up
+// Three more come after that level-up before it explodes (gcsim sswMaxStacks)
 export const STELLAR_VORTEX_MAX_STACKS = 6;
 // A Stellar Vortex's explosion radius at Lv. 1 and at Lv. 2 (gcsim sswStackRadius)
 export const STELLAR_VORTEX_LEVEL_ONE_RADIUS = 6;
@@ -127,6 +128,15 @@ export const HEXEREI_SECRET_RITE_MINIMUM = 2;
 // Description of the proud skill 1132101 (TextMap 2399084529) gives it.
 export const RESCUE_ESSENTIALS_CAP = 150;
 export const RESCUE_ESSENTIALS_LUNAR_CHARGED_DAMAGE_BONUS = 0.002;
+
+// The characters that are Hexerei, as the wiki's Hexerei Characters category lists them: Albedo, Durin, Fischl, Klee,
+// Lohen, Mona, Nicole, Prune, Razor, Sucrose, Varka and Venti, read from genshin-impact.fandom.com.
+// The dump tags none of them, so the wiki is the citation for the set.
+// https://genshin-impact.fandom.com/wiki/Category:Hexerei_Characters
+export const HEXEREI_CHARACTER_IDS: ReadonlySet<number> = new Set([
+  10_000_020, 10_000_022, 10_000_029, 10_000_031, 10_000_038, 10_000_041, 10_000_043, 10_000_123, 10_000_128,
+  10_000_129, 10_000_131, 10_000_132,
+]);
 
 // The first constellation's count: a character's Constellation 1 is live from this many constellations on
 export const CONSTELLATION_1 = 1;

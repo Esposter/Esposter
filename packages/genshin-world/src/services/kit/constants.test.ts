@@ -1,3 +1,4 @@
+import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitInput } from "#src/models/kit/KitInput";
 
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -18,6 +19,13 @@ export const PROOF_PARTY_CHARACTER_IDS = [
 export const OTHER_CHARACTER_ID = 1;
 // The third party member a suite deploys beside its wielder and the other member, a character other than both
 export const THIRD_CHARACTER_ID = 3;
+// The hit the blunt and melee suites strike with: a full-circle area of radius 1 and height 2, talent multiplier 1
+export const KIT_HIT: KitHit = {
+  hitArea: { angle: 2 * Math.PI, height: 2, radius: 1 },
+  hitmarkSeconds: 0,
+  poiseDamage: 1,
+  talentMultiplier: 1,
+};
 // The input of a kit at rest: no button held or pressed, and the character standing idle on the ground
 export const IDLE_KIT_INPUT: KitInput = {
   height: 0,

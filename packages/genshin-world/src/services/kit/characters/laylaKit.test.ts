@@ -17,8 +17,6 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { LAYLA_DAWN_STAR_ID } from "#src/services/kit/characters/layla/constants";
 import {
@@ -28,6 +26,7 @@ import {
   LAYLA_SHOOTING_STARS_ID,
 } from "#src/services/kit/characters/laylaKit";
 import { YELAN_CHARACTER_ID } from "#src/services/kit/characters/yelanKit";
+import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import {
   createKitTestContext,
@@ -46,10 +45,7 @@ import { assert, describe, expect, test } from "vitest";
 const LAYLA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, LAYLA_CHARACTER_ID);
 const ENEMY_TABLES = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
-const createEnemyAt = (x: number, z: number): Enemy => ({
-  ...createEnemy(ENEMY_TABLES, [], ENEMY_CAMP_MEMBER, ""),
-  position: { x, z },
-});
+const createEnemyAt = (x: number, z: number): Enemy => createKitEnemy(ENEMY_TABLES, { x, z });
 
 const countNightStars = (kitEffectState: KitEffectState) =>
   countKitResource(kitEffectState.effects, LAYLA_CHARACTER_ID, LAYLA_NIGHT_STARS_ID);

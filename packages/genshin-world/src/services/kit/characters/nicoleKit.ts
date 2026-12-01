@@ -20,7 +20,7 @@ import { takeC4Stack } from "#src/services/kit/characters/nicole/takeC4Stack";
 import { upgradeAscensionBuff } from "#src/services/kit/characters/nicole/upgradeAscensionBuff";
 import { RAZOR_CHARACTER_ID } from "#src/services/kit/characters/razorKit";
 import { SUCROSE_CHARACTER_ID } from "#src/services/kit/characters/sucroseKit";
-import { checkIsKitHexerei } from "#src/services/kit/countKitHexereiMembers";
+import { checkIsKitHexerei } from "#src/services/kit/checkIsKitHexerei";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";

@@ -5,7 +5,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 import type { Party } from "#src/models/party/Party";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { checkIsKitHexerei } from "#src/services/kit/countKitHexereiMembers";
+import { checkIsKitHexerei } from "#src/services/kit/checkIsKitHexerei";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
