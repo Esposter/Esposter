@@ -1,8 +1,8 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
 import { Element } from "#src/models/shared/Element";
+import { attachSuperlativeSuperstrength } from "#src/services/gcg/cards/attachSuperlativeSuperstrength";
 import { USHI_ID } from "#src/services/gcg/cards/constants";
-import { attachSuperlativeSuperstrength } from "#src/services/gcg/cards/superlativeSuperstrength";
 import { ushi } from "#src/services/gcg/cards/ushi";
 import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 import { takeOne } from "@esposter/shared";

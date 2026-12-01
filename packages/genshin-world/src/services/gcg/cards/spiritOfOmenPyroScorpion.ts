@@ -7,7 +7,7 @@ import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { addPyroScorpionToHand } from "#src/services/gcg/cards/addPyroScorpionToHand";
 import { addScorpionBlessingStack } from "#src/services/gcg/cards/addScorpionBlessingStack";
-import { BURNING_ASSAULT_ID } from "#src/services/gcg/cards/constants";
+import { BURNING_ASSAULT_EFFECT_NAME, BURNING_ASSAULT_ID } from "#src/services/gcg/cards/constants";
 import { findActiveScorpocalypse } from "#src/services/gcg/cards/findActiveScorpocalypse";
 import { getScorpionBlessingStacks } from "#src/services/gcg/cards/getScorpionBlessingStacks";
 import { spendScorpionBlessingStacks } from "#src/services/gcg/cards/spendScorpionBlessingStacks";
@@ -20,7 +20,7 @@ const PYRO_SCORPION_ENERGY_COST = 1;
 // Stack of Scorpion Blessing, which it spends
 export const BURNING_ASSAULT_SKILL: GcgSkill = {
   costs: [{ count: 2, kind: GcgCostKind.Matching }],
-  effect: "Card_Vehicle_1230311",
+  effect: BURNING_ASSAULT_EFFECT_NAME,
   energyGain: 0,
   id: BURNING_ASSAULT_ID,
   kind: GcgSkillKind.Technique,

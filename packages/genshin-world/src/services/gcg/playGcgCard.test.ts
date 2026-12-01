@@ -6,6 +6,7 @@ import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
 import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { WAGNER_ID } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
 import { wagner } from "#src/services/gcg/cards/wagner";
 import { GCG_TOSS_UP_CARD_ID } from "#src/services/gcg/constants";
@@ -16,7 +17,7 @@ import { takeOne } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 const createSide = (): GcgSideState => ({
-  activeIndex: 0,
+  ...createSideState([createGcgCharacterState()]),
   cards: [
     {
       costs: [],
@@ -28,20 +29,8 @@ const createSide = (): GcgSideState => ({
       nameTextId: 1,
     },
   ],
-  characters: [createGcgCharacterState()],
   deckCardIds: [GCG_TOSS_UP_CARD_ID],
-  dice: [],
-  drawPile: [],
   hand: [GCG_TOSS_UP_CARD_ID],
-  hasDeclaredEnd: false,
-  hasPrepared: true,
-  hasRolled: true,
-  isReplacementPending: false,
-  onstages: [],
-  summons: [],
-  supports: [],
-  usedCardIds: [],
-  usedSkillIds: [],
 });
 
 describe(playGcgCard, () => {

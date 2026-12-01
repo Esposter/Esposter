@@ -3,7 +3,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
-import { attachSuperlativeSuperstrength } from "#src/services/gcg/cards/superlativeSuperstrength";
+import { attachSuperlativeSuperstrength } from "#src/services/gcg/cards/attachSuperlativeSuperstrength";
 import { takeOne } from "@esposter/shared";
 
 const RAGING_ONI_KING_BONUS = 1;

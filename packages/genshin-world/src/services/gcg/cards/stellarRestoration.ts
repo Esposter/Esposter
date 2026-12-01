@@ -1,18 +1,11 @@
-import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
 import { Element } from "#src/models/shared/Element";
-import { ELECTRO_INFUSION_ID, LIGHTNING_STILETTO_ID } from "#src/services/gcg/cards/constants";
-import { electroInfusion } from "#src/services/gcg/cards/electroInfusion";
-import { addGcgZoneCardToCharacter } from "#src/services/gcg/effects/addGcgZoneCardToCharacter";
+import { LIGHTNING_STILETTO_ID } from "#src/services/gcg/cards/constants";
+import { grantElectroInfusion } from "#src/services/gcg/cards/grantElectroInfusion";
 import { takeOne } from "@esposter/shared";
 
 const STELLAR_RESTORATION_DAMAGE = 3;
-// The character using the skill gains Electro Infusion
-const grantElectroInfusion = (context: GcgEffectContext): void => {
-  const { duel, sideIndex } = context;
-  addGcgZoneCardToCharacter(context, takeOne(duel.sides, sideIndex).activeIndex, ELECTRO_INFUSION_ID, electroInfusion);
-};
 // Stellar Restoration, Keqing's elemental skill: 3 Electro DMG. Once the damage is dealt, a Lightning Stiletto is
 // Created in hand if the hand has room (the wiki's Stellar Restoration (Character Card Skill)). With a Lightning
 // Stiletto in hand, every copy there is discarded instead and Keqing gains Electro Infusion, and no copy is created

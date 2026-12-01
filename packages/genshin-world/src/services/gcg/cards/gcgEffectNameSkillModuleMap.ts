@@ -7,6 +7,7 @@ import { blusteringBlade } from "#src/services/gcg/cards/blusteringBlade";
 import { breastplate } from "#src/services/gcg/cards/breastplate";
 import { chonghuasLayeredFrost } from "#src/services/gcg/cards/chonghuasLayeredFrost";
 import { clawAndThunder } from "#src/services/gcg/cards/clawAndThunder";
+import { BURNING_ASSAULT_EFFECT_NAME } from "#src/services/gcg/cards/constants";
 import { dandelionBreeze } from "#src/services/gcg/cards/dandelionBreeze";
 import { dawn } from "#src/services/gcg/cards/dawn";
 import { divineMaidensDeliverance } from "#src/services/gcg/cards/divineMaidensDeliverance";
@@ -69,7 +70,6 @@ import { yakanEvocation } from "#src/services/gcg/cards/yakanEvocation";
 
 // Every character skill's own script, by the effect name the game gives the skill
 export const GcgEffectNameSkillModuleMap: Map<string, GcgSkillModule> = new Map<string, GcgSkillModule>([
-  ["Card_Vehicle_1230311", burningAssault],
   ["Char_Skill_11022", icyPaws],
   ["Char_Skill_11023", signatureMix],
   ["Char_Skill_11032", frostgnaw],
@@ -136,4 +136,5 @@ export const GcgEffectNameSkillModuleMap: Map<string, GcgSkillModule> = new Map<
   ["Char_Skill_30023", hide],
   ["Char_Skill_33024", flowfireEdgeSkill],
   ["Char_Skill_34063", elementalSedimentation],
+  [BURNING_ASSAULT_EFFECT_NAME, burningAssault],
 ]);

@@ -1,7 +1,7 @@
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 
+import { attachSuperlativeSuperstrength } from "#src/services/gcg/cards/attachSuperlativeSuperstrength";
 import { ARATAKI_ITTO_ID } from "#src/services/gcg/cards/constants";
-import { attachSuperlativeSuperstrength } from "#src/services/gcg/cards/superlativeSuperstrength";
 import { takeOne } from "@esposter/shared";
 
 // Attaches Superlative Superstrength to Arataki Itto on the side, when she is on it
