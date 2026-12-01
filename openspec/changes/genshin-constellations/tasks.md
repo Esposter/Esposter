@@ -16,3 +16,7 @@
 
 - [x] 4.1 Show the Stella Fortuna each draw brings on its result card. Verify: a test named after the scenario 'a duplicate's result card shows its Stella Fortuna', seen failing first.
 - [ ] 4.2 Show the Masterless Stella Fortuna a five-star past six copies brings on its result card. Verify: a test named after the scenario 'a five-star past six copies' result card shows its Masterless Stella Fortuna', proven failing with its fix reverted (the `testing` skill's regression proof).
+
+## 5. Gate constants through the shared kit constants
+
+- [ ] 5.1 Replace each kit's local ascension and constellation gate constants (`ASCENSION_1`, `ASCENSION_4`, `CONSTELLATION_2`, `CONSTELLATION_4`, `CONSTELLATION_6` and the rest of the names `packages/genshin-world/src/services/kit/constants.ts` exports) with imports from that file, across the character kit modules under `packages/genshin-world/src/services/kit`, which still define their own copies (`flinsKit.ts`, `chevreuseKit.ts`, `tighnariKit.ts` and the rest). Scope the sweep first: a copy whose value differs from the shared one, or a name the shared file does not export, is decided before it moves. Verify: `grep` finds no local `ASCENSION_` or `CONSTELLATION_` definition outside `constants.ts`, and the existing kit suites stay green.
