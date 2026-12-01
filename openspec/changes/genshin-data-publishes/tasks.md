@@ -6,7 +6,7 @@ Each task is done when its slice is published (the `genshin-data` skill), its re
 
 - [x] 1.1 Drop `characterIds` from the published `gcg/deck` records: the builder stops writing them, the publish runs, and `gcgDeckSchema.ts` (~line 33) stops stripping them. Verify: the gcg deck suites, with no strip left.
 - [x] 1.2 Rename the `home/areas` record's `exterior` flag to `isExterior` in the scripts builder, publish, and rename `HomeArea.ts`'s field in the same commit. Verify: the home suites.
-- [ ] 1.3 Carry the level a namecard unlocks at in the friendship slice, and read it where `friendship/constants.ts` (~line 2) holds it. Verify: the friendship suites.
+- [x] 1.3 Carry the level a namecard unlocks at in the friendship slice, and read it where `friendship/constants.ts` (~line 2) holds it. Verify: the friendship suites.
 - [ ] 1.4 Carry the fishing material id (`MaterialExcelConfigData` 220026) and main quest id (70661) in the fishing slice, read where `fishing/constants.ts` (~lines 22 and 26) holds them. Verify: the fishing suites.
 
 ## 2. A record the builder gains

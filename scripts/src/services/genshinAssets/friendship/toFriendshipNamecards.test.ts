@@ -39,7 +39,7 @@ describe(toFriendshipNamecards, () => {
     ];
 
     expect(toFriendshipNamecards(cardRows, new Map([[REWARD_ID, REWARD_ROW]]), [MATERIAL_ROW])).toStrictEqual([
-      { characterId: AVATAR_ID, itemId: ITEM_ID, nameTextId: NAME_TEXT_ID },
+      { characterId: AVATAR_ID, itemId: ITEM_ID, level: 10, nameTextId: NAME_TEXT_ID },
     ]);
   });
 

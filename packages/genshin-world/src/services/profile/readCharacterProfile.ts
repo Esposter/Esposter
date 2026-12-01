@@ -4,7 +4,6 @@ import type { GameLanguage } from "genshin-text";
 import { GameDataset } from "#src/models/data/GameDataset";
 import { profileTextSchema } from "#src/models/profile/ProfileText";
 import { readGameDataEntry } from "#src/services/data/readGameDataEntry";
-import { FRIENDSHIP_NAMECARD_LEVEL } from "#src/services/friendship/constants";
 import { readFriendshipLevels } from "#src/services/friendship/readFriendshipLevels";
 import { readFriendshipNamecards } from "#src/services/friendship/readFriendshipNamecards";
 import { computeLevelReached } from "#src/services/shared/computeLevelReached";
@@ -27,7 +26,7 @@ export const readCharacterProfile = async (
   const namecard = namecards.find(({ characterId }) => characterId === avatarId);
   return {
     friendshipLevel,
-    namecardNameTextId: namecard && friendshipLevel >= FRIENDSHIP_NAMECARD_LEVEL ? namecard.nameTextId : 0,
+    namecardNameTextId: namecard && friendshipLevel >= namecard.level ? namecard.nameTextId : 0,
     profileText,
   };
 };

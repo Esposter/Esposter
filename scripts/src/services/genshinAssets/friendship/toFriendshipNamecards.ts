@@ -17,7 +17,7 @@ export const toFriendshipNamecards = (
   const materialMap = new Map(materialRows.map((materialRow) => [materialRow.id, materialRow]));
   return cardRows
     .filter(({ fetterLevel }) => fetterLevel === FRIENDSHIP_NAMECARD_LEVEL)
-    .map(({ avatarId, rewardId }) => {
+    .map(({ avatarId, fetterLevel, rewardId }) => {
       const reward = rewardMap.get(rewardId);
       if (!reward) throw new InvalidOperationError(Operation.Read, String(rewardId), "has no row in the reward table");
       const rewardItem = reward.rewardItemList.find(({ itemId }) => itemId > 0);
@@ -30,6 +30,11 @@ export const toFriendshipNamecards = (
           String(rewardItem.itemId),
           "is no namecard in the material table",
         );
-      return { characterId: avatarId, itemId: rewardItem.itemId, nameTextId: materialRow.nameTextMapHash };
+      return {
+        characterId: avatarId,
+        itemId: rewardItem.itemId,
+        level: fetterLevel,
+        nameTextId: materialRow.nameTextMapHash,
+      };
     });
 };

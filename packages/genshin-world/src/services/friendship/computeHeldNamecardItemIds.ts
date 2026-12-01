@@ -2,7 +2,6 @@ import type { Character } from "#src/models/character/Character";
 import type { FriendshipLevel } from "#src/models/friendship/FriendshipLevel";
 import type { FriendshipNamecard } from "#src/models/friendship/FriendshipNamecard";
 
-import { FRIENDSHIP_NAMECARD_LEVEL } from "#src/services/friendship/constants";
 import { computeLevelReached } from "#src/services/shared/computeLevelReached";
 
 // The item ids of the namecards the characters' Friendship has opened, a namecard held from the level it is reached at
@@ -15,8 +14,7 @@ export const computeHeldNamecardItemIds = (
   const characterExpMap = new Map(characters.map(({ friendshipExp, id }) => [id, friendshipExp]));
   return namecards
     .filter(
-      ({ characterId }) =>
-        computeLevelReached(characterExpMap.get(characterId) ?? 0, friendshipLevels) >= FRIENDSHIP_NAMECARD_LEVEL,
+      ({ characterId, level }) => computeLevelReached(characterExpMap.get(characterId) ?? 0, friendshipLevels) >= level,
     )
     .map(({ itemId }) => itemId);
 };

@@ -813,10 +813,10 @@
       "sha256": "3832e2a2a0a2cfff1c33517482f0413e954ad2f6ce579cfa8b947d8f3f373b70"
     },
     "friendship/friendship": {
-      "bytes": 8022,
+      "bytes": 9342,
       "extension": ".json",
       "scope": "friendship/friendship",
-      "sha256": "2c14fa9ba3234b231c69a7c936913050aa58e3a614b4616d257a155e2a87e36c"
+      "sha256": "0ec37803aaaf6b30a1f17b1fd346c26b3cdeb0c9a821d9222c3a050e1a3aa00b"
     },
     "frostbearingTreePlaces/mondstadt": {
       "bytes": 83,
