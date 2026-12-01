@@ -11,8 +11,8 @@
   text-align: left;
 }
 
-/* The list a picker scrolls: its rows stacked, shrinking to the height its picker leaves it and scrolling past that. Each
-   picker sets its own gap between the rows */
+/* The list a picker scrolls: its rows stacked, shrinking to the height its picker leaves it and scrolling past that.
+   Each picker sets its own gap between the rows */
 .picker-list {
   display: flex;
   flex-direction: column;

@@ -20,7 +20,6 @@
   opacity: 1;
 }
 
-/* A pointer's hover is guarded by `(hover: hover)`, so a touch screen leaves no tint after a tap */
 @media (hover: hover) {
   .row-tint:enabled:hover::before {
     opacity: 1;

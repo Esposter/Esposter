@@ -1,5 +1,6 @@
-/* The detail pane's frame and the children it places: each direct child of the pane is absolute, pointer-events auto, with no
-   margin, so every pane that is a child of it pulls this sheet in to draw its own */
+/* The detail pane's frame and the children it places: each direct child of the pane is absolute, pointer-events auto,
+   with no margin, so every pane that is a child of it pulls this sheet in to draw its own. The cream is `GAME_CREAM`,
+   restated because this sheet is plain CSS */
 .detail {
   position: absolute;
   top: 0;
@@ -13,7 +14,8 @@
   position: absolute;
   margin: 0;
 }
-/* The game's label sits right of its icon, which is not drawn, so the padding pushes the label along by half of itself */
+/* The game's label sits right of its icon, which is not drawn, so the padding pushes the label along by half of
+   itself */
 .action {
   box-sizing: border-box;
   top: calc(var(--unit) * 963);

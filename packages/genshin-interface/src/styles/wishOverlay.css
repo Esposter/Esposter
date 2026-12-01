@@ -1,4 +1,5 @@
-/* The overlay, panel, title and close the wish screens share, WishDetails and WishHistory alike */
+/* The overlay, panel, title and close the wish screens share, WishDetails and WishHistory alike. The cream is
+   `GAME_CREAM`, restated because this sheet is plain CSS */
 .wish-details,
 .wish-history {
   position: absolute;
@@ -26,9 +27,9 @@
   font-size: calc(var(--unit) * 28);
 }
 
-/* The close is the game's flag: a gold tab with its far side notched in, the cross cream in it, measured off the Details
-   popup at 1440 high (references/wish-details-1.png). The popup's own place is provisional, so the flag is set inside
-   the panel's corner */
+/* The close is the game's flag: a gold tab with its far side notched in, the cross cream in it. Its place is
+   provisional, as the Wish popups clip in the roadmap's References sought list has yet to show the popup's own place
+   and size, so the flag is set inside the panel's corner */
 .close {
   position: absolute;
   top: calc(var(--unit) * 24);
