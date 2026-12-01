@@ -12,7 +12,6 @@ import { readdir, stat } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 
-import { ServedPublicStorageBuckets } from "../../../packages/db-schema/src/models/storage/StorageBucket.ts";
 import { MEBIBYTE } from "../../../packages/shared/src/services/app/constants.ts";
 
 // The world package's own folder, found through its manifest, which is there before any build
@@ -37,16 +36,6 @@ export const nitro: NonNullable<NuxtConfig["nitro"]> = {
   // The dev runner loads `miniflare` by name from the app root, where nothing resolves it, so it is pointed at the
   // Install of the catalog's miniflare that `@esposter/db-mock` holds
   deps: { paths: { miniflare: miniflareDirectory } },
-  // A public object's stable url is `${PUBLIC_ASSETS_BASE_URL}/{bucket}/{key}`, which Cloudflare rewrites onto the
-  // Worker's `/assets` route at the edge. The dev server has no edge, so it proxies each served bucket's path to the
-  // Same route on its own origin, and the base is the origin in every environment
-  ...(process.env.BASE_URL
-    ? {
-        devProxy: Object.fromEntries(
-          ServedPublicStorageBuckets.map((bucket) => [`/${bucket}/**`, `${process.env.BASE_URL}/assets`]),
-        ),
-      }
-    : {}),
   // A package resolves the build the Workers runtime runs, as wrangler's own bundler resolves it: a Worker is a web
   // Runtime, so a package's browser build is taken over its Node one. The preset names `workerd` and `worker` alone, so
   // Cheerio, which mjml reaches through juice, resolved its Node build, whose undici compiles WebAssembly the

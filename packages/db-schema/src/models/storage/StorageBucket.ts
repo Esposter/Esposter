@@ -17,6 +17,3 @@ export type StorageBucket = (typeof StorageBucket)[keyof typeof StorageBucket];
 export const storageBucketSchema = z.enum(StorageBucket) satisfies z.ZodType<StorageBucket>;
 
 export const StorageBuckets = Object.values(StorageBucket);
-// The buckets the web Worker serves at their stable urls: the app's own and the users'. The shared hosted bucket is read
-// From its custom domain, so it is not served there
-export const ServedPublicStorageBuckets = [StorageBucket.PublicAppAssets, StorageBucket.PublicUserAssets] as const;

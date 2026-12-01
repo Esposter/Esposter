@@ -1,7 +1,9 @@
-import { ServedPublicStorageBuckets } from "@esposter/db-schema";
+import { StorageBucket } from "@esposter/db-schema";
 import { z } from "zod";
 
-const servedPublicBucketSchema = z.enum(ServedPublicStorageBuckets);
+// The buckets the Worker serves at their stable urls: the app's own and the users'. The shared hosted bucket is read
+// From its custom domain, so it is not served here
+const servedPublicBucketSchema = z.enum([StorageBucket.PublicAppAssets, StorageBucket.PublicUserAssets]);
 
 export const parsePublicBucket = (bucketName: string) => {
   const { data, success } = servedPublicBucketSchema.safeParse(bucketName);
