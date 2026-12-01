@@ -51,9 +51,10 @@ export const readBrightnessBands = async (referenceId: string, pageRoot?: string
   // The reference is read at its own size first, as `openWitnessPage` reads it, and the one resize below takes both
   // Sides down
   const image = await readReferenceImage(referencePath, width, height);
+  const shot = await readFile(shotPath);
   const [referenceRgb, oursRgb] = await Promise.all([
     readRawRgb(image, DISPLAY_WIDTH, displayHeight),
-    readRawRgb(await readFile(shotPath), DISPLAY_WIDTH, displayHeight),
+    readRawRgb(shot, DISPLAY_WIDTH, displayHeight),
   ]);
   return computeBrightnessBands(
     referenceRgb,

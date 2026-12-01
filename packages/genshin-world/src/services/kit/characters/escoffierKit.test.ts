@@ -63,15 +63,15 @@ const readOwnCriticalDamageBonus = (context: KitContext, element: Element): numb
     context.kitEffectState.effects,
   ) ?? 0;
 
+// The ids of the fields Scoring Cuts leaves going, at the ascension
+const castScoringCutsFieldIds = (ascension: number): (string | undefined)[] => {
+  const context = createKitTestContext(createEscoffierCombatant(ascension));
+  ESCOFFIER_KIT.elementalBurst.onStart?.(context);
+  return context.kitEffectState.effects.flatMap((effect) => (effect.kind === "field" ? [effect.id] : []));
+};
+
 describe(createEscoffierKitBehaviour, () => {
   const SCORING_CUTS_HEAL_FIELD_ID = "escoffier-scoring-cuts-heal";
-
-  // The ids of the fields Scoring Cuts leaves going, at the ascension
-  const castScoringCutsFieldIds = (ascension: number): (string | undefined)[] => {
-    const context = createKitTestContext(createEscoffierCombatant(ascension));
-    ESCOFFIER_KIT.elementalBurst.onStart?.(context);
-    return context.kitEffectState.effects.flatMap((effect) => (effect.kind === "field" ? [effect.id] : []));
-  };
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();

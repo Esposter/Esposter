@@ -213,7 +213,7 @@ describe(createBaizhuKitBehaviour, () => {
     ).toStrictEqual([[BAIZHU_ENEMY, AttackTag.ElementalSkill, Element.Dendro, 2.5]]);
   });
 
-  test("an inactive constellation changes nothing", () => {
+  test("an inactive constellation's switch queues no Splice", () => {
     expect.hasAssertions();
 
     const { baizhu, context, teammate } = createSpliceTeam(1);
