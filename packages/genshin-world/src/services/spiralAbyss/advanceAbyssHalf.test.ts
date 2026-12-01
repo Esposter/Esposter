@@ -9,8 +9,7 @@ describe(advanceAbyssHalf, () => {
   test("a half advances when its last enemy is defeated", () => {
     expect.hasAssertions();
 
-    expect(advanceAbyssHalf(CHALLENGE, 2)).toBe(CHALLENGE);
-    expect(advanceAbyssHalf(CHALLENGE, 0)).toStrictEqual({ ...CHALLENGE, defeatedHalfCount: 1 });
+    expect(advanceAbyssHalf(CHALLENGE)).toStrictEqual({ ...CHALLENGE, defeatedHalfCount: 1 });
   });
 
   test("a finished chamber does not advance past its last half", () => {
@@ -18,6 +17,6 @@ describe(advanceAbyssHalf, () => {
 
     const finished: AbyssChallenge = { ...CHALLENGE, defeatedHalfCount: 2 };
 
-    expect(advanceAbyssHalf(finished, 0)).toBe(finished);
+    expect(advanceAbyssHalf(finished)).toBe(finished);
   });
 });

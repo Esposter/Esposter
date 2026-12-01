@@ -7,5 +7,5 @@ import { AbyssStarConditionKind } from "#src/models/spiralAbyss/AbyssStarConditi
 // Monolith's health above it. A chamber with no monolith meets no monolith condition
 export const checkIsAbyssStarConditionMet = (condition: AbyssStarCondition, challenge: AbyssChallenge): boolean => {
   if (condition.kind === AbyssStarConditionKind.LeftTime) return challenge.secondsLeft > condition.threshold;
-  return challenge.monolithPercent !== undefined && challenge.monolithPercent > condition.threshold;
+  else return challenge.monolithPercent !== undefined && challenge.monolithPercent > condition.threshold;
 };

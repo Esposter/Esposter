@@ -12,7 +12,7 @@ export const defeatAbyssArenaEnemy = (arena: AbyssArena, defeatedCampId: string 
   if (arena.camp === undefined || arena.camp.id !== defeatedCampId) return arena;
   const defeatsInHalf = arena.defeatsInHalf + 1;
   if (defeatsInHalf < arena.camp.members.length) return { ...arena, defeatsInHalf };
-  const challenge = advanceAbyssHalf(arena.challenge, 0);
+  const challenge = advanceAbyssHalf(arena.challenge);
   if (checkIsAbyssChallengeCleared(challenge)) return { ...arena, camp: undefined, challenge, defeatsInHalf: 0 };
   return {
     ...arena,

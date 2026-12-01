@@ -29,5 +29,5 @@ export const applyStardreadShockwave = (
       (reactionType === ReactionType.Swirl && element === Element.Cryo),
   );
   if (!isTriggered || seconds < readySeconds) return { readySeconds };
-  return { readySeconds: seconds + STARDREAD_COOLDOWN_SECONDS, shockwavePosition: position };
+  else return { readySeconds: seconds + STARDREAD_COOLDOWN_SECONDS, shockwavePosition: position };
 };
