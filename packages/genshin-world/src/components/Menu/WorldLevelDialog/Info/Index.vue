@@ -38,7 +38,7 @@ const { scrollThumb, updateScrollThumb } = useScrollThumb(body, info, { isRevers
 
 <style scoped>
 /* The body scrolls from its end, where the game opens it, so a column laid out in reverse starts there; its lines are
-   The recording's 32 units apart at a cap height of 20, spaced out to its lines' widths, and its last line's box ends
+   the recording's 32 units apart at a cap height of 20, spaced out to its lines' widths, and its last line's box ends
    23.5 units above the track's foot */
 .body {
   position: absolute;

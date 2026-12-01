@@ -42,7 +42,6 @@ interface Bought {
   purchases: ShopPurchase[];
   wallet: Wallet;
 }
-
 // A good on offer: a Fate the shop's dataset gives, or a character or weapon of the rotation
 type Offer =
   | { good: PaimonsBargainsGood; kind: typeof ShopOfferKind.Character | typeof ShopOfferKind.Weapon }

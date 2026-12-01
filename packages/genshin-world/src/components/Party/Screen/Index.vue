@@ -54,7 +54,6 @@ const slots = computed<PartySetupSlot[]>(() => {
     name: slot.name,
   }));
 });
-
 // The team a step from the one shown lands on, the arrows going round the teams from the last back to the first
 const stepTeamIndex = (step: number) => (teamIndex.value + step + party.teams.length) % party.teams.length;
 const stepTeam = (step: number) => {

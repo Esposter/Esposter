@@ -8,7 +8,6 @@ interface Props {
   // The minute the advance targets, which the pointer hand stands at
   targetMinutes: number;
 }
-
 // How far the pointer has dialled the advance, in minutes, which the screen counts the target from
 const modelValue = defineModel<number>({ required: true });
 defineProps<Props>();

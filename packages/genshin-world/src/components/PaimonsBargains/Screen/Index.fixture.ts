@@ -25,7 +25,6 @@ const maxedCharacter = {
   ),
   constellationCount: CONSTELLATION_COUNT,
 };
-
 // Paimon's Bargains at the top Adventure Rank, its Fates and this month's rotation on offer, with an empty wallet and
 // No purchase yet. The reference is the 2021 build's hub, so its rotation and Fates are not the current ones: only the
 // Frame and its layout are comparable
