@@ -279,7 +279,9 @@
 - `scripts/src/services/genshinAssets/enemies` — `nameMonsterAssets.test.ts`, `nameMonsterAssets.ts`, `parseControllerStates.test.ts`, `parseControllerStates.ts`, `parseEnemyKinds.ts`, `parseLuaTable.test.ts`, `parseLuaTable.ts`, `readAnimationClipNames.ts`, `readFieldName.ts`, `readMaterialIdsByName.ts`, `readMonsterAssetRows.ts`, `readMonsterControllerStates.ts`, `readMonsterCurveRows.ts`, `readPathIdText.ts`, `readPlacedMonsterRows.ts`, `readRegionCampsData.ts`, `readWikiPageContent.ts`, `toArticleDropSource.test.ts`, `toArticleDropSource.ts`, `toDropFamilyLines.ts`, `toDropSource.ts`, `toDropTable.ts`, `toEnemyKindName.ts`, `toMaterialDrops.ts`, `tokenizeLuaTable.ts`
 - `scripts/src/services/genshinAssets/enemies` — `toEnemyWikiPageTitles.test.ts`, `toEnemyWikiPageTitles.ts`, `toLevelCurves.ts`, `toMaterialItemId.ts`, `toWikiPageCachePath.ts`, `writeWikiPage.test.ts`
 - `scripts/src/services/genshinAssets` — `expeditions`, `exploration`
-- `scripts/src/services/genshinAssets` — `fishing`, `forging`, `friendship`
+- `scripts/src/services/genshinAssets` — `fishing`
+- `scripts/src/services/genshinAssets` — `forging`
+- `scripts/src/services/genshinAssets` — `friendship`
 - `scripts/src/services/genshinAssets` — `gadgets`, `gathering`
 - `scripts/src/services/genshinAssets` — `gcg`, `home`
 - `scripts/src/services/genshinAssets` — `imaginarium`, `items`
