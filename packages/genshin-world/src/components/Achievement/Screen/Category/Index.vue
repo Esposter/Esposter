@@ -12,7 +12,6 @@ interface Props {
   isSelected: boolean;
   // The share of the category's achievements that are finished, read once for the list and the banner
   percent: number;
-  // The achievements' and categories' words in the reader's language, by the game's text id
   textMap: Readonly<Record<string, string>>;
 }
 
@@ -50,8 +49,8 @@ const emit = defineEmits<{ select: [] }>();
 }
 
 /* Lit as a row is, a tint over its own box behind its words, the selected one too: on a pointer's hover only, so a tap
-   leaves none, and on focus or the forced hover; pressed at once. Provisional, as the interface hover clip in the roadmap's References sought list has yet to show a category under the
-   pointer */
+   leaves none, and on focus or the forced hover; pressed at once. Provisional, as the interface hover clip in the
+   roadmap's References sought list has yet to show a category under the pointer */
 @media (hover: hover) {
   .category:enabled:hover {
     background-image: linear-gradient(v-bind(GAME_ROW_HOVER), v-bind(GAME_ROW_HOVER));
@@ -87,7 +86,8 @@ const emit = defineEmits<{ select: [] }>();
   content: "";
 }
 
-/* The traced badge of the category, placed at the reference's pixel 164 by 178, which is 12 in from the row's left edge */
+/* The traced badge of the category, placed at the reference's pixel 164 by 178, which is 12 in from the row's left
+   edge */
 .mark-category-badge {
   top: 0;
   left: calc(var(--unit) * 12);

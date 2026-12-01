@@ -114,7 +114,8 @@ const faceStyle = computed(() => ({
   letter-spacing: calc(var(--unit) * 1.1);
 }
 
-/* Set under the game's cap height, as its face is wider than Signika there, so a single line is letter-spaced to its width */
+/* Set under the game's cap height, as its face is wider than Signika there, so a single line is letter-spaced to its
+   width */
 .name:not([data-two-lines]) .label {
   letter-spacing: calc(var(--unit) * 1.6);
   white-space: nowrap;

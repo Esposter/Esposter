@@ -80,7 +80,7 @@ const getEntryKills = (entry: ArchiveEntry): number | undefined =>
     ? (killsMap.get(entry.id) ?? 0)
     : undefined;
 // Each weapon's rarity in stars by its entry's id, derived once from the data map this screen is given
-const rarityMap = computed(
+const entryIdRarityMap = computed(
   () => new Map(Array.from(weaponDataMap, ([id, { rarity }]): [number, number] => [id, rarity])),
 );
 // Q, E and the arrows at the screen's edges step between the sections, held at the first and the last
@@ -118,7 +118,7 @@ const getAdjacentSection = (step: number): ArchiveSection =>
         :is-selected="entry.id === selectedEntry?.id"
         :kills="getEntryKills(entry)"
         :name="getEntryName(entry)"
-        :rarity="rarityMap.get(entry.id)"
+        :rarity="entryIdRarityMap.get(entry.id)"
         @click="checkIsEntryReadable(entry.id) ? emit('readBook', entry.id) : (selectedEntryId = entry.id)"
       />
     </div>
@@ -139,13 +139,14 @@ const getAdjacentSection = (step: number): ArchiveSection =>
 </template>
 
 <style scoped>
-/* The title sets a point larger than the shared header's, as the Archive's breadcrumb is set in its still at 1920 by 1080 */
+/* The title sets a point larger than the shared header's, as the Archive's breadcrumb is set in its still at 1920 by
+   1080 */
 :deep(.title) {
   font-size: calc(var(--unit) * 28.8);
 }
 
-/* The title's and the counter's gold is outlined in black, as the game outlines its text. The counter is its own component,
-   whose root takes this shadow from here beside the title's */
+/* The title's and the counter's gold is outlined in black, as the game outlines its text. The counter is its own
+   component, whose root takes this shadow from here beside the title's */
 :deep(.title),
 .counter {
   text-shadow:
@@ -155,8 +156,8 @@ const getAdjacentSection = (step: number): ArchiveSection =>
     0 calc(var(--unit) * -1) #000;
 }
 
-/* Its marks are measured off the Archive's still at 1920 by 1080, one of its pixels a unit. The grid's top and side padding keep a
-   tile's "New" badge, which stands above and to the right of its tile, inside the scrolling box */
+/* Its marks are measured off the Archive's still at 1920 by 1080, one of its pixels a unit. The grid's top and side
+   padding keep a tile's "New" badge, which stands above and to the right of its tile, inside the scrolling box */
 .grid {
   position: absolute;
   box-sizing: border-box;
@@ -175,7 +176,8 @@ const getAdjacentSection = (step: number): ArchiveSection =>
   scrollbar-width: none;
 }
 
-/* The grid's scrollbar thumb, drawn where the still shows it at the top of the list and not moved as the grid scrolls */
+/* The grid's scrollbar thumb, drawn where the still shows it at the top of the list and not moved as the grid
+   scrolls */
 .scrollbar {
   position: absolute;
   top: calc(var(--unit) * 132);

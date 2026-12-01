@@ -54,7 +54,7 @@ const categoryPercent = (categoryId: number): number => {
   return total === 0 ? 0 : Math.round((finishedCount(categoryId) / total) * 100);
 };
 // Each category's share is read once for the list and the banner, not walked again by each row on every render
-const categoryPercents = computed(
+const categoryIdPercentMap = computed(
   () => new Map(categories.map((category): [number, number] => [category.id, categoryPercent(category.id)])),
 );
 // The list opens scrolled to the selected category, and follows it when Q or E steps to another
@@ -108,7 +108,7 @@ useListScreenTabStep(
         :key="category.id"
         :category
         :is-selected="category.id === selectedCategoryId"
-        :percent="categoryPercents.get(category.id) ?? 0"
+        :percent="categoryIdPercentMap.get(category.id) ?? 0"
         :text-map
         @select="selectedCategoryId = category.id"
       />
@@ -133,7 +133,7 @@ useListScreenTabStep(
       <span class="namecard" />
       <p class="banner-title">{{ gameText[GameTextKey.AchievementProgress] }}</p>
       <p class="banner-hint">{{ gameText[GameTextKey.AchievementNamecardHint] }}</p>
-      <span class="rate">{{ categoryPercents.get(selectedCategoryId) ?? 0 }} %</span>
+      <span class="rate">{{ categoryIdPercentMap.get(selectedCategoryId) ?? 0 }} %</span>
       <span class="track"><span class="fill" /></span>
       <span class="status" />
     </div>
@@ -159,7 +159,8 @@ useListScreenTabStep(
   color: #fff;
 }
 
-/* The traced laurel at the header's left, placed at the reference's pixel 132 by 11, which is 36 and 11 in from the screen's corner */
+/* The traced laurel at the header's left, placed at the reference's pixel 132 by 11, which is 36 and 11 in from the
+   screen's corner */
 .mark-laurel {
   top: calc(var(--unit) * 11);
   left: calc(var(--unit) * 36);
@@ -179,7 +180,8 @@ useListScreenTabStep(
   line-height: calc(var(--unit) * 30);
 }
 
-/* The count sits at the heading's line, its left edge measured off the reference's header, the number drawn in its own colour */
+/* The count sits at the heading's line, its left edge measured off the reference's header, the number drawn in its
+   own colour */
 .completed {
   position: absolute;
   top: calc(var(--unit) * 27);
@@ -220,7 +222,8 @@ useListScreenTabStep(
   stroke-linecap: round;
 }
 
-/* The placeholder starts 43 units in from the box's left edge, where the magnifier's space ends, and is centred on its height */
+/* The placeholder starts 43 units in from the box's left edge, where the magnifier's space ends, and is centred on
+   its height */
 .search-placeholder {
   position: absolute;
   top: 0;
@@ -232,8 +235,8 @@ useListScreenTabStep(
   align-items: center;
 }
 
-/* The list is scrolled to the selected category, its rows 534 wide and its bar at the right edge; its left padding holds
-   the pointer that marks the selected row */
+/* The list is scrolled to the selected category, its rows 534 wide and its bar at the right edge; its left padding
+   holds the pointer that marks the selected row */
 .list {
   position: absolute;
   top: calc(var(--unit) * 143);
@@ -251,8 +254,8 @@ useListScreenTabStep(
   scrollbar-width: thin;
 }
 
-/* The cream panel with its dark slate frame, and the frame's ornaments traced over it: the top right bracket is the top left one
-   mirrored across the frame's axis, which is x 1249.5 in the reference, so one trace serves both */
+/* The cream panel with its dark slate frame, and the frame's ornaments traced over it: the top right bracket is the top
+   left one mirrored across the frame's axis, which is x 1249.5 in the reference, so one trace serves both */
 .frame {
   position: absolute;
   top: calc(var(--unit) * 95);
@@ -272,9 +275,9 @@ useListScreenTabStep(
   content: "";
 }
 
-/* The frame's ornaments, each placed at its reference pixel, measured from the frame's own corners: the top left bracket
-   at 719 by 94, its mirror at 1750 by 94, the bottom left tab at 736 by 1004, the bottom right joint at 1760 by 1000, and the
-   bottom tab at 1662 by 1022 */
+/* The frame's ornaments, each placed at its reference pixel, measured from the frame's own corners: the top left
+   bracket at 719 by 94, its mirror at 1750 by 94, the bottom left tab at 736 by 1004, the bottom right joint at 1760
+   by 1000, and the bottom tab at 1662 by 1022 */
 .mark-frame-corner-top-left {
   top: calc(var(--unit) * 94);
   left: calc(var(--unit) * 623);

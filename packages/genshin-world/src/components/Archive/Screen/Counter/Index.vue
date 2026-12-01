@@ -6,7 +6,6 @@ import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-te
 
 interface Props {
   gameText: GameText;
-  // The entries the player has met, by section
   progressMap: ArchiveProgress;
 }
 

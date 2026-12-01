@@ -13,7 +13,6 @@ interface Props {
   gameText: GameText;
   // The progress of the achievements by their ids, which the row reads its count and whether it is finished from
   progressMap: ReadonlyMap<number, AchievementProgress>;
-  // The achievements' and categories' words in the reader's language, by the game's text id
   textMap: Readonly<Record<string, string>>;
 }
 
@@ -69,7 +68,8 @@ const isRevealed = computed(() => !achievement.isHidden || isFinished.value);
   background: #f5f0eb;
 }
 
-/* The traced medal of the achievement, placed at the reference's pixel 782 by 266, which is 22 and 7 in from the row's corner */
+/* The traced medal of the achievement, placed at the reference's pixel 782 by 266, which is 22 and 7 in from the row's
+   corner */
 .mark-medal {
   top: calc(var(--unit) * 7);
   left: calc(var(--unit) * 22);
