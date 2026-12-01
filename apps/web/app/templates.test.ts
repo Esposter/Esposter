@@ -1,6 +1,6 @@
 import type { AttributeNode, DirectiveNode, ElementNode } from "@vue/compiler-core";
 
-import { BREAKPOINTS } from "#configuration/breakpoints";
+import { BREAKPOINT_ORDER } from "#configuration/breakpoints";
 import { UiStyleToken } from "#src/models/ui/UiStyleToken";
 import { walkElements } from "#src/walkElements.test";
 import unoConfig from "#uno.config";
@@ -182,7 +182,7 @@ describe("attributify", () => {
 // Breakpoint's display outranks, so `hidden md:flex` stays hidden at every width. A region shown from a breakpoint
 // Takes the `hidden` class instead. The breakpoint utility is read from a static class token as well as an attribute
 describe("breakpoints", () => {
-  const BREAKPOINT_UTILITY_REGEX = new RegExp(`^(?:${Object.keys(BREAKPOINTS).join("|")}):`, "u");
+  const BREAKPOINT_UTILITY_REGEX = new RegExp(`^(?:${BREAKPOINT_ORDER.join("|")}):`, "u");
 
   test("shows nothing from a breakpoint that the hidden attribute hides", () => {
     expect.hasAssertions();
