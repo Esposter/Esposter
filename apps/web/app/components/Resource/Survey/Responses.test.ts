@@ -201,8 +201,7 @@ describe("resourceSurveyResponses", () => {
     const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
     await openIndividual(component);
     // The table's own read, the one a delete's refresh supersedes, is started as the owner's screen would start it
-    const { refreshResponses } = component.vm as unknown as { refreshResponses: () => Promise<void> };
-    const lateRefresh = refreshResponses();
+    const lateRefresh = component.vm.refreshResponses();
     chooseDelete(component);
     // The delete's answer refreshes the table, so the refresh is in flight before the late read is released
     await isRefreshing.promise;
