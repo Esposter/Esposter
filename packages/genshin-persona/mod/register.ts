@@ -2,12 +2,11 @@ import type { EngineInterface, Register } from "claude-code";
 
 import { atom, read, update } from "claude-code";
 
-import type { PersonaSpinner, PersonaStatus } from "../types";
-
 import { hashString } from "../src/util/hashString";
-import { parseScriptOutput } from "../src/util/parseScriptOutput";
 import { MUTED_FILE_NAME, STATE_DIRECTORY_NAME, VOICE_LANGUAGE_FILE_NAME } from "../src/util/stateNames";
 import { CardVerbs } from "./CardVerbs";
+import { readPersonaSpinner } from "./readPersonaSpinner";
+import { readPersonaStatus } from "./readPersonaStatus";
 import { VerbDescriptionMap } from "./VerbDescriptionMap";
 
 // The persona's surfaces drawn by the engine itself, so nothing is written into the person's settings: a spinner and
@@ -41,10 +40,8 @@ const refresh = async ($: EngineInterface) => {
     }),
   ]);
   if (statusRun.status === "rejected") return;
-  const [statusOutcome] = await Promise.allSettled([
-    Promise.try(() => parseScriptOutput<PersonaStatus>(statusRun.value.stdout)),
-  ]);
-  if (statusOutcome.status === "rejected") return;
+  const [statusOutcome] = await Promise.allSettled([Promise.try(() => readPersonaStatus(statusRun.value.stdout))]);
+  if (statusOutcome.status === "rejected" || !statusOutcome.value) return;
   const { character, isRecorded } = statusOutcome.value;
   await update($, isCharacterRecordedAtom, () => isRecorded);
   const previous = await read($, characterAtom);
@@ -55,10 +52,9 @@ const refresh = async ($: EngineInterface) => {
     $.process.run(["node", `${$.plugin.root}/scripts/spinner.mjs`, character.name], { timeoutMs: SPINNER_TIMEOUT_MS }),
   ]);
   if (spinnerRun.status === "rejected") return;
-  const [spinnerOutcome] = await Promise.allSettled([
-    Promise.try(() => parseScriptOutput<PersonaSpinner>(spinnerRun.value.stdout)),
-  ]);
-  if (spinnerOutcome.status === "fulfilled") await update($, spinnerAtom, () => spinnerOutcome.value);
+  const [spinnerOutcome] = await Promise.allSettled([Promise.try(() => readPersonaSpinner(spinnerRun.value.stdout))]);
+  if (spinnerOutcome.status === "fulfilled" && spinnerOutcome.value)
+    await update($, spinnerAtom, () => spinnerOutcome.value);
 };
 // Off the dispatch that asked, so neither the session's start nor a verb's answer waits on a node start
 const refreshLater = ($: EngineInterface) => {
