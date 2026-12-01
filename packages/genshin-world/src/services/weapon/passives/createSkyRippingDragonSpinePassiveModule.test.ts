@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitEvent } from "#src/models/kit/KitEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -10,14 +9,13 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
 import { createSkyRippingDragonSpinePassiveModule } from "#src/services/weapon/passives/createSkyRippingDragonSpinePassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createSkyRippingDragonSpinePassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -26,22 +24,17 @@ describe(createSkyRippingDragonSpinePassiveModule, () => {
   // Hits after a burst, for two seconds
   const skyRippingDragonSpinePassiveModule = createSkyRippingDragonSpinePassiveModule([0.1, 0.5, 2, 3]);
   const BURST_USED = { characterId: TRAVELER_CHARACTER_ID, energyCost: 40, kind: KitEventKind.BurstUsed };
-  const createAttackDamageTaken = (attackTag: AttackTag): KitEvent => ({
-    attackTag,
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  });
 
   test("a normal attack hit after a burst queues a vacuum blade at the rank's multiplier of ATK", () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
     skyRippingDragonSpinePassiveModule.onKitEvent?.(BURST_USED, context, wielder);
-    skyRippingDragonSpinePassiveModule.onKitEvent?.(createAttackDamageTaken(AttackTag.NormalAttack), context, wielder);
+    skyRippingDragonSpinePassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
 
     expect(context.strikes).toStrictEqual([
       {
@@ -56,10 +49,14 @@ describe(createSkyRippingDragonSpinePassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    skyRippingDragonSpinePassiveModule.onKitEvent?.(createAttackDamageTaken(AttackTag.NormalAttack), context, wielder);
+    skyRippingDragonSpinePassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
     skyRippingDragonSpinePassiveModule.onKitEvent?.(BURST_USED, context, wielder);
     skyRippingDragonSpinePassiveModule.onKitEvent?.(
-      createAttackDamageTaken(AttackTag.ElementalSkill),
+      createWeaponDamageTaken(wielder, AttackTag.ElementalSkill, enemy),
       context,
       wielder,
     );
@@ -74,7 +71,7 @@ describe(createSkyRippingDragonSpinePassiveModule, () => {
     skyRippingDragonSpinePassiveModule.onKitEvent?.(BURST_USED, context, wielder);
     for (let hitIndex = 0; hitIndex < 4; hitIndex++)
       skyRippingDragonSpinePassiveModule.onKitEvent?.(
-        createAttackDamageTaken(AttackTag.ChargedAttack),
+        createWeaponDamageTaken(wielder, AttackTag.ChargedAttack, enemy),
         context,
         wielder,
       );
@@ -88,7 +85,11 @@ describe(createSkyRippingDragonSpinePassiveModule, () => {
     const context = createKitTestContext(wielder);
     skyRippingDragonSpinePassiveModule.onKitEvent?.(BURST_USED, context, wielder);
     stepKitSeconds(context, 3);
-    skyRippingDragonSpinePassiveModule.onKitEvent?.(createAttackDamageTaken(AttackTag.NormalAttack), context, wielder);
+    skyRippingDragonSpinePassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
 
     expect(context.strikes).toStrictEqual([]);
   });

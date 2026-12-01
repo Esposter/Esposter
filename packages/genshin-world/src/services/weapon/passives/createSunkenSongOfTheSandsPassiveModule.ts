@@ -28,7 +28,7 @@ export const createSunkenSongOfTheSandsPassiveModule = (params: number[]): Passi
   const teamShare = takeOne(params, 4);
   const teamSeconds = takeOne(params, 5);
   return {
-    // The stack reads the Max HP the Wielder's own lines give, not the buffed one: getBuffedCombatant prices the
+    // The stack reads the Max HP the wielder's own lines give, not the buffed one: getBuffedCombatant prices the
     // Passive's bonuses, so a buffed Max HP read here would call back into this function without end
     getPassiveBonuses: (combatant, _healthShare, _deployedCombatants, effects) => [
       {

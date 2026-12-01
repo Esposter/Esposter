@@ -10,13 +10,12 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createSpotlessHeartPassiveModule } from "#src/services/weapon/passives/createSpotlessHeartPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createSpotlessHeartPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -28,15 +27,6 @@ describe(createSpotlessHeartPassiveModule, () => {
   // And a clear of two tenths of a second
   const spotlessHeartPassiveModule = createSpotlessHeartPassiveModule([0.5, 1, 1, 0.2]);
   const SKILL_USED = { characterId: TRAVELER_CHARACTER_ID, kind: KitEventKind.SkillUsed };
-  const createSkillDamageTaken = () => ({
-    attackTag: AttackTag.ElementalSkill,
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  });
 
   test("a skill's strike gains the rank's share of DEF as base damage once the skill is used, and a normal attack gains none", () => {
     expect.hasAssertions();
@@ -69,7 +59,11 @@ describe(createSpotlessHeartPassiveModule, () => {
 
     const context = createKitTestContext(wielder);
     spotlessHeartPassiveModule.onKitEvent?.(SKILL_USED, context, wielder);
-    spotlessHeartPassiveModule.onKitEvent?.(createSkillDamageTaken(), context, wielder);
+    spotlessHeartPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.ElementalSkill, enemy),
+      context,
+      wielder,
+    );
     stepKitSeconds(context, 0.05);
 
     expect(
@@ -100,7 +94,11 @@ describe(createSpotlessHeartPassiveModule, () => {
 
     const context = createKitTestContext(wielder);
     spotlessHeartPassiveModule.onKitEvent?.(SKILL_USED, context, wielder);
-    spotlessHeartPassiveModule.onKitEvent?.(createSkillDamageTaken(), context, wielder);
+    spotlessHeartPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.ElementalSkill, enemy),
+      context,
+      wielder,
+    );
     stepKitSeconds(context, 0.5);
     spotlessHeartPassiveModule.onKitEvent?.(SKILL_USED, context, wielder);
 
