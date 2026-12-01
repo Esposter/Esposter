@@ -21,6 +21,7 @@ import { enhanceWeapon } from "#src/services/weapon/enhanceWeapon";
 import { getBagWeapon } from "#src/services/weapon/getBagWeapon";
 import { getWeaponData } from "#src/services/weapon/getWeaponData";
 import { refineWeapon } from "#src/services/weapon/refineWeapon";
+import { reportRefusal } from "#src/services/weapon/reportRefusal";
 import { setBagWeapon } from "#src/services/weapon/setBagWeapon";
 import { getResult } from "@esposter/shared";
 import { WeaponMenuTab } from "genshin-interface";
@@ -71,10 +72,6 @@ interface WeaponActionsSource {
   // Every weapon's game data by its id, which an enhancement's fodder weapons are read from
   weaponDataMap: MaybeRefOrGetter<ReadonlyMap<number, WeaponData>>;
 }
-// A refusal is the rule's answer and changes nothing, so it is logged and the weapon and the bag stay as they were
-const reportRefusal = (error: Error) => {
-  console.error(error);
-};
 // The weapon screen's action on its open tab, Ascend, Enhance or Refine: each one's bag and wallet transition when it
 // Is accepted, the Mora it spends on the Required line, and whether its button is disabled
 export const useWeaponActions = ({

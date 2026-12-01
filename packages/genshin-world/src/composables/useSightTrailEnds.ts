@@ -4,6 +4,7 @@ import type { GroundPoint } from "genshin-engine";
 
 import { SeelieState } from "#src/models/puzzle/SeelieState";
 import { computeQuestClueTrailEnds } from "#src/services/elementalSight/computeQuestClueTrailEnds";
+import { computed } from "vue";
 
 interface SightTrailEndsOptions {
   // The spots of the bounties' targets standing in the world, which the sight leads a trail to while it is on

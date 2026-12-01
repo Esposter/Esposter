@@ -19,6 +19,7 @@ import {
   WINDRISE_SKY_KEYFRAMES,
   WINDRISE_START_MINUTES,
 } from "#src/services/windrise/constants";
+import { watch } from "vue";
 
 interface WindriseSkyOptions {
   // Whether the clock stands still this frame, as a screen holding it or the witness's clock asks

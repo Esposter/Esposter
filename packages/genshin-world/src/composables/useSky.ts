@@ -12,6 +12,7 @@ import {
   GAME_MINUTES_PER_SECOND,
   sampleSkyState,
 } from "genshin-engine";
+import { onUnmounted } from "vue";
 
 interface SkyOptions {
   // Whether the clock stands still this frame, as a tool holding the witness's clock asks, so one view draws one frame

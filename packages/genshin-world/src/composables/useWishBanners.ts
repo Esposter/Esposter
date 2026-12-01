@@ -1,5 +1,4 @@
 import type { StatTables } from "#src/models/character/StatTables";
-import type { WishItem } from "#src/models/wish/WishItem";
 import type { WishPity } from "#src/models/wish/WishPity";
 import type { WishScheduleEvent } from "#src/models/wish/WishScheduleEvent";
 import type { GameText } from "genshin-text";
@@ -9,6 +8,7 @@ import { BannerKindGameTextKeyMap } from "#src/services/wish/BannerKindGameTextK
 import { BEGINNERS_WISH_LIMIT } from "#src/services/wish/constants";
 import { createBanners } from "#src/services/wish/createBanners";
 import { getOpenEventBanners } from "#src/services/wish/getOpenEventBanners";
+import { toPoolCells } from "#src/services/wish/toPoolCells";
 import { BannerKind, BannerKinds } from "genshin-interface";
 import { splitGameTextColors } from "genshin-text";
 import { computed, ref } from "vue";
@@ -27,9 +27,6 @@ interface WishBannersSource {
   // Each kind's counters, which the beginners' wish leaves the offers once its wishes are made
   pityMap: Ref<Readonly<Record<BannerKind, WishPity>>>;
 }
-
-const toPoolCells = (items: WishItem[], isFeatured: boolean) =>
-  items.map(({ id, name, rarity }) => ({ id, isFeatured, name, rarity }));
 // The banner the screen is on, the banners on offer and the open banner's pool: the banners the world offers now, their
 // Pools read from the stat tables and named in the reader's language, the Permanent ones and each event banner the
 // Schedule has open at the game's time

@@ -21,6 +21,6 @@ describe(useWorldClock, () => {
     offsetMilliseconds = OFFSET_MILLISECONDS;
 
     expect(before.epochMilliseconds).toBe(0);
-    expect(getWorldNow().epochMilliseconds).toBe(120_000);
+    expect(getWorldNow().epochMilliseconds).toBe(OFFSET_MILLISECONDS);
   });
 });

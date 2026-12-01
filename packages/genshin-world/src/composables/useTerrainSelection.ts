@@ -4,21 +4,12 @@ import type { MaybeRefOrGetter } from "vue";
 
 import { FINEST_TILE_LEVEL, TILE_SELECTION_CAPACITY } from "#src/services/constants";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
+import { checkIsSelectionSettled } from "#src/services/world/checkIsSelectionSettled";
 import { createFrustumSetter } from "#src/services/world/createFrustumSetter";
 import { createTerrainSelection, getTerrainTileLevel, resolveTerrainDraws, selectTerrainTiles } from "genshin-engine";
 import { Frustum, Vector3 } from "three";
 import { toValue } from "vue";
 
-const checkIsSelectionSettled = (
-  { count, keys }: TerrainSelection,
-  checkIsSettled: (key: number) => boolean,
-): boolean => {
-  for (let index = 0; index < count; index++) {
-    const key = keys[index];
-    if (key !== undefined && !checkIsSettled(key)) return false;
-  }
-  return true;
-};
 // Each frame the quadtree is walked from the eye's world position, what is missing is asked for, and the tiles to
 // Draw are shown in place of last frame's. It is walked twice: in the view, for what is asked for first and what makes
 // The terrain ready, and all round the eye, for what is held and drawn. Drawn all round, the ground is the same

@@ -20,10 +20,12 @@ import { computed } from "vue";
 
 vi.mock(import("#src/services/commission/readCommissionSlices"));
 
+const COMMISSION_IDS = [2, 3, 4, 5];
+
 const createSlice = (): CommissionSlice => ({
   bonuses: [],
   rewardTiers: [],
-  tasks: [2, 3, 4, 5].map((id) => ({
+  tasks: COMMISSION_IDS.map((id) => ({
     centerPosition: `Event_${id}`,
     enterDistance: 40,
     exitDistance: 60,
@@ -43,6 +45,7 @@ const createSlice = (): CommissionSlice => ({
 
 describe(useWorldCommissions, () => {
   const RANK = 12;
+  const CRIMSON_AGATE_ID = "107010";
 
   // The epoch is eight in the morning in the server's zone, four hours past that day's 04:00 reset, whatever the
   // Reader's zone
@@ -77,18 +80,22 @@ describe(useWorldCommissions, () => {
     };
   };
 
-  // The four unfinished commissions of a kept day, with the given half points held, read at the given rank
-  const useUnfinishedDay = (rank: number, halfPoints = 2) => {
+  // The session an hour past the daily reset, at the given rank, with the day's commission slice read
+  const startDaySession = (rank: number) => {
     const { getWorldNow, worldNow } = createWorldClock(afterReset);
     startTestWorldSession({ getWorldNow, worldNow });
     startTestAdventureRank(rank);
     vi.mocked(readCommissionSlices).mockResolvedValue([createSlice()]);
+  };
+  // The four unfinished commissions of a kept day, with the given half points held, read at the given rank
+  const useUnfinishedDay = (rank: number, halfPoints = 2) => {
+    startDaySession(rank);
     return useWorldCommissions({
       ...baseCommissions,
       savedCommissionDay: {
         claimedCommissionIds: [],
         dealtAt: todayReset,
-        dealtCommissions: [2, 3, 4, 5].map((commissionId) => ({ commissionId, count: 0, dealtRank: RANK })),
+        dealtCommissions: COMMISSION_IDS.map((commissionId) => ({ commissionId, count: 0, dealtRank: RANK })),
         isBonusClaimed: false,
       },
       savedEncounterPoints: { earnedOn: todayReset, halfPoints },
@@ -98,10 +105,7 @@ describe(useWorldCommissions, () => {
   test("a day dealt before the daily reset is dealt again", async () => {
     expect.hasAssertions();
 
-    const { getWorldNow, worldNow } = createWorldClock(afterReset);
-    startTestWorldSession({ getWorldNow, worldNow });
-    startTestAdventureRank(RANK);
-    vi.mocked(readCommissionSlices).mockResolvedValue([createSlice()]);
+    startDaySession(RANK);
     const { commissionDay } = useWorldCommissions({
       ...baseCommissions,
       savedCommissionDay: {
@@ -138,12 +142,7 @@ describe(useWorldCommissions, () => {
     expect.hasAssertions();
 
     const { encounterPoints, events } = useAfterReset();
-    events.emit(
-      "finishQuest",
-      { id: "archon", kind: QuestKind.World } as Quest,
-      {} as QuestProgress,
-      {} as QuestProgress,
-    );
+    events.emit("finishQuest", { id: "-1", kind: QuestKind.World } as Quest, {} as QuestProgress, {} as QuestProgress);
 
     expect(encounterPoints.value.halfPoints).toBe(0);
   });
@@ -179,7 +178,7 @@ describe(useWorldCommissions, () => {
     expect.hasAssertions();
 
     const { encounterPoints, events } = useAfterReset();
-    events.emit("gatheringPickedUp", "107010");
+    events.emit("gatheringPickedUp", CRIMSON_AGATE_ID);
 
     expect(encounterPoints.value.halfPoints).toBe(1);
   });
@@ -197,7 +196,7 @@ describe(useWorldCommissions, () => {
     expect.hasAssertions();
 
     const { encounterPoints, events } = useAfterReset();
-    events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: "107010" });
+    events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: CRIMSON_AGATE_ID });
 
     expect(encounterPoints.value.halfPoints).toBe(0);
   });

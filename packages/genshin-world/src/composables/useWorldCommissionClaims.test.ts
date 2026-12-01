@@ -90,7 +90,7 @@ describe(useWorldCommissionClaims, () => {
   const dayWith = (count: number): CommissionDay => ({
     claimedCommissionIds: [],
     dealtAt: NOW,
-    dealtCommissions: [{ commissionId: 1, count, dealtRank: DEALT_RANK }],
+    dealtCommissions: [{ commissionId: commission.id, count, dealtRank: DEALT_RANK }],
     isBonusClaimed: false,
   });
   const pointsOf = (halfPoints: number): EncounterPoints => ({ earnedOn: NOW, halfPoints });

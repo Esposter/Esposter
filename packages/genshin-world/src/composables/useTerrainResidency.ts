@@ -10,6 +10,7 @@ import { TerrainWorkerMessageKind } from "#src/models/world/TerrainWorkerMessage
 import { MAX_PENDING_TILE_COUNT, TILE_SELECTION_CAPACITY } from "#src/services/constants";
 import { createSettledCommand } from "#src/services/dev/commands/createSettledCommand";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
+import { disposeTileMesh } from "#src/services/world/disposeTileMesh";
 import { getLaidGroundBounds } from "#src/services/world/getLaidGroundBounds";
 import {
   checkTerrainBoundsOverlap,
@@ -23,10 +24,6 @@ import {
 import { Mesh } from "three";
 import { toValue, watch } from "vue";
 
-const disposeTileMesh = (mesh: Mesh) => {
-  mesh.geometry.dispose();
-  for (const child of mesh.children) if (child instanceof Mesh) child.geometry.dispose();
-};
 // The tiles the view holds, each as a streamed tile or, past the shadows' reach, a slot in its level's ring. The
 // Streamer asks the pool for each tile the view wants and frees the one the view has moved on from
 export const useTerrainResidency = ({
