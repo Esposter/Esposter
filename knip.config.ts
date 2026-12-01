@@ -36,6 +36,9 @@ const knipConfiguration: KnipConfig = {
         // `declare module "cloudflare:workers"`, which knip does not read
         "server/types/cloudflare.d.ts",
         "server/services/devSession/postDevSession.ts",
+        // Nitro imports each polyfill before its entry by the path `configuration/nitro.ts` names, which knip does not
+        // Read as a use
+        "server/polyfills/*.ts",
         "service-worker/sw.ts",
       ],
       // Tiled reads these external tileset definitions through the TMX and JSON map files, which Knip does not follow
