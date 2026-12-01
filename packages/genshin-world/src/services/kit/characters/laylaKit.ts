@@ -10,7 +10,11 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsLaylaShieldLive } from "#src/services/kit/characters/layla/checkIsLaylaShieldLive";
-import { LAYLA_DAWN_STAR_ID, LAYLA_NIGHT_STAR_TICK_ID } from "#src/services/kit/characters/layla/constants";
+import {
+  LAYLA_CHARACTER_ID,
+  LAYLA_DAWN_STAR_ID,
+  LAYLA_NIGHT_STAR_TICK_ID,
+} from "#src/services/kit/characters/layla/constants";
 import { findShootingStarTarget } from "#src/services/kit/characters/layla/findShootingStarTarget";
 import { getDawnStarBonus } from "#src/services/kit/characters/layla/getDawnStarBonus";
 import { removeNightStarTick } from "#src/services/kit/characters/layla/removeNightStarTick";
@@ -38,7 +42,6 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 // `https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/layla`
 const STARLIGHT_SLUG_RADIUS = 12;
 
-export const LAYLA_CHARACTER_ID = 10_000_074;
 // The resource of the Night Stars her shield and burst strikes add, and the status of the Shooting Stars they fire
 export const LAYLA_NIGHT_STARS_ID = "layla-night-stars";
 export const LAYLA_SHOOTING_STARS_ID = "layla-shooting-stars";
@@ -177,8 +180,7 @@ export const createLaylaKitBehaviour = ({
       return;
     }
     spendKitResource(kitEffectState, LAYLA_CHARACTER_ID, LAYLA_SHOOTING_STARS_ID);
-    if (checkIsLaylaShieldLive(kitEffectState.effects, LAYLA_CHARACTER_ID))
-      startNightStarTick(kitEffectState, combatant);
+    if (checkIsLaylaShieldLive(kitEffectState.effects)) startNightStarTick(kitEffectState, combatant);
   };
 
   // A Shooting Star cast where its target stands, its hit landing from there after its travel. From Ascension 4 it adds
@@ -225,7 +227,7 @@ export const createLaylaKitBehaviour = ({
         id: LAYLA_NIGHT_STAR_TICK_ID,
         nextTickSeconds: tickSeconds,
         onTick: (context) => {
-          if (checkIsLaylaShieldLive(context.kitEffectState.effects, LAYLA_CHARACTER_ID))
+          if (checkIsLaylaShieldLive(context.kitEffectState.effects))
             addNightStars(context.kitEffectState, combatant, 1, SKILL_NIGHT_STAR_ICD);
         },
         secondsRemaining: Number.POSITIVE_INFINITY,
@@ -253,7 +255,7 @@ export const createLaylaKitBehaviour = ({
                   onStrike: ({ kitEffectState: strikeEffectState }) => {
                     if (isStruck) return;
                     isStruck = true;
-                    if (checkIsLaylaShieldLive(strikeEffectState.effects, LAYLA_CHARACTER_ID))
+                    if (checkIsLaylaShieldLive(strikeEffectState.effects))
                       addNightStars(strikeEffectState, combatant, 1, BURST_NIGHT_STAR_ICD);
                   },
                 },
@@ -278,7 +280,7 @@ export const createLaylaKitBehaviour = ({
       const { kitEffectState } = context;
       // Any member's skill adds two Night Stars while the shield holds, as gcsim subscribes to every skill's use
       if (event.kind === KitEventKind.SkillUsed) {
-        if (checkIsLaylaShieldLive(kitEffectState.effects, LAYLA_CHARACTER_ID))
+        if (checkIsLaylaShieldLive(kitEffectState.effects))
           addNightStars(kitEffectState, combatant, 2, SKILL_NIGHT_STAR_ICD);
       } else if (
         event.kind === KitEventKind.EffectExpired &&

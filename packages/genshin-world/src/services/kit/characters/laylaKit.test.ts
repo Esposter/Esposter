@@ -20,10 +20,9 @@ import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
-import { LAYLA_DAWN_STAR_ID } from "#src/services/kit/characters/layla/constants";
+import { LAYLA_CHARACTER_ID, LAYLA_DAWN_STAR_ID } from "#src/services/kit/characters/layla/constants";
 import {
   createLaylaKitBehaviour,
-  LAYLA_CHARACTER_ID,
   LAYLA_NIGHT_STARS_ID,
   LAYLA_SHOOTING_STARS_ID,
 } from "#src/services/kit/characters/laylaKit";
