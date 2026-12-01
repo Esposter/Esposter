@@ -1,5 +1,6 @@
 import type { PavingStoneShape } from "#src/models/kits/architecture/PavingStoneShape";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { BufferAttribute, BufferGeometry } from "three";
 
 // A paving stone's prism at its origin: its top and bottom fanned from their centres, and each side two triangles. The
@@ -17,7 +18,7 @@ export const createPavingStoneGeometry = ({ bottom, radii, top }: PavingStoneSha
   };
   const writeSideCorner = (side: number, height: number): void => {
     const angle = (2 * Math.PI * side) / sideCount;
-    const radius = radii[side % sideCount] ?? 0;
+    const radius = takeOne(radii, side % sideCount);
     writeCorner(radius * Math.cos(angle), height, radius * Math.sin(angle));
   };
   for (let side = 0; side < sideCount; side++) {

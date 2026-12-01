@@ -2,6 +2,7 @@ import type { TileStreamer } from "#src/models/streaming/TileStreamer";
 import type { TileStreamerOptions } from "#src/models/streaming/TileStreamerOptions";
 import type { TerrainSelection } from "#src/models/terrain/TerrainSelection";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { MAX_TILE_ATTEMPTS } from "#src/streaming/constants";
 import { getTerrainTileLevel } from "#src/terrain/getTerrainTileLevel";
 
@@ -66,7 +67,7 @@ export const createTileStreamer = <TTile>({
   // Marks a selection's tiles used this frame: a held one is wanted now, and a generating one was wanted this frame
   const markSelectionUsed = (selection: TerrainSelection) => {
     for (let index = 0; index < selection.count; index++) {
-      const key = selection.keys[index] ?? 0;
+      const key = takeOne(selection.keys, index);
       const cachedTile = cachedTileMap.get(key);
       if (cachedTile) cachedTile.lastWantedFrame = frame;
       else if (pendingWantedFrameMap.has(key)) pendingWantedFrameMap.set(key, frame);
@@ -76,12 +77,12 @@ export const createTileStreamer = <TTile>({
   const requestSelectionMissing = (selection: TerrainSelection) => {
     let coarsestLevel = 0;
     for (let index = 0; index < selection.count; index++) {
-      const key = selection.keys[index] ?? 0;
+      const key = takeOne(selection.keys, index);
       if (!checkIsSettled(key)) coarsestLevel = Math.max(coarsestLevel, getTerrainTileLevel(key));
     }
     for (let level = coarsestLevel; level >= 0 && pendingWantedFrameMap.size < maxPendingCount; level--)
       for (let index = 0; index < selection.count && pendingWantedFrameMap.size < maxPendingCount; index++) {
-        const key = selection.keys[index] ?? 0;
+        const key = takeOne(selection.keys, index);
         if (getTerrainTileLevel(key) !== level || checkIsSettled(key) || pendingWantedFrameMap.has(key)) continue;
         pendingWantedFrameMap.set(key, frame);
         requestTile(key);

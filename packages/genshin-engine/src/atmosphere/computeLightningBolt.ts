@@ -3,6 +3,7 @@ import type { LightningBoltOptions } from "#src/models/atmosphere/LightningBoltO
 
 import { writeQuadIndices } from "#src/kits/writeQuadIndices";
 import { createSeededRandom } from "#src/random/createSeededRandom";
+import { takeOne } from "#src/services/shared/takeOne";
 
 const VERTICES_PER_SEGMENT = 4;
 const INDICES_PER_SEGMENT = 6;
@@ -64,12 +65,12 @@ export const computeLightningBolt = ({
   // The channel climbs from the strike, narrowing toward the cloud
   for (let index = 1; index <= segmentCount; index++) {
     const offset = index * 3;
-    channelPoints[offset] = (channelPoints[offset - 3] ?? 0) + (random() - 0.5) * roughness * step;
+    channelPoints[offset] = takeOne(channelPoints, offset - 3) + (random() - 0.5) * roughness * step;
     channelPoints[offset + 1] = index * step;
-    channelPoints[offset + 2] = (channelPoints[offset - 1] ?? 0) + (random() - 0.5) * roughness * step;
+    channelPoints[offset + 2] = takeOne(channelPoints, offset - 1) + (random() - 0.5) * roughness * step;
     writeSegment(
-      [channelPoints[offset - 3] ?? 0, channelPoints[offset - 2] ?? 0, channelPoints[offset - 1] ?? 0],
-      [channelPoints[offset] ?? 0, channelPoints[offset + 1] ?? 0, channelPoints[offset + 2] ?? 0],
+      [takeOne(channelPoints, offset - 3), takeOne(channelPoints, offset - 2), takeOne(channelPoints, offset - 1)],
+      [takeOne(channelPoints, offset), takeOne(channelPoints, offset + 1), takeOne(channelPoints, offset + 2)],
       (width / 2) * (1 - (index - 1) / segmentCount / 2),
       (width / 2) * (1 - index / segmentCount / 2),
     );
@@ -78,9 +79,9 @@ export const computeLightningBolt = ({
   for (let branchIndex = 0; branchIndex < branchCount; branchIndex++) {
     const forkIndex = Math.floor(segmentCount / 3 + random() * ((segmentCount * 2) / 3));
     const angle = random() * Math.PI * 2;
-    let x = channelPoints[forkIndex * 3] ?? 0;
-    let y = channelPoints[forkIndex * 3 + 1] ?? 0;
-    let z = channelPoints[forkIndex * 3 + 2] ?? 0;
+    let x = takeOne(channelPoints, forkIndex * 3);
+    let y = takeOne(channelPoints, forkIndex * 3 + 1);
+    let z = takeOne(channelPoints, forkIndex * 3 + 2);
     for (let index = 0; index < branchSegmentCount; index++) {
       const nextX = x + Math.cos(angle) * step + (random() - 0.5) * roughness * step;
       const nextY = y - step * BRANCH_FALL;

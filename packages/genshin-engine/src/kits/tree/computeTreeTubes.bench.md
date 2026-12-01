@@ -9,8 +9,8 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: b83ab19799
-- Node: v26.10.0
+- Commit: 64285b9d6e
+- Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
 - RAM: 16.0 GiB
@@ -19,12 +19,12 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task             | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ---------------- | ------- | --------- | ------- | -------- | ------- |
-| 4 points a tube  | 1.00×   | 0.0899    | ±9.33%  | 0.1093   | 10      |
-| 16 points a tube | 0.28×   | 0.3207    | ±10.73% | 0.4185   | 10      |
+| 4 points a tube  | 1.00×   | 0.1399    | ±28.34% | 0.2798   | 10      |
+| 16 points a tube | 0.32×   | 0.4345    | ±6.82%  | 0.5352   | 10      |
 
 ## computeTreeTubes > 32 tubes
 
-| task             | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ---------------- | ------- | --------- | ------- | -------- | ------- |
-| 4 points a tube  | 1.00×   | 0.3022    | ±14.32% | 0.4227   | 10      |
-| 16 points a tube | 0.23×   | 1.2985    | ±4.83%  | 1.4026   | 10      |
+| task             | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ---------------- | ------- | --------- | ------ | -------- | ------- |
+| 4 points a tube  | 1.00×   | 0.3785    | ±6.19% | 0.4615   | 10      |
+| 16 points a tube | 0.21×   | 1.7921    | ±3.09% | 1.9091   | 10      |

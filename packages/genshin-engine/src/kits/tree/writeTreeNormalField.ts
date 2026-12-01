@@ -1,5 +1,7 @@
 import type { TreeNormalField } from "#src/models/kits/tree/TreeNormalField";
 
+import { takeOne } from "#src/services/shared/takeOne";
+
 // A point's coordinate along one axis in cells, held between the first cell's centre and the last cell's centre
 const readCellCoordinate = (position: number, origin: number, cellSize: number, cellCount: number): number =>
   Math.min(Math.max((position - origin) / cellSize - 0.5, 0), cellCount - 1);
@@ -18,9 +20,9 @@ export const writeTreeNormalField = (
   const sizeX = size[0] ?? 1;
   const sizeY = size[1] ?? 1;
   const sizeZ = size[2] ?? 1;
-  const coordinateX = readCellCoordinate(x, origin[0] ?? 0, cellSize, sizeX);
-  const coordinateY = readCellCoordinate(y, origin[1] ?? 0, cellSize, sizeY);
-  const coordinateZ = readCellCoordinate(z, origin[2] ?? 0, cellSize, sizeZ);
+  const coordinateX = readCellCoordinate(x, takeOne(origin, 0), cellSize, sizeX);
+  const coordinateY = readCellCoordinate(y, takeOne(origin, 1), cellSize, sizeY);
+  const coordinateZ = readCellCoordinate(z, takeOne(origin, 2), cellSize, sizeZ);
   const x0 = Math.floor(coordinateX);
   const y0 = Math.floor(coordinateY);
   const z0 = Math.floor(coordinateZ);

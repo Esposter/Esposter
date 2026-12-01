@@ -9,22 +9,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 9bd59a5fa8
-- Node: v26.10.0
-- OS: win32 10.0.19045 (x64)
-- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
-- RAM: 31.9 GiB
+- Commit: 64285b9d6e
+- Node: v26.13.1
+- OS: darwin 27.0.0 (arm64)
+- CPU: Apple M1 × 8
+- RAM: 16.0 GiB
 
 ## checkTerrainDrawsChanged > eye 2 m up
 
-| task            | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| --------------- | ------- | --------- | ------- | -------- | ------- |
-| unchanged       | 1.00×   | 0.0109    | ±20.39% | 0.0172   | 10      |
-| changed outside | 0.22×   | 0.0491    | ±13.57% | 0.0644   | 10      |
+| task            | vs base | mean (ms) | ±rme     | p99 (ms) | samples |
+| --------------- | ------- | --------- | -------- | -------- | ------- |
+| unchanged       | 1.00×   | 0.0092    | ±41.02%  | 0.0213   | 10      |
+| changed outside | 0.096×  | 0.0967    | ±115.65% | 0.4978   | 10      |
 
 ## checkTerrainDrawsChanged > eye 300 m up
 
 | task            | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------- | ------- | --------- | ------- | -------- | ------- |
-| unchanged       | 1.00×   | 0.0005    | ±12.80% | 0.0007   | 10      |
-| changed outside | 0.018×  | 0.0300    | ±10.90% | 0.0394   | 10      |
+| unchanged       | 1.00×   | 0.0003    | ±12.84% | 0.0005   | 10      |
+| changed outside | 0.015×  | 0.0237    | ±2.81%  | 0.0253   | 10      |

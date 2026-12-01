@@ -1,6 +1,7 @@
 import type { TerrainOptions } from "#src/models/terrain/TerrainOptions";
 import type { TerrainSelection } from "#src/models/terrain/TerrainSelection";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { getParentTerrainTileKey } from "#src/terrain/getParentTerrainTileKey";
 import { getTerrainTileLevel } from "#src/terrain/getTerrainTileLevel";
 
@@ -28,7 +29,7 @@ export const resolveTerrainDraws = (
 ): TerrainSelection => {
   fallbackKeys.clear();
   for (let index = 0; index < wanted.count; index++) {
-    let key = wanted.keys[index] ?? 0;
+    let key = takeOne(wanted.keys, index);
     if (checkTileLoaded(key)) continue;
     for (let level = getTerrainTileLevel(key) + 1; level < levelCount; level++) {
       key = getParentTerrainTileKey(key);
@@ -40,7 +41,7 @@ export const resolveTerrainDraws = (
 
   draws.count = 0;
   for (let index = 0; index < wanted.count && draws.count < draws.keys.length; index++) {
-    const key = wanted.keys[index] ?? 0;
+    const key = takeOne(wanted.keys, index);
     if (!checkTileLoaded(key) || checkFallbackAncestor(key, levelCount)) continue;
     draws.keys[draws.count] = key;
     draws.count++;

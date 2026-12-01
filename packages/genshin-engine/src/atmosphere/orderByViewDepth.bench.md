@@ -9,22 +9,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 393de4e576
-- Node: v26.10.0
-- OS: win32 10.0.19045 (x64)
-- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
-- RAM: 31.9 GiB
+- Commit: 64285b9d6e
+- Node: v26.13.1
+- OS: darwin 27.0.0 (arm64)
+- CPU: Apple M1 × 8
+- RAM: 16.0 GiB
 
 ## orderByViewDepth > 256 clouds
 
-| task    | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ------- | ------- | --------- | ------- | -------- | ------- |
-| settled | 1.00×   | 0.0055    | ±27.39% | 0.0101   | 10      |
-| turned  | 0.068×  | 0.0815    | ±14.16% | 0.1137   | 10      |
+| task    | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ------- | ------- | --------- | ------ | -------- | ------- |
+| settled | 1.00×   | 0.0194    | ±4.39% | 0.0221   | 10      |
+| turned  | 0.029×  | 0.6750    | ±3.91% | 0.7331   | 10      |
 
 ## orderByViewDepth > 1024 clouds
 
-| task    | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ------- | ------- | --------- | ------- | -------- | ------- |
-| settled | 1.00×   | 0.0165    | ±19.45% | 0.0274   | 10      |
-| turned  | 0.02×   | 0.8265    | ±14.36% | 1.1734   | 10      |
+| task    | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ------- | ------- | --------- | ------ | -------- | ------- |
+| settled | 1.00×   | 0.0817    | ±2.60% | 0.0892   | 10      |
+| turned  | 0.008×  | 10.1566   | ±1.27% | 10.3956  | 10      |

@@ -4,6 +4,7 @@ import type { DataTexture } from "three";
 import { writeCloudLayerTexture } from "#src/atmosphere/writeCloudLayerTexture";
 import { synthesizeSpectralNoise } from "#src/noise/synthesizeSpectralNoise";
 import { createSeededRandom } from "#src/random/createSeededRandom";
+import { takeOne } from "#src/services/shared/takeOne";
 
 // The seed every cloud layer's textures are drawn from, so each draws the same clouds
 const CLOUD_LAYER_TEXTURE_SEED = 0x63_6c_6f_75;
@@ -34,7 +35,7 @@ export const synthesizeCloudLayerTextures = async (
   const densityFields = synthesizeSpectralNoise(density, random);
   writeCloudLayerTexture(textures.density, (index, texel) => {
     for (let channel = 0; channel < densityFields.length; channel++)
-      texel[channel] = densityFields[channel]?.[index] ?? 0;
+      texel[channel] = takeOne(takeOne(densityFields, channel), index);
   });
   await waitForIdle();
   const [curlAcross, curlDown] = synthesizeSpectralNoise(curl, random);

@@ -9,22 +9,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 4841a573fe
-- Node: v26.10.0
-- OS: linux 6.17.0-1022-azure (x64)
-- CPU: AMD EPYC 7763 64-Core Processor × 4
-- RAM: 15.6 GiB
+- Commit: 64285b9d6e
+- Node: v26.13.1
+- OS: darwin 27.0.0 (arm64)
+- CPU: Apple M1 × 8
+- RAM: 16.0 GiB
 
 ## resolveTerrainDraws > eye 2 m up
 
 | task             | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ---------------- | ------- | --------- | ------- | -------- | ------- |
-| all arrived      | 1.00×   | 0.0126    | ±50.03% | 0.0351   | 10      |
-| coarsest arrived | 0.047×  | 0.2693    | ±14.33% | 0.4051   | 10      |
+| all arrived      | 1.00×   | 0.0096    | ±10.56% | 0.0123   | 10      |
+| coarsest arrived | 0.047×  | 0.2056    | ±15.61% | 0.3207   | 10      |
 
 ## resolveTerrainDraws > eye 300 m up
 
-| task             | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ---------------- | ------- | --------- | ------- | -------- | ------- |
-| all arrived      | 1.00×   | 0.0044    | ±4.84%  | 0.0049   | 10      |
-| coarsest arrived | 0.071×  | 0.0613    | ±16.43% | 0.0974   | 10      |
+| task             | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ---------------- | ------- | --------- | ------ | -------- | ------- |
+| all arrived      | 1.00×   | 0.0039    | ±6.43% | 0.0047   | 10      |
+| coarsest arrived | 0.091×  | 0.0424    | ±3.67% | 0.0476   | 10      |

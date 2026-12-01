@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: e66ebd2c34
+- Commit: 64285b9d6e
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -19,12 +19,12 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task   | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ------ | ------- | --------- | ------- | -------- | ------- |
-| silent | 1.00×   | 84.3160   | ±62.12% | 230.9033 | 10      |
-| lit    | 0.39×   | 214.1177  | ±33.43% | 348.0609 | 10      |
+| lit    | 1.00×   | 66.7317   | ±2.47%  | 71.5951  | 10      |
+| silent | 0.99×   | 67.6466   | ±14.84% | 102.4773 | 10      |
 
 ## computeSoundEffectSamples > 32 frames
 
 | task   | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ------ | ------- | --------- | ------- | -------- | ------- |
-| silent | 1.00×   | 249.5933  | ±32.42% | 408.0919 | 10      |
-| lit    | 0.85×   | 293.1441  | ±15.70% | 411.8957 | 10      |
+| lit    | 1.00×   | 486.8728  | ±1.14%  | 503.0675 | 10      |
+| silent | 0.97×   | 503.7464  | ±12.98% | 720.8888 | 10      |

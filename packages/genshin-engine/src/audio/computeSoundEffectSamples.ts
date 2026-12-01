@@ -3,6 +3,7 @@ import type { SoundEffect } from "#src/models/audio/SoundEffect";
 import { SOUND_EFFECT_FRAME_LENGTH } from "#src/audio/constants";
 import { getSoundEffectBandBins } from "#src/audio/getSoundEffectBandBins";
 import { transformFourier } from "#src/audio/transformFourier";
+import { takeOne } from "#src/services/shared/takeOne";
 
 // The noise plays in frames a quarter of a frame apart, where a Hann window's squares sum to one and a half
 const HOP_SHARE = 4;
@@ -55,7 +56,7 @@ const computeSoundEffectNoise = (
     transformFourier(real, imaginary);
     for (let index = 0; index < SOUND_EFFECT_FRAME_LENGTH; index++) {
       const sample = start + index;
-      if (sample >= 0) output[sample] = (output[sample] ?? 0) + (real[index] ?? 0) * (hannWindow[index] ?? 0);
+      if (sample >= 0) output[sample] = takeOne(output, sample) + takeOne(real, index) * takeOne(hannWindow, index);
     }
   }
   return output.subarray(0, length);
@@ -75,8 +76,8 @@ export const computeSoundEffectSamples = (
   const left = computeSoundEffectNoise(leftLevels, frameSeconds, sampleRate, length, seed + 1);
   const right = computeSoundEffectNoise(rightLevels, frameSeconds, sampleRate, length, seed + 2);
   for (const [index, sample] of shared.entries()) {
-    left[index] = (left[index] ?? 0) + sample;
-    right[index] = (right[index] ?? 0) + sample;
+    left[index] = takeOne(left, index) + sample;
+    right[index] = takeOne(right, index) + sample;
   }
   return [left, right];
 };

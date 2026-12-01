@@ -1,6 +1,7 @@
 import type { TerrainTile } from "#src/models/terrain/TerrainTile";
 import type { TerrainTileArrays } from "#src/models/terrain/TerrainTileArrays";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { getTerrainTileColumn } from "#src/terrain/getTerrainTileColumn";
 import { getTerrainTileLevel } from "#src/terrain/getTerrainTileLevel";
 import { getTerrainTileRow } from "#src/terrain/getTerrainTileRow";
@@ -27,12 +28,12 @@ export const writeTerrainRingTile = (
     const ring4 = (base + vertex) * 4;
     const tile3 = vertex * 3;
     const tile4 = vertex * 4;
-    ring.positions[ring3] = (tile.positions[tile3] ?? 0) + offsetX;
-    ring.positions[ring3 + 1] = tile.positions[tile3 + 1] ?? 0;
-    ring.positions[ring3 + 2] = (tile.positions[tile3 + 2] ?? 0) + offsetZ;
-    ring.coarsePositions[ring4] = (tile.coarsePositions[tile4] ?? 0) + offsetX;
-    ring.coarsePositions[ring4 + 1] = tile.coarsePositions[tile4 + 1] ?? 0;
-    ring.coarsePositions[ring4 + 2] = (tile.coarsePositions[tile4 + 2] ?? 0) + offsetZ;
-    ring.coarsePositions[ring4 + 3] = tile.coarsePositions[tile4 + 3] ?? 0;
+    ring.positions[ring3] = takeOne(tile.positions, tile3) + offsetX;
+    ring.positions[ring3 + 1] = takeOne(tile.positions, tile3 + 1);
+    ring.positions[ring3 + 2] = takeOne(tile.positions, tile3 + 2) + offsetZ;
+    ring.coarsePositions[ring4] = takeOne(tile.coarsePositions, tile4) + offsetX;
+    ring.coarsePositions[ring4 + 1] = takeOne(tile.coarsePositions, tile4 + 1);
+    ring.coarsePositions[ring4 + 2] = takeOne(tile.coarsePositions, tile4 + 2) + offsetZ;
+    ring.coarsePositions[ring4 + 3] = takeOne(tile.coarsePositions, tile4 + 3);
   }
 };

@@ -1,6 +1,7 @@
 import type { TerrainTile } from "#src/models/terrain/TerrainTile";
 import type { TerrainTileOptions } from "#src/models/terrain/TerrainTileOptions";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { TERRAIN_HEIGHT_PADDING } from "#src/terrain/constants";
 import { getTerrainTileColumn } from "#src/terrain/getTerrainTileColumn";
 import { getTerrainTileLevel } from "#src/terrain/getTerrainTileLevel";
@@ -17,7 +18,7 @@ const writeNormal = (
   reach: number,
   step: number,
 ): number => {
-  const height = heights[paddedIndex] ?? 0;
+  const height = takeOne(heights, paddedIndex);
   const normalX = (heights[paddedIndex - reach] ?? height) - (heights[paddedIndex + reach] ?? height);
   const normalY = 2 * reach * step;
   const normalZ =
@@ -65,7 +66,7 @@ export const computeTerrainTile = ({
   for (let row = 0; row < side; row++)
     for (let column = 0; column < side; column++) {
       const paddedIndex = (row + TERRAIN_HEIGHT_PADDING) * paddedSide + column + TERRAIN_HEIGHT_PADDING;
-      const height = heights[paddedIndex] ?? 0;
+      const height = takeOne(heights, paddedIndex);
       const index = row * side + column;
       const offset = index * 3;
       const x = column * step;
@@ -87,8 +88,8 @@ export const computeTerrainTile = ({
       if (coarseColumn !== column || coarseRow !== row) {
         const evenOffset = (coarseRow * side + coarseColumn) * 3;
         for (let component = 0; component < 3; component++) {
-          coarseNormals[offset + component] = coarseNormals[evenOffset + component] ?? 0;
-          coarseColors[offset + component] = coarseColors[evenOffset + component] ?? 0;
+          coarseNormals[offset + component] = takeOne(coarseNormals, evenOffset + component);
+          coarseColors[offset + component] = takeOne(coarseColors, evenOffset + component);
         }
         continue;
       }

@@ -2,6 +2,7 @@ import type { GroundBand } from "#src/models/terrain/GroundBand";
 import type { GroundPaint } from "#src/models/terrain/GroundPaint";
 
 import { GroundLayer, GroundLayers } from "#src/models/terrain/GroundLayer";
+import { takeOne } from "#src/services/shared/takeOne";
 import { fileByCell } from "#src/terrain/fileByCell";
 import { getSegmentBounds } from "#src/terrain/getSegmentBounds";
 import { measureSegment } from "#src/terrain/measureSegment";
@@ -58,7 +59,7 @@ export const createGroundLayerWeights = ({
     for (const path of getPaths(x, z)) {
       const measurement = measureSegment(path, x, z);
       const halfWidth = path.width / 2;
-      const distance = Math.hypot(measurement[0] ?? 0, measurement[1] ?? 0);
+      const distance = Math.hypot(takeOne(measurement, 0), takeOne(measurement, 1));
       pathAmount = Math.max(pathAmount, 1 - MathUtils.smoothstep(distance, halfWidth, halfWidth + pathFalloff));
     }
     layOver(weights, GroundLayer.Path, pathAmount);

@@ -1,5 +1,6 @@
 import type { TerrainResidualFade } from "#src/models/terrain/TerrainResidualFade";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { blendGridNodes } from "#src/terrain/blendGridNodes";
 import { MathUtils } from "three";
 
@@ -12,8 +13,8 @@ export const sampleTerrainResidualFade = (
 ): number => {
   const sizeX = size[0] ?? 1;
   const sizeZ = size[1] ?? 1;
-  const column = (x - (origin[0] ?? 0)) / cellSize;
-  const row = (z - (origin[1] ?? 0)) / cellSize;
+  const column = (x - takeOne(origin, 0)) / cellSize;
+  const row = (z - takeOne(origin, 1)) / cellSize;
   if (column < 0 || row < 0 || column > sizeX - 1 || row > sizeZ - 1) return 0;
   let weight = blendGridNodes(weights, sizeX, sizeZ, column, row);
   for (const { falloff, radius, x: centreX, z: centreZ } of clearings)

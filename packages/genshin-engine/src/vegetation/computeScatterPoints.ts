@@ -1,6 +1,7 @@
 import type { ScatterOptions } from "#src/models/vegetation/ScatterOptions";
 
 import { createSeededRandom } from "#src/random/createSeededRandom";
+import { takeOne } from "#src/services/shared/takeOne";
 
 // The grid's cells are a spacing over the square root of two a side, so one cell holds at most one kept plant, and a
 // Candidate need check only the cells within a spacing of it
@@ -30,8 +31,8 @@ const checkIsCrowded = (
     ) {
       const pointIndex = cells[neighbourRow * cellsPerSide + neighbourColumn] ?? -1;
       if (pointIndex === -1) continue;
-      const distanceX = (points[pointIndex * 2] ?? 0) - x;
-      const distanceZ = (points[pointIndex * 2 + 1] ?? 0) - z;
+      const distanceX = takeOne(points, pointIndex * 2) - x;
+      const distanceZ = takeOne(points, pointIndex * 2 + 1) - z;
       if (distanceX * distanceX + distanceZ * distanceZ < spacing * spacing) return true;
     }
   return false;

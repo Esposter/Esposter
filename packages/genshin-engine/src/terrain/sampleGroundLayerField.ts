@@ -1,6 +1,7 @@
 import type { GroundLayerField } from "#src/models/terrain/GroundLayerField";
 
 import { GroundLayer, GroundLayers } from "#src/models/terrain/GroundLayer";
+import { takeOne } from "#src/services/shared/takeOne";
 import { blendGridNodes } from "#src/terrain/blendGridNodes";
 
 // Writes each layer's share a field gives at a point into the weights: blended bilinearly from the four nodes round it,
@@ -14,8 +15,8 @@ export const sampleGroundLayerField = (
 ): void => {
   const sizeX = size[0] ?? 1;
   const sizeZ = size[1] ?? 1;
-  const column = Math.min(Math.max((x - (origin[0] ?? 0)) / cellSize, 0), sizeX - 1);
-  const row = Math.min(Math.max((z - (origin[1] ?? 0)) / cellSize, 0), sizeZ - 1);
+  const column = Math.min(Math.max((x - takeOne(origin, 0)) / cellSize, 0), sizeX - 1);
+  const row = Math.min(Math.max((z - takeOne(origin, 1)) / cellSize, 0), sizeZ - 1);
   let total = 0;
   for (const layer of GroundLayers) {
     const shares = layers[layer];

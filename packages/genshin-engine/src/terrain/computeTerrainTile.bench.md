@@ -9,22 +9,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 995051e59e
-- Node: v26.10.0
-- OS: win32 10.0.19045 (x64)
-- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
-- RAM: 31.9 GiB
+- Commit: 64285b9d6e
+- Node: v26.13.1
+- OS: darwin 27.0.0 (arm64)
+- CPU: Apple M1 × 8
+- RAM: 16.0 GiB
 
 ## computeTerrainTile > 32 cells a side
 
 | task  | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ----- | ------- | --------- | ------- | -------- | ------- |
-| noise | 1.00×   | 0.2734    | ±6.62%  | 0.3089   | 10      |
-| flat  | 0.97×   | 0.2818    | ±13.26% | 0.3436   | 10      |
+| flat  | 1.00×   | 0.3211    | ±19.00% | 0.4751   | 10      |
+| noise | 0.65×   | 0.4912    | ±22.80% | 0.8660   | 10      |
 
 ## computeTerrainTile > 64 cells a side
 
 | task  | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ----- | ------- | --------- | ------ | -------- | ------- |
-| flat  | 1.00×   | 0.3420    | ±3.98% | 0.3717   | 10      |
-| noise | 0.39×   | 0.8727    | ±7.18% | 0.9426   | 10      |
+| flat  | 1.00×   | 0.7135    | ±2.10% | 0.7654   | 10      |
+| noise | 0.54×   | 1.3310    | ±2.97% | 1.3928   | 10      |

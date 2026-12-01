@@ -1,3 +1,5 @@
+import { takeOne } from "#src/services/shared/takeOne";
+
 // The twiddles of every stage of a transform of `length` points, each stage's `size / 2` laid end to end, so the stage
 // Whose blocks are `size` long reads its `offset` at `size / 2 - 1 + offset`. Worked out once per length, as the
 // Stages' angles are the same for every spectrum of that length
@@ -28,11 +30,11 @@ export const transformFourier = (real: Float64Array, imaginary: Float64Array): v
     for (; reversed & bit; bit >>= 1) reversed ^= bit;
     reversed ^= bit;
     if (index < reversed) {
-      const swappedReal = real[index] ?? 0;
-      real[index] = real[reversed] ?? 0;
+      const swappedReal = takeOne(real, index);
+      real[index] = takeOne(real, reversed);
       real[reversed] = swappedReal;
-      const swappedImaginary = imaginary[index] ?? 0;
-      imaginary[index] = imaginary[reversed] ?? 0;
+      const swappedImaginary = takeOne(imaginary, index);
+      imaginary[index] = takeOne(imaginary, reversed);
       imaginary[reversed] = swappedImaginary;
     }
   }
@@ -40,16 +42,16 @@ export const transformFourier = (real: Float64Array, imaginary: Float64Array): v
   for (let size = 2; size <= length; size <<= 1) {
     const half = size >> 1;
     for (let offset = 0; offset < half; offset++) {
-      const twiddleReal = twiddles.real[half - 1 + offset] ?? 0;
-      const twiddleImaginary = twiddles.imaginary[half - 1 + offset] ?? 0;
+      const twiddleReal = takeOne(twiddles.real, half - 1 + offset);
+      const twiddleImaginary = takeOne(twiddles.imaginary, half - 1 + offset);
       for (let even = offset; even < length; even += size) {
         const odd = even + half;
-        const oddReal = (real[odd] ?? 0) * twiddleReal - (imaginary[odd] ?? 0) * twiddleImaginary;
-        const oddImaginary = (real[odd] ?? 0) * twiddleImaginary + (imaginary[odd] ?? 0) * twiddleReal;
-        real[odd] = (real[even] ?? 0) - oddReal;
-        imaginary[odd] = (imaginary[even] ?? 0) - oddImaginary;
-        real[even] = (real[even] ?? 0) + oddReal;
-        imaginary[even] = (imaginary[even] ?? 0) + oddImaginary;
+        const oddReal = takeOne(real, odd) * twiddleReal - takeOne(imaginary, odd) * twiddleImaginary;
+        const oddImaginary = takeOne(real, odd) * twiddleImaginary + takeOne(imaginary, odd) * twiddleReal;
+        real[odd] = takeOne(real, even) - oddReal;
+        imaginary[odd] = takeOne(imaginary, even) - oddImaginary;
+        real[even] = takeOne(real, even) + oddReal;
+        imaginary[even] = takeOne(imaginary, even) + oddImaginary;
       }
     }
   }

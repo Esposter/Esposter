@@ -6,6 +6,7 @@ import { writeTreeNormalField } from "#src/kits/tree/writeTreeNormalField";
 import { writeQuadIndices } from "#src/kits/writeQuadIndices";
 import { LEAF_SHAPE_KEPT_SHARE } from "#src/nodes/constants";
 import { createSeededRandom } from "#src/random/createSeededRandom";
+import { takeOne } from "#src/services/shared/takeOne";
 
 const VERTICES_PER_CARD = 4;
 const INDICES_PER_CARD = 6;
@@ -37,7 +38,7 @@ export const computeLeafCards = (
   const vertexNormal = new Float64Array(3);
   let card = 0;
   for (const [cluster, { radius, x: centerX, y: centerY, z: centerZ }] of clusters.entries())
-    for (let cardIndex = 0; cardIndex < (clusterCardCounts[cluster] ?? 0); cardIndex++, card++) {
+    for (let cardIndex = 0; cardIndex < takeOne(clusterCardCounts, cluster); cardIndex++, card++) {
       // A point in the unit ball by rejection, flattened a little so a cluster is wider than it is tall
       let offsetX: number;
       let offsetY: number;
@@ -60,8 +61,8 @@ export const computeLeafCards = (
       const bitangentZ = Math.sin(tiltAngle) * tangentX;
       const vertexStart = card * VERTICES_PER_CARD;
       for (let corner = 0; corner < VERTICES_PER_CARD; corner++) {
-        const tangentSign = CORNER_TANGENT_SIGNS[corner] ?? 0;
-        const bitangentSign = CORNER_BITANGENT_SIGNS[corner] ?? 0;
+        const tangentSign = takeOne(CORNER_TANGENT_SIGNS, corner);
+        const bitangentSign = takeOne(CORNER_BITANGENT_SIGNS, corner);
         const vertex = vertexStart + corner;
         const x = cardX + (tangentX * tangentSign + bitangentX * bitangentSign) * cardSize;
         const y = cardY + bitangentY * bitangentSign * cardSize;
@@ -73,9 +74,9 @@ export const computeLeafCards = (
           vertexNormal[1] = y - centerY;
           vertexNormal[2] = z - centerZ;
         }
-        const normalX = vertexNormal[0] ?? 0;
-        const normalY = vertexNormal[1] ?? 0;
-        const normalZ = vertexNormal[2] ?? 0;
+        const normalX = takeOne(vertexNormal, 0);
+        const normalY = takeOne(vertexNormal, 1);
+        const normalZ = takeOne(vertexNormal, 2);
         const length = Math.hypot(normalX, normalY, normalZ) || 1;
         positions[vertex * 3] = x;
         positions[vertex * 3 + 1] = y;

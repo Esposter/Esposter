@@ -7,6 +7,7 @@ import type { Texture } from "three";
 import { getCloudAtlasColumns } from "#src/atmosphere/getCloudAtlasColumns";
 import { orderByViewDepth } from "#src/atmosphere/orderByViewDepth";
 import { getCloudSunColors } from "#src/nodes/getCloudSunColors";
+import { takeOne } from "#src/services/shared/takeOne";
 import { InstancedBufferAttribute, Matrix4, Sprite } from "three";
 import {
   asin,
@@ -105,7 +106,7 @@ export const createCloudBandSprite = (
   const order = Uint32Array.from(clouds, (_cloud, index) => index);
   const layOut = (): void => {
     for (let instance = 0; instance < order.length; instance++) {
-      const cloud = order[instance] ?? 0;
+      const cloud = takeOne(order, instance);
       scales.set(cloudScales[cloud] ?? [], instance * 2);
       cells.set(cloudCells[cloud] ?? [], instance * 2);
       ranks.setX(instance, (cloud + 0.5) / clouds.length);
@@ -120,10 +121,10 @@ export const createCloudBandSprite = (
   const writePlaces = (): boolean => {
     let isWritten = false;
     for (let instance = 0; instance < order.length; instance++) {
-      const cloudPlace = places[order[instance] ?? 0] ?? [];
+      const cloudPlace = places[takeOne(order, instance)] ?? [];
       for (let axis = 0; axis < PLACE_SIZE; axis++) {
         const index = instance * PLACE_SIZE + axis;
-        const value = Math.fround(cloudPlace[axis] ?? 0);
+        const value = Math.fround(takeOne(cloudPlace, axis));
         if (positions.array[index] === value) continue;
         positions.array[index] = value;
         isWritten = true;

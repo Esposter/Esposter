@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 84a6f4dec8
+- Commit: 64285b9d6e
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -17,7 +17,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## synthesizeSpectralNoise > a texture of each side
 
-| task              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ----------------- | ------- | --------- | ------- | -------- | ------- |
-| 32 texels a side  | 1.00×   | 5.0250    | ±47.96% | 13.2931  | 10      |
-| 128 texels a side | 0.055×  | 91.9243   | ±22.72% | 129.6740 | 10      |
+| task              | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ----------------- | ------- | --------- | ------ | -------- | ------- |
+| 32 texels a side  | 1.00×   | 3.5851    | ±1.42% | 3.7302   | 10      |
+| 128 texels a side | 0.05×   | 72.1747   | ±2.52% | 77.5785  | 10      |

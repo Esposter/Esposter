@@ -2,6 +2,7 @@ import type { TerrainOptions } from "#src/models/terrain/TerrainOptions";
 import type { TerrainSelection } from "#src/models/terrain/TerrainSelection";
 import type { Vector3Like } from "three";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { getTerrainTileColumn } from "#src/terrain/getTerrainTileColumn";
 import { getTerrainTileLevel } from "#src/terrain/getTerrainTileLevel";
 import { getTerrainTileRow } from "#src/terrain/getTerrainTileRow";
@@ -17,9 +18,9 @@ const checkAddedWithin = (
   halfSize: number,
 ): boolean => {
   otherKeys.clear();
-  for (let index = 0; index < other.count; index++) otherKeys.add(other.keys[index] ?? 0);
+  for (let index = 0; index < other.count; index++) otherKeys.add(takeOne(other.keys, index));
   for (let index = 0; index < selection.count; index++) {
-    const key = selection.keys[index] ?? 0;
+    const key = takeOne(selection.keys, index);
     if (otherKeys.has(key)) continue;
     const size = finestTileSize * 2 ** getTerrainTileLevel(key);
     const left = getTerrainTileColumn(key) * size;

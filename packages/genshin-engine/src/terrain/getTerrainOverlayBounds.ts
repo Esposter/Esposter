@@ -1,6 +1,7 @@
 import type { TerrainBounds } from "#src/models/terrain/TerrainBounds";
 import type { TerrainShape } from "#src/models/terrain/TerrainShape";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { TERRAIN_CELL_SIZE } from "#src/terrain/constants";
 import { getTerrainFeatureBounds } from "#src/terrain/getTerrainFeatureBounds";
 import { getTerrainShapeLevel } from "#src/terrain/getTerrainShapeLevel";
@@ -17,8 +18,8 @@ export const getTerrainOverlayBounds = (shape: TerrainShape): TerrainBounds => {
   const reaches = [...features, ...(level ? [level] : [])].map((feature) => getTerrainFeatureBounds(feature));
   if (residual?.fade) {
     const { cellSize, origin, size } = residual.fade;
-    const fadeX = origin[0] ?? 0;
-    const fadeZ = origin[1] ?? 0;
+    const fadeX = takeOne(origin, 0);
+    const fadeZ = takeOne(origin, 1);
     reaches.push({
       maxX: fadeX + ((size[0] ?? 1) - 1) * cellSize,
       maxZ: fadeZ + ((size[1] ?? 1) - 1) * cellSize,

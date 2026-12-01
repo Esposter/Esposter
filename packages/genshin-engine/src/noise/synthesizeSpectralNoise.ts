@@ -2,13 +2,14 @@ import type { SpectralNoiseProfile } from "#src/models/noise/SpectralNoiseProfil
 
 import { getSpectralBin } from "#src/noise/getSpectralBin";
 import { transformFourierGrid } from "#src/noise/transformFourierGrid";
+import { takeOne } from "#src/services/shared/takeOne";
 
 // How many of a band's values, sorted, stand under the value given, by halving
 const countUnder = (sorted: Float32Array, value: number): number => {
   let [low, high] = [0, sorted.length];
   while (low < high) {
     const middle = (low + high) >> 1;
-    if ((sorted[middle] ?? 0) < value) low = middle + 1;
+    if (takeOne(sorted, middle) < value) low = middle + 1;
     else high = middle;
   }
   return low;
@@ -48,9 +49,9 @@ export const synthesizeSpectralNoise = (
     if (correlation && followed) {
       const own = Math.sqrt(1 - correlation.share ** 2);
       for (let index = 0; index < count; index++) {
-        draw.real[index] = correlation.share * (followed.real[index] ?? 0) + own * (draw.real[index] ?? 0);
+        draw.real[index] = correlation.share * takeOne(followed.real, index) + own * takeOne(draw.real, index);
         draw.imaginary[index] =
-          correlation.share * (followed.imaginary[index] ?? 0) + own * (draw.imaginary[index] ?? 0);
+          correlation.share * takeOne(followed.imaginary, index) + own * takeOne(draw.imaginary, index);
       }
     }
     draws.push(draw);
@@ -58,9 +59,9 @@ export const synthesizeSpectralNoise = (
     const [real, imaginary] = [new Float64Array(count), new Float64Array(count)];
     for (let index = 0; index < count; index++) {
       const bin = bins[index];
-      const amplitude = (bin === undefined ? 0 : (amplitudes[bin] ?? 0)) * Math.sqrt(count);
-      real[index] = (draw.real[index] ?? 0) * amplitude;
-      imaginary[index] = -(draw.imaginary[index] ?? 0) * amplitude;
+      const amplitude = (bin === undefined ? 0 : takeOne(amplitudes, bin)) * Math.sqrt(count);
+      real[index] = takeOne(draw.real, index) * amplitude;
+      imaginary[index] = -takeOne(draw.imaginary, index) * amplitude;
     }
     transformFourierGrid(real, imaginary, width, height);
     // The real part of a field of random phases holds half its variance
@@ -74,7 +75,7 @@ export const synthesizeSpectralNoise = (
       // Values that tie take the ranks they span in turn, so the band still reaches both its ends
       const tieOffsetMap = new Map<number, number>();
       for (let index = 0; index < bandField.length; index++) {
-        const value = bandField[index] ?? 0;
+        const value = takeOne(bandField, index);
         const under = countUnder(sorted, value);
         const isTied = sorted[under + 1] === value;
         const offset = isTied ? (tieOffsetMap.get(value) ?? 0) : 0;

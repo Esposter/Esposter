@@ -1,6 +1,7 @@
 import type { DataTexture } from "three";
 
 import { MAX_BYTE } from "#src/constants";
+import { takeOne } from "#src/services/shared/takeOne";
 
 const toByte = (share: number): number => Math.round(Math.min(Math.max(share, 0), 1) * MAX_BYTE);
 // A cloud layer's texture's texels written in place, each one's four shares filled by `writeTexel` from its index into
@@ -18,7 +19,7 @@ export const writeCloudLayerTexture = (
     for (let column = 0; column < width; column++) {
       writeTexel(row * width + column, texel);
       const offset = ((height - 1 - row) * width + column) * 4;
-      for (let channel = 0; channel < 4; channel++) data[offset + channel] = toByte(texel[channel] ?? 0);
+      for (let channel = 0; channel < 4; channel++) data[offset + channel] = toByte(takeOne(texel, channel));
     }
   texture.needsUpdate = true;
 };

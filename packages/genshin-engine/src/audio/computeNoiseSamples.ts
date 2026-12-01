@@ -1,5 +1,6 @@
 import { MUSIC_NOISE_BAND_CENTRES, MUSIC_NOISE_LENGTH } from "#src/audio/constants";
 import { transformFourier } from "#src/audio/transformFourier";
+import { takeOne } from "#src/services/shared/takeOne";
 
 // An instrument's noise as samples: for each octave band of `MUSIC_NOISE_BAND_CENTRES`, a spectrum flat between the
 // Half octaves either side of its centre and empty everywhere else, each bin's phase a hash of the bin and the band,
@@ -12,7 +13,7 @@ export const computeNoiseSamples = (noiseBands: readonly number[], sampleRate: n
   const real = new Float64Array(MUSIC_NOISE_LENGTH);
   const imaginary = new Float64Array(MUSIC_NOISE_LENGTH);
   for (let band = 0; band < noiseBands.length; band++) {
-    const level = noiseBands[band] ?? 0;
+    const level = takeOne(noiseBands, band);
     const centre = MUSIC_NOISE_BAND_CENTRES[band];
     if (level <= 0 || centre === undefined) continue;
     const lowBin = Math.max(Math.ceil(((centre / Math.SQRT2) * MUSIC_NOISE_LENGTH) / sampleRate), 1);
@@ -27,10 +28,10 @@ export const computeNoiseSamples = (noiseBands: readonly number[], sampleRate: n
       const phase = 2 * Math.PI * (hash - Math.floor(hash));
       const binReal = amplitude * Math.cos(phase);
       const binImaginary = amplitude * Math.sin(phase);
-      real[bin] = (real[bin] ?? 0) + binReal;
-      real[MUSIC_NOISE_LENGTH - bin] = (real[MUSIC_NOISE_LENGTH - bin] ?? 0) + binReal;
-      imaginary[bin] = (imaginary[bin] ?? 0) - binImaginary;
-      imaginary[MUSIC_NOISE_LENGTH - bin] = (imaginary[MUSIC_NOISE_LENGTH - bin] ?? 0) + binImaginary;
+      real[bin] = takeOne(real, bin) + binReal;
+      real[MUSIC_NOISE_LENGTH - bin] = takeOne(real, MUSIC_NOISE_LENGTH - bin) + binReal;
+      imaginary[bin] = takeOne(imaginary, bin) - binImaginary;
+      imaginary[MUSIC_NOISE_LENGTH - bin] = takeOne(imaginary, MUSIC_NOISE_LENGTH - bin) + binImaginary;
     }
   }
   transformFourier(real, imaginary);

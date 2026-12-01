@@ -48,6 +48,7 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 - **Game data is published, never imported** — `references/game-data.md`.
 - **The world package is published and builds through the Vue tsdown configuration** — `references/world-package.md`.
 - **A system that holds player state adds its slice to the save schema in the same change** — `references/save-data.md`.
+- **An index the engine's own invariant keeps in range is read through its `takeOne` (`src/services/shared/takeOne.ts`), which throws out of range, never `?? 0`**; the engine has no `@esposter/shared`, so the checked read is its own. A `?? 0` stays only where 0 is the domain's answer for an absent entry: a sparse record, a count not yet kept, a list that may be empty.
 - **Every exported function states its return type**, since the package is published with isolated declarations (`packages/configuration/tsconfig.browser.json`); the file and import rules are the `file-organization` and `build` skills'.
 
 ## Reference pages

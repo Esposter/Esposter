@@ -1,4 +1,5 @@
 import { createSeededRandom } from "#src/random/createSeededRandom";
+import { takeOne } from "#src/services/shared/takeOne";
 
 // Skewing a point onto the grid of triangles simplex noise sums over, and back
 const SKEW = (Math.sqrt(3) - 1) / 2;
@@ -13,7 +14,7 @@ const getCornerContribution = (gradientIndex: number, offsetX: number, offsetY: 
   const falloff = 0.5 - offsetX * offsetX - offsetY * offsetY;
   if (falloff < 0) return 0;
   const gradient = gradientIndex & 7;
-  return falloff ** 4 * ((GRADIENTS_X[gradient] ?? 0) * offsetX + (GRADIENTS_Y[gradient] ?? 0) * offsetY);
+  return falloff ** 4 * (takeOne(GRADIENTS_X, gradient) * offsetX + takeOne(GRADIENTS_Y, gradient) * offsetY);
 };
 // Two-dimensional simplex noise, Stefan Gustavson's formulation, over a table shuffled from a seed: a smooth value from
 // About -1 to 1 at every point, the same at a point for the same seed. The table is doubled, so a corner's lookup
@@ -23,11 +24,11 @@ export const createSimplexNoise = (seed: number): ((x: number, y: number) => num
   const table = Uint8Array.from({ length: 256 }, (_value, index) => index);
   for (let index = table.length - 1; index > 0; index--) {
     const swapIndex = Math.floor(random() * (index + 1));
-    const swapped = table[index] ?? 0;
-    table[index] = table[swapIndex] ?? 0;
+    const swapped = takeOne(table, index);
+    table[index] = takeOne(table, swapIndex);
     table[swapIndex] = swapped;
   }
-  const permutation = Uint8Array.from({ length: 512 }, (_value, index) => table[index & 255] ?? 0);
+  const permutation = Uint8Array.from({ length: 512 }, (_value, index) => takeOne(table, index & 255));
 
   return (x: number, y: number) => {
     const skew = (x + y) * SKEW;
@@ -43,14 +44,14 @@ export const createSimplexNoise = (seed: number): ((x: number, y: number) => num
     const tableY = cellY & 255;
     return (
       NOISE_SCALE *
-      (getCornerContribution(permutation[tableX + (permutation[tableY] ?? 0)] ?? 0, offsetX, offsetY) +
+      (getCornerContribution(takeOne(permutation, tableX + takeOne(permutation, tableY)), offsetX, offsetY) +
         getCornerContribution(
-          permutation[tableX + middleX + (permutation[tableY + middleY] ?? 0)] ?? 0,
+          takeOne(permutation, tableX + middleX + takeOne(permutation, tableY + middleY)),
           offsetX - middleX + UNSKEW,
           offsetY - middleY + UNSKEW,
         ) +
         getCornerContribution(
-          permutation[tableX + 1 + (permutation[tableY + 1] ?? 0)] ?? 0,
+          takeOne(permutation, tableX + 1 + takeOne(permutation, tableY + 1)),
           offsetX - 1 + 2 * UNSKEW,
           offsetY - 1 + 2 * UNSKEW,
         ))

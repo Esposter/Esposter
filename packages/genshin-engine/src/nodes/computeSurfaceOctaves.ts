@@ -1,6 +1,7 @@
 import type { SurfaceDetail } from "#src/models/nodes/SurfaceDetail";
 
 import { SURFACE_OCTAVE_RESPONSES, SURFACE_OCTAVE_TEXEL_FREQUENCIES } from "#src/nodes/constants";
+import { takeOne } from "#src/services/shared/takeOne";
 
 interface SurfaceOctave {
   amplitude: number;
@@ -29,7 +30,7 @@ const solveOctaveEnergies = (responses: number[][], targets: number[]): number[]
     for (const [octave, octaveResponses] of responses.entries()) {
       const demand = targets.reduce((sum, target, row) => sum + (octaveResponses[row] ?? 0) * (target > 0 ? 1 : 0), 0);
       const supply = modelled.reduce((sum, value, row) => sum + (octaveResponses[row] ?? 0) * value, 0);
-      energies[octave] = demand === 0 ? 0 : (energies[octave] ?? 0) * (supply > 0 ? demand / supply : 1);
+      energies[octave] = demand === 0 ? 0 : takeOne(energies, octave) * (supply > 0 ? demand / supply : 1);
     }
   }
   return energies;
@@ -40,7 +41,7 @@ export const computeSurfaceOctaves = ({ bands, metresPerTexel, variance }: Surfa
   const targets = [...bands, variance];
   const energies = solveOctaveEnergies(computeResponses(targets), targets);
   return SURFACE_OCTAVE_TEXEL_FREQUENCIES.map((texelFrequency, octave) => ({
-    amplitude: Math.sqrt(energies[octave] ?? 0),
+    amplitude: Math.sqrt(takeOne(energies, octave)),
     frequency: texelFrequency / metresPerTexel,
   }));
 };

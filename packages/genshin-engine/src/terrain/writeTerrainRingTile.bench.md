@@ -9,22 +9,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: f57d864477
-- Node: v26.10.0
+- Commit: 64285b9d6e
+- Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
 - RAM: 16.0 GiB
 
 ## writeTerrainRingTile > a ring of 8 tiles
 
-| task            | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| --------------- | ------- | --------- | ------- | -------- | ------- |
-| 32 cells a side | 1.00×   | 0.0133    | ±15.09% | 0.0199   | 10      |
-| 64 cells a side | 0.3×    | 0.0447    | ±6.58%  | 0.0527   | 10      |
+| task            | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| --------------- | ------- | --------- | ------ | -------- | ------- |
+| 32 cells a side | 1.00×   | 0.0723    | ±1.83% | 0.0767   | 10      |
+| 64 cells a side | 0.22×   | 0.3296    | ±8.08% | 0.3962   | 10      |
 
 ## writeTerrainRingTile > a ring of 64 tiles
 
 | task            | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | --------------- | ------- | --------- | ------ | -------- | ------- |
-| 32 cells a side | 1.00×   | 0.0119    | ±3.13% | 0.0132   | 10      |
-| 64 cells a side | 0.26×   | 0.0450    | ±1.11% | 0.0465   | 10      |
+| 32 cells a side | 1.00×   | 0.0751    | ±1.67% | 0.0784   | 10      |
+| 64 cells a side | 0.26×   | 0.2924    | ±0.57% | 0.2983   | 10      |

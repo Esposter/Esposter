@@ -9,22 +9,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 769ceba701
-- Node: v26.10.0
-- OS: win32 10.0.19045 (x64)
-- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
-- RAM: 31.9 GiB
+- Commit: 64285b9d6e
+- Node: v26.13.1
+- OS: darwin 27.0.0 (arm64)
+- CPU: Apple M1 × 8
+- RAM: 16.0 GiB
 
 ## transformFourier > 2^12 samples
 
-| task      | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| --------- | ------- | --------- | ------- | -------- | ------- |
-| every bin | 1.00×   | 0.2172    | ±16.07% | 0.3129   | 10      |
-| one bin   | 0.78×   | 0.2774    | ±36.14% | 0.6021   | 10      |
+| task      | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| --------- | ------- | --------- | ------ | -------- | ------- |
+| every bin | 1.00×   | 1.8230    | ±0.45% | 1.8493   | 10      |
+| one bin   | 0.96×   | 1.9042    | ±3.48% | 2.0965   | 10      |
 
 ## transformFourier > 2^16 samples
 
-| task      | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
-| --------- | ------- | --------- | ------ | -------- | ------- |
-| every bin | 1.00×   | 4.8351    | ±2.88% | 5.2491   | 10      |
-| one bin   | 0.99×   | 4.9004    | ±5.19% | 5.8040   | 10      |
+| task      | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
+| --------- | ------- | --------- | ------- | -------- | ------- |
+| every bin | 1.00×   | 39.2267   | ±2.06%  | 41.8480  | 10      |
+| one bin   | 0.89×   | 43.8345   | ±12.18% | 62.6202  | 10      |

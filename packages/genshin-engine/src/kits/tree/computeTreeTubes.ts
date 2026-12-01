@@ -1,6 +1,8 @@
 import type { TreeTube } from "#src/models/kits/tree/TreeTube";
 import type { TreeTubes } from "#src/models/kits/tree/TreeTubes";
 
+import { takeOne } from "#src/services/shared/takeOne";
+
 // The fewest sides a tube's rings have, and the longest a side runs round its widest ring and a section along its
 // Spline, in metres, so a trunk metres wide is as round as a root
 const MIN_TUBE_SIDES = 6;
@@ -18,8 +20,8 @@ const FULL_TURN = Math.PI * 2;
 const readControl = (tube: TreeTube, index: number, axis: (typeof AXES)[number]): number => {
   const last = tube.length - 1;
   if (index < 0) return 2 * tube[0][axis] - tube[1][axis];
-  if (index > last) return 2 * (tube[last]?.[axis] ?? 0) - (tube[last - 1]?.[axis] ?? 0);
-  return tube[index]?.[axis] ?? 0;
+  if (index > last) return 2 * takeOne(tube, last)[axis] - takeOne(tube, last - 1)[axis];
+  return takeOne(tube, index)[axis];
 };
 const readControlDistance = (tube: TreeTube, first: number, second: number): number =>
   Math.hypot(...AXES.map((axis) => readControl(tube, second, axis) - readControl(tube, first, axis)));
@@ -78,7 +80,7 @@ export const computeTreeTubes = (tubes: readonly TreeTube[]): TreeTubes => {
   let vertexStart = 0;
   let indexOffset = 0;
   for (const [tubeIndex, tube] of tubes.entries()) {
-    const ringCount = ringCounts[tubeIndex] ?? 0;
+    const ringCount = takeOne(ringCounts, tubeIndex);
     const sideCount = sideCounts[tubeIndex] ?? MIN_TUBE_SIDES;
     const ringVertexCount = sideCount + 1;
     let ring = 0;
@@ -101,9 +103,9 @@ export const computeTreeTubes = (tubes: readonly TreeTube[]): TreeTubes => {
     for (let ringIndex = 0; ringIndex < ringCount; ringIndex++) {
       const previous = Math.max(ringIndex - 1, 0);
       const next = Math.min(ringIndex + 1, ringCount - 1);
-      const tangentX = (centres[next * 3] ?? 0) - (centres[previous * 3] ?? 0);
-      const tangentY = (centres[next * 3 + 1] ?? 0) - (centres[previous * 3 + 1] ?? 0);
-      const tangentZ = (centres[next * 3 + 2] ?? 0) - (centres[previous * 3 + 2] ?? 0);
+      const tangentX = takeOne(centres, next * 3) - takeOne(centres, previous * 3);
+      const tangentY = takeOne(centres, next * 3 + 1) - takeOne(centres, previous * 3 + 1);
+      const tangentZ = takeOne(centres, next * 3 + 2) - takeOne(centres, previous * 3 + 2);
       const tangentLength = Math.hypot(tangentX, tangentY, tangentZ) || 1;
       const unitX = tangentX / tangentLength;
       const unitY = tangentY / tangentLength;
@@ -124,16 +126,16 @@ export const computeTreeTubes = (tubes: readonly TreeTube[]): TreeTubes => {
       const binormalX = unitY * normalZ - unitZ * normalY;
       const binormalY = unitZ * normalX - unitX * normalZ;
       const binormalZ = unitX * normalY - unitY * normalX;
-      const centreX = centres[ringIndex * 3] ?? 0;
-      const centreY = centres[ringIndex * 3 + 1] ?? 0;
-      const centreZ = centres[ringIndex * 3 + 2] ?? 0;
+      const centreX = takeOne(centres, ringIndex * 3);
+      const centreY = takeOne(centres, ringIndex * 3 + 1);
+      const centreZ = takeOne(centres, ringIndex * 3 + 2);
       if (ringIndex > 0)
         distanceAlong += Math.hypot(
-          centreX - (centres[previous * 3] ?? 0),
-          centreY - (centres[previous * 3 + 1] ?? 0),
-          centreZ - (centres[previous * 3 + 2] ?? 0),
+          centreX - takeOne(centres, previous * 3),
+          centreY - takeOne(centres, previous * 3 + 1),
+          centreZ - takeOne(centres, previous * 3 + 2),
         );
-      const radius = radii[ringIndex] ?? 0;
+      const radius = takeOne(radii, ringIndex);
       for (let side = 0; side <= sideCount; side++) {
         const turn = (side / sideCount) * FULL_TURN;
         const cosine = Math.cos(turn);
