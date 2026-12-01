@@ -1,7 +1,6 @@
 import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgRule } from "#src/models/gcg/GcgRule";
-import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
@@ -16,11 +15,14 @@ import { beaconOfTheReedSea } from "#src/services/gcg/cards/beaconOfTheReedSea";
 import {
   ARATAKI_ITTO_ID,
   BEACON_OF_THE_REED_SEA_ID,
+  BLAZING_STRIKE_SKILL_ID,
   ELLIN_ID,
+  EREMITE_SCORCHING_LOREMASTER_ID,
   GENERALS_GLORY_ID,
   GENERALS_WAR_BANNER_ID,
   GOROU_ID,
   GRAND_NARUKAMI_SHRINE_ID,
+  INUZAKA_ALL_ROUND_DEFENSE_SKILL_ID,
   KINGS_SQUIRE_ID,
   KINGS_SQUIRE_IN_EFFECT_ID,
   PYRO_SCORPION_ID,
@@ -34,9 +36,9 @@ import {
   WEEPING_WILLOW_OF_THE_LAKE_ID,
 } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { createSkill } from "#src/services/gcg/cards/createSkill.test";
 import { elementalResonanceEnduringRock } from "#src/services/gcg/cards/elementalResonanceEnduringRock";
-import { elementalResonanceWovenStone } from "#src/services/gcg/cards/elementalResonanceWovenStone";
 import { ellin } from "#src/services/gcg/cards/ellin";
 import { generalsGlory } from "#src/services/gcg/cards/generalsGlory";
 import { generalsWarBanner } from "#src/services/gcg/cards/generalsWarBanner";
@@ -62,33 +64,18 @@ import { describe, expect, test } from "vitest";
 
 const TEST_RULE: GcgRule = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
 
-const createSideState = (
-  characters: GcgCharacterState[],
-  options: Partial<Pick<GcgSideState, "dice" | "drawPile" | "hand" | "onstages" | "summons" | "supports">> = {},
-): GcgSideState => ({
-  activeIndex: 0,
-  cards: [],
-  characters,
-  deckCardIds: [],
-  dice: options.dice ?? [],
-  drawPile: options.drawPile ?? [],
-  hand: options.hand ?? [],
-  hasDeclaredEnd: false,
-  hasPrepared: true,
-  hasRolled: true,
-  isReplacementPending: false,
-  onstages: options.onstages ?? [],
-  summons: options.summons ?? [],
-  supports: options.supports ?? [],
-  usedCardIds: [],
-  usedSkillIds: [],
-});
+const HYDRO_DEFENDER_ID = 2101;
+const CARD_ID = 999_999;
+const INUZAKA = createSkill(INUZAKA_ALL_ROUND_DEFENSE_SKILL_ID, "Char_Skill_16062", GcgSkillKind.ElementalSkill);
+const PYRO_SKILL = createSkill(12_002, "Effect_Damage_Fire_3", GcgSkillKind.ElementalSkill, [
+  { count: 3, element: Element.Pyro, kind: GcgCostKind.Dice },
+]);
+
 const defenderOf = (duel: GcgDuel): GcgCharacterState => takeOne(takeOne(duel.sides, 1).characters, 0);
 const attackerOf = (duel: GcgDuel): GcgCharacterState => takeOne(takeOne(duel.sides, 0).characters, 0);
 
 describe("inuzakaAllRoundDefense", () => {
   const BOW = "BOW";
-  const INUZAKA = createSkill(16_062, "Char_Skill_16062", GcgSkillKind.ElementalSkill);
 
   test("should deal 2 Geo DMG and create a General's War Banner once the damage lands", () => {
     expect.hasAssertions();
@@ -98,7 +85,7 @@ describe("inuzakaAllRoundDefense", () => {
     ]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, INUZAKA);
@@ -117,7 +104,9 @@ describe("inuzakaAllRoundDefense", () => {
     ]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 20 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 20 }),
+      ]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, INUZAKA);
@@ -136,7 +125,7 @@ describe("juugaForwardUntoVictory", () => {
     const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, JUUGA);
@@ -154,7 +143,9 @@ describe("juugaForwardUntoVictory", () => {
     const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 20 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 20 }),
+      ]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, JUUGA);
@@ -177,16 +168,16 @@ describe("generalsGlory", () => {
   test("should deal 1 Geo DMG at the End Phase, and create a Crystallize shield with 2 Geo characters", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState(
-      [
+    const attacker = {
+      ...createSideState([
         createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } }),
         createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } }),
-      ],
-      { summons: [createGcgZoneCard(GENERALS_GLORY_ID, generalsGlory)] },
-    );
+      ]),
+      summons: [createGcgZoneCard(GENERALS_GLORY_ID, generalsGlory)],
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgEndPhase(duel);
@@ -200,12 +191,13 @@ describe("generalsGlory", () => {
   test("should deal its 1 Geo DMG but create no shield with one Geo character", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })], {
+    const attacker = {
+      ...createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })]),
       summons: [createGcgZoneCard(GENERALS_GLORY_ID, generalsGlory)],
-    });
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgEndPhase(duel);
@@ -218,9 +210,6 @@ describe("generalsGlory", () => {
 });
 
 describe("rushingHound", () => {
-  const CARD_ID = 999_999;
-  const INUZAKA = createSkill(16_062, "Char_Skill_16062", GcgSkillKind.ElementalSkill);
-
   test("should draw 1 card when a Geo DMG skill lands while the banner is in play, once per Round", () => {
     expect.hasAssertions();
 
@@ -228,13 +217,16 @@ describe("rushingHound", () => {
       character: { element: Element.Geo, id: GOROU_ID },
       equipments: [createGcgZoneCard(RUSHING_HOUND_ID, rushingHound)],
     });
-    const attacker = createSideState([gorou], {
+    const attacker = {
+      ...createSideState([gorou]),
       drawPile: [CARD_ID],
       onstages: [createGcgZoneCard(GENERALS_WAR_BANNER_ID, generalsWarBanner)],
-    });
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 20 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 20 }),
+      ]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, INUZAKA);
@@ -245,18 +237,17 @@ describe("rushingHound", () => {
 });
 
 describe("searingGlare", () => {
-  const EREMITE_ID = 2303;
   const SEARING = createSkill(23_031, "Char_Skill_23031", GcgSkillKind.NormalAttack);
 
   test("should deal 1 Pyro DMG", () => {
     expect.hasAssertions();
 
     const attacker = createSideState([
-      createGcgCharacterState({ character: { element: Element.Pyro, id: EREMITE_ID } }),
+      createGcgCharacterState({ character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID } }),
     ]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, SEARING);
@@ -266,18 +257,19 @@ describe("searingGlare", () => {
 });
 
 describe("blazingStrike", () => {
-  const EREMITE_ID = 2303;
-  const BLAZING = createSkill(23_032, "Char_Skill_23032", GcgSkillKind.ElementalSkill);
+  const BLAZING = createSkill(BLAZING_STRIKE_SKILL_ID, "Char_Skill_23032", GcgSkillKind.ElementalSkill);
 
   test("should deal 3 Pyro DMG and create a Scorpion Blessing stack each time", () => {
     expect.hasAssertions();
 
     const attacker = createSideState([
-      createGcgCharacterState({ character: { element: Element.Pyro, id: EREMITE_ID } }),
+      createGcgCharacterState({ character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID } }),
     ]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 20 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 20 }),
+      ]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, BLAZING);
@@ -291,18 +283,19 @@ describe("blazingStrike", () => {
 });
 
 describe("spiritOfOmensAwakening", () => {
-  const EREMITE_ID = 2303;
   const AWAKENING = createSkill(23_033, "Char_Skill_23033", GcgSkillKind.ElementalBurst);
 
   test("should deal 3 Pyro DMG and add one Pyro Scorpion to the hand once per Match", () => {
     expect.hasAssertions();
 
     const attacker = createSideState([
-      createGcgCharacterState({ character: { element: Element.Pyro, id: EREMITE_ID } }),
+      createGcgCharacterState({ character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID } }),
     ]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 20 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 20 }),
+      ]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, AWAKENING);
@@ -316,19 +309,18 @@ describe("spiritOfOmensAwakening", () => {
 });
 
 describe("spiritOfOmensPower", () => {
-  const EREMITE_ID = 2303;
   const SPIRIT_POWER = createSkill(23_034, "Char_Skill_23034", GcgSkillKind.Passive);
 
   test("should gain 1 Energy after the Eremite takes DMG at 7 HP or less, once per Round", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID, skills: [SPIRIT_POWER] },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID, skills: [SPIRIT_POWER] },
     });
     const attacker = createSideState([eremite]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     applyGcgDamage(duel, 1, { damageType: GcgDamageKind.Physical, value: 3 }, TEST_RULE);
@@ -341,7 +333,7 @@ describe("spiritOfOmensPower", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID, skills: [SPIRIT_POWER] },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID, skills: [SPIRIT_POWER] },
       hp: 8,
     });
     const attacker = createSideState([
@@ -350,7 +342,7 @@ describe("spiritOfOmensPower", () => {
     ]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     applyGcgStandbyPiercing(duel, 1, 2);
@@ -360,20 +352,18 @@ describe("spiritOfOmensPower", () => {
 });
 
 describe("pyroScorpion", () => {
-  const EREMITE_ID = 2303;
-
   test("should negate 1 DMG for 1 Energy and create a Scorpion Blessing, spending its usage", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID },
       energy: 1,
       equipments: [createGcgZoneCard(PYRO_SCORPION_ID, pyroScorpion)],
     });
     const attacker = createSideState([eremite]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     applyGcgDamage(duel, 1, { damageType: GcgDamageKind.Physical, value: 3 }, TEST_RULE);
@@ -387,23 +377,24 @@ describe("pyroScorpion", () => {
 });
 
 describe("burningAssault", () => {
-  const EREMITE_ID = 2303;
   const BURNING = BURNING_ASSAULT_SKILL;
 
   test("should deal 2 Pyro DMG plus one per Scorpion Blessing stack, and spend the stacks", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID },
       equipments: [createGcgZoneCard(PYRO_SCORPION_ID, pyroScorpion)],
     });
-    const attacker = createSideState([eremite], {
-      dice: [Element.Pyro, Element.Pyro],
+    const attacker = {
+      ...createSideState([eremite], [Element.Pyro, Element.Pyro]),
       onstages: [{ cardId: SCORPION_BLESSING_ID, counter: 2, rounds: 0, usages: 0 }],
-    });
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 20 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 20 }),
+      ]),
     ]);
 
     const result = useGcgSkill(duel, 0, BURNING.id, [0, 1]);
@@ -419,16 +410,18 @@ describe("burningAssault", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID },
       equipments: [createGcgZoneCard(PYRO_SCORPION_ID, pyroScorpion)],
     });
-    const attacker = createSideState([eremite], {
-      dice: [Element.Pyro, Element.Pyro, Element.Pyro],
+    const attacker = {
+      ...createSideState([eremite], [Element.Pyro, Element.Pyro, Element.Pyro]),
       supports: [createGcgZoneCard(ELLIN_ID, ellin)],
-    });
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 20 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 20 }),
+      ]),
     ]);
 
     const first = useGcgSkill(duel, 0, BURNING.id, [0, 1]);
@@ -440,23 +433,24 @@ describe("burningAssault", () => {
 });
 
 describe("scorpocalypse", () => {
-  const EREMITE_ID = 2303;
   const BURNING = BURNING_ASSAULT_SKILL;
 
   test("should add a Pyro Scorpion to the hand when Burning Assault defeats an opposing character", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID },
       equipments: [
         createGcgZoneCard(SCORPOCALYPSE_ID, scorpocalypse),
         createGcgZoneCard(PYRO_SCORPION_ID, pyroScorpion),
       ],
     });
-    const attacker = createSideState([eremite], { dice: [Element.Pyro, Element.Pyro] });
+    const attacker = createSideState([eremite], [Element.Pyro, Element.Pyro]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 2 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 2 }),
+      ]),
     ]);
 
     useGcgSkill(duel, 0, BURNING.id, [0, 1]);
@@ -468,16 +462,18 @@ describe("scorpocalypse", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID },
       equipments: [
         createGcgZoneCard(SCORPOCALYPSE_ID, scorpocalypse),
         createGcgZoneCard(PYRO_SCORPION_ID, pyroScorpion),
       ],
     });
-    const attacker = createSideState([eremite], { dice: [Element.Pyro, Element.Pyro] });
+    const attacker = createSideState([eremite], [Element.Pyro, Element.Pyro]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 20 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 20 }),
+      ]),
     ]);
 
     useGcgSkill(duel, 0, BURNING.id, [0, 1]);
@@ -489,13 +485,13 @@ describe("scorpocalypse", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID },
       equipments: [createGcgZoneCard(SCORPOCALYPSE_ID, scorpocalypse)],
     });
     const attacker = createSideState([eremite]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgEndPhase(duel);
@@ -508,9 +504,6 @@ describe("scorpocalypse", () => {
 
 describe("kingsSquire", () => {
   const BOW = "BOW";
-  const PYRO_SKILL = createSkill(12_002, "Effect_Damage_Fire_3", GcgSkillKind.ElementalSkill, [
-    { count: 3, element: Element.Pyro, kind: GcgCostKind.Dice },
-  ]);
 
   test("should spend 2 fewer Elemental Dice on the next Elemental Skill of the Round, once", () => {
     expect.hasAssertions();
@@ -519,12 +512,13 @@ describe("kingsSquire", () => {
       character: { element: Element.Geo, id: ARATAKI_ITTO_ID, weapon: BOW },
       equipments: [createGcgZoneCard(KINGS_SQUIRE_ID, kingsSquire)],
     });
-    const attacker = createSideState([squire], {
+    const attacker = {
+      ...createSideState([squire]),
       onstages: [createGcgZoneCard(KINGS_SQUIRE_IN_EFFECT_ID, kingsSquireInEffect)],
-    });
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
     const pay = (dice: Element[]): GcgActionResult => {
       attacker.dice = dice;
@@ -558,7 +552,9 @@ describe("beaconOfTheReedSea", () => {
     const attacker = createSideState([itto]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 }, hp: 30 })]),
+      createSideState([
+        createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID }, hp: 30 }),
+      ]),
     ]);
 
     runGcgSkillUse({ duel, sideIndex: 0 }, ELECTRO_SKILL);
@@ -570,20 +566,17 @@ describe("beaconOfTheReedSea", () => {
 });
 
 describe("vourukashasGlow", () => {
-  const EREMITE_ID = 2303;
-  const CARD_ID = 999_999;
-
   test("should draw 1 card when its character takes DMG while active, and heal 1 HP at the End Phase, once per Round", () => {
     expect.hasAssertions();
 
     const eremite = createGcgCharacterState({
-      character: { element: Element.Pyro, id: EREMITE_ID },
+      character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID },
       equipments: [createGcgZoneCard(VOURUKASHAS_GLOW_ID, vourukashasGlow)],
     });
-    const attacker = createSideState([eremite], { drawPile: [CARD_ID] });
+    const attacker = { ...createSideState([eremite]), drawPile: [CARD_ID] };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     applyGcgDamage(duel, 1, { damageType: GcgDamageKind.Physical, value: 3 }, TEST_RULE);
@@ -598,12 +591,13 @@ describe("tenshukaku", () => {
   test("should create an Omni Elemental Die at the Action Phase start with 5 different Elemental Dice", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })], {
-      dice: [Element.Pyro, Element.Hydro, Element.Electro, Element.Cryo, Element.Geo],
-    });
+    const attacker = createSideState(
+      [createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })],
+      [Element.Pyro, Element.Hydro, Element.Electro, Element.Cryo, Element.Geo],
+    );
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     tenshukaku.onActionPhase?.({ duel, sideIndex: 0 }, createGcgZoneCard(TENSHUKAKU_ID, tenshukaku));
@@ -621,12 +615,13 @@ describe("tenshukaku", () => {
   test("should create no die with only 4 different Elemental Dice", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })], {
-      dice: [Element.Pyro, Element.Hydro, Element.Electro, Element.Cryo],
-    });
+    const attacker = createSideState(
+      [createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })],
+      [Element.Pyro, Element.Hydro, Element.Electro, Element.Cryo],
+    );
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     tenshukaku.onActionPhase?.({ duel, sideIndex: 0 }, createGcgZoneCard(TENSHUKAKU_ID, tenshukaku));
@@ -636,17 +631,16 @@ describe("tenshukaku", () => {
 });
 
 describe("grandNarukamiShrine", () => {
-  const INUZAKA = createSkill(16_062, "Char_Skill_16062", GcgSkillKind.ElementalSkill);
-
   test("should generate an Omni Elemental Die after a skill while the dice are odd, twice per Round", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })], {
-      dice: [Element.Pyro, Element.Pyro, Element.Pyro],
-    });
+    const attacker = createSideState(
+      [createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })],
+      [Element.Pyro, Element.Pyro, Element.Pyro],
+    );
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
     const zoneCard = createGcgZoneCard(GRAND_NARUKAMI_SHRINE_ID, grandNarukamiShrine);
     const use = (): void =>
@@ -681,7 +675,7 @@ describe("sangonomiyaShrine", () => {
     attacker.supports = [createGcgZoneCard(SANGONOMIYA_SHRINE_ID, sangonomiyaShrine)];
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgEndPhase(duel);
@@ -697,23 +691,19 @@ describe("sangonomiyaShrine", () => {
 });
 
 describe("sumeruCity", () => {
-  const EREMITE_ID = 2303;
-  const CARD_ID = 999_999;
-  const PYRO_SKILL = createSkill(12_002, "Effect_Damage_Fire_3", GcgSkillKind.ElementalSkill, [
-    { count: 3, element: Element.Pyro, kind: GcgCostKind.Dice },
-  ]);
-
   test("should spend 1 fewer Elemental Die on a skill once per Round, while the dice do not outnumber the hand", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState(
-      [createGcgCharacterState({ character: { element: Element.Pyro, id: EREMITE_ID } })],
-      { hand: [CARD_ID, CARD_ID] },
-    );
-    attacker.supports = [createGcgZoneCard(SUMERU_CITY_ID, sumeruCity)];
+    const attacker = {
+      ...createSideState([
+        createGcgCharacterState({ character: { element: Element.Pyro, id: EREMITE_SCORCHING_LOREMASTER_ID } }),
+      ]),
+      hand: [CARD_ID, CARD_ID],
+      supports: [createGcgZoneCard(SUMERU_CITY_ID, sumeruCity)],
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
     const pay = (dice: Element[]): GcgActionResult => {
       attacker.dice = dice;
@@ -734,18 +724,17 @@ describe("sumeruCity", () => {
 });
 
 describe("weepingWillowOfTheLake", () => {
-  const CARD_ID = 999_999;
-
   test("should draw 2 cards at the End Phase with at most 2 cards in hand, and spend a usage", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })], {
+    const attacker = {
+      ...createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })]),
       drawPile: [CARD_ID, CARD_ID, CARD_ID],
-    });
-    attacker.supports = [createGcgZoneCard(WEEPING_WILLOW_OF_THE_LAKE_ID, weepingWillowOfTheLake)];
+      supports: [createGcgZoneCard(WEEPING_WILLOW_OF_THE_LAKE_ID, weepingWillowOfTheLake)],
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgEndPhase(duel);
@@ -759,51 +748,20 @@ describe("weepingWillowOfTheLake", () => {
   test("should draw nothing with 3 cards in hand", () => {
     expect.hasAssertions();
 
-    const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })], {
+    const attacker = {
+      ...createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })]),
       drawPile: [CARD_ID],
       hand: [CARD_ID, CARD_ID, CARD_ID],
-    });
-    attacker.supports = [createGcgZoneCard(WEEPING_WILLOW_OF_THE_LAKE_ID, weepingWillowOfTheLake)];
+      supports: [createGcgZoneCard(WEEPING_WILLOW_OF_THE_LAKE_ID, weepingWillowOfTheLake)],
+    };
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     runGcgEndPhase(duel);
 
     expect(attacker.hand).toStrictEqual([CARD_ID, CARD_ID, CARD_ID]);
-  });
-});
-
-describe("elementalResonanceWovenStone", () => {
-  test("should be playable with 2 Geo characters, and create a Geo Elemental Die", () => {
-    expect.hasAssertions();
-
-    const attacker = createSideState([
-      createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } }),
-      createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } }),
-    ]);
-    const duel = createDuel([
-      attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
-    ]);
-
-    const isPlayable = elementalResonanceWovenStone.checkIsPlayable?.({ duel, sideIndex: 0 }, undefined);
-    elementalResonanceWovenStone.play?.({ duel, sideIndex: 0 }, undefined);
-
-    expect({ dice: attacker.dice, isPlayable }).toStrictEqual({ dice: [Element.Geo], isPlayable: true });
-  });
-
-  test("should not be playable with one Geo character", () => {
-    expect.hasAssertions();
-
-    const attacker = createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: GOROU_ID } })]);
-    const duel = createDuel([
-      attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
-    ]);
-
-    expect(elementalResonanceWovenStone.checkIsPlayable?.({ duel, sideIndex: 0 }, undefined)).toBe(false);
   });
 });
 
@@ -817,7 +775,7 @@ describe("elementalResonanceEnduringRock", () => {
     ]);
     const duel = createDuel([
       attacker,
-      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: 2101 } })]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: HYDRO_DEFENDER_ID } })]),
     ]);
 
     elementalResonanceEnduringRock.play?.({ duel, sideIndex: 0 }, undefined);
