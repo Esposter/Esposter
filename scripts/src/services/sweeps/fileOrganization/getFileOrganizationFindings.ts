@@ -40,14 +40,14 @@ export const getFileOrganizationFindings = (path: string, text: string): FileOrg
   const findings: FileOrganizationFinding[] = [];
 
   if (!isVue && !isConstantsFile && exportNames.length > 1) {
-    const isSanctionedBeside = (name: string) =>
+    const checkIsSanctionedBeside = (name: string) =>
       (path.includes(SCHEMA_DIRECTORY) && name.endsWith(ENUM_SUFFIX)) ||
       (MODEL_DIRECTORIES.some((directory) => path.includes(directory)) && name.endsWith(SCHEMA_SUFFIX));
     const base =
       exportNames
-        .filter((name) => !isSanctionedBeside(name))
+        .filter((name) => !checkIsSanctionedBeside(name))
         .toSorted((firstName, secondName) => firstName.length - secondName.length)[0] ?? "";
-    const strangers = exportNames.filter((name) => !checkIsCompanion(name, base) && !isSanctionedBeside(name));
+    const strangers = exportNames.filter((name) => !checkIsCompanion(name, base) && !checkIsSanctionedBeside(name));
     if (strangers.length > 0)
       findings.push({ names: exportNames, path, type: FileOrganizationFindingType.ExportsPerFile });
   }

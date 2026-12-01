@@ -1,12 +1,8 @@
+import type { SlotTable } from "#src/models/sweeps/duplicateProse/SlotTable";
+
 // The bits of a 53-bit key an entry's home position is read from: the top ones, which a polynomial hash mixes best
 const KEY_BITS = 53;
 const MIN_TABLE_BITS = 4;
-
-interface SlotTable {
-  get: (key: number) => number | undefined;
-  set: (key: number, slot: number) => void;
-}
-
 // A table of at most `capacity` keys below 2^53, each holding a slot number, in two typed arrays and with no
 // Allocation per entry: a `Map` keyed by non-integer numbers allocates one for each key it holds, which is the cost
 // Once the keys are millions. It probes linearly, so the table is sized to stay under two thirds full.

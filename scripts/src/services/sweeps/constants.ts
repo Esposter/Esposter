@@ -24,6 +24,10 @@ export const SKILLS_LOCK_FILE = "skills-lock.json";
  */
 export const CLAUDE_PATHSPEC_EXCLUDE = ":(exclude).claude";
 /**
+ * The path fragment a built package's output sits under, which the source scans skip.
+ */
+export const DIST_PATH_FRAGMENT = "/dist/";
+/**
  * The NUL byte: a file holding one anywhere is binary by `git diff`'s own heuristic, so its bytes are data rather than
  * source.
  */

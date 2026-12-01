@@ -1,6 +1,7 @@
 import type { SharedExportFinding } from "#src/models/sweeps/sharedExportConsumers/SharedExportFinding";
 
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { DIST_PATH_FRAGMENT } from "#src/services/sweeps/constants";
 import { getNamedExports } from "#src/services/sweeps/getNamedExports";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { MINIMUM_CONSUMER_PACKAGES } from "#src/services/sweeps/sharedExportConsumers/constants";
@@ -39,7 +40,7 @@ export const readSharedExportFindings = (): SharedExportFinding[] => {
   // So counting it would let one real consumer clear a threshold that asks for two.
   const packageIdentifiersMap = getPackageIdentifiersMap(
     readSweepFilePaths("*.ts", "*.vue")
-      .filter((path) => !path.includes("/dist/") && getPackagePath(path) !== SHARED_PACKAGE_PATH)
+      .filter((path) => !path.includes(DIST_PATH_FRAGMENT) && getPackagePath(path) !== SHARED_PACKAGE_PATH)
       .map((path) => readSource(path)),
   );
 

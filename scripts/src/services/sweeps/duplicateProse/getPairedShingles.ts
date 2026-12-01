@@ -1,40 +1,14 @@
 import type { PairedShingle } from "#src/models/sweeps/duplicateProse/PairedShingle";
 
-import { SHINGLE_SIZE } from "#src/services/sweeps/duplicateProse/constants";
+import { checkIsSameWords } from "#src/services/sweeps/duplicateProse/checkIsSameWords";
+import { FIRST_BASE, SECOND_BASE, SHINGLE_SIZE, STEM_SIZE } from "#src/services/sweeps/duplicateProse/constants";
 import { createSlotTable } from "#src/services/sweeps/duplicateProse/createSlotTable";
+import { getKey } from "#src/services/sweeps/duplicateProse/getKey";
+import { getLeavingFactor } from "#src/services/sweeps/duplicateProse/getLeavingFactor";
 import { getOrCreate, InvalidOperationError, Operation } from "@esposter/shared";
 
-// Two odd 32-bit bases, one per lane. A window of words is a polynomial of its word ids in each base, modulo 2^32 as
-// Math.imul wraps it, so the next window is one subtraction, one multiplication and one addition from the last.
-const FIRST_BASE = 0x9e3779b1;
-const SECOND_BASE = 0x85ebca6b;
-const STEM_SIZE = SHINGLE_SIZE - 1;
-const LANE_SHIFT = 2 ** 21;
-// The base raised to the power of the word that leaves the window, as the lane reads it
-const getLeavingFactor = (base: number): number => {
-  let factor = 1;
-  for (let index = 0; index < STEM_SIZE; index++) factor = Math.imul(factor, base);
-  return factor;
-};
 const FIRST_LEAVING_FACTOR = getLeavingFactor(FIRST_BASE);
 const SECOND_LEAVING_FACTOR = getLeavingFactor(SECOND_BASE);
-
-// A window's two lanes as one number below 2^53, which a Map keys as exactly as it would a string of the words
-const getKey = (firstLane: number, secondLane: number): number => (firstLane >>> 0) * LANE_SHIFT + (secondLane >>> 11);
-
-const checkIsSameWords = (
-  firstIds: Uint32Array,
-  firstIndex: number,
-  secondIds: Uint32Array,
-  secondIndex: number,
-  size: number,
-): boolean => {
-  for (let offset = 0; offset < size; offset++)
-    if (firstIds[firstIndex + offset] !== secondIds[secondIndex + offset]) return false;
-
-  return true;
-};
-
 // The shingles — every window of `SHINGLE_SIZE` words — that exactly two pages hold and that are not a template plus
 // A word, each at the first position it has on either page, in the order they first appear. A shingle on three or
 // More pages is a template, and a shingle whose first or last `SHINGLE_SIZE - 1` words sit on three or more pages is
@@ -50,7 +24,6 @@ export const getPairedShingles = (pageWords: Map<string, string[]>): PairedShing
     Uint32Array.from(words, (word) => getOrCreate(wordIdMap, word, () => wordIdMap.size) + 1),
   );
   const windowCount = pageIds.reduce((count, ids) => count + ids.length, 0);
-
   // A stem is the first `SHINGLE_SIZE - 1` words of a shingle, held by as many pages as have it
   const stemTable = createSlotTable(windowCount);
   const stemPageCounts = new Uint32Array(windowCount);
@@ -106,7 +79,6 @@ export const getPairedShingles = (pageWords: Map<string, string[]>): PairedShing
         }
       }
       stemSlots[index] = stemSlot;
-
       // The last stem of a page has no word after it, so it starts no shingle
       const lastId = ids[index + STEM_SIZE];
       if (lastId === undefined) continue;
@@ -127,7 +99,6 @@ export const getPairedShingles = (pageWords: Map<string, string[]>): PairedShing
           !checkIsSameWords(pageIds[firstPage] ?? ids, shingleFirstIndexes[shingleSlot] ?? 0, ids, index, SHINGLE_SIZE)
         )
           throw new InvalidOperationError(Operation.Read, "getPairedShingles", "two different shingles share a hash");
-
         // A page already holding the shingle keeps the first position it had there
         if (pageIndex !== firstPage && pageIndex !== shingleSecondPages[shingleSlot])
           if (shinglePageCounts[shingleSlot] === 1) {
@@ -136,7 +107,6 @@ export const getPairedShingles = (pageWords: Map<string, string[]>): PairedShing
             shinglePageCounts[shingleSlot] = 2;
           } else shinglePageCounts[shingleSlot] = 3;
       }
-
       // The window moves one word on: the first word leaves the stem, and the one past the stem joins it
       firstLane = shingleFirstLane - Math.imul(ids[index] ?? 0, FIRST_LEAVING_FACTOR);
       secondLane = shingleSecondLane - Math.imul(ids[index] ?? 0, SECOND_LEAVING_FACTOR);

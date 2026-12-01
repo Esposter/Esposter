@@ -1,6 +1,7 @@
 import type { FileOrganizationFinding } from "#src/models/sweeps/fileOrganization/FileOrganizationFinding";
 
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { DIST_PATH_FRAGMENT } from "#src/services/sweeps/constants";
 import { getFileOrganizationFindings } from "#src/services/sweeps/fileOrganization/getFileOrganizationFindings";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { readFileSync } from "node:fs";
@@ -15,7 +16,7 @@ export const readFileOrganizationFindings = (): FileOrganizationFinding[] =>
     .filter(
       (path) =>
         !SUITE_OR_DECLARATION_REGEX.test(path) &&
-        !path.includes("/dist/") &&
+        !path.includes(DIST_PATH_FRAGMENT) &&
         !path.includes("/generated/") &&
         !path.includes("/.output/"),
     )

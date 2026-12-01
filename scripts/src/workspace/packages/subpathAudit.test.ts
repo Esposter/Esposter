@@ -1,4 +1,5 @@
 import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { DIST_PATH_FRAGMENT } from "#src/services/sweeps/constants";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { readTsdownPackagePaths } from "#src/workspace/packages/readTsdownPackagePaths.test";
@@ -18,7 +19,7 @@ import { describe, expect, test } from "vitest";
 // Description the audit is checking, not a use of it.
 const readConsumerTexts = (): string[] =>
   readSweepFilePaths("apps", "packages", "scripts")
-    .filter((path) => /\.(?:[cm]?[jt]sx?|vue|ya?ml)$/u.test(path) && !path.includes("/dist/"))
+    .filter((path) => /\.(?:[cm]?[jt]sx?|vue|ya?ml)$/u.test(path) && !path.includes(DIST_PATH_FRAGMENT))
     .map((path) => readFileSync(resolve(REPOSITORY_ROOT, path), "utf8"));
 const readManifest = (packagePath: string) =>
   readJsonFile(resolve(REPOSITORY_ROOT, packagePath, PACKAGE_JSON_FILENAME)) as {
