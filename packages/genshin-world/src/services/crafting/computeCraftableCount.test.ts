@@ -1,17 +1,14 @@
 import type { CraftingRecipe } from "#src/models/crafting/CraftingRecipe";
 import type { Inventory } from "#src/models/inventory/Inventory";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { CraftingRecipeKind } from "#src/models/crafting/CraftingRecipeKind";
 import { Currency } from "#src/models/inventory/Currency";
 import { computeCraftableCount } from "#src/services/crafting/computeCraftableCount";
 import { ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
-import { readResinParam } from "#src/services/originalResin/readResinParam";
+import { resinParam } from "#src/services/originalResin/constants.test";
 import { describe, expect, test } from "vitest";
-
-const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 describe(computeCraftableCount, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);

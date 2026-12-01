@@ -1,30 +1,16 @@
-import type { Character } from "#src/models/character/Character";
 import type { TalentUpgrade } from "#src/models/character/TalentUpgrade";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currency } from "#src/models/inventory/Currency";
+import { createTestCharacter } from "#src/services/character/createTestCharacter.test";
 import { upgradeTalent } from "#src/services/character/upgradeTalent";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 describe(upgradeTalent, () => {
-  const CHARACTER: Character = {
-    artifacts: [],
-    ascension: 2,
-    constellationCount: 0,
-    friendshipExp: 0,
-    id: 1,
-    level: 20,
-    stellaFortunaCount: 0,
-    talentLevels: {
-      [CombatTalent.ElementalBurst]: 1,
-      [CombatTalent.ElementalSkill]: 1,
-      [CombatTalent.NormalAttack]: 1,
-    },
-    weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 },
-  };
+  const CHARACTER = createTestCharacter({ ascension: 2, level: 20 });
   const MATERIAL: ItemDefinition = {
     category: ItemCategory.Material,
     id: 104_323,

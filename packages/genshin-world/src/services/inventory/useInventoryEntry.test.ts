@@ -8,7 +8,6 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { ShopGood } from "#src/models/shop/ShopGood";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { DishTarget } from "#src/models/cooking/DishTarget";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
@@ -27,10 +26,12 @@ import {
   HOME_PROGRESS,
   INSTRUCTION_ITEM_ID,
 } from "#src/services/inventory/constants.test";
+import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { useInventoryEntry } from "#src/services/inventory/useInventoryEntry";
 import { FRAGILE_RESIN_ITEM_ID } from "#src/services/originalResin/constants";
-import { readResinParam } from "#src/services/originalResin/readResinParam";
+import { resinParam } from "#src/services/originalResin/constants.test";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { grantQuestRewards } from "#src/services/quest/grantQuestRewards";
@@ -38,8 +39,6 @@ import { buyShopGood } from "#src/services/shop/buyShopGood";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
-
-const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 describe(useInventoryEntry, () => {
   const ENTRY_ID = 1;
@@ -49,9 +48,7 @@ describe(useInventoryEntry, () => {
   const dishUse: DishUse = { heal: { flat: 0, healthShare: 0.2 }, target: DishTarget.Selected };
   // The bag holding one entry of the item id and category the test gives it
   const createInventory = (itemId: number, category: ItemCategory, quantity = 1): Inventory => ({
-    items: [
-      { definition: { category, id: itemId, name: "", rank: 0, rarity: 0, stackLimit: 99 }, id: ENTRY_ID, quantity },
-    ],
+    items: [{ definition: createItemDefinition(category, itemId, 99), id: ENTRY_ID, quantity }],
     nextId: 2,
     quickSwapItemIds: [],
   });
@@ -260,14 +257,7 @@ describe(useInventoryEntry, () => {
     expect.hasAssertions();
 
     const fragileResinItem = {
-      definition: {
-        category: ItemCategory.Material,
-        id: FRAGILE_RESIN_ITEM_ID,
-        name: "",
-        rank: 0,
-        rarity: 0,
-        stackLimit: 2,
-      },
+      definition: createMaterialDefinition(FRAGILE_RESIN_ITEM_ID, 2),
       id: ENTRY_ID,
       quantity: 2,
     };

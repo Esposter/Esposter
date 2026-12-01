@@ -5,11 +5,11 @@ import type { Party } from "#src/models/party/Party";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { DishTarget } from "#src/models/cooking/DishTarget";
+import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
 import { eatDish } from "#src/services/cooking/eatDish";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
-import { ItemCategory } from "genshin-interface";
 import { assert, beforeEach, describe, expect, test } from "vitest";
 
 describe(eatDish, () => {
@@ -19,13 +19,7 @@ describe(eatDish, () => {
   const MAX_HEALTH = 1000;
   const getMaxHealth = () => MAX_HEALTH;
   const createInventory = (quantity: number): Inventory => ({
-    items: [
-      {
-        definition: { category: ItemCategory.Food, id: DISH_ID, name: "", rank: 0, rarity: 0, stackLimit: 99 },
-        id: 1,
-        quantity,
-      },
-    ],
+    items: [{ definition: createFoodDefinition(DISH_ID), id: 1, quantity }],
     nextId: 2,
     quickSwapItemIds: [],
   });

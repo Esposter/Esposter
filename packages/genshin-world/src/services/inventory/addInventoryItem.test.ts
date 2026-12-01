@@ -1,5 +1,4 @@
 import type { Inventory } from "#src/models/inventory/Inventory";
-import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { addInventoryItem } from "#src/services/inventory/addInventoryItem";
 import {
@@ -9,23 +8,15 @@ import {
   WEAPON_START_LEVEL,
   WEAPON_START_REFINEMENT,
 } from "#src/services/inventory/constants";
+import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
 
-const createDefinition = (category: ItemCategory, id: number, stackLimit = 1): ItemDefinition => ({
-  category,
-  id,
-  name: "",
-  rank: 0,
-  rarity: 0,
-  stackLimit,
-});
-
 describe(addInventoryItem, () => {
   const emptyInventory: Inventory = { items: [], nextId: 0, quickSwapItemIds: [] };
   const QUICK_SWAP_ITEM_ID = 9;
-  const material = createDefinition(ItemCategory.Material, 0, 9999);
+  const material = createItemDefinition(ItemCategory.Material, 0, 9999);
 
   // The bag's quick swap slots are the bag's own, so taking an item in keeps them as they are
   test("taking an item into the bag keeps the quick swap slots", () => {
@@ -54,7 +45,7 @@ describe(addInventoryItem, () => {
   test("takes each weapon in as an entry of its own at its starting state", () => {
     expect.hasAssertions();
 
-    const weapon = createDefinition(ItemCategory.Weapon, 0);
+    const weapon = createItemDefinition(ItemCategory.Weapon, 0);
 
     expect(addInventoryItem(emptyInventory, weapon, 2, itemRooms)).toStrictEqual({
       inventory: {
@@ -89,7 +80,7 @@ describe(addInventoryItem, () => {
     expect.hasAssertions();
 
     expect(() =>
-      addInventoryItem(emptyInventory, createDefinition(ItemCategory.Artifact, 1), 1, itemRooms),
+      addInventoryItem(emptyInventory, createItemDefinition(ItemCategory.Artifact, 1), 1, itemRooms),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: addInventoryItem, takes an artifact only as its rolled one]`,
     );
@@ -102,7 +93,7 @@ describe(addInventoryItem, () => {
 
       const room = itemRooms[category];
       assert.exists(room);
-      const definition = createDefinition(category, 0, room);
+      const definition = createItemDefinition(category, 0, room);
       const { inventory } = addInventoryItem(emptyInventory, definition, room - 1, itemRooms);
 
       expect(addInventoryItem(inventory, definition, 2, itemRooms).overflow).toBe(1);
@@ -113,14 +104,14 @@ describe(addInventoryItem, () => {
     expect.hasAssertions();
 
     const items = Array.from({ length: INVENTORY_KIND_LIMIT }, (_value, index) => ({
-      definition: createDefinition(ItemCategory.Material, index),
+      definition: createItemDefinition(ItemCategory.Material, index),
       id: index,
       quantity: 1,
     }));
     const inventory: Inventory = { items, nextId: INVENTORY_KIND_LIMIT, quickSwapItemIds: [] };
 
     expect(
-      addInventoryItem(inventory, createDefinition(ItemCategory.Material, INVENTORY_KIND_LIMIT), 1, itemRooms),
+      addInventoryItem(inventory, createItemDefinition(ItemCategory.Material, INVENTORY_KIND_LIMIT), 1, itemRooms),
     ).toStrictEqual({ inventory, overflow: 1 });
   });
 });

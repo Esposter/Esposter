@@ -14,15 +14,11 @@ import {
   HOME_PROGRESS,
   INSTRUCTION_ITEM_ID,
 } from "#src/services/inventory/constants.test";
-import { ItemCategory } from "genshin-interface";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { describe, expect, test } from "vitest";
 
 // An item of the bag the test's kind is read from, with one of its definition's fields varied by the id alone
-const createItem = (id: number): InventoryItem => ({
-  definition: { category: ItemCategory.Material, id, name: "", rank: 0, rarity: 0, stackLimit: 99 },
-  id: 1,
-  quantity: 1,
-});
+const createItem = (id: number): InventoryItem => ({ definition: createMaterialDefinition(id), id: 1, quantity: 1 });
 
 describe(checkIsInventoryItemUsable, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);

@@ -10,12 +10,10 @@ import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { claimResinReward } from "#src/services/originalResin/claimResinReward";
 import { ADVENTURE_EXP_PER_RESIN } from "#src/services/originalResin/constants";
-import { readResinParam } from "#src/services/originalResin/readResinParam";
+import { resinParam } from "#src/services/originalResin/constants.test";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
-
-const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 const adventureRankTables = await readAdventureRankTables(GAME_DATA_LOCAL_BASE_URL);
 

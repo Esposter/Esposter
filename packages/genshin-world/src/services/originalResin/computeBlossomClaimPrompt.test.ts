@@ -1,6 +1,5 @@
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Currency } from "#src/models/inventory/Currency";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { CONDENSED_RESIN_ITEM_ID } from "#src/services/crafting/constants";
@@ -8,12 +7,10 @@ import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { BlossomClaimResinMap } from "#src/services/originalResin/BlossomClaimResinMap";
 import { computeBlossomClaimPrompt } from "#src/services/originalResin/computeBlossomClaimPrompt";
 import { FRAGILE_RESIN_ITEM_ID } from "#src/services/originalResin/constants";
-import { readResinParam } from "#src/services/originalResin/readResinParam";
+import { resinParam } from "#src/services/originalResin/constants.test";
 import { refillOriginalResinWithFragileResin } from "#src/services/originalResin/refillOriginalResinWithFragileResin";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
-
-const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 const material = (id: number, quantity: number, itemId: number): InventoryItem => ({
   definition: { category: ItemCategory.Material, id, name: "", rank: 0, rarity: 0, stackLimit: 2000 },

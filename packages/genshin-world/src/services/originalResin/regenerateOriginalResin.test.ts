@@ -1,11 +1,8 @@
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Currency } from "#src/models/inventory/Currency";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
-import { readResinParam } from "#src/services/originalResin/readResinParam";
+import { resinParam } from "#src/services/originalResin/constants.test";
 import { regenerateOriginalResin } from "#src/services/originalResin/regenerateOriginalResin";
 import { describe, expect, test } from "vitest";
-
-const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 describe(regenerateOriginalResin, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);

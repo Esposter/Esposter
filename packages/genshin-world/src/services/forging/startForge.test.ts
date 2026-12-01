@@ -16,11 +16,9 @@ import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { VENTI_CHARACTER_ID } from "#src/services/kit/characters/ventiKit";
-import { readResinParam } from "#src/services/originalResin/readResinParam";
+import { resinParam } from "#src/services/originalResin/constants.test";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { assert, describe, expect, test } from "vitest";
-
-const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 const { forgeQueuePlayerLevels } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const dailyPointCap = await readForgeDailyPointCap(GAME_DATA_LOCAL_BASE_URL);

@@ -3,6 +3,7 @@ import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { DishTarget } from "#src/models/cooking/DishTarget";
+import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
 import { checkIsInventoryItemAmountable } from "#src/services/inventory/checkIsInventoryItemAmountable";
 import { DISH_ID } from "#src/services/inventory/constants.test";
 import { ItemCategory } from "genshin-interface";
@@ -10,11 +11,7 @@ import { describe, expect, test } from "vitest";
 
 describe(checkIsInventoryItemAmountable, () => {
   const healDishUse: DishUse = { heal: { flat: 0, healthShare: 0 }, target: DishTarget.Selected };
-  const food: InventoryItem = {
-    definition: { category: ItemCategory.Food, id: DISH_ID, name: "", rank: 0, rarity: 0, stackLimit: 99 },
-    id: 1,
-    quantity: 1,
-  };
+  const food: InventoryItem = { definition: createFoodDefinition(DISH_ID), id: 1, quantity: 1 };
 
   test.each<[string, DishUse, boolean]>([
     ["a food whose dish heals takes an amount", healDishUse, true],

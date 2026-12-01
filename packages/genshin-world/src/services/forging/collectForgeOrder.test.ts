@@ -17,6 +17,7 @@ import {
   WEAPON_START_REFINEMENT,
 } from "#src/services/inventory/constants";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { itemRooms } from "#src/store/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
@@ -26,14 +27,7 @@ describe(collectForgeOrder, () => {
   const UNIT_SECONDS = 6;
   const RESULT_ID = 104_012;
   const recipe = createEnhancementRecipe();
-  const resultDefinition: ItemDefinition = {
-    category: ItemCategory.Material,
-    id: RESULT_ID,
-    name: "",
-    rank: 0,
-    rarity: 0,
-    stackLimit: 99,
-  };
+  const resultDefinition = createMaterialDefinition(RESULT_ID);
   const definitions = new Map([[RESULT_ID, resultDefinition]]);
   const emptyInventory = { items: [] as InventoryItem[], nextId: 1, quickSwapItemIds: [] };
   const order = (count: number): ForgeOrder => ({
