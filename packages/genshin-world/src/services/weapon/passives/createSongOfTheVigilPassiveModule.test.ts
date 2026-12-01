@@ -76,7 +76,7 @@ describe(createSongOfTheVigilPassiveModule, () => {
       wielder,
     );
 
-    expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([
+    expect(context.kitEffectState.effects.filter(({ kind }) => kind === KitEffectKind.Buff)).toStrictEqual([
       {
         amount: 0.25,
         attribute: Attribute.AttackPercent,
@@ -98,6 +98,6 @@ describe(createSongOfTheVigilPassiveModule, () => {
       wielder,
     );
 
-    expect(context.kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual([]);
+    expect(context.kitEffectState.effects.filter(({ kind }) => kind === KitEffectKind.Buff)).toStrictEqual([]);
   });
 });

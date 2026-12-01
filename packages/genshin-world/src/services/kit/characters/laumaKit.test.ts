@@ -135,7 +135,7 @@ describe(createLaumaKitBehaviour, () => {
     expect({
       dewCount: context.party.verdantDew.count,
       lunarHitMultipliers: lunarHits.map(({ talentMultiplier }) => talentMultiplier),
-      summonCount: context.kitEffectState.effects.filter(({ kind }) => kind === "summon").length,
+      summonCount: context.kitEffectState.effects.filter(({ kind }) => kind === KitEffectKind.Summon).length,
     }).toStrictEqual({
       dewCount: 0,
       lunarHitMultipliers: [expect.closeTo(2 * LUNAR_BLOOM_MULTIPLIER)],

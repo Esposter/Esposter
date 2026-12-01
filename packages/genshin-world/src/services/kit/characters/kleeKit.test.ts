@@ -157,7 +157,7 @@ describe(createKleeKitBehaviour, () => {
       KLEE_KIT.elementalBurst.onStart?.(context);
       stepKitEffects(1 / 60, context);
 
-      expect(kitEffectState.effects.filter(({ kind }) => kind === "buff")).toStrictEqual(
+      expect(kitEffectState.effects.filter(({ kind }) => kind === KitEffectKind.Buff)).toStrictEqual(
         characterIds.map((characterId) => ({
           amount: 0.1,
           attribute: Attribute.PyroDamageBonus,

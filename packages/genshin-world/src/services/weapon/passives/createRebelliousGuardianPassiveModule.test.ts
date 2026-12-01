@@ -26,7 +26,7 @@ describe(createRebelliousGuardianPassiveModule, () => {
       wielder,
     );
 
-    expect(context.kitEffectState.effects.filter(({ kind }) => kind !== "status")).toStrictEqual([
+    expect(context.kitEffectState.effects.filter(({ kind }) => kind !== KitEffectKind.Status)).toStrictEqual([
       {
         characterId: TRAVELER_CHARACTER_ID,
         health: 0.3 * wielder.attributes.maxHealth,
@@ -75,6 +75,6 @@ describe(createRebelliousGuardianPassiveModule, () => {
     rebelliousGuardianPassiveModule.onKitEvent?.(loss, context, wielder);
     rebelliousGuardianPassiveModule.onKitEvent?.(loss, context, wielder);
 
-    expect(context.kitEffectState.effects.filter(({ kind }) => kind === "shield")).toHaveLength(1);
+    expect(context.kitEffectState.effects.filter(({ kind }) => kind === KitEffectKind.Shield)).toHaveLength(1);
   });
 });
