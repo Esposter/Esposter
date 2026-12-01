@@ -29,4 +29,13 @@ describe(toSurveyAnswerValue, () => {
 
     expect(toSurveyAnswerValue({ a: { a: "a" }, b: ["a"] })).toStrictEqual({ a: { a: "a" }, b: ["a"] });
   });
+
+  test("keeps a field named __proto__ as a field", () => {
+    expect.hasAssertions();
+
+    // oxlint-disable-next-line no-restricted-properties -- JSON.parse is the only way to make an own __proto__ key
+    const answer = toSurveyAnswerValue(JSON.parse('{"__proto__":"a"}'));
+
+    expect(answer !== undefined && Object.hasOwn(answer, "__proto__")).toBe(true);
+  });
 });

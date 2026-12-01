@@ -17,13 +17,14 @@ export const toSurveyAnswerValue = (value: SurveyLogicValue): SurveyAnswerValue 
     }
     return items;
   }
-
-  const record: Record<string, SurveyAnswerValue> = {};
+  // Built from entries rather than by assignment, so a field named `__proto__` (a matrix row's value) stays a field and
+  // Does not set the record's prototype
+  const fields: [string, SurveyAnswerValue][] = [];
   for (const [name, field] of Object.entries(value)) {
     const answerField = toSurveyAnswerValue(field);
     if (answerField === undefined) return undefined;
 
-    record[name] = answerField;
+    fields.push([name, answerField]);
   }
-  return record;
+  return Object.fromEntries(fields);
 };
