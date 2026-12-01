@@ -34,8 +34,8 @@ import {
   SIN_OF_PRIDE_ID,
   TENGU_JUURAI_AMBUSH_ID,
   TENGU_JUURAI_STORMCLUSTER_ID,
-  TENGU_STORMCALL_SKILL_ID,
 } from "#src/services/gcg/cards/constants";
+import { ABYSS_LECTOR_ID, SARA_NORMAL_ATTACK, TENGU_STORMCALL } from "#src/services/gcg/cards/constants.test";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { createSkill } from "#src/services/gcg/cards/createSkill.test";
@@ -65,9 +65,6 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const TEST_RULE: GcgRule = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
-const ABYSS_LECTOR_ID = 2302;
-const TENGU_STORMCALL = createSkill(TENGU_STORMCALL_SKILL_ID, "Char_Skill_14062", GcgSkillKind.ElementalSkill);
-const SARA_NORMAL_ATTACK = createSkill(14_061, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
 const createEventCard = (id: number): GcgCard => ({ ...createTalentCard(), id, kind: GcgCardKind.Event });
 
 const createChinjuDuel = (dice: Element[]) => {

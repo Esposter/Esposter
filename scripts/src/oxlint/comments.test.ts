@@ -1,9 +1,8 @@
 import { setupPluginSuite } from "#src/services/oxlint/shared/setupPluginSuite.test";
 import { describe, expect, test } from "vitest";
 
-const NEXT_LINE_DIRECTIVE = "oxlint-disable-next-line";
-
 describe("comments", () => {
+  const NEXT_LINE_DIRECTIVE = "oxlint-disable-next-line";
   const CAPITALISED = "AB";
   const IDENTIFIER = "aB";
   const PREFIXED = "GetA";
@@ -300,6 +299,7 @@ export const a = 0;`,
 });
 
 describe("commentsDirectiveKind", () => {
+  const NEXT_LINE_DIRECTIVE = "oxlint-disable-next-line";
   const DIRECTIVE_KIND_RULE = "comments/require-directive-kind";
   const KIND_FIXTURES = [
     // A kind opens the reason, then a colon and the reason itself

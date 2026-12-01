@@ -1,5 +1,4 @@
 import type { GcgCard } from "#src/models/gcg/GcgCard";
-import type { GcgCost } from "#src/models/gcg/GcgCost";
 import type { GcgCostSubject } from "#src/models/gcg/GcgCostSubject";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgRule } from "#src/models/gcg/GcgRule";
@@ -30,7 +29,6 @@ import {
   RAGING_ONI_KING_ID,
   SESSHOU_SAKURA_ID,
   SUPERLATIVE_SUPERSTRENGTH_ID,
-  TENKO_KENSHIN_ID,
   TENKO_THUNDERBOLTS_ID,
   THE_SHRINES_SACRED_SHADE_ID,
   USHI_ID,
@@ -38,6 +36,16 @@ import {
   YAE_MIKO_ID,
   YAKAN_EVOCATION_ID,
 } from "#src/services/gcg/cards/constants";
+import {
+  ELECTRO_DIE,
+  ITTO_NORMAL_ATTACK,
+  KOKOMI_ID,
+  KURAGE,
+  MASATSU,
+  NEREID,
+  ROYAL,
+  TENKO,
+} from "#src/services/gcg/cards/constants.test";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { createSkill } from "#src/services/gcg/cards/createSkill.test";
@@ -66,18 +74,6 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const TEST_RULE: GcgRule = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
-const KOKOMI_ID = 1205;
-const KURAGE_OATH_ID = 12_052;
-const KURAGE = createSkill(KURAGE_OATH_ID, "Char_Skill_12052", GcgSkillKind.ElementalSkill);
-const ITTO_NORMAL_ATTACK = createSkill(16_051, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
-const MASATSU_ZETSUGI_ID = 16_052;
-const MASATSU = createSkill(MASATSU_ZETSUGI_ID, "Char_Skill_16052", GcgSkillKind.ElementalSkill);
-const NEREID_ASCENSION_ID = 12_053;
-const NEREID = createSkill(NEREID_ASCENSION_ID, "Char_Skill_12053", GcgSkillKind.ElementalBurst);
-const ROYAL_DESCENT_ID = 16_053;
-const ROYAL = createSkill(ROYAL_DESCENT_ID, "Char_Skill_16053", GcgSkillKind.ElementalBurst);
-const TENKO = createSkill(TENKO_KENSHIN_ID, "Char_Skill_14083", GcgSkillKind.ElementalBurst);
-const ELECTRO_DIE: GcgCost = { count: 2, element: Element.Electro, kind: GcgCostKind.Dice };
 const createYaeMikoDuel = () =>
   createDuel([
     createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),

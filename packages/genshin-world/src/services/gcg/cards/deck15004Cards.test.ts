@@ -4,7 +4,6 @@ import type { GcgRule } from "#src/models/gcg/GcgRule";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { GcgActionResult } from "#src/models/gcg/GcgActionResult";
-import { GcgCostKind } from "#src/models/gcg/GcgCostKind";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgDieFace } from "#src/models/gcg/GcgDieFace";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
@@ -23,7 +22,6 @@ import {
   GENERALS_WAR_BANNER_ID,
   GOROU_ID,
   GRAND_NARUKAMI_SHRINE_ID,
-  INUZAKA_ALL_ROUND_DEFENSE_SKILL_ID,
   KINGS_SQUIRE_ID,
   KINGS_SQUIRE_IN_EFFECT_ID,
   PYRO_SCORPION_ID,
@@ -36,6 +34,7 @@ import {
   VOURUKASHAS_GLOW_ID,
   WEEPING_WILLOW_OF_THE_LAKE_ID,
 } from "#src/services/gcg/cards/constants";
+import { CARD_ID, HYDRO_DEFENDER_ID, INUZAKA, PYRO_SKILL } from "#src/services/gcg/cards/constants.test";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { createSkill } from "#src/services/gcg/cards/createSkill.test";
@@ -64,13 +63,6 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const TEST_RULE: GcgRule = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
-
-const HYDRO_DEFENDER_ID = 2101;
-const CARD_ID = 999_999;
-const INUZAKA = createSkill(INUZAKA_ALL_ROUND_DEFENSE_SKILL_ID, "Char_Skill_16062", GcgSkillKind.ElementalSkill);
-const PYRO_SKILL = createSkill(12_002, "Effect_Damage_Fire_3", GcgSkillKind.ElementalSkill, [
-  { count: 3, element: Element.Pyro, kind: GcgCostKind.Dice },
-]);
 
 const defenderOf = (duel: GcgDuel): GcgCharacterState => takeOne(takeOne(duel.sides, 1).characters, 0);
 const attackerOf = (duel: GcgDuel): GcgCharacterState => takeOne(takeOne(duel.sides, 0).characters, 0);
