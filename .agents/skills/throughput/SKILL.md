@@ -37,6 +37,8 @@ Asking first is for the short user-only list, and nothing else:
 
 An ask is one line, sent at the end of a reply with the default already taken. It never holds a unit that does not depend on its answer.
 
+**A redesign is never on that list.** A reshape of a model however many files read it, a split of a store or a module, a primitive replacing a pattern repeated across cards or kits, or a design a spec records that a review shows can be derived or simplified: when it improves the architecture and simplifies the code, the session decides it and builds it, updating the owning spec in the same change. Parking one as "the owner's call" or "a design decision for the lead" is the failure this rule exists for; a fixer that reports one hands it to the lead, who dispatches it in the same round. Only look and feel nobody has measured, and the outward acts above, wait for the user.
+
 ## Deep Dives
 
 - `references/machine-efficiency.md` — when a wave starts, when an agent is about to check, build, search or scan, when the CPU is pinned while the GPU idles, and when the disk fills.
