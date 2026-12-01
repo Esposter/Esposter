@@ -22,3 +22,5 @@ export const ForgeTypeRecipeKindMap: Record<number, ForgeRecipeKind> = {
   6: ForgeRecipeKind.Weapon,
   7: ForgeRecipeKind.Weapon,
 };
+// The base every chance in the forge talents' parameters is counted in, so a chance of 2000 is a fifth
+export const FORGE_TALENT_CHANCE_BASE = 10_000;

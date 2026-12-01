@@ -13,6 +13,7 @@ import { computeForgeWeapons } from "#src/services/forging/computeForgeWeapons";
 import { FORGE_ORE_ITEM_IDS } from "#src/services/forging/constants";
 import { readForgeDailyPointCap } from "#src/services/forging/readForgeDailyPointCap";
 import { readForgeRecipes } from "#src/services/forging/readForgeRecipes";
+import { readForgeTalents } from "#src/services/forging/readForgeTalents";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
@@ -113,6 +114,7 @@ export const props = {
   dailyPointCap,
   definitions,
   forgeQueuePlayerLevels: statTables.forgeQueuePlayerLevels,
+  forgeTalents: await readForgeTalents(GAME_DATA_LOCAL_BASE_URL),
   gameText: ENGLISH_GAME_TEXT,
   inventory: createBag(createOreEntry(0, 38)),
   isInRealm: false,

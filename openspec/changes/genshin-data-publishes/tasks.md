@@ -12,7 +12,7 @@ Each task is done when its slice is published (the `genshin-data` skill), its re
 ## 2. A record the builder gains
 
 - [ ] 2.1 Publish the map subareas' `nameTextId`s with the map's areas, read where `map/constants.ts` (~line 48) holds them. Verify: the map suites.
-- [ ] 2.2 Publish the forging talent rows with `genshin:assets forging`, read where `AvatarIdForgeTalentMap` holds them. Verify: the forging suites.
+- [x] 2.2 Publish the forging talent rows with `genshin:assets forging`, read where `AvatarIdForgeTalentMap` holds them. Verify: the forging suites.
 - [x] 2.3 Publish the reputation function ids as a dataset member, read where the reputation screen's function-id map holds them. Verify: the reputation suites.
 - [ ] 2.4 Publish the level coefficient records (character and enemy level multipliers, rows 58 to 100, and the dump's `playerShieldLevelCo`), read where `CharacterLevelMultiplierMap`, `EnemyLevelMultiplierMap` and `CrystallizeShieldHealthMap` hold them. Verify: a test named after the scenario "A level coefficient is read from its published record", and the combat and shield suites.
 

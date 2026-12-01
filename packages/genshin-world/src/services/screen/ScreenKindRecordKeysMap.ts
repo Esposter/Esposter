@@ -6,7 +6,7 @@ export const ScreenKindRecordKeysMap: Partial<Record<ScreenKind, readonly Screen
   [ScreenKind.Cooking]: [ScreenRecordKey.CookingTalents],
   [ScreenKind.Crafting]: [ScreenRecordKey.CraftingRecipes, ScreenRecordKey.CraftingStrongboxes],
   [ScreenKind.Domain]: [ScreenRecordKey.DomainChallengeLevels],
-  [ScreenKind.Forge]: [ScreenRecordKey.ForgeDailyPointCap, ScreenRecordKey.ForgeRecipes],
+  [ScreenKind.Forge]: [ScreenRecordKey.ForgeDailyPointCap, ScreenRecordKey.ForgeRecipes, ScreenRecordKey.ForgeTalents],
   [ScreenKind.Inventory]: [
     ScreenRecordKey.CraftingRecipes,
     ScreenRecordKey.Dishes,

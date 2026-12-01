@@ -10,6 +10,7 @@ import { MAGICAL_CRYSTAL_CHUNK_ITEM_ID } from "#src/services/forging/constants";
 import { EPOCH_GAME_DAY } from "#src/services/forging/constants.test";
 import { createEnhancementRecipe } from "#src/services/forging/createEnhancementRecipe.test";
 import { readForgeDailyPointCap } from "#src/services/forging/readForgeDailyPointCap";
+import { readForgeTalents } from "#src/services/forging/readForgeTalents";
 import { startForge } from "#src/services/forging/startForge";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
@@ -22,6 +23,7 @@ import { assert, describe, expect, test } from "vitest";
 
 const { forgeQueuePlayerLevels } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const dailyPointCap = await readForgeDailyPointCap(GAME_DATA_LOCAL_BASE_URL);
+const forgeTalents = await readForgeTalents(GAME_DATA_LOCAL_BASE_URL);
 
 describe(startForge, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
@@ -46,6 +48,7 @@ describe(startForge, () => {
     dailyPointCap,
     definitions,
     forgeQueuePlayerLevels,
+    forgeTalents,
     inventory: createInventory(6),
     isInRealm: false,
     itemRooms,

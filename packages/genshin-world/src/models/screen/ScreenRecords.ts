@@ -5,6 +5,7 @@ import type { CraftingRecipe } from "#src/models/crafting/CraftingRecipe";
 import type { CraftingStrongboxData } from "#src/models/crafting/CraftingStrongboxData";
 import type { DomainChallengeLevelMap } from "#src/models/domains/DomainChallengeLevelMap";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
+import type { ForgeTalent } from "#src/models/forging/ForgeTalent";
 import type { HomeBlueprint } from "#src/models/home/HomeBlueprint";
 import type { PaimonsBargainsRotation } from "#src/models/shop/PaimonsBargainsRotation";
 import type { ShopGood } from "#src/models/shop/ShopGood";
@@ -31,6 +32,8 @@ export interface ScreenRecords {
   forgeDailyPointCap: number;
   // The blacksmith's recipes, which the forge offers and the bag learns from
   forgeRecipes: ForgeRecipe[];
+  // The forging talent each party character gives, by the character's id, which the forge's orders are priced by
+  forgeTalents: Record<number, ForgeTalent>;
   // The Serenitea Pot's furnishings Tubby makes, each with the diagrams that open it, which a diagram's Use learns it
   // From
   homeBlueprints: HomeBlueprint[];

@@ -65,7 +65,7 @@ flowchart TD
 | `packages/genshin-world/src/models/forging/ForgeResult.ts`                        | One result a unit yields, its count and its weight                                              |
 | `packages/genshin-world/src/models/forging/ForgeTalent.ts`                        | A forging talent: its kind, its forge type and its ratio                                        |
 | `packages/genshin-world/src/services/forging/constants.ts`                        | The enhancement forge type, the refund's ores, the Adventure EXP item and the blacksmith        |
-| `packages/genshin-world/src/services/forging/AvatarIdForgeTalentMap.ts`           | The forging talent each character's passive gives, by the character's id, its type and ratio    |
+| `packages/genshin-world/src/services/forging/readForgeTalents.ts`                 | The forging talent each character gives, by the character's id, read from the published record  |
 | `packages/genshin-world/src/services/forging/readForgeDailyPointCap.ts`           | The game day's forge point cap, a constant the forging publish writes                           |
 | `packages/genshin-world/src/services/forging/computeForgeTalents.ts`              | The talents the party's characters give                                                         |
 | `packages/genshin-world/src/services/forging/startForge.ts`                       | An order started in a free queue, its materials, Mora and talents                               |
@@ -106,5 +106,4 @@ flowchart TD
 
 ## Open
 
-- [ ] **Venti's reduce-time of a fifth and Bennett's one-in-five extra copy** — no source yet: `{cache-root}/genshin-wiki/Category_Venti_Talents.json` and `{cache-root}/genshin-wiki/Category_Bennett_Talents.json` name no forging talent and the dump's English text holds none, where the page gives Venti and Bennett one each from the proud skill and skill depot tables; the rows of avatars 10000022 and 10000032 in those tables, read with their text, would settle it.
 - [ ] **The amount slider's ceiling** — no source yet for the rule: the Materials still reads 19 at the slider's far end with 38 of the ore in the bag and two taken per unit, where the screen's ceiling is the recipe's queue size, 40 for the Enhancement Ore (`packages/genshin-world/src/components/Forge/Screen/Index.vue`, `amountMaximum`). A bag-bound ceiling fits 38 over 2 but one still does not prove it; a second still of the slider at another bag count, from a public clip, would settle which the game uses.

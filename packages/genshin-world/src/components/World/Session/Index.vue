@@ -1704,7 +1704,9 @@ useWorldSaveSync({
       @update:wallet="(nextWallet) => setWallet(nextWallet)"
     />
     <ForgeScreen
-      v-if="screenKind === ScreenKind.Forge && records.forgeDailyPointCap && records.forgeRecipes"
+      v-if="
+        screenKind === ScreenKind.Forge && records.forgeDailyPointCap && records.forgeRecipes && records.forgeTalents
+      "
       v-model:amount="forgeAmount"
       v-model:progress="forgeProgress"
       v-model:recipe-id="forgeRecipeId"
@@ -1713,6 +1715,7 @@ useWorldSaveSync({
       :daily-point-cap="records.forgeDailyPointCap"
       :definitions="forgeDefinitions"
       :forge-queue-player-levels="statTables.forgeQueuePlayerLevels"
+      :forge-talents="records.forgeTalents"
       :game-text
       :inventory
       :is-in-realm="false"

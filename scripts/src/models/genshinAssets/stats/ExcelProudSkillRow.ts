@@ -8,6 +8,8 @@ export interface ExcelProudSkillRow {
   costItems: { count: number; id: number }[];
   descTextMapHash: number;
   level: number;
+  lifeEffectParams: string[];
+  lifeEffectType: string;
   nameTextMapHash: number;
   paramDescList: number[];
   paramList: number[];

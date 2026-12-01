@@ -1,5 +1,6 @@
 import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
+import type { ForgeTalent } from "#src/models/forging/ForgeTalent";
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
@@ -36,6 +37,7 @@ export const startForge = (
     dailyPointCap,
     definitions,
     forgeQueuePlayerLevels,
+    forgeTalents,
     inventory,
     isInRealm,
     itemRooms,
@@ -49,6 +51,7 @@ export const startForge = (
     dailyPointCap: number;
     definitions: Map<number, ItemDefinition>;
     forgeQueuePlayerLevels: readonly number[];
+    forgeTalents: Readonly<Record<number, ForgeTalent>>;
     inventory: Inventory;
     isInRealm: boolean;
     itemRooms: ItemCategoryRoomMap;
@@ -79,7 +82,9 @@ export const startForge = (
     wallet[Currency.Mora] < recipe.mora * count
   )
     return undefined;
-  const talents = computeForgeTalents(partyCharacterIds).filter(({ forgeType }) => forgeType === recipe.forgeType);
+  const talents = computeForgeTalents(partyCharacterIds, forgeTalents).filter(
+    ({ forgeType }) => forgeType === recipe.forgeType,
+  );
   const unitSeconds = Math.round(
     talents.reduce(
       (seconds, { kind, ratio }) => (kind === ForgeTalentKind.ReduceTime ? seconds * (1 - ratio) : seconds),

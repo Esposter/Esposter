@@ -3,6 +3,7 @@ import type { AchievementEvent } from "#src/models/achievement/AchievementEvent"
 import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
 import type { ForgeQueueSlot } from "#src/models/forging/ForgeQueueSlot";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
+import type { ForgeTalent } from "#src/models/forging/ForgeTalent";
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
@@ -36,6 +37,8 @@ interface Props {
   // The Adventure Rank each queue at the blacksmith opens at, the first queue's at rank one, as the game's forge update
   // Table holds them
   forgeQueuePlayerLevels: readonly number[];
+  // The forging talent each party character's passive gives, by the character's id, which the orders are priced by
+  forgeTalents: Readonly<Record<number, ForgeTalent>>;
   gameText: GameText;
   // Whether the player is in the Serenitea Pot's realm, which refuses a recipe that takes a Magical Crystal Chunk
   isInRealm: boolean;
@@ -221,7 +224,7 @@ const pickRecipe = (id: number) => {
           names,
           now,
           random,
-          talents: computeForgeTalents(partyCharacterIds),
+          talents: computeForgeTalents(partyCharacterIds, forgeTalents),
           wallet,
           weapons,
         });
@@ -251,6 +254,7 @@ const pickRecipe = (id: number) => {
           dailyPointCap,
           definitions,
           forgeQueuePlayerLevels,
+          forgeTalents,
           inventory,
           isInRealm,
           itemRooms,

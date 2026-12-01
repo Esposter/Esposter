@@ -8,6 +8,7 @@ export const ScreenRecordKey = {
   DomainChallengeLevels: "domainChallengeLevels",
   ForgeDailyPointCap: "forgeDailyPointCap",
   ForgeRecipes: "forgeRecipes",
+  ForgeTalents: "forgeTalents",
   HomeBlueprints: "homeBlueprints",
   PaimonsBargainsRotation: "paimonsBargainsRotation",
   ProcessingRecipes: "processingRecipes",

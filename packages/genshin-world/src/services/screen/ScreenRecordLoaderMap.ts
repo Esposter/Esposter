@@ -9,6 +9,7 @@ import { readCraftingStrongboxes } from "#src/services/crafting/readCraftingStro
 import { readDomainChallengeLevels } from "#src/services/domains/readDomainChallengeLevels";
 import { readForgeDailyPointCap } from "#src/services/forging/readForgeDailyPointCap";
 import { readForgeRecipes } from "#src/services/forging/readForgeRecipes";
+import { readForgeTalents } from "#src/services/forging/readForgeTalents";
 import { readHomeBlueprints } from "#src/services/home/readHomeBlueprints";
 import { readPaimonsBargainsRotation } from "#src/services/shop/readPaimonsBargainsRotation";
 import { readShopGoodMap } from "#src/services/shop/readShopGoodMap";
@@ -27,6 +28,7 @@ export const ScreenRecordLoaderMap: {
   [ScreenRecordKey.DomainChallengeLevels]: readDomainChallengeLevels,
   [ScreenRecordKey.ForgeDailyPointCap]: readForgeDailyPointCap,
   [ScreenRecordKey.ForgeRecipes]: readForgeRecipes,
+  [ScreenRecordKey.ForgeTalents]: readForgeTalents,
   [ScreenRecordKey.HomeBlueprints]: readHomeBlueprints,
   [ScreenRecordKey.PaimonsBargainsRotation]: readPaimonsBargainsRotation,
   [ScreenRecordKey.ProcessingRecipes]: readProcessingRecipes,

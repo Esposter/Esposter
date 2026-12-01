@@ -806,6 +806,12 @@
       "scope": "forging/recipes",
       "sha256": "0658bb7c584244aa48e27b99ffa3b591605a3723815d57dc3edf45edceb8b5b3"
     },
+    "forging/talents": {
+      "bytes": 357,
+      "extension": ".json",
+      "scope": "forging/talents",
+      "sha256": "3832e2a2a0a2cfff1c33517482f0413e954ad2f6ce579cfa8b947d8f3f373b70"
+    },
     "friendship/friendship": {
       "bytes": 8022,
       "extension": ".json",

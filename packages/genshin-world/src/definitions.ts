@@ -61,6 +61,7 @@ export { ExplorationKind } from "#src/models/exploration/ExplorationKind";
 export { FishingStockType } from "#src/models/fishing/FishingStockType";
 export { forgeRecipeSchema } from "#src/models/forging/ForgeRecipe";
 export { ForgeRecipeKind } from "#src/models/forging/ForgeRecipeKind";
+export { ForgeTalentKind } from "#src/models/forging/ForgeTalentKind";
 export { potCompanionDialogueSchema } from "#src/models/friendship/PotCompanionDialogue";
 export { GadgetKind } from "#src/models/gadget/GadgetKind";
 export { gadgetRowSchema } from "#src/models/gadget/GadgetRow";

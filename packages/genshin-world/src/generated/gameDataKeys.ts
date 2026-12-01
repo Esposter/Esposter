@@ -121,7 +121,7 @@ export const GameDataKeys = {
     rods: "fishing/rods",
     skills: "fishing/skills",
   },
-  forging: { dailyPointCap: "forging/dailyPointCap", recipes: "forging/recipes" },
+  forging: { dailyPointCap: "forging/dailyPointCap", recipes: "forging/recipes", talents: "forging/talents" },
   friendship: { friendship: "friendship/friendship" },
   frostbearingTreePlaces: { mondstadt: "frostbearingTreePlaces/mondstadt" },
   gadgets: { gadgets: "gadgets/gadgets" },
