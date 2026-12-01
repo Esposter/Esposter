@@ -1,12 +1,34 @@
-/* oxlint-disable sorting/sort-objects -- declaration order is the unlock order the store lists */
 import type { Building } from "#shared/models/clicker/data/building/Building";
 import type { Except } from "type-fest";
 
 import { BuildingId } from "#shared/models/clicker/data/building/BuildingId";
 import { compileVariable } from "#shared/services/compiler/compileVariable";
 
+// The order the buildings unlock in, which the store lists them in; the map's own keys are not in that order
+export const BUILDING_ORDER = [
+  BuildingId.Cursor,
+  BuildingId.Grandma,
+  BuildingId.Farm,
+  BuildingId.Mine,
+  BuildingId.Factory,
+  BuildingId.Bank,
+  BuildingId.Temple,
+  BuildingId["Wizard Tower"],
+  BuildingId.Shipment,
+  BuildingId["Alchemy Lab"],
+  BuildingId.Portal,
+  BuildingId["Time Machine"],
+  BuildingId["Antimatter Condenser"],
+  BuildingId.Prism,
+  BuildingId.Chancemaker,
+  BuildingId["Fractal Engine"],
+  BuildingId["Javascript Console"],
+  BuildingId.Idleverse,
+  BuildingId["Cortex Baker"],
+] as const;
+
 export const BuildingMap = {
-  [BuildingId.Cursor]: { flavorDescription: "Autoclicks once every 10 seconds.", basePrice: 15, baseValue: 1e-1 },
+  [BuildingId.Cursor]: { basePrice: 15, baseValue: 1e-1, flavorDescription: "Autoclicks once every 10 seconds." },
   [BuildingId.Grandma]: {
     flavorDescription: `A nice grandma to make more ${compileVariable("pluralName")}.`,
     basePrice: 1e2,
@@ -103,4 +125,4 @@ export const BuildingMap = {
   },
 } as const satisfies Record<BuildingId, Except<Building, "id">>;
 
-export const Buildings = Object.values(BuildingMap);
+export const Buildings = BUILDING_ORDER.map((buildingId) => BuildingMap[buildingId]);

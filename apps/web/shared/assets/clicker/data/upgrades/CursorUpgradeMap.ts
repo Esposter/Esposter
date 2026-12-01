@@ -1,4 +1,3 @@
-/* oxlint-disable sorting/sort-objects -- declaration order is the unlock order the store lists */
 import type { Upgrade } from "#shared/models/clicker/data/upgrade/Upgrade";
 import type { Except } from "type-fest";
 
@@ -13,106 +12,123 @@ const getFingersMultiplier = (value: number): Pick<Upgrade<CursorUpgradeId>, "de
   description: `Multiplies the gain from ${CursorUpgradeId.ThousandFingers} by **${value}**.`,
   effects: [
     {
-      value,
+      configuration: { itemType: Target.Upgrade, type: EffectType.Multiplicative },
       targets: [CursorUpgradeId.ThousandFingers],
-      configuration: { type: EffectType.Multiplicative, itemType: Target.Upgrade },
+      value,
     },
   ],
 });
+// The order the cursor upgrades unlock in, which the store lists them in; the map's own keys are not in that order
+export const CURSOR_UPGRADE_ORDER = [
+  CursorUpgradeId.ReinforcedIndexFinger,
+  CursorUpgradeId.CarpalTunnelPreventionCream,
+  CursorUpgradeId.Ambidextrous,
+  CursorUpgradeId.ThousandFingers,
+  CursorUpgradeId.MillionFingers,
+  CursorUpgradeId.BillionFingers,
+  CursorUpgradeId.TrillionFingers,
+  CursorUpgradeId.QuadrillionFingers,
+  CursorUpgradeId.QuintillionFingers,
+  CursorUpgradeId.SextillionFingers,
+  CursorUpgradeId.SeptillionFingers,
+  CursorUpgradeId.OctillionFingers,
+  CursorUpgradeId.NonillionFingers,
+  CursorUpgradeId.DecillionFingers,
+] as const;
 
 export const CursorUpgradeMap = {
   [CursorUpgradeId.ReinforcedIndexFinger]: {
     description: `The ${Target.Mouse} and ${pluralize(Target.Cursor)} are **twice** as efficient.`,
+    effects: [{ configuration: { type: EffectType.Multiplicative }, targets: [Target.Mouse, Target.Cursor], value: 2 }],
     flavorDescription: "prod prod",
     price: 1e2,
-    effects: [{ value: 2, targets: [Target.Mouse, Target.Cursor], configuration: { type: EffectType.Multiplicative } }],
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 1 }],
+    unlockConditions: [{ amount: 1, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.CarpalTunnelPreventionCream]: {
     description: `The ${Target.Mouse} and ${pluralize(Target.Cursor)} are **twice** as efficient.`,
+    effects: [{ configuration: { type: EffectType.Multiplicative }, targets: [Target.Mouse, Target.Cursor], value: 2 }],
     flavorDescription: "it... it hurts to click...",
     price: 5e2,
-    effects: [{ value: 2, targets: [Target.Mouse, Target.Cursor], configuration: { type: EffectType.Multiplicative } }],
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 1 }],
+    unlockConditions: [{ amount: 1, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.Ambidextrous]: {
     description: `The ${Target.Mouse} and ${pluralize(Target.Cursor)} are **twice** as efficient.`,
+    effects: [{ configuration: { type: EffectType.Multiplicative }, targets: [Target.Mouse, Target.Cursor], value: 2 }],
     flavorDescription: "Look ma, both hands!",
     price: 1e4,
-    effects: [{ value: 2, targets: [Target.Mouse, Target.Cursor], configuration: { type: EffectType.Multiplicative } }],
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 10 }],
+    unlockConditions: [{ amount: 10, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.ThousandFingers]: {
     description: "The mouse and cursors gain **+0.1** cookies for each non-cursor object owned.",
-    flavorDescription: "clickity",
-    price: 1e5,
     effects: [
       {
-        value: 0.1,
+        configuration: { targets: [Target.Cursor], type: EffectType.BuildingAdditiveNor },
         targets: [Target.Mouse, Target.Cursor],
-        configuration: { type: EffectType.BuildingAdditiveNor, targets: [Target.Cursor] },
+        value: 0.1,
       },
     ],
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 25 }],
+    flavorDescription: "clickity",
+    price: 1e5,
+    unlockConditions: [{ amount: 25, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.MillionFingers]: {
     ...getFingersMultiplier(5),
     flavorDescription: "clickityclickity",
     price: 1e7,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 50 }],
+    unlockConditions: [{ amount: 50, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.BillionFingers]: {
     ...getFingersMultiplier(10),
     flavorDescription: "clickityclickityclickity",
     price: 1e8,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 100 }],
+    unlockConditions: [{ amount: 100, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.TrillionFingers]: {
     ...getFingersMultiplier(20),
     flavorDescription: "clickityclickityclickityclickity",
     price: 1e9,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 150 }],
+    unlockConditions: [{ amount: 150, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.QuadrillionFingers]: {
     ...getFingersMultiplier(20),
     flavorDescription: "clickityclickityclickityclickityclick",
     price: 1e10,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 200 }],
+    unlockConditions: [{ amount: 200, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.QuintillionFingers]: {
     ...getFingersMultiplier(20),
     flavorDescription: "man, just go click click click click click, it's real easy, man.",
     price: 1e13,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 250 }],
+    unlockConditions: [{ amount: 250, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.SextillionFingers]: {
     ...getFingersMultiplier(20),
     flavorDescription: "sometimes things just click",
     price: 1e16,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 300 }],
+    unlockConditions: [{ amount: 300, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.SeptillionFingers]: {
     ...getFingersMultiplier(20),
     flavorDescription: "[cursory flavor text]",
     price: 1e19,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 350 }],
+    unlockConditions: [{ amount: 350, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.OctillionFingers]: {
     ...getFingersMultiplier(20),
     flavorDescription: "Turns out you **can** quite put your finger on it.",
     price: 1e22,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 400 }],
+    unlockConditions: [{ amount: 400, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.NonillionFingers]: {
     ...getFingersMultiplier(20),
     flavorDescription: "Only for the freakiest handshakes.",
     price: 1e25,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 450 }],
+    unlockConditions: [{ amount: 450, id: Target.Cursor, type: Target.Building }],
   },
   [CursorUpgradeId.DecillionFingers]: {
     ...getFingersMultiplier(20),
     flavorDescription: "If you still can't quite put your finger on it, you must not be trying very hard.",
     price: 1e28,
-    unlockConditions: [{ id: Target.Cursor, type: Target.Building, amount: 500 }],
+    unlockConditions: [{ amount: 500, id: Target.Cursor, type: Target.Building }],
   },
 } as const satisfies Record<CursorUpgradeId, Except<Upgrade<CursorUpgradeId>, "id">>;

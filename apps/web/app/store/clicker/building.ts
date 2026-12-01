@@ -2,7 +2,7 @@ import type { BuildingMap } from "#shared/assets/clicker/data/BuildingMap";
 import type { Building } from "#shared/models/clicker/data/building/Building";
 import type { BuildingWithStatistics } from "#shared/models/clicker/data/building/BuildingWithStatistics";
 
-import { parseDictionaryToArray } from "#shared/util/object/parseDictionaryToArray";
+import { BUILDING_ORDER } from "#shared/assets/clicker/data/BuildingMap";
 import { getBuildingPrice as baseGetBuildingPrice } from "#src/services/clicker/building/getBuildingPrice";
 import { formatNumberLong } from "#src/services/clicker/formatNumberLong";
 import { applyBuildingUpgrade } from "#src/services/clicker/upgrade/applyBuildingUpgrade";
@@ -17,7 +17,10 @@ export const useBuildingStore = defineStore("clicker/building", () => {
   const { trySpendPoints } = pointStore;
 
   const buildingMap = ref<typeof BuildingMap>();
-  const buildings = computed<Building[]>(() => (buildingMap.value ? parseDictionaryToArray(buildingMap.value) : []));
+  const buildings = computed<Building[]>(() => {
+    const map = buildingMap.value;
+    return map ? BUILDING_ORDER.map((buildingId) => ({ ...map[buildingId], id: buildingId })) : [];
+  });
   const initializeBuildingMap = (newBuildingMap: typeof BuildingMap) => {
     buildingMap.value = newBuildingMap;
   };

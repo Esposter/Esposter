@@ -2,7 +2,7 @@ import type { UpgradeMap } from "#shared/assets/clicker/data/upgrades/UpgradeMap
 import type { Upgrade } from "#shared/models/clicker/data/upgrade/Upgrade";
 import type { UpgradeId } from "#shared/models/clicker/data/upgrade/UpgradeId";
 
-import { parseDictionaryToArray } from "#shared/util/object/parseDictionaryToArray";
+import { UPGRADE_ORDER } from "#shared/assets/clicker/data/upgrades/UpgradeMap";
 import { computeUnlockedUpgrades } from "#src/services/clicker/upgrade/computeUnlockedUpgrades";
 import { useClickerStore } from "#src/store/clicker/index";
 import { usePointStore } from "#src/store/clicker/point";
@@ -15,7 +15,10 @@ export const useUpgradeStore = defineStore("clicker/upgrade", () => {
   const pointStore = usePointStore();
   const { trySpendPoints } = pointStore;
   const upgradeMap = ref<typeof UpgradeMap>();
-  const upgrades = computed<Upgrade[]>(() => (upgradeMap.value ? parseDictionaryToArray(upgradeMap.value) : []));
+  const upgrades = computed<Upgrade[]>(() => {
+    const map = upgradeMap.value;
+    return map ? UPGRADE_ORDER.map((upgradeId) => ({ ...map[upgradeId], id: upgradeId })) : [];
+  });
   const initializeUpgradeMap = (newUpgradeMap: typeof UpgradeMap) => {
     upgradeMap.value = newUpgradeMap;
   };
