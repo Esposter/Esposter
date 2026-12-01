@@ -51,7 +51,7 @@ describe(createGokadaiouOtogibanashiPassiveModule, () => {
       amount: 0.5,
       attribute: Attribute.DefensePercent,
       secondsRemaining: 12,
-      source: "test",
+      source: "",
     });
     const { attributeTotalMap } = wielder.attributes;
     const buffedDefense =

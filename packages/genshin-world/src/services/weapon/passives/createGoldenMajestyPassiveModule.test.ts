@@ -3,22 +3,20 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
-import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createParty } from "#src/services/party/createParty";
 import { createGoldenMajestyPassiveModule } from "#src/services/weapon/passives/createGoldenMajestyPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createGoldenMajestyPassiveModule, () => {
   // Golden Majesty with synthetic params: 15% Shield Strength, and 3% ATK a stack for six seconds, up to five, which a
@@ -27,15 +25,6 @@ describe(createGoldenMajestyPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   const wielder: Combatant = createWielderCombatant();
   const deployedOnField = [createDeployedCombatant(wielder, { isOnField: true })];
-  const createDamageTaken = (attackTag: AttackTag) => ({
-    attackTag,
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  });
 
   test("the wielder's Shield Strength is raised by the rank's percentage", () => {
     expect.hasAssertions();
@@ -50,7 +39,11 @@ describe(createGoldenMajestyPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    goldenMajestyPassiveModule.onKitEvent?.(createDamageTaken(AttackTag.NormalAttack), context, wielder);
+    goldenMajestyPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
 
     expect(
       goldenMajestyPassiveModule.getPassiveBonuses?.(wielder, 1, deployedOnField, context.kitEffectState.effects),
@@ -73,8 +66,16 @@ describe(createGoldenMajestyPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    goldenMajestyPassiveModule.onKitEvent?.(createDamageTaken(AttackTag.NormalAttack), context, wielder);
-    goldenMajestyPassiveModule.onKitEvent?.(createDamageTaken(AttackTag.ElementalSkill), context, wielder);
+    goldenMajestyPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
+    goldenMajestyPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.ElementalSkill, enemy),
+      context,
+      wielder,
+    );
 
     expect(
       goldenMajestyPassiveModule.getPassiveBonuses?.(wielder, 1, deployedOnField, context.kitEffectState.effects),
@@ -96,7 +97,7 @@ describe(createGoldenMajestyPassiveModule, () => {
       AttackTag.NormalAttack,
       AttackTag.ChargedAttack,
     ]) {
-      goldenMajestyPassiveModule.onKitEvent?.(createDamageTaken(attackTag), context, wielder);
+      goldenMajestyPassiveModule.onKitEvent?.(createWeaponDamageTaken(wielder, attackTag, enemy), context, wielder);
       stepKitSeconds(context, 0.4);
     }
 
@@ -112,7 +113,11 @@ describe(createGoldenMajestyPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder, { party: createParty([TRAVELER_CHARACTER_ID]) });
-    goldenMajestyPassiveModule.onKitEvent?.(createDamageTaken(AttackTag.NormalAttack), context, wielder);
+    goldenMajestyPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
     castKitShield(context, TRAVELER_CHARACTER_ID, { health: 1, secondsRemaining: 10 });
 
     expect(
@@ -127,7 +132,11 @@ describe(createGoldenMajestyPassiveModule, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder, { party: createParty([TRAVELER_CHARACTER_ID]) });
-    goldenMajestyPassiveModule.onKitEvent?.(createDamageTaken(AttackTag.NormalAttack), context, wielder);
+    goldenMajestyPassiveModule.onKitEvent?.(
+      createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy),
+      context,
+      wielder,
+    );
     castKitShield(context, TRAVELER_CHARACTER_ID, { health: 1, secondsRemaining: 10 });
 
     expect(

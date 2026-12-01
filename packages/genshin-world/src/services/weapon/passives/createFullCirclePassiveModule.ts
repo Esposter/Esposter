@@ -1,10 +1,9 @@
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
-import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { takeOne } from "@esposter/shared";
 
@@ -13,9 +12,6 @@ const WAX_AND_WANE_COOLDOWN_ID = "waxAndWaneCooldown";
 const WAX_AND_WANE_DECAY_ID = "waxAndWaneDecay";
 // The most stacks Wax and Wane holds, as its text gives
 const WAX_AND_WANE_MAXIMUM_STACKS = 5;
-
-const countWaxAndWaneStacks = (effects: readonly KitEffect[], characterId: number): number =>
-  findKitStatus(effects, characterId, WAX_AND_WANE_ID)?.stacks ?? 0;
 // Full Circle at its rank: an Elemental Reaction, by any character, gains a stack of Wax and Wane, once every cooldown,
 // Up to five. Each stack raises Elemental Mastery by the rank's first amount and lowers ATK by the second. Each decay
 // Seconds that go by without a reaction lose a stack, and a reaction restarts the count. The stacks count whether or
@@ -27,7 +23,7 @@ export const createFullCirclePassiveModule = (params: number[]): PassiveModule =
   const decaySeconds = takeOne(params, 3);
   return {
     getPassiveBonuses: ({ characterId }, _healthShare, _deployedCombatants, effects) => {
-      const stacks = countWaxAndWaneStacks(effects, characterId);
+      const stacks = countKitStatusStacks(effects, characterId, WAX_AND_WANE_ID);
       if (stacks === 0) return [];
       return [
         { amount: stacks * elementalMastery, attribute: Attribute.ElementalMastery },
@@ -39,12 +35,12 @@ export const createFullCirclePassiveModule = (params: number[]): PassiveModule =
         addKitStatus(kitEffectState, characterId, { id: WAX_AND_WANE_DECAY_ID, secondsRemaining: decaySeconds });
         if (
           startKitCooldown(kitEffectState, characterId, WAX_AND_WANE_COOLDOWN_ID, cooldownSeconds) &&
-          countWaxAndWaneStacks(kitEffectState.effects, characterId) < WAX_AND_WANE_MAXIMUM_STACKS
+          countKitStatusStacks(kitEffectState.effects, characterId, WAX_AND_WANE_ID) < WAX_AND_WANE_MAXIMUM_STACKS
         )
           addKitStatus(kitEffectState, characterId, {
             id: WAX_AND_WANE_ID,
             secondsRemaining: Number.POSITIVE_INFINITY,
-            stacks: countWaxAndWaneStacks(kitEffectState.effects, characterId) + 1,
+            stacks: countKitStatusStacks(kitEffectState.effects, characterId, WAX_AND_WANE_ID) + 1,
           });
         return;
       }
@@ -55,7 +51,7 @@ export const createFullCirclePassiveModule = (params: number[]): PassiveModule =
         event.effect.id !== WAX_AND_WANE_DECAY_ID
       )
         return;
-      const stacks = countWaxAndWaneStacks(kitEffectState.effects, characterId);
+      const stacks = countKitStatusStacks(kitEffectState.effects, characterId, WAX_AND_WANE_ID);
       if (stacks === 0) return;
       addKitStatus(kitEffectState, characterId, {
         id: WAX_AND_WANE_ID,

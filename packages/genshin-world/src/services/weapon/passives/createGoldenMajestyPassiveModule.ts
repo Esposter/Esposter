@@ -1,7 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitHold } from "#src/services/kit/effects/addKitHold";
 import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
 import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
@@ -39,8 +39,7 @@ export const createGoldenMajestyPassiveModule = (params: number[]): PassiveModul
     },
     onKitEvent: (event, { kitEffectState }, combatant) => {
       if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
+        !checkIsOwnDamageTaken(event, combatant) ||
         !startKitCooldown(
           kitEffectState,
           combatant.characterId,

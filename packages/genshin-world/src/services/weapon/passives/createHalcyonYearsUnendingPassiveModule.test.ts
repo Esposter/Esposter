@@ -1,3 +1,5 @@
+import type { Combatant } from "#src/models/kit/Combatant";
+
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
@@ -21,6 +23,7 @@ const createWielder = (defense: number) =>
 describe(createHalcyonYearsUnendingPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   const party = createParty([TRAVELER_CHARACTER_ID]);
+  const createContext = (wielder: Combatant) => ({ ...createKitTestContext(wielder), party: structuredClone(party) });
   // Halcyon Years Unending at its first rank: each Normal or Plunging Attack hit gives Ode to Flowers, 8% DEF and 10%
   // All Elemental DMG Bonus for 6 seconds, up to two stacks, and two stacks raise the party's All Elemental DMG Bonus
   // By 8% per 1,000 DEF the wielder has, up to 25.6%, for 15 seconds
@@ -30,7 +33,7 @@ describe(createHalcyonYearsUnendingPassiveModule, () => {
     expect.hasAssertions();
 
     const wielder = createWielder(1600);
-    const context = { ...createKitTestContext(wielder), party: structuredClone(party) };
+    const context = createContext(wielder);
     passiveModule.onKitEvent?.(createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy), context, wielder);
 
     expect(readAttributeTotal(context, wielder, Attribute.DefensePercent)).toBe(0.08);
@@ -41,7 +44,7 @@ describe(createHalcyonYearsUnendingPassiveModule, () => {
     expect.hasAssertions();
 
     const wielder = createWielder(5000);
-    const context = { ...createKitTestContext(wielder), party: structuredClone(party) };
+    const context = createContext(wielder);
     passiveModule.onKitEvent?.(createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy), context, wielder);
     stepKitSeconds(context, 0.1);
     passiveModule.onKitEvent?.(createWeaponDamageTaken(wielder, AttackTag.PlungingAttack, enemy), context, wielder);
@@ -57,7 +60,7 @@ describe(createHalcyonYearsUnendingPassiveModule, () => {
     expect.hasAssertions();
 
     const wielder = createWielder(1600);
-    const context = { ...createKitTestContext(wielder), party: structuredClone(party) };
+    const context = createContext(wielder);
     passiveModule.onKitEvent?.(createWeaponDamageTaken(wielder, AttackTag.ElementalSkill, enemy), context, wielder);
 
     expect(context.kitEffectState.effects).toStrictEqual([]);

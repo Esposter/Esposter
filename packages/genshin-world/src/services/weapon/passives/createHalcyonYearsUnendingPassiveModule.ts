@@ -2,7 +2,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addPassiveStack } from "#src/services/kit/effects/addPassiveStack";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
@@ -28,8 +28,7 @@ export const createHalcyonYearsUnendingPassiveModule = (params: number[]): Passi
   return {
     onKitEvent: (event, context, combatant) => {
       if (
-        event.kind !== KitEventKind.DamageTaken ||
-        event.striker.characterId !== combatant.characterId ||
+        !checkIsOwnDamageTaken(event, combatant) ||
         (event.attackTag !== AttackTag.NormalAttack && event.attackTag !== AttackTag.PlungingAttack)
       )
         return;

@@ -1,7 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { checkIsOwnDamageTaken } from "#src/services/kit/checkIsOwnDamageTaken";
 import { addKitHold } from "#src/services/kit/effects/addKitHold";
 import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
 import { releaseKitHolds } from "#src/services/kit/effects/releaseKitHolds";
@@ -23,7 +23,7 @@ export const createFocusPassiveModule = (params: number[]): PassiveModule => {
       },
     ],
     onKitEvent: (event, context, combatant) => {
-      if (event.kind !== KitEventKind.DamageTaken || event.striker.characterId !== combatant.characterId) return;
+      if (!checkIsOwnDamageTaken(event, combatant)) return;
       if (event.isCritical) releaseKitHolds(context.kitEffectState, combatant.characterId, FOCUS_ID);
       else
         addKitHold(context.kitEffectState, combatant.characterId, {
