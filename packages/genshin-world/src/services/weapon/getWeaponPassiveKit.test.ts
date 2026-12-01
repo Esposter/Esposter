@@ -15,6 +15,7 @@ import { readStatTables } from "#src/services/character/readStatTables";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { addKitHold } from "#src/services/kit/effects/addKitHold";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -145,7 +146,6 @@ describe(getWeaponPassiveKit, () => {
       { ascension: 0, experience: 0, id: 11302, level: 1, refinement: 1 },
       WEAPON_DATA,
     );
-    const OTHER_CHARACTER_ID = 1;
     const combatant = createCombatant(weaponKit);
     const characterIdCombatantMap = new Map([
       [OTHER_CHARACTER_ID, { ...combatant, characterId: OTHER_CHARACTER_ID, kit: KIT }],
@@ -252,13 +252,8 @@ describe(getWeaponPassiveKit, () => {
       homaWeaponData,
     );
     const combatant: Combatant = {
-      ascension: 0,
+      ...createCombatant(homaWeaponKit),
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10000 }]),
-      characterId: TRAVELER_CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
-      kit: homaWeaponKit,
-      level: 90,
     };
     // A teammate's kit writes the buff onto the wielder through buffKitMember, as its own action does
     const kitEffectState: KitEffectState = { effects: [] };
