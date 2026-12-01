@@ -15,7 +15,7 @@ export const ResourceSortNamePageSortMap = {
   [ResourceSortName.LastAccessedAtDesc]: { keys: ["lastAccessedAt", "id"], order: SortOrder.Desc },
   [ResourceSortName.NameAsc]: { keys: ["name", "id"], order: SortOrder.Asc },
   [ResourceSortName.NameDesc]: { keys: ["name", "id"], order: SortOrder.Desc },
-  [ResourceSortName.Relevance]: { keys: ["nameMatch", "negRank", "id"], order: SortOrder.Desc },
+  [ResourceSortName.Relevance]: { keys: ["nameMatch", "negativeRank", "id"], order: SortOrder.Desc },
   [ResourceSortName.TypeAsc]: { keys: ["resourceType", "id"], order: SortOrder.Asc },
   [ResourceSortName.TypeDesc]: { keys: ["resourceType", "id"], order: SortOrder.Desc },
   [ResourceSortName.UpdatedAtAsc]: { keys: ["updatedAt", "id"], order: SortOrder.Asc },

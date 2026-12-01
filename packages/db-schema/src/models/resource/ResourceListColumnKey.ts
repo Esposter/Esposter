@@ -7,7 +7,7 @@ export const ResourceListColumnKey = {
   LastAccessedAt: "lastAccessedAt",
   Name: "name",
   NameMatch: "nameMatch",
-  NegRank: "negRank",
+  NegativeRank: "negativeRank",
   ResourceType: "resourceType",
   UpdatedAt: "updatedAt",
 } as const;

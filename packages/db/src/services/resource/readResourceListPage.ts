@@ -37,7 +37,7 @@ export const readResourceListPage = async (
     lastAccessedAt: resourceAccessesInResource.accessedAt,
     name: resourcesInResource.name,
     nameMatch: search ? getResourceNameSearchMatch(search.expression) : sql`0`,
-    negRank: search ? sql`-${search.hits.rank}` : sql`0`,
+    negativeRank: search ? sql`-${search.hits.rank}` : sql`0`,
     resourceType: resourcesInResource.resourceType,
     updatedAt: resourcesInResource.updatedAt,
   } satisfies Record<ResourceListColumnKey, SQLWrapper>;
@@ -49,7 +49,7 @@ export const readResourceListPage = async (
       ...resourceListSelection,
       favorite: resourceFavoritesInResource,
       nameMatch: columns.nameMatch,
-      negRank: columns.negRank,
+      negativeRank: columns.negativeRank,
     })
     .from(resourcesInResource)
     .leftJoin(resourceAccessesInResource, getLastAccessedJoin(userId))
@@ -66,7 +66,7 @@ export const readResourceListPage = async (
     .orderBy(...getPageOrderBy(boundSort, cursor))
     .limit(limit + 1);
   const page = toPage(rows, sort, cursor, limit);
-  const items = page.items.map(({ nameMatch: _nameMatch, negRank: _negRank, ...item }) => item);
+  const items = page.items.map(({ nameMatch: _nameMatch, negativeRank: _negativeRank, ...item }) => item);
   if (cursor.values.length > 0) return { items, nextCursor: page.nextCursor };
 
   const total = takeOne(await db.select({ count: count() }).from(resourcesInResource).where(where)).count;
