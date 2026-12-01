@@ -4,7 +4,7 @@ import type { SurveyAnswers, SurveyDocument } from "vue-survey-engine-headless";
 
 import { getSurveyDocumentDatasetColumns } from "#shared/services/dataset/surveyResponses/getSurveyDocumentDatasetColumns";
 import { toSurveyResponseDatasetRow } from "#shared/services/dataset/surveyResponses/toSurveyResponseDatasetRow";
-import { SurveyPreviewResultView } from "#src/models/resource/survey/SurveyPreviewResultView";
+import { SurveyPreviewResultView, SurveyPreviewResultViews } from "#src/models/resource/survey/SurveyPreviewResultView";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 
 interface Props {
@@ -15,7 +15,7 @@ const { document } = defineProps<Props>();
 // The answers of a completed run. The results replace the runner, so a restart mounts a fresh one with no answers
 const results = ref<SurveyAnswers>();
 const view = ref<SurveyPreviewResultView>(SurveyPreviewResultView.Table);
-const viewItems: UiTabItem<SurveyPreviewResultView>[] = Object.values(SurveyPreviewResultView).map((value) => ({
+const viewItems: UiTabItem<SurveyPreviewResultView>[] = SurveyPreviewResultViews.map((value) => ({
   title: value,
   value,
 }));

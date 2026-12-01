@@ -6,7 +6,7 @@ import type { UiDataTableColumn } from "#src/models/ui/UiDataTableColumn";
 import type { UiTabItem } from "#src/models/ui/UiTabItem";
 
 import { getDatasetTruncation } from "#shared/services/dataset/getDatasetTruncation";
-import { SurveyResponseView } from "#src/models/resource/survey/SurveyResponseView";
+import { SurveyResponseView, SurveyResponseViews } from "#src/models/resource/survey/SurveyResponseView";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { NO_ACTION_ITEMS } from "#src/services/shared/constants";
 import { DATA_TABLE_ITEMS_PER_PAGE_OPTIONS } from "#src/services/ui/constants";
@@ -20,10 +20,7 @@ const { deletingResponseId, detailResponseId } = storeToRefs(surveyResponseDialo
 const id = getRouteParam(currentRoute.value.params, "id");
 const { error, records, refreshResponses, summaryCards, summaryError } = useReadSurveyResponses(id);
 const view = ref<SurveyResponseView>(SurveyResponseView.Summary);
-const viewItems: UiTabItem<SurveyResponseView>[] = Object.values(SurveyResponseView).map((value) => ({
-  title: value,
-  value,
-}));
+const viewItems: UiTabItem<SurveyResponseView>[] = SurveyResponseViews.map((value) => ({ title: value, value }));
 // The Summary and the Individual table both say there are no responses yet, so they share the one state
 const emptyStateAttributes = {
   description: "Answers appear here as participants submit the survey",

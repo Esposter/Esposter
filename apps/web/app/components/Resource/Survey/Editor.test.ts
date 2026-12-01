@@ -38,19 +38,29 @@ vi.mock(import("#src/composables/survey/useSurveyFiles"), () => ({
   }),
 }));
 
+// The creator's document, read off the store once the editor has mounted
+const getCreatorDocument = () => {
+  const surveyCreatorStore = useSurveyCreatorStore();
+  const { document } = storeToRefs(surveyCreatorStore);
+
+  return document;
+};
+
 describe("resourceSurveyEditor", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const surveyDocument = createSurveyTestDocument([createSurveyTestPage([createSurveyTestQuestion("a")])]);
   const createResource = (contentVersion = 0) =>
     createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Survey });
+  // Points the route at the resource the editor edits
+  const pointRouteAtResource = () => Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
   // Typed with the input the handler receives, so a test can assert what a save actually wrote
   let saveResourceContent: ReturnType<typeof vi.fn<(options: { input: { content: unknown } }) => ResourceInResource>>;
 
   beforeEach(async () => {
     sweepMock.mockClear();
     trackMock.mockClear();
-    Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
+    pointRouteAtResource();
     saveResourceContent = vi.fn<(options: { input: { content: unknown } }) => ResourceInResource>(() =>
       createResource(1),
     );
@@ -69,8 +79,7 @@ describe("resourceSurveyEditor", () => {
     expect.hasAssertions();
 
     await mountSuspended(ResourceSurveyEditor);
-    const surveyCreatorStore = useSurveyCreatorStore();
-    const { document: creatorDocument } = storeToRefs(surveyCreatorStore);
+    const creatorDocument = getCreatorDocument();
 
     expect(creatorDocument.value).toStrictEqual(surveyDocument);
     expect(trackMock).toHaveBeenCalledExactlyOnceWith(surveyDocument);
@@ -81,9 +90,8 @@ describe("resourceSurveyEditor", () => {
     expect.hasAssertions();
 
     await mountSuspended(ResourceSurveyEditor);
-    Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
-    const surveyCreatorStore = useSurveyCreatorStore();
-    const { document: creatorDocument } = storeToRefs(surveyCreatorStore);
+    pointRouteAtResource();
+    const creatorDocument = getCreatorDocument();
     // Two questions sharing a name is a refusal the check reports, which no creator edit leaves in the document
     const duplicateDocument = createSurveyTestDocument([
       createSurveyTestPage([createSurveyTestQuestion("a"), createSurveyTestQuestion("a")]),
@@ -104,9 +112,8 @@ describe("resourceSurveyEditor", () => {
     expect.hasAssertions();
 
     await mountSuspended(ResourceSurveyEditor);
-    Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
-    const surveyCreatorStore = useSurveyCreatorStore();
-    const { document: creatorDocument } = storeToRefs(surveyCreatorStore);
+    pointRouteAtResource();
+    const creatorDocument = getCreatorDocument();
     const resourceStore = useResourceStore();
     const { saveState } = storeToRefs(resourceStore);
     const findings = useSurveyCreatorFindings();
@@ -135,8 +142,7 @@ describe("resourceSurveyEditor", () => {
     expect.hasAssertions();
 
     const component = await mountSuspended(ResourceSurveyEditor);
-    const surveyCreatorStore = useSurveyCreatorStore();
-    const { document: creatorDocument } = storeToRefs(surveyCreatorStore);
+    const creatorDocument = getCreatorDocument();
     const { updateRootProps } = useSurveyCreatorCommands();
     updateRootProps({ title: "a" });
     component.unmount();

@@ -34,12 +34,19 @@ const chooseDelete = (component: VueWrapper) => {
   deleteItem.onClick?.();
   component.findComponent(UiConfirmDialog).props("confirm")();
 };
+// The Individual tab is where the responses' rows are read, so a test that reads them opens it first
+const openIndividual = async (component: VueWrapper) => {
+  const individualTab = component.findAll('[role="tab"]').find((tab) => tab.text() === "Individual");
+  assert.exists(individualTab);
+  await individualTab.trigger("click");
+  await flushPromises();
+};
 
 describe("resourceSurveyResponses", () => {
   const { trpcMsw } = setupMswTrpc();
   const surveyId = v7();
   const responseId = v7();
-  const question = "Favourite colour";
+  const question = "a";
   const surveyDocument = createSurveyDocument();
   const [page] = surveyDocument.content;
   assert(page);
@@ -71,6 +78,7 @@ describe("resourceSurveyResponses", () => {
     rows: [{ colour: "Teal", responseId }],
     totalRows: 1,
   };
+  const individualCells = ["Teal", "Response actionsView response Delete response"];
 
   beforeEach(() => {
     // The blade reads its id off the resource page's route, which the auth middleware guards
@@ -122,17 +130,14 @@ describe("resourceSurveyResponses", () => {
       throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Survey unavailable" });
     });
     const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
-    const individualTab = component.findAll('[role="tab"]').find((tab) => tab.text() === "Individual");
-    assert.exists(individualTab);
 
     expect(component.findComponent(UiErrorState).props("error")).toBe("Survey unavailable");
 
-    await individualTab.trigger("click");
-    await flushPromises();
+    await openIndividual(component);
 
     const cellTexts = component.findAll("td").map((cell) => cell.text());
 
-    expect(cellTexts).toStrictEqual(["Teal", "Response actionsView response Delete response"]);
+    expect(cellTexts).toStrictEqual(individualCells);
   });
 
   // A question named like the actions column is a column of answers.
@@ -147,14 +152,11 @@ describe("resourceSurveyResponses", () => {
       totalRows: 1,
     }));
     const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
-    const individualTab = component.findAll('[role="tab"]').find((tab) => tab.text() === "Individual");
-    assert.exists(individualTab);
-    await individualTab.trigger("click");
-    await flushPromises();
+    await openIndividual(component);
 
     const cellTexts = component.findAll("td").map((cell) => cell.text());
 
-    expect(cellTexts).toStrictEqual(["Teal", "Response actionsView response Delete response"]);
+    expect(cellTexts).toStrictEqual(individualCells);
   });
 
   // The table drops a deleted response once the server has deleted it, so a delete still in flight keeps it listed
@@ -166,17 +168,14 @@ describe("resourceSurveyResponses", () => {
       await isDeleted.promise;
     });
     const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
-    const individualTab = component.findAll('[role="tab"]').find((tab) => tab.text() === "Individual");
-    assert.exists(individualTab);
-    await individualTab.trigger("click");
-    await flushPromises();
+    await openIndividual(component);
     chooseDelete(component);
     await flushPromises();
     const listedWhileDeleting = component.findAll("td").map((cell) => cell.text());
     isDeleted.resolve();
     await flushPromises();
 
-    expect(listedWhileDeleting).toContain("Teal");
+    expect(listedWhileDeleting).toStrictEqual(individualCells);
   });
 
   // The delete refreshes the table once it lands.
@@ -195,14 +194,12 @@ describe("resourceSurveyResponses", () => {
         await lateRead.promise;
         return records;
       }
+
       isRefreshing.resolve();
       return { columns: records.columns, isCountCapped: false, rows: [], totalRows: 0 };
     });
     const component = await mountSuspended(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
-    const individualTab = component.findAll('[role="tab"]').find((tab) => tab.text() === "Individual");
-    assert.exists(individualTab);
-    await individualTab.trigger("click");
-    await flushPromises();
+    await openIndividual(component);
     // The table's own read, the one a delete's refresh supersedes, is started as the owner's screen would start it
     const { refreshResponses } = component.vm as unknown as { refreshResponses: () => Promise<void> };
     const lateRefresh = refreshResponses();
@@ -213,6 +210,6 @@ describe("resourceSurveyResponses", () => {
     await lateRefresh;
     await flushPromises();
 
-    expect(component.findAll("td").map((cell) => cell.text())).not.toContain("Teal");
+    expect(component.findComponent(UiEmptyState).props("title")).toBe("No responses yet");
   });
 });

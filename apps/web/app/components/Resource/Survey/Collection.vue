@@ -8,11 +8,12 @@ import { toRawDeep } from "@esposter/shared";
 const surveyStore = useSurveyStore();
 const { saveSettings } = surveyStore;
 const { settings } = storeToRefs(surveyStore);
+const cloneSettings = (source: typeof settings.value) => structuredClone(toRawDeep(source));
 // Edited on a local copy that follows the store's settings, so a refused save the store rolls back brings the copy
 // Back with it. The store ref hands over a reactive proxy, which structuredClone refuses outright — unwrap it first
-const { cloned: editedSettings } = useCloned(settings, { clone: (source) => structuredClone(toRawDeep(source)) });
+const { cloned: editedSettings } = useCloned(settings, { clone: cloneSettings });
 const save = () => {
-  saveSettings(structuredClone(toRawDeep(editedSettings.value)));
+  saveSettings(cloneSettings(editedSettings.value));
 };
 </script>
 

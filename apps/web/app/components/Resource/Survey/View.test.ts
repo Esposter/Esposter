@@ -48,6 +48,16 @@ describe("resourceSurveyView", () => {
       name,
     }));
   };
+  // Mounts the one-page survey and submits it, so a test states only what the submit did
+  const submitSurvey = async (completedHtml?: string) => {
+    mockPublishedSurvey({}, completedHtml);
+    const component = await mountSuspended(ResourceSurveyView, { props: { id } });
+    await flushPromises();
+    await component.get("button").trigger("click");
+    await flushPromises();
+
+    return component;
+  };
 
   test("shows the closed message when the survey is not accepting responses", async () => {
     expect.hasAssertions();
@@ -73,11 +83,7 @@ describe("resourceSurveyView", () => {
     expect.hasAssertions();
 
     saveSurveyResponseMock.mockResolvedValue(true);
-    mockPublishedSurvey({});
-    const component = await mountSuspended(ResourceSurveyView, { props: { id } });
-    await flushPromises();
-    await component.get("button").trigger("click");
-    await flushPromises();
+    const component = await submitSurvey();
 
     expect(component.get("p").text()).toBe(DEFAULT_COMPLETED_MESSAGE);
     expect(clearSurveyResponseIdMock).toHaveBeenCalledExactlyOnceWith();
@@ -87,11 +93,7 @@ describe("resourceSurveyView", () => {
     expect.hasAssertions();
 
     saveSurveyResponseMock.mockResolvedValue(false);
-    mockPublishedSurvey({});
-    const component = await mountSuspended(ResourceSurveyView, { props: { id } });
-    await flushPromises();
-    await component.get("button").trigger("click");
-    await flushPromises();
+    const component = await submitSurvey();
 
     expect(component.findComponent(ResourceSurveyRunner).exists()).toBe(true);
     expect(component.find('[role="alert"]').exists()).toBe(true);
@@ -104,11 +106,7 @@ describe("resourceSurveyView", () => {
     expect.hasAssertions();
 
     saveSurveyResponseMock.mockResolvedValue(true);
-    mockPublishedSurvey({}, "<p>a</p><script></script>");
-    const component = await mountSuspended(ResourceSurveyView, { props: { id } });
-    await flushPromises();
-    await component.get("button").trigger("click");
-    await flushPromises();
+    const component = await submitSurvey("<p>a</p><script></script>");
 
     expect(component.find("script").exists()).toBe(false);
     expect(component.get("p").text()).toBe("a");

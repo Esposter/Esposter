@@ -34,9 +34,12 @@ const createRowsDocument = (template: SurveyTemplateNode[]) => {
 
   return createSurveyTestDocument([createSurveyTestPage([panel])]);
 };
+// The one-page survey of one question the tests start from, built fresh for each so a test may change its props
+const createOneQuestionDocument = () =>
+  createSurveyTestDocument([createSurveyTestPage([createSurveyTestQuestion("first")])]);
 // A one-page survey of one question, whose root takes the given props over the defaults
 const createRootedDocument = (props: Partial<SurveyRootProps>) => {
-  const document = createSurveyTestDocument([createSurveyTestPage([createSurveyTestQuestion("first")])]);
+  const document = createOneQuestionDocument();
 
   return { ...document, root: { props: { ...document.root.props, ...props } } };
 };
@@ -115,10 +118,7 @@ describe("runner", () => {
       expect.hasAssertions();
 
       const component = await mountSuspended(Runner, {
-        props: {
-          document: createSurveyTestDocument([createSurveyTestPage([createSurveyTestQuestion("first")])]),
-          initialAnswers: { first: "a" },
-        },
+        props: { document: createOneQuestionDocument(), initialAnswers: { first: "a" } },
       });
       await component.get("button").trigger("click");
 
@@ -329,7 +329,7 @@ describe("runner", () => {
     test("a progress bar set to the bottom is drawn after the page's questions", async () => {
       expect.hasAssertions();
 
-      const surveyDocument = createSurveyTestDocument([createSurveyTestPage([createSurveyTestQuestion("first")])]);
+      const surveyDocument = createOneQuestionDocument();
       surveyDocument.root.props.showProgressBar = SurveyProgressBarPlacement.Bottom;
       const component = await mountSuspended(Runner, { props: { document: surveyDocument } });
 
@@ -339,7 +339,7 @@ describe("runner", () => {
     test("a progress bar set to the top is drawn before the page", async () => {
       expect.hasAssertions();
 
-      const surveyDocument = createSurveyTestDocument([createSurveyTestPage([createSurveyTestQuestion("first")])]);
+      const surveyDocument = createOneQuestionDocument();
       surveyDocument.root.props.showProgressBar = SurveyProgressBarPlacement.Top;
       const component = await mountSuspended(Runner, { props: { document: surveyDocument } });
 
@@ -349,9 +349,7 @@ describe("runner", () => {
     test("a survey with its progress bar off shows none", async () => {
       expect.hasAssertions();
 
-      const component = await mountSuspended(Runner, {
-        props: { document: createSurveyTestDocument([createSurveyTestPage([createSurveyTestQuestion("first")])]) },
-      });
+      const component = await mountSuspended(Runner, { props: { document: createOneQuestionDocument() } });
 
       expect(component.find('[role="progressbar"]').exists()).toBe(false);
     });
@@ -360,12 +358,12 @@ describe("runner", () => {
       expect.hasAssertions();
 
       const component = await mountSuspended(Runner, {
-        props: { document: createRootedDocument({ backgroundImage: "background.png" }) },
+        props: { document: createRootedDocument({ backgroundImage: "a" }) },
       });
 
       const picture = component.get("img");
 
-      expect(picture.attributes("src")).toBe("/background.png");
+      expect(picture.attributes("src")).toBe("/a");
       expect(component.element.firstElementChild).toBe(picture.element);
     });
 

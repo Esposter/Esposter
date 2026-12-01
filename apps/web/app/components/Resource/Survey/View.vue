@@ -47,7 +47,6 @@ const isLoading = ref(true);
 const isSubmitted = ref(false);
 const isSubmitFailed = ref(false);
 const isCompleting = ref(false);
-
 // Every answer and page move saves a draft, so a respondent who leaves resumes where they were
 const onChange = ({ answers, pageIndex }: { answers: SurveyAnswers; pageIndex: number }) => {
   lastPageIndex = pageIndex;
@@ -79,6 +78,7 @@ onMounted(async () => {
       };
     }
   }
+
   isLoading.value = false;
 });
 </script>
