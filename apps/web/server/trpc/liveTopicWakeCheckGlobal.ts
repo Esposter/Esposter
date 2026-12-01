@@ -23,8 +23,8 @@ const liveTopicWakeCheckGlobal = () => {
     );
     if (uncalled.length > 0) {
       const message = `watched procedures no suite calls: ${uncalled.join(", ")}`;
-      /* oxlint-disable-next-line no-restricted-properties -- Vitest starts a global setup with the arguments of the
-         run, and whether the run is whole is read from them */
+      /* oxlint-disable-next-line no-restricted-properties -- runtime: Vitest starts a global setup with the arguments
+         of the run, and whether the run is whole is read from them */
       const args = process.argv.slice(2);
       if (checkIsFullRun(args))
         /* oxlint-disable-next-line error-handling/no-bare-error -- the run's failure names the procedures no suite

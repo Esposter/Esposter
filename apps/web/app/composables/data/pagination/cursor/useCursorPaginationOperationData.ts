@@ -181,7 +181,8 @@ export const useCursorPaginationOperationData = <TItem>(
     // Restates the page the render stored under `key`, typed at its `satisfies HydratedPage<TItem>` above
     const hydratedPage =
       key && nuxtApp.isHydrating
-        ? // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the payload is Nuxt's untyped record, typed here at the satisfies above
+        ? /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- runtime: the payload is Nuxt's untyped
+             record, typed here at the satisfies above */
           (nuxtApp.payload.data[key] as HydratedPage<TItem> | undefined)
         : undefined;
     if (hydratedPage) {

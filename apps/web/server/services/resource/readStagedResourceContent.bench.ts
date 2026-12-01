@@ -41,7 +41,8 @@ describe(readStagedResourceContent, () => {
     const resource = createResourceListItem({ contentHash: createHash("sha256").update(baseline).digest("hex"), id });
     await bench.compare(
       bench("JSON.parse", () => {
-        // oxlint-disable-next-line no-restricted-properties -- the floor every save pays, measured bare
+        /* oxlint-disable-next-line no-restricted-properties -- exception: the content blob's parse feeds a schema that
+           owns date coercion, measured bare as the floor */
         JSON.parse(content);
       }),
       bench("staged", async () => {

@@ -54,10 +54,10 @@ export const useSendContent = (
           contentBytes.byteLength >= MAX_REQUEST_SIZE || getRequestBodyByteLength(input) >= MAX_REQUEST_SIZE
             ? ((baseline && (await saveResourceContentDelta(resourceRouter, contentBytes, baseline, sent))) ??
               (await saveStagedResourceContent(resourceRouter, contentBytes, sent)))
-            : /* oxlint-disable typescript/no-unsafe-type-assertion -- the content read is the resource type TType the
-                 caller names, which the store's runtime type cannot carry to the compiler; the union of every type's
-                 content write takes the one argument each arm accepts, so the input is named as never where it is
-                 saved */
+            : /* oxlint-disable typescript/no-unsafe-type-assertion -- limit: the content read is the resource type
+                 TType the caller names, which the store's runtime type cannot carry to the compiler; the
+                 union of every type's content write takes the one argument each arm accepts, so the input
+                 is named as never where it is saved */
               await resourceRouter.saveResourceContent.mutate(input as never);
         // oxlint-enable typescript/no-unsafe-type-assertion
         // The server stores its own serialization of the parsed document, which a content schema's transforms can

@@ -12,7 +12,8 @@ import { AGENT_DIRECTORY } from "./packages/configuration/src/services/constants
 // The lock holds no dates, and this root config cannot import `scripts`' parseMachineJson
 const skillsLockUrl = new URL("skills-lock.json", import.meta.url);
 const skillsLock: { skills: Record<string, unknown> } = existsSync(skillsLockUrl)
-  ? // oxlint-disable-next-line no-restricted-properties -- a lock with no dates needs no revival
+  ? /* oxlint-disable-next-line no-restricted-properties -- runtime: this root config cannot import scripts'
+       parseMachineJson, and the lock holds no dates */
     JSON.parse(readFileSync(skillsLockUrl, "utf8"))
   : { skills: {} };
 const vendoredSkillPatterns = Object.keys(skillsLock.skills).map((name) => `${AGENT_DIRECTORY}/skills/${name}/**`);

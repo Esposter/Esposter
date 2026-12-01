@@ -9,7 +9,8 @@ import type { AuthResponse } from "#src/models/auth/AuthResponse";
 // And an entity name that would bury it
 export const requireAuthData = async <TData>(authResponse: Promise<AuthResponse<TData>>): Promise<null | TData> => {
   const { data, error } = await authResponse;
-  // oxlint-disable-next-line error-handling/no-bare-error -- the one exception, for the reason above
+  /* oxlint-disable-next-line error-handling/no-bare-error -- runtime: the auth API's own sentence is the message the
+     user reads, so the wrapper must not prefix it */
   if (error) throw new Error(error.message ?? error.statusText);
   else return data;
 };

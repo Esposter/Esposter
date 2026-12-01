@@ -31,7 +31,8 @@ describe("typescript", () => {
     expect.hasAssertions();
 
     const configurationPath = getDependencyDirectory("@esposter/configuration/package.json");
-    // oxlint-disable-next-line no-restricted-properties -- a tsconfig holds no dates to revive
+    /* oxlint-disable-next-line no-restricted-properties -- runtime: the configuration folder imports no workspace
+       package by name, so jsonDateParse is not importable here */
     const { vueCompilerOptions } = JSON.parse(await readFile(join(configurationPath, "tsconfig.vue.json"), "utf8")) as {
       vueCompilerOptions: Record<string, unknown>;
     };

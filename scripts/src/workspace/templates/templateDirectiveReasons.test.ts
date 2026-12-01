@@ -9,13 +9,15 @@ import { describe, expect, test } from "vitest";
 describe("templateDirectiveReasons", () => {
   const DIRECTIVE_COMMENT_REGEX = /<!--\s*oxlint-disable(?:-next-line|-line)?(?:\s(?<body>.*?))?-->/u;
 
-  test("every template disable comment states its reason", () => {
+  test("every template disable comment states its reason and its kind", () => {
     expect.hasAssertions();
 
     expect(
       readGitGrepLines(["-n", "-E", String.raw`<!--\s*oxlint-disable`, "--", "*.vue"]).filter((grepLine) => {
         const match = DIRECTIVE_COMMENT_REGEX.exec(grepLine);
-        return match !== null && !DIRECTIVE_REASON_REGEX.test(` ${match.groups?.body ?? ""} `);
+        if (match === null) return false;
+        const body = match.groups?.body ?? "";
+        return !DIRECTIVE_REASON_REGEX.test(` ${body} `) || !checkStatesDirectiveKind(body);
       }),
     ).toStrictEqual([]);
   });

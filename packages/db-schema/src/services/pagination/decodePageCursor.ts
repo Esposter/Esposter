@@ -16,8 +16,9 @@ export const decodePageCursor = (cursor: string, sort: PageSort): PageCursor | u
   return getResult(() => atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, "=")))
     .map((binary) => new TextDecoder().decode(Uint8Array.from(binary, (character) => character.codePointAt(0) ?? 0)))
     .andThen((json) =>
-      /* oxlint-disable-next-line no-restricted-properties -- a cursor holds numbers and strings only, so no date-shaped
-         string is revived */
+      /* oxlint-disable-next-line no-restricted-properties -- exception: the parse feeds a schema that reads each value
+         as a number or a string, and a sort value can be an ISO timestamp that a revival would turn into a Date it
+         refuses */
       getResult((): unknown => JSON.parse(json)),
     )
     .map((value) => pageCursorTupleSchema.safeParse(value))
