@@ -2,6 +2,7 @@ import type { Attribute } from "#src/models/character/Attribute";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitInput } from "#src/models/kit/KitInput";
 import type { KitState } from "#src/models/kit/KitState";
@@ -115,5 +116,12 @@ export const castKitAction = (
   action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
   return kitEffectState;
 };
+
+// The effects an action's start adds to the kit's state, as the kit's effects hold them once it is cast
+export const castEffects = (
+  action: KitAction,
+  combatant: Combatant,
+  kitEffectState: KitEffectState = { effects: [] },
+): KitEffect[] => castKitAction(action, combatant, kitEffectState).effects;
 
 describe.todo("createKitTestContext");

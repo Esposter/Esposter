@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitShield } from "#src/models/kit/KitShield";
@@ -16,7 +15,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { BAIZHU_CHARACTER_ID, createBaizhuKitBehaviour } from "#src/services/kit/characters/baizhuKit";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { castKitAction, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -42,12 +41,6 @@ describe(createBaizhuKitBehaviour, () => {
     weaponType: WeaponType.Catalyst,
     ...overrides,
   });
-  // The effects an action's start adds to the team's, which its owner holds
-  const castAction = (action: KitAction): KitEffectState => {
-    const kitEffectState: KitEffectState = { effects: [] };
-    action.onStart?.(createKitTestContext(createBaizhuCombatant(), { kitEffectState }));
-    return kitEffectState;
-  };
 
   // The DMG Bonus Baizhu's first strike, a Dendro hit, takes from Baizhu at the ascension while the character on the
   // Field stands at the share of their HP
@@ -144,7 +137,7 @@ describe(createBaizhuKitBehaviour, () => {
   test("holistic revivification sets a seamless shield at the cast that lasts to its first expiry, which explodes as Spiritvein", () => {
     expect.hasAssertions();
 
-    const kitEffectState = castAction(BAIZHU_KIT.elementalBurst);
+    const kitEffectState = castKitAction(BAIZHU_KIT.elementalBurst, createBaizhuCombatant());
     const shield = kitEffectState.effects.find((effect): effect is KitShield => effect.kind === "shield");
 
     expect({
@@ -156,7 +149,7 @@ describe(createBaizhuKitBehaviour, () => {
   test("the seamless shield's damage absorption is his share of Max HP plus its flat amount", () => {
     expect.hasAssertions();
 
-    const shield = castAction(BAIZHU_KIT.elementalBurst).effects.find(
+    const shield = castKitAction(BAIZHU_KIT.elementalBurst, createBaizhuCombatant()).effects.find(
       (effect): effect is KitShield => effect.kind === "shield",
     );
 

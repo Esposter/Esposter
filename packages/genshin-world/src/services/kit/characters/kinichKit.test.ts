@@ -1,4 +1,3 @@
-import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
@@ -6,12 +5,11 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKinichKitBehaviour, KINICH_CHARACTER_ID } from "#src/services/kit/characters/kinichKit";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
@@ -35,15 +33,11 @@ const createKinichCombatant = (): Combatant => ({
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 
-// An enemy standing at the given point of the ground, as an enemy camp's member spawns
-const createEnemyAt = (x: number, z: number): Enemy =>
-  createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x, z } }, "");
-
 // Kinich three metres east of the enemy at the origin, pressing his skill at it, the blind spot's side drawn from the
 // Given random source. The blind spot lies a quarter turn either side of his bearing from that enemy: a draw below
 // One half puts it at z = 3, one half or above at z = -3
 const createBlessingContext = (random: () => number) => {
-  const target = createEnemyAt(0, 0);
+  const target = createKitEnemy(enemyTables, { x: 0, z: 0 });
   const context = createKitTestContext(createKinichCombatant(), {
     body: createKitBody({ x: 3, z: 0 }),
     enemyMap: new Map([["enemy", target]]),

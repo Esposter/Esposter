@@ -3,11 +3,11 @@ import type { KitHit } from "#src/models/kit/KitHit";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createArchersMessagePassiveModule } from "#src/services/weapon/passives/createArchersMessagePassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
@@ -22,13 +22,8 @@ describe(createArchersMessagePassiveModule, () => {
   const archersMessagePassiveModule = createArchersMessagePassiveModule([2]);
   const weakPointHit: KitHit = { ...TRAVELER_KIT.plungeCollision, weakPoint: true };
   const createDamageTaken = (attackTag: AttackTag, hit: KitHit) => ({
-    attackTag,
-    enemy,
+    ...createWeaponDamageTaken(wielder, attackTag, enemy),
     hit,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
   });
 
   test("a charged attack's hit on a weak point queues one forced critical hit at the rank's multiplier on the enemy it struck", () => {

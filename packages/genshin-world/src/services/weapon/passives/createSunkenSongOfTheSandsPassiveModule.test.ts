@@ -5,21 +5,19 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
-import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createParty } from "#src/services/party/createParty";
 import { createSunkenSongOfTheSandsPassiveModule } from "#src/services/weapon/passives/createSunkenSongOfTheSandsPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 const readMemberBuffs = (effects: readonly KitEffect[], characterId: number) =>
   effects.flatMap((effect) =>
     effect.kind === "buff" && effect.characterId === characterId
@@ -38,15 +36,7 @@ describe(createSunkenSongOfTheSandsPassiveModule, () => {
   const wielder: Combatant = createWielderCombatant([{ attribute: Attribute.BaseHealth, value: 10_000 }]);
   const maximumHealth = wielder.attributes.maxHealth;
   const onField: DeployedCombatant[] = [createDeployedCombatant(wielder, { isOnField: true })];
-  const elementalSkillHit = {
-    attackTag: AttackTag.ElementalSkill,
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  };
+  const elementalSkillHit = createWeaponDamageTaken(wielder, AttackTag.ElementalSkill, enemy);
   const normalAttackHit = { ...elementalSkillHit, attackTag: AttackTag.NormalAttack };
   const createContext = () =>
     createKitTestContext(wielder, { party: createParty([TRAVELER_CHARACTER_ID, otherMemberCharacterId]) });

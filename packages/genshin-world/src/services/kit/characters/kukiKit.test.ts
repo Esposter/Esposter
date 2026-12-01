@@ -11,7 +11,7 @@ import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createKukiKitBehaviour, KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { castEffects, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -33,15 +33,8 @@ const createKukiCombatant = (ascension = 0, constellationCount = 0, elementalMas
   weaponType: WeaponType.Catalyst,
 });
 
-// The effects an action's start adds, as the kit's effects hold them
-const castEffects = (action: KitAction, combatant = createKukiCombatant()): KitEffect[] => {
-  const kitEffectState: KitEffectState = { effects: [] };
-  action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  return kitEffectState.effects;
-};
-
 const castSummon = (action: KitAction): KitSummon | undefined =>
-  castEffects(action).find((effect): effect is KitSummon => effect.kind === "summon");
+  castEffects(action, createKukiCombatant()).find((effect): effect is KitSummon => effect.kind === "summon");
 
 const ringsOf = (effects: readonly KitEffect[]): KitField[] =>
   effects.filter(
@@ -117,7 +110,7 @@ describe(createKukiKitBehaviour, () => {
   test("each Grass Ring tick heals the active character 3% of her Max HP and 288.89, and strikes 2 frames after it at 25.24%, from the 113th frame every 90", () => {
     expect.hasAssertions();
 
-    const ring = ringsOf(castEffects(KUKI_KIT.elementalSkill)).at(0);
+    const ring = ringsOf(castEffects(KUKI_KIT.elementalSkill, createKukiCombatant())).at(0);
     const context = createKitTestContext(createKukiCombatant());
     getPartyMember(context.party, KUKI_CHARACTER_ID).healthShare = 0.5;
     ring?.onTick(context, 0);
@@ -159,7 +152,7 @@ describe(createKukiKitBehaviour, () => {
   test("the cast drains 30% of her health share, and no further than 20%", () => {
     expect.hasAssertions();
 
-    const drain = castEffects(KUKI_KIT.elementalSkill).find(
+    const drain = castEffects(KUKI_KIT.elementalSkill, createKukiCombatant()).find(
       (effect): effect is KitField =>
         effect.kind === "field" && effect.tickIntervalSeconds === Number.POSITIVE_INFINITY,
     );

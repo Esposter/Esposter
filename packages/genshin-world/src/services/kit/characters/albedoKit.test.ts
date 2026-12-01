@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitDamageTakenEvent } from "#src/models/kit/KitDamageTakenEvent";
@@ -18,7 +17,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { ALBEDO_CHARACTER_ID, createAlbedoKitBehaviour } from "#src/services/kit/characters/albedoKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { castEffects, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -50,23 +49,17 @@ const createDamageTaken = (position: { x: number; z: number }): KitDamageTakenEv
   striker: createAlbedoCombatant(),
 });
 
-// The effects an action's start adds to the effects given, as the kit's effects hold them
-const castEffects = (
-  action: KitAction,
-  effects: KitEffect[] = [],
-  combatant = createAlbedoCombatant(),
-): KitEffect[] => {
-  const kitEffectState: KitEffectState = { effects };
-  action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  return kitEffectState.effects;
-};
 // The Solar Isotoma as the press casts it, and as it stands once its hit has landed
 const castSolarIsotoma = (): KitSummon =>
-  takeOne(castEffects(ALBEDO_KIT.elementalSkill).filter((effect): effect is KitSummon => effect.kind === "summon"));
+  takeOne(
+    castEffects(ALBEDO_KIT.elementalSkill, createAlbedoCombatant()).filter(
+      (effect): effect is KitSummon => effect.kind === "summon",
+    ),
+  );
 const createStandingSolarIsotoma = (): KitSummon => ({ ...castSolarIsotoma(), elapsedSeconds: 1 });
 // The Elemental Mastery buffs Albedo's burst gives the team as it is cast beside a standing Solar Isotoma
 const tectonicTideBuffs = (combatant: Combatant): KitBuff[] =>
-  castEffects(ALBEDO_KIT.elementalBurst, [createStandingSolarIsotoma()], combatant).filter(
+  castEffects(ALBEDO_KIT.elementalBurst, combatant, { effects: [createStandingSolarIsotoma()] }).filter(
     (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.ElementalMastery,
   );
 
@@ -143,9 +136,9 @@ describe(createAlbedoKitBehaviour, () => {
     expect.hasAssertions();
 
     const [fatalBlossom] =
-      castEffects(ALBEDO_KIT.elementalBurst, [createStandingSolarIsotoma()]).findLast(
-        (effect): effect is KitSummon => effect.kind === "summon",
-      )?.hits ?? [];
+      castEffects(ALBEDO_KIT.elementalBurst, createAlbedoCombatant(), {
+        effects: [createStandingSolarIsotoma()],
+      }).findLast((effect): effect is KitSummon => effect.kind === "summon")?.hits ?? [];
     const multipliers = [
       ...ALBEDO_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       ...ALBEDO_KIT.chargedAttack.hits.map((hit) => hit.talentMultiplier),
@@ -224,9 +217,9 @@ describe(createAlbedoKitBehaviour, () => {
   test("a Solar Isotoma whose seconds have run out casts no Fatal Blossoms", () => {
     expect.hasAssertions();
 
-    const summons = castEffects(ALBEDO_KIT.elementalBurst, [
-      { ...createStandingSolarIsotoma(), secondsRemaining: 0 },
-    ]).filter(({ kind }) => kind === "summon");
+    const summons = castEffects(ALBEDO_KIT.elementalBurst, createAlbedoCombatant(), {
+      effects: [{ ...createStandingSolarIsotoma(), secondsRemaining: 0 }],
+    }).filter(({ kind }) => kind === "summon");
 
     expect(summons).toHaveLength(1);
   });
@@ -234,9 +227,9 @@ describe(createAlbedoKitBehaviour, () => {
   test("the Fatal Blossoms land seven times from 145 frames, every 5 frames, while the Solar Isotoma stands", () => {
     expect.hasAssertions();
 
-    const blossomSummon = castEffects(ALBEDO_KIT.elementalBurst, [createStandingSolarIsotoma()]).findLast(
-      (effect): effect is KitSummon => effect.kind === "summon",
-    );
+    const blossomSummon = castEffects(ALBEDO_KIT.elementalBurst, createAlbedoCombatant(), {
+      effects: [createStandingSolarIsotoma()],
+    }).findLast((effect): effect is KitSummon => effect.kind === "summon");
     const hitmarks = blossomSummon?.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60));
 
     expect(hitmarks).toStrictEqual([145, 150, 155, 160, 165, 170, 175]);
@@ -249,7 +242,7 @@ describe(createAlbedoKitBehaviour, () => {
     const context = createKitTestContext(combatant, { kitEffectState: { effects: [createStandingSolarIsotoma()] } });
     ALBEDO_KIT.onKitEvent?.(createDamageTaken({ x: 0, z: 0 }), context, combatant);
 
-    const defenseBuff = castEffects(ALBEDO_KIT.elementalSkill, [], combatant).find(
+    const defenseBuff = castEffects(ALBEDO_KIT.elementalSkill, combatant).find(
       (effect): effect is KitBuff => effect.kind === "buff" && effect.attribute === Attribute.DefensePercent,
     );
 
@@ -266,7 +259,7 @@ describe(createAlbedoKitBehaviour, () => {
 
     expect(getPartyMember(context.party, ALBEDO_CHARACTER_ID).energy).toBe(0);
     expect(
-      castEffects(ALBEDO_KIT.elementalSkill, [], combatant).filter(
+      castEffects(ALBEDO_KIT.elementalSkill, combatant).filter(
         (effect) => effect.kind === "buff" && effect.attribute === Attribute.DefensePercent,
       ),
     ).toStrictEqual([]);
@@ -298,7 +291,7 @@ describe(createAlbedoKitBehaviour, () => {
     strikeInsideField(context, combatant);
     strikeInsideField(context, combatant);
     strikeInsideField(context, combatant);
-    const burstEffects = castEffects(ALBEDO_KIT.elementalBurst, kitEffectState.effects, combatant);
+    const burstEffects = castEffects(ALBEDO_KIT.elementalBurst, combatant, { effects: kitEffectState.effects });
     const [fatalBlossom] = findLastSummon(burstEffects)?.hits ?? [];
 
     expect(fatalBlossom?.additiveBaseDamageBonus?.(combatant)).toBeCloseTo(1.2 * combatant.attributes.defense);
@@ -331,7 +324,7 @@ describe(createAlbedoKitBehaviour, () => {
     const kitEffectState: KitEffectState = { effects: [createStandingSolarIsotoma()] };
     const context = createKitTestContext(combatant, { kitEffectState, party: createParty([ALBEDO_CHARACTER_ID]) });
     strikeInsideField(context, combatant);
-    const burstEffects = castEffects(ALBEDO_KIT.elementalBurst, kitEffectState.effects, combatant);
+    const burstEffects = castEffects(ALBEDO_KIT.elementalBurst, combatant, { effects: kitEffectState.effects });
     const [fatalBlossom] = findLastSummon(burstEffects)?.hits ?? [];
 
     expect(fatalBlossom?.additiveBaseDamageBonus).toBeUndefined();
@@ -344,9 +337,9 @@ describe(createAlbedoKitBehaviour, () => {
     const kitEffectState: KitEffectState = { effects: [createStandingSolarIsotoma()] };
     const context = createKitTestContext(combatant, { kitEffectState, party: createParty([ALBEDO_CHARACTER_ID]) });
     strikeInsideField(context, combatant);
-    const firstBurstEffects = castEffects(ALBEDO_KIT.elementalBurst, kitEffectState.effects, combatant);
+    const firstBurstEffects = castEffects(ALBEDO_KIT.elementalBurst, combatant, { effects: kitEffectState.effects });
     const [firstFatalBlossom] = findLastSummon(firstBurstEffects)?.hits ?? [];
-    const secondBurstEffects = castEffects(ALBEDO_KIT.elementalBurst, firstBurstEffects, combatant);
+    const secondBurstEffects = castEffects(ALBEDO_KIT.elementalBurst, combatant, { effects: firstBurstEffects });
     const [secondFatalBlossom] = findLastSummon(secondBurstEffects)?.hits ?? [];
 
     expect(firstFatalBlossom?.additiveBaseDamageBonus?.(combatant)).toBeCloseTo(0.3 * combatant.attributes.defense);

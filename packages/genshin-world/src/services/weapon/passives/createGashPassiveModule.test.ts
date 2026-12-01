@@ -2,7 +2,6 @@ import type { Combatant } from "#src/models/kit/Combatant";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
@@ -10,6 +9,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createGashPassiveModule } from "#src/services/weapon/passives/createGashPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
@@ -21,15 +21,7 @@ describe(createGashPassiveModule, () => {
   const wielder: Combatant = createWielderCombatant();
   // Gash with synthetic params: a 40% chance, a 200% multiplier and a ten-second cooldown
   const gashPassiveModule = createGashPassiveModule([0.4, 2, 10]);
-  const createDamageTaken = (attackTag?: AttackTag) => ({
-    attackTag,
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  });
+  const createDamageTaken = (attackTag?: AttackTag) => createWeaponDamageTaken(wielder, attackTag, enemy);
 
   test("a hit the wielder deals queues one extra hit on the enemy it struck at the rank's multiplier", () => {
     expect.hasAssertions();

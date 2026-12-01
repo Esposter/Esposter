@@ -4,7 +4,6 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
-import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -17,6 +16,7 @@ import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeLunarCharged } from "#src/services/kit/strikeLunarCharged";
 import { createParty } from "#src/services/party/createParty";
 import { createFocusPassiveModule } from "#src/services/weapon/passives/createFocusPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
@@ -29,12 +29,8 @@ describe(createFocusPassiveModule, () => {
   // Focus with synthetic params: 10% CRIT Rate a stack
   const focusPassiveModule = createFocusPassiveModule([0.1]);
   const createDamageTaken = (isCritical: boolean) => ({
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
+    ...createWeaponDamageTaken(wielder, undefined, enemy),
     isCritical,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
   });
 
   const LEVEL = 90;

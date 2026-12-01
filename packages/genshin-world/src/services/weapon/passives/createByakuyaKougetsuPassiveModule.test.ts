@@ -13,14 +13,13 @@ import { createKitStrike } from "#src/services/kit/createKitStrike.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
-import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createByakuyaKougetsuPassiveModule } from "#src/services/weapon/passives/createByakuyaKougetsuPassiveModule";
+import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(createByakuyaKougetsuPassiveModule, () => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -31,15 +30,7 @@ describe(createByakuyaKougetsuPassiveModule, () => {
   const byakuyaKougetsuPassiveModule = createByakuyaKougetsuPassiveModule([0, 0.05, 3, 0.5, 0.5]);
   const wielder: Combatant = createWielderCombatant();
   const burstUsed = { characterId: TRAVELER_CHARACTER_ID, energyCost: 60, kind: KitEventKind.BurstUsed };
-  const normalAttackHit = {
-    attackTag: AttackTag.NormalAttack,
-    enemy,
-    hit: TRAVELER_KIT.plungeCollision,
-    isCritical: false,
-    isDefeated: false,
-    kind: KitEventKind.DamageTaken,
-    striker: wielder,
-  };
+  const normalAttackHit = createWeaponDamageTaken(wielder, AttackTag.NormalAttack, enemy);
 
   test("a Normal Attack gains 5% of the wielder's Max HP as base damage, and a Charged Attack gains none", () => {
     expect.hasAssertions();

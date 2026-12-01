@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitBuff } from "#src/models/kit/KitBuff";
 import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
@@ -19,7 +18,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { KUJOU_SARA_C6_MARK_ID } from "#src/services/kit/characters/kujouSara/constants";
 import { createKujouSaraKitBehaviour, KUJOU_SARA_CHARACTER_ID } from "#src/services/kit/characters/kujouSaraKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { castEffects, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -44,23 +43,15 @@ const createSaraCombatant = (ascension = 0, constellationCount = 0): Combatant =
 
 const checkIsSummon = (effect: KitEffect): effect is KitSummon => effect.kind === "summon";
 
-// The effects an action's start adds, as the kit's effects hold them
-const castEffects = (
-  action: KitAction,
-  combatant = createSaraCombatant(),
-  kitEffectState: KitEffectState = { effects: [] },
-): KitEffect[] => {
-  action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  return kitEffectState.effects;
-};
-
 describe(createKujouSaraKitBehaviour, () => {
   const kitBody = createKitBody({ x: 0, z: 0 });
 
   test("reads each talent multiplier from its proud skill groups", () => {
     expect.hasAssertions();
 
-    const stormclusters = castEffects(SARA_KIT.elementalBurst).find((effect) => checkIsSummon(effect));
+    const stormclusters = castEffects(SARA_KIT.elementalBurst, createSaraCombatant()).find((effect) =>
+      checkIsSummon(effect),
+    );
     const multipliers = [
       ...SARA_KIT.normalAttacks.map((action) => takeOne(action.hits).talentMultiplier),
       takeOne(SARA_KIT.chargedAttack.hits).talentMultiplier,

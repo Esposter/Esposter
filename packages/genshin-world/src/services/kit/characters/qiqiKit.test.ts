@@ -1,9 +1,6 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitDamageTakenEvent } from "#src/models/kit/KitDamageTakenEvent";
-import type { KitEffect } from "#src/models/kit/KitEffect";
-import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
 import type { KitSummon } from "#src/models/kit/KitSummon";
 
@@ -22,7 +19,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createQiqiKitBehaviour, QIQI_CHARACTER_ID } from "#src/services/kit/characters/qiqiKit";
 import { computeEnemyStrikeDamage } from "#src/services/kit/computeEnemyStrikeDamage";
 import { createKitBody } from "#src/services/kit/createKitBody";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { castEffects, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -47,14 +44,8 @@ const createQiqiCombatant = (ascension = 0, constellationCount = 0): Combatant =
 });
 
 describe(createQiqiKitBehaviour, () => {
-  // The effects an action's start adds, as the kit's effects hold them
-  const castEffects = (action: KitAction): KitEffect[] => {
-    const kitEffectState: KitEffectState = { effects: [] };
-    action.onStart?.(createKitTestContext(createQiqiCombatant(), { kitEffectState }));
-    return kitEffectState.effects;
-  };
   const castHerald = (): { field?: KitField | undefined; summon?: KitSummon | undefined } => {
-    const effects = castEffects(QIQI_KIT.elementalSkill);
+    const effects = castEffects(QIQI_KIT.elementalSkill, createQiqiCombatant());
     return {
       field: effects.find((effect): effect is KitField => effect.kind === "field"),
       summon: effects.find((effect): effect is KitSummon => effect.kind === "summon"),

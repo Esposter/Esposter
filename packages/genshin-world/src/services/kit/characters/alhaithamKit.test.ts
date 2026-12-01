@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
@@ -20,7 +19,7 @@ import { MIRROR_REGEN_TASK_ID, MIRROR_STATUS_ID } from "#src/services/kit/charac
 import { ALHAITHAM_CHARACTER_ID, createAlhaithamKitBehaviour } from "#src/services/kit/characters/alhaithamKit";
 import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -66,13 +65,6 @@ describe(createAlhaithamKitBehaviour, () => {
     const hit = takeOne(ALHAITHAM_KIT.chargedAttack.hits);
     hit.onStrike?.(context, { body, combatant, hit }, enemy);
     return readMirrors(context.kitEffectState);
-  };
-
-  // The effects an action's start adds to the team's, which its owner holds
-  const castAction = (action: KitAction, combatant = createAlhaithamCombatant()): KitEffectState => {
-    const context = createKitTestContext(combatant);
-    action.onStart?.(context);
-    return context.kitEffectState;
   };
 
   const createAlhaithamCombatant = (ascension = 0, constellationCount = 0): Combatant => ({
@@ -124,7 +116,7 @@ describe(createAlhaithamKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAlhaithamCombatant();
-    const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(ALHAITHAM_KIT.elementalSkill, combatant);
     const before = readMirrors(kitEffectState);
     tickField(kitEffectState, 15, combatant);
 
@@ -150,7 +142,7 @@ describe(createAlhaithamKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAlhaithamCombatant();
-    const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
     const hit = getFirstStrikeHit();
@@ -168,7 +160,7 @@ describe(createAlhaithamKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAlhaithamCombatant(0, 1);
-    const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
     const partyMember = getPartyMember(context.party, ALHAITHAM_CHARACTER_ID);
@@ -196,7 +188,7 @@ describe(createAlhaithamKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAlhaithamCombatant(0, 0);
-    const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
     const partyMember = getPartyMember(context.party, ALHAITHAM_CHARACTER_ID);
@@ -215,7 +207,7 @@ describe(createAlhaithamKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAlhaithamCombatant();
-    const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
     const mirrorsBeforeBurst = readMirrors(kitEffectState);
     ALHAITHAM_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
@@ -235,7 +227,7 @@ describe(createAlhaithamKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAlhaithamCombatant();
-    const kitEffectState = castAction(ALHAITHAM_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(ALHAITHAM_KIT.elementalSkill, combatant);
     tickField(kitEffectState, 15, combatant);
     ALHAITHAM_KIT.onKitEvent?.(
       {

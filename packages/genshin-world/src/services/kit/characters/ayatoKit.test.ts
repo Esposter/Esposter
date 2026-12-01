@@ -1,5 +1,4 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
@@ -18,7 +17,7 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { AYATO_CHARACTER_ID, createAyatoKitBehaviour } from "#src/services/kit/characters/ayatoKit";
 import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -45,7 +44,7 @@ const leaveField = (context: KitContext, combatant: Combatant): void =>
 describe(createAyatoKitBehaviour, () => {
   const stacksAfterStrikes = (constellationCount: number): number => {
     const combatant = createAyatoCombatant(0, constellationCount);
-    const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(AYATO_KIT.elementalSkill, combatant);
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
     const context = createKitTestContext(combatant, { kitEffectState });
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -57,13 +56,6 @@ describe(createAyatoKitBehaviour, () => {
   // The Namisen stacks a Shunsuiken strike's DMG reads, from its flat share of Max HP per stack
   const readStacks = (hit: KitHit, combatant: Combatant): number =>
     Math.round((hit.additiveBaseDamageBonus?.(combatant) ?? 0) / (MAX_HEALTH * NAMISEN_SHARE));
-
-  // The effects an action's start adds to the team's, which its owner holds
-  const castAction = (action: KitAction, combatant = createAyatoCombatant()): KitEffectState => {
-    const context = createKitTestContext(combatant);
-    action.onStart?.(context);
-    return context.kitEffectState;
-  };
 
   const createAyatoCombatant = (ascension = 0, constellationCount = 0): Combatant => ({
     ascension,
@@ -114,7 +106,7 @@ describe(createAyatoKitBehaviour, () => {
   test("kamisato Art: Kyouka's water illusion hits at its 35-frame delay, and Soukai Kanka lasts six seconds", () => {
     expect.hasAssertions();
 
-    const kitEffectState = castAction(AYATO_KIT.elementalSkill);
+    const kitEffectState = castKitAction(AYATO_KIT.elementalSkill, createAyatoCombatant());
     const illusionHit = takeOne(AYATO_KIT.elementalSkill.hits);
 
     expect({
@@ -129,7 +121,7 @@ describe(createAyatoKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAyatoCombatant();
-    const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(AYATO_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
@@ -155,7 +147,7 @@ describe(createAyatoKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAyatoCombatant(1);
-    const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(AYATO_KIT.elementalSkill, combatant);
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
     const explosion = kitEffectState.effects.find(
       (effect): effect is KitField => effect.kind === "field" && effect.radius === Number.POSITIVE_INFINITY,
@@ -173,7 +165,7 @@ describe(createAyatoKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAyatoCombatant(0, 6);
-    const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(AYATO_KIT.elementalSkill, combatant);
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
     shunsuikenHit.onStrike?.(
       createKitTestContext(combatant, { kitEffectState }),
@@ -197,7 +189,7 @@ describe(createAyatoKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAyatoCombatant(0, 6);
-    const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(AYATO_KIT.elementalSkill, combatant);
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
     const context = createKitTestContext(combatant, { kitEffectState });
     const strike = { body: kitBody, combatant, hit: shunsuikenHit };
@@ -210,7 +202,7 @@ describe(createAyatoKitBehaviour, () => {
   test("suiyuu's field follows the body and strikes from its first tick at 101 frames, every 30 frames", () => {
     expect.hasAssertions();
 
-    const kitEffectState = castAction(AYATO_KIT.elementalBurst);
+    const kitEffectState = castKitAction(AYATO_KIT.elementalBurst, createAyatoCombatant());
     const field = kitEffectState.effects.find((effect): effect is KitField => effect.kind === "field");
     field?.onTick(createKitTestContext(createAyatoCombatant(), { kitEffectState }), 0);
     const tickSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
@@ -227,7 +219,7 @@ describe(createAyatoKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createAyatoCombatant();
-    const kitEffectState = castAction(AYATO_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(AYATO_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
     const shunsuikenHit = getShunsuikenHit(kitEffectState, 0);
     shunsuikenHit.onStrike?.(

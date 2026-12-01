@@ -31,7 +31,7 @@ import {
 import { createNilouKitBehaviour, NILOU_CHARACTER_ID } from "#src/services/kit/characters/nilouKit";
 import { YELAN_CHARACTER_ID } from "#src/services/kit/characters/yelanKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeKitEnemies } from "#src/services/kit/strikeKitEnemies";
 import { GOLDEN_CHALICE_BOUNTY_STATUS_ID } from "#src/services/party/constants";
@@ -93,13 +93,6 @@ describe(createNilouKitBehaviour, () => {
     (NILOU_KIT.getConversionBonuses?.(createNilouCombatant(constellationCount), 1) ?? []).map(
       ({ amount, attribute }) => [attribute, Math.round(amount * 1000) / 1000],
     );
-
-  // The effects an action's start adds to the team's, which its owner holds
-  const castAction = (action: KitAction, combatant = createNilouCombatant()): KitEffectState => {
-    const kitEffectState: KitEffectState = { effects: [] };
-    action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    return kitEffectState;
-  };
 
   const createNilouCombatant = (constellationCount = 0, ascension = 0, maxHealth = MAX_HEALTH): Combatant => ({
     ascension,
@@ -214,7 +207,7 @@ describe(createNilouKitBehaviour, () => {
   test("dance of Haftkarsvar leaves Pirouette on the team for ten seconds, with the sword dance as its normal attacks", () => {
     expect.hasAssertions();
 
-    const stance = findStance(castAction(NILOU_KIT.elementalSkill));
+    const stance = findStance(castKitAction(NILOU_KIT.elementalSkill, createNilouCombatant()));
 
     expect({
       normalAttacks: stance?.combatant.kit.normalAttacks.length,
@@ -227,7 +220,7 @@ describe(createNilouKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createNilouCombatant();
-    const kitEffectState = castAction(NILOU_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(NILOU_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
     takeThirdStep(kitEffectState).onStart?.(context);
     const endField = findField(kitEffectState);
@@ -244,7 +237,7 @@ describe(createNilouKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createNilouCombatant(1);
-    const sword = findStance(castAction(NILOU_KIT.elementalSkill, combatant))?.combatant.kit.normalAttacks ?? [];
+    const sword = findStance(castKitAction(NILOU_KIT.elementalSkill, combatant))?.combatant.kit.normalAttacks ?? [];
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     const party = createParty([NILOU_CHARACTER_ID]);
     const getBonus = (action: KitAction, constellationCount: number): number | undefined =>
@@ -283,7 +276,7 @@ describe(createNilouKitBehaviour, () => {
     expect.hasAssertions();
 
     const combatant = createNilouCombatant();
-    const kitEffectState = castAction(NILOU_KIT.elementalSkill, combatant);
+    const kitEffectState = castKitAction(NILOU_KIT.elementalSkill, combatant);
     const context = createKitTestContext(combatant, { kitEffectState });
     takeThirdStep(kitEffectState).onStart?.(context);
     NILOU_KIT.onKitEvent?.(

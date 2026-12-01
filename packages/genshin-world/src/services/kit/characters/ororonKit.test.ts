@@ -1,7 +1,5 @@
 import type { Combatant } from "#src/models/kit/Combatant";
-import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitDamageTakenEvent } from "#src/models/kit/KitDamageTakenEvent";
-import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitField } from "#src/models/kit/KitField";
 import type { KitSummon } from "#src/models/kit/KitSummon";
@@ -16,7 +14,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createOroronKitBehaviour, ORORON_CHARACTER_ID } from "#src/services/kit/characters/ororonKit";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { castEffects, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { tickBurstFieldAfterMove } from "#src/services/kit/tickBurstFieldAfterMove.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
@@ -35,13 +33,6 @@ const createOroronCombatant = (ascension = 0, constellationCount = 0): Combatant
   level: 90,
   weaponType: WeaponType.Bow,
 });
-
-// The effects an action's start adds, as the kit's effects hold them
-const castEffects = (action: KitAction, combatant = createOroronCombatant()): KitEffect[] => {
-  const kitEffectState: KitEffectState = { effects: [] };
-  action.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-  return kitEffectState.effects;
-};
 
 describe(createOroronKitBehaviour, () => {
   test("reads each talent multiplier from its proud skill groups", () => {
@@ -86,7 +77,9 @@ describe(createOroronKitBehaviour, () => {
   test("the burst costs 60 energy, cools for 15 seconds, and its soundwave field ticks every second for nine", () => {
     expect.hasAssertions();
 
-    const field = castEffects(ORORON_KIT.elementalBurst).find((effect): effect is KitField => effect.kind === "field");
+    const field = castEffects(ORORON_KIT.elementalBurst, createOroronCombatant()).find(
+      (effect): effect is KitField => effect.kind === "field",
+    );
 
     expect(ORORON_KIT.burstEnergyCost).toBe(60);
     expect(ORORON_KIT.burstCooldownSeconds).toBe(15);
@@ -109,7 +102,9 @@ describe(createOroronKitBehaviour, () => {
   test("each soundwave tick is a summon whose hit lands on its tick", () => {
     expect.hasAssertions();
 
-    const field = castEffects(ORORON_KIT.elementalBurst).find((effect): effect is KitField => effect.kind === "field");
+    const field = castEffects(ORORON_KIT.elementalBurst, createOroronCombatant()).find(
+      (effect): effect is KitField => effect.kind === "field",
+    );
     const kitEffectState: KitEffectState = { effects: [] };
     field?.onTick(createKitTestContext(createOroronCombatant(), { kitEffectState }), 0);
     const tickSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");

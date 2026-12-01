@@ -11,10 +11,11 @@ import { describe } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-// A hit the striker lands on the enemy as the given kind of attack, the enemy taking damage and not defeated by it
+// A hit the striker lands on the enemy as the given kind of attack, if it has one, the enemy taking damage and not
+// Defeated by it
 export const createWeaponDamageTaken = (
   striker: Combatant,
-  attackTag: AttackTag,
+  attackTag: AttackTag | undefined,
   enemy: Enemy,
 ): KitDamageTakenEvent => ({
   attackTag,
