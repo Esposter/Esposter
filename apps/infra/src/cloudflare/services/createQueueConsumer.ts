@@ -2,7 +2,7 @@ import type { CloudflareEnvironment, QueueJob } from "@esposter/db-schema";
 
 import JobsWorkerScriptNameMap from "#src/cloudflare/constants/JobsWorkerScriptNameMap";
 import { cloudflareProvider } from "#src/cloudflare/providers/cloudflareProvider";
-import { queueJobResources } from "#src/cloudflare/services/queueJobResources";
+import { QueueJobResourcesMap } from "#src/cloudflare/services/QueueJobResourcesMap";
 import {
   CLOUDFLARE_ACCOUNT_ID,
   CloudflareAssetType,
@@ -18,7 +18,7 @@ export const createQueueConsumer = (
   environment: CloudflareEnvironment,
   queueJob: QueueJob,
 ): cloudflare.QueueConsumer => {
-  const { deadLetterQueue, queue } = queueJobResources[environment][queueJob];
+  const { deadLetterQueue, queue } = QueueJobResourcesMap[environment][queueJob];
   const queueName = getCloudflareResourceName(environment, CloudflareAssetType.Queue, queueJob);
   return new cloudflare.QueueConsumer(
     `${queueName}-consumer`,

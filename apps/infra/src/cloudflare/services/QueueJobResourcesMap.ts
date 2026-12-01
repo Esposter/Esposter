@@ -38,7 +38,7 @@ import { CloudflareEnvironment, QueueJob } from "@esposter/db-schema";
  * The queue and dead-letter queue of each job, by environment, so a consumer takes its pair from one entry and cannot
  * pair a queue with another job's dead letters
  */
-export const queueJobResources: Record<
+export const QueueJobResourcesMap: Record<
   CloudflareEnvironment,
   Record<QueueJob, { deadLetterQueue: cloudflare.Queue; queue: cloudflare.Queue }>
 > = {
