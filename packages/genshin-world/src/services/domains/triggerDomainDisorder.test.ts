@@ -14,6 +14,15 @@ describe(triggerDomainDisorder, () => {
   const HP = "LevelBuff_LoopDungeon_HpUpOrDown_CriticalHurtUp";
   const SWIRL = "LevelEntity_LoopDungeon_MasteryUp_WindDamageUp_V3.3";
   const VAPORIZE = { kind: "reaction" as const, reactions: [{ reactionType: ReactionType.Vaporize }] };
+  const HYDRO_BUFF = {
+    amount: 0.1,
+    attribute: Attribute.HydroDamageBonus,
+    characterId: CHARACTER_ID,
+    kind: "buff",
+    secondsRemaining: 10,
+    source: getDomainDisorderSource(WATER, 0),
+  };
+  const SWIRL_REACTION = { kind: "reaction" as const, reactions: [{ reactionType: ReactionType.Swirl }] };
 
   test("a reaction disorder changes the fight", () => {
     expect.hasAssertions();
@@ -21,16 +30,7 @@ describe(triggerDomainDisorder, () => {
     const kitEffectState: KitEffectState = { effects: [] };
     const readySeconds = triggerDomainDisorder(kitEffectState, createParty([CHARACTER_ID]), WATER, VAPORIZE, 0, 0);
 
-    expect(kitEffectState.effects).toStrictEqual([
-      {
-        amount: 0.1,
-        attribute: Attribute.HydroDamageBonus,
-        characterId: CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 10,
-        source: getDomainDisorderSource(WATER, 0),
-      },
-    ]);
+    expect(kitEffectState.effects).toStrictEqual([HYDRO_BUFF]);
     expect(readySeconds).toBe(2);
   });
 
@@ -58,16 +58,7 @@ describe(triggerDomainDisorder, () => {
     };
     const readySeconds = triggerDomainDisorder(kitEffectState, createParty([CHARACTER_ID]), WATER, crystallize, 0, 0);
 
-    expect(kitEffectState.effects).toStrictEqual([
-      {
-        amount: 0.1,
-        attribute: Attribute.HydroDamageBonus,
-        characterId: CHARACTER_ID,
-        kind: "buff",
-        secondsRemaining: 10,
-        source: getDomainDisorderSource(WATER, 0),
-      },
-    ]);
+    expect(kitEffectState.effects).toStrictEqual([HYDRO_BUFF]);
     expect(readySeconds).toBe(2);
   });
 
@@ -112,23 +103,9 @@ describe(triggerDomainDisorder, () => {
 
     const party = createParty([CHARACTER_ID]);
     const kitEffectState: KitEffectState = { effects: [] };
-    triggerDomainDisorder(
-      kitEffectState,
-      party,
-      SWIRL,
-      { kind: "reaction", reactions: [{ reactionType: ReactionType.Swirl }] },
-      0,
-      0,
-    );
+    triggerDomainDisorder(kitEffectState, party, SWIRL, SWIRL_REACTION, 0, 0);
     for (const effect of kitEffectState.effects) effect.secondsRemaining = 1;
-    triggerDomainDisorder(
-      kitEffectState,
-      party,
-      SWIRL,
-      { kind: "reaction", reactions: [{ reactionType: ReactionType.Swirl }] },
-      0,
-      0,
-    );
+    triggerDomainDisorder(kitEffectState, party, SWIRL, SWIRL_REACTION, 0, 0);
 
     expect(kitEffectState.effects).toStrictEqual([
       {
