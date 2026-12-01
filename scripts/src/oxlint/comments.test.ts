@@ -245,6 +245,12 @@ export const a = 0;`,
     { name: "attachedComment", source: "export const a = 0;\n// A\nexport const b = 0;", violations: 0 },
     { name: "gapUnderImports", source: 'import { a } from "a";\n\n// A\nexport const b = a;', violations: 0 },
     { name: "gapUnderBlockDirective", source: "/* oxlint-disable no-void -- a */\n\n// A\nvoid 0;", violations: 0 },
+    // A block next-line directive governs the line under it, so it allows no gap, as the `//` form does not
+    {
+      name: "gapUnderBlockNextLineDirective",
+      source: "/* oxlint-disable-next-line no-void -- a */\n\n// A\nvoid 0;",
+      violations: 1,
+    },
     // Only a file-level directive's gap is allowed, not any block comment's
     {
       fixed: "/** A */\n// B\nexport const a = 0;",

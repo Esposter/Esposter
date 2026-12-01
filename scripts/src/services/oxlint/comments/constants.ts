@@ -58,8 +58,9 @@ export const HOOK_OR_WATCHER_REGEX: RegExp = /^(?:on[A-Z]\w*|watch(?:Effect|Post
 // Triple-slash reference or a region's lint directive. A `@ts-` or `-next-line` directive governs the line under it, so
 // A blank line there leaves it governing nothing
 export const PRAGMA_COMMENT_REGEX: RegExp = /^(?:\/|\s*(?:@(?!ts-)|(?:oxlint|eslint)-(?!disable-next-line)))/u;
-// A block comment a `//` comment may sit a blank line under: a file-level lint directive
-export const BLOCK_DIRECTIVE_REGEX: RegExp = /^\s*(?:oxlint|eslint)-(?:disable|enable)\b/u;
+// A block comment a `//` comment may sit a blank line under: a file-level lint directive, never a next-line
+// Or same-line one, which governs the line under or on it and so leaves no gap
+export const BLOCK_DIRECTIVE_REGEX: RegExp = /^\s*(?:oxlint|eslint)-(?:disable|enable)(?!-(?:next-line|line))\b/u;
 export const PADDED_BEFORE_COMMENT_MESSAGE =
   "A `//` comment is the separator above the code it describes, so no blank line goes before it — module scope, class bodies and object literals included. The only gaps a comment sits under are the import block's, a file-level `/* … */` directive's and the one before a lifecycle hook or watcher. See the formatting skill.";
 export const PADDED_AFTER_COMMENT_MESSAGE =
