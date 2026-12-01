@@ -9,6 +9,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { setupCommandTest } from "#src/composables/resource/sheet/commands/setupCommandTest.test";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
 import { usePasteRangeFromClipboard } from "#src/composables/resource/sheet/commands/usePasteRangeFromClipboard";
+import { useToggleColumnVisibility } from "#src/composables/resource/sheet/commands/useToggleColumnVisibility";
 import { PasteMode } from "#src/models/resource/sheet/commands/PasteMode";
 import { copyToClipboard } from "#src/services/resource/sheet/commands/copyToClipboard";
 import { useResourceStore } from "#src/store/resource/index";
@@ -137,6 +138,28 @@ describe(usePasteRangeFromClipboard, () => {
     expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([{ a: "1" }, { a: "2" }, { a: "3" }]);
   });
 
+  test("shift-down fills the columns shown when the paste was issued, not those shown once the clipboard is read", async () => {
+    expect.hasAssertions();
+
+    const column = createColumn("a");
+    const { dataSource } = setupWithDataSource(
+      createDataSource([column, createColumn("b")], [createRow({ a: "1", b: "1" })]),
+    );
+    const toggleColumnVisibility = useToggleColumnVisibility();
+    readTextMock.mockImplementationOnce(() => {
+      toggleColumnVisibility(column.id);
+      return Promise.resolve("2\t3");
+    });
+    selectAnchor(0, 0);
+    const pasteRangeFromClipboard = usePasteRangeFromClipboard();
+    await pasteRangeFromClipboard(PasteMode.ShiftDown);
+
+    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([
+      { a: "2", b: "3" },
+      { a: "1", b: "1" },
+    ]);
+  });
+
   // A computed column stores nothing, so a pasted value landing on one — over an existing row, in a row appended past
   // The end or in one inserted by a shift-down — is dropped rather than stored under its name
   test.each([
@@ -150,7 +173,7 @@ describe(usePasteRangeFromClipboard, () => {
     const { dataSource } = setupWithDataSource(
       createDataSource([column, createComputedColumn("b", column.id)], [createRow({ a: "1" })]),
     );
-    readTextMock.mockResolvedValueOnce("2	3");
+    readTextMock.mockResolvedValueOnce("2\t3");
     selectAnchor(anchorRowIndex, 0);
     const pasteRangeFromClipboard = usePasteRangeFromClipboard();
     await pasteRangeFromClipboard(pasteMode);

@@ -10,7 +10,7 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const createThreeColumnDataSource = () =>
-  createDataSource([createColumn("a"), createColumn("b"), createColumn("c")], [createRow({ a: 0, b: 1, c: 2 })]);
+  createDataSource([createColumn("a"), createColumn("b"), createColumn("c")], [createRow({ a: 0, b: 0, c: 0 })]);
 
 describe(useReorderColumns, () => {
   setupCommandTest();

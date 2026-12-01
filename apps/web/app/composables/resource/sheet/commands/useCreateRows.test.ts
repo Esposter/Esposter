@@ -7,6 +7,11 @@ import { describe, expect, test } from "vitest";
 
 describe(useCreateRows, () => {
   setupCommandTest();
+  // The two rows the default data source seeds
+  const SEEDED_ROWS = [
+    { "": 0, " ": 1 },
+    { "": 2, " ": 3 },
+  ];
 
   test("appends at the end when no start index is given", () => {
     expect.hasAssertions();
@@ -26,10 +31,7 @@ describe(useCreateRows, () => {
 
     undo(dataSource);
 
-    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([
-      { "": 0, " ": 1 },
-      { "": 2, " ": 3 },
-    ]);
+    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual(SEEDED_ROWS);
   });
 
   test("no-op when there are no rows to create", () => {
@@ -41,10 +43,7 @@ describe(useCreateRows, () => {
     const { isUndoable } = storeToRefs(sheetHistoryStore);
     createRows([]);
 
-    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([
-      { "": 0, " ": 1 },
-      { "": 2, " ": 3 },
-    ]);
+    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual(SEEDED_ROWS);
     expect(isUndoable.value).toBe(false);
   });
 });

@@ -3,6 +3,7 @@ import { createComputedColumn } from "#shared/models/resource/sheet/column/creat
 import { createNumberColumn } from "#shared/models/resource/sheet/column/createNumberColumn.test";
 import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import { Row } from "#shared/models/resource/sheet/datasource/Row";
+import { expectDistinctCopies } from "#src/composables/resource/sheet/commands/expectDistinctCopies.test";
 import { setupCommandTest } from "#src/composables/resource/sheet/commands/setupCommandTest.test";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
 import { takeOne } from "@esposter/shared";
@@ -65,9 +66,7 @@ describe(useCreateRow, () => {
     const secondRow = takeOne(dataSource.rows, 3);
 
     expect(dataSource.rows).toHaveLength(4);
-    expect(firstRow.id).not.toBe(secondRow.id);
-    expect(firstRow).toStrictEqual(
-      Object.assign(secondRow, { createdAt: firstRow.createdAt, id: firstRow.id, updatedAt: firstRow.updatedAt }),
-    );
+
+    expectDistinctCopies(firstRow, secondRow);
   });
 });

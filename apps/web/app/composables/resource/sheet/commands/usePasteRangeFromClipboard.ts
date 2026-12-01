@@ -21,13 +21,14 @@ export const usePasteRangeFromClipboard = () => {
   const createRows = useCreateRows();
   const pasteRange = usePasteRange();
   return async (pasteMode: PasteMode = PasteMode.Overwrite) => {
-    // The sheet, its anchor and its opening are read before the clipboard await, since a switch during it moves them to
-    // Another sheet, and a close and reopen of this one keeps the id while it moves the opening on
+    // The sheet, its anchor, the columns on screen and its opening are read before the clipboard await, since a switch
+    // During it moves them to Another sheet, and a close and reopen keeps the id while it moves the opening on
     const isStillOpen = captureOpeningCheck();
     const dataSourceValue = dataSource.value;
     const anchorRowIndex = selectedCellRange.value?.rowStart ?? dataSourceValue.rows.length;
     const anchorColumnIndex = selectedCellRange.value?.columnStart ?? 0;
-    const targetColumnNames = displayColumns.value.map((column) => column.name);
+    const displayColumnsValue = displayColumns.value;
+    const targetColumnNames = displayColumnsValue.map((column) => column.name);
     await getResultAsync(async () => {
       const pastedValues = await readPastedValues();
       if (pastedValues.length === 0) return;
@@ -39,7 +40,7 @@ export const usePasteRangeFromClipboard = () => {
           break;
         }
         case PasteMode.ShiftDown: {
-          const targetColumns = displayColumns.value.slice(anchorColumnIndex);
+          const targetColumns = displayColumnsValue.slice(anchorColumnIndex);
           const rows = pastedValues.map(
             (pastedRow) => new Row({ data: createPastedRowData(dataSourceValue.columns, targetColumns, pastedRow) }),
           );

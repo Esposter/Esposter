@@ -6,6 +6,7 @@ import { StringColumn } from "#shared/models/resource/sheet/column/StringColumn"
 import { ColumnTransformationType } from "#shared/models/resource/sheet/column/transformation/ColumnTransformationType";
 import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import { createRow } from "#shared/models/resource/sheet/datasource/createRow.test";
+import { expectDistinctCopies } from "#src/composables/resource/sheet/commands/expectDistinctCopies.test";
 import { setupCommandTest } from "#src/composables/resource/sheet/commands/setupCommandTest.test";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
 import { takeOne } from "@esposter/shared";
@@ -44,14 +45,8 @@ describe(useCreateColumn, () => {
     const secondColumn = takeOne(dataSource.columns, 3);
 
     expect(dataSource.columns).toHaveLength(4);
-    expect(firstColumn.id).not.toBe(secondColumn.id);
-    expect(firstColumn).toStrictEqual(
-      Object.assign(secondColumn, {
-        createdAt: firstColumn.createdAt,
-        id: firstColumn.id,
-        updatedAt: firstColumn.updatedAt,
-      }),
-    );
+
+    expectDistinctCopies(firstColumn, secondColumn);
   });
 
   test("adds a computed column to the data source", () => {

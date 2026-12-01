@@ -37,7 +37,7 @@ describe(useDeleteColumns, () => {
 
     const initialDataSource = createDataSource(
       [createColumn("a"), createColumn("b"), createColumn("c"), createColumn("d")],
-      [createRow({ a: 1, b: 2, c: 3, d: 4 })],
+      [createRow({ a: 0, b: 0, c: 0, d: 0 })],
     );
     const { dataSource } = setupWithDataSource(initialDataSource);
     const deleteColumns = useDeleteColumns();
