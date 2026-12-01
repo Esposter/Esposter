@@ -4,7 +4,7 @@ Read when a test file declares anything outside its `describe` — a constant, a
 
 ## Why every constant is inside the `describe`
 
-Nothing but imports, pure helper functions and hoisted mocks lives at module scope. Every constant — a literal, a fixture object, an entity built by a factory — is a `const` **inside the `describe` callback**. The reason is reachability, not memory: both are created during collection and freed at the same teardown, but a binding a sibling suite can reach is one a sibling suite can mutate, which is how a suite becomes order-dependent. Moving it inward bounds who can reach it, not what they do with it: `const` does not freeze an object, so tests sharing a fixture treat it as read-only, and one a test mutates is built in that test or in a `beforeEach`.
+Nothing but imports, pure helper functions and hoisted mocks lives at module scope. Every constant — a literal, a fixture object, an entity built by a factory — is a `const` **inside the `describe` callback**. The reason is reachability, not memory: both are created during collection and freed at the same teardown, but a binding a sibling suite can reach is one a sibling suite can mutate, which is how a suite becomes order-dependent. Moving it inward bounds who can reach it, not what they do with it: `const` does not freeze an object, so tests sharing a fixture treat it as read-only, and one a test mutates is built in that test or in a `beforeEach`. A constant several sibling `describe`s read is not copied into each: it is exported from the folder's `constants.test.ts`, which the suites import (`packages/genshin-world/src/services/gcg/cards/constants.test.ts` is the form), so it still lives in no suite's module scope.
 
 ## What cannot move inward
 
