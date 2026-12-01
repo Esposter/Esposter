@@ -16,7 +16,7 @@ export const readGameDataEntry = async <T>(
   schema: z.ZodType<T>,
 ): Promise<T> => {
   const index = await readGameDataIndex(gameDataBaseUrl, indexKey);
-  const hash = index[entryId];
+  const hash = Object.hasOwn(index, entryId) ? index[entryId] : undefined;
   if (hash === undefined)
     throw new InvalidOperationError(Operation.Read, `${indexKey}/${entryId}`, "is not in its index");
   return schema.parse(

@@ -14,7 +14,6 @@ type TextPrefix =
   | typeof GameDataset.QuestText
   | typeof GameDataset.StandingTalkText
   | typeof GameDataset.TipText;
-
 // A text map by language, each language's chunk fetched by its own key under the prefix, so a page downloads only the
 // Language it shows
 export const createTextLoaderMap = (
