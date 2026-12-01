@@ -37,14 +37,14 @@ const profileCardValues = computed(() => {
 });
 const profileCardRows = computed(() => {
   const { biography, image, name } = profileCardValues.value;
-  /* oxlint-disable sorting/sort-objects -- the rows render in declaration order, and Name is the first row */
   return {
-    name: { type: RowValueType.Text, value: name },
     biography: { type: RowValueType.Textarea, value: biography },
     image: { type: RowValueType.Image, value: image },
+    name: { type: RowValueType.Text, value: name },
   } as const;
-  /* oxlint-enable sorting/sort-objects */
 });
+// The rows render in this order, and Name is the first row
+const profileCardRowTitles = ["name", "biography", "image"] as const;
 const editedProfileCardRows = ref(structuredClone(profileCardValues.value));
 const isEditMode = ref(false);
 const isEditFormValid = ref(true);
@@ -90,11 +90,11 @@ const isSavePending = computed(() => checkIsPending(PROFILE_MUTATION_KEY));
       </template>
       <div flex flex-col gap-4>
         <UserProfileCardRow
-          v-for="(row, title) of profileCardRows"
+          v-for="title of profileCardRowTitles"
           :key="title"
           v-model="editedProfileCardRows[title]"
           :is-edit-mode
-          :row
+          :row="profileCardRows[title]"
           :title
         />
       </div>

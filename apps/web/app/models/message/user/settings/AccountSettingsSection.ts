@@ -1,5 +1,4 @@
-/* oxlint-disable sorting/sort-objects -- declaration order is the order the sections render */
-export const AccountSettingsSection = { Profile: "Profile", LinkedAccounts: "Linked Accounts" } as const;
+export const AccountSettingsSection = { LinkedAccounts: "Linked Accounts", Profile: "Profile" } as const;
 export type AccountSettingsSection = (typeof AccountSettingsSection)[keyof typeof AccountSettingsSection];
-
-export const AccountSettingsSections = Object.values(AccountSettingsSection);
+// The order the sections render in
+export const AccountSettingsSections = [AccountSettingsSection.Profile, AccountSettingsSection.LinkedAccounts];
