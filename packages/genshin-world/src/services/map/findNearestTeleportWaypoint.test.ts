@@ -1,27 +1,24 @@
-import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
 
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
+import { createStatue } from "#src/services/shared/createStatue.test";
 import { describe, expect, test } from "vitest";
 
 describe(findNearestTeleportWaypoint, () => {
+  const STATUE_ID = "statue";
+  const FAR_WAYPOINT_ID = "far";
+  const NEAR_WAYPOINT_ID = "near";
+
   test("game over offers revive at the nearest waypoint", () => {
     expect.hasAssertions();
 
-    const nearStatue: StatueLandmark = {
-      areaId: "",
-      heightOffset: 0,
-      id: "statue",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 1, z: 0 },
-      rotation: 0,
-    };
+    const nearStatue = createStatue(STATUE_ID, 1);
     const farWaypoint: WaypointLandmark = {
       areaId: "",
       arrival: { heightOffset: 0, position: { x: 9, z: 0 }, rotation: 0 },
       heightOffset: 0,
-      id: "far",
+      id: FAR_WAYPOINT_ID,
       kind: LandmarkKind.TeleportWaypoint,
       position: { x: 9, z: 0 },
       rotation: 0,
@@ -29,7 +26,7 @@ describe(findNearestTeleportWaypoint, () => {
     const nearWaypoint: WaypointLandmark = {
       ...farWaypoint,
       arrival: { heightOffset: 0, position: { x: 4, z: 0 }, rotation: 0 },
-      id: "near",
+      id: NEAR_WAYPOINT_ID,
       position: { x: 4, z: 0 },
     };
 

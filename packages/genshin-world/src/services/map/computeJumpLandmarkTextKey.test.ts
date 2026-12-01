@@ -1,10 +1,10 @@
 import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
-import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
 
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeJumpLandmarkTextKey } from "#src/services/map/computeJumpLandmarkTextKey";
+import { createStatue } from "#src/services/shared/createStatue.test";
 import { GameTextKey } from "genshin-text";
 import { describe, expect, test } from "vitest";
 
@@ -49,14 +49,7 @@ describe(computeJumpLandmarkTextKey, () => {
   test("names a Statue of The Seven by the statue's title", () => {
     expect.hasAssertions();
 
-    const statue: StatueLandmark = {
-      areaId: "",
-      heightOffset: 0,
-      id: "",
-      kind: LandmarkKind.StatueOfTheSeven,
-      position: { x: 0, z: 0 },
-      rotation: 0,
-    };
+    const statue = createStatue("", 0);
 
     expect(computeJumpLandmarkTextKey(statue)).toBe(GameTextKey.StatueOfTheSeven);
   });
