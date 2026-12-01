@@ -311,7 +311,7 @@ describe(useDirectMessageStore, () => {
     const sender = createUser({ name: "sender" });
     useSession.mockReturnValue(ref({ data: { user: { id: sender.id } } }));
     const friendDirectMessage = createRoom("", RoomType.DirectMessage);
-    const inviteLink = "";
+    const inviteLink = "https://example.com/";
     const sentMessages: unknown[] = [];
     trpcMsw.room.directMessage.createDirectMessage.mutation(() => friendDirectMessage);
     trpcMsw.userToRoom.readMyUsersToRooms.query(() => [
