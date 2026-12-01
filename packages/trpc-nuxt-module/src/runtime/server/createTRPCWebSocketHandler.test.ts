@@ -2,7 +2,7 @@ import type { TRPCWebSocketConnection } from "#src/runtime/server/models/TRPCWeb
 import type { AddressInfo } from "node:net";
 
 import { createTRPCWebSocketHandler } from "#src/runtime/server/createTRPCWebSocketHandler";
-import { createTRPCClient, createWSClient, wsLink } from "@trpc/client";
+import { createTRPCClient, createWSClient, routerType, wsLink } from "@trpc/client";
 import { initTRPC, TRPCError } from "@trpc/server";
 import crossws from "crossws/adapters/node";
 import { once } from "node:events";
@@ -58,7 +58,10 @@ describe(createTRPCWebSocketHandler, () => {
     const webSocketClient = createWSClient({ url });
     const [request, socket, head] = await upgrade;
     await webSocketAdapter.handleUpgrade(request, socket, head);
-    const client = createTRPCClient<typeof router>({ links: [wsLink({ client: webSocketClient })] });
+    const client = createTRPCClient({
+      router: routerType<typeof router>(),
+      links: [wsLink({ client: webSocketClient })],
+    });
     client.count.subscribe(undefined, {
       onData: (value) => {
         data.resolve(value);

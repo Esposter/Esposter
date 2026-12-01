@@ -4,7 +4,7 @@ import type { H3Event } from "nitro/h3";
 import { DEFAULT_ENDPOINT, NULL_BODY_STATUSES } from "#src/runtime/constants";
 import { createTRPCEventHandler } from "#src/runtime/server/createTRPCEventHandler";
 import { omitUndefined } from "@esposter/shared";
-import { createTRPCClient, httpBatchLink, httpLink } from "@trpc/client";
+import { createTRPCClient, httpBatchLink, httpLink, routerType } from "@trpc/client";
 import { initTRPC } from "@trpc/server";
 import { H3 } from "nitro/h3";
 import superjson, { serialize } from "superjson";
@@ -67,7 +67,8 @@ describe(createTRPCEventHandler, () => {
   test("answers a batch through the transformer in both directions", async () => {
     expect.hasAssertions();
 
-    const client = createTRPCClient<typeof router>({
+    const client = createTRPCClient({
+      router: routerType<typeof router>(),
       links: [httpBatchLink({ fetch: fetchInProcess, transformer: superjson, url: DEFAULT_ENDPOINT })],
     });
 
@@ -85,7 +86,8 @@ describe(createTRPCEventHandler, () => {
         await event.req.clone().text();
       })
       .all(`${DEFAULT_ENDPOINT}/**`, createTRPCEventHandler({ createContext, router }));
-    const client = createTRPCClient<typeof router>({
+    const client = createTRPCClient({
+      router: routerType<typeof router>(),
       links: [
         httpLink({
           fetch: (input, init) => Promise.resolve(readFirstApp.request(input, toRequestInit(init))),
@@ -101,7 +103,8 @@ describe(createTRPCEventHandler, () => {
   test("#221 answers under an app base url", async () => {
     expect.hasAssertions();
 
-    const client = createTRPCClient<typeof router>({
+    const client = createTRPCClient({
+      router: routerType<typeof router>(),
       links: [httpLink({ fetch: fetchInProcess, transformer: superjson, url: `${baseUrl}${DEFAULT_ENDPOINT}` })],
     });
 
@@ -114,7 +117,8 @@ describe(createTRPCEventHandler, () => {
     startedWait = Promise.withResolvers<void>();
     abortedWait = Promise.withResolvers<void>();
     const abortController = new AbortController();
-    const client = createTRPCClient<typeof router>({
+    const client = createTRPCClient({
+      router: routerType<typeof router>(),
       links: [httpLink({ fetch: fetchInProcess, transformer: superjson, url: DEFAULT_ENDPOINT })],
     });
     const request = client.wait.query(undefined, { signal: abortController.signal });

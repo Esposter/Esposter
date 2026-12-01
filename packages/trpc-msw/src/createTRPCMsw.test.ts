@@ -5,7 +5,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 import { createTRPCMsw } from "#src/createTRPCMsw";
 import { UnhandledProcedureAction } from "#src/models/UnhandledProcedureAction";
 import { takeOne } from "@esposter/shared";
-import { createTRPCClient, createWSClient, httpBatchLink, httpLink, splitLink, wsLink } from "@trpc/client";
+import { createTRPCClient, createWSClient, httpBatchLink, httpLink, routerType, splitLink, wsLink } from "@trpc/client";
 import { initTRPC, TRPCError } from "@trpc/server";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { http, HttpResponse } from "msw";
@@ -89,7 +89,8 @@ describe(createTRPCMsw, () => {
     webSocketUrl,
   });
   const server = setupServer(...handlers);
-  const client = createTRPCClient<typeof router>({
+  const client = createTRPCClient({
+    router: routerType<typeof router>(),
     links: [
       splitLink({
         condition: ({ input }) => input instanceof FormData,
@@ -336,7 +337,8 @@ describe(createTRPCMsw, () => {
   test("#46 answers a query sent as a POST", async () => {
     expect.hasAssertions();
 
-    const postClient = createTRPCClient<typeof router>({
+    const postClient = createTRPCClient({
+      router: routerType<typeof router>(),
       links: [httpLink({ methodOverride: "POST", transformer: superjson, url: endpoint })],
     });
     trpc.nested.query.query(() => " ");
@@ -364,7 +366,8 @@ describe(createTRPCMsw, () => {
     expect.hasAssertions();
 
     const webSocketClient = createWSClient({ url: webSocketUrl });
-    const webSocketTRPCClient = createTRPCClient<typeof router>({
+    const webSocketTRPCClient = createTRPCClient({
+      router: routerType<typeof router>(),
       links: [wsLink({ client: webSocketClient, transformer: superjson })],
     });
     trpc.nested.query.query(() => " ");

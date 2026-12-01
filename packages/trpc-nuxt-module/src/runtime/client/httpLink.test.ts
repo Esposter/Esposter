@@ -2,7 +2,7 @@ import type { serverFetch as baseServerFetch } from "nitro/app";
 import type { useRequestEvent as baseUseRequestEvent } from "nuxt/app";
 
 import { httpLink } from "#src/runtime/client/httpLink";
-import { createTRPCClient } from "@trpc/client";
+import { createTRPCClient, routerType } from "@trpc/client";
 import { initTRPC, TRPCError } from "@trpc/server";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { H3, H3Event } from "nitro/h3";
@@ -28,7 +28,7 @@ describe(httpLink, () => {
     );
     const app = new H3().all("/**", handler);
     useRequestEvent.mockReturnValueOnce(new H3Event(new Request("http://localhost/"), undefined, app));
-    const client = createTRPCClient<typeof router>({ links: [httpLink({ url: endpoint })] });
+    const client = createTRPCClient({ router: routerType<typeof router>(), links: [httpLink({ url: endpoint })] });
 
     await expect(client.read.query()).resolves.toBe(0);
     expect(handler).toHaveBeenCalledTimes(1);
@@ -46,7 +46,10 @@ describe(httpLink, () => {
       fetchRequestHandler({ endpoint, req: event.req, router: failingRouter }),
     );
     useRequestEvent.mockReturnValueOnce(new H3Event(new Request("http://localhost/"), undefined, app));
-    const client = createTRPCClient<typeof failingRouter>({ links: [httpLink({ url: endpoint })] });
+    const client = createTRPCClient({
+      router: routerType<typeof failingRouter>(),
+      links: [httpLink({ url: endpoint })],
+    });
 
     await expect(client.fail.query()).rejects.toThrowErrorMatchingInlineSnapshot(`[TRPCClientError: Rejected]`);
   });
@@ -61,7 +64,7 @@ describe(httpLink, () => {
     useRequestEvent.mockReturnValueOnce(
       new H3Event(new Request("http://localhost/", { headers: { cookie: "session=1" } })),
     );
-    const client = createTRPCClient<typeof router>({ links: [httpLink({ url: endpoint })] });
+    const client = createTRPCClient({ router: routerType<typeof router>(), links: [httpLink({ url: endpoint })] });
 
     await expect(client.read.query()).resolves.toBe(0);
 

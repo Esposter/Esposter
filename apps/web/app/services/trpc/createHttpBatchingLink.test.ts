@@ -5,7 +5,7 @@ import { DEVICE_ID_HEADER } from "#shared/services/realtime/constants";
 import { getDeviceId } from "#src/services/realtime/getDeviceId";
 import { createHttpBatchingLink } from "#src/services/trpc/createHttpBatchingLink";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { createTRPCClient } from "@trpc/client";
+import { createTRPCClient, routerType } from "@trpc/client";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -24,7 +24,7 @@ describe(createHttpBatchingLink, () => {
       requestUrls.push(request.url);
     });
     trpcMsw.derived.readFields.query(({ input }) => serveCounts(input.keys));
-    const client = createTRPCClient<TRPCRouter>({ links: [createHttpBatchingLink(false)] });
+    const client = createTRPCClient({ router: routerType<TRPCRouter>(), links: [createHttpBatchingLink(false)] });
     const [firstCounts, secondCounts] = await Promise.all([
       client.derived.readFields.query({ keys: [firstPostId], table: "post_posts" }),
       client.derived.readFields.query({ keys: [secondPostId], table: "post_posts" }),
@@ -66,7 +66,7 @@ describe(createHttpBatchingLink, () => {
       deviceIds.push(request.headers.get(DEVICE_ID_HEADER));
     });
     trpcMsw.derived.readFields.query(({ input }) => serveCounts(input.keys));
-    const client = createTRPCClient<TRPCRouter>({ links: [createHttpBatchingLink(false)] });
+    const client = createTRPCClient({ router: routerType<TRPCRouter>(), links: [createHttpBatchingLink(false)] });
 
     await client.derived.readFields.query({ keys: [firstPostId], table: "post_posts" });
 
