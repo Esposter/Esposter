@@ -59,8 +59,6 @@ export const HU_TAO_CHARACTER_ID = 10_000_046;
 // Constellation 1's stamina is built as the charged attack's multiplier, while the Paramita stance holds her.
 // Constellation 2 is built: Spirit Soother applies Blood Blossom, and a tick adds 10% of the Max HP she had when the
 // Effect was applied
-// Sanguine Rouge, as gcsim v2.47.2 hutao/asc.go gives it: from Ascension 4, her Pyro DMG Bonus is 33% while her HP is
-// At or under half
 export const createHuTaoKitBehaviour = ({
   readHit,
   readParameter,

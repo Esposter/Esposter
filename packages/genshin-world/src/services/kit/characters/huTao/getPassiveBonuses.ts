@@ -7,6 +7,8 @@ import {
 } from "#src/services/kit/characters/huTao/constants";
 import { ASCENSION_4 } from "#src/services/kit/constants";
 
+// Sanguine Rouge, as gcsim v2.47.2 hutao/asc.go gives it: from Ascension 4, her Pyro DMG Bonus is 33% while her HP is
+// At or under half
 export const getPassiveBonuses = (
   combatant: Combatant,
   healthShare: number,
