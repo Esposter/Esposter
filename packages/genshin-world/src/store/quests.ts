@@ -30,7 +30,6 @@ const readQuestChaptersOrEmpty = (gameDataBaseUrl: string) =>
       return [];
     },
   );
-
 // The carried quests, read as the world starts, with how far each has come. A quest shows once it starts, and a
 // Finished one stays in the progress map at its last step, so the quests in progress are those started and not
 // Yet finished. Each quest event the world records is handed to every quest in progress, the steps and quests it

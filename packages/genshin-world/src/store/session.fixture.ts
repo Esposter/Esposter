@@ -15,7 +15,6 @@ import { shallowRef } from "vue";
 const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 const getWorldNow = () => getServerNow(0);
-
 // A session store started over a fresh Pinia, the way the session starts it as it mounts, for a suite that tests a
 // Feature reading it. The context's data is empty and its clock is the machine's own unless the suite gives its own
 export const startTestWorldSession = (
