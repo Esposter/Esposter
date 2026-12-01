@@ -1,6 +1,7 @@
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createAzureSkiesPassiveModule } from "#src/services/weapon/passives/createAzureSkiesPassiveModule";
 import { createWeaponDamageTaken } from "#src/services/weapon/passives/createWeaponDamageTaken.test";
 import { createWeaponEnemy } from "#src/services/weapon/passives/createWeaponEnemy.test";

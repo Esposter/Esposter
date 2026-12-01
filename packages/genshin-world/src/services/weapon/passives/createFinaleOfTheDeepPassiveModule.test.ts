@@ -4,7 +4,8 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createFinaleOfTheDeepPassiveModule } from "#src/services/weapon/passives/createFinaleOfTheDeepPassiveModule";
 import { createHealthChanged } from "#src/services/weapon/passives/createHealthChanged.test";

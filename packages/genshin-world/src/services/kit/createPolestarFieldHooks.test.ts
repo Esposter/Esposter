@@ -14,12 +14,13 @@ import { POLESTAR_FIELD_TICK_SECONDS, RADIANCE_STELLAR_CONDUCT_STATUS_ID } from 
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { createPolestarFieldHooks } from "#src/services/kit/createPolestarFieldHooks";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
 

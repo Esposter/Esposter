@@ -2,7 +2,8 @@ import type { KitContext } from "#src/models/kit/KitContext";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
-import { createKitTestContext, readBuffTuples } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { readBuffTuples } from "#src/services/kit/readBuffTuples.test";
 import { createJadeCirculationPassiveModule } from "#src/services/weapon/passives/createJadeCirculationPassiveModule";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
 import { stepPassiveSeconds } from "#src/services/weapon/passives/stepPassiveSeconds.test";

@@ -15,10 +15,11 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { createGorouKitBehaviour, GOROU_CHARACTER_ID } from "#src/services/kit/characters/gorouKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { getElementCriticalDamageBonus } from "#src/services/kit/effects/getElementCriticalDamageBonus";
 import { stepKitField } from "#src/services/kit/effects/stepKitField";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";

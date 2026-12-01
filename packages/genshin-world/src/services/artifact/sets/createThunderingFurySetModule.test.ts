@@ -10,7 +10,7 @@ import { getArtifactSetBonus } from "#src/services/artifact/sets/getArtifactSetB
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
-import { stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { describe, expect, test } from "vitest";
 

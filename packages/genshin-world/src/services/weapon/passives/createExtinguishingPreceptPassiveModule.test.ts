@@ -2,7 +2,8 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { DeployedCombatant } from "#src/models/kit/DeployedCombatant";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { ELEMENTAL_DAMAGE_BONUS_ATTRIBUTES } from "#src/services/weapon/passives/constants";
 import { createExtinguishingPreceptPassiveModule } from "#src/services/weapon/passives/createExtinguishingPreceptPassiveModule";

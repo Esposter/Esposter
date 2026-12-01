@@ -12,9 +12,11 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { createPruneKitBehaviour, PRUNE_CHARACTER_ID } from "#src/services/kit/characters/pruneKit";
-import { castKitAction, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { describe, expect, test } from "vitest";
 
 const PRUNE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, PRUNE_CHARACTER_ID);

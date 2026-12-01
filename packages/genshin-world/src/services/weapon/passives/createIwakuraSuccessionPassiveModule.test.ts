@@ -2,9 +2,10 @@ import type { Combatant } from "#src/models/kit/Combatant";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { countKitHolds } from "#src/services/kit/effects/countKitHolds";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { SUCCESSION_ENERGY_ID, SUCCESSION_ID } from "#src/services/weapon/passives/constants";
 import { createIwakuraSuccessionPassiveModule } from "#src/services/weapon/passives/createIwakuraSuccessionPassiveModule";

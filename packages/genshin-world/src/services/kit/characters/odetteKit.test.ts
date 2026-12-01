@@ -16,14 +16,16 @@ import { STELLAR_VORTEX_LEVEL_TWO_STACKS } from "#src/services/combat/damage/con
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { STELLAR_VORTEX_ID } from "#src/services/kit/characters/odette/constants";
 import { createOdetteKitBehaviour, DANCE_DOUBLE_ID, ODETTE_CHARACTER_ID } from "#src/services/kit/characters/odetteKit";
 import { STELLAR_VORTEX_MAX_STACKS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
-import { castKitAction, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { createKitSummon } from "#src/services/kit/effects/createKitSummon";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { readCharacterKitRecord } from "#src/services/kit/readCharacterKitRecord.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyStellarReactionTypes } from "#src/services/party/getPartyStellarReactionTypes";
 import { describe, expect, test } from "vitest";

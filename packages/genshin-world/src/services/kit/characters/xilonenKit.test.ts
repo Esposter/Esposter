@@ -10,11 +10,13 @@ import { createXilonenKitBehaviour, XILONEN_CHARACTER_ID } from "#src/services/k
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitState } from "#src/services/kit/createKitState";
-import { createKitTestContext, sprintKitSeconds, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { sprintKitSeconds } from "#src/services/kit/sprintKitSeconds.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 

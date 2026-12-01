@@ -10,9 +10,10 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { DREAMDRIFTER_STATUS_ID } from "#src/services/kit/characters/mizuki/constants";
 import { createMizukiKitBehaviour, MIZUKI_CHARACTER_ID } from "#src/services/kit/characters/mizukiKit";
 import { YOIMIYA_CHARACTER_ID } from "#src/services/kit/characters/yoimiyaKit";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { describe, expect, test } from "vitest";
 
 const MIZUKI_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, MIZUKI_CHARACTER_ID);

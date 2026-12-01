@@ -1,6 +1,7 @@
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { createAshenSunsShadowPassiveModule } from "#src/services/weapon/passives/createAshenSunsShadowPassiveModule";

@@ -36,5 +36,15 @@ export const IDLE_KIT_INPUT: KitInput = {
   isSkillPressed: false,
   locomotionState: LocomotionState.Idle,
 };
+// The input of a kit sprinting on the ground, with no button held or pressed
+export const SPRINT_INPUT: KitInput = {
+  height: 0,
+  isAttackHeld: false,
+  isAttackPressed: false,
+  isBurstPressed: false,
+  isSkillHeld: false,
+  isSkillPressed: false,
+  locomotionState: LocomotionState.Sprint,
+};
 
 describe.todo("constants");

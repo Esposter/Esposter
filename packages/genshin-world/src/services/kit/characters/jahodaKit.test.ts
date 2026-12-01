@@ -19,11 +19,12 @@ import {
   JAHODA_CHARACTER_ID,
   PURSUIT_FIELD_ID,
 } from "#src/services/kit/characters/jahodaKit";
-import { createKitTestContext, stepKitSecondsStriking } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSecondsStriking } from "#src/services/kit/stepKitSecondsStriking.test";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { takeOne } from "@esposter/shared";

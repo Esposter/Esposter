@@ -8,9 +8,10 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createEquitableJudgementLength } from "#src/services/kit/characters/neuvillette/createEquitableJudgementLength";
 import { NEUVILLETTE_CHARACTER_ID } from "#src/services/kit/characters/neuvilletteKit";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { castSourcewaterDroplet } from "#src/services/kit/effects/castSourcewaterDroplet";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { describe, expect, test } from "vitest";
 
 const NEUVILLETTE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NEUVILLETTE_CHARACTER_ID);

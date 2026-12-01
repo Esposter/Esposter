@@ -19,10 +19,11 @@ import {
   WRIOTHESLEY_CHARACTER_ID,
 } from "#src/services/kit/characters/wriothesleyKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { endKitSwapEffects } from "#src/services/kit/effects/endKitSwapEffects";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { assert, describe, expect, test } from "vitest";

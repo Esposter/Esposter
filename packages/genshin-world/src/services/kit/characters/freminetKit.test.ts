@@ -9,8 +9,9 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createFreminetKitBehaviour, FREMINET_CHARACTER_ID } from "#src/services/kit/characters/freminetKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
 import { describe, expect, test } from "vitest";
 

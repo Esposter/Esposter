@@ -8,12 +8,13 @@ import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { createVaresaKitBehaviour, VARESA_CHARACTER_ID } from "#src/services/kit/characters/varesaKit";
 import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
-import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { readCharacterKitRecord } from "#src/services/kit/readCharacterKitRecord.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { takeOne } from "@esposter/shared";
 import { assert, describe, expect, test } from "vitest";
 

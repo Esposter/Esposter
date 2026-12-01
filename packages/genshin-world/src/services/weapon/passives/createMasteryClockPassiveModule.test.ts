@@ -6,7 +6,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
-import { stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
+import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { createMasteryClockPassiveModule } from "#src/services/weapon/passives/createMasteryClockPassiveModule";
 import { createTeamContext } from "#src/services/weapon/passives/createTeamContext.test";
 import { createWielderCombatant } from "#src/services/weapon/passives/createWielderCombatant.test";
