@@ -1,14 +1,12 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitShield } from "#src/models/kit/KitShield";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { OTHER_CHARACTER_ID } from "#src/services/kit/constants.test";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { absorbKitShield } from "#src/services/kit/effects/absorbKitShield";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
-import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
 
@@ -16,15 +14,7 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 
 describe(absorbKitShield, () => {
   const CHARACTER_ID = TRAVELER_CHARACTER_ID;
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 90,
-  };
+  const combatant = createKitCombatant(CHARACTER_ID, TRAVELER_KIT, { level: 90 });
 
   test("absorbs damage up to its health and gives back the rest, and is spent when its health runs out", () => {
     expect.hasAssertions();
@@ -76,14 +66,7 @@ describe(absorbKitShield, () => {
     addKitEffect(kitEffectState, { characterId: CHARACTER_ID, health: 50, kind: "shield", secondsRemaining: 12 });
     const otherCombatant = { ...combatant, characterId: OTHER_CHARACTER_ID };
 
-    expect(
-      absorbKitShield(
-        kitEffectState.effects.filter((effect) => checkIsKitShieldLive(effect)),
-        otherCombatant,
-        40,
-        undefined,
-      ),
-    ).toBe(0);
+    expect(absorbKitShield(kitEffectState.effects, otherCombatant, 40, undefined)).toBe(0);
     expect(kitEffectState.effects).toStrictEqual([
       { characterId: CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 0 },
       { characterId: OTHER_CHARACTER_ID, health: 60, kind: "shield", secondsRemaining: 12 },

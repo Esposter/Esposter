@@ -1,8 +1,6 @@
-import type { Combatant } from "#src/models/kit/Combatant";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { absorbSourcewaterDroplets } from "#src/services/kit/effects/absorbSourcewaterDroplets";
 import { castSourcewaterDroplet } from "#src/services/kit/effects/castSourcewaterDroplet";
@@ -13,15 +11,7 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 const checkIsInArea = ({ x }: { x: number }) => x > 0;
 
 describe(absorbSourcewaterDroplets, () => {
-  const wielder: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 1,
-  };
+  const wielder = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
 
   test("absorbs the droplets inside its area up to its maximum, each once", () => {
     expect.hasAssertions();

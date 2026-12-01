@@ -4,6 +4,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { changeKitTeamHealth } from "#src/services/kit/effects/changeKitTeamHealth";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -13,18 +14,14 @@ import { describe, expect, test } from "vitest";
 
 const NOELLE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NOELLE_CHARACTER_ID);
 
-const createCombatant = (characterId: number, maxHealth: number): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: maxHealth }]),
-  characterId,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: NOELLE_KIT,
-  level: 90,
-});
+const createCombatant = (characterId: number, maxHealth: number): Combatant =>
+  createKitCombatant(characterId, NOELLE_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: maxHealth }]),
+    level: 90,
+  });
 
 describe(changeKitTeamHealth, () => {
-  const MEMBER_ID = 10_000_032;
+  const MEMBER_ID = 2;
 
   test("heals each member of the deployed team by the amount, each over its own Max HP", () => {
     expect.hasAssertions();

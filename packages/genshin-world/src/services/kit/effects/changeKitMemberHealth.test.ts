@@ -5,6 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -13,15 +14,11 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const createCombatant = (characterId: number): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 16_000 }]),
-  characterId,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 90,
-});
+const createCombatant = (characterId: number): Combatant =>
+  createKitCombatant(characterId, TRAVELER_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 16_000 }]),
+    level: 90,
+  });
 
 describe(changeKitMemberHealth, () => {
   const SOURCE_ID = 1;
@@ -41,6 +38,15 @@ describe(changeKitMemberHealth, () => {
       secondsRemaining: 1,
     },
   ];
+  const drainedHealthChange = {
+    bondOfLifeShare: 0,
+    characterId: MEMBER_ID,
+    healthShare: -0.25,
+    healthShareBefore: 1,
+    isFallRefused: false,
+    overflowHealthShare: 0,
+    sourceCharacterId: SOURCE_ID,
+  };
 
   test("heals a member by the HP raised by the source's Healing Bonus and its own Incoming Healing Bonus", () => {
     expect.hasAssertions();
@@ -78,17 +84,7 @@ describe(changeKitMemberHealth, () => {
       -4000,
     );
 
-    expect(party.healthChanges).toStrictEqual([
-      {
-        bondOfLifeShare: 0,
-        characterId: MEMBER_ID,
-        healthShare: -0.25,
-        healthShareBefore: 1,
-        isFallRefused: false,
-        overflowHealthShare: 0,
-        sourceCharacterId: SOURCE_ID,
-      },
-    ]);
+    expect(party.healthChanges).toStrictEqual([drainedHealthChange]);
   });
 
   test("a member's HP share is taken of its buffed Max HP", () => {
@@ -106,16 +102,6 @@ describe(changeKitMemberHealth, () => {
       -5000,
     );
 
-    expect(party.healthChanges).toStrictEqual([
-      {
-        bondOfLifeShare: 0,
-        characterId: MEMBER_ID,
-        healthShare: -0.25,
-        healthShareBefore: 1,
-        isFallRefused: false,
-        overflowHealthShare: 0,
-        sourceCharacterId: SOURCE_ID,
-      },
-    ]);
+    expect(party.healthChanges).toStrictEqual([drainedHealthChange]);
   });
 });

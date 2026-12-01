@@ -14,13 +14,13 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 describe(addKitHold, () => {
   const wielder: Combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
   const HOLD_ID = "seed";
+  const HOLD_OPTIONS = { id: HOLD_ID, maximum: 3, seconds: 30 };
 
   test("holds stop at their maximum, so a hold added past it adds none", () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    for (let hold = 0; hold < 4; hold++)
-      addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, { id: HOLD_ID, maximum: 3, seconds: 30 });
+    for (let hold = 0; hold < 4; hold++) addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, HOLD_OPTIONS);
 
     expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, HOLD_ID)).toBe(3);
   });
@@ -29,15 +29,15 @@ describe(addKitHold, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, { id: HOLD_ID, maximum: 3, seconds: 30 });
+    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, HOLD_OPTIONS);
     stepKitSeconds(context, 10);
-    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, { id: HOLD_ID, maximum: 3, seconds: 30 });
-    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, { id: HOLD_ID, maximum: 3, seconds: 30 });
+    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, HOLD_OPTIONS);
+    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, HOLD_OPTIONS);
     stepKitSeconds(context, 21);
 
     expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, HOLD_ID)).toBe(2);
 
-    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, { id: HOLD_ID, maximum: 3, seconds: 30 });
+    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, HOLD_OPTIONS);
 
     expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, HOLD_ID)).toBe(3);
   });
@@ -60,7 +60,7 @@ describe(addKitHold, () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(wielder);
-    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, { id: HOLD_ID, maximum: 3, seconds: 30 });
+    addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, HOLD_OPTIONS);
     addKitHold(context.kitEffectState, TRAVELER_CHARACTER_ID, { id: "focus", maximum: 5, seconds: 30 });
 
     expect(countKitHolds(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, HOLD_ID)).toBe(1);
