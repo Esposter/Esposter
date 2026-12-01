@@ -6,6 +6,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { NOELLE_CHARACTER_ID } from "#src/services/kit/characters/noelleKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { healKitParty } from "#src/services/kit/effects/healKitParty";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -26,19 +27,17 @@ describe(healKitParty, () => {
     secondsRemaining: 12,
   };
 
+  // The heal every test that heals the striker reads, its roll and its shares
+  const HEAL_PARTY = { chance: () => 0.5, defenseShare: 0.2128, flatHealth: 102.7 };
   const MEMBER_ID = 10_000_032;
-  const createCombatant = (characterId: number, maxHealth: number): Combatant => ({
-    ascension: 0,
-    attributes: computeCharacterAttributes([
-      { attribute: Attribute.BaseDefense, value: 800 },
-      { attribute: Attribute.BaseHealth, value: maxHealth },
-    ]),
-    characterId,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: NOELLE_KIT,
-    level: 90,
-  });
+  const createCombatant = (characterId: number, maxHealth: number): Combatant =>
+    createKitCombatant(characterId, NOELLE_KIT, {
+      attributes: computeCharacterAttributes([
+        { attribute: Attribute.BaseDefense, value: 800 },
+        { attribute: Attribute.BaseHealth, value: maxHealth },
+      ]),
+      level: 90,
+    });
 
   test("heals each member of the deployed team by the flat HP and DEF share, each over its own Max HP, on a passing roll under a shield", () => {
     expect.hasAssertions();
@@ -47,7 +46,6 @@ describe(healKitParty, () => {
     const member = createCombatant(MEMBER_ID, 20_000);
     const party = createParty([NOELLE_CHARACTER_ID, MEMBER_ID]);
     for (const characterId of [NOELLE_CHARACTER_ID, MEMBER_ID]) getPartyMember(party, characterId).healthShare = 0.5;
-    const healParty = { chance: () => 0.5, defenseShare: 0.2128, flatHealth: 102.7 };
     const isHealed = healKitParty(
       createKitTestContext(noelle, {
         characterIdCombatantMap: new Map([
@@ -59,10 +57,10 @@ describe(healKitParty, () => {
       }),
       noelle,
       noelle,
-      { ...NOELLE_HIT, healParty },
+      { ...NOELLE_HIT, healParty: HEAL_PARTY },
     );
 
-    const healedHp = healParty.flatHealth + healParty.defenseShare * noelle.attributes.defense;
+    const healedHp = HEAL_PARTY.flatHealth + HEAL_PARTY.defenseShare * noelle.attributes.defense;
 
     expect(isHealed).toBe(true);
     expect(getPartyMember(party, NOELLE_CHARACTER_ID).healthShare).toBeCloseTo(
@@ -77,7 +75,7 @@ describe(healKitParty, () => {
 
     const noelle = createCombatant(NOELLE_CHARACTER_ID, 10_000);
     const party = createParty([NOELLE_CHARACTER_ID]);
-    const hit = { ...NOELLE_HIT, healParty: { chance: () => 0.5, defenseShare: 0.2128, flatHealth: 102.7 } };
+    const hit = { ...NOELLE_HIT, healParty: HEAL_PARTY };
     const createContext = (effects: KitEffect[], random = () => 0) =>
       createKitTestContext(noelle, { kitEffectState: { effects }, party, random });
 

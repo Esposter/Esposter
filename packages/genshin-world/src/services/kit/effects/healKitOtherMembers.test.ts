@@ -4,6 +4,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { SIGEWINNE_CHARACTER_ID } from "#src/services/kit/characters/sigewinneKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { healKitOtherMembers } from "#src/services/kit/effects/healKitOtherMembers";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -13,15 +14,11 @@ import { describe, expect, test } from "vitest";
 
 const SIGEWINNE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, SIGEWINNE_CHARACTER_ID);
 
-const createCombatant = (characterId: number): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: SIGEWINNE_KIT,
-  level: 90,
-});
+const createCombatant = (characterId: number): Combatant =>
+  createKitCombatant(characterId, SIGEWINNE_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+  });
 
 describe(healKitOtherMembers, () => {
   const MEMBER_ID = 10_000_032;

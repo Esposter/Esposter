@@ -13,6 +13,7 @@ import { createKitTestContext } from "#src/services/kit/createKitTestContext.tes
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { strikeEnemy } from "#src/services/kit/strikeEnemy";
+import { ENDURING_ROCK_DAMAGE_BONUS } from "#src/services/party/constants";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { describe, expect, test } from "vitest";
@@ -24,18 +25,22 @@ describe(getBuffedCombatant, () => {
   const CHARACTER_ID = 1;
   const OTHER_CHARACTER_ID = 2;
   const party = createParty([CHARACTER_ID]);
+  // The level 90 Diluc on the field each test's combatant starts from, with the attributes and kit it sets
+  const BASE_COMBATANT = {
+    ascension: 0,
+    characterId: CHARACTER_ID,
+    constellationCount: 0,
+    elementalResonances: [],
+    kit: DILUC_KIT,
+    level: 90,
+  };
 
   test("adds a flat ATK buff to the attack and a damage bonus to its attribute, and ignores another character's buff", () => {
     expect.hasAssertions();
 
     const combatant = {
-      ascension: 0,
+      ...BASE_COMBATANT,
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 100 }]),
-      characterId: CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
-      kit: DILUC_KIT,
-      level: 90,
     };
     const effects: KitEffect[] = [
       { amount: 30, attribute: Attribute.Attack, characterId: CHARACTER_ID, kind: "buff", secondsRemaining: 1 },
@@ -46,7 +51,13 @@ describe(getBuffedCombatant, () => {
         kind: "buff",
         secondsRemaining: 1,
       },
-      { amount: 0.5, attribute: Attribute.PyroDamageBonus, characterId: 2, kind: "buff", secondsRemaining: 1 },
+      {
+        amount: 0.5,
+        attribute: Attribute.PyroDamageBonus,
+        characterId: OTHER_CHARACTER_ID,
+        kind: "buff",
+        secondsRemaining: 1,
+      },
     ];
     const buffed = getBuffedCombatant(combatant, effects, party, new Map());
 
@@ -59,16 +70,11 @@ describe(getBuffedCombatant, () => {
     expect.hasAssertions();
 
     const combatant = {
-      ascension: 0,
+      ...BASE_COMBATANT,
       attributes: computeCharacterAttributes([
         { attribute: Attribute.BaseAttack, value: 100 },
         { attribute: Attribute.BaseDefense, value: 200 },
       ]),
-      characterId: CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
-      kit: DILUC_KIT,
-      level: 90,
     };
     const effects: KitEffect[] = [
       { amount: 0.5, attribute: Attribute.AttackPercent, characterId: CHARACTER_ID, kind: "buff", secondsRemaining: 1 },
@@ -90,13 +96,8 @@ describe(getBuffedCombatant, () => {
     expect.hasAssertions();
 
     const combatant: Combatant = {
-      ascension: 0,
+      ...BASE_COMBATANT,
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 1000 }]),
-      characterId: CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
-      kit: DILUC_KIT,
-      level: 90,
     };
     const flatBuffed = getBuffedCombatant(
       combatant,
@@ -130,15 +131,11 @@ describe(getBuffedCombatant, () => {
 
     const ENDURING_ROCK_HEALTH = 1e9;
     const combatant: Combatant = {
-      ascension: 0,
+      ...BASE_COMBATANT,
       attributes: computeCharacterAttributes([{ attribute: Attribute.Attack, value: 100 }]),
-      characterId: CHARACTER_ID,
-      constellationCount: 0,
       elementalResonances: [Element.Geo],
-      kit: DILUC_KIT,
-      level: 90,
     };
-    const shield: KitEffect = { characterId: 2, health: 100, kind: "shield", secondsRemaining: 12 };
+    const shield: KitEffect = { characterId: OTHER_CHARACTER_ID, health: 100, kind: "shield", secondsRemaining: 12 };
     const damageOf = (buffed: Combatant): number => {
       const enemy = {
         ...createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
@@ -152,8 +149,10 @@ describe(getBuffedCombatant, () => {
 
     const shielded = getBuffedCombatant(combatant, [shield], party, new Map());
 
-    expect(shielded.attributes.attributeTotalMap[Attribute.GeoDamageBonus]).toBeCloseTo(0.15);
-    expect(damageOf(shielded) / damageOf(getBuffedCombatant(combatant, [], party, new Map()))).toBeCloseTo(1.15);
+    expect(shielded.attributes.attributeTotalMap[Attribute.GeoDamageBonus]).toBeCloseTo(ENDURING_ROCK_DAMAGE_BONUS);
+    expect(damageOf(shielded) / damageOf(getBuffedCombatant(combatant, [], party, new Map()))).toBeCloseTo(
+      1 + ENDURING_ROCK_DAMAGE_BONUS,
+    );
   });
 
   test("hands a passive its character's HP as a share of its Max HP in the party", () => {
@@ -162,16 +161,12 @@ describe(getBuffedCombatant, () => {
     const healthParty = createParty([CHARACTER_ID]);
     getPartyMember(healthParty, CHARACTER_ID).healthShare = 0.5;
     const combatant: Combatant = {
-      ascension: 0,
+      ...BASE_COMBATANT,
       attributes: computeCharacterAttributes([]),
-      characterId: CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
       kit: {
         ...DILUC_KIT,
         getPassiveBonuses: (_combatant, healthShare) => [{ amount: healthShare, attribute: Attribute.CriticalRate }],
       },
-      level: 90,
     };
 
     expect(
@@ -183,18 +178,14 @@ describe(getBuffedCombatant, () => {
     expect.hasAssertions();
 
     const combatant: Combatant = {
-      ascension: 0,
+      ...BASE_COMBATANT,
       attributes: computeCharacterAttributes([]),
-      characterId: CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
       kit: {
         ...DILUC_KIT,
         getPassiveBonuses: (_combatant, _healthShare, deployedCombatants) => [
           { amount: 0.1 * deployedCombatants.length, attribute: Attribute.CriticalRate },
         ],
       },
-      level: 90,
     };
     const otherCombatant: Combatant = { ...combatant, characterId: OTHER_CHARACTER_ID };
     const characterIdCombatantMap = new Map([
@@ -212,16 +203,12 @@ describe(getBuffedCombatant, () => {
     expect.hasAssertions();
 
     const combatant: Combatant = {
-      ascension: 0,
+      ...BASE_COMBATANT,
       attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 1000 }]),
-      characterId: CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
       kit: {
         ...DILUC_KIT,
         getConversionBonuses: (buffed) => [{ amount: 0.1 * buffed.attributes.maxHealth, attribute: Attribute.Attack }],
       },
-      level: 90,
     };
 
     const buffed = getBuffedCombatant(
@@ -238,14 +225,11 @@ describe(getBuffedCombatant, () => {
     expect.hasAssertions();
 
     const combatant: Combatant = {
-      ascension: 0,
+      ...BASE_COMBATANT,
       attributes: computeCharacterAttributes([
         { attribute: Attribute.BaseAttack, value: 100 },
         { attribute: Attribute.BaseHealth, value: 1000 },
       ]),
-      characterId: CHARACTER_ID,
-      constellationCount: 0,
-      elementalResonances: [],
       kit: {
         ...DILUC_KIT,
         getConversionBonuses: (buffed) => [
@@ -253,7 +237,6 @@ describe(getBuffedCombatant, () => {
           { amount: 0.001 * buffed.attributes.attack, attribute: Attribute.CriticalRate },
         ],
       },
-      level: 90,
     };
 
     const buffed = getBuffedCombatant(

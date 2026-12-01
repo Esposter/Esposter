@@ -4,6 +4,7 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitHit } from "#src/models/kit/KitHit";
 
 import { changeKitTeamHealth } from "#src/services/kit/effects/changeKitTeamHealth";
+import { checkIsKitShieldLive } from "#src/services/kit/effects/checkIsKitShieldLive";
 
 // Rolls a hit's party heal, if the hit has one and its striker's character holds a shield it cast, never a Crystallize
 // Shield, or the heal is unshielded, and on a pass heals each member of the deployed team by the flat HP plus the
@@ -24,10 +25,7 @@ export const healKitParty = (
   } = context;
   const isShielded = effects.some(
     (effect) =>
-      effect.kind === "shield" &&
-      !effect.isCrystallize &&
-      effect.characterId === pricedCombatant.characterId &&
-      effect.secondsRemaining > 0,
+      checkIsKitShieldLive(effect) && !effect.isCrystallize && effect.characterId === pricedCombatant.characterId,
   );
   if ((!healParty.isUnshielded && !isShielded) || random() >= healParty.chance(pricedCombatant, effects)) return false;
   const healedHp =

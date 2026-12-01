@@ -14,20 +14,21 @@ const NOELLE_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, NOELLE_CHARA
 const XIAO_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, XIAO_CHARACTER_ID);
 
 describe(infuseKitHit, () => {
+  // The Pyro infusion the first two tests give a hit
+  const PYRO_INFUSION = {
+    characterId: DILUC_CHARACTER_ID,
+    element: Element.Pyro,
+    kind: "infusion",
+    secondsRemaining: 1,
+  } as const;
+
   test("infuses a normal attack and a collision at their gauges, and leaves a skill's hit as it was", () => {
     expect.hasAssertions();
 
     const normalHit = takeOne(takeOne(DILUC_KIT.normalAttacks).hits);
     const skillHit = takeOne(DILUC_KIT.elementalSkill.hits);
     const collisionHit = DILUC_KIT.plungeCollision;
-    const infusion = {
-      characterId: DILUC_CHARACTER_ID,
-      element: Element.Pyro,
-      kind: "infusion",
-      secondsRemaining: 1,
-    } as const;
-
-    expect([normalHit, skillHit, collisionHit].map((hit) => infuseKitHit(hit, infusion))).toStrictEqual([
+    expect([normalHit, skillHit, collisionHit].map((hit) => infuseKitHit(hit, PYRO_INFUSION))).toStrictEqual([
       { ...normalHit, element: Element.Pyro, gauge: 1 },
       skillHit,
       { ...collisionHit, element: Element.Pyro, gauge: 0 },
@@ -39,14 +40,11 @@ describe(infuseKitHit, () => {
 
     const collisionHit = { ...DILUC_KIT.plungeCollision, gauge: undefined, infusedGauge: 0 };
 
-    expect(
-      infuseKitHit(collisionHit, {
-        characterId: DILUC_CHARACTER_ID,
-        element: Element.Pyro,
-        kind: "infusion",
-        secondsRemaining: 1,
-      }),
-    ).toStrictEqual({ ...collisionHit, element: Element.Pyro, gauge: 0 });
+    expect(infuseKitHit(collisionHit, PYRO_INFUSION)).toStrictEqual({
+      ...collisionHit,
+      element: Element.Pyro,
+      gauge: 0,
+    });
   });
 
   test("an infusion that converts its attacks gives a normal attack its converted poise", () => {

@@ -4,8 +4,8 @@ import type { KitHealthChangedEvent } from "#src/models/kit/KitHealthChangedEven
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { openKitCounterWindow } from "#src/services/kit/effects/openKitCounterWindow";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -25,6 +25,7 @@ const createStrike = (healthShare: number, sourceCharacterId?: number): KitHealt
 
 describe(openKitCounterWindow, () => {
   const WINDOW_ID = "test-window";
+  const OTHER_CHARACTER_ID = 2;
   const WINDOW_SECONDS = 2;
   const WINDOW = {
     characterId: TRAVELER_CHARACTER_ID,
@@ -32,15 +33,7 @@ describe(openKitCounterWindow, () => {
     kind: "status",
     secondsRemaining: WINDOW_SECONDS,
   };
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 1,
-  };
+  const combatant: Combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
 
   // The window the event opens, as the context's effects hold it after the call
   const openWindow = (event: KitEvent, isSkillHeld = true, characterId = TRAVELER_CHARACTER_ID) => {
@@ -48,7 +41,7 @@ describe(openKitCounterWindow, () => {
     openKitCounterWindow(context, event, characterId, { id: WINDOW_ID, seconds: WINDOW_SECONDS });
     return context.kitEffectState.effects;
   };
-  const strikeOnOther: KitEvent = { ...createStrike(-0.1), characterId: 2 };
+  const strikeOnOther: KitEvent = { ...createStrike(-0.1), characterId: OTHER_CHARACTER_ID };
 
   test("a strike on the character holding its skill opens a window for its seconds", () => {
     expect.hasAssertions();
@@ -61,7 +54,7 @@ describe(openKitCounterWindow, () => {
 
     const shieldAbsorbed: KitEvent = {
       amount: 50,
-      characterId: 2,
+      characterId: OTHER_CHARACTER_ID,
       health: 0,
       kind: KitEventKind.ShieldAbsorbed,
       struckCharacterId: TRAVELER_CHARACTER_ID,
@@ -73,12 +66,15 @@ describe(openKitCounterWindow, () => {
   test("a strike opens nothing unless the character struck is the one on the field, holding its skill", () => {
     expect.hasAssertions();
 
-    expect([openWindow(createStrike(-0.1), false), openWindow(strikeOnOther, true, 2)]).toStrictEqual([[], []]);
+    expect([openWindow(createStrike(-0.1), false), openWindow(strikeOnOther, true, OTHER_CHARACTER_ID)]).toStrictEqual([
+      [],
+      [],
+    ]);
   });
 
   test("a heal, or an HP loss a kit's source names, opens nothing", () => {
     expect.hasAssertions();
 
-    expect([openWindow(createStrike(0.1)), openWindow(createStrike(-0.1, 2))]).toStrictEqual([[], []]);
+    expect([openWindow(createStrike(0.1)), openWindow(createStrike(-0.1, OTHER_CHARACTER_ID))]).toStrictEqual([[], []]);
   });
 });

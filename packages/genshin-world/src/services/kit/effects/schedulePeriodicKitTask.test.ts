@@ -1,9 +1,10 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { schedulePeriodicKitTask } from "#src/services/kit/effects/schedulePeriodicKitTask";
 import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
@@ -13,17 +14,7 @@ import { describe, expect, test } from "vitest";
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
 describe(schedulePeriodicKitTask, () => {
-  const FRAME_SECONDS = 1 / 60;
-
-  const COMBATANT: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 90,
-  };
+  const COMBATANT: Combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: 90 });
 
   // The frames, counted from the cast, on which the task ticks, with the body set where a test puts it
   const runTickFrames = (
@@ -48,7 +39,7 @@ describe(schedulePeriodicKitTask, () => {
     );
     for (let stepIndex = 0; stepIndex < framesToRun; stepIndex++) {
       frame++;
-      stepKitEffects(FRAME_SECONDS, context);
+      stepKitEffects(FIXED_STEP_SECONDS, context);
     }
     return tickFrames;
   };
