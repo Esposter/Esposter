@@ -81,7 +81,7 @@
 - `scripts/src/workspace/templates`
 - `scripts/src/workspace` — the rest
 - `scripts/src/outdatedDependencies`
-- `scripts/src/oxlint` — `comments.test.ts`, `comments.ts`, `errorAlert.test.ts`, `errorAlert.ts`, `errorHandling.test.ts`, `errorHandling.ts`, `immutability.test.ts`, `immutability.ts`, `literalUnion.test.ts`, `literalUnion.ts`, `naming.test.ts`, `naming.ts`, `passThroughHelper.test.ts`, `passThroughHelper.ts`, `pinia.test.ts`, `pinia.ts`, `piniaStore.test.ts`, `piniaStore.ts`, `propsInterface.test.ts`, `propsInterface.ts`, `routing.test.ts`
+- `scripts/src/oxlint` — `annotations.test.ts`, `annotations.ts`, `comments.test.ts`, `comments.ts`, `errorAlert.test.ts`, `errorAlert.ts`, `errorHandling.test.ts`, `errorHandling.ts`, `immutability.test.ts`, `immutability.ts`, `literalUnion.test.ts`, `literalUnion.ts`, `naming.test.ts`, `naming.ts`, `passThroughHelper.test.ts`, `passThroughHelper.ts`, `pinia.test.ts`, `pinia.ts`, `piniaStore.test.ts`, `piniaStore.ts`, `propsInterface.test.ts`, `propsInterface.ts`, `routing.test.ts`
 - `scripts/src/oxlint` — `routing.ts`, `selectorBan.test.ts`, `selectorBan.ts`, `sequentialLoops.test.ts`, `sequentialLoops.ts`, `setupScope.test.ts`, `setupScope.ts`, `sorting.test.ts`, `sorting.ts`, `templateRef.test.ts`, `templateRef.ts`, `testValues.test.ts`, `testValues.ts`, `testing.test.ts`, `testing.ts`, `trpcProcedure.test.ts`, `trpcProcedure.ts`, `valueSetMap.test.ts`, `valueSetMap.ts`
 - `scripts/src/updateNode`
 - `.claude`, `.gitattributes`, `.gitignore`, `.node-version`, `AGENTS.md`, `CHANGELOG.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LICENSE`, `README.md`, `SCORE.md`, `SECURITY.md`, `bundle-sizes.md`, `dependency-graph.svg`, `knip.config.ts`, `lerna.json`, `oxfmt.config.ts`, `oxlint.config.ts`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `renovate.json`, `skills-lock.json`, `tsconfig.json`, `vite.config.ts`, `vitest.config.ts`
@@ -217,6 +217,7 @@
 - `scripts/src/derived`
 - `scripts/src/models/derived`
 - `scripts/src/services/derived`
+- `scripts/src/services/oxlint/annotations`
 - `scripts/src/services/oxlint/pinia`
 - `scripts/src/services/oxlint/selectorBan` — the rest
 - `scripts/src/services/oxlint/selectorBan/syntaxes` — `restrictedComponentApiSyntaxes.test.ts`, `restrictedComponentApiSyntaxes.ts`, `restrictedConstantSyntaxes.test.ts`, `restrictedConstantSyntaxes.ts`, `restrictedDateSyntaxes.test.ts`, `restrictedDateSyntaxes.ts`, `restrictedDeleteSyntaxes.test.ts`, `restrictedDeleteSyntaxes.ts`, `restrictedFocusSyntaxes.test.ts`, `restrictedFocusSyntaxes.ts`, `restrictedImageSyntaxes.test.ts`, `restrictedImageSyntaxes.ts`, `restrictedImportSyntaxes.test.ts`, `restrictedImportSyntaxes.ts`, `restrictedModuleSyntaxes.test.ts`, `restrictedModuleSyntaxes.ts`, `restrictedOverlaySyntaxes.test.ts`, `restrictedOverlaySyntaxes.ts`, `restrictedOverloadSyntaxes.test.ts`, `restrictedOverloadSyntaxes.ts`
