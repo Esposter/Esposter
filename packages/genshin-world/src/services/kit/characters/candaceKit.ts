@@ -14,6 +14,13 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsMeleeWeapon } from "#src/services/kit/checkIsMeleeWeapon";
 import { checkIsStrikeOn } from "#src/services/kit/checkIsStrikeOn";
+import {
+  ASCENSION_1,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -32,24 +39,12 @@ import { takeOne } from "@esposter/shared";
 const INFUSION_SECONDS = 1;
 const PRAYER_FIELD_ID = "candace-prayer";
 const WAVES_STATUS_ID = "candace-waves";
-// Measured: gcsim (MIT) candace/cons.go, Constellation 1 lengthens the Prayer to 12 seconds, three past the table's
-// Nine, and Constellation 6 sets a wave off on each elemental normal attack a party member lands, once every
-// 2.3 seconds. The table gives both, and the 2.3 seconds read the same from its constellation row
-// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/candace
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_PRAYER_EXTRA_SECONDS = 3;
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_COOLDOWN_SECONDS = 2.3;
 const CONSTELLATION_6_STATUS_ID = "candace-constellation-6";
-// Constellation 2 raises her Max HP by 20% for 15 seconds from each Sacred Rite: Heron's Sanctum hit on an enemy, each
-// Hit restarting it. Constellation 4 sets the charged hold's cooldown to the tap's. Measured: gcsim v2.47.2 (MIT)
-// "candace/cons.go" and skill.go, the HPP mod of 0.2 for 15 seconds, and the hold's cooldown taken from skillCD[0] at
-// Constellation 4 https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/candace
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_MAX_HEALTH_SHARE = 0.2;
 const CONSTELLATION_2_SECONDS = 15;
 const CONSTELLATION_2_SOURCE = "candace-constellation-2";
-const CONSTELLATION_4 = 4;
 // Whether the Prayer of the Crimson Crown field stands on a character, the field the burst sets going
 const findPrayerField = (effects: readonly KitEffect[], characterId: number): KitField | undefined =>
   effects.find(
@@ -68,7 +63,6 @@ const infuse = (kitEffectState: KitEffectState, { characterId, weaponType }: Com
 };
 
 export const CANDACE_CHARACTER_ID = 10_000_072;
-const ASCENSION_1 = 1;
 // Candace's behaviour: Sacred Rite: Heron's Sanctum's tap and charged hold each cast her shield until their hit lands,
 // And Sacred Rite: Wagtail's Tide sets its Prayer of the Crimson Crown going at its hitmark, infusing the character on
 // The field, and on each swap while it holds infuses the one coming on and sets a wave off round the body.
@@ -109,6 +103,11 @@ export const createCandaceKitBehaviour = ({
   // Heron's Sanctum's hit on an enemy gives its caster Constellation 2's Max HP, which each hit restarts
   const heronsSanctumHit: KitHitBehaviour = {
     onStrike: ({ kitEffectState }, { combatant }) => {
+      // Constellation 2 raises her Max HP by 20% for 15 seconds from each Sacred Rite: Heron's Sanctum hit on an enemy,
+      // Each hit restarting it. Constellation 4 sets the charged hold's cooldown to the tap's. Measured:
+      // Gcsim v2.47.2 (MIT) "candace/cons.go" and skill.go, the HPP mod of 0.2 for 15 seconds, and the hold's cooldown
+      // Taken from skillCD[0] at Constellation 4
+      // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/candace
       if (combatant.constellationCount < CONSTELLATION_2) return;
       buffKitMember(kitEffectState, combatant.characterId, {
         amount: CONSTELLATION_2_MAX_HEALTH_SHARE,
@@ -124,6 +123,10 @@ export const createCandaceKitBehaviour = ({
     burst: {
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
         const { characterId, constellationCount } = combatant;
+        // Measured: gcsim (MIT) candace/cons.go, Constellation 1 lengthens the Prayer to 12 seconds, three past the
+        // Table's nine, and Constellation 6 sets a wave off on each elemental normal attack a party member lands, once
+        // Every 2.3 seconds. The table gives both, and the 2.3 seconds read the same from its constellation row
+        // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/candace
         const prayerSeconds =
           burstHitmarkSeconds +
           burstSeconds +

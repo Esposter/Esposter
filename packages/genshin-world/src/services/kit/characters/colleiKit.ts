@@ -3,7 +3,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { UNBOUNDED_FIELD_RADIUS } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_4, UNBOUNDED_FIELD_RADIUS } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -11,11 +11,6 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { takeOne } from "@esposter/shared";
 
 export const COLLEI_CHARACTER_ID = 10_000_067;
-// Constellation 4, Gift of the Woods: Trump-Card Kitty raises the Elemental Mastery of each other deployed member by 60
-// For 12 seconds, as the wiki's constellation page gives it
-const CONSTELLATION_4 = 4;
-// Constellation 1: off the field, Collei gains 20% Energy Recharge, as gcsim (MIT) collei/cons.go's c1 gives it
-const CONSTELLATION_1 = 1;
 const OFF_FIELD_ENERGY_RECHARGE = 0.2;
 const TRUMP_CARD_KITTY_ELEMENTAL_MASTERY = 60;
 const TRUMP_CARD_KITTY_BUFF_SECONDS = 12;
@@ -33,6 +28,8 @@ export const createColleiKitBehaviour = ({ kit, readHit, readSeconds }: KitRecor
   return {
     burst: {
       onStart: ({ activeCombatant: combatant, body: { facing, height, position }, kitEffectState, party }) => {
+        // Constellation 4, Gift of the Woods: Trump-Card Kitty raises the Elemental Mastery of each other deployed
+        // Member by 60 for 12 seconds, as the wiki's constellation page gives it
         if (combatant.constellationCount >= CONSTELLATION_4)
           for (const characterId of getDeployedCharacterIds(party))
             if (characterId !== combatant.characterId)
@@ -59,6 +56,7 @@ export const createColleiKitBehaviour = ({ kit, readHit, readSeconds }: KitRecor
     // Constellation 1's Energy Recharge reads whether Collei is on the field from the deployed team's flags
     getPassiveBonuses: (combatant, _healthShare, deployedCombatants) => {
       const self = deployedCombatants.find(({ characterId }) => characterId === combatant.characterId);
+      // Constellation 1: off the field, Collei gains 20% Energy Recharge, as gcsim (MIT) collei/cons.go's c1 gives it
       return combatant.constellationCount >= CONSTELLATION_1 && self !== undefined && !self.isOnField
         ? [{ amount: OFF_FIELD_ENERGY_RECHARGE, attribute: Attribute.EnergyRecharge }]
         : [];

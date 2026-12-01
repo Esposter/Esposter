@@ -1,10 +1,10 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 
 import {
-  CONSTELLATION_6,
   CONSTELLATION_6_ARMED_STATUS_ID,
   CONSTELLATION_6_ATTACK_STATUS_ID,
 } from "#src/services/kit/characters/diluc/constants";
+import { CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";

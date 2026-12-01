@@ -11,7 +11,13 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import {
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  SUMMON_LINGER_SECONDS,
+} from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -29,10 +35,6 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { takeOne } from "@esposter/shared";
 
 export const CHARLOTTE_CHARACTER_ID = 10_000_088;
-// Ascension 4's bonus per other member, Healing Bonus for each from Fontaine and Cryo DMG Bonus for each from outside
-// It, as gcsim (MIT) charlotte/asc.go gives it. The region a member is from is the catalogue region its association
-// Names
-const ASCENSION_4 = 4;
 const ASCENSION_4_BONUS_PER_MEMBER = 0.05;
 const FONTAINE_REGION_ID = "fontaine";
 // Spiritbreath Thorn's cooldown starts when it strikes, as gcsim (MIT) charlotte/charge.go gives it
@@ -44,22 +46,14 @@ const THORN_COOLDOWN_STATUS_ID = "charlotte-thorn-cooldown";
 const SNAPPY_MARK_STATUS_ID = "charlotte-snappy-silhouette";
 const SNAPPY_MARK_INTERVAL_SECONDS = 1.5;
 const SNAPPY_MARK_CAP = 5;
-// Constellations 1, 2 and 4, as gcsim (MIT) charlotte/cons.go gives them. Constellation 1 heals a member one of her
-// Heals lands on, at once and every two seconds for six, for 80% of her ATK. Constellation 2 raises her ATK by 10% for
-// Each of the press's first three hits on an enemy, for 12 seconds. Constellation 4 raises her burst's hits on an enemy
-// The press marked by 10% DMG, five times in 20 seconds from the first, and gives her 2 energy for each
-// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/charlotte
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_STATUS_ID = "charlotte-constellation-1";
 const CONSTELLATION_1_HEAL_ATTACK_SHARE = 0.8;
 const CONSTELLATION_1_SECONDS = 6;
 const CONSTELLATION_1_INTERVAL_SECONDS = 2;
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_ATTACK_SHARE_PER_HIT = 0.1;
 const CONSTELLATION_2_MAX_HITS = 3;
 const CONSTELLATION_2_SECONDS = 12;
 const CONSTELLATION_2_SOURCE = "charlotte-constellation-2";
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_DAMAGE_BONUS = 0.1;
 const CONSTELLATION_4_MAX_HITS = 5;
 const CONSTELLATION_4_SECONDS = 20;
@@ -193,6 +187,9 @@ export const createCharlotteKitBehaviour = ({
       },
     },
     getPassiveBonuses: (combatant, _healthShare, deployedCombatants) => {
+      // Ascension 4's bonus per other member, Healing Bonus for each from Fontaine and Cryo DMG Bonus for each from
+      // Outside it, as gcsim (MIT) charlotte/asc.go gives it. The region a member is from is the catalogue region its
+      // Association names
       if (combatant.ascension < ASCENSION_4) return [];
       const otherMembers = deployedCombatants.filter(({ characterId }) => characterId !== combatant.characterId);
       const fontaineCount = otherMembers.filter(({ regionId }) => regionId === FONTAINE_REGION_ID).length;
@@ -216,6 +213,12 @@ export const createCharlotteKitBehaviour = ({
     onKitEvent: (event, context, combatant) => {
       const { kitEffectState } = context;
       if (event.kind === KitEventKind.HealthChanged) {
+        // Constellations 1, 2 and 4, as gcsim (MIT) charlotte/cons.go gives them. Constellation 1 heals a member one of
+        // Her heals lands on, at once and every two seconds for six, for 80% of her ATK. Constellation 2 raises her ATK
+        // By 10% for each of the press's first three hits on an enemy, for 12 seconds. Constellation 4 raises her
+        // Burst's hits on an enemy the press marked by 10% DMG, five times in 20 seconds from the first, and gives her
+        // 2 energy for each
+        // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/charlotte
         if (combatant.constellationCount < CONSTELLATION_1 || event.sourceCharacterId !== combatant.characterId) return;
         const healedCharacterId = event.characterId;
         if (!startKitCooldown(kitEffectState, healedCharacterId, CONSTELLATION_1_STATUS_ID, CONSTELLATION_1_SECONDS))

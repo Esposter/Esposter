@@ -3,6 +3,7 @@ import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import { Attribute } from "#src/models/character/Attribute";
 import { checkIsConstellation6Strike } from "#src/services/kit/characters/arlecchino/checkIsConstellation6Strike";
 import { CONSTELLATION_6_STATUS_ID } from "#src/services/kit/characters/arlecchino/constants";
+import { CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
@@ -17,11 +18,6 @@ const PYRO_DAMAGE_BONUS = 0.4;
 // Queues ResetActionCooldown(action.ActionSkill) at that frame
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/arlecchino/burst.go
 const BURST_SKILL_RESET_FRAMES = 107;
-// Constellation 6, From This Day On, We Shall Delight in New Life Together: for 20 seconds after All Is Ash, her Normal
-// Attacks and Balemoon Rising gain 10% CRIT Rate and 70% CRIT DMG, once every 15 seconds, as the dump's paramList
-// Values 0.1, 0.7, 20 and 15 give and gcsim v2.47.2 (MIT) arlecchino/cons.go's c6skill does
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/arlecchino/cons.go
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_CRITICAL_RATE = 0.1;
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.7;
 const CONSTELLATION_6_SECONDS = 20;
@@ -53,6 +49,10 @@ export const createArlecchinoKitBehaviour = (): KitBehaviour => ({
     checkIsConstellation6Strike(strike, effects) ? CONSTELLATION_6_CRITICAL_RATE : 0,
   skill: {
     onStart: ({ activeCombatant: combatant, kitEffectState }) => {
+      // Constellation 6, From This Day On, We Shall Delight in New Life Together: for 20 seconds after All Is Ash, her
+      // Normal attacks and Balemoon Rising gain 10% CRIT Rate and 70% CRIT DMG, once every 15 seconds, as
+      // The dump's paramList values 0.1, 0.7, 20 and 15 give and gcsim v2.47.2 (MIT) arlecchino/cons.go's c6skill does
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/arlecchino/cons.go
       if (
         combatant.constellationCount >= CONSTELLATION_6 &&
         startKitCooldown(

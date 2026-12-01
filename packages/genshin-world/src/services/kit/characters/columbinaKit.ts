@@ -18,6 +18,13 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsLunarReactionType } from "#src/services/combat/checkIsLunarReactionType";
 import { getBenedictionBaseDamageBonus } from "#src/services/kit/characters/columbinaBenediction";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitHold } from "#src/services/kit/effects/addKitHold";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -47,10 +54,6 @@ const COLUMBINA_SKILL_FIELD_ID = "columbina-gravity-interference";
 // The reach from the field's centre that the DoT's tick takes at Ascendant Gleam, as gcsim gives it, where the record's
 // Own reach of four stands below it
 const ASCENDANT_GLEAM_SKILL_DOT_RADIUS = 6;
-// Measured: gcsim (MIT) columbina/asc.go, Ascension 1's CRIT Rate of 5% for each Lunacy stack, up to three, which each
-// Gravity Ripple gains (skill.go) and which restarts every stack's 10 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/columbina/asc.go
-const ASCENSION_1 = 1;
 const LUNACY_ID = "columbina-lunacy";
 const LUNACY_CRIT_RATE_PER_STACK = 0.05;
 const LUNACY_MAX_STACKS = 3;
@@ -58,13 +61,11 @@ const LUNACY_SECONDS = 10;
 const GRAVITY_MAX = 60;
 const GRAVITY_PER_SECOND = 10;
 const GRAVITY_SECONDS = 2;
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_ENERGY = 6;
 const CONSTELLATION_1_ICD_ID = "columbina-c1-icd";
 const CONSTELLATION_1_ICD_SECONDS = 15;
 const CONSTELLATION_1_SHIELD_HEALTH_SHARE = 0.12;
 const CONSTELLATION_1_SHIELD_SECONDS = 8;
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_GRAVITY_RATE = 0.34;
 const CONSTELLATION_2_HEALTH_SHARE = 0.4;
 export const CONSTELLATION_2_HEALTH_SOURCE = "columbina-c2-health";
@@ -108,10 +109,6 @@ const ELEMENT_REACTION_TYPES: [Element, LunarReactionType][] = [
 // Buffs
 const BURST_WINDOW_ID = "columbina-burst-window";
 const BURST_WINDOW_SECONDS = 1.2;
-// Measured: gcsim (MIT) columbina/asc.go, Ascension 4's Moonridge Dew: a Lunar-Bloom in her burst's window gives one,
-// At most three each eighteen seconds from the first, three frames apart (lines 120-145)
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/columbina/asc.go
-const ASCENSION_4 = 4;
 const MOONRIDGE_DEW_ICD_ID = "columbina-moonridge-dew-icd";
 const MOONRIDGE_DEW_ICD_SECONDS = toKitSeconds(3);
 const MOONRIDGE_DEW_WINDOW_ID = "columbina-moonridge-dew-window";
@@ -149,7 +146,6 @@ const gainMoonridgeDew = (context: KitContext): void => {
   // Like gcsim, the window counts the gain even while the party holds its most Moonridge Dew
   party.moonridgeDew = Math.min(party.moonridgeDew + 1, MOONRIDGE_DEW_MAXIMUM_COUNT);
 };
-const CONSTELLATION_6 = 6;
 // Constellation 6's CRIT DMG for each buff a Lunar reaction gives every party member, on the elements the buff covers
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.8;
 const CONSTELLATION_6_SECONDS = 8;
@@ -283,6 +279,9 @@ const fireGravityRipple = (
 ): void => {
   const reactionType = pickGravityReaction(gravity, context);
   if (clearsGravity) for (const gravityReactionType of GRAVITY_REACTION_TYPES) gravity.amounts[gravityReactionType] = 0;
+  // Measured: gcsim (MIT) columbina/asc.go, Ascension 1's CRIT Rate of 5% for each Lunacy stack, up to three, which
+  // Each Gravity Ripple gains (skill.go) and which restarts every stack's 10 seconds
+  // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/columbina/asc.go
   if (combatant.ascension >= ASCENSION_1) gainLunacy(context.kitEffectState, combatant.characterId);
   if (combatant.constellationCount >= CONSTELLATION_1) applyConstellation1(context, combatant, reactionType);
   if (combatant.constellationCount >= CONSTELLATION_2) applyConstellation2(context, combatant, reactionType);
@@ -400,6 +399,9 @@ export const createColumbinaKitBehaviour = ({
     },
     onKitEvent: (event, context, combatant) => {
       if (event.kind !== KitEventKind.ReactionTriggered) return;
+      // Measured: gcsim (MIT) columbina/asc.go, Ascension 4's Moonridge Dew: a Lunar-Bloom in her burst's window
+      // Gives one, at most three each eighteen seconds from the first, three frames apart (lines 120-145)
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/columbina/asc.go
       if (
         combatant.ascension >= ASCENSION_4 &&
         event.reactions.some(({ reactionType }) => reactionType === LunarReactionType.LunarBloom)

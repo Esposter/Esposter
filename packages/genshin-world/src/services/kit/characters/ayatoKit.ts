@@ -8,9 +8,10 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { castMichiyukuHagetsu } from "#src/services/kit/characters/ayato/castMichiyukuHagetsu";
-import { ASCENSION_4, MICHIYUKU_HAGETSU_ID, NAMISEN_STATUS_ID } from "#src/services/kit/characters/ayato/constants";
+import { MICHIYUKU_HAGETSU_ID, NAMISEN_STATUS_ID } from "#src/services/kit/characters/ayato/constants";
 import { countNamisenStacks } from "#src/services/kit/characters/ayato/countNamisenStacks";
 import { getNamisenStacksMax } from "#src/services/kit/characters/ayato/getNamisenStacksMax";
+import { ASCENSION_1, ASCENSION_4, CONSTELLATION_1, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -26,16 +27,9 @@ import { takeOne } from "@esposter/shared";
 const SOUKAI_KANKA_SECONDS = 6;
 // Constellation 6's two extra Shunsuiken strikes each deal 450% of his ATK, as gcsim (MIT) ayato/cons.go gives them
 const CONSTELLATION_6_HIT_MULTIPLIER = 4.5;
-// Ascension 1 sets the Namisen stacks to two as Kyouka is cast and to the most once its water illusion explodes, the
-// Most being four, or five from Constellation 2. Constellation 1 raises his normal attacks by 40% against an enemy at
-// Half its HP or less, and Constellation 6 arms one extra pair of strikes, as gcsim (MIT) ayato/asc.go and cons.go give
-// Them
-const ASCENSION_1 = 1;
 const ASCENSION_1_CAST_STACKS = 2;
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_DAMAGE_BONUS = 0.4;
 const CONSTELLATION_1_HEALTH_SHARE = 0.5;
-const CONSTELLATION_6 = 6;
 // A stack or a mark a kit holds until the swap ends it, as gcsim's Namisen stacks last while he stays on the field
 const HELD_UNTIL_SWAP_SECONDS = Number.POSITIVE_INFINITY;
 const CONSTELLATION_6_STATUS_ID = "ayato-constellation-6";
@@ -47,6 +41,9 @@ export const AYATO_CHARACTER_ID = 10_000_066;
 // The Max HP that Constellation 2 gives at three stacks are not, as the kit has no attack speed to price them, and a
 // Passive reads the combatant alone; the normal attack DMG bonus of Suiyuu is not either, as no kit step reads a normal
 // Attack's DMG Bonus from the team's effects
+// Kamisato Art: Michiyuku Hagetsu, from Ascension 4, gives Ayato 2 Energy each second he is off the field while his
+// Energy is under 40, as gcsim v2.47.2 (MIT) ayato/asc.go gives it
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayato/asc.go
 export const createAyatoKitBehaviour = ({
   kit,
   readHit,
@@ -152,6 +149,10 @@ export const createAyatoKitBehaviour = ({
     skill: {
       onStart: ({ activeCombatant: combatant, kitEffectState }) => {
         const { characterId } = combatant;
+        // Ascension 1 sets the Namisen stacks to two as Kyouka is cast and to the most once its water illusion
+        // Explodes, the most being four, or five from Constellation 2. Constellation 1 raises his normal attacks by 40%
+        // Against an enemy at half its HP or less, and Constellation 6 arms one extra pair of strikes,
+        // As gcsim (MIT) ayato/asc.go and cons.go give them
         if (combatant.ascension >= ASCENSION_1) {
           addKitStatus(kitEffectState, characterId, {
             id: NAMISEN_STATUS_ID,

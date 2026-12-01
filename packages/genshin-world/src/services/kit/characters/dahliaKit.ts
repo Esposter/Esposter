@@ -4,6 +4,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { CONSTELLATION_1, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
@@ -13,13 +14,7 @@ import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 
 export const DAHLIA_CHARACTER_ID = 10_000_115;
-// Constellation 1, Infallible Procession: each Benison stack Dahlia gains returns 2.5 Energy, as the wiki's
-// Constellation page gives it
-const CONSTELLATION_1 = 1;
 const INFALLIBLE_PROCESSION_ENERGY = 2.5;
-// Constellation 4, Collect of the Assembly: the Favonian Favor lasts 3 seconds longer, as the wiki's constellation page
-// Gives it
-const CONSTELLATION_4 = 4;
 const FAVONIAN_FAVOR_EXTENSION_SECONDS = 3;
 // Benison: a stack comes when his active member hits opponents 4 times with normal attacks during Favonian Favor, up to
 // 4 a Favonian Favor, as the wiki's burst page gives it. A counted hit has a 3-frame cooldown before the next one
@@ -50,6 +45,8 @@ export const createDahliaKitBehaviour = ({ readParameter, readSeconds }: KitReco
       // The Favonian Favor starts with it, and its Benison stacks start from none, as gcsim starts them there
       onStart: ({ activeCombatant: combatant, kitEffectState }) => {
         scheduleKitTask(kitEffectState, combatant.characterId, shieldSeconds, (tick) => {
+          // Constellation 4, Collect of the Assembly: the Favonian Favor lasts 3 seconds longer, as the wiki's
+          // Constellation page gives it
           const favonianFavorDuration =
             favonianFavorSeconds +
             (combatant.constellationCount >= CONSTELLATION_4 ? FAVONIAN_FAVOR_EXTENSION_SECONDS : 0);
@@ -110,6 +107,8 @@ export const createDahliaKitBehaviour = ({ readParameter, readSeconds }: KitReco
       if (hits.stacks < BENISON_HITS_PER_STACK) return;
       hits.stacks = 0;
       generated.stacks = (generated.stacks ?? 0) + 1;
+      // Constellation 1, Infallible Procession: each Benison stack Dahlia gains returns 2.5 Energy, as the wiki's
+      // Constellation page gives it
       if (combatant.constellationCount >= CONSTELLATION_1)
         gainPartyMemberEnergy(party, combatant, INFALLIBLE_PROCESSION_ENERGY);
     },

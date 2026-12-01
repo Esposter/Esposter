@@ -7,6 +7,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { addCryoStacks } from "#src/services/kit/characters/aloy/addCryoStacks";
 import { ASCENSION_4_MAX_STACKS } from "#src/services/kit/characters/aloy/constants";
+import { ASCENSION_1, ASCENSION_4 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -23,18 +24,10 @@ export const COIL_RESOURCE_ID = "aloy-coil";
 // The Chillwater Bomblets Freeze Bomb releases, each a hit after its own, as the wiki's Gameplay Notes give them
 const CHILLWATER_BOMBLET_COUNT = 6;
 export const RUSHING_ICE_STATUS_ID = "aloy-rushing-ice";
-// Measured: gcsim v2.47.2 (MIT) aloy/asc.go, Ascension 1: while Rushing Ice holds, Aloy's ATK rises by 16% and each
-// Nearby party member's by 8%, for its seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/aloy/asc.go
-const ASCENSION_1 = 1;
 const ASCENSION_1_ATTACK_SHARE = 0.08;
 const ASCENSION_1_SELF_ATTACK_SHARE = 0.08;
 const ASCENSION_1_SOURCE = "aloy-ascension-1";
 const ASCENSION_1_SELF_SOURCE = "aloy-ascension-1-self";
-// Measured: gcsim v2.47.2 (MIT) aloy/asc.go, Ascension 4: while Rushing Ice holds, Aloy's Cryo DMG Bonus rises by 3.5%
-// Each second, up to 35% at the tenth, as gcsim's stacks do
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/aloy/asc.go
-const ASCENSION_4 = 4;
 
 export const ALOY_CHARACTER_ID = 10_000_062;
 // Aloy's behaviour: each of Freeze Bomb's six Chillwater Bomblets adds a coil stack as it strikes, and four coil stacks
@@ -71,6 +64,9 @@ export const createAloyKitBehaviour = ({ readSeconds }: KitRecordReader): KitBeh
       id: RUSHING_ICE_STATUS_ID,
       secondsRemaining: rushingIceSeconds,
     });
+    // Measured: gcsim v2.47.2 (MIT) aloy/asc.go, Ascension 1: while Rushing Ice holds, Aloy's ATK rises by 16% and each
+    // Nearby party member's by 8%, for its seconds
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/aloy/asc.go
     if (combatant.ascension >= ASCENSION_1) {
       buffKitTeam(kitEffectState, party, {
         amount: ASCENSION_1_ATTACK_SHARE,
@@ -85,6 +81,9 @@ export const createAloyKitBehaviour = ({ readSeconds }: KitRecordReader): KitBeh
         source: ASCENSION_1_SELF_SOURCE,
       });
     }
+    // Measured: gcsim v2.47.2 (MIT) aloy/asc.go, Ascension 4: while Rushing Ice holds, Aloy's Cryo DMG Bonus rises by
+    // 3.5% each second, up to 35% at the tenth, as gcsim's stacks do
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/aloy/asc.go
     if (combatant.ascension < ASCENSION_4) return;
     addCryoStacks(kitEffectState, combatant.characterId, 1, rushingIceSeconds);
     // Each second adds a stack, the buff restarting with it to end with Rushing Ice

@@ -5,7 +5,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
+import { CONSTELLATION_2, NIGHTSOUL_BLESSING_STATUS_ID, NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { checkHasKitField } from "#src/services/kit/effects/checkHasKitField";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
@@ -33,8 +33,6 @@ const OPAL_FIRE_DRAIN_POINTS = 0.8;
 const OPAL_FIRE_DRAIN_FRAMES = 6;
 const FROSTFALL_STORM_FRAMES = 59;
 const OPAL_FIRE_FIELD_ID = "citlali-opal-fire";
-// Constellation 2 gives Citlali 125 Elemental Mastery for good, as gcsim (MIT) citlali/cons.go's c2 gives her own share
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_SELF_ELEMENTAL_MASTERY = 125;
 // Citlali's behaviour: her skill's press enters the Nightsoul Blessing for 20 seconds with its points plus 24, and her
 // Burst gives 24 points. Built: the Opal Fire, and Itzpapa's Frostfall Storm, which strikes every enemy in its circle
@@ -96,6 +94,8 @@ export const createCitlaliKitBehaviour = ({ readHit }: KitRecordReader): KitBeha
         enterOpalFire(context);
       },
     },
+    // Constellation 2 gives Citlali 125 Elemental Mastery for good, as gcsim (MIT) citlali/cons.go's c2 gives
+    // Her own share
     getPassiveBonuses: ({ constellationCount }) =>
       constellationCount >= CONSTELLATION_2
         ? [{ amount: CONSTELLATION_2_SELF_ELEMENTAL_MASTERY, attribute: Attribute.ElementalMastery }]

@@ -2,11 +2,8 @@ import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { AttackTag } from "#src/models/combat/AttackTag";
-import {
-  CONSTELLATION_4,
-  CONSTELLATION_4_DAMAGE_BONUS,
-  CONSTELLATION_4_STATUS_ID,
-} from "#src/services/kit/characters/diluc/constants";
+import { CONSTELLATION_4_DAMAGE_BONUS, CONSTELLATION_4_STATUS_ID } from "#src/services/kit/characters/diluc/constants";
+import { CONSTELLATION_4 } from "#src/services/kit/constants";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 

@@ -7,11 +7,12 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
 import { addSearingEmberStack } from "#src/services/kit/characters/diluc/addSearingEmberStack";
 import { checkIsConstellation6Buffed } from "#src/services/kit/characters/diluc/checkIsConstellation6Buffed";
-import { CONSTELLATION_6, CONSTELLATION_6_BONUS } from "#src/services/kit/characters/diluc/constants";
+import { CONSTELLATION_6_BONUS } from "#src/services/kit/characters/diluc/constants";
 import { createNormalAttackStart } from "#src/services/kit/characters/diluc/createNormalAttackStart";
 import { createSearingOnslaughtPress } from "#src/services/kit/characters/diluc/createSearingOnslaughtPress";
 import { getConstellation4DamageBonus } from "#src/services/kit/characters/diluc/getConstellation4DamageBonus";
 import { checkIsStrikeOn } from "#src/services/kit/checkIsStrikeOn";
+import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -36,18 +37,21 @@ const DAWN_TICK_COUNT = 8;
 const DAWN_EXPLOSION_SECONDS = 1.7;
 
 export const DILUC_CHARACTER_ID = 10_000_016;
-// Constellation 1, Conviction: Diluc's strikes deal 15% more DMG to an enemy whose HP is above half, as the wiki's
-// Constellation page gives it
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_DAMAGE_BONUS = 0.15;
 const CONSTELLATION_1_HEALTH_SHARE = 0.5;
 
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_INTERVAL_SECONDS = 1.5;
 const CONSTELLATION_2_INTERVAL_STATUS_ID = "diluc-constellation-2-interval";
 // Diluc's behaviour: Dawn infuses his attacks with Pyro, lengthened and joined by a Pyro DMG Bonus from Ascension 4,
 // And launches its phoenix at the slash, a summon a metre ahead of him that travels forward, strikes on each of its
 // Ticks and explodes at the end of its path
+// Constellation 4, Flowing Flame: 2s after a Searing Onslaught press, the next press in the combo deals 40% more DMG,
+// For 2s. Wiki: the Flowing Flame constellation's text, as gcsim v2.47.2 (MIT) diluc/cons.go models it
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/diluc/cons.go
+// Constellation 6, Flaming Sword, Nemesis of the Dark: after a Searing Onslaught press, the next two normal attacks
+// Within six seconds deal 30% more DMG and attack 30% faster. Wiki: the constellation's text, as gcsim v2.47.2 (MIT)
+// "diluc/cons.go" models it, its counter reset by each press and its buffs ending after six seconds
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/diluc/cons.go
 export const createDilucKitBehaviour = ({
   kit,
   readArea,
@@ -118,6 +122,8 @@ export const createDilucKitBehaviour = ({
       checkIsConstellation6Buffed(activeCombatant.characterId, kitEffectState.effects)
         ? CONSTELLATION_6_BONUS
         : 0,
+    // Constellation 1, Conviction: Diluc's strikes deal 15% more DMG to an enemy whose HP is above half, as the wiki's
+    // Constellation page gives it
     getStrikeDamageBonus: (strike, enemy, _party, effects) =>
       (strike.combatant.constellationCount >= CONSTELLATION_1 &&
       enemy.health > enemy.maxHealth * CONSTELLATION_1_HEALTH_SHARE

@@ -1,15 +1,6 @@
-// Constellation 4, Flowing Flame: 2s after a Searing Onslaught press, the next press in the combo deals 40% more DMG,
-// For 2s. Wiki: the Flowing Flame constellation's text, as gcsim v2.47.2 (MIT) diluc/cons.go models it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/diluc/cons.go
-export const CONSTELLATION_4 = 4;
 export const CONSTELLATION_4_DAMAGE_BONUS = 0.4;
 export const CONSTELLATION_4_SECONDS = 2;
 export const CONSTELLATION_4_STATUS_ID = "diluc-constellation-4-press";
-// Constellation 6, Flaming Sword, Nemesis of the Dark: after a Searing Onslaught press, the next two normal attacks
-// Within six seconds deal 30% more DMG and attack 30% faster. Wiki: the constellation's text, as gcsim v2.47.2 (MIT)
-// "diluc/cons.go" models it, its counter reset by each press and its buffs ending after six seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/diluc/cons.go
-export const CONSTELLATION_6 = 6;
 export const CONSTELLATION_6_SECONDS = 6;
 export const CONSTELLATION_6_ATTACKS = 2;
 export const CONSTELLATION_6_BONUS = 0.3;

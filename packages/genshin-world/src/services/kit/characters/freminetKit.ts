@@ -4,6 +4,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
+import { CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { addPassiveStack } from "#src/services/kit/effects/addPassiveStack";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -17,12 +18,6 @@ export const FREMINET_CHARACTER_ID = 10_000_085;
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/freminet/skill.go
 const SKILL_ALIGNED_SECONDS = 9;
 const SPIRITBREATH_THORN_STATUS_ID = "freminet-spiritbreath-thorn";
-// Measured: gcsim (MIT, v2.47.2) freminet/cons.go, c4c6: Freminet's own attack that triggers a Shatter, Frozen,
-// Superconduct or Stellar-Conduct gives him Constellation 4's ATK stacks and, from Constellation 6, its CRIT DMG
-// Stacks, each once every 18 frames, both lasting six seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/freminet/cons.go
-const CONSTELLATION_4 = 4;
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_PROC_ICD_SECONDS = 0.3;
 const CONSTELLATION_PROC_ICD_ID = "freminet-c4-c6-icd";
 const CONSTELLATION_PROC_SECONDS = 6;
@@ -46,6 +41,10 @@ export const createFreminetKitBehaviour = ({ readHit }: KitRecordReader): KitBeh
   const spiritbreathThorn = readHit("spiritbreathThorn");
   return {
     onKitEvent: (event, { kitEffectState }, combatant) => {
+      // Measured: gcsim (MIT, v2.47.2) freminet/cons.go, c4c6: Freminet's own attack that triggers a Shatter, Frozen,
+      // Superconduct or Stellar-Conduct gives him Constellation 4's ATK stacks and, from Constellation 6, its CRIT DMG
+      // Stacks, each once every 18 frames, both lasting six seconds
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/freminet/cons.go
       if (
         combatant.constellationCount < CONSTELLATION_4 ||
         !checkIsOwnReactionTriggered(event, combatant) ||

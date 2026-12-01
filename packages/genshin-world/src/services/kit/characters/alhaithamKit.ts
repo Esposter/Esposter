@@ -25,6 +25,14 @@ import { findKitField } from "#src/services/kit/characters/alhaitham/findKitFiel
 import { getMirrorCount } from "#src/services/kit/characters/alhaitham/getMirrorCount";
 import { getSkillMirrorGain } from "#src/services/kit/characters/alhaitham/getSkillMirrorGain";
 import { setMirrorCount } from "#src/services/kit/characters/alhaitham/setMirrorCount";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -35,21 +43,9 @@ import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMu
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { takeOne } from "@esposter/shared";
 
-// Measured: gcsim (MIT) alhaitham/asc.go and cons.go, Ascension 1 makes a Mirror from a charged attack's or a plunge's
-// Hit on an enemy once every 12 seconds, and Ascension 4 raises a Projection Attack's and the burst's DMG by 0.1% per
-// Elemental Mastery, to 100%. Constellation 2 gives 50 Elemental Mastery for 8 seconds for each Mirror made, up to
-// Four, Constellation 4 gives the team 30 Elemental Mastery per Mirror the burst consumed for 15 seconds, and
-// Alhaitham 10% Dendro DMG per Mirror made for as long, and Constellation 6 gives 10% CRIT Rate and 70% CRIT DMG
-// For 6 seconds on each Mirror past three, which each further one extends by 6 seconds
-const ASCENSION_1 = 1;
-const ASCENSION_4 = 4;
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_CUT_SECONDS = 1.2;
 const CONSTELLATION_1_ICD_SECONDS = 1;
 const CONSTELLATION_1_ICD_STATUS_ID = "alhaitham-c1-cut-icd";
-const CONSTELLATION_2 = 2;
-const CONSTELLATION_4 = 4;
-const CONSTELLATION_6 = 6;
 const PROJECTION_ICD_STATUS_ID = "alhaitham-projection-icd";
 const ASCENSION_1_ICD_STATUS_ID = "alhaitham-a1-icd";
 const CONSTELLATION_4_LOSS_SOURCE = "alhaitham-c4-loss";
@@ -177,6 +173,12 @@ export const createAlhaithamKitBehaviour = ({
     isMirrorSource: boolean,
   ): void => {
     const { ascension, characterId } = combatant;
+    // Measured: gcsim (MIT) alhaitham/asc.go and cons.go, Ascension 1 makes a Mirror from a charged attack's or a
+    // Plunge's hit on an enemy once every 12 seconds, and Ascension 4 raises a Projection Attack's and the burst's DMG
+    // By 0.1% per Elemental Mastery, to 100%. Constellation 2 gives 50 Elemental Mastery for 8 seconds for each Mirror
+    // Made, up to four, Constellation 4 gives the team 30 Elemental Mastery per Mirror the burst consumed for 15
+    // Seconds, and Alhaitham 10% Dendro DMG per Mirror made for as long, and Constellation 6 gives 10% CRIT Rate and
+    // 70% CRIT DMG for 6 seconds on each Mirror past three, which each further one extends by 6 seconds
     if (
       isMirrorSource &&
       ascension >= ASCENSION_1 &&

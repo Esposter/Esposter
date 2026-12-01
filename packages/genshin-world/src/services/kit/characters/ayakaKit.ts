@@ -6,13 +6,13 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
 import { checkIsUsurahiButouOn } from "#src/services/kit/characters/ayaka/checkIsUsurahiButouOn";
 import {
-  CONSTELLATION_6,
   USURAHI_BUTOU_CLEAR_SECONDS,
   USURAHI_BUTOU_DAMAGE_BONUS,
   USURAHI_BUTOU_RECHARGE_SECONDS,
   USURAHI_BUTOU_STATUS_ID,
 } from "#src/services/kit/characters/ayaka/constants";
 import { withFrostflakeDefenceReduction } from "#src/services/kit/characters/ayaka/withFrostflakeDefenceReduction";
+import { ASCENSION_1, CONSTELLATION_1, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -29,18 +29,10 @@ const BLIZZARD_BLADE_SEKI_NO_TO_CONSTELLATION = 2;
 // After the sprint ends
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayaka/dash.go
 const SENHO_INFUSION_SECONDS = 5;
-// Constellation 1, Snowswept Sakura: each of her normal or charged attacks' hits on an enemy has a 50% chance to cut
-// Kamisato Art: Hyouka's running cooldown by 0.3 seconds, once every 0.1 seconds, from the wiki's constellation table
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_CHANCE = 0.5;
 const CONSTELLATION_1_CUT_SECONDS = 0.3;
 const CONSTELLATION_1_ICD_SECONDS = 0.1;
 const CONSTELLATION_1_ICD_STATUS_ID = "ayaka-snowswept-sakura-icd";
-// Amatsumi Kunitsumi Sanctification, from Ascension 1: after Kamisato Art: Hyouka her Normal and Charged attacks deal
-// 30% increased DMG for 6 seconds, as gcsim v2.47.2 (MIT) ayaka/asc.go gives it: an additive DMG Bonus on each Normal
-// And Extra (Charged) attack, for 360 frames
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayaka/asc.go
-const ASCENSION_1 = 1;
 const AMATSUMI_KUNITSUMI_SANCTIFICATION_DAMAGE_BONUS = 0.3;
 const AMATSUMI_KUNITSUMI_SANCTIFICATION_SECONDS = 6;
 const AMATSUMI_KUNITSUMI_SANCTIFICATION_STATUS_ID = "ayaka-amatsumi-kunitsumi-sanctification";
@@ -51,9 +43,18 @@ export const AYAKA_CHARACTER_ID = 10_000_002;
 // Charged hits. Senho's Cryo application and movement, and A4's effect, are not built. Constellations 4 and 6 are
 // Built: 4's DEF reduction is an enemy status on the storm hits, and 6's charged attack bonus runs on its own clear
 // And recharge.
+// Constellation 4, from gcsim v2.47.2 (MIT) ayaka/cons.go: an opponent Kamisato Art: Soumetsu's storms damage has its
+// DEF reduced by 30% for 6 seconds, which the defence multiplier reads as an enemy status
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayaka/cons.go
+// Constellation 6, Dance of Suigetsu, from gcsim v2.47.2 (MIT) ayaka/cons.go: the first Charged Attack hit on an enemy
+// Clears usurahi Butou's 298% DMG bonus 0.5 seconds on, and it returns 10 seconds after that clear
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayaka/cons.go
 // Constellation 1's roll on a hit of her normal or charged attack, read as the hit strikes an enemy
 const snowsweptSakuraHit: KitHitBehaviour = {
   onStrike: ({ kitEffectState, party, random }, { combatant }) => {
+    // Constellation 1, Snowswept Sakura: each of her normal or charged attacks' hits on an enemy has a 50% chance to
+    // Cut Kamisato Art: Hyouka's running cooldown by 0.3 seconds, once every 0.1 seconds, from the
+    // Wiki's constellation table
     if (combatant.constellationCount < CONSTELLATION_1) return;
     if (
       !startKitCooldown(
@@ -120,6 +121,10 @@ export const createAyakaKitBehaviour = ({ kit, readHits }: KitRecordReader): Kit
     },
     skill: {
       onStart: ({ activeCombatant: combatant, kitEffectState }) => {
+        // Amatsumi Kunitsumi Sanctification, from Ascension 1: after Kamisato Art: Hyouka her Normal and Charged
+        // Attacks deal 30% increased DMG for 6 seconds, as gcsim v2.47.2 (MIT) ayaka/asc.go gives it: an additive DMG
+        // Bonus on each Normal and extra (Charged) attack, for 360 frames
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayaka/asc.go
         if (combatant.ascension < ASCENSION_1) return;
         addKitStatus(kitEffectState, combatant.characterId, {
           id: AMATSUMI_KUNITSUMI_SANCTIFICATION_STATUS_ID,

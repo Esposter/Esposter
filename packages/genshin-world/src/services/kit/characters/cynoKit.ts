@@ -15,7 +15,15 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { ELECTRO_REACTION_TYPES } from "#src/services/kit/constants";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+  ELECTRO_REACTION_TYPES,
+} from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -39,8 +47,6 @@ const BURST_EXTENSIONS_STATUS_ID = "cyno-burst-extensions";
 const BURST_BUFF_SOURCE = "cyno-burst";
 const ELEMENTAL_MASTERY_SHARE_ASCENSION_4_NORMAL_ATTACK = 1.5;
 const ELEMENTAL_MASTERY_SHARE_ASCENSION_4_BOLT = 2.5;
-const ASCENSION_1 = 1;
-const ASCENSION_4 = 4;
 // Judication, as gcsim (MIT) cyno/asc.go gives it: once Pactsworn Pathclearer has run a while, Endseer recurs while the
 // Burst holds. A Mortuary Rite under Endseer fires three Duststalker Bolts, and its press sets the 35% on the hit it
 // Lands as gcsim's a1Buff does, for one second
@@ -52,13 +58,6 @@ const ENDSEER_STATUS_ID = "cyno-endseer";
 const JUDICATION_DAMAGE_BONUS = 0.35;
 const JUDICATION_DAMAGE_SECONDS = 1;
 const JUDICATION_DAMAGE_STATUS_ID = "cyno-judication-damage";
-// As gcsim (MIT) cyno/cons.go gives them, Constellation 2 raises his Electro DMG 10% for four seconds per normal attack
-// That hits, up to five stacks, once every 0.1 seconds. Constellation 4 restores 3 energy to each other member for up
-// To five reactions a burst. Constellation 6 gives four stacks of Day of the Jackal, up to eight, which last eight
-// Seconds, and each normal attack consumes one to fire a Duststalker Bolt, once every 0.4 seconds
-const CONSTELLATION_2 = 2;
-const CONSTELLATION_4 = 4;
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_2_STATUS_ID = "cyno-c2";
 const CONSTELLATION_2_ICD_STATUS_ID = "cyno-c2-icd";
 const CONSTELLATION_2_SECONDS = 4;
@@ -103,10 +102,6 @@ const checkIsC4Reaction = ({ element, reactionType }: Reaction): boolean =>
   ELECTRO_REACTION_TYPES.has(reactionType) || (reactionType === ReactionType.Swirl && element === Element.Electro);
 
 export const CYNO_CHARACTER_ID = 10_000_071;
-// Constellation 1, Ordinance: Unceasing Vigil: for 10 seconds after Sacred Rite: Wolf's Swiftness, his normal attack
-// Speed rises by 20%, as the wiki's constellation page gives it, and each Judication under Endseer restores those 10
-// Seconds
-const CONSTELLATION_1 = 1;
 const WOLF_SWIFTNESS_NORMAL_ATTACK_SPEED_BONUS = 0.2;
 const WOLF_SWIFTNESS_NORMAL_ATTACK_SPEED_SECONDS = 10;
 const WOLF_SWIFTNESS_NORMAL_ATTACK_SPEED_STATUS_ID = "cyno-wolf-swiftness-attack-speed";
@@ -142,6 +137,10 @@ export const createCynoKitBehaviour = ({
   // Only in Pactsworn
   const onNormalAttackStrike = ({ kitEffectState }: KitContext, { body, combatant }: KitStrike): void => {
     const { characterId, constellationCount } = combatant;
+    // As gcsim (MIT) cyno/cons.go gives them, Constellation 2 raises his Electro DMG 10% for four seconds per normal
+    // Attack that hits, up to five stacks, once every 0.1 seconds. Constellation 4 restores 3 energy to each other
+    // Member for up to five reactions a burst. Constellation 6 gives four stacks of Day of the Jackal, up to eight,
+    // Which last eight seconds, and each normal attack consumes one to fire a Duststalker Bolt, once every 0.4 seconds
     if (
       constellationCount >= CONSTELLATION_2 &&
       startKitCooldown(kitEffectState, characterId, CONSTELLATION_2_ICD_STATUS_ID, CONSTELLATION_2_ICD_SECONDS)
@@ -258,6 +257,9 @@ export const createCynoKitBehaviour = ({
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
         const { ascension, characterId, constellationCount } = combatant;
         enterKitStance(kitEffectState, combatant, pactswornPathclearer, burstSeconds, { isEndedOnSwap: true });
+        // Constellation 1, Ordinance: Unceasing Vigil: for 10 seconds after Sacred Rite: Wolf's Swiftness, his normal
+        // Attack speed rises by 20%, as the wiki's constellation page gives it, and each Judication under Endseer
+        // Restores those 10 seconds
         if (constellationCount >= CONSTELLATION_1)
           addKitStatus(kitEffectState, characterId, {
             id: WOLF_SWIFTNESS_NORMAL_ATTACK_SPEED_STATUS_ID,

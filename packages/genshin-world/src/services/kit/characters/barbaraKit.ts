@@ -12,6 +12,7 @@ import {
 } from "#src/services/kit/characters/barbara/constants";
 import { createMelodyLoopTick } from "#src/services/kit/characters/barbara/createMelodyLoopTick";
 import { findLiveMelodyLoop } from "#src/services/kit/characters/barbara/findLiveMelodyLoop";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -24,10 +25,6 @@ import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 
-// Encore, from Ascension 4, lengthens the Melody Loop a second for each particle the character on the field collects,
-// Up to five seconds, as gcsim v2.47.2 (MIT) barbara/asc.go gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/barbara/asc.go
-const ASCENSION_4 = 4;
 const ENCORE_MAX_EXTENSION_SECONDS = 5;
 const ENCORE_SECONDS_PER_PARTICLE = 1;
 const ENCORE_STATUS_ID = "barbara-encore";
@@ -122,6 +119,9 @@ export const createBarbaraKitBehaviour = ({ readHits, readParameter, readSeconds
         event.effect.characterId === combatant.characterId
       )
         gainPartyMemberEnergy(party, combatant, GLEEFUL_SONGS_ENERGY);
+      // Encore, from Ascension 4, lengthens the Melody Loop a second for each particle the character on the field
+      // Collects, up to five seconds, as gcsim v2.47.2 (MIT) barbara/asc.go gives it
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/barbara/asc.go
       if (event.kind === KitEventKind.EnergyParticleCollected && combatant.ascension >= ASCENSION_4) {
         const melodyLoop = findLiveMelodyLoop(combatant, kitEffectState.effects);
         const encore = findKitStatus(kitEffectState.effects, combatant.characterId, ENCORE_STATUS_ID);

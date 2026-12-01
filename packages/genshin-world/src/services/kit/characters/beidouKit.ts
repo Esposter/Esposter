@@ -10,6 +10,7 @@ import { InternalCooldownTag } from "#src/models/combat/InternalCooldownTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsTargeStanding } from "#src/services/kit/characters/beidou/checkIsTargeStanding";
+import { CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -27,11 +28,6 @@ const DISCHARGE_INTERVAL_SECONDS = 1;
 // https://genshin-impact.fandom.com/wiki/Bane_of_Evil
 const BANE_OF_EVIL_CONSTELLATION = 6;
 export const BANE_OF_EVIL_STATUS_ID = "beidou-bane-of-evil";
-// Stunning Revenge, from Constellation 4: a hit Beidou takes while she is on the field gives her normal attacks an
-// Extra Electro hit of 20% of her ATK after each hit they land, for 10 seconds. gcsim v2.47.2 (MIT) beidou/cons.go
-// Gives the status, its 10 seconds and the 20%, and its hit one per attack, and the table's 30 poise and 1U of Electro
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/beidou/cons.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_STATUS_ID = "beidou-constellation-4";
 const CONSTELLATION_4_SECONDS = 10;
 const CONSTELLATION_4_DAMAGE_MULTIPLIER = 0.2;
@@ -110,6 +106,11 @@ export const createBeidouKitBehaviour = ({
       },
     },
     chargedAttack: { hits: kit.chargedAttack.hits.map(() => ({ onStrike: castDischarge })) },
+    // Stunning Revenge, from Constellation 4: a hit Beidou takes while she is on the field gives her normal attacks an
+    // Extra Electro hit of 20% of her ATK after each hit they land, for 10 seconds. gcsim v2.47.2 (MIT) beidou/cons.go
+    // Gives the status, its 10 seconds and the 20%, and its hit one per attack, and the table's 30 poise and 1U
+    // Of Electro
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/beidou/cons.go
     getNormalAttackExtraHit: ({ activeCombatant, kitEffectState }, hit) =>
       activeCombatant.constellationCount >= CONSTELLATION_4 &&
       checkIsKitStatusActive(kitEffectState.effects, activeCombatant.characterId, CONSTELLATION_4_STATUS_ID)

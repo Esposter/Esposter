@@ -1,6 +1,7 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
@@ -8,10 +9,6 @@ import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 
 export const DEHYA_CHARACTER_ID = 10_000_079;
-// Stalwart and True, from Ascension 4: a drain that takes Dehya under 40% of her HP heals her 20% of her Max HP at once
-// And 6% on each of five ticks, every 2 seconds for 10, and it can be triggered once every 20 seconds, as gcsim (MIT)
-// Does https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/dehya/asc.go
-const ASCENSION_4 = 4;
 const STALWART_AND_TRUE_THRESHOLD = 0.4;
 const STALWART_AND_TRUE_COOLDOWN_SECONDS = 20;
 const STALWART_AND_TRUE_COOLDOWN_STATUS_ID = "dehya-stalwart-and-true-cooldown";
@@ -30,6 +27,9 @@ const STALWART_AND_TRUE_TICK_COUNT = 5;
 // Constellation 6 needs Leonine Bite's CRIT Rate and the Flame-Mane's Fist follow-up, not built
 export const createDehyaKitBehaviour = (): KitBehaviour => ({
   onKitEvent: (event, context, combatant) => {
+    // Stalwart and True, from Ascension 4: a drain that takes Dehya under 40% of her HP heals her 20% of her Max HP at
+    // Once and 6% on each of five ticks, every 2 seconds for 10, and it can be triggered once every 20 seconds,
+    // As gcsim (MIT) does https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/dehya/asc.go
     if (
       event.kind !== KitEventKind.HealthChanged ||
       event.characterId !== combatant.characterId ||

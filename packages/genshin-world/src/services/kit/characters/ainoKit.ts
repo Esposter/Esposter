@@ -10,6 +10,14 @@ import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { MoonsignLevel } from "#src/models/combat/MoonsignLevel";
 import { TransformativeReactionType } from "#src/models/combat/TransformativeReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -22,31 +30,14 @@ import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getMoonsignLevel } from "#src/services/party/getMoonsignLevel";
 
-// Measured: gcsim (MIT) aino/burst.go, Cool Your Jets Ducky's Water Balls fall for 14.2 seconds from the first.
-// Each lands on a random enemy within 10 metres of the body.
-// Ascension 1's faster and wider balls at Ascendant Gleam are read as the burst is cast.
-// `https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/aino`
-const ASCENSION_4 = 4;
-// Ascension 1 at Ascendant Gleam, as gcsim's aino/asc.go gives the balls: one every 0.7 seconds.
-// Each lands with a radius of 4 metres, where the base ball's is 1.
-const ASCENSION_1 = 1;
 const ASCENSION_1_WATER_BALL_INTERVAL_SECONDS = 0.7;
 const ASCENSION_1_WATER_BALL_RADIUS = 4;
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_COOLDOWN_SECONDS = 10;
 const CONSTELLATION_4_ENERGY = 10;
 const CONSTELLATION_4_STATUS_ID = "aino-constellation-4";
-// Constellation 1: 80 Elemental Mastery on Aino for fifteen seconds after her skill or burst, and on the member a swap
-// Brings on While it runs, as gcsim (MIT) aino/cons.go gives it. The status is the clock, and the buff is sourced to it
-// So a recast restarts it
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_MASTERY = 80;
 const CONSTELLATION_1_SECONDS = 15;
 const CONSTELLATION_1_STATUS_ID = "aino-constellation-1";
-// Constellation 2, The Principle of Transference in Gear Differentials: the water ball's Attack and Elemental Mastery
-// Shares Are the dump's paramList 0.25 and 1.0, and its cooldown 5 seconds, as gcsim (MIT) aino/cons.go gives them with
-// A 1.5 metre circle
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_ATTACK_SHARE = 0.25;
 const CONSTELLATION_2_MASTERY_SHARE = 1;
 const CONSTELLATION_2_COOLDOWN_ID = "aino-constellation-2-cooldown";
@@ -54,10 +45,6 @@ const CONSTELLATION_2_COOLDOWN_SECONDS = 5;
 const CONSTELLATION_2_RADIUS = 1.5;
 // The field Precision Hydronic Cooler casts, which Constellation 2 reads for as long as it stands
 const BURST_FIELD_ID = "aino-precision-hydronic-cooler";
-// Constellation 6, The Burden of Creative Genius: for fifteen seconds after her burst, the reactions the active member
-// Makes Deal 15% more DMG, and 20% more at Ascendant Gleam, as the dump's paramList 0.15, 0.2 and 15 give and
-// Gcsim's `aino/cons.go` does
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_DAMAGE_BONUS = 0.15;
 const CONSTELLATION_6_ASCENDANT_GLEAM_DAMAGE_BONUS = 0.2;
 const CONSTELLATION_6_SECONDS = 15;
@@ -88,6 +75,10 @@ export const AINO_CHARACTER_ID = 10_000_121;
 export const createAinoKitBehaviour = ({ kit, readHit, readParameter, readSeconds }: KitRecordReader): KitBehaviour => {
   const masteryShare = readParameter("ascension4MasteryShare");
   const burstFirstTickSeconds = readSeconds("burstStart");
+  // Measured: gcsim (MIT) aino/burst.go, Cool Your Jets Ducky's Water Balls fall for 14.2 seconds from the first.
+  // Each lands on a random enemy within 10 metres of the body.
+  // Ascension 1's faster and wider balls at Ascendant Gleam are read as the burst is cast.
+  // `https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/aino`
   // Gcsim queues each ball at its hitmark from the burst's start, a tick at a time.
   // A summon's hits count from its own spawn.
   // So a ball lands its hitmark less the first tick's seconds past the tick that drops it.
@@ -127,6 +118,8 @@ export const createAinoKitBehaviour = ({ kit, readHit, readParameter, readSecond
         kitEffectState,
         party,
       }) => {
+        // Ascension 1 at Ascendant Gleam, as gcsim's aino/asc.go gives the balls: one every 0.7 seconds.
+        // Each lands with a radius of 4 metres, where the base ball's is 1.
         const isAscendantBurst =
           combatant.ascension >= ASCENSION_1 &&
           getMoonsignLevel(characterIdCombatantMap, party) === MoonsignLevel.AscendantGleam;
@@ -147,6 +140,9 @@ export const createAinoKitBehaviour = ({ kit, readHit, readParameter, readSecond
           secondsRemaining: burstFirstTickSeconds + burstSeconds,
           tickIntervalSeconds: isAscendantBurst ? ASCENSION_1_WATER_BALL_INTERVAL_SECONDS : burstTickIntervalSeconds,
         });
+        // Constellation 6, The Burden of Creative Genius: for fifteen seconds after her burst, the reactions the active
+        // Member makes deal 15% more DMG, and 20% more at Ascendant Gleam, as the dump's paramList 0.15, 0.2 and 15
+        // Give and gcsim's `aino/cons.go` does
         if (combatant.constellationCount >= CONSTELLATION_6)
           addKitStatus(kitEffectState, combatant.characterId, {
             id: CONSTELLATION_6_STATUS_ID,
@@ -176,6 +172,9 @@ export const createAinoKitBehaviour = ({ kit, readHit, readParameter, readSecond
     },
     onKitEvent: (event, context, combatant) => {
       const { activeCombatant, kitEffectState, party } = context;
+      // Constellation 1: 80 Elemental Mastery on Aino for fifteen seconds after her skill or burst, and on the member a
+      // Swap brings on while it runs, as gcsim (MIT) aino/cons.go gives it. The status is the clock, and the buff is
+      // Sourced to it so a recast restarts it
       if (
         combatant.constellationCount >= CONSTELLATION_1 &&
         (event.kind === KitEventKind.SkillUsed || event.kind === KitEventKind.BurstUsed) &&
@@ -207,6 +206,9 @@ export const createAinoKitBehaviour = ({ kit, readHit, readParameter, readSecond
           });
       }
       if (event.kind !== KitEventKind.DamageTaken) return;
+      // Constellation 2, The Principle of Transference in Gear Differentials: the water ball's Attack and Elemental
+      // Mastery shares are the dump's paramList 0.25 and 1.0, and its cooldown 5 seconds, as gcsim (MIT) aino/cons.go
+      // Gives them with a 1.5 metre circle
       if (
         combatant.constellationCount >= CONSTELLATION_2 &&
         activeCombatant.characterId !== combatant.characterId &&

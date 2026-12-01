@@ -5,6 +5,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { ASCENSION_4, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { changeKitSkillCooldown } from "#src/services/kit/effects/changeKitSkillCooldown";
@@ -16,21 +17,12 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { getPartyMember } from "#src/services/party/getPartyMember";
 
 export const CHEVREUSE_CHARACTER_ID = 10_000_090;
-// Constellation 4: Ring of Bursting Grenades lets the next two holds within six seconds start with no cooldown.
-// Each hold it lets through spends one of the status's two shots.
-// The gcsim (MIT) chevreuse/burst.go and skill.go give it that way.
-// `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/skill.go`
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_SECONDS = 6;
 const CONSTELLATION_4_SHOTS = 2;
 const CONSTELLATION_4_STATUS_ID = "chevreuse-constellation-4";
 // Overloaded reactions set the Overcharged Ball going for the next hold, as gcsim's overcharged-ball subscription does,
 // Whoever triggers them, until a hold casts the ball
 const OVERCHARGED_BALL_STATUS_ID = "chevreuse-overcharged-ball";
-// Vertical Force Coordination, from Ascension 4, gives the Pyro and Electro members of the party 1% ATK for every 1,000
-// Of Chevreuse's Max HP, up to 40%, for 30 seconds when the Overcharged Ball is fired, as gcsim (MIT) chevreuse/asc.go
-// Does https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/asc.go
-const ASCENSION_4 = 4;
 const VERTICAL_FORCE_ATK_PER_1000_MAX_HEALTH = 0.01;
 const VERTICAL_FORCE_ATK_MAX = 0.4;
 const VERTICAL_FORCE_ELEMENTS = new Set<Element>([Element.Electro, Element.Pyro]);
@@ -76,6 +68,10 @@ export const createChevreuseKitBehaviour = (): KitBehaviour => ({
   // Ring
   burst: {
     onStart: ({ activeCombatant: combatant, kitEffectState }) => {
+      // Constellation 4: Ring of Bursting Grenades lets the next two holds within six seconds start with no cooldown.
+      // Each hold it lets through spends one of the status's two shots.
+      // The gcsim (MIT) chevreuse/burst.go and skill.go give it that way.
+      // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/skill.go`
       if (combatant.constellationCount < CONSTELLATION_4) return;
       addKitStatus(kitEffectState, combatant.characterId, {
         id: CONSTELLATION_4_STATUS_ID,
@@ -112,6 +108,10 @@ export const createChevreuseKitBehaviour = (): KitBehaviour => ({
             context.kitEffectState,
             (effect) => effect.kind === "status" && effect.id === OVERCHARGED_BALL_STATUS_ID,
           );
+          // Vertical Force Coordination, from Ascension 4, gives the Pyro and Electro members of the party 1% ATK for
+          // Every 1,000 of Chevreuse's Max HP, up to 40%, for 30 seconds when the Overcharged Ball is fired,
+          // As gcsim (MIT) chevreuse/asc.go does
+          // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/chevreuse/asc.go
           if (context.activeCombatant.ascension >= ASCENSION_4) grantVerticalForce(context);
           waiveHoldCooldown(context);
         },

@@ -5,21 +5,16 @@ import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsAscendantGleam } from "#src/services/kit/checkIsAscendantGleam";
+import { ASCENSION_4, CONSTELLATION_1 } from "#src/services/kit/constants";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 
 export const FLINS_CHARACTER_ID = 10_000_120;
-// Whispering Flame, from Ascension 4: his Elemental Mastery rises by 8% of his ATK, to at most 160
-const ASCENSION_4 = 4;
 const WHISPERING_FLAME_ATTACK_SHARE = 0.08;
 const WHISPERING_FLAME_MAX_BONUS = 160;
 // Constellation 4, Night on Bald Mountain: Flins's ATK is raised by this share
 const CONSTELLATION_4_ATTACK_PERCENT = 0.2;
-// Measured: gcsim v2.47.2 (MIT) flins/cons.go, Constellation 1: each Lunar-Charged reaction on an enemy, from any
-// Member of the team, gives Flins 8 Energy, once every 5.5 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/flins/cons.go
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_ENERGY = 8;
 const CONSTELLATION_1_ICD_SECONDS = 5.5;
 const CONSTELLATION_1_ICD_ID = "flins-c1-icd";
@@ -44,6 +39,7 @@ export const createFlinsKitBehaviour = ({ readParameter, readStance }: KitRecord
     // Moonsign level when its initial hit lands, the team's composition not changing within the burst
     burst: { hits: [{}, {}, {}, { landsWhen: checkIsAscendantGleam }, { landsWhen: checkIsAscendantGleam }, {}] },
     getPassiveBonuses: (combatant) => [
+      // Whispering Flame, from Ascension 4: his Elemental Mastery rises by 8% of his ATK, to at most 160
       ...(combatant.ascension < ASCENSION_4
         ? []
         : [
@@ -58,6 +54,9 @@ export const createFlinsKitBehaviour = ({ readParameter, readStance }: KitRecord
     ],
     // Constellation 1: a Lunar-Charged reaction the team's hits trigger gives Energy, once every 5.5 seconds
     onKitEvent: (event, { kitEffectState, party }, combatant) => {
+      // Measured: gcsim v2.47.2 (MIT) flins/cons.go, Constellation 1: each Lunar-Charged reaction on an enemy, from any
+      // Member of the team, gives Flins 8 Energy, once every 5.5 seconds
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/flins/cons.go
       if (
         combatant.constellationCount < CONSTELLATION_1 ||
         event.kind !== KitEventKind.ReactionTriggered ||

@@ -14,6 +14,7 @@ import { clearGrimheartStacks } from "#src/services/kit/characters/eula/clearGri
 import { GRIMHEART_MAX_STACKS } from "#src/services/kit/characters/eula/constants";
 import { countGrimheartStacks } from "#src/services/kit/characters/eula/countGrimheartStacks";
 import { gainGrimheartStack } from "#src/services/kit/characters/eula/gainGrimheartStack";
+import { ASCENSION_1, ASCENSION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -45,10 +46,6 @@ const LIGHTFALL_STACK_ICD_ID = "eula-lightfall-stack-icd";
 const LIGHTFALL_MAX_STACKS = 30;
 const LIGHTFALL_STACKS_RESOURCE_ID = "eula-lightfall-stacks";
 const LIGHTFALL_SUMMON_ID = "eula-lightfall";
-const ASCENSION_1 = 1;
-const ASCENSION_4 = 4;
-// Constellation 6 starts the Sword with this many stacks, and each stack it gains rolls for one more
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_STARTING_STACKS = 5;
 const CONSTELLATION_6_EXTRA_STACK_CHANCE = 0.5;
 
@@ -107,6 +104,7 @@ export const createEulaKitBehaviour = ({
       return;
     const count = countKitResource(kitEffectState.effects, characterId, LIGHTFALL_STACKS_RESOURCE_ID);
     if (count >= LIGHTFALL_MAX_STACKS) return;
+    // Constellation 6 starts the Sword with this many stacks, and each stack it gains rolls for one more
     // Constellation 6's roll gives the stack gained one more, as gcsim's burst stack check rolls it
     const gained =
       combatant.constellationCount >= CONSTELLATION_6 && random() < CONSTELLATION_6_EXTRA_STACK_CHANCE ? 2 : 1;

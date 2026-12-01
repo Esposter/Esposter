@@ -16,6 +16,13 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { DAMAGE_BONUS_ATTRIBUTES } from "#src/services/combat/damage/constants";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+} from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createMaxHealthScaledBonus } from "#src/services/kit/createMaxHealthScaledBonus";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
@@ -60,13 +67,6 @@ const SALON_DAMAGE_BONUS_PER_DRAINED_MEMBER = 0.1;
 const FANFARE_STATUS_ID = "furina-fanfare";
 const FANFARE_DEBOUNCE_STATUS_ID = "furina-fanfare-debounce";
 const FANFARE_BUFF_SOURCE = "furina-fanfare";
-// Measured: gcsim (MIT) furina/asc.go. Ascension 1's Endless Waltz: a heal past full HP by another character's kit, on
-// The character on the field, starts a regeneration of 2% of each member's Max HP every two seconds, which runs on
-// While the last such heal is under four seconds old. Ascension 4 raises the Salon members' DMG by 0.7% for each 1,000
-// Of her Max HP, up to 28%, and cuts the Singer's interval by 0.4% for each 1,000, up to 16%
-// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/furina
-const ASCENSION_1 = 1;
-const ASCENSION_4 = 4;
 const ENDLESS_WALTZ_STATUS_ID = "furina-endless-waltz";
 const ENDLESS_WALTZ_FIELD_ID = "furina-endless-waltz-regeneration";
 const ENDLESS_WALTZ_SECONDS = 4;
@@ -77,13 +77,6 @@ const ASCENSION_4_DAMAGE_BONUS_PER_STEP = 0.007;
 const ASCENSION_4_DAMAGE_BONUS_MAX = 0.28;
 const ASCENSION_4_INTERVAL_CUT_PER_STEP = 0.004;
 const ASCENSION_4_INTERVAL_CUT_MAX = 0.16;
-// Measured: gcsim (MIT) furina/cons.go. Constellation 1 starts the Fanfare at 150 and raises its most by 100,
-// Constellation 2 gives 250% more Fanfare from each change, and Constellation 4 gives her 4 energy as a Salon member's
-// Hit lands or the Singer heals, once each five seconds
-// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/furina
-const CONSTELLATION_1 = 1;
-const CONSTELLATION_2 = 2;
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_1_FANFARE_START = 150;
 const CONSTELLATION_1_FANFARE_MAX_BONUS = 100;
 const CONSTELLATION_2_FANFARE_MULTIPLIER = 3.5;
@@ -161,6 +154,11 @@ const startEndlessWaltz = (
   event: KitHealthChangedEvent,
 ): void => {
   const { ascension, characterId } = combatant;
+  // Measured: gcsim (MIT) furina/asc.go. Ascension 1's Endless Waltz: a heal past full HP by another character's kit,
+  // On the character on the field, starts a regeneration of 2% of each member's Max HP every two seconds, which runs on
+  // While the last such heal is under four seconds old. Ascension 4 raises the Salon members' DMG by 0.7% for each
+  // 1,000 of her Max HP, up to 28%, and cuts the Singer's interval by 0.4% for each 1,000, up to 16%
+  // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/furina
   if (
     ascension < ASCENSION_1 ||
     event.overflowHealthShare <= 0 ||
@@ -406,7 +404,10 @@ export const createFurinaKitBehaviour = ({
     const salon = findKitStatus(kitEffectState.effects, characterId, SALON_STATUS_ID);
     if (salon && salon.secondsRemaining > 0) summonSalon(context, combatant, centre, 0, salon.secondsRemaining);
   };
-
+  // Measured: gcsim (MIT) furina/cons.go. Constellation 1 starts the Fanfare at 150 and raises its most by 100,
+  // Constellation 2 gives 250% more Fanfare from each change, and Constellation 4 gives her 4 energy as a Salon
+  // Member's hit lands or the Singer heals, once each five seconds
+  // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/furina
   const getFanfareMax = ({ constellationCount }: Combatant): number =>
     fanfareMax + (constellationCount >= CONSTELLATION_1 ? CONSTELLATION_1_FANFARE_MAX_BONUS : 0);
   // What each Fanfare point gives every member: a DMG Bonus to all of its DMG and an Incoming Healing Bonus

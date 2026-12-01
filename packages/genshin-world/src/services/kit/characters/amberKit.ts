@@ -5,6 +5,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { addEveryArrowCriticalRate } from "#src/services/kit/characters/amber/addEveryArrowCriticalRate";
 import { widenFieryRainArrows } from "#src/services/kit/characters/amber/widenFieryRainArrows";
+import { CONSTELLATION_1, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -16,14 +17,8 @@ import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 // V2.47.2 (MIT) amber/burst.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/amber/burst.go
 const EVERY_ARROW_FINDS_ITS_TARGET_ASCENSION = 1;
-// Constellation 4, It's Not Just Any Doll: Explosive Puppet's cooldown is cut by 20% and it gains a charge
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_SKILL_COOLDOWN_MULTIPLIER = 0.8;
-// Constellation 1, Wildfire: the first arrow's hit adds a second arrow of a fifth of its DMG, once per aimed shot
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_SECOND_ARROW_SHARE = 0.2;
-// Constellation 6, Fiery Rain: each party member gains 15% Movement SPD and 15% ATK for 10 seconds
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_SHARE = 0.15;
 const CONSTELLATION_6_SECONDS = 10;
 const FIERY_RAIN_SOURCE = "amber-fiery-rain";
@@ -61,6 +56,7 @@ export const createAmberKitBehaviour = ({
           hasEveryArrowFindsItsTarget ? everyArrowFindsItsTargetFieryRainArrows : fieryRainArrows,
           { attackTag: AttackTag.ElementalBurst },
         );
+        // Constellation 6, Fiery Rain: each party member gains 15% Movement SPD and 15% ATK for 10 seconds
         // Constellation 6: each deployed member gains Movement SPD and ATK while Fiery Rain falls
         if (combatant.constellationCount >= CONSTELLATION_6) {
           const buff = {
@@ -78,6 +74,8 @@ export const createAmberKitBehaviour = ({
       hits: [
         {
           onStrike: (context, { combatant, hit }) => {
+            // Constellation 1, Wildfire: the first arrow's hit adds a second arrow of a fifth of its DMG, once per
+            // Aimed shot
             if (combatant.constellationCount < CONSTELLATION_1 || secondArrowFired) return;
             secondArrowFired = true;
             queueKitPassiveHit(context, combatant, {
@@ -93,6 +91,7 @@ export const createAmberKitBehaviour = ({
         secondArrowFired = false;
       },
     },
+    // Constellation 4, It's Not Just Any Doll: Explosive Puppet's cooldown is cut by 20% and it gains a charge
     getSkillChargeBonus: createConstellationSkillChargeBonus(CONSTELLATION_4),
     getSkillCooldownMultiplier: ({ activeCombatant }) =>
       activeCombatant.constellationCount >= CONSTELLATION_4 ? CONSTELLATION_4_SKILL_COOLDOWN_MULTIPLIER : 1,

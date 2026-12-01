@@ -5,6 +5,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { CONSTELLATION_6 } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
@@ -14,9 +15,6 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 import { grantPartyMemberBondOfLife } from "#src/services/party/grantPartyMemberBondOfLife";
 
 export const CLORINDE_CHARACTER_ID = 10_000_098;
-// Constellation 6, "And So Shall I Never Despair": for 12 seconds after Hunter's Vigil is used, her CRIT Rate rises by
-// 10% and her CRIT DMG by 70%, as the wiki's constellation page gives it
-const CONSTELLATION_6 = 6;
 const HUNTERS_VIGIL_CRIT_DAMAGE = 0.7;
 const HUNTERS_VIGIL_CRIT_RATE = 0.1;
 const HUNTERS_VIGIL_CRIT_SECONDS = 12;
@@ -93,6 +91,8 @@ export const createClorindeKitBehaviour = ({
     skill: {
       onStart: (context) => {
         const { activeCombatant: combatant, kitEffectState } = context;
+        // Constellation 6, "And So Shall I Never Despair": for 12 seconds after Hunter's Vigil is used, her CRIT Rate
+        // Rises by 10% and her CRIT DMG by 70%, as the wiki's constellation page gives it
         if (combatant.constellationCount >= CONSTELLATION_6) {
           buffKitMember(kitEffectState, combatant.characterId, {
             amount: HUNTERS_VIGIL_CRIT_RATE,

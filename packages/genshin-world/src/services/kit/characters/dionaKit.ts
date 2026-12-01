@@ -10,6 +10,7 @@ import { Element } from "#src/models/shared/Element";
 import { addConstellation6Buffs } from "#src/services/kit/characters/diona/addConstellation6Buffs";
 import { CONSTELLATION_6_TICK_SECONDS } from "#src/services/kit/characters/diona/constants";
 import { getDrunkardsFarceStatus } from "#src/services/kit/characters/diona/getDrunkardsFarceStatus";
+import { CONSTELLATION_6 } from "#src/services/kit/constants";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -34,11 +35,6 @@ const SHIELD_CONSTELLATION_MULTIPLIER = 1.15;
 // Ends
 const SIGNATURE_MIX_CONSTELLATION = 1;
 const SIGNATURE_MIX_CONSTELLATION_ENERGY = 15;
-// From the wiki's Signature Mix page, its sixth constellation, Cat's Tail Closing Time: each character within the
-// Field's radius gains 200 Elemental Mastery above half its HP, or 30% Incoming Healing Bonus at or below it. The field
-// Ticks each half-second, and a tick's buffs last until the next, so they fade within half a second of the body leaving
-// The field https://genshin-impact.fandom.com/wiki/Signature_Mix
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_FIELD_ID = "diona-constellation-6-field";
 
 export const DIONA_CHARACTER_ID = 10_000_039;
@@ -96,6 +92,11 @@ export const createDionaKitBehaviour = ({ kit, readHits, readParameter }: KitRec
           attackTag: AttackTag.ElementalBurst,
           secondsRemaining: signatureMixSeconds,
         });
+        // From the wiki's Signature Mix page, its sixth constellation, Cat's Tail Closing Time: each character within
+        // The field's radius gains 200 Elemental Mastery above half its HP, or 30% Incoming Healing Bonus at or below
+        // It. The field ticks each half-second, and a tick's buffs last until the next, so they fade within half a
+        // Second of the body leaving
+        // The field https://genshin-impact.fandom.com/wiki/Signature_Mix
         if (combatant.constellationCount >= CONSTELLATION_6)
           castKitField(kitEffectState, combatant.characterId, body.position, {
             id: CONSTELLATION_6_FIELD_ID,
