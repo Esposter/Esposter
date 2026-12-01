@@ -25,7 +25,8 @@ const nowAtom = atom({ key: "now", plugin: "genshin-mods" } as const, InitialSta
 // It warns once for that request, and stands down while a turn runs, since that turn's end arms it again.
 // A timer left from an earlier turn finds the cache renewed.
 // It does nothing more than the warning it would have given.
-// A declaration, not an arrow: the hooks module's bundle
+// A declaration, not an arrow: the hooks module's bundle follows an imported helper that takes `$`
+// Only into a function declaration
 export async function warnCache($: EngineInterface): Promise<void> {
   const now = await $.clock.now();
   await update($, nowAtom, () => now);
