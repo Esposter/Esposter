@@ -9,7 +9,7 @@ import { checkIsLionsFangAfter } from "#src/services/kit/characters/jean/checkIs
 import { LIONS_FANG_AFTER_ID } from "#src/services/kit/characters/jean/constants";
 import { createFieldTick } from "#src/services/kit/characters/jean/createFieldTick";
 import { createLionsFangStep } from "#src/services/kit/characters/jean/createLionsFangStep";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -55,7 +55,7 @@ export const createJeanKitBehaviour = ({
   readSeconds,
 }: KitRecordReader): KitBehaviour => {
   const fieldStartSeconds = readSeconds("dandelionFieldStart");
-  const fieldSeconds = readSeconds("dandelionFieldEnd") + SUMMON_LINGER_SECONDS;
+  const fieldSeconds = readSeconds("dandelionFieldEnd") + LINGER_SECONDS;
   const fieldRadius = takeOne(kit.elementalBurst.hits).hitArea.radius;
   const fieldDamageHits = readHits("fieldDamage");
   const activationAttackShare = readParameter("activationAttackShare");

@@ -18,7 +18,7 @@ import {
   CONSTELLATION_2,
   CONSTELLATION_4,
   CONSTELLATION_6,
-  SUMMON_LINGER_SECONDS,
+  LINGER_SECONDS,
 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -95,7 +95,7 @@ const landRadish = (
     nextTickSeconds: hit.hitmarkSeconds,
     onTick: heal,
     radius: hit.hitArea.radius,
-    secondsRemaining: hit.hitmarkSeconds + SUMMON_LINGER_SECONDS,
+    secondsRemaining: hit.hitmarkSeconds + LINGER_SECONDS,
     tickIntervalSeconds: Number.POSITIVE_INFINITY,
   });
 };

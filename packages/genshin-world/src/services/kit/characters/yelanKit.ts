@@ -12,7 +12,7 @@ import {
   ASCENSION_4,
   CONSTELLATION_1,
   CONSTELLATION_2,
-  SUMMON_LINGER_SECONDS,
+  LINGER_SECONDS,
 } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { createKitBody } from "#src/services/kit/createKitBody";
@@ -105,7 +105,7 @@ export const createYelanKitBehaviour = ({ kit, readHits, readParameter }: KitRec
           onTick: (tickContext) => {
             castExquisiteThrowVolley(tickContext, { facing, height, position }, combatant);
           },
-          secondsRemaining: burstHitmarkSeconds + depthClarionDiceSeconds + SUMMON_LINGER_SECONDS,
+          secondsRemaining: burstHitmarkSeconds + depthClarionDiceSeconds + LINGER_SECONDS,
           tickIntervalSeconds: EXQUISITE_THROW_WAVE_SECONDS,
         });
         // Ascension 4: from the burst's hit, the active character deals 1% more DMG, rising 3.5% each whole second up

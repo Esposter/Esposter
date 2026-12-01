@@ -8,7 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
-import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4, LINGER_SECONDS } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -99,7 +99,7 @@ export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }:
           sourceCharacterId: characterId,
         });
       },
-      secondsRemaining: lastDrainSeconds + SUMMON_LINGER_SECONDS,
+      secondsRemaining: lastDrainSeconds + LINGER_SECONDS,
       tickIntervalSeconds: drainIntervalSeconds,
     });
     if (combatant.ascension >= TAMER_OF_DEMONS_ASCENSION)
@@ -115,7 +115,7 @@ export const createXiaoKitBehaviour = ({ readHits, readParameter, readSeconds }:
             source: TAMER_OF_DEMONS_SOURCE,
           });
         },
-        secondsRemaining: TAMER_OF_DEMONS_INTERVAL_SECONDS * (TAMER_OF_DEMONS_MAX_STACKS - 1) + SUMMON_LINGER_SECONDS,
+        secondsRemaining: TAMER_OF_DEMONS_INTERVAL_SECONDS * (TAMER_OF_DEMONS_MAX_STACKS - 1) + LINGER_SECONDS,
         tickIntervalSeconds: TAMER_OF_DEMONS_INTERVAL_SECONDS,
       });
   };

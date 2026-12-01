@@ -17,7 +17,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
 import { createYelanKitBehaviour, YELAN_CHARACTER_ID } from "#src/services/kit/characters/yelanKit";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -118,7 +118,7 @@ describe(createYelanKitBehaviour, () => {
     expect(field?.secondsRemaining).toBeCloseTo(
       toKitSeconds(takeOne(yelanRecord.burst.hits).hitmarkFrames) +
         readRecordParameter("depthClarionDiceSeconds") +
-        SUMMON_LINGER_SECONDS,
+        LINGER_SECONDS,
     );
     expect(field?.tickIntervalSeconds).toBe(1);
 

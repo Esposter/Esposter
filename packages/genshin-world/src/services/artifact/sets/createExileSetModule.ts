@@ -2,7 +2,7 @@ import type { ArtifactSetBonus } from "#src/models/artifact/ArtifactSetBonus";
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { SUMMON_LINGER_SECONDS, UNBOUNDED_FIELD_RADIUS } from "#src/services/kit/constants";
+import { LINGER_SECONDS, UNBOUNDED_FIELD_RADIUS } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
@@ -41,7 +41,7 @@ export const createExileSetModule = ({ params }: ArtifactSetBonus): PassiveModul
           }
         },
         radius: UNBOUNDED_FIELD_RADIUS,
-        secondsRemaining: seconds + SUMMON_LINGER_SECONDS,
+        secondsRemaining: seconds + LINGER_SECONDS,
         tickIndex: 0,
         tickIntervalSeconds: EXILE_TICK_INTERVAL_SECONDS,
       });

@@ -2,7 +2,7 @@ import type { KitAction } from "#src/models/kit/KitAction";
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitState } from "#src/models/kit/KitState";
 
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 
 // The hits of an action that ran its course still to land past the seconds it ran to, queued on the world's clock as
@@ -19,6 +19,6 @@ export const queueKitHits = (
   castKitSummon(kitEffectState, body, activeCombatant, hits.slice(nextHitIndex), {
     attackTag: lastHit.attackTag,
     elapsedSeconds: actionSeconds,
-    secondsRemaining: lastHit.hitmarkSeconds - actionSeconds + SUMMON_LINGER_SECONDS,
+    secondsRemaining: lastHit.hitmarkSeconds - actionSeconds + LINGER_SECONDS,
   });
 };

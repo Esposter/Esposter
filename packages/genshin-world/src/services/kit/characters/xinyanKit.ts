@@ -12,7 +12,7 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { SHIELD_LEVEL_ONE, SHIELD_LEVEL_STATUS_ID } from "#src/services/kit/characters/xinyan/constants";
 import { findShieldLevel } from "#src/services/kit/characters/xinyan/findShieldLevel";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -143,7 +143,7 @@ export const createXinyanKitBehaviour = ({
           isFollowing: true,
         });
       },
-      secondsRemaining: shieldSeconds + SUMMON_LINGER_SECONDS,
+      secondsRemaining: shieldSeconds + LINGER_SECONDS,
       tickIntervalSeconds: SHIELD_DOT_INTERVAL_SECONDS,
     });
   };
@@ -157,7 +157,7 @@ export const createXinyanKitBehaviour = ({
           buffKitMember(kitEffectState, combatant.characterId, {
             amount: RIFF_CRITICAL_RATE_BONUS,
             attribute: Attribute.CriticalRate,
-            secondsRemaining: riffInitialHitmarkSeconds + SUMMON_LINGER_SECONDS,
+            secondsRemaining: riffInitialHitmarkSeconds + LINGER_SECONDS,
             source: RIFF_CRITICAL_RATE_SOURCE,
           });
         const hasShieldOnBurst = combatant.constellationCount >= SHIELD_ON_BURST_CONSTELLATION;

@@ -16,7 +16,7 @@ import {
   CONSTELLATION_1,
   CONSTELLATION_2,
   CONSTELLATION_4,
-  SUMMON_LINGER_SECONDS,
+  LINGER_SECONDS,
 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createKitBody } from "#src/services/kit/createKitBody";
@@ -166,7 +166,7 @@ export const createCharlotteKitBehaviour = ({
               );
             },
             radius: BURST_HEAL_RADIUS,
-            secondsRemaining: hitmarkSeconds + SUMMON_LINGER_SECONDS,
+            secondsRemaining: hitmarkSeconds + LINGER_SECONDS,
             tickIntervalSeconds: 1,
           });
       },

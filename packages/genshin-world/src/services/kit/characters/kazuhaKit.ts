@@ -8,7 +8,7 @@ import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/Elem
 import { addInfusion } from "#src/services/kit/characters/kazuha/addInfusion";
 import { castConstellation2Field } from "#src/services/kit/characters/kazuha/castConstellation2Field";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { ASCENSION_4, CONSTELLATION_2, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { ASCENSION_4, CONSTELLATION_2, LINGER_SECONDS } from "#src/services/kit/constants";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -78,7 +78,7 @@ export const createKazuhaKitBehaviour = ({
                 : [hit],
             );
           },
-          secondsRemaining: absorbCheckLastSeconds + SUMMON_LINGER_SECONDS,
+          secondsRemaining: absorbCheckLastSeconds + LINGER_SECONDS,
           tickIntervalSeconds: absorbCheckIntervalSeconds,
         });
         if (combatant.constellationCount >= CONSTELLATION_2)

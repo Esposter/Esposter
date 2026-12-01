@@ -10,7 +10,7 @@ import {
   PUNISHMENT_EDIT_STATUS_ID,
 } from "#src/services/kit/characters/ineffa/constants";
 import { firePunishmentEdit } from "#src/services/kit/characters/ineffa/firePunishmentEdit";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 
 // Marks the enemy the burst hits first, for its Punishment Edit. The mark outlasts the task that fires it by the summon
@@ -19,7 +19,7 @@ export const markPunishmentEdit = (context: KitContext, combatant: Combatant, en
   addEnemyStatus(enemy, {
     damageTakenBonus: 0,
     id: PUNISHMENT_EDIT_STATUS_ID,
-    secondsRemaining: PUNISHMENT_EDIT_DELAY_SECONDS + SUMMON_LINGER_SECONDS,
+    secondsRemaining: PUNISHMENT_EDIT_DELAY_SECONDS + LINGER_SECONDS,
   });
   scheduleKitTask(context.kitEffectState, combatant.characterId, PUNISHMENT_EDIT_DELAY_SECONDS, (tickContext) => {
     for (const marked of tickContext.enemyMap.values())

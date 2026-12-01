@@ -15,7 +15,7 @@ import { Element } from "#src/models/shared/Element";
 import { checkIsRaincutter } from "#src/services/kit/characters/xingqiu/checkIsRaincutter";
 import { checkIsRainSwords } from "#src/services/kit/characters/xingqiu/checkIsRainSwords";
 import { RAINCUTTER_ID } from "#src/services/kit/characters/xingqiu/constants";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
@@ -183,7 +183,7 @@ export const createXingqiuKitBehaviour = ({
       Array.from({ length: swordCount }, () => swordHit),
       {
         attackTag: AttackTag.ElementalBurst,
-        secondsRemaining: Math.max(raincutter.secondsRemaining, swordHit.hitmarkSeconds + SUMMON_LINGER_SECONDS),
+        secondsRemaining: Math.max(raincutter.secondsRemaining, swordHit.hitmarkSeconds + LINGER_SECONDS),
       },
     );
     if (swordCount < HENCE_CALL_THEM_MY_OWN_VERSES_SWORD_COUNT) return;

@@ -11,7 +11,7 @@ import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { castEffects } from "#src/services/kit/castEffects.test";
 import { createKukiKitBehaviour, KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -93,8 +93,8 @@ describe(createKukiKitBehaviour, () => {
     expect.hasAssertions();
 
     // The summon linger keeps the ring on the field for the step that lands its last tick
-    expect(ringSeconds(1)).toBeCloseTo(23 / 60 + 12 + SUMMON_LINGER_SECONDS);
-    expect(ringSeconds(2)).toBeCloseTo(23 / 60 + 15 + SUMMON_LINGER_SECONDS);
+    expect(ringSeconds(1)).toBeCloseTo(23 / 60 + 12 + LINGER_SECONDS);
+    expect(ringSeconds(2)).toBeCloseTo(23 / 60 + 15 + LINGER_SECONDS);
   });
 
   test("a second cast replaces the Grass Ring rather than standing beside it, as gcsim keeps one ring for the skill", () => {

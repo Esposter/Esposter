@@ -7,7 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { toLowHealthBurstHits } from "#src/services/kit/characters/kuki/toLowHealthBurstHits";
-import { ASCENSION_1, ASCENSION_4, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { ASCENSION_1, ASCENSION_4, LINGER_SECONDS } from "#src/services/kit/constants";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
@@ -109,7 +109,7 @@ export const createKukiKitBehaviour = ({
           attackTag: AttackTag.ElementalSkill,
         });
       },
-      secondsRemaining: ringStartSeconds + ringSeconds + SUMMON_LINGER_SECONDS,
+      secondsRemaining: ringStartSeconds + ringSeconds + LINGER_SECONDS,
       tickIntervalSeconds: ringTickIntervalSeconds,
     });
   };

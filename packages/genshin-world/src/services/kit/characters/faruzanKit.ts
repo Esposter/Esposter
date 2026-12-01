@@ -8,7 +8,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { createOffsetBody } from "#src/services/kit/characters/faruzan/createOffsetBody";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -77,7 +77,7 @@ export const createFaruzanKitBehaviour = ({ readHit, readParameter, readSeconds 
       },
       secondsRemaining:
         dazzlingPolyhedronSeconds +
-        SUMMON_LINGER_SECONDS +
+        LINGER_SECONDS +
         (combatant.constellationCount >= 2 ? CONSTELLATION_2_EXTRA_POLYHEDRON_SECONDS : 0),
       tickIntervalSeconds: whirlwindPulseIntervalSeconds,
     });

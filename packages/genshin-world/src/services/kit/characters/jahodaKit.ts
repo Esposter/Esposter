@@ -31,7 +31,7 @@ import {
 } from "#src/services/kit/characters/jahodaAscension";
 import { startJahodaRobots } from "#src/services/kit/characters/jahodaRobots";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { CONSTELLATION_6, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { CONSTELLATION_6, LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -164,7 +164,7 @@ export const createJahodaKitBehaviour = ({
       onTick: (tickContext, tickIndex) => {
         if (tickIndex < MEOWBALL_COUNT) strikeMeowball(tickContext, combatant, element);
       },
-      secondsRemaining: meowballFirstSeconds + (MEOWBALL_COUNT - 1) * meowballIntervalSeconds + SUMMON_LINGER_SECONDS,
+      secondsRemaining: meowballFirstSeconds + (MEOWBALL_COUNT - 1) * meowballIntervalSeconds + LINGER_SECONDS,
       tickIntervalSeconds: meowballIntervalSeconds,
     });
   };

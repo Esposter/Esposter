@@ -7,7 +7,7 @@ import type { PassiveModule } from "#src/models/kit/PassiveModule";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { OCEAN_HUED_CLAM_FOAM_ID } from "#src/services/artifact/constants";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
@@ -79,7 +79,7 @@ export const createOceanHuedClamSetModule = (bonus: ArtifactSetBonus): PassiveMo
         id: OCEAN_HUED_CLAM_FOAM_ID,
         nextTickSeconds: foamSeconds,
         onTick: createSeaDyedFoamBurst(characterId, damageShare),
-        secondsRemaining: foamSeconds + SUMMON_LINGER_SECONDS,
+        secondsRemaining: foamSeconds + LINGER_SECONDS,
         tickIntervalSeconds: Number.POSITIVE_INFINITY,
       });
     },

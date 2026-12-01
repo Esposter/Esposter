@@ -8,7 +8,7 @@ import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/ElementDamageBonusAttributeMap";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { CONSTELLATION_1, CONSTELLATION_4, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_4, LINGER_SECONDS } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -86,7 +86,7 @@ export const createSucroseKitBehaviour = ({
         const absorbBody = createAheadBody(body, ABSORB_CHECK_OFFSET_METRES);
         const isConstellation2 = combatant.constellationCount >= FORBIDDEN_CREATION_CONSTELLATION;
         const durationSeconds = forbiddenCreationSeconds + (isConstellation2 ? FORBIDDEN_CREATION_EXTRA_SECONDS : 0);
-        const secondsRemaining = durationSeconds + burstLastTickMarginSeconds + SUMMON_LINGER_SECONDS;
+        const secondsRemaining = durationSeconds + burstLastTickMarginSeconds + LINGER_SECONDS;
         let absorbedElement: Element | undefined;
         const centre = { x: centreBody.position.x, z: centreBody.position.z };
         castKitField(kitEffectState, combatant.characterId, centre, {

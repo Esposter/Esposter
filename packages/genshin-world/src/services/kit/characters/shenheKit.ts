@@ -15,7 +15,7 @@ import {
   CONSTELLATION_2,
   CONSTELLATION_4,
   CONSTELLATION_6,
-  SUMMON_LINGER_SECONDS,
+  LINGER_SECONDS,
 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
@@ -198,7 +198,7 @@ export const createShenheKitBehaviour = ({
           secondsRemaining:
             burstDurationSeconds +
             burstStartSeconds +
-            SUMMON_LINGER_SECONDS +
+            LINGER_SECONDS +
             (combatant.constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_FIELD_SECONDS : 0),
           tickIntervalSeconds: fieldTickIntervalSeconds,
         });
