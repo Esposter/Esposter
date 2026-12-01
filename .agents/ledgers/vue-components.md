@@ -57,7 +57,7 @@ Notes on a tree several units share:
 
 ```bash
 # more than one action button in a file — the rule's loudest failure
-grep -rlE "<(UiButton|UiIconButton)([[:space:]>]|$)" --include=*.vue apps/web/app | xargs grep -cE "<(UiButton|UiIconButton)([[:space:]>]|$)" | awk -F: '$2 > 1'
+pnpm ai:sweep:multiple-action-buttons
 # a v-for whose item body carries its own handler
 grep -rn -A 20 "v-for" --include=*.vue apps/web/app | grep "@click"
 # a v-for whose item body calls a helper per row — the computed sweep's handover
@@ -109,7 +109,7 @@ scatters the `FilterPill` family and renames its members for the worse.
 
 ```bash
 # directories carrying ten or more flat components — the only ones the rule asks about
-find apps/web/app/components -name '*.vue' -printf '%h\n' | sort | uniq -c | awk '$1 >= 10'
+pnpm ai:sweep:crowded-directories
 ```
 
 Read each hit's listing rather than its files: the rule is about the names beside each other, so a directory is

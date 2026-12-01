@@ -55,7 +55,7 @@ Each hit of 5 is read for the server write its handler reaches, which the reader
 
 ```bash
 # 6. a read's empty state with no failure branch: a file that draws an empty state and names no error branch or async body
-for f in $(grep -rlE '<UiEmptyState' --include='*.vue' apps/web/app/components apps/web/app/pages apps/web/app/layouts); do grep -qE 'UiErrorState|UiAsyncBody' "$f" || echo "$f"; done
+pnpm ai:sweep:empty-state-without-error
 ```
 
 Each hit of 6 is read for the read it draws: a failed read that falls through to the empty state is a hit, and the fix binds the read's error and draws `UiErrorState` ahead of the empty state. A hit whose read is awaited in its setup and whose parent awaits it first is refuted, since no empty state draws before the read settles. A file that names an error but binds it to a read's result discarded (`await readX();` with no binding) is a hit too.

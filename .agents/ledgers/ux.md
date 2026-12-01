@@ -61,7 +61,7 @@ server answers?** If not, and the button is not a dialog's answer, it binds `is-
 4. A dialog or a button over an awaited write with no reason on it. The store's awaited writes are the functions whose body holds `writeAwaited(` or `executeMutation(`, so the names come first. Recipe 1 reads verbs and misses the rest (`toggleEmoji`, `takeBack`, `deleteRoom`), and a wrapper of one is named by what it calls (`regenerateToken` over `writeIssuedWebhook`), so the list is read, not grepped for a verb:
 
    ```bash
-   for f in $(git grep -l -E 'writeAwaited\(|executeMutation\(' -- apps/web/app/store apps/web/app/composables | grep -v '\.test\.'); do awk '/^ *(export )?const [A-Za-z_]+ *=/ {name=$0; sub(/^ *(export )?const /,"",name); sub(/ .*/,"",name)} /writeAwaited\(|executeMutation\(/ {print name}' "$f"; done | sort -u
+   pnpm ai:sweep:awaited-write-functions
    ```
 
    Then each name is read where a component calls it: `rg -n '\bNAME\b' apps/web/app/components apps/web/app/pages -g '*.vue'`. A hit is a dialog (`UiConfirmDialog`, `StyledDialog`, `StyledFormDialog`, `answer(`) that closes on send without its `awaited-because`, or a button with no `is-pending` bound to the write's pending state. A write that shows its change first (an overlay entry, a `writeOptimistic`) is optimistic and takes neither. Two places hold a write the list misses, and both are read by hand: a component's own `executeMutation(` (`git grep -l 'executeMutation(' -- apps/web/app/components apps/web/app/pages`), and a raw awaited call in a handler (`await getResultAsync(...)` or `await $trpc...` behind a confirm), since no store name leads to either.
