@@ -60,13 +60,13 @@ const createTeamContext = (combatant: Combatant, members: Combatant[]): KitConte
   });
 };
 
-// Pirouette's third step lands: Nilou's cast, the sword dance's third step and the field that follows it ticks
 // The sword dance's third step in the stance on the team, which the stance must hold once it is entered
 const takeThirdStep = (kitEffectState: KitEffectState): KitAction => {
   const stance = findStance(kitEffectState);
   assert.exists(stance);
   return takeOne(stance.combatant.kit.normalAttacks.slice(2));
 };
+// Pirouette's third step lands: Nilou's cast, the sword dance's third step and the field that follows it ticks
 const landThirdStep = (context: KitContext): void => {
   NILOU_KIT.elementalSkill.onStart?.(context);
   takeThirdStep(context.kitEffectState).onStart?.(context);
