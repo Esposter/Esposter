@@ -9,6 +9,13 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { addBloodlineDamage } from "#src/services/kit/characters/itto/addBloodlineDamage";
 import { checkIsRagingOniKing } from "#src/services/kit/characters/itto/checkIsRagingOniKing";
+import {
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
@@ -47,35 +54,20 @@ const RAGING_ONI_KING_SUPERSTRENGTH_STACKS = [1, 0, 1, 0];
 const USHI_STRUCK_STATUS_ID = "itto-ushi-struck";
 const USHI_DAMAGED_COOLDOWN_STATUS_ID = "itto-ushi-damaged-cooldown";
 const USHI_DAMAGED_COOLDOWN_SECONDS = 2;
-// Bloodline of the Crimson Oni, as gcsim v2.47.2 (MIT) itto/asc.go gives it: from Ascension 4, each Arataki Kesagiri
-// Hit adds 35% of Itto's DEF to its DMG
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/asc.go
-const ASCENSION_4 = 4;
 // Royal Descent's 0.1 Normal ATK SPD, as gcsim v2.47.2 (MIT) itto/burst.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/burst.go
 const BURST_NORMAL_ATTACK_SPEED_BONUS = 0.1;
-const CONSTELLATION_1 = 1;
 // Constellation 1 adds two stacks 75 frames after Royal Descent, as gcsim's burst.go line 90 queues it, then one more
 // Each 60, 90 and 120 frames after those, as its cons.go lines 20 to 22 queue them
 const CONSTELLATION_1_CAST_FRAMES = 75;
 const CONSTELLATION_1_TIMER_FRAMES = [60, 90, 120];
-// Constellation 2's energy and cooldown cut, as gcsim v2.47.2 (MIT) itto/cons.go c2 gives them: each Geo member of the
-// Team gives Itto 6 Energy and cuts Royal Descent's cooldown by 1.5 seconds, at most three of them, 9 frames after the
-// Cast https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/cons.go
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_COOLDOWN_CUT_SECONDS = 1.5;
 const CONSTELLATION_2_DELAY_FRAMES = 9;
 const CONSTELLATION_2_ENERGY = 6;
 const CONSTELLATION_2_MAXIMUM_GEO_MEMBERS = 3;
-// Constellation 4's buff, as gcsim v2.47.2 (MIT) itto/cons.go c4 gives it: when Royal Descent's Raging Oni King state
-// Ends, the team gains 20% ATK and 20% DEF for 10 seconds
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_PERCENT = 0.2;
 const CONSTELLATION_4_SECONDS = 10;
 const CONSTELLATION_4_SOURCE = "itto-constellation-4";
-// Constellation 6's first part, as gcsim v2.47.2 (MIT) itto/cons.go c6 gives it: his Charged Attacks deal 70% more CRIT
-// DMG
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.7;
 
 export const ITTO_CHARACTER_ID = 10_000_057;
@@ -102,6 +94,9 @@ export const createIttoKitBehaviour = ({
   const kesagiris = readActions("kesagiris");
   for (const kesagiri of kesagiris) {
     for (const hit of kesagiri.hits)
+      // Bloodline of the Crimson Oni, as gcsim v2.47.2 (MIT) itto/asc.go gives it: from Ascension 4, each Arataki
+      // Kesagiri Hit adds 35% of Itto's DEF to its DMG
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/asc.go
       hit.additiveBaseDamageBonus = (striker) => (striker.ascension < ASCENSION_4 ? 0 : addBloodlineDamage(striker));
     kesagiri.onStart = ({ activeCombatant: combatant, kitEffectState }) => {
       const stance = findKitStance(kitEffectState.effects, combatant.characterId);
@@ -172,6 +167,10 @@ export const createIttoKitBehaviour = ({
                 gainSuperstrength(timer.kitEffectState, combatant, 1);
               });
           });
+        // Constellation 2's energy and cooldown cut, as gcsim v2.47.2 (MIT) itto/cons.go c2 gives them: each
+        // Geo member of the Team gives Itto 6 Energy and cuts Royal
+        // Descent's cooldown by 1.5 seconds, at most three of them, 9 frames after the Cast
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/cons.go
         if (combatant.constellationCount >= CONSTELLATION_2) {
           const geoMemberCount = Math.min(
             getDeployedCharacterIds(party).filter(
@@ -195,6 +194,8 @@ export const createIttoKitBehaviour = ({
         }
       },
     },
+    // Constellation 6's first part, as gcsim v2.47.2 (MIT) itto/cons.go c6 gives it: his Charged Attacks deal 70% more
+    // CRIT DMG
     // A normal attack of his gives him its stacks as it lands, more as the Raging Oni King, and Ushi one as it takes an
     // Enemy's strike, off its cooldown, and one as it leaves. An Arataki Kesagiri that ends with stacks gained while it
     // Played readies the next
@@ -228,6 +229,8 @@ export const createIttoKitBehaviour = ({
         );
         return;
       }
+      // Constellation 4's buff, as gcsim v2.47.2 (MIT) itto/cons.go c4 gives it: when Royal Descent's Raging Oni
+      // King state Ends, the team gains 20% ATK and 20% DEF for 10 seconds
       // The Raging Oni King state ends with its infusion, by its seconds or Itto's leaving the field, which gives the
       // Team Constellation 4's buff
       if (

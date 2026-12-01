@@ -15,6 +15,13 @@ import { findShootingStarTarget } from "#src/services/kit/characters/layla/findS
 import { getDawnStarBonus } from "#src/services/kit/characters/layla/getDawnStarBonus";
 import { removeNightStarTick } from "#src/services/kit/characters/layla/removeNightStarTick";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
+import {
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { createMaxHealthScaledBonus } from "#src/services/kit/createMaxHealthScaledBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -42,24 +49,11 @@ export const LAYLA_CHARACTER_ID = 10_000_074;
 // The resource of the Night Stars her shield and burst strikes add, and the status of the Shooting Stars they fire
 export const LAYLA_NIGHT_STARS_ID = "layla-night-stars";
 export const LAYLA_SHOOTING_STARS_ID = "layla-shooting-stars";
-
-const ASCENSION_4 = 4;
 // Gcsim's a4: a Shooting Star adds 1.5% of Max HP, flat, to its damage from Ascension 4
 const ASCENSION_4_MAX_HEALTH_SHARE = 0.015;
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_SHIELD_ABSORPTION_BONUS = 0.2;
-const CONSTELLATION_2 = 2;
-// Constellation 6: Shooting Stars and Starlight Slugs deal 40% more DMG, and the Night Stars' tick comes 20% sooner.
-// The gcsim `v2.47.2` (MIT) layla/cons.go and shield.go give them that way.
-// `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/layla/cons.go`
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_DAMAGE_BONUS = 0.4;
 const CONSTELLATION_6_NIGHT_STAR_TICK_SHARE = 0.8;
-// Constellation 4's Dawn Star, as gcsim v2.47.2 (MIT) layla/cons.go gives it: the first Shooting Star gives every
-// Deployed member the status for 3 seconds, which adds 5% of Layla's Max HP as flat damage to its Normal and Charged
-// Attacks, and it is removed 0.05 seconds after one of them lands
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/layla/cons.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_SECONDS = 3;
 const CONSTELLATION_4_REMOVAL_SECONDS = 0.05;
 // In gcsim's shield.go, four Night Stars fire the Shooting Stars.
@@ -101,6 +95,10 @@ export const createLaylaKitBehaviour = ({
   const createStarlightSlugStrike = (constellationCount: number): KitHit => ({
     ...starlightSlugBaseStrike,
     additiveBaseDamageBonus: createMaxHealthScaledBonus(starlightSlugMaxHealthShare),
+    // Constellation 6: Shooting Stars and Starlight Slugs deal 40% more DMG, and the Night
+    // Stars' tick comes 20% sooner.
+    // The gcsim `v2.47.2` (MIT) layla/cons.go and shield.go give them that way.
+    // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/layla/cons.go`
     ...(constellationCount >= CONSTELLATION_6 && { damageBonus: CONSTELLATION_6_DAMAGE_BONUS }),
   });
   // The Shooting Star as its record holds it, its travel in frames by the Night Stars it is fired with, four first
@@ -153,6 +151,10 @@ export const createLaylaKitBehaviour = ({
     const { kitEffectState, party } = context;
     const target = findShootingStarTarget(context) ?? lastTarget;
     const stars = countKitResource(kitEffectState.effects, LAYLA_CHARACTER_ID, LAYLA_NIGHT_STARS_ID);
+    // Constellation 4's Dawn Star, as gcsim v2.47.2 (MIT) layla/cons.go gives it: the first Shooting Star gives every
+    // Deployed member the status for 3 seconds, which adds 5% of Layla's Max HP as flat damage to its Normal and
+    // Charged Attacks, and it is removed 0.05 seconds after one of them lands
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/layla/cons.go
     // The first Shooting Star, fired at four stars, gives each deployed member Dawn Star from Constellation 4,
     // As gcsim's loop of Shooting Stars does on its first shot
     if (stars === NIGHT_STARS_MAXIMUM && combatant.constellationCount >= CONSTELLATION_4)

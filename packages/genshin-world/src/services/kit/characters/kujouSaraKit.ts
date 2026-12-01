@@ -12,6 +12,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { LunarReactionType } from "#src/models/combat/LunarReactionType";
 import { C6_CRITICAL_DAMAGE, KUJOU_SARA_C6_MARK_ID } from "#src/services/kit/characters/kujouSara/constants";
 import { getMarkedElectroCriticalDamage } from "#src/services/kit/characters/kujouSara/getMarkedElectroCriticalDamage";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -34,10 +35,6 @@ const COVER_ID = "sara-crowfeather-cover";
 const STORMCLUSTER_DIRECTIONS = 4;
 const STORMCLUSTER_DIRECTIONS_WITH_C4 = 6;
 const TENGU_SOURCE = "sara-tengu-stormcall";
-// Decorum, Sara's Ascension 4 passive: when Tengu Juurai: Ambush hits opponents, she restores 1.2 Energy to every party
-// Member for each point of Energy Recharge she has, once every 3 seconds, as gcsim v2.47.2 (MIT) sara/asc.go gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sara/asc.go
-const ASCENSION_4 = 4;
 const DECORUM_ENERGY_PER_ENERGY_RECHARGE = 1.2;
 const DECORUM_ID = "sara-decorum";
 const DECORUM_SECONDS = 3;
@@ -68,6 +65,10 @@ const restoreDecorumEnergy = (
   { characterIdCombatantMap, kitEffectState, party }: KitContext,
   { combatant }: KitStrike,
 ): void => {
+  // Decorum, Sara's Ascension 4 passive: when Tengu Juurai: Ambush hits opponents, she restores 1.2
+  // Energy to every party Member for each point of Energy Recharge she has, once every 3 seconds, as gcsim v2.47.2
+  // (MIT) sara/asc.go gives it
+  // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sara/asc.go
   if (
     combatant.ascension < ASCENSION_4 ||
     checkIsKitStatusActive(kitEffectState.effects, combatant.characterId, DECORUM_ID)

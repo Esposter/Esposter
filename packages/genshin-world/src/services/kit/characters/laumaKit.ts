@@ -19,6 +19,7 @@ import { gainBurstPaleHymn } from "#src/services/kit/characters/lauma/gainBurstP
 import { giveMoonSong } from "#src/services/kit/characters/lauma/giveMoonSong";
 import { giveThreadsOfLifeHeal } from "#src/services/kit/characters/lauma/giveThreadsOfLifeHeal";
 import { spendPaleHymn } from "#src/services/kit/characters/lauma/spendPaleHymn";
+import { ASCENSION_4, CONSTELLATION_1, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { spendKitResource } from "#src/services/kit/effects/spendKitResource";
@@ -45,9 +46,6 @@ const SKILL_HOLD_MAXIMUM_DEW_COUNT = 3;
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/lauma
 const BENEDICTION_BASE_DAMAGE_BONUS_PER_ELEMENTAL_MASTERY = 0.000175;
 const BENEDICTION_MAXIMUM_BASE_DAMAGE_BONUS = 0.14;
-// Cleansing for the Spring, Lauma's Ascension 4 passive as its text gives it: her Elemental Skill's DMG rises by 0.04%
-// For Each point of her Elemental Mastery, to at most 32%
-const ASCENSION_4 = 4;
 const CLEANSING_DAMAGE_BONUS_PER_ELEMENTAL_MASTERY = 0.0004;
 const CLEANSING_MAXIMUM_DAMAGE_BONUS = 0.32;
 
@@ -74,21 +72,15 @@ const readConstellationPaleHymnIncrease = (constellationCount: number, isLunar: 
   if (constellationCount < C2_CONSTELLATION) return 0;
   return isLunar ? C2_LUNAR_BLOOM_INCREASE : C2_BLOOM_INCREASE;
 };
-// Constellation 4 restores 5 energy to Lauma as a Frostgrove Sanctuary tick strikes an enemy, once every 5 seconds.
-// The gcsim `v2.47.2` (MIT) lauma/skill.go tick callback and lauma/cons.go give it that way.
-// `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lauma/cons.go`
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_COOLDOWN_ID = "lauma-constellation-4-cooldown";
 const CONSTELLATION_4_COOLDOWN_SECONDS = 5;
 const CONSTELLATION_4_ENERGY = 5;
-// Constellation 1's Threads of Life: while the status her burst gives from Constellation 1 holds for 20 seconds, each
-// Lunar-Bloom reaction heals the active character for 5 times Lauma's Elemental Mastery, 5 frames later, once every 1.9
-// Seconds, as gcsim v2.47.2 (MIT) lauma/cons.go gives it. The Spirit Envoy's deer is not built
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lauma/cons.go
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_SECONDS = 20;
 // A Sanctuary tick's strike gives its striker the energy, unless the cooldown from the last one has not run out
 const restoreSanctuaryEnergy = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
+  // Constellation 4 restores 5 energy to Lauma as a Frostgrove Sanctuary tick strikes an enemy, once every 5 seconds.
+  // The gcsim `v2.47.2` (MIT) lauma/skill.go tick callback and lauma/cons.go give it that way.
+  // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lauma/cons.go`
   if (combatant.constellationCount < CONSTELLATION_4) return;
   if (
     !startKitCooldown(
@@ -170,6 +162,11 @@ export const createLaumaKitBehaviour = ({ readHitFields, readHits, readParameter
           id: PALE_HYMN_GAIN_ID,
           secondsRemaining: toKitSeconds(PALE_HYMN_GAIN_FRAMES),
         });
+        // Constellation 1's Threads of Life: while the status her burst gives from
+        // Constellation 1 holds for 20 seconds, each Lunar-Bloom reaction heals the active character for 5 times
+        // Lauma's Elemental Mastery, 5 frames later, once every 1.9 Seconds, as gcsim v2.47.2
+        // (MIT) lauma/cons.go gives it. The Spirit Envoy's deer is not built
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lauma/cons.go
         if (activeCombatant.constellationCount >= CONSTELLATION_1)
           addKitStatus(kitEffectState, characterId, {
             id: CONSTELLATION_1_STATUS_ID,
@@ -189,6 +186,8 @@ export const createLaumaKitBehaviour = ({ readHitFields, readHits, readParameter
         readConstellationPaleHymnIncrease(member.constellationCount, isLunar);
       return { additiveBaseDamageBonus: elementalMasteryMultiplier(member, increase) };
     },
+    // Cleansing for the Spring, Lauma's Ascension 4 passive as its text gives it: her Elemental Skill's
+    // DMG rises by 0.04% For Each point of her Elemental Mastery, to at most 32%
     getStrikeDamageBonus: ({ attackTag, combatant }) =>
       combatant.ascension < ASCENSION_4 || attackTag !== AttackTag.ElementalSkill
         ? 0

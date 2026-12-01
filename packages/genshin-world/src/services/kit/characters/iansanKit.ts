@@ -6,16 +6,11 @@ import { checkIsAmountReached } from "#src/services/checkIsAmountReached";
 import { addExtremeForce } from "#src/services/kit/characters/iansan/addExtremeForce";
 import { addPreciseMovement } from "#src/services/kit/characters/iansan/addPreciseMovement";
 import {
-  ASCENSION_1,
-  ASCENSION_4,
-  CONSTELLATION_2,
   CONSTELLATION_2_SOURCE,
-  CONSTELLATION_4,
   CONSTELLATION_4_GENERATED_ID,
   CONSTELLATION_4_OVERFLOW_ID,
   CONSTELLATION_4_STACKS,
   CONSTELLATION_4_STACKS_ID,
-  CONSTELLATION_6,
   CONSTELLATION_6_BURST_BONUS_SECONDS,
   IANSAN_WARMING_UP_ID,
   KINETIC_ENERGY_SCALE_ID,
@@ -30,7 +25,15 @@ import { healWarmingUp } from "#src/services/kit/characters/iansan/healWarmingUp
 import { restoreConstellationFourPoints } from "#src/services/kit/characters/iansan/restoreConstellationFourPoints";
 import { restorePreciseMovementPoints } from "#src/services/kit/characters/iansan/restorePreciseMovementPoints";
 import { takeKitScaleMovementPoints } from "#src/services/kit/characters/iansan/takeKitScaleMovementPoints";
-import { NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+  NIGHTSOUL_BLESSING_STATUS_ID,
+} from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -58,9 +61,6 @@ const BURST_POINTS = 15;
 const BURST_POINTS_FRAMES = 40;
 const BURST_RESTORE_SECONDS = 12;
 const BURST_RESTORE_ID = "iansan-burst-restore";
-// Constellation 1's energy, as gcsim (MIT) iansan/cons.go c1 gives it: each 6 points her blessing consumes restore her
-// 15 Energy, then her cooldown of 18 seconds starts, and points consumed while it runs are not counted
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_COOLDOWN_ID = "iansan-constellation-1-cooldown";
 const CONSTELLATION_1_COOLDOWN_SECONDS = 18;
 const CONSTELLATION_1_ENERGY = 15;
@@ -83,6 +83,21 @@ const CONSTELLATION_1_POINTS_ID = "iansan-constellation-1-points";
 // Ascension 1's Precise Movement is built on the Stormflight's strikes, and gives its points on the burst's restore.
 // Ascension 4's Warming Up is built: a nearby Nightsoul burst gives it.
 // The restore's points heal the active character on it.
+// Constellation 2's party ATK, as gcsim (MIT) iansan/cons.go c2Init gives it: every other member gets 30% ATK while
+// Precise Movement lasts, and the burst gives Precise Movement too, as c2OnBurst does
+// Constellation 4's Surging Force, as gcsim (MIT) iansan/cons.go c4Init and c4Points give it: another member's burst,
+// While her restore runs and she is off the field, gives her two stacks once per burst of hers, and each stack adds 4
+// Points to a restore tick. Half the overflow of the last tick joins the points too, held as a status for the next tick
+// To read
+// Constellation 6's Kinetic Energy Scale and Extreme Force, as gcsim (MIT) iansan/cons.go gives them.
+// The burst's restore runs 3 seconds longer, and points that overflow her maximum give the active character 25% DMG
+// Bonus for 3 seconds
+// Ascension 1's Precise Movement, as gcsim (MIT) iansan/asc.go gives it: the Stormflight's first strike on an enemy
+// Gives her 20% ATK for 15 seconds. Every strike of the Stormflight lands at its one hitmark, so giving it on each
+// Strike is the same as on the first, and a strike restarts the status rather than stacking it
+// Ascension 4's Warming Up, as gcsim (MIT) iansan/asc.go gives it: a Nightsoul burst gives Iansan the status for 10
+// Seconds, and while it lasts a restore of at least one point heals the active character for 60% of her
+// ATK, once every 2.8 seconds. Her ATK is her current one, with her buffs in it
 export const createIansanKitBehaviour = (): KitBehaviour => ({
   burst: {
     onStart: ({ activeCombatant, kitEffectState, party }) => {
@@ -210,6 +225,9 @@ export const createIansanKitBehaviour = (): KitBehaviour => ({
         secondsRemaining: Number.POSITIVE_INFINITY,
       });
     }
+    // Constellation 1's energy, as gcsim
+    // (MIT) iansan/cons.go c1 gives it: each 6 points her blessing consumes restore her 15
+    // Energy, then her cooldown of 18 seconds starts, and points consumed while it runs are not counted
     if (
       event.kind !== KitEventKind.NightsoulPointsConsumed ||
       event.characterId !== characterId ||

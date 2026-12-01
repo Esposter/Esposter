@@ -14,7 +14,13 @@ import {
 } from "#src/services/kit/characters/illuga/constants";
 import { createAedonHit } from "#src/services/kit/characters/illuga/createAedonHit";
 import { giveLightkeepersOath } from "#src/services/kit/characters/illuga/giveLightkeepersOath";
-import { HAUNTED_NIGHT_STATUS_ID, NIGHTINGALE_SONG_STATUS_ID } from "#src/services/kit/constants";
+import {
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+  HAUNTED_NIGHT_STATUS_ID,
+  NIGHTINGALE_SONG_STATUS_ID,
+} from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
@@ -36,19 +42,10 @@ const HAUNTED_NIGHT_SECONDS = 20;
 const NIGHTINGALE_SONG_STACKS = 21;
 // The stacks one Geo hit a nearby active party member lands on an enemy spends
 const NIGHTINGALE_SONG_STACKS_PER_HIT = 1;
-// Constellation 6, Nightmare Orioles, enhances Lightkeeper's Oath to 10% CRIT Rate, 30% CRIT DMG and 80 Elemental
-// Mastery
-const CONSTELLATION_6 = 6;
 const NIGHTMARE_ORIOLES_CRIT_RATE = 0.1;
 const NIGHTMARE_ORIOLES_CRIT_DAMAGE = 0.3;
 const NIGHTMARE_ORIOLES_ELEMENTAL_MASTERY = 80;
-// Constellation 4, Solarhunting Wolf: while Haunted Night's Oriole-Song is active, nearby active party members gain 200
-// DEF
-const CONSTELLATION_4 = 4;
 const SOLARHUNTING_WOLF_DEFENSE = 200;
-// Constellation 2, Elk With Fanged Antlers: for every 7 stacks of Nightingale's Song consumed, Aedon summons one Geo
-// Hit of 400% of Elemental Mastery and 200% of DEF on one nearby opponent, as Elemental Burst DMG
-const CONSTELLATION_2 = 2;
 const AEDON_NIGHTINGALE_SONG_STACKS = 7;
 // The stacks counted toward Aedon's next hit, which Haunted Night holds as its count does
 const AEDON_STACKS_STATUS_ID = "illuga-aedon-stacks";
@@ -85,6 +82,8 @@ export const createIllugaKitBehaviour = ({ readParameter }: KitRecordReader): Ki
         striker.characterId === getActiveCharacterId(party) &&
         checkHasKitStatus(effects, combatant.characterId, HAUNTED_NIGHT_STATUS_ID) &&
         countKitResource(effects, combatant.characterId, NIGHTINGALE_SONG_STATUS_ID) >= NIGHTINGALE_SONG_STACKS_PER_HIT;
+      // Constellation 6, Nightmare Orioles, enhances Lightkeeper's Oath to 10% CRIT Rate, 30% CRIT DMG and 80 Elemental
+      // Mastery
       const isNightmareOrioles = combatant.constellationCount >= CONSTELLATION_6;
       return {
         ...(isOathed && {
@@ -111,6 +110,8 @@ export const createIllugaKitBehaviour = ({ readParameter }: KitRecordReader): Ki
         combatant.characterId,
         NIGHTINGALE_SONG_STACKS_PER_HIT,
       );
+      // Constellation 2, Elk With Fanged Antlers: for every 7 stacks of Nightingale's Song consumed, Aedon summons one
+      // Geo Hit of 400% of Elemental Mastery and 200% of DEF on one nearby opponent, as Elemental Burst DMG
       if (consumed === 0 || combatant.constellationCount < CONSTELLATION_2) return;
       const total = countKitResource(kitEffectState.effects, combatant.characterId, AEDON_STACKS_STATUS_ID) + consumed;
       if (checkHasKitStatus(kitEffectState.effects, combatant.characterId, HAUNTED_NIGHT_STATUS_ID))
@@ -138,6 +139,8 @@ export const createIllugaKitBehaviour = ({ readParameter }: KitRecordReader): Ki
     onStep: (context, combatant) => {
       const { activeCombatant, characterIdCombatantMap, kitEffectState, party } = context;
       const hauntedNight = findKitStatus(kitEffectState.effects, combatant.characterId, HAUNTED_NIGHT_STATUS_ID);
+      // Constellation 4, Solarhunting Wolf: while Haunted Night's
+      // Oriole-Song is active, nearby active party members gain 200 DEF
       if (hauntedNight && combatant.constellationCount >= CONSTELLATION_4)
         buffKitMember(kitEffectState, activeCombatant.characterId, {
           amount: SOLARHUNTING_WOLF_DEFENSE,

@@ -3,12 +3,12 @@ import type { Party } from "#src/models/party/Party";
 
 import { Attribute } from "#src/models/character/Attribute";
 import {
-  CONSTELLATION_2,
   CONSTELLATION_2_ATTACK_PERCENT,
   CONSTELLATION_2_SOURCE,
   PRECISE_MOVEMENT_ID,
   PRECISE_MOVEMENT_SECONDS,
 } from "#src/services/kit/characters/iansan/constants";
+import { CONSTELLATION_2 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";

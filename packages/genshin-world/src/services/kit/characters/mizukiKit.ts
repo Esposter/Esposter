@@ -11,6 +11,7 @@ import { KitPlunge } from "#src/models/kit/record/KitPlunge";
 import { Element } from "#src/models/shared/Element";
 import { checkCanStartAttack } from "#src/services/kit/characters/mizuki/checkCanStartAttack";
 import { DREAMDRIFTER_STATUS_ID } from "#src/services/kit/characters/mizuki/constants";
+import { CONSTELLATION_2 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -21,10 +22,6 @@ import { getKitHitElement } from "#src/services/kit/getKitHitElement";
 export const MIZUKI_CHARACTER_ID = 10_000_109;
 // The summon her press casts for its clouds, the name it is found by among the team's effects
 const DREAMDRIFTER_CLOUDS_ID = "dreamdrifter-clouds";
-// Constellation 2's DMG Bonus, for each point of her Elemental Mastery, on a party member's Pyro, Hydro, Cryo or
-// Electro strike While she is in the state, as gcsim (MIT) mizuki/cons.go's c2EMMultiplier gives it
-// `https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/mizuki`
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_DAMAGE_BONUS_PER_ELEMENTAL_MASTERY = 0.0004;
 const CONSTELLATION_2_ELEMENTS: ReadonlySet<Element> = new Set([
   Element.Cryo,
@@ -42,6 +39,9 @@ const getConstellation2DamageBonus = (
 ): number => {
   const element = getKitHitElement(hit, striker);
   const isElementalDamage = element !== undefined && CONSTELLATION_2_ELEMENTS.has(element);
+  // Constellation 2's DMG Bonus, for each point of her Elemental Mastery, on a party member's Pyro, Hydro, Cryo or
+  // Electro strike While she is in the state, as gcsim (MIT) mizuki/cons.go's c2EMMultiplier gives it
+  // `https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/mizuki`
   return member.constellationCount >= CONSTELLATION_2 &&
     isElementalDamage &&
     checkIsKitStatusActive(effects, member.characterId, DREAMDRIFTER_STATUS_ID)

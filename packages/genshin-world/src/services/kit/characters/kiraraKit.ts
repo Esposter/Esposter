@@ -5,6 +5,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
 import { buffTeamElementalDamage } from "#src/services/kit/characters/kirara/buffTeamElementalDamage";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 import { castKitShieldInfusion } from "#src/services/kit/effects/castKitShieldInfusion";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { takeOne } from "@esposter/shared";
@@ -17,10 +18,6 @@ const SELF_INFUSION_SECONDS = 0.1;
 // Detonated exploding one after another from their expiry
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kirara/burst.go
 const CARDAMOM_COUNT = 6;
-// Pupillary Variance, Kirara's Ascension 4 passive: every 1,000 of her Max HP adds 0.4% DMG to her skill's hits and
-// 0.3% to her burst's, as gcsim v2.47.2 (MIT) kirara/asc.go gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kirara/asc.go
-const ASCENSION_4 = 4;
 const PUPILLARY_VARIANCE_SKILL_DAMAGE_BONUS = 0.004;
 const PUPILLARY_VARIANCE_BURST_DAMAGE_BONUS = 0.003;
 const PUPILLARY_VARIANCE_HEALTH_UNIT = 1000;
@@ -33,6 +30,7 @@ export const KIRARA_CHARACTER_ID = 10_000_061;
 // Constellation 1 needs an extra Cat Grass Cardamom scaled by her Max HP, which the summon's count does not read
 // Constellation 2 needs the Critical Transport Shields her crashes give members, which the kit does not build
 // Constellation 4 needs the shield-protected members' hits and the energy or shield they give, not built
+// The constellation that gives the team its elemental DMG Bonus buff
 export const createKiraraKitBehaviour = ({
   kit,
   readHits,
@@ -81,6 +79,9 @@ export const createKiraraKitBehaviour = ({
       },
     },
     getStrikeDamageBonus: ({ attackTag, combatant }) => {
+      // Pupillary Variance, Kirara's Ascension 4 passive: every 1,000 of her Max HP adds 0.4%
+      // DMG to her skill's hits and 0.3% to her burst's, as gcsim v2.47.2 (MIT) kirara/asc.go gives it
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kirara/asc.go
       if (combatant.ascension < ASCENSION_4) return 0;
       const healthUnits = combatant.attributes.maxHealth / PUPILLARY_VARIANCE_HEALTH_UNIT;
       if (attackTag === AttackTag.ElementalSkill) return healthUnits * PUPILLARY_VARIANCE_SKILL_DAMAGE_BONUS;

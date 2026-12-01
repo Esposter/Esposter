@@ -14,6 +14,7 @@ import { SKILL_DURATION_SECONDS } from "#src/services/kit/characters/kokomi/cons
 import { getPassiveBonuses } from "#src/services/kit/characters/kokomi/getPassiveBonuses";
 import { refreshBakeKurage } from "#src/services/kit/characters/kokomi/refreshBakeKurage";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
+import { ASCENSION_1, ASCENSION_4, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createMaxHealthScaledBonus } from "#src/services/kit/createMaxHealthScaledBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -31,8 +32,6 @@ import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kokomi/skill.go
 const SKILL_CENTRE_METRES = 3;
 const SKILL_RADIUS = 6;
-const ASCENSION_1 = 1;
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_NORMAL_ATTACK_SPEED_BONUS = 0.1;
 // Measured: gcsim (MIT) kokomi/cons.go, Constellation 4's energy: while she dons the garment, each normal attack that
 // Hits an opponent restores 0.8 energy to her, once every 0.2 seconds
@@ -43,16 +42,7 @@ const CONSTELLATION_4_ENERGY_STATUS_ID = "kokomi-c4-energy";
 // Measured: gcsim (MIT) kokomi/burst.go, Ceremonial Garment lasts ten seconds
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kokomi/burst.go
 const GARMENT_SECONDS = 10;
-// Measured: gcsim (MIT) kokomi/asc.go, Song of Pearls adds 15% of her Healing Bonus, of her Max HP, to each garment
-// Normal and Charged Attack, from Ascension 4
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kokomi/asc.go
-const ASCENSION_4 = 4;
 const SONG_OF_PEARLS_HEALING_BONUS_SHARE = 0.15;
-// Constellation 6's Hydro DMG Bonus, as the wiki's text gives it: a Normal or Charged Attack's heal on a member at 80%
-// Or more HP, including one at maximum HP, gives Kokomi 40% Hydro DMG for four seconds. The wiki decides where gcsim
-// Differs, and gcsim's kokomi/cons.go starts the bonus from her burst for 480 frames, which this does not copy
-// https://genshin-impact.fandom.com/wiki/Sangonomiya_Kokomi
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_HEALTH_SHARE = 0.8;
 const CONSTELLATION_6_HYDRO_DAMAGE_BONUS = 0.4;
 const CONSTELLATION_6_SECONDS = 4;
@@ -77,6 +67,9 @@ const giveGarmentNormalAttackEnergy = ({ kitEffectState, party }: KitContext, { 
 const createGarmentAttackHit = (maxHealthShare: number): KitHitBehaviour => {
   const addMaxHealthShare = createMaxHealthScaledBonus(maxHealthShare);
   return {
+    // Measured: gcsim (MIT) kokomi/asc.go, Song of Pearls adds 15% of her Healing Bonus, of her Max HP, to each garment
+    // Normal and Charged Attack, from Ascension 4
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kokomi/asc.go
     additiveBaseDamageBonus: (striker) =>
       addMaxHealthShare(striker) +
       (striker.ascension < ASCENSION_4
@@ -180,6 +173,11 @@ export const createKokomiKitBehaviour = ({
     // Constellation 6: a Normal or Charged Attack's heal of hers on a member at 80% or more HP gives her the Hydro DMG
     // Bonus
     onKitEvent: (event, { kitEffectState }, combatant) => {
+      // Constellation 6's Hydro DMG Bonus, as the wiki's text gives it: a Normal or Charged
+      // Attack's heal on a member at 80% Or more HP, including one at maximum HP, gives Kokomi 40% Hydro
+      // DMG for four seconds. The wiki decides where gcsim
+      // Differs, and gcsim's kokomi/cons.go starts the bonus from her burst for 480 frames, which this does not copy
+      // https://genshin-impact.fandom.com/wiki/Sangonomiya_Kokomi
       if (
         combatant.constellationCount >= CONSTELLATION_6 &&
         event.kind === KitEventKind.HealthChanged &&

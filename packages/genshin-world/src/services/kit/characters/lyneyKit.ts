@@ -8,14 +8,13 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { AuraType } from "#src/models/combat/AuraType";
 import { Element } from "#src/models/shared/Element";
+import { ASCENSION_4, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { countDeployedElements } from "#src/services/party/countDeployedElements";
 
 export const LYNEY_CHARACTER_ID = 10_000_084;
 
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_STATUS_ID = "lyney-c4-pyro-resistance";
-const ASCENSION_4 = 4;
 // The DMG bonus Ascension 4 adds to a strike of his that lands on an enemy affected by Pyro, a Burning enemy included,
 // As gcsim v2.47.2 (MIT) lyney/asc.go gives it: the record's base, and its per-other-Pyro amount up to its cap
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lyney/asc.go

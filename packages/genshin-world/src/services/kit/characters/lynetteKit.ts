@@ -3,6 +3,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
+import { ASCENSION_1, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
@@ -10,14 +11,9 @@ import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { getDeployedCombatants } from "#src/services/party/getDeployedCombatants";
 
-// Sophisticated Synergy, Lynette's Ascension 1 passive as gcsim v2.47.2 (MIT) lynette/asc.go gives it: Magic Trick
-// Gives the team 8% ATK for one Elemental Type in the party, 4% more for each further type, for 10 seconds, counted as
-// It is cast https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/lynette
-const ASCENSION_1 = 1;
 const SYNERGY_ATTACK_BONUS = 0.08;
 const SYNERGY_ATTACK_BONUS_PER_EXTRA_TYPE = 0.04;
 const SYNERGY_SECONDS = 10;
-const CONSTELLATION_4 = 4;
 
 export const LYNETTE_CHARACTER_ID = 10_000_083;
 // Lynette's behaviour: Magic Trick: Astonishing Shift casts the Bogglecat Box ahead of the body, which strikes round
@@ -41,6 +37,10 @@ export const createLynetteKitBehaviour = ({ readHit, readParameter, readSeconds 
     burst: {
       // Each tick strikes from the box's place, which holds as the burst starts
       onStart: ({ activeCombatant: combatant, body, characterIdCombatantMap, kitEffectState, party }) => {
+        // Sophisticated Synergy, Lynette's Ascension 1 passive as gcsim v2.47.2 (MIT) lynette/asc.go gives it: Magic
+        // Trick Gives the team 8% ATK for one Elemental
+        // Type in the party, 4% more for each further type, for 10 seconds, counted as It is cast
+        // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/lynette
         if (combatant.ascension >= ASCENSION_1) {
           const elementTypeCount = new Set(
             getDeployedCombatants(party, characterIdCombatantMap).flatMap(({ element }) =>

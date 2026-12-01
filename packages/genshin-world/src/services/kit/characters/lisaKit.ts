@@ -6,6 +6,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
+import { CONSTELLATION_1, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
@@ -28,18 +29,10 @@ const CONDUCTIVE_STACK: EnemyStatus = {
 const LIGHTNING_ROSE_ASCENSION = 4;
 
 export const LISA_CHARACTER_ID = 10_000_006;
-// Measured: gcsim v2.47.2 (MIT) lisa/cons.go. Constellation 6: when Lisa takes the field, each opponent within 5 metres
-// Of her gains three stacks of Conductive, once every 5 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lisa/cons.go
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_COOLDOWN_ID = "lisa-constellation-6-cooldown";
 const CONSTELLATION_6_COOLDOWN_SECONDS = 5;
 const CONSTELLATION_6_RADIUS = 5;
 const CONSTELLATION_6_STACKS = 3;
-// Measured: gcsim v2.47.2 (MIT) lisa/skill.go, c1cb: each enemy a hold hits gives Lisa 2 Energy, counted up to five
-// Hits A hold. Constellation 1 regenerates 2 Energy for every opponent hit while holding Violet Arc, 10 at most per
-// Hold https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lisa/skill.go
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_ENERGY = 2;
 const CONSTELLATION_1_MAX_ENERGY = 10;
 // Lisa's behaviour: Violet Arc's press gives each enemy it strikes a stack of Conductive, as her charged attack does
@@ -78,6 +71,10 @@ export const createLisaKitBehaviour = ({ readHits, readParameter, readSeconds }:
     },
     // Constellation 6: when Lisa takes the field, each opponent near her gains three stacks of Conductive
     onKitEvent: (event, { body, enemyMap, kitEffectState }, combatant) => {
+      // Measured: gcsim v2.47.2 (MIT) lisa/cons.go. Constellation 6: when
+      // Lisa takes the field, each opponent within 5 metres Of her gains three stacks of
+      // Conductive, once every 5 seconds
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lisa/cons.go
       if (
         event.kind !== KitEventKind.CharacterSwapped ||
         event.characterId !== combatant.characterId ||
@@ -103,6 +100,10 @@ export const createLisaKitBehaviour = ({ readHits, readParameter, readSeconds }:
         hits: [
           {
             onStrike: ({ party }, { combatant }) => {
+              // Measured: gcsim v2.47.2 (MIT) lisa/skill.go, c1cb: each enemy a hold hits gives Lisa 2
+              // Energy, counted up to five Hits A hold. Constellation 1 regenerates 2
+              // Energy for every opponent hit while holding Violet Arc, 10 at most per Hold
+              // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lisa/skill.go
               if (combatant.constellationCount < CONSTELLATION_1 || holdRegeneratedEnergy >= CONSTELLATION_1_MAX_ENERGY)
                 return;
               gainPartyMemberEnergy(party, combatant, CONSTELLATION_1_ENERGY);

@@ -1,12 +1,12 @@
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 
 import {
-  CONSTELLATION_4,
   CONSTELLATION_4_OVERFLOW_ID,
   CONSTELLATION_4_OVERFLOW_RATIO,
   CONSTELLATION_4_STACK_POINTS,
   CONSTELLATION_4_STACKS_ID,
 } from "#src/services/kit/characters/iansan/constants";
+import { CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { countKitStatusStacks } from "#src/services/kit/effects/countKitStatusStacks";
 

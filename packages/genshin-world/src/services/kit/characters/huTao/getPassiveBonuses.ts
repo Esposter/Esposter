@@ -2,10 +2,10 @@ import type { Combatant } from "#src/models/kit/Combatant";
 
 import { Attribute } from "#src/models/character/Attribute";
 import {
-  ASCENSION_4,
   SANGUINE_ROUGE_HEALTH_SHARE,
   SANGUINE_ROUGE_PYRO_DAMAGE_BONUS,
 } from "#src/services/kit/characters/huTao/constants";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 
 export const getPassiveBonuses = (
   combatant: Combatant,

@@ -31,7 +31,7 @@ import {
 } from "#src/services/kit/characters/jahodaAscension";
 import { startJahodaRobots } from "#src/services/kit/characters/jahodaRobots";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { CONSTELLATION_6, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -62,10 +62,6 @@ const ROBOT_STRIKE_TARGET_COUNT = 3;
 const DRAIN_FIELD_ID = "jahoda-drain";
 // The drain timer outlives its one tick, so it ticks as the pursuit runs out
 const PURSUIT_TICK_EXTRA_SECONDS = 0.1;
-// Measured: gcsim (MIT, v2.47.2) jahoda/cons.go, Constellation 6: a full flask's drain at Ascendant Gleam gives each
-// Moonsign character 5% Crit Rate and 40% Crit DMG for 20 seconds, the buff a source names restarting only itself
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/jahoda/cons.go
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_CRITICAL_RATE = 0.05;
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.4;
 const CONSTELLATION_6_SECONDS = 20;
@@ -188,6 +184,10 @@ export const createJahodaKitBehaviour = ({
         (effect.kind === "status" &&
           (effect.id === FLASK_GAUGE_STATUS_ID || effect.id.startsWith(FLASK_ABSORBED_STATUS_PREFIX))),
     );
+    // Measured: gcsim (MIT, v2.47.2) jahoda/cons.go, Constellation 6: a full flask's drain at Ascendant
+    // Gleam gives each Moonsign character 5% Crit Rate and 40% Crit
+    // DMG for 20 seconds, the buff a source names restarting only itself
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/jahoda/cons.go
     if (isFilled && combatant.constellationCount >= CONSTELLATION_6 && isAscendantGleam)
       for (const characterId of getDeployedCharacterIds(party))
         if (characterIdCombatantMap.get(characterId)?.kit.moonsignBenediction !== undefined) {

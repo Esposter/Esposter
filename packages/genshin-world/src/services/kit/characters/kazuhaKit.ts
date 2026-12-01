@@ -7,9 +7,8 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/ElementDamageBonusAttributeMap";
 import { addInfusion } from "#src/services/kit/characters/kazuha/addInfusion";
 import { castConstellation2Field } from "#src/services/kit/characters/kazuha/castConstellation2Field";
-import { CONSTELLATION_2 } from "#src/services/kit/characters/kazuha/constants";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { ASCENSION_4, CONSTELLATION_2, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -22,9 +21,6 @@ import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kazuha/cons.go
 const PRESS_AND_HOLD_CONSTELLATION = 1;
 const COOLDOWN_CONSTELLATION_MULTIPLIER = 0.9;
-// Poetics of Fuubutsu, Kazuha's Ascension 4 passive as its text gives it: a Swirl he triggers gives each party member
-// An Elemental DMG Bonus to the absorbed element of 0.04% for every point of his Elemental Mastery, for 8 seconds
-const ASCENSION_4 = 4;
 const POETICS_ELEMENTAL_DAMAGE_BONUS_SHARE = 0.0004;
 const POETICS_SECONDS = 8;
 const POETICS_SOURCE = "kazuha-poetics-of-fuubutsu";
@@ -35,6 +31,10 @@ export const KAZUHA_CHARACTER_ID = 10_000_047;
 // Constellation 2's field gives Elemental Mastery within the Autumn Whirlwind.
 // Poetics of Fuubutsu is built from Ascension 4. The absorption of the Chihayaburu from Ascension 1 is not built.
 // Constellation 4 needs his Energy under 45 effects, which the kit does not read, not built
+// Measured: gcsim (MIT) kazuha/cons.go, from Constellation 2 the Autumn Whirlwind's field, 9 metres round where he cast
+// It, checks every half second: the active member within it gains 200 Elemental Mastery for a second, and Kazuha too
+// When he is off the field. Its effects do not stack, so each check restarts the one before it
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kazuha/cons.go
 export const createKazuhaKitBehaviour = ({
   readArea,
   readHits,
@@ -88,6 +88,9 @@ export const createKazuhaKitBehaviour = ({
     getSkillCooldownMultiplier: ({ activeCombatant: combatant }) =>
       combatant.constellationCount >= PRESS_AND_HOLD_CONSTELLATION ? COOLDOWN_CONSTELLATION_MULTIPLIER : 1,
     onKitEvent: (event, { characterIdCombatantMap, kitEffectState, party }, combatant) => {
+      // Poetics of Fuubutsu, Kazuha's Ascension 4 passive as its text gives it: a
+      // Swirl he triggers gives each party member An Elemental DMG
+      // Bonus to the absorbed element of 0.04% for every point of his Elemental Mastery, for 8 seconds
       if (
         event.kind !== KitEventKind.ReactionTriggered ||
         combatant.ascension < ASCENSION_4 ||

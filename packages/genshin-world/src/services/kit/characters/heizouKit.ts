@@ -8,6 +8,7 @@ import type { Element } from "#src/models/shared/Element";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { ASCENSION_4, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -23,16 +24,8 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/heizou/burst.go
 const IRIS_TAG_STATUS_ID = "heizou-windmuster-iris-tags";
 const IRIS_MAX_TAGS = 4;
-// Penetrative Reasoning, as gcsim v2.47.2 (MIT) heizou/asc.go gives it: from Ascension 4, each Heartstopper Strike hit
-// Gives every other member of the deployed team 80 Elemental Mastery for 10 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/heizou/asc.go
-const ASCENSION_4 = 4;
 const PENETRATIVE_REASONING_ELEMENTAL_MASTERY = 80;
 const PENETRATIVE_REASONING_SECONDS = 10;
-// Measured: gcsim v2.47.2 (MIT) heizou/cons.go, Constellation 4 regenerates 9 Energy for the first enemy a Windmuster
-// Kick's aura check tags, and 1.5 for each of the three after it, as gcsim's burst counts the tags its check makes
-// (burst.go line 39) https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/heizou/cons.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_FIRST_TAG_ENERGY = 9;
 const CONSTELLATION_4_LATER_TAG_ENERGY = 1.5;
 
@@ -40,6 +33,9 @@ export const HEIZOU_CHARACTER_ID = 10_000_059;
 // Penetrative Reasoning gives the rest of the team Elemental Mastery as a Heartstopper Strike hit lands, from Ascension
 // 4
 const addPenetrativeReasoning = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
+  // Penetrative Reasoning, as gcsim v2.47.2 (MIT) heizou/asc.go gives it: from Ascension 4, each Heartstopper
+  // Strike hit Gives every other member of the deployed team 80 Elemental Mastery for 10 seconds
+  // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/heizou/asc.go
   if (combatant.ascension < ASCENSION_4) return;
   for (const characterId of getDeployedCharacterIds(party))
     if (characterId !== combatant.characterId)
@@ -70,6 +66,10 @@ export const createHeizouKitBehaviour = ({ kit, readHit }: KitRecordReader): Kit
         });
       },
     },
+    // Measured: gcsim v2.47.2 (MIT) heizou/cons.go, Constellation 4 regenerates 9 Energy for the first enemy a
+    // Windmuster
+    // Kick's aura check tags, and 1.5 for each of the three after it, as gcsim's burst counts the tags its check makes
+    // (burst.go line 39) https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/heizou/cons.go
     // Each enemy the aura check strikes, up to 4 a cast, is tagged, and one holding an aura the Iris takes has an Iris
     // Cast where it stands, in the first of the four elements it holds
     onKitEvent: (event, { kitEffectState, party }) => {

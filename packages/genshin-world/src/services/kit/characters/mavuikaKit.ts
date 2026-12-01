@@ -1,14 +1,12 @@
 import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
-import { NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
+import { CONSTELLATION_1, NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { enterKitNightsoulBlessing } from "#src/services/kit/effects/enterKitNightsoulBlessing";
 import { generateKitNightsoulPoints } from "#src/services/kit/effects/generateKitNightsoulPoints";
 
 export const MAVUIKA_CHARACTER_ID = 10_000_106;
-
-const CONSTELLATION_1 = 1;
 // Mavuika's behaviour: her skill's press enters the Nightsoul Blessing with her points at their maximum, and a press
 // While in it refills them, as gcsim's enterNightsoulOrRegenerate does. Not built: the blessing's Ring of Searing
 // Radiance, the drain's pause while her burst lasts and its extra drain on the bike and in the charged attack, Sunfell

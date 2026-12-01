@@ -9,6 +9,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
+import { CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -43,10 +44,6 @@ const HARMONY_SOURCE = "ganyu-harmony";
 // 300 frames from Constellation 1, which the wiki's text gives as 6 seconds
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ganyu/cons.go
 const FROSTFLAKE_CONSTELLATION = 1;
-// Measured: gcsim v2.47.2 (MIT) ganyu/aimed.go, the fully charged shot skips 83 frames of its charge while the status
-// Constellation 6 gives stands, which ganyu/skill.go adds at the Ice Lotus's cast for 1800 frames
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ganyu/aimed.go
-const CONSTELLATION_6 = 6;
 const FULLY_CHARGED_SHOT_CHARGE_FRAMES = 83;
 const CHARGE_SKIP_SECONDS = 30;
 const FROSTFLAKE_CRYO_RESISTANCE_REDUCTION = 0.15;
@@ -58,11 +55,6 @@ const FROSTFLAKE_STATUS: EnemyStatus = {
 };
 const getFrostflakeStatus = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= FROSTFLAKE_CONSTELLATION ? FROSTFLAKE_STATUS : undefined;
-// Measured: gcsim v2.47.2 (MIT) ganyu/burst.go, each tick of Celestial Shower gives the enemies in its area
-// Constellation 4's status for 3 seconds, and every tenth tick, 3 seconds, adds a stack of 5% DMG taken, up to five,
-// Which every character's hits on the enemy read
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ganyu/burst.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_STATUS_ID = "ganyu-c4";
 const CONSTELLATION_4_DAMAGE_TAKEN_PER_STACK = 0.05;
 const CONSTELLATION_4_MAXIMUM_STACKS = 5;
@@ -118,6 +110,10 @@ export const createGanyuKitBehaviour = ({
                 secondsRemaining: HARMONY_SECONDS,
                 source: HARMONY_SOURCE,
               });
+            // Measured: gcsim v2.47.2 (MIT) ganyu/burst.go, each tick of Celestial Shower gives the enemies in its area
+            // Constellation 4's status for 3 seconds, and every tenth tick, 3 seconds, adds a stack of 5%
+            // DMG taken, up to five, Which every character's hits on the enemy read
+            // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ganyu/burst.go
             if (combatant.constellationCount >= CONSTELLATION_4)
               applyConstellation4Status(enemyMap.values(), field, tickIndex);
             castKitSummon(
@@ -157,6 +153,10 @@ export const createGanyuKitBehaviour = ({
     getSkillChargeBonus: createConstellationSkillChargeBonus(2),
     skill: {
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
+        // Measured: gcsim v2.47.2
+        // (MIT) ganyu/aimed.go, the fully charged shot skips 83 frames of its charge while the status
+        // Constellation 6 gives stands, which ganyu/skill.go adds at the Ice Lotus's cast for 1800 frames
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ganyu/aimed.go
         if (combatant.constellationCount >= CONSTELLATION_6)
           grantKitChargeSkip(kitEffectState, combatant.characterId, CHARGE_SKIP_SECONDS);
         castKitTaunt(kitEffectState, body, combatant, {

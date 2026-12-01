@@ -5,13 +5,13 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 import { Element } from "#src/models/shared/Element";
 import { checkIsEnemyAffectedByElement } from "#src/services/combat/aura/checkIsEnemyAffectedByElement";
 import {
-  CONSTELLATION_2,
   CONSTELLATION_2_CHANCE,
   CONSTELLATION_2_COOLDOWN_ID,
   CONSTELLATION_2_COOLDOWN_SECONDS,
   CONSTELLATION_2_PARTICLE_DELAY_ID,
   CONSTELLATION_2_PARTICLE_DELAY_SECONDS,
 } from "#src/services/kit/characters/keqing/constants";
+import { CONSTELLATION_2 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { delayKitEnergy } from "#src/services/kit/effects/delayKitEnergy";

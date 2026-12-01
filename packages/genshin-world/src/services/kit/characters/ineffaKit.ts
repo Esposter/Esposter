@@ -17,6 +17,7 @@ import { firePunishmentEdit } from "#src/services/kit/characters/ineffa/firePuni
 import { markPunishmentEdit } from "#src/services/kit/characters/ineffa/markPunishmentEdit";
 import { movePermutation } from "#src/services/kit/characters/ineffa/movePermutation";
 import { collectKitEnergyDrops } from "#src/services/kit/collectKitEnergyDrops";
+import { ASCENSION_4, CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
@@ -31,23 +32,16 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 
 export const INEFFA_CHARACTER_ID = 10_000_116;
-// Constellation 1's Carrier Flow Composite, as gcsim v2.47.2 (MIT) ineffa/cons.go gives it: each shield she casts
-// Starts 20 seconds of a Lunar-Charged DMG Bonus for the party, of 2.5% per 100 of her ATK at most 50%, read from her
-// Total ATK
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_DAMAGE_BONUS_CAP = 0.5;
 const CONSTELLATION_1_DAMAGE_BONUS_PER_ATTACK = 0.00025;
 const CONSTELLATION_1_SECONDS = 20;
 const CONSTELLATION_1_STATUS_ID = "ineffa-constellation-1";
-
-const CONSTELLATION_2 = 2;
 // Constellation 2, as gcsim v2.47.2 (MIT) ineffa/cons.go gives it: her burst's shield is placed 37 frames in (line 65).
 // The first enemy her burst hits is marked for a Punishment Edit, a Lunar-Charged hit of 3 times her ATK in a radius of
 // 6 metres, which fires on the marked enemy's next hit or 60 frames on, whichever comes first (lines 97, 107, 111)
 // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ineffa/cons.go`
 const CONSTELLATION_2_SHIELD_SECONDS = toKitSeconds(37);
 const PUNISHMENT_EDIT_MULTIPLIER = 3;
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_COOLDOWN_ID = "ineffa-constellation-4-cooldown";
 const CONSTELLATION_4_ENERGY = 5;
 const CONSTELLATION_4_SECONDS = 4;
@@ -68,11 +62,6 @@ const BIRGITTA_PARTICLE_DELAY_SECONDS = toKitSeconds(100);
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ineffa/asc.go
 const BENEDICTION_BASE_DAMAGE_BONUS_PER_ATTACK = 0.007 / 100;
 const BENEDICTION_MAXIMUM_BASE_DAMAGE_BONUS = 0.14;
-// Panoramic Permutation Protocol, Ineffa's Ascension 4 passive: Supreme Instruction: Cyclonic Exterminator gives Ineffa
-// And the active party member Elemental Mastery of 6% of her ATK for 20 seconds, as gcsim v2.47.2 (MIT) ineffa/asc.go
-// Gives it. The amount is priced from her ATK as the burst is cast, and the buff moves to whoever comes on the field
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ineffa/asc.go
-const ASCENSION_4 = 4;
 const PERMUTATION_ELEMENTAL_MASTERY_SHARE = 0.06;
 const PERMUTATION_SECONDS = 20;
 // Ineffa's behaviour: Cleaning Mode places its shield by a task and summons Birgitta after its hit, and Cyclonic
@@ -163,6 +152,11 @@ export const createIneffaKitBehaviour = ({
     burst: {
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
         summonBirgitta(kitEffectState, body, combatant, burstBirgittaSpawnSeconds, burstBirgittaDischarges);
+        // Panoramic Permutation Protocol, Ineffa's Ascension 4 passive: Supreme Instruction: Cyclonic
+        // Exterminator gives Ineffa And the active party member Elemental Mastery of 6% of her
+        // ATK for 20 seconds, as gcsim v2.47.2 (MIT) ineffa/asc.go Gives it. The amount is priced from her
+        // ATK as the burst is cast, and the buff moves to whoever comes on the field
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ineffa/asc.go
         if (combatant.ascension >= ASCENSION_4)
           buffKitMember(kitEffectState, combatant.characterId, {
             amount: PERMUTATION_ELEMENTAL_MASTERY_SHARE * combatant.attributes.attack,
@@ -219,6 +213,9 @@ export const createIneffaKitBehaviour = ({
           ![...context.enemyMap.values()].some((enemy) => checkHasPunishmentEdit(enemy))
         )
           markPunishmentEdit(context, combatant, event.enemy, punishmentEditHit);
+      // Constellation 1's Carrier Flow Composite, as gcsim v2.47.2 (MIT) ineffa/cons.go gives it: each shield she casts
+      // Starts 20 seconds of a Lunar-Charged DMG Bonus for the party, of 2.5% per 100 of her
+      // ATK at most 50%, read from her Total ATK
       if (
         event.kind === KitEventKind.ShieldCast &&
         event.shield.characterId === combatant.characterId &&

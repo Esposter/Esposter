@@ -14,6 +14,7 @@ import { SPIRIT_SOOTHER_HEAL_RESOURCE } from "#src/services/kit/characters/huTao
 import { getPassiveBonuses } from "#src/services/kit/characters/huTao/getPassiveBonuses";
 import { resetSpiritSootherHeals } from "#src/services/kit/characters/huTao/resetSpiritSootherHeals";
 import { startConstellation6Cooldown } from "#src/services/kit/characters/huTao/startConstellation6Cooldown";
+import { ASCENSION_1, CONSTELLATION_2, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -28,7 +29,6 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 
 const PARAMITA_SOURCE = "hu-tao-paramita";
 const FLUTTER_BY_SOURCE = "hu-tao-a1";
-const ASCENSION_1 = 1;
 // Flutter By, as gcsim v2.47.2 (MIT) hutao/asc.go gives it: when the Paramita Guide to Afterlife activated ends, each
 // Ally other than Hu Tao gains 12% CRIT Rate for 8 seconds, from Ascension 1
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/hutao/asc.go
@@ -44,20 +44,10 @@ const BLOOD_BLOSSOM_STATUS_ID = "hu-tao-blood-blossom";
 // The variant's larger share is taken at or under half HP, as gcsim v2.47.2 (MIT) hutao/burst.go has it.
 // The count of heals is a kit resource, which a cast's start clears.
 const SPIRIT_SOOTHER_MAXIMUM_HEALS = 5;
-// Constellation 4, as gcsim v2.47.2 (MIT) hutao/cons.go gives it: upon defeating an enemy Blood Blossom marked, each
-// Ally other than Hu Tao gains 12% CRIT Rate for 15 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/hutao/cons.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_CRITICAL_RATE = 0.12;
 const CONSTELLATION_4_SECONDS = 15;
 const CONSTELLATION_4_SOURCE = "hu-tao-c4";
-// Constellation 6, as gcsim v2.47.2 hutao/cons.go gives it: once a drain leaves her at a quarter of her HP or under,
-// Her CRIT Rate is 100% for 10 seconds, and it comes once in 60 seconds
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_HEALTH_SHARE = 0.25;
-// Constellation 2, Ominous Rainfall, as the game's text gives it (TextMap key 3620258903): Blood Blossom's DMG rises
-// By 10% of Hu Tao's Max HP at the time the effect is applied, and Spirit Soother also applies Blood Blossom
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_MAX_HEALTH_SHARE = 0.1;
 
 export const HU_TAO_CHARACTER_ID = 10_000_046;
@@ -69,6 +59,8 @@ export const HU_TAO_CHARACTER_ID = 10_000_046;
 // Constellation 1's stamina is built as the charged attack's multiplier, while the Paramita stance holds her.
 // Constellation 2 is built: Spirit Soother applies Blood Blossom, and a tick adds 10% of the Max HP she had when the
 // Effect was applied
+// Sanguine Rouge, as gcsim v2.47.2 hutao/asc.go gives it: from Ascension 4, her Pyro DMG Bonus is 33% while her HP is
+// At or under half
 export const createHuTaoKitBehaviour = ({
   readHit,
   readParameter,
@@ -95,6 +87,8 @@ export const createHuTaoKitBehaviour = ({
     tickIntervalSeconds: bloodBlossomIntervalSeconds,
     wielderMaxHealth,
   });
+  // Constellation 2, Ominous Rainfall, as the game's text gives it (TextMap key 3620258903): Blood Blossom's DMG rises
+  // By 10% of Hu Tao's Max HP at the time the effect is applied, and Spirit Soother also applies Blood Blossom
   // Spirit Soother also applies Blood Blossom from Constellation 2, to each enemy its hit strikes
   const getSpiritSootherStatus = (combatant: Combatant, wielderMaxHealth: number): EnemyStatus | undefined =>
     combatant.constellationCount < CONSTELLATION_2 ? undefined : createBloodBlossomStatus(wielderMaxHealth);
@@ -162,6 +156,9 @@ export const createHuTaoKitBehaviour = ({
       }
       // Constellation 4: an enemy her Blood Blossom marked, defeated, gives each ally other than her CRIT Rate
       if (event.kind === KitEventKind.EnemyDefeated) {
+        // Constellation 4, as gcsim v2.47.2 (MIT) hutao/cons.go gives it: upon defeating an enemy Blood
+        // Blossom marked, each Ally other than Hu Tao gains 12% CRIT Rate for 15 seconds
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/hutao/cons.go
         if (
           combatant.constellationCount < CONSTELLATION_4 ||
           !event.enemy.statuses.some(
@@ -181,6 +178,8 @@ export const createHuTaoKitBehaviour = ({
       }
       // Constellation 6: a drain that leaves her at a quarter of her HP or under gives her CRIT Rate, once a minute
       if (event.kind === KitEventKind.HealthChanged) {
+        // Constellation 6, as gcsim v2.47.2 hutao/cons.go gives it: once a drain leaves her at a quarter of her
+        // HP or under, Her CRIT Rate is 100% for 10 seconds, and it comes once in 60 seconds
         if (
           combatant.constellationCount < CONSTELLATION_6 ||
           event.characterId !== combatant.characterId ||

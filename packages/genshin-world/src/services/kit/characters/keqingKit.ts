@@ -11,13 +11,12 @@ import { addConstellation2Particle } from "#src/services/kit/characters/keqing/a
 import { addConstellation6Bonus } from "#src/services/kit/characters/keqing/addConstellation6Bonus";
 import { checkIsConstellation4Reaction } from "#src/services/kit/characters/keqing/checkIsConstellation4Reaction";
 import {
-  CONSTELLATION_1,
   CONSTELLATION_2_PARTICLE_DELAY_ID,
-  CONSTELLATION_4,
   CONSTELLATION_4_ATTACK_BONUS,
   CONSTELLATION_4_SECONDS,
 } from "#src/services/kit/characters/keqing/constants";
 import { collectKitEnergyDrops } from "#src/services/kit/collectKitEnergyDrops";
+import { CONSTELLATION_1, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 
@@ -40,6 +39,19 @@ export const KEQING_CHARACTER_ID = 10_000_042;
 // Her attacks with Electro for the infusion's seconds as it starts, and adds Constellation 1's two Electro hits. From
 // Ascension 4 Starward Sword gives her CRIT Rate and Energy Recharge. Constellations 1, 2, 4 and 6 are built, and her
 // Other passives are not, as no kit event reaches a value the fetched sources give
+// Constellation 1: the recast adds an Electro hit of 50% of ATK 3 frames into it and another at its own hitmark.
+// As gcsim v2.47.2 (MIT) keqing/skill.go gives them, the wiki's point-blank range is not checked either
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/keqing/skill.go
+// Constellation 4: an Electro-related reaction Keqing triggers gives her 25% ATK for 10 seconds, as gcsim v2.47.2 (MIT)
+// The cons.go and keqing.go files give it
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/keqing/cons.go
+// Constellation 6: each Normal Attack, Charged Attack, Elemental Skill and Burst gives her 6% Electro DMG Bonus for 8
+// Seconds, from a source of its own so the same kind of action restarts it, as gcsim v2.47.2 (MIT) keqing/cons.go gives
+// It
+// Constellation 2: a normal or charged attack's hit on an enemy under Electro gives a 50% chance of an Electro
+// Particle, at most once every 5 seconds, which lands 100 frames later at the default ParticleDelay, as gcsim v2.47.2
+// (MIT) keqing/cons.go gives it
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/keqing/cons.go
 export const createKeqingKitBehaviour = ({ kit }: KitRecordReader): KitBehaviour => {
   const [recastHit] = kit.elementalSkillChain?.followUps[0]?.hits ?? [];
   return {

@@ -7,7 +7,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { toLowHealthBurstHits } from "#src/services/kit/characters/kuki/toLowHealthBurstHits";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { ASCENSION_1, ASCENSION_4, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
@@ -28,11 +28,6 @@ const RING_FIELD_ID = "kuki-grass-ring";
 // Her Max HP. Her HP is a party member's health share, so the drain reads it at the cast's first step
 const HP_DRAIN_SHARE = 0.3;
 const HP_DRAIN_FLOOR_SHARE = 0.2;
-// Measured: gcsim (MIT) kuki/asc.go, from Ascension 4 the ring's healing is raised by 75% of Elemental Mastery and its
-// Tick's DMG by 25% of it, and the initial hit's DMG by 25% of it at every ascension
-const ASCENSION_4 = 4;
-// Breaking Free, Kuki's Ascension 1 passive as its text gives it: Healing Bonus +15% while her HP is at or under 50%
-const ASCENSION_1 = 1;
 const BREAKING_FREE_HEALTH_SHARE = 0.5;
 const BREAKING_FREE_HEALING_BONUS = 0.15;
 const ASCENSION_4_HEALING_ELEMENTAL_MASTERY_SHARE = 0.75;
@@ -44,6 +39,7 @@ const BURST_CONSTELLATION = 1;
 const BURST_HALF_HEALTH_SHARE = 0.5;
 
 export const KUKI_CHARACTER_ID = 10_000_065;
+// Breaking Free, Kuki's Ascension 1 passive as its text gives it: Healing Bonus +15% while her HP is at or under 50%
 // Breaking Free raises her Healing Bonus at Ascension 1 while her HP is at or under half
 const getPassiveBonuses = (combatant: Combatant, healthShare: number): { amount: number; attribute: Attribute }[] =>
   combatant.ascension < ASCENSION_1 || healthShare > BREAKING_FREE_HEALTH_SHARE
@@ -68,6 +64,8 @@ export const createKukiKitBehaviour = ({
   const ringTickIntervalSeconds = readSeconds("ringTickInterval");
   // Each tick's DMG lands from a summon, with a share of the striker's Elemental Mastery from Ascension 4
   const ringTickHit = readHit("ringTick", {
+    // Measured: gcsim (MIT) kuki/asc.go, from Ascension 4 the ring's healing is raised by 75% of Elemental
+    // Mastery and its Tick's DMG by 25% of it, and the initial hit's DMG by 25% of it at every ascension
     additiveBaseDamageBonus: (striker) =>
       striker.ascension >= ASCENSION_4
         ? elementalMasteryMultiplier(striker, ASCENSION_4_DAMAGE_ELEMENTAL_MASTERY_SHARE)

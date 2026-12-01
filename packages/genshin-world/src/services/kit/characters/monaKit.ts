@@ -19,55 +19,36 @@ import { getConstellation6Stacks } from "#src/services/kit/characters/mona/getCo
 import { stepConstellation6Sprint } from "#src/services/kit/characters/mona/stepConstellation6Sprint";
 import { checkIsKitHexerei } from "#src/services/kit/checkIsKitHexerei";
 import { checkIsKitSecretRite } from "#src/services/kit/checkIsKitSecretRite";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { takeOne } from "@esposter/shared";
 
-// The phases her phantom and her Hydro DMG Bonus begin at, as gcsim v2.47.2 (MIT) mona/asc.go gives them
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/asc.go
-const ASCENSION_1 = 1;
-const ASCENSION_4 = 4;
 // Measured: gcsim v2.47.2 (MIT) mona/asc.go, Ascension 1's phantom for every 2 seconds of sprint, lasting 2 seconds and
 // Exploding at its end for half of Mirror Reflection's explosion
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/asc.go
 const A1_PHANTOM_SECONDS = 2;
 // Measured: gcsim v2.47.2 (MIT) mona/asc.go, Ascension 4 adds 20% of Mona's Energy Recharge to her Hydro DMG Bonus
 const A4_HYDRO_BONUS_OF_ENERGY_RECHARGE = 0.2;
-// Constellation 1: a party member's hit on an enemy under the Omen gives it the Hydro-related reactions' DMG bonus.
-// It lasts 8 seconds.
-// It is 160% of 15% when Mona is Hexerei with a second Hexerei member and the member is off the field.
-// As gcsim v2.47.2 (MIT) mona/cons.go gives them.
-// A Swirl counts only for the Hydro it absorbs, as a reaction carries that element.
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/cons.go
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_STATUS_ID = "mona-constellation-1";
-// Constellation 4: each party member's strike on an enemy under the Omen or her bubble gains 15% CRIT Rate, and a
-// Hexerei Member's gains 15% CRIT DMG while Mona is Hexerei with a second Hexerei member, as gcsim v2.47.2 (MIT)
-// `mona/cons.go` gives them Its Lunar-Charged and Lunar-Crystallize reactions on such an enemy gain the same, which the
-// Reaction hook carries https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/cons.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_CRITICAL_DAMAGE = 0.15;
 const CONSTELLATION_4_CRITICAL_RATE = 0.15;
 const CONSTELLATION_4_REACTION_TYPES = new Set<ReactionType>([
   LunarReactionType.LunarCharged,
   LunarReactionType.LunarCrystallize,
 ]);
-// Constellation 2: the last hit of a normal attack has a 20% chance to be followed by her Charged Attack's hit, which
-// Can Happen once every 5 seconds, as gcsim v2.47.2 (MIT) mona/cons.go gives it. The follow-up lands with that hit, as
-// An Extra hit of a normal attack does
-// `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/cons.go`
-const CONSTELLATION_2 = 2;
 const FOLLOW_UP_CHANCE = 0.2;
 const FOLLOW_UP_COOLDOWN_SECONDS = 5;
 const FOLLOW_UP_STATUS_ID = "mona-constellation-2";
-// Constellation 6, Illusory Torrent: each second of sprint gives her next Charged Attack 60% more DMG, up to three
-// Seconds, for Eight seconds from the last stack, and the Charged Attack that strikes resets them, as gcsim v2.47.2
-// (MIT) mona/cons.go Gives them. The sprint's second is kept on a clock status a sprint's first step starts, and the
-// Sprint on a status that Runs out a moment after the sprint ends
-// `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/cons.go`
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_BONUS_PER_STACK = 0.6;
 // Ascension 4's Hydro DMG Bonus, which a hit reads as it is priced, from 20% of Mona's Energy Recharge
 const getPassiveBonuses = (combatant: Combatant): { amount: number; attribute: Attribute }[] =>
@@ -89,6 +70,11 @@ const getConstellation4Bonus = (
   party: Party,
   effects: readonly KitEffect[],
 ): { criticalDamageBonus?: number; criticalRateBonus?: number } => {
+  // Constellation 4: each party member's strike on an enemy under the Omen or her bubble gains 15% CRIT Rate, and a
+  // Hexerei Member's gains 15% CRIT DMG while Mona is Hexerei with a second Hexerei member, as gcsim v2.47.2 (MIT)
+  // `mona/cons.go` gives them Its Lunar-Charged and
+  // Lunar-Crystallize reactions on such an enemy gain the same, which the Reaction hook carries
+  // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/cons.go
   if (member.constellationCount < CONSTELLATION_4 || !checkIsOmened(enemy, effects)) return {};
   return {
     criticalDamageBonus:
@@ -108,6 +94,12 @@ const getConstellation1ReactionBonus = (
   { damageBonus, hexereiMultiplier }: { damageBonus: number; hexereiMultiplier: number },
 ): { damageBonus?: number } => {
   const { combatant } = reaction;
+  // Constellation 1: a party member's hit on an enemy under the Omen gives it the Hydro-related reactions' DMG bonus.
+  // It lasts 8 seconds.
+  // It is 160% of 15% when Mona is Hexerei with a second Hexerei member and the member is off the field.
+  // As gcsim v2.47.2 (MIT) mona/cons.go gives them.
+  // A Swirl counts only for the Hydro it absorbs, as a reaction carries that element.
+  // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/cons.go
   if (member.constellationCount < CONSTELLATION_1 || !checkIsConstellation1Reaction(reaction)) return {};
   if (!checkIsKitStatusActive(context.kitEffectState.effects, combatant.characterId, CONSTELLATION_1_STATUS_ID))
     return {};
@@ -155,6 +147,12 @@ export const createMonaKitBehaviour = ({
         index === hits.length - 1
           ? {
               onStrike: ({ activeCombatant: combatant, kitEffectState }) => {
+                // Constellation 6, Illusory Torrent: each second of sprint gives her next Charged Attack 60% more
+                // DMG, up to three Seconds, for Eight seconds from the last stack, and the Charged
+                // Attack that strikes resets them, as gcsim v2.47.2 (MIT) mona/cons.go Gives them.
+                // The sprint's second is kept on a clock status a sprint's first step starts, and the
+                // Sprint on a status that Runs out a moment after the sprint ends
+                // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/cons.go`
                 if (combatant.constellationCount < CONSTELLATION_6) return;
                 addKitStatus(kitEffectState, combatant.characterId, {
                   id: CONSTELLATION_6_BUFF_STATUS_ID,
@@ -170,6 +168,10 @@ export const createMonaKitBehaviour = ({
     // Seconds
     getNormalAttackExtraHit: ({ activeCombatant, kitEffectState, random }, hit, chainIndex) => {
       const { characterId, constellationCount } = activeCombatant;
+      // Constellation 2: the last hit of a normal attack has a 20% chance to be followed by her Charged
+      // Attack's hit, which Can Happen once every 5 seconds, as gcsim v2.47.2 (MIT) mona/cons.go gives it.
+      // The follow-up lands with that hit, as An Extra hit of a normal attack does
+      // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/cons.go`
       if (
         constellationCount < CONSTELLATION_2 ||
         hit !== kit.normalAttacks[chainIndex]?.hits.at(-1) ||
@@ -218,6 +220,8 @@ export const createMonaKitBehaviour = ({
     onSprint: (context, kitState) => {
       const { activeCombatant: combatant, body, kitEffectState } = context;
       if (combatant.constellationCount >= CONSTELLATION_6) stepConstellation6Sprint(context);
+      // The phases her phantom and her Hydro DMG Bonus begin at, as gcsim v2.47.2 (MIT) mona/asc.go gives them
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/mona/asc.go
       if (combatant.ascension < ASCENSION_1 || kitState.sprintSeconds < A1_PHANTOM_SECONDS) return;
       kitState.sprintSeconds -= A1_PHANTOM_SECONDS;
       castKitSummon(kitEffectState, body, combatant, sprintPhantomHits, { attackTag: AttackTag.ElementalSkill });

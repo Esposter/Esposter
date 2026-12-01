@@ -1,5 +1,3 @@
-// Constellation 2's extension of Glacial Waltz, held so its whole lifetime from the cast stays within 15 seconds
-export const CONSTELLATION_2 = 2;
 export const CONSTELLATION_2_EXTENSION_SECONDS = 2.5;
 export const CONSTELLATION_2_MAX_SECONDS = 15;
 export const GLACIAL_WALTZ_ID = "kaeya-glacial-waltz";

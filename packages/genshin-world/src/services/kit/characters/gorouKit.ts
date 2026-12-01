@@ -7,6 +7,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { CONSTELLATION_1, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -42,19 +43,16 @@ const A1_SECONDS = 12;
 const DEFENSE_DAMAGE_ASCENSION = 4;
 const SKILL_DEFENSE_SHARE = 1.56;
 const BURST_DEFENSE_SHARE = 0.156;
-const CONSTELLATION_1 = 1;
 // Constellation 1 cuts the skill's cooldown by 2 seconds, once every 10 seconds, for a nearby character's Geo hit in
 // The field
 const CONSTELLATION_1_COOLDOWN_CUT_SECONDS = 2;
 const CONSTELLATION_1_ICD_ID = "gorou-c1-icd";
 const CONSTELLATION_1_ICD_SECONDS = 10;
-const CONSTELLATION_6 = 6;
 // Constellation 6's CRIT DMG on Geo lasts 12 seconds from each skill or burst, at the level the team's Geo count sets
 // Then
 const CONSTELLATION_6_SECONDS = 12;
 const CONSTELLATION_6_SOURCE = "gorou-c6";
 const CONSTELLATION_6_GEO_COUNT = 3;
-const CONSTELLATION_4 = 4;
 // Constellation 4 heals the active character half his DEF at the cast, every 1.5 seconds from the burst's hit, while
 // General's Glory stands
 const CONSTELLATION_4_DEFENCE_SHARE = 0.5;
