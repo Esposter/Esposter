@@ -11,7 +11,8 @@ const CHONGHUA_FROST_FIELD_WEAPONS = new Set<string>(["CLAYMORE", "POLE", "SWORD
 export const chonghuaFrostField: GcgCardModule = {
   initialRounds: 2,
   modifyDamageDealt: ({ duel, sideIndex }, damage) => {
-    const character = takeOne(duel.sides, sideIndex).characters.at(takeOne(duel.sides, sideIndex).activeIndex);
+    const side = takeOne(duel.sides, sideIndex);
+    const character = side.characters.at(side.activeIndex);
     return damage.damageType === GcgDamageKind.Physical &&
       character !== undefined &&
       CHONGHUA_FROST_FIELD_WEAPONS.has(character.character.weapon)

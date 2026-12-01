@@ -1,16 +1,9 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
-import type { GcgDuel } from "#src/models/gcg/GcgDuel";
-import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
 
 import { Element } from "#src/models/shared/Element";
-import {
-  BANE_OF_ALL_EVIL_ID,
-  LEMNISCATIC_WIND_CYCLING_ID,
-  XIAO_ID,
-  YAKSHAS_MASK_ID,
-} from "#src/services/gcg/cards/constants";
+import { BANE_OF_ALL_EVIL_ID, LEMNISCATIC_WIND_CYCLING_ID, XIAO_ID } from "#src/services/gcg/cards/constants";
+import { findYakshasMask } from "#src/services/gcg/cards/findYakshasMask";
 import { createGcgTalentCard } from "#src/services/gcg/effects/createGcgTalentCard";
-import { takeOne } from "@esposter/shared";
 
 // Conqueror of Evil: Guardian Yaksha, Xiao's talent: equipped to her while she is active, it has her use Bane of All
 // Evil at once. While she has Yaksha's Mask, her Lemniscatic Wind Cycling costs one Anemo die less, and each attachment
@@ -27,14 +20,3 @@ export const conquerorOfEvilGuardianYaksha: GcgCardModule = {
     return mask && mask.usages > 0 ? { count: 1, element: Element.Anemo } : undefined;
   },
 };
-// The Yaksha's Mask attached to a character, if she has one
-const findYakshasMask = (
-  duel: GcgDuel,
-  sideIndex: number,
-  characterIndex: number | undefined,
-): GcgZoneCard | undefined =>
-  characterIndex === undefined
-    ? undefined
-    : takeOne(duel.sides, sideIndex)
-        .characters.at(characterIndex)
-        ?.statuses.find(({ cardId }) => cardId === YAKSHAS_MASK_ID);

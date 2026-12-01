@@ -1,19 +1,16 @@
 import type { GcgDealtDamage } from "#src/models/gcg/GcgDealtDamage";
-import type { GcgDuel } from "#src/models/gcg/GcgDuel";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
 import type { GcgSideState } from "#src/models/gcg/GcgSideState";
 import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 import type { GcgZoneCard } from "#src/models/gcg/GcgZoneCard";
 
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
-import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GcgReactionKind } from "#src/models/gcg/GcgReactionKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { changTheNinth } from "#src/services/gcg/cards/changTheNinth";
+import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
-import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
-import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
 import { describe, expect, test } from "vitest";
@@ -29,18 +26,7 @@ describe("changTheNinth", () => {
 
   // A skill of the side at index 0 has dealt the hits: Chang the Ninth on that side hears it
   const hearSkill = (side: GcgSideState, zoneCard: GcgZoneCard, dealt: GcgDealtDamage[]): void => {
-    const duel: GcgDuel = {
-      actingSideIndex: 0,
-      cardModules: GcgCardIdModuleMap,
-      firstSideIndex: 0,
-      nextFirstSideIndex: 0,
-      phase: GcgPhase.Action,
-      random: () => 0,
-      round: 1,
-      rule: { drawCount: 2, handCardLimit: 10, reactions: [] },
-      sides: [side, createSide([])],
-      skillModules: GcgEffectNameSkillModuleMap,
-    };
+    const duel = createDuel([side, createSide([])]);
     const context: { userSideIndex: number } & GcgEffectContext = { duel, sideIndex: 0, userSideIndex: 0 };
     changTheNinth.onAnySkillUsed?.(context, SKILL, zoneCard, dealt);
   };

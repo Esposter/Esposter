@@ -1,6 +1,6 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { attachGcgAegisOfAbyssalFlame } from "#src/services/gcg/cards/aegisOfAbyssalFlame";
+import { attachGcgAegisOfAbyssalFlame } from "#src/services/gcg/cards/attachGcgAegisOfAbyssalFlame";
 import { checkIsFieryRebirthTriggered } from "#src/services/gcg/cards/checkIsFieryRebirthTriggered";
 import { EMBERS_REKINDLED_ID } from "#src/services/gcg/cards/constants";
 import { takeOne } from "@esposter/shared";
