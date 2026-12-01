@@ -21,8 +21,8 @@ export const getTerrainOverlayBounds = (shape: TerrainShape): TerrainBounds => {
     const fadeX = takeOne(origin, 0);
     const fadeZ = takeOne(origin, 1);
     reaches.push({
-      maxX: fadeX + ((size[0] ?? 1) - 1) * cellSize,
-      maxZ: fadeZ + ((size[1] ?? 1) - 1) * cellSize,
+      maxX: fadeX + (takeOne(size, 0) - 1) * cellSize,
+      maxZ: fadeZ + (takeOne(size, 1) - 1) * cellSize,
       minX: fadeX,
       minZ: fadeZ,
     });

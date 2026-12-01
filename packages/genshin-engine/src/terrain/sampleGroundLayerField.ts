@@ -13,8 +13,8 @@ export const sampleGroundLayerField = (
   z: number,
   weights: Record<GroundLayer, number>,
 ): void => {
-  const sizeX = size[0] ?? 1;
-  const sizeZ = size[1] ?? 1;
+  const sizeX = takeOne(size, 0);
+  const sizeZ = takeOne(size, 1);
   const column = Math.min(Math.max((x - takeOne(origin, 0)) / cellSize, 0), sizeX - 1);
   const row = Math.min(Math.max((z - takeOne(origin, 1)) / cellSize, 0), sizeZ - 1);
   let total = 0;

@@ -11,8 +11,8 @@ export const sampleTerrainResidualFade = (
   x: number,
   z: number,
 ): number => {
-  const sizeX = size[0] ?? 1;
-  const sizeZ = size[1] ?? 1;
+  const sizeX = takeOne(size, 0);
+  const sizeZ = takeOne(size, 1);
   const column = (x - takeOne(origin, 0)) / cellSize;
   const row = (z - takeOne(origin, 1)) / cellSize;
   if (column < 0 || row < 0 || column > sizeX - 1 || row > sizeZ - 1) return 0;

@@ -67,7 +67,7 @@ export const computeTreeTubes = (tubes: readonly TreeTube[]): TreeTubes => {
   let vertexCount = 0;
   let triangleCount = 0;
   for (const [tubeIndex, ringCount] of ringCounts.entries()) {
-    const sideCount = sideCounts[tubeIndex] ?? MIN_TUBE_SIDES;
+    const sideCount = takeOne(sideCounts, tubeIndex);
     vertexCount += ringCount * (sideCount + 1);
     triangleCount += (ringCount - 1) * sideCount * 2;
   }
@@ -81,7 +81,7 @@ export const computeTreeTubes = (tubes: readonly TreeTube[]): TreeTubes => {
   let indexOffset = 0;
   for (const [tubeIndex, tube] of tubes.entries()) {
     const ringCount = takeOne(ringCounts, tubeIndex);
-    const sideCount = sideCounts[tubeIndex] ?? MIN_TUBE_SIDES;
+    const sideCount = takeOne(sideCounts, tubeIndex);
     const ringVertexCount = sideCount + 1;
     let ring = 0;
     for (let span = 0; span < tube.length - 1; span++) {

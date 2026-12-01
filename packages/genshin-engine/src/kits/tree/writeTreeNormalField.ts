@@ -17,9 +17,9 @@ export const writeTreeNormalField = (
   y: number,
   z: number,
 ): boolean => {
-  const sizeX = size[0] ?? 1;
-  const sizeY = size[1] ?? 1;
-  const sizeZ = size[2] ?? 1;
+  const sizeX = takeOne(size, 0);
+  const sizeY = takeOne(size, 1);
+  const sizeZ = takeOne(size, 2);
   const coordinateX = readCellCoordinate(x, takeOne(origin, 0), cellSize, sizeX);
   const coordinateY = readCellCoordinate(y, takeOne(origin, 1), cellSize, sizeY);
   const coordinateZ = readCellCoordinate(z, takeOne(origin, 2), cellSize, sizeZ);
