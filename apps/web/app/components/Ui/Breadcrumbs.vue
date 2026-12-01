@@ -3,6 +3,7 @@ import type { UiBreadcrumb } from "#src/models/ui/UiBreadcrumb";
 
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import { omitUndefined } from "@esposter/shared";
 import { Breadcrumbs } from "@vuetify/v0";
 
 interface Props {
@@ -24,7 +25,8 @@ defineProps<Props>();
         </Breadcrumbs.Divider>
         <Breadcrumbs.Ellipsis v-if="index === 1" flex>
           <Breadcrumbs.Activator #default="{ attrs }" renderless>
-            <button :="attrs" :data-variant="UiButtonVariant.Quiet" type="button" ui-button px-1>…</button>
+            <button :="omitUndefined(attrs)" :data-variant="UiButtonVariant.Quiet" type="button" ui-button px-1
+            >…</button>
           </Breadcrumbs.Activator>
         </Breadcrumbs.Ellipsis>
         <Breadcrumbs.Item text-nowrap>

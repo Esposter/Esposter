@@ -2,6 +2,7 @@
 import type { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import type { ButtonHTMLAttributes } from "vue";
 
+import { omitUndefined } from "@esposter/shared";
 import { Button } from "@vuetify/v0";
 
 interface Props {
@@ -33,7 +34,7 @@ defineExpose({ element });
          request -->
     <button
       ref="element"
-      :="{ ...attrs, ...$attrs }"
+      :="omitUndefined({ ...attrs, ...$attrs })"
       :aria-busy="isPending || undefined"
       :autofocus="isAutofocus || undefined"
       :data-variant="variant"

@@ -133,7 +133,7 @@ useDestroyFocus(() => isConfirming);
         @lock="(id) => emit('lock', id)"
       />
       <Actions
-        :key="selectedCell?.id"
+        :key="selectedCell?.id ?? ''"
         :amount-label
         :details-label
         :is-destroying
