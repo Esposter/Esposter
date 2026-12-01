@@ -34,10 +34,12 @@ import {
   SIN_OF_PRIDE_ID,
   TENGU_JUURAI_AMBUSH_ID,
   TENGU_JUURAI_STORMCLUSTER_ID,
+  TENGU_STORMCALL_SKILL_ID,
 } from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { createSkill } from "#src/services/gcg/cards/createSkill.test";
+import { createTalentCard } from "#src/services/gcg/cards/createTalentCard.test";
 import { crowfeatherCover } from "#src/services/gcg/cards/crowfeatherCover";
 import { cryoHilichurlShooter } from "#src/services/gcg/cards/cryoHilichurlShooter";
 import { darkfireFurnace } from "#src/services/gcg/cards/darkfireFurnace";
@@ -63,6 +65,10 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const TEST_RULE: GcgRule = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
+const ABYSS_LECTOR_ID = 2302;
+const TENGU_STORMCALL = createSkill(TENGU_STORMCALL_SKILL_ID, "Char_Skill_14062", GcgSkillKind.ElementalSkill);
+const SARA_NORMAL_ATTACK = createSkill(14_061, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
+const createEventCard = (id: number): GcgCard => ({ ...createTalentCard(), id, kind: GcgCardKind.Event });
 
 const createChinjuDuel = (dice: Element[]) => {
   const duel = createDuel([
@@ -74,7 +80,6 @@ const createChinjuDuel = (dice: Element[]) => {
 };
 
 describe("fieryRebirth", () => {
-  const ABYSS_LECTOR_ID = 2302;
   const ELEMENTAL_SKILL = createSkill(23_022, "Effect_Damage_Fire_3", GcgSkillKind.ElementalSkill);
 
   test("a lethal hit restores the character to 4 HP, and a second lethal hit defeats it", () => {
@@ -219,7 +224,6 @@ describe("rockPaperScissorsCombo", () => {
 });
 
 describe("chainsOfWardingThunder", () => {
-  const ABYSS_LECTOR_ID = 2302;
   const ELEMENTAL_SKILL = createSkill(23_022, "Effect_Damage_Fire_3", GcgSkillKind.ElementalSkill);
 
   test("while it is on the field, the opposing side's first switch of a round spends 1 more die, and a later switch that round does not", () => {
@@ -314,8 +318,6 @@ describe("lightningLockdown", () => {
 });
 
 describe("aegisOfAbyssalFlame", () => {
-  const ABYSS_LECTOR_ID = 2302;
-
   test("the shield takes a hit first, and once its points are depleted, 1 piercing DMG reaches every opposing character", () => {
     expect.hasAssertions();
 
@@ -386,16 +388,7 @@ describe("aegisOfAbyssalFlame", () => {
 });
 
 describe("embersRekindled", () => {
-  const ABYSS_LECTOR_ID = 2302;
-  const EMBERS_TALENT: GcgCard = {
-    costs: [],
-    descriptionTextId: 1,
-    effects: [],
-    id: EMBERS_REKINDLED_ID,
-    isLocation: false,
-    kind: GcgCardKind.Talent,
-    nameTextId: 1,
-  };
+  const EMBERS_TALENT: GcgCard = { ...createTalentCard(), id: EMBERS_REKINDLED_ID };
 
   test("when its character triggers Fiery Rebirth, the card is discarded and the character gains the Aegis of Abyssal Flame", () => {
     expect.hasAssertions();
@@ -451,16 +444,7 @@ describe("embersRekindled", () => {
 });
 
 describe("absorbingPrism", () => {
-  const ABYSS_LECTOR_ID = 2302;
-  const ABSORBING_PRISM_CARD: GcgCard = {
-    costs: [],
-    descriptionTextId: 1,
-    effects: [],
-    id: ABSORBING_PRISM_ID,
-    isLocation: false,
-    kind: GcgCardKind.Event,
-    nameTextId: 1,
-  };
+  const ABSORBING_PRISM_CARD = createEventCard(ABSORBING_PRISM_ID);
 
   test("when the active character is Electro Hypostasis, it is healed 3 HP and gains the Electro Crystal Core", () => {
     expect.hasAssertions();
@@ -505,8 +489,6 @@ describe("absorbingPrism", () => {
 });
 
 describe("tenguStormcall", () => {
-  const TENGU_STORMCALL = createSkill(14_062, "Char_Skill_14062", GcgSkillKind.ElementalSkill);
-
   test("it deals 1 Electro DMG and summons Tengu Juurai: Ambush for its one use", () => {
     expect.hasAssertions();
 
@@ -570,8 +552,6 @@ describe("tenguJuuraiStormcluster", () => {
 });
 
 describe("darkfireFurnace", () => {
-  const ABYSS_LECTOR_ID = 2302;
-
   test("end Phase deals 1 Pyro DMG to the active character and 1 piercing DMG to each character on standby", () => {
     expect.hasAssertions();
 
@@ -599,7 +579,6 @@ describe("darkfireFurnace", () => {
 });
 
 describe("ominousStar", () => {
-  const ABYSS_LECTOR_ID = 2302;
   const OMINOUS_STAR = createSkill(23_023, "Char_Skill_23023", GcgSkillKind.ElementalBurst);
 
   test("it deals 3 Pyro DMG and summons Darkfire Furnace for its two usages", () => {
@@ -622,9 +601,7 @@ describe("ominousStar", () => {
 });
 
 describe("crowfeatherCover", () => {
-  const TENGU_STORMCALL = createSkill(14_062, "Char_Skill_14062", GcgSkillKind.ElementalSkill);
   const KOUKOU_SENDOU = createSkill(14_063, "Char_Skill_14063", GcgSkillKind.ElementalBurst);
-  const SARA_NORMAL_ATTACK = createSkill(14_061, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
 
   test.each([
     ["Elemental Skill", TENGU_STORMCALL, 8],
@@ -671,16 +648,7 @@ describe("crowfeatherCover", () => {
 });
 
 describe("abyssalSummons", () => {
-  const ABYSS_LECTOR_ID = 2302;
-  const ABYSSAL_SUMMONS_CARD: GcgCard = {
-    costs: [],
-    descriptionTextId: 1,
-    effects: [],
-    id: ABYSSAL_SUMMONS_ID,
-    isLocation: false,
-    kind: GcgCardKind.Event,
-    nameTextId: 1,
-  };
+  const ABYSSAL_SUMMONS_CARD = createEventCard(ABYSSAL_SUMMONS_ID);
 
   test.each([
     ["Cryo Hilichurl Shooter", 0, CRYO_HILICHURL_SHOOTER_ID],
@@ -707,8 +675,6 @@ describe("abyssalSummons", () => {
 });
 
 describe("hilichurl summons", () => {
-  const ABYSS_LECTOR_ID = 2302;
-
   test.each([
     ["Cryo Hilichurl Shooter", CRYO_HILICHURL_SHOOTER_ID, cryoHilichurlShooter],
     ["Hilichurl Berserker", HILICHURL_BERSERKER_ID, hilichurlBerserker],
@@ -737,17 +703,8 @@ describe("hilichurl summons", () => {
 });
 
 describe("sinOfPride", () => {
-  const TENGU_STORMCALL = createSkill(14_062, "Char_Skill_14062", GcgSkillKind.ElementalSkill);
   const KOUKOU_SENDOU = createSkill(14_063, "Char_Skill_14063", GcgSkillKind.ElementalBurst);
-  const SIN_OF_PRIDE_CARD: GcgCard = {
-    costs: [],
-    descriptionTextId: 1,
-    effects: [],
-    id: SIN_OF_PRIDE_ID,
-    isLocation: false,
-    kind: GcgCardKind.Talent,
-    nameTextId: 1,
-  };
+  const SIN_OF_PRIDE_CARD: GcgCard = { ...createTalentCard(), id: SIN_OF_PRIDE_ID };
 
   test("it is equipped to Kujou Sara when she is active, and her Tengu Stormcall is used once at once", () => {
     expect.hasAssertions();
@@ -818,10 +775,6 @@ describe("sinOfPride", () => {
 });
 
 describe("shimenawasReminiscence", () => {
-  const ABYSS_LECTOR_ID = 2302;
-  const TENGU_STORMCALL = createSkill(14_062, "Char_Skill_14062", GcgSkillKind.ElementalSkill);
-  const SARA_NORMAL_ATTACK = createSkill(14_061, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
-
   test("once per round, an Elemental Skill spends one Elemental Die less", () => {
     expect.hasAssertions();
 
@@ -893,7 +846,6 @@ describe("shimenawasReminiscence", () => {
 });
 
 describe("chinjuForest", () => {
-  const SARA_NORMAL_ATTACK = createSkill(14_061, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
   const NORMAL_ATTACK_COSTS: GcgCost[] = [{ count: 2, kind: GcgCostKind.Unaligned }];
 
   test("with an even number of dice, a normal attack costs 1 fewer Unaligned die, and the card spends a usage", () => {
@@ -920,16 +872,7 @@ describe("chinjuForest", () => {
 });
 
 describe("elementalResonanceHighVoltage", () => {
-  const ABYSS_LECTOR_ID = 2302;
-  const HIGH_VOLTAGE_CARD: GcgCard = {
-    costs: [],
-    descriptionTextId: 1,
-    effects: [],
-    id: ELEMENTAL_RESONANCE_HIGH_VOLTAGE_ID,
-    isLocation: false,
-    kind: GcgCardKind.Event,
-    nameTextId: 1,
-  };
+  const HIGH_VOLTAGE_CARD = createEventCard(ELEMENTAL_RESONANCE_HIGH_VOLTAGE_ID);
 
   test("the active character and the next character without maximum Energy each gain 1 Energy", () => {
     expect.hasAssertions();

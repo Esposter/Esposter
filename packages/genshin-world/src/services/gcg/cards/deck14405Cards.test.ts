@@ -1,5 +1,4 @@
 import type { GcgCard } from "#src/models/gcg/GcgCard";
-import type { GcgCharacterState } from "#src/models/gcg/GcgCharacterState";
 import type { GcgCost } from "#src/models/gcg/GcgCost";
 import type { GcgCostSubject } from "#src/models/gcg/GcgCostSubject";
 import type { GcgEffectContext } from "#src/models/gcg/GcgEffectContext";
@@ -33,6 +32,7 @@ import {
   SUPERLATIVE_SUPERSTRENGTH_ID,
   TENKO_KENSHIN_ID,
   TENKO_THUNDERBOLTS_ID,
+  THE_SHRINES_SACRED_SHADE_ID,
   USHI_ID,
   XIAO_ID,
   YAE_MIKO_ID,
@@ -66,16 +66,27 @@ import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const TEST_RULE: GcgRule = await readGcgStandardRule(GAME_DATA_LOCAL_BASE_URL);
+const KOKOMI_ID = 1205;
+const KURAGE_OATH_ID = 12_052;
+const KURAGE = createSkill(KURAGE_OATH_ID, "Char_Skill_12052", GcgSkillKind.ElementalSkill);
+const ITTO_NORMAL_ATTACK = createSkill(16_051, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
+const MASATSU_ZETSUGI_ID = 16_052;
+const MASATSU = createSkill(MASATSU_ZETSUGI_ID, "Char_Skill_16052", GcgSkillKind.ElementalSkill);
+const NEREID_ASCENSION_ID = 12_053;
+const NEREID = createSkill(NEREID_ASCENSION_ID, "Char_Skill_12053", GcgSkillKind.ElementalBurst);
+const ROYAL_DESCENT_ID = 16_053;
+const ROYAL = createSkill(ROYAL_DESCENT_ID, "Char_Skill_16053", GcgSkillKind.ElementalBurst);
+const TENKO = createSkill(TENKO_KENSHIN_ID, "Char_Skill_14083", GcgSkillKind.ElementalBurst);
+const ELECTRO_DIE: GcgCost = { count: 2, element: Element.Electro, kind: GcgCostKind.Dice };
+const createYaeMikoDuel = () =>
+  createDuel([
+    createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
+    createSideState([]),
+  ]);
 
 const createZoneCard = (cardId: number): GcgZoneCard => ({ cardId, counter: 0, rounds: 0, usages: 0 });
-const withHp = (character: GcgCharacterState, hp: number): GcgCharacterState => ({ ...character, hp });
-const withSkills = (character: GcgCharacterState, skills: GcgSkill[]): GcgCharacterState => ({
-  ...character,
-  character: { ...character.character, skills },
-});
 
 describe("capriciousVisage", () => {
-  const ELECTRO_DIE: GcgCost = { count: 2, element: Element.Electro, kind: GcgCostKind.Dice };
   const TALENT_CARD = createTalentCard();
   const EVENT_CARD: GcgCard = { ...TALENT_CARD, id: 331_803, kind: GcgCardKind.Event };
   const ELEMENTAL_SKILL: GcgSkill = createSkill(14_082, "Effect_Damage_Electro_2", GcgSkillKind.ElementalSkill);
@@ -84,10 +95,7 @@ describe("capriciousVisage", () => {
   test("a talent card played spends one Elemental Die less, and once a round only", () => {
     expect.hasAssertions();
 
-    const duel = createDuel([
-      createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
-      createSideState([]),
-    ]);
+    const duel = createYaeMikoDuel();
     const context: GcgEffectContext = { characterIndex: 0, duel, sideIndex: 0 };
     const zoneCard = createZoneCard(CAPRICIOUS_VISAGE_ID);
     const subject: GcgCostSubject = { card: TALENT_CARD, costs: [{ ...ELECTRO_DIE }], element: Element.Electro };
@@ -105,10 +113,7 @@ describe("capriciousVisage", () => {
   test("an elemental skill used spends one Elemental Die less", () => {
     expect.hasAssertions();
 
-    const duel = createDuel([
-      createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
-      createSideState([]),
-    ]);
+    const duel = createYaeMikoDuel();
     const subject: GcgCostSubject = { costs: [{ ...ELECTRO_DIE }], element: Element.Electro, skill: ELEMENTAL_SKILL };
 
     expect(
@@ -130,10 +135,7 @@ describe("capriciousVisage", () => {
   ])("it does not reduce %s", (_name, subject) => {
     expect.hasAssertions();
 
-    const duel = createDuel([
-      createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
-      createSideState([]),
-    ]);
+    const duel = createYaeMikoDuel();
 
     expect(
       capriciousVisage.reduceCost?.(
@@ -146,8 +148,6 @@ describe("capriciousVisage", () => {
 });
 
 describe("thunderAndEternity", () => {
-  const KOKOMI_ID = 1205;
-
   test("it converts every Elemental Die of its side to an Omni die", () => {
     expect.hasAssertions();
 
@@ -195,15 +195,11 @@ describe("thunderAndEternity", () => {
 });
 
 describe("bakeKurage", () => {
-  const KOKOMI_ID = 1205;
-  const KURAGE_OATH_ID = 12_052;
-  const KURAGE = createSkill(KURAGE_OATH_ID, "Char_Skill_12052", GcgSkillKind.ElementalSkill);
-
   test("it deals 1 Hydro DMG and heals its active character 1 HP at the End Phase, spending a usage", () => {
     expect.hasAssertions();
 
     const duel = createDuel([
-      createSideState([withHp(createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } }), 9)]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID }, hp: 9 })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
     ]);
     takeOne(duel.sides, 0).summons.push({ ...createGcgZoneCard(BAKE_KURAGE_ID, bakeKurage), usages: 2 });
@@ -232,7 +228,6 @@ describe("bakeKurage", () => {
 });
 
 describe("ceremonialGarment", () => {
-  const KOKOMI_ID = 1205;
   const KOKOMI_NORMAL_ATTACK = createSkill(12_051, "Effect_Damage_Water_1", GcgSkillKind.NormalAttack);
 
   test("its character's Normal Attacks deal 1 more DMG, and heal every character 1 HP after the attack", () => {
@@ -244,7 +239,7 @@ describe("ceremonialGarment", () => {
           ...createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } }),
           statuses: [createGcgZoneCard(CEREMONIAL_GARMENT_ID, ceremonialGarment)],
         },
-        withHp(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), 5),
+        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID }, hp: 5 }),
       ]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
     ]);
@@ -304,10 +299,7 @@ describe("yakan Evocation: Sesshou Sakura", () => {
   test("it summons a Sesshou Sakura", () => {
     expect.hasAssertions();
 
-    const duel = createDuel([
-      createSideState([createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } })]),
-      createSideState([]),
-    ]);
+    const duel = createYaeMikoDuel();
     runGcgSkillUse({ duel, sideIndex: 0 }, YAKAN);
 
     expect(takeOne(duel.sides, 0).summons.map(({ cardId }) => cardId)).toStrictEqual([SESSHOU_SAKURA_ID]);
@@ -332,14 +324,12 @@ describe("yakan Evocation: Sesshou Sakura", () => {
 });
 
 describe("great Secret Art: Tenko Kenshin", () => {
-  const TENKO = createSkill(TENKO_KENSHIN_ID, "Char_Skill_14083", GcgSkillKind.ElementalBurst);
-
   test("it deals 4 Electro DMG and, with a Sesshou Sakura on its side, destroys it and creates Tenko Thunderbolts", () => {
     expect.hasAssertions();
 
     const duel = createDuel([
       createSideState([
-        withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
+        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, skills: [TENKO] } }),
       ]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
     ]);
@@ -389,9 +379,6 @@ describe("tenkoThunderbolts", () => {
 });
 
 describe("ushi", () => {
-  const MASATSU_ZETSUGI_ID = 16_052;
-  const MASATSU = createSkill(MASATSU_ZETSUGI_ID, "Char_Skill_16052", GcgSkillKind.ElementalSkill);
-
   test("the active character takes 1 less DMG, once", () => {
     expect.hasAssertions();
 
@@ -435,7 +422,7 @@ describe("ushi", () => {
 
     const duel = createDuel([
       createSideState([
-        withSkills(createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } }), [MASATSU]),
+        createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID, skills: [MASATSU] } }),
       ]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
     ]);
@@ -467,8 +454,6 @@ describe("ushi", () => {
 });
 
 describe("ragingOniKing", () => {
-  const ITTO_NORMAL_ATTACK = createSkill(16_051, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
-
   test("its character's Normal Attacks deal 1 more DMG, and its Physical DMG becomes Geo DMG", () => {
     expect.hasAssertions();
 
@@ -514,8 +499,6 @@ describe("ragingOniKing", () => {
 });
 
 describe("superlativeSuperstrength", () => {
-  const ITTO_NORMAL_ATTACK = createSkill(16_051, "Effect_Damage_Physic_2", GcgSkillKind.NormalAttack);
-
   test("a Charged Attack deals 1 more DMG and spends a usage", () => {
     expect.hasAssertions();
 
@@ -601,19 +584,12 @@ describe("superlativeSuperstrength", () => {
 });
 
 describe("emblemOfSeveredFate", () => {
-  const KOKOMI_ID = 1205;
-  const TENKO = createSkill(TENKO_KENSHIN_ID, "Char_Skill_14083", GcgSkillKind.ElementalBurst);
-  const NEREID_ASCENSION_ID = 12_053;
-  const NEREID = createSkill(NEREID_ASCENSION_ID, "Char_Skill_12053", GcgSkillKind.ElementalBurst);
-  const ROYAL_DESCENT_ID = 16_053;
-  const ROYAL = createSkill(ROYAL_DESCENT_ID, "Char_Skill_16053", GcgSkillKind.ElementalBurst);
-
   test("after another character of its side uses an Elemental Burst, its character gains 1 Energy", () => {
     expect.hasAssertions();
 
     const duel = createDuel([
       createSideState([
-        withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
+        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, skills: [TENKO] } }),
         {
           ...createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } }),
           equipments: [createGcgZoneCard(EMBLEM_OF_SEVERED_FATE_ID, emblemOfSeveredFate)],
@@ -631,14 +607,14 @@ describe("emblemOfSeveredFate", () => {
 
     const duel = createDuel([
       createSideState([
-        withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
+        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, skills: [TENKO] } }),
       ]),
       createSideState([
         {
           ...createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } }),
           equipments: [createGcgZoneCard(EMBLEM_OF_SEVERED_FATE_ID, emblemOfSeveredFate)],
         },
-        withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
+        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, skills: [TENKO] } }),
       ]),
     ]);
     runGcgSkillUse({ duel, sideIndex: 0 }, TENKO);
@@ -652,15 +628,15 @@ describe("emblemOfSeveredFate", () => {
     const duel = createDuel([
       createSideState([
         {
-          ...withSkills(createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } }), [ROYAL]),
+          ...createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID, skills: [ROYAL] } }),
           equipments: [createGcgZoneCard(EMBLEM_OF_SEVERED_FATE_ID, emblemOfSeveredFate)],
         },
         {
-          ...withSkills(createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } }), [NEREID]),
+          ...createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID, skills: [NEREID] } }),
           equipments: [createGcgZoneCard(EMBLEM_OF_SEVERED_FATE_ID, emblemOfSeveredFate)],
         },
       ]),
-      createSideState([withHp(createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } }), 20)]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID }, hp: 20 })]),
     ]);
     runGcgSkillUse({ duel, sideIndex: 0 }, ROYAL);
     takeOne(duel.sides, 0).activeIndex = 1;
@@ -679,7 +655,7 @@ describe("emblemOfSeveredFate", () => {
           equipments: [createGcgZoneCard(EMBLEM_OF_SEVERED_FATE_ID, emblemOfSeveredFate)],
         },
       ]),
-      createSideState([withHp(createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } }), 20)]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID }, hp: 20 })]),
     ]);
     runGcgSkillUse({ duel, sideIndex: 0 }, ROYAL);
 
@@ -692,8 +668,6 @@ describe("emblemOfSeveredFate", () => {
 });
 
 describe("hanachirusato", () => {
-  const KOKOMI_ID = 1205;
-  const ELECTRO_DIE: GcgCost = { count: 2, element: Element.Electro, kind: GcgCostKind.Dice };
   const TALENT_CARD = createTalentCard();
   const WEAPON_CARD: GcgCard = { ...TALENT_CARD, id: 311_401, kind: GcgCardKind.Weapon };
 
@@ -764,8 +738,6 @@ describe("hanachirusato", () => {
 });
 
 describe("kidKujirai", () => {
-  const KOKOMI_ID = 1205;
-
   test("at the Action Phase it creates an Omni die and moves to the opposing Support Zone when it has room", () => {
     expect.hasAssertions();
 
@@ -800,17 +772,14 @@ describe("kidKujirai", () => {
 });
 
 describe("theShrinesSacredShade", () => {
-  const ELECTRO_DIE: GcgCost = { count: 2, element: Element.Electro, kind: GcgCostKind.Dice };
-  const TENKO = createSkill(TENKO_KENSHIN_ID, "Char_Skill_14083", GcgSkillKind.ElementalBurst);
   const YAKAN = createSkill(YAKAN_EVOCATION_ID, "Char_Skill_14082", GcgSkillKind.ElementalSkill);
-  const SHRINE_TALENT_ID = 214_081;
 
   test("it is played on Yae Miko and uses Great Secret Art: Tenko Kenshin at once", () => {
     expect.hasAssertions();
 
     const duel = createDuel([
       createSideState([
-        withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [TENKO]),
+        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID, skills: [TENKO] } }),
       ]),
       createSideState([]),
     ]);
@@ -826,11 +795,10 @@ describe("theShrinesSacredShade", () => {
     const duel = createDuel([
       createSideState([
         {
-          ...withSkills(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), [
-            TENKO,
-            YAKAN,
-          ]),
-          equipments: [createGcgZoneCard(SHRINE_TALENT_ID, theShrinesSacredShade)],
+          ...createGcgCharacterState({
+            character: { element: Element.Electro, id: YAE_MIKO_ID, skills: [TENKO, YAKAN] },
+          }),
+          equipments: [createGcgZoneCard(THE_SHRINES_SACRED_SHADE_ID, theShrinesSacredShade)],
         },
       ]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
@@ -853,16 +821,11 @@ describe("theShrinesSacredShade", () => {
 });
 
 describe("masatsu Zetsugi: Akaushi Burst!", () => {
-  const MASATSU_ZETSUGI_ID = 16_052;
-  const MASATSU = createSkill(MASATSU_ZETSUGI_ID, "Char_Skill_16052", GcgSkillKind.ElementalSkill);
-
   test("it deals 1 Geo DMG, summons Ushi and gains Superlative Superstrength", () => {
     expect.hasAssertions();
 
     const duel = createDuel([
-      createSideState([
-        withSkills(createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } }), []),
-      ]),
+      createSideState([createGcgCharacterState({ character: { element: Element.Geo, id: ARATAKI_ITTO_ID } })]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
     ]);
     runGcgSkillUse({ duel, sideIndex: 0 }, MASATSU);
@@ -876,9 +839,6 @@ describe("masatsu Zetsugi: Akaushi Burst!", () => {
 });
 
 describe("royal Descent: Behold, Itto the Evil!", () => {
-  const ROYAL_DESCENT_ID = 16_053;
-  const ROYAL = createSkill(ROYAL_DESCENT_ID, "Char_Skill_16053", GcgSkillKind.ElementalBurst);
-
   test("it deals 4 Geo DMG and gains Raging Oni King", () => {
     expect.hasAssertions();
 
@@ -896,17 +856,13 @@ describe("royal Descent: Behold, Itto the Evil!", () => {
 });
 
 describe("nereidsAscension", () => {
-  const KOKOMI_ID = 1205;
-  const NEREID_ASCENSION_ID = 12_053;
-  const NEREID = createSkill(NEREID_ASCENSION_ID, "Char_Skill_12053", GcgSkillKind.ElementalBurst);
-
   test("it deals 2 Hydro DMG, heals all its characters 1 HP and gains Ceremonial Garment", () => {
     expect.hasAssertions();
 
     const duel = createDuel([
       createSideState([
         createGcgCharacterState({ character: { element: Element.Hydro, id: KOKOMI_ID } }),
-        withHp(createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID } }), 5),
+        createGcgCharacterState({ character: { element: Element.Electro, id: YAE_MIKO_ID }, hp: 5 }),
       ]),
       createSideState([createGcgCharacterState({ character: { element: Element.Anemo, id: XIAO_ID } })]),
     ]);
@@ -921,10 +877,6 @@ describe("nereidsAscension", () => {
 });
 
 describe("kurage's Oath", () => {
-  const KOKOMI_ID = 1205;
-  const KURAGE_OATH_ID = 12_052;
-  const KURAGE = createSkill(KURAGE_OATH_ID, "Char_Skill_12052", GcgSkillKind.ElementalSkill);
-
   test("it applies Hydro to its character and summons Bake-Kurage", () => {
     expect.hasAssertions();
 
