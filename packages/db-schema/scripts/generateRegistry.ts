@@ -13,10 +13,17 @@ interface RegistryEntry {
 const sourceDirectory = join(import.meta.dirname, "..", "src");
 const generatedDirectory = join(sourceDirectory, "generated");
 const TOMBSTONE_INDEX_CALL_REGEX = /\bcreateTombstoneIndex\(/u;
-// Written above the overlay's tombstone list, which is read off the schema's createTombstoneIndex calls
-const TOMBSTONE_LIST_COMMENT = `// The tables whose soft deletes the overlay reads back as tombstones, so the nightly purge removes their tombstones.
-// A table joins the list by calling createTombstoneIndex in its definition, the index the purge reads through.
-// Every D1 table has a deletedAt column from the metadata, so that column alone cannot tell these tables apart.
+// A string or a template is kept whole, so a `//` inside one is not read as a comment, and each comment is dropped
+const COMMENT_OR_STRING_REGEX =
+  /(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\/\*[\s\S]*?\*\/|\/\/.*/gu;
+// A commented-out call is no call, so the test reads a chunk with its comments dropped
+const stripComments = (text: string): string =>
+  text.replaceAll(COMMENT_OR_STRING_REGEX, (token) => (token.startsWith("/") ? "" : token));
+// Written above the overlay's tombstone list, which is read off the createTombstoneIndex calls in schema/
+const TOMBSTONE_LIST_COMMENT = `// The D1 tables whose soft deletes the overlay reads back as tombstones, so the nightly purge removes their tombstones.
+// A table under schema/ joins the list by calling createTombstoneIndex in its definition, the index the purge reads.
+// An object's table calls it too, but its alarm purges it inside the object, and this purge reads D1 alone, so it is
+// Not listed. A D1 table's deletedAt column comes from the metadata, so that column alone cannot tell them apart.
 // The recycle bin's table is soft-deleted too, but its own purge destroys it on its own retention, so it is not listed.
 // The registry test fails when a server statement soft-deletes a table this list does not name.`;
 
@@ -29,7 +36,8 @@ const readEntries = async (pattern: string, declarationRegex: RegExp): Promise<R
     // Each top-level export opens a chunk that runs to the next one, so a call inside a chunk is its declaration's own
     const declarations = text.split(/^(?=export )/mu).flatMap((chunk) => {
       const exportName = chunk.match(declarationRegex)?.groups?.exportName;
-      return exportName === undefined ? [] : [{ exportName, isTombstoned: TOMBSTONE_INDEX_CALL_REGEX.test(chunk) }];
+      const isTombstoned = TOMBSTONE_INDEX_CALL_REGEX.test(stripComments(chunk));
+      return exportName === undefined ? [] : [{ exportName, isTombstoned }];
     });
     if (declarations.length > 0)
       entries.push({

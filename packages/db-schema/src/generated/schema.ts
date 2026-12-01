@@ -99,9 +99,10 @@ export const schema = {
   verificationsInAuth,
   webhooksInMessage,
 };
-// The tables whose soft deletes the overlay reads back as tombstones, so the nightly purge removes their tombstones.
-// A table joins the list by calling createTombstoneIndex in its definition, the index the purge reads through.
-// Every D1 table has a deletedAt column from the metadata, so that column alone cannot tell these tables apart.
+// The D1 tables whose soft deletes the overlay reads back as tombstones, so the nightly purge removes their tombstones.
+// A table under schema/ joins the list by calling createTombstoneIndex in its definition, the index the purge reads.
+// An object's table calls it too, but its alarm purges it inside the object, and this purge reads D1 alone, so it is
+// Not listed. A D1 table's deletedAt column comes from the metadata, so that column alone cannot tell them apart.
 // The recycle bin's table is soft-deleted too, but its own purge destroys it on its own retention, so it is not listed.
 // The registry test fails when a server statement soft-deletes a table this list does not name.
 export const OVERLAY_TOMBSTONE_TABLES = [
