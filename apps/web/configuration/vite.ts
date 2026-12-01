@@ -1,7 +1,7 @@
 /* oxlint-disable error-handling/no-bare-error -- runtime: the Nuxt config loads before @esposter/shared is built */
 import type { NuxtConfig } from "nuxt/schema";
 
-import { ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
+import { BUILD_ASSETS_DIRECTORY, ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";
 
 interface BuildLog {
   code?: string;
@@ -90,8 +90,9 @@ export const viteHooks: NuxtConfig["hooks"] = {
     const buildAssetsDirectory = `${nuxt.options.app.buildAssetsDir.replaceAll(/^\/|\/$/gu, "")}/`;
     // Nuxt defines the helper in its entry only, so a worker, which never loads the entry, would call an undefined
     // Function the moment its chunk reads an asset: the build folder is root-relative, which is what the helper
-    // Answers where there is no base or CDN, so a worker takes that path
-    const buildAssetsUrl = `(globalThis.__buildAssetsURL ?? ((file) => ${JSON.stringify(`/${buildAssetsDirectory}`)} + file))`;
+    // Answers where there is no base or CDN, so a worker takes that path. The folder is the shared constant, a literal
+    // Of plain characters, so no configured value is written into the code
+    const buildAssetsUrl = `(globalThis.__buildAssetsURL ?? ((file) => "/${BUILD_ASSETS_DIRECTORY}/" + file))`;
     // The service worker's precache leaves the engine folder out, so an engine's file is named under it. A dev build
     // Names its assets by Vite's own rule and has no `assetFileNames` function here, so it is left as it is
     const output = config.build?.rolldownOptions?.output;
