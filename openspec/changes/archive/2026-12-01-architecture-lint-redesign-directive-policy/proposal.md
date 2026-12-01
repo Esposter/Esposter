@@ -2,7 +2,7 @@
 
 ## Why
 
-Once the [rule fixes](../../architecture-lint-redesign-rule-fixes/design.md), the [loop rule](../../architecture-lint-redesign-loop-dependency/design.md) and the [trim](../../architecture-lint-redesign-config-trim/design.md) have landed, every remaining directive argues for the code and not against a rule. Nothing keeps it that way. A reason is free text, so a new directive that really means "the rule is wrong" reads exactly like one that means "the host forces this", and the next rule bug starts collecting sites again. The only reason form checked today is the loop rule's named shape.
+Once the [rule fixes](../architecture-lint-redesign-rule-fixes/design.md), the [loop rule](../architecture-lint-redesign-loop-dependency/design.md) and the [trim](../architecture-lint-redesign-config-trim/design.md) have landed, every remaining directive argues for the code and not against a rule. Nothing keeps it that way. A reason is free text, so a new directive that really means "the rule is wrong" reads exactly like one that means "the host forces this", and the next rule bug starts collecting sites again. The only reason form checked today is the loop rule's named shape.
 
 ## What Changes
 
