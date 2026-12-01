@@ -17,6 +17,21 @@ export const checkPage = async (
   page.on("console", (message) => {
     if (HYDRATION_MESSAGE_REGEX.test(message.text())) messages.push(message.text());
   });
+  // What a page that stalls leaves behind, kept only to be named beside a failure: a chunk that 404s, a request the
+  // Network drops, a script that throws or a renderer that dies each ends in the same "never finished hydrating"
+  const diagnostics: string[] = [];
+  page.on("pageerror", (error) => {
+    diagnostics.push(`page error: ${error.message}`);
+  });
+  page.on("crash", () => {
+    diagnostics.push("the page crashed");
+  });
+  page.on("requestfailed", (request) => {
+    diagnostics.push(`request failed: ${request.url()} ${request.failure()?.errorText ?? ""}`);
+  });
+  page.on("response", (response) => {
+    if (response.status() >= 400) diagnostics.push(`answered ${response.status()}: ${response.url()}`);
+  });
   const { promise, resolve } = Promise.withResolvers<boolean>();
   await page.exposeFunction(HYDRATED_BINDING, () => {
     resolve(true);
@@ -28,9 +43,11 @@ export const checkPage = async (
   timeout.abort();
   await context.close();
   const name = `${location} at ${device.viewport?.width}x${device.viewport?.height}${storageState ? " signed in" : ""}`;
-  console.info(`${name}: ${isHydrated && messages.length === 0 ? "clean" : "mismatched"}`);
+  const isClean = isHydrated && messages.length === 0;
+  console.info(`${name}: ${isClean ? "clean" : "mismatched"}`);
   return [
     ...(isHydrated ? [] : [`${name}: never finished hydrating`]),
     ...messages.map((message) => `${name}: ${message}`),
+    ...(isClean ? [] : diagnostics.map((diagnostic) => `${name}: ${diagnostic}`)),
   ];
 };
