@@ -7,7 +7,7 @@ import { and, getTableName, isNotNull, lt } from "drizzle-orm";
 // Overlay soft-deletes. A tombstone is hidden from every read and from the view, so its removal changes no view and
 // Publishes no topic, and no reader is woken to fetch it. A table that fails is logged, and the others still run.
 // Each table's delete is one statement that reads only through its partial index on deletedAt, which holds nothing but
-// Tombstones, so it reads the expired ones and never a live row. The registry test names each listed table without one
+// Tombstones, so it reads the expired ones and never a live row. Each listed table has that index from its definition
 export const purgeExpiredTombstones = async (): Promise<void> => {
   const cutoff = new Date(Date.now() - TOMBSTONE_RETENTION_MS);
   await Promise.all(
