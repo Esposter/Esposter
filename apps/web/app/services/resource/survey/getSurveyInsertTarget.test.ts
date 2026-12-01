@@ -7,27 +7,22 @@ import { describe, expect, test } from "vitest";
 import { SurveyNodeType } from "vue-survey-engine-headless";
 
 describe(getSurveyInsertTarget, () => {
+  const twoQuestionDocument = createSurveyTestDocument([
+    createSurveyTestPage([createSurveyTestQuestion("name"), createSurveyTestQuestion("name")]),
+  ]);
+
   test("takes a kind straight after the selected question, in the question's own slot", () => {
     expect.hasAssertions();
 
-    const document = createSurveyTestDocument([
-      createSurveyTestPage([createSurveyTestQuestion("question1"), createSurveyTestQuestion("question2")]),
-    ]);
-
-    expect(getSurveyInsertTarget(document, "/content/0/props/children/0", SurveyNodeType.Rating)).toStrictEqual({
-      index: 1,
-      slotPointer: "/content/0/props/children",
-    });
+    expect(
+      getSurveyInsertTarget(twoQuestionDocument, "/content/0/props/children/0", SurveyNodeType.Rating),
+    ).toStrictEqual({ index: 1, slotPointer: "/content/0/props/children" });
   });
 
   test("takes a kind at the end of the first page when nothing is selected", () => {
     expect.hasAssertions();
 
-    const document = createSurveyTestDocument([
-      createSurveyTestPage([createSurveyTestQuestion("question1"), createSurveyTestQuestion("question2")]),
-    ]);
-
-    expect(getSurveyInsertTarget(document, "", SurveyNodeType.Rating)).toStrictEqual({
+    expect(getSurveyInsertTarget(twoQuestionDocument, "", SurveyNodeType.Rating)).toStrictEqual({
       index: 2,
       slotPointer: "/content/0/props/children",
     });
@@ -36,11 +31,7 @@ describe(getSurveyInsertTarget, () => {
   test("takes a kind at the end of a selected page, since no place after the page takes it", () => {
     expect.hasAssertions();
 
-    const document = createSurveyTestDocument([
-      createSurveyTestPage([createSurveyTestQuestion("question1"), createSurveyTestQuestion("question2")]),
-    ]);
-
-    expect(getSurveyInsertTarget(document, "/content/0", SurveyNodeType.Text)).toStrictEqual({
+    expect(getSurveyInsertTarget(twoQuestionDocument, "/content/0", SurveyNodeType.Text)).toStrictEqual({
       index: 2,
       slotPointer: "/content/0/props/children",
     });

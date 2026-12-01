@@ -8,7 +8,3 @@ export const SurveyImageExtras: Partial<Record<SurveyNodeType, Component[]>> = {
   [SurveyNodeType.Image]: [ImageUpload],
   [SurveyNodeType.ImagePicker]: [ImageChoicesEditor],
 };
-// The props an image kind's editors draw, which its form leaves out so each prop is drawn once
-export const SurveyImageExtrasKeyMap: Partial<Record<SurveyNodeType, string[]>> = {
-  [SurveyNodeType.ImagePicker]: ["choices"],
-};

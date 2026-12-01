@@ -5,14 +5,14 @@ import { surveyDocumentSchema, SurveyNodeType } from "vue-survey-engine-headless
 
 // Each node takes a fresh id, which the document schema requires to be unique
 const createImage = (imageLink: string) => ({
-  props: { id: v7(), imageLink, name: "image" },
+  props: { id: v7(), imageLink, name: "name" },
   type: SurveyNodeType.Image,
 });
 const createPicker = (imageLinks: string[]) => ({
   props: {
     choices: imageLinks.map((imageLink) => ({ imageLink, text: "", value: imageLink })),
     id: v7(),
-    name: "picker",
+    name: "name",
   },
   type: SurveyNodeType.ImagePicker,
 });
@@ -49,7 +49,7 @@ describe(collectSurveyFileUrls, () => {
 
     const panel = { props: { children: [createImage("d")], id: v7() }, type: SurveyNodeType.Panel };
     const dynamicPanel = {
-      props: { id: v7(), name: "dynamic", template: [createImage("e")] },
+      props: { id: v7(), name: "name", template: [createImage("e")] },
       type: SurveyNodeType.PanelDynamic,
     };
     const document = surveyDocumentSchema.parse({

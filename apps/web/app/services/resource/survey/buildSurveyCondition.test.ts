@@ -7,12 +7,10 @@ import { runSurveyExpression } from "survey-expression";
 import { describe, expect, test } from "vitest";
 
 describe(buildSurveyCondition, () => {
+  const EQUALS_A: SurveyConditionRow = { operator: SurveyConditionOperator.Equals, questionName: "a", value: "a" };
+
   test.each([
-    [
-      "a string value is quoted",
-      [{ operator: SurveyConditionOperator.Equals, questionName: "a", value: "a" }],
-      "{a} = 'a'",
-    ],
+    ["a string value is quoted", [EQUALS_A], "{a} = 'a'"],
     [
       "a number is written bare",
       [{ operator: SurveyConditionOperator.Greater, questionName: "a", value: 0 }],
@@ -60,7 +58,7 @@ describe(buildSurveyCondition, () => {
 
     const rows: SurveyConditionRow[] = [
       { operator: SurveyConditionOperator.Equals, questionName: "", value: "a" },
-      { operator: SurveyConditionOperator.Equals, questionName: "a", value: "a" },
+      EQUALS_A,
     ];
 
     expect(buildSurveyCondition(rows, SurveyConditionJoin.And)).toBe("{a} = 'a'");
@@ -76,10 +74,7 @@ describe(buildSurveyCondition, () => {
     expect.hasAssertions();
 
     const condition = buildSurveyCondition(
-      [
-        { operator: SurveyConditionOperator.Equals, questionName: "a", value: "a" },
-        { operator: SurveyConditionOperator.NotEquals, questionName: "b", value: "a" },
-      ],
+      [EQUALS_A, { operator: SurveyConditionOperator.NotEquals, questionName: "b", value: "a" }],
       SurveyConditionJoin.And,
     );
 

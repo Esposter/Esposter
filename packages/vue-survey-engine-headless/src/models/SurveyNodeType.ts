@@ -24,3 +24,4 @@ export const SurveyNodeType = {
   Text: "text",
 } as const;
 export type SurveyNodeType = (typeof SurveyNodeType)[keyof typeof SurveyNodeType];
+export const SurveyNodeTypes: readonly SurveyNodeType[] = Object.values(SurveyNodeType);

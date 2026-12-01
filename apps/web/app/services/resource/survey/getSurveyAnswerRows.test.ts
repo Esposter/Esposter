@@ -1,7 +1,7 @@
 import { getSurveyAnswerRows } from "#src/services/resource/survey/getSurveyAnswerRows";
 import { describe, expect, test } from "vitest";
 
-describe("getSurveyAnswerRows", () => {
+describe(getSurveyAnswerRows, () => {
   test("holds the count of empty rows while nothing is answered", () => {
     expect.hasAssertions();
 

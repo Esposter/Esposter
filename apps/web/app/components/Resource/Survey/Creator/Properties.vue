@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { SurveyRootProps } from "vue-survey-engine-headless";
 
-import { SurveyImageExtras, SurveyImageExtrasKeyMap } from "#src/services/resource/survey/SurveyImageExtras";
+import { SurveyImageExtras } from "#src/services/resource/survey/SurveyImageExtras";
+import { SurveyImageExtrasKeyMap } from "#src/services/resource/survey/SurveyImageExtrasKeyMap";
 import { SurveyNodeExtrasComponentMap } from "#src/services/resource/survey/SurveyNodeExtrasComponentMap";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { checkIsDeepEqual } from "@esposter/shared";
