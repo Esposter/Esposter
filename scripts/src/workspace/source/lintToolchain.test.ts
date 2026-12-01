@@ -25,7 +25,7 @@ describe("lintToolchain", () => {
     ).toStrictEqual([]);
   });
 
-  test("the classic compiler installed only for the app's Vue compiler", () => {
+  test("the classic compiler installed nowhere", () => {
     expect.hasAssertions();
 
     const manifestListings = readSweepFilePaths("*package.json").flatMap((path) => {
@@ -35,7 +35,7 @@ describe("lintToolchain", () => {
       );
     });
 
-    expect(manifestListings).toStrictEqual(["apps/web/package.json devDependencies"]);
+    expect(manifestListings).toStrictEqual([]);
   });
 
   test("a lint tool that needs the classic compiler", () => {
