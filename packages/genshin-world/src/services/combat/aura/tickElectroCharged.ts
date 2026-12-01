@@ -13,5 +13,6 @@ export const tickElectroCharged = (auras: Map<AuraType, Aura>): Reaction => {
     const aura = auras.get(auraType);
     if (aura && !aura.isImmutable && aura.gauge > ELECTRO_CHARGED_TICK_GAUGE) aura.gauge -= ELECTRO_CHARGED_TICK_GAUGE;
   }
+
   return { element: Element.Electro, reactionType: ReactionType.ElectroCharged };
 };

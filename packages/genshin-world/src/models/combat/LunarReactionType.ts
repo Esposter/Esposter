@@ -6,3 +6,5 @@ export const LunarReactionType = {
   LunarCrystallize: "LunarCrystallize",
 } as const;
 export type LunarReactionType = (typeof LunarReactionType)[keyof typeof LunarReactionType];
+
+export const LunarReactionTypes: readonly LunarReactionType[] = Object.values(LunarReactionType);

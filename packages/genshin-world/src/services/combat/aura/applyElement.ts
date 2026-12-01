@@ -133,6 +133,7 @@ export const applyElement = (
         gaugeBefore,
       );
   }
+
   extinguishBurning(auras);
   const isElectroCharged = checkIsElectroCharged(auras);
   if (
@@ -148,6 +149,7 @@ export const applyElement = (
     state.electroChargedSeconds = seconds;
     reactions.push(tickElectroCharged(auras));
   }
+
   if (!isElectroCharged) state.isLunarCharged = false;
   return reactions;
 };

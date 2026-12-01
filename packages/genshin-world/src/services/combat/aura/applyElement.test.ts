@@ -12,6 +12,12 @@ import { createElementalState } from "#src/services/combat/aura/createElementalS
 import { createState } from "#src/services/combat/aura/createState.test";
 import { describe, expect, test } from "vitest";
 
+// A 1.6-unit aura decaying at the standard rate, which most tests start from. Each call is a new object, since the
+// Gauges applyAura and consumeAuras write are written in place
+const createDecayingAura = (): Aura => ({ decayRate: 1.6 / 12, gauge: 1.6, isImmutable: false });
+// A 1-unit aura that does not decay, which a test starts from where its decay is not the subject
+const createStillAura = (): Aura => ({ decayRate: 0, gauge: 1, isImmutable: false });
+
 describe(applyElement, () => {
   test("taxes an attack's gauge to four fifths as an aura, decaying over 2.5 seconds a unit plus 7", () => {
     expect.hasAssertions();
@@ -20,9 +26,7 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Pyro, 2, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([]);
-    expect(state.auras).toStrictEqual(
-      new Map([[AuraType.Pyro, { decayRate: 1.6 / 12, gauge: 1.6, isImmutable: false }]]),
-    );
+    expect(state.auras).toStrictEqual(new Map([[AuraType.Pyro, createDecayingAura()]]));
   });
 
   test("scales the decay rate of the aura it leaves by its auraDecayRateScale", () => {
@@ -55,15 +59,13 @@ describe(applyElement, () => {
     applyElement(state, Element.Pyro, 1, { auraDecayRateScale: 1 });
     applyElement(state, Element.Pyro, 2, { auraDecayRateScale: 1 });
 
-    expect(state.auras).toStrictEqual(
-      new Map([[AuraType.Pyro, { decayRate: 1.6 / 12, gauge: 1.6, isImmutable: false }]]),
-    );
+    expect(state.auras).toStrictEqual(new Map([[AuraType.Pyro, createDecayingAura()]]));
   });
 
   test("leaves 0.6U of a 1.6U Electro after 1U of Cryo superconducts it, at the Electro's rate", () => {
     expect.hasAssertions();
 
-    const state = createState([[AuraType.Electro, { decayRate: 1.6 / 12, gauge: 1.6, isImmutable: false }]]);
+    const state = createState([[AuraType.Electro, createDecayingAura()]]);
     const reactions = applyElement(state, Element.Cryo, 1, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ element: Element.Cryo, reactionType: ReactionType.Superconduct }]);
@@ -100,8 +102,8 @@ describe(applyElement, () => {
 
       const state = createState([
         [AuraType.Burning, { decayRate: 0, gauge: 2, isImmutable: false }],
-        [AuraType.Dendro, { decayRate: 0, gauge: 1, isImmutable: false }],
-        [AuraType.Pyro, { decayRate: 0, gauge: 1, isImmutable: false }],
+        [AuraType.Dendro, createStillAura()],
+        [AuraType.Pyro, createStillAura()],
       ]);
       const reactions = applyElement(state, Element.Hydro, gauge, { auraDecayRateScale: 1 });
 
@@ -141,7 +143,7 @@ describe(applyElement, () => {
   test("crystallizes the Electro of an Electro-Charged target and not the Hydro beside it", () => {
     expect.hasAssertions();
 
-    const hydro = { decayRate: 0, gauge: 1, isImmutable: false };
+    const hydro = createStillAura();
     const state = createState([
       [AuraType.Electro, { decayRate: 0, gauge: 0.4, isImmutable: false }],
       [AuraType.Hydro, hydro],
@@ -155,8 +157,8 @@ describe(applyElement, () => {
   test("blooms Hydro with Dendro as Lunar-Bloom where the party turns Bloom Lunar, consuming as Bloom does", () => {
     expect.hasAssertions();
 
-    const bloomState = createState([[AuraType.Hydro, { decayRate: 0, gauge: 1, isImmutable: false }]]);
-    const lunarBloomState = createState([[AuraType.Hydro, { decayRate: 0, gauge: 1, isImmutable: false }]]);
+    const bloomState = createState([[AuraType.Hydro, createStillAura()]]);
+    const lunarBloomState = createState([[AuraType.Hydro, createStillAura()]]);
     applyElement(bloomState, Element.Dendro, 0.25, { auraDecayRateScale: 1 });
     const reactions = applyElement(lunarBloomState, Element.Dendro, 0.25, {
       auraDecayRateScale: 1,
@@ -191,7 +193,7 @@ describe(applyElement, () => {
   test("a Cryo Swirl starts Stellar Swirl while the party enables it", () => {
     expect.hasAssertions();
 
-    const state = createState([[AuraType.Cryo, { decayRate: 0, gauge: 1, isImmutable: false }]]);
+    const state = createState([[AuraType.Cryo, createStillAura()]]);
     const reactions = applyElement(state, Element.Anemo, 0.25, {
       auraDecayRateScale: 1,
       stellarReactionTypes: [StellarReactionType.StellarSwirl],
@@ -203,7 +205,7 @@ describe(applyElement, () => {
   test("a Cryo Swirl stays an ordinary Swirl without the enabler", () => {
     expect.hasAssertions();
 
-    const state = createState([[AuraType.Cryo, { decayRate: 0, gauge: 1, isImmutable: false }]]);
+    const state = createState([[AuraType.Cryo, createStillAura()]]);
     const reactions = applyElement(state, Element.Anemo, 1, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([
@@ -214,12 +216,8 @@ describe(applyElement, () => {
   test("a Superconduct becomes Stellar-Conduct while the party enables it", () => {
     expect.hasAssertions();
 
-    const superconductState = createState([
-      [AuraType.Electro, { decayRate: 1.6 / 12, gauge: 1.6, isImmutable: false }],
-    ]);
-    const stellarConductState = createState([
-      [AuraType.Electro, { decayRate: 1.6 / 12, gauge: 1.6, isImmutable: false }],
-    ]);
+    const superconductState = createState([[AuraType.Electro, createDecayingAura()]]);
+    const stellarConductState = createState([[AuraType.Electro, createDecayingAura()]]);
     applyElement(superconductState, Element.Cryo, 1, { auraDecayRateScale: 1 });
     const reactions = applyElement(stellarConductState, Element.Cryo, 1, {
       auraDecayRateScale: 1,
@@ -233,7 +231,7 @@ describe(applyElement, () => {
   test("no Stellar-Conduct occurs without the enabler", () => {
     expect.hasAssertions();
 
-    const state = createState([[AuraType.Electro, { decayRate: 1.6 / 12, gauge: 1.6, isImmutable: false }]]);
+    const state = createState([[AuraType.Electro, createDecayingAura()]]);
     const reactions = applyElement(state, Element.Cryo, 1, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ element: Element.Cryo, reactionType: ReactionType.Superconduct }]);
@@ -269,7 +267,7 @@ describe(applyElement, () => {
   test("melts only the Freeze over a Hydro with Pyro, the Hydro hidden and the Pyro left as no aura", () => {
     expect.hasAssertions();
 
-    const hydro = { decayRate: 0, gauge: 1, isImmutable: false };
+    const hydro = createStillAura();
     const state = createState([
       [AuraType.Freeze, { decayRate: FREEZE_DECAY_RATE, gauge: 1, isImmutable: false }],
       [AuraType.Hydro, hydro],
@@ -304,7 +302,7 @@ describe(applyElement, () => {
   test("aggravates a Quicken with Electro without consuming either, the Electro left beside it", () => {
     expect.hasAssertions();
 
-    const quicken = { decayRate: 0, gauge: 1, isImmutable: false };
+    const quicken = createStillAura();
     const state = createState([[AuraType.Quicken, quicken]]);
     const reactions = applyElement(state, Element.Electro, 1, { auraDecayRateScale: 1 });
 
@@ -367,11 +365,7 @@ describe(applyElement, () => {
       [{ element: Element.Cryo, reactionType: ReactionType.Superconduct }, { reactionType: ReactionType.Quicken }],
       [AuraType.Quicken, { decayRate: 1 / 11, gauge: 1, isImmutable: false }],
     ],
-    [
-      4,
-      [{ element: Element.Cryo, reactionType: ReactionType.Superconduct }],
-      [AuraType.Dendro, { decayRate: 0, gauge: 1, isImmutable: false }],
-    ],
+    [4, [{ element: Element.Cryo, reactionType: ReactionType.Superconduct }], [AuraType.Dendro, createStillAura()]],
   ] satisfies [number, Reaction[], [AuraType, Aura]][])(
     "superconducts a %sU immutable Cryo with 4U of Electro, keeping it whole, and quickens the Dendro beside it with what is left",
     (cryoGauge, reactions, aura) => {
@@ -380,7 +374,7 @@ describe(applyElement, () => {
       const cryo = { decayRate: 0, gauge: cryoGauge, isImmutable: true };
       const state = createState([
         [AuraType.Cryo, cryo],
-        [AuraType.Dendro, { decayRate: 0, gauge: 1, isImmutable: false }],
+        [AuraType.Dendro, createStillAura()],
       ]);
 
       expect(applyElement(state, Element.Electro, 4, { auraDecayRateScale: 1 })).toStrictEqual(reactions);
