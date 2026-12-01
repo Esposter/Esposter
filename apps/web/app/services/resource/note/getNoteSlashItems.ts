@@ -32,5 +32,5 @@ export const getNoteSlashItems = (editor: Editor): NoteSlashItem[] => {
   ];
   return menuItems
     .filter((menuItem): menuItem is Item => !checkIsDivider(menuItem))
-    .map((item) => Object.assign(item, { aliases: NoteSlashAliasMap[item.title] ?? [] }));
+    .map((item) => ({ ...item, aliases: NoteSlashAliasMap[item.title] ?? [] }));
 };

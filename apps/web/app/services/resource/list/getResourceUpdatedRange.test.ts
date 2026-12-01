@@ -1,16 +1,11 @@
 import { ResourceUpdatedFilter } from "#src/models/resource/list/ResourceUpdatedFilter";
 import { getResourceUpdatedRange } from "#src/services/resource/list/getResourceUpdatedRange";
+import { setupFakeClock } from "#src/services/resource/list/setupFakeClock.test";
 import { getEndOfDay } from "@esposter/shared";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(getResourceUpdatedRange, () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ now: 0, toFake: ["Date", "Temporal"] });
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
+  setupFakeClock();
 
   test("returns no range when no filter is active", () => {
     expect.hasAssertions();

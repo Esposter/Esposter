@@ -19,30 +19,21 @@ export const getNoteBlockMenuItems = (
     },
     title: "Paragraph",
   },
-  {
-    active: editor?.isActive("heading", { level: 1 }),
-    icon: "i-mdi:format-header-1",
+  // The icon names stay literal so UnoCSS finds each class in this file
+  ...(
+    [
+      { icon: "i-mdi:format-header-1", level: 1 },
+      { icon: "i-mdi:format-header-2", level: 2 },
+      { icon: "i-mdi:format-header-3", level: 3 },
+    ] as const
+  ).map(({ icon, level }) => ({
+    active: editor?.isActive("heading", { level }),
+    icon,
     onClick: () => {
-      editor?.chain().focus().toggleHeading({ level: 1 }).run();
+      editor?.chain().focus().toggleHeading({ level }).run();
     },
-    title: "Heading 1",
-  },
-  {
-    active: editor?.isActive("heading", { level: 2 }),
-    icon: "i-mdi:format-header-2",
-    onClick: () => {
-      editor?.chain().focus().toggleHeading({ level: 2 }).run();
-    },
-    title: "Heading 2",
-  },
-  {
-    active: editor?.isActive("heading", { level: 3 }),
-    icon: "i-mdi:format-header-3",
-    onClick: () => {
-      editor?.chain().focus().toggleHeading({ level: 3 }).run();
-    },
-    title: "Heading 3",
-  },
+    title: `Heading ${level}`,
+  })),
   ...(isTaskListOffered
     ? [
         {

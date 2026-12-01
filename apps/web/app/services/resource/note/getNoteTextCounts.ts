@@ -6,7 +6,11 @@ import { EN_US_WORD_SEGMENTER } from "#src/services/resource/note/constants";
 // A block boundary reads as a space, so the last word of one paragraph and the first of the next are two words
 export const getNoteTextCounts = (doc: Node, from: number, to: number): NoteTextCounts => {
   const text = doc.textBetween(from, to, " ");
-  const words = [...EN_US_WORD_SEGMENTER.segment(text)].filter(({ isWordLike }) => isWordLike).length;
-  // oxlint-disable-next-line typescript/no-misused-spread -- counted by code point, the unit the count names
-  return { characters: [...text].length, words };
+  // Each count is one pass over the text, which allocates no array of segments or code points
+  let words = 0;
+  for (const { isWordLike } of EN_US_WORD_SEGMENTER.segment(text)) if (isWordLike) words += 1;
+  // A string's iteration yields code points, the unit the count names
+  let characters = 0;
+  for (const _ of text) characters += 1;
+  return { characters, words };
 };

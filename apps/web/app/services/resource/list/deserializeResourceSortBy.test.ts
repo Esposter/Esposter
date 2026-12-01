@@ -1,3 +1,4 @@
+import { UPDATED_AT_THEN_NAME_SORT_BY } from "#src/services/resource/list/constants.test";
 import { deserializeResourceSortBy } from "#src/services/resource/list/deserializeResourceSortBy";
 import { SortOrder } from "@esposter/db-schema";
 import { describe, expect, test } from "vitest";
@@ -6,10 +7,7 @@ describe(deserializeResourceSortBy, () => {
   test("deserializes a serialized sort string", () => {
     expect.hasAssertions();
 
-    expect(deserializeResourceSortBy("updatedAt:desc,name:asc")).toStrictEqual([
-      { key: "updatedAt", order: SortOrder.Desc },
-      { key: "name", order: SortOrder.Asc },
-    ]);
+    expect(deserializeResourceSortBy("updatedAt:desc,name:asc")).toStrictEqual(UPDATED_AT_THEN_NAME_SORT_BY);
   });
 
   test.each([

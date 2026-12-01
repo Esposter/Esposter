@@ -1,5 +1,5 @@
+import { UPDATED_AT_THEN_NAME_SORT_BY } from "#src/services/resource/list/constants.test";
 import { serializeResourceSortBy } from "#src/services/resource/list/serializeResourceSortBy";
-import { SortOrder } from "@esposter/db-schema";
 import { describe, expect, test } from "vitest";
 
 describe(serializeResourceSortBy, () => {
@@ -7,11 +7,6 @@ describe(serializeResourceSortBy, () => {
     expect.hasAssertions();
 
     expect(serializeResourceSortBy([])).toBe("");
-    expect(
-      serializeResourceSortBy([
-        { key: "updatedAt", order: SortOrder.Desc },
-        { key: "name", order: SortOrder.Asc },
-      ]),
-    ).toBe("updatedAt:desc,name:asc");
+    expect(serializeResourceSortBy(UPDATED_AT_THEN_NAME_SORT_BY)).toBe("updatedAt:desc,name:asc");
   });
 });
