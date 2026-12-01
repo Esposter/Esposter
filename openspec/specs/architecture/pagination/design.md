@@ -40,7 +40,7 @@ A read declares its sort once, as data (`PageSort`: the keys it compares, in ord
 
 ### The cursor
 
-The cursor is base64url of the JSON pair of its direction and the last answered row's sort values, in the sort's key order, a date as its millisecond number. It is opaque to the client and parsed at the boundary with Zod: an array of strings and numbers as long as the read's sort. A cursor that fails to parse, or whose length does not match the sort, is a bad request. **Rejected — a keyed object (`{ createdAt: ..., id: ... }`):** the keys restate the sort the server already knows. **Rejected — signing the cursor:** it names only values of rows the reader was already answered, and the read's own authorization still bounds the rows.
+The cursor is base64url of the UTF-8 bytes of the JSON pair of its direction and the last answered row's sort values, in the sort's key order, a date as its millisecond number. It is opaque to the client and parsed at the boundary with Zod: an array of strings and numbers as long as the read's sort. A cursor that fails to parse, or whose length does not match the sort, is a bad request. **Rejected — a keyed object (`{ createdAt: ..., id: ... }`):** the keys restate the sort the server already knows. **Rejected — signing the cursor:** it names only values of rows the reader was already answered, and the read's own authorization still bounds the rows.
 
 ### One server helper set
 
