@@ -28,7 +28,7 @@ await runCommand(
     },
     meta: {
       description:
-        "Create a worktree on ai/queue, installed in full and built for the scripts package and the packages named after the name, and print its full path; exits 4 with the shortfall while the memory gate is shut",
+        "Create a worktree on ai/queue, installed in full and built for the scripts package and the packages named after the name (`ai:worktree:create my-fix @esposter/web genshin-world`: name every package whose suites will run, an app standing for all it imports), and print its full path; exits 4 with the shortfall while the memory gate is shut",
       name: "ai:worktree:create",
     },
     run: async ({ args }) => {
