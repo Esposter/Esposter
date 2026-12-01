@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-floating-promises -- match() handles both branches, so the promise it returns cannot
-   reject and nothing waits on it */
 import type { AchievementEvent } from "#src/models/achievement/AchievementEvent";
 import type { Quest } from "#src/models/quest/Quest";
 import type { QuestChapter } from "#src/models/quest/QuestChapter";
@@ -13,23 +11,14 @@ import { computeQuestStepTargets } from "#src/services/quest/computeQuestStepTar
 import { getFinishedQuestEvents } from "#src/services/quest/getFinishedQuestEvents";
 import { getQuestTargetId } from "#src/services/quest/getQuestTargetId";
 import { QuestTextLoaderMap } from "#src/services/quest/QuestTextLoaderMap";
-import { readQuestChapters } from "#src/services/quest/readQuestChapters";
 import { readQuests } from "#src/services/quest/readQuests";
 import { startQuests } from "#src/services/quest/startQuests";
+import { readQuestChaptersOrEmpty } from "#src/store/readQuestChaptersOrEmpty";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
-// A chapter read that fails is logged and leaves the series unlisted, so the quests still load without them
-const readQuestChaptersOrEmpty = (gameDataBaseUrl: string) =>
-  getResultAsync(() => readQuestChapters(gameDataBaseUrl)).match(
-    (newQuestChapters) => newQuestChapters,
-    (error) => {
-      console.error(error);
-      return [];
-    },
-  );
 // The carried quests, read as the world starts, with how far each has come. A quest shows once it starts, and a
 // Finished one stays in the progress map at its last step, so the quests in progress are those started and not
 // Yet finished. Each quest event the world records is handed to every quest in progress, the steps and quests it
@@ -106,6 +95,8 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   const start = (savedQuestProgressMap: ReadonlyMap<string, QuestProgress>) => {
     questProgressMap.value = savedQuestProgressMap;
     events.on("questEvent", doQuestEvent);
+    /* oxlint-disable typescript/no-floating-promises -- match() handles both branches, so the promise it returns cannot
+       reject and nothing waits on it */
     getResultAsync(() =>
       Promise.all([
         readQuests(worldSessionStore.gameDataBaseUrl),
@@ -129,6 +120,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
         console.error(error);
       },
     );
+    // oxlint-enable typescript/no-floating-promises
   };
   const stop = () => {
     quests.value = [];

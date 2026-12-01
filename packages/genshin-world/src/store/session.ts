@@ -16,7 +16,7 @@ import { computed, markRaw, ref, shallowRef } from "vue";
 export const useWorldSessionStore = defineStore("world/session", () => {
   const events: WorldEvents = markRaw(createWorldEvents());
   const context = shallowRef<WorldSessionContext>();
-  const inventory = ref<Inventory>({ ...EMPTY_INVENTORY });
+  const inventory = ref<Inventory>(structuredClone(EMPTY_INVENTORY));
   const wallet = ref<Wallet>({ ...EMPTY_WALLET });
   const getContext = () => {
     if (!context.value) throw new NotInitializedError("WorldSessionStore");
@@ -45,7 +45,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   const stop = () => {
     events.clear();
     context.value = undefined;
-    inventory.value = { ...EMPTY_INVENTORY };
+    inventory.value = structuredClone(EMPTY_INVENTORY);
     wallet.value = { ...EMPTY_WALLET };
   };
   // Every change to the bag goes through here, so the Archive opens the entries of what the bag takes in, and the

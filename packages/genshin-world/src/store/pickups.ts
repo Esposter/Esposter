@@ -110,6 +110,9 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   };
   // The game's hint over the world for a pick up the bag had no room for, cleared by the next pick up that fits
   const bagFullHint = ref("");
+  const setBagFullHint = (overflow: number) => {
+    bagFullHint.value = overflow > 0 ? worldSessionStore.gameText[GameTextKey.BagFull] : "";
+  };
   // A pick up takes the drop's Mora or item into the wallet or the bag, and what the bag has no room for stays on the
   // Ground as a smaller drop. Mora picked up is told to the team's kits, which an artifact set answers
   const pickUpWorldDrop = (worldDrop: WorldDrop) => {
@@ -130,7 +133,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     );
     setInventory(pickUp.inventory);
     setWallet(pickUp.wallet);
-    bagFullHint.value = pickUp.overflow > 0 ? worldSessionStore.gameText[GameTextKey.BagFull] : "";
+    setBagFullHint(pickUp.overflow);
     if (worldDrop.itemId === MORA_ITEM_ID) events.emit("pickUpMora");
     events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(worldDrop.itemId) });
     worldDrops.value =
@@ -151,7 +154,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
       worldSessionStore.itemRooms,
     );
     setInventory(addition.inventory);
-    bagFullHint.value = addition.overflow > 0 ? worldSessionStore.gameText[GameTextKey.BagFull] : "";
+    setBagFullHint(addition.overflow);
     events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(item.id) });
     if (addition.overflow === 0) {
       events.emit("gatheringPickedUp", String(item.id));
@@ -170,7 +173,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
       worldSessionStore.itemRooms,
     );
     setInventory(pickUp.inventory);
-    bagFullHint.value = pickUp.overflow > 0 ? worldSessionStore.gameText[GameTextKey.BagFull] : "";
+    setBagFullHint(pickUp.overflow);
     materialSources.value = pickUp.materialSources;
   };
   // An ore's break: its drops are placed where it stood and counted as obtained. The gathering ores and the mining

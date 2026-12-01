@@ -20,7 +20,7 @@ const getWorldNow = () => getServerNow(0);
 export const startTestWorldSession = (
   overrides: Partial<WorldSessionContext> = {},
   savedBag: { inventory: Inventory; wallet: Wallet } = {
-    inventory: { ...EMPTY_INVENTORY },
+    inventory: structuredClone(EMPTY_INVENTORY),
     wallet: { ...EMPTY_WALLET },
   },
 ) => {

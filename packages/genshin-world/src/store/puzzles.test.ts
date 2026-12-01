@@ -139,22 +139,18 @@ describe(useWorldPuzzlesStore, () => {
     }).toStrictEqual({ solvedPuzzleIds: [TIME_TRIAL_ID], states: [TimeTrialChallengeState.Solved] });
   });
 
-  test("a strike of its element lights a monument", () => {
+  test.each([
+    ["a strike of its element lights a monument", PYRO_HIT, true],
+    ["a strike of another element does not light a monument", HYDRO_HIT, false],
+  ])("%s", (_title, hit, expectedIsLit) => {
     expect.hasAssertions();
 
     const { monumentMarkers, strikeWorldPuzzles } = createPuzzles({ monumentPlaces: [MONUMENT_PLACE] });
-    strikeWorldPuzzles(STRIKING_BODY, PYRO_HIT);
+    strikeWorldPuzzles(STRIKING_BODY, hit);
 
-    expect(monumentMarkers.map(({ puzzle }) => puzzle.monuments.map(({ isLit }) => isLit))).toStrictEqual([[true]]);
-  });
-
-  test("a strike of another element does not light a monument", () => {
-    expect.hasAssertions();
-
-    const { monumentMarkers, strikeWorldPuzzles } = createPuzzles({ monumentPlaces: [MONUMENT_PLACE] });
-    strikeWorldPuzzles(STRIKING_BODY, HYDRO_HIT);
-
-    expect(monumentMarkers.map(({ puzzle }) => puzzle.monuments.map(({ isLit }) => isLit))).toStrictEqual([[false]]);
+    expect(monumentMarkers.map(({ puzzle }) => puzzle.monuments.map(({ isLit }) => isLit))).toStrictEqual([
+      [expectedIsLit],
+    ]);
   });
 
   test("a shrine the save names as opened is kept open", () => {
