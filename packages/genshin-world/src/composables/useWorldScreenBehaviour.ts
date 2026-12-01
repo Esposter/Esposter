@@ -1,7 +1,7 @@
 import type { Input } from "genshin-engine";
 
 import { ScreenKind } from "#src/models/screen/ScreenKind";
-import { ScreenBehaviourMap } from "#src/services/screen/ScreenBehaviourMap";
+import { ScreenKindBehaviourMap } from "#src/services/screen/ScreenKindBehaviourMap";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useEventListener } from "@vueuse/core";
 import { storeToRefs } from "pinia";
@@ -12,7 +12,7 @@ import { computed, watch } from "vue";
 export const useWorldScreenBehaviour = ({ closeFishing, input }: { closeFishing: () => void; input: Input }) => {
   const worldScreenStore = useWorldScreenStore();
   const { screenKind } = storeToRefs(worldScreenStore);
-  const screenBehaviour = computed(() => ScreenBehaviourMap[screenKind.value]);
+  const screenBehaviour = computed(() => ScreenKindBehaviourMap[screenKind.value]);
   // A screen with a cursor of its own lets the pointer go, which a click on the world takes again once it closes
   watch(
     () => screenBehaviour.value.isPointerReleased,

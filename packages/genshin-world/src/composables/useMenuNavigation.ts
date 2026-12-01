@@ -10,7 +10,7 @@ import {
   MENU_REPEAT_INTERVAL_SECONDS,
 } from "#src/services/menu/constants";
 import { findMenuFocusTarget } from "#src/services/menu/findMenuFocusTarget";
-import { ScreenBehaviourMap } from "#src/services/screen/ScreenBehaviourMap";
+import { ScreenKindBehaviourMap } from "#src/services/screen/ScreenKindBehaviourMap";
 import { useWorldScreenStore } from "#src/store/screen";
 import { useEventListener } from "@vueuse/core";
 import { InputAction } from "genshin-engine";
@@ -43,7 +43,7 @@ export const useMenuNavigation = ({
   let heldDirection: MenuDirection | undefined;
   let heldSeconds = 0;
   let nextRepeatSeconds = 0;
-  const checkIsMenuOpen = (): boolean => ScreenBehaviourMap[screenKind.value].isHeld;
+  const checkIsMenuOpen = (): boolean => ScreenKindBehaviourMap[screenKind.value].isHeld;
   // A control inside an inert part of the page cannot take the focus, so it is left out
   const getFocusables = (): HTMLElement[] => {
     if (!root.value) return [];

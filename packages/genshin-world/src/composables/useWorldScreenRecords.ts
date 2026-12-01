@@ -3,7 +3,7 @@ import type { ScreenRecordKey } from "#src/models/screen/ScreenRecordKey";
 import type { ScreenRecords } from "#src/models/screen/ScreenRecords";
 
 import { holdRecord } from "#src/services/screen/holdRecord";
-import { ScreenRecordKeysMap } from "#src/services/screen/ScreenRecordKeysMap";
+import { ScreenKindRecordKeysMap } from "#src/services/screen/ScreenKindRecordKeysMap";
 import { ScreenRecordLoaderMap } from "#src/services/screen/ScreenRecordLoaderMap";
 import { useWorldScreenStore } from "#src/store/screen";
 import { getResultAsync } from "@esposter/shared";
@@ -36,7 +36,7 @@ export const useWorldScreenRecords = ({ gameDataBaseUrl }: { gameDataBaseUrl: st
     );
   };
   watch(screenKind, (kind) => {
-    for (const key of ScreenRecordKeysMap[kind] ?? []) readRecord(kind, key);
+    for (const key of ScreenKindRecordKeysMap[kind] ?? []) readRecord(kind, key);
   });
   return records;
 };

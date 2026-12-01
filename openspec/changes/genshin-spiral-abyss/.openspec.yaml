@@ -11,5 +11,5 @@ x-touches:
     "packages/genshin-world/src/services/spiralAbyss/**",
     "packages/genshin-world/src/components/World/Session/Index.vue",
     "packages/genshin-world/src/models/screen/ScreenKind.ts",
-    "packages/genshin-world/src/services/screen/ScreenBehaviourMap.ts",
+    "packages/genshin-world/src/services/screen/ScreenKindBehaviourMap.ts",
   ]

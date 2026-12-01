@@ -10,7 +10,16 @@ type EnemyPose = Pick<Enemy, "heading" | "position">;
 const createEnemyPose = (): EnemyPose => ({ heading: 0, position: { x: 1, z: 2 } });
 
 describe(checkEnemiesMoved, () => {
-  const ENEMY_ID = "enemy";
+  const ENEMY_ID = "";
+  // One enemy as the shadow last drew it, with the poses that drawing wrote
+  const setupDrawnEnemy = () => {
+    const enemyPose = createEnemyPose();
+    const enemyMap = new Map([[ENEMY_ID, enemyPose]]);
+    const enemyPoses: number[] = [];
+    writeEnemyPoses(enemyMap, enemyPoses);
+
+    return { enemyMap, enemyPose, enemyPoses };
+  };
 
   test("keeps the poses the enemies were drawn at", () => {
     expect.hasAssertions();
@@ -25,10 +34,7 @@ describe(checkEnemiesMoved, () => {
   test("keeps an enemy that has stepped less than the redraw distance", () => {
     expect.hasAssertions();
 
-    const enemyPose = createEnemyPose();
-    const enemyMap = new Map([[ENEMY_ID, enemyPose]]);
-    const enemyPoses: number[] = [];
-    writeEnemyPoses(enemyMap, enemyPoses);
+    const { enemyMap, enemyPose, enemyPoses } = setupDrawnEnemy();
 
     enemyPose.position.x += CASTER_REDRAW_DISTANCE / 2;
 
@@ -38,10 +44,7 @@ describe(checkEnemiesMoved, () => {
   test("redraws once an enemy has walked or turned past its threshold, or a camp has been spawned or removed", () => {
     expect.hasAssertions();
 
-    const enemyPose = createEnemyPose();
-    const enemyMap = new Map([[ENEMY_ID, enemyPose]]);
-    const enemyPoses: number[] = [];
-    writeEnemyPoses(enemyMap, enemyPoses);
+    const { enemyMap, enemyPose, enemyPoses } = setupDrawnEnemy();
 
     enemyPose.position.x += CASTER_REDRAW_DISTANCE * 2;
 

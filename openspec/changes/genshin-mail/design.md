@@ -52,19 +52,19 @@ The game's mail is in the excel tables of the dump: `MailExcelConfigData` holds 
 
 ## Key files
 
-| File                                                                | Role                                                                                                        |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/screen/ScreenBehaviourMap.ts`  | Gives the Mail screen its behaviour; the screen's contents replace its placeholder                          |
-| `packages/genshin-world/src/services/save/constants.ts`             | Bounds the mail list at its longest, so the save's ceiling counts it                                        |
-| `packages/genshin-world/src/models/save/GenshinSave.ts`             | Holds the mail list beside the other collections the save keeps                                             |
-| `scripts/src/services/genshinAssets/rewards/readRewardMap.ts`       | Joins a mail's `rewardId` to its reward's items                                                             |
-| `packages/genshin-world/src/components/World/Session/Index.vue`     | Loads the mailbox as the world starts, and gives the Mail screen its slot                                   |
-| `packages/genshin-interface/src/components/ConfirmDialog/Index.vue` | The confirm a delete asks first: over the screen for Delete Read, inline in the detail for the gift warning |
-| `packages/genshin-world/src/models/data/GameDataset.ts`             | Names the `mail` and `mailText` datasets the builder publishes                                              |
-| `packages/genshin-text/src/models/GameTextKey.ts`                   | The mail screen's words, by the game's own keys                                                             |
-| `packages/genshin-world/src/models/save/GenshinSaveState.ts`        | Carries the mails and the Traveler's birthday beside the other saved state                                  |
-| `packages/genshin-world/src/services/save/toGenshinSave.ts`         | Writes the mails, and the Traveler's birthday once it is set                                                |
-| `packages/genshin-world/src/services/save/readGenshinSave.ts`       | Reads the mails and the Traveler's birthday back                                                            |
+| File                                                                   | Role                                                                                                        |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/screen/ScreenKindBehaviourMap.ts` | Gives the Mail screen its behaviour; the screen's contents replace its placeholder                          |
+| `packages/genshin-world/src/services/save/constants.ts`                | Bounds the mail list at its longest, so the save's ceiling counts it                                        |
+| `packages/genshin-world/src/models/save/GenshinSave.ts`                | Holds the mail list beside the other collections the save keeps                                             |
+| `scripts/src/services/genshinAssets/rewards/readRewardMap.ts`          | Joins a mail's `rewardId` to its reward's items                                                             |
+| `packages/genshin-world/src/components/World/Session/Index.vue`        | Loads the mailbox as the world starts, and gives the Mail screen its slot                                   |
+| `packages/genshin-interface/src/components/ConfirmDialog/Index.vue`    | The confirm a delete asks first: over the screen for Delete Read, inline in the detail for the gift warning |
+| `packages/genshin-world/src/models/data/GameDataset.ts`                | Names the `mail` and `mailText` datasets the builder publishes                                              |
+| `packages/genshin-text/src/models/GameTextKey.ts`                      | The mail screen's words, by the game's own keys                                                             |
+| `packages/genshin-world/src/models/save/GenshinSaveState.ts`           | Carries the mails and the Traveler's birthday beside the other saved state                                  |
+| `packages/genshin-world/src/services/save/toGenshinSave.ts`            | Writes the mails, and the Traveler's birthday once it is set                                                |
+| `packages/genshin-world/src/services/save/readGenshinSave.ts`          | Reads the mails and the Traveler's birthday back                                                            |
 
 The new files sit in a tree:
 

@@ -15,7 +15,7 @@ x-touches:
     "packages/genshin-world/src/composables/useWorldCombat.ts",
     "packages/genshin-world/src/composables/useWorldCombat.test.ts",
     "packages/genshin-world/src/models/screen/ScreenKind.ts",
-    "packages/genshin-world/src/services/screen/ScreenBehaviourMap.ts",
+    "packages/genshin-world/src/services/screen/ScreenKindBehaviourMap.ts",
     "packages/genshin-world/src/components/World/Character/Index.vue",
     "packages/genshin-world/src/services/combat/aura/applyElement.ts",
     "packages/genshin-world/src/services/kit/collectKitEnergyDrops.ts",

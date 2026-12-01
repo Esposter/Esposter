@@ -7,7 +7,7 @@ import { ScreenKindOpenerMap } from "#src/services/screen/ScreenKindOpenerMap";
 import { ShortcutWheelDirectionCountScreenKindsMap } from "#src/services/shortcutWheel/ShortcutWheelDirectionCountScreenKindsMap";
 import { describe, expect, test } from "vitest";
 
-describe("findUnreachableScreenKinds", () => {
+describe(findUnreachableScreenKinds, () => {
   // The menu lists its contents and its side bar, and the shortcuts are the input actions' map and the wheel's entries
   const menuScreenKinds = new Set(
     [...PAIMON_MENU_CONTENTS, ...PAIMON_MENU_SIDE_BAR].map(({ screenKind }) => screenKind),

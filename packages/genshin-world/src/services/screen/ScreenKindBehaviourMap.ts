@@ -7,7 +7,7 @@ import { MENU_SCREEN_BEHAVIOUR } from "#src/services/screen/constants";
 // Photo mode and a talk leave the clock running with the HUD hidden.
 // In photo mode the camera orbits the held character, its pointer turning it.
 // A talk's pointer is let go for its replies.
-export const ScreenBehaviourMap: Readonly<Record<ScreenKind, Readonly<ScreenBehaviour>>> = {
+export const ScreenKindBehaviourMap: Readonly<Record<ScreenKind, Readonly<ScreenBehaviour>>> = {
   [ScreenKind.Achievements]: MENU_SCREEN_BEHAVIOUR,
   [ScreenKind.AdventurerHandbook]: MENU_SCREEN_BEHAVIOUR,
   [ScreenKind.Archive]: MENU_SCREEN_BEHAVIOUR,
