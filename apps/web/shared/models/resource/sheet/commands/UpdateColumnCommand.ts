@@ -15,7 +15,7 @@ import { getRecordDifferenceDescription } from "#shared/services/resource/sheet/
 import { getValueSize } from "#shared/services/resource/sheet/commands/getValueSize";
 import { formatDate } from "#shared/util/date/formatDate";
 import { parseDate } from "#shared/util/date/parseDate";
-import { takeOne, toRawDeep } from "@esposter/shared";
+import { getOwnValue, takeOne, toRawDeep } from "@esposter/shared";
 
 export class UpdateColumnCommand extends ADataSourceCommand<typeof CommandType.UpdateColumn> {
   readonly type = CommandType.UpdateColumn;
@@ -57,13 +57,16 @@ export class UpdateColumnCommand extends ADataSourceCommand<typeof CommandType.U
     Object.assign(newColumn, this.#updatedColumn);
     dataSource.columns[columnIndex] = newColumn;
     if (updatedName !== originalName)
-      for (const row of dataSource.rows) row.data[updatedName] = takeOne(row.data, originalName);
+      for (const row of dataSource.rows) {
+        const originalValue = getOwnValue(row.data, originalName);
+        if (originalValue !== undefined) row.data[updatedName] = originalValue;
+      }
 
     if (dateFormatChange && dateFormatChange.oldFormat !== dateFormatChange.newFormat) {
       const { newFormat, oldFormat } = dateFormatChange;
       let size = 0;
       for (const row of dataSource.rows) {
-        const value = takeOne(row.data, updatedName);
+        const value = getOwnValue(row.data, updatedName);
         if (typeof value === "string") {
           const parsedValue = parseDate(value, oldFormat);
           if (parsedValue) {
@@ -83,7 +86,7 @@ export class UpdateColumnCommand extends ADataSourceCommand<typeof CommandType.U
       let size = 0;
       for (const row of dataSource.rows) {
         // Absent rather than null when the column was computed, which stored nothing to recast
-        const value: ColumnValue | undefined = takeOne(row.data, updatedName);
+        const value: ColumnValue | undefined = getOwnValue(row.data, updatedName);
         const newValue = coerceValue(
           value === null || value === undefined ? "" : String(value),
           this.#updatedColumn.type,

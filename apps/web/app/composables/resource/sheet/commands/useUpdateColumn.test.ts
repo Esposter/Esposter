@@ -153,6 +153,22 @@ describe(useUpdateColumn, () => {
     expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([{ a: "0", b: null }]);
   });
 
+  test("recasts a computed column named after an Object member turned stored into empty cells", () => {
+    expect.hasAssertions();
+
+    const sourceColumn = createColumn("a");
+    const initialDataSource = createDataSource(
+      [sourceColumn, createComputedColumn("constructor", sourceColumn.id)],
+      [createRow({ a: "0" })],
+    );
+    const { dataSource } = setupWithDataSource(initialDataSource);
+    const updateColumn = useUpdateColumn();
+    const column = takeOne(dataSource.columns, 1);
+    updateColumn("constructor", createUpdatedColumn(column, { type: ColumnType.String }));
+
+    expect(dataSource.rows.map(({ data }) => data)).toStrictEqual([{ a: "0", constructor: null }]);
+  });
+
   test("recasts Number values to String when type changes", () => {
     expect.hasAssertions();
 

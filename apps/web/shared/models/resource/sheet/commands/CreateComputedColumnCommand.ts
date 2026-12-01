@@ -23,11 +23,7 @@ export class CreateComputedColumnCommand extends ADataSourceCommand<typeof Comma
   }
 
   execute(dataSource: ToData<DataSource>) {
-    dataSource.columns = [
-      ...dataSource.columns.slice(0, this.#columnIndex),
-      this.#newColumn,
-      ...dataSource.columns.slice(this.#columnIndex),
-    ];
+    dataSource.columns = dataSource.columns.toSpliced(this.#columnIndex, 0, this.#newColumn);
     // No row.data writes — computed values are never stored
   }
 

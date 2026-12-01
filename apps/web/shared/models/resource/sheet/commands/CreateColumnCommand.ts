@@ -25,11 +25,7 @@ export class CreateColumnCommand extends ADataSourceCommand<typeof CommandType.C
 
   execute(dataSource: ToData<DataSource>) {
     this.#newColumn.size = dataSource.rows.length * getValueSize(null);
-    dataSource.columns = [
-      ...dataSource.columns.slice(0, this.#columnIndex),
-      this.#newColumn,
-      ...dataSource.columns.slice(this.#columnIndex),
-    ];
+    dataSource.columns = dataSource.columns.toSpliced(this.#columnIndex, 0, this.#newColumn);
     for (const { data } of dataSource.rows) data[this.#newColumn.name] = null;
   }
 

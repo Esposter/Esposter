@@ -24,14 +24,16 @@ export class ToggleColumnVisibilityCommand extends ADataSourceCommand<typeof Com
   }
 
   execute(dataSource: ToData<DataSource>) {
-    const column = dataSource.columns.find(({ id }) => id === this.#columnId);
-    if (!column) return;
-    column.isHidden = !this.#isHidden;
+    this.#setHidden(dataSource, !this.#isHidden);
   }
 
   undo(dataSource: ToData<DataSource>) {
+    this.#setHidden(dataSource, this.#isHidden);
+  }
+
+  #setHidden(dataSource: ToData<DataSource>, isHidden: boolean) {
     const column = dataSource.columns.find(({ id }) => id === this.#columnId);
     if (!column) return;
-    column.isHidden = this.#isHidden;
+    column.isHidden = isHidden;
   }
 }
