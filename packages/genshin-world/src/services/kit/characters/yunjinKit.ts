@@ -44,9 +44,6 @@ const CONSTELLATION_4_SOURCE = "yunjin-constellation-4";
 // Crystallize are built
 // Constellation 6's party Normal ATK SPD while the banner stands is not built: gcsim gates it on each member's own
 // Banner stacks, and the kit spends one pool of stacks for the banner, so the gate has no reading the kit can give
-// Measured: gcsim (MIT) yunjin/asc.go, Ascension 4 adds 2.5%, 5% and 7.5% of her DEF for one to three Elemental Types
-// In the party, and 11.5% for four
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yunjin/asc.go
 export const createYunjinKitBehaviour = ({ kit, readParameter }: KitRecordReader): KitBehaviour => {
   const burstHitmarkSeconds = takeOne(kit.elementalBurst.hits).hitmarkSeconds;
   const shieldShare = readParameter("shieldShare");
