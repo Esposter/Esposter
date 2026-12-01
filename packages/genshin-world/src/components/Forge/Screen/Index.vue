@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { AchievementEvent } from "#src/models/achievement/AchievementEvent";
-import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
 import type { ForgeQueueSlot } from "#src/models/forging/ForgeQueueSlot";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
+import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { ResinParam } from "#src/models/originalResin/ResinParam";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
@@ -16,11 +16,11 @@ import type { GameText } from "genshin-text";
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { Currency } from "#src/models/inventory/Currency";
 import { checkIsForgeRecipeOpen } from "#src/services/forging/checkIsForgeRecipeOpen";
+import { collectForgeOrder } from "#src/services/forging/collectForgeOrder";
 import { computeForgeQueueSlots } from "#src/services/forging/computeForgeQueueSlots";
 import { computeForgeRefusalLabel } from "#src/services/forging/computeForgeRefusalLabel";
 import { computeForgeTalents } from "#src/services/forging/computeForgeTalents";
 import { formatForgeTime } from "#src/services/forging/formatForgeTime";
-import { obtainForgeOrder } from "#src/services/forging/obtainForgeOrder";
 import { startForge } from "#src/services/forging/startForge";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { takeOne } from "@esposter/shared";
@@ -29,8 +29,6 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
   adventureRank: number;
-  adventureRankTables: AdventureRankTables;
-  completedMainQuestIds: ReadonlySet<string>;
   // The most forge points a game day holds, which an order past it is refused for
   dailyPointCap: number;
   // The items the forge yields and refunds, by their item ids
@@ -42,6 +40,10 @@ interface Props {
   // Whether the player is in the Serenitea Pot's realm, which refuses a recipe that takes a Magical Crystal Chunk
   isInRealm: boolean;
   itemRooms: ItemCategoryRoomMap;
+  // The material table the items a queue yields are granted from, by their item ids
+  materialDataMap: ReadonlyMap<number, MaterialData>;
+  // The names of the items, by their text ids, in the reader's language
+  names: Readonly<Record<string, string>>;
   // The moment the queues are read at, so a queue's time left and its units done are of this moment
   now: Temporal.Instant;
   // The party's characters, whose forging talents apply to the orders started and obtained here
@@ -56,7 +58,6 @@ interface Props {
   weapons: Map<number, Pick<ItemDefinition, "name"> & WeaponData>;
 }
 
-const adventureExp = defineModel<number>("adventureExp", { required: true });
 const amount = defineModel<number>("amount", { required: true });
 const inventory = defineModel<Inventory>("inventory", { required: true });
 const progress = defineModel<ForgeProgress>("progress", { required: true });
@@ -65,7 +66,11 @@ const tab = defineModel<ForgeTab>("tab", { required: true });
 const wallet = defineModel<Wallet>("wallet", { required: true });
 const { adventureRank, dailyPointCap, definitions, forgeQueuePlayerLevels, gameText, now, recipes, weapons } =
   defineProps<Props>();
-const emit = defineEmits<{ achievementEvents: [achievementEvents: AchievementEvent[]]; close: [] }>();
+const emit = defineEmits<{
+  achievementEvents: [achievementEvents: AchievementEvent[]];
+  close: [];
+  gainAdventureExp: [amount: number];
+}>();
 // A recipe is named by the item it yields first: a weapon by its weapon, and the rest by their item
 const getRecipeName = ({ results }: ForgeRecipe) => {
   const { itemId } = takeOne(results, 0);
@@ -209,20 +214,18 @@ const pickRecipe = (id: number) => {
         const order = progress.orders.find((queueOrder) => queueOrder.queueId === queueId);
         const recipe = recipes.find(({ id }) => id === order?.recipeId);
         if (!order || !recipe) return;
-        const obtained = obtainForgeOrder(recipe, order, {
-          adventureExp,
-          adventureRankTables,
-          completedMainQuestIds,
-          definitions,
+        const collected = collectForgeOrder(recipe, order, {
           inventory,
           itemRooms,
+          materialDataMap,
+          names,
           now,
           random,
           talents: computeForgeTalents(partyCharacterIds),
           wallet,
           weapons,
         });
-        const forgedWeapons = obtained.inventory.items.filter(
+        const forgedWeapons = collected.inventory.items.filter(
           ({ definition, id }) => id >= inventory.nextId && definition.category === ItemCategory.Weapon,
         );
         if (forgedWeapons.length > 0)
@@ -234,11 +237,11 @@ const pickRecipe = (id: number) => {
               targetId: String(definition.rarity),
             })),
           );
-        inventory = obtained.inventory;
-        adventureExp = obtained.adventureExp;
-        wallet = obtained.wallet;
+        inventory = collected.inventory;
+        wallet = collected.wallet;
+        if (collected.adventureExp > 0) emit('gainAdventureExp', collected.adventureExp);
         const otherOrders = progress.orders.filter((queueOrder) => queueOrder.queueId !== queueId);
-        progress = { ...progress, orders: obtained.order ? [...otherOrders, obtained.order] : otherOrders };
+        progress = { ...progress, orders: collected.order ? [...otherOrders, collected.order] : otherOrders };
       }"
       @start="() => {
         const recipe = pickedRecipe;

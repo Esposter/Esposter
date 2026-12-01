@@ -2,16 +2,19 @@ import type { ForgeOrder } from "#src/models/forging/ForgeOrder";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
+import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
 
 import { ForgeRecipeKind } from "#src/models/forging/ForgeRecipeKind";
 import { ForgeTalentKind } from "#src/models/forging/ForgeTalentKind";
 import { DestroyRule } from "#src/models/inventory/DestroyRule";
+import { MaterialType } from "#src/models/inventory/MaterialType";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { collectForgeOrder } from "#src/services/forging/collectForgeOrder";
 import { ADVENTURE_EXP_ITEM_ID, FORGE_ENHANCEMENT_TYPE } from "#src/services/forging/constants";
 import { createEnhancementRecipe } from "#src/services/forging/createEnhancementRecipe.test";
 import {
+  EMPTY_WALLET,
   WEAPON_START_ASCENSION,
   WEAPON_START_EXPERIENCE,
   WEAPON_START_REFINEMENT,
@@ -28,7 +31,16 @@ describe(collectForgeOrder, () => {
   const RESULT_ID = 104_012;
   const recipe = createEnhancementRecipe();
   const resultDefinition = createMaterialDefinition(RESULT_ID);
-  const definitions = new Map([[RESULT_ID, resultDefinition]]);
+  const names: Readonly<Record<string, string>> = { "1": "Fine Enhancement Ore", "2": "Enhancement Ore" };
+  const materialData: MaterialData = {
+    id: RESULT_ID,
+    materialType: MaterialType.Exchange,
+    nameTextId: "1",
+    rank: 0,
+    rarity: 0,
+    stackLimit: 99,
+  };
+  const materialDataMap = new Map([[RESULT_ID, materialData]]);
   const emptyInventory = { items: [] as InventoryItem[], nextId: 1, quickSwapItemIds: [] };
   const order = (count: number): ForgeOrder => ({
     count,
@@ -38,7 +50,16 @@ describe(collectForgeOrder, () => {
     unitSeconds: UNIT_SECONDS,
   });
   const weapons = new Map<number, Pick<ItemDefinition, "name"> & WeaponData>();
-  const collectArguments = { definitions, inventory: emptyInventory, itemRooms, random: () => 0, talents: [], weapons };
+  const collectArguments = {
+    inventory: emptyInventory,
+    itemRooms,
+    materialDataMap,
+    names,
+    random: () => 0,
+    talents: [],
+    wallet: EMPTY_WALLET,
+    weapons,
+  };
 
   test("should take in the units done by now and leave the rest queued from where they stopped", () => {
     expect.hasAssertions();
@@ -112,13 +133,61 @@ describe(collectForgeOrder, () => {
     expect(result.inventory.items).toStrictEqual([]);
   });
 
+  test("obtaining a finished order gives its item and Adventure EXP", () => {
+    expect.hasAssertions();
+
+    const ORE_ID = 104_011;
+    const oreData: MaterialData = {
+      id: ORE_ID,
+      materialType: MaterialType.Exchange,
+      nameTextId: "2",
+      rank: 1,
+      rarity: 1,
+      stackLimit: 99_999,
+    };
+    const oreRecipe = {
+      ...recipe,
+      results: [
+        { count: 1, itemId: ORE_ID, weight: 1 },
+        { count: 100, itemId: ADVENTURE_EXP_ITEM_ID, weight: 1 },
+      ],
+    };
+    // The first unit rolls the ore and the second the Adventure EXP, each unit's extra-result roll after its own
+    const rolls = [0, 0, 0.99, 0.99];
+    const result = collectForgeOrder(oreRecipe, order(2), {
+      ...collectArguments,
+      materialDataMap: new Map([...materialDataMap, [ORE_ID, oreData]]),
+      now: EPOCH.add({ seconds: 2 * UNIT_SECONDS }),
+      random: () => rolls.shift() ?? 0,
+    });
+
+    expect({ adventureExp: result.adventureExp, items: result.inventory.items, order: result.order }).toStrictEqual({
+      adventureExp: 100,
+      items: [
+        {
+          definition: {
+            category: ItemCategory.Material,
+            id: ORE_ID,
+            name: names["2"],
+            rank: 1,
+            rarity: 1,
+            stackLimit: 99_999,
+          },
+          id: 1,
+          quantity: 1,
+        },
+      ],
+      order: undefined,
+    });
+  });
+
   test("should take in the done units the bag has room for and hold the first it has none for with those behind it", () => {
     expect.hasAssertions();
 
     const fullDefinition = { ...resultDefinition, stackLimit: 3 };
     const result = collectForgeOrder(recipe, order(3), {
       ...collectArguments,
-      definitions: new Map([[RESULT_ID, fullDefinition]]),
+      materialDataMap: new Map([[RESULT_ID, { ...materialData, stackLimit: 3 }]]),
       inventory: { items: [{ definition: fullDefinition, id: 1, quantity: 1 }], nextId: 2, quickSwapItemIds: [] },
       now: EPOCH.add({ seconds: 3 * UNIT_SECONDS }),
     });

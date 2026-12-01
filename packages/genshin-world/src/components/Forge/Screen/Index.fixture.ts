@@ -7,7 +7,6 @@ import { englishNameText } from "#parity/englishNameText";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ForgeRecipeKind } from "#src/models/forging/ForgeRecipeKind";
 import { Currency } from "#src/models/inventory/Currency";
-import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { WORLD_RANDOM_SEED } from "#src/services/constants";
 import { computeForgeWeapons } from "#src/services/forging/computeForgeWeapons";
@@ -29,7 +28,6 @@ import { ENGLISH_GAME_TEXT } from "genshin-text";
 const resinParam = await readResinParam(GAME_DATA_LOCAL_BASE_URL);
 
 const materialDataMap = await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL);
-const adventureRankTables = await readAdventureRankTables(GAME_DATA_LOCAL_BASE_URL);
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const { weaponDataMap } = statTables;
 // Every recipe the Materials tab lists, in the game's order, the enhancement ores and the weapons alike
@@ -110,11 +108,8 @@ const createDoneOrderVariant = (recipeId: number, count: number) => ({
 });
 
 export const props = {
-  adventureExp: 0,
   adventureRank: 10,
-  adventureRankTables,
   amount: 5,
-  completedMainQuestIds: new Set<string>(),
   dailyPointCap,
   definitions,
   forgeQueuePlayerLevels: statTables.forgeQueuePlayerLevels,
@@ -122,6 +117,8 @@ export const props = {
   inventory: createBag(createOreEntry(0, 38)),
   isInRealm: false,
   itemRooms,
+  materialDataMap,
+  names: englishNameText,
   now,
   partyCharacterIds: [],
   progress,

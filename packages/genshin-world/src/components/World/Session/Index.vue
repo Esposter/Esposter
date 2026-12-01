@@ -383,7 +383,12 @@ const {
   worldLevel,
   worldLevelAdjustment,
 } = storeToRefs(worldAdventureRankStore);
-const { start: startAdventureRank, stop: stopAdventureRank, toggleWorldLevel } = worldAdventureRankStore;
+const {
+  gainWorldAdventureExp,
+  start: startAdventureRank,
+  stop: stopAdventureRank,
+  toggleWorldLevel,
+} = worldAdventureRankStore;
 startAdventureRank(adventureRankTables, {
   adventureExp: savedState.adventureExp,
   adventureRankRewardsClaimed: savedState.adventureRankRewardsClaimed,
@@ -1699,14 +1704,11 @@ useWorldSaveSync({
     />
     <ForgeScreen
       v-if="screenKind === ScreenKind.Forge && records.forgeDailyPointCap && records.forgeRecipes"
-      v-model:adventure-exp="adventureExp"
       v-model:amount="forgeAmount"
       v-model:progress="forgeProgress"
       v-model:recipe-id="forgeRecipeId"
       v-model:tab="forgeTab"
       :adventure-rank="rank"
-      :adventure-rank-tables
-      :completed-main-quest-ids
       :daily-point-cap="records.forgeDailyPointCap"
       :definitions="forgeDefinitions"
       :forge-queue-player-levels="statTables.forgeQueuePlayerLevels"
@@ -1714,6 +1716,8 @@ useWorldSaveSync({
       :inventory
       :is-in-realm="false"
       :item-rooms
+      :material-data-map="materialDataMap"
+      :names="nameText"
       :now="forgeNow"
       :party-character-ids="deployedCharacterIds"
       :resin-param
@@ -1723,6 +1727,7 @@ useWorldSaveSync({
       :weapons="forgeWeapons"
       @achievement-events="(achievementEvents) => events.emit('achievementEvents', achievementEvents)"
       @close="closeScreen()"
+      @gain-adventure-exp="(amount) => gainWorldAdventureExp(amount)"
       @update:inventory="(nextInventory) => setInventory(nextInventory)"
       @update:wallet="(nextWallet) => setWallet(nextWallet)"
     />
