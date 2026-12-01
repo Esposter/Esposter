@@ -52,3 +52,5 @@ scheduled_tasks.lock
 
 # The dungeons game's key map, written at install from its committed lock, which the web app's prepare step regenerates
 /apps/web/shared/generated/hostedAssetKeys/
+# The image studio's hosted files, which only its lock is committed for: `hosted-assets pull image-studio` restores them
+/apps/web/shared/generated/hostedAssets/imageStudio/

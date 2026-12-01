@@ -1,5 +1,9 @@
+import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetProduct";
+
+import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { HOSTED_OBJECT_MAX_BYTES } from "#src/services/hostedAssets/constants";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { StorageBucket } from "@esposter/db-schema";
 import { CACHE_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
@@ -31,3 +35,19 @@ export const LICENCE_REGEX = /^license:\s*(?<licence>\S+)\s*$/mu;
 export const SNAPSHOT_COMPONENT_DIRECTORIES: readonly string[] = ["text_encoder", "transformer", "vae"];
 // The object cap every converted file must fit, the same one the hosted-assets publish refuses files over
 export const CONVERT_CAP_BYTES: number = HOSTED_OBJECT_MAX_BYTES;
+// The lock the image studio's hosted files are committed under, from the repository root as git names it. Its files sit
+// In the folder beside it, which git ignores, so the lock is the only committed record of them
+export const IMAGE_STUDIO_LOCK_REPOSITORY_PATH = "apps/web/shared/generated/hostedAssets/imageStudioLock.json";
+// The image studio's files as one files product under its one scope: the ONNX Runtime Web wasm the runtime is joined
+// From, and the model's files once task 3.2 publishes them
+export const IMAGE_STUDIO_PRODUCT: HostedAssetProduct = {
+  bucket: StorageBucket.PublicHostedAssets,
+  lockRepositoryPath: IMAGE_STUDIO_LOCK_REPOSITORY_PATH,
+  name: "image-studio",
+  scopes: ["image-studio"],
+  source: {
+    folder: "apps/web/shared/generated/hostedAssets/imageStudio",
+    kind: HostedAssetSourceKind.Files,
+    unhostedExtensions: [],
+  },
+};

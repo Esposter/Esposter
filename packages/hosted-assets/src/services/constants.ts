@@ -22,6 +22,7 @@ export const HOSTED_ASSET_CONTENT_TYPES: Readonly<Record<string, string>> = {
   ".tmx": "application/xml",
   ".tsx": "application/xml",
   ".txt": "text/plain; charset=utf-8",
+  ".wasm": "application/wasm",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
 };
