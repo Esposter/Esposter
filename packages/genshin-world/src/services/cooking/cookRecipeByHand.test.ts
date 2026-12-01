@@ -6,7 +6,7 @@ import { CookingFoodType } from "#src/models/cooking/CookingFoodType";
 import { CookingTalentEffect } from "#src/models/cooking/CookingTalentEffect";
 import { RAIDEN_SHOGUN_AVATAR_ID } from "#src/services/cooking/constants";
 import { cookRecipeByHand } from "#src/services/cooking/cookRecipeByHand";
-import { createCookingRecipe } from "#src/services/cooking/createCookingRecipe.test";
+import { COOKING_INGREDIENT_ID, createCookingRecipe } from "#src/services/cooking/createCookingRecipe.test";
 import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
 import { createIngredientInventory } from "#src/services/cooking/createIngredientInventory.test";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
@@ -17,7 +17,6 @@ const createRecipe = (overrides: Partial<CookingRecipe> = {}) => createCookingRe
 
 describe(cookRecipeByHand, () => {
   const AVATAR_ID = 10_001;
-  const INGREDIENT_ID = 100_011;
   const DELICIOUS_ITEM_ID = 108_013;
   const REGULAR_ITEM_ID = 108_012;
   const DISH_STACK_LIMIT = 99;
@@ -67,7 +66,7 @@ describe(cookRecipeByHand, () => {
     const result = cook(createRecipe(), DELICIOUS_STOP);
 
     expect(result?.progress.proficiencies).toStrictEqual({ 1001: 1 });
-    expect(countInventoryItem(result?.inventory.items ?? [], INGREDIENT_ID)).toBe(0);
+    expect(countInventoryItem(result?.inventory.items ?? [], COOKING_INGREDIENT_ID)).toBe(0);
     expect(countInventoryItem(result?.inventory.items ?? [], DELICIOUS_ITEM_ID)).toBe(1);
   });
 
@@ -117,8 +116,8 @@ describe(cookRecipeByHand, () => {
       cook(
         createRecipe({
           ingredients: [
-            { count: 1, id: INGREDIENT_ID },
-            { count: 1, id: INGREDIENT_ID },
+            { count: 1, id: COOKING_INGREDIENT_ID },
+            { count: 1, id: COOKING_INGREDIENT_ID },
           ],
         }),
         DELICIOUS_STOP,

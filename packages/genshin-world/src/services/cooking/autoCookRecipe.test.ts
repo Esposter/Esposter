@@ -2,7 +2,7 @@ import { CookingFoodType } from "#src/models/cooking/CookingFoodType";
 import { CookingTalentEffect } from "#src/models/cooking/CookingTalentEffect";
 import { autoCookRecipe } from "#src/services/cooking/autoCookRecipe";
 import { COOKING_BATCH_LIMIT } from "#src/services/cooking/constants";
-import { createCookingRecipe } from "#src/services/cooking/createCookingRecipe.test";
+import { COOKING_INGREDIENT_ID, createCookingRecipe } from "#src/services/cooking/createCookingRecipe.test";
 import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
 import { createIngredientInventory } from "#src/services/cooking/createIngredientInventory.test";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
@@ -11,7 +11,6 @@ import { describe, expect, test } from "vitest";
 
 describe(autoCookRecipe, () => {
   const AVATAR_ID = 10_001;
-  const INGREDIENT_ID = 100_011;
   const DELICIOUS_ITEM_ID = 108_013;
   const SPECIAL_ITEM_ID = 108_014;
   const provenProgress = { learnedRecipeIds: [], proficiencies: { 1001: 2 } };
@@ -41,8 +40,8 @@ describe(autoCookRecipe, () => {
         {
           ...createCookingRecipe(),
           ingredients: [
-            { count: 1, id: INGREDIENT_ID },
-            { count: 1, id: INGREDIENT_ID },
+            { count: 1, id: COOKING_INGREDIENT_ID },
+            { count: 1, id: COOKING_INGREDIENT_ID },
           ],
         },
         {
@@ -70,7 +69,7 @@ describe(autoCookRecipe, () => {
     });
 
     expect(countInventoryItem(result?.items ?? [], DELICIOUS_ITEM_ID)).toBe(COOKING_BATCH_LIMIT);
-    expect(countInventoryItem(result?.items ?? [], INGREDIENT_ID)).toBe(5);
+    expect(countInventoryItem(result?.items ?? [], COOKING_INGREDIENT_ID)).toBe(5);
   });
 
   test("should make the character's special dish for every roll under its chance", () => {
