@@ -2,7 +2,7 @@
 
 ### Requirement: A directive's reason opens with the kind of constraint that forces it
 
-Every disable directive SHALL carry a reason that opens with one of four kinds: the runtime or host, an upstream defect, a ban's designed exception, or a limit of the type system.
+Every disable directive SHALL carry a reason that opens with one of four kinds: the runtime or host, an upstream defect, a ban's designed exception, or a limit of the type system. The one exception is a `no-await-in-loop` directive, whose reason opens with a shape the sequential-loops page names instead.
 
 #### Scenario: A reason that opens with a kind
 
