@@ -95,7 +95,7 @@ const getExpeditionAt = (placeId: number): Expedition | undefined =>
   expeditions.value.find((expedition) => expedition.placeId === placeId);
 const getOpenPlaceAt = (placeId: number): ExpeditionPlace | undefined =>
   openPlaces.value.find(({ id }) => id === placeId);
-const pickedPlace = computed(() => openPlaces.value.find(({ id }) => id === place.value));
+const pickedPlace = computed(() => (place.value === undefined ? undefined : getOpenPlaceAt(place.value)));
 const pickedExpedition = computed(() => (pickedPlace.value ? getExpeditionAt(pickedPlace.value.id) : undefined));
 // The length a send takes, which the picker opens on: the length picked while the place offers it, else its first
 const pickedHours = computed(() => computeExpeditionHours(pickedPlace.value?.durations ?? [], hours.value));
