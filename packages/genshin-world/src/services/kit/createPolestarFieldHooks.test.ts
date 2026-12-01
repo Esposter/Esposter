@@ -1,5 +1,4 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 
@@ -8,14 +7,13 @@ import { Attribute } from "#src/models/character/Attribute";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { addPolestarField } from "#src/services/kit/addPolestarField";
-import { RADIANCE_STELLAR_CONDUCT_STATUS_ID } from "#src/services/kit/constants";
+import { POLESTAR_FIELD_TICK_SECONDS, RADIANCE_STELLAR_CONDUCT_STATUS_ID } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
+import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { createPolestarFieldHooks } from "#src/services/kit/createPolestarFieldHooks";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -28,7 +26,7 @@ import { describe, expect, test } from "vitest";
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-const createEnemyAt = (x: number) => createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x, z: 0 } }, "");
+const createEnemyAt = (x: number) => createKitEnemy(enemyTables, { x, z: 0 });
 // The DMG Bonus each buff of an attribute gives, in the order they were added
 const buffAmounts = (kitEffectState: KitEffectState, attribute: Attribute) =>
   kitEffectState.effects.flatMap((effect) =>
@@ -37,17 +35,14 @@ const buffAmounts = (kitEffectState: KitEffectState, attribute: Attribute) =>
 
 describe(createPolestarFieldHooks, () => {
   const ORIGIN = { x: 0, z: 0 };
-  const POLESTAR_TICK_SECONDS = 4;
   const STELLAR_CONDUCT = { element: Element.Cryo, reactionType: ReactionType.StellarConduct };
 
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 90,
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: 90 });
+  // The context with the Polestar Field placed at the origin, holding the enemy given
+  const createFieldContext = (enemy?: Enemy) => {
+    const context = createKitTestContext(combatant, { enemyMap: new Map(enemy ? [[enemy.id, enemy]] : []) });
+    addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    return context;
   };
   // Applies an element to the enemy as a hit of the character on the field does
   const applyElement = (enemy: Enemy, element: Element): KitEvent => ({
@@ -60,8 +55,7 @@ describe(createPolestarFieldHooks, () => {
   test("the body inside a field has its Cryo and Electro DMG Bonus raised by 20% with no recorded hit", () => {
     expect.hasAssertions();
 
-    const context = createKitTestContext(combatant, { body: createKitBody(ORIGIN) });
-    addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    const context = createFieldContext();
 
     stepKitSeconds(context, 1);
 
@@ -73,14 +67,10 @@ describe(createPolestarFieldHooks, () => {
     expect.hasAssertions();
 
     const enemy = createEnemyAt(3);
-    const context = createKitTestContext(combatant, {
-      body: createKitBody(ORIGIN),
-      enemyMap: new Map([[enemy.id, enemy]]),
-    });
-    addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    const context = createFieldContext(enemy);
     emitKitEvent(applyElement(enemy, Element.Cryo), context);
 
-    stepKitSeconds(context, POLESTAR_TICK_SECONDS + 1);
+    stepKitSeconds(context, POLESTAR_FIELD_TICK_SECONDS + 1);
 
     expect(buffAmounts(context.kitEffectState, Attribute.CryoDamageBonus)).toStrictEqual([expect.closeTo(0.29, 9)]);
     expect(buffAmounts(context.kitEffectState, Attribute.ElectroDamageBonus)).toStrictEqual([expect.closeTo(0.29, 9)]);
@@ -90,15 +80,11 @@ describe(createPolestarFieldHooks, () => {
     expect.hasAssertions();
 
     const enemy = createEnemyAt(3);
-    const context = createKitTestContext(combatant, {
-      body: createKitBody(ORIGIN),
-      enemyMap: new Map([[enemy.id, enemy]]),
-    });
-    addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    const context = createFieldContext(enemy);
     emitKitEvent(applyElement(enemy, Element.Cryo), context);
     emitKitEvent(applyElement(enemy, Element.Electro), context);
 
-    stepKitSeconds(context, POLESTAR_TICK_SECONDS + 1);
+    stepKitSeconds(context, POLESTAR_FIELD_TICK_SECONDS + 1);
 
     expect(
       findKitStatus(context.kitEffectState.effects, TRAVELER_CHARACTER_ID, RADIANCE_STELLAR_CONDUCT_STATUS_ID)?.stacks,
@@ -109,14 +95,10 @@ describe(createPolestarFieldHooks, () => {
     expect.hasAssertions();
 
     const enemy = createEnemyAt(3);
-    const context = createKitTestContext(combatant, {
-      body: createKitBody(ORIGIN),
-      enemyMap: new Map([[enemy.id, enemy]]),
-    });
-    addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    const context = createFieldContext(enemy);
     emitKitEvent(applyElement(enemy, Element.Pyro), context);
 
-    stepKitSeconds(context, POLESTAR_TICK_SECONDS + 1);
+    stepKitSeconds(context, POLESTAR_FIELD_TICK_SECONDS + 1);
 
     expect(buffAmounts(context.kitEffectState, Attribute.CryoDamageBonus)).toStrictEqual([expect.closeTo(0.2, 9)]);
   });
@@ -125,14 +107,10 @@ describe(createPolestarFieldHooks, () => {
     expect.hasAssertions();
 
     const enemy = createEnemyAt(30);
-    const context = createKitTestContext(combatant, {
-      body: createKitBody(ORIGIN),
-      enemyMap: new Map([[enemy.id, enemy]]),
-    });
-    addPolestarField(context.kitEffectState, TRAVELER_CHARACTER_ID, [STELLAR_CONDUCT], ORIGIN);
+    const context = createFieldContext(enemy);
     emitKitEvent(applyElement(enemy, Element.Cryo), context);
 
-    stepKitSeconds(context, POLESTAR_TICK_SECONDS + 1);
+    stepKitSeconds(context, POLESTAR_FIELD_TICK_SECONDS + 1);
 
     expect(buffAmounts(context.kitEffectState, Attribute.CryoDamageBonus)).toStrictEqual([expect.closeTo(0.2, 9)]);
   });

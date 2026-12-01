@@ -1,18 +1,16 @@
-import type { Combatant } from "#src/models/kit/Combatant";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Element } from "#src/models/shared/Element";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { CharacterLevelMultiplierMap } from "#src/services/combat/damage/CharacterLevelMultiplierMap";
 import { LUNAR_CONTRIBUTION_WEIGHTS } from "#src/services/combat/damage/constants";
 import { getResistanceMultiplier } from "#src/services/combat/damage/getResistanceMultiplier";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
-import { createEnemy } from "#src/services/enemy/createEnemy";
+import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { detonateStellarVortex } from "#src/services/kit/detonateStellarVortex";
 import { createKitSummon } from "#src/services/kit/effects/createKitSummon";
@@ -26,27 +24,14 @@ const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_C
 describe(detonateStellarVortex, () => {
   const LEVEL = 90;
   const BODY = createKitBody({ x: 0, z: 0 });
-  const STURDY_HEALTH = 1e9;
 
-  const combatant: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: LEVEL,
-  };
+  const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: LEVEL });
   const kind = getEnemyKind(enemyTables.enemyKindMap, ENEMY_CAMP_MEMBER.enemyKindId);
   // Explodes a vortex of the stacks given, with one enemy the distance given from it, and returns that enemy
   const explode = (stacks: number, distance: number) => {
-    const enemy = {
-      ...createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, position: { x: distance, z: 0 } }, ""),
-      health: STURDY_HEALTH,
-      maxHealth: STURDY_HEALTH,
-    };
+    const enemy = createSturdyEnemy(enemyTables, distance);
     const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]), enemyTables });
-    detonateStellarVortex(createKitSummon(BODY, combatant, [], { id: "stellarVortex", stacks }), context);
+    detonateStellarVortex(createKitSummon(BODY, combatant, [], { stacks }), context);
     return enemy;
   };
   // The one contributor's damage at the coefficient, weighted as the first place is, against the enemy's Cryo RES
