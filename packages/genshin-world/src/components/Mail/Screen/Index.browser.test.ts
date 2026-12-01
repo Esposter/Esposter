@@ -42,11 +42,7 @@ describe("mailScreen", () => {
       },
     ],
   ]);
-  const textMap = {
-    [BIRTHDAY_TITLE_ID]: "Best Wishes on Your Birthday",
-    [CONTENT_TEXT_ID]: "a",
-    [SENDER_TEXT_ID]: "Mailing System",
-  };
+  const textMap = { [BIRTHDAY_TITLE_ID]: "title", [CONTENT_TEXT_ID]: "a", [SENDER_TEXT_ID]: "sender" };
   const birthdayMailName = `${textMap[BIRTHDAY_TITLE_ID]} ${textMap[SENDER_TEXT_ID]}`;
   const props = {
     birthdayMailIds: new Set([BIRTHDAY_MAIL_ID]),
