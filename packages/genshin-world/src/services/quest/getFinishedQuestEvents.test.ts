@@ -1,8 +1,8 @@
 import type { Quest } from "#src/models/quest/Quest";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
-import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { createQuest } from "#src/services/quest/createQuest.test";
 import { getFinishedQuestEvents } from "#src/services/quest/getFinishedQuestEvents";
 import { describe, expect, test } from "vitest";
 
@@ -13,18 +13,7 @@ const createStep = (id: string) => ({
 });
 
 describe(getFinishedQuestEvents, () => {
-  const quest: Quest = {
-    descriptionTextId: "descriptionTextId",
-    id: "1",
-    kind: QuestKind.Archon,
-    mainId: "1",
-    offerTalkIds: [],
-    parentQuestIds: [],
-    rewards: [],
-    steps: [createStep("10"), createStep("11")],
-    talks: [],
-    titleTextId: "titleTextId",
-  };
+  const quest = createQuest({ id: "1", mainId: "1", steps: [createStep("10"), createStep("11")] });
 
   test("finishes the sub-quest of each step moved past", () => {
     expect.hasAssertions();

@@ -1,21 +1,8 @@
 import type { Quest } from "#src/models/quest/Quest";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
-import type { QuestStep } from "#src/models/quest/QuestStep";
 
-import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
-import { checkIsQuestFinished } from "#src/services/quest/checkIsQuestFinished";
-
-// The targets of a step's Interact objectives, which name a transport point by its scene point
-const getInteractTargetIds = ({ objectives }: QuestStep) =>
-  objectives.filter(({ kind }) => kind === QuestObjectiveKind.Interact).flatMap(({ targetIds }) => targetIds);
-
-// The steps a quest has reached: all of a finished quest's, those up to and including the current one of a quest in
-// Progress, and none of a quest not started
-const getReachedSteps = (quest: Quest, progress: QuestProgress | undefined) => {
-  if (!progress) return [];
-  if (checkIsQuestFinished(quest, progress)) return quest.steps;
-  return quest.steps.slice(0, progress.stepIndex + 1);
-};
+import { getInteractTargetIds } from "#src/services/quest/getInteractTargetIds";
+import { getReachedSteps } from "#src/services/quest/getReachedSteps";
 
 // The Interact targets the quests name are every step's as named, and those of the steps reached.
 // A step still ahead of a quest in progress names its target without reaching it.

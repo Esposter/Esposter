@@ -1,37 +1,17 @@
-import type { Quest } from "#src/models/quest/Quest";
-import type { RegionData } from "#src/models/world/RegionData";
-
-import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { createQuest } from "#src/services/quest/createQuest.test";
+import { createRegionData } from "#src/services/quest/createRegionData.test";
 import { findQuestTargetPosition } from "#src/services/quest/findQuestTargetPosition";
 import { getQuestTargetId } from "#src/services/quest/getQuestTargetId";
 import { describe, expect, test } from "vitest";
 
 describe(findQuestTargetPosition, () => {
-  const quest: Quest = {
-    descriptionTextId: "descriptionTextId",
-    id: "0",
-    kind: QuestKind.Archon,
-    mainId: "0",
-    offerTalkIds: [],
-    parentQuestIds: [],
-    rewards: [],
+  const quest = createQuest({
     steps: [
       { id: "0", objectives: [{ count: 1, kind: QuestObjectiveKind.GoTo, targetIds: ["place"] }], textId: "textId" },
     ],
-    talks: [],
-    titleTextId: "titleTextId",
-  };
-  const regionData: RegionData = {
-    enemyCamps: [],
-    goToPlaces: [{ id: "place", position: { x: 30, z: 40 }, radius: 10 }],
-    id: "region",
-    landmarks: [],
-    outcropPlaces: [],
-    residents: [],
-    rivers: [],
-    waterfalls: [],
-  };
+  });
+  const regionData = createRegionData({ goToPlaces: [{ id: "place", position: { x: 30, z: 40 }, radius: 10 }] });
 
   test("tracking a go-to step points the beam at its place", () => {
     expect.hasAssertions();

@@ -3,18 +3,15 @@ import type { Quest } from "#src/models/quest/Quest";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
+import { createQuest } from "#src/services/quest/createQuest.test";
 import { describe, expect, test } from "vitest";
 
 describe(advanceQuest, () => {
   // A step asking for a talk and two of an item, then a step asking to reach a place
-  const quest: Quest = {
-    descriptionTextId: "descriptionTextId",
+  const quest = createQuest({
     id: "id",
     kind: QuestKind.World,
     mainId: "id",
-    offerTalkIds: [],
-    parentQuestIds: [],
-    rewards: [],
     steps: [
       {
         id: "0",
@@ -26,9 +23,7 @@ describe(advanceQuest, () => {
       },
       { id: "1", objectives: [{ count: 1, kind: QuestObjectiveKind.GoTo, targetIds: ["0"] }], textId: "textId" },
     ],
-    talks: [],
-    titleTextId: "titleTextId",
-  };
+  });
 
   test("meets a collect objective of any of its targets, and moves on once its count is met by them", () => {
     expect.hasAssertions();

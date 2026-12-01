@@ -1,21 +1,17 @@
-import type { Quest } from "#src/models/quest/Quest";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { computeQuestStepTargets } from "#src/services/quest/computeQuestStepTargets";
+import { createQuest } from "#src/services/quest/createQuest.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeQuestStepTargets, () => {
   // A quest of two steps, the first naming target 9 and the second target 7
-  const quest: Quest = {
-    descriptionTextId: "",
+  const quest = createQuest({
     id: "quest",
     kind: QuestKind.World,
     mainId: "quest",
-    offerTalkIds: [],
-    parentQuestIds: [],
-    rewards: [],
     steps: [
       { id: "first", objectives: [{ count: 1, kind: QuestObjectiveKind.Interact, targetIds: ["9"] }], textId: "first" },
       {
@@ -24,9 +20,7 @@ describe(computeQuestStepTargets, () => {
         textId: "second",
       },
     ],
-    talks: [],
-    titleTextId: "",
-  };
+  });
 
   test("a quest in progress has reached the steps up to and including its current one", () => {
     expect.hasAssertions();

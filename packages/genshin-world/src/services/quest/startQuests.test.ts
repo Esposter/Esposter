@@ -3,24 +3,12 @@ import type { QuestChapter } from "#src/models/quest/QuestChapter";
 
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { createQuest } from "#src/services/quest/createQuest.test";
 import { startQuests } from "#src/services/quest/startQuests";
 import { describe, expect, test } from "vitest";
 
-const createQuest = (id: string): Quest => ({
-  descriptionTextId: "descriptionTextId",
-  id,
-  kind: QuestKind.Archon,
-  mainId: id,
-  offerTalkIds: [],
-  parentQuestIds: [],
-  rewards: [],
-  steps: [{ id: "0", objectives: [{ count: 1, kind: QuestObjectiveKind.GoTo, targetIds: ["0"] }], textId: "textId" }],
-  talks: [],
-  titleTextId: "titleTextId",
-});
-
 describe(startQuests, () => {
-  const quests = [createQuest("1"), createQuest("2")];
+  const quests = [createQuest({ id: "1", mainId: "1" }), createQuest({ id: "2", mainId: "2" })];
 
   test("starts the first Archon quest not yet finished, once", () => {
     expect.hasAssertions();
@@ -45,7 +33,11 @@ describe(startQuests, () => {
   test("starts a quest a talk offers once that talk ends, and only the once", () => {
     expect.hasAssertions();
 
-    const offeredQuest: Quest = { ...createQuest("3"), kind: QuestKind.World, offerTalkIds: ["offer"] };
+    const offeredQuest: Quest = {
+      ...createQuest({ id: "3", mainId: "3" }),
+      kind: QuestKind.World,
+      offerTalkIds: ["offer"],
+    };
     const talkEvent = { kind: QuestObjectiveKind.TalkTo, targetId: "offer" };
     const started = startQuests([offeredQuest], new Map(), talkEvent);
 
@@ -60,8 +52,8 @@ describe(startQuests, () => {
   });
 
   const seriesQuests: Quest[] = [
-    { ...createQuest("1"), kind: QuestKind.World, offerTalkIds: ["first"] },
-    { ...createQuest("2"), kind: QuestKind.World, offerTalkIds: ["second"] },
+    { ...createQuest({ id: "1", mainId: "1" }), kind: QuestKind.World, offerTalkIds: ["first"] },
+    { ...createQuest({ id: "2", mainId: "2" }), kind: QuestKind.World, offerTalkIds: ["second"] },
   ];
   const chapter: QuestChapter = {
     id: "chapter",
@@ -96,7 +88,7 @@ describe(startQuests, () => {
   test("an accepted request starts its quest", () => {
     expect.hasAssertions();
 
-    const request = { ...createQuest("7"), kind: QuestKind.World };
+    const request = { ...createQuest({ id: "7", mainId: "7" }), kind: QuestKind.World };
 
     expect(startQuests([request], new Map(), undefined, [], request.id)).toStrictEqual(
       new Map([[request.id, { objectiveCounts: [], stepIndex: 0 }]]),
@@ -106,8 +98,8 @@ describe(startQuests, () => {
   test("a quest whose parent quest is finished starts", () => {
     expect.hasAssertions();
 
-    const parentQuest = { ...createQuest("8"), kind: QuestKind.World };
-    const childQuest = { ...createQuest("9"), kind: QuestKind.World, parentQuestIds: ["8"] };
+    const parentQuest = { ...createQuest({ id: "8", mainId: "8" }), kind: QuestKind.World };
+    const childQuest = { ...createQuest({ id: "9", mainId: "9" }), kind: QuestKind.World, parentQuestIds: ["8"] };
 
     expect(
       startQuests([parentQuest, childQuest], new Map([["8", { objectiveCounts: [], stepIndex: 1 }]])),
@@ -122,8 +114,8 @@ describe(startQuests, () => {
   test("a quest waits on every parent quest, and on one the world does not carry", () => {
     expect.hasAssertions();
 
-    const parentQuest = { ...createQuest("8"), kind: QuestKind.World };
-    const childQuest = { ...createQuest("9"), kind: QuestKind.World, parentQuestIds: ["8", "-1"] };
+    const parentQuest = { ...createQuest({ id: "8", mainId: "8" }), kind: QuestKind.World };
+    const childQuest = { ...createQuest({ id: "9", mainId: "9" }), kind: QuestKind.World, parentQuestIds: ["8", "-1"] };
 
     expect(
       startQuests([parentQuest, childQuest], new Map([["8", { objectiveCounts: [], stepIndex: 1 }]])),
