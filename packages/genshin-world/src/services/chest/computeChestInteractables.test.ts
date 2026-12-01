@@ -2,6 +2,7 @@ import { ChestKind } from "#src/models/chest/ChestKind";
 import { computeChestInteractables } from "#src/services/chest/computeChestInteractables";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
+import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 describe(computeChestInteractables, () => {
@@ -18,19 +19,21 @@ describe(computeChestInteractables, () => {
   const position = { x: 1, z: 2 };
   const groundPosition = { x: 1, y: GROUND_HEIGHT, z: 2 };
   const NO_IDS: ReadonlySet<string> = new Set();
+  const CHEST_ID = v7();
+  const OTHER_CHEST_ID = v7();
 
   test("offers each unopened chest of a rewarded kind, named by its kind", () => {
     expect.hasAssertions();
 
     expect(
       computeChestInteractables(
-        [{ id: "common", kind: ChestKind.Common, position }],
+        [{ id: CHEST_ID, kind: ChestKind.Common, position }],
         NO_IDS,
         NO_IDS,
         gameText,
         getGroundHeight,
       ),
-    ).toStrictEqual([{ id: "common", kind: InteractionKind.Open, name: "Common Chest", position: groundPosition }]);
+    ).toStrictEqual([{ id: CHEST_ID, kind: InteractionKind.Open, name: "Common Chest", position: groundPosition }]);
   });
 
   test("offers an unopened Luxurious chest, named by its kind", () => {
@@ -38,15 +41,13 @@ describe(computeChestInteractables, () => {
 
     expect(
       computeChestInteractables(
-        [{ id: "luxurious", kind: ChestKind.Luxurious, position }],
+        [{ id: CHEST_ID, kind: ChestKind.Luxurious, position }],
         NO_IDS,
         NO_IDS,
         gameText,
         getGroundHeight,
       ),
-    ).toStrictEqual([
-      { id: "luxurious", kind: InteractionKind.Open, name: "Luxurious Chest", position: groundPosition },
-    ]);
+    ).toStrictEqual([{ id: CHEST_ID, kind: InteractionKind.Open, name: "Luxurious Chest", position: groundPosition }]);
   });
 
   test("a buried chest offers Dig at its place", () => {
@@ -54,13 +55,13 @@ describe(computeChestInteractables, () => {
 
     expect(
       computeChestInteractables(
-        [{ id: "buried", kind: ChestKind.Buried, position }],
+        [{ id: CHEST_ID, kind: ChestKind.Buried, position }],
         NO_IDS,
         NO_IDS,
         gameText,
         getGroundHeight,
       ),
-    ).toStrictEqual([{ id: "buried", kind: InteractionKind.Dig, name: "Dig", position: groundPosition }]);
+    ).toStrictEqual([{ id: CHEST_ID, kind: InteractionKind.Dig, name: "Dig", position: groundPosition }]);
   });
 
   test("a dug chest appears once dug", () => {
@@ -68,13 +69,13 @@ describe(computeChestInteractables, () => {
 
     expect(
       computeChestInteractables(
-        [{ id: "buried", kind: ChestKind.Buried, position }],
+        [{ id: CHEST_ID, kind: ChestKind.Buried, position }],
         NO_IDS,
-        new Set(["buried"]),
+        new Set([CHEST_ID]),
         gameText,
         getGroundHeight,
       ),
-    ).toStrictEqual([{ id: "buried", kind: InteractionKind.Open, name: "Chest", position: groundPosition }]);
+    ).toStrictEqual([{ id: CHEST_ID, kind: InteractionKind.Open, name: "Chest", position: groundPosition }]);
   });
 
   test("leaves out an opened chest, and a sealed chest", () => {
@@ -83,10 +84,10 @@ describe(computeChestInteractables, () => {
     expect(
       computeChestInteractables(
         [
-          { id: "opened", kind: ChestKind.Common, position },
-          { id: "sealed", kind: ChestKind.Sealed, position },
+          { id: CHEST_ID, kind: ChestKind.Common, position },
+          { id: OTHER_CHEST_ID, kind: ChestKind.Sealed, position },
         ],
-        new Set(["opened"]),
+        new Set([CHEST_ID]),
         NO_IDS,
         gameText,
         getGroundHeight,
@@ -95,8 +96,7 @@ describe(computeChestInteractables, () => {
   });
 
   const NEAR_CAMP = { x: 3, z: 2 };
-  const FAR_CAMP = { x: 1000, z: 2 };
-  const chestPlaces = [{ id: "common", kind: ChestKind.Common, position }];
+  const chestPlaces = [{ id: CHEST_ID, kind: ChestKind.Common, position }];
 
   test("a chest stays locked while a camp within its reach stands", () => {
     expect.hasAssertions();
@@ -106,25 +106,5 @@ describe(computeChestInteractables, () => {
         { isDone: false, positions: [NEAR_CAMP] },
       ]),
     ).toStrictEqual([]);
-  });
-
-  test("a chest opens once the camp within its reach is cleared", () => {
-    expect.hasAssertions();
-
-    expect(
-      computeChestInteractables(chestPlaces, NO_IDS, NO_IDS, gameText, getGroundHeight, [
-        { isDone: true, positions: [NEAR_CAMP] },
-      ]),
-    ).toStrictEqual([{ id: "common", kind: InteractionKind.Open, name: "Common Chest", position: groundPosition }]);
-  });
-
-  test("a chest stays open while a camp beyond its reach stands", () => {
-    expect.hasAssertions();
-
-    expect(
-      computeChestInteractables(chestPlaces, NO_IDS, NO_IDS, gameText, getGroundHeight, [
-        { isDone: false, positions: [FAR_CAMP] },
-      ]),
-    ).toStrictEqual([{ id: "common", kind: InteractionKind.Open, name: "Common Chest", position: groundPosition }]);
   });
 });

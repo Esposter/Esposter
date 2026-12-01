@@ -6,7 +6,10 @@ import type { ReliquarySetData } from "#src/models/reliquary/ReliquarySetData";
 import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
 import { ChestKind } from "#src/models/chest/ChestKind";
+import { CHEST_HIGH_RARITY_ARTIFACT_SET_IDS, CHEST_LOW_RARITY_ARTIFACT_SET_IDS } from "#src/services/chest/constants";
+import { COMMON_DROPS } from "#src/services/chest/constants.test";
 import { rollChestDrops } from "#src/services/chest/rollChestDrops";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const createPieceItemId = (setId: number, slotIndex: number, rarity: number, minorCount: number): number =>
@@ -47,9 +50,9 @@ describe(rollChestDrops, () => {
     ),
   });
 
-  const LOW_SET_A_ID = 10_010;
-  const LOW_SET_B_ID = 10_011;
-  const HIGH_SET_ID = 10_005;
+  const LOW_SET_A_ID = takeOne(CHEST_LOW_RARITY_ARTIFACT_SET_IDS, 0);
+  const LOW_SET_B_ID = takeOne(CHEST_LOW_RARITY_ARTIFACT_SET_IDS, 1);
+  const HIGH_SET_ID = takeOne(CHEST_HIGH_RARITY_ARTIFACT_SET_IDS, 0);
   const RELIQUARY_SETS = [LOW_SET_A_ID, LOW_SET_B_ID, HIGH_SET_ID].map((id) => createReliquarySet(id));
 
   // Made-up stat tables, each main affix a weighted one of its slot, and each rarity's minor affixes two made-up values
@@ -149,11 +152,7 @@ describe(rollChestDrops, () => {
         ...ARTIFACT_DROP_TABLES,
         reliquarySets: [createReliquarySet(HIGH_SET_ID)],
       }),
-    ).toStrictEqual([
-      { count: 1, itemId: 11_101 },
-      { count: 4, itemId: 104_001 },
-      { count: 1, itemId: 104_002 },
-    ]);
+    ).toStrictEqual(COMMON_DROPS);
   });
 
   test("pours nothing from a kind with no pool", () => {

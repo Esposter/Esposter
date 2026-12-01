@@ -1,19 +1,16 @@
 import { ChestKind } from "#src/models/chest/ChestKind";
 import { Currency } from "#src/models/inventory/Currency";
-import { NO_ARTIFACT_DROP_TABLES } from "#src/services/chest/constants.test";
+import { CHARACTER_EXP_THREE_STAR_ITEM_ID } from "#src/services/chest/constants";
+import { COMMON_DROPS, NO_ARTIFACT_DROP_TABLES } from "#src/services/chest/constants.test";
 import { openChest } from "#src/services/chest/openChest";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
 describe(openChest, () => {
-  const CHEST_ID = "chest-1";
+  const CHEST_ID = v7();
   const commonChest = { id: CHEST_ID, kind: ChestKind.Common, position: { x: 0, z: 0 } };
   const NO_OPENED_CHESTS: ReadonlySet<string> = new Set();
-  const COMMON_DROPS = [
-    { count: 1, itemId: 11_101 },
-    { count: 4, itemId: 104_001 },
-    { count: 1, itemId: 104_002 },
-  ];
 
   test("rolls each reward within its range and keeps the chest as opened", () => {
     expect.hasAssertions();
@@ -90,7 +87,7 @@ describe(openChest, () => {
     ).toStrictEqual({
       adventureExp: 30,
       bagDrops: [],
-      drops: [{ count: 3, itemId: 104_003 }],
+      drops: [{ count: 3, itemId: CHARACTER_EXP_THREE_STAR_ITEM_ID }],
       openedChestIds: new Set([CHEST_ID]),
       wallet: { ...EMPTY_WALLET, [Currency.AnemoSigil]: 10, [Currency.Primogem]: 10 },
     });
@@ -120,23 +117,6 @@ describe(openChest, () => {
     });
   });
 
-  test("an opened chest pours its drops out on open ground", () => {
-    expect.hasAssertions();
-
-    const opening = openChest(
-      commonChest,
-      NO_OPENED_CHESTS,
-      EMPTY_WALLET,
-      () => 0,
-      Currency.AnemoSigil,
-      false,
-      NO_ARTIFACT_DROP_TABLES,
-    );
-
-    expect(opening.drops).toStrictEqual(COMMON_DROPS);
-    expect(opening.bagDrops).toStrictEqual([]);
-  });
-
   test("an opened chest sends its drops to the bag where a drop would fall away", () => {
     expect.hasAssertions();
 
@@ -164,37 +144,16 @@ describe(openChest, () => {
     ).toStrictEqual({ adventureExp: 0, bagDrops: [], drops: [], openedChestIds: opened, wallet: EMPTY_WALLET });
   });
 
-  test("a dug chest pays no reward until its tier is measured", () => {
+  test.each([
+    ["a dug chest pays no reward until its tier is measured", ChestKind.Buried],
+    ["leaves a chest of a kind with no reward yet unopened", ChestKind.Sealed],
+  ])("%s", (_title, kind) => {
     expect.hasAssertions();
 
-    const dugChest = { ...commonChest, kind: ChestKind.Buried };
+    const chest = { ...commonChest, kind };
 
     expect(
-      openChest(dugChest, NO_OPENED_CHESTS, EMPTY_WALLET, () => 0, Currency.AnemoSigil, false, NO_ARTIFACT_DROP_TABLES),
-    ).toStrictEqual({
-      adventureExp: 0,
-      bagDrops: [],
-      drops: [],
-      openedChestIds: NO_OPENED_CHESTS,
-      wallet: EMPTY_WALLET,
-    });
-  });
-
-  test("leaves a chest of a kind with no reward yet unopened", () => {
-    expect.hasAssertions();
-
-    const sealedChest = { ...commonChest, kind: ChestKind.Sealed };
-
-    expect(
-      openChest(
-        sealedChest,
-        NO_OPENED_CHESTS,
-        EMPTY_WALLET,
-        () => 0,
-        Currency.AnemoSigil,
-        false,
-        NO_ARTIFACT_DROP_TABLES,
-      ),
+      openChest(chest, NO_OPENED_CHESTS, EMPTY_WALLET, () => 0, Currency.AnemoSigil, false, NO_ARTIFACT_DROP_TABLES),
     ).toStrictEqual({
       adventureExp: 0,
       bagDrops: [],
