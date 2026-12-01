@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { useCommentStore } from "#src/store/post/comment/index";
-import { checkIsBlankText, readHtmlText } from "@esposter/shared";
+import { checkIsBlankHtml } from "@esposter/shared";
 
 interface Props {
   // The comment being replied to, or the post itself
@@ -13,7 +13,7 @@ const commentStore = useCommentStore();
 const { createComment } = commentStore;
 const description = ref("");
 // Blank is the text the markup shows, the test the server applies, so a comment of spaces alone cannot be sent
-const isBlank = computed(() => checkIsBlankText(readHtmlText(description.value)));
+const isBlank = computed(() => checkIsBlankHtml(description.value));
 </script>
 
 <template>

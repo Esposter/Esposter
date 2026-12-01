@@ -1,5 +1,5 @@
 import { POST_DESCRIPTION_MAX_LENGTH } from "#src/services/post/constants";
-import { checkIsBlankText, readHtmlText, sanitizeTextHtml } from "@esposter/shared";
+import { checkIsBlankHtml, sanitizeTextHtml } from "@esposter/shared";
 import { z } from "zod";
 
 // A comment's description is the whole comment, so it is the one that may not be blank. Blank is judged on the text
@@ -9,6 +9,4 @@ export const createPostDescriptionSchema = (schema: z.ZodString, minLength: numb
   schema
     .transform((html) => sanitizeTextHtml(html))
     .pipe(z.string().min(minLength).max(POST_DESCRIPTION_MAX_LENGTH))
-    .refine((html) => minLength === 0 || !checkIsBlankText(readHtmlText(html)), {
-      error: "A comment may not be blank",
-    });
+    .refine((html) => minLength === 0 || !checkIsBlankHtml(html), { error: "A comment may not be blank" });
