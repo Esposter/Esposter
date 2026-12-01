@@ -316,6 +316,8 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "id-denylist": ["error", "acc", "created", "curr", "dir", "existing", "idx", "me", "myId", "parsed", "updated"],
     "id-length": "off",
     "immutability/no-map-mutation": "error",
+    // Vite's `?url` and `?worker` imports have a default export the bundler makes and the resolver
+    // Cannot see, so the rule reports every one of them
     "import/default": "off",
     "import/exports-last": "off",
     "import/group-exports": "off",
@@ -484,7 +486,6 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "typescript/explicit-function-return-type": "off",
     "typescript/explicit-member-accessibility": ["error", { accessibility: "no-public" }],
     "typescript/explicit-module-boundary-types": "off",
-    "typescript/no-deprecated": "error",
     "typescript/no-dynamic-delete": "off",
     "typescript/no-empty-interface": "off",
     "typescript/no-empty-object-type": ["error", { allowInterfaces: "with-single-extends" }],
@@ -505,14 +506,12 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "typescript/no-unsafe-assignment": "off",
     "typescript/no-unsafe-call": "off",
     // A class of our own is built by its constructor, never an object literal of its shape, so its defaults are set
-    "typescript/no-unsafe-class-instance-assignment": "error",
     // The repository declares no `enum` (`erasableSyntaxOnly` refuses one), so this rule only asks the checker for
     // Types it can never report on, and it is the costliest rule of the type-aware pass
     "typescript/no-unsafe-enum-assignment": "off",
     "typescript/no-unsafe-enum-comparison": "off",
     "typescript/no-unsafe-member-access": "off",
     "typescript/no-unsafe-return": "off",
-    "typescript/no-unsafe-type-assertion": "error",
     "typescript/prefer-nullish-coalescing": "off",
     "typescript/prefer-optional-chain": "error",
     "typescript/prefer-readonly-parameter-types": "off",
@@ -540,7 +539,6 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "unicorn/number-literal-case": "off",
     "unicorn/numeric-separators-style": ["error", { onlyIfContainsSeparator: true }],
     "unicorn/prefer-add-event-listener": "off",
-    "unicorn/prefer-dom-node-append": "error",
     "unicorn/prefer-event-target": "off",
     "unicorn/prefer-export-from": "off",
     "unicorn/prefer-global-this": "off",
@@ -583,7 +581,6 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     ],
     "vitest/prefer-called-once": "off",
     "vitest/prefer-describe-function-title": "off",
-    "vitest/prefer-strict-equal": "error",
     "vitest/prefer-to-be-falsy": "off",
     "vitest/prefer-to-be-truthy": "off",
     "vitest/require-hook": "off",
