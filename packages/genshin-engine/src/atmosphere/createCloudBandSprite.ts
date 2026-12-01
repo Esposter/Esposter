@@ -107,8 +107,8 @@ export const createCloudBandSprite = (
   const layOut = (): void => {
     for (let instance = 0; instance < order.length; instance++) {
       const cloud = takeOne(order, instance);
-      scales.set(cloudScales[cloud] ?? [], instance * 2);
-      cells.set(cloudCells[cloud] ?? [], instance * 2);
+      scales.set(takeOne(cloudScales, cloud), instance * 2);
+      cells.set(takeOne(cloudCells, cloud), instance * 2);
       ranks.setX(instance, (cloud + 0.5) / clouds.length);
     }
     scales.needsUpdate = true;
@@ -121,7 +121,7 @@ export const createCloudBandSprite = (
   const writePlaces = (): boolean => {
     let isWritten = false;
     for (let instance = 0; instance < order.length; instance++) {
-      const cloudPlace = places[takeOne(order, instance)] ?? [];
+      const cloudPlace = takeOne(places, takeOne(order, instance));
       for (let axis = 0; axis < PLACE_SIZE; axis++) {
         const index = instance * PLACE_SIZE + axis;
         const value = Math.fround(takeOne(cloudPlace, axis));
