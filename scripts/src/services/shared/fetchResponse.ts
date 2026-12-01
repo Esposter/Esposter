@@ -21,5 +21,5 @@ export const fetchResponse = (
   { body, headers, method, timeoutMs = FETCH_TIMEOUT_MS }: FetchResponseOptions = {},
 ): Promise<Response> =>
   // The one request of this tree, which the ban routes every other through.
-  // oxlint-disable-next-line no-restricted-globals -- request of this tree
+  // oxlint-disable-next-line no-restricted-globals -- exception: request of this tree
   fetch(url, { ...omitUndefined({ body, headers, method }), signal: AbortSignal.timeout(timeoutMs) });

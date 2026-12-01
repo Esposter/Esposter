@@ -344,8 +344,8 @@ export const useResourceStore = defineStore("resource", () => {
           const storedContent: ContentBaseline = { bytes, hash: await getSha256Hex(bytes), id };
           const serializedContent = new TextDecoder().decode(bytes);
           const content: unknown = ResourceDefinitionMap[resourceType].contentSchema.parse(
-            /* oxlint-disable-next-line no-restricted-properties -- the content schema owns date coercion, so free-text
-               ISO strings survive */
+            /* oxlint-disable-next-line no-restricted-properties -- exception: the content schema owns date coercion, so
+               free-text ISO strings survive */
             JSON.parse(serializedContent),
           );
           return { content, storedContent };
@@ -368,10 +368,10 @@ export const useResourceStore = defineStore("resource", () => {
 
             appliedReadCount++;
             if (storedContent) contentBaseline.value = storedContent;
-            /* oxlint-disable typescript/no-unsafe-type-assertion -- the content read is the resource type TType the
-               caller names, which the store's runtime type cannot carry to the compiler; the union of every type's
-               content write takes the one argument each arm accepts, so the input is named as never where it is
-               saved */
+            /* oxlint-disable typescript/no-unsafe-type-assertion -- limit: the content read is the resource type TType
+               the caller names, which the store's runtime type cannot carry to the compiler; the union of
+               every type's content write takes the one argument each arm accepts, so the input is named as
+               never where it is saved */
             applyContent(content as ResourceContent<TType> | undefined);
             // oxlint-enable typescript/no-unsafe-type-assertion
             runContentSyncEffectsInBackground(readOpening, effects);

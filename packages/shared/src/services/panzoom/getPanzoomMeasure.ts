@@ -5,7 +5,7 @@ import type { PanzoomState } from "#src/models/panzoom/PanzoomState";
 // The border and padding on one side of an element, both of which sit inside its rectangle
 const getInset = (border: string, padding: string) =>
   // Computed styles are px-suffixed ("8px"), so the value is read with parseFloat rather than Number()
-  // oxlint-disable-next-line unicorn/prefer-number-coercion -- Number() would be NaN on a px-suffixed value
+  // oxlint-disable-next-line unicorn/prefer-number-coercion -- runtime: Number() would be NaN on a px-suffixed value
   Number.parseFloat(border) + Number.parseFloat(padding);
 // One read of the element's and the parent's rectangles.
 // The layout centre is the rectangle's centre less the scaled pan.

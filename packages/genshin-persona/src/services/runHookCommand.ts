@@ -9,7 +9,7 @@ import { runCommand, showUsage } from "citty";
 export const runHookCommand = async <T extends ArgsDef>(command: CommandDef<T>): Promise<void> => {
   registerQuietExit();
   // `runCommand` takes the hook's arguments from here, since `runMain` reads them itself and exits 1 on a throw.
-  // oxlint-disable-next-line no-restricted-properties -- the arguments are read from the process here
+  // oxlint-disable-next-line no-restricted-properties -- runtime: the arguments are read from the process here
   const rawArgs = process.argv.slice(2);
   if (rawArgs.includes("--help") || rawArgs.includes("-h")) {
     await showUsage(command);

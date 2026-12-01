@@ -11,7 +11,7 @@ export const createObjectStub = <ObjectRpc>(
   objectReplies: Map<string, ObjectReply>,
 ): DurableObjectStub<ObjectRpc & Rpc.DurableObjectBranded> =>
   // A Workers stub carries a brand (`Rpc.DurableObjectBranded`) that no object literal satisfies, so the proxy's
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- target is typed as the stub it stands in for
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: target is typed as the stub it stands in for
   new Proxy({} as DurableObjectStub<ObjectRpc & Rpc.DurableObjectBranded>, {
     get: (_target, method: string | symbol) => {
       // A stub is not a thenable, so `then` is unanswered and awaiting it resolves to the stub, and a symbol is not an

@@ -1,6 +1,6 @@
-/* oxlint-disable typescript/no-floating-promises -- the first put succeeds before the second aborts the transaction,
-   so its promise cannot reject; match() handles both branches, so the promise it returns cannot reject and the
-   upgrade has nothing to await it */
+/* oxlint-disable typescript/no-floating-promises -- limit: the first put succeeds before the second aborts the
+   transaction, so its promise cannot reject; match() handles both branches, so the promise it returns cannot reject and
+   the upgrade has nothing to await it */
 import type { DatabaseOpenOptions } from "#src/models/indexedDb/DatabaseOpenOptions";
 import type { DatabaseSchema } from "#src/models/indexedDb/DatabaseSchema";
 
@@ -10,7 +10,8 @@ import { noop } from "#src/util/function/noop";
 import { IDBVersionChangeEvent } from "fake-indexeddb";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-// oxlint-disable-next-line import/no-unassigned-import -- the import installs the indexedDB global the tests open
+/* oxlint-disable-next-line import/no-unassigned-import -- runtime: the import installs the indexedDB global the tests
+   open */
 import "fake-indexeddb/auto";
 
 interface Schema extends DatabaseSchema {

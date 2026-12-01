@@ -13,6 +13,6 @@ export const getPropertyValue = <TInput, TPath extends Paths<TInput> & string>(
       input,
     );
   // The walk is by a dotted string, which the compiler cannot compute `Get` from
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the value is the path's own type restated
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the value is the path's own type restated
   return value as Get<TInput, TPath>;
 };

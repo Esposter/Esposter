@@ -11,8 +11,8 @@ import { writeSync } from "node:fs";
 // No command prints its own and stdout stays the command's; a slow run's line is the warning, and neither changes the
 // Exit status.
 export const timeCommand = (command: string): void => {
-  /* oxlint-disable-next-line no-restricted-properties -- the record keeps the shape of the argv citty parses, which
-     only this run reads; citty reads the values */
+  /* oxlint-disable-next-line no-restricted-properties -- runtime: the record keeps the shape of the argv citty parses,
+     which only this run reads; citty reads the values */
   const rawArgs = process.argv.slice(2);
   const date = Temporal.Now.instant().toString();
   process.once("exit", (exitCode) => {

@@ -1,6 +1,6 @@
-/* oxlint-disable vitest/prefer-import-in-mock -- A partial fake: the typed module would load Phaser and its full
-   store type; A partial fake: the typed store has members this test never reads; A partial fake: the typed sound has
-   members this test never reads */
+/* oxlint-disable vitest/prefer-import-in-mock -- runtime: a partial fake: the typed module would load Phaser and its
+   full store type; A partial fake: the typed store has members this test never reads; A partial fake: the typed sound
+   has members this test never reads */
 import type { TeleportTarget } from "#shared/generated/tiled/propertyTypes/class/TeleportTarget";
 
 import { TeleportObjectProperty } from "#shared/generated/tiled/propertyTypes/class/TeleportObjectProperty";

@@ -1,5 +1,5 @@
-/* oxlint-disable no-underscore-dangle -- marker property name is owned by @nuxt/test-utils; Pinia's store registry
-   has no public accessor, and `$dispose` removes each entry */
+/* oxlint-disable no-underscore-dangle -- runtime: marker property name is owned by @nuxt/test-utils; Pinia's store
+   registry has no public accessor, and `$dispose` removes each entry */
 import type { Pinia } from "pinia";
 
 import { MOCK_ENVIRONMENT_VARIABLES } from "#shared/services/environment/constants.test";
@@ -83,7 +83,8 @@ vi.mock(import("#server/db/index"), () => import("#server/db/index.test"));
 // Check registers its own hooks as it loads, so only a file that builds a caller loads it and the schema it reads
 vi.mock(import("#server/trpc/index"), () => import("#server/trpc/indexWithWakeCheck.test"));
 // A stub returns a fraction of the config, which the typed `import()` form holds to the real return type
-// oxlint-disable-next-line vitest/prefer-import-in-mock -- the stubbed runtime config is a fraction of the real one
+/* oxlint-disable-next-line vitest/prefer-import-in-mock -- limit: the stubbed runtime config is a fraction of the real
+   one */
 vi.mock("nuxt/server", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useRuntimeConfig: () => ({
@@ -105,7 +106,7 @@ vi.mock("nuxt/server", async (importOriginal) => ({
 // Plain happy-dom files (a `window` but no Nuxt app) skip it via the env's own marker — mounting there would crash.
 let isNuxtRuntimeWarm = false;
 // A genuine top-level fork: checkIsServer() guards the read, and the marker is set only on the happy-dom environment.
-// oxlint-disable-next-line selector-ban/no-restricted-syntax -- the read is the environment question itself
+// oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: the read is the environment question itself
 if (!checkIsServer() && "__NUXT_VITEST_ENVIRONMENT__" in window && window.__NUXT_VITEST_ENVIRONMENT__)
   beforeEach(async () => {
     const [{ mountSuspended }, { useNuxtApp, useRouter }, { setActivePinia }, { defineComponent, h }] =
@@ -122,7 +123,8 @@ if (!checkIsServer() && "__NUXT_VITEST_ENVIRONMENT__" in window && window.__NUXT
     // Its store belongs to, and the app calls actions on its own stores whenever it likes (a plugin's head-render or
     // `afterEach` hook), so a suite holding a second Pinia of its own reads the app's from that moment on.
     // `@pinia/nuxt` types `$pinia` only for the app's own tsconfig, so `shared/` reads it as `unknown`
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the augmentation is missing from this tsconfig
+    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the augmentation is missing from this
+       tsconfig */
     const $pinia = useNuxtApp().$pinia as Pinia;
     for (const store of $pinia._s.values()) store.$dispose();
     $pinia.state.value = {};
@@ -138,7 +140,7 @@ if (!checkIsServer()) {
 // Stubbed before every test rather than once, since the config restores every stubbed variable after each one. A test
 // That needs a variable different, or absent, stubs it itself after this runs
 // The nuxt environment's hook above is registered only inside its own guard, so this one cannot join it
-// oxlint-disable-next-line vitest/no-duplicate-hooks -- the hook above sits inside its own guard
+// oxlint-disable-next-line vitest/no-duplicate-hooks -- runtime: the hook above sits inside its own guard
 beforeEach(() => {
   for (const [name, value] of Object.entries(MOCK_ENVIRONMENT_VARIABLES)) vi.stubEnv(name, value);
   // A server test's clock is frozen at the instant it starts, so an answer that holds a presigned address, or any time

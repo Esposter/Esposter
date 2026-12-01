@@ -10,6 +10,7 @@ export const withHiddenWindowFunction = <TFunction extends (...nodeParameters: n
     const [file, ...parameters] = nodeParameters;
     return Reflect.apply(nodeFunction, undefined, [file, ...withHiddenWindow(parameters)]);
   };
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- no overload takes the forwarded list as a spread
+  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: no overload takes the forwarded list as a
+     spread */
   return forwarder as TFunction;
 };

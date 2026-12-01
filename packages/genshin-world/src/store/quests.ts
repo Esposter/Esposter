@@ -95,8 +95,8 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   const start = (savedQuestProgressMap: ReadonlyMap<string, QuestProgress>) => {
     questProgressMap.value = savedQuestProgressMap;
     events.on("questEvent", doQuestEvent);
-    /* oxlint-disable typescript/no-floating-promises -- match() handles both branches, so the promise it returns cannot
-       reject and nothing waits on it */
+    /* oxlint-disable typescript/no-floating-promises -- limit: match() handles both branches, so the promise it returns
+       cannot reject and nothing waits on it */
     getResultAsync(() =>
       Promise.all([
         readQuests(worldSessionStore.gameDataBaseUrl),

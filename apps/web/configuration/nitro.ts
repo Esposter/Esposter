@@ -1,4 +1,4 @@
-/* oxlint-disable id-denylist -- `dir` is Nitro's own option name */
+/* oxlint-disable id-denylist -- runtime: `dir` is Nitro's own option name */
 import type { NuxtConfig } from "nuxt/schema";
 
 import { compatibilityDate } from "#configuration/compatibilityDate";

@@ -14,8 +14,8 @@ export const createSessionCookie = async (
   const { attributes, name } = context.authCookies.sessionToken;
   return {
     // `better-auth's` sameSite admits a capitalised value that the cookie writer's type does not.
-    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- The writer reads either case, so the attributes
-       are the writer's own type */
+    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the writer reads either case, so the
+       attributes are the writer's own type */
     attributes: attributes as SessionCookie["attributes"],
     name,
     value: await signSessionToken(session.token, context.secret),

@@ -1,4 +1,4 @@
-/* oxlint-disable typescript/require-await -- An AsyncIterable is what uploadArchive reads, and only an async
+/* oxlint-disable typescript/require-await -- runtime: an AsyncIterable is what uploadArchive reads, and only an async
    generator yields one */
 import { uploadArchive } from "#src/services/user/uploadArchive";
 import { setupMockBucket } from "@esposter/db-mock/vitest";

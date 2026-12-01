@@ -1,4 +1,5 @@
-/* oxlint-disable unicorn/no-array-fill-with-reference-type -- a canvas's fill takes a path, not an array's value */
+/* oxlint-disable unicorn/no-array-fill-with-reference-type -- runtime: a canvas's fill takes a path, not an array's
+   value */
 import type { LoginPaving } from "#src/models/login/LoginPaving";
 import type { LoginPavingData } from "#src/models/login/LoginPavingData";
 

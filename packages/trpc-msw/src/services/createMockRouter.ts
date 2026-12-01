@@ -27,7 +27,8 @@ export const createMockRouter = <TContext extends object>(
         // Each `.input()` returns a builder typed by its parser's output, which the root procedure type does not name.
         const procedure = parsers.reduce<TRPCMswRoot<TContext>["procedure"]>(
           // The `tRPC` builder is typed over the parser's output.
-          // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the root procedure type does not name it
+          /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the root procedure type does not
+             name it */
           (builder, parser) => builder.input(parser) as TRPCMswRoot<TContext>["procedure"],
           baseProcedure,
         );

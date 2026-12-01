@@ -1,4 +1,4 @@
-/* oxlint-disable error-handling/no-bare-error -- the Nuxt config loads before @esposter/shared is built */
+/* oxlint-disable error-handling/no-bare-error -- runtime: the Nuxt config loads before @esposter/shared is built */
 import type { NuxtConfig } from "nuxt/schema";
 
 import { ENGINE_ASSETS_DIRECTORY } from "#configuration/constants";

@@ -17,7 +17,7 @@ export const serializeClipboardElements = (elements: PositionedElement[]) =>
 // The elements clipboard text was copied as, or none when the text carries no whiteboard elements or is malformed
 export const parseClipboardElements = (text: string) => {
   // An element's text can look like an ISO datetime, which reviving would turn into a Date.
-  // oxlint-disable-next-line no-restricted-properties -- the text is parsed raw, so it stays text
+  // oxlint-disable-next-line no-restricted-properties -- exception: the text is parsed raw, so it stays text
   const clipboardValue = getResult<unknown>(() => JSON.parse(text)).unwrapOr(undefined);
 
   const result = clipboardElementsSchema.safeParse(clipboardValue);

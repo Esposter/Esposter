@@ -1,5 +1,5 @@
-/* oxlint-disable selector-ban/no-restricted-syntax -- a lazy-loader contract: each boss kind's moves load as its
-   camp spawns, keeping every boss module out of the world's first screen */
+/* oxlint-disable selector-ban/no-restricted-syntax -- exception: a lazy-loader contract: each boss kind's moves load as
+   its camp spawns, keeping every boss module out of the world's first screen */
 import type { BossMove } from "#src/models/bosses/BossMove";
 
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";

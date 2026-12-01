@@ -5,8 +5,8 @@ import { checkIsPlainObject, getResult } from "@esposter/shared";
 // Option of its own. Only the votes change: the rest of the poll is written back as it was stored, since the schema's
 // Transforms (a trimmed question, for one) would rewrite text a sender stored untrimmed
 export const applyPollVote = (message: string, userId: string, optionId: string | undefined): string | undefined => {
-  /* oxlint-disable-next-line no-restricted-properties -- an option label is free text, and reviving an ISO-shaped one
-     would turn it into a Date */
+  /* oxlint-disable-next-line no-restricted-properties -- exception: an option label is free text, and reviving an
+     ISO-shaped one would turn it into a Date */
   const body = getResult<unknown>(() => JSON.parse(message)).unwrapOr(undefined);
   const poll = pollMessageContentSchema.safeParse(body);
   if (

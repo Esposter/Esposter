@@ -17,7 +17,8 @@ export const runAfterSaveResourceContent = (
   // Reached through a runtime resource type, the hook's parameters collapse to the intersection of every content shape.
   // Both contents were parsed by that same type's contentSchema on the way in.
   // So they are pinned back to what the hook declares.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the type's own, parsed by its schema on the way in
+  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the type's own, parsed by its schema on the
+     way in */
   const runHook = afterSaveResourceContent as (
     ctx: AuthedContext,
     resource: ResourceInResource,

@@ -11,7 +11,8 @@ const VITEST_SUBCOMMAND_INDEX = 2;
 // Referenced as a path string rather than an import: configuration builds before shared-node. A smoke run keeps only
 // The default list, since its one-sample results are not ones to commit.
 export const getBenchmarkReporters = (): string[] | undefined =>
-  // oxlint-disable-next-line no-restricted-properties -- Vitest parses its own command line; this reads its subcommand
+  /* oxlint-disable-next-line no-restricted-properties -- runtime: Vitest parses its own command line; this reads its
+     subcommand */
   process.argv[VITEST_SUBCOMMAND_INDEX] === "bench"
     ? checkIsBenchmarkSmokeRun()
       ? ["default"]

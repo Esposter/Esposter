@@ -23,7 +23,7 @@ export const useWorldScreenRecords = ({ gameDataBaseUrl }: { gameDataBaseUrl: st
     if (records[key] !== undefined || readingKeys.has(key)) return;
     readingKeys.add(key);
     // `match()` handles both branches, so the promise it returns
-    // oxlint-disable-next-line typescript/no-floating-promises -- cannot reject, and nothing waits on it
+    // oxlint-disable-next-line typescript/no-floating-promises -- limit: cannot reject, and nothing waits on it
     getResultAsync((): Promise<ScreenRecords[ScreenRecordKey]> => ScreenRecordLoaderMap[key](gameDataBaseUrl)).match(
       (record) => {
         holdRecord(records, key, record);

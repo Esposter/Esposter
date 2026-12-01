@@ -6,7 +6,7 @@ import type { serverFetch as baseServerFetch } from "nitro/app";
 export const useTrpcServerFetch = (): typeof baseServerFetch => async (resource, init, context) => {
   if (!import.meta.server) throw new TypeError("The in-process tRPC fetch exists on the server only");
   // The import is dynamic, since a static one would pull Nitro's app into the client graph.
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- the dynamic import is the lazy one
+  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the dynamic import is the lazy one
   const { serverFetch } = await import("nitro/app");
   return serverFetch(resource, init, context);
 };

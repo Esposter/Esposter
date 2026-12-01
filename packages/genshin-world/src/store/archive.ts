@@ -142,7 +142,8 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     // When first needed, since the Archive's own screen may not have been opened
     events.on("parentQuestFinish", () => {
       // `match()` handles both branches, so the promise
-      // oxlint-disable-next-line typescript/no-floating-promises -- it returns cannot reject and nothing waits on it
+      /* oxlint-disable-next-line typescript/no-floating-promises -- limit: it returns cannot reject and nothing waits
+         on it */
       getResultAsync(() => readTravelLogEntries(worldSessionStore.gameDataBaseUrl)).match(
         (entries) => {
           archiveProgressMap.value = openTravelLogEntries(

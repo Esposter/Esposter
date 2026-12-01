@@ -12,7 +12,7 @@ import { computed, shallowRef } from "vue";
 export const useWorldConstellations = () => {
   const worldSessionStore = useWorldSessionStore();
   const constellationKits = shallowRef<CharacterConstellationKit[]>([]);
-  /* oxlint-disable-next-line typescript/no-floating-promises -- match() handles both branches, so the promise it
+  /* oxlint-disable-next-line typescript/no-floating-promises -- limit: match() handles both branches, so the promise it
      returns cannot reject and nothing waits on it */
   getResultAsync(() => readConstellationTables(worldSessionStore.gameDataBaseUrl)).match(
     (kits) => {

@@ -1,4 +1,4 @@
-/* oxlint-disable typescript/require-await -- A subscription is an AsyncIterable, which only an async generator
+/* oxlint-disable typescript/require-await -- runtime: a subscription is an AsyncIterable, which only an async generator
    yields */
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 

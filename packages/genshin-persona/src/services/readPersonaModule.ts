@@ -11,7 +11,7 @@ export const readPersonaModule = async <T>(directory: string, name: string): Pro
   const modulePath = join(directory, `${getPersonaCardName(name)}${MODULE_EXTENSION}`);
   if (!existsSync(modulePath)) return undefined;
   // The path is computed per character at runtime, so it cannot be a static import.
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a dynamic import of a runtime path
+  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: a dynamic import of a runtime path
   const personaModule: { default: T } = await import(pathToFileURL(modulePath).href);
   return personaModule.default;
 };

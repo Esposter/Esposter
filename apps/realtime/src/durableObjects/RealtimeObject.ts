@@ -66,8 +66,9 @@ export abstract class RealtimeObject<
   ): Promise<ObjectInvocation<MethodResult<TRpc, TMethod>>> {
     // The method is named by a string at run time, so the object is read by name here.
     // The arguments each name takes are typed by TRpc.
-    // oxlint-disable typescript/no-unsafe-type-assertion -- a string-named dispatch the types cannot express
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- string-named dispatch the types cannot express
+    // oxlint-disable typescript/no-unsafe-type-assertion -- limit: a string-named dispatch the types cannot express
+    /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: string-named dispatch the types cannot
+       express */
     const target = this as unknown as Record<
       TMethod,
       (...args: MethodArgs<TRpc, TMethod>) => MethodResult<TRpc, TMethod>

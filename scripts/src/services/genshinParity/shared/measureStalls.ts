@@ -1,5 +1,5 @@
-/* oxlint-disable no-underscore-dangle -- the names are the page's own globals: the window fields the page keeps and
-   the devtools messenger three publishes */
+/* oxlint-disable no-underscore-dangle -- runtime: the names are the page's own globals: the window fields the page
+   keeps and the devtools messenger three publishes */
 
 import type { DevtoolsMessage } from "#src/models/genshinParity/shared/DevtoolsMessage";
 import type { FrameSample } from "#src/models/genshinParity/shared/FrameSample";

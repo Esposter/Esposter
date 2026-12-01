@@ -122,7 +122,7 @@ export const htmlElementAttributes: Readonly<Record<string, readonly string[]>> 
   del: ["cite", "datetime"],
   details: ["name", "open"],
   dialog: ["closedby", "open"],
-  // oxlint-disable-next-line id-denylist -- `dir` is the HTML element's own name, the key the standard defines
+  // oxlint-disable-next-line id-denylist -- runtime: `dir` is the HTML element's own name, the key the standard defines
   dir: ["compact"],
   div: ["align"],
   dl: ["compact"],

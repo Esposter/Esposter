@@ -14,7 +14,8 @@ import { VARIATION_SELECTOR } from "#src/services/message/emoji/constants";
 // First — Discord behaves the same way
 export const applySkinTone = ({ character, isSkinToneSupported }: Emoji, skinTone: SkinTone) => {
   if (!isSkinToneSupported || skinTone === SkinTone.Default) return character;
-  // oxlint-disable-next-line typescript/no-misused-spread -- splitting the sequence into code points is the point
+  /* oxlint-disable-next-line typescript/no-misused-spread -- runtime: splitting the sequence into code points is the
+     point */
   const [firstCodePoint = character, ...rest] = [...character];
   if (rest[0] === VARIATION_SELECTOR) rest.shift();
   return `${firstCodePoint}${skinTone}${rest.join("")}`;

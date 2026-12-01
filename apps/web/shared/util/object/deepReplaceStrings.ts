@@ -21,6 +21,6 @@ const replaceStrings = (value: unknown, replace: (value: string) => string): unk
 // What a `JSON.stringify` -> `jsonDateParse` round trip produced, so it is a drop-in for one: own enumerable entries
 // Only, `undefined` values dropped, and Dates kept as Dates (the round trip revived them from their ISO form)
 export const deepReplaceStrings = <TValue>(value: TValue, replace: (value: string) => string): TValue =>
-  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the walk returns the value's own shape with each
-     string leaf replaced, which TypeScript cannot state for a generic value rebuilt through unknown */
+  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the walk returns the value's own shape with
+     each string leaf replaced, which TypeScript cannot state for a generic value rebuilt through unknown */
   replaceStrings(value, replace) as TValue;

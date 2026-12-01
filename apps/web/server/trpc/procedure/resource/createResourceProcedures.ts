@@ -29,7 +29,7 @@ export const createResourceProcedures = <TType extends ResourceType>(
     ...(checkHasCapability(type, "fileAssets") ? createFileAssetsProcedures(type) : {}),
     ...(checkHasCapability(type, "publishable") ? createPublishProcedures(type, options) : {}),
   };
-  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a conditional over the generic TType, which no
-     concrete object is assignable to (TS2322); each group is gated on checkHasCapability above */
+  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: a conditional over the generic TType, which
+     no concrete object is assignable to (TS2322); each group is gated on checkHasCapability above */
   return procedures as ResourceProcedures<TType>;
 };

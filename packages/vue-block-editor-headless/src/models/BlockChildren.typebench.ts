@@ -1,4 +1,4 @@
-/* oxlint-disable typescript/no-generated-empty-object-type -- a node with no slots takes `{}`, which the port
+/* oxlint-disable typescript/no-generated-empty-object-type -- limit: a node with no slots takes `{}`, which the port
    returns for it */
 import type { BlockChildren } from "#src/models/BlockChildren";
 import type { BlockSlots } from "#src/models/BlockSlots";

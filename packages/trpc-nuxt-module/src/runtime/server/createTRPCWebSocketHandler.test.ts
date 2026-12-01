@@ -13,7 +13,7 @@ describe(createTRPCWebSocketHandler, () => {
   const t = initTRPC.context<{ url?: string | undefined }>().create();
   const router = t.router({
     // A subscription is an AsyncIterable, which only an async generator yields.
-    // oxlint-disable-next-line require-await -- the generator yields without awaiting
+    // oxlint-disable-next-line require-await -- runtime: the generator yields without awaiting
     count: t.procedure.subscription(async function* () {
       yield 0;
     }),

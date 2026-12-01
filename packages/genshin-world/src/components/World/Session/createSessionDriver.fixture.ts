@@ -81,8 +81,8 @@ export const createSessionDriver = (devRegistry: DevRegistry) => {
       if (emittedSave === undefined) return { error: "the world has emitted no save", ok: false };
 
       const savedJson = JSON.stringify(emittedSave);
-      /* oxlint-disable-next-line no-restricted-properties -- the save schema types its instants as strings, so a
-         revived Date would be refused */
+      /* oxlint-disable-next-line no-restricted-properties -- exception: the save schema types its instants as strings,
+         so a revived Date would be refused */
       const parsedResult = genshinSaveSchema.safeParse(JSON.parse(savedJson));
       if (!parsedResult.success) return { error: z.prettifyError(parsedResult.error), ok: false };
 

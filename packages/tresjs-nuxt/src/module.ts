@@ -55,7 +55,8 @@ const tresjsModule: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>(
     if (options.glsl) {
       // The plugin is an optional peer, so it is loaded only when enabled.
       // A static import would fail every consumer that leaves it out.
-      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- the optional peer is loaded only when enabled
+      /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: the optional peer is loaded only when
+         enabled */
       const { default: glsl } = await import(GLSL_PACKAGE_NAME);
       addVitePlugin(glsl());
     }

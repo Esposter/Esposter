@@ -13,7 +13,8 @@ export const useSchemaFormControl = (props: UiSchemaFormRendererProps) => {
   const { handleChange } = mapDispatchToControlProps(props.form.dispatch);
   const isChanged = ref(false);
   // JSON Forms types the config it carries as unknown.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the config is the UiSchemaFormConfiguration it set
+  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the config is the UiSchemaFormConfiguration
+     it set */
   const uiSchemaFormConfiguration = computed(() => control.value.config as UiSchemaFormConfiguration);
   const layout = computed(() => getSchemaFormLayout(control.value.schema) ?? {});
   const issue = computed(() =>

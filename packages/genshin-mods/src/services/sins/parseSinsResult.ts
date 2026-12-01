@@ -8,7 +8,7 @@ import { checkIsSinsResult } from "./checkIsSinsResult";
 export const parseSinsResult = (stdout: string): SinsResult => {
   // `packages/genshin-mods/package.json` has no @esposter/shared dependency, so jsonDateParse is not importable here.
   // SinsResult (src/models/SinsResult.ts) holds no Date.
-  // oxlint-disable-next-line no-restricted-properties -- holds no Date a revival would produce
+  // oxlint-disable-next-line no-restricted-properties -- runtime: holds no Date a revival would produce
   const result: unknown = JSON.parse(stdout);
   return checkIsSinsResult(result) ? result : { result: SinStatusKind.Failed };
 };

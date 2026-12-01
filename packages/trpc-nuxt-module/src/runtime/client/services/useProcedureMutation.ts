@@ -41,7 +41,7 @@ export const useProcedureMutation = (
       // The keys `pick` names are the transformed result's own, which its `unknown` type does not say.
       // The result's shape is the procedure's, which `unknown` does not carry.
       // A key the result lacks reads as undefined, as the entry reads it.
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the keys are the result's own
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the keys are the result's own
       for (const key of options.pick) picked[key] = (transformed as Record<string, unknown>)[key];
       return picked;
     },

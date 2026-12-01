@@ -389,8 +389,8 @@ export const useRealtimeStore = defineStore("message/room/realtime", () => {
     microphoneProcessor = new MicrophoneProcessor();
     applyMicrophoneSettings();
     await meeting.self.addAudioMiddleware(microphoneProcessor.audioMiddleware);
-    /* oxlint-disable-next-line unicorn/require-array-join-separator -- RealtimeKit's meeting.join() is not Array#join
-       and takes no separator */
+    /* oxlint-disable-next-line unicorn/require-array-join-separator -- runtime: RealtimeKit's meeting.join() is not
+       Array#join and takes no separator */
     await meeting.join();
     // Participants already in the meeting are attached here, and the listeners that follow are registered in the same
     // Tick, so no join or leave can land between the two

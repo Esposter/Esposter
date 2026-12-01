@@ -1,5 +1,5 @@
 // The `notes` entry never loads ONNX Runtime, so a worker or a server can build notes from readings it already has.
-// oxlint-disable oxc/no-barrel-file -- `notes` subpath is a barrel by design
+// oxlint-disable oxc/no-barrel-file -- runtime: `notes` subpath is a barrel by design
 export * from "#src/constants";
 export type * from "#src/models/ModelReadings";
 export type * from "#src/models/NoteCreationOptions";

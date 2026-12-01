@@ -1,5 +1,5 @@
-/* oxlint-disable selector-ban/no-restricted-syntax -- the parity page's entry runs only in a browser, never under
-   server rendering */
+/* oxlint-disable selector-ban/no-restricted-syntax -- runtime: the parity page's entry runs only in a browser, never
+   under server rendering */
 import type { WitnessView } from "#parity/models/witness/WitnessView";
 import type { SceneContext } from "#src/models/scene/SceneContext";
 import type { SceneWitness } from "#src/models/scene/SceneWitness";
@@ -155,8 +155,8 @@ if (screen && root) {
     : undefined;
   const app = createApp({
     setup: () => {
-      /* oxlint-disable no-restricted-globals -- the parity page reaches a published scene's own parts with no prop
-         for a host to see */
+      /* oxlint-disable no-restricted-globals -- exception: the parity page reaches a published scene's own parts with
+         no prop for a host to see */
       provide(SceneContextKey, sceneContext);
       if (witness) provide(SceneWitnessKey, witness);
       /* oxlint-enable no-restricted-globals */

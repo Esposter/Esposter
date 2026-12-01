@@ -111,7 +111,8 @@ export const FIELD_SEPARATOR = "\u001F";
 // Wherever a script measures or quotes such output: the outdated report's column widths, a failed check's log
 // Excerpt.
 // The escape, which opens the sequence, is the one control character the regex matches
-// oxlint-disable-next-line no-control-regex -- the sequence's opener; `isolatedDeclarations` demands the annotation
+/* oxlint-disable-next-line no-control-regex -- runtime: the sequence's opener; `isolatedDeclarations` demands the
+   annotation */
 export const ANSI_ESCAPE_REGEX: RegExp = /\u001B\[[\d;]*m/gu;
 // The opener of an ANSI SGR sequence, and the sequence returning the foreground to the terminal's default
 export const ANSI_ESCAPE = "\u001B";

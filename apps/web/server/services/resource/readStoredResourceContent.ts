@@ -7,7 +7,8 @@ import { readSerializedResourceContent } from "#server/services/resource/readSer
 // It is the document a JSON Patch addresses, and an agent's first write replaces it whole.
 export const readStoredResourceContent = async (id: ResourceInResource["id"]): Promise<unknown> => {
   const serializedContent = await readSerializedResourceContent(id);
-  // oxlint-disable-next-line no-restricted-properties -- JSON as written, its ISO strings left for a schema to read
+  /* oxlint-disable-next-line no-restricted-properties -- exception: JSON as written, its ISO strings left for a schema
+     to read */
   const storedContent: unknown = serializedContent ? JSON.parse(serializedContent) : null;
   return storedContent;
 };

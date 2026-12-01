@@ -15,7 +15,7 @@ const summarizeContent =
   (serializedContent: string): string => {
     const parsedContent = getResult(() =>
       // The content schema owns date coercion, exactly as readResourceContent relies on
-      // oxlint-disable-next-line no-restricted-properties -- the content schema's own date coercion
+      // oxlint-disable-next-line no-restricted-properties -- exception: the content schema's own date coercion
       contentSchema.safeParse(JSON.parse(serializedContent)),
     ).unwrapOr(undefined);
     if (parsedContent?.success) return summarize(parsedContent.data);

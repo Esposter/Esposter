@@ -16,7 +16,8 @@ export const withStagedFolders = <K extends string, R>(
   run: (staged: Record<K, string>) => Promise<R>,
 ): Promise<R> => {
   // Object.keys types each key as a string, and the folders' keys are the record's
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- own K, which the compiler cannot relate to its type
+  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: own K, which the compiler cannot relate to
+     its type */
   const keys = Object.keys(folders) as K[];
   const staged = new Map<K, string>();
   // Copies are made at once, and the finalizer waits for every one to settle.

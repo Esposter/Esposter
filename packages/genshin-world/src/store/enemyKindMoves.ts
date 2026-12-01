@@ -29,7 +29,8 @@ export const useWorldEnemyKindMovesStore = defineStore("world/enemyKindMoves", (
       if (requestedEnemyKindIds.has(enemyKindId)) continue;
       requestedEnemyKindIds.add(enemyKindId);
       // `match()` handles both branches, so the promise
-      // oxlint-disable-next-line typescript/no-floating-promises -- it returns cannot reject and nothing waits on it
+      /* oxlint-disable-next-line typescript/no-floating-promises -- limit: it returns cannot reject and nothing waits
+         on it */
       getResultAsync(loadMoves).match(
         (moves) => {
           enemyKindMovesMap.value = { ...enemyKindMovesMap.value, [enemyKindId]: moves };

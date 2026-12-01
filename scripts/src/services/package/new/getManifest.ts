@@ -1,5 +1,5 @@
-/* oxlint-disable sorting/sort-objects -- a package's export conditions are matched in the order written, so `source`
-   must precede `default` */
+/* oxlint-disable sorting/sort-objects -- runtime: a package's export conditions are matched in the order written, so
+   `source` must precede `default` */
 import type { CreatePackageOptions } from "#src/models/package/CreatePackageOptions";
 
 import { PackageKind } from "#src/models/package/PackageKind";

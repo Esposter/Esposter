@@ -62,8 +62,8 @@ export const useRegionData = (
     onLoaded: (loaded: TLoaded) => void,
   ) => {
     pendingIds.add(id);
-    /* oxlint-disable-next-line typescript/no-floating-promises -- match() handles both branches, so the promise it
-       returns cannot reject and a frame has nothing to await it */
+    /* oxlint-disable-next-line typescript/no-floating-promises -- limit: match() handles both branches, so the promise
+       it returns cannot reject and a frame has nothing to await it */
     getResultAsync(() => measureLoadStep("regions", load())).match(
       (loaded) => {
         pendingIds.delete(id);

@@ -59,7 +59,8 @@ describe("getProperties type", () => {
       | { path: "description.length"; value: number }
       | {
           path: "description";
-          // oxlint-disable-next-line selector-ban/no-restricted-syntax -- mirrors GetPrimitiveProps' output exactly
+          /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: mirrors GetPrimitiveProps' output
+             exactly */
           value: string | undefined;
         }
     >();

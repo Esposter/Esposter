@@ -51,7 +51,7 @@ export const readResourceContentDelta = async (
       );
     },
   );
-  /* oxlint-disable-next-line no-restricted-properties -- the content schema owns date coercion, so free-text
+  /* oxlint-disable-next-line no-restricted-properties -- exception: the content schema owns date coercion, so free-text
      ISO strings survive */
   return JSON.parse(serializedContent);
 };

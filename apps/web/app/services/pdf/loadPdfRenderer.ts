@@ -8,7 +8,8 @@ import PdfWorker from "pdfjs-dist/build/pdf.worker?url";
 // The viewer's components are a separate load, made by whichever viewer is shown
 export const loadPdfRenderer = async (): Promise<PdfRenderer> => {
   // `pdf.js` loads when a viewer first renders, keeping it out of the eager graph and out of a server render.
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a dynamic import, the lazy load the comment names
+  /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: a dynamic import, the lazy load the
+     comment names */
   const api = await import("pdfjs-dist");
 
   return {

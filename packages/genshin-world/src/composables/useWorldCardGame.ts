@@ -1,5 +1,5 @@
-/* oxlint-disable typescript/no-floating-promises -- match() handles both branches, so the promise it returns cannot
-   reject and nothing waits on it */
+/* oxlint-disable typescript/no-floating-promises -- limit: match() handles both branches, so the promise it returns
+   cannot reject and nothing waits on it */
 import type { WorldCardGameOptions } from "#src/models/gcg/WorldCardGameOptions";
 
 import { useWorldSessionStore } from "#src/store/session";

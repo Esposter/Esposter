@@ -33,7 +33,8 @@ describe(toSurveyAnswerValue, () => {
   test("keeps a field named __proto__ as a field", () => {
     expect.hasAssertions();
 
-    // oxlint-disable-next-line no-restricted-properties -- JSON.parse is the only way to make an own __proto__ key
+    /* oxlint-disable-next-line no-restricted-properties -- runtime: JSON.parse is the only way to make an own __proto__
+       key */
     const answer = toSurveyAnswerValue(JSON.parse('{"__proto__":"a"}'));
 
     expect(typeof answer === "object" && Object.hasOwn(answer, "__proto__")).toBe(true);

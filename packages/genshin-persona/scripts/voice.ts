@@ -181,8 +181,8 @@ server.on("connection", (socket) => {
   // `socket.on` is a third-party slot that takes no promise. The codebase's synchronized-function helper ships in
   // `@esposter/shared`, which this plugin's own install does not carry, and one call is no reason to add it
   socket.on("data", (chunk: string) => {
-    /* oxlint-disable-next-line typescript/no-floating-promises -- `answer` settles every outcome and ends the socket on
-       each */
+    /* oxlint-disable-next-line typescript/no-floating-promises -- limit: `answer` settles every outcome and ends the
+       socket on each */
     answer(chunk);
   });
   // A hook, which hands its piece over and leaves before the answer

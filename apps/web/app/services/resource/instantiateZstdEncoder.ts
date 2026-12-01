@@ -21,7 +21,7 @@ export const instantiateZstdEncoder = async (wasm: BufferSource): Promise<ZstdEn
   const { exports: moduleExports } = instance;
   if (!checkIsZstdEncoder(moduleExports))
     throw new InvalidOperationError(Operation.Read, "zstd module", "lacks its compressor exports");
-  // oxlint-disable-next-line no-underscore-dangle -- `_initialize` is the WASI reactor ABI's own export name
+  // oxlint-disable-next-line no-underscore-dangle -- runtime: `_initialize` is the WASI reactor ABI's own export name
   moduleExports._initialize();
   return moduleExports;
 };

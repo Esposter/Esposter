@@ -7,7 +7,7 @@ import { escapeXml } from "@esposter/shared";
 // Those are dropped from the text, since not even a reference to one is legal XML
 const toXfdfText = (text: string) =>
   escapeXml(
-    // oxlint-disable-next-line no-control-regex -- the control characters XML 1.0 forbids are what this drops
+    // oxlint-disable-next-line no-control-regex -- runtime: the control characters XML 1.0 forbids are what this drops
     text.replaceAll(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/gu, ""),
   );
 // Writes free-text annotations as XFDF, one freetext element each, its page zero-based as XFDF counts pages

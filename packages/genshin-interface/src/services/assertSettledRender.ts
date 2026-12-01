@@ -19,7 +19,8 @@ export const assertSettledRender = async (locator: ScreenshotLocator, name: stri
       });
     const later = await locator.screenshot({ base64: true });
     if (later.base64 !== first.base64)
-      // oxlint-disable-next-line error-handling/no-bare-error -- genshin-interface does not depend on @esposter/shared
+      /* oxlint-disable-next-line error-handling/no-bare-error -- runtime: genshin-interface does not depend on
+         @esposter/shared */
       throw new Error(
         `${name}: its render changed within ${(capture + 1) * SETTLE_FRAME_COUNT} frames, so an image of it would be one frame of it`,
       );

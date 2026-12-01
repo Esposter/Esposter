@@ -28,7 +28,8 @@ export const useSingletonDialog = <TTarget extends number | string | string[], T
   // The empty value of the target's own kind
   const clearTarget = () => {
     // Each branch is the empty value of one kind TTarget can be, and the compiler cannot relate
-    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the union of the three to the generic TTarget
+    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the union of the three to the generic
+       TTarget */
     target.value = (Array.isArray(target.value) ? [] : typeof target.value === "number" ? 0 : "") as TTarget;
   };
   const targetItem = computed(() => (item === undefined ? undefined : toValue(item)));

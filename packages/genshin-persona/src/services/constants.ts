@@ -97,8 +97,8 @@ export const WIKI_ORIGIN = "https://genshin-impact.fandom.com";
 export const WIKI_VOICE_OVERS_URL: `${typeof WIKI_ORIGIN}/api.php?action=parse&prop=wikitext&format=json&page=` = `${WIKI_ORIGIN}/api.php?action=parse&prop=wikitext&format=json&page=`;
 // The imageinfo query, which answers a file title with the file's URL in one call
 export const WIKI_IMAGE_INFO_URL: `${typeof WIKI_ORIGIN}/api.php?action=query&prop=imageinfo&iiprop=url&format=json&titles=` = `${WIKI_ORIGIN}/api.php?action=query&prop=imageinfo&iiprop=url&format=json&titles=`;
-/* oxlint-disable-next-line naming/no-site-name-literal -- the plugin ships on its own, without `@esposter/shared` to
-   read `SITE_NAME` from */
+/* oxlint-disable-next-line naming/no-site-name-literal -- runtime: the plugin ships on its own, without
+   `@esposter/shared` to read `SITE_NAME` from */
 export const WIKI_USER_AGENT = "esposter-genshin-persona (card authoring)";
 // A host that takes the connection and never finishes would otherwise hold the hook a reply waits behind open
 export const WIKI_FETCH_TIMEOUT_MS: number = Temporal.Duration.from({ seconds: 10 }).total("milliseconds");

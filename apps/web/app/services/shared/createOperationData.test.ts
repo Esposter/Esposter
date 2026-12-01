@@ -55,7 +55,7 @@ describe(createOperationData, () => {
     const updatedName = "name";
     operationData.createItem(newItem);
 
-    // oxlint-disable-next-line typescript/no-misused-spread -- a copy wants its own fields, not its prototype
+    // oxlint-disable-next-line typescript/no-misused-spread -- runtime: a copy wants its own fields, not its prototype
     const updatedItem = { ...newItem, name: updatedName };
     operationData.updateItem(updatedItem);
 

@@ -8,7 +8,7 @@ import { createGenerator } from "unocss";
 export default defineNuxtModule({
   meta: { name: "attributify-types" },
   setup: (_options, nuxt) => {
-    // oxlint-disable-next-line no-underscore-dangle -- `_prepare` is Nuxt's own flag for `nuxt prepare`
+    // oxlint-disable-next-line no-underscore-dangle -- runtime: `_prepare` is Nuxt's own flag for `nuxt prepare`
     if (!nuxt.options._prepare && !nuxt.options.dev) return;
     const { getContents, onWatch } = createAttributifyTemplate(nuxt.options.srcDir, createGenerator(unoConfig));
     nuxt.hook("builder:watch", onWatch);

@@ -115,7 +115,7 @@ export const createTRPCMsw = <TRouter extends AnyTRPCRouter, TContext extends ob
       // The proxy hands its arguments over untyped; `TRPCMsw`'s record type is what checked them at the call site.
       // The resolver is the one its procedure type names.
       // The proxy's plain string type does not carry that to the compiler.
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the variant is the one its type names
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the variant is the one its type names
       register(path.slice(0, -1).join("."), { resolver, type } as ProcedureRegistration);
     }),
   };

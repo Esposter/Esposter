@@ -74,7 +74,8 @@ export const useRowStore = defineStore("resource/sheet/row", () => {
       // The key is only known at runtime, so the compiler cannot correlate this definition's `compute` output
       // With its own `format` input — the two are the same statistic by construction of the map. The definition is
       // Picked by a runtime key, so its compute and format are a union the compiler cannot match up
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the runtime key pairs compute with format
+      /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the runtime key pairs compute with
+         format */
       summaryMap.set(toColumnKey(column.name), `${definition.title} ${definition.format(value as never, column)}`);
     }
     return summaryMap;

@@ -19,7 +19,8 @@ export const createMcpServer = (router: AnyRouter, ctx: Context, mcpScopes: McpS
   // The low-level server rather than `McpServer`, which parses a tool's arguments with its schema and hands the
   // Handler the parsed output: tRPC would then parse that output a second time, which only holds while every input's
   // Transforms are idempotent. A generic bridge is the advanced use the SDK keeps this server for
-  // oxlint-disable-next-line typescript/no-deprecated -- the advanced use above, which the SDK keeps this server for
+  /* oxlint-disable-next-line typescript/no-deprecated -- runtime: the advanced use above, which the SDK keeps this
+     server for */
   const server = new Server({ name: SITE_NAME, version: packageJson.version }, { capabilities: { tools: {} } });
 
   server.setRequestHandler(ListToolsRequestSchema, () => ({

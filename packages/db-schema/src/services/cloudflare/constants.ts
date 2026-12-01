@@ -1,4 +1,4 @@
-/* oxlint-disable-next-line naming/no-site-name-literal -- the web's `nuxt.config` reads this file through
+/* oxlint-disable-next-line naming/no-site-name-literal -- runtime: the web's `nuxt.config` reads this file through
    `configuration/wrangler.ts` while `nuxt prepare` runs from `postinstall`, before `@esposter/shared` is built */
 export const CLOUDFLARE_WORKLOAD = "esposter";
 // The one Cloudflare account every stack and Worker deploys into. An account id is not a secret (the

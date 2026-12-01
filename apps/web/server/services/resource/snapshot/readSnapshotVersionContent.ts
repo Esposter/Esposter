@@ -39,7 +39,7 @@ export const readSnapshotVersionContent = async <TType extends ResourceType>(
     },
   );
   if (plaintext) {
-    /* oxlint-disable-next-line no-restricted-properties -- the content schema owns date coercion, exactly as
+    /* oxlint-disable-next-line no-restricted-properties -- exception: the content schema owns date coercion, exactly as
        readResourceContent relies on */
     const json = JSON.parse(Buffer.from(plaintext).toString());
     return getResourceContentSchema(resource.resourceType).parse(json);

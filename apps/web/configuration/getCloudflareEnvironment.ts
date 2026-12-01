@@ -18,7 +18,8 @@ export const getCloudflareEnvironment = (): CloudflareEnvironment => {
       : CloudflareEnvironment.Production);
   const environment = CloudflareEnvironments.find((cloudflareEnvironment) => cloudflareEnvironment === value);
   if (!environment)
-    // oxlint-disable-next-line error-handling/no-bare-error -- configuration loads before `@esposter/shared` is built
+    /* oxlint-disable-next-line error-handling/no-bare-error -- runtime: configuration loads before `@esposter/shared`
+       is built */
     throw new Error(`CLOUDFLARE_ENV must be one of ${CloudflareEnvironments.join(", ")}, got ${value}`);
   return environment;
 };

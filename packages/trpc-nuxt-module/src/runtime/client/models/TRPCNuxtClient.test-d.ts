@@ -6,7 +6,8 @@ import { z } from "zod";
 
 const t = initTRPC.create();
 const router = t.router({
-  // oxlint-disable-next-line require-await -- A subscription is an AsyncIterable, which only an async generator yields
+  /* oxlint-disable-next-line require-await -- runtime: a subscription is an AsyncIterable, which only an async
+     generator yields */
   count: t.procedure.subscription(async function* () {
     yield 0;
   }),

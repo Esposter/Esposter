@@ -18,7 +18,8 @@ interface WranglerCoreEnvironment {
 // A wrangler config that names a queue, bucket or database Pulumi does not create binds to nothing.
 // Each expected name is built by the same function Pulumi calls, so the two cannot disagree.
 // The suite passes its own package's file, so it runs from the repo root too.
-// oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- the caller names its Worker's environment
+/* oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- limit: the caller names its Worker's
+   environment */
 export const setupWranglerSuite = <Environment extends WranglerCoreEnvironment>(
   path: string,
   environment: CloudflareEnvironment,

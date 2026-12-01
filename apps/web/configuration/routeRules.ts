@@ -1,4 +1,5 @@
-/* oxlint-disable routing/no-route-literal -- the Nuxt configuration loads before `@esposter/shared` is built */
+/* oxlint-disable routing/no-route-literal -- runtime: the Nuxt configuration loads before `@esposter/shared` is built
+ */
 import type { NuxtConfig } from "nuxt/schema";
 
 import { BUILD_FILE_EMBEDDER_POLICY } from "#shared/services/app/constants";

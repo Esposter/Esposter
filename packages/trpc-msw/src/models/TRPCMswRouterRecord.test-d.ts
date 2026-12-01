@@ -9,7 +9,7 @@ describe("tRPCMswRouterRecord type", () => {
   const router = t.router({
     nested: t.router({ read: t.procedure.input(z.object({ id: z.string() })).query(() => new Date(0)) }),
     // A subscription is an AsyncIterable, which only an async generator yields.
-    // oxlint-disable-next-line typescript/require-await -- the generator yields without awaiting
+    // oxlint-disable-next-line typescript/require-await -- runtime: the generator yields without awaiting
     subscribe: t.procedure.subscription(async function* () {
       yield 0;
     }),

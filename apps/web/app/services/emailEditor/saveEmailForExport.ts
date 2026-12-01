@@ -6,8 +6,8 @@ import { useResourceStore } from "#src/store/resource/index";
 // An export reads the email the server holds, so the open email's latest edit is saved first. A save the server refuses
 // Leaves the stored copy behind the editor, so the export stops and says so rather than downloading the older copy
 export const saveEmailForExport = async (resourceId: string): Promise<boolean> => {
-  /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- the email store reaches the starter email's MJML
-     reader, which the export menu on every resource page would otherwise keep in the entry chunk */
+  /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the email store reaches the starter
+     email's MJML reader, which the export menu on every resource page would otherwise keep in the entry chunk */
   const { useEmailEditorStore } = await import("#src/store/emailEditor/index");
   const emailEditorStore = useEmailEditorStore();
   const { saveEmail } = emailEditorStore;

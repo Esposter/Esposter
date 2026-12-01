@@ -9,7 +9,7 @@ export type UseSubscriptionOptions<TDefinition extends TRPCResolverDef> =
     (input: TDefinition["input"], opts: infer TOptions): unknown;
     // `tRPC's` subscribe is overloaded and exports no type for its callbacks overload.
     // A single signature reads the last overload, so the pattern names both.
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- the signature reads the last overload
+    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: the signature reads the last overload
     (...args: never[]): unknown;
   }
     ? { enabled?: MaybeRefOrGetter<boolean> } & Partial<TOptions>

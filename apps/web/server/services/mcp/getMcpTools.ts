@@ -13,7 +13,8 @@ import { getAgentJsonSchema } from "#server/services/mcp/getAgentJsonSchema";
 export const getMcpTools = (router: AnyRouter, mcpScopes: McpScope[]): McpTool[] =>
   Object.entries<AnyProcedure>(router._def.procedures).flatMap(([path, { _def }]) => {
     // A built procedure types its meta as unknown; the root declares it as `Meta`
-    // oxlint-disable typescript/no-unsafe-type-assertion -- Meta is the one shape every procedure's meta is written to
+    /* oxlint-disable typescript/no-unsafe-type-assertion -- limit: meta is the one shape every procedure's meta is
+       written to */
     const { humanOnly, mcp } = (_def.meta ?? {}) as Meta;
     // oxlint-enable typescript/no-unsafe-type-assertion
     // A tool outside the scopes the caller's key holds is dropped before its input schema is derived.
@@ -29,7 +30,8 @@ export const getMcpTools = (router: AnyRouter, mcpScopes: McpScope[]): McpTool[]
         annotations: { readOnlyHint: _def.type === "query" },
         description: mcp.description,
         // `tRPC` types an input as a parser union, and the MCP endpoint serves only zod inputs,
-        // oxlint-disable typescript/no-unsafe-type-assertion -- each held to an object schema by getMcpTools.test.ts
+        /* oxlint-disable typescript/no-unsafe-type-assertion -- limit: each held to an object schema by
+           getMcpTools.test.ts */
         inputSchema: getAgentJsonSchema(input as z.ZodType) as Tool["inputSchema"],
         // oxlint-enable typescript/no-unsafe-type-assertion
         name: path.replaceAll(".", "_"),

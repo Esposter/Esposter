@@ -1,5 +1,5 @@
-/* oxlint-disable typescript/no-floating-promises -- loadAccountSave settles every failure itself, so nothing waits
-   on the run it returns, and persist settles every failure itself, so the promise it returns cannot reject and
+/* oxlint-disable typescript/no-floating-promises -- limit: loadAccountSave settles every failure itself, so nothing
+   waits on the run it returns, and persist settles every failure itself, so the promise it returns cannot reject and
    nothing waits on it */
 import type { GenshinSave } from "genshin-world/save";
 
@@ -223,7 +223,8 @@ export const useGenshinSave = async () => {
         const journal = parseGenshinJournal(
           getResult(
             // The journal is the offline save system's, read imperatively the
-            // oxlint-disable-next-line selector-ban/no-restricted-syntax -- way `readGuestSave` reads the guest's copy
+            /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: way `readGuestSave` reads the
+               guest's copy */
             () => window.localStorage.getItem(LocalStorageKey.GenshinPending(accountUserId)),
           )
             .orTee(console.error)

@@ -1,5 +1,5 @@
 // The `workers` subpath is a barrel by design.
-// oxlint-disable oxc/no-barrel-file -- the one entry the Workers packages import the doubles through
+// oxlint-disable oxc/no-barrel-file -- runtime: the one entry the Workers packages import the doubles through
 // The Workers test doubles.
 // Their types are the Workers globals, which only the packages that load the Workers types have.
 // So the main barrel, which web compiles through its source condition, never reaches them.

@@ -106,7 +106,7 @@ export const useWorldSpiralAbyss = ({
     if (isReadingAbyssTables) return;
     isReadingAbyssTables = true;
     // `match()` handles both branches, so the promise it returns
-    // oxlint-disable-next-line typescript/no-floating-promises -- cannot reject, and nothing waits on it
+    // oxlint-disable-next-line typescript/no-floating-promises -- limit: cannot reject, and nothing waits on it
     getResultAsync(() => readAbyssTables(worldSessionStore.gameDataBaseUrl)).match(
       (tables) => {
         abyssTables.value = tables;

@@ -2,6 +2,6 @@
 // Every action run through here resolves each of its outcomes rather than rejecting.
 // That is what lets the floating stand.
 export const runDetached = (action: () => Promise<void>): void => {
-  // oxlint-disable-next-line typescript/no-floating-promises -- the action resolves each of its outcomes itself
+  // oxlint-disable-next-line typescript/no-floating-promises -- limit: the action resolves each of its outcomes itself
   action();
 };

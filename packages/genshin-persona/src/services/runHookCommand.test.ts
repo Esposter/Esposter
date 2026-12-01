@@ -1,4 +1,4 @@
-// oxlint-disable no-restricted-properties -- the suite sets the argv a hook reads from process.argv itself
+// oxlint-disable no-restricted-properties -- runtime: the suite sets the argv a hook reads from process.argv itself
 import type { registerQuietExit } from "#src/services/registerQuietExit";
 
 import { runHookCommand } from "#src/services/runHookCommand";

@@ -1,4 +1,4 @@
-/* oxlint-disable no-restricted-imports -- the repo-root linter config, which no `#` map can reach */
+/* oxlint-disable no-restricted-imports -- runtime: the repo-root linter config, which no `#` map can reach */
 import { NON_SOURCE_SUFFIXES } from "@esposter/configuration/constants";
 import { describe, expect, test } from "vitest";
 

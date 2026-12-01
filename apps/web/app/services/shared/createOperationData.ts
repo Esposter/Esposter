@@ -11,7 +11,8 @@ export const createOperationData = <
   // The id keys are also keys of TItem.
   // The EntityIdKeys type alone does not say so for a generic TItem, since it stays a deferred conditional.
   // `TIdKeys` is inferred from `idKeys`.
-  // oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- so a caller's tuple keeps its literal keys
+  /* oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- limit: so a caller's tuple keeps its literal
+     keys */
   TIdKeys extends (keyof TItem & string)[] & EntityIdKeys<TItem>,
   TEntityTypeKey extends EntityTypeKey,
 >(
@@ -49,7 +50,8 @@ export const createOperationData = <
   };
   // The keys are template strings the compiler reads as string.
   // So the mapped type restates which key holds which operation's function.
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- no key reaches its function in the mapped type
+  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: no key reaches its function in the mapped
+     type */
   return {
     [`${uncapitalize(entityTypeKey)}s`]: items,
     [`${uncapitalize(Operation.Create)}${entityTypeKey}`]: createItem,

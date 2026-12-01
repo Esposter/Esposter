@@ -25,7 +25,8 @@ export const createPlanTonesNode = (options: PlanCanvasOptions, { stone, tones }
           loop.map((point) => toCanvas(point)),
         );
       context.fillStyle = getHalfShadeStyle(shade);
-      // oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- canvas fill takes a path, not an array
+      /* oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- runtime: canvas fill takes a path, not an
+         array */
       context.fill(path, "evenodd");
     }
   });

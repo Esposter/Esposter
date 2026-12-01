@@ -63,7 +63,7 @@ const refresh = async ($: EngineInterface) => {
 // Off the dispatch that asked, so neither the session's start nor a verb's answer waits on a node start
 const refreshLater = ($: EngineInterface) => {
   $.clock.after(0, () => {
-    // oxlint-disable-next-line typescript/no-floating-promises -- The engine's timer slot takes no promise
+    // oxlint-disable-next-line typescript/no-floating-promises -- runtime: the engine's timer slot takes no promise
     refresh($);
   });
 };

@@ -9,8 +9,8 @@ config.global.stubs = { ...config.global.stubs, NuxtImg: NuxtImgStub, NuxtTime: 
 aroundEach(async (runTest) => {
   const messages = await recordConsoleWarnings(runTest);
 
-  /* oxlint-disable-next-line vitest/no-standalone-expect -- aroundEach is a hook, and its expect fails the test
-     it wraps */
+  /* oxlint-disable-next-line vitest/no-standalone-expect -- runtime: aroundEach is a hook, and its expect fails the
+     test it wraps */
   expect(
     messages.filter((message) => message.startsWith("[Vue warn]")),
     "the console logged a Vue warning while the test ran",

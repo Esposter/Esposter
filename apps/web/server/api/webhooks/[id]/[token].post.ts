@@ -41,7 +41,8 @@ export default defineEventHandler(async (event) => {
     // The payload is checked here, before anything is queued, so a malformed one is answered rather than failing its
     // Job
     // An external sender's
-    // oxlint-disable-next-line no-restricted-properties -- payload is content, whose date-shaped strings stay strings
+    /* oxlint-disable-next-line no-restricted-properties -- exception: payload is content, whose date-shaped strings
+       stay strings */
     const payload = getResult(() => webhookPayloadSchema.parse(JSON.parse(body))).match(
       (parsedPayload) => parsedPayload,
       () => null,

@@ -11,7 +11,7 @@ export const dispatchByType = <
   value: TValue,
   ...args: TArgs
 ): TResult =>
-  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the handler is picked by the value's runtime type,
-     so the union of the handlers is narrowed to the one taking the value's own variant, which the compiler cannot
-     correlate with the type */
+  /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the handler is picked by the value's runtime
+     type, so the union of the handlers is narrowed to the one taking the value's own variant, which the compiler
+     cannot correlate with the type */
   (handlers[value.type] as (value: TValue, ...args: TArgs) => TResult)(value, ...args);

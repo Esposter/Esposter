@@ -8,7 +8,8 @@ const TRAILING_COMMA_REGEX = /(?<literal>"(?:[^"\\]|\\.)*")|,(?<closing>\s*[}\]]
 // A wrangler.jsonc read as its parsed object.
 // The file is JSONC: its comments and the trailing commas the formatter keeps are removed first.
 // Since JSON.parse refuses both, they must go.
-// oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- the caller names it, as jsonDateParse does
+/* oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- limit: the caller names it, as jsonDateParse
+   does */
 export const readWranglerConfiguration = <Configuration>(path: string): Configuration =>
   jsonDateParse<Configuration>(
     readFileSync(path, "utf8")

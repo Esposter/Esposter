@@ -75,7 +75,7 @@ export const useInitializeGameObjectSetters = <
         // The game object would then track the replacement and silently stop tracking its nested edits.
         // Deep on a primitive traverses nothing.
         // `watchDeep` is a Nuxt auto-import of VueUse.
-        // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a published package would need VueUse
+        // oxlint-disable-next-line selector-ban/no-restricted-syntax -- runtime: a published package would need VueUse
         { deep: true },
       ),
     );

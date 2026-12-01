@@ -3,7 +3,7 @@ import type { NuxtConfig } from "nuxt/schema";
 import { describe, expect, test } from "vitest";
 
 // The augmentation of `h3/rules` ships with the module's own file, so the test loads it through the module
-// oxlint-disable-next-line import/no-unassigned-import -- the import exists for the augmentation, not a binding
+// oxlint-disable-next-line import/no-unassigned-import -- limit: the import exists for the augmentation, not a binding
 import "#src/module";
 
 describe("route rules security key", () => {

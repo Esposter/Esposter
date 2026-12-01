@@ -36,7 +36,8 @@ export const checkIsDeepEqual = (first: unknown, second: unknown): boolean => {
     return checkIsSameValueZero(first.valueOf(), second.valueOf());
   if (checkIsCustomMethod(first, ObjectMethod.ToString) && checkIsCustomMethod(second, ObjectMethod.ToString))
     // `checkIsCustomMethod` has confirmed the toString is the value's own.
-    // oxlint-disable-next-line typescript/no-base-to-string -- Object.prototype's toString is not the one called here
+    /* oxlint-disable-next-line typescript/no-base-to-string -- runtime: Object.prototype's toString is not the one
+       called here */
     return first.toString() === second.toString();
 
   if (first instanceof Map && second instanceof Map) {

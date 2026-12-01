@@ -1,4 +1,4 @@
-/* oxlint-disable no-underscore-dangle -- the test reads the outline hook three names _getOutlineMaterial */
+/* oxlint-disable no-underscore-dangle -- runtime: the test reads the outline hook three names _getOutlineMaterial */
 import type { ToonEdge } from "#src/models/nodes/ToonEdge";
 
 import { createInstanceMatrixBuffer } from "#src/culling/createInstanceMatrixBuffer";

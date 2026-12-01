@@ -1,5 +1,5 @@
-/* oxlint-disable selector-ban/no-restricted-syntax -- the bindings and the object's state are stand-ins, cast to the
-   types their reader takes, since the runtime's own types exist only inside the Worker */
+/* oxlint-disable selector-ban/no-restricted-syntax -- runtime: the bindings and the object's state are stand-ins, cast
+   to the types their reader takes, since the runtime's own types exist only inside the Worker */
 import type { ObjectInvoker } from "@esposter/db";
 import type { RoomActor } from "@esposter/db-schema";
 

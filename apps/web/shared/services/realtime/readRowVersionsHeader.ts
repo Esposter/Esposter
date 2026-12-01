@@ -21,8 +21,8 @@ const readRowVersion = (text: string): RowVersion | undefined => {
   const json = getDecodedUriComponent(text, undefined);
   if (json === undefined) return undefined;
 
-  /* oxlint-disable-next-line no-restricted-properties -- a scope value can be a path a person named, and a date reviver
-     would turn an ISO-shaped one into a Date the string schema refuses */
+  /* oxlint-disable-next-line no-restricted-properties -- exception: a scope value can be a path a person named, and a
+     date reviver would turn an ISO-shaped one into a Date the string schema refuses */
   const parsedJson = getResult<unknown>(() => JSON.parse(json)).unwrapOr(undefined);
   const parsedRowVersion = rowVersionSchema.safeParse(parsedJson);
   return parsedRowVersion.success ? parsedRowVersion.data : undefined;

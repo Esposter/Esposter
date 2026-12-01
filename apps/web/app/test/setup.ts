@@ -15,7 +15,7 @@ vi.mock(import("#src/composables/auth/useSessionData"), async () => {
   return {
     useSessionData: () =>
       computed(() => {
-        /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the mock answers `unknown` on purpose
+        /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: the mock answers `unknown` on purpose
            (`authClient.test.ts`), and the bare call answers the ref a suite hands it */
         const session = useSession() as Ref<{ data: ReturnType<typeof useSessionData>["value"] }>;
         return session.value.data;
