@@ -31,10 +31,10 @@ describe("resourceSheetImportDatasetDialog", () => {
   };
   // Opens the dialog over the survey list once it is read, then picks the survey
   const openAndPick = async (survey: ResourceListItem) => {
-    const isSurveysRead = answerSurveysRead([survey]);
+    const surveysRead = answerSurveysRead([survey]);
     const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
     await wrapper.setProps({ modelValue: true });
-    await isSurveysRead;
+    await surveysRead;
     await flushPromises();
     wrapper.findComponent(UiSelect).vm.$emit("update:modelValue", survey.id);
     await flushPromises();
@@ -48,14 +48,14 @@ describe("resourceSheetImportDatasetDialog", () => {
     setupWithDataSource();
     trpcMsw.resource.saveResourceRevision.mutation(() => 1);
     trpcMsw.resource.readSnapshotHistory.query(() => []);
-    const { promise: isDatasetRead, resolve: onDatasetRead } = Promise.withResolvers<void>();
+    const { promise: datasetRead, resolve: onDatasetRead } = Promise.withResolvers<void>();
     trpcMsw.dataset.readDataset.query(() => {
       onDatasetRead();
       throw TEST_TRPC_ERROR;
     });
     const wrapper = await openAndPick(createResourceListItem());
     await findImportButton(wrapper).trigger("click");
-    await isDatasetRead;
+    await datasetRead;
     await flushPromises();
 
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
@@ -67,7 +67,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     expect.hasAssertions();
 
     setupWithDataSource();
-    const { promise: isRevisionRejected, resolve: onRevisionRejected } = Promise.withResolvers<void>();
+    const { promise: revisionRejected, resolve: onRevisionRejected } = Promise.withResolvers<void>();
     trpcMsw.resource.saveResourceRevision.mutation(() => {
       onRevisionRejected();
       throw TEST_TRPC_ERROR;
@@ -76,7 +76,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     trpcMsw.dataset.readDataset.query(readDataset);
     const wrapper = await openAndPick(createResourceListItem());
     await findImportButton(wrapper).trigger("click");
-    await isRevisionRejected;
+    await revisionRejected;
     await flushPromises();
 
     expect(readDataset).not.toHaveBeenCalled();
@@ -89,7 +89,7 @@ describe("resourceSheetImportDatasetDialog", () => {
 
     const nextPageCursor: PageCursor = { isBackward: false, values: [0, v7()] };
     const [firstSurvey, lastSurvey] = [createResourceListItem(), createResourceListItem()];
-    const { promise: isLastPageRead, resolve: onLastPageRead } = Promise.withResolvers<void>();
+    const { promise: lastPageRead, resolve: onLastPageRead } = Promise.withResolvers<void>();
     trpcMsw.survey.readResources.query(
       vi
         .fn<() => ResourceListPage>()
@@ -104,7 +104,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     );
     const wrapper = await mountSuspended(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
     await wrapper.setProps({ modelValue: true });
-    await isLastPageRead;
+    await lastPageRead;
     await flushPromises();
 
     expect(wrapper.findComponent({ name: "UiSelect" }).props("items")).toStrictEqual([
@@ -128,9 +128,9 @@ describe("resourceSheetImportDatasetDialog", () => {
 
     const wrapper = await openAndPick(createResourceListItem());
     await wrapper.setProps({ modelValue: false });
-    const isSurveysReread = answerSurveysRead([]);
+    const surveysReread = answerSurveysRead([]);
     await wrapper.setProps({ modelValue: true });
-    await isSurveysReread;
+    await surveysReread;
     await flushPromises();
 
     expect(findImportButton(wrapper).attributes("disabled")).toBeDefined();

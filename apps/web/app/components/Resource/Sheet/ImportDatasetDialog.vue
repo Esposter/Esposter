@@ -16,6 +16,7 @@ import { datasetToDataSource } from "#src/services/resource/sheet/dataSource/dat
 import { useAlertStore } from "#src/store/alert";
 import { useResourceStore } from "#src/store/resource/index";
 import { useSheetPortableDialogStore } from "#src/store/resource/sheet/portableDialog";
+import { pluralize } from "@esposter/shared";
 
 const isOpen = defineModel<boolean>({ default: false });
 const alertStore = useAlertStore();
@@ -36,7 +37,7 @@ const surveyItems = computed(() =>
 const readError = ref("");
 const selectedSurveyId = ref("");
 const getImportTruncationMessage = (truncation: DatasetTruncation) =>
-  `${getDatasetTruncationText(truncation)} — the remaining ${truncation.hiddenRows} were not imported`;
+  `${getDatasetTruncationText(truncation)} — ${truncation.hiddenRows} remaining ${pluralize("row", truncation.hiddenRows)} not imported`;
 const readSurveys = () =>
   executeQuery(() => readAllResourcePages((cursor) => $trpc.survey.readResources.query({ cursor })), {
     isExclusive: true,

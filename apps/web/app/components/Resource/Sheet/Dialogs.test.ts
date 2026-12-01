@@ -32,7 +32,7 @@ describe("resourceSheetDialogs", () => {
   test("keeps the import preview open when its revision fails", async () => {
     expect.hasAssertions();
 
-    const { promise: isRevisionRejected, resolve: onRevisionRejected } = Promise.withResolvers<void>();
+    const { promise: revisionRejected, resolve: onRevisionRejected } = Promise.withResolvers<void>();
     trpcMsw.resource.saveResourceRevision.mutation(() => {
       onRevisionRejected();
       throw TEST_TRPC_ERROR;
@@ -41,7 +41,7 @@ describe("resourceSheetDialogs", () => {
     const sheetPortableDialogStore = useSheetPortableDialogStore();
     const { isPreviewOpen } = storeToRefs(sheetPortableDialogStore);
     await findImportButton(wrapper).trigger("click");
-    await isRevisionRejected;
+    await revisionRejected;
     await flushPromises();
 
     expect(isPreviewOpen.value).toBe(true);
