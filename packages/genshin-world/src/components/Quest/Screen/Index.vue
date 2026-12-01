@@ -126,7 +126,7 @@ useEventListener("keydown", (event) => {
 }
 
 /* The list's scroll bar beside its column: a light track its two chevrons end. Its thumb is not drawn: its length is the
-   Game's whole list over the shown one, which the fixture does not hold */
+   game's whole list over the shown one, which the fixture does not hold */
 .scroll-track {
   position: absolute;
   top: calc(var(--unit) * 127);

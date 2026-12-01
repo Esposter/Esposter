@@ -61,7 +61,7 @@ const emit = defineEmits<{ navigate: [questId: string] }>();
 }
 
 /* Centred 161 in from the pill's left, two lines 30 apart when it wraps. Narrowed to 190 so the stand-in font, narrower
-   Than the game's, breaks Cancel Navigation where the game's does */
+   than the game's, breaks Cancel Navigation where the game's does */
 .navigate-label {
   position: absolute;
   top: 0;

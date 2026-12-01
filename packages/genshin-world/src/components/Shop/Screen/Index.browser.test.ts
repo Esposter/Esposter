@@ -72,6 +72,19 @@ describe("shopScreen", () => {
     primogemResinRefillDay: Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO("UTC").toPlainDate(),
   };
   const now = Temporal.Instant.fromEpochMilliseconds(0);
+  // The props every test renders the screen with, each test setting only its goods, its shop and its reputation
+  const screenProps = {
+    adventureRank: 60,
+    gameText,
+    getWorldNow: () => now,
+    inventory,
+    itemRooms,
+    materialDataMap,
+    nameText,
+    now,
+    purchases: [],
+    wallet,
+  };
 
   // A good is offered at the costs its shop gives the player: a city shop's Mora price at a reputation level
   // Its discount reaches, each cost's count and the currency it is paid in
@@ -86,24 +99,15 @@ describe("shopScreen", () => {
       defineComponent({
         setup: () => () =>
           h(ShopScreen, {
-            adventureRank: 60,
-            gameText,
-            getWorldNow: () => now,
+            ...screenProps,
             goods: [
               {
                 ...createGood(1, TREASURE_ITEM_ID, undefined, [{ count: MORA_COST, itemId: MORA_ITEM_ID }]),
                 reputationDiscountLevel: DISCOUNT_LEVEL,
               },
             ],
-            inventory,
-            itemRooms,
-            materialDataMap,
-            nameText,
-            now,
-            purchases: [],
             reputationLevel: DISCOUNT_LEVEL,
             shopId: MONDSTADT_GENERAL_GOODS_SHOP_ID,
-            wallet,
           }),
       }),
     );
@@ -120,22 +124,13 @@ describe("shopScreen", () => {
       defineComponent({
         setup: () => () =>
           h(ShopScreen, {
-            adventureRank: 60,
-            gameText,
-            getWorldNow: () => now,
+            ...screenProps,
             goods: [
               createGood(1, TREASURE_ITEM_ID, TREASURE_TAB_ID),
               createGood(2, FURNISHING_ITEM_ID, FURNISHING_TAB_ID),
             ],
-            inventory,
-            itemRooms,
-            materialDataMap,
-            nameText,
-            now,
-            purchases: [],
             reputationLevel: 1,
             shopId: REALM_DEPOT_SHOP_ID,
-            wallet,
           }),
       }),
     );

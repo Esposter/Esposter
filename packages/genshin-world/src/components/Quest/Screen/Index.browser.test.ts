@@ -44,7 +44,7 @@ describe(QuestScreen, () => {
             id: "-1",
             journalTextId: "-1",
             numberTextId: "",
-            questIds: ["an-ark-that-used-to-be-a-soul"],
+            questIds: [props.trackedQuestId],
             regionTextId: "snezhnaya",
             rewards: [],
             titleTextId: "-1",

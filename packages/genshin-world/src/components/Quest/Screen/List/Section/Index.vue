@@ -117,7 +117,7 @@ const questDistanceTexts = computed(
 }
 
 /* A series' row: its fill fitted against the world just over it, a blue bar down its left and a blue glow inside its
-   Foot and ends */
+   foot and ends */
 .chapter {
   position: relative;
   height: calc(var(--unit) * 85);

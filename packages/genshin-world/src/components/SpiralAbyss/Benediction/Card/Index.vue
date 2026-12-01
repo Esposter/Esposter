@@ -78,7 +78,7 @@ const emit = defineEmits<{ choose: [] }>();
 }
 
 /* The lit card, or one focused or held in the forced Hover state, rises and takes its navy rim and glow. A
-   Pointer's hover is guarded by `(hover: hover)`, so a touch screen leaves nothing lit after a tap */
+   pointer's hover is guarded by `(hover: hover)`, so a touch screen leaves nothing lit after a tap */
 @media (hover: hover) {
   .card:hover {
     --state-duration: v-bind(INTERACTION_HOVER_DURATION);
