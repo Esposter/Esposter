@@ -2,7 +2,7 @@ import type { KitBehaviour } from "#src/models/kit/KitBehaviour";
 import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { createEquitableJudgementLength } from "#src/services/kit/characters/createEquitableJudgementLength";
+import { createEquitableJudgementLength } from "#src/services/kit/characters/neuvillette/createEquitableJudgementLength";
 import { getPassiveBonuses } from "#src/services/kit/characters/neuvillette/getPassiveBonuses";
 import { createSourcewaterDropletPoint } from "#src/services/kit/createSourcewaterDropletPoint";
 import { castSourcewaterDroplet } from "#src/services/kit/effects/castSourcewaterDroplet";
