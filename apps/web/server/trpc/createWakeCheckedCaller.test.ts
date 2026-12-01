@@ -58,26 +58,26 @@ const callProcedure = async (
   );
 };
 
+// Every method of the database that can write, raw statements included: a read that reaches one is refused before it
+// Runs, as the others are
+const WRITE_METHODS = new Set<PropertyKey>([
+  "all",
+  "batch",
+  "delete",
+  "get",
+  "insert",
+  "run",
+  "transaction",
+  "update",
+  "values",
+]);
 // A database a rerun reads through: a write is refused before it is built, so asking a read again cannot change what
 // The next read answers. A procedure that writes after its answer (a view count, say) is refused the same way, through
 // Its own call
 const readOnlyDatabase = <T extends object>(database: T): T =>
   new Proxy(database, {
     get: (target, property) => {
-      // Every method of the database that writes, raw statements included: a read that reaches one is refused
-      // Before it runs, as the others are
-      const writeMethods: PropertyKey[] = [
-        "all",
-        "batch",
-        "delete",
-        "get",
-        "insert",
-        "run",
-        "transaction",
-        "update",
-        "values",
-      ];
-      if (writeMethods.includes(property))
+      if (WRITE_METHODS.has(property))
         return () => {
           wakeCheck.refusedWrites++;
           throw new Error(`a rerun of a read refuses to ${String(property)}`);
