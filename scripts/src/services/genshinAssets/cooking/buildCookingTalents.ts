@@ -16,12 +16,12 @@ import { GameDataset } from "genshin-world/definitions";
 // Error
 export const buildCookingTalents = (): Record<string, unknown> => {
   const proudSkillRows = readExcelTable<CookProudSkillRow & ExcelProudSkillRow>(PROUD_SKILL_TABLE_NAME);
-  const characterIdMap = toCookingTalentOwnerMap(getCharacterTalentKits(proudSkillRows));
+  const proudSkillGroupIdCharacterIdMap = toCookingTalentOwnerMap(getCharacterTalentKits(proudSkillRows));
   const talentRows = proudSkillRows.filter(
     ({ lifeEffectType }) => lifeEffectType !== undefined && CookTalentEffectMap[lifeEffectType] !== undefined,
   );
   const talents = talentRows.map((row): [string, CookingTalent] => {
-    const characterId = characterIdMap.get(row.proudSkillGroupId);
+    const characterId = proudSkillGroupIdCharacterIdMap.get(row.proudSkillGroupId);
     if (characterId === undefined)
       throw new InvalidOperationError(Operation.Read, String(row.proudSkillGroupId), "is named by no character");
     return [String(characterId), toCookingTalent(row)];

@@ -5,7 +5,7 @@ import {
   MONDSTADT_CRAFTING_BENCH_NPC_ID,
 } from "#src/services/genshinAssets/crafting/constants";
 import { toCraftingBenchPlaces } from "#src/services/genshinAssets/crafting/toCraftingBenchPlaces";
-import { SceneGroupMemberKind, SceneGroupSource } from "genshin-world/definitions";
+import { GameDataset, SceneGroupMemberKind, SceneGroupSource } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 describe(toCraftingBenchPlaces, () => {
@@ -30,7 +30,7 @@ describe(toCraftingBenchPlaces, () => {
     expect.hasAssertions();
 
     expect(toCraftingBenchPlaces(sceneGroups, origin, regionMapPoints).objects).toStrictEqual({
-      "craftingBenchPlaces/mondstadt": { position: { x: 10, z: 70 }, rotation: -1.5708 },
+      [`${GameDataset.CraftingBenchPlaces}/mondstadt`]: { position: { x: 10, z: 70 }, rotation: -1.5708 },
     });
   });
 

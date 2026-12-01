@@ -2,7 +2,7 @@ import type { ExcelCombineRow } from "#src/models/genshinAssets/crafting/ExcelCo
 
 import {
   COMBINE_RECIPE_TYPE,
-  CombineTypeCraftingRecipeKindMap,
+  COMBINE_TYPE_CRAFTING_RECIPE_KIND_MAP,
   CONDENSED_RESIN_ITEM_ID,
   CONVERT_COMBINE_TYPES,
   CONVERT_RECIPE_TYPE,
@@ -17,5 +17,5 @@ export const toRecipeKind = (row: ExcelCombineRow): CraftingRecipeKind | undefin
   if (row.recipeType !== COMBINE_RECIPE_TYPE) return undefined;
   return row.resultItemId === CONDENSED_RESIN_ITEM_ID
     ? CraftingRecipeKind.CondensedResin
-    : CombineTypeCraftingRecipeKindMap[row.combineType];
+    : COMBINE_TYPE_CRAFTING_RECIPE_KIND_MAP[row.combineType];
 };

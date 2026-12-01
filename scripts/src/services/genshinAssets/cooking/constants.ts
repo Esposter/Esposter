@@ -1,5 +1,3 @@
-/* oxlint-disable typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex would
-   otherwise infer */
 import { Attribute, CookingQuality, DishTarget } from "genshin-world/definitions";
 
 // The game's cook recipe, cook bonus and compound tables in the dump, read by their names. The material table is the
@@ -11,6 +9,7 @@ export const COMPOUND_TABLE_NAME = "CompoundExcelConfigData";
 export const BUFF_TABLE_NAME = "BuffExcelConfigData";
 // The use an item carries to learn the cook recipe it names as its first parameter, one item for each recipe
 export const UNLOCK_COOK_RECIPE_USE_OP = "ITEM_USE_UNLOCK_COOK_RECIPE";
+// oxlint-disable typescript/no-inferrable-types -- isolatedDeclarations demands each regex's annotation
 // The ability a dish's heal buff names, which heals by a share of its target's Max HP and a flat amount, the buff's
 // Description writing both as `X%+Y`, then any alternatives the game lists in full-width parentheses
 export const HEAL_BUFF_ABILITY_NAME = "ReHP_Ins&Con";
@@ -45,6 +44,7 @@ export const BONUS_CLAUSE_ATTRIBUTE_MAP: Record<string, Attribute> = {
 export const BONUS_CLAUSE_SEPARATOR_REGEX: RegExp = /[+，]/u;
 export const BONUS_FLAT_CLAUSE_REGEX: RegExp = /^(?<flat>\d+)$/u;
 export const BONUS_PERCENT_CLAUSE_REGEX: RegExp = /^(?<name>.+?)(?:提升)?(?<percent>\d+)%$/u;
+// oxlint-enable typescript/no-inferrable-types
 // The use a dish's item carries to add its buff, and the target each use names: the selected character, alive or down,
 // Or the party
 export const ADD_SERVER_BUFF_USE_OP = "ITEM_USE_ADD_SERVER_BUFF";
@@ -61,7 +61,7 @@ export const PROUD_SKILL_TABLE_NAME = "ProudSkillExcelConfigData";
 // Draws its output from a drop table this build does not read, so it is left out
 export const COMPOUND_COOK_TYPE = "COMPOUND_COOK";
 // The quality each of a dish's results is, by the food quality its item row names
-export const FoodQualityCookingQualityMap: Record<string, CookingQuality> = {
+export const FOOD_QUALITY_COOKING_QUALITY_MAP: Record<string, CookingQuality> = {
   FOOD_QUALITY_DELICIOUS: CookingQuality.Delicious,
   FOOD_QUALITY_ORDINARY: CookingQuality.Regular,
   FOOD_QUALITY_STRANGE: CookingQuality.Suspicious,

@@ -265,7 +265,8 @@
 - `scripts/src/services/genshinAssets` — `avatar`, `bounds`
 - `scripts/src/services/genshinAssets` — `camera`, `camps`
 - `scripts/src/services/genshinAssets` — `characterPacks`, `chests`, `colours`, `commissions`
-- `scripts/src/services/genshinAssets` — `cooking`, `crafting`
+- `scripts/src/services/genshinAssets` — `cooking`
+- `scripts/src/services/genshinAssets` — `crafting`
 - `scripts/src/services/genshinAssets` — `domains`, `effects`
 - `scripts/src/services/genshinAssets/enemies` — `ReactionPoiseMap.ts`, `buildEnemyDropSources.test.ts`, `buildEnemyDropSources.ts`, `buildEnemyDropTemplate.test.ts`, `buildEnemyDropTemplate.ts`, `buildEnemyKinds.ts`, `buildReactionPoise.ts`, `checkHasBaseCurves.ts`, `checkIsPunctuation.ts`, `checkWikiPageCached.ts`, `collectEnemyKindIds.test.ts`, `collectEnemyKindIds.ts`, `constants.test.ts`, `constants.ts`, `readEnemyWikiPages.test.ts`, `readEnemyWikiPages.ts`, `readWikiPage.test.ts`, `readWikiPage.ts`, `findCanonicalMonsterRow.test.ts`, `findCanonicalMonsterRow.ts`, `findMonsterCodexRow.ts`, `getGrowCurve.ts`
 - `scripts/src/services/genshinAssets/enemies` — `nameMonsterAssets.test.ts`, `nameMonsterAssets.ts`, `parseControllerStates.test.ts`, `parseControllerStates.ts`, `parseEnemyKinds.ts`, `parseLuaTable.test.ts`, `parseLuaTable.ts`, `readAnimationClipNames.ts`, `readFieldName.ts`, `readMaterialIdsByName.ts`, `readMonsterAssetRows.ts`, `readMonsterControllerStates.ts`, `readMonsterCurveRows.ts`, `readPathIdText.ts`, `readPlacedMonsterRows.ts`, `readRegionCampsData.ts`, `readWikiPageContent.ts`, `toArticleDropSource.test.ts`, `toArticleDropSource.ts`, `toDropFamilyLines.ts`, `toDropSource.ts`, `toDropTable.ts`, `toEnemyKindName.ts`, `toMaterialDrops.ts`, `tokenizeLuaTable.ts`

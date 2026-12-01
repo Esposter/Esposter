@@ -29,7 +29,7 @@ export const CONDENSED_RESIN_ORIGINAL_RESIN_COUNT = 60;
 // The kind of recipe each combine type the bench crafts is recorded as. Combine type six holds Condensed Resin beside
 // The Resonance Stones and Portable Waypoint; a row makes Condensed Resin by its result, so the rest of that type are
 // Gadgets
-export const CombineTypeCraftingRecipeKindMap: Record<number, CraftingRecipeKind> = {
+export const COMBINE_TYPE_CRAFTING_RECIPE_KIND_MAP: Record<number, CraftingRecipeKind> = {
   1: CraftingRecipeKind.Tier,
   2: CraftingRecipeKind.Tier,
   3: CraftingRecipeKind.Tier,

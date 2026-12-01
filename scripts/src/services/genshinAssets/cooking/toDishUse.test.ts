@@ -17,7 +17,7 @@ describe(toDishUse, () => {
   const BUFF_ID = 1;
   const DISH_ID = 10;
   const createRow = (overrides: Partial<MaterialRow> = {}): MaterialRow => ({
-    foodQuality: "FOOD_QUALITY_DELICIOUS",
+    foodQuality: "",
     id: DISH_ID,
     itemUse: [{ useOp: ADD_SERVER_BUFF_USE_OP, useParam: [String(BUFF_ID)] }],
     nameTextMapHash: 0,

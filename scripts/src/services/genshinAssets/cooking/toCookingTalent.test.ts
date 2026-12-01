@@ -15,7 +15,7 @@ describe(toCookingTalent, () => {
   test("a perfect cook's chance is read in percent, and its one kind of dish is the one its number names", () => {
     expect.hasAssertions();
 
-    expect(toCookingTalent(createRow(["500", "2", "1", ""], "PROUD_EFFECT_COOK_PERFECT_MULTI_OUTPUT"))).toStrictEqual({
+    expect(toCookingTalent(createRow(["500", "2", "", ""], "PROUD_EFFECT_COOK_PERFECT_MULTI_OUTPUT"))).toStrictEqual({
       chance: 5,
       effect: CookingTalentEffect.DoubleProduct,
       foodTypes: [CookingFoodType.Attack],

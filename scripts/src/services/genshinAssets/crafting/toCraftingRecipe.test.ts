@@ -3,7 +3,9 @@ import type { MaterialRow } from "#src/models/genshinAssets/shared/MaterialRow";
 
 import {
   COMBINE_RECIPE_TYPE,
+  CONDENSED_RESIN_CRYSTAL_CORE_ITEM_ID,
   CONDENSED_RESIN_ITEM_ID,
+  CONDENSED_RESIN_ORIGINAL_RESIN_COUNT,
   CONVERT_RECIPE_TYPE,
 } from "#src/services/genshinAssets/crafting/constants";
 import { toCraftingRecipe } from "#src/services/genshinAssets/crafting/toCraftingRecipe";
@@ -105,8 +107,8 @@ describe(toCraftingRecipe, () => {
       combineType: 6,
       isDefaultShow: false,
       materialItems: [
-        { count: 1, id: 100_085 },
-        { count: 60, id: 106 },
+        { count: 1, id: CONDENSED_RESIN_CRYSTAL_CORE_ITEM_ID },
+        { count: CONDENSED_RESIN_ORIGINAL_RESIN_COUNT, id: 106 },
       ],
       resultItemId: CONDENSED_RESIN_ITEM_ID,
       scoinCost: 100,
@@ -117,8 +119,8 @@ describe(toCraftingRecipe, () => {
       id: 11_002,
       kind: CraftingRecipeKind.CondensedResin,
       materials: [
-        { count: 1, id: 100_085 },
-        { count: 60, id: 106 },
+        { count: 1, id: CONDENSED_RESIN_CRYSTAL_CORE_ITEM_ID },
+        { count: CONDENSED_RESIN_ORIGINAL_RESIN_COUNT, id: 106 },
       ],
       mora: 100,
       nameTextId: String(RESULT_NAME_TEXT_HASH),
@@ -132,7 +134,10 @@ describe(toCraftingRecipe, () => {
   test("should refuse Condensed Resin without its crystal core", () => {
     expect.hasAssertions();
 
-    const resinOnlyRow = createRow({ materialItems: [{ count: 60, id: 106 }], resultItemId: CONDENSED_RESIN_ITEM_ID });
+    const resinOnlyRow = createRow({
+      materialItems: [{ count: CONDENSED_RESIN_ORIGINAL_RESIN_COUNT, id: 106 }],
+      resultItemId: CONDENSED_RESIN_ITEM_ID,
+    });
 
     expect(() => toCraftingRecipe(resinOnlyRow, { materialMap, unlockItemIds: [] })).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: 11002, is not one crystal core and sixty Original Resin]`,
@@ -143,7 +148,7 @@ describe(toCraftingRecipe, () => {
     expect.hasAssertions();
 
     expect(
-      toCraftingRecipe(createRow({ recipeType: "RECIPE_TYPE_CONVERT" }), { materialMap, unlockItemIds: [] }),
+      toCraftingRecipe(createRow({ recipeType: CONVERT_RECIPE_TYPE }), { materialMap, unlockItemIds: [] }),
     ).toBeUndefined();
     expect(toCraftingRecipe(createRow({ combineType: 9 }), { materialMap, unlockItemIds: [] })).toBeUndefined();
   });

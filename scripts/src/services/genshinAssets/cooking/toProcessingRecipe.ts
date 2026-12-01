@@ -10,9 +10,9 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 export const toProcessingRecipe = (row: CompoundRow): ProcessingRecipe | undefined => {
   if (row.type !== COMPOUND_COOK_TYPE) return undefined;
   const ingredients = row.inputVec.filter(({ count }) => count > 0).map(({ count, id }) => ({ count, id }));
+  if (ingredients.length === 0) return undefined;
   const output = row.outputVec.find(({ count }) => count > 0);
-  if (ingredients.length === 0 || output === undefined)
-    throw new InvalidOperationError(Operation.Read, String(row.id), "takes no ingredient or makes no result");
+  if (output === undefined) throw new InvalidOperationError(Operation.Read, String(row.id), "makes no result");
   return {
     costTime: row.costTime,
     id: row.id,

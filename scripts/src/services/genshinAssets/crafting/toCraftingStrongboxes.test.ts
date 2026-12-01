@@ -35,7 +35,7 @@ describe(toCraftingStrongboxes, () => {
     appendPropDepotId: 0,
     appendPropNum: 0,
     baseConvExp: 0,
-    equipType: "EQUIP_BRACER",
+    equipType: "",
     id,
     mainPropDepotId: 0,
     maxLevel: 20,
