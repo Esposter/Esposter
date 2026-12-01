@@ -69,9 +69,9 @@ describe(cloneContentAssets, () => {
         usersInAuth: { findFirst: () => Promise.resolve(undefined) },
       },
     }) as unknown as Database;
-  // The rows the readability answer reads, in a real database, so the counts below are the queries production runs
   const cloneAsOwner = <TContent>(content: TContent) =>
     cloneContentAssets(createOwnerLookupStub(), userId, content, sourceResourceId, destinationResourceId);
+  // The rows the readability answer reads, in a real database, so the counts below are the queries production runs
   const createSeededDatabase = async ({ isPublished, ownerId }: { isPublished: boolean; ownerId: string }) => {
     const { db } = await createOwnerDatabase(ownerId);
     await db
