@@ -27,7 +27,7 @@ flowchart TD
 
 Which files are hosted rather than bundled or served from `public/` is decided by the placement rule on the [static assets](../static-assets/design.md) page. This page covers what a hosted file is once it is one.
 
-A product is either a records product or a files product, and both are listed by `getHostedAssetProducts`. A records product's objects are JSON records that its own commands publish, each dataset under its own scope: [hosted game data](../../genshin/hosted-game-data/design.md) is the first. A files product's objects are the files of one repository folder under one scope: the [dungeons hosted assets](../../dungeons/hosted-assets/design.md) page is the first. A product is typed as `HostedAssetProduct`, which names its bucket, its committed lock and its scopes.
+A product is either a records product or a files product, and both are listed by `getHostedAssetProducts`. A records product's objects are JSON records that its own commands publish, each dataset under its own scope: [hosted game data](../../genshin/hosted-game-data/design.md) is the first. A files product's objects are the files of one repository folder under one scope: the [dungeons hosted assets](../../dungeons/hosted-assets/design.md) page is the first, and the image studio's runtime parts are the second, with a folder git ignores and only its lock committed ([image-studio client generation](../../../changes/image-studio-client-generation/design.md)). A product is typed as `HostedAssetProduct`, which names its bucket, its committed lock and its scopes.
 
 ## Objects and names
 

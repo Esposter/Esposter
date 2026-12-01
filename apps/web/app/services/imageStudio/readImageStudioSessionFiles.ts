@@ -1,11 +1,13 @@
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
 import type { HostedAssetLock } from "hosted-assets";
 
+import { ORT_WASM_PART_KEYS } from "#src/services/imageStudio/constants";
 import { toImageStudioFile } from "#src/services/imageStudio/toImageStudioFile";
 import { toImageStudioGraph } from "#src/services/imageStudio/toImageStudioGraph";
 
 const TOKENIZER_KEY = "tokenizer.json";
-// The files the three sessions and the tokenizer are created from, or nothing while the lock does not name them all
+// The files the three sessions, the tokenizer and the runtime's wasm are created from, or nothing while the lock does
+// Not name them all
 export const readImageStudioSessionFiles = (
   origin: string,
   lock: HostedAssetLock,
@@ -14,8 +16,15 @@ export const readImageStudioSessionFiles = (
   const denoiser = toImageStudioGraph(origin, lock, "denoiser");
   const textEncoder = toImageStudioGraph(origin, lock, "textEncoder");
   const tokenizer = toImageStudioFile(origin, lock, TOKENIZER_KEY);
-  if (decoder === undefined || denoiser === undefined || textEncoder === undefined || tokenizer === undefined)
+  const wasmParts = ORT_WASM_PART_KEYS.flatMap((key) => toImageStudioFile(origin, lock, key) ?? []);
+  if (
+    decoder === undefined ||
+    denoiser === undefined ||
+    textEncoder === undefined ||
+    tokenizer === undefined ||
+    wasmParts.length !== ORT_WASM_PART_KEYS.length
+  )
     return undefined;
 
-  return { decoder, denoiser, textEncoder, tokenizer };
+  return { decoder, denoiser, textEncoder, tokenizer, wasmParts };
 };

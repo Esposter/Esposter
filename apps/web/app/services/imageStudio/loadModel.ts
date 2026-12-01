@@ -2,6 +2,7 @@ import type { ImageStudioLoadedModel } from "#src/models/imageStudio/ImageStudio
 import type { ImageStudioSession } from "#src/models/imageStudio/ImageStudioSession";
 import type { ImageStudioSessionFiles } from "#src/models/imageStudio/ImageStudioSessionFiles";
 
+import { configureOrtRuntime } from "#src/services/imageStudio/configureOrtRuntime";
 import { createPromptTokenizer } from "#src/services/imageStudio/createPromptTokenizer";
 import { createSession } from "#src/services/imageStudio/createSession";
 import { readHeldBlob } from "#src/services/imageStudio/readHeldBlob";
@@ -12,6 +13,7 @@ export const loadModel = async (files: ImageStudioSessionFiles): Promise<ImageSt
   // The sessions made so far are kept, so a load that fails part way releases them rather than leaving them on the GPU
   const openedSessions: ImageStudioSession[] = [];
   return getResultAsync(async () => {
+    await configureOrtRuntime(files.wasmParts);
     const decoder = await createSession(files.decoder);
     openedSessions.push(decoder);
     const denoiser = await createSession(files.denoiser);

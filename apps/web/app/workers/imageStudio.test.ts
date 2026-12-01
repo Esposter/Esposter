@@ -19,7 +19,7 @@ vi.mock(import("#src/services/imageStudio/createPromptTokenizer"), () => ({ crea
 const holdFiles = async () => {
   const cache = createMockCache();
   await Promise.all(
-    ["decoder", "denoiser", "textEncoder", "tokenizer"].map((name) =>
+    ["decoder", "denoiser", "textEncoder", "tokenizer", "wasmPart0", "wasmPart1"].map((name) =>
       cache.put(`https://a/${name}`, new Response(name)),
     ),
   );
@@ -50,6 +50,10 @@ describe("imageStudio", () => {
     denoiser: { externalData: [], graph: { path: "denoiser.onnx", url: "https://a/denoiser" } },
     textEncoder: { externalData: [], graph: { path: "textEncoder.onnx", url: "https://a/textEncoder" } },
     tokenizer: { path: "tokenizer.json", url: "https://a/tokenizer" },
+    wasmParts: [
+      { path: "ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm", url: "https://a/wasmPart0" },
+      { path: "ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm", url: "https://a/wasmPart1" },
+    ],
   };
   const generateRequest = (id: number) => ({
     height: SIZE,

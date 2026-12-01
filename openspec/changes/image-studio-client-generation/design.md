@@ -74,6 +74,16 @@ After each step it reports progress and reads the cancel flag, so a cancellation
 
 An image is saved as a PNG whose `iTXt` chunks carry the prompt, the seed, the size, the steps, the model and each LoRA's file name and strength.
 
+### The runtime's wasm
+
+ONNX Runtime Web's WebGPU build would emit its asyncify wasm into the bundle, which is 27.42 MiB: over the 25 MiB Cloudflare refuses for a static asset, and over the 16 MiB a hosted object may be. So the wasm is hosted, and the bundle does not emit it.
+
+- **The bundle emits the glue only.** The Vite config resolves `onnxruntime-web` through its `onnxruntime-web-use-extern-wasm` export condition, whose build names no wasm. The glue module, `ort-wasm-simd-threaded.asyncify.mjs`, is the one file the bundle emits, and the worker takes its url from `?url`.
+- **Two hosted parts.** The installed 1.31.1 wasm is cut at its midpoint into `ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm` and `part1`, each 13.71 MiB. Their concatenation is the installed file, byte for byte. The product is `image-studio` in `scripts`, a files product under the `image-studio` scope, and its folder is gitignored, so only its lock is committed. `hosted-assets publish image-studio` stores both parts in both environments, and `hosted-assets pull image-studio` restores them on another machine. A new ONNX Runtime version is cut again, and its parts carry the new version in their names.
+- **The parts are the page's files.** They are lock objects, so the preload set holds them with the model: the confirmation's size counts them, and the progress and the cache cover them. `readImageStudioSessionFiles` finds each file by the key under the scope, which is how every files product's lock names its files.
+- **The worker joins them before the first session.** `configureOrtRuntime` reads both parts from the hosted cache, joins them in order into `env.wasm.wasmBinary`, and sets `env.wasm.wasmPaths` to `{ mjs }` with the glue url. Nothing downloads there: a part the cache lacks fails the load.
+- **The policy admits both reads.** The glue is same-origin, which the `'self'` source of `script-src-elem` admits. The parts are fetched from the hosted origin, which `connect-src` lists for the preload.
+
 ### LoRAs
 
 The converter exports the denoiser with an empty low-rank slot beside each linear layer a LoRA can target, at a fixed rank of 48, the rank anima-webgpu settled on for its slots. Each slot's down and up matrices, and one scale, are inputs to the graph. The base weights never change, so a LoRA costs no re-export and no re-quantizing.
@@ -138,6 +148,11 @@ The converter found these facts, which differ from the plan above:
 | `AGENTS.md`                                                        | the package table gains the `image-diffusion` row                 |
 | `packages/hosted-assets/src/composables/useHostedAssetsPreload.ts` | the preload takes an abort signal, so a download can be cancelled |
 | `scripts/package.json`                                             | the conversion command's script                                   |
+| `apps/web/configuration/vite.ts`                                   | resolves `onnxruntime-web` through its extern-wasm condition      |
+| `apps/web/app/services/imageStudio/configureOrtRuntime.ts`         | sets the runtime's wasm and glue before the first session         |
+| `apps/web/app/services/imageStudio/readOrtWasmBinary.ts`           | joins the cached parts into the wasm                              |
+| `scripts/src/services/imageStudio/constants.ts`                    | the `image-studio` files product, its lock and its folder         |
+| `apps/web/shared/generated/hostedAssets/imageStudioLock.json`      | the committed lock of the hosted runtime parts                    |
 
 The package, the page and the command are new files:
 

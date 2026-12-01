@@ -18,10 +18,37 @@ const { fileBytes, imageStudioLock, load } = vi.hoisted(() => {
     imageStudioLock: {
       indexes: {},
       objects: {
-        "decoder.onnx": { bytes: size, extension: ".onnx", scope: "image-studio", sha256: "1".repeat(64) },
-        "denoiser.onnx": { bytes: size, extension: ".onnx", scope: "image-studio", sha256: "2".repeat(64) },
-        "textEncoder.onnx": { bytes: size, extension: ".onnx", scope: "image-studio", sha256: "3".repeat(64) },
-        "tokenizer.json": { bytes: size, extension: ".json", scope: "image-studio", sha256: "4".repeat(64) },
+        "image-studio/decoder.onnx": { bytes: size, extension: ".onnx", scope: "image-studio", sha256: "1".repeat(64) },
+        "image-studio/denoiser.onnx": {
+          bytes: size,
+          extension: ".onnx",
+          scope: "image-studio",
+          sha256: "2".repeat(64),
+        },
+        "image-studio/textEncoder.onnx": {
+          bytes: size,
+          extension: ".onnx",
+          scope: "image-studio",
+          sha256: "3".repeat(64),
+        },
+        "image-studio/tokenizer.json": {
+          bytes: size,
+          extension: ".json",
+          scope: "image-studio",
+          sha256: "4".repeat(64),
+        },
+        "image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm": {
+          bytes: size,
+          extension: ".wasm",
+          scope: "image-studio",
+          sha256: "5".repeat(64),
+        },
+        "image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm": {
+          bytes: size,
+          extension: ".wasm",
+          scope: "image-studio",
+          sha256: "6".repeat(64),
+        },
       },
     },
     load: vi.fn<(files: ImageStudioSessionFiles) => Promise<void>>(() => Promise.resolve()),
@@ -110,7 +137,8 @@ const addLoraFiles = async (component: VueWrapper, files: File[]) => {
 };
 
 describe("imageStudio", () => {
-  const MODEL_SIZE = "2.0 MB";
+  // The model's files and the runtime's two wasm parts, which the page downloads with the model
+  const MODEL_SIZE = "3.0 MB";
   const FREE_BYTES = 1_000_000;
   let cache: ReturnType<typeof createMockCache>;
   let fetchSpy: FetchSpy;
@@ -170,9 +198,14 @@ describe("imageStudio", () => {
     // Every file is held, so the page loads the model without downloading it, and the load rejects
     load.mockRejectedValueOnce(new Error(" "));
     await Promise.all(
-      [urlOf("decoder.onnx"), urlOf("denoiser.onnx"), urlOf("textEncoder.onnx"), urlOf("tokenizer.json")].map((url) =>
-        cache.put(url, new Response()),
-      ),
+      [
+        urlOf("image-studio/decoder.onnx"),
+        urlOf("image-studio/denoiser.onnx"),
+        urlOf("image-studio/textEncoder.onnx"),
+        urlOf("image-studio/tokenizer.json"),
+        urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
+        urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
+      ].map((url) => cache.put(url, new Response())),
     );
     await mountImageStudio();
 
@@ -215,12 +248,12 @@ describe("imageStudio", () => {
   test("a download shows its progress", async () => {
     expect.hasAssertions();
 
-    // Two of the four files arrive, so half the model is held
-    fetchSpy = stubFetch([urlOf("decoder.onnx"), urlOf("denoiser.onnx")]);
+    // Two of the six files arrive, so a third of the model is held
+    fetchSpy = stubFetch([urlOf("image-studio/decoder.onnx"), urlOf("image-studio/denoiser.onnx")]);
     const component = await mountImageStudio();
     await startDownload(component);
 
-    expect(component.text()).toContain("50%");
+    expect(component.text()).toContain("33%");
     expect(component.text()).toContain("Image model");
 
     // Cancelled once its progress is seen, so the two files it still waits on are not left in flight for later tests
@@ -235,7 +268,7 @@ describe("imageStudio", () => {
     await findButton(component, "Cancel download").trigger("click");
 
     // Every file was requested once and none again, since a cancelled file is not retried
-    expect(fetchSpy).toHaveBeenCalledTimes(4);
+    expect(fetchSpy).toHaveBeenCalledTimes(6);
     expect(fetchSpy.mock.calls.every(([, init]) => init?.signal?.aborted)).toBe(true);
   });
 
@@ -243,16 +276,27 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     fetchSpy = stubFetch([
-      urlOf("decoder.onnx"),
-      urlOf("denoiser.onnx"),
-      urlOf("textEncoder.onnx"),
-      urlOf("tokenizer.json"),
+      urlOf("image-studio/decoder.onnx"),
+      urlOf("image-studio/denoiser.onnx"),
+      urlOf("image-studio/textEncoder.onnx"),
+      urlOf("image-studio/tokenizer.json"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
     ]);
-    await Promise.all([urlOf("decoder.onnx"), urlOf("denoiser.onnx")].map((url) => cache.put(url, new Response())));
+    await Promise.all(
+      [urlOf("image-studio/decoder.onnx"), urlOf("image-studio/denoiser.onnx")].map((url) =>
+        cache.put(url, new Response()),
+      ),
+    );
     const component = await mountImageStudio();
     await startDownload(component);
 
-    expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([urlOf("textEncoder.onnx"), urlOf("tokenizer.json")]);
+    expect(fetchSpy.mock.calls.map(([url]) => url)).toStrictEqual([
+      urlOf("image-studio/textEncoder.onnx"),
+      urlOf("image-studio/tokenizer.json"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part0.wasm"),
+      urlOf("image-studio/ort-wasm-simd-threaded.asyncify.1.31.1.part1.wasm"),
+    ]);
   });
 
   test("adding a LoRA sends no request", async () => {
