@@ -17,6 +17,7 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createGorouKitBehaviour, GOROU_CHARACTER_ID } from "#src/services/kit/characters/gorouKit";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { castKitAction, createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { getElementCriticalDamageBonus } from "#src/services/kit/effects/getElementCriticalDamageBonus";
 import { stepKitField } from "#src/services/kit/effects/stepKitField";
@@ -24,22 +25,19 @@ import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const GOROU_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, GOROU_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createGorouCombatant = (characterId = GOROU_CHARACTER_ID): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId,
-  constellationCount: 0,
-  element: Element.Geo,
-  elementalResonances: [],
-  kit: GOROU_KIT,
-  level: 90,
-  weaponType: WeaponType.Bow,
-});
+const createGorouCombatant = (characterId = GOROU_CHARACTER_ID): Combatant =>
+  createKitCombatant(characterId, GOROU_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    element: Element.Geo,
+    level: 90,
+    weaponType: WeaponType.Bow,
+  });
 
 const checkIsField = (effect: KitEffect): effect is KitField => effect.kind === "field";
 
@@ -90,6 +88,11 @@ describe(createGorouKitBehaviour, () => {
 
   const OTHER_CHARACTER_ID = 10_000_052;
   const THIRD_CHARACTER_ID = 10_000_029;
+  // The two Geo members a team of Gorou runs with, built fresh for each team so no test shares one's state
+  const createGeoPair = (): Combatant[] => [
+    createGorouCombatant(OTHER_CHARACTER_ID),
+    createGorouCombatant(THIRD_CHARACTER_ID),
+  ];
 
   // A Geo hit from the striker on an enemy standing at the point
   const createHit = (striker: Combatant, point: GroundPoint, element: Element = Element.Geo): KitEvent => ({
@@ -202,9 +205,9 @@ describe(createGorouKitBehaviour, () => {
     );
 
     expect(crystalCollapse?.isFollowing).toBe(true);
-    expect(crystalCollapse?.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60))).toStrictEqual([
-      122, 212, 302, 392, 482,
-    ]);
+    expect(
+      crystalCollapse?.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * KIT_FRAMES_PER_SECOND)),
+    ).toStrictEqual([122, 212, 302, 392, 482]);
   });
 
   test("the Ascension 1 passive, Heedless of the Wind and Weather, takes effect at its ascension phase", () => {
@@ -247,10 +250,7 @@ describe(createGorouKitBehaviour, () => {
   test("constellation 6 gives every party member 40% CRIT DMG on Geo for 12 seconds after the skill, with three Geo characters on the team", () => {
     expect.hasAssertions();
 
-    const { context, party } = createTeam(6, [
-      createGorouCombatant(OTHER_CHARACTER_ID),
-      createGorouCombatant(THIRD_CHARACTER_ID),
-    ]);
+    const { context, party } = createTeam(6, createGeoPair());
     GOROU_KIT.elementalSkill.onStart?.(context);
     const memberIds = [...party.characterIdMemberMap.keys()];
     const readGeoCriticalDamage = (): number[] =>
@@ -282,10 +282,7 @@ describe(createGorouKitBehaviour, () => {
   test("constellation 6's CRIT DMG from the burst refreshes the skill's rather than stacking on it", () => {
     expect.hasAssertions();
 
-    const { context, kitEffectState } = createTeam(6, [
-      createGorouCombatant(OTHER_CHARACTER_ID),
-      createGorouCombatant(THIRD_CHARACTER_ID),
-    ]);
+    const { context, kitEffectState } = createTeam(6, createGeoPair());
     GOROU_KIT.elementalSkill.onStart?.(context);
     GOROU_KIT.elementalBurst.onStart?.(context);
 
@@ -295,10 +292,7 @@ describe(createGorouKitBehaviour, () => {
   test("constellation 6's CRIT DMG is not given below Constellation 6", () => {
     expect.hasAssertions();
 
-    const { context, kitEffectState } = createTeam(5, [
-      createGorouCombatant(OTHER_CHARACTER_ID),
-      createGorouCombatant(THIRD_CHARACTER_ID),
-    ]);
+    const { context, kitEffectState } = createTeam(5, createGeoPair());
     GOROU_KIT.elementalSkill.onStart?.(context);
 
     expect(getElementCriticalDamageBonus(kitEffectState.effects, GOROU_CHARACTER_ID, Element.Geo)).toBe(0);

@@ -14,12 +14,12 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createFurinaKitBehaviour, FURINA_CHARACTER_ID } from "#src/services/kit/characters/furinaKit";
-import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
+import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
-import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
+import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
@@ -32,11 +32,6 @@ const createEnemyAt = (x: number): Enemy => ({
 
 const getFieldIds = ({ effects }: KitEffectState): (string | undefined)[] =>
   effects.flatMap((effect) => (effect.kind === "field" ? [effect.id] : []));
-
-// Runs the team's effects a frame at a time
-const stepFrames = (frames: number, context: KitContext): void => {
-  for (let frame = 0; frame < frames; frame++) stepKitEffects(1 / 60, context);
-};
 
 describe(createFurinaKitBehaviour, () => {
   const createFurinaCombatant = (combatant: Partial<Combatant> = {}): Combatant => ({
@@ -55,17 +50,29 @@ describe(createFurinaKitBehaviour, () => {
   const TEAMMATE_CHARACTER_ID = 1;
   const LOW_TEAMMATE_CHARACTER_ID = 2;
 
+  // Furina and a teammate on the field, each in the map under its id, with the party holding the two
+  // Other fields of the context given as overrides
+  const createTeamContext = (furina: Combatant, teammate: Combatant, overrides: Partial<KitContext> = {}) =>
+    createKitTestContext(furina, {
+      characterIdCombatantMap: new Map([
+        [FURINA_CHARACTER_ID, furina],
+        [TEAMMATE_CHARACTER_ID, teammate],
+      ]),
+      party: createParty([FURINA_CHARACTER_ID, TEAMMATE_CHARACTER_ID]),
+      ...overrides,
+    });
+
   test("the charged attack turns her to Pneuma, handing Salon Solitaire's members to the Singer", () => {
     expect.hasAssertions();
 
     const context = createKitTestContext(createFurinaCombatant());
     const { kitEffectState } = context;
     FURINA_KIT.elementalSkill.onStart?.(context);
-    stepFrames(60, context);
+    stepKitSeconds(context, 60 / KIT_FRAMES_PER_SECOND);
     FURINA_KIT.chargedAttack.onStart?.(context);
-    stepFrames(30, context);
+    stepKitSeconds(context, 30 / KIT_FRAMES_PER_SECOND);
     const beforeSwitch = getFieldIds(kitEffectState).filter(Boolean);
-    stepFrames(10, context);
+    stepKitSeconds(context, 10 / KIT_FRAMES_PER_SECOND);
 
     expect(beforeSwitch).toStrictEqual(["furina-salon-member-0", "furina-salon-member-1", "furina-salon-member-2"]);
     expect(getFieldIds(kitEffectState).filter(Boolean)).toStrictEqual(["furina-singer"]);
@@ -91,7 +98,7 @@ describe(createFurinaKitBehaviour, () => {
     const { kitEffectState } = context;
     FURINA_KIT.elementalSkill.onStart?.(context);
     // Mademoiselle Crabaletta attacks first, 18 frames for the bubble and 71.6 for its first tick
-    stepFrames(90, context);
+    stepKitSeconds(context, 90 / KIT_FRAMES_PER_SECOND);
     const attack = kitEffectState.effects.find(
       (effect) => effect.kind === "summon" && effect.id === "furina-salon-attack",
     );
@@ -110,7 +117,7 @@ describe(createFurinaKitBehaviour, () => {
 
     const context = createKitTestContext(createFurinaCombatant(), { enemyMap: new Map([["", createEnemyAt(100)]]) });
     FURINA_KIT.elementalSkill.onStart?.(context);
-    stepFrames(300, context);
+    stepKitSeconds(context, 300 / KIT_FRAMES_PER_SECOND);
 
     expect(context.party.healthChanges).toStrictEqual([]);
   });
@@ -120,13 +127,7 @@ describe(createFurinaKitBehaviour, () => {
 
     const furina = createFurinaCombatant();
     const teammate = createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID });
-    const context = createKitTestContext(furina, {
-      characterIdCombatantMap: new Map([
-        [FURINA_CHARACTER_ID, furina],
-        [TEAMMATE_CHARACTER_ID, teammate],
-      ]),
-      party: createParty([FURINA_CHARACTER_ID, TEAMMATE_CHARACTER_ID]),
-    });
+    const context = createTeamContext(furina, teammate);
     const { kitEffectState } = context;
     const drain: KitHealthChangedEvent = {
       bondOfLifeShare: 0,
@@ -140,14 +141,14 @@ describe(createFurinaKitBehaviour, () => {
     const readFanfare = (): number | undefined =>
       findKitStatus(kitEffectState.effects, FURINA_CHARACTER_ID, "furina-fanfare")?.stacks;
     FURINA_KIT.elementalBurst.onStart?.(context);
-    stepFrames(100, context);
+    stepKitSeconds(context, 100 / KIT_FRAMES_PER_SECOND);
     FURINA_KIT.onKitEvent?.(drain, context, furina);
-    stepFrames(10, context);
+    stepKitSeconds(context, 10 / KIT_FRAMES_PER_SECOND);
     const afterFirst = readFanfare();
     FURINA_KIT.onKitEvent?.(drain, context, furina);
-    stepFrames(20, context);
+    stepKitSeconds(context, 20 / KIT_FRAMES_PER_SECOND);
     const withinDebounce = readFanfare();
-    stepFrames(10, context);
+    stepKitSeconds(context, 10 / KIT_FRAMES_PER_SECOND);
     const teammateHydroBonus = kitEffectState.effects.find(
       (effect) =>
         effect.kind === "buff" &&
@@ -168,13 +169,7 @@ describe(createFurinaKitBehaviour, () => {
     const teammate = createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID });
     const party = createParty([FURINA_CHARACTER_ID, TEAMMATE_CHARACTER_ID]);
     getPartyMember(party, TEAMMATE_CHARACTER_ID).healthShare = 0.5;
-    const context = createKitTestContext(furina, {
-      characterIdCombatantMap: new Map([
-        [FURINA_CHARACTER_ID, furina],
-        [TEAMMATE_CHARACTER_ID, teammate],
-      ]),
-      party,
-    });
+    const context = createTeamContext(furina, teammate, { party });
     const overheal: KitHealthChangedEvent = {
       bondOfLifeShare: 0,
       characterId: FURINA_CHARACTER_ID,
@@ -186,10 +181,10 @@ describe(createFurinaKitBehaviour, () => {
       sourceCharacterId: TEAMMATE_CHARACTER_ID,
     };
     FURINA_KIT.onKitEvent?.(overheal, context, furina);
-    stepFrames(60, context);
+    stepKitSeconds(context, 60 / KIT_FRAMES_PER_SECOND);
     // A second overheal a second in keeps the regeneration's ticks at two and four seconds, and none at six
     FURINA_KIT.onKitEvent?.(overheal, context, furina);
-    stepFrames(360, context);
+    stepKitSeconds(context, 360 / KIT_FRAMES_PER_SECOND);
 
     expect(getPartyMember(party, TEAMMATE_CHARACTER_ID).healthShare).toBeCloseTo(0.54);
   });
@@ -201,13 +196,7 @@ describe(createFurinaKitBehaviour, () => {
     const teammate = createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID });
     const party = createParty([FURINA_CHARACTER_ID, TEAMMATE_CHARACTER_ID]);
     getPartyMember(party, TEAMMATE_CHARACTER_ID).healthShare = 0.5;
-    const context = createKitTestContext(furina, {
-      characterIdCombatantMap: new Map([
-        [FURINA_CHARACTER_ID, furina],
-        [TEAMMATE_CHARACTER_ID, teammate],
-      ]),
-      party,
-    });
+    const context = createTeamContext(furina, teammate, { party });
     FURINA_KIT.onKitEvent?.(
       {
         bondOfLifeShare: 0,
@@ -222,7 +211,7 @@ describe(createFurinaKitBehaviour, () => {
       context,
       furina,
     );
-    stepFrames(360, context);
+    stepKitSeconds(context, 360 / KIT_FRAMES_PER_SECOND);
 
     expect(getPartyMember(party, TEAMMATE_CHARACTER_ID).healthShare).toBe(0.5);
   });
@@ -243,7 +232,7 @@ describe(createFurinaKitBehaviour, () => {
     strike();
     const inOusia = countArkheHits();
     FURINA_KIT.chargedAttack.onStart?.(context);
-    stepFrames(40, context);
+    stepKitSeconds(context, 40 / KIT_FRAMES_PER_SECOND);
     strike();
 
     expect([inOusia, countArkheHits()]).toStrictEqual([1, 1]);
@@ -254,16 +243,11 @@ describe(createFurinaKitBehaviour, () => {
   // Reach
   const getSalonAttackDamageBonus = (ascension: number): number[] => {
     const furina = createFurinaCombatant({ ascension });
-    const context = createKitTestContext(furina, {
-      characterIdCombatantMap: new Map([
-        [FURINA_CHARACTER_ID, furina],
-        [TEAMMATE_CHARACTER_ID, createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID })],
-      ]),
+    const context = createTeamContext(furina, createFurinaCombatant({ characterId: TEAMMATE_CHARACTER_ID }), {
       enemyMap: new Map([["", createEnemyAt(3)]]),
-      party: createParty([FURINA_CHARACTER_ID, TEAMMATE_CHARACTER_ID]),
     });
     FURINA_KIT.elementalSkill.onStart?.(context);
-    stepFrames(90, context);
+    stepKitSeconds(context, 90 / KIT_FRAMES_PER_SECOND);
     const attack = context.kitEffectState.effects.find(
       (effect) => effect.kind === "summon" && effect.id === "furina-salon-attack",
     );
@@ -275,9 +259,9 @@ describe(createFurinaKitBehaviour, () => {
   const getSingerInterval = (ascension: number): number => {
     const context = createKitTestContext(createFurinaCombatant({ ascension }));
     FURINA_KIT.elementalSkill.onStart?.(context);
-    stepFrames(60, context);
+    stepKitSeconds(context, 60 / KIT_FRAMES_PER_SECOND);
     FURINA_KIT.chargedAttack.onStart?.(context);
-    stepFrames(40, context);
+    stepKitSeconds(context, 40 / KIT_FRAMES_PER_SECOND);
     const singer = context.kitEffectState.effects.find(
       (effect) => effect.kind === "field" && effect.id === "furina-singer",
     );

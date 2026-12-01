@@ -13,25 +13,23 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createHeizouKitBehaviour, HEIZOU_CHARACTER_ID } from "#src/services/kit/characters/heizouKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { createParty } from "#src/services/party/createParty";
+import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 const HEIZOU_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, HEIZOU_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
-const createHeizouCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 100 }]),
-  characterId: HEIZOU_CHARACTER_ID,
-  constellationCount: 0,
-  element: Element.Anemo,
-  elementalResonances: [],
-  kit: HEIZOU_KIT,
-  level: 90,
-  weaponType: WeaponType.Catalyst,
-});
+const createHeizouCombatant = (): Combatant =>
+  createKitCombatant(HEIZOU_CHARACTER_ID, HEIZOU_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseAttack, value: 100 }]),
+    element: Element.Anemo,
+    level: 90,
+    weaponType: WeaponType.Catalyst,
+  });
 // A fresh enemy each call, so a test that changes one never shares it with another
 const createHeizouEnemy = () => createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
 
@@ -123,9 +121,9 @@ describe(createHeizouKitBehaviour, () => {
           : [],
       ),
     ).toStrictEqual([
-      [Element.Hydro, 40 / 60, 0.21456],
-      [Element.Pyro, 40 / 60, 0.21456],
-      [Element.Cryo, 40 / 60, 0.21456],
+      [Element.Hydro, 40 / KIT_FRAMES_PER_SECOND, 0.21456],
+      [Element.Pyro, 40 / KIT_FRAMES_PER_SECOND, 0.21456],
+      [Element.Cryo, 40 / KIT_FRAMES_PER_SECOND, 0.21456],
     ]);
   });
 

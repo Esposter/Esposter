@@ -8,22 +8,20 @@ import { WeaponType } from "#src/models/weapon/WeaponType";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { createFreminetKitBehaviour, FREMINET_CHARACTER_ID } from "#src/services/kit/characters/freminetKit";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
+import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
 import { describe, expect, test } from "vitest";
 
 const FREMINET_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, FREMINET_CHARACTER_ID);
 
-const createFreminetCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: FREMINET_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: FREMINET_KIT,
-  level: 90,
-  weaponType: WeaponType.Claymore,
-});
+const createFreminetCombatant = (): Combatant =>
+  createKitCombatant(FREMINET_CHARACTER_ID, FREMINET_KIT, {
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    level: 90,
+    weaponType: WeaponType.Claymore,
+  });
 
 // The strikes that land over the given frames of the world's fixed step, each frame's list read as the step leaves it
 const landedStrikes = (context: KitContext, frames: number) => {
@@ -72,9 +70,13 @@ describe(createFreminetKitBehaviour, () => {
   test("pressurized floe's upward thrust deals cryo at 29 frames, and shadowhunter's ambush at 44 frames", () => {
     expect.hasAssertions();
     expect({
-      burstHitmarkFrames: Math.round((FREMINET_KIT.elementalBurst.hits[0]?.hitmarkSeconds ?? 0) * 60),
+      burstHitmarkFrames: Math.round(
+        (FREMINET_KIT.elementalBurst.hits[0]?.hitmarkSeconds ?? 0) * KIT_FRAMES_PER_SECOND,
+      ),
       skillElement: FREMINET_KIT.elementalSkill.hits[0]?.element,
-      skillHitmarkFrames: Math.round((FREMINET_KIT.elementalSkill.hits[0]?.hitmarkSeconds ?? 0) * 60),
+      skillHitmarkFrames: Math.round(
+        (FREMINET_KIT.elementalSkill.hits[0]?.hitmarkSeconds ?? 0) * KIT_FRAMES_PER_SECOND,
+      ),
     }).toStrictEqual({ burstHitmarkFrames: 44, skillElement: Element.Cryo, skillHitmarkFrames: 29 });
   });
 

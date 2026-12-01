@@ -16,27 +16,27 @@ import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { createGanyuKitBehaviour, GANYU_CHARACTER_ID } from "#src/services/kit/characters/ganyuKit";
 import { CHARGED_ATTACK_HOLD_SECONDS } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitState } from "#src/services/kit/createKitState";
 import { castKitAction, createKitTestContext, stepKitSeconds } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { startNextKitAction } from "#src/services/kit/startNextKitAction";
 import { createPartyMember } from "#src/services/party/createPartyMember";
+import { KIT_FRAMES_PER_SECOND } from "#src/services/shared/constants";
 import { takeOne } from "@esposter/shared";
 import { createStamina, LocomotionState, STAMINA_MAX } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const GANYU_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, GANYU_CHARACTER_ID);
-const createGanyuCombatant = (ascension = 0, constellationCount = 0): Combatant => ({
-  ascension,
-  attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
-  characterId: GANYU_CHARACTER_ID,
-  constellationCount,
-  elementalResonances: [],
-  kit: GANYU_KIT,
-  level: 90,
-  weaponType: WeaponType.Bow,
-});
+const createGanyuCombatant = (ascension = 0, constellationCount = 0): Combatant =>
+  createKitCombatant(GANYU_CHARACTER_ID, GANYU_KIT, {
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.BaseHealth, value: 10_000 }]),
+    constellationCount,
+    level: 90,
+    weaponType: WeaponType.Bow,
+  });
 
 // The buffs a field's tick gives the active character, from the field its caster of the given ascension cast
 const getTickBuffs = (ascension: number): KitEffect[] => {
@@ -100,10 +100,10 @@ describe(createGanyuKitBehaviour, () => {
 
   test("the fully charged Frostflake Arrow lands at 113 frames and its Bloom 18 frames after the arrow's travel", () => {
     expect.hasAssertions();
-    expect(GANYU_KIT.chargedAttack.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * 60))).toStrictEqual([
-      113, 131,
-    ]);
-    expect(Math.round(GANYU_KIT.chargedAttack.seconds * 60)).toBe(113);
+    expect(
+      GANYU_KIT.chargedAttack.hits.map(({ hitmarkSeconds }) => Math.round(hitmarkSeconds * KIT_FRAMES_PER_SECOND)),
+    ).toStrictEqual([113, 131]);
+    expect(Math.round(GANYU_KIT.chargedAttack.seconds * KIT_FRAMES_PER_SECOND)).toBe(113);
   });
 
   test("the Ascension 1 passive, Undivided Heart, takes effect at its ascension phase", () => {
@@ -154,7 +154,7 @@ describe(createGanyuKitBehaviour, () => {
       (effect): effect is KitTaunt => effect.kind === "taunt",
     );
 
-    expect(taunt?.secondsRemaining).toBeCloseTo(373 / 60);
+    expect(taunt?.secondsRemaining).toBeCloseTo(373 / KIT_FRAMES_PER_SECOND);
     expect(taunt?.explosion?.hitmarkSeconds).toBe(0);
   });
 
@@ -170,12 +170,12 @@ describe(createGanyuKitBehaviour, () => {
       0,
     );
 
-    expect(field?.tickIntervalSeconds).toBeCloseTo(18 / 60);
+    expect(field?.tickIntervalSeconds).toBeCloseTo(18 / KIT_FRAMES_PER_SECOND);
     expect(field?.radius).toBe(10);
 
     const tickSummon = kitEffectState.effects.find((effect): effect is KitSummon => effect.kind === "summon");
 
-    expect(tickSummon?.hits[0]?.hitmarkSeconds).toBeCloseTo(8 / 60);
+    expect(tickSummon?.hits[0]?.hitmarkSeconds).toBeCloseTo(8 / KIT_FRAMES_PER_SECOND);
   });
 
   test("the Ascension 4 passive, Harmony between Heaven and Earth, takes effect at its ascension phase", () => {
@@ -221,7 +221,7 @@ describe(createGanyuKitBehaviour, () => {
     const { action, kitState } = startChargedShot(context);
 
     expect(action).toBe(GANYU_KIT.chargedAttack);
-    expect(Math.round(kitState.actionSeconds * 60)).toBe(83);
+    expect(Math.round(kitState.actionSeconds * KIT_FRAMES_PER_SECOND)).toBe(83);
   });
 
   test("a charge skip is spent by the shot it starts, so the shot after it is charged in full", () => {
@@ -259,7 +259,7 @@ describe(createGanyuKitBehaviour, () => {
     expect(kitState.actionSeconds).toBe(0);
   });
 
-  test("an active constellation's switch changes its character's kit", () => {
+  test("constellation 2 adds one skill charge", () => {
     expect.hasAssertions();
 
     expect(GANYU_KIT.getSkillChargeBonus?.(createGanyuCombatant(0, 2))).toBe(1);
