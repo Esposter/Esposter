@@ -60,7 +60,7 @@ Environment and running:
 - **A snapshot is inline, or a file of what the code ships** — a renderer's markup, a parser's record, a parity table — kept beside what it holds as `<name>.snapshot.<extension>`, never in a `__snapshots__` folder (`toMatchSnapshot` and `toThrowErrorMatchingSnapshot` are banned by `vitest/no-restricted-matchers`). A rendered component nobody reads a property of earns no snapshot (`references/what-earns-a-test.md`). The suffix is what the formatter and the JSON lint skip, so the file stays as its test wrote it.
 - **`describe(functionRef, …)`**, flat — a string only when no reference exists, naming the file's export; `describe.each` over a matrix is not a group (`references/suite-titles.md`).
 - **Nothing but imports, pure helpers and hoisted mocks lives at module scope** — every constant is a `const` inside the `describe` (`references/module-scope.md`).
-- **`test.each` for a table of cases, never a loop around `test`** (`vitest/prefer-each`), titled with `%s` (`references/case-tables.md`).
+- **`test.each` for a table of cases, never a loop around `test`** (`vitest/prefer-each`), titled with `%s` (`references/case-tables.md`). A test whose title an openspec scenario quotes stays a literal `test("…")` with that title, outside any table, since the ticked-tasks check reads only literal titles (`scripts/src/workspace/docs/openspecTickedTasks.test.ts`).
 - **`expect.hasAssertions()`** — top of every test body.
 - **Assertions after all assignments** — `expect` calls follow that phase's operations and locals, after a blank line.
 - **A `void` return is never assigned or asserted at runtime** — `await fn();` bare, or `resolves.toBeUndefined()` (`references/assertions.md`).
