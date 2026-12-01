@@ -6,11 +6,12 @@ import { getRowsPerStatement } from "@esposter/db";
 import { createMockDb } from "@esposter/db-mock";
 import { MAX_FOLLOWED_THREADS, roomsInMessage, threadFollowsInMessage, usersInAuth } from "@esposter/db-schema";
 import { chunk } from "@esposter/shared";
+import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 
 describe(readThreadFollows, () => {
-  const userId = "8f1c6a2e-4b7d-7e9a-8c31-2d5f7a9b0c11";
-  const roomId = "3a9e0d4c-6b2f-7a7e-9d15-7c8b1e2f3a22";
+  const userId = v7();
+  const roomId = v7();
 
   let db: Database;
   let mockDatabase: MockDatabase;
@@ -21,8 +22,8 @@ describe(readThreadFollows, () => {
   });
 
   beforeEach(async () => {
-    await db.insert(usersInAuth).values({ email: "ann@example.com", emailVerified: false, id: userId, name: "Ann" });
-    await db.insert(roomsInMessage).values({ id: roomId, name: "room", userId });
+    await db.insert(usersInAuth).values({ email: "email", emailVerified: false, id: userId, name: "name" });
+    await db.insert(roomsInMessage).values({ id: roomId, name: "name", userId });
   });
 
   afterEach(async () => {
