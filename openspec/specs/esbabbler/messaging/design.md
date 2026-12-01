@@ -50,7 +50,7 @@ sequenceDiagram
 
 A vote is one call to the room object, which applies it to the stored poll inside its single-threaded write, so two votes on one poll never race and no version check or retry runs.
 
-`applyPollVote` (`apps/realtime/src/services/room/applyPollVote.ts`) reads the stored body, checks that it is a poll with options and votes, and changes only the voter's entry in `votes`. Every other field is written back exactly as it was read, so a vote never rewrites the question or the option labels. The client parses the same body with `pollMessageContentSchema` (`apps/web/shared/models/message/poll/`), the one schema that owns a poll's shape, to render it and to create one.
+`applyPollVote` (`apps/realtime/src/services/room/applyPollVote.ts`) reads the stored body, checks that it is a poll with options and votes, and changes only the voter's entry in `votes`. Every other field is written back exactly as it was read, so a vote never rewrites the question or the option labels. The client parses the same body with `pollMessageContentSchema` (`apps/web/shared/models/message/poll/`), the one schema that owns a poll's shape, to render it and to create one. A poll is created with no votes, since `checkIsPollMessage` refuses a body that carries any, and a vote whose written body would pass `MESSAGE_MAX_LENGTH` is refused, so a stored poll is never longer than a message may be.
 
 ## Message types
 

@@ -17,10 +17,13 @@ import { z } from "zod";
 // So the room would hold a poll its sender did not write.
 // It is read the way the poll's viewer reads it, by jsonDateParse.
 // So a poll the server accepts is one the viewer renders
-const checkIsPollMessage = (message: string | undefined) =>
-  message !== undefined &&
+const checkIsPollMessage = (message: string | undefined) => {
+  if (message === undefined) return false;
   // A body that is not JSON is no poll, which the schema refuses as undefined
-  pollMessageContentSchema.safeParse(getResult((): unknown => jsonDateParse(message)).unwrapOr(undefined)).success;
+  const poll = pollMessageContentSchema.safeParse(getResult((): unknown => jsonDateParse(message)).unwrapOr(undefined));
+  // A poll is created with no votes, since only votePoll writes them
+  return poll.success && Object.keys(poll.data.votes).length === 0;
+};
 
 // A message as its sender composes it: text, attachments the uploads reserved, the message it replies to, and the type
 // A member may post. At least one of text or attachments is required. Text is sanitized on the way in.

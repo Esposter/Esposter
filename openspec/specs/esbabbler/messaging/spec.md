@@ -106,6 +106,22 @@ A vote SHALL leave the poll's question and option labels unchanged.
 - **WHEN** a member votes
 - **THEN** the question and every option label are unchanged
 
+### Requirement: A poll is created with no votes, and a vote never takes it past the message bound
+
+A poll SHALL be stored with no votes, since only a vote writes them, and a vote SHALL be refused where the poll it writes would pass the message length bound.
+
+#### Scenario: a poll sent already holding a vote
+
+- **GIVEN** a member sends a poll whose body names a vote
+- **WHEN** the message is sent
+- **THEN** the poll is refused and no message is stored
+
+#### Scenario: a vote that would pass the message bound
+
+- **GIVEN** a poll within the message bound that one more vote would carry past it
+- **WHEN** a member votes
+- **THEN** the vote is refused and the stored poll is unchanged
+
 ### Requirement: Message history is listed once per message in the requested order
 
 A history page SHALL list each message at most once, in the order the reader asked for.

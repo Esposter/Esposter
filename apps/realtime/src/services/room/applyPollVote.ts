@@ -1,4 +1,4 @@
-import { pollMessageContentSchema } from "@esposter/db-schema";
+import { MESSAGE_MAX_LENGTH, pollMessageContentSchema } from "@esposter/db-schema";
 import { checkIsPlainObject, getResult } from "@esposter/shared";
 
 // The poll body with the actor's vote applied, or undefined when the body is not a poll the schema accepts or names no
@@ -19,5 +19,7 @@ export const applyPollVote = (message: string, userId: string, optionId: string 
   const votes = { ...poll.data.votes };
   if (optionId === undefined) delete votes[userId];
   else votes[userId] = optionId;
-  return JSON.stringify({ ...body, votes });
+  const votedMessage = JSON.stringify({ ...body, votes });
+  // The stored body is bounded as a message is, so a vote that would carry the poll past the bound is refused
+  return votedMessage.length <= MESSAGE_MAX_LENGTH ? votedMessage : undefined;
 };
