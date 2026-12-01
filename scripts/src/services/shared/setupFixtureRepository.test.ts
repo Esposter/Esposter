@@ -44,6 +44,9 @@ export const setupFixtureRepository = (): {
     // A signature is part of the commit object, so a machine that signs by default would hash every fixture
     // Commit differently from the shas the snapshots hold
     runGit(["config", "commit.gpgsign", "false"], cwd);
+    // A machine's autocrlf rewrites the line endings of a checked-out file, so a test reading the working tree
+    // Would see that setting rather than what was committed
+    runGit(["config", "core.autocrlf", "false"], cwd);
     runGit(["remote", "add", "origin", `../${ORIGIN_DIRECTORY}`], cwd);
     commitFile(".gitignore", "");
     publish(MAIN_BRANCH, "HEAD");
