@@ -9,7 +9,8 @@ import { ForgeTalentKind } from "#src/models/forging/ForgeTalentKind";
 import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { collectForgeOrder } from "#src/services/forging/collectForgeOrder";
-import { FORGE_ENHANCEMENT_TYPE } from "#src/services/forging/constants";
+import { ADVENTURE_EXP_ITEM_ID, FORGE_ENHANCEMENT_TYPE } from "#src/services/forging/constants";
+import { createEnhancementRecipe } from "#src/services/forging/createEnhancementRecipe.test";
 import {
   WEAPON_START_ASCENSION,
   WEAPON_START_EXPERIENCE,
@@ -24,20 +25,7 @@ describe(collectForgeOrder, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const UNIT_SECONDS = 6;
   const RESULT_ID = 104_012;
-  const EXP_ID = 102;
-  const recipe: ForgeRecipe = {
-    forgePoint: 2000,
-    forgeType: FORGE_ENHANCEMENT_TYPE,
-    id: 11_002,
-    kind: ForgeRecipeKind.Enhancement,
-    materials: [{ count: 3, id: 101_002 }],
-    mora: 10,
-    playerLevel: 2,
-    queueSize: 20,
-    results: [{ count: 1, itemId: RESULT_ID, weight: 1 }],
-    seconds: UNIT_SECONDS,
-    unlockItemIds: [],
-  };
+  const recipe = createEnhancementRecipe();
   const resultDefinition: ItemDefinition = {
     category: ItemCategory.Material,
     id: RESULT_ID,
@@ -117,7 +105,7 @@ describe(collectForgeOrder, () => {
       ...recipe,
       results: [
         { count: 1, itemId: RESULT_ID, weight: 1 },
-        { count: 100, itemId: EXP_ID, weight: 1 },
+        { count: 100, itemId: ADVENTURE_EXP_ITEM_ID, weight: 1 },
       ],
     };
     const result = collectForgeOrder(expRecipe, order(2), {

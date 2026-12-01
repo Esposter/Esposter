@@ -1,6 +1,7 @@
 import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
 
+import { readForgedPointsToday } from "#src/services/forging/readForgedPointsToday";
 import { computeGameDay } from "#src/services/time/computeGameDay";
 
 // Whether `count` units of a recipe would take the game day's forge points past `dailyPointCap` at `now`.
@@ -13,7 +14,6 @@ export const checkIsForgeDailyCapReached = (
   now: Temporal.Instant,
   dailyPointCap: number,
 ): boolean => {
-  const gameDay = computeGameDay(now);
-  const forgedPoints = progress.forgedPointsDay.equals(gameDay) ? progress.forgedPoints : 0;
+  const forgedPoints = readForgedPointsToday(progress, computeGameDay(now));
   return forgedPoints + recipe.forgePoint * count > dailyPointCap;
 };

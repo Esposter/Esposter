@@ -14,6 +14,7 @@ import { checkIsForgeRecipeOpen } from "#src/services/forging/checkIsForgeRecipe
 import { checkIsForgeRecipeRefusedInRealm } from "#src/services/forging/checkIsForgeRecipeRefusedInRealm";
 import { computeForgeQueueCount } from "#src/services/forging/computeForgeQueueCount";
 import { computeForgeTalents } from "#src/services/forging/computeForgeTalents";
+import { readForgedPointsToday } from "#src/services/forging/readForgedPointsToday";
 import { refundForgeOres } from "#src/services/forging/refundForgeOres";
 import { checkIsItemCountsHeld } from "#src/services/inventory/checkIsItemCountsHeld";
 import { takeItemCounts } from "#src/services/inventory/takeItemCounts";
@@ -86,7 +87,7 @@ export const startForge = (
     ),
   );
   const gameDay = computeGameDay(now);
-  const forgedPoints = progress.forgedPointsDay.equals(gameDay) ? progress.forgedPoints : 0;
+  const forgedPoints = readForgedPointsToday(progress, gameDay);
   const takenInventory = { ...inventory, items: takeItemCounts(inventory.items, bagMaterials, count) };
   return {
     inventory: refundForgeOres(takenInventory, recipe, count, talents, definitions, itemRooms),

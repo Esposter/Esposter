@@ -5,6 +5,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { ForgeRecipeKind } from "#src/models/forging/ForgeRecipeKind";
 import { checkIsForgeDailyCapReached } from "#src/services/forging/checkIsForgeDailyCapReached";
 import { FORGE_ENHANCEMENT_TYPE } from "#src/services/forging/constants";
+import { EPOCH_GAME_DAY } from "#src/services/forging/constants.test";
 import { readForgeDailyPointCap } from "#src/services/forging/readForgeDailyPointCap";
 import { describe, expect, test } from "vitest";
 
@@ -12,8 +13,6 @@ const dailyPointCap = await readForgeDailyPointCap(GAME_DATA_LOCAL_BASE_URL);
 
 describe(checkIsForgeDailyCapReached, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
-  // The epoch's eight in the morning in the game's time zone falls on the game day that began at four the same morning
-  const EPOCH_GAME_DAY = EPOCH.toZonedDateTimeISO("Asia/Shanghai").subtract({ hours: 4 }).toPlainDate();
   const recipe: ForgeRecipe = {
     forgePoint: 10_000,
     forgeType: FORGE_ENHANCEMENT_TYPE,

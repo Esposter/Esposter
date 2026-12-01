@@ -7,14 +7,12 @@ import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoom
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
 
-import { ForgeRecipeKind } from "#src/models/forging/ForgeRecipeKind";
 import { ForgeTalentKind } from "#src/models/forging/ForgeTalentKind";
 import { computeForgeOrderDoneCount } from "#src/services/forging/computeForgeOrderDoneCount";
 import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
 import { drawForgeResult } from "#src/services/forging/drawForgeResult";
+import { toResultDefinition } from "#src/services/forging/toResultDefinition";
 import { addInventoryItem } from "#src/services/inventory/addInventoryItem";
-import { toWeaponDefinition } from "#src/services/inventory/toWeaponDefinition";
-import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // The bag, the Adventure EXP and order after every unit of a queue's order done by `now` is taken in.
 // Each done unit yields one result, drawn by weight from its recipe's results.
@@ -89,23 +87,4 @@ export const collectForgeOrder = (
       unitSeconds: order.unitSeconds,
     },
   };
-};
-
-// A weapon is in the bag as the wish grants one: a weapon category entry of one, with no rank of its own.
-// Its tab sorts it by level and quality.
-// A material's definition is read from its item id.
-const toResultDefinition = (
-  recipe: ForgeRecipe,
-  itemId: number,
-  definitions: Map<number, ItemDefinition>,
-  weapons: Map<number, Pick<ItemDefinition, "name"> & WeaponData>,
-): ItemDefinition => {
-  if (recipe.kind === ForgeRecipeKind.Weapon) {
-    const weapon = weapons.get(itemId);
-    if (!weapon) throw new InvalidOperationError(Operation.Read, String(itemId), "has no weapon definition");
-    return toWeaponDefinition(weapon, weapon.name);
-  }
-  const definition = definitions.get(itemId);
-  if (!definition) throw new InvalidOperationError(Operation.Read, String(itemId), "has no definition in the bag");
-  return definition;
 };

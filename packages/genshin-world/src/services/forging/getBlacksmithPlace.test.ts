@@ -12,7 +12,7 @@ describe(getBlacksmithPlace, () => {
     expect.hasAssertions();
 
     const sceneGroups: SceneGroups = {
-      buildings: { [MONDSTADT_BLACKSMITH_POINT_ID]: { name: "Blacksmith", place } },
+      buildings: { [MONDSTADT_BLACKSMITH_POINT_ID]: { name: "", place } },
       groups: {},
     };
 

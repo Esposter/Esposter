@@ -7,7 +7,9 @@ import { ForgeRecipeKind } from "#src/models/forging/ForgeRecipeKind";
 import { Currency } from "#src/models/inventory/Currency";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
-import { FORGE_ENHANCEMENT_TYPE, MAGICAL_CRYSTAL_CHUNK_ITEM_ID } from "#src/services/forging/constants";
+import { MAGICAL_CRYSTAL_CHUNK_ITEM_ID } from "#src/services/forging/constants";
+import { EPOCH_GAME_DAY } from "#src/services/forging/constants.test";
+import { createEnhancementRecipe } from "#src/services/forging/createEnhancementRecipe.test";
 import { readForgeDailyPointCap } from "#src/services/forging/readForgeDailyPointCap";
 import { startForge } from "#src/services/forging/startForge";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
@@ -35,22 +37,9 @@ const createDefinition = (id: number): ItemDefinition => ({
 
 describe(startForge, () => {
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
-  const EPOCH_GAME_DAY = EPOCH.toZonedDateTimeISO("Asia/Shanghai").subtract({ hours: 4 }).toPlainDate();
   const INGREDIENT_ID = 101_002;
   const CLAYMORE_FORGE_TYPE = 5;
-  const recipe: ForgeRecipe = {
-    forgePoint: 2000,
-    forgeType: FORGE_ENHANCEMENT_TYPE,
-    id: 11_002,
-    kind: ForgeRecipeKind.Enhancement,
-    materials: [{ count: 3, id: INGREDIENT_ID }],
-    mora: 10,
-    playerLevel: 2,
-    queueSize: 20,
-    results: [{ count: 1, itemId: 104_012, weight: 1 }],
-    seconds: 6,
-    unlockItemIds: [],
-  };
+  const recipe = createEnhancementRecipe();
   const progress: ForgeProgress = {
     forgedPoints: 0,
     forgedPointsDay: EPOCH_GAME_DAY,
