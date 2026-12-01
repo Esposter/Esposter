@@ -1,3 +1,4 @@
+import type { ImaginariumDifficulty } from "#src/models/imaginarium/ImaginariumDifficulty";
 import type { ImaginariumMember } from "#src/models/imaginarium/ImaginariumMember";
 import type { ImaginariumSeason } from "#src/models/imaginarium/ImaginariumSeason";
 
@@ -24,6 +25,19 @@ export const IMAGINARIUM_SEASON: ImaginariumSeason = {
   openingTrials: [],
   rewardGroup: 1,
   specialGuestIds: [],
+};
+export const IMAGINARIUM_DIFFICULTY: ImaginariumDifficulty = {
+  actCount: 3,
+  alternateCastMinimum: 2,
+  id: 1,
+  level: 1,
+  levelFloor: 60,
+};
+export const IMAGINARIUM_PROGRESS = {
+  defeats: 3,
+  defeatTarget: 3,
+  elapsedMilliseconds: 0,
+  timeLimitMilliseconds: 1000,
 };
 
 describe.todo("constants");

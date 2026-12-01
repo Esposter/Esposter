@@ -1,14 +1,12 @@
 import type { ImaginariumCastCandidate } from "#src/models/imaginarium/ImaginariumCastCandidate";
-import type { ImaginariumDifficulty } from "#src/models/imaginarium/ImaginariumDifficulty";
 
 import { Element } from "#src/models/shared/Element";
-import { IMAGINARIUM_SEASON } from "#src/services/imaginarium/constants.test";
+import { IMAGINARIUM_DIFFICULTY, IMAGINARIUM_SEASON } from "#src/services/imaginarium/constants.test";
 import { drawImaginariumCompanionOffers } from "#src/services/imaginarium/drawImaginariumCompanionOffers";
 import { createSeededRandom } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 describe(drawImaginariumCompanionOffers, () => {
-  const difficulty: ImaginariumDifficulty = { actCount: 3, alternateCastMinimum: 2, id: 1, level: 1, levelFloor: 60 };
   const candidates: ImaginariumCastCandidate[] = [
     { characterId: 10000001, element: Element.Pyro, level: 80 },
     { characterId: 10000002, element: Element.Hydro, level: 80 },
@@ -22,7 +20,7 @@ describe(drawImaginariumCompanionOffers, () => {
     const offers = drawImaginariumCompanionOffers(
       { element: Element.Pyro, offerCount: 2 },
       IMAGINARIUM_SEASON,
-      difficulty,
+      IMAGINARIUM_DIFFICULTY,
       candidates,
       createSeededRandom(1),
     );
@@ -37,7 +35,7 @@ describe(drawImaginariumCompanionOffers, () => {
     const offers = drawImaginariumCompanionOffers(
       { element: Element.Pyro, offerCount: 4 },
       IMAGINARIUM_SEASON,
-      difficulty,
+      IMAGINARIUM_DIFFICULTY,
       candidates,
       createSeededRandom(1),
     );
@@ -53,7 +51,7 @@ describe(drawImaginariumCompanionOffers, () => {
     const offers = drawImaginariumCompanionOffers(
       { offerCount: 3 },
       IMAGINARIUM_SEASON,
-      difficulty,
+      IMAGINARIUM_DIFFICULTY,
       candidates,
       createSeededRandom(1),
     );
@@ -69,14 +67,14 @@ describe(drawImaginariumCompanionOffers, () => {
     const first = drawImaginariumCompanionOffers(
       { offerCount: 2 },
       IMAGINARIUM_SEASON,
-      difficulty,
+      IMAGINARIUM_DIFFICULTY,
       candidates,
       createSeededRandom(42),
     );
     const second = drawImaginariumCompanionOffers(
       { offerCount: 2 },
       IMAGINARIUM_SEASON,
-      difficulty,
+      IMAGINARIUM_DIFFICULTY,
       candidates,
       createSeededRandom(42),
     );

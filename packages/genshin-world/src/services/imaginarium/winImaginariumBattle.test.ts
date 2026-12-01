@@ -7,9 +7,9 @@ import { describe, expect, test } from "vitest";
 
 describe(winImaginariumBattle, () => {
   const alternateCast: ImaginariumMember[] = [
-    { ...IMAGINARIUM_MEMBER, vigor: 2 },
-    { ...IMAGINARIUM_MEMBER, isSpecialGuest: true, vigor: 2 },
-    { ...IMAGINARIUM_MEMBER, vigor: 2 },
+    IMAGINARIUM_MEMBER,
+    { ...IMAGINARIUM_MEMBER, isSpecialGuest: true },
+    IMAGINARIUM_MEMBER,
   ];
 
   test("a Battle Event offers a choice of two Alternate Cast members", () => {

@@ -1,15 +1,13 @@
 import type { ImaginariumCastCandidate } from "#src/models/imaginarium/ImaginariumCastCandidate";
-import type { ImaginariumDifficulty } from "#src/models/imaginarium/ImaginariumDifficulty";
 
 import { Element } from "#src/models/shared/Element";
 import { IMAGINARIUM_INVITE_COMPANION_EVENT } from "#src/services/imaginarium/constants";
-import { IMAGINARIUM_SEASON } from "#src/services/imaginarium/constants.test";
+import { IMAGINARIUM_DIFFICULTY, IMAGINARIUM_SEASON } from "#src/services/imaginarium/constants.test";
 import { takeImaginariumCompanionEvent } from "#src/services/imaginarium/takeImaginariumCompanionEvent";
 import { createSeededRandom } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 describe(takeImaginariumCompanionEvent, () => {
-  const difficulty: ImaginariumDifficulty = { actCount: 3, alternateCastMinimum: 2, id: 1, level: 1, levelFloor: 60 };
   const candidates: ImaginariumCastCandidate[] = [
     { characterId: 10000001, element: Element.Pyro, level: 80 },
     { characterId: 10000002, element: Element.Hydro, level: 80 },
@@ -29,7 +27,7 @@ describe(takeImaginariumCompanionEvent, () => {
         IMAGINARIUM_INVITE_COMPANION_EVENT,
         flowerPrice,
         IMAGINARIUM_SEASON,
-        difficulty,
+        IMAGINARIUM_DIFFICULTY,
         candidates,
         createSeededRandom(1),
       ),
@@ -57,7 +55,7 @@ describe(takeImaginariumCompanionEvent, () => {
         IMAGINARIUM_INVITE_COMPANION_EVENT,
         flowers,
         IMAGINARIUM_SEASON,
-        difficulty,
+        IMAGINARIUM_DIFFICULTY,
         candidates,
         createSeededRandom(1),
       ),

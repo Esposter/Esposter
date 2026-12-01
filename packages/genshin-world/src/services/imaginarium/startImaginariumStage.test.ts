@@ -1,12 +1,11 @@
 import { DomainChallengeOutcome } from "#src/models/domains/DomainChallengeOutcome";
 import { IMAGINARIUM_PERFORMER_COUNT, IMAGINARIUM_VIGOR } from "#src/services/imaginarium/constants";
-import { IMAGINARIUM_MEMBER } from "#src/services/imaginarium/constants.test";
+import { IMAGINARIUM_MEMBER, IMAGINARIUM_PROGRESS } from "#src/services/imaginarium/constants.test";
 import { startImaginariumStage } from "#src/services/imaginarium/startImaginariumStage";
 import { describe, expect, test } from "vitest";
 
 describe(startImaginariumStage, () => {
   const checkpoint = Array.from({ length: IMAGINARIUM_PERFORMER_COUNT }, () => IMAGINARIUM_MEMBER);
-  const progress = { defeats: 3, defeatTarget: 3, elapsedMilliseconds: 0, timeLimitMilliseconds: 1000 };
 
   test("fewer than four performers with Vigor leads to a rewind", () => {
     expect.hasAssertions();
@@ -15,10 +14,9 @@ describe(startImaginariumStage, () => {
       index === IMAGINARIUM_PERFORMER_COUNT - 1 ? { ...performer, vigor: 0 } : performer,
     );
 
-    expect(startImaginariumStage({ checkpoint, principalCast, rewinds: 1 }, progress, false)).toStrictEqual({
-      fight: { isFought: false, principalCast },
-      run: { checkpoint, principalCast: checkpoint, rewinds: 0 },
-    });
+    expect(startImaginariumStage({ checkpoint, principalCast, rewinds: 1 }, IMAGINARIUM_PROGRESS, false)).toStrictEqual(
+      { fight: { isFought: false, principalCast }, run: { checkpoint, principalCast: checkpoint, rewinds: 0 } },
+    );
   });
 
   test("a stage fought by four performers with Vigor keeps the run's rewinds", () => {
@@ -30,11 +28,11 @@ describe(startImaginariumStage, () => {
       vigor: IMAGINARIUM_VIGOR - 1,
     }));
 
-    expect(startImaginariumStage({ checkpoint, principalCast: checkpoint, rewinds: 1 }, progress, false)).toStrictEqual(
-      {
-        fight: { isFought: true, outcome: DomainChallengeOutcome.Cleared, principalCast: performed },
-        run: { checkpoint, principalCast: performed, rewinds: 1 },
-      },
-    );
+    expect(
+      startImaginariumStage({ checkpoint, principalCast: checkpoint, rewinds: 1 }, IMAGINARIUM_PROGRESS, false),
+    ).toStrictEqual({
+      fight: { isFought: true, outcome: DomainChallengeOutcome.Cleared, principalCast: performed },
+      run: { checkpoint, principalCast: performed, rewinds: 1 },
+    });
   });
 });
