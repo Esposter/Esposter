@@ -5,6 +5,7 @@ import { noOverWidthComment } from "#src/services/oxlint/comments/noOverWidthCom
 import { noPaddedComment } from "#src/services/oxlint/comments/noPaddedComment";
 import { noRepeatedDisableNextLine } from "#src/services/oxlint/comments/noRepeatedDisableNextLine";
 import { noTrailingComment } from "#src/services/oxlint/comments/noTrailingComment";
+import { requireDirectiveKind } from "#src/services/oxlint/comments/requireDirectiveKind";
 import { requireDirectiveReason } from "#src/services/oxlint/comments/requireDirectiveReason";
 import { definePlugin } from "@oxlint/plugins";
 
@@ -29,6 +30,12 @@ import { definePlugin } from "@oxlint/plugins";
  * `<!-- oxlint-disable -->` in a `.vue` template is outside what oxlint parses, and is a workspace test's half
  * (`scripts/src/workspace/templates/templateDirectiveReasons.test.ts`). A bare directive naming no rule switches this
  * one off with the rest, so it is the one shape neither half sees; the only ones are generated files the lint ignores.
+ *
+ * `require-directive-kind` enforces the oxlint skill's admission form: a reason opens with one of the four kinds
+ * (`runtime`, `upstream`, `exception`, `limit`) and a colon. A `no-await-in-loop` reason opens with a sequential-loops
+ * shape instead, and an `upstream` reason names its GitHub issue or pull request. It reads the comment and the closed
+ * sets in `services/oxlint/comments/constants.ts`, which the template half reads too. A reason-less directive is left
+ * to `require-directive-reason`.
  *
  * `no-repeated-disable-next-line` enforces the oxlint skill's rule that a file repeating one
  * rule's `-next-line` disable collapses into one file-level directive at its top. It reads the
@@ -58,6 +65,7 @@ const plugin: Plugin = definePlugin({
     "no-padded-comment": noPaddedComment,
     "no-repeated-disable-next-line": noRepeatedDisableNextLine,
     "no-trailing-comment": noTrailingComment,
+    "require-directive-kind": requireDirectiveKind,
     "require-directive-reason": requireDirectiveReason,
   },
 });

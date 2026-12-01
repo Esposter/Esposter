@@ -1,5 +1,7 @@
 import { setupPluginSuite } from "#src/services/oxlint/shared/setupPluginSuite.test";
-import { describe } from "vitest";
+import { describe, expect, test } from "vitest";
+
+const NEXT_LINE_DIRECTIVE = "oxlint-disable-next-line";
 
 describe("comments", () => {
   const CAPITALISED = "AB";
@@ -7,7 +9,6 @@ describe("comments", () => {
   const PREFIXED = "GetA";
   const FILE_DIRECTIVE = "oxlint-disable";
   const LINE_DIRECTIVE = "oxlint-disable-line";
-  const NEXT_LINE_DIRECTIVE = "oxlint-disable-next-line";
   // The line counts from its first column, so a `// ` lead is part of the width the formatter's printWidth sets
   const AT_WIDTH = "a".repeat(117);
   const OVER_WIDTH = "a".repeat(118);
@@ -277,5 +278,143 @@ export const a = 0;`,
       OVER_WIDTH_RULE,
       PADDED_RULE,
     ],
+  });
+});
+
+describe("commentsDirectiveKind", () => {
+  const DIRECTIVE_KIND_RULE = "comments/require-directive-kind";
+  const KIND_FIXTURES = [
+    // A kind opens the reason, then a colon and the reason itself
+    {
+      name: "opensWithRuntime",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- runtime: the Worker runtime has no sync fs\nvoid 0;`,
+      violations: 0,
+    },
+    {
+      name: "opensWithUpstreamIssue",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: the parser drops the slot, https://github.com/vuejs/core/issues/11371\nvoid 0;`,
+      violations: 0,
+    },
+    {
+      name: "opensWithException",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- exception: the ban's named form, the one this site takes\nvoid 0;`,
+      violations: 0,
+    },
+    {
+      name: "opensWithLimit",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- limit: the compiler cannot express the overload\nvoid 0;`,
+      violations: 0,
+    },
+    {
+      name: "opensWithoutKind",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- there are only a few\nvoid 0;`,
+      violations: 1,
+    },
+    // A reason that says the rule is wrong has no kind to open on, so it is the shape this rule exists to report
+    {
+      name: "ruleIsWrong",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- the rule is wrong here\nvoid 0;`,
+      violations: 1,
+    },
+    {
+      name: "kindNotLowercase",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- Runtime: the Worker runtime\nvoid 0;`,
+      violations: 1,
+    },
+    {
+      name: "kindNotLeading",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- the Worker runtime: no sync fs\nvoid 0;`,
+      violations: 1,
+    },
+    {
+      name: "kindWithoutColon",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- runtime the Worker runtime\nvoid 0;`,
+      violations: 1,
+    },
+    { name: "kindWithoutText", source: `// ${NEXT_LINE_DIRECTIVE} no-void -- runtime:\nvoid 0;`, violations: 1 },
+    // A reason wrapped after its kind still opens on it, since the line break is layout and not the reason's text
+    {
+      name: "kindWrapsAcrossLine",
+      source: `/* ${NEXT_LINE_DIRECTIVE} no-void -- runtime:\n the Worker runtime has no sync fs */\nvoid 0;`,
+      violations: 0,
+    },
+    {
+      name: "upstreamWithoutIssue",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: the parser drops the slot\nvoid 0;`,
+      violations: 1,
+    },
+    // A tracker reference is an issue or a pull request on GitHub, not any link
+    {
+      name: "upstreamWithOtherUrl",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: the parser drops the slot, https://example.com/notes\nvoid 0;`,
+      violations: 1,
+    },
+    {
+      name: "upstreamWithPull",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: fixed in https://github.com/vuejs/core/pull/10977\nvoid 0;`,
+      violations: 0,
+    },
+    {
+      name: "upstreamWithShorthand",
+      source: `// ${NEXT_LINE_DIRECTIVE} no-void -- upstream: the parser drops the slot, vuejs/core#11371\nvoid 0;`,
+      violations: 0,
+    },
+    // A loop directive's reason opens with a shape the sequential-loops page names, and no kind is asked of it
+    {
+      name: "loopOpensWithShape",
+      source: `// oxlint-disable-next-line no-await-in-loop -- Retry: the next attempt exists because this one failed\nvoid 0;`,
+      violations: 0,
+    },
+    {
+      name: "loopWithoutShape",
+      source: `// oxlint-disable-next-line no-await-in-loop -- there are only a few\nvoid 0;`,
+      violations: 1,
+    },
+    // A kind does not stand in for a loop's shape, since the loop rule's named shapes are its only exception
+    {
+      name: "loopWithKind",
+      source: `// oxlint-disable-next-line no-await-in-loop -- runtime: the host forces the sequence\nvoid 0;`,
+      violations: 1,
+    },
+    // A directive with no reason is require-directive-reason's report, not this rule's
+    { name: "noReasonNotReported", source: `// ${NEXT_LINE_DIRECTIVE} no-void\nvoid 0;`, violations: 0 },
+    {
+      name: "fileDirectiveOpensWithKind",
+      source: `/* oxlint-disable no-void -- limit: the compiler cannot express it */\nexport const a = 0;`,
+      violations: 0,
+    },
+  ];
+  const kindViolationsOf = setupPluginSuite({
+    fixtures: KIND_FIXTURES,
+    plugin: "comments",
+    rules: [DIRECTIVE_KIND_RULE],
+  });
+
+  test("a reason that opens with a kind", () => {
+    expect.hasAssertions();
+
+    expect(
+      ["opensWithRuntime", "opensWithUpstreamIssue", "opensWithException", "opensWithLimit"].map((name) =>
+        kindViolationsOf(name),
+      ),
+    ).toStrictEqual([0, 0, 0, 0]);
+  });
+
+  test("a reason that opens with no kind", () => {
+    expect.hasAssertions();
+
+    expect(kindViolationsOf("opensWithoutKind")).toBe(1);
+  });
+
+  test("a loop reason that opens with a shape", () => {
+    expect.hasAssertions();
+
+    expect(kindViolationsOf("loopOpensWithShape")).toBe(0);
+  });
+
+  test("an upstream reason without its issue", () => {
+    expect.hasAssertions();
+
+    expect(kindViolationsOf("upstreamWithoutIssue")).toBe(1);
   });
 });

@@ -46,7 +46,7 @@ export const setupPluginSuite = ({
   plugin,
   rules,
   wrapSource = (source) => source,
-}: SetupOxlintPluginSuiteOptions): void => {
+}: SetupOxlintPluginSuiteOptions): ((name: string) => number | undefined) => {
   const fixtureViolationsMap = new Map<string, number>();
   const fixedSourcesMap = new Map<string, string>();
   const fixedFixtures = fixtures.flatMap(({ fixed, name }) =>
@@ -111,6 +111,9 @@ export const setupPluginSuite = ({
 
     expect([...new Set(codes)].toSorted()).toStrictEqual(expectedCodes);
   });
+
+  // A test that asserts one named fixture reads its count from here, after the pass in `beforeAll` has filled it
+  return (name) => fixtureViolationsMap.get(name);
 };
 
 describe.todo("setupPluginSuite");

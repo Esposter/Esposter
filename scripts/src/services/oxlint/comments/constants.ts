@@ -22,6 +22,18 @@ export const DIRECTIVE_REGEX: RegExp = /^\s*oxlint-disable(?:-next-line|-line)?(
 export const DIRECTIVE_REASON_REGEX: RegExp = /\s--\s+\S/u;
 export const DIRECTIVE_REASON_MESSAGE =
   "A disable directive carries its reason after ` -- ` on the directive itself, so the next reader can tell a load-bearing exception from a stale one. See the oxlint skill.";
+// The reason a directive states after its first ` -- `, read to the end of the comment, so a later ` -- ` stays in it
+export const DIRECTIVE_REASON_TEXT_REGEX: RegExp = /\s--\s+(?<reason>\S[\s\S]*)$/u;
+export const DIRECTIVE_REASON_SEPARATOR_REGEX: RegExp = /\s--\s/u;
+// The closed set of kinds a reason opens with: what forces the code, and how long the force lasts
+export const DIRECTIVE_KINDS = ["runtime", "upstream", "exception", "limit"] as const;
+export const UPSTREAM_KIND = "upstream";
+// A kind, then a colon and the text of the reason after it, so a word the reason merely starts with is not a kind
+export const DIRECTIVE_KIND_REGEX: RegExp = new RegExp(`^(?<kind>${DIRECTIVE_KINDS.join("|")}): \\S`, "u");
+// An upstream reason's tracker reference: a GitHub issue or pull request URL, or its `repository#number` shorthand
+export const TRACKER_REFERENCE_REGEX: RegExp =
+  /(?:https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:issues|pull)\/|[\w.-]+(?:\/[\w.-]+)?#)\d+/u;
+export const DIRECTIVE_KIND_MESSAGE = `A disable directive's reason opens with its kind and a colon, as \`<kind>: <why>\`, the kind one of ${DIRECTIVE_KINDS.join(", ")}. An \`upstream\` reason also names its GitHub issue or pull request, by URL or as \`repository#number\`. A \`no-await-in-loop\` directive opens with a sequential-loops shape instead. See the oxlint skill.`;
 export const OVER_WIDTH_COMMENT_MESSAGE = `A comment line runs past the ${PRINT_WIDTH}-column print width the formatter sets. Rewrap the comment so every line fits, each continuation line of a \`//\` comment opening on a capital (\`capitalized-comments\`). See the formatting skill.`;
 export const TRAILING_COMMENT_MESSAGE =
   "A `//` comment goes on its own line above the code it describes, never trailing after code on the same line. See the formatting skill.";

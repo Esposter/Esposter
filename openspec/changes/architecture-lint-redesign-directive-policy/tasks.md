@@ -2,8 +2,8 @@
 
 ## 1. The check
 
-- [ ] 1.1 Extend the directive-reason rule so a script directive's reason opens with one of the four kinds, accepting a loop rule's named shape as an exception, and an upstream reason also names its tracker reference. Verify: tests named after the scenarios "A reason that opens with a kind", "A reason that opens with no kind", "A loop reason that opens with a shape" and "An upstream reason without its issue", written first and seen failing.
-- [ ] 1.2 Extend the template reason test with the same kinds. Verify: a test named after the scenario "A template directive with no kind", written first and seen failing.
+- [x] 1.1 Extend the directive-reason rule so a script directive's reason opens with one of the four kinds, accepting a loop rule's named shape as an exception, and an upstream reason also names its tracker reference. Verify: tests named after the scenarios "A reason that opens with a kind", "A reason that opens with no kind", "A loop reason that opens with a shape" and "An upstream reason without its issue", written first and seen failing.
+- [x] 1.2 Extend the template reason test with the same kinds. Verify: a test named after the scenario "A template directive with no kind", written first and seen failing.
 
 ## 2. The rewrite
 

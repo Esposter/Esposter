@@ -1,3 +1,4 @@
+import { checkStatesDirectiveKind } from "#src/services/oxlint/comments/checkStatesDirectiveKind";
 import { DIRECTIVE_REASON_REGEX } from "#src/services/oxlint/comments/constants";
 import { readGitGrepLines } from "#src/services/shared/readGitGrepLines";
 import { describe, expect, test } from "vitest";
@@ -17,5 +18,21 @@ describe("templateDirectiveReasons", () => {
         return match !== null && !DIRECTIVE_REASON_REGEX.test(` ${match.groups?.body ?? ""} `);
       }),
     ).toStrictEqual([]);
+  });
+
+  test("a template directive with no kind", () => {
+    expect.hasAssertions();
+
+    const KINDED =
+      "apps/web/app/components/Panel.vue:3:<!-- oxlint-disable-next-line vue/a -- runtime: the host reads it -->";
+    const KINDLESS =
+      "apps/web/app/components/Panel.vue:7:<!-- oxlint-disable-next-line vue/a -- there are only a few -->";
+
+    expect(
+      [KINDED, KINDLESS].filter((grepLine) => {
+        const match = DIRECTIVE_COMMENT_REGEX.exec(grepLine);
+        return match !== null && !checkStatesDirectiveKind(match.groups?.body ?? "");
+      }),
+    ).toStrictEqual([KINDLESS]);
   });
 });
