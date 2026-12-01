@@ -1,11 +1,12 @@
 import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { readJsonFile } from "#src/workspace/readJsonFile.test";
 import { matchImportPattern } from "#src/workspace/source/matchImportPattern.test";
 import { getResult } from "@esposter/shared";
 import { existsSync, readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
-import { dirname, join, relative } from "node:path";
+import { dirname, join } from "node:path";
 import { parseSync } from "oxc-parser";
 import { describe, expect, test } from "vitest";
 
@@ -138,8 +139,7 @@ describe("packageScripts", () => {
       for (const path of pending) {
         if (visited.has(path)) continue;
         visited.add(path);
-        if (!existsSync(path))
-          return [toFailure(`${relative(REPOSITORY_ROOT, path).replaceAll("\\", "/")} is missing`)];
+        if (!existsSync(path)) return [toFailure(`${toRepositoryPath(path)} is missing`)];
         if (!path.endsWith(".ts")) continue;
         const text = readFileSync(path, "utf8");
         const isStrippable = getResult(() => stripTypeScriptTypes(text)).match(
@@ -147,11 +147,10 @@ describe("packageScripts", () => {
           // A file the type stripper refuses is listed as a failure below, not thrown
           () => false,
         );
-        if (!isStrippable) return [toFailure(relative(REPOSITORY_ROOT, path).replaceAll("\\", "/"))];
+        if (!isStrippable) return [toFailure(toRepositoryPath(path))];
         for (const specifier of readModuleRequests(path, text)) {
           const resolvedPath = resolveSpecifier(specifier, path);
-          if (resolvedPath === undefined)
-            return [toFailure(`${relative(REPOSITORY_ROOT, path).replaceAll("\\", "/")} imports ${specifier}`)];
+          if (resolvedPath === undefined) return [toFailure(`${toRepositoryPath(path)} imports ${specifier}`)];
           pending.push(resolvedPath);
         }
       }

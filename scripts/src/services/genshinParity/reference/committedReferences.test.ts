@@ -9,12 +9,10 @@ import { getFixtureReferenceFilePath } from "#src/services/genshinParity/shared/
 import { getReferencePlateFilePath } from "#src/services/genshinParity/shared/getReferencePlateFilePath";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { getFileSha256 } from "#src/services/provenance/getFileSha256";
-import { REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { existsSync, readdirSync, statSync } from "node:fs";
-import { extname, join, relative } from "node:path";
+import { extname, join } from "node:path";
 import { describe, expect, test } from "vitest";
-
-const toRepositoryPath = (path: string): string => relative(REPOSITORY_ROOT, path);
 
 // The plate of every reference a manifest row or a map entry names one for, at the path its id gives
 const readNamedPlates = async (): Promise<{ id: string; path: string }[]> => {

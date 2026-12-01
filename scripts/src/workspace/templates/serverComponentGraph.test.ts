@@ -3,12 +3,13 @@ import type { PackageManifest } from "@esposter/configuration";
 import { checkIsFile } from "#src/services/dependencies/score/checkIsFile";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readWorkspacePackages } from "#src/services/shared/readWorkspacePackages";
+import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { matchImportPattern } from "#src/workspace/source/matchImportPattern.test";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { readFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 
 interface PackageSource {
@@ -83,7 +84,7 @@ const resolveSpecifier = (
 const getChain = (file: string, parents: Map<string, string>): string => {
   const chain = [file];
   for (let parent = parents.get(file); parent !== undefined; parent = parents.get(parent)) chain.unshift(parent);
-  return chain.map((path) => relative(REPOSITORY_ROOT, path).replaceAll("\\", "/")).join(" -> ");
+  return chain.map((path) => toRepositoryPath(path)).join(" -> ");
 };
 
 // Every component the app's server or shared code reaches through a workspace package, as the chain of imports that

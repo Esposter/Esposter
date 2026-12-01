@@ -17,11 +17,6 @@ import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
 import { findAbsorbedElement } from "#src/services/kit/findAbsorbedElement";
 
-// The Autumn Whirlwind's absorb check takes the first aura of Pyro, Hydro, Electro or Cryo an enemy within its reach
-// Carries, and each tick after it lands its elemental tick in that element just ahead of its Anemo tick, as
-// Gcsim v2.47.2 (MIT) kazuha/burst.go gives it, its field lasting past its last check as a summon's does
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kazuha/burst.go
-
 // Measured: gcsim (MIT) kazuha/cons.go, Chihayaburu's and Kazuha Slash's cooldowns each drop by a tenth from
 // Constellation 1, which the table's 360 and 540 frames become 324 and 486 with
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kazuha/cons.go
@@ -49,6 +44,10 @@ export const createKazuhaKitBehaviour = ({
 }: KitRecordReader): KitBehaviour => {
   const tickHits = readHits("autumnWhirlwindTicks");
   const elementalTickMultiplier = readParameter("autumnWhirlwindAbsorptionMultiplier");
+  // The Autumn Whirlwind's absorb check takes the first aura of Pyro, Hydro, Electro or Cryo an enemy within its
+  // Reach carries, and each tick after it lands its elemental tick in that element just ahead of its Anemo tick, as
+  // Gcsim v2.47.2 (MIT) kazuha/burst.go gives it, its field lasting past its last check as a summon's does
+  // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kazuha/burst.go
   const absorbCheckArea = readArea("absorbCheck");
   const absorbCheckFirstSeconds = readSeconds("absorbCheckFirst");
   const absorbCheckIntervalSeconds = readSeconds("absorbCheckInterval");
