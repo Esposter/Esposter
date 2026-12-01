@@ -4,6 +4,7 @@ import type { CraftingRecipe } from "#src/models/crafting/CraftingRecipe";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
 import type { HomeBlueprint } from "#src/models/home/HomeBlueprint";
 import type { HomeProgress } from "#src/models/home/HomeProgress";
+import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
@@ -12,10 +13,20 @@ import { CookingQuality } from "#src/models/cooking/CookingQuality";
 import { CraftingRecipeKind } from "#src/models/crafting/CraftingRecipeKind";
 import { ForgeRecipeKind } from "#src/models/forging/ForgeRecipeKind";
 import { CONDENSED_RESIN_ITEM_ID, ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
+import { ItemCategory } from "genshin-interface";
 import { describe } from "vitest";
 
 const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
 // The dish a cooking instruction teaches, and the instruction itself, as the bag holds them
+// The definition of the weapon the weapon and inventory suites hold, the one id with no name, rank or rarity
+export const WEAPON_DEFINITION: ItemDefinition = {
+  category: ItemCategory.Weapon,
+  id: 1,
+  name: "",
+  rank: 0,
+  rarity: 0,
+  stackLimit: 1,
+};
 export const DISH_ID = 108_011;
 export const INSTRUCTION_ITEM_ID = 109_101;
 export const COOKING_RECIPE: CookingRecipe = {

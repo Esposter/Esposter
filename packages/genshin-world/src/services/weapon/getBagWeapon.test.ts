@@ -1,18 +1,18 @@
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 
+import { WEAPON_DEFINITION } from "#src/services/inventory/constants.test";
 import { getBagWeapon } from "#src/services/weapon/getBagWeapon";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 describe(getBagWeapon, () => {
-  const weaponDefinition = { category: ItemCategory.Weapon, id: 1, name: "", rank: 0, rarity: 0, stackLimit: 1 };
   const materialDefinition = { category: ItemCategory.Material, id: 2, name: "", rank: 0, rarity: 0, stackLimit: 9 };
 
   test("reads a weapon's state from its entry", () => {
     expect.hasAssertions();
 
     const items: InventoryItem[] = [
-      { ascension: 1, definition: weaponDefinition, experience: 2, id: 0, level: 21, quantity: 1, refinement: 3 },
+      { ascension: 1, definition: WEAPON_DEFINITION, experience: 2, id: 0, level: 21, quantity: 1, refinement: 3 },
     ];
 
     expect(getBagWeapon(items, 0)).toStrictEqual({ ascension: 1, experience: 2, id: 1, level: 21, refinement: 3 });

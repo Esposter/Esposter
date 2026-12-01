@@ -4,12 +4,12 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
+import { WEAPON_DEFINITION } from "#src/services/inventory/constants.test";
 import { toInventorySave } from "#src/services/save/toInventorySave";
 import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 describe(toInventorySave, () => {
-  const weaponDefinition = { category: ItemCategory.Weapon, id: 1, name: "", rank: 0, rarity: 0, stackLimit: 1 };
   const materialDefinition = { category: ItemCategory.Material, id: 2, name: "", rank: 0, rarity: 0, stackLimit: 9 };
   const artifactDefinition = {
     category: ItemCategory.Artifact,
@@ -25,7 +25,7 @@ describe(toInventorySave, () => {
 
     const inventory: Inventory = {
       items: [
-        { ascension: 1, definition: weaponDefinition, experience: 0, id: 0, level: 21, quantity: 1, refinement: 2 },
+        { ascension: 1, definition: WEAPON_DEFINITION, experience: 0, id: 0, level: 21, quantity: 1, refinement: 2 },
         { definition: materialDefinition, id: 1, quantity: 3 },
       ],
       nextId: 2,
@@ -55,7 +55,7 @@ describe(toInventorySave, () => {
     expect.hasAssertions();
 
     const inventory: Inventory = {
-      items: [{ definition: weaponDefinition, id: 0, level: 1, quantity: 1 }],
+      items: [{ definition: WEAPON_DEFINITION, id: 0, level: 1, quantity: 1 }],
       nextId: 1,
       quickSwapItemIds: [],
     };

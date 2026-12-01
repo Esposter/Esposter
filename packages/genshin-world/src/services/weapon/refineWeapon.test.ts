@@ -1,39 +1,19 @@
-import type { WeaponData } from "#src/models/weapon/WeaponData";
-
 import { Currency } from "#src/models/inventory/Currency";
-import { DestroyRule } from "#src/models/inventory/DestroyRule";
-import { WeaponType } from "#src/models/weapon/WeaponType";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { UPGRADABLE_WEAPON_DATA } from "#src/services/weapon/constants.test";
 import { refineWeapon } from "#src/services/weapon/refineWeapon";
 import { describe, expect, test } from "vitest";
 
 describe(refineWeapon, () => {
-  const WEAPON_DATA: WeaponData = {
-    ascensionPhases: [{ attributeLines: [], coinCost: 0, costItems: [], maxLevel: 20, requiredPlayerLevel: 0 }],
-    baseExp: 1800,
-    destroyReturnMaterial: 0,
-    destroyReturnMaterialCount: 0,
-    destroyRule: DestroyRule.None,
-    growAttributes: [],
-    id: 1,
-    nameTextId: "1",
-    passiveNameTextId: "",
-    passiveRankAttributeLines: [],
-    passiveRankDescriptionTextIds: [],
-    passiveRankParams: [],
-    rarity: 3,
-    refinementCosts: [500, 1000, 2000, 4000],
-    refinementMaterialId: 0,
-    weaponType: WeaponType.Sword,
-  };
+  const BASE_WEAPON = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 };
 
   test("pays the Mora each rank gained costs, a copy of rank two gaining two ranks", () => {
     expect.hasAssertions();
 
-    const weapon = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 2 };
+    const weapon = { ...BASE_WEAPON, refinement: 2 };
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 3000 };
 
-    expect(refineWeapon(weapon, WEAPON_DATA, wallet, 2)).toStrictEqual({
+    expect(refineWeapon(weapon, UPGRADABLE_WEAPON_DATA, wallet, 2)).toStrictEqual({
       lostRanks: 0,
       wallet: EMPTY_WALLET,
       weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 4 },
@@ -43,10 +23,10 @@ describe(refineWeapon, () => {
   test("loses the ranks past the fifth and charges only the ranks it gains", () => {
     expect.hasAssertions();
 
-    const weapon = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 4 };
+    const weapon = { ...BASE_WEAPON, refinement: 4 };
     const wallet = { ...EMPTY_WALLET, [Currency.Mora]: 4000 };
 
-    expect(refineWeapon(weapon, WEAPON_DATA, wallet, 2)).toStrictEqual({
+    expect(refineWeapon(weapon, UPGRADABLE_WEAPON_DATA, wallet, 2)).toStrictEqual({
       lostRanks: 1,
       wallet: EMPTY_WALLET,
       weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 5 },
@@ -56,10 +36,10 @@ describe(refineWeapon, () => {
   test("refuses a weapon with no refinement to take", () => {
     expect.hasAssertions();
 
-    const weapon = { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 };
+    const weapon = BASE_WEAPON;
 
     expect(() =>
-      refineWeapon(weapon, { ...WEAPON_DATA, rarity: 2, refinementCosts: [] }, EMPTY_WALLET, 1),
+      refineWeapon(weapon, { ...UPGRADABLE_WEAPON_DATA, rarity: 2, refinementCosts: [] }, EMPTY_WALLET, 1),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Update, name: refineWeapon, refinement 1]`,
     );
