@@ -7,7 +7,6 @@ import type { GameText } from "genshin-text";
 
 import { ReputationBountyOffer } from "#src/models/reputation/ReputationBountyOffer";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
-import { ReputationFunctionGameTextKeyMap } from "#src/services/reputation/ReputationFunctionGameTextKeyMap";
 import { takeOne } from "@esposter/shared";
 import { GameScreen, ReputationScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
@@ -15,6 +14,8 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 interface Props {
   // The bounty the keeper offers ahead of her request: its claim once its target is defeated, or one to take
   bountyOffer?: ReputationBountyOffer | undefined;
+  // The text id of each function's name by its function id, which a level's unlock line names in the reader's language
+  functionTextIds: Readonly<Record<number, string>>;
   gameText: GameText;
   // The game's material table by item id, whose rarity colours each reward's slot
   materialDataMap: ReadonlyMap<number, MaterialData>;
@@ -29,7 +30,8 @@ interface Props {
 }
 
 const level = defineModel<number>("level", { required: true });
-const { bountyOffer, gameText, materialDataMap, nameText, offerTitle, progress, reputation } = defineProps<Props>();
+const { bountyOffer, functionTextIds, gameText, materialDataMap, nameText, offerTitle, progress, reputation } =
+  defineProps<Props>();
 const emit = defineEmits<{ accept: []; close: [] }>();
 // A level is achieved once the nation's Reputation has reached it, and its unlock line is the feature it opens in the
 // Game's words. Each item's slot is read aloud as its name and count, an achieved level's mark as the game's Completed
@@ -41,9 +43,7 @@ const levels = computed<ReputationLevelCell[]>(() =>
       return { count, label: fillGameTextValues(gameText[GameTextKey.ItemCount], name, count), rarity };
     }),
     level: cellLevel,
-    unlockLabel: functionIds
-      .map((functionId) => gameText[takeOne(ReputationFunctionGameTextKeyMap, functionId)])
-      .join(" "),
+    unlockLabel: functionIds.map((functionId) => nameText[takeOne(functionTextIds, functionId)]).join(" "),
   })),
 );
 const title = computed(() =>

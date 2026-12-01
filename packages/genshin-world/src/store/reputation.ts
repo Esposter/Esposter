@@ -7,6 +7,7 @@ import { addReputationExp } from "#src/services/reputation/addReputationExp";
 import { getFinishedReputationRewards } from "#src/services/reputation/getFinishedReputationRewards";
 import { getReputationRequestBindings } from "#src/services/reputation/getReputationRequestBindings";
 import { readMondstadtReputation } from "#src/services/reputation/readMondstadtReputation";
+import { readReputationFunctionTextIds } from "#src/services/reputation/readReputationFunctionTextIds";
 import { recordWeeklyReputationClaim } from "#src/services/reputation/recordWeeklyReputationClaim";
 import { useWorldSessionStore } from "#src/store/session";
 import { getResultAsync, getSynchronizedFunction, InvalidOperationError, Operation } from "@esposter/shared";
@@ -24,6 +25,8 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   // Mondstadt's Reputation, read as the world opens: its levels, bounties and requests, and the exploration thresholds
   // A statue's unlock can pass
   const reputationCity = shallowRef<ReputationCity>();
+  // The text id of each function's name by its function id, read with the city and held beside it
+  const reputationFunctionTextIds = shallowRef<Readonly<Record<number, string>>>({});
   // The request claims the week holds, the newest the limit's size: the keeper offers no request past the limit, and a
   // Request taken before it still pays when it finishes
   const requestClaimedAts = shallowRef<readonly Temporal.Instant[]>([]);
@@ -71,9 +74,15 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
       else unpaidQuestFinishes.push(payQuestFinish);
     });
     getSynchronizedFunction(() =>
-      getResultAsync(() => readMondstadtReputation(worldSessionStore.gameDataBaseUrl)).match(
-        (city) => {
+      getResultAsync(() =>
+        Promise.all([
+          readMondstadtReputation(worldSessionStore.gameDataBaseUrl),
+          readReputationFunctionTextIds(worldSessionStore.gameDataBaseUrl),
+        ]),
+      ).match(
+        ([city, functionTextIds]) => {
           reputationCity.value = city;
+          reputationFunctionTextIds.value = functionTextIds;
         },
         (error) => {
           console.error(error);
@@ -84,9 +93,10 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   const stop = () => {
     reputation.value = { exp: 0, level: 1 };
     reputationCity.value = undefined;
+    reputationFunctionTextIds.value = {};
     requestClaimedAts.value = [];
     unpaidQuestFinishes = [];
   };
 
-  return { payReputationReward, reputation, reputationCity, requestClaimedAts, start, stop };
+  return { payReputationReward, reputation, reputationCity, reputationFunctionTextIds, requestClaimedAts, start, stop };
 });

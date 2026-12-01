@@ -397,7 +397,7 @@ startAdventureRank(adventureRankTables, {
 onUnmounted(stopAdventureRank);
 // The Mondstadt Reputation the player holds, which the exploration thresholds a statue's unlock crosses raise
 const worldReputationStore = useWorldReputationStore();
-const { reputation, reputationCity, requestClaimedAts } = storeToRefs(worldReputationStore);
+const { reputation, reputationCity, reputationFunctionTextIds, requestClaimedAts } = storeToRefs(worldReputationStore);
 const { start: startReputation, stop: stopReputation } = worldReputationStore;
 startReputation({ reputation: savedState.reputation, requestClaimedAts: savedState.reputationRequestClaimedAts });
 onUnmounted(stopReputation);
@@ -1528,6 +1528,7 @@ useWorldSaveSync({
       :material-data-map
       :name-text
       :bounty-offer="reputationBountyOffer"
+      :function-text-ids="reputationFunctionTextIds"
       :offer-title="reputationOfferTitle"
       :progress="reputation"
       :reputation="reputationCity"

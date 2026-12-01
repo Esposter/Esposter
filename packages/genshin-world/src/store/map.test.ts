@@ -26,6 +26,7 @@ import { findPointedLandmark } from "#src/services/map/findPointedLandmark";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
 import { REPUTATION_WEEKLY_CLAIM_LIMIT } from "#src/services/reputation/constants";
 import { readMondstadtReputation } from "#src/services/reputation/readMondstadtReputation";
+import { readReputationFunctionTextIds } from "#src/services/reputation/readReputationFunctionTextIds";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { LandmarkIdStatuePointIdMap } from "#src/services/statue/LandmarkIdStatuePointIdMap";
 import { readOpenWorldTransPointRewards } from "#src/services/transPoint/readOpenWorldTransPointRewards";
@@ -45,6 +46,7 @@ import { computed, shallowRef } from "vue";
 
 vi.mock(import("#src/services/exploration/readMondstadtExplorationAreas"));
 vi.mock(import("#src/services/reputation/readMondstadtReputation"));
+vi.mock(import("#src/services/reputation/readReputationFunctionTextIds"));
 vi.mock(import("#src/services/transPoint/readOpenWorldTransPointRewards"));
 vi.mock(import("#src/services/transPoint/readOpenWorldTransPointUnlocks"));
 vi.mock(import("#src/services/world/readRegionData"));
@@ -72,6 +74,7 @@ describe(useWorldMapStore, () => {
     vi.mocked(readRegionLandmarks).mockResolvedValue(regionLandmarks);
     vi.mocked(readMondstadtExplorationAreas).mockResolvedValue(explorationAreas);
     vi.mocked(readMondstadtReputation).mockResolvedValue(reputationCity);
+    vi.mocked(readReputationFunctionTextIds).mockResolvedValue({});
     vi.mocked(readOpenWorldTransPointRewards).mockResolvedValue([]);
     vi.mocked(readOpenWorldTransPointUnlocks).mockResolvedValue([]);
   });

@@ -486,7 +486,7 @@ export const GameDataKeys = {
       ruins: "regions/sumeru/ruins",
     },
   },
-  reputation: { mondstadt: "reputation/mondstadt" },
+  reputation: { functions: "reputation/functions", mondstadt: "reputation/mondstadt" },
   sceneGroups: { scene3: "sceneGroups/scene3" },
   sceneNpcBorn: { scene3: "sceneNpcBorn/scene3" },
   shops: {
