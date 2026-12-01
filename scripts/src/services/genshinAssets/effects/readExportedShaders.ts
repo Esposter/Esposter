@@ -1,5 +1,3 @@
-/* oxlint-disable no-await-in-loop -- Bounded concurrency: one block's listing and one raw export, up to hundreds of
-   megabytes, are read at a time */
 import type { ExportedShader } from "#src/models/genshinAssets/effects/ExportedShader";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 
@@ -20,6 +18,7 @@ import { join } from "node:path";
 export const readExportedShaders = async (component: DerivedAssetComponent): Promise<ExportedShader[]> => {
   const { shaders: directory } = getComponentDirectory(component);
   const exported: ExportedShader[] = [];
+  // oxlint-disable no-await-in-loop -- Bounded concurrency: one raw export at a time, up to hundreds of megabytes
   for (const block of await readShaderBlockNames(directory))
     for (const folder of await readNames(join(directory, block))) {
       const rawPath = join(directory, "raw", block, AssetType.Shader, `${folder}.dat`);
@@ -37,5 +36,6 @@ export const readExportedShaders = async (component: DerivedAssetComponent): Pro
               ),
       });
     }
+  // oxlint-enable no-await-in-loop
   return exported;
 };
