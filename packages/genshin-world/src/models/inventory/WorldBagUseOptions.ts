@@ -15,10 +15,10 @@ export interface WorldBagUseOptions {
   blueprintMap: Readonly<Ref<ReadonlyMap<number, HomeBlueprint>>>;
   craftingProgress: Ref<CraftingProgress>;
   craftingRecipeMap: Readonly<Ref<ReadonlyMap<number, CraftingRecipe>>>;
-  dishUseMap: Readonly<Ref<ReadonlyMap<number, DishUse>>>;
   forgeProgress: Ref<ForgeProgress>;
   forgeRecipeMap: Readonly<Ref<ReadonlyMap<number, ForgeRecipe>>>;
   getMemberMaxHealth: (characterId: number) => number | undefined;
   homeProgress: Ref<HomeProgress>;
+  itemIdDishUseMap: Readonly<Ref<ReadonlyMap<number, DishUse>>>;
   kitContext: KitContext;
 }

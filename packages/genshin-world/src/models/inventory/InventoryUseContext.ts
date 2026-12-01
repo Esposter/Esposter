@@ -15,9 +15,9 @@ export interface InventoryUseContext {
   cookingProgress: CookingProgress;
   craftingProgress: CraftingProgress;
   craftingRecipeMap: ReadonlyMap<number, CraftingRecipe>;
-  dishUseMap: ReadonlyMap<number, DishUse>;
   forgeProgress: ForgeProgress;
   forgeRecipeMap: ReadonlyMap<number, ForgeRecipe>;
   homeProgress: HomeProgress;
   instructionRecipeMap: ReadonlyMap<number, CookingRecipe>;
+  itemIdDishUseMap: ReadonlyMap<number, DishUse>;
 }

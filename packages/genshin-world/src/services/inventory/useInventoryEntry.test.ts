@@ -56,7 +56,7 @@ describe(useInventoryEntry, () => {
     quickSwapItemIds: [],
   });
   const createContext = (
-    dishUseMap: ReadonlyMap<number, DishUse>,
+    itemIdDishUseMap: ReadonlyMap<number, DishUse>,
     party = createParty([EATER_ID]),
     wallet = EMPTY_WALLET,
     cookingProgress: CookingProgress = { learnedRecipeIds: [], proficiencies: {} },
@@ -66,8 +66,8 @@ describe(useInventoryEntry, () => {
     cookingProgress,
     craftingProgress: { learnedRecipeIds: [] },
     craftingRecipeMap: new Map<number, CraftingRecipe>(),
-    dishUseMap,
     eaterId: EATER_ID,
+    itemIdDishUseMap,
     forgeProgress: createForgeProgress(NOW),
     forgeRecipeMap: new Map<number, ForgeRecipe>(),
     getMaxHealth: () => MAX_HEALTH,

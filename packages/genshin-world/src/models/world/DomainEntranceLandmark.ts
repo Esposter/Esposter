@@ -1,4 +1,5 @@
 import type { BaseLandmark } from "#src/models/world/BaseLandmark";
+import type { Landmark } from "#src/models/world/Landmark";
 import type { LandmarkArrival } from "#src/models/world/LandmarkArrival";
 
 import { DomainKind } from "#src/models/domains/DomainKind";
@@ -27,3 +28,6 @@ export const domainEntranceLandmarkSchema = baseLandmarkSchema.safeExtend({
   kind: z.literal(LandmarkKind.DomainEntrance),
   titleTextKey: z.enum(GameTextKey),
 }) satisfies z.ZodType<DomainEntranceLandmark>;
+
+export const checkIsDomainEntranceLandmark = (landmark: Landmark): landmark is DomainEntranceLandmark =>
+  landmark.kind === LandmarkKind.DomainEntrance;

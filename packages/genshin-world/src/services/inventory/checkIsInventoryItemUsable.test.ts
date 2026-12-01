@@ -31,7 +31,7 @@ describe(checkIsInventoryItemUsable, () => {
     cookingProgress: { learnedRecipeIds: [], proficiencies: {} },
     craftingProgress: { learnedRecipeIds: [] },
     craftingRecipeMap: new Map(),
-    dishUseMap: new Map(),
+    itemIdDishUseMap: new Map(),
     forgeProgress: createForgeProgress(EPOCH),
     forgeRecipeMap: new Map(),
     homeProgress: HOME_PROGRESS,

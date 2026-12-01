@@ -34,7 +34,6 @@ export const useWorldExploration = ({
   const { reputationCity } = storeToRefs(worldReputationStore);
   const { payReputationReward } = worldReputationStore;
   const worldSessionStore = useWorldSessionStore();
-  // The areas the map counts the exploration of, read as the world opens, each with the placed doings that stand in it
   const explorationAreas = useExplorationAreas(worldSessionStore.gameDataBaseUrl);
   const placedExplorationAreas = computed(() =>
     placeExplorationDoings(explorationAreas.value, catalogue, placedDoings.value),

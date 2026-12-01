@@ -12,6 +12,6 @@ export const checkIsInventoryItemUsable = (item: InventoryItem, context: Invento
   if (checkIsFragileResin(item)) return true;
   const learning = getInventoryItemLearning(item, context);
   if (learning !== undefined) return !learning.isOpen;
-  if (item.definition.category === ItemCategory.Food) return context.dishUseMap.has(item.definition.id);
+  if (item.definition.category === ItemCategory.Food) return context.itemIdDishUseMap.has(item.definition.id);
   return false;
 };

@@ -105,30 +105,27 @@ export const useWorldInteractables = ({
   );
   const interactables = computed<Interactable[]>(() => {
     if (homeRealmVisit.value) return computeHomeRealmInteractables(worldSessionStore.gameText);
-    // The Spiral Abyss's entrance is offered on the key as the Moon Spire's, standing provisionally at the centre of
-    // Cape Oath
-    const { x: abyssX, z: abyssZ } = ABYSS_ENTRANCE_POSITION;
-    const abyssEntrance: Interactable = {
-      id: ABYSS_ENTRANCE_INTERACTABLE_ID,
-      kind: InteractionKind.Activate,
-      name: worldSessionStore.gameText[GameTextKey.AbyssMoonSpire],
-      position: { x: abyssX, y: getGroundHeight(abyssX, abyssZ), z: abyssZ },
-    };
-    // Each Frostbearing Tree is named by its game text and offered to on the key, so its row is an activation like a
-    // Statue's
-    const frostbearingTrees = frostbearingTreePlaces.map(({ id, position: { x, z } }) => ({
-      id,
-      kind: InteractionKind.Activate,
-      name: worldSessionStore.gameText[GameTextKey.FrostbearingTree],
-      position: { x, y: getGroundHeight(x, z), z },
-    }));
     // A locked landmark is resonated with on the key, named by the game's text for its kind
-    const toLandmarkInteractable = ({ id, position: { x, z } }: PlaceLandmark, textKey: GameTextKey): Interactable => ({
+    const toLandmarkInteractable = (
+      { id, position: { x, z } }: Pick<PlaceLandmark, "id" | "position">,
+      textKey: GameTextKey,
+    ): Interactable => ({
       id,
       kind: InteractionKind.Activate,
       name: worldSessionStore.gameText[textKey],
       position: { x, y: getGroundHeight(x, z), z },
     });
+    // The Spiral Abyss's entrance is offered on the key as the Moon Spire's, standing provisionally at the centre of
+    // Cape Oath
+    const abyssEntrance = toLandmarkInteractable(
+      { id: ABYSS_ENTRANCE_INTERACTABLE_ID, position: ABYSS_ENTRANCE_POSITION },
+      GameTextKey.AbyssMoonSpire,
+    );
+    // Each Frostbearing Tree is named by its game text and offered to on the key, so its row is an activation like a
+    // Statue's
+    const frostbearingTrees = frostbearingTreePlaces.map((place) =>
+      toLandmarkInteractable(place, GameTextKey.FrostbearingTree),
+    );
     return [
       ...pickUpInteractables.value,
       ...residentInteractables.value,

@@ -1,3 +1,4 @@
+import type { DomainChallengeLevel } from "#src/models/domains/DomainChallengeLevel";
 import type { DomainChallengeLevelMap } from "#src/models/domains/DomainChallengeLevelMap";
 import type { DomainSchedule } from "#src/models/domains/DomainSchedule";
 import type { Enemy } from "#src/models/enemy/Enemy";
@@ -51,25 +52,19 @@ const createDomainEntrance = (): DomainEntranceLandmark => ({
 
 // A boss in the arena's camp, staggered by its shield's break
 const createBrokenBoss = (campId: string): Enemy => createTestBoss({ campId, poise: 0, state: EnemyState.Stagger });
+// The level each entry's challenge runs in the tests: one Stormterror Dvalin wave, which its one defeat ends
+const stormterrorLevel: DomainChallengeLevel = {
+  defeatTarget: 1,
+  timeLimitSeconds: Number.POSITIVE_INFINITY,
+  waves: [[{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin, name: "Stormterror Dvalin" }]],
+};
 
 const createDomains = (clock = createWorldClock(Temporal.Instant.fromEpochMilliseconds(0))) => {
   // The challenge levels the tests enter, made up with the one enemy each fight needs: the weekly boss's at rank 40,
   // And the Domain of Forgery's at rank 15 that the day tests open
   const domainChallengeLevels: DomainChallengeLevelMap = {
-    "2": {
-      "15": {
-        defeatTarget: 1,
-        timeLimitSeconds: Number.POSITIVE_INFINITY,
-        waves: [[{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin, name: "Stormterror Dvalin" }]],
-      },
-    },
-    "1006": {
-      "40": {
-        defeatTarget: 1,
-        timeLimitSeconds: Number.POSITIVE_INFINITY,
-        waves: [[{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin, name: "Stormterror Dvalin" }]],
-      },
-    },
+    "2": { "15": stormterrorLevel },
+    "1006": { "40": stormterrorLevel },
   };
   const { events } = startTestWorldSession({ getWorldNow: clock.getWorldNow, worldNow: clock.worldNow });
   startTestAdventureRank(40);

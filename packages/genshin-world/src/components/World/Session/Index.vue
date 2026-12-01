@@ -510,7 +510,7 @@ const {
 const abyssBonusLines = shallowRef<AttributeLine[]>([]);
 // The constellations each character holds and the name of its own Stella Fortuna, which the character screen and the
 // Wish read
-const { characterIdConstellationsMap, stellaFortunaNameTextIdMap } = useWorldConstellations();
+const { characterIdConstellationsMap, characterIdStellaFortunaNameTextIdMap } = useWorldConstellations();
 // The roster the player fields, which the combat and every feature that reads the team are started over
 const worldPartyStore = useWorldPartyStore();
 const { activeCharacterId, characterIdSkillGlyphsMap, characters, deployedCharacterIds } = storeToRefs(worldPartyStore);
@@ -584,7 +584,7 @@ const { grantRewards } = useWorldQuestRewards({
     statTables.characterDataMap.get(character.id)?.ascensionPhases[character.ascension]?.maxLevel ?? 0,
 });
 // The dishes' uses, read as the bag opens. A food the bag uses is eaten by the character on the field, through its use
-const { dishUseMap } = useWorldDishes({ dishes: computed(() => records.dishes) });
+const { itemIdDishUseMap } = useWorldDishes({ dishes: computed(() => records.dishes) });
 const {
   blacksmithPlace,
   forgeAmount,
@@ -619,11 +619,11 @@ const { useBagEntry } = useWorldBagUse({
   blueprintMap,
   craftingProgress,
   craftingRecipeMap,
-  dishUseMap,
   forgeProgress,
   forgeRecipeMap,
   getMemberMaxHealth,
   homeProgress,
+  itemIdDishUseMap,
   kitContext,
 });
 // The residents of the regions in reach, which the talks and a keeper's screen are read from
@@ -1404,7 +1404,7 @@ useWorldSaveSync({
           :cooking-progress
           :crafting-progress
           :crafting-recipe-map
-          :dish-use-map
+          :item-id-dish-use-map
           :forge-progress
           :forge-recipe-map
           :game-text
@@ -1441,7 +1441,7 @@ useWorldSaveSync({
           :get-world-now
           :now="worldNow"
           :wish-schedule="records.wishSchedule"
-          :stella-fortuna-name-text-id-map
+          :character-id-stella-fortuna-name-text-id-map
           :trials
           @close="closeScreen()"
           @start-trial="(trial) => openTrial(trial)"

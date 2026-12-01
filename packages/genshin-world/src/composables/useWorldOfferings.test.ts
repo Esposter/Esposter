@@ -46,7 +46,7 @@ describe(useWorldOfferings, () => {
       new Map([[OfferingKind.FrostbearingTree, { heldCounts: {}, level: 1 }]]),
     );
     const gainedAdventureExps: number[] = [];
-    const frostbearingTreePlace: FrostbearingTreePlace = { id: "tree", position: { x: 1, z: 2 } };
+    const frostbearingTreePlace: FrostbearingTreePlace = { id: "id", position: { x: 1, z: 2 } };
     const placedDrops: [FrostbearingTreePlace, DroppedItem[]][] = [];
     const achievementEvents: AchievementEvent[][] = [];
     events.on("achievementEvents", (emitted) => {

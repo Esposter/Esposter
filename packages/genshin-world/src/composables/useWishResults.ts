@@ -7,11 +7,11 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 import { ref } from "vue";
 
 interface WishResultsSource {
+  // The text id of each character's own Stella Fortuna's name, by the character's id, for a character with one set
+  getCharacterIdStellaFortunaNameTextIdMap: () => ReadonlyMap<number, string>;
   getGameText: () => GameText;
   // The names the stat tables cite by text id, in the reader's language
   getNameText: () => Readonly<Record<string, string>>;
-  // The text id of each character's own Stella Fortuna's name, by the character's id, for a character with one set
-  getStellaFortunaNameTextIdMap: () => ReadonlyMap<number, string>;
   // The count text of an amount of a currency, in the reader's language
   toCountText: (currency: Currency, quantity: number) => string;
 }
@@ -19,9 +19,9 @@ interface WishResultsSource {
 // The cards the screen shows, which a set's draws replace, and the card each drawn result shows: its name, rarity and
 // Capturing radiance, and the Stella Fortuna and the return it brought as their count texts
 export const useWishResults = ({
+  getCharacterIdStellaFortunaNameTextIdMap,
   getGameText,
   getNameText,
-  getStellaFortunaNameTextIdMap,
   toCountText,
 }: WishResultsSource) => {
   const results = ref<WishResultCell[]>([]);
@@ -29,7 +29,7 @@ export const useWishResults = ({
   // Or the Masterless one a five-star past six copies brought, "" for none
   const toStellaFortunaText = ({ item, masterlessStellaFortunaCount, stellaFortunaCount }: WishResult): string => {
     if (stellaFortunaCount) {
-      const nameTextId = getStellaFortunaNameTextIdMap().get(item.id);
+      const nameTextId = getCharacterIdStellaFortunaNameTextIdMap().get(item.id);
       // A name the names do not hold yet shows no count, rather than a bare one
       const name = nameTextId === undefined ? "" : getNameText()[nameTextId];
       return name ? fillGameTextValues(getGameText()[GameTextKey.ItemCount], name, stellaFortunaCount) : "";

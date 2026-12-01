@@ -51,7 +51,7 @@ export const props = {
   cookingProgress: { learnedRecipeIds: [], proficiencies: {} },
   craftingProgress: { learnedRecipeIds: [] },
   craftingRecipeMap: new Map(),
-  dishUseMap: new Map(),
+  itemIdDishUseMap: new Map(),
   forgeProgress: createForgeProgress(Temporal.Instant.fromEpochMilliseconds(0)),
   forgeRecipeMap: new Map(),
   gadgetRows: [],

@@ -27,6 +27,8 @@ import { GameScreen, WishScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 
 interface Props {
+  // The text id of each character's own Stella Fortuna's name, by the character's id, for a character with one set
+  characterIdStellaFortunaNameTextIdMap: ReadonlyMap<number, string>;
   gameText: GameText;
   // The world's clock as a draw reads it at the moment the draw is made
   getWorldNow: () => Temporal.Instant;
@@ -37,8 +39,6 @@ interface Props {
   now: Temporal.Instant;
   // The game's stat tables, which the banners' pools are read from
   statTables: StatTables;
-  // The text id of each character's own Stella Fortuna's name, by the character's id, for a character with one set
-  stellaFortunaNameTextIdMap: ReadonlyMap<number, string>;
   // The character trials, each offered on the banner whose featured five-star is its character
   trials: readonly Trial[];
   // The wish schedule's event banners, each offered only inside its window
@@ -56,13 +56,13 @@ const pityMap = defineModel<Readonly<Record<BannerKind, WishPity>>>("pityMap", {
 const wishHistory = defineModel<WishDrawSave[]>("wishHistory", { required: true });
 const wallet = defineModel<Wallet>("wallet", { required: true });
 const {
+  characterIdStellaFortunaNameTextIdMap,
   gameText,
   getWorldNow,
   itemRooms,
   nameText,
   now,
   statTables,
-  stellaFortunaNameTextIdMap,
   trials,
   wishSchedule,
 } = defineProps<Props>();
@@ -106,9 +106,9 @@ const timeRemainingText = useWishTimeRemaining({
 });
 const { fatePoints, isWeaponWish } = useWishEpitomizedPath({ bannerKind, getGameText: () => gameText, pityMap });
 const { results, toResultCell } = useWishResults({
+  getCharacterIdStellaFortunaNameTextIdMap: () => characterIdStellaFortunaNameTextIdMap,
   getGameText: () => gameText,
   getNameText: () => nameText,
-  getStellaFortunaNameTextIdMap: () => stellaFortunaNameTextIdMap,
   toCountText,
 });
 const wish = useWishDraw({

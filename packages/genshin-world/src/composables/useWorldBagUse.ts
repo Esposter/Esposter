@@ -15,11 +15,11 @@ export const useWorldBagUse = ({
   blueprintMap,
   craftingProgress,
   craftingRecipeMap,
-  dishUseMap,
   forgeProgress,
   forgeRecipeMap,
   getMemberMaxHealth,
   homeProgress,
+  itemIdDishUseMap,
   kitContext,
 }: WorldBagUseOptions) => {
   const worldCookingStore = useWorldCookingStore();
@@ -35,11 +35,11 @@ export const useWorldBagUse = ({
       cookingProgress: cookingProgress.value,
       craftingProgress: craftingProgress.value,
       craftingRecipeMap: craftingRecipeMap.value,
-      dishUseMap: dishUseMap.value,
       forgeProgress: forgeProgress.value,
       forgeRecipeMap: forgeRecipeMap.value,
       homeProgress: homeProgress.value,
       instructionRecipeMap: instructionRecipeMap.value,
+      itemIdDishUseMap: itemIdDishUseMap.value,
     };
     const use = useInventoryEntry(inventory.value, entryId, {
       ...bagUseContext,

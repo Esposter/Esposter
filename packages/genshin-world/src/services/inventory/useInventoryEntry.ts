@@ -30,7 +30,17 @@ export const useInventoryEntry = (
     wallet: Wallet;
   },
 ): InventoryEntryUse | undefined => {
-  const { count = 1, dishUseMap, eaterId, getMaxHealth, kitEffectState, now, party, resinParam, wallet } = context;
+  const {
+    count = 1,
+    eaterId,
+    getMaxHealth,
+    itemIdDishUseMap,
+    kitEffectState,
+    now,
+    party,
+    resinParam,
+    wallet,
+  } = context;
   const item = inventory.items.find(({ id }) => id === entryId);
   if (item === undefined) return undefined;
   if (checkIsFragileResin(item)) return refillOriginalResinWithFragileResin(inventory, wallet, now, resinParam);
@@ -38,7 +48,7 @@ export const useInventoryEntry = (
   if (learning !== undefined) return learning.learn(inventory);
   switch (item.definition.category) {
     case ItemCategory.Food: {
-      const dishUse = dishUseMap.get(item.definition.id);
+      const dishUse = itemIdDishUseMap.get(item.definition.id);
       if (dishUse === undefined) return undefined;
       const eatenInventory = eatDish(inventory, item.definition.id, dishUse, {
         count,

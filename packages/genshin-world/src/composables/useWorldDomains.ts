@@ -1,18 +1,14 @@
 import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
-import type { StormterrorFight } from "#src/models/bosses/StormterrorFight";
-import type { DomainChallengeLevel } from "#src/models/domains/DomainChallengeLevel";
+import type { DomainArena } from "#src/models/domains/DomainArena";
 import type { DomainChallengeLevelMap } from "#src/models/domains/DomainChallengeLevelMap";
+import type { DomainChallengeRun } from "#src/models/domains/DomainChallengeRun";
 import type { DomainDisorderTrigger } from "#src/models/domains/DomainDisorderTrigger";
 import type { DomainLevelRow } from "#src/models/domains/DomainLevelRow";
 import type { DomainSchedule } from "#src/models/domains/DomainSchedule";
-import type { TreeArtifact } from "#src/models/domains/TreeArtifact";
-import type { EnemyCamp } from "#src/models/enemy/EnemyCamp";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { BlossomClaimOffer } from "#src/models/originalResin/BlossomClaimOffer";
-import type { RewardItem } from "#src/models/reward/RewardItem";
 import type { DomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
 import type { WorldChallengeStep } from "#src/models/world/WorldChallengeStep";
-import type { GroundPoint } from "genshin-engine";
 import type { Ref } from "vue";
 
 import { GameDataset } from "#src/models/data/GameDataset";
@@ -21,7 +17,7 @@ import { DomainKind } from "#src/models/domains/DomainKind";
 import { domainScheduleSchema } from "#src/models/domains/DomainSchedule";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
-import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { checkIsDomainEntranceLandmark } from "#src/models/world/DomainEntranceLandmark";
 import { checkIsWeeklyBossEntryOpen } from "#src/services/bosses/checkIsWeeklyBossEntryOpen";
 import { checkIsWeeklyBossFirstClaimable } from "#src/services/bosses/checkIsWeeklyBossFirstClaimable";
 import { claimWeeklyBossFirstClear } from "#src/services/bosses/claimWeeklyBossFirstClear";
@@ -59,38 +55,6 @@ import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
-// The arena a domain's level is entered into: its stand-in beside the entrance, the level it runs, and the reward items
-// Its tree grants when cleared
-interface DomainArena {
-  areaId: string;
-  artifactSetIds: readonly number[];
-  center: GroundPoint;
-  disorder: string;
-  domainKind: DomainKind;
-  enemyLevel: number;
-  entryId: number;
-  // Whether the level is its domain's highest tier, which a weekly boss's clear of marks for its first clear to claim
-  isTopTier: boolean;
-  level: DomainChallengeLevel;
-  // The epoch millisecond the arena was entered, which names each wave's camp apart from the one before
-  startedAt: number;
-  treeArtifacts: TreeArtifact[];
-  treeRewards: RewardItem[];
-}
-
-// A challenge run in the arena: the camp of the wave in play, and the defeats and the time it has counted so far
-interface DomainChallengeRun {
-  camp: EnemyCamp;
-  defeats: number;
-  defeatsInWave: number;
-  elapsedMilliseconds: number;
-  // The shield breaks the arena's enemy took since the last step, which Stormterror's fight counts
-  pendingShieldBreaks: number;
-  // Stormterror's fight, held only by a run whose arena holds Stormterror
-  stormterrorFight?: StormterrorFight | undefined;
-  waveIndex: number;
-}
-
 // The domain entrances the player has unlocked, the one whose screen is open, and the arena its level runs in. A
 // Level's waves spawn one after another at the arena, the defeats of the wave in play count toward the level's target,
 // And the challenge ends as the rule says. A clear raises the Petrified Tree the player claims before leaving the
@@ -124,9 +88,7 @@ export const useWorldDomains = ({
   const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
   const { events, getWorldNow, setInventory, setWallet } = worldSessionStore;
   const unlockedDomainEntrances = computed(() =>
-    unlockedLandmarks.value.filter(
-      (landmark): landmark is DomainEntranceLandmark => landmark.kind === LandmarkKind.DomainEntrance,
-    ),
+    unlockedLandmarks.value.filter((landmark) => checkIsDomainEntranceLandmark(landmark)),
   );
   const domainEntrance = shallowRef<DomainEntranceLandmark>();
   const domainSchedule = shallowRef<DomainSchedule>();
@@ -215,7 +177,6 @@ export const useWorldDomains = ({
     if (!challenge?.stormterrorFight || enemy.campId !== challenge.camp.id) return;
     domainChallenge.value = { ...challenge, pendingShieldBreaks: challenge.pendingShieldBreaks + 1 };
   });
-
   // A disorder that triggers on the fight is answered while its challenge runs, its cooldown read off the challenge's
   // Clock, which pauses with the world as the challenge's own does
   const triggerDisorder = (trigger: DomainDisorderTrigger) => {
@@ -237,7 +198,6 @@ export const useWorldDomains = ({
   events.on("reactionTriggered", (_enemy, reactions) => {
     triggerDisorder({ kind: "reaction", reactions });
   });
-
   // A level entered from the screen fades into its stand-in arena beside the entrance, where its first wave spawns. A
   // Level with no challenge data or closed at the moment does not enter, and an arena already entered is not entered
   // Again
@@ -350,7 +310,6 @@ export const useWorldDomains = ({
     leaveDomain();
     return [];
   };
-
   // A weekly boss's first clear, claimed once from the handbook: its talent materials go into the bag, and the claim is
   // Recorded
   const claimWeeklyBossFirstClearReward = (entryId: number) => {
@@ -396,9 +355,7 @@ export const useWorldDomains = ({
   // Player can do
   const handbookDomains = computed(() =>
     toHandbookDomains(
-      jumpLandmarks.value.filter(
-        (landmark): landmark is DomainEntranceLandmark => landmark.kind === LandmarkKind.DomainEntrance,
-      ),
+      jumpLandmarks.value.filter((landmark) => checkIsDomainEntranceLandmark(landmark)),
       {
         adventureRank: rank.value,
         clearedDomainIds: clearedDomainIds.value,

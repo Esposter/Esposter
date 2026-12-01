@@ -24,7 +24,7 @@ export const useWorldConstellations = () => {
   );
   const characterIdConstellationsMap = computed(() => getCharacterIdConstellationsMap(constellationKits.value));
   // The text id of each character's own Stella Fortuna's name, by the character's id, for a character with one set
-  const stellaFortunaNameTextIdMap = computed(
+  const characterIdStellaFortunaNameTextIdMap = computed(
     () =>
       new Map(
         Array.from(
@@ -33,5 +33,5 @@ export const useWorldConstellations = () => {
         ),
       ),
   );
-  return { characterIdConstellationsMap, stellaFortunaNameTextIdMap };
+  return { characterIdConstellationsMap, characterIdStellaFortunaNameTextIdMap };
 };

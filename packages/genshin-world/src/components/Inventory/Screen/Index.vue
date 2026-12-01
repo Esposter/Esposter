@@ -43,8 +43,6 @@ interface Props {
   cookingProgress: CookingProgress;
   craftingProgress: CraftingProgress;
   craftingRecipeMap: ReadonlyMap<number, CraftingRecipe>;
-  // The dishes' uses by the item id each is eaten from, which decides the entries the bag offers a Use
-  dishUseMap: ReadonlyMap<number, DishUse>;
   forgeProgress: ForgeProgress;
   forgeRecipeMap: ReadonlyMap<number, ForgeRecipe>;
   // The widget config's gadgets, whose equipable ones the gadget tab offers to equip to the quick-use slot
@@ -60,6 +58,8 @@ interface Props {
   // The dish each instruction item teaches, by the item's id, which an instruction's Use is offered from
   instructionRecipeMap: ReadonlyMap<number, CookingRecipe>;
   inventory: Inventory;
+  // The dishes' uses by the item id each is eaten from, which decides the entries the bag offers a Use
+  itemIdDishUseMap: ReadonlyMap<number, DishUse>;
   // The tabs' rooms the game gives each tab it counts on its own, by the tab's category, which a tab's capacity is read
   // From
   itemRooms: ItemCategoryRoomMap;
@@ -78,7 +78,6 @@ const {
   cookingProgress,
   craftingProgress,
   craftingRecipeMap,
-  dishUseMap,
   forgeProgress,
   forgeRecipeMap,
   gadgetRows,
@@ -89,6 +88,7 @@ const {
   initialSort,
   instructionRecipeMap,
   inventory,
+  itemIdDishUseMap,
   itemRooms,
   materialDataMap,
   names,
@@ -139,11 +139,11 @@ const displayCells = computed((): InventoryCell[] => {
     cookingProgress,
     craftingProgress,
     craftingRecipeMap,
-    dishUseMap,
     forgeProgress,
     forgeRecipeMap,
     homeProgress,
     instructionRecipeMap,
+    itemIdDishUseMap,
   };
   const itemCells = computeInventoryTab(inventory.items, category.value, {
     isDescending: isDescending.value,
@@ -162,7 +162,7 @@ const displayCells = computed((): InventoryCell[] => {
           ? fillGameTextValues(gameText[GameTextKey.LevelFormat], level)
           : `+${level}`;
     return {
-      amountMaximum: checkIsInventoryItemAmountable(item, dishUseMap) ? quantity : undefined,
+      amountMaximum: checkIsInventoryItemAmountable(item, itemIdDishUseMap) ? quantity : undefined,
       caption,
       id: String(id),
       isDestroyable: checkIsInventoryItemDestroyable(item),

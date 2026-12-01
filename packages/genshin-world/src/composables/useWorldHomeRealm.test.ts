@@ -21,6 +21,7 @@ describe(useWorldHomeRealm, () => {
     region: "",
   };
   const standing = { position: { x: 3, y: 5, z: -4 }, yaw: 1 };
+  const destination = { heightOffset: 0, point: { x: 100, z: 100 }, yaw: 0 };
 
   test("the pot's gadget sets the pot down at the feet, and any other gadget sets nothing down", () => {
     expect.hasAssertions();
@@ -64,7 +65,7 @@ describe(useWorldHomeRealm, () => {
     toggleHomeRealm({ getGroundHeight: () => 2, jumpTo, standing });
     const visit = homeRealmVisit.value;
 
-    teleport({ heightOffset: 0, point: { x: 100, z: 100 }, yaw: 0 }, jumpTo);
+    teleport(destination, jumpTo);
 
     expect(homeRealmVisit.value).toBeUndefined();
     expect(jumpTo).toHaveBeenLastCalledWith(visit?.pose);
@@ -74,7 +75,6 @@ describe(useWorldHomeRealm, () => {
     expect.hasAssertions();
 
     const jumpTo = vi.fn<(pose: WorldJumpPose) => void>();
-    const destination = { heightOffset: 0, point: { x: 100, z: 100 }, yaw: 0 };
     const { homeRealmVisit, teleport } = useWorldHomeRealm();
     teleport(destination, jumpTo);
 
