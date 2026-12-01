@@ -18,7 +18,7 @@ export const INAZUMA_GENERAL_GOODS_SHOP_ID = 1056;
 export const MONDSTADT_SOUVENIR_SHOP_ID = 1002;
 // Brook's and Draff's shops, the two city vendors the wiki gives by day only, from six in the morning until seven at
 // Night
-const BROOK_SHOP_ID = 1015;
+export const BROOK_SHOP_ID = 1015;
 export const DRAFF_SHOP_ID = 1017;
 export const DAY_VENDOR_SHOP_IDS: readonly number[] = [BROOK_SHOP_ID, DRAFF_SHOP_ID];
 // The shop Paimon's Bargains sells its Fates from, by the shop's id, which its screen reads the Fates of
@@ -44,27 +44,42 @@ export const REALM_DEPOT_GOODS_KEYS: readonly Extract<GameDataKey, `shops/${stri
   "shops/realmDepotCreatures",
   "shops/realmDepotWood",
 ];
+// The city vendors' shops by the shop's id, which the vendor NPC map and the goods keys below both read
+export const GOOD_HUNTER_SHOP_ID = 1005;
+export const FLORA_SHOP_ID = 1011;
+export const CHARLES_SHOP_ID = 1012;
+export const SHILIU_SHOP_ID = 1013;
+export const SCHULZ_SHOP_ID = 1014;
+export const CHLORIS_SHOP_ID = 1018;
+export const MONDSTADT_FISHING_SHOP_ID = 1064;
+export const LIYUE_FISHING_SHOP_ID = 1065;
+export const INAZUMA_FISHING_SHOP_ID = 1066;
+export const SUMERU_FISHING_SHOP_ID = 1071;
+export const FONTAINE_FISHING_SHOP_ID = 1090;
+export const NATLAN_FISHING_SHOP_ID = 1122;
+export const NOD_KRAI_FISHING_SHOP_ID = 1137;
+export const SNEZHNAYA_FISHING_SHOP_ID = 1156;
 // The shops a city vendor sells from, by the shop's id, each with the keys of the shops dataset its goods are published
 // In, read in the keys' order and joined into one list, which a shop whose goods are split across keys needs
 export const SHOP_GOODS_KEYS: readonly (readonly [number, readonly Extract<GameDataKey, `shops/${string}`>[]])[] = [
   [PAIMON_BARGAINS_SHOP_ID, ["shops/paimonsBargains"]],
   [MONDSTADT_SOUVENIR_SHOP_ID, ["shops/souvenirMondstadt"]],
   [MONDSTADT_GENERAL_GOODS_SHOP_ID, ["shops/mondstadtGeneralGoods"]],
-  [1005, ["shops/goodHunter"]],
-  [1011, ["shops/mondstadtFlora"]],
-  [1012, ["shops/mondstadtCharles"]],
-  [1013, ["shops/mondstadtShiliu"]],
-  [1014, ["shops/mondstadtSchulz"]],
-  [1015, ["shops/mondstadtBrook"]],
-  [1017, ["shops/mondstadtDraff"]],
-  [1018, ["shops/mondstadtChloris"]],
-  [1064, ["shops/mondstadtFishing"]],
-  [1065, ["shops/liyueFishing"]],
-  [1066, ["shops/inazumaFishing"]],
-  [1071, ["shops/sumeruFishing"]],
-  [1090, ["shops/fontaineFishing"]],
-  [1122, ["shops/natlanFishing"]],
-  [1137, ["shops/nodKraiFishing"]],
-  [1156, ["shops/snezhnayaFishing"]],
+  [GOOD_HUNTER_SHOP_ID, ["shops/goodHunter"]],
+  [FLORA_SHOP_ID, ["shops/mondstadtFlora"]],
+  [CHARLES_SHOP_ID, ["shops/mondstadtCharles"]],
+  [SHILIU_SHOP_ID, ["shops/mondstadtShiliu"]],
+  [SCHULZ_SHOP_ID, ["shops/mondstadtSchulz"]],
+  [BROOK_SHOP_ID, ["shops/mondstadtBrook"]],
+  [DRAFF_SHOP_ID, ["shops/mondstadtDraff"]],
+  [CHLORIS_SHOP_ID, ["shops/mondstadtChloris"]],
+  [MONDSTADT_FISHING_SHOP_ID, ["shops/mondstadtFishing"]],
+  [LIYUE_FISHING_SHOP_ID, ["shops/liyueFishing"]],
+  [INAZUMA_FISHING_SHOP_ID, ["shops/inazumaFishing"]],
+  [SUMERU_FISHING_SHOP_ID, ["shops/sumeruFishing"]],
+  [FONTAINE_FISHING_SHOP_ID, ["shops/fontaineFishing"]],
+  [NATLAN_FISHING_SHOP_ID, ["shops/natlanFishing"]],
+  [NOD_KRAI_FISHING_SHOP_ID, ["shops/nodKraiFishing"]],
+  [SNEZHNAYA_FISHING_SHOP_ID, ["shops/snezhnayaFishing"]],
   [REALM_DEPOT_SHOP_ID, REALM_DEPOT_GOODS_KEYS],
 ];
