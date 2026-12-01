@@ -7,8 +7,7 @@ export const BannerKind = {
   WeaponEvent: "WeaponEvent",
 } as const;
 export type BannerKind = (typeof BannerKind)[keyof typeof BannerKind];
-// In the order the game shows them across the wish screen's head. It is written out, since lint sorts an enum's members
-// And the enum's own order is alphabetical
+// In the order the game shows them across the wish screen's head
 export const BannerKinds: readonly BannerKind[] = [
   BannerKind.Beginners,
   BannerKind.CharacterEvent,

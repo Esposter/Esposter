@@ -95,6 +95,7 @@ written by the generator that reads that data (`createValueSetString`), never me
   `packages/shared` and `packages/parse-tmx`) annotate the array explicitly:
   `export const FooTypes: readonly FooType[] = Object.values(FooType);`. In the app, let it infer.
 
+- **A display order the enum's own order cannot hold is written as a typed array of its members, in that order** — `sorting/sort-enums` keeps an enum's members alphabetical, so a list the game shows in another order (`BannerKinds`, `Elements`) is an `: readonly FooType[]` array beside the enum. Its comment says what the order is, never why it is an array.
 - **Never write `Object.values(SomeSet)` inline** — use the exported array. The one exception is a citty command's enum argument `options`, written inline: a spread readonly list loses the parsed value's default under `defineCommand`'s `const` parameter (the `cli` skill, "Arguments are declared by kind").
 - **The values array lives in the set's own file, never at a consumption site** — a
   `const FooTypes = Object.values(FooType)` declared locally in a service/component (or duplicated across two consumers)
