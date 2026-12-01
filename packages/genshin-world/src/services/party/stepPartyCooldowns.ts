@@ -17,9 +17,15 @@ export const stepPartyCooldowns = (party: Party, stepSeconds: number): void => {
       partyMember.skillCooldownSeconds = Math.max(0, runDownSeconds(partyMember.skillCooldownSeconds, stepSeconds));
   }
   // The team's particle cooldowns run off in the same step, each written only while it runs
-  for (const [particleSource, cooldownSeconds] of party.particleCooldownSecondsMap)
+  for (const [particleSource, cooldownSeconds] of party.step.particleCooldownSecondsMap)
     if (cooldownSeconds > 0)
-      party.particleCooldownSecondsMap.set(particleSource, Math.max(0, runDownSeconds(cooldownSeconds, stepSeconds)));
-  if (party.nightsoulBurstCooldownSeconds > 0)
-    party.nightsoulBurstCooldownSeconds = Math.max(0, runDownSeconds(party.nightsoulBurstCooldownSeconds, stepSeconds));
+      party.step.particleCooldownSecondsMap.set(
+        particleSource,
+        Math.max(0, runDownSeconds(cooldownSeconds, stepSeconds)),
+      );
+  if (party.step.nightsoulBurstCooldownSeconds > 0)
+    party.step.nightsoulBurstCooldownSeconds = Math.max(
+      0,
+      runDownSeconds(party.step.nightsoulBurstCooldownSeconds, stepSeconds),
+    );
 };

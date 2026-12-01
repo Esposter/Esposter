@@ -25,14 +25,14 @@ describe(stepPartyCooldowns, () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    party.nightsoulBurstCooldownSeconds = 1;
+    party.step.nightsoulBurstCooldownSeconds = 1;
     stepPartyCooldowns(party, 0.75);
 
-    expect(party.nightsoulBurstCooldownSeconds).toBe(0.25);
+    expect(party.step.nightsoulBurstCooldownSeconds).toBe(0.25);
 
     stepPartyCooldowns(party, 0.75);
 
-    expect(party.nightsoulBurstCooldownSeconds).toBe(0);
+    expect(party.step.nightsoulBurstCooldownSeconds).toBe(0);
   });
 
   test("a burst and a particle cooldown run out on the step their seconds do, not one step late", () => {
@@ -40,12 +40,12 @@ describe(stepPartyCooldowns, () => {
 
     const party = createParty([1]);
     party.characterIdMemberMap.set(1, { ...createPartyMember(), burstCooldownSeconds: 5 });
-    party.particleCooldownSecondsMap.set(ParticleSource.HighVoltage, 5);
+    party.step.particleCooldownSecondsMap.set(ParticleSource.HighVoltage, 5);
     for (let step = 0; step < 300; step++) stepPartyCooldowns(party, FIXED_STEP_SECONDS);
 
-    expect([getPartyMember(party, 1), party.particleCooldownSecondsMap.get(ParticleSource.HighVoltage)]).toStrictEqual([
-      { ...createPartyMember(), burstCooldownSeconds: 0 },
-      0,
-    ]);
+    expect([
+      getPartyMember(party, 1),
+      party.step.particleCooldownSecondsMap.get(ParticleSource.HighVoltage),
+    ]).toStrictEqual([{ ...createPartyMember(), burstCooldownSeconds: 0 }, 0]);
   });
 });

@@ -104,7 +104,9 @@ describe(createFurinaKitBehaviour, () => {
       (effect) => effect.kind === "summon" && effect.id === "furina-salon-attack",
     );
 
-    expect(party.healthChanges.map(({ characterId, healthShare }) => ({ characterId, healthShare }))).toStrictEqual([
+    expect(
+      party.step.healthChanges.map(({ characterId, healthShare }) => ({ characterId, healthShare })),
+    ).toStrictEqual([
       { characterId: FURINA_CHARACTER_ID, healthShare: expect.closeTo(-0.036, 5) },
       { characterId: TEAMMATE_CHARACTER_ID, healthShare: expect.closeTo(-0.036, 5) },
     ]);
@@ -120,7 +122,7 @@ describe(createFurinaKitBehaviour, () => {
     FURINA_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 300 / KIT_FRAMES_PER_SECOND);
 
-    expect(context.party.healthChanges).toStrictEqual([]);
+    expect(context.party.step.healthChanges).toStrictEqual([]);
   });
 
   test("the burst's Fanfare gains a point for each 1% of HP changed and gives every member its DMG Bonus, a change within the debounce landing as it closes", () => {

@@ -13,42 +13,39 @@ describe(stepVerdantDew, () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    party.verdantDew.gatheringSeconds = VERDANT_DEW_GATHERING_SECONDS;
+    party.step.verdantGatheringSeconds = VERDANT_DEW_GATHERING_SECONDS;
     stepVerdantDew(party, VERDANT_DEW_GATHER_SECONDS);
     stepVerdantDew(party, 1);
 
-    expect(party.verdantDew).toStrictEqual({
-      count: 1,
-      gatheredSeconds: expect.closeTo(3 / 60, 9),
-      gatheringSeconds: 0,
-    });
+    expect({
+      gatheredSeconds: party.step.verdantGatheredSeconds,
+      gatheringSeconds: party.step.verdantGatheringSeconds,
+      verdantDew: party.verdantDew,
+    }).toStrictEqual({ gatheredSeconds: expect.closeTo(3 / 60, 9), gatheringSeconds: 0, verdantDew: { count: 1 } });
   });
 
   test("gathers nothing past the most Dew a party holds", () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    party.verdantDew = {
-      count: VERDANT_DEW_MAXIMUM_COUNT,
-      gatheredSeconds: 0,
-      gatheringSeconds: VERDANT_DEW_GATHERING_SECONDS,
-    };
+    party.verdantDew = { count: VERDANT_DEW_MAXIMUM_COUNT };
+    party.step.verdantGatheringSeconds = VERDANT_DEW_GATHERING_SECONDS;
     stepVerdantDew(party, VERDANT_DEW_GATHERING_SECONDS);
 
-    expect(party.verdantDew).toStrictEqual({
-      count: VERDANT_DEW_MAXIMUM_COUNT,
-      gatheredSeconds: 0,
-      gatheringSeconds: 0,
-    });
+    expect({
+      gatheredSeconds: party.step.verdantGatheredSeconds,
+      gatheringSeconds: party.step.verdantGatheringSeconds,
+      verdantDew: party.verdantDew,
+    }).toStrictEqual({ gatheredSeconds: 0, gatheringSeconds: 0, verdantDew: { count: VERDANT_DEW_MAXIMUM_COUNT } });
   });
 
   test("the gathering ends on the step its seconds run out, not one step late", () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    party.verdantDew.gatheringSeconds = 5;
+    party.step.verdantGatheringSeconds = 5;
     for (let step = 0; step < 300; step++) stepVerdantDew(party, FIXED_STEP_SECONDS);
 
-    expect(party.verdantDew.gatheringSeconds).toBe(0);
+    expect(party.step.verdantGatheringSeconds).toBe(0);
   });
 });

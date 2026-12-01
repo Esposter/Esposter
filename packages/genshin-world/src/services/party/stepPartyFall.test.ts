@@ -8,9 +8,9 @@ describe(stepPartyFall, () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    party.fallSecondsRemaining = 5;
+    party.step.fallSecondsRemaining = 5;
     for (let step = 0; step < 300; step++) stepPartyFall(party, FIXED_STEP_SECONDS);
 
-    expect(party.fallSecondsRemaining).toBe(0);
+    expect(party.step.fallSecondsRemaining).toBe(0);
   });
 });

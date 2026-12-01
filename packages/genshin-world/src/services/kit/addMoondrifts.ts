@@ -22,7 +22,7 @@ import {
 // The three to resonate one: three hits on their way to the enemy from its contributors, who are then cleared, owned by
 // The combatant, and the Moondrifts near kept standing their full seconds again
 export const addMoondrifts = (
-  { lunarCrystallize }: Party,
+  { lunarCrystallize, step }: Party,
   enemy: Enemy,
   { characterId }: Combatant,
   reactions: readonly Reaction[],
@@ -41,9 +41,9 @@ export const addMoondrifts = (
           position: { x: enemy.position.x + offset.x, z: enemy.position.z + offset.z },
           secondsRemaining: MOONDRIFT_SECONDS,
         });
-    else if (lunarCrystallize.count >= MOONDRIFT_HARMONY_COUNT && lunarCrystallize.harmonyCooldownSeconds <= 0) {
+    else if (lunarCrystallize.count >= MOONDRIFT_HARMONY_COUNT && step.lunarHarmonyCooldownSeconds <= 0) {
       lunarCrystallize.count -= MOONDRIFT_HARMONY_COUNT;
-      lunarCrystallize.harmonyCooldownSeconds = MOONDRIFT_HARMONY_COOLDOWN_SECONDS;
+      step.lunarHarmonyCooldownSeconds = MOONDRIFT_HARMONY_COOLDOWN_SECONDS;
       const contributorIds = new Set(lunarCrystallize.contributorIds);
       for (const secondsRemaining of MOONDRIFT_HARMONY_HIT_SECONDS)
         enemy.moondriftHarmonyHits.push({ contributorIds, ownerId: characterId, secondsRemaining });

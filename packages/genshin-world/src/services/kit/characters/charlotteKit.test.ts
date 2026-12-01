@@ -160,7 +160,7 @@ describe(createCharlotteKitBehaviour, () => {
     // Charlotte's heal lands on the partner, and the step sends the change, which starts constellation 1 and heals at
     // Once
     changeKitMemberHealth(context, charlotte, PARTNER_CHARACTER_ID, 1);
-    emitKitEvent({ ...takeOne(context.party.healthChanges), kind: KitEventKind.HealthChanged }, context);
+    emitKitEvent({ ...takeOne(context.party.step.healthChanges), kind: KitEventKind.HealthChanged }, context);
     buffKitMember(context.kitEffectState, CHARLOTTE_CHARACTER_ID, {
       amount: 1,
       attribute: Attribute.AttackPercent,

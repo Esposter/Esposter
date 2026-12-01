@@ -19,7 +19,7 @@ export const triggerKitNightsoulBurst = (enemy: Enemy, striker: Combatant, conte
   const natlanCount = getDeployedCombatants(party, characterIdCombatantMap).filter(
     ({ regionId }) => regionId === NATLAN_REGION_ID,
   ).length;
-  if (natlanCount === 0 || party.nightsoulBurstCooldownSeconds > 0) return;
-  party.nightsoulBurstCooldownSeconds = takeOne(NIGHTSOUL_BURST_INTERVAL_SECONDS, Math.min(natlanCount, 4));
+  if (natlanCount === 0 || party.step.nightsoulBurstCooldownSeconds > 0) return;
+  party.step.nightsoulBurstCooldownSeconds = takeOne(NIGHTSOUL_BURST_INTERVAL_SECONDS, Math.min(natlanCount, 4));
   emitKitEvent({ enemy, kind: KitEventKind.NightsoulBurst, striker }, context);
 };

@@ -234,7 +234,7 @@ export const stepActiveKit = (
   context.reactionTriggers.length = 0;
   // The changes to the members' HP since the last step are sent last, so the step's own heals and drains are heard in
   // It, and a change a kit makes as it hears one is sent at the next step
-  const { healthChanges } = party;
+  const { healthChanges } = party.step;
   const sentCount = healthChanges.length;
   for (let index = 0; index < sentCount; index++) {
     const healthChange = takeOne(healthChanges, index);

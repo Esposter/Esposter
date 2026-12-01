@@ -10,7 +10,7 @@ export const checkIsNextMemberAsked = (party: Party): boolean => {
   const characterIds = getDeployedCharacterIds(party);
   const fieldCharacterId = characterIds[party.activeIndex];
   return (
-    party.fallSecondsRemaining === 0 &&
+    party.step.fallSecondsRemaining === 0 &&
     fieldCharacterId !== undefined &&
     checkIsCharacterDown(party, fieldCharacterId) &&
     !checkIsPartyDown(party)

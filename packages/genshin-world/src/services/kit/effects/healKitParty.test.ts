@@ -142,6 +142,6 @@ describe(healKitParty, () => {
       AttackTag.NormalAttack,
     );
 
-    expect(party.healthChanges.map(({ attackTag }) => attackTag)).toStrictEqual([AttackTag.NormalAttack]);
+    expect(party.step.healthChanges.map(({ attackTag }) => attackTag)).toStrictEqual([AttackTag.NormalAttack]);
   });
 });

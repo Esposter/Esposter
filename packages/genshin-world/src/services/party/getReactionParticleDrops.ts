@@ -20,8 +20,8 @@ export const getReactionParticleDrops = (
   const particles: ParticleDrop[] = [];
   for (const { reactionType } of reactions) {
     if (!HIGH_VOLTAGE_REACTION_TYPES.includes(reactionType)) continue;
-    if ((party.particleCooldownSecondsMap.get(ParticleSource.HighVoltage) ?? 0) > 0) continue;
-    party.particleCooldownSecondsMap.set(
+    if ((party.step.particleCooldownSecondsMap.get(ParticleSource.HighVoltage) ?? 0) > 0) continue;
+    party.step.particleCooldownSecondsMap.set(
       ParticleSource.HighVoltage,
       ParticleSourceCooldownSecondsMap[ParticleSource.HighVoltage],
     );

@@ -19,7 +19,7 @@ export const switchPartyMember = (
 ): PartySwitchResult => {
   const characterId = getDeployedCharacterIds(party)[index];
   if (characterId === undefined || index === party.activeIndex) return PartySwitchResult.Unchanged;
-  else if (party.fallSecondsRemaining > 0) return PartySwitchResult.Falling;
+  else if (party.step.fallSecondsRemaining > 0) return PartySwitchResult.Falling;
   else if (checkIsCharacterDown(party, characterId)) return PartySwitchResult.Down;
   else if (checkIsKitSwapBlocked(effects, getDeployedCharacterIds(party)[party.activeIndex]))
     return PartySwitchResult.Blocked;

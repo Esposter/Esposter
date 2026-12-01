@@ -10,10 +10,18 @@ describe(createWorldParty, () => {
 
     const party = createWorldParty(createParty([1]));
     const onChange = vi.fn<() => void>();
-    watch(() => [getPartyMember(party, 1).energy, party.lunarCrystallize.count, party.verdantDew.count], onChange, {
-      flush: "sync",
-    });
+    watch(
+      () => [
+        getPartyMember(party, 1).energy,
+        party.lunarCrystallize.count,
+        party.step.nightsoulBurstCooldownSeconds,
+        party.verdantDew.count,
+      ],
+      onChange,
+      { flush: "sync" },
+    );
     party.lunarCrystallize.count = 1;
+    party.step.nightsoulBurstCooldownSeconds = 1;
     party.verdantDew.count = 1;
 
     expect(onChange).not.toHaveBeenCalled();

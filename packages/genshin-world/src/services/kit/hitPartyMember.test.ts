@@ -72,7 +72,7 @@ describe(hitPartyMember, () => {
     hitPartyMember(party, combatant, { effects: [] }, characterIdCombatantMap, 250, Element.Pyro);
     damagePartyMember(party, CHARACTER_ID, 0.25, { sourceCharacterId: SOURCE_CHARACTER_ID });
 
-    expect(party.healthChanges).toStrictEqual([
+    expect(party.step.healthChanges).toStrictEqual([
       {
         bondOfLifeShare: 0,
         characterId: CHARACTER_ID,

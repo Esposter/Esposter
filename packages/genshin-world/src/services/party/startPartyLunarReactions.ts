@@ -12,9 +12,9 @@ import {
 // Gather for its seconds from now, however long was left of the last one's, and a Lunar-Charged forms its Lunar-Charged
 // Cloud, first ticking 9 frames on, or keeps the one standing for its full seconds again
 export const startPartyLunarReactions = (party: Party, reactions: readonly Reaction[]): void => {
-  const { lunarChargedCloud, verdantDew } = party;
+  const { lunarChargedCloud } = party.step;
   for (const { reactionType } of reactions)
-    if (reactionType === ReactionType.LunarBloom) verdantDew.gatheringSeconds = VERDANT_DEW_GATHERING_SECONDS;
+    if (reactionType === ReactionType.LunarBloom) party.step.verdantGatheringSeconds = VERDANT_DEW_GATHERING_SECONDS;
     else if (reactionType === ReactionType.LunarCharged) {
       if (lunarChargedCloud.secondsRemaining <= 0)
         lunarChargedCloud.tickSeconds = LUNAR_CHARGED_CLOUD_FIRST_TICK_SECONDS;

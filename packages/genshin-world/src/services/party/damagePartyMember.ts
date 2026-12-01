@@ -31,7 +31,7 @@ export const damagePartyMember = (
   const isFallRefused = remainingHealthShare <= 0 && fallRefusal?.checkIsFallRefused() === true;
   partyMember.healthShare = isFallRefused ? fallRefusal.healthShare : Math.max(0, remainingHealthShare);
   const isFall = partyMember.healthShare === 0;
-  party.healthChanges.push({
+  party.step.healthChanges.push({
     bondOfLifeShare: 0,
     characterId,
     ...(element === undefined ? {} : { element }),
@@ -45,5 +45,5 @@ export const damagePartyMember = (
   if (!isFall) return;
   partyMember.energy = 0;
   if (getDeployedCharacterIds(party)[party.activeIndex] === characterId)
-    party.fallSecondsRemaining = PARTY_FALL_SECONDS;
+    party.step.fallSecondsRemaining = PARTY_FALL_SECONDS;
 };

@@ -69,7 +69,7 @@ describe(strikeLunarChargedCloud, () => {
 
     expect(isStruck).toStrictEqual([false, true, false]);
     expect([far.health, electroCharged.health]).toStrictEqual([STURDY_HEALTH, STURDY_HEALTH]);
-    expect(context.party.lunarChargedCloud.secondsRemaining).toBeCloseTo(
+    expect(context.party.step.lunarChargedCloud.secondsRemaining).toBeCloseTo(
       LUNAR_CHARGED_CLOUD_SECONDS - 3 * STEP_SECONDS,
     );
   });
@@ -98,12 +98,12 @@ describe(strikeLunarChargedCloud, () => {
     for (let frame = 0; frame < FRAMES_BEFORE_LAST; frame++)
       strikeLunarChargedCloud(FIXED_STEP_SECONDS, { x: 0, z: 0 }, context);
 
-    expect(context.party.lunarChargedCloud.secondsRemaining).toBeCloseTo(
+    expect(context.party.step.lunarChargedCloud.secondsRemaining).toBeCloseTo(
       LUNAR_CHARGED_CLOUD_SECONDS - FRAMES_BEFORE_LAST * FIXED_STEP_SECONDS,
     );
 
     strikeLunarChargedCloud(FIXED_STEP_SECONDS, { x: 0, z: 0 }, context);
 
-    expect(context.party.lunarChargedCloud.secondsRemaining).toBe(0);
+    expect(context.party.step.lunarChargedCloud.secondsRemaining).toBe(0);
   });
 });

@@ -57,12 +57,8 @@ describe(addMoondrifts, () => {
         secondsRemaining,
       })),
     );
-    expect(party.lunarCrystallize).toStrictEqual({
-      contributorIds: new Set(),
-      count: 0,
-      harmonyCooldownSeconds: MOONDRIFT_HARMONY_COOLDOWN_SECONDS,
-      moondrifts,
-    });
+    expect(party.lunarCrystallize).toStrictEqual({ contributorIds: new Set(), count: 0, moondrifts });
+    expect(party.step.lunarHarmonyCooldownSeconds).toBe(MOONDRIFT_HARMONY_COOLDOWN_SECONDS);
   });
 
   test("leaves three more where none stands within 20 metres of the character on the field", () => {

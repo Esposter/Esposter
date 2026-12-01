@@ -8,7 +8,7 @@ describe(stepMoondrifts, () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    party.lunarCrystallize.harmonyCooldownSeconds = 0.25;
+    party.step.lunarHarmonyCooldownSeconds = 0.25;
     party.lunarCrystallize.moondrifts = [
       { position: { x: 0, z: 0 }, secondsRemaining: 0.5 },
       { position: { x: 1, z: 0 }, secondsRemaining: 2 },
@@ -18,24 +18,20 @@ describe(stepMoondrifts, () => {
     expect(party.lunarCrystallize).toStrictEqual({
       contributorIds: new Set(),
       count: 0,
-      harmonyCooldownSeconds: 0,
       moondrifts: [{ position: { x: 1, z: 0 }, secondsRemaining: 1.5 }],
     });
+    expect(party.step.lunarHarmonyCooldownSeconds).toBe(0);
   });
 
   test("runs a Moondrift and the Harmony's cooldown down to none on the frame they fall due, not a frame later", () => {
     expect.hasAssertions();
 
     const party = createParty([1]);
-    party.lunarCrystallize.harmonyCooldownSeconds = 0.5;
+    party.step.lunarHarmonyCooldownSeconds = 0.5;
     party.lunarCrystallize.moondrifts = [{ position: { x: 0, z: 0 }, secondsRemaining: 0.5 }];
     for (let frame = 0; frame < 30; frame++) stepMoondrifts(party, FIXED_STEP_SECONDS);
 
-    expect(party.lunarCrystallize).toStrictEqual({
-      contributorIds: new Set(),
-      count: 0,
-      harmonyCooldownSeconds: 0,
-      moondrifts: [],
-    });
+    expect(party.lunarCrystallize).toStrictEqual({ contributorIds: new Set(), count: 0, moondrifts: [] });
+    expect(party.step.lunarHarmonyCooldownSeconds).toBe(0);
   });
 });

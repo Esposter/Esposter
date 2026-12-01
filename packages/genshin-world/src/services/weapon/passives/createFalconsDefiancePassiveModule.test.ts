@@ -31,7 +31,7 @@ describe(createFalconsDefiancePassiveModule, () => {
     getPartyMember(context.party, TRAVELER_CHARACTER_ID).healthShare = 0.5;
     aquilaFavoniaPassiveModule.onKitEvent?.(createEnemyStrikeLoss(), context, wielder);
 
-    expect(context.party.healthChanges).toStrictEqual([
+    expect(context.party.step.healthChanges).toStrictEqual([
       {
         bondOfLifeShare: 0,
         characterId: TRAVELER_CHARACTER_ID,
@@ -54,7 +54,7 @@ describe(createFalconsDefiancePassiveModule, () => {
     stepKitSeconds(context, 2.5);
     aquilaFavoniaPassiveModule.onKitEvent?.(createEnemyStrikeLoss(), context, wielder);
 
-    expect(context.party.healthChanges).toHaveLength(1);
+    expect(context.party.step.healthChanges).toHaveLength(1);
     expect(context.strikes).toStrictEqual([]);
   });
 
@@ -71,7 +71,7 @@ describe(createFalconsDefiancePassiveModule, () => {
     getPartyMember(context.party, TRAVELER_CHARACTER_ID).healthShare = 0.5;
     aquilaFavoniaPassiveModule.onKitEvent?.(createEnemyStrikeLoss(), context, wielder);
 
-    expect(context.party.healthChanges).toStrictEqual([
+    expect(context.party.step.healthChanges).toStrictEqual([
       {
         bondOfLifeShare: 0,
         characterId: TRAVELER_CHARACTER_ID,
@@ -94,7 +94,7 @@ describe(createFalconsDefiancePassiveModule, () => {
       wielder,
     );
 
-    expect(context.party.healthChanges).toHaveLength(0);
+    expect(context.party.step.healthChanges).toHaveLength(0);
     expect(context.strikes).toHaveLength(0);
   });
 });

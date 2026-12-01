@@ -14,7 +14,7 @@ describe(damagePartyMember, () => {
     const party = createParty([1]);
     damagePartyMember(party, 1, 0.25);
 
-    expect({ healthChanges: party.healthChanges, partyMember: getPartyMember(party, 1) }).toStrictEqual({
+    expect({ healthChanges: party.step.healthChanges, partyMember: getPartyMember(party, 1) }).toStrictEqual({
       healthChanges: [{ ...baseHealthChange, healthShare: -0.25, isFallRefused: false }],
       partyMember: { ...createPartyMember(), healthShare: 0.75 },
     });
@@ -29,7 +29,7 @@ describe(damagePartyMember, () => {
 
     expect({
       activeIndex: party.activeIndex,
-      fallSecondsRemaining: party.fallSecondsRemaining,
+      fallSecondsRemaining: party.step.fallSecondsRemaining,
       partyMember: getPartyMember(party, 1),
     }).toStrictEqual({
       activeIndex: 0,
@@ -53,7 +53,7 @@ describe(damagePartyMember, () => {
     const party = createParty([1]);
     damagePartyMember(party, 1, 1, { fallRefusal: { checkIsFallRefused: () => true, healthShare: 0.1 } });
 
-    expect({ healthChanges: party.healthChanges, partyMember: getPartyMember(party, 1) }).toStrictEqual({
+    expect({ healthChanges: party.step.healthChanges, partyMember: getPartyMember(party, 1) }).toStrictEqual({
       healthChanges: [{ ...baseHealthChange, healthShare: -0.9, isFallRefused: true }],
       partyMember: { ...createPartyMember(), healthShare: 0.1 },
     });

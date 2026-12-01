@@ -15,7 +15,7 @@ import { computeGroundDistance } from "genshin-engine";
 // Every standing enemy within its radius of the character on the field, measured to the enemy's edge, whose Electro and
 // Hydro lie together as Lunar-Charged, once every 2 seconds on each, and the cloud's seconds run down
 export const strikeLunarChargedCloud = (stepSeconds: number, position: GroundPoint, context: KitContext): void => {
-  const { lunarChargedCloud } = context.party;
+  const { lunarChargedCloud } = context.party.step;
   if (lunarChargedCloud.secondsRemaining <= 0) return;
   let { tickSeconds } = lunarChargedCloud;
   while (checkIsAmountReached(stepSeconds, tickSeconds) && tickSeconds < lunarChargedCloud.secondsRemaining) {

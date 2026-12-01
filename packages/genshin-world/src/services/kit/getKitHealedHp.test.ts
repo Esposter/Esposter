@@ -100,7 +100,7 @@ describe(getKitHealedHp, () => {
       1200,
     );
     const { bondOfLifeShare, characterId, healthShare, healthShareBefore, isFallRefused, overflowHealthShare } =
-      takeOne(healedParty.healthChanges);
+      takeOne(healedParty.step.healthChanges);
 
     expect(
       getKitHealedHp(

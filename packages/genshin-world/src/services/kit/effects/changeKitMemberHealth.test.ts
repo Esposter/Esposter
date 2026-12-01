@@ -60,7 +60,7 @@ describe(changeKitMemberHealth, () => {
       2000,
     );
 
-    expect(party.healthChanges).toStrictEqual([
+    expect(party.step.healthChanges).toStrictEqual([
       {
         bondOfLifeShare: 0,
         characterId: MEMBER_ID,
@@ -84,7 +84,7 @@ describe(changeKitMemberHealth, () => {
       -4000,
     );
 
-    expect(party.healthChanges).toStrictEqual([drainedHealthChange]);
+    expect(party.step.healthChanges).toStrictEqual([drainedHealthChange]);
   });
 
   test("a member's HP share is taken of its buffed Max HP", () => {
@@ -102,6 +102,6 @@ describe(changeKitMemberHealth, () => {
       -5000,
     );
 
-    expect(party.healthChanges).toStrictEqual([drainedHealthChange]);
+    expect(party.step.healthChanges).toStrictEqual([drainedHealthChange]);
   });
 });

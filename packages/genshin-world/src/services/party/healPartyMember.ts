@@ -23,7 +23,7 @@ export const healPartyMember = (
   const previousHealthShare = partyMember.healthShare;
   partyMember.healthShare = Math.min(1, previousHealthShare + restoredHealthShare);
   const healthShare = partyMember.healthShare - previousHealthShare;
-  party.healthChanges.push({
+  party.step.healthChanges.push({
     bondOfLifeShare,
     ...(attackTag === undefined ? {} : { attackTag }),
     characterId,

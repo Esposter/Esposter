@@ -18,8 +18,8 @@ describe(startPartyLunarReactions, () => {
     startPartyLunarReactions(bloomParty, [{ reactionType: ReactionType.Bloom }]);
 
     expect({
-      bloom: bloomParty.verdantDew.gatheringSeconds,
-      lunarBloom: lunarBloomParty.verdantDew.gatheringSeconds,
+      bloom: bloomParty.step.verdantGatheringSeconds,
+      lunarBloom: lunarBloomParty.step.verdantGatheringSeconds,
     }).toStrictEqual({ bloom: 0, lunarBloom: VERDANT_DEW_GATHERING_SECONDS });
   });
 
@@ -28,11 +28,11 @@ describe(startPartyLunarReactions, () => {
 
     const party = createParty([1]);
     startPartyLunarReactions(party, [{ reactionType: ReactionType.LunarCharged }]);
-    const formedCloud = { ...party.lunarChargedCloud };
-    party.lunarChargedCloud = { secondsRemaining: 1, tickSeconds: 0.05 };
+    const formedCloud = { ...party.step.lunarChargedCloud };
+    party.step.lunarChargedCloud = { secondsRemaining: 1, tickSeconds: 0.05 };
     startPartyLunarReactions(party, [{ reactionType: ReactionType.LunarCharged }]);
 
-    expect([formedCloud, party.lunarChargedCloud]).toStrictEqual([
+    expect([formedCloud, party.step.lunarChargedCloud]).toStrictEqual([
       { secondsRemaining: LUNAR_CHARGED_CLOUD_SECONDS, tickSeconds: LUNAR_CHARGED_CLOUD_FIRST_TICK_SECONDS },
       { secondsRemaining: LUNAR_CHARGED_CLOUD_SECONDS, tickSeconds: 0.05 },
     ]);

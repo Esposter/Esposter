@@ -13,7 +13,10 @@ describe(healPartyMember, () => {
     getPartyMember(party, 1).healthShare = 0.5;
     healPartyMember(party, 1, 0.75, 2);
 
-    expect({ healthChanges: party.healthChanges, healthShare: getPartyMember(party, 1).healthShare }).toStrictEqual({
+    expect({
+      healthChanges: party.step.healthChanges,
+      healthShare: getPartyMember(party, 1).healthShare,
+    }).toStrictEqual({
       healthChanges: [
         {
           bondOfLifeShare: 0,
@@ -36,7 +39,7 @@ describe(healPartyMember, () => {
     getPartyMember(party, 1).healthShare = 0;
     healPartyMember(party, 1, 0.5);
 
-    expect({ healthChanges: party.healthChanges, partyMember: getPartyMember(party, 1) }).toStrictEqual({
+    expect({ healthChanges: party.step.healthChanges, partyMember: getPartyMember(party, 1) }).toStrictEqual({
       healthChanges: [],
       partyMember: { ...createPartyMember(), healthShare: 0 },
     });
@@ -53,7 +56,7 @@ describe(healPartyMember, () => {
 
     expect({
       bondOfLifeShare: partyMember.bondOfLifeShare,
-      healthChanges: party.healthChanges,
+      healthChanges: party.step.healthChanges,
       healthShare: partyMember.healthShare,
     }).toStrictEqual({
       bondOfLifeShare: 0,
@@ -82,7 +85,7 @@ describe(healPartyMember, () => {
 
     expect({
       bondOfLifeShare: partyMember.bondOfLifeShare,
-      healthChanges: party.healthChanges,
+      healthChanges: party.step.healthChanges,
       healthShare: partyMember.healthShare,
     }).toStrictEqual({
       bondOfLifeShare: 0.25,
@@ -123,7 +126,7 @@ describe(healPartyMember, () => {
     getPartyMember(party, 1).healthShare = 0.5;
     healPartyMember(party, 1, 0.25, 2, AttackTag.NormalAttack);
 
-    expect(party.healthChanges).toStrictEqual([
+    expect(party.step.healthChanges).toStrictEqual([
       {
         attackTag: AttackTag.NormalAttack,
         bondOfLifeShare: 0,

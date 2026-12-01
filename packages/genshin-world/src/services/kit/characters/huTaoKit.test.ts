@@ -359,7 +359,7 @@ describe(createHuTaoKitBehaviour, () => {
     HU_TAO_KIT.elementalBurst.onStart?.(context);
     strikeSpiritSootherEnemy(context, HU_TAO_KIT.elementalBurst.hits[0]);
 
-    expect(party.healthChanges).toStrictEqual([
+    expect(party.step.healthChanges).toStrictEqual([
       {
         bondOfLifeShare: 0,
         characterId: HU_TAO_CHARACTER_ID,
