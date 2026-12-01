@@ -7,6 +7,7 @@ import type { UniformNode } from "three/webgpu";
 import { LoginCloudBand } from "#src/models/login/LoginCloudBand";
 import { LoginCloudBandMap } from "#src/services/login/cloud/LoginCloudBandMap";
 import { LOGIN_CLOUD_SEA_ROW } from "#src/services/login/scene/constants";
+import { takeOne } from "@esposter/shared";
 import { createCloudAtlasTexture, createCloudBandSprite, placeCloudBand } from "genshin-engine";
 import { Group, MathUtils } from "three";
 
@@ -80,7 +81,7 @@ export const createLoginClouds = (
         const place = sea.places[index];
         if (!place) continue;
         place[2] =
-          MathUtils.euclideanModulo((sea.depths[index] ?? 0) - scrolled + seaLength / 2, seaLength) - seaLength / 2;
+          MathUtils.euclideanModulo(takeOne(sea.depths, index) - scrolled + seaLength / 2, seaLength) - seaLength / 2;
       }
     },
   };

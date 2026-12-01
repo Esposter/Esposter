@@ -9,6 +9,7 @@ import { useTerrainReceive } from "#src/composables/useTerrainReceive";
 import { useTerrainResidency } from "#src/composables/useTerrainResidency";
 import { useTerrainSelection } from "#src/composables/useTerrainSelection";
 import { useTerrainWorkers } from "#src/composables/useTerrainWorkers";
+import { takeOne } from "@esposter/shared";
 import { useLoop, useTres } from "@tresjs/core";
 import {
   checkTerrainTileCasts,
@@ -135,7 +136,7 @@ const { checkIsSettled, select, settle, shown, viewDraws } = useTerrainSelection
 // Sets the visibility of each tile a selection holds
 const setSelectionVisible = (selection: TerrainSelection, visible: boolean) => {
   for (let drawIndex = 0; drawIndex < selection.count; drawIndex++) {
-    const tile = tileStreamer.get(selection.keys[drawIndex] ?? 0);
+    const tile = tileStreamer.get(takeOne(selection.keys, drawIndex));
     if (tile instanceof Mesh) tile.visible = visible;
   }
 };
@@ -150,7 +151,7 @@ onBeforeRender(() => {
   for (const drawnKeys of ringDrawnKeysMap.values()) drawnKeys.length = 0;
   setSelectionVisible(draws, true);
   for (let drawIndex = 0; drawIndex < viewDraws.count; drawIndex++) {
-    const key = viewDraws.keys[drawIndex] ?? 0;
+    const key = takeOne(viewDraws.keys, drawIndex);
     if (!checkIsNear(key)) ringDrawnKeysMap.get(getTerrainTileLevel(key))?.push(key);
   }
   for (const [level, ring] of ringMap) ring.draw(ringDrawnKeysMap.get(level) ?? []);

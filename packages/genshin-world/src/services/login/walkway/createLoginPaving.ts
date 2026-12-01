@@ -6,6 +6,7 @@ import { SceneAxis } from "#src/models/login/SceneAxis";
 import { createPlanCanvasNode } from "#src/services/login/shared/createPlanCanvasNode";
 import { createPlanTonesNode } from "#src/services/login/shared/createPlanTonesNode";
 import { LOGIN_PAVING_PIXELS_PER_METRE } from "#src/services/login/walkway/constants";
+import { takeOne } from "@esposter/shared";
 import { addSmoothLoop, MAX_BYTE } from "genshin-engine";
 import { mix, normalView, transformNormalToView, vec3 } from "three/tsl";
 
@@ -26,14 +27,14 @@ const blurChannel = (values: Float32Array, width: number, height: number, radius
       for (let pass = 0; pass < 2; pass++) {
         let sum = 0;
         for (let offset = -radius; offset <= radius; offset++)
-          sum += values[start + Math.min(Math.max(offset, 0), length - 1) * step] ?? 0;
+          sum += takeOne(values, start + Math.min(Math.max(offset, 0), length - 1) * step);
         for (let position = 0; position < length; position++) {
           line[position] = sum / (radius * 2 + 1);
           sum +=
-            (values[start + Math.min(position + radius + 1, length - 1) * step] ?? 0) -
-            (values[start + Math.max(position - radius, 0) * step] ?? 0);
+            takeOne(values, start + Math.min(position + radius + 1, length - 1) * step) -
+            takeOne(values, start + Math.max(position - radius, 0) * step);
         }
-        for (let position = 0; position < length; position++) values[start + position * step] = line[position] ?? 0;
+        for (let position = 0; position < length; position++) values[start + position * step] = takeOne(line, position);
       }
     }
 };
@@ -70,7 +71,7 @@ export const createLoginPaving = (paving: LoginPavingData, rimTiltShare: number)
     context.fill(pockets);
     const getFilledShares = (): Float32Array => {
       const { data } = context.getImageData(0, 0, width, height);
-      return Float32Array.from({ length: width * height }, (_value, pixel) => (data[pixel * 4] ?? 0) / MAX_BYTE);
+      return Float32Array.from({ length: width * height }, (_value, pixel) => takeOne(data, pixel * 4) / MAX_BYTE);
     };
     // A groove falls its own slope's share of a rim's depth
     const grooveByte = Math.round(Math.min(paving.grooveSlope / paving.bevel.slope, 1) * MAX_BYTE);
@@ -93,12 +94,12 @@ export const createLoginPaving = (paving: LoginPavingData, rimTiltShare: number)
     for (let pixel = 0; pixel < width * height; pixel++) {
       const [column, row] = [pixel % width, Math.floor(pixel / width)];
       const across =
-        (depths[row * width + Math.min(column + 1, width - 1)] ?? 0) -
-        (depths[row * width + Math.max(column - 1, 0)] ?? 0);
+        takeOne(depths, row * width + Math.min(column + 1, width - 1)) -
+        takeOne(depths, row * width + Math.max(column - 1, 0));
       // The canvas's rows run from the walkway's far side to its near one
       const along =
-        (depths[Math.max(row - 1, 0) * width + column] ?? 0) -
-        (depths[Math.min(row + 1, height - 1) * width + column] ?? 0);
+        takeOne(depths, Math.max(row - 1, 0) * width + column) -
+        takeOne(depths, Math.min(row + 1, height - 1) * width + column);
       image.data[pixel * 4] = toByte(across / 2, bevelPeakPixels);
       image.data[pixel * 4 + 1] = toByte(along / 2, bevelPeakPixels);
       image.data[pixel * 4 + 3] = MAX_BYTE;

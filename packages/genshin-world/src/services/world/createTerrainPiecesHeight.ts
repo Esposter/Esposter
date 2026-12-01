@@ -4,6 +4,7 @@ import { getTerrainBlendShare } from "#src/services/world/getTerrainBlendShare";
 import { getTerrainPieceBounds } from "#src/services/world/getTerrainPieceBounds";
 import { getTerrainPieceSignedDistance } from "#src/services/world/getTerrainPieceSignedDistance";
 import { getTerrainSeamShare } from "#src/services/world/getTerrainSeamShare";
+import { takeOne } from "@esposter/shared";
 import { fileByCell } from "genshin-engine/terrainWorker";
 
 // The height of a region's pieces laid over a base. Inside a piece's domain the ground is that piece's surface alone,
@@ -39,8 +40,8 @@ export const createTerrainPiecesHeight = (
     let weighted = 0;
     index = 0;
     for (const piece of cellPieces) {
-      const neighbourShare = Math.min(Math.max(seamShareTotal - (seamShares[index] ?? 0), 0), 1);
-      const pieceShare = getTerrainBlendShare(signedDistances[index] ?? 0, blendWidth, neighbourShare);
+      const neighbourShare = Math.min(Math.max(seamShareTotal - takeOne(seamShares, index), 0), 1);
+      const pieceShare = getTerrainBlendShare(takeOne(signedDistances, index), blendWidth, neighbourShare);
       index++;
       if (pieceShare === 0) continue;
       share += pieceShare;

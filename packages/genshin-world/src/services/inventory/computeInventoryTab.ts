@@ -2,6 +2,7 @@ import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import type { InventorySortOrder } from "#src/models/inventory/InventorySortOrder";
 
 import { EQUIPMENT_CATEGORIES, QUALITY_SORTED_CATEGORIES } from "#src/services/inventory/constants";
+import { takeOne } from "@esposter/shared";
 import { InventorySort, ItemCategory } from "genshin-interface";
 
 // A tab's entries in the order the game shows them. Weapons and artifacts sort by level or quality as chosen, the other
@@ -26,7 +27,7 @@ export const computeInventoryTab = (
     .filter((item) => item.definition.category === category)
     .map((item) => ({ item, sortKeys: getSortKeys(item) }))
     .toSorted((firstEntry, secondEntry) =>
-      firstEntry.sortKeys.reduce((order, key, index) => order || key - (secondEntry.sortKeys[index] ?? 0), 0),
+      firstEntry.sortKeys.reduce((order, key, index) => order || key - takeOne(secondEntry.sortKeys, index), 0),
     )
     .map(({ item }) => item);
 };

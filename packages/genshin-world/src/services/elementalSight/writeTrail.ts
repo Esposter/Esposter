@@ -1,6 +1,7 @@
 import type { SightTrailRibbon } from "#src/models/sight/SightTrailRibbon";
 
 import { SIGHT_TRAIL_FADE, SIGHT_TRAIL_LIFT } from "#src/services/elementalSight/constants";
+import { takeOne } from "@esposter/shared";
 
 // A trail's points as a strip of two vertices each, the pair across the trail at its width and as bright as the trail's
 // Fade leaves it there, from the vertex and index it starts at. Each segment between two pairs is two triangles
@@ -14,9 +15,9 @@ export const writeTrail = (
   indexStart: number,
 ): void => {
   for (let index = 0; index < pointCount; index++) {
-    const x = points[index * 3] ?? 0;
-    const y = points[index * 3 + 1] ?? 0;
-    const z = points[index * 3 + 2] ?? 0;
+    const x = takeOne(points, index * 3);
+    const y = takeOne(points, index * 3 + 1);
+    const z = takeOne(points, index * 3 + 2);
     const left = (vertexStart + index * 2) * 3;
     const right = left + 3;
     const brightness = 1 - SIGHT_TRAIL_FADE * (index / (pointCount - 1));
