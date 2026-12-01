@@ -44,7 +44,7 @@ catalog:
   "@hpcc-js/wasm-graphviz": ^1.32.0
   "@huggingface/tokenizers": ^0.2.0
   "@huggingface/transformers": ^4.3.2
-  "@iconify-json/lucide": ^1.2.162
+  "@iconify-json/lucide": ^1.2.163
   "@iconify-json/mdi": ^1.2.3
   "@iconify-json/pixelarticons": ^1.2.10
   "@jsonforms/core": ^3.8.0
@@ -85,8 +85,8 @@ catalog:
   "@tiptap/vue-3": ^3.35.1
   "@tresjs/cientos": ^5.13.0
   "@tresjs/core": ^5.12.0
-  "@trpc/client": ^11.35.1
-  "@trpc/server": ^11.35.1
+  "@trpc/client": ^11.35.2
+  "@trpc/server": ^11.35.2
   "@tsdown/css": ^0.23.7
   "@types/mjml": ^5.4.2
   "@types/node": ^26.6.11
@@ -108,10 +108,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.821.0
-  "@vizejs/nuxt": ^0.821.0
-  "@vizejs/unplugin": ^0.821.0
-  "@vizejs/vite-plugin": ^0.821.0
+  "@vizejs/native": ^0.826.0
+  "@vizejs/nuxt": ^0.826.0
+  "@vizejs/unplugin": ^0.826.0
+  "@vizejs/vite-plugin": ^0.826.0
   "@vue/compiler-core": ^3.5.46
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.4.0
@@ -140,7 +140,7 @@ catalog:
   lowlight: ^3.3.0
   marked: ^18.4.0
   mime-db: ^1.54.0
-  miniflare: 5.20261127.1-beta
+  miniflare: 5.20261129.0-beta
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
@@ -164,7 +164,7 @@ catalog:
   pdfjs-dist: ^6.5.438
   phaser: ^4.2.1
   pinia: ^4.1.0
-  playwright: ^1.65.1
+  playwright: ^1.65.2
   publint: ^0.3.25
   re2js: ^2.10.0
   read-excel-file: ^9.3.20
@@ -190,11 +190,11 @@ catalog:
   vite-plus: ^1.8.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.821.0
+  vize: ^0.826.0
   vue: ^3.5.46
   vue-router: ^5.6.0
   web-push: ^4.0.0
-  wrangler: ^4.169.1
+  wrangler: ^4.170.0
   write-excel-file: ^4.1.1
   zod: ^4.6.7
 
