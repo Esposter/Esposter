@@ -655,9 +655,6 @@ export const GameTextKey = {
   RemarkableChest: "26276094",
   // The mark of a Reputation level the player has reached, worded as the game words a finished donation, "Completed"
   ReputationLevelReached: "REPUTATION_DONATION_DEMAND_FINISH",
-  // The features a Reputation level unlocks, each worded as the reward page's unlock line, by its function's name
-  ReputationMondstadtMerchantDiscounts: "1610612645",
-  ReputationMondstadtOutcropSearch: "1452900101",
   ReputationNotAchieved: "UI_WISHINGPOND_OFFERING_LEVEL_UNREACH",
   // The button that takes a request the keeper offers, worded as the Reputation page's request shows it
   ReputationRequestAccept: "REPUTATION_REQUEST_BUTTON_1",
