@@ -4,14 +4,9 @@ import type { SheerColdStep } from "#src/models/sheerCold/SheerColdStep";
 import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
 import { describe, expect, test } from "vitest";
 
+const createSheerCold = (value: number, damageSeconds = 0): SheerCold => ({ damageSeconds, value });
+
 describe(stepSheerCold, () => {
-  const inCold: SheerColdStep = {
-    antiColdRatio: 0,
-    isHeated: false,
-    isInCold: true,
-    isSnowstorm: false,
-    isSwimming: false,
-  };
   const outOfCold: SheerColdStep = {
     antiColdRatio: 0,
     isHeated: false,
@@ -19,18 +14,13 @@ describe(stepSheerCold, () => {
     isSnowstorm: false,
     isSwimming: false,
   };
-  const heated: SheerColdStep = {
-    antiColdRatio: 0,
-    isHeated: true,
-    isInCold: true,
-    isSnowstorm: false,
-    isSwimming: false,
-  };
+  const inCold: SheerColdStep = { ...outOfCold, isInCold: true };
+  const heated: SheerColdStep = { ...inCold, isHeated: true };
 
   test("fill the gauge in the subzero climate", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 0, value: 0 };
+    const sheerCold = createSheerCold(0);
     stepSheerCold(sheerCold, inCold, 2);
 
     expect(sheerCold.value).toBeCloseTo(2);
@@ -39,7 +29,7 @@ describe(stepSheerCold, () => {
   test("fill the gauge faster while swimming", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 0, value: 0 };
+    const sheerCold = createSheerCold(0);
     stepSheerCold(sheerCold, { ...inCold, isSwimming: true }, 2);
 
     expect(sheerCold.value).toBeCloseTo(5.6);
@@ -48,7 +38,7 @@ describe(stepSheerCold, () => {
   test("fill the gauge faster in a snowstorm", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 0, value: 0 };
+    const sheerCold = createSheerCold(0);
     stepSheerCold(sheerCold, { ...inCold, isSnowstorm: true }, 2);
 
     expect(sheerCold.value).toBeCloseTo(6);
@@ -57,9 +47,9 @@ describe(stepSheerCold, () => {
   test("suppress the fill with an anti-cold dish", () => {
     expect.hasAssertions();
 
-    const filled: SheerCold = { damageSeconds: 0, value: 0 };
+    const filled = createSheerCold(0);
     stepSheerCold(filled, { ...inCold, antiColdRatio: -0.5 }, 2);
-    const suppressed: SheerCold = { damageSeconds: 0, value: 40 };
+    const suppressed = createSheerCold(40);
     stepSheerCold(suppressed, { ...inCold, antiColdRatio: -1 }, 2);
 
     expect(filled.value).toBeCloseTo(1);
@@ -69,7 +59,7 @@ describe(stepSheerCold, () => {
   test("drain the gauge outside the climate with no heat", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 0, value: 40 };
+    const sheerCold = createSheerCold(40);
     stepSheerCold(sheerCold, outOfCold, 2);
 
     expect(sheerCold.value).toBeCloseTo(30);
@@ -78,9 +68,9 @@ describe(stepSheerCold, () => {
   test("drain the gauge near heat, wherever it stands", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 0, value: 80 };
+    const sheerCold = createSheerCold(80);
     stepSheerCold(sheerCold, heated, 2);
-    const heatedOutOfCold: SheerCold = { damageSeconds: 0, value: 80 };
+    const heatedOutOfCold = createSheerCold(80);
     stepSheerCold(heatedOutOfCold, { ...outOfCold, isHeated: true }, 2);
 
     expect(sheerCold.value).toBeCloseTo(30);
@@ -90,9 +80,9 @@ describe(stepSheerCold, () => {
   test("keep the gauge between none and its maximum", () => {
     expect.hasAssertions();
 
-    const drained: SheerCold = { damageSeconds: 0, value: 1 };
+    const drained = createSheerCold(1);
     stepSheerCold(drained, heated, 10);
-    const filled: SheerCold = { damageSeconds: 0, value: 99 };
+    const filled = createSheerCold(99);
     stepSheerCold(filled, inCold, 10);
 
     expect(drained.value).toBe(0);
@@ -102,7 +92,7 @@ describe(stepSheerCold, () => {
   test("count each interval it stays full", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 0, value: 100 };
+    const sheerCold = createSheerCold(100);
 
     expect(stepSheerCold(sheerCold, inCold, 2)).toBe(2);
     expect(sheerCold.damageSeconds).toBe(0);
@@ -111,7 +101,7 @@ describe(stepSheerCold, () => {
   test("carry a part interval into the next step before counting it", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 0, value: 100 };
+    const sheerCold = createSheerCold(100);
 
     expect(stepSheerCold(sheerCold, inCold, 0.5)).toBe(0);
     expect(stepSheerCold(sheerCold, inCold, 0.5)).toBe(1);
@@ -120,7 +110,7 @@ describe(stepSheerCold, () => {
   test("count no interval while the gauge is not full", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 0, value: 0 };
+    const sheerCold = createSheerCold(0);
 
     expect(stepSheerCold(sheerCold, outOfCold, 10)).toBe(0);
   });
@@ -128,7 +118,7 @@ describe(stepSheerCold, () => {
   test("clear the time toward the next interval once heat drains the gauge below full", () => {
     expect.hasAssertions();
 
-    const sheerCold: SheerCold = { damageSeconds: 1, value: 100 };
+    const sheerCold = createSheerCold(100, 1);
     stepSheerCold(sheerCold, { ...heated, isInCold: false }, 1);
 
     expect(sheerCold.damageSeconds).toBe(0);
