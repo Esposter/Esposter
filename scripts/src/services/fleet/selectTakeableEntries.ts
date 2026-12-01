@@ -31,9 +31,7 @@ export const selectTakeableEntries = (
       ({ area, id, needs, touches, waiting }) =>
         needs.every((need) => profile.capabilities.includes(need)) &&
         isLent(area) &&
-        /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- a waiting reason the fleet holds, empty
-           when none */
-        waiting === "" &&
+        !waiting &&
         !liveClaimIds.has(id) &&
         !checkTouchesOverlap(touches, liveTouches),
     )

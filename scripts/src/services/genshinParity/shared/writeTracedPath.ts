@@ -22,7 +22,7 @@ export const writeTracedPath = async (mapPath: string, key: string, path: string
   if (open < 0 || close < 0) throw new InvalidOperationError(Operation.Read, mapPath, "declares no keyed record");
   // The body is rebuilt from its entries, so anything else in the braces, such as a comment, would be dropped
   const residue = source.slice(open + "= {".length, close).replaceAll(ENTRY_REGEX, "");
-  if (residue.replaceAll(/[\s,]/gu, "") !== "")
+  if (residue.replaceAll(/[\s,]/gu, ""))
     throw new InvalidOperationError(
       Operation.Update,
       mapPath,

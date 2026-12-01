@@ -6,5 +6,4 @@ import { formatReadingValue } from "#src/services/genshinParity/passes/formatRea
 
 // A reading's or diagnostic's value and unit as the command prints them, the unit only where a value was read
 export const formatReadingWithUnit = (reading: ParityPassDiagnostic | ParityPassReading): string =>
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a reading part, empty when none
-  [formatReadingValue(reading), formatReadingUnit(reading)].filter((part) => part !== "").join(" ");
+  [formatReadingValue(reading), formatReadingUnit(reading)].filter(Boolean).join(" ");

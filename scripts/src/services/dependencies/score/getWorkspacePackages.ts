@@ -11,8 +11,7 @@ export const getWorkspacePackages = (manifestFiles: ManifestFile[]): WorkspacePa
 
   for (const { manifest, path } of manifestFiles) {
     const directory = toRepositoryPath(dirname(path));
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a workspace path, empty at the root
-    if (manifest.name === undefined || directory === "" || directory === APP_DIRECTORY) continue;
+    if (manifest.name === undefined || !directory || directory === APP_DIRECTORY) continue;
 
     workspacePackages.push({ directory, packageName: manifest.name });
   }

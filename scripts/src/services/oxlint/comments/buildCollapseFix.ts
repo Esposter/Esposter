@@ -36,7 +36,7 @@ const getLineRange = (sourceText: string, comment: Comment): Range => {
   const [start, end] = comment.range;
   const lineStart = sourceText.lastIndexOf("\n", start - 1) + 1;
   const lineEnd = sourceText.indexOf("\n", end);
-  const isStandalone = sourceText.slice(lineStart, start).trim() === "";
+  const isStandalone = !sourceText.slice(lineStart, start).trim();
   return isStandalone ? [lineStart, lineEnd === -1 ? sourceText.length : lineEnd + 1] : [start, end];
 };
 
@@ -50,8 +50,7 @@ const buildFileDirective = ({ directives, prefix, rule }: NextLineRule): string 
   const reasons = new Set(
     directives
       .map(({ reason }) => reason)
-      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a directive reason, empty when none
-      .filter((reason) => reason !== "" && !BACK_REFERENCE_REASON_REGEX.test(reason)),
+      .filter((reason) => Boolean(reason && !BACK_REFERENCE_REASON_REGEX.test(reason))),
   );
   const directive = `/* ${prefix}-disable ${rule}`;
   return reasons.size === 0 ? `${directive} */` : `${directive} -- ${[...reasons].join(REASON_CLAUSE_SEPARATOR)} */`;

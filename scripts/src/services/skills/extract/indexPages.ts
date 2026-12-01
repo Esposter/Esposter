@@ -26,7 +26,7 @@ export const indexPages = (
   const indexEnd =
     lines
       .slice(0, nextHeadingIndex === -1 ? lines.length : nextHeadingIndex)
-      .findLastIndex((line) => line.trim() !== "") + 1;
+      .findLastIndex((line) => Boolean(line.trim())) + 1;
   return toText(
     collapseBlankLinesAt(
       [...lines.slice(0, indexEnd), ...indexLines, "", ...lines.slice(indexEnd)],

@@ -33,9 +33,8 @@ export const useVersionHistoryStore = defineStore("resource/versionHistory", () 
   // The read in flight, by its token, so a read the scope aborted does not clear the one that replaced it
   const readingResourceId = ref("");
   let latestRead: symbol | undefined;
-  const isPending = computed(
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a resource id the store holds, never typed
-    () => readingResourceId.value !== "" && readingResourceId.value === resourceStore.currentResourceId,
+  const isPending = computed(() =>
+    Boolean(readingResourceId.value && readingResourceId.value === resourceStore.currentResourceId),
   );
   // The row a confirmation is open for, which is its channel and version together: a version alone names one
   // Row per channel

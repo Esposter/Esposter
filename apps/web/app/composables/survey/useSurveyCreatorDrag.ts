@@ -105,8 +105,7 @@ export const useSurveyCreatorDrag = () => {
   // The element a palette drag would insert, drawn in the place it would land while the drag is over a slot. A node
   // Drag draws none
   const previewNode = computed<SurveyPlaceableNode | undefined>(() => {
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a node id the editor holds, never typed
-    if (draggedType.value === undefined || draggedNodeId.value !== "") return undefined;
+    if (draggedType.value === undefined || draggedNodeId.value) return undefined;
 
     const node = createSurveyNode(draggedType.value, v7(), "question");
     if (node === undefined || node.type === SurveyNodeType.Page) return undefined;

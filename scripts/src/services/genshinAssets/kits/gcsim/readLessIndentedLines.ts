@@ -7,7 +7,7 @@ export const readLessIndentedLines = function* (lines: readonly string[], lineIn
   let indent = countTabs(lines[lineIndex] ?? "");
   for (let position = lineIndex - 1; position >= 0; position--) {
     const line = lines[position] ?? "";
-    if (line.trim() === "" || countTabs(line) >= indent) continue;
+    if (!line.trim() || countTabs(line) >= indent) continue;
     indent = countTabs(line);
     yield line;
   }

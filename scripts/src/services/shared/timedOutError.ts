@@ -11,6 +11,5 @@ export const timedOutError = (
   subject = "",
 ): InvalidOperationError => {
   const ranPast = `ran past ${timeout} ms and was killed`;
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a subject, empty when none
-  return new InvalidOperationError(operation, name, subject === "" ? ranPast : `${subject} ${ranPast}`);
+  return new InvalidOperationError(operation, name, subject ? `${subject} ${ranPast}` : ranPast);
 };

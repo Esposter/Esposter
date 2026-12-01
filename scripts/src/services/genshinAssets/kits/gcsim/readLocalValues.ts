@@ -32,8 +32,7 @@ export const readLocalValues = (
   )
     return undefined;
   const values = [...new Set([definition.expression, ...reassignments.map(({ expression }) => expression)])].filter(
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a local value, empty when unset
-    (value) => value !== "",
+    Boolean,
   );
   return values.length === 0 ? undefined : values;
 };

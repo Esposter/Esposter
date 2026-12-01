@@ -38,9 +38,7 @@ await runCommand(
         ];
       });
       const waiting = readFleetEntries()
-        /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- a blocker the fleet record holds, empty
-           when none */
-        .entries.filter(({ waiting: blocker }) => blocker !== "")
+        .entries.filter(({ waiting: blocker }) => blocker)
         .map(({ id, waiting: blocker }) => [id, blocker]);
       console.info("machines");
       for (const line of formatFleetTable(["id", "last sample", "age", "pushed"], machines)) console.info(line);

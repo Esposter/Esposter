@@ -33,7 +33,7 @@ export const computeMarkdownBlockRange = (
     const lineLevel = takeOne(headingLevels, index);
     switch (type) {
       case ExtractMoveType.Bullet:
-        return !fencedLines[index] && (line.startsWith("- ") || line.trim() === "" || lineLevel > 0);
+        return !fencedLines[index] && (line.startsWith("- ") || !line.trim() || lineLevel > 0);
       case ExtractMoveType.Section:
         return lineLevel > 0 && lineLevel <= level;
       default:

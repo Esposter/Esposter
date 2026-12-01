@@ -81,7 +81,7 @@ export const runSession = async ({ cwd, prompt, role, timeoutMs }: ReviewSession
     );
   }
   // A launch `pnpm` refused writes to stderr alone, so an empty stdout is a session that never ran
-  if (stdout.trim() === "")
+  if (!stdout.trim())
     throw new InvalidOperationError(Operation.Create, "review session", "none started, since the launch wrote nothing");
   return stdout;
 };

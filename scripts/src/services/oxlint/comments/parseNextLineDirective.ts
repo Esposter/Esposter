@@ -11,8 +11,7 @@ export const parseNextLineDirective = (comment: Comment): NextLineDirective | un
   const rules = (groups.rules ?? "")
     .split(",")
     .map((rule) => rule.trim())
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a rule name, empty between separators
-    .filter((rule) => rule !== "");
+    .filter(Boolean);
   if (rules.length === 0) return undefined;
 
   return {

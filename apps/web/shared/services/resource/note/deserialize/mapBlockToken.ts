@@ -1,4 +1,3 @@
-/* oxlint-disable selector-ban/no-restricted-syntax -- rich-text content, whose spaces are content */
 import type { TokensMapper } from "#shared/models/resource/note/deserialize/TokensMapper";
 import type { JSONContent } from "@tiptap/core";
 import type { Token, Tokens } from "marked";
@@ -26,6 +25,8 @@ export const mapBlockToken = (token: Token, mapBlockTokens: TokensMapper): JSONC
     return [
       {
         attrs: { language: token.lang || null },
+        /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- undefined is no text, so only the empty
+           string leaves the content out */
         ...(token.text === "" ? {} : { content: [{ text: token.text, type: "text" }] }),
         type: "codeBlock",
       },
@@ -38,5 +39,5 @@ export const mapBlockToken = (token: Token, mapBlockTokens: TokensMapper): JSONC
   if (checkIsListToken(token)) return [mapList(token, mapBlockTokens)];
   // Raw HTML and a construct the kit has no node for (a table) keep their text, as a paragraph
   const text = getTokenText(token).trim();
-  return text === "" ? [] : [createParagraph(createTextNodes(text))];
+  return text ? [createParagraph(createTextNodes(text))] : [];
 };

@@ -45,8 +45,7 @@ export const printDependencyScores = (
       String(score.manifestCount),
       String(score.shimCount),
       score.isDeprecated ? YES : "",
-      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a skip reason the score records, empty when none
-      score.bundleSkipReason === "" ? formatBytes(score.bundleBytes) : score.bundleSkipReason,
+      score.bundleSkipReason || formatBytes(score.bundleBytes),
       score.installBytes === 0 ? "" : `${formatBytes(score.installBytes)}${score.isInstallShared ? " shared" : ""}`,
       score.verdict,
     ]),

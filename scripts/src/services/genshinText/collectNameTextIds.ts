@@ -13,7 +13,7 @@ export const collectNameTextIds = (value: unknown, textIds: Set<string>): void =
       collectNameTextIds(child, textIds);
       continue;
     }
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a text id, empty when none
+    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- 0 is a real text hash, apart from the empty one
     for (const textId of [child].flat()) if (textId !== "") textIds.add(String(textId));
   }
 };

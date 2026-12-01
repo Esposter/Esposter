@@ -26,8 +26,7 @@ const items = computed(() => (isRequired ? (resources?.items ?? []) : prependNon
 const isMissing = computed(() =>
   Boolean(
     resources &&
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a server cursor, empty when no page follows
-    resources.nextCursor === "" &&
+    !resources.nextCursor &&
     !isUnpublished &&
     modelValue.value &&
     !resources.items.some(({ value }) => value === modelValue.value),

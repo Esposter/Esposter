@@ -17,11 +17,10 @@ export const parseGcsimYaml = (yaml: string): unknown => {
   for (const rawLine of yaml.split("\n")) {
     const text = stripComment(rawLine).trimEnd();
     const trimmedText = text.trimStart();
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a YAML line already trimmed on the line above
-    if (trimmedText !== "") {
+    if (trimmedText) {
       lines.push({ blankLines, indent: text.length - trimmedText.length, text: trimmedText });
       blankLines = 0;
-    } else if (rawLine.trim() === "") blankLines++;
+    } else if (!rawLine.trim()) blankLines++;
   }
   let index = 0;
   // A value's continuation lines are the lines after it more indented than the line it starts on and neither a key nor

@@ -21,10 +21,5 @@ const collectNodeFileUrls = (nodes: readonly SurveyNode[]): string[] =>
 export const collectSurveyFileUrls = (document: SurveyDocument): string[] => {
   const { backgroundImage, logo } = document.root.props;
   const urls = [logo, backgroundImage, ...collectNodeFileUrls(document.content)];
-  return (
-    [...new Set(urls)]
-      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a file URL the upload issued, never typed
-      .filter((url) => url !== "")
-      .toSorted()
-  );
+  return [...new Set(urls)].filter(Boolean).toSorted();
 };

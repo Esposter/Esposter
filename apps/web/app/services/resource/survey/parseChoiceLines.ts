@@ -6,5 +6,5 @@ import { parseChoiceLine } from "#src/services/resource/survey/parseChoiceLine";
 export const parseChoiceLines = (text: string): SurveyChoice[] =>
   text
     .split(/\r?\n/u)
-    .filter((line) => line.trim() !== "")
+    .filter((line) => line.trim())
     .map((line) => parseChoiceLine(line));

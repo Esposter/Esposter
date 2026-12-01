@@ -4,5 +4,5 @@ import { normalizeString } from "@esposter/shared";
 // Empty list. A yes or no and a zero are answers
 export const checkSurveyAnswerEmpty = (value: unknown): boolean =>
   value === undefined ||
-  (typeof value === "string" && normalizeString(value) === "") ||
+  (typeof value === "string" && !normalizeString(value)) ||
   (Array.isArray(value) && value.length === 0);

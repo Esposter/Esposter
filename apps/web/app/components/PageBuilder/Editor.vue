@@ -59,7 +59,7 @@ const {
 const pageDocument = computed(getPageDocument);
 // A node is the one selection kind a page builder layout names, and nothing selected is the empty kind
 const context = computed<Context>(() => {
-  const isNodeSelected = getSelectedNodeId(resourceId) !== "";
+  const isNodeSelected = Boolean(getSelectedNodeId(resourceId));
   return {
     mode: "",
     selectionCount: isNodeSelected ? 1 : 0,

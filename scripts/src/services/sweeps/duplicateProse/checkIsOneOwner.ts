@@ -9,8 +9,7 @@ export const checkIsOneOwner = (firstPath: string, secondPath: string): boolean 
   const skillName = getSkillName(firstPath);
   const secondOwners = getOpenSpecOwners(secondPath);
   return (
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a skill name, empty when none
-    (skillName !== "" &&
+    (skillName &&
       skillName === getSkillName(secondPath) &&
       (firstPath.endsWith("/SKILL.md") || secondPath.endsWith("/SKILL.md"))) ||
     getOpenSpecOwners(firstPath).some((owner) => secondOwners.includes(owner))

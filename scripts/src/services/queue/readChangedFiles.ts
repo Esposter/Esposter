@@ -20,9 +20,5 @@ export const readChangedFiles = (): ChangedFile[] => {
   const mergeBase = runGit(["merge-base", "HEAD", REMOTE_QUEUE_REF]).trim();
   const trackedFiles = parseNameStatus(runGit(["diff", "--name-status", "--no-renames", "-z", mergeBase]));
   const untrackedPaths = runGit(["ls-files", "--others", "--exclude-standard", "-z"]).split("\0");
-  return [
-    ...trackedFiles,
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- an untracked path git prints
-    ...untrackedPaths.filter((path) => path !== "").map((path) => ({ path, status: ChangeStatus.Added })),
-  ];
+  return [...trackedFiles, ...untrackedPaths.filter(Boolean).map((path) => ({ path, status: ChangeStatus.Added }))];
 };

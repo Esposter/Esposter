@@ -43,8 +43,7 @@ await runCommand(
         readResumeRow("watcher", readWatcherItems),
       ]);
       for (const line of formatResumeRows(rows)) console.info(line);
-      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a reported error or action, empty when none
-      if (rows.some(({ error, items }) => error !== "" || items.some(({ action }) => action !== "")))
+      if (rows.some(({ error, items }) => Boolean(error || items.some(({ action }) => Boolean(action)))))
         process.exitCode = 1;
     },
   }),

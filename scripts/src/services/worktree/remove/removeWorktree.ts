@@ -44,7 +44,7 @@ export const removeWorktree = (path: string, repositoryRoot: string = REPOSITORY
       worktreePath,
       "it is the main checkout, and only a linked worktree is removed",
     );
-  if (isLinked && runGit(["status", "--porcelain"], worktreePath).trim() !== "")
+  if (isLinked && runGit(["status", "--porcelain"], worktreePath).trim())
     throw new InvalidOperationError(Operation.Delete, worktreePath, "it has uncommitted or untracked changes");
   const branch = isLinked
     ? getResult(() => runGit(["symbolic-ref", "--quiet", "--short", "HEAD"], worktreePath)).match(

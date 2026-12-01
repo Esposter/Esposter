@@ -4,5 +4,5 @@ import { normalizeString } from "@esposter/shared";
 // Bound at all
 export const parseSurveyNumberBound = (bound: string): number | undefined => {
   const value = Number(bound);
-  return normalizeString(bound) !== "" && Number.isFinite(value) ? value : undefined;
+  return normalizeString(bound) && Number.isFinite(value) ? value : undefined;
 };

@@ -6,7 +6,7 @@ import { takeOne } from "@esposter/shared";
 
 // A category reads as a number when its text is one. The categories compare as numbers only when all of them do,
 // That keeps a mixed set comparing as text, so the order stays one total order
-const checkIsNumericCategory = (category: string) => category.trim() !== "" && Number.isFinite(Number(category));
+const checkIsNumericCategory = (category: string) => Boolean(category.trim() && Number.isFinite(Number(category)));
 
 export const getCategoryComparator = (entries: CategoryEntry[], { direction, seriesIndex }: DatasetQueryOrder) => {
   const isNumeric = entries.every(({ category }) => checkIsNumericCategory(category));

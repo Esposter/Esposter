@@ -32,9 +32,7 @@ export const parseWikiImaginariumStages = (page: string): WikiImaginariumStage[]
             enemyNames: enemies
               .split(/\/\/|;/u)
               .map((member) => cleanWikiEnemyName(member))
-              /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- a name from a wiki list, empty between
-                 separators */
-              .filter((name) => name !== ""),
+              .filter(Boolean),
             variant,
           });
       }

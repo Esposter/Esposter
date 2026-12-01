@@ -4,7 +4,6 @@ export const prefixLines = (body: string, firstPrefix: string, restPrefix: strin
     .split("\n")
     .map((line, index) => {
       const prefix = index === 0 ? firstPrefix : restPrefix;
-      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a markdown line, whose spaces are content
-      return line === "" ? prefix.trimEnd() : `${prefix}${line}`;
+      return line ? `${prefix}${line}` : prefix.trimEnd();
     })
     .join("\n");

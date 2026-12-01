@@ -28,7 +28,7 @@ export const createUserMessage = async (
   // `updatedAt` is not written here: the object's own alarm moves the room to the top of its members' lists
   const roomObject = useRoomObject(roomId);
   // Only a text message is unfurled and notified by its mentions: a poll's text is its own JSON, not a message to read
-  const isTextMessage = type === MessageType.Message && normalizeString(message) !== "";
+  const isTextMessage = Boolean(type === MessageType.Message && normalizeString(message));
   // The room object counts the mentions its text makes, and tells each mentioned member's object of its count
   const newMessage = await roomObject.createMessage(
     {

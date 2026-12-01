@@ -30,7 +30,7 @@ export const renderWebpageDocument = (input: WebpageDocument, context: RenderCon
       if (!checkIsHtmlElement(rendered)) return rendered;
 
       const attributes = { ...rendered.attributes };
-      if (getNodeStyleCss(node, definition) !== "")
+      if (getNodeStyleCss(node, definition))
         attributes[HtmlAttributeName.Class] =
           `${attributes[HtmlAttributeName.Class] ?? ""} ${getNodeStyleClass(node)}`.trim();
       // An element id is written only when the author gave one, so a node with none publishes no id attribute

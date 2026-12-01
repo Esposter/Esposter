@@ -134,10 +134,7 @@ export const useWorldFishing = ({
   const heldRod = computed(() => heldRecords(rods.value)[0]);
   const pointId = shallowRef("");
   const cast = shallowRef<FishingCast>();
-  const fishingRegion = computed(() =>
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a point id the world holds, never typed
-    pointId.value === "" ? undefined : fishingPointRegionMap.value.get(pointId.value),
-  );
+  const fishingRegion = computed(() => (pointId.value ? fishingPointRegionMap.value.get(pointId.value) : undefined));
   const startCast = (region: string): FishingCast | undefined => {
     const now = getWorldNow();
     const standingStocks = getStandingStocks(region, now);

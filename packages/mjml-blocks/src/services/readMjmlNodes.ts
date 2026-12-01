@@ -20,7 +20,7 @@ export const readMjmlNodes = <TContext, TContent extends MjmlRichText>(
       return [
         readMjmlNode(child, registry, richText, (grandchildren) => readMjmlNodes(grandchildren, registry, richText)),
       ];
-    if (child instanceof TextNode && normalizeString(child.text) !== "")
+    if (child instanceof TextNode && normalizeString(child.text))
       return [{ props: { content: child.text, id: v7() }, type: STRAY_TEXT_TYPE }];
     return [];
   });

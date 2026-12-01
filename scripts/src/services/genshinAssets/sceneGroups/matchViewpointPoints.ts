@@ -14,7 +14,7 @@ export const matchViewpointPoints = (
     Array.from(viewpointNameMap, ([viewpointId, name]) => {
       const nameWords = toWords(name);
       const pointIds = [...pointWordsMap].flatMap(([pointId, words]) =>
-        nameWords.trim() !== "" && words.includes(nameWords) ? [pointId] : [],
+        nameWords.trim() && words.includes(nameWords) ? [pointId] : [],
       );
       return [viewpointId, new Set(pointIds)];
     }),

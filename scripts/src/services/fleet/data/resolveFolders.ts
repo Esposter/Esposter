@@ -8,8 +8,7 @@ export const resolveFolders = (folders: string): string[] => {
     .split(",")
     .map((name) => name.trim())
     // The split leaves an empty name between each pair of separators
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- the filter drops names left empty by the split
-    .filter((name) => name !== "");
+    .filter(Boolean);
   const excludedNames = names.filter((name) => EXCLUDED_FOLDERS.includes(name));
   if (excludedNames.length > 0)
     throw new InvalidOperationError(Operation.Read, "fleet data", `${excludedNames.join(", ")} are never copied`);

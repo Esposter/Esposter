@@ -13,7 +13,7 @@ export const parseNumbers = (
     throw new InvalidOperationError(Operation.Read, name, `${value} is not ${count} numbers split by ${separator}`);
   return entries.map((entry) => {
     const number = Number(entry);
-    if (entry.trim() === "" || !Number.isFinite(number))
+    if (!entry.trim() || !Number.isFinite(number))
       throw new InvalidOperationError(
         Operation.Read,
         name,

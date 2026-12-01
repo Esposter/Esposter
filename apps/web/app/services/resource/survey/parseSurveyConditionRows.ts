@@ -8,7 +8,7 @@ import { parseSurveyExpression, SurveyExpressionBinaryOperator, SurveyExpression
 // The rows an expression reads as, joined by the one connective, or none when its shape is not rows. Empty text holds
 // Always, so it reads as no rows at all, and a single comparison has no connective, so it is joined as `and`
 export const parseSurveyConditionRows = (source: string): SurveyConditionRows | undefined => {
-  if (source.trim() === "") return { join: SurveyConditionJoin.And, rows: [] };
+  if (!source.trim()) return { join: SurveyConditionJoin.And, rows: [] };
 
   return parseSurveyExpression(source).match(
     (node) => {

@@ -26,8 +26,7 @@ const emit = defineEmits<{ advance: []; choose: [id: string] }>();
 // The line split by character, so a pair of code units is never cut
 const characters = computed(() => [...line]);
 // Whole with no reply to choose, the game marks the line as one the reader goes on from
-// oxlint-disable-next-line selector-ban/no-restricted-syntax -- a line of game text, never typed
-const isWhole = computed(() => line !== "" && choices.length === 0 && revealedLength >= characters.value.length);
+const isWhole = computed(() => Boolean(line && choices.length === 0 && revealedLength >= characters.value.length));
 // The line split where it is written out to
 const lineParts = computed(() => ({
   revealed: characters.value.slice(0, revealedLength).join(""),

@@ -6,7 +6,6 @@ export const readStdinLines = async (): Promise<string[]> => {
   const lines: string[] = [];
   for await (const line of createInterface({ crlfDelay: Infinity, input: process.stdin }))
     // A stdin line passes whole, since blank lines are the caller's to drop
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- the loop body is a single `if` statement
-    if (line !== "") lines.push(line);
+    if (line) lines.push(line);
   return lines;
 };

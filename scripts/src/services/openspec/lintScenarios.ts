@@ -19,7 +19,7 @@ export const lintScenarios = (path: string, markdown: string): string[] => {
       scenario = undefined;
     }
     if (heading) scenario = { keywords: [], line, title: getScenarioTitle(text) };
-    else if (scenario && text.trim() !== "") {
+    else if (scenario && text.trim()) {
       const step = STEP_REGEX.exec(text);
       const keyword = step?.groups?.keyword;
       if (keyword) scenario.keywords.push(keyword);

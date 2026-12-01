@@ -13,9 +13,10 @@ export const checkIsHeldByLiveRun = (
   currentRunId: string,
   getRunJobs: (runId: string) => ReviewRunJob[],
 ): boolean =>
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a run id, empty when none
-  issueRunId !== "" &&
-  issueRunId !== currentRunId &&
-  getRunJobs(issueRunId).some(
-    ({ name, status }) => status !== "completed" && (name === REVIEW_JOB_NAME || name === getFixJobName(issueNumber)),
+  Boolean(
+    issueRunId &&
+    issueRunId !== currentRunId &&
+    getRunJobs(issueRunId).some(
+      ({ name, status }) => status !== "completed" && (name === REVIEW_JOB_NAME || name === getFixJobName(issueNumber)),
+    ),
   );

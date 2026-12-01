@@ -10,8 +10,7 @@ import { surveyNodeChildren } from "vue-survey-engine-headless";
 // End of each slot the selected element holds, so a selected page takes an element at its end. With nothing selected,
 // The end of the first page, then the end of the survey, where a page goes
 export const getSurveyInsertPlaces = (document: SurveyDocument, selectedPointer: string): DropTarget[] => {
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a pointer the editor builds, never typed
-  if (selectedPointer === "") {
+  if (!selectedPointer) {
     const surveyPlace = { index: getSurveySlotLength(document, "/content"), slotPointer: "/content" };
     // A survey with no page has no first page whose end could take an element, so only the survey's end is left
     if (document.content.length === 0) return [surveyPlace];

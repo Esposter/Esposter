@@ -1,5 +1,3 @@
-/* oxlint-disable selector-ban/no-restricted-syntax -- a row group the pattern captured, empty when absent; a
-   cooldown tag the wiki holds, empty when absent */
 import type { WikiAdvancedProperty } from "#src/models/genshinAssets/kits/wiki/WikiAdvancedProperty";
 
 import { readTemplateBody } from "#src/services/genshinAssets/kits/wiki/readTemplateBody";
@@ -28,7 +26,7 @@ export const parseAdvancedProperties = (wikitext: string): WikiAdvancedProperty[
       if (separator === -1) continue;
       const groups = PARAMETER_REGEX.exec(parameter.slice(0, separator).trim())?.groups;
       if (groups?.field === undefined) continue;
-      const row = groups.row === undefined || groups.row === "" ? 1 : Number(groups.row);
+      const row = groups.row ? Number(groups.row) : 1;
       const fieldMap = fieldMaps.get(row) ?? new Map<string, string>();
       fieldMap.set(groups.field, parameter.slice(separator + 1).trim());
       fieldMaps.set(row, fieldMap);
@@ -42,7 +40,7 @@ export const parseAdvancedProperties = (wikitext: string): WikiAdvancedProperty[
       properties.push({
         ...(gauge !== undefined && { gauge: Number(gauge) }),
         ...(heading !== undefined && { heading }),
-        ...(internalCooldownTag !== undefined && internalCooldownTag !== "" && { internalCooldownTag }),
+        ...(internalCooldownTag ? { internalCooldownTag } : {}),
         ...(NUMBER_REGEX.test(poise) && { poise: Number(poise) }),
         row: rowOffset + row,
         title,

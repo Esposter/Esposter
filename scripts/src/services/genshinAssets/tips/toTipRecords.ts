@@ -18,16 +18,7 @@ export const toTipRecords = (
   const triggerMap = new Map<number, TipTrigger>(
     watcherRows.flatMap(({ id, triggerConfig }) =>
       triggerConfig?.triggerType
-        ? [
-            [
-              id,
-              {
-                // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a tip parameter, empty when none
-                paramList: triggerConfig.paramList.filter((param) => param !== ""),
-                triggerType: triggerConfig.triggerType,
-              },
-            ],
-          ]
+        ? [[id, { paramList: triggerConfig.paramList.filter(Boolean), triggerType: triggerConfig.triggerType }]]
         : [],
     ),
   );

@@ -14,6 +14,6 @@ const getTokenCss = (tokens: WebpageRootProps["tokens"]): string => {
 export const getWebpageCss = (document: WebpageDocument, definitions: WebpageNodeDefinition[]): string => {
   const tokenCss = getTokenCss(document.root.props.tokens);
   const structuralCss = definitions.map((definition) => definition.css).join("\n");
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- generated CSS, never typed
-  return [tokenCss, structuralCss, getWebpageStyleCss(document)].filter((part) => part !== "").join("\n");
+
+  return [tokenCss, structuralCss, getWebpageStyleCss(document)].filter(Boolean).join("\n");
 };

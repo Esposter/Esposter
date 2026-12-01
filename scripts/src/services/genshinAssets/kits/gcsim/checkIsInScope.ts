@@ -6,7 +6,7 @@ export const checkIsInScope = (lines: readonly string[], bindingLine: number, li
   const indent = countTabs(lines[bindingLine] ?? "");
   for (let position = bindingLine + 1; position <= lineIndex; position++) {
     const line = lines[position] ?? "";
-    if (line.trim() !== "" && countTabs(line) < indent) return false;
+    if (line.trim() && countTabs(line) < indent) return false;
   }
   return true;
 };

@@ -12,7 +12,7 @@ export const readSurveyExpressionReference = (state: SurveyExpressionTokenizerSt
   }
 
   const name = state.source.slice(start + 1, closing);
-  if (name.trim() === "") {
+  if (!name.trim()) {
     state.error = { message: "Expected a question name between { and }", position: closing };
     return;
   }

@@ -11,9 +11,5 @@ export const readFieldValue = (value: string): string | string[] => {
   const items = SEQUENCE_REGEX.exec(value)?.groups?.items;
   return items === undefined
     ? unquote(value.trim())
-    : (items.match(SEQUENCE_ITEM_REGEX) ?? [])
-        .map((item) => unquote(item.trim()))
-        /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- a list item the record writes, empty between
-           separators */
-        .filter((item) => item !== "");
+    : (items.match(SEQUENCE_ITEM_REGEX) ?? []).map((item) => unquote(item.trim())).filter(Boolean);
 };

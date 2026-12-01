@@ -11,7 +11,6 @@ export const parseKey = (value: string): number => {
       (NOTE_LETTER_SEMITONES[groups.letter?.toLowerCase() ?? ""] ?? Number.NaN) +
       (accidental === "#" ? 1 : accidental === "b" ? -1 : 0)
     : Number(value);
-  if (!Number.isInteger(key) || value.trim() === "")
-    throw new InvalidOperationError(Operation.Read, value, "not a key");
+  if (!Number.isInteger(key) || !value.trim()) throw new InvalidOperationError(Operation.Read, value, "not a key");
   return key;
 };

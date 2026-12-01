@@ -8,5 +8,4 @@ export const filterFleetEntries = (
   lane: string,
   kind: FleetEntryKind | undefined,
 ): FleetEntry[] =>
-  // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a lane filter argument, empty when none is asked
-  entries.filter((entry) => (lane === "" || entry.lane === lane) && (kind === undefined || entry.kind === kind));
+  entries.filter((entry) => (!lane || entry.lane === lane) && (kind === undefined || entry.kind === kind));

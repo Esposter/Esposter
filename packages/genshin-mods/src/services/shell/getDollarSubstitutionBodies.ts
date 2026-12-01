@@ -13,8 +13,7 @@ export const getDollarSubstitutionBodies = (command: string): string[] => {
       const character = command[index];
       if (character === "\\" && quote !== "'") index++;
       // The shell parser holds a quote, so a quote character inside one is text, not a token.
-      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a quote the shell parser holds, not a token
-      else if (quote !== "") {
+      else if (quote) {
         if (character === quote) quote = "";
       } else if (character === '"' || character === "'") quote = character;
       else if (character === "(") depth++;

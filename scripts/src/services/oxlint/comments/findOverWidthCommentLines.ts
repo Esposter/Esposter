@@ -16,7 +16,7 @@ export const findOverWidthCommentLines = (
     const line = text.slice(lineStart, lineEnd);
     const codeBefore = lineStart < start ? text.slice(lineStart, start) : "";
     const codeAfter = lineEnd > end ? text.slice(end, lineEnd) : "";
-    if (codeBefore.trim() === "" && codeAfter.trim() === "" && line.length > PRINT_WIDTH)
+    if (!codeBefore.trim() && !codeAfter.trim() && line.length > PRINT_WIDTH)
       overWidthLines.push({ length: line.length, lineNumber });
     lineStart = lineEnd + 1;
   }

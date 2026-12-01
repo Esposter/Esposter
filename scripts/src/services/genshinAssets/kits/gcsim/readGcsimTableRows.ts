@@ -21,7 +21,7 @@ export const readGcsimTableRows = (lines: readonly string[], name: string): Gcsi
     }
     if (char === "{") depth++;
     if (char === "}") depth--;
-    if (line === undefined && char.trim() !== "") line = characterLine;
+    if (line === undefined && char.trim()) line = characterLine;
     text += char;
   }
   if (line !== undefined) items.push({ line, text });
@@ -33,8 +33,7 @@ export const readGcsimTableRows = (lines: readonly string[], name: string): Gcsi
         .slice(1, -1)
         .split(",")
         .map((cell) => cell.trim())
-        // oxlint-disable-next-line selector-ban/no-restricted-syntax -- a table cell as the table holds it
-        .filter((cell) => cell !== ""),
+        .filter(Boolean),
       line: item.line,
     };
   });
