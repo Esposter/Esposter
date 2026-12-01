@@ -14,7 +14,8 @@ export const readPublishedGameDataEntries = async <T>(
   const entryIds = ids ?? Object.keys(entryHashMap);
   const entryMap = new Map<string, T>();
   for (let start = 0; start < entryIds.length; start += ENTRY_CONCURRENCY)
-    // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: each batch starts once the last settles
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: each batch starts once the
+       last settles */
     await Promise.all(
       entryIds.slice(start, start + ENTRY_CONCURRENCY).map(async (id) => {
         const entryHash = entryHashMap[id];

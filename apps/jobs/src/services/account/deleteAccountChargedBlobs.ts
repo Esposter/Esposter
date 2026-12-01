@@ -12,7 +12,8 @@ export const deleteAccountChargedBlobs = async (userId: UserInAuth["id"]): Promi
   const storageBucketBlobNamesMap = await listChargedBlobsByUser(getDb(), userId);
   for (const [storageBucket, blobNames] of storageBucketBlobNamesMap) {
     const bucket = getBucket(storageBucket);
-    // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one bucket at a time, its blobs in waves
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one bucket at a time, its
+       blobs in waves */
     await deleteStorageBlobsAndBroadcast(bucket, storageBucket, blobNames);
   }
 };

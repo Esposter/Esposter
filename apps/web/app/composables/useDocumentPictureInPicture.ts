@@ -65,8 +65,8 @@ export const useDocumentPictureInPicture = (options: UseDocumentPictureInPicture
         getResultAsync(async () => {
           for (const mutation of mutations)
             for (const node of mutation.addedNodes)
-              /* oxlint-disable-next-line no-await-in-loop -- Order is the contract: sheets are cloned in the order
-                 they were added, so the cascade matches the source document */
+              /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Order is the contract: sheets are cloned
+                 in the order they were added, so the cascade matches the source document */
               if (checkIsStyleNode(node) && node.sheet) await cloneStyleSheet(target, node.sheet);
         }).match(noop, console.error),
       ),

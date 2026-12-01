@@ -10,7 +10,8 @@ export const createCounter = () => {
       if (!(value < target)) return;
 
       // Check after it reads the count that increment moved.
-      // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: each wait ends on an increment
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Each step reads the last: each wait ends on an
+         increment */
       await changed.promise;
     }
   };

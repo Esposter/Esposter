@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Each step reads the last: each attempt reads the lock as the last left it, and
-   each wait is for a holder's close */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: each attempt reads the lock as the last
+   left it, and each wait is for a holder's close */
 import type { Socket } from "node:net";
 
 import { SocketAttemptKind } from "#src/models/machine/SocketAttemptKind";

@@ -1,4 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Each step reads the last: every Tab moves the focus the next one starts from */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: every Tab moves the focus the next one
+   starts from */
 import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
 
 import { props } from "#src/components/Menu/Paimon/Index.fixture";

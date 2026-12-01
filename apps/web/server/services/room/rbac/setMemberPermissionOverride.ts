@@ -18,14 +18,12 @@ export const setMemberPermissionOverride = async (db: Context["db"], input: Upse
   const { allow: allowColumn, deny: denyColumn } = roomMemberPermissionsInMessage;
   const memberRowWhere = getMemberPermissionOverrideRowWhere(roomId, userId);
   for (let attempt = 0; attempt < MAX_MEMBER_PERMISSION_OVERRIDE_ATTEMPTS; attempt++) {
-    // oxlint-disable no-await-in-loop -- Retry: a concurrent override that got there first makes this one lose
     const [current] = await db
       .select({ allow: allowColumn, deny: denyColumn })
       .from(roomMemberPermissionsInMessage)
       .where(memberRowWhere);
     const override = mergeMemberPermissionOverride(current ?? { allow: 0n, deny: 0n }, input);
     const written = await writeMemberPermissionOverride(db, { current, override, roomId, userId });
-    // oxlint-enable no-await-in-loop
     if (written) return written;
   }
 

@@ -16,13 +16,13 @@ export const fillCommand: SubCommandsDef[string] = defineCommand({
   run: async () => {
     // Every product is filled from its own declaration, so a product added later is covered with nothing else edited.
     // A failed object throws, which fails the step, so a fill that returns has no failures
-    /* oxlint-disable no-await-in-loop -- Bounded concurrency: one product's fill holds a wave of
+    /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one product's fill holds a wave of
        MAX_CONCURRENT_MIRROR_DOWNLOADS downloads, so the products fill one after another, never two waves at once */
     for (const product of getHostedAssetProducts()) {
       const lock = await readHostedAssetLock(getHostedAssetLockFilePath(product));
       const count = await fillHostedAssetMirror(HostedAssetOriginMap[CloudflareEnvironment.Development], lock);
       console.log(`${product.lockRepositoryPath}: ${count} objects in the mirror, 0 failures`);
     }
-    /* oxlint-enable no-await-in-loop */
+    /* oxlint-enable sequential-loops/no-await-in-loop */
   },
 });

@@ -34,7 +34,8 @@ export const searchShadowDirections = async (
   const grid: PricedDirection[] = [];
   const simplexResults: { cost: number; point: number[] }[] = [];
   const [azimuth = 0, elevation = 0] = toAngles(direction);
-  // oxlint-disable no-await-in-loop -- One device: one direction is drawn at a time, so every step waits its turn
+  /* oxlint-disable sequential-loops/no-await-in-loop -- One device: one direction is drawn at a time, so every step
+     waits its turn */
   for (const [headingTurn, heightTurn] of PROBE_TURNS_DEGREES) {
     const probeDirection = toSunDirection([azimuth + headingTurn, elevation + heightTurn]);
     const { distance, edges } = await price(probeDirection);
@@ -58,7 +59,7 @@ export const searchShadowDirections = async (
     );
     simplexResults.push(simplexResult);
   }
-  // oxlint-enable no-await-in-loop
+  // oxlint-enable sequential-loops/no-await-in-loop
   const [simplexBest] = simplexResults.toSorted((firstResult, secondResult) => firstResult.cost - secondResult.cost);
   return { gridBest, probes, solvedDirection: simplexBest ? toSunDirection(simplexBest.point) : undefined };
 };

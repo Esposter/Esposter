@@ -52,13 +52,14 @@ export const convertImageStudioModel = async (snapshot: string): Promise<Convert
   ]);
 
   const builds: ConvertBuild[] = [];
-  // oxlint-disable no-await-in-loop -- Bounded concurrency: one build at a time, since each export needs about 28 GB
+  /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one build at a time, since each export
+     needs about 28 GB */
   for (const bits of BUILD_BITS) {
     const buildDirectory = join(BUILDS_DIRECTORY, `int${bits}`);
     await quantizeConvertBuild(buildDirectory, bits);
     const measured = await measureConvertBuild(buildDirectory);
     builds.push({ bits, bytes: await readBuildBytes(buildDirectory), ...measured });
   }
-  // oxlint-enable no-await-in-loop
+  // oxlint-enable sequential-loops/no-await-in-loop
   return { builds, licence, selected: selectBuild(builds) };
 };

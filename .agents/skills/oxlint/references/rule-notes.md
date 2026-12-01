@@ -82,6 +82,12 @@ The stock rule asks every `postMessage` call for a target origin, and a worker's
 
 A `no-restricted-syntax` selector spells the same receiver and argument-count test. It misses one shape, a spread inside an argument (`window.postMessage(Math.max(...values))`), because a selector can exempt a spread only with a descendant `:has`, which also matches the nested spread. The plugin reads the argument list itself, and the `windowNestedSpreadArgument` fixture holds that case.
 
+## `sequential-loops/no-await-in-loop` replaces the stock `no-await-in-loop`
+
+The stock rule reports every await in a loop, so a loop that stays sequential because its own text shows a dependency carried a directive restating it. The stock rule is off and the local `sequential-loops` plugin (`scripts/src/oxlint/sequentialLoops.ts`) runs a rule of the same name that reads three forms from the loop's text: a binding the await sets that the next iteration reads in the loop's test, update or the awaited call's arguments (a cursor); an `if` that leaves the loop when it tests the await's result or a value derived from it (the first answer); and a `try` whose block leaves the loop on success (a retry). An accumulator that nothing in the loop reads is not a dependency, and a `for await` is not a loop of its own, as in the stock rule.
+
+The forms are syntactic and read nothing by name, so a dependency that reaches the next iteration through a mutated collection, a helper the rule cannot see into, or a device that runs one job at a time is reported and takes a `sequential-loops/no-await-in-loop` directive naming its shape (`runtime-efficiency`'s `sequential-loops.md`). The gate (`custom-js-plugins.md`) passes: it keeps no list of names or paths, needs no types or second file, and no stock rule or selector reads the dependency. Its false negatives are the cost to watch, so the loops it newly accepts are read in full before a directive is deleted.
+
 ## `func-style` is off in hooks modules
 
 A hooks module is bundled so that an imported helper taking the engine's `$` enters only as a function declaration, so `func-style`'s preference for an arrow is off in the trees `HOOKS_MODULE_FILES` lists (`oxlint/hooksModules.ts`). The same constant scopes `typescript/strict-void-return` off there, so the two overrides cannot drift apart. `func-style` stays on everywhere else: a function declaration outside those trees is reported, and the `lintToolchain` suite checks both sides.

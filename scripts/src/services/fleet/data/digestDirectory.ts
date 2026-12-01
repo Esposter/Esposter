@@ -24,7 +24,8 @@ export const digestDirectory = async (
     if (name !== undefined) {
       ancestors.push(current);
       // A directory is recorded once its walk finishes, and the manifest command prints the keys in that order
-      // oxlint-disable-next-line no-await-in-loop -- Order is the contract: each directory is recorded in the manifest
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Order is the contract: each directory is recorded
+         in the manifest */
       current = await open(posix.join(current.directory, name), name);
       continue;
     }

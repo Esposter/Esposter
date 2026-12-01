@@ -16,8 +16,8 @@ export const readEnemyWikiPages = async (
     else if (isDryRun) lines.push(`${title}: not cached`);
     else {
       mkdirSync(cacheDirectory, { recursive: true });
-      /* oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one page is fetched at a time, so the wiki is
-         asked for no more than one at once */
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one page is fetched at a
+         time, so the wiki is asked for no more than one at once */
       await readWikiPage(cacheDirectory, title);
       lines.push(`${title}: fetched`);
     }

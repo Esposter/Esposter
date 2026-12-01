@@ -14,6 +14,7 @@ export const writeBlobEntriesUnderPrefix = async (
 ): Promise<void> => {
   const blobNames = await listBlobNames(bucket, prefix);
   for (const blobName of blobNames)
-    // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one blob at a time, streamed as it is read
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one blob at a time, streamed
+       as it is read */
     await writeBlobEntry(archive, `${entryDirectory}/${blobName.slice(prefix.length)}`, bucket, blobName);
 };

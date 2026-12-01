@@ -23,8 +23,8 @@ export const readFamilyLabelRedirects = async (
   if (uncached.length > 0 && !isDryRun) {
     for (let start = 0; start < uncached.length; start += FAMILY_LABEL_REDIRECT_BATCH_SIZE) {
       const batch = uncached.slice(start, start + FAMILY_LABEL_REDIRECT_BATCH_SIZE);
-      /* oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one batch is asked for at a time, as the
-         enemy pages are */
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one batch is asked for at a
+         time, as the enemy pages are */
       Object.assign(cached, await fetchRedirectBatch(batch));
     }
     mkdirSync(WIKI_CACHE_DIRECTORY, { recursive: true });

@@ -10,7 +10,8 @@ export const sendIdsInChunks = async <TRow>(
 ): Promise<TRow[]> => {
   const rows: TRow[] = [];
   for (const chunkIds of chunk(ids, MAX_READ_LIMIT))
-    // oxlint-disable-next-line no-await-in-loop -- Committed prefix: a chunk the server rejects stops the ones after it
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Committed prefix: a chunk the server rejects stops
+       the ones after it */
     rows.push(...(await sendChunk(chunkIds)));
   return rows;
 };

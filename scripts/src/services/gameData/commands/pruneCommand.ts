@@ -1,6 +1,6 @@
-/* oxlint-disable no-await-in-loop -- Committed prefix: a destructive prune that fails stops the environments behind
-   it, so nothing is deleted after the failure, the deletes already made before it stay, and the one that failed is
-   the one named */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Committed prefix: a destructive prune that fails stops the
+   environments behind it, so nothing is deleted after the failure, the deletes already made before it stay, and the one
+   that failed is the one named */
 import type { SubCommandsDef } from "citty";
 
 import { GAME_DATA_PRODUCT } from "#src/services/gameData/constants";

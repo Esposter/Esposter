@@ -70,8 +70,6 @@ export const inviteRouter = router({
         // Each attempt is one batch, so a collision refuses the whole batch and the old link comes back with it.
         // Only a collision is retried.
         // Anything else is the database itself, and re-rolling the id through it hides the report.
-        /* oxlint-disable-next-line no-await-in-loop -- Retry: the next attempt rolls a new id only because this one
-           collided */
         const invite = await getResultAsync(() =>
           ctx.db.batch([
             // One live invite per member per room: creating with new options replaces the old link.

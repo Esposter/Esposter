@@ -19,7 +19,8 @@ export const readWitnessTargets = async (
   const { families, height, parts, width } = await readWitnessTargetsInCall(page, [], isScene, lightDirection);
   const targets: Partial<Record<WitnessTarget, Float32Array>> = {};
   for (const name of names) {
-    // oxlint-disable-next-line no-await-in-loop -- One device: each target is drawn and read back before the next
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: each target is drawn and read back
+       before the next */
     const { targets: callTargets } = await readWitnessTargetsInCall(page, [name], isScene, lightDirection);
     Object.assign(targets, callTargets);
   }

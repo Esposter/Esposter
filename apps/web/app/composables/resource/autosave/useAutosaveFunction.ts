@@ -37,7 +37,8 @@ export const useAutosaveFunction = (save: () => Promisable<unknown>) => {
   const writeHeldEdits = async (): Promise<void> => {
     for (;;) {
       if (pendingResourceId === undefined) return;
-      // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: an edit typed mid-write waits
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Each step reads the last: an edit typed mid-write
+         waits */
       await writePending();
     }
   };

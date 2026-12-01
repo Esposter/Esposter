@@ -53,8 +53,6 @@ export const seedTaskCache = async (
   let failure: Error | undefined;
   for (const sourcePath of rankCacheSources(candidates)) {
     mkdirSync(destinationCachePath, { recursive: true });
-    /* oxlint-disable-next-line no-await-in-loop -- Order is the contract: the next sibling is copied only once the one
-       ranked before it has failed */
     const copied = await getResultAsync(() => copyTaskCache(join(sourcePath, TASK_CACHE_PATH), destinationCachePath));
     const copyFailure = copied.match(
       () => undefined,

@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- One device: each reference's stone and shadow reads are taken from its own
-   browser render on the GPU, and parallel renders exhaust the free memory each holds */
+/* oxlint-disable sequential-loops/no-await-in-loop -- One device: each reference's stone and shadow reads are taken
+   from its own browser render on the GPU, and parallel renders exhaust the free memory each holds */
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { ParityPassMeasure } from "#src/models/genshinParity/shared/ParityPassMeasure";
 import type { StoneLight } from "genshin-engine";

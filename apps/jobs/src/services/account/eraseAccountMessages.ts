@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Bounded concurrency: one room at a time, one page of its messages at a time,
-   and one scheduled message at a time */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one room at a time, one page of its messages
+   at a time, and one scheduled message at a time */
 import type { PageCursor, RoomMessage, ScheduledMessageInUser, UserInAuth } from "@esposter/db-schema";
 
 import { takeBackErasedMentionCounts } from "#src/services/account/takeBackErasedMentionCounts";

@@ -94,7 +94,8 @@ export const createNitroApp = (): {
   const handlers = new Map<string, Handler[]>();
   const hooks = {
     async callHook(name: string, ...args: unknown[]): Promise<void> {
-      // oxlint-disable-next-line no-await-in-loop -- Order is the contract: hooks run in the order they were registered
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Order is the contract: hooks run in the order
+         they were registered */
       for (const handler of handlers.get(name) ?? []) await handler(...args);
     },
     hook(name: string, handler: Handler): void {

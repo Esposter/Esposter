@@ -29,7 +29,6 @@ const writeVersions = async (keyframeStore: KeyframeStore, sessionVersions: Uint
   let anchor = EMPTY_ANCHOR;
   const writtenVersions: WrittenVersion[] = [];
   for (const version of sessionVersions) {
-    // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: every write anchors on the one before it
     const writtenVersion = await unwrap(keyframeStore.write(version, anchor));
     anchor = writtenVersion.baseHash
       ? { anchoredBytes: anchor.anchoredBytes + writtenVersion.storedBytes, hash: anchor.hash }

@@ -91,7 +91,8 @@ export const readLightCeilings = async ({
   const drawn = await score(exports);
   const rows: { frame: number; name: string }[] = [];
   for (const [name, corrected] of corrections)
-    // oxlint-disable-next-line no-await-in-loop -- One device: FLIP scores on one thread, so each is scored in turn
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: FLIP scores on one thread, so each is
+       scored in turn */
     rows.push({ frame: await score(corrected), name });
   return { depthEdges: TABLE_DEPTH_EDGES, drawn, heightBands, ratioMap, rows };
 };

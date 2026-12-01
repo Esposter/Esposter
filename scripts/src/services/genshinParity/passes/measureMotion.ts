@@ -1,6 +1,6 @@
-/* oxlint-disable no-await-in-loop -- Each step reads the last: the clock moves one frame, and the frame is read
-   after it moved; Order is the contract: the page draws one frame after another, and the lift is timed from the last
-   rest frame before it */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: the clock moves one frame, and the
+   frame is read after it moved; Order is the contract: the page draws one frame after another, and the lift is timed
+   from the last rest frame before it */
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { LiftFrame } from "#src/models/genshinParity/passes/LiftFrame";
 import type { ParityPassMeasure } from "#src/models/genshinParity/shared/ParityPassMeasure";

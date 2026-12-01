@@ -15,7 +15,7 @@ export const deleteAccountOwnedResources = async (userId: UserInAuth["id"]): Pro
     .where(eq(resourcesInResource.userId, userId));
   const bucket = getBucket(StorageBucket.ResourceAssets);
   for (const ownedResource of ownedResources)
-    /* oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one resource at a time, as the timer's purge
-       runs */
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one resource at a time, as the
+       timer's purge runs */
     await purgeResourceAndBroadcast(bucket, ownedResource);
 };

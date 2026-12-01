@@ -25,7 +25,8 @@ export const solveReferenceHaze = async (
   witness: DerivedAssetComponent,
 ): Promise<{ haze: Haze; noneResidual: number; residual: number; sceneResidual: number }> => {
   const readings: StoneLightReading[] = [];
-  // oxlint-disable-next-line no-await-in-loop -- One device: each reference's page closes before the next opens
+  /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: each reference's page closes before the
+     next opens */
   for (const referenceId of referenceIds) readings.push(await readStoneLightReading(referenceId, witness));
   const [firstReading] = readings;
   if (!firstReading) throw new InvalidOperationError(Operation.Read, "references", "none given");

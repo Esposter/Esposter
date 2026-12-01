@@ -50,7 +50,8 @@ export const runReviewSettle = async (): Promise<void> => {
 
     console.info(`settler on #${issue.number}`);
     // Each settler starts clean on the tip the one before it landed on, so no two settlers conflict
-    // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: each settler starts on the queue's tip
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Each step reads the last: each settler starts on
+       the queue's tip */
     const outcome: SettleOutcome = await getResultAsync(() => runSettler(issue)).match(
       (dispositions): SettleOutcome => ({ dispositions }),
       (error): SettleOutcome => ({ error }),

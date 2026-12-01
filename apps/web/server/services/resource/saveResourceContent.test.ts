@@ -244,7 +244,8 @@ describe(saveResourceContent, () => {
     // Well inside the interval, so no save here is ever the first after a quiet spell
     for (let saveCount = 0; saveCount < 6; saveCount++) {
       vi.advanceTimersByTime(SNAPSHOT_INTERVAL_MS / 2);
-      // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: every save lands after the timer advance
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Each step reads the last: every save lands after
+         the timer advance */
       await saveLatestResourceContent({ items: saveCount % 2 === 0 ? [] : [item] });
     }
 

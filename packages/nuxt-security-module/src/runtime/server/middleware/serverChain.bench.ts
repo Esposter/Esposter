@@ -36,7 +36,8 @@ const getServerChain = (options: ModuleOptions): Middleware[] =>
 
 const runServerChain = async (chain: Middleware[]): Promise<void> => {
   const event = new H3Event(new Request(REQUEST_URL));
-  // oxlint-disable-next-line no-await-in-loop -- Order is the contract: each one answers before the next runs
+  /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Order is the contract: each one answers before the
+     next runs */
   for (const middleware of chain) await middleware(event, () => undefined);
 };
 

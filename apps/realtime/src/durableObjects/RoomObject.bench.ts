@@ -98,7 +98,8 @@ describe(RoomObject, () => {
         state.ctx.acceptWebSocket(createSocket(), [getUserSocketTag(leaverUserId), getDeviceSocketTag(deviceId)]);
       room.attachMember(leaverUserId, createOnlineStatus(leaverUserId));
       for (let index = 0; index < LEAVER_SCHEDULED_MESSAGE_COUNT; index++)
-        // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: each insert re-arms the alarm
+        /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Each step reads the last: each insert re-arms
+           the alarm */
         await room.createScheduledMessage({ id: v7(), message: "", runAt: new Date(SCHEDULED_DELAY_MS) }, leaverActor);
     };
 

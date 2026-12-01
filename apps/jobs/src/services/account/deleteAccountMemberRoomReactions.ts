@@ -14,7 +14,8 @@ export const deleteAccountMemberRoomReactions = async (userId: UserInAuth["id"])
   for (const roomId of memberRoomIds) {
     const roomObject = getRoomObject(roomId);
     // The read that answers each page takes the account off its reactions, so a page has nothing left to do
-    // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one page of a room's reactions at a time
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one page of a room's reactions
+       at a time */
     await readPagesToEnd(
       (after, limit) => roomObject.deleteUserReactions({ after, limit, userId }),
       ({ emojiTag, messageId }: RoomReaction) => ({ emojiTag, messageId }),

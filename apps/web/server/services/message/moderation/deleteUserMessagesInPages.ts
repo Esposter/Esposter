@@ -15,8 +15,6 @@ export const deleteUserMessagesInPages = async (
   let cursor = after;
   let page: RoomMessage[];
   do {
-    /* oxlint-disable-next-line no-await-in-loop -- Pagination: the next page continues after the last message the room
-       answered */
     page = await useRoomObject(roomId).deleteUserMessages({
       after: cursor,
       limit: DELETE_USER_MESSAGES_PAGE_LIMIT,

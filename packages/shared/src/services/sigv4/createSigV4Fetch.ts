@@ -15,7 +15,8 @@ export const createSigV4Fetch =
   async (url, init = {}) => {
     const method = init.method ?? "GET";
     const attemptCount = init.body instanceof ReadableStream ? 1 : retryCount + 1;
-    // oxlint-disable no-await-in-loop -- Retry: the next attempt is sent only because the one before it was refused
+    /* oxlint-disable sequential-loops/no-await-in-loop -- Retry: the next attempt is sent only because the one before
+       it was refused */
     for (let attempt = 0; ; attempt++) {
       const headers = await signSigV4Request(credentials, { headers: init.headers, method, url });
       const response = await fetch(url, { ...init, headers, method });
@@ -23,5 +24,5 @@ export const createSigV4Fetch =
       await response.body?.cancel();
       await sleep(Math.random() * SIGV4_FETCH_FIRST_RETRY_CEILING_MS * 2 ** attempt);
     }
-    // oxlint-enable no-await-in-loop
+    // oxlint-enable sequential-loops/no-await-in-loop
   };

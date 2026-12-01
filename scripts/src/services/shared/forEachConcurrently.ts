@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Bounded concurrency: each lane reads the shared async iterable one item at a
-   time, and takes its next only once its call settles */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: each lane reads the shared async iterable
+   one item at a time, and takes its next only once its call settles */
 import { getResultAsync, noop } from "@esposter/shared";
 
 // Runs `callback` over `items` with at most `concurrency` calls in flight. Each lane takes the next item from one

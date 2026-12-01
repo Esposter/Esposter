@@ -14,7 +14,8 @@ export const writeRoomEmojiEntries = async (
   const bucket = getBucket(StorageBucket.MessageAssets);
   for (const { id } of roomEmojis) {
     const roomEmojiBlobName = getRoomEmojiBlobName(roomId, id);
-    // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one emoji at a time, streamed as it is read
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one emoji at a time, streamed
+       as it is read */
     await writeBlobEntry(archive, `rooms/${roomId}/emoji/${id}`, bucket, roomEmojiBlobName);
   }
 };

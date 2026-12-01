@@ -1,5 +1,6 @@
-/* oxlint-disable no-await-in-loop -- Order is the contract: the build's notes and records keep the depth-first order
-   the walk fits them in, and every piece is fitted one at a time, as runFits fits one piece at a time */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Order is the contract: the build's notes and records keep the
+   depth-first order the walk fits them in, and every piece is fitted one at a time, as runFits fits one piece at a time
+   */
 import type { GroundPiece } from "#src/models/genshinAssets/fit/GroundPiece";
 import type { GroundPieceFit } from "#src/models/genshinAssets/fit/GroundPieceFit";
 import type { GroundPiecesFit } from "#src/models/genshinAssets/fit/GroundPiecesFit";

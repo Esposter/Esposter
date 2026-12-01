@@ -29,8 +29,8 @@ export const sampleRegionPalette = async (region: PaletteRegion): Promise<GameDa
       notes.push(`${region} ${field}: no diffuse texture of its families in the extraction, left provisional`);
       continue;
     }
-    /* oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one field's decoded texels are held in memory
-       at a time */
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one field's decoded texels are
+       held in memory at a time */
     const texels = await readFamilyTexels(texturePaths);
     // Where every texel is transparent, the field has no colour to read.
     // It is left provisional, as a field with no opaque texel is.

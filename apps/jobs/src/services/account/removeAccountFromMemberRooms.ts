@@ -1,4 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Bounded concurrency: one room at a time, as the sibling sweeps walk them */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one room at a time, as the sibling sweeps
+   walk them */
 import type { UserInAuth } from "@esposter/db-schema";
 
 import { getRoomObject } from "#src/services/room/getRoomObject";

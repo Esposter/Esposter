@@ -18,7 +18,8 @@ export const useImageStudioLoras = () => {
   const addFiles = async (files: File[]) => {
     const refusals: string[] = [];
     for (const file of files)
-      // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: a LoRA file is read whole, one at a time
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: a LoRA file is read whole,
+         one at a time */
       await getResultAsync(() => readLoraFile(file)).match(
         ({ layers, skipped }) => {
           loras.value = [

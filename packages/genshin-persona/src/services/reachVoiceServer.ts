@@ -1,4 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Retry: the next attempt waits out the interval only because this one failed */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Retry: the next attempt waits out the interval only because this
+   one failed */
 import type { Socket } from "node:net";
 
 import { MESSAGE_DISPLAY_HOOK_TIMEOUT_MS, VOICE_RETRY_INTERVAL_MS } from "#src/services/constants";

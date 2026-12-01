@@ -27,7 +27,8 @@ export const solveReferenceScroll = async (
     await setPageWitnessView(page, { camera });
     const { edgeDistances } = await readFamilyEdgeDistances(page, image, families, 0);
     const readings: { distance: number; offset: number }[] = [];
-    // oxlint-disable no-await-in-loop -- One device: the page holds one view, so each is drawn and read in turn
+    /* oxlint-disable sequential-loops/no-await-in-loop -- One device: the page holds one view, so each is drawn and
+       read in turn */
     for (const offset of offsets) {
       await setPageWitnessView(page, {
         camera,
@@ -38,7 +39,7 @@ export const solveReferenceScroll = async (
       const boundaries = await readFamilyBoundaries(page, families, 0);
       readings.push({ distance: computeMaskedMean(boundaries, edgeDistances), offset });
     }
-    // oxlint-enable no-await-in-loop
+    // oxlint-enable sequential-loops/no-await-in-loop
     return readings;
   });
 };

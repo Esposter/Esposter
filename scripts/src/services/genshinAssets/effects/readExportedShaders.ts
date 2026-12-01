@@ -18,7 +18,8 @@ import { join } from "node:path";
 export const readExportedShaders = async (component: DerivedAssetComponent): Promise<ExportedShader[]> => {
   const { shaders: directory } = getComponentDirectory(component);
   const exported: ExportedShader[] = [];
-  // oxlint-disable no-await-in-loop -- Bounded concurrency: one raw export at a time, up to hundreds of megabytes
+  /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one raw export at a time, up to hundreds
+     of megabytes */
   for (const block of await readShaderBlockNames(directory))
     for (const folder of await readNames(join(directory, block))) {
       const rawPath = join(directory, "raw", block, AssetType.Shader, `${folder}.dat`);
@@ -36,6 +37,6 @@ export const readExportedShaders = async (component: DerivedAssetComponent): Pro
               ),
       });
     }
-  // oxlint-enable no-await-in-loop
+  // oxlint-enable sequential-loops/no-await-in-loop
   return exported;
 };

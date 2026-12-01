@@ -659,7 +659,8 @@ describe("roomRouter", () => {
     );
     // Fifty at a time: Miniflare's local proxy resets its connections when hundreds of writes open at once
     for (const blobNameChunk of chunk(blobNames, 50))
-      // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: each chunk waits for the last
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: each chunk waits for the
+         last */
       await Promise.all(blobNameChunk.map((blobName) => putBlob(blobName)));
     await roomCaller.deleteRoom(newRoom.id);
     const blobDeletionEvents = readBlobDeletionEvents();

@@ -420,6 +420,8 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "naming/no-call-named-binding": "error",
     "naming/no-site-name-literal": "error",
     "new-cap": "off",
+    // `sequential-loops/no-await-in-loop` runs in its place, since it reads the dependencies a loop's own text shows
+    "no-await-in-loop": "off",
     "no-bitwise": "off",
     "no-console": "off",
     "no-continue": "off",
@@ -515,6 +517,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     // Allowed
     "selector-ban/no-restricted-syntax": "error",
     "sequential-loops/no-async-self-call": "error",
+    "sequential-loops/no-await-in-loop": "error",
     "sequential-loops/require-loop-shape": "error",
     "setup-scope/no-detached-mutation": "error",
     "sort-imports": "off",

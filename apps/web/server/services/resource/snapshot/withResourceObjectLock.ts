@@ -18,7 +18,8 @@ export const withResourceObjectLock = async <T>(
 ): Promise<T> => {
   const holder = v7();
   const deadline = Date.now() + RESOURCE_OBJECT_LOCK_WAIT_MS;
-  // oxlint-disable no-await-in-loop -- Retry: each attempt waits on the one before it, for the same lease
+  /* oxlint-disable sequential-loops/no-await-in-loop -- Retry: each attempt waits on the one before it, for the same
+     lease */
   while (!(await checkIsResourceObjectLockAcquired(db, resourceId, holder))) {
     if (Date.now() >= deadline)
       throw new InvalidOperationError(
@@ -28,7 +29,7 @@ export const withResourceObjectLock = async <T>(
       );
     await sleep(RESOURCE_OBJECT_LOCK_RETRY_MS);
   }
-  // oxlint-enable no-await-in-loop
+  // oxlint-enable sequential-loops/no-await-in-loop
   const outcome = await getResultAsync(run);
   await getResultAsync(() => releaseResourceObjectLock(db, resourceId, holder)).match(noop, console.error);
   return outcome.match(

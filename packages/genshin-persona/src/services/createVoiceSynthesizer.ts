@@ -1,4 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Retry: a rung is tried only because the one above it failed or went silent */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Retry: a rung is tried only because the one above it failed or
+   went silent */
 import type { LoadedVoiceModel } from "#src/models/LoadedVoiceModel";
 import type { VoiceDeviceRung } from "#src/models/VoiceDeviceRung";
 import type { VoiceRuntime } from "#src/models/VoiceRuntime";

@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- One device: one browser is open at a time, and each structure's frame is read
-   before the next opens */
+/* oxlint-disable sequential-loops/no-await-in-loop -- One device: one browser is open at a time, and each structure's
+   frame is read before the next opens */
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { BloomAblationRow } from "#src/models/genshinParity/passes/BloomAblationRow";
 import type { BloomBaseline } from "#src/models/genshinParity/passes/BloomBaseline";

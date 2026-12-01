@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Each step reads the last: a send's slowmode check reads the clock an earlier
-   send in the loop wrote, and messages enter the list in run order */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: a send's slowmode check reads the clock
+   an earlier send in the loop wrote, and messages enter the list in run order */
 import type { MessageUpdate } from "#src/models/room/MessageUpdate";
 import type { NotifyUser } from "#src/models/room/NotifyUser";
 import type { SendOptions } from "#src/models/room/SendOptions";

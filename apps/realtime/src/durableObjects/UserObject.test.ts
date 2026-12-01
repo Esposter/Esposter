@@ -97,7 +97,6 @@ const readAll = async <TItem extends Record<TKey, unknown>, TKey extends string>
   let page: Page<TItem>;
   do {
     const cursor = createPageInputSchema(sort).parse({ cursor: encodedPageCursor, limit }).cursor;
-    // oxlint-disable-next-line no-await-in-loop -- Pagination: the next page's cursor is the one the last page answered
     page = toPage(await read({ cursor, limit: limit + 1 }), sort, cursor, limit);
     items.push(...page.items);
     encodedPageCursor = page.nextCursor;

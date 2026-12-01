@@ -26,7 +26,7 @@ export const renderPrintSheets = async (
       { length: lastPageNumber - firstPageNumber + 1 },
       (_value, index) => firstPageNumber + index,
     );
-    // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: each batch renders in parallel
+    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: each batch renders in parallel
     const images = await Promise.all(pageNumbers.map((pageNumber) => renderPrintImage(pdfDocument, pageNumber)));
     printRoot.append(...images);
   }

@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- One device: each reference's witness page is its own browser render, and
-   parallel renders exhaust the memory each holds */
+/* oxlint-disable sequential-loops/no-await-in-loop -- One device: each reference's witness page is its own browser
+   render, and parallel renders exhaust the memory each holds */
 import type { RadianceRow } from "#src/models/genshinParity/radiance/RadianceRow";
 import type { RadianceTally } from "#src/models/genshinParity/radiance/RadianceTally";
 

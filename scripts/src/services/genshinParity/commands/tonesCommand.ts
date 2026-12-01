@@ -18,8 +18,8 @@ export const tonesCommand: SubCommandsDef[string] = defineCommand({
   run: async () => {
     const rows: { readings: BrightnessBandReading[]; referenceId: string }[] = [];
     for (const referenceId of getBloomReferenceIds(Object.keys(ParityReferenceMap)))
-      /* oxlint-disable-next-line no-await-in-loop -- One device: one browser is open at a time, and each reference's
-         frame is shot before the next opens */
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: one browser is open at a time, and
+         each reference's frame is shot before the next opens */
       rows.push({ readings: await readBrightnessBands(referenceId), referenceId });
     console.log("| Reference | Band | Pixels | Mean ΔL* (ours - reference) | Mean abs ΔL* |");
     console.log("| :-------- | :--- | -----: | --------------------------: | -----------: |");

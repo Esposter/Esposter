@@ -84,8 +84,8 @@ export const observeWakes = <T extends object>(object: T): ObservedContract<T> =
           return result;
         }
         for (const read of reads.values()) {
-          /* oxlint-disable-next-line no-await-in-loop -- Each step reads the last: each read is asked in turn, against
-             the rows the last one left */
+          /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Each step reads the last: each read is asked
+             in turn, against the rows the last one left */
           const { result: answered } = await invoker.invoke(read.member, read.args);
           const answer = JSON.stringify(answered);
           if (answer !== read.answer && getWokenTopics(read.readSet, writeSet).length === 0)

@@ -380,18 +380,18 @@ describe("commentsDirectiveKind", () => {
     // A loop directive's reason opens with a shape the sequential-loops page names, and no kind is asked of it
     {
       name: "loopOpensWithShape",
-      source: `// oxlint-disable-next-line no-await-in-loop -- Retry: the next attempt exists because this one failed\nvoid 0;`,
+      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- Retry: the next attempt exists because this one failed\nvoid 0;`,
       violations: 0,
     },
     {
       name: "loopWithoutShape",
-      source: `// oxlint-disable-next-line no-await-in-loop -- there are only a few\nvoid 0;`,
+      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- there are only a few\nvoid 0;`,
       violations: 1,
     },
     // A kind does not stand in for a loop's shape, since the loop rule's named shapes are its only exception
     {
       name: "loopWithKind",
-      source: `// oxlint-disable-next-line no-await-in-loop -- runtime: the host forces the sequence\nvoid 0;`,
+      source: `// oxlint-disable-next-line sequential-loops/no-await-in-loop -- runtime: the host forces the sequence\nvoid 0;`,
       violations: 1,
     },
     // A directive with no reason is require-directive-reason's report, not this rule's

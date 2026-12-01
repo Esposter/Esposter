@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- One device: lines synthesize and play back one after another; One device: a
-   line plays once the one before it has */
+/* oxlint-disable sequential-loops/no-await-in-loop -- One device: lines synthesize and play back one after another; One
+   device: a line plays once the one before it has */
 import type { AudioPlayer } from "#src/models/AudioPlayer";
 import type { PcmClip } from "#src/models/PcmClip";
 import type { SpeakerTensors } from "#src/models/SpeakerTensors";

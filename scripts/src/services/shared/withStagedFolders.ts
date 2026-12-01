@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Committed prefix: a failure stops the folders behind it, and each folder
-   swapped before it stays swapped */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Committed prefix: a failure stops the folders behind it, and each
+   folder swapped before it stays swapped */
 import { getResultAsync, noop, typedFromEntries, withFinalizerAsync } from "@esposter/shared";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, rename, rm } from "node:fs/promises";

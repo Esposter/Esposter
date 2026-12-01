@@ -208,7 +208,6 @@ describe("directMessageRouter", () => {
     const listedIds: string[] = [];
     let cursor = "";
     do {
-      // oxlint-disable-next-line no-await-in-loop -- Pagination: the next page's cursor is the last page's answer
       const page = await directMessageCaller.readDirectMessages({ cursor, limit: 1 });
       listedIds.push(...page.items.map(({ id }) => id));
       cursor = page.nextCursor;

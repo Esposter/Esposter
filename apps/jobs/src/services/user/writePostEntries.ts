@@ -12,6 +12,7 @@ export const writePostEntries = async (archive: UserDataArchive, userId: UserInA
     where: { RAW: getLiveRowWhere, userId: { eq: userId } },
   });
   for (const post of posts)
-    // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: one post at a time, as the archive is written
+    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one post at a time, as the
+       archive is written */
     await archive.addJsonEntry(`posts/${post.id}.json`, post);
 };

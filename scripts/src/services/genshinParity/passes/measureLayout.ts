@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- One device: each reference's witness page is its own browser render on the GPU,
-   and parallel renders exhaust the free memory each holds */
+/* oxlint-disable sequential-loops/no-await-in-loop -- One device: each reference's witness page is its own browser
+   render on the GPU, and parallel renders exhaust the free memory each holds */
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { ParityPassMeasure } from "#src/models/genshinParity/shared/ParityPassMeasure";
 import type { Vector } from "#src/models/shared/Vector";

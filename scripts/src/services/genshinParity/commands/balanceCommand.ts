@@ -31,7 +31,8 @@ export const balanceCommand: SubCommandsDef[string] = defineCommand({
     const samples: DisplaySample[] = [];
     for (const referenceId of referenceIds) {
       // A channel under the curve's black is what the balance shows in, so every pixel shown over none is read
-      // oxlint-disable-next-line no-await-in-loop -- One device: parallel browser renders exhaust memory each holds
+      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: parallel browser renders exhaust
+         memory each holds */
       const referenceSamples = await readDisplaySamples(referenceId, args.witness, 0);
       console.log(`${referenceId}: ${referenceSamples.length} pixels`);
       samples.push(...referenceSamples);

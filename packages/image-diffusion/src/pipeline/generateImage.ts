@@ -33,7 +33,6 @@ export const generateImage = async (options: GenerateImageOptions): Promise<Gene
     const sigma = takeOne(sigmas, step);
     const nextSigma = takeOne(sigmas, step + 1);
     // Each step's latent is the one the step before it produced, so the steps run in order and cannot be overlapped
-    // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: its latent is the step before output
     const denoised = await sessions.denoiser.run({
       ...denoiserFeeds,
       [SessionTensor.Latent]: new Tensor("float32", latent, latentDimensions),

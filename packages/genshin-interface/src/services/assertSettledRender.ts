@@ -1,5 +1,6 @@
-/* oxlint-disable no-await-in-loop -- Order is the contract: each frame lands after the one before it, so the frames
-   are waited on in turn; Each step reads the last: each capture is taken once the frames before it have settled */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Order is the contract: each frame lands after the one before it,
+   so the frames are waited on in turn; Each step reads the last: each capture is taken once the frames before it have
+   settled */
 import { SETTLE_FRAME_COUNT } from "#src/services/constants";
 
 // The locator's screenshot as base64, which is all the guard compares

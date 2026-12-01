@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Order is the contract: each group's fit decides whether the search goes on, and
-   fits run one at a time, as runFits runs its fits */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Order is the contract: each group's fit decides whether the
+   search goes on, and fits run one at a time, as runFits runs its fits */
 import type { GroundPieceFit } from "#src/models/genshinAssets/fit/GroundPieceFit";
 
 import { ID_SEPARATOR, takeOne } from "@esposter/shared";

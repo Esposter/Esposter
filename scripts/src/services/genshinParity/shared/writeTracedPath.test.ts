@@ -51,13 +51,13 @@ describe(writeTracedPath, () => {
     expect.hasAssertions();
 
     for (const scale of SCALES) {
-      // oxlint-disable no-await-in-loop -- Each step reads the last: the map the previous scale wrote
+      // oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: the map the previous scale wrote
       const region = sharp(markPath)
         .flatten({ background: "#fff" })
         .extract({ height: MARK_SIZE, left: 0, top: 0, width: MARK_SIZE });
       const { inkPaths } = await traceInk(region, MARK_SIZE, MARK_SIZE, scale, 0.5);
       await writeTracedPath(mapPath, `Mark${scale}`, inkPaths.join(" "), scale);
-      // oxlint-enable no-await-in-loop
+      // oxlint-enable sequential-loops/no-await-in-loop
     }
 
     const source = await readFile(mapPath, "utf8");

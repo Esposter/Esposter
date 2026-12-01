@@ -56,7 +56,8 @@ describe("derivedRouter", () => {
     ];
     const pickLive = (ids: Set<string>) => takeOne([...ids], draw(ids.size));
 
-    // oxlint-disable no-await-in-loop -- Each step reads the last: each draws from the state the step before it wrote
+    /* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: each draws from the state the step
+       before it wrote */
     for (let step = 0; step < sequenceLength; step++) {
       const operation = postIds.length === 0 ? 0 : draw(4);
       if (operation === 0) {
@@ -96,7 +97,7 @@ describe("derivedRouter", () => {
         }
       }
     }
-    // oxlint-enable no-await-in-loop
+    // oxlint-enable sequential-loops/no-await-in-loop
 
     const posts = await mockContext.db
       .select({

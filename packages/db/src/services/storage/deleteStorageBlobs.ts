@@ -1,4 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Bounded concurrency: MAX_CONCURRENT_BLOB_DELETIONS at a time, a chunk per wave */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: MAX_CONCURRENT_BLOB_DELETIONS at a time, a
+   chunk per wave */
 import type { R2Bucket } from "@cloudflare/workers-types";
 import type { Database, StorageBucket, UserInAuth } from "@esposter/db-schema";
 

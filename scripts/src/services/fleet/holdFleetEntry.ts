@@ -1,5 +1,3 @@
-/* oxlint-disable no-await-in-loop -- Each step reads the last: a renewal is timed from the one before it, and the
-   hold ends at the first renewal or release that stops it */
 import type { ClaimHolder } from "#src/models/fleet/ClaimHolder";
 
 import { RENEW_MILLISECONDS } from "#src/services/fleet/constants";

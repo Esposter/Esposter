@@ -25,7 +25,7 @@ export const readModel = async (
     const remainingFrames = frameCount - readings.frames.length;
     // Only one window's outputs are held at a time, since the loop stops at the recording's last frame.
     // Each window's read depends on how many frames the window before it left.
-    // oxlint-disable-next-line no-await-in-loop -- Each step reads the last: its remaining frame count
+    // oxlint-disable-next-line sequential-loops/no-await-in-loop -- Each step reads the last: its remaining frame count
     const windowReadings = await readWindow(session, windows.getWindow(index), remainingFrames);
     readings.frames.push(...windowReadings.frames);
     readings.onsets.push(...windowReadings.onsets);

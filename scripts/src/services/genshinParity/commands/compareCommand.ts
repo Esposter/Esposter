@@ -1,5 +1,6 @@
-/* oxlint-disable no-await-in-loop -- One device: the parity page shoots one screen at a time on the GPU, and
-   parallel renders exhaust the free memory each holds, so each reference and its passes wait on the one before */
+/* oxlint-disable sequential-loops/no-await-in-loop -- One device: the parity page shoots one screen at a time on the
+   GPU, and parallel renders exhaust the free memory each holds, so each reference and its passes wait on the one before
+   */
 import type { ParityScore } from "#src/models/genshinParity/reference/ParityScore";
 import type { ReferenceEntryPath } from "#src/models/genshinParity/reference/ReferenceEntryPath";
 import type { SubCommandsDef } from "citty";

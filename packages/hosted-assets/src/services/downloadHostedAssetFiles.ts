@@ -25,7 +25,8 @@ export const downloadHostedAssetFiles = (
     const readFiles = async (): Promise<void> => {
       for (const file of fileIterator)
         // The workers share one iterator, and each fetches one file at a time.
-        // oxlint-disable-next-line no-await-in-loop -- Bounded concurrency: HOSTED_ASSETS_DOWNLOAD_CONCURRENCY workers
+        /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency:
+           HOSTED_ASSETS_DOWNLOAD_CONCURRENCY workers */
         await downloadHostedAssetFile(cache, file, reportDeltaBytes, signal).match(noop, () => {
           failedPaths.push(file.path);
         });

@@ -1,5 +1,5 @@
-/* oxlint-disable no-await-in-loop -- Each step reads the last: each member's join replaces the room's invite
-   (createRoomMember); Each step reads the last: each note takes the clock set just before it */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: each member's join replaces the room's
+   invite (createRoomMember); Each step reads the last: each note takes the clock set just before it */
 import type { useRoomObject } from "#server/composables/realtime/useRoomObject";
 import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";

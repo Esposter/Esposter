@@ -13,7 +13,6 @@ export const readAllResourcePages = async <TItem>(
   let pageCursor = cursor;
   let page: Page<TItem>;
   do {
-    // oxlint-disable-next-line no-await-in-loop -- Pagination: each page starts at the cursor the last one answered
     page = await readPage(pageCursor);
     items.push(...page.items);
     pageCursor = page.nextCursor;
