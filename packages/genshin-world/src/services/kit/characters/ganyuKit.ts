@@ -153,9 +153,8 @@ export const createGanyuKitBehaviour = ({
     getSkillChargeBonus: createConstellationSkillChargeBonus(2),
     skill: {
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
-        // Measured: gcsim v2.47.2
-        // (MIT) ganyu/aimed.go, the fully charged shot skips 83 frames of its charge while the status
-        // Constellation 6 gives stands, which ganyu/skill.go adds at the Ice Lotus's cast for 1800 frames
+        // Measured: gcsim v2.47.2 (MIT) ganyu/aimed.go, the fully charged shot skips 83 frames of its charge while
+        // The status Constellation 6 gives stands, which ganyu/skill.go adds at the Ice Lotus's cast for 1800 frames
         // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ganyu/aimed.go
         if (combatant.constellationCount >= CONSTELLATION_6)
           grantKitChargeSkip(kitEffectState, combatant.characterId, CHARGE_SKIP_SECONDS);

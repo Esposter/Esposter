@@ -66,10 +66,10 @@ export const createHeizouKitBehaviour = ({ kit, readHit }: KitRecordReader): Kit
         });
       },
     },
-    // Measured: gcsim v2.47.2 (MIT) heizou/cons.go, Constellation 4 regenerates 9 Energy for the first enemy a
-    // Windmuster
-    // Kick's aura check tags, and 1.5 for each of the three after it, as gcsim's burst counts the tags its check makes
-    // (burst.go line 39) https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/heizou/cons.go
+    // Measured: gcsim v2.47.2 (MIT) heizou/cons.go, Constellation 4 regenerates 9 Energy for the first enemy
+    // A Windmuster Kick's aura check tags, and 1.5 for each of the three after it, as gcsim's burst counts the tags its
+    // Check makes (burst.go line 39)
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/heizou/cons.go
     // Each enemy the aura check strikes, up to 4 a cast, is tagged, and one holding an aura the Iris takes has an Iris
     // Cast where it stands, in the first of the four elements it holds
     onKitEvent: (event, { kitEffectState, party }) => {
