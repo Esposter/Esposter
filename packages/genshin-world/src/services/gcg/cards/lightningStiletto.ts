@@ -1,7 +1,11 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
-import { KEQING_ID, STELLAR_RESTORATION_ID } from "#src/services/gcg/cards/constants";
+import {
+  KEQING_ID,
+  STELLAR_RESTORATION_EX_EFFECT_NAME,
+  STELLAR_RESTORATION_ID,
+} from "#src/services/gcg/cards/constants";
 import { takeOne } from "@esposter/shared";
 
 // Lightning Stiletto, Keqing's talent: Keqing is switched in for free, through the switch path, and she uses Stellar
@@ -14,7 +18,7 @@ export const lightningStiletto: GcgCardModule = {
   isCombatAction: true,
   skillOnPlay: () => ({
     costs: [],
-    effect: "Char_Skill_14032_Ex_1",
+    effect: STELLAR_RESTORATION_EX_EFFECT_NAME,
     energyGain: 1,
     id: STELLAR_RESTORATION_ID,
     kind: GcgSkillKind.ElementalSkill,

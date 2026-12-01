@@ -7,7 +7,7 @@ import { blusteringBlade } from "#src/services/gcg/cards/blusteringBlade";
 import { breastplate } from "#src/services/gcg/cards/breastplate";
 import { chonghuasLayeredFrost } from "#src/services/gcg/cards/chonghuasLayeredFrost";
 import { clawAndThunder } from "#src/services/gcg/cards/clawAndThunder";
-import { BURNING_ASSAULT_EFFECT_NAME } from "#src/services/gcg/cards/constants";
+import { BURNING_ASSAULT_EFFECT_NAME, STELLAR_RESTORATION_EX_EFFECT_NAME } from "#src/services/gcg/cards/constants";
 import { dandelionBreeze } from "#src/services/gcg/cards/dandelionBreeze";
 import { dawn } from "#src/services/gcg/cards/dawn";
 import { divineMaidensDeliverance } from "#src/services/gcg/cards/divineMaidensDeliverance";
@@ -97,7 +97,6 @@ export const GcgEffectNameSkillModuleMap: Map<string, GcgSkillModule> = new Map<
   ["Char_Skill_14013", midnightPhantasmagoria],
   ["Char_Skill_14022", clawAndThunder],
   ["Char_Skill_14023", lightningFang],
-  ["Char_Skill_14032_Ex_1", stellarRestorationFromCard],
   ["Char_Skill_14032", stellarRestoration],
   ["Char_Skill_14033", starwardSword],
   ["Char_Skill_14062", tenguStormcall],
@@ -137,4 +136,5 @@ export const GcgEffectNameSkillModuleMap: Map<string, GcgSkillModule> = new Map<
   ["Char_Skill_33024", flowfireEdgeSkill],
   ["Char_Skill_34063", elementalSedimentation],
   [BURNING_ASSAULT_EFFECT_NAME, burningAssault],
+  [STELLAR_RESTORATION_EX_EFFECT_NAME, stellarRestorationFromCard],
 ]);

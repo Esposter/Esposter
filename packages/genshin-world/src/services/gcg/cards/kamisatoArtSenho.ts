@@ -7,7 +7,6 @@ import { countGcgCardUses } from "#src/services/gcg/effects/countGcgCardUses";
 import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 import { takeOne } from "@esposter/shared";
 
-// The id Kamisato Art: Senho's status is held under: the passive's own skill id, since the dump names no card for it
 const SENHO_TRIGGERS_PER_ROUND = 2;
 const SENHO_BONUS = 1;
 // Kamisato Art: Senho, Ayaka's passive: when she is switched to be the active character, she gains Cryo Elemental

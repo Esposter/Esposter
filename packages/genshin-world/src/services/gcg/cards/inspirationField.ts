@@ -11,13 +11,15 @@ const INSPIRATION_FIELD_HEAL = 2;
 export const inspirationField: GcgCardModule = {
   initialRounds: 2,
   modifyDamageDealt: ({ duel, sideIndex }, damage) => {
-    const character = takeOne(duel.sides, sideIndex).characters.at(takeOne(duel.sides, sideIndex).activeIndex);
+    const side = takeOne(duel.sides, sideIndex);
+    const character = side.characters.at(side.activeIndex);
     return character && character.hp >= INSPIRATION_FIELD_HP_THRESHOLD
       ? { ...damage, value: damage.value + INSPIRATION_FIELD_BONUS }
       : damage;
   },
   onSkillUsed: ({ duel, sideIndex }) => {
-    const character = takeOne(duel.sides, sideIndex).characters.at(takeOne(duel.sides, sideIndex).activeIndex);
+    const side = takeOne(duel.sides, sideIndex);
+    const character = side.characters.at(side.activeIndex);
     if (character && character.hp < INSPIRATION_FIELD_HP_THRESHOLD) healGcgCharacter(character, INSPIRATION_FIELD_HEAL);
   },
 };

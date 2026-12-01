@@ -1,5 +1,5 @@
-// The card ids, and the heal that two modules of one card share, in one leaf module with no imports, so a card reads
-// A sibling's id at load without the import cycle that a sibling module would close
+// The card ids, the heal that two modules of one card share, and the effect name a card and its skill map both key by,
+// All in one leaf module with no imports. A card reads a sibling's id at load, and no sibling closes an import cycle
 export const ABSORBING_PRISM_ID = 224_011;
 export const ABYSSAL_SUMMONS_ID = 332_015;
 export const ADVENTURERS_BANDANA_ID = 312_001;
@@ -76,6 +76,7 @@ export const KINGS_SQUIRE_ID = 311_206;
 export const KINGS_SQUIRE_IN_EFFECT_ID = 301_103;
 export const KUJOU_SARA_ID = 1406;
 export const LARGE_WIND_SPIRIT_ID = 115_011;
+export const LAUREL_CORONET_ID = 312_701;
 export const LEAVE_IT_TO_ME_ID = 332_006;
 export const LEMNISCATIC_WIND_CYCLING_ID = 15_042;
 export const LIGHTNING_STILETTO_ID = 114_031;
@@ -83,6 +84,7 @@ export const LIU_SU_ID = 322_012;
 export const LOTUS_FLOWER_CRISP_ID = 333_003;
 export const LUCKY_DOGS_SILVER_CIRCLET_ID = 312_002;
 export const MAGUU_KENKI_ID = 2501;
+export const MASK_OF_SOLITUDE_BASALT_ID = 312_601;
 export const MINTY_MEAT_ROLLS_ID = 333_008;
 export const MONDSTADT_HASH_BROWN_ID = 333_006;
 export const MUSHROOM_PIZZA_HEAL_VALUE = 1;
@@ -114,6 +116,7 @@ export const SANGONOMIYA_SHRINE_ID = 321_009;
 export const SCORPION_BLESSING_ID = 123_032;
 export const SCORPOCALYPSE_ID = 223_031;
 export const SEARING_ONSLAUGHT_ID = 13_012;
+// The id Kamisato Art: Senho's status is held under: the passive's own skill id, since the dump names no card for it
 export const SENHO_STATUS_ID = 11_054;
 export const SESSHOU_SAKURA_ID = 114_081;
 export const SHADOWSWORD_GALLOPING_FROST_ID = 125_012;
@@ -124,6 +127,7 @@ export const SHIMENAWAS_REMINISCENCE_ID = 312_014;
 export const SIN_OF_PRIDE_ID = 214_061;
 export const SPIRIT_OF_OMENS_AWAKENING_ID = 23_033;
 export const SPRING_SPIRIT_SUMMONING_ID = 11_072;
+export const STELLAR_RESTORATION_EX_EFFECT_NAME = "Char_Skill_14032_Ex_1";
 export const STELLAR_RESTORATION_ID = 14_032;
 export const STONEHIDE_ID = 126_011;
 export const STONE_AND_CONTRACTS_ID = 331_802;

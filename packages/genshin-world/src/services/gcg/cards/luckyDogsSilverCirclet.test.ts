@@ -4,33 +4,17 @@ import type { GcgSkill } from "#src/models/gcg/GcgSkill";
 
 import { GcgPhase } from "#src/models/gcg/GcgPhase";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
+import { LUCKY_DOGS_SILVER_CIRCLET_ID } from "#src/services/gcg/cards/constants";
+import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { GcgCardIdModuleMap } from "#src/services/gcg/cards/gcgCardIdModuleMap";
 import { GcgEffectNameSkillModuleMap } from "#src/services/gcg/cards/gcgEffectNameSkillModuleMap";
 import { luckyDogsSilverCirclet } from "#src/services/gcg/cards/luckyDogsSilverCirclet";
 import { createGcgCharacterState } from "#src/services/gcg/createGcgCharacterState.test";
 import { describe, expect, test } from "vitest";
 
-const createSide = (hp: number): GcgSideState => ({
-  activeIndex: 0,
-  cards: [],
-  characters: [createGcgCharacterState({ hp })],
-  deckCardIds: [],
-  dice: [],
-  drawPile: [],
-  hand: [],
-  hasDeclaredEnd: false,
-  hasPrepared: true,
-  hasRolled: true,
-  isReplacementPending: false,
-  onstages: [],
-  summons: [],
-  supports: [],
-  usedCardIds: [],
-  usedSkillIds: [],
-});
+const createSide = (hp: number): GcgSideState => createSideState([createGcgCharacterState({ hp })]);
 
 describe("luckyDogsSilverCirclet", () => {
-  const CIRCLET_ID = 312_002;
   const MAX_HP = 10;
   const ELEMENTAL_SKILL: GcgSkill = { costs: [], effect: "", energyGain: 0, id: 1, kind: GcgSkillKind.ElementalSkill };
   const NORMAL_ATTACK: GcgSkill = { ...ELEMENTAL_SKILL, id: 2, kind: GcgSkillKind.NormalAttack };
@@ -48,7 +32,7 @@ describe("luckyDogsSilverCirclet", () => {
     skillModules: GcgEffectNameSkillModuleMap,
   });
 
-  const zoneCard = { cardId: CIRCLET_ID, counter: 0, rounds: 0, usages: 0 };
+  const zoneCard = { cardId: LUCKY_DOGS_SILVER_CIRCLET_ID, counter: 0, rounds: 0, usages: 0 };
 
   test("should heal the character it is equipped to for 2 HP after an Elemental Skill", () => {
     expect.hasAssertions();
@@ -99,7 +83,7 @@ describe("luckyDogsSilverCirclet", () => {
 
     expect({ hp: side.characters.map(({ hp }) => hp), usedCardIds: side.usedCardIds }).toStrictEqual({
       hp: [7],
-      usedCardIds: [CIRCLET_ID],
+      usedCardIds: [LUCKY_DOGS_SILVER_CIRCLET_ID],
     });
   });
 });

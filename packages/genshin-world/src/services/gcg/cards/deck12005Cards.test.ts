@@ -8,7 +8,13 @@ import { GcgCardKind } from "#src/models/gcg/GcgCardKind";
 import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
-import { ELECTRO_INFUSION_ID, ICICLE_ID, KEQING_ID, LIGHTNING_STILETTO_ID } from "#src/services/gcg/cards/constants";
+import {
+  ELECTRO_INFUSION_ID,
+  ICICLE_ID,
+  KEQING_ID,
+  LIGHTNING_STILETTO_ID,
+  STELLAR_RESTORATION_EX_EFFECT_NAME,
+} from "#src/services/gcg/cards/constants";
 import { createDuel } from "#src/services/gcg/cards/createDuel.test";
 import { createSideState } from "#src/services/gcg/cards/createSideState.test";
 import { electroInfusion } from "#src/services/gcg/cards/electroInfusion";
@@ -100,7 +106,7 @@ describe("stellarRestoration", () => {
   const OPPOSING_CHARACTER_ID = 1203;
   const TALENT_SKILL: GcgSkill = {
     costs: [],
-    effect: "Char_Skill_14032_Ex_1",
+    effect: STELLAR_RESTORATION_EX_EFFECT_NAME,
     energyGain: 1,
     id: 14_032,
     kind: GcgSkillKind.ElementalSkill,

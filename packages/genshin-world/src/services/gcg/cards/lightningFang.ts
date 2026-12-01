@@ -6,10 +6,9 @@ import { theWolfWithin } from "#src/services/gcg/cards/theWolfWithin";
 import { createGcgZoneCard } from "#src/services/gcg/effects/createGcgZoneCard";
 import { takeOne } from "@esposter/shared";
 
+const LIGHTNING_FANG_DAMAGE = 3;
 // Lightning Fang, Razor's burst: 3 Electro DMG, and the active character gains The Wolf Within once the damage is dealt
 // (the wiki's Lightning Fang (Character Card Skill))
-const LIGHTNING_FANG_DAMAGE = 3;
-
 export const lightningFang: GcgSkillModule = {
   afterDamage: ({ duel, sideIndex }) => {
     const side = takeOne(duel.sides, sideIndex);
