@@ -9,6 +9,7 @@ import { checkIsCooldownFreePressActive } from "#src/services/kit/characters/xia
 import { XIANYUN_CONSTELLATION_6_ID, XIANYUN_SKYLADDER_STATE_ID } from "#src/services/kit/characters/xianyun/constants";
 import { countSkyladderPresses } from "#src/services/kit/characters/xianyun/countSkyladderPresses";
 import { startSkyladderPress } from "#src/services/kit/characters/xianyun/startSkyladderPress";
+import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -27,14 +28,10 @@ export const XIANYUN_CHARACTER_ID = 10_000_093;
 export const XIANYUN_DRIFTCLOUD_ID = "xianyun-driftcloud";
 export const XIANYUN_CONSTELLATION_4_ICD_ID = "xianyun-constellation-4-icd";
 
-const CONSTELLATION_1 = 1;
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_ATTACK_SHARE = 0.2;
 const CONSTELLATION_2_SECONDS = 15;
 const CONSTELLATION_2_SOURCE = "xianyun-constellation-2";
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_ICD_SECONDS = 5;
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_PRESSES = 8;
 const CONSTELLATION_6_SECONDS = 16;
 // The frames the Driftcloud Wave's status holds for, the longest of its three leaps, which covers every hit of them

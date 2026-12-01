@@ -7,14 +7,13 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
+import { ASCENSION_1, CONSTELLATION_2 } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 
 export const SIGEWINNE_CHARACTER_ID = 10_000_095;
-// The phase Semi-Strict Bedrest opens at, the first of her two ascension passives
-const ASCENSION_1 = 1;
 // Semi-Strict Bedrest, from Ascension 1: each press of Rebound Hydrotherapy gives her an 8% Hydro DMG Bonus for 18
 // Seconds, as the description of proud skill group 9521 gives it, and gcsim v2.47.2 (MIT) sigewinne/asc.go's a1Self,
 // Which holds it for the skill's cooldown
@@ -22,12 +21,6 @@ const ASCENSION_1 = 1;
 const SEMI_STRICT_BEDREST_HYDRO_DAMAGE_BONUS = 0.08;
 const SEMI_STRICT_BEDREST_SECONDS = 18;
 const SEMI_STRICT_BEDREST_SOURCE = "sigewinne-semi-strict-bedrest";
-// Constellation 2, as gcsim v2.47.2 (MIT) sigewinne/cons.go and skill.go, burst.go and shield.go give it: each enemy
-// Her bubbles and waves strike loses 35% Hydro RES for 8 seconds, and the press and the burst each cast a Bubbly Shield
-// Of 30% of her Max HP, which lasts the action. The shield is cast for the action's seconds, as gcsim ends it when the
-// Action's animation is removed
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sigewinne/cons.go
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_HYDRO_RESISTANCE_REDUCTION = 0.35;
 const CONSTELLATION_2_SECONDS = 8;
 const CONSTELLATION_2_SHIELD_MAX_HEALTH_SHARE = 0.3;
@@ -37,6 +30,11 @@ const CONSTELLATION_2_STATUS: EnemyStatus = {
   resistanceReduction: { [Element.Hydro]: CONSTELLATION_2_HYDRO_RESISTANCE_REDUCTION },
   secondsRemaining: CONSTELLATION_2_SECONDS,
 };
+// Constellation 2, as gcsim v2.47.2 (MIT) sigewinne/cons.go and skill.go, burst.go and shield.go give it: each enemy
+// Her bubbles and waves strike loses 35% Hydro RES for 8 seconds, and the press and the burst each cast a Bubbly Shield
+// Of 30% of her Max HP, which lasts the action. The shield is cast for the action's seconds, as gcsim ends it when the
+// Action's animation is removed
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sigewinne/cons.go
 // Constellation 2's Hydro RES cut, which each bubble and wave gives the enemy it strikes
 const getConstellation2Status = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= CONSTELLATION_2 ? CONSTELLATION_2_STATUS : undefined;
@@ -79,6 +77,7 @@ export const createSigewinneKitBehaviour = ({ kit, readHits }: KitRecordReader):
           attackTag: AttackTag.ElementalSkill,
         });
         castBubblyShield(context, combatant, kit.elementalSkill.seconds);
+        // The phase Semi-Strict Bedrest opens at, the first of her two ascension passives
         if (combatant.ascension < ASCENSION_1) return;
         buffKitMember(kitEffectState, combatant.characterId, {
           amount: SEMI_STRICT_BEDREST_HYDRO_DAMAGE_BONUS,

@@ -19,6 +19,7 @@ import { queueSeedsHit } from "#src/services/kit/characters/nahida/queueSeedsHit
 import { startSkillCast } from "#src/services/kit/characters/nahida/startSkillCast";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
 import { collectKitEnergyDrops } from "#src/services/kit/collectKitEnergyDrops";
+import { CONSTELLATION_2, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -44,7 +45,6 @@ const TRI_KARMA_PARTICLE_COUNT = 3;
 const ILLUSORY_HEART_WINDOW_STATUS_ID = "nahida-illusory-heart-within";
 const ILLUSORY_HEART_WINDOW_SECONDS = 1;
 const ILLUSORY_HEART_OFFSET_METRES = 1;
-const CONSTELLATION_2 = 2;
 // Constellation 2's DEF reduction on a marked enemy for eight seconds from a Quicken, Aggravate or Spread on it, and
 // Its CRIT on a Lunar-Bloom hit of another member's that lands on a marked enemy, as gcsim (MIT) nahida/cons.go gives
 // Them
@@ -58,18 +58,11 @@ const CONSTELLATION_2_DEFENCE_REDUCTION = 0.3;
 const CONSTELLATION_2_DEFENCE_SECONDS = 8;
 const CONSTELLATION_2_LUNAR_BLOOM_CRITICAL_RATE_BONUS = 0.1;
 const CONSTELLATION_2_LUNAR_BLOOM_CRITICAL_DAMAGE_BONUS = 0.2;
-// Constellation 4's Elemental Mastery, from the marked enemies within 30 metres of her, as gcsim's c4 gives it: 80, and
-// 20 more for each enemy, up to four
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_AREA: AttackArea = { angle: Math.PI * 2, height: 2, radius: 30 };
 const CONSTELLATION_4_MARKED_STATUS_ID = "nahida-c4-marked-count";
 const CONSTELLATION_4_MAX_ENEMIES = 4;
 const CONSTELLATION_4_BASE_ELEMENTAL_MASTERY = 80;
 const CONSTELLATION_4_ELEMENTAL_MASTERY_PER_ENEMY = 20;
-// Constellation 6's Karmic Oblivion, which each normal or charged attack's hit on a marked enemy queues on every marked
-// Enemy once Illusory Heart is unleashed: 200% of her ATK and 400% of her Elemental Mastery, at most six times in ten
-// Seconds, and once in 0.2 seconds, as gcsim's c6 gives them
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_STATUS_ID = "nahida-c6-karmic-oblivion";
 const CONSTELLATION_6_SECONDS = 10;
 const CONSTELLATION_6_MAX_INSTANCES = 6;
@@ -85,6 +78,8 @@ const markHitBehaviour: KitHitBehaviour = { onStrike: markEnemy };
 // Ascension 1 and 4 are not built: Illusory Heart's Elemental Mastery buff and Tri-Karma's Elemental Mastery bonus.
 // Constellation 2's CRIT on the reactions of a marked enemy is not built either: its CRIT Rate and CRIT DMG are fixed
 // At 20% and 100%, where the kit's hooks only add to a striker's, so a reaction's CRIT would be an approximation
+// Constellation 1's Shrine tally adds one to each of the Pyro, Hydro and Electro counts before the clamp, as
+// Gcsim's c1 does
 export const createNahidaKitBehaviour = ({
   kit,
   readArea,
@@ -144,6 +139,9 @@ export const createNahidaKitBehaviour = ({
         const { characterId } = activeCombatant;
         const hydroCount = countTeamElement(context, Element.Hydro, activeCombatant.constellationCount);
         const extensionSeconds = hydroCount > 0 ? takeOne(hydroExtensions, hydroCount - 1) : 0;
+        // Constellation 6's Karmic Oblivion, which each normal or charged attack's hit on a marked enemy queues on
+        // Every marked enemy once Illusory Heart is unleashed: 200% of her ATK and 400% of her Elemental Mastery, at
+        // Most six times in ten seconds, and once in 0.2 seconds, as gcsim's c6 gives them
         // Unleashing Illusory Heart starts Karmic Oblivion's ten seconds, its instances counted from zero, as gcsim's
         // `c6` does
         if (activeCombatant.constellationCount >= CONSTELLATION_6)
@@ -230,6 +228,8 @@ export const createNahidaKitBehaviour = ({
     // Constellation 4 counts the marked enemies within 30 metres of her each step, as gcsim's c4 reads them as her stat
     // Is priced
     onStep: ({ body, enemyMap, kitEffectState }, { characterId, constellationCount }) => {
+      // Constellation 4's Elemental Mastery, from the marked enemies within 30 metres of her, as gcsim's c4 gives
+      // It: 80, and 20 more for each enemy, up to four
       if (constellationCount < CONSTELLATION_4) return;
       const markedCount = [...enemyMap.values()].filter(
         (enemy) => checkHasSeeds(enemy) && checkIsInAttackArea(CONSTELLATION_4_AREA, body, enemy),

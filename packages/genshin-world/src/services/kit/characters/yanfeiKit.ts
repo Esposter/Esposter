@@ -15,6 +15,7 @@ import { checkIsSealStatus } from "#src/services/kit/characters/yanfei/checkIsSe
 import { DONE_DEAL_STATUS_ID } from "#src/services/kit/characters/yanfei/constants";
 import { countSeals } from "#src/services/kit/characters/yanfei/countSeals";
 import { setSeals } from "#src/services/kit/characters/yanfei/setSeals";
+import { CONSTELLATION_2 } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -77,7 +78,6 @@ const gainSeals = (kitEffectState: KitEffectState, combatant: Combatant, gained:
 
 export const YANFEI_CHARACTER_ID = 10_000_048;
 
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_CRIT_RATE_BONUS = 0.2;
 const CONSTELLATION_2_HEALTH_SHARE = 0.5;
 // Yanfei's behaviour: her strikes each gain a Scarlet Seal on each enemy they strike, and Signed Edict's and Done

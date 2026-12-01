@@ -1,7 +1,8 @@
 import type { Combatant } from "#src/models/kit/Combatant";
 import type { Party } from "#src/models/party/Party";
 
-import { ASCENSION_4, ASCENSION_4_DEFENSE_SHARES } from "#src/services/kit/characters/yunjin/constants";
+import { ASCENSION_4_DEFENSE_SHARES } from "#src/services/kit/characters/yunjin/constants";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 import { getDeployedCombatants } from "#src/services/party/getDeployedCombatants";
 
 // Ascension 4's share of Yun Jin's DEF for the Elemental Types the deployed team holds, each member's element as the

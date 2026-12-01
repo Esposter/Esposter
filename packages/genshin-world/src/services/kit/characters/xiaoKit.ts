@@ -8,7 +8,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -35,10 +35,7 @@ const HEAVEN_FALL_MAX_STACKS = 3;
 
 export const XIAO_CHARACTER_ID = 10_000_026;
 
-const CONSTELLATION_1 = 1;
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_OFF_FIELD_ENERGY_RECHARGE = 0.25;
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_DEFENSE_BONUS = 1;
 const CONSTELLATION_4_HEALTH_SHARE = 0.5;
 // Xiao's behaviour: Lemniscatic Wind Cycling's dash lands from a summon cast where he stands, carrying from Ascension 4

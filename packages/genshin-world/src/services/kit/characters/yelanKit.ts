@@ -7,7 +7,13 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  SUMMON_LINGER_SECONDS,
+} from "#src/services/kit/constants";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -30,18 +36,9 @@ const DEPTH_CLARION_DICE_ID = "yelan-depth-clarion";
 // Resource up to one, as gcsim's skill callback sets the breakthrough state, which her fully charged arrow spends
 const BREAKTHROUGH_BARB_CHANCE = 0.34;
 const BREAKTHROUGH_BARB_ID = "yelan-breakthrough-barb";
-// Ascension 1: her Max HP rises 6% for each Elemental Type the team holds, herself included, and 30% with four, as
-// Gcsim (MIT) yelan/asc.go gives it. Its comment reads 6%, 12%, 18% and 30% for one to four types, so four is not 24%
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yelan/asc.go
-const ASCENSION_1 = 1;
 const ASCENSION_1_HEALTH_PERCENT_PER_ELEMENT = 0.06;
 const ASCENSION_1_FULL_ELEMENT_COUNT = 4;
 const ASCENSION_1_FULL_HEALTH_PERCENT = 0.3;
-// Ascension 4: from the burst's hit, the active character deals 1% more DMG, rising 3.5% each whole second up to 50%,
-// For 15 seconds, as gcsim v2.47.2 (MIT) yelan/asc.go gives it, starting its status at the hitmark as burst.go does.
-// A recast of the burst restarts the status, which dispels the earlier one as the description gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yelan/asc.go
-const ASCENSION_4 = 4;
 const ASCENSION_4_STATUS_ID = "yelan-ascension-4";
 const ASCENSION_4_SECONDS = 15;
 const ASCENSION_4_BASE_DAMAGE_BONUS = 0.01;
@@ -50,11 +47,6 @@ const ASCENSION_4_MAX_DAMAGE_BONUS = 0.5;
 
 export const YELAN_CHARACTER_ID = 10_000_060;
 
-const CONSTELLATION_1 = 1;
-// Constellation 2, as gcsim (MIT) yelan/burst.go gives it: each Exquisite Throw volley adds a hit of 14% of her Max HP
-// On the primary enemy, 17 frames after the volley and at most once each 1.8 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yelan/burst.go
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_HEALTH_SHARE = 0.14;
 const CONSTELLATION_2_HITMARK_SECONDS = toKitSeconds(17);
 const CONSTELLATION_2_INTERVAL_SECONDS = 1.8;
@@ -84,6 +76,9 @@ export const createYelanKitBehaviour = ({ kit, readHits, readParameter }: KitRec
   const castExquisiteThrowVolley = (context: KitContext, body: KitBody, combatant: Combatant): void => {
     const { kitEffectState, primaryTarget } = context;
     castKitSummon(kitEffectState, body, combatant, exquisiteThrows, { attackTag: AttackTag.ElementalBurst });
+    // Constellation 2, as gcsim (MIT) yelan/burst.go gives it: each Exquisite Throw volley adds a hit of 14% of her Max
+    // HP on the primary enemy, 17 frames after the volley and at most once each 1.8 seconds
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yelan/burst.go
     if (
       combatant.constellationCount < CONSTELLATION_2 ||
       !primaryTarget ||
@@ -113,6 +108,11 @@ export const createYelanKitBehaviour = ({ kit, readHits, readParameter }: KitRec
           secondsRemaining: burstHitmarkSeconds + depthClarionDiceSeconds + SUMMON_LINGER_SECONDS,
           tickIntervalSeconds: EXQUISITE_THROW_WAVE_SECONDS,
         });
+        // Ascension 4: from the burst's hit, the active character deals 1% more DMG, rising 3.5% each whole second up
+        // To 50%, for 15 seconds, as gcsim v2.47.2 (MIT) yelan/asc.go gives it, starting its status at the hitmark
+        // As burst.go does.
+        // A recast of the burst restarts the status, which dispels the earlier one as the description gives it
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yelan/asc.go
         if (combatant.ascension >= ASCENSION_4)
           scheduleKitTask(
             kitEffectState,
@@ -129,6 +129,10 @@ export const createYelanKitBehaviour = ({ kit, readHits, readParameter }: KitRec
     },
     // Ascension 1's Max HP bonus, read from the team's Elemental Types, herself included, as the pricing adds it
     getPassiveBonuses: (combatant, _healthShare, deployedCombatants) => {
+      // Ascension 1: her Max HP rises 6% for each Elemental Type the team holds, herself included, and 30% with four,
+      // As Gcsim (MIT) yelan/asc.go gives it. Its comment reads 6%, 12%, 18% and 30% for one to four types, so four is
+      // Not 24%
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yelan/asc.go
       if (combatant.ascension < ASCENSION_1) return [];
       const elementTypeCount = new Set(
         deployedCombatants.flatMap(({ element }) => (element === undefined ? [] : [element])),

@@ -11,6 +11,7 @@ import { AuraType } from "#src/models/combat/AuraType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
+import { ASCENSION_1 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -38,10 +39,6 @@ const TALISMAN_HEAL_COOLDOWN_SECONDS = 1;
 // Seconds on a 50% roll, at most once every 30 seconds, unless it holds a longer one. Measured: gcsim v2.47.2 (MIT)
 // "qiqi/burst.go". https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/qiqi/burst.go
 const A_GLIMPSE_INTO_ARCANUM_ASCENSION = 4;
-// From Ascension 1, a reaction the character on the field triggers gives her 20% Healing Bonus for 8 seconds, unless
-// Herald of Frost stands, as gcsim v2.47.2 (MIT) qiqi/asc.go gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/qiqi/asc.go
-const ASCENSION_1 = 1;
 const ASCENSION_1_HEALING_BONUS = 0.2;
 const ASCENSION_1_SECONDS = 8;
 const A_GLIMPSE_INTO_ARCANUM_CHANCE = 0.5;
@@ -142,6 +139,9 @@ export const createQiqiKitBehaviour = ({
     onKitEvent: (event, context, combatant) => {
       const { activeCombatant, characterIdCombatantMap, kitEffectState, party, random } = context;
       if (event.kind === KitEventKind.ReactionTriggered) {
+        // From Ascension 1, a reaction the character on the field triggers gives her 20% Healing Bonus for 8 seconds,
+        // Unless Herald of Frost stands, as gcsim v2.47.2 (MIT) qiqi/asc.go gives it
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/qiqi/asc.go
         if (
           combatant.ascension >= ASCENSION_1 &&
           event.striker.characterId === activeCombatant.characterId &&

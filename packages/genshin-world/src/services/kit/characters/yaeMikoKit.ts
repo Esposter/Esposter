@@ -8,6 +8,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { SESSHOU_SAKURA_ID } from "#src/services/kit/characters/yaeMiko/constants";
 import { findStandingTotems } from "#src/services/kit/characters/yaeMiko/findStandingTotems";
+import { CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
@@ -25,14 +26,7 @@ const THE_SHRINES_SACRED_SHADE_ASCENSION = 1;
 // Of her Elemental Mastery raises the totems' DMG by 0.15%
 const ENLIGHTENED_BLESSING_ASCENSION = 4;
 const ENLIGHTENED_BLESSING_DAMAGE_PER_ELEMENTAL_MASTERY = 0.0015;
-// Measured: gcsim (MIT) yaemiko/kitsune.go and cons.go, Constellation 6's DEF ignored on each Sesshou Sakura strike,
-// Which its c6DefIgnore gives 0.6, where the comment there says 45%, and the kit reads the code's value
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_DEFENCE_IGNORED = 0.6;
-// Constellation 4, as gcsim (MIT) yaemiko/cons.go gives it: her Elemental Burst DMG rises 100%, and each lightning a
-// Sesshou Sakura strikes gives the deployed team 20% Electro DMG Bonus for 5 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yaemiko/cons.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_BURST_DAMAGE_BONUS = 1;
 const CONSTELLATION_4_ELECTRO_DAMAGE_BONUS = 0.2;
 const CONSTELLATION_4_ELECTRO_DAMAGE_SECONDS = 5;
@@ -42,6 +36,9 @@ export const YAE_MIKO_CHARACTER_ID = 10_000_058;
 // Each lightning Sesshou Sakura strikes gives the deployed team its Electro DMG Bonus from Constellation 4, a strike
 // Restarting it for its seconds
 const giveTeamElectroDamageBonus = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
+  // Constellation 4, as gcsim (MIT) yaemiko/cons.go gives it: her Elemental Burst DMG rises 100%, and each lightning a
+  // Sesshou Sakura strikes gives the deployed team 20% Electro DMG Bonus for 5 seconds
+  // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yaemiko/cons.go
   if (combatant.constellationCount < CONSTELLATION_4) return;
   buffKitTeam(kitEffectState, party, {
     amount: CONSTELLATION_4_ELECTRO_DAMAGE_BONUS,
@@ -116,6 +113,8 @@ export const createYaeMikoKitBehaviour = ({
         ? elementalMasteryMultiplier(combatant, ENLIGHTENED_BLESSING_DAMAGE_PER_ELEMENTAL_MASTERY)
         : 0;
     },
+    // Measured: gcsim (MIT) yaemiko/kitsune.go and cons.go, Constellation 6's DEF ignored on each Sesshou Sakura
+    // Strike, which its c6DefIgnore gives 0.6, where the comment there says 45%, and the kit reads the code's value
     // Constellation 6 ignores a share of each enemy's DEF on Sesshou Sakura's strikes, which are Elemental Skill DMG
     getStrikeDefenceIgnored: ({ attackTag, combatant }) =>
       combatant.constellationCount >= CONSTELLATION_6 && attackTag === AttackTag.ElementalSkill

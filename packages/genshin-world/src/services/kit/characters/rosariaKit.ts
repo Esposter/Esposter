@@ -9,6 +9,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
+import { ASCENSION_4, CONSTELLATION_1, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
@@ -28,10 +29,6 @@ const RITES_FIELD_ID = "rosaria-rites-of-termination-field";
 const RITES_FIELD_MARGIN_SECONDS = 0.5;
 const RITES_CONSTELLATION = 2;
 const RITES_CONSTELLATION_SECONDS = 4;
-// Measured: gcsim v2.47.2 (MIT) rosaria/asc.go, Ascension 4 gives each other member of the team 15% of her own Crit
-// Rate, at most 15%, for 600 frames from the cast
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/rosaria/asc.go
-const ASCENSION_4 = 4;
 const ASCENSION_4_CRIT_RATE_SHARE = 0.15;
 const ASCENSION_4_CRIT_RATE_MAX = 0.15;
 const ASCENSION_4_SECONDS = 10;
@@ -43,20 +40,12 @@ const REGINA_PROBATIONUM_ASCENSION = 1;
 const REGINA_PROBATIONUM_CRITICAL_RATE = 0.12;
 const REGINA_PROBATIONUM_SECONDS = 5;
 const REGINA_PROBATIONUM_SOURCE = "rosaria-regina-probationum";
-// Constellation 1, as gcsim v2.47.2 (MIT) rosaria/cons.go gives it: a CRIT hit of hers on the field gives her 10%
-// Normal ATK SPD and 10% Normal Attack DMG for 4 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/rosaria/cons.go
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_ATTACK_SPEED_BONUS = 0.1;
 const CONSTELLATION_1_DAMAGE_BONUS = 0.1;
 const CONSTELLATION_1_SECONDS = 4;
 const CONSTELLATION_1_STATUS_ID = "rosaria-constellation-1";
-// Constellation 4, cons.go: a CRIT hit of Ravaging Confession on the field regenerates 5 Energy for her, once each cast
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_ENERGY = 5;
 const CONSTELLATION_4_STATUS_ID = "rosaria-constellation-4";
-// Constellation 6, cons.go: Rites of Termination's attacks lower each enemy's Physical RES by 20% for 10 seconds
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_PHYSICAL_RESISTANCE_REDUCTION = 0.2;
 const CONSTELLATION_6_SECONDS = 10;
 const CONSTELLATION_6_STATUS: EnemyStatus = {
@@ -81,6 +70,7 @@ const addAscension4CritRate = (combatant: Combatant, kitEffectState: KitEffectSt
         secondsRemaining: ASCENSION_4_SECONDS,
       });
 };
+// Constellation 6, cons.go: Rites of Termination's attacks lower each enemy's Physical RES by 20% for 10 seconds
 // Constellation 6's Physical RES cut, which each of the burst's attacks gives the enemy it strikes
 const getConstellation6Status = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= CONSTELLATION_6 ? CONSTELLATION_6_STATUS : undefined;
@@ -114,6 +104,9 @@ export const createRosariaKitBehaviour = ({ kit, readHit, readParameter }: KitRe
             (combatant.constellationCount >= RITES_CONSTELLATION ? RITES_CONSTELLATION_SECONDS : 0),
           tickIntervalSeconds: RITES_TICK_INTERVAL_SECONDS,
         });
+        // Measured: gcsim v2.47.2 (MIT) rosaria/asc.go, Ascension 4 gives each other member of the team 15% of her own
+        // Crit Rate, at most 15%, for 600 frames from the cast
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/rosaria/asc.go
         if (combatant.ascension >= ASCENSION_4) addAscension4CritRate(combatant, kitEffectState, party);
       },
     },
@@ -137,11 +130,16 @@ export const createRosariaKitBehaviour = ({ kit, readHit, readParameter }: KitRe
         activeCombatant.characterId !== combatant.characterId
       )
         return;
+      // Constellation 1, as gcsim v2.47.2 (MIT) rosaria/cons.go gives it: a CRIT hit of hers on the field gives her 10%
+      // Normal ATK SPD and 10% Normal Attack DMG for 4 seconds
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/rosaria/cons.go
       if (combatant.constellationCount >= CONSTELLATION_1)
         addKitStatus(kitEffectState, combatant.characterId, {
           id: CONSTELLATION_1_STATUS_ID,
           secondsRemaining: CONSTELLATION_1_SECONDS,
         });
+      // Constellation 4, cons.go: a CRIT hit of Ravaging Confession on the field regenerates 5 Energy for her, once
+      // Each cast
       if (
         combatant.constellationCount >= CONSTELLATION_4 &&
         event.attackTag === AttackTag.ElementalSkill &&

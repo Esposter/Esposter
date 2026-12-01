@@ -3,11 +3,11 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import {
-  CONSTELLATION_2,
   CONSTELLATION_2_MAXIMUM,
   CONSTELLATION_2_SOURCE,
   CONSTELLATION_2_STACK,
 } from "#src/services/kit/characters/ororon/constants";
+import { CONSTELLATION_2 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 
 export const addConstellation2Stack = ({ kitEffectState }: KitContext, { combatant }: KitStrike): void => {

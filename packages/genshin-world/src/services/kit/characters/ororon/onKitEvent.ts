@@ -5,13 +5,13 @@ import type { KitEvent } from "#src/models/kit/KitEvent";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import {
-  ASCENSION_4,
   ASCENSION_4_COOLDOWN_STATUS_ID,
   ASCENSION_4_ENERGY,
   ASCENSION_4_INTERNAL_COOLDOWN_SECONDS,
   ASCENSION_4_MAXIMUM_TRIGGERS,
   ASCENSION_4_STATUS_ID,
 } from "#src/services/kit/characters/ororon/constants";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { removeKitEffects } from "#src/services/kit/effects/removeKitEffects";

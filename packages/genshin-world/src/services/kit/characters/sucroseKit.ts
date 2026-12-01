@@ -8,7 +8,7 @@ import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ElementDamageBonusAttributeMap } from "#src/services/combat/damage/ElementDamageBonusAttributeMap";
 import { checkIsInAttackArea } from "#src/services/kit/checkIsInAttackArea";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_4, SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -50,14 +50,6 @@ const ABSORBED_ELEMENT_SOURCE = "sucrose-absorbed-element";
 
 export const SUCROSE_CHARACTER_ID = 10_000_043;
 
-const CONSTELLATION_1 = 1;
-// Measured: gcsim v2.47.2 (MIT) sucrose/cons.go, Alchemania: every seventh normal or charged attack that strikes an
-// Enemy cuts Astable's cooldown by 1 to 7 seconds, the kit's own range: the cached wiki page gives no range text to
-// Check it against. Gcsim's code draws whole seconds from 1 to 6, which this does not follow: the cut is drawn from the
-// World's random source as a fraction of a second. The kit counts an attack at its first hit's hitmark whether or not
-// It struck anything, which is the kit's NormalAttackLanded and ChargedAttackLanded, where gcsim counts only the
-// Attacks that strike https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sucrose/cons.go
-const CONSTELLATION_4 = 4;
 const ALCHEMANIA_ATTACKS = 7;
 const ALCHEMANIA_MIN_CUT_SECONDS = 1;
 const ALCHEMANIA_CUT_RANGE_SECONDS = 6;
@@ -167,6 +159,13 @@ export const createSucroseKitBehaviour = ({
               source: SKILL_BURST_SOURCE,
             });
       } else if (event.kind === KitEventKind.NormalAttackLanded || event.kind === KitEventKind.ChargedAttackLanded) {
+        // Measured: gcsim v2.47.2 (MIT) sucrose/cons.go, Alchemania: every seventh normal or charged attack that
+        // Strikes an enemy cuts Astable's cooldown by 1 to 7 seconds, the kit's own range: the cached wiki page gives
+        // No range text to check it against. Gcsim's code draws whole seconds from 1 to 6, which this does not follow:
+        // The cut is drawn from the World's random source as a fraction of a second. The kit counts an attack at its
+        // First hit's hitmark whether or not it struck anything, which is the kit's NormalAttackLanded
+        // And ChargedAttackLanded, where gcsim counts only the Attacks that
+        // Strike https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sucrose/cons.go
         if (combatant.constellationCount < CONSTELLATION_4 || activeCombatant.characterId !== combatant.characterId)
           return;
         const { characterId } = combatant;

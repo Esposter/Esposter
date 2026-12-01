@@ -13,7 +13,7 @@ import { BANNER_SECONDS, BANNER_STACKS, BANNER_STATUS_ID } from "#src/services/k
 import { getBannerIncrease } from "#src/services/kit/characters/yunjin/getBannerIncrease";
 import { spendBannerStack } from "#src/services/kit/characters/yunjin/spendBannerStack";
 import { checkIsOwnReactionTriggered } from "#src/services/kit/checkIsOwnReactionTriggered";
-import { CONSTELLATION_1 } from "#src/services/kit/constants";
+import { ASCENSION_1, CONSTELLATION_1, CONSTELLATION_2, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
@@ -25,23 +25,14 @@ import { openKitCounterWindow } from "#src/services/kit/effects/openKitCounterWi
 import { takeOne } from "@esposter/shared";
 
 export const YUNJIN_CHARACTER_ID = 10_000_064;
-// Unsourced, provisional: gcsim (MIT) yunjin/asc.go leaves Ascension 1 unimplemented, so no gcsim parameter gives the
-// Length of the counter window, and this half second is the kit's own value
-// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/yunjin
-const ASCENSION_1 = 1;
 const ASCENSION_1_COUNTER_WINDOW_SECONDS = 0.5;
 const ASCENSION_1_COUNTER_WINDOW_ID = "yunjin-ascension-1-counter-window";
 // Opening Flourish's cooldown is cut by 18%, which gcsim (MIT) yunjin/skill.go gives as 443 frames for its 9 seconds,
 // Rounded up https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yunjin/skill.go
 const CONSTELLATION_1_SKILL_COOLDOWN_MULTIPLIER = 0.82;
-// Once the banner is unleashed, every deployed member's Normal Attack DMG rises 15% for 12 seconds, as gcsim (MIT)
-// "yunjin/cons.go" gives it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yunjin/cons.go
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_NORMAL_ATTACK_DAMAGE_BONUS = 0.15;
 const CONSTELLATION_2_SECONDS = 12;
 const CONSTELLATION_2_SOURCE = "yunjin-constellation-2";
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_DEFENSE_BONUS = 0.2;
 const CONSTELLATION_4_SECONDS = 12;
 const CONSTELLATION_4_SOURCE = "yunjin-constellation-4";
@@ -53,6 +44,9 @@ const CONSTELLATION_4_SOURCE = "yunjin-constellation-4";
 // Crystallize are built
 // Constellation 6's party Normal ATK SPD while the banner stands is not built: gcsim gates it on each member's own
 // Banner stacks, and the kit spends one pool of stacks for the banner, so the gate has no reading the kit can give
+// Measured: gcsim (MIT) yunjin/asc.go, Ascension 4 adds 2.5%, 5% and 7.5% of her DEF for one to three Elemental Types
+// In the party, and 11.5% for four
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yunjin/asc.go
 export const createYunjinKitBehaviour = ({ kit, readParameter }: KitRecordReader): KitBehaviour => {
   const burstHitmarkSeconds = takeOne(kit.elementalBurst.hits).hitmarkSeconds;
   const shieldShare = readParameter("shieldShare");
@@ -81,6 +75,9 @@ export const createYunjinKitBehaviour = ({ kit, readParameter }: KitRecordReader
           secondsRemaining: burstHitmarkSeconds + BANNER_SECONDS,
           stacks: BANNER_STACKS,
         });
+        // Once the banner is unleashed, every deployed member's Normal Attack DMG rises 15% for 12 seconds, as
+        // Gcsim (MIT) "yunjin/cons.go" gives it
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yunjin/cons.go
         if (activeCombatant.constellationCount >= CONSTELLATION_2)
           buffKitTeam(kitEffectState, party, {
             amount: CONSTELLATION_2_NORMAL_ATTACK_DAMAGE_BONUS,
@@ -116,6 +113,9 @@ export const createYunjinKitBehaviour = ({ kit, readParameter }: KitRecordReader
         checkIsBannerStanding(context.kitEffectState.effects, combatant.characterId)
       )
         spendBannerStack(context.kitEffectState.effects, combatant.characterId);
+      // Unsourced, provisional: gcsim (MIT) yunjin/asc.go leaves Ascension 1 unimplemented, so no gcsim parameter gives
+      // The length of the counter window, and this half second is the kit's own value
+      // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/yunjin
       if (combatant.ascension >= ASCENSION_1)
         openKitCounterWindow(context, event, combatant.characterId, {
           id: ASCENSION_1_COUNTER_WINDOW_ID,

@@ -11,6 +11,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
+import { CONSTELLATION_2, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -46,13 +47,8 @@ const checkIsRazorBuff = (effect: KitEffect, characterId: number, source: string
 
 export const RAZOR_CHARACTER_ID = 10_000_020;
 
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_CRIT_RATE_BONUS = 0.1;
 const CONSTELLATION_2_HEALTH_SHARE = 0.3;
-// Constellation 4, Bite: each enemy Claw and Thunder's press strikes takes 15% less DEF for 7 seconds, as gcsim v2.47.2
-// (MIT) gives it on the press's attacks, and the hold gives none
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/razor/cons.go
-const CONSTELLATION_4 = 4;
 const BITE_DEFENSE_REDUCTION = 0.15;
 const BITE_SECONDS = 7;
 const BITE_STATUS: EnemyStatus = {
@@ -61,6 +57,9 @@ const BITE_STATUS: EnemyStatus = {
   id: "razor-constellation-4",
   secondsRemaining: BITE_SECONDS,
 };
+// Constellation 4, Bite: each enemy Claw and Thunder's press strikes takes 15% less DEF for 7 seconds, as
+// Gcsim v2.47.2 (MIT) gives it on the press's attacks, and the hold gives none
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/razor/cons.go
 const getBiteStatus = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= CONSTELLATION_4 ? BITE_STATUS : undefined;
 // Razor's behaviour: Claw and Thunder's press gives him an Electro Sigil, up to three, and its hold clears them into

@@ -10,7 +10,13 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import { checkIsNormalOrChargedAttack } from "#src/services/kit/checkIsNormalOrChargedAttack";
-import { SUMMON_LINGER_SECONDS } from "#src/services/kit/constants";
+import {
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+  SUMMON_LINGER_SECONDS,
+} from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { createConstellationSkillChargeBonus } from "#src/services/kit/createConstellationSkillChargeBonus";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
@@ -37,19 +43,10 @@ const BURST_CRYO_DAMAGE_BONUS_SOURCE = "shenhe-burst-cryo";
 // Constellation 2: the active character inside the field gains 15% CRIT DMG on her Cryo attacks, as gcsim's c2buff does
 const BURST_CONSTELLATION_2_CRIT_DAMAGE = 0.15;
 const BURST_CONSTELLATION_2_CRIT_DAMAGE_SOURCE = "shenhe-burst-constellation-2";
-const CONSTELLATION_1 = 1;
-// Constellation 2 adds six seconds to the field, as gcsim (MIT) shenhe/burst.go's burstDuration does at 2
-// Constellations
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_FIELD_SECONDS = 6;
-// Constellation 4: each trigger of the Icy Quill gives Shenhe a Skyfrost Mantra stack, up to fifty, for sixty seconds,
-// And her Spring Spirit Summoning consumes them all, each adding 5% DMG to its hits, as gcsim (MIT) shenhe's c4 does
-const CONSTELLATION_4 = 4;
 const SKYFROST_MANTRA_MAXIMUM = 50;
 const SKYFROST_MANTRA_SECONDS = 60;
 const SKYFROST_MANTRA_DAMAGE_BONUS = 0.05;
-// Constellation 6: a normal or charged attack's trigger still gives its bonus, but does not count toward the quota
-const CONSTELLATION_6 = 6;
 
 export const SHENHE_CHARACTER_ID = 10_000_063;
 export const ICY_QUILL_STATUS_ID = "icy-quill";
@@ -175,6 +172,8 @@ export const createShenheKitBehaviour = ({
         castKitField(kitEffectState, combatant.characterId, centreBody.position, {
           nextTickSeconds: burstFirstTickSeconds,
           onTick: ({ activeCombatant, kitEffectState: tickEffectState }, tickIndex) => {
+            // Constellation 2 adds six seconds to the field, as gcsim (MIT) shenhe/burst.go's burstDuration does
+            // At 2 Constellations
             if (combatant.constellationCount >= CONSTELLATION_2)
               addKitEffect(tickEffectState, {
                 amount: BURST_CONSTELLATION_2_CRIT_DAMAGE,
@@ -237,8 +236,13 @@ export const createShenheKitBehaviour = ({
         return;
       const { characterId } = event.striker;
       if (!checkHasKitStatus(kitEffectState.effects, characterId, ICY_QUILL_STATUS_ID)) return;
+      // Constellation 6: a normal or charged attack's trigger still gives its bonus, but does not count toward
+      // The quota
       if (combatant.constellationCount < CONSTELLATION_6 || !checkIsNormalOrChargedAttack(event.attackTag))
         spendIcyQuillTrigger(kitEffectState, characterId);
+      // Constellation 4: each trigger of the Icy Quill gives Shenhe a Skyfrost Mantra stack, up to fifty, for sixty
+      // Seconds, and her Spring Spirit Summoning consumes them all, each adding 5% DMG to its hits, as gcsim (MIT)
+      // Shenhe's c4 does
       if (combatant.constellationCount >= CONSTELLATION_4) gainSkyfrostMantra(kitEffectState, combatant.characterId);
     },
     skill: {

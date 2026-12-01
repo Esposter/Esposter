@@ -8,6 +8,14 @@ import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -39,37 +47,21 @@ export const RESOLVE_RESOURCE_ID = "raiden-resolve";
 // Measured: gcsim (MIT) raiden/burst.go, Constellation 1 raising the Resolve another member's burst gives her by 80%
 // For an Electro member's burst and 20% for any other's, and Resolve's cap of 60 stacks
 const RESOLVE_MAX_STACKS = 60;
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_ELECTRO_RESOLVE_MULTIPLIER = 1.8;
 const CONSTELLATION_1_RESOLVE_MULTIPLIER = 1.2;
 const RESTORE_ICD_SECONDS = 1;
 const RESTORE_ICD_ID = "raiden-restore-icd";
 const RESTORE_COUNT_ID = "raiden-restore-count";
 const RESTORE_MAX_COUNT = 5;
-// Measured: gcsim (MIT) raiden/asc.go, Ascension 1's 2 Resolve stacks as the party gains particles or orbs, once every
-// 3 seconds
-const ASCENSION_1 = 1;
 const ASCENSION_1_RESOLVE_STACKS = 2;
 const ASCENSION_1_ICD_SECONDS = 3;
 const ASCENSION_1_ICD_ID = "raiden-a1-icd";
-// Measured: gcsim (MIT) raiden/asc.go, Ascension 4's 0.6% more energy restored by Musou Isshin for each whole 1% of
-// Energy Recharge past 100%, and its 0.4% Electro DMG Bonus for each 1% of it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/raiden/asc.go
-const ASCENSION_4 = 4;
 const ASCENSION_4_RESTORE_BONUS_PER_PERCENT = 0.006;
 const ASCENSION_4_ELECTRO_BONUS_PER_SHARE = 0.4;
-// Measured: gcsim (MIT) raiden/cons.go, Constellation 2's 60% DEF ignored on her hits while her burst's state stands,
-// Which here is the Musou Isshin stance from the burst's cast until its seconds past the Musou no Hitotachi hit
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_DEFENCE_IGNORED = 0.6;
-// Measured: gcsim (MIT) raiden/cons.go, Constellation 4's 30% ATK for 10 seconds to the team but Raiden as Musou Isshin
-// Ends, and Constellation 6's second off the other members' burst cooldowns on the strikes that restore energy
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/raiden/cons.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_ATTACK_SHARE = 0.3;
 const CONSTELLATION_4_SECONDS = 10;
 const CONSTELLATION_4_SOURCE = "raiden-c4";
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_COOLDOWN_SECONDS = 1;
 // Whether a Musou Isshin stance her character holds stands among the team's effects
 const checkIsMusouIsshinStanding = (effects: readonly KitEffect[], characterId: number): boolean =>
@@ -82,6 +74,9 @@ const checkHasEye = (effects: readonly KitEffect[], characterId: number): boolea
   effects.some(
     (effect) => effect.kind === "field" && effect.characterId === characterId && effect.id === EYE_PENDING_TASK_ID,
   );
+// Measured: gcsim (MIT) raiden/asc.go, Ascension 4's 0.6% more energy restored by Musou Isshin for each whole 1% of
+// Energy Recharge past 100%, and its 0.4% Electro DMG Bonus for each 1% of it
+// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/raiden/asc.go
 // Ascension 4's Electro DMG Bonus, which a hit reads as it is priced, from her Energy Recharge past 100%
 const getPassiveBonuses = (combatant: Combatant): { amount: number; attribute: Attribute }[] =>
   combatant.ascension < ASCENSION_4
@@ -178,6 +173,9 @@ export const createRaidenKitBehaviour = ({
       },
     },
     getPassiveBonuses,
+    // Measured: gcsim (MIT) raiden/cons.go, Constellation 2's 60% DEF ignored on her hits while her burst's state
+    // Stands, which here is the Musou Isshin stance from the burst's cast until its seconds past the Musou no
+    // Hitotachi hit
     // Constellation 2 ignores a share of each enemy's DEF on her hits while the Musou Isshin stance stands
     getStrikeDefenceIgnored: ({ combatant }, _enemy, _party, effects) =>
       combatant.constellationCount >= CONSTELLATION_2 && checkIsMusouIsshinStanding(effects, combatant.characterId)
@@ -211,6 +209,8 @@ export const createRaidenKitBehaviour = ({
       }
 
       if (event.kind === KitEventKind.EnergyParticleCollected) {
+        // Measured: gcsim (MIT) raiden/asc.go, Ascension 1's 2 Resolve stacks as the party gains particles or orbs,
+        // Once every 3 seconds
         if (
           ascension < ASCENSION_1 ||
           !startKitCooldown(kitEffectState, characterId, ASCENSION_1_ICD_ID, ASCENSION_1_ICD_SECONDS)
@@ -230,6 +230,10 @@ export const createRaidenKitBehaviour = ({
       const otherMemberIds = memberIds.filter((memberId) => memberId !== characterId);
       if (event.kind === KitEventKind.EffectExpired) {
         const { effect } = event;
+        // Measured: gcsim (MIT) raiden/cons.go, Constellation 4's 30% ATK for 10 seconds to the team but Raiden as
+        // Musou Isshin ends, and Constellation 6's second off the other members' burst cooldowns on the strikes that
+        // Restore energy
+        // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/raiden/cons.go
         if (effect.kind !== "stance" || effect.characterId !== characterId || constellationCount < CONSTELLATION_4)
           return;
         for (const memberId of otherMemberIds) {

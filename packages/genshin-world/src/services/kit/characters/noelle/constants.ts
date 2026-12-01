@@ -26,10 +26,6 @@ export const DEVOTION_DEFENSE_MULTIPLIER = 4;
 export const DEVOTION_SECONDS = 20;
 export const DEVOTION_COOLDOWN_SECONDS = 60;
 export const DEVOTION_COOLDOWN_STATUS_ID = "noelle-devotion-cooldown";
-// From Ascension 4, each fourth normal attack or charged attack that strikes an enemy cuts the skill's cooldown by a
-// Second, counting each attack once on the first enemy it strikes, and a skill restarts the count, as gcsim's makeA4CB
-// Does
-export const ASCENSION_4 = 4;
 export const ASCENSION_4_ATTACK_COUNT = 4;
 export const ASCENSION_4_SKILL_COOLDOWN_REDUCTION_SECONDS = 1;
 export const ASCENSION_4_COUNT_STATUS_ID = "noelle-ascension-4-count";

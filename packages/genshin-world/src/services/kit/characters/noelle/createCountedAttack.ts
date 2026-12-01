@@ -1,8 +1,8 @@
 import type { KitActionBehaviour } from "#src/models/kit/KitActionBehaviour";
 import type { KitHitBehaviour } from "#src/models/kit/KitHitBehaviour";
 
-import { ASCENSION_4 } from "#src/services/kit/characters/noelle/constants";
 import { countAttack } from "#src/services/kit/characters/noelle/countAttack";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 
 // An attack counts once toward Ascension 4, on the first enemy any of its hits strikes, which the attack's start
 // Clears

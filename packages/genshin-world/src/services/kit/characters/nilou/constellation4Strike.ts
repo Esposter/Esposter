@@ -2,11 +2,11 @@ import type { KitContext } from "#src/models/kit/KitContext";
 import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import {
-  CONSTELLATION_4,
   CONSTELLATION_4_BURST_SECONDS,
   CONSTELLATION_4_BURST_STATUS_ID,
   CONSTELLATION_4_ENERGY,
 } from "#src/services/kit/characters/nilou/constants";
+import { CONSTELLATION_4 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { gainPartyMemberEnergy } from "#src/services/party/gainPartyMemberEnergy";
 

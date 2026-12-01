@@ -7,7 +7,7 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { exitNightsoulBlessing } from "#src/services/kit/characters/xilonen/exitNightsoulBlessing";
 import { removeBladeRollerStance } from "#src/services/kit/characters/xilonen/removeBladeRollerStance";
-import { NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
+import { CONSTELLATION_1, CONSTELLATION_4, NIGHTSOUL_BLESSING_STATUS_ID } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { checkHasKitStatus } from "#src/services/kit/effects/checkHasKitStatus";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -26,14 +26,8 @@ const NIGHTSOUL_POINTS = 45;
 const NIGHTSOUL_DRAIN_PER_SECOND = 5;
 const NIGHTSOUL_SECONDS = 9;
 const NIGHTSOUL_SPRINT_DRAIN = 5;
-// Constellation 1, as gcsim (MIT) xilonen/cons.go gives it: the Blessing lasts 45% longer, and its points drain 30%
-// Less https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/xilonen/cons.go
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_NIGHTSOUL_DURATION_MULTIPLIER = 1.45;
 const CONSTELLATION_1_NIGHTSOUL_CONSUMPTION_MULTIPLIER = 0.7;
-// Constellation 4, as gcsim gives it: from her skill, each deployed member's Normal Attacks, Charged Attacks and
-// Plunges that hit an enemy add 65% of Xilonen's DEF as flat damage, six times, for 15 seconds
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_DEFENSE_SHARE = 0.65;
 const CONSTELLATION_4_SECONDS = 15;
 const CONSTELLATION_4_STACKS = 6;
@@ -43,6 +37,8 @@ const CONSTELLATION_4_ATTACK_TAGS = new Set<AttackTag>([
   AttackTag.NormalAttack,
   AttackTag.PlungingAttack,
 ]);
+// Constellation 1, as gcsim (MIT) xilonen/cons.go gives it: the Blessing lasts 45% longer, and its points drain 30%
+// Less https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/xilonen/cons.go
 // The seconds the Blessing lasts, which Constellation 1 lengthens
 const getNightsoulSeconds = ({ constellationCount }: Combatant): number =>
   constellationCount >= CONSTELLATION_1
@@ -142,6 +138,8 @@ export const createXilonenKitBehaviour = ({ readStance }: KitRecordReader): KitB
             secondsRemaining,
           });
           enterKitStance(kitEffectState, activeCombatant, bladeRoller, secondsRemaining, { isEndedOnSwap: true });
+          // Constellation 4, as gcsim gives it: from her skill, each deployed member's Normal Attacks, Charged Attacks
+          // And plunges that hit an enemy add 65% of Xilonen's DEF as flat damage, six times, for 15 seconds
           if (activeCombatant.constellationCount >= CONSTELLATION_4)
             for (const deployedCharacterId of getDeployedCharacterIds(party))
               addKitStatus(kitEffectState, deployedCharacterId, {

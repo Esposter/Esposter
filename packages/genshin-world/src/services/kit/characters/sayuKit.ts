@@ -6,6 +6,13 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { ReactionType } from "#src/models/combat/ReactionType";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
@@ -24,16 +31,10 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 const BURST_FIELD_CENTRE_METRES = 1.5;
 const BURST_FIELD_RADIUS = 10;
 const BURST_HEAL_HP_SHARE = 0.7;
-// Measured: gcsim v2.47.2 (MIT) sayu/asc.go, and burst.go for the Daruma's strike. Ascension 1: a Swirl Sayu triggers
-// While on the field heals the active character by 300 and 1.2 Elemental Mastery, once every 2 seconds. Ascension 4:
-// The Daruma's ticks strike within 3.5 metres, where they strike within 1 below it
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sayu/asc.go
-const ASCENSION_1 = 1;
 const ASCENSION_1_HEAL_FLAT = 300;
 const ASCENSION_1_HEAL_ELEMENTAL_MASTERY_SHARE = 1.2;
 const ASCENSION_1_COOLDOWN_STATUS_ID = "sayu-a1-cooldown";
 const ASCENSION_1_COOLDOWN_SECONDS = 2;
-const ASCENSION_4 = 4;
 const ASCENSION_4_DARUMA_RADIUS = 3.5;
 
 export const SAYU_CHARACTER_ID = 10_000_053;
@@ -43,22 +44,20 @@ const withAscension4Radius = (hit: KitHit): KitHit => ({
   hitArea: { ...hit.hitArea, radius: ASCENSION_4_DARUMA_RADIUS },
 });
 
-const CONSTELLATION_1 = 1;
-// Constellation 1 and 6, as gcsim v2.47.2 (MIT) sayu/burst.go gives them: from Constellation 1 the Daruma's heal
-// Ignores the HP threshold. From Constellation 6 each of its ticks adds ATK times 0.2% of Elemental Mastery, at most
-// 400% of ATK, to its DMG and heals by 3 Elemental Mastery, at most 6000, read from Sayu as she stood at the cast
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sayu/burst.go
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_DAMAGE_ELEMENTAL_MASTERY_SHARE = 0.002;
 const CONSTELLATION_6_DAMAGE_ATTACK_SHARE_MAX = 4;
 const CONSTELLATION_6_HEAL_ELEMENTAL_MASTERY_SHARE = 3;
 const CONSTELLATION_6_HEAL_MAX = 6000;
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_COOLDOWN_ID = "sayu-constellation-4-cooldown";
 const CONSTELLATION_4_ENERGY = 1.2;
 const CONSTELLATION_4_SECONDS = 2;
 // Constellation 6's flat DMG on each of the Daruma's ticks, from the striker's ATK and Elemental Mastery as it stands
 const getConstellation6DamageBonus = (striker: Combatant): number => {
+  // Constellation 1 and 6, as gcsim v2.47.2 (MIT) sayu/burst.go gives them: from Constellation 1 the Daruma's heal
+  // Ignores the HP threshold. From Constellation 6 each of its ticks adds ATK times 0.2% of Elemental Mastery, at
+  // Most 400% of ATK, to its DMG and heals by 3 Elemental Mastery, at most 6000, read from Sayu as she stood at
+  // The cast
+  // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sayu/burst.go
   if (striker.constellationCount < CONSTELLATION_6) return 0;
   const attackShare = Math.min(
     elementalMasteryMultiplier(striker, CONSTELLATION_6_DAMAGE_ELEMENTAL_MASTERY_SHARE),
@@ -147,6 +146,10 @@ export const createSayuKitBehaviour = ({ readHits, readParameter, readSeconds }:
         startKitCooldown(kitEffectState, combatant.characterId, CONSTELLATION_4_COOLDOWN_ID, CONSTELLATION_4_SECONDS)
       )
         gainPartyMemberEnergy(party, combatant, CONSTELLATION_4_ENERGY);
+      // Measured: gcsim v2.47.2 (MIT) sayu/asc.go, and burst.go for the Daruma's strike. Ascension 1: a Swirl Sayu
+      // Triggers while on the field heals the active character by 300 and 1.2 Elemental Mastery, once every 2 seconds.
+      // Ascension 4: the Daruma's ticks strike within 3.5 metres, where they strike within 1 below it
+      // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sayu/asc.go
       if (
         combatant.ascension < ASCENSION_1 ||
         event.striker.characterId !== combatant.characterId ||

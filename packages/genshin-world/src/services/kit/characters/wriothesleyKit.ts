@@ -9,6 +9,7 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { checkIsEnhanced } from "#src/services/kit/characters/wriothesley/checkIsEnhanced";
 import { ICEFANG_RUSH_ID, PROSECUTION_EDICT_ID } from "#src/services/kit/characters/wriothesley/constants";
 import { setProsecutionEdictStacks } from "#src/services/kit/characters/wriothesley/setProsecutionEdictStacks";
+import { ASCENSION_4, CONSTELLATION_2 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { changeKitMemberHealth } from "#src/services/kit/effects/changeKitMemberHealth";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -34,14 +35,7 @@ const PARTICLE_COOLDOWN_SECONDS = toKitSeconds(2 * 60);
 export const PARTICLE_DELAY_ID = "wriothesley-particle";
 const PARTICLE_DELAY_SECONDS = toKitSeconds(100);
 const PARTICLE_ENERGY = 1;
-// Prosecution Edict from Ascension 4, as asc.go's a4 gives it: each self-drain of his HP, and each heal that restores
-// Some, While Icefang Rush holds and he is on the field, adds a stack up to five, and each stack raises his ATK by 6%
-// For as long As the skill does. Recasting the skill resets the stacks
-const ASCENSION_4 = 4;
 const PROSECUTION_EDICT_MAX_STACKS = 5;
-// Constellation 2 raises Darkgold Wolfbite's DMG by 40% for each Prosecution Edict stack while Icefang Rush holds, as
-// `gcsim` v2.47.2 (MIT) internal/characters/wriothesley/cons.go's c2 gives it, at the burst's snapshot
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_DAMAGE_BONUS_PER_STACK = 0.4;
 // Starts Icefang Rush, and from Ascension 4 starts Prosecution Edict over with no stacks.
 // As gcsim's resetA4 does on a cast.
@@ -53,6 +47,9 @@ const startIcefangRush = (context: KitContext): void => {
     isEndedOnSwap: true,
     secondsRemaining: ICEFANG_RUSH_SECONDS,
   });
+  // Prosecution Edict from Ascension 4, as asc.go's a4 gives it: each self-drain of his HP, and each heal that restores
+  // Some, While Icefang Rush holds and he is on the field, adds a stack up to five, and each stack raises his ATK by 6%
+  // For as long As the skill does. Recasting the skill resets the stacks
   if (combatant.ascension < ASCENSION_4) return;
   addKitStatus(kitEffectState, characterId, {
     id: PROSECUTION_EDICT_ID,
@@ -116,6 +113,8 @@ export const createWriothesleyKitBehaviour = (): KitBehaviour => {
   return {
     // Constellation 2: each Prosecution Edict stack raises Darkgold Wolfbite's DMG while Icefang Rush holds
     getStrikeDamageBonus: ({ attackTag, combatant }, _enemy, _party, effects) => {
+      // Constellation 2 raises Darkgold Wolfbite's DMG by 40% for each Prosecution Edict stack while Icefang Rush
+      // Holds, as `gcsim` v2.47.2 (MIT) internal/characters/wriothesley/cons.go's c2 gives it, at the burst's snapshot
       if (
         combatant.constellationCount < CONSTELLATION_2 ||
         attackTag !== AttackTag.ElementalBurst ||

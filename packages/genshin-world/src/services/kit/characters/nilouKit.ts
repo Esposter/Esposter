@@ -13,14 +13,10 @@ import { Element } from "#src/models/shared/Element";
 import { addEnemyStatus } from "#src/services/enemy/addEnemyStatus";
 import { checkIsDendroHydroTeam } from "#src/services/kit/characters/nilou/checkIsDendroHydroTeam";
 import {
-  ASCENSION_1,
-  ASCENSION_4,
   ASCENSION_4_DAMAGE_BONUS_MAX,
   ASCENSION_4_DAMAGE_BONUS_PER_MAX_HEALTH,
   ASCENSION_4_HEALTH_THRESHOLD,
-  CONSTELLATION_1,
   CONSTELLATION_1_ILLUSION_DAMAGE_BONUS,
-  CONSTELLATION_2,
   CONSTELLATION_2_BLOOM_REACTION_TYPES,
   CONSTELLATION_2_DENDRO_STATUS_ID,
   CONSTELLATION_2_HYDRO_STATUS_ID,
@@ -37,6 +33,7 @@ import {
 import { constellation4Strike } from "#src/services/kit/characters/nilou/constellation4Strike";
 import { createConstellation2Status } from "#src/services/kit/characters/nilou/createConstellation2Status";
 import { getConversionBonuses } from "#src/services/kit/characters/nilou/getConversionBonuses";
+import { ASCENSION_1, ASCENSION_4, CONSTELLATION_1, CONSTELLATION_2 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
@@ -54,6 +51,21 @@ export const NILOU_CHARACTER_ID = 10_000_070;
 // Bounty is set as the third step lands. The Pirouette's later steps are not built, nor is Dance of Abzendegi's
 // Lingering Aeon, as it lands on the enemy the first hit struck, and no hook hands that enemy on. Constellations 3 and
 // 5 raise talent levels, which no kit reads yet
+// Measured: gcsim (MIT) nilou/asc.go, Ascension 1 gives each member of a Dendro and Hydro team Golden Chalice's Bounty
+// For 30 seconds, and a Dendro hit on a member under it gives the team 100 Elemental Mastery for 10 seconds
+// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/nilou
+// Measured: gcsim (MIT) nilou/asc.go, Ascension 4 raises a Bountiful Core's DMG by 9% for each 1,000 Max HP
+// Above 30,000, Capped at 400%
+// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/nilou
+// Measured: gcsim (MIT) nilou/cons.go, Constellation 1 raises Luminous Illusion's DMG by 65%, and Constellation 6
+// Gives 0.6% CRIT Rate and 1.2% CRIT DMG for each 1,000 Max HP, capped at 30% and 60%
+// Measured: gcsim (MIT) nilou/cons.go, Constellation 2 lowers the Hydro RES of an enemy that a member under Golden
+// Chalice's bounty hits with Hydro, and the Dendro RES of an enemy that a Bloom or Lunar-Bloom reaction triggers on,
+// By 35% for 10 seconds. In gcsim the Dendro half is also gated on the Bounty, which the talent's text does not do, so
+// The text stands https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/nilou
+// Measured: gcsim (MIT) nilou/cons.go, Constellation 4 gives 15 Elemental Energy when the third step of Pirouette
+// Strikes an enemy, and raises Dance of Abzendegi's DMG by 50% for 8 seconds
+// https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/nilou
 export const createNilouKitBehaviour = ({
   kit,
   readAction,

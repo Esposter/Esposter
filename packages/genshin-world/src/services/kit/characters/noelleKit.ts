@@ -7,7 +7,6 @@ import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
 import {
-  ASCENSION_4,
   COMBAT_MAID_CHARGED_ATTACK_DAMAGE_BONUS,
   COMBAT_MAID_CHARGED_ATTACK_STAMINA_MULTIPLIER,
   COMBAT_MAID_CONSTELLATION,
@@ -27,6 +26,7 @@ import {
 import { createCountedAttack } from "#src/services/kit/characters/noelle/createCountedAttack";
 import { extendSweepingTime } from "#src/services/kit/characters/noelle/extendSweepingTime";
 import { resetAscension4Count } from "#src/services/kit/characters/noelle/resetAscension4Count";
+import { ASCENSION_4 } from "#src/services/kit/constants";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
@@ -42,6 +42,9 @@ export const NOELLE_CHARACTER_ID = 10_000_034;
 // Which Constellation 6 raises by half her DEF again, and extends by a second for each enemy she defeats, 10 seconds
 // At most. It converts her attacks to Geo for the table's seconds past its start. Ascension 1's Devotion shield and
 // Ascension 4's skill cooldown cut are built. The charged attack is one cycle of its spin and its final slash
+// From Ascension 4, each fourth normal attack or charged attack that strikes an enemy cuts the skill's cooldown by a
+// Second, counting each attack once on the first enemy it strikes, and a skill restarts the count, as
+// Gcsim's makeA4CB does
 export const createNoelleKitBehaviour = ({
   kit,
   readHit,

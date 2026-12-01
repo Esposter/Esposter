@@ -11,6 +11,13 @@ import { Element } from "#src/models/shared/Element";
 import { SHRAPNEL_STATUS_ID } from "#src/services/kit/characters/navia/constants";
 import { countShrapnel } from "#src/services/kit/characters/navia/countShrapnel";
 import { createConstellation4Shred } from "#src/services/kit/characters/navia/createConstellation4Shred";
+import {
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { createAheadBody } from "#src/services/kit/createAheadBody";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
@@ -26,31 +33,18 @@ import { takeOne } from "@esposter/shared";
 // Measured: gcsim v2.47.2 (MIT) navia/skill.go, Surging Blade's circle centred ahead of the body
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/navia/skill.go
 const SURGING_BLADE_AHEAD_METRES = 3.6;
-// Measured: gcsim v2.47.2 (MIT) navia/asc.go, each Pyro, Electro, Cryo or Hydro party member adds 20% ATK to Navia, two
-// At most
-const ASCENSION_4 = 4;
 const ASCENSION_4_ATK_PER_MEMBER = 0.2;
 const ASCENSION_4_MAXIMUM_STACKS = 2;
 const ASCENSION_4_ELEMENTS: readonly Element[] = [Element.Pyro, Element.Electro, Element.Cryo, Element.Hydro];
 // Measured: gcsim v2.47.2 (MIT) navia/skill.go and burst.go, Crystal Shrapnel gained by a cannon hit at most once each
 // Cooldown, six at most, and Ceremonial Crystalshot clears them all but the excess a Constellation keeps
 const SHRAPNEL_MAX = 6;
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_KEPT_SHRAPNEL = 3;
 export const BURST_SHRAPNEL_ICD_STATUS_ID = "navia-burst-shrapnel-icd";
 export const ARKHE_ICD_STATUS_ID = "navia-arkhe-icd";
-const CONSTELLATION_4 = 4;
-// Measured: gcsim v2.47.2 (MIT) navia/cons.go, each Shrapnel a shot spends gives Navia 3 Energy and cuts her burst's
-// Cooldown by one second, up to three of them
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_MAXIMUM_SHRAPNEL = 3;
 const CONSTELLATION_1_ENERGY_PER_SHRAPNEL = 3;
 const CONSTELLATION_1_BURST_SECONDS_PER_SHRAPNEL = 1;
-// Measured: gcsim v2.47.2 (MIT) navia/cons.go, Constellation 2's CRIT Rate of 12% for each shrapnel the press consumes,
-// Three at most, and one Cannon Fire Support shot 30 frames after the blade strikes an enemy, three metres round the
-// Point of its hit. Gcsim draws that point uniformly over the disk of 1.2 metres about the enemy, from its random
-// Source
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_CRITICAL_RATE_PER_SHRAPNEL = 0.12;
 const CONSTELLATION_2_MAXIMUM_SHRAPNEL = 3;
 const CONSTELLATION_2_CANNON_OFFSET_METRES = 1.2;
@@ -156,6 +150,8 @@ export const createNaviaKitBehaviour = ({ readHits, readParameter }: KitRecordRe
         shrapnel.stacks = keptShrapnel;
         if (keptShrapnel === 0) shrapnel.secondsRemaining = 0;
       }
+      // Measured: gcsim v2.47.2 (MIT) navia/cons.go, each Shrapnel a shot spends gives Navia 3 Energy and cuts her
+      // Burst's cooldown by one second, up to three of them
       // Constellation 1 rewards each shrapnel the shot spends, whether or not the blade's own cooldown lets it fire
       if (combatant.constellationCount >= CONSTELLATION_1) {
         const spentShrapnel = Math.min(stacks, CONSTELLATION_1_MAXIMUM_SHRAPNEL);
@@ -167,6 +163,10 @@ export const createNaviaKitBehaviour = ({ readHits, readParameter }: KitRecordRe
         );
       }
       if (!startKitCooldown(kitEffectState, characterId, ARKHE_ICD_STATUS_ID, arkheIcdSeconds)) return;
+      // Measured: gcsim v2.47.2 (MIT) navia/cons.go, Constellation 2's CRIT Rate of 12% for each shrapnel the press
+      // Consumes, three at most, and one Cannon Fire Support shot 30 frames after the blade strikes an enemy, three
+      // Metres round the point of its hit. Gcsim draws that point uniformly over the disk of 1.2 metres about the
+      // Enemy, from its random source
       castKitSummon(
         kitEffectState,
         createAheadBody(body, SURGING_BLADE_AHEAD_METRES),
@@ -195,6 +195,8 @@ export const createNaviaKitBehaviour = ({ readHits, readParameter }: KitRecordRe
           ASCENSION_4_ELEMENTS,
         ),
       );
+      // Measured: gcsim v2.47.2 (MIT) navia/asc.go, each Pyro, Electro, Cryo or Hydro party member adds 20% ATK to
+      // Navia, two at most
       return combatant.ascension >= ASCENSION_4 && stacks > 0
         ? [{ amount: ASCENSION_4_ATK_PER_MEMBER * stacks, attribute: Attribute.AttackPercent }]
         : [];

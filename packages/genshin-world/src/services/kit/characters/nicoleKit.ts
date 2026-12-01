@@ -21,6 +21,14 @@ import { upgradeAscensionBuff } from "#src/services/kit/characters/nicole/upgrad
 import { RAZOR_CHARACTER_ID } from "#src/services/kit/characters/razorKit";
 import { SUCROSE_CHARACTER_ID } from "#src/services/kit/characters/sucroseKit";
 import { checkIsKitHexerei } from "#src/services/kit/checkIsKitHexerei";
+import {
+  ASCENSION_1,
+  ASCENSION_4,
+  CONSTELLATION_1,
+  CONSTELLATION_2,
+  CONSTELLATION_4,
+  CONSTELLATION_6,
+} from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
@@ -69,20 +77,9 @@ const DEFAULT_PROJECTION_HITBOX: KitHitbox = {
   offset: RANGE_OFFSET,
   shape: { kind: "circle", radius: PROJECTION_RADIUS },
 };
-// The first ascension gives the character on the field ATK 300 for as long as her skill's buff on it stands, three
-// Seconds After the swap in, at once for a Hexerei, and before the sixth constellation a swap away takes it off the
-// Character it Leaves, as gcsim's asc.go does. Her fourth ascension gives her own buff for eight seconds on each
-// Elemental hit of hers
-const ASCENSION_1 = 1;
-const ASCENSION_4 = 4;
-const CONSTELLATION_6 = 6;
 const ASCENSION_1_SWAP_SECONDS = 3;
 const ASCENSION_1_SWAP_ID = "nicole-a1-swap";
 const ASCENSION_4_SECONDS = 8;
-// Her first constellation projects Arcane Projection: Unity from each hit of the active character, at six times the
-// Hit's Damage with a 6-second internal cooldown of its own, in a circle of 4.5 metres about the enemy it struck, as
-// Gcsim's cons.go does
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_MULTIPLIER = 6;
 const CONSTELLATION_1_ICD_SECONDS = 6;
 const CONSTELLATION_1_ICD_ID = "nicole-c1-icd";
@@ -90,16 +87,7 @@ const CONSTELLATION_1_HITBOX: KitHitbox = {
   offset: { x: 0, z: 0 },
   shape: { kind: "circle", radius: PROJECTION_RADIUS },
 };
-// Her second constellation gives each deployed member ATK 300 with her skill, and while an upgraded character's buff
-// Stands, Lowers the RES of that character's element by a quarter on each enemy within 10 metres of the team, every 0.3
-// Seconds for A second, as gcsim's cons.go does
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_AMOUNT = 300;
-// Her fourth constellation gives an upgraded character 0.7 of her attack in flat base damage on each of its hits that
-// Is a Normal, charged, plunging, skill or burst attack, for eight stacks spent one each on the hits it lands. An
-// Upgrade gives Them again only once the character's 16-second cooldown has run out, as gcsim's c4OnUpgrade does. A
-// Projection carries no Attack tag, so it takes none
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_RATIO = 0.7;
 // Nicole's behaviour: her skill's shield and team ATK buff, her burst's projections, her ascensions, and her first,
 // Second, Fourth and sixth constellations. Her strikes, charged attack, plunges, and Her skill's and burst's own hits
@@ -146,6 +134,10 @@ export const createNicoleKitBehaviour = ({ readParameter }: KitRecordReader): Ki
     onKitEvent: (event, context, combatant) => {
       if (event.kind === KitEventKind.EnemyHit) takeC4Stack(context.kitEffectState.effects, event);
       if (event.kind === KitEventKind.CharacterSwapped) {
+        // The first ascension gives the character on the field ATK 300 for as long as her skill's buff on it stands,
+        // Three seconds After the swap in, at once for a Hexerei, and before the sixth constellation a swap away takes
+        // It off the character it Leaves, as gcsim's asc.go does. Her fourth ascension gives her own buff for eight
+        // Seconds on each Elemental hit of hers
         if (combatant.ascension < ASCENSION_1) return;
         const { characterId, previousCharacterId } = event;
         if (combatant.constellationCount < CONSTELLATION_6 && previousCharacterId !== undefined)
@@ -162,6 +154,13 @@ export const createNicoleKitBehaviour = ({ readParameter }: KitRecordReader): Ki
           combatant.characterId,
           checkIsKitHexerei(characterId) ? 0 : ASCENSION_1_SWAP_SECONDS,
           (tick) => {
+            // Her second constellation gives each deployed member ATK 300 with her skill, and while an upgraded
+            // Character's buff stands, Lowers the RES of that character's element by a quarter on each enemy within 10
+            // Metres of the team, every 0.3 seconds for A second, as gcsim's cons.go does
+            // Her fourth constellation gives an upgraded character 0.7 of her attack in flat base damage on each of its
+            // Hits that is a Normal, charged, plunging, skill or burst attack, for eight stacks spent one each on the
+            // Hits it lands. An upgrade gives Them again only once the character's 16-second cooldown has run out, as
+            // Gcsim's c4OnUpgrade does. A Projection carries no Attack tag, so it takes none
             upgradeAscensionBuff(tick, combatant, characterId, CONSTELLATION_2, CONSTELLATION_4, CONSTELLATION_6);
           },
           { id: ASCENSION_1_SWAP_ID },
@@ -182,6 +181,9 @@ export const createNicoleKitBehaviour = ({ readParameter }: KitRecordReader): Ki
           CONSTELLATION_6,
           combatant.constellationCount >= CONSTELLATION_6 ? Infinity : ASCENSION_4_SECONDS,
         );
+      // Her first constellation projects Arcane Projection: Unity from each hit of the active character, at six times
+      // The Hit's Damage with a 6-second internal cooldown of its own, in a circle of 4.5 metres about the enemy it
+      // Struck, as Gcsim's cons.go does
       // Her first constellation projects each hit of the active character on a cooldown of its own, with no burst's
       // Status needed
       if (

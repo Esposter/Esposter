@@ -10,6 +10,3 @@ export const SEEDS_OF_SKANDHA_CAST_SECONDS = 6;
 export const SEEDS_OF_SKANDHA_LIMIT = 8;
 // Each element's count in the team is clamped to two, as gcsim clamps its tallies
 export const MAX_ELEMENT_COUNT = 2;
-// Constellation 1's Shrine tally adds one to each of the Pyro, Hydro and Electro counts before the clamp, as gcsim's c1
-// Does
-export const CONSTELLATION_1 = 1;

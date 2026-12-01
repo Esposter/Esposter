@@ -4,13 +4,13 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { createEquitableJudgementLength } from "#src/services/kit/characters/neuvillette/createEquitableJudgementLength";
 import { getPassiveBonuses } from "#src/services/kit/characters/neuvillette/getPassiveBonuses";
+import { ASCENSION_4, CONSTELLATION_4 } from "#src/services/kit/constants";
 import { createSourcewaterDropletPoint } from "#src/services/kit/createSourcewaterDropletPoint";
 import { castSourcewaterDroplet } from "#src/services/kit/effects/castSourcewaterDroplet";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
 import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 
 export const NEUVILLETTE_CHARACTER_ID = 10_000_087;
-const ASCENSION_4 = 4;
 // Neuvillette's behaviour: his strikes, his plunges, O Tears, I Shall Repay with its Spiritbreath Thorn and O Tides, I
 // Have Returned with its Waterfalls are his record's alone. His charged attack is Equitable Judgment, held: its legal
 // Evaluation decides its length from the Sourcewater Droplets in its pick-up area, and its waves and HP drains are
@@ -43,10 +43,6 @@ const DROPLET_TICKS: { offsets: { forward: number; right: number }[]; range: [nu
   },
   { offsets: [{ forward: 6, right: 3.3 }], range: [0.5, 1.2] },
 ];
-// Measured: gcsim v2.47.2 (MIT) neuvillette/cons.go, Constellation 4 spawns a Sourcewater Droplet 8 metres ahead of
-// Him, at 1.3 to 3 metres from that point, each time he is healed on the field, once every 4 seconds
-// https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/neuvillette/cons.go
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_DROPLET_FORWARD = 8;
 const CONSTELLATION_4_DROPLET_RANGE: [number, number] = [1.3, 3];
 const CONSTELLATION_4_ICD_ID = "neuvillette-c4-icd";
@@ -79,6 +75,9 @@ export const createNeuvilletteKitBehaviour = ({
   onKitEvent: (event, { activeCombatant, body, kitEffectState, random }, combatant) => {
     if (event.kind !== KitEventKind.HealthChanged) return;
     const { characterId, constellationCount } = combatant;
+    // Measured: gcsim v2.47.2 (MIT) neuvillette/cons.go, Constellation 4 spawns a Sourcewater Droplet 8 metres ahead of
+    // Him, at 1.3 to 3 metres from that point, each time he is healed on the field, once every 4 seconds
+    // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/neuvillette/cons.go
     if (
       constellationCount < CONSTELLATION_4 ||
       event.characterId !== characterId ||

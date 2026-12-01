@@ -10,6 +10,7 @@ import type { KitSummon } from "#src/models/kit/KitSummon";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { Element } from "#src/models/shared/Element";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
+import { CONSTELLATION_2, CONSTELLATION_4, CONSTELLATION_6 } from "#src/services/kit/constants";
 import { addKitStatus } from "#src/services/kit/effects/addKitStatus";
 import { castKitShield } from "#src/services/kit/effects/castKitShield";
 import { castKitShieldInfusion } from "#src/services/kit/effects/castKitShieldInfusion";
@@ -33,19 +34,10 @@ const FIERY_COLLAPSE_COOLDOWN_STATUS_ID = "thoma-fiery-collapse-cooldown";
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/thoma/asc.go
 const FLAMING_ASSAULT_ASCENSION = 4;
 const FLAMING_ASSAULT_MAX_HEALTH_SHARE = 0.022;
-// Measured: gcsim v2.47.2 (MIT) thoma/burst.go, Constellation 2 holds Crimson Ooyoroi for 18 seconds, three past its
-// 15, and Constellation 4 restores 15 energy to Thoma 8 frames into the burst, which a delayed energy gives as its
-// Status runs out https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/thoma/burst.go
-const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_OOYOROI_EXTRA_SECONDS = 3;
-const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_ENERGY = 15;
 const CONSTELLATION_4_ENERGY_SECONDS = 8 * FIXED_STEP_SECONDS;
 export const CONSTELLATION_4_ENERGY_STATUS_ID = "thoma-c4-energy";
-// Measured: gcsim v2.47.2 (MIT) thoma/shield.go and thoma.go, Constellation 6 gives the team 15% DMG for normal,
-// Charged and Plunging attacks for six seconds each time a Blazing Blessing sets its shield. The wiki's Burning Heart
-// Gives the same https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/thoma/shield.go
-const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_DAMAGE_BONUS = 0.15;
 const CONSTELLATION_6_SECONDS = 6;
 const CONSTELLATION_6_STATUS_ID = "thoma-c6-damage";
@@ -138,6 +130,10 @@ export const createThomaKitBehaviour = ({ readHit, readParameter, readSeconds }:
     // The burst stands the Ooyoroi for its seconds, which the normal attacks of the character on the field set off
     burst: {
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
+        // Measured: gcsim v2.47.2 (MIT) thoma/burst.go, Constellation 2 holds Crimson Ooyoroi for 18 seconds, three
+        // Past its 15, and Constellation 4 restores 15 energy to Thoma 8 frames into the burst, which a delayed energy
+        // Gives as its status runs
+        // Out https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/thoma/burst.go
         const ooyoroi = castKitSummon(kitEffectState, body, combatant, [], {
           onNormalAttackStart: (context) => {
             setOffFieryCollapse(ooyoroi, context);
@@ -178,6 +174,10 @@ export const createThomaKitBehaviour = ({ readHit, readParameter, readSeconds }:
           infusionSeconds: blazingBlessingInfusionSeconds,
           shieldSeconds: blazingBlessingShieldSeconds,
         });
+        // Measured: gcsim v2.47.2 (MIT) thoma/shield.go and thoma.go, Constellation 6 gives the team 15% DMG for
+        // Normal, Charged and Plunging attacks for six seconds each time a Blazing Blessing sets its shield. The wiki's
+        // Burning Heart gives the
+        // Same https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/thoma/shield.go
         // Each shield set restarts Constellation 6's status, as the game restarts the Blazing Barrier's
         if (combatant.constellationCount >= CONSTELLATION_6)
           addKitStatus(kitEffectState, combatant.characterId, {
