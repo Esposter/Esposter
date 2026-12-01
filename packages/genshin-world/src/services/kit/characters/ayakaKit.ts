@@ -123,7 +123,7 @@ export const createAyakaKitBehaviour = ({ kit, readHits }: KitRecordReader): Kit
       onStart: ({ activeCombatant: combatant, kitEffectState }) => {
         // Amatsumi Kunitsumi Sanctification, from Ascension 1: after Kamisato Art: Hyouka her Normal and Charged
         // Attacks deal 30% increased DMG for 6 seconds, as gcsim v2.47.2 (MIT) ayaka/asc.go gives it: an additive DMG
-        // Bonus on each Normal and extra (Charged) attack, for 360 frames
+        // Bonus on each Normal and Extra (Charged) attack, for 360 frames
         // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ayaka/asc.go
         if (combatant.ascension < ASCENSION_1) return;
         addKitStatus(kitEffectState, combatant.characterId, {
