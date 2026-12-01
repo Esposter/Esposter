@@ -1,4 +1,4 @@
-import { RESERVED_COLUMN_NAME } from "#shared/services/resource/sheet/column/constants";
+import { RESERVED_RECORD_KEY } from "@esposter/shared";
 
 // A row keys each cell by its column's name, so a file with two headers spelling one name — or a blank header whose
 // `Column N` fallback matches a real one — would file both columns' cells under the one key and lose the first
@@ -7,7 +7,7 @@ import { RESERVED_COLUMN_NAME } from "#shared/services/resource/sheet/column/con
 // Counts as already seen, so a header spelling it takes a suffix as a repeat does
 export const getUniqueColumnNames = (sourceNames: string[]) => {
   const takenNames = new Set(sourceNames);
-  const seenNames = new Set<string>([RESERVED_COLUMN_NAME]);
+  const seenNames = new Set<string>([RESERVED_RECORD_KEY]);
   return sourceNames.map((sourceName) => {
     if (!seenNames.has(sourceName)) {
       seenNames.add(sourceName);

@@ -1,5 +1,5 @@
-import { RESERVED_COLUMN_NAME } from "#shared/services/resource/sheet/column/constants";
 import { buildDataset } from "#src/services/resource/sheet/dataSource/buildDataset";
+import { RESERVED_RECORD_KEY } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(buildDataset, () => {
@@ -26,9 +26,9 @@ describe(buildDataset, () => {
   test("suffixes a header spelling the reserved column name", () => {
     expect.hasAssertions();
 
-    const { columns, rows } = buildDataset([RESERVED_COLUMN_NAME], [["0"]]);
+    const { columns, rows } = buildDataset([RESERVED_RECORD_KEY], [["0"]]);
 
-    expect(columns.map(({ name }) => name)).toStrictEqual([`${RESERVED_COLUMN_NAME} (2)`]);
-    expect(rows).toStrictEqual([{ [`${RESERVED_COLUMN_NAME} (2)`]: 0 }]);
+    expect(columns.map(({ name }) => name)).toStrictEqual([`${RESERVED_RECORD_KEY} (2)`]);
+    expect(rows).toStrictEqual([{ [`${RESERVED_RECORD_KEY} (2)`]: 0 }]);
   });
 });
