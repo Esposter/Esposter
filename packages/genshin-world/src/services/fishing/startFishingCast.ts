@@ -17,7 +17,7 @@ export const startFishingCast = ({
   travel,
 }: {
   fish: Fish;
-  gear: { inSpeed: number; outSpeed: number };
+  gear: FishingCast["gear"];
   nibbleSeconds: number;
   rod: FishRod;
   stockKey: string;

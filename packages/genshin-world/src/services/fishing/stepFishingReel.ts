@@ -1,3 +1,4 @@
+import type { FishingCast } from "#src/models/fishing/FishingCast";
 import type { FishingReel } from "#src/models/fishing/FishingReel";
 import type { FishingZone } from "#src/models/fishing/FishingZone";
 import type { FishRod } from "#src/models/fishing/FishRod";
@@ -21,7 +22,7 @@ export const stepFishingReel = (
     seconds,
     zone,
   }: {
-    gear: { inSpeed: number; outSpeed: number };
+    gear: FishingCast["gear"];
     isReeling: boolean;
     rod: Pick<FishRod, "attackMag" | "baseAttack">;
     seconds: number;
@@ -36,6 +37,7 @@ export const stepFishingReel = (
     const hp = Math.max(0, reel.hp - rod.baseAttack * rod.attackMag * seconds);
     return { ...reel, hp, outOfZoneSeconds: 0, phase: hp === 0 ? FishingPhase.Caught : FishingPhase.Reeling, tension };
   }
+
   const outOfZoneSeconds = reel.outOfZoneSeconds + seconds;
   return {
     ...reel,

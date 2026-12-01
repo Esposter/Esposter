@@ -19,6 +19,7 @@ export const stepFishingCast = (
     if (phase !== FishingPhase.Reeling) return { ...cast, bite, phase };
     return { ...cast, bite, phase, reel: { ...cast.reel, phase }, reelSeconds: 0 };
   }
+
   if (cast.phase !== FishingPhase.Reeling) return cast;
   const reelSeconds = cast.reelSeconds + seconds;
   const reel = stepFishingReel(cast.reel, {

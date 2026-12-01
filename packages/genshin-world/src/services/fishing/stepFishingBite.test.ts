@@ -6,6 +6,7 @@ import { describe, expect, test } from "vitest";
 
 describe(stepFishingBite, () => {
   const BITE_TIMEOUT = 5;
+  const STEP = { biteTimeout: BITE_TIMEOUT };
   const NIBBLE_SECONDS = 1;
   const SHORT_SECONDS = 0.5;
   const NIBBLING: FishingBite = { elapsedSeconds: 0, nibbleSeconds: NIBBLE_SECONDS };
@@ -14,15 +15,11 @@ describe(stepFishingBite, () => {
   test("a fish nibbles for a drawn time and then bites", () => {
     expect.hasAssertions();
 
-    expect(
-      stepFishingBite(NIBBLING, { biteTimeout: BITE_TIMEOUT, isStruck: false, seconds: SHORT_SECONDS }),
-    ).toStrictEqual({
+    expect(stepFishingBite(NIBBLING, { ...STEP, isStruck: false, seconds: SHORT_SECONDS })).toStrictEqual({
       bite: { elapsedSeconds: SHORT_SECONDS, nibbleSeconds: NIBBLE_SECONDS },
       phase: FishingPhase.Waiting,
     });
-    expect(
-      stepFishingBite(NIBBLING, { biteTimeout: BITE_TIMEOUT, isStruck: false, seconds: NIBBLE_SECONDS }),
-    ).toStrictEqual({
+    expect(stepFishingBite(NIBBLING, { ...STEP, isStruck: false, seconds: NIBBLE_SECONDS })).toStrictEqual({
       bite: { elapsedSeconds: NIBBLE_SECONDS, nibbleSeconds: NIBBLE_SECONDS },
       phase: FishingPhase.Biting,
     });
@@ -31,9 +28,7 @@ describe(stepFishingBite, () => {
   test("a strike while nibbling scares the fish off", () => {
     expect.hasAssertions();
 
-    expect(
-      stepFishingBite(NIBBLING, { biteTimeout: BITE_TIMEOUT, isStruck: true, seconds: SHORT_SECONDS }),
-    ).toStrictEqual({
+    expect(stepFishingBite(NIBBLING, { ...STEP, isStruck: true, seconds: SHORT_SECONDS })).toStrictEqual({
       bite: { elapsedSeconds: SHORT_SECONDS, nibbleSeconds: NIBBLE_SECONDS },
       phase: FishingPhase.Aiming,
     });
@@ -42,10 +37,10 @@ describe(stepFishingBite, () => {
   test("a bite left unstruck lapses", () => {
     expect.hasAssertions();
 
-    expect(
-      stepFishingBite(BITING, { biteTimeout: BITE_TIMEOUT, isStruck: false, seconds: BITE_TIMEOUT - 1 }).phase,
-    ).toBe(FishingPhase.Biting);
-    expect(stepFishingBite(BITING, { biteTimeout: BITE_TIMEOUT, isStruck: false, seconds: BITE_TIMEOUT }).phase).toBe(
+    expect(stepFishingBite(BITING, { ...STEP, isStruck: false, seconds: BITE_TIMEOUT - 1 }).phase).toBe(
+      FishingPhase.Biting,
+    );
+    expect(stepFishingBite(BITING, { ...STEP, isStruck: false, seconds: BITE_TIMEOUT }).phase).toBe(
       FishingPhase.Aiming,
     );
   });
@@ -53,9 +48,7 @@ describe(stepFishingBite, () => {
   test("a strike while biting starts the reel", () => {
     expect.hasAssertions();
 
-    expect(
-      stepFishingBite(BITING, { biteTimeout: BITE_TIMEOUT, isStruck: true, seconds: SHORT_SECONDS }),
-    ).toStrictEqual({
+    expect(stepFishingBite(BITING, { ...STEP, isStruck: true, seconds: SHORT_SECONDS })).toStrictEqual({
       bite: { elapsedSeconds: NIBBLE_SECONDS + SHORT_SECONDS, nibbleSeconds: NIBBLE_SECONDS },
       phase: FishingPhase.Reeling,
     });

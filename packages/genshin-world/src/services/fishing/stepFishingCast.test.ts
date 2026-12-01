@@ -1,6 +1,7 @@
 import type { Fish } from "#src/models/fishing/Fish";
 
 import { FishingPhase } from "#src/models/fishing/FishingPhase";
+import { REEL_BAR_MAX } from "#src/services/fishing/constants";
 import { startFishingCast } from "#src/services/fishing/startFishingCast";
 import { stepFishingCast } from "#src/services/fishing/stepFishingCast";
 import { describe, expect, test } from "vitest";
@@ -9,7 +10,7 @@ describe(stepFishingCast, () => {
   const GEAR = { inSpeed: 5, outSpeed: 8 };
   const FISH = { biteTimeout: 4, hp: 4 } as Fish;
   const ROD = { attackAcc: 1, attackMag: 1, baseAttack: 4, cityId: 0, id: 1, maxAttack: 0 };
-  const WHOLE_BAR_TRAVEL = { duration: 10, offset: 0, speed: 0, width: 100 };
+  const WHOLE_BAR_TRAVEL = { duration: 10, offset: 0, speed: 0, width: REEL_BAR_MAX };
   const NIBBLE_SECONDS = 2;
   const STEP = { isReeling: false, isStruck: false, seconds: 1 };
   const START = {
