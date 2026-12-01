@@ -160,7 +160,8 @@ const emit = defineEmits<{ stepThreshold: [direction: -1 | 1]; toggleAutoRecover
   rotate: 45deg;
 }
 
-/* Off, the knob sits at the track's left, unlit and unchecked. The clip shows only the switch on, so this is provisional */
+/* Off, the knob sits at the track's left, unlit and unchecked. The clip shows only the switch on, so this is
+   provisional */
 .toggle.off {
   background: #2a3a32;
 }

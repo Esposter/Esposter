@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { BlessingMember } from "#src/models/BlessingMember";
+
 import AutoRecover from "#src/components/BlessingScreen/AutoRecover/Index.vue";
 import Member from "#src/components/BlessingScreen/Member/Index.vue";
 import Team from "#src/components/BlessingScreen/Team/Index.vue";
@@ -9,41 +11,24 @@ import { CloseButtonMark } from "#src/models/CloseButtonMark";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 import { BlessingMarkPathMap } from "#src/services/BlessingMarkPathMap";
 
-interface BlessingMember {
-  // The share of the member's Max HP it holds, which its health bar shows
-  healthShare: number;
-  id: number;
-  // The member's level as the game writes it, when the host knows it
-  levelText?: string | undefined;
-  // The member's name in the reader's language
-  name: string;
-}
-
 interface Props {
-  // The label under the auto-recover switch, in the reader's language
   autoRecoverLabel: string;
   // The way out of the screen in the reader's language
   closeLabel: string;
-  // The label on the threshold's lower step, in the reader's language
   decreaseLabel: string;
   // The hint beside the deployed team's heading: a click on a member's portrait restores its HP
   healHint: string;
   // The heading over the deployed team, which the game lists as in combat
   inCombatLabel: string;
-  // The label on the threshold's higher step, in the reader's language
   increaseLabel: string;
-  // Whether auto-recover's switch is on
   isAutoRecoverOn: boolean;
   // The members of the deployed team, which the game lists as in combat
   members: BlessingMember[];
-  // The Restorative Power the pool holds now, and the most it holds
   poolAmount: number;
-  // The label before the pool's amount
   poolLabel: string;
   poolMaximum: number;
   // The heading over the teams not deployed
   preparingLabel: string;
-  // The percentage of a member's Max HP auto-recover heals it up to
   thresholdPercent: number;
   // The title the game shows at the top of its panel, and the title of the Worship screen the screen switches to
   title: string;
@@ -132,9 +117,9 @@ const emit = defineEmits<{
   color: #d0dad5;
 }
 
-/* The panel's glass, down the reference's column from 1367 to the frame's right edge. Its colour at each height is the
-   reference's own, solved at three quarters strength over the mid grey the parity page stands a screen on, since the world
-   does not yet show through the glass: provisional until it does */
+/* The panel's glass, down the reference's column from 1367 to the frame's right edge. Its colour at each height is
+   the reference's own, solved at three quarters strength over the mid grey the parity page stands a screen on, since
+   the world does not yet show through the glass: provisional until it does */
 .glass {
   position: absolute;
   top: 0;
@@ -160,8 +145,8 @@ const emit = defineEmits<{
   clip-path: polygon(50% 0%, 61.48% 22.28%, 85.36% 14.64%, 77.72% 38.52%, 100% 50%, 77.72% 61.48%, 85.36% 85.36%, 61.48% 77.72%, 50% 100%, 38.52% 77.72%, 14.64% 85.36%, 22.28% 61.48%, 0% 50%, 22.28% 38.52%, 14.64% 14.64%, 38.52% 22.28%);
 }
 
-/* The statue's mark at the title's left, a green drop with its plus cut out, traced from the reference's own pixels at three
-   times (its SVG is 50 by 58 units at the reference's place) */
+/* The statue's mark at the title's left, a green drop with its plus cut out, traced from the reference's own pixels
+   at three times (its SVG is 50 by 58 units at the reference's place) */
 .statue {
   position: absolute;
   top: calc(var(--unit) * 16);
@@ -170,9 +155,9 @@ const emit = defineEmits<{
   height: calc(var(--unit) * 58);
 }
 
-/* The emblem's ring, a 240 unit band of 13 units with four spikes at its compass points (its SVG is a 300 unit square about
-   the centre at 1643.5, 365), lit from its top yellow-green to its foot teal. Its drop glyph is traced from the reference's
-   own pixels (`trace`), as the game draws it, scaled back from the trace's three times */
+/* The emblem's ring, a 240 unit band of 13 units with four spikes at its compass points (its SVG is a 300 unit
+   square about the centre at 1643.5, 365), lit from its top yellow-green to its foot teal. Its drop glyph is traced
+   from the reference's own pixels (`trace`), as the game draws it, scaled back from the trace's three times */
 .ring {
   position: absolute;
   top: calc(var(--unit) * 215);

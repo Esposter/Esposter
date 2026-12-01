@@ -1,16 +1,10 @@
 <script setup lang="ts">
+import type { ArtifactPickerOption } from "#src/models/ArtifactPickerOption";
+
 import Row from "#src/components/ArtifactPicker/Row/Index.vue";
 import GameButton from "#src/components/GameButton/Index.vue";
 import PickerShell from "#src/components/PickerShell/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
-
-// One artifact the picker lists: its name in the reader's language, its caption, its rarity in stars and its entry's id
-interface ArtifactPickerOption {
-  caption: string;
-  id: string;
-  name: string;
-  rarity: number;
-}
 
 interface Props {
   // The way out of the picker without choosing, the game's word for cancelling

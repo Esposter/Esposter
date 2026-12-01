@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { EnhanceFodderOption } from "#src/models/EnhanceFodderOption";
+import type { EnhanceMaterialOption } from "#src/models/EnhanceMaterialOption";
+
 import Material from "#src/components/ArtifactEnhancePicker/Material/Index.vue";
 import GameButton from "#src/components/GameButton/Index.vue";
 import PickerShell from "#src/components/PickerShell/Index.vue";
@@ -9,22 +12,6 @@ import {
   INTERACTION_HOVER_DURATION,
   INTERACTION_REST_DURATION,
 } from "#src/services/constants";
-
-// One artifact the picker offers as fodder: its name, its caption, its rarity in stars and whether it is chosen
-interface EnhanceFodderOption {
-  caption: string;
-  id: string;
-  isSelected: boolean;
-  name: string;
-  rarity: number;
-}
-// One enhancement material the picker offers: its name, how many the bag holds and how many are chosen
-interface EnhanceMaterialOption {
-  count: number;
-  id: string;
-  name: string;
-  selectedCount: number;
-}
 
 interface Props {
   // The Auto Add button's label, the game's word for filling the fodder with the lowest-star artifacts it can
