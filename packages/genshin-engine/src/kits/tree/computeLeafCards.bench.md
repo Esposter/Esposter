@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 64285b9d6e
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -19,12 +19,12 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task               | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ------------------ | ------- | --------- | ------- | -------- | ------- |
-| 8 cards a cluster  | 1.00×   | 0.0619    | ±7.32%  | 0.0752   | 10      |
-| 32 cards a cluster | 0.24×   | 0.2559    | ±17.14% | 0.4102   | 10      |
+| 8 cards a cluster  | 1.00×   | 0.0702    | ±6.17%  | 0.0806   | 10      |
+| 32 cards a cluster | 0.24×   | 0.2942    | ±13.00% | 0.4283   | 10      |
 
 ## computeLeafCards > 64 clusters
 
 | task               | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ------------------ | ------- | --------- | ------- | -------- | ------- |
-| 8 cards a cluster  | 1.00×   | 0.2358    | ±1.77%  | 0.2467   | 10      |
-| 32 cards a cluster | 0.22×   | 1.0954    | ±31.10% | 2.3175   | 10      |
+| 8 cards a cluster  | 1.00×   | 0.4880    | ±36.27% | 0.9383   | 10      |
+| 32 cards a cluster | 0.34×   | 1.4471    | ±28.29% | 2.9001   | 10      |

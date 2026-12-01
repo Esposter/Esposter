@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 64285b9d6e
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -19,6 +19,6 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task          | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ------------- | ------- | --------- | ------ | -------- | ------- |
-| hills         | 1.00×   | 5.1075    | ±4.89% | 9.1042   | 64      |
-| 28 more hills | 0.85×   | 5.9945    | ±1.10% | 7.0807   | 64      |
-| 28 features   | 0.38×   | 13.3592   | ±7.99% | 28.6467  | 64      |
+| hills         | 1.00×   | 5.5928    | ±1.08% | 6.0505   | 64      |
+| 28 more hills | 0.8×    | 6.9945    | ±1.34% | 8.3478   | 64      |
+| 28 features   | 0.46×   | 12.0305   | ±1.23% | 13.5053  | 64      |

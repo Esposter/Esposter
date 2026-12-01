@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 64285b9d6e
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -19,12 +19,12 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task  | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ----- | ------- | --------- | ------- | -------- | ------- |
-| flat  | 1.00×   | 0.3211    | ±19.00% | 0.4751   | 10      |
-| noise | 0.65×   | 0.4912    | ±22.80% | 0.8660   | 10      |
+| flat  | 1.00×   | 0.2937    | ±10.00% | 0.3489   | 10      |
+| noise | 0.66×   | 0.4463    | ±4.68%  | 0.5191   | 10      |
 
 ## computeTerrainTile > 64 cells a side
 
 | task  | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ----- | ------- | --------- | ------ | -------- | ------- |
-| flat  | 1.00×   | 0.7135    | ±2.10% | 0.7654   | 10      |
-| noise | 0.54×   | 1.3310    | ±2.97% | 1.3928   | 10      |
+| flat  | 1.00×   | 0.8193    | ±0.84% | 0.8310   | 10      |
+| noise | 0.54×   | 1.5303    | ±2.29% | 1.6515   | 10      |

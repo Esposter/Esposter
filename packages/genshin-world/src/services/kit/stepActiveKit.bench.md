@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 6ce37d3dae
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -17,7 +17,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## stepActiveKit > a minute of the proof party
 
-| task      | vs base | mean (ms) | ±rme    | p99 (ms)  | samples |
-| --------- | ------- | --------- | ------- | --------- | ------- |
-| idle      | 1.00×   | 264.7555  | ±16.96% | 669.3069  | 40      |
-| in combat | 0.48×   | 548.9590  | ±17.81% | 1547.7371 | 40      |
+| task      | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| --------- | ------- | --------- | ------ | -------- | ------- |
+| idle      | 1.00×   | 35.6545   | ±2.20% | 43.3588  | 40      |
+| in combat | 0.56×   | 63.8486   | ±1.60% | 72.2694  | 40      |

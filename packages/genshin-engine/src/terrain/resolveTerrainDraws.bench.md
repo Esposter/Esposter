@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 64285b9d6e
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -17,14 +17,14 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## resolveTerrainDraws > eye 2 m up
 
-| task             | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ---------------- | ------- | --------- | ------- | -------- | ------- |
-| all arrived      | 1.00×   | 0.0096    | ±10.56% | 0.0123   | 10      |
-| coarsest arrived | 0.047×  | 0.2056    | ±15.61% | 0.3207   | 10      |
+| task             | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ---------------- | ------- | --------- | ------ | -------- | ------- |
+| all arrived      | 1.00×   | 0.0093    | ±6.20% | 0.0107   | 10      |
+| coarsest arrived | 0.048×  | 0.1926    | ±2.67% | 0.2096   | 10      |
 
 ## resolveTerrainDraws > eye 300 m up
 
 | task             | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ---------------- | ------- | --------- | ------ | -------- | ------- |
-| all arrived      | 1.00×   | 0.0039    | ±6.43% | 0.0047   | 10      |
-| coarsest arrived | 0.091×  | 0.0424    | ±3.67% | 0.0476   | 10      |
+| all arrived      | 1.00×   | 0.0037    | ±0.88% | 0.0037   | 10      |
+| coarsest arrived | 0.085×  | 0.0428    | ±0.73% | 0.0438   | 10      |

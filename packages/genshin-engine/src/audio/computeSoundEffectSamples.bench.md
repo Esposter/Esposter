@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 64285b9d6e
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -17,14 +17,14 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## computeSoundEffectSamples > 4 frames
 
-| task   | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ------ | ------- | --------- | ------- | -------- | ------- |
-| lit    | 1.00×   | 66.7317   | ±2.47%  | 71.5951  | 10      |
-| silent | 0.99×   | 67.6466   | ±14.84% | 102.4773 | 10      |
+| task   | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ------ | ------- | --------- | ------ | -------- | ------- |
+| silent | 1.00×   | 56.6970   | ±1.36% | 58.6875  | 10      |
+| lit    | 0.92×   | 61.4666   | ±1.49% | 62.8951  | 10      |
 
 ## computeSoundEffectSamples > 32 frames
 
-| task   | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ------ | ------- | --------- | ------- | -------- | ------- |
-| lit    | 1.00×   | 486.8728  | ±1.14%  | 503.0675 | 10      |
-| silent | 0.97×   | 503.7464  | ±12.98% | 720.8888 | 10      |
+| task   | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ------ | ------- | --------- | ------ | -------- | ------- |
+| silent | 1.00×   | 424.1309  | ±1.12% | 435.8780 | 10      |
+| lit    | 0.9×    | 473.5817  | ±3.25% | 508.4930 | 10      |

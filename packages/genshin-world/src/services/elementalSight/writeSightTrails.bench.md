@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 64285b9d6e
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -19,10 +19,10 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task  | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ----- | ------- | --------- | ------- | -------- | ------- |
-| write | 1.00×   | 0.0184    | ±84.37% | 0.0738   | 10      |
+| write | 1.00×   | 0.0139    | ±27.66% | 0.0247   | 10      |
 
 ## writeSightTrails > 32 trails
 
 | task  | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ----- | ------- | --------- | ------ | -------- | ------- |
-| write | 1.00×   | 0.0797    | ±6.64% | 0.0921   | 10      |
+| write | 1.00×   | 0.0967    | ±4.82% | 0.1109   | 10      |

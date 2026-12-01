@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 64285b9d6e
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -19,12 +19,12 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task            | vs base | mean (ms) | ±rme     | p99 (ms) | samples |
 | --------------- | ------- | --------- | -------- | -------- | ------- |
-| unchanged       | 1.00×   | 0.0092    | ±41.02%  | 0.0213   | 10      |
-| changed outside | 0.096×  | 0.0967    | ±115.65% | 0.4978   | 10      |
+| unchanged       | 1.00×   | 0.0153    | ±44.67%  | 0.0360   | 10      |
+| changed outside | 0.071×  | 0.2155    | ±162.03% | 1.4681   | 10      |
 
 ## checkTerrainDrawsChanged > eye 300 m up
 
 | task            | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------- | ------- | --------- | ------- | -------- | ------- |
-| unchanged       | 1.00×   | 0.0003    | ±12.84% | 0.0005   | 10      |
-| changed outside | 0.015×  | 0.0237    | ±2.81%  | 0.0253   | 10      |
+| unchanged       | 1.00×   | 0.0004    | ±8.15%  | 0.0005   | 10      |
+| changed outside | 0.0068× | 0.0582    | ±57.29% | 0.1751   | 10      |

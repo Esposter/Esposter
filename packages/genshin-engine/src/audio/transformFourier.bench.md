@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 64285b9d6e
+- Commit: 5cd6dcac4a
 - Node: v26.13.1
 - OS: darwin 27.0.0 (arm64)
 - CPU: Apple M1 × 8
@@ -19,12 +19,12 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task      | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | --------- | ------- | --------- | ------ | -------- | ------- |
-| every bin | 1.00×   | 1.8230    | ±0.45% | 1.8493   | 10      |
-| one bin   | 0.96×   | 1.9042    | ±3.48% | 2.0965   | 10      |
+| every bin | 1.00×   | 1.7220    | ±1.18% | 1.7652   | 10      |
+| one bin   | 0.94×   | 1.8383    | ±1.04% | 1.8767   | 10      |
 
 ## transformFourier > 2^16 samples
 
 | task      | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------- | ------- | --------- | ------- | -------- | ------- |
-| every bin | 1.00×   | 39.2267   | ±2.06%  | 41.8480  | 10      |
-| one bin   | 0.89×   | 43.8345   | ±12.18% | 62.6202  | 10      |
+| one bin   | 1.00×   | 42.3692   | ±1.76%  | 43.5401  | 10      |
+| every bin | 0.79×   | 53.4277   | ±22.47% | 86.0653  | 10      |
