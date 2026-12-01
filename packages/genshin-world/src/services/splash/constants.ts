@@ -83,9 +83,9 @@ export const PUBLISHER_LOGO_HEIGHT = 204;
 // Registers the ring on the recording's, less the letters' own, in the logo's units
 export const PUBLISHER_RING_OFFSET = { x: -1.97, y: -3.93 };
 // The publisher ring's colours in two dimensions, sampled from its field (the raster the Commons logo clips to the
-// Ring) by `genshin:parity polar HoYoverse_Ring.png 12 72`: twelve bands from the ring's inner edge to its outer,
-// Each cut into seventy-two cells clockwise from the top, so the fill shifts from outside to inside as well as round
-// The ring
+// Ring) by `genshin:parity polar {cache-root}/<ring>.png 12 72`, a raster kept outside the repository: twelve bands
+// From the ring's inner edge to its outer, each cut into seventy-two cells clockwise from the top, so the fill shifts
+// From outside to inside as well as round the ring
 export const PUBLISHER_RING_BANDS: RingBand[] = [
   {
     colors: [
