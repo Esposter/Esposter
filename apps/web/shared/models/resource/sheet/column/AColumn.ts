@@ -29,7 +29,7 @@ export const createAColumnSchema = <T extends z.ZodType<ColumnType>>(typeSchema:
     ...descriptionSchema.shape,
     isHidden: z.boolean(),
     name: aNamedItemEntitySchema.shape.name.refine((name) => name !== RESERVED_COLUMN_NAME, {
-      message: `A column cannot be named ${RESERVED_COLUMN_NAME}`,
+      error: `A column cannot be named ${RESERVED_COLUMN_NAME}`,
     }),
     size: z.int().nonnegative(),
     sourceName: z.string().max(MAX_RESOURCE_CONTENT_SIZE).readonly(),
