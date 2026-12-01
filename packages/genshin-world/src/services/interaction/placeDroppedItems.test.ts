@@ -1,4 +1,5 @@
 import { placeDroppedItems } from "#src/services/interaction/placeDroppedItems";
+import { ID_SEPARATOR } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(placeDroppedItems, () => {
@@ -15,8 +16,8 @@ describe(placeDroppedItems, () => {
         3,
       ),
     ).toStrictEqual([
-      { count: 32, id: "source|3", itemId: 202, position: { x: 1, z: 2 } },
-      { count: 1, id: "source|4", itemId: 112_005, position: { x: 1, z: 2 } },
+      { count: 32, id: `source${ID_SEPARATOR}3`, itemId: 202, position: { x: 1, z: 2 } },
+      { count: 1, id: `source${ID_SEPARATOR}4`, itemId: 112_005, position: { x: 1, z: 2 } },
     ]);
   });
 });

@@ -2,16 +2,13 @@ import type { InazumaBuildingGeometry } from "#src/models/inazuma/InazumaBuildin
 import type { InazumaBuildingOptions } from "#src/models/inazuma/InazumaBuildingOptions";
 import type { BufferGeometry } from "three";
 
+import { INAZUMA_POST_SIZE } from "#src/services/inazuma/constants";
 import { createInazumaRoofGeometry } from "#src/services/inazuma/createInazumaRoofGeometry";
+import { pushPost } from "#src/services/inazuma/pushPost";
 import { createBoxesGeometry, mergeGeometryParts } from "genshin-engine";
 
-const POST_SIZE = 0.3;
 const BEAM_SIZE = 0.2;
 const PANEL_THICKNESS = 0.08;
-// A post or a beam of the frame, centred on (x, z) and standing between two heights
-const pushPost = (boxes: number[][], x: number, z: number, minY: number, maxY: number): void => {
-  boxes.push([x - POST_SIZE / 2, minY, z - POST_SIZE / 2, x + POST_SIZE / 2, maxY, z + POST_SIZE / 2]);
-};
 // Inazuma's post-and-beam building: a raised timber floor on posts, then each storey's corner posts and top beams with
 // Plastered panels between them, and its roof on the walls. Every storey stands on the roof below and is inset by the
 // Setback, so a tower's storeys step up. Each material's parts are merged into one geometry, standing on the origin
@@ -37,11 +34,11 @@ export const createInazumaBuildingGeometry = ({
     // The first storey's posts run down through its floor to the ground
     const postBottom = storey === 0 ? 0 : storeyBase;
     timberBoxes.push([-halfWidth, storeyBase - BEAM_SIZE, -halfDepth, halfWidth, storeyBase, halfDepth]);
-    for (const x of [-halfWidth + POST_SIZE / 2, halfWidth - POST_SIZE / 2])
-      for (const z of [-halfDepth + POST_SIZE / 2, halfDepth - POST_SIZE / 2])
+    for (const x of [-halfWidth + INAZUMA_POST_SIZE / 2, halfWidth - INAZUMA_POST_SIZE / 2])
+      for (const z of [-halfDepth + INAZUMA_POST_SIZE / 2, halfDepth - INAZUMA_POST_SIZE / 2])
         pushPost(timberBoxes, x, z, postBottom, storeyTop);
     for (const sign of [-1, 1]) {
-      const beamZ = sign * (halfDepth - POST_SIZE / 2);
+      const beamZ = sign * (halfDepth - INAZUMA_POST_SIZE / 2);
       timberBoxes.push([
         -halfWidth,
         storeyTop - BEAM_SIZE,
@@ -51,14 +48,14 @@ export const createInazumaBuildingGeometry = ({
         beamZ + BEAM_SIZE / 2,
       ]);
       plasterBoxes.push([
-        -halfWidth + POST_SIZE,
+        -halfWidth + INAZUMA_POST_SIZE,
         storeyBase,
         beamZ - PANEL_THICKNESS / 2,
-        halfWidth - POST_SIZE,
+        halfWidth - INAZUMA_POST_SIZE,
         storeyTop - BEAM_SIZE,
         beamZ + PANEL_THICKNESS / 2,
       ]);
-      const beamX = sign * (halfWidth - POST_SIZE / 2);
+      const beamX = sign * (halfWidth - INAZUMA_POST_SIZE / 2);
       timberBoxes.push([
         beamX - BEAM_SIZE / 2,
         storeyTop - BEAM_SIZE,
@@ -70,10 +67,10 @@ export const createInazumaBuildingGeometry = ({
       plasterBoxes.push([
         beamX - PANEL_THICKNESS / 2,
         storeyBase,
-        -halfDepth + POST_SIZE,
+        -halfDepth + INAZUMA_POST_SIZE,
         beamX + PANEL_THICKNESS / 2,
         storeyTop - BEAM_SIZE,
-        halfDepth - POST_SIZE,
+        halfDepth - INAZUMA_POST_SIZE,
       ]);
     }
     roofGeometries.push(

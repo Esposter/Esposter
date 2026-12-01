@@ -14,15 +14,15 @@ export const computeInteractionPrompts = (
   position: Vector3Like,
   { selectedId, windowStart }: Pick<InteractionPrompts, "selectedId" | "windowStart">,
 ): InteractionPrompts => {
-  const reachedInteractables = interactables
-    .map((interactable) => ({
-      distanceSquared:
-        (interactable.position.x - position.x) ** 2 +
-        (interactable.position.y - position.y) ** 2 +
-        (interactable.position.z - position.z) ** 2,
-      interactable,
-    }))
-    .filter(({ distanceSquared }) => distanceSquared <= INTERACTION_REACH ** 2)
+  const reached: { distanceSquared: number; interactable: Interactable }[] = [];
+  for (const interactable of interactables) {
+    const distanceSquared =
+      (interactable.position.x - position.x) ** 2 +
+      (interactable.position.y - position.y) ** 2 +
+      (interactable.position.z - position.z) ** 2;
+    if (distanceSquared <= INTERACTION_REACH ** 2) reached.push({ distanceSquared, interactable });
+  }
+  const reachedInteractables = reached
     .toSorted(
       (firstReached, secondReached) =>
         firstReached.distanceSquared - secondReached.distanceSquared ||

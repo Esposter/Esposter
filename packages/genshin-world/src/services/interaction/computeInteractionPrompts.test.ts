@@ -1,16 +1,7 @@
-import type { Interactable } from "#src/models/interaction/Interactable";
-
 import { computeInteractionPrompts } from "#src/services/interaction/computeInteractionPrompts";
 import { INTERACTION_REACH, INTERACTION_WINDOW_SIZE } from "#src/services/interaction/constants";
-import { InteractionKind } from "genshin-interface";
+import { createInteractable } from "#src/services/interaction/createInteractable.test";
 import { describe, expect, test } from "vitest";
-
-const createInteractable = (id: string, x: number): Interactable => ({
-  id,
-  kind: InteractionKind.PickUp,
-  name: "",
-  position: { x, y: 0, z: 0 },
-});
 
 describe(computeInteractionPrompts, () => {
   const position = { x: 0, y: 0, z: 0 };

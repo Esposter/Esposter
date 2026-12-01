@@ -1,15 +1,6 @@
-import type { Interactable } from "#src/models/interaction/Interactable";
-
+import { createInteractable } from "#src/services/interaction/createInteractable.test";
 import { stepInteractionSelection } from "#src/services/interaction/stepInteractionSelection";
-import { InteractionKind } from "genshin-interface";
 import { describe, expect, test } from "vitest";
-
-const createInteractable = (id: string): Interactable => ({
-  id,
-  kind: InteractionKind.PickUp,
-  name: "",
-  position: { x: 0, y: 0, z: 0 },
-});
 
 describe(stepInteractionSelection, () => {
   const interactables = [createInteractable("a"), createInteractable("b")];
