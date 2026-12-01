@@ -13,7 +13,7 @@ description: Apply when a value can be empty or missing — an optional field, p
 ## Rules
 
 - **An app-owned string is `string` with `""` as its absence**, never `string | undefined` (`references/string-sentinel.md`).
-- **The sentinel is checked by truthiness**, never compared with `=== ""` — that one shape is the reason it was chosen — save where falsy values diverge: a union holding `0`, `false` or `null` beside `""`, or `""` handled apart from an omitted value, each with a directive naming the value that diverges (`references/string-sentinel.md`).
+- **The sentinel is checked by truthiness**, never compared with `=== ""` — that one shape is the reason it was chosen — save where falsy values diverge: a union holding `0`, `false` or `null` beside `""`, or `""` handled apart from an omitted value, each leaving the comparison in place with the diverging value clear from its type (`references/string-sentinel.md`).
 - **A sentinel travels unchanged** from ref to input to row to read: the input declares it required with the sentinel in its value space, and a read hands it on to another procedure only after dropping it (`references/sentinel-propagation.md`).
 - **An optional column carries the sentinel itself** — `.notNull().default("")`, or `.default(0)` where `0` means nothing (`references/sentinel-columns.md`).
 - **`undefined` only where absence differs from every real value**, an absent property is optional (`field?: T`, or `field?: T | undefined` where a value may hand it `undefined`, a `.vue` prop always), and `null` stays only inside an external boundary's own shape (`references/null-vs-undefined.md`).
