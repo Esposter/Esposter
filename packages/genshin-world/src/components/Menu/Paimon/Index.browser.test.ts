@@ -51,17 +51,27 @@ describe("menuPaimon", () => {
     await expect.element(page.getByRole("img", { name: travelerName })).toHaveAttribute("src", "a");
   });
 
-  test.each(["", " "])("a name of %j shows the default name", async (accountName) => {
+  test("a signed-out reader sees the default name", async () => {
     expect.hasAssertions();
 
-    await render(MenuPaimon, { props: { ...props, accountName } });
+    await render(MenuPaimon, { props });
 
     await expect
       .element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.PlayerDefaultName], { exact: true }))
       .toBeInTheDocument();
   });
 
-  test("the rank and World Level are drawn", async () => {
+  test("a blank account name shows the default name", async () => {
+    expect.hasAssertions();
+
+    await render(MenuPaimon, { props: { ...props, accountName: " " } });
+
+    await expect
+      .element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.PlayerDefaultName], { exact: true }))
+      .toBeInTheDocument();
+  });
+
+  test("a profile field appears once its system is built", async () => {
     expect.hasAssertions();
 
     await render(MenuPaimon, { props });

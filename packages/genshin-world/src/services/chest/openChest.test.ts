@@ -117,6 +117,23 @@ describe(openChest, () => {
     });
   });
 
+  test("an opened chest pours its drops out on open ground", () => {
+    expect.hasAssertions();
+
+    const opening = openChest(
+      commonChest,
+      NO_OPENED_CHESTS,
+      EMPTY_WALLET,
+      () => 0,
+      Currency.AnemoSigil,
+      false,
+      NO_ARTIFACT_DROP_TABLES,
+    );
+
+    expect(opening.drops).toStrictEqual(COMMON_DROPS);
+    expect(opening.bagDrops).toStrictEqual([]);
+  });
+
   test("an opened chest sends its drops to the bag where a drop would fall away", () => {
     expect.hasAssertions();
 
@@ -144,16 +161,37 @@ describe(openChest, () => {
     ).toStrictEqual({ adventureExp: 0, bagDrops: [], drops: [], openedChestIds: opened, wallet: EMPTY_WALLET });
   });
 
-  test.each([
-    ["a dug chest pays no reward until its tier is measured", ChestKind.Buried],
-    ["leaves a chest of a kind with no reward yet unopened", ChestKind.Sealed],
-  ])("%s", (_title, kind) => {
+  test("a dug chest pays no reward until its tier is measured", () => {
     expect.hasAssertions();
 
-    const chest = { ...commonChest, kind };
+    const dugChest = { ...commonChest, kind: ChestKind.Buried };
 
     expect(
-      openChest(chest, NO_OPENED_CHESTS, EMPTY_WALLET, () => 0, Currency.AnemoSigil, false, NO_ARTIFACT_DROP_TABLES),
+      openChest(dugChest, NO_OPENED_CHESTS, EMPTY_WALLET, () => 0, Currency.AnemoSigil, false, NO_ARTIFACT_DROP_TABLES),
+    ).toStrictEqual({
+      adventureExp: 0,
+      bagDrops: [],
+      drops: [],
+      openedChestIds: NO_OPENED_CHESTS,
+      wallet: EMPTY_WALLET,
+    });
+  });
+
+  test("leaves a chest of a kind with no reward yet unopened", () => {
+    expect.hasAssertions();
+
+    const sealedChest = { ...commonChest, kind: ChestKind.Sealed };
+
+    expect(
+      openChest(
+        sealedChest,
+        NO_OPENED_CHESTS,
+        EMPTY_WALLET,
+        () => 0,
+        Currency.AnemoSigil,
+        false,
+        NO_ARTIFACT_DROP_TABLES,
+      ),
     ).toStrictEqual({
       adventureExp: 0,
       bagDrops: [],
