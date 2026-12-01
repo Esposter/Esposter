@@ -22,6 +22,12 @@ describe("editorToolbar", () => {
   const itemWidth = 1;
   const barWidth = 3;
   const tools = ["a", "b", "c", "d"].map((value) => ({ meaning: UiIconMeaning.Pointer, title: value, value }));
+  const variants = [UiIconMeaning.Arrow, UiIconMeaning.Pen, UiIconMeaning.Hand].map((meaning, index) => ({
+    meaning,
+    title: `variant${index}`,
+    value: `variant${index}`,
+  }));
+  const shape = { meaning: UiIconMeaning.Arrow, title: "shape", value: "shape", variants };
   const mountToolbar = (groups: EditorToolbarGroup[], modelValue: string) => {
     const component = mount(EditorToolbar, {
       attachTo: document.body,
@@ -56,12 +62,6 @@ describe("editorToolbar", () => {
   test("variants of a tool share one slot", async () => {
     expect.hasAssertions();
 
-    const variants = [UiIconMeaning.Arrow, UiIconMeaning.Pen, UiIconMeaning.Hand].map((meaning, index) => ({
-      meaning,
-      title: `variant${index}`,
-      value: `variant${index}`,
-    }));
-    const shape = { meaning: UiIconMeaning.Arrow, title: "shape", value: "shape", variants };
     const component = mountToolbar([{ items: [shape], kind: EditorToolbarGroupKind.Tool, label: groupLabel }], "");
     await flushPromises();
     await component.get('[data-toolbar-item="shape"]').trigger("keydown", { key: "ArrowDown" });
@@ -78,12 +78,6 @@ describe("editorToolbar", () => {
   test("a variant in hand at mount is the one its slot keeps drawing once another tool is in hand", async () => {
     expect.hasAssertions();
 
-    const variants = [UiIconMeaning.Arrow, UiIconMeaning.Pen, UiIconMeaning.Hand].map((meaning, index) => ({
-      meaning,
-      title: `variant${index}`,
-      value: `variant${index}`,
-    }));
-    const shape = { meaning: UiIconMeaning.Arrow, title: "shape", value: "shape", variants };
     const component = mountToolbar(
       [
         { items: [shape], kind: EditorToolbarGroupKind.Tool, label: groupLabel },

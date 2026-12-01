@@ -19,13 +19,13 @@ const id = useId();
 const toolbar = useTemplateRef("toolbar");
 // The variant each slot last drew, by its group's label.
 // A variant in hand is the one its slot draws, whether a click or a key put it there.
-const usedVariantValues = shallowReactive(new Map<string, string>());
+const groupLabelVariantValueMap = shallowReactive(new Map<string, string>());
 const flatEntries = computed(() =>
   groups.flatMap(({ items, kind, label: groupLabel }) => items.map((item) => ({ item, kind, label: groupLabel }))),
 );
 const { foldedValues, isMeasuring } = useToolbarFolds(toolbar, flatEntries);
 const foldedEntries = computed(() => flatEntries.value.filter(({ item }) => foldedValues.value.has(item.value)));
-const visibleGroups = computed(() =>
+const displayGroups = computed(() =>
   groups
     .map((group) => ({ ...group, items: group.items.filter(({ value }) => !foldedValues.value.has(value)) }))
     .filter(({ items }) => items.length > 0),
@@ -34,7 +34,7 @@ const getDescriptionId = (value: string) => `${id}-${value}`;
 // The variant a slot draws: the one the tool in hand is, else the one last drawn in the slot, else the first
 const getShownVariant = (variants: EditorToolbarItem[], groupLabel: string) => {
   const inHandVariant = variants.find(({ value }) => value === modelValue.value);
-  const lastUsedVariant = variants.find(({ value }) => value === usedVariantValues.get(groupLabel));
+  const lastUsedVariant = variants.find(({ value }) => value === groupLabelVariantValueMap.get(groupLabel));
   return inHandVariant ?? lastUsedVariant ?? takeOne(variants);
 };
 const chooseVariant = (value: string) => {
@@ -59,7 +59,7 @@ const getSlot = ({ title, value, variants = [] }: EditorToolbarItem, groupLabel:
   };
 };
 const views = computed(() =>
-  visibleGroups.value.map(({ items, kind, label: groupLabel }) => {
+  displayGroups.value.map(({ items, kind, label: groupLabel }) => {
     const [family] = items;
 
     return {
@@ -122,7 +122,7 @@ const foldedMenuItems = computed<Item[]>(() =>
 watchImmediate(modelValue, (value) => {
   for (const { items, label: groupLabel } of groups) {
     const [family] = items;
-    if (family?.variants?.some((variant) => variant.value === value)) usedVariantValues.set(groupLabel, value);
+    if (family?.variants?.some((variant) => variant.value === value)) groupLabelVariantValueMap.set(groupLabel, value);
   }
 });
 </script>

@@ -52,17 +52,16 @@ describe("editorShell", () => {
   };
   // A panel is shown while the reader has selected something of its kind.
   // So a region with nothing selected is not drawn.
+  const createPanel = (id: string, panelRegionId: string) => ({
+    condition: { selectionKinds: [selectionKind] },
+    id,
+    regionId: panelRegionId,
+    selectionKindContentKeyMap: {},
+    wildcardContentKey: contentKey,
+  });
   const createLayout = (layoutRegion: Region): Layout => ({
     canvasId: "canvas",
-    panels: [
-      {
-        condition: { selectionKinds: [selectionKind] },
-        id: layoutRegion.id,
-        regionId: layoutRegion.id,
-        selectionKindContentKeyMap: {},
-        wildcardContentKey: contentKey,
-      },
-    ],
+    panels: [createPanel(layoutRegion.id, layoutRegion.id)],
     regions: [layoutRegion],
   });
   const layout = createLayout(region);
@@ -96,16 +95,7 @@ describe("editorShell", () => {
   // The column is listed first, so it is the shell's first aside, the one drawn before the bar
   const overlayBarLayout: Layout = {
     ...overlayLayout,
-    panels: [
-      ...overlayLayout.panels,
-      {
-        condition: { selectionKinds: [selectionKind] },
-        id: overlayBarRegion.id,
-        regionId: overlayBarRegion.id,
-        selectionKindContentKeyMap: {},
-        wildcardContentKey: contentKey,
-      },
-    ],
+    panels: [...overlayLayout.panels, createPanel(overlayBarRegion.id, overlayBarRegion.id)],
     regions: [...overlayLayout.regions, overlayBarRegion],
   };
   const registry: EditorRegistry = { [contentKey]: () => h("p") };
@@ -220,19 +210,7 @@ describe("editorShell", () => {
     expect.hasAssertions();
 
     const otherPanelId = "other";
-    const tabbedLayout: Layout = {
-      ...layout,
-      panels: [
-        ...layout.panels,
-        {
-          condition: { selectionKinds: [selectionKind] },
-          id: otherPanelId,
-          regionId,
-          selectionKindContentKeyMap: {},
-          wildcardContentKey: contentKey,
-        },
-      ],
-    };
+    const tabbedLayout: Layout = { ...layout, panels: [...layout.panels, createPanel(otherPanelId, regionId)] };
     const component = mountShell({ layout: tabbedLayout, panelNameMap: { [otherPanelId]: "b", [regionId]: "a" } });
 
     expect(component.findAll('[role="tab"]').map((tab) => tab.text())).toStrictEqual(["a", "b"]);

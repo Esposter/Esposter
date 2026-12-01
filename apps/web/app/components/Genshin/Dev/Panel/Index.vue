@@ -3,6 +3,7 @@ import type { DevReading } from "#src/models/genshin/dev/DevReading";
 import type { DevRegistry, DevResult, DevScenario } from "genshin-world";
 
 import { GENSHIN_DEV_SCENARIOS_TAB } from "#src/services/genshin/dev/constants";
+import { getDevSectionName } from "#src/services/genshin/dev/getDevSectionName";
 import { getDevTabName } from "#src/services/genshin/dev/getDevTabName";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { getOrCreate } from "@esposter/shared";
@@ -44,7 +45,7 @@ const sections = computed(() => {
     if (getDevTabName(reading.variable.group) === selectedTab.value)
       getOrCreate(groupMap, reading.variable.group, () => []).push(reading);
 
-  return Array.from(groupMap, ([group, items]) => ({ group, items, title: group.slice(selectedTab.value.length + 1) }));
+  return Array.from(groupMap, ([group, items]) => ({ group, items, title: getDevSectionName(group) }));
 });
 </script>
 

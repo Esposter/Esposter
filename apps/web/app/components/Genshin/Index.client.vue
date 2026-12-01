@@ -20,16 +20,6 @@ const isDoorOpened = ref(false);
 // Whether every character pack the opening downloads is held, which the world waits on.
 // It draws each model from them.
 const isPacksHeld = ref(false);
-// The save's flag is read through a getter, since the save is only returned once its awaits settle, so until then the
-// Stall warning reads it as not loaded
-let isSaveLoadedRef: Ref<boolean> | undefined;
-const { startPacksStallWarning } = useLoadingStallWarning(isDoorOpened, () => ({
-  isLoaded: isLoaded.value,
-  isOpeningShown: isOpeningShown.value,
-  isPacksHeld: isPacksHeld.value,
-  isReady: isReady.value,
-  isSaveLoaded: isSaveLoadedRef?.value ?? false,
-}));
 const gameText = await useGameText();
 // The origin the page reads its hosted game data from: the opening reads its title logo and its login screen from it
 const gameDataBaseUrl = useRuntimeConfig().public.hostedAssets.baseUrl;
@@ -47,7 +37,13 @@ const {
   serverClockOffsetMs,
   takeBack,
 } = await useGenshinSave();
-isSaveLoadedRef = isSaveLoaded;
+const { startPacksStallWarning } = useLoadingStallWarning(isDoorOpened, () => ({
+  isLoaded: isLoaded.value,
+  isOpeningShown: isOpeningShown.value,
+  isPacksHeld: isPacksHeld.value,
+  isReady: isReady.value,
+  isSaveLoaded: isSaveLoaded.value,
+}));
 // The elemental loading screen's bar is the world's own steps alone, a third each. The character packs' download is on
 // The launch loading bar, which the opening shows, so the bar here never counts its bytes
 const progress = computed(() => (Number(isSaveLoaded.value) + Number(isLoaded.value) + Number(isReady.value)) / 3);

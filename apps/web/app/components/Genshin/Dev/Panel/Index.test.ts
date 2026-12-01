@@ -31,7 +31,7 @@ describe("genshinDevPanel", () => {
     const registry = createDevRegistry();
     registry.register({
       commands: [],
-      scenarios: [{ lines: ["stat on"], name: "Stats overlay" }],
+      scenarios: [{ lines: ["a"], name: "Stats overlay" }],
       variables: [
         { get: () => false, group: GENSHIN_DEV_STATS_GROUP, kind: DevVariableKind.Boolean, name: "stat", set: noop },
       ],

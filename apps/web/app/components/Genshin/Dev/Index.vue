@@ -30,24 +30,19 @@ const isDevSurfaceShown = ref(false);
 const isDevConsoleOpen = ref(false);
 const isDevPanelOpen = ref(false);
 const isStatShown = ref(false);
+const setStatShown = (isShown: boolean) => {
+  isStatShown.value = isShown;
+};
 // The stats overlay's switch, which the console's `stat` command and the panel's Stats tab both set
 onScopeDispose(
   devRegistry.register({
-    commands: [
-      createStatCommand({
-        setStatShown: (isShown) => {
-          isStatShown.value = isShown;
-        },
-      }),
-    ],
+    commands: [createStatCommand({ setStatShown })],
     variables: [
       createBooleanVariable({
         get: () => isStatShown.value,
         group: GENSHIN_DEV_STATS_GROUP,
         name: "stat",
-        set: (isShown) => {
-          isStatShown.value = isShown;
-        },
+        set: setStatShown,
       }),
     ],
   }),
