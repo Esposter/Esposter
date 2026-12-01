@@ -18,7 +18,7 @@ import { exhaustiveGuard } from "@esposter/shared";
 // Lights its aura and starts its ticks; Shattered takes its gauge from the Freeze; and Crystallize starts its cooldown.
 // A target immune to Frozen gets no Freeze from it
 export const applyReactionAura = (state: ElementalState, reactionType: ReactionType, consumedGauge: number): void => {
-  const { auras, seconds } = state;
+  const { auraTypeAuraMap, seconds } = state;
   switch (reactionType) {
     case ReactionType.Aggravate:
     case ReactionType.Bloom:
@@ -38,7 +38,7 @@ export const applyReactionAura = (state: ElementalState, reactionType: ReactionT
     case ReactionType.Vaporize:
       return;
     case ReactionType.Burning:
-      auras.set(AuraType.Burning, { decayRate: 0, gauge: BURNING_AURA_GAUGE, isImmutable: false });
+      auraTypeAuraMap.set(AuraType.Burning, { decayRate: 0, gauge: BURNING_AURA_GAUGE, isImmutable: false });
       state.burningSeconds = seconds;
       return;
     case ReactionType.Crystallize:
@@ -47,15 +47,15 @@ export const applyReactionAura = (state: ElementalState, reactionType: ReactionT
     case ReactionType.Frozen: {
       if (state.isFrozenImmune) return;
       const gauge = FREEZE_GAUGE_PER_CONSUMED_GAUGE * consumedGauge;
-      const freeze = auras.get(AuraType.Freeze);
+      const freeze = auraTypeAuraMap.get(AuraType.Freeze);
       if (freeze) freeze.gauge = Math.max(freeze.gauge, gauge);
-      else auras.set(AuraType.Freeze, { decayRate: FREEZE_DECAY_RATE, gauge, isImmutable: false });
+      else auraTypeAuraMap.set(AuraType.Freeze, { decayRate: FREEZE_DECAY_RATE, gauge, isImmutable: false });
       return;
     }
     case ReactionType.Quicken: {
-      const quicken = auras.get(AuraType.Quicken);
+      const quicken = auraTypeAuraMap.get(AuraType.Quicken);
       if (!quicken || consumedGauge > quicken.gauge)
-        auras.set(AuraType.Quicken, {
+        auraTypeAuraMap.set(AuraType.Quicken, {
           decayRate: consumedGauge / (QUICKEN_SECONDS_PER_GAUGE * consumedGauge + QUICKEN_BASE_SECONDS),
           gauge: consumedGauge,
           isImmutable: false,
@@ -63,7 +63,7 @@ export const applyReactionAura = (state: ElementalState, reactionType: ReactionT
       return;
     }
     case ReactionType.Shattered:
-      consumeAuras(auras, [AuraType.Freeze], SHATTER_FREEZE_GAUGE);
+      consumeAuras(auraTypeAuraMap, [AuraType.Freeze], SHATTER_FREEZE_GAUGE);
       return;
     default:
       exhaustiveGuard(reactionType);

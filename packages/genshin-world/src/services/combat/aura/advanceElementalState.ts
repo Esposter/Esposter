@@ -21,30 +21,32 @@ import { tickElectroCharged } from "#src/services/combat/aura/tickElectroCharged
 // Burning ticks each quarter second, its Pyro applied to the target itself under Burning's internal cooldown. Electro
 // And Hydro lying together as Lunar-Charged tick nothing here, and are Lunar-Charged no longer once either is gone
 export const advanceElementalState = (state: ElementalState, deltaSeconds: number, reactions: Reaction[]): void => {
-  const { auras } = state;
+  const { auraTypeAuraMap } = state;
   const endSeconds = state.seconds + deltaSeconds;
   while (state.seconds < endSeconds) {
-    const wasElectroCharged = checkIsElectroCharged(auras) && !state.isLunarCharged;
+    const wasElectroCharged = checkIsElectroCharged(auraTypeAuraMap) && !state.isLunarCharged;
     const electroChargedTickSeconds = wasElectroCharged
       ? state.electroChargedSeconds + ELECTRO_CHARGED_TICK_SECONDS
       : Infinity;
-    const burningTickSeconds = auras.has(AuraType.Burning) ? state.burningSeconds + BURNING_TICK_SECONDS : Infinity;
+    const burningTickSeconds = auraTypeAuraMap.has(AuraType.Burning)
+      ? state.burningSeconds + BURNING_TICK_SECONDS
+      : Infinity;
     const seconds = Math.min(endSeconds, electroChargedTickSeconds, burningTickSeconds);
-    decayAuras(auras, seconds - state.seconds);
+    decayAuras(auraTypeAuraMap, seconds - state.seconds);
     state.seconds = seconds;
-    if (!checkIsElectroCharged(auras)) state.isLunarCharged = false;
-    const isElectroCharged = checkIsElectroCharged(auras) && !state.isLunarCharged;
+    if (!checkIsElectroCharged(auraTypeAuraMap)) state.isLunarCharged = false;
+    const isElectroCharged = checkIsElectroCharged(auraTypeAuraMap) && !state.isLunarCharged;
     if (isElectroCharged && seconds === electroChargedTickSeconds) {
       state.electroChargedSeconds = seconds;
-      reactions.push(tickElectroCharged(auras));
+      reactions.push(tickElectroCharged(auraTypeAuraMap));
     } else if (
       wasElectroCharged &&
       !isElectroCharged &&
       seconds - state.electroChargedSeconds >= ELECTRO_CHARGED_FINAL_TICK_SECONDS
     )
-      reactions.push(tickElectroCharged(auras));
+      reactions.push(tickElectroCharged(auraTypeAuraMap));
 
-    if (!auras.has(AuraType.Burning) || seconds !== burningTickSeconds) continue;
+    if (!auraTypeAuraMap.has(AuraType.Burning) || seconds !== burningTickSeconds) continue;
     state.burningSeconds = seconds;
     const pyroGauge = applyBurningInternalCooldown(state);
     reactions.push(

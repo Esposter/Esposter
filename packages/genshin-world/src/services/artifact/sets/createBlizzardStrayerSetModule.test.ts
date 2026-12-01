@@ -22,7 +22,7 @@ const KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_
 const createEnemyUnder = (auraTypes: AuraType[]) => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
   for (const auraType of auraTypes)
-    enemy.elementalState.auras.set(auraType, { decayRate: 0, gauge: 1, isImmutable: false });
+    enemy.elementalState.auraTypeAuraMap.set(auraType, { decayRate: 0, gauge: 1, isImmutable: false });
   return enemy;
 };
 

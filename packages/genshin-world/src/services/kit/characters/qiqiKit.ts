@@ -126,10 +126,10 @@ export const createQiqiKitBehaviour = ({
       },
     },
     chargedAttack: { hits: kit.chargedAttack.hits.map(() => regenerationOnHit) },
-    getStrikeDamageBonus: ({ attackTag, combatant }, { elementalState: { auras } }) =>
+    getStrikeDamageBonus: ({ attackTag, combatant }, { elementalState: { auraTypeAuraMap } }) =>
       combatant.constellationCount >= FROZEN_TO_THE_BONE_CONSTELLATION &&
       checkIsNormalOrChargedAttack(attackTag) &&
-      (auras.has(AuraType.Cryo) || auras.has(AuraType.Freeze))
+      (auraTypeAuraMap.has(AuraType.Cryo) || auraTypeAuraMap.has(AuraType.Freeze))
         ? FROZEN_TO_THE_BONE_DAMAGE_BONUS
         : 0,
     normalAttacks: kit.normalAttacks.map(({ hits }) => ({ hits: hits.map(() => regenerationOnHit) })),

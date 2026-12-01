@@ -7,6 +7,6 @@ import { ASCENSION_4 } from "#src/services/kit/constants";
 
 // The DMG Bonus Ascension 4 adds to a strike of Emilie's that lands on an enemy Burning, read from her total ATK
 export const getAscension4DamageBonus = (combatant: Combatant, enemy: Enemy): number =>
-  combatant.ascension >= ASCENSION_4 && enemy.elementalState.auras.has(AuraType.Burning)
+  combatant.ascension >= ASCENSION_4 && enemy.elementalState.auraTypeAuraMap.has(AuraType.Burning)
     ? Math.min((combatant.attributes.attack / 1000) * ASCENSION_4_ATTACK_SHARE, ASCENSION_4_DAMAGE_BONUS_CAP)
     : 0;

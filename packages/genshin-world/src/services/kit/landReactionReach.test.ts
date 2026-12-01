@@ -150,7 +150,7 @@ describe(landReactionReach, () => {
     const origin = createSturdyEnemy(0);
     const near = createSturdyEnemy(1);
     const frozen = createSturdyEnemy(2);
-    frozen.elementalState.auras.set(AuraType.Freeze, { decayRate: 0, gauge: 1, isImmutable: false });
+    frozen.elementalState.auraTypeAuraMap.set(AuraType.Freeze, { decayRate: 0, gauge: 1, isImmutable: false });
     const overloaded: TransformativeReaction = {
       element: Element.Pyro,
       reactionType: TransformativeReactionType.Overloaded,
@@ -159,7 +159,7 @@ describe(landReactionReach, () => {
     const enemyStrikeResultMap = landReactionReach(context, origin, [origin, near, frozen], overloaded, combatant);
 
     expect([near.state, near.poise]).toStrictEqual([EnemyState.Stagger, 0]);
-    expect(frozen.elementalState.auras.has(AuraType.Freeze)).toBe(false);
+    expect(frozen.elementalState.auraTypeAuraMap.has(AuraType.Freeze)).toBe(false);
     expect(enemyStrikeResultMap.get(frozen)?.reactions).toStrictEqual([{ reactionType: ReactionType.Shattered }]);
   });
 
@@ -175,11 +175,11 @@ describe(landReactionReach, () => {
     };
 
     landReactionReach(context, origin, [origin, near], burningTick, combatant);
-    const pyroGauge = near.elementalState.auras.get(AuraType.Pyro)?.gauge;
+    const pyroGauge = near.elementalState.auraTypeAuraMap.get(AuraType.Pyro)?.gauge;
     landReactionReach(context, origin, [origin, near], burningTick, combatant);
 
     expect(pyroGauge).toBeCloseTo(BURNING_PYRO_GAUGE * AURA_TAX);
-    expect(near.elementalState.auras.get(AuraType.Pyro)?.gauge).toBe(pyroGauge);
+    expect(near.elementalState.auraTypeAuraMap.get(AuraType.Pyro)?.gauge).toBe(pyroGauge);
     expect(near.maxHealth - near.health).toBeCloseTo(
       2 * getReactionDamage(TransformativeReactionType.Burning, Element.Pyro),
     );
@@ -223,7 +223,7 @@ describe(landReactionReach, () => {
 
     landReactionReach(context, origin, [origin, near], swirl, combatant);
 
-    expect(near.elementalState.auras.get(auraType)?.gauge).toBeCloseTo(0.8 * SPREAD_GAUGE);
+    expect(near.elementalState.auraTypeAuraMap.get(auraType)?.gauge).toBeCloseTo(0.8 * SPREAD_GAUGE);
     expect(near.maxHealth - near.health).toBeCloseTo(
       isDealt ? getReactionDamage(TransformativeReactionType.Swirl, element) : 0,
     );
@@ -255,7 +255,7 @@ describe(landReactionReach, () => {
     expect(wet.maxHealth - wet.health).toBeCloseTo(
       getReactionDamage(TransformativeReactionType.ElectroCharged, Element.Electro),
     );
-    expect([...wet.elementalState.auras.keys()]).toStrictEqual([AuraType.Hydro]);
+    expect([...wet.elementalState.auraTypeAuraMap.keys()]).toStrictEqual([AuraType.Hydro]);
   });
 
   test("amplifies a Pyro Swirl's damage by the Vaporize its Pyro triggers, and returns an Overloaded it triggers to reach on", () => {

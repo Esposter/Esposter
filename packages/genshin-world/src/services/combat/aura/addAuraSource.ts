@@ -13,7 +13,7 @@ export const addAuraSource = (
   appliedGauge: number,
   gaugeBefore: number,
 ): void => {
-  const gauge = state.auras.get(auraType)?.gauge ?? 0;
+  const gauge = state.auraTypeAuraMap.get(auraType)?.gauge ?? 0;
   const deficitMap = (gaugeBefore > 0 && state.auraSourceDeficitMap.get(auraType)) || new Map<number, number>();
   const share = Math.max(gaugeBefore - (deficitMap.get(sourceId) ?? gaugeBefore), appliedGauge);
   const rise = Math.max(0, gauge - gaugeBefore);

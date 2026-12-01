@@ -29,7 +29,7 @@ describe(stepElementalNodeBuffs, () => {
     pulseElementalNode(enemy, Element.Pyro);
     pulseElementalNode(enemy, Element.Pyro);
 
-    expect(enemy.elementalState.auras.get(AuraType.Pyro)?.gauge ?? 0).toBe(0);
+    expect(enemy.elementalState.auraTypeAuraMap.get(AuraType.Pyro)?.gauge ?? 0).toBe(0);
 
     pulseElementalNode(enemy, Element.Pyro);
 

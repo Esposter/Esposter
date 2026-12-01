@@ -4,7 +4,7 @@ import { createInternalCooldown } from "#src/services/combat/internalCooldown/cr
 
 // A target with no element on it, its clock at zero, and immune to Frozen only where its kind is
 export const createElementalState = (isFrozenImmune = false): ElementalState => ({
-  auras: new Map(),
+  auraTypeAuraMap: new Map(),
   auraSourceDeficitMap: new Map(),
   burningInternalCooldown: createInternalCooldown(),
   burningSeconds: 0,

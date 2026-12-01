@@ -28,11 +28,11 @@ describe(advanceElementalState, () => {
     applyElement(state, Element.Pyro, 2, { auraDecayRateScale: 1 });
     run(state, 11.9);
 
-    expect(state.auras.has(AuraType.Pyro)).toBe(true);
+    expect(state.auraTypeAuraMap.has(AuraType.Pyro)).toBe(true);
 
     run(state, 0.2);
 
-    expect(state.auras.has(AuraType.Pyro)).toBe(false);
+    expect(state.auraTypeAuraMap.has(AuraType.Pyro)).toBe(false);
   });
 
   test("thaws a 1.6U Freeze after 2√12 - 4 seconds, its decay quickening as it holds", () => {
@@ -41,11 +41,11 @@ describe(advanceElementalState, () => {
     const state = createState([[AuraType.Freeze, { decayRate: FREEZE_DECAY_RATE, gauge: 1.6, isImmutable: false }]]);
     advanceElementalState(state, 2.92, []);
 
-    expect(state.auras.has(AuraType.Freeze)).toBe(true);
+    expect(state.auraTypeAuraMap.has(AuraType.Freeze)).toBe(true);
 
     advanceElementalState(state, 0.01, []);
 
-    expect(state.auras.has(AuraType.Freeze)).toBe(false);
+    expect(state.auraTypeAuraMap.has(AuraType.Freeze)).toBe(false);
   });
 
   test.each([
@@ -103,8 +103,8 @@ describe(advanceElementalState, () => {
     expect(reactions).toStrictEqual(
       [1, 0, 0].map((spreadGauge) => ({ element: Element.Pyro, reactionType: ReactionType.Burning, spreadGauge })),
     );
-    expect(state.auras.has(AuraType.Burning)).toBe(false);
-    expect(state.auras.has(AuraType.Dendro)).toBe(false);
+    expect(state.auraTypeAuraMap.has(AuraType.Burning)).toBe(false);
+    expect(state.auraTypeAuraMap.has(AuraType.Dendro)).toBe(false);
   });
 
   test("never decays an immutable Hydro, nor drains it by the Electro-Charged it holds up", () => {
@@ -118,7 +118,7 @@ describe(advanceElementalState, () => {
     expect(reactions).toStrictEqual(
       Array.from({ length: 5 }, () => ({ element: Element.Electro, reactionType: ReactionType.ElectroCharged })),
     );
-    expect(state.auras).toStrictEqual(new Map([[AuraType.Hydro, hydro]]));
+    expect(state.auraTypeAuraMap).toStrictEqual(new Map([[AuraType.Hydro, hydro]]));
   });
 
   test("ticks no Electro-Charged while its Electro and Hydro lie together as Lunar-Charged", () => {

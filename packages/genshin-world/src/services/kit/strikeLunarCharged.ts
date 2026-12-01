@@ -22,5 +22,5 @@ export const strikeLunarCharged = (enemy: Enemy, context: KitContext): void => {
     !strikeLunarReaction(enemy, LunarReactionType.LunarCharged, contributorIds, enemy.electroChargedCombatant, context)
   )
     return;
-  consumeAuras(elementalState.auras, [AuraType.Electro, AuraType.Hydro], LUNAR_CHARGED_HIT_GAUGE);
+  consumeAuras(elementalState.auraTypeAuraMap, [AuraType.Electro, AuraType.Hydro], LUNAR_CHARGED_HIT_GAUGE);
 };

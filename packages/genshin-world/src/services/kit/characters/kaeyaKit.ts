@@ -89,7 +89,8 @@ export const createKaeyaKitBehaviour = ({ kit, readHits, readSeconds }: KitRecor
     getStrikeCriticalRateBonus: ({ attackTag, combatant }, enemy) =>
       combatant.constellationCount >= CONSTELLATION_1 &&
       (attackTag === AttackTag.NormalAttack || attackTag === AttackTag.ChargedAttack) &&
-      (enemy.elementalState.auras.has(AuraType.Cryo) || enemy.elementalState.auras.has(AuraType.Freeze))
+      (enemy.elementalState.auraTypeAuraMap.has(AuraType.Cryo) ||
+        enemy.elementalState.auraTypeAuraMap.has(AuraType.Freeze))
         ? CONSTELLATION_1_CRITICAL_RATE_BONUS
         : 0,
     // Constellation 2: each enemy defeated during Glacial Waltz extends it

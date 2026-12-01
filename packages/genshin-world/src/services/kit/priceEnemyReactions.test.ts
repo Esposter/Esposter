@@ -62,14 +62,14 @@ describe(priceEnemyReactions, () => {
 
     const creator = createCombatant();
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    enemy.elementalState.auras.set(AuraType.Freeze, { decayRate: 0, gauge: 10, isImmutable: false });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Freeze, { decayRate: 0, gauge: 10, isImmutable: false });
     const context = createKitTestContext(creator, { enemyTables });
     const electroCharged = { element: Element.Electro, reactionType: TransformativeReactionType.ElectroCharged };
 
     const { poiseDamage } = priceEnemyReactions(kind, enemy, [electroCharged], creator, undefined, context);
 
     expect(poiseDamage).toBe(130);
-    expect(enemy.elementalState.auras.get(AuraType.Freeze)?.gauge).toBe(10);
+    expect(enemy.elementalState.auraTypeAuraMap.get(AuraType.Freeze)?.gauge).toBe(10);
   });
 
   test("a Swirl's party reaction bonus is read with the element the Swirl absorbed", () => {

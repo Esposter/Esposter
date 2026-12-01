@@ -9,7 +9,8 @@ import { describe } from "vitest";
 // An enemy under the aura given, or under none
 export const createEnemyUnder = (enemyTables: EnemyTables, auraType?: AuraType): Enemy => {
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  if (auraType !== undefined) enemy.elementalState.auras.set(auraType, { decayRate: 0, gauge: 1, isImmutable: false });
+  if (auraType !== undefined)
+    enemy.elementalState.auraTypeAuraMap.set(auraType, { decayRate: 0, gauge: 1, isImmutable: false });
   return enemy;
 };
 

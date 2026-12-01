@@ -24,7 +24,7 @@ export const strikeLunarChargedCloud = (stepSeconds: number, position: GroundPoi
       if (
         !checkIsEnemyStrikable(enemy) ||
         !elementalState.isLunarCharged ||
-        !checkIsElectroCharged(elementalState.auras) ||
+        !checkIsElectroCharged(elementalState.auraTypeAuraMap) ||
         elementalState.seconds - elementalState.lunarChargedSeconds < LUNAR_CHARGED_INTERNAL_COOLDOWN_SECONDS ||
         computeGroundDistance(enemy.position, position) > LUNAR_CHARGED_CLOUD_RADIUS + ENEMY_CAPSULE_RADIUS
       )

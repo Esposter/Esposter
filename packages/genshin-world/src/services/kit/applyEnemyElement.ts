@@ -22,7 +22,7 @@ export const applyEnemyElement = (
   lunarReactionTypes: readonly LunarReactionType[] = [],
   stellarReactionTypes: readonly StellarReactionType[] = [],
 ): Reaction[] => {
-  const { auras } = enemy.elementalState;
+  const { auraTypeAuraMap } = enemy.elementalState;
   const reactions = applyElement(enemy.elementalState, element, gauge, {
     auraDecayRateScale: 1,
     lunarReactionTypes,
@@ -30,9 +30,9 @@ export const applyEnemyElement = (
     stellarReactionTypes,
   });
   if (gauge <= 0) return reactions;
-  if ((element === Element.Electro || element === Element.Hydro) && checkIsElectroCharged(auras))
+  if ((element === Element.Electro || element === Element.Hydro) && checkIsElectroCharged(auraTypeAuraMap))
     enemy.electroChargedCombatant = combatant;
-  else if ((element === Element.Pyro || element === Element.Dendro) && auras.has(AuraType.Burning))
+  else if ((element === Element.Pyro || element === Element.Dendro) && auraTypeAuraMap.has(AuraType.Burning))
     enemy.burningCombatant = combatant;
   return reactions;
 };

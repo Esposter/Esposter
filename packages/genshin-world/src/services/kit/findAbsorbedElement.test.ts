@@ -9,7 +9,8 @@ import { describe, expect, test } from "vitest";
 // An enemy holding each of the auras, at a gauge of 1
 const createAuraHolder = (...auraTypes: AuraType[]): Pick<Enemy, "elementalState"> => {
   const elementalState = createElementalState();
-  for (const auraType of auraTypes) elementalState.auras.set(auraType, { decayRate: 0, gauge: 1, isImmutable: false });
+  for (const auraType of auraTypes)
+    elementalState.auraTypeAuraMap.set(auraType, { decayRate: 0, gauge: 1, isImmutable: false });
   return { elementalState };
 };
 

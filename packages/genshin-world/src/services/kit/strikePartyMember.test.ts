@@ -118,7 +118,9 @@ describe(strikePartyMember, () => {
 
     strikePartyMember(enemyTables, party, enemy, combatant, { effects: [] }, characterIdCombatantMap);
 
-    expect([...getPartyMember(party, CHARACTER_ID).elementalState.auras.keys()]).toStrictEqual([AuraType.Cryo]);
+    expect([...getPartyMember(party, CHARACTER_ID).elementalState.auraTypeAuraMap.keys()]).toStrictEqual([
+      AuraType.Cryo,
+    ]);
   });
 
   test("an elemental shield absorbs an enemy's strike of its own element 250% as effectively", () => {

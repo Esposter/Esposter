@@ -8,9 +8,9 @@ import { ELECTRO_CHARGED_TICK_GAUGE } from "#src/services/combat/aura/constants"
 
 // A tick of Electro-Charged, its gauge taken in place from the Electro and the Hydro, each that has more than it to
 // Give and is not immutable
-export const tickElectroCharged = (auras: Map<AuraType, Aura>): Reaction => {
+export const tickElectroCharged = (auraTypeAuraMap: Map<AuraType, Aura>): Reaction => {
   for (const auraType of [AuraType.Electro, AuraType.Hydro]) {
-    const aura = auras.get(auraType);
+    const aura = auraTypeAuraMap.get(auraType);
     if (aura && !aura.isImmutable && aura.gauge > ELECTRO_CHARGED_TICK_GAUGE) aura.gauge -= ELECTRO_CHARGED_TICK_GAUGE;
   }
 

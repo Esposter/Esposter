@@ -529,7 +529,7 @@ describe(stepActiveKit, () => {
 
     const context = createStrikeContext([createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT)]);
     const enemy = takeOne([...context.enemyMap.values()]);
-    enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const hit = { ...takeOne(TRAVELER_KIT.elementalSkill.hits, 0), element: Element.Electro };
     stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, { ...createControls(), landedHits: [hit] });
 
@@ -549,7 +549,7 @@ describe(stepActiveKit, () => {
     const combatant = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
     const context = createStrikeContext([combatant]);
     const enemy = takeOne([...context.enemyMap.values()]);
-    enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const hit = { ...takeOne(TRAVELER_KIT.elementalSkill.hits, 0), element: Element.Electro };
     const strikeOre = vi.fn<ActiveKitControls["strikeOre"]>();
     stepActiveKit(createKitState(), IDLE_KIT_INPUT, 0.1, context, {

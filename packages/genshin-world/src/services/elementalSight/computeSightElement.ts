@@ -7,7 +7,7 @@ import { AuraElementMap } from "#src/services/combat/aura/AuraElementMap";
 export const computeSightElement = (elementalState: ElementalState, innateElement?: Element): Element | undefined => {
   let strongestElement: Element | undefined;
   let strongestGauge = 0;
-  for (const [auraType, { gauge }] of elementalState.auras) {
+  for (const [auraType, { gauge }] of elementalState.auraTypeAuraMap) {
     const element = AuraElementMap[auraType];
     if (element !== undefined && gauge > strongestGauge) {
       strongestElement = element;

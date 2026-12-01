@@ -19,7 +19,7 @@ describe(applyPartyMemberElement, () => {
       applyPartyMemberElement(party, TRAVELER_CHARACTER_ID, Element.Cryo, GAUGE, elementalResonances);
       const { elementalState } = getPartyMember(party, TRAVELER_CHARACTER_ID);
       let seconds = 0;
-      while (elementalState.auras.has(AuraType.Cryo)) {
+      while (elementalState.auraTypeAuraMap.has(AuraType.Cryo)) {
         advanceElementalState(elementalState, STEP_SECONDS, []);
         seconds += STEP_SECONDS;
       }

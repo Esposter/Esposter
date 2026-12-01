@@ -14,6 +14,6 @@ export const createBlizzardStrayerSetModule = (bonus: ArtifactSetBonus): Passive
   return {
     getStrikeCriticalRateBonus: (_strike, enemy) =>
       (checkIsEnemyAffectedByElement(enemy, Element.Cryo) ? cryoCriticalRateBonus : 0) +
-      (enemy.elementalState.auras.has(AuraType.Freeze) ? frozenCriticalRateBonus : 0),
+      (enemy.elementalState.auraTypeAuraMap.has(AuraType.Freeze) ? frozenCriticalRateBonus : 0),
   };
 };

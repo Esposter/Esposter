@@ -27,7 +27,7 @@ describe(strikeElementalMonument, () => {
     expect.hasAssertions();
 
     const monument = createMonument(false);
-    monument.elementalState.auras.set(AuraType.Pyro, { decayRate: 1, gauge: 2, isImmutable: false });
+    monument.elementalState.auraTypeAuraMap.set(AuraType.Pyro, { decayRate: 1, gauge: 2, isImmutable: false });
     strikeElementalMonument(monument, Element.Anemo, 1);
 
     expect(monument.isLit).toBe(true);

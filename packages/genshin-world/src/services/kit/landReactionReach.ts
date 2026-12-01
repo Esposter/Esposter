@@ -64,7 +64,8 @@ export const landReactionReach = (
         enemy !== origin &&
         checkIsEnemyStrikable(enemy) &&
         distance <= radius + ENEMY_CAPSULE_RADIUS &&
-        (reactionType !== TransformativeReactionType.ElectroCharged || enemy.elementalState.auras.has(AuraType.Hydro)),
+        (reactionType !== TransformativeReactionType.ElectroCharged ||
+          enemy.elementalState.auraTypeAuraMap.has(AuraType.Hydro)),
     )
     .toSorted((firstReachedEnemy, secondReachedEnemy) => firstReachedEnemy.distance - secondReachedEnemy.distance)
     .slice(0, reactionType === TransformativeReactionType.ElectroCharged ? 1 : undefined);

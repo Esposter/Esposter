@@ -103,7 +103,7 @@ describe(createKazuhaKitBehaviour, () => {
     // The first tick has landed, so only the four still to come take the absorbed element's tick
     whirlwind.elapsedSeconds = takeOne(whirlwind.hits).hitmarkSeconds;
     const absorb = (element: Element) => {
-      enemy.elementalState.auras.clear();
+      enemy.elementalState.auraTypeAuraMap.clear();
       applyElement(enemy.elementalState, element, 1, { auraDecayRateScale: 1 });
       absorbField.onTick(context, 0);
     };

@@ -76,7 +76,7 @@ export const strikeEnemy = (
   // Shattering Ice's CRIT Rate reads the enemy as the hit finds it, before its Freeze shatters or its element lands
   const isShatteringIceTarget =
     combatant.elementalResonances.includes(Element.Cryo) &&
-    (elementalState.auras.has(AuraType.Freeze) || elementalState.auras.has(AuraType.Cryo));
+    (elementalState.auraTypeAuraMap.has(AuraType.Freeze) || elementalState.auraTypeAuraMap.has(AuraType.Cryo));
   const reactions: Reaction[] = checkIsBluntHit(combatant, kitHit) ? applyBluntHit(elementalState, poiseDamage) : [];
   const element = getKitHitElement(kitHit, combatant);
   let appliedElement: Element | undefined;

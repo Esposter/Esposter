@@ -56,10 +56,11 @@ export const applyElement = (
     stellarReactionTypes = [],
   }: ElementApplication,
 ): Reaction[] => {
-  const { auras, seconds } = state;
+  const { auraTypeAuraMap, seconds } = state;
   const steps = ElementReactionStepsMap[element];
-  const wasElectroCharged = checkIsElectroCharged(auras);
-  const isHydroHidden = auras.has(AuraType.Freeze) && (element === Element.Electro || element === Element.Pyro);
+  const wasElectroCharged = checkIsElectroCharged(auraTypeAuraMap);
+  const isHydroHidden =
+    auraTypeAuraMap.has(AuraType.Freeze) && (element === Element.Electro || element === Element.Pyro);
   const reactions: Reaction[] = [];
   let remainingGauge = gauge;
   for (const { auraTypes, coefficient, ...stepReaction } of steps) {
@@ -72,13 +73,13 @@ export const applyElement = (
     };
     // A Geo attack shatters a Freeze even at no gauge, as its internal cooldown leaves it
     if (remainingGauge <= 0 && reaction.reactionType !== ReactionType.Shattered) break;
-    const auraGauge = Math.max(...auraTypes.map((auraType) => auras.get(auraType)?.gauge ?? 0));
+    const auraGauge = Math.max(...auraTypes.map((auraType) => auraTypeAuraMap.get(auraType)?.gauge ?? 0));
     if (
       auraGauge === 0 ||
       (isHydroHidden && auraTypes.includes(AuraType.Hydro)) ||
       (reaction.reactionType === ReactionType.Crystallize &&
         seconds - state.crystallizeSeconds < CRYSTALLIZE_COOLDOWN_SECONDS) ||
-      (reaction.reactionType === ReactionType.Burning && auras.has(AuraType.Burning))
+      (reaction.reactionType === ReactionType.Burning && auraTypeAuraMap.has(AuraType.Burning))
     )
       continue;
     const triggerGauge = coefficient * remainingGauge;
@@ -97,7 +98,7 @@ export const applyElement = (
       reactions.push({ ...reaction, sourceIds: getAuraSourceIds(state, AuraType.Hydro) });
     else if (!isRecorded) reactions.push(reaction);
 
-    consumeAuras(auras, auraTypes, consumedGauge);
+    consumeAuras(auraTypeAuraMap, auraTypes, consumedGauge);
     applyReactionAura(state, reaction.reactionType, consumedGauge);
     if (coefficient > 0) remainingGauge = triggerGauge <= auraGauge ? 0 : remainingGauge - auraGauge / coefficient;
   }
@@ -107,13 +108,14 @@ export const applyElement = (
     remainingGauge > 0 &&
     !isHydroHidden &&
     steps.every(
-      ({ auraTypes, coefficient }) => coefficient === 0 || !auraTypes.some((stepAuraType) => auras.has(stepAuraType)),
+      ({ auraTypes, coefficient }) =>
+        coefficient === 0 || !auraTypes.some((stepAuraType) => auraTypeAuraMap.has(stepAuraType)),
     );
   if (auraType && isAuraLeft) {
-    const gaugeBefore = auras.get(auraType)?.gauge ?? 0;
+    const gaugeBefore = auraTypeAuraMap.get(auraType)?.gauge ?? 0;
     const taxedGauge = AURA_TAX * remainingGauge;
     applyAura(
-      auras,
+      auraTypeAuraMap,
       auraType,
       selfAuraSeconds === undefined
         ? {
@@ -134,20 +136,20 @@ export const applyElement = (
       );
   }
 
-  extinguishBurning(auras);
-  const isElectroCharged = checkIsElectroCharged(auras);
+  extinguishBurning(auraTypeAuraMap);
+  const isElectroCharged = checkIsElectroCharged(auraTypeAuraMap);
   if (
     isElectroCharged &&
     remainingGauge > 0 &&
     (element === Element.Electro || element === Element.Hydro) &&
-    !auras.has(AuraType.Freeze) &&
+    !auraTypeAuraMap.has(AuraType.Freeze) &&
     lunarReactionTypes.includes(LunarReactionType.LunarCharged)
   ) {
     state.isLunarCharged = true;
     reactions.push({ element: Element.Electro, reactionType: ReactionType.LunarCharged });
   } else if (!wasElectroCharged && isElectroCharged && !state.isLunarCharged) {
     state.electroChargedSeconds = seconds;
-    reactions.push(tickElectroCharged(auras));
+    reactions.push(tickElectroCharged(auraTypeAuraMap));
   }
 
   if (!isElectroCharged) state.isLunarCharged = false;

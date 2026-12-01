@@ -28,8 +28,8 @@ const getAscension4DamageBonus = (
   }: { damageBonus: number; damageBonusCap: number; damageBonusPerOtherPyro: number },
 ): number => {
   if (combatant.ascension < ASCENSION_4) return 0;
-  const { auras } = enemy.elementalState;
-  if (!auras.has(AuraType.Pyro) && !auras.has(AuraType.Burning)) return 0;
+  const { auraTypeAuraMap } = enemy.elementalState;
+  if (!auraTypeAuraMap.has(AuraType.Pyro) && !auraTypeAuraMap.has(AuraType.Burning)) return 0;
   const otherPyroCount = Math.max(countDeployedElements(combatant.deployedElements, [Element.Pyro]) - 1, 0);
   return Math.min(damageBonus + otherPyroCount * damageBonusPerOtherPyro, damageBonusCap);
 };

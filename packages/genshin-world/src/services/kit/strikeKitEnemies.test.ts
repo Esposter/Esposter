@@ -150,7 +150,7 @@ describe(strikeKitEnemies, () => {
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    enemy.elementalState.auras.set(AuraType.Dendro, { decayRate: 0, gauge: 1, isImmutable: false });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Dendro, { decayRate: 0, gauge: 1, isImmutable: false });
     strikeWithHit({ ...KIT_HIT, element: Element.Pyro, gauge: 1 }, enemy, combatant, AttackTag.ElementalBurst);
 
     expect(readKitEvents(onKitEvent, KitEventKind.ReactionTriggered)).toStrictEqual([
@@ -170,7 +170,7 @@ describe(strikeKitEnemies, () => {
     const onKitEvent = vi.fn<NonNullable<Kit["onKitEvent"]>>();
     const combatant = createCombatant(onKitEvent);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    enemy.elementalState.auras.set(AuraType.Dendro, { decayRate: 0, gauge: 1, isImmutable: false });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Dendro, { decayRate: 0, gauge: 1, isImmutable: false });
     const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]), enemyTables });
     const strikes: KitStrike[] = [
       {
@@ -343,7 +343,7 @@ describe(strikeKitEnemies, () => {
       },
     };
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    enemy.elementalState.auras.set(AuraType.Cryo, { decayRate: 0, gauge: 1, isImmutable: false });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Cryo, { decayRate: 0, gauge: 1, isImmutable: false });
     enemy.health = 1;
     const context = createKitTestContext(combatant, { enemyMap: new Map([[enemy.id, enemy]]), enemyTables });
     const hit = takeOne(TRAVELER_KIT.elementalSkill.hits, 0);

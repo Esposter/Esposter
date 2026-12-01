@@ -160,7 +160,7 @@ export const createChongyunKitBehaviour = ({
           constellationCount < FROZEN_SKIES_CONSTELLATION ||
           event.striker.characterId !== characterId ||
           activeCombatant.characterId !== characterId ||
-          !event.enemy.elementalState.auras.has(AuraType.Cryo) ||
+          !event.enemy.elementalState.auraTypeAuraMap.has(AuraType.Cryo) ||
           !startKitCooldown(kitEffectState, characterId, FROZEN_SKIES_COOLDOWN_STATUS_ID, FROZEN_SKIES_COOLDOWN_SECONDS)
         )
           return;

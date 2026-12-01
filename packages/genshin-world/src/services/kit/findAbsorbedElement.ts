@@ -12,7 +12,7 @@ const ABSORBED_ELEMENT_PRIORITY: readonly Element[] = [Element.Pyro, Element.Hyd
 // Whichever enemy holds it, as gcsim walks its priority ahead of its enemies, or none when none holds one
 export const findAbsorbedElement = (reachedEnemies: readonly Pick<Enemy, "elementalState">[]): Element | undefined =>
   ABSORBED_ELEMENT_PRIORITY.find((element) =>
-    reachedEnemies.some(({ elementalState: { auras } }) =>
-      [...auras.keys()].some((auraType) => AuraElementMap[auraType] === element),
+    reachedEnemies.some(({ elementalState: { auraTypeAuraMap } }) =>
+      [...auraTypeAuraMap.keys()].some((auraType) => AuraElementMap[auraType] === element),
     ),
   );

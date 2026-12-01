@@ -101,8 +101,8 @@ describe(strikeElementalTicks, () => {
 
     expect(burning.maxHealth - burning.health).toBeCloseTo(burningDamage);
     expect(near.maxHealth - near.health).toBeCloseTo(burningDamage);
-    expect(near.elementalState.auras.has(AuraType.Pyro)).toBe(true);
-    expect([far.health, far.elementalState.auras.size]).toStrictEqual([STURDY_HEALTH, 0]);
+    expect(near.elementalState.auraTypeAuraMap.has(AuraType.Pyro)).toBe(true);
+    expect([far.health, far.elementalState.auraTypeAuraMap.size]).toStrictEqual([STURDY_HEALTH, 0]);
   });
 
   test("sends the team's kits a defeat for a Burning tick that takes its enemy's health to nothing", () => {

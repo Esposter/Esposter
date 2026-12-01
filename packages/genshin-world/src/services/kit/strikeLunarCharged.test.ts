@@ -87,8 +87,8 @@ describe(strikeLunarCharged, () => {
         takeOne(LUNAR_CONTRIBUTION_WEIGHTS, 1) * getContribution(0)) *
         getResistanceMultiplier(kind.elementResistances[Element.Electro]),
     );
-    expect(enemy.elementalState.auras.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.4);
-    expect(enemy.elementalState.auras.get(AuraType.Electro)?.gauge).toBeCloseTo(0.4);
+    expect(enemy.elementalState.auraTypeAuraMap.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.4);
+    expect(enemy.elementalState.auraTypeAuraMap.get(AuraType.Electro)?.gauge).toBeCloseTo(0.4);
   });
 
   test("strikes nothing where no member's Electro or Hydro stands in the enemy's auras", () => {
@@ -101,7 +101,7 @@ describe(strikeLunarCharged, () => {
     strikeLunarCharged(enemy, createContext(enemy));
 
     expect(enemy.health).toBe(STURDY_HEALTH);
-    expect(enemy.elementalState.auras.get(AuraType.Electro)?.gauge).toBeCloseTo(0.8);
+    expect(enemy.elementalState.auraTypeAuraMap.get(AuraType.Electro)?.gauge).toBeCloseTo(0.8);
   });
 
   test("sends the team's kits a defeat for a Lunar-Charged hit that takes its enemy's health to nothing", () => {

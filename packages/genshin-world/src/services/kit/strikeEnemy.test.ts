@@ -453,8 +453,8 @@ describe(strikeEnemy, () => {
     const combatant = createCombatant(Element.Pyro);
     strikeEnemyWith(enemy, kitHit, combatant);
 
-    expect(enemy.elementalState.auras.has(AuraType.Hydro)).toBe(true);
-    expect(enemy.elementalState.auras.has(AuraType.Pyro)).toBe(false);
+    expect(enemy.elementalState.auraTypeAuraMap.has(AuraType.Hydro)).toBe(true);
+    expect(enemy.elementalState.auraTypeAuraMap.has(AuraType.Pyro)).toBe(false);
   });
 
   test("applies an element on the first hit of its internal cooldown, keyed by attacker and tag", () => {
@@ -464,7 +464,7 @@ describe(strikeEnemy, () => {
     const combatant = createCombatant(Element.Pyro);
     strikeEnemyWith(enemy, elementlessSkillHit(), combatant);
 
-    expect(enemy.elementalState.auras.has(AuraType.Pyro)).toBe(true);
+    expect(enemy.elementalState.auraTypeAuraMap.has(AuraType.Pyro)).toBe(true);
     expect(
       enemy.internalCooldownMap.get(`${CHARACTER_ID}${ID_SEPARATOR}${InternalCooldownTag.ElementalSkill}`),
     ).toStrictEqual({ hitIndex: 0, startSeconds: 0 });
@@ -493,7 +493,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const enemy = createSturdyEnemy(enemyTables);
-    enemy.elementalState.auras.set(AuraType.Freeze, { decayRate: 0, gauge: 1, isImmutable: false });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Freeze, { decayRate: 0, gauge: 1, isImmutable: false });
     const kitHit = takeOne(TRAVELER_KIT.lowPlunge.hits, 0);
     const damage = getDamage({
       attackerLevel: LEVEL,
@@ -507,7 +507,7 @@ describe(strikeEnemy, () => {
     const combatant = { ...createCombatant(), weaponType: WeaponType.Sword };
     strikeEnemyWith(enemy, kitHit, combatant);
 
-    expect(enemy.elementalState.auras.has(AuraType.Freeze)).toBe(false);
+    expect(enemy.elementalState.auraTypeAuraMap.has(AuraType.Freeze)).toBe(false);
     expect(enemy.health).toBeCloseTo(enemy.maxHealth - damage - shatterDamage);
   });
 
@@ -957,7 +957,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const enemy = createSturdyEnemy(enemyTables);
-    enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const unreactedEnemy = createSturdyEnemy(enemyTables);
     const kitHit = { ...elementlessSkillHit(), poiseDamage: 0 };
     const enemyCombatant = createCombatant(Element.Electro);
@@ -972,8 +972,8 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const enemy = createSturdyEnemy(enemyTables);
-    enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
-    enemy.elementalState.auras.set(AuraType.Freeze, { decayRate: 0, gauge: 1, isImmutable: false });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Freeze, { decayRate: 0, gauge: 1, isImmutable: false });
     const kitHit = { ...elementlessSkillHit(), poiseDamage: 0 };
     const hitDamage = getDamage({
       attackerLevel: LEVEL,
@@ -993,7 +993,7 @@ describe(strikeEnemy, () => {
     const combatant = createCombatant(Element.Electro);
     strikeEnemyWith(enemy, kitHit, combatant);
 
-    expect(enemy.elementalState.auras.has(AuraType.Freeze)).toBe(false);
+    expect(enemy.elementalState.auraTypeAuraMap.has(AuraType.Freeze)).toBe(false);
     expect(enemy.maxHealth - enemy.health).toBeCloseTo(hitDamage + overloadedDamage + shatterDamage);
   });
 
@@ -1001,7 +1001,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const enemy = createSturdyEnemy(enemyTables);
-    enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const combatant = createCombatant(Element.Electro);
     const skillHit = elementlessSkillHit();
     const burstHit = takeOne(TRAVELER_KIT.elementalBurst.hits, 0);
@@ -1033,7 +1033,7 @@ describe(strikeEnemy, () => {
     expect.hasAssertions();
 
     const enemy = createSturdyEnemy(enemyTables);
-    enemy.elementalState.auras.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Pyro, { decayRate: 0, gauge: 4, isImmutable: true });
     const combatant = createCombatant(Element.Anemo);
     const firstContext = createKitTestContext(combatant, { enemyTables, random: NEVER_CRITICAL });
     const first = strikeEnemy(enemy, elementlessSkillHit(), combatant, firstContext);

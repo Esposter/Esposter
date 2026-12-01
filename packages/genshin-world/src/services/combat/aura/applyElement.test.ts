@@ -26,7 +26,7 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Pyro, 2, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([]);
-    expect(state.auras).toStrictEqual(new Map([[AuraType.Pyro, createDecayingAura()]]));
+    expect(state.auraTypeAuraMap).toStrictEqual(new Map([[AuraType.Pyro, createDecayingAura()]]));
   });
 
   test("scales the decay rate of the aura it leaves by its auraDecayRateScale", () => {
@@ -35,7 +35,7 @@ describe(applyElement, () => {
     const state = createElementalState();
     applyElement(state, Element.Pyro, 2, { auraDecayRateScale: 2 });
 
-    expect(state.auras).toStrictEqual(
+    expect(state.auraTypeAuraMap).toStrictEqual(
       new Map([[AuraType.Pyro, { decayRate: (2 * 1.6) / 12, gauge: 1.6, isImmutable: false }]]),
     );
   });
@@ -46,7 +46,7 @@ describe(applyElement, () => {
     const state = createElementalState();
     applyElement(state, Element.Cryo, 1, { auraDecayRateScale: 1 });
     applyElement(state, Element.Cryo, 2, { auraDecayRateScale: 1 });
-    const cryo = state.auras.get(AuraType.Cryo);
+    const cryo = state.auraTypeAuraMap.get(AuraType.Cryo);
 
     expect(cryo).toStrictEqual({ decayRate: 0.8 / 9.5, gauge: 1.6, isImmutable: false });
     expect((cryo?.gauge ?? 0) / (cryo?.decayRate ?? 1)).toBeCloseTo(19);
@@ -59,7 +59,7 @@ describe(applyElement, () => {
     applyElement(state, Element.Pyro, 1, { auraDecayRateScale: 1 });
     applyElement(state, Element.Pyro, 2, { auraDecayRateScale: 1 });
 
-    expect(state.auras).toStrictEqual(new Map([[AuraType.Pyro, createDecayingAura()]]));
+    expect(state.auraTypeAuraMap).toStrictEqual(new Map([[AuraType.Pyro, createDecayingAura()]]));
   });
 
   test("leaves 0.6U of a 1.6U Electro after 1U of Cryo superconducts it, at the Electro's rate", () => {
@@ -69,7 +69,7 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Cryo, 1, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ element: Element.Cryo, reactionType: ReactionType.Superconduct }]);
-    expect(state.auras).toStrictEqual(
+    expect(state.auraTypeAuraMap).toStrictEqual(
       new Map([[AuraType.Electro, { decayRate: 1.6 / 12, gauge: expect.closeTo(0.6), isImmutable: false }]]),
     );
   });
@@ -87,9 +87,9 @@ describe(applyElement, () => {
     expect(cryoMelts.flat().map(({ reactionType }) => reactionType)).toStrictEqual(
       Array.from({ length: 4 }, () => ReactionType.Melt),
     );
-    expect(pyroState.auras).toStrictEqual(new Map());
+    expect(pyroState.auraTypeAuraMap).toStrictEqual(new Map());
     expect(pyroMelt).toStrictEqual([{ element: Element.Pyro, reactionType: ReactionType.Melt }]);
-    expect(cryoState.auras).toStrictEqual(new Map());
+    expect(cryoState.auraTypeAuraMap).toStrictEqual(new Map());
   });
 
   test.each([
@@ -108,7 +108,7 @@ describe(applyElement, () => {
       const reactions = applyElement(state, Element.Hydro, gauge, { auraDecayRateScale: 1 });
 
       expect(reactions).toStrictEqual([{ element: Element.Hydro, reactionType: ReactionType.Vaporize }, ...bloom]);
-      expect(state.auras).toStrictEqual(
+      expect(state.auraTypeAuraMap).toStrictEqual(
         new Map([[AuraType.Dendro, { decayRate: 0, gauge: 1 - 0.5 * bloom.length, isImmutable: false }]]),
       );
     },
@@ -124,7 +124,7 @@ describe(applyElement, () => {
     expect(reactions).toStrictEqual([
       { element: Element.Hydro, reactionType: ReactionType.Swirl, spreadGauge: expect.closeTo(2.2) },
     ]);
-    expect(state.auras.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.3);
+    expect(state.auraTypeAuraMap.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.3);
   });
 
   test("crystallizes 0.5U of a 0.8U Electro with 1U of Geo, and not again within the second", () => {
@@ -137,7 +137,7 @@ describe(applyElement, () => {
 
     expect(reactions).toStrictEqual([{ element: Element.Electro, reactionType: ReactionType.Crystallize }]);
     expect(repeatedReactions).toStrictEqual([]);
-    expect(state.auras.get(AuraType.Electro)?.gauge).toBeCloseTo(0.3);
+    expect(state.auraTypeAuraMap.get(AuraType.Electro)?.gauge).toBeCloseTo(0.3);
   });
 
   test("crystallizes the Electro of an Electro-Charged target and not the Hydro beside it", () => {
@@ -151,7 +151,7 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Geo, 2, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ element: Element.Electro, reactionType: ReactionType.Crystallize }]);
-    expect(state.auras).toStrictEqual(new Map([[AuraType.Hydro, hydro]]));
+    expect(state.auraTypeAuraMap).toStrictEqual(new Map([[AuraType.Hydro, hydro]]));
   });
 
   test("blooms Hydro with Dendro as Lunar-Bloom where the party turns Bloom Lunar, consuming as Bloom does", () => {
@@ -166,7 +166,7 @@ describe(applyElement, () => {
     });
 
     expect(reactions).toStrictEqual([{ element: Element.Dendro, reactionType: ReactionType.LunarBloom }]);
-    expect(lunarBloomState.auras).toStrictEqual(bloomState.auras);
+    expect(lunarBloomState.auraTypeAuraMap).toStrictEqual(bloomState.auraTypeAuraMap);
   });
 
   test("crystallizes Hydro with Geo as Lunar-Crystallize where the party turns it Lunar, under no cooldown, keeping its sources", () => {
@@ -187,7 +187,7 @@ describe(applyElement, () => {
         sourceIds: [1],
       })),
     );
-    expect(state.auras.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.6);
+    expect(state.auraTypeAuraMap.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.6);
   });
 
   test("a Cryo Swirl starts Stellar Swirl while the party enables it", () => {
@@ -225,7 +225,7 @@ describe(applyElement, () => {
     });
 
     expect(reactions).toStrictEqual([{ element: Element.Cryo, reactionType: ReactionType.StellarConduct }]);
-    expect(stellarConductState.auras).toStrictEqual(superconductState.auras);
+    expect(stellarConductState.auraTypeAuraMap).toStrictEqual(superconductState.auraTypeAuraMap);
   });
 
   test("no Stellar-Conduct occurs without the enabler", () => {
@@ -245,12 +245,12 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Cryo, 2, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ reactionType: ReactionType.Frozen }]);
-    expect(state.auras.get(AuraType.Freeze)).toStrictEqual({
+    expect(state.auraTypeAuraMap.get(AuraType.Freeze)).toStrictEqual({
       decayRate: FREEZE_DECAY_RATE,
       gauge: 1.6,
       isImmutable: false,
     });
-    expect(state.auras.has(AuraType.Hydro)).toBe(false);
+    expect(state.auraTypeAuraMap.has(AuraType.Hydro)).toBe(false);
   });
 
   test("frozen does not freeze a boss", () => {
@@ -260,8 +260,8 @@ describe(applyElement, () => {
     applyElement(state, Element.Hydro, 1, { auraDecayRateScale: 1 });
     applyElement(state, Element.Cryo, 2, { auraDecayRateScale: 1 });
 
-    expect(state.auras.has(AuraType.Freeze)).toBe(false);
-    expect(state.auras.has(AuraType.Hydro)).toBe(false);
+    expect(state.auraTypeAuraMap.has(AuraType.Freeze)).toBe(false);
+    expect(state.auraTypeAuraMap.has(AuraType.Hydro)).toBe(false);
   });
 
   test("melts only the Freeze over a Hydro with Pyro, the Hydro hidden and the Pyro left as no aura", () => {
@@ -275,7 +275,7 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Pyro, 2, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ element: Element.Pyro, reactionType: ReactionType.Melt }]);
-    expect(state.auras).toStrictEqual(new Map([[AuraType.Hydro, hydro]]));
+    expect(state.auraTypeAuraMap).toStrictEqual(new Map([[AuraType.Hydro, hydro]]));
   });
 
   test("shatters a Freeze with a Geo hit its internal cooldown leaves at no gauge", () => {
@@ -285,7 +285,7 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Geo, 0, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ reactionType: ReactionType.Shattered }]);
-    expect(state.auras).toStrictEqual(new Map());
+    expect(state.auraTypeAuraMap).toStrictEqual(new Map());
   });
 
   test("quickens Dendro with Electro, leaving the gauge it consumed as Quicken for 5 seconds a unit plus 6", () => {
@@ -296,7 +296,11 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Electro, 1, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ reactionType: ReactionType.Quicken }]);
-    expect(state.auras.get(AuraType.Quicken)).toStrictEqual({ decayRate: 0.8 / 10, gauge: 0.8, isImmutable: false });
+    expect(state.auraTypeAuraMap.get(AuraType.Quicken)).toStrictEqual({
+      decayRate: 0.8 / 10,
+      gauge: 0.8,
+      isImmutable: false,
+    });
   });
 
   test("aggravates a Quicken with Electro without consuming either, the Electro left beside it", () => {
@@ -307,7 +311,7 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Electro, 1, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ element: Element.Electro, reactionType: ReactionType.Aggravate }]);
-    expect(state.auras).toStrictEqual(
+    expect(state.auraTypeAuraMap).toStrictEqual(
       new Map([
         [AuraType.Electro, { decayRate: 0.8 / 9.5, gauge: 0.8, isImmutable: false }],
         [AuraType.Quicken, quicken],
@@ -323,8 +327,8 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Electro, 1, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ element: Element.Electro, reactionType: ReactionType.ElectroCharged }]);
-    expect(state.auras.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.4);
-    expect(state.auras.get(AuraType.Electro)?.gauge).toBeCloseTo(0.4);
+    expect(state.auraTypeAuraMap.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.4);
+    expect(state.auraTypeAuraMap.get(AuraType.Electro)?.gauge).toBeCloseTo(0.4);
   });
 
   test("charges Hydro with Electro as Lunar-Charged where the party turns it Lunar, ticking nothing, and on each again", () => {
@@ -342,8 +346,8 @@ describe(applyElement, () => {
       Array.from({ length: 2 }, () => ({ element: Element.Electro, reactionType: ReactionType.LunarCharged })),
     );
     expect(state.isLunarCharged).toBe(true);
-    expect(state.auras.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.8);
-    expect(state.auras.get(AuraType.Electro)?.gauge).toBeCloseTo(0.8);
+    expect(state.auraTypeAuraMap.get(AuraType.Hydro)?.gauge).toBeCloseTo(0.8);
+    expect(state.auraTypeAuraMap.get(AuraType.Electro)?.gauge).toBeCloseTo(0.8);
   });
 
   test("lights Dendro with Pyro beside it, and only refreshes a Burning already lit", () => {
@@ -356,7 +360,7 @@ describe(applyElement, () => {
 
     expect(reactions).toStrictEqual([{ element: Element.Pyro, reactionType: ReactionType.Burning }]);
     expect(refreshReactions).toStrictEqual([]);
-    expect([...state.auras.keys()]).toStrictEqual([AuraType.Dendro, AuraType.Burning, AuraType.Pyro]);
+    expect([...state.auraTypeAuraMap.keys()]).toStrictEqual([AuraType.Dendro, AuraType.Burning, AuraType.Pyro]);
   });
 
   test.each([
@@ -378,7 +382,7 @@ describe(applyElement, () => {
       ]);
 
       expect(applyElement(state, Element.Electro, 4, { auraDecayRateScale: 1 })).toStrictEqual(reactions);
-      expect(state.auras).toStrictEqual(new Map([aura, [AuraType.Cryo, cryo]]));
+      expect(state.auraTypeAuraMap).toStrictEqual(new Map([aura, [AuraType.Cryo, cryo]]));
     },
   );
 
@@ -390,8 +394,8 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Electro, 1, { auraDecayRateScale: 1 });
 
     expect(reactions).toStrictEqual([{ element: Element.Electro, reactionType: ReactionType.ElectroCharged }]);
-    expect(state.auras.get(AuraType.Hydro)).toStrictEqual(hydro);
-    expect(state.auras.get(AuraType.Electro)?.gauge).toBeCloseTo(0.4);
+    expect(state.auraTypeAuraMap.get(AuraType.Hydro)).toStrictEqual(hydro);
+    expect(state.auraTypeAuraMap.get(AuraType.Electro)?.gauge).toBeCloseTo(0.4);
   });
 
   test("leaves an immutable aura as it is under an attack of its own element", () => {
@@ -401,7 +405,7 @@ describe(applyElement, () => {
     const state = createState([[AuraType.Hydro, hydro]]);
     applyElement(state, Element.Hydro, 2, { auraDecayRateScale: 1 });
 
-    expect(state.auras).toStrictEqual(new Map([[AuraType.Hydro, hydro]]));
+    expect(state.auraTypeAuraMap).toStrictEqual(new Map([[AuraType.Hydro, hydro]]));
   });
 
   test.each([
@@ -413,7 +417,9 @@ describe(applyElement, () => {
     const state = createElementalState();
     applyElement(state, Element.Dendro, 4, { auraDecayRateScale: 1, selfAuraSeconds });
 
-    expect(state.auras).toStrictEqual(new Map([[AuraType.Dendro, { decayRate, gauge: 4, isImmutable: false }]]));
+    expect(state.auraTypeAuraMap).toStrictEqual(
+      new Map([[AuraType.Dendro, { decayRate, gauge: 4, isImmutable: false }]]),
+    );
   });
 
   test("keeps what is left of a self aura after it vaporizes, untaxed and at its source's rate", () => {
@@ -423,7 +429,7 @@ describe(applyElement, () => {
     const reactions = applyElement(state, Element.Hydro, 2, { auraDecayRateScale: 1, selfAuraSeconds: 8 });
 
     expect(reactions).toStrictEqual([{ element: Element.Hydro, reactionType: ReactionType.Vaporize }]);
-    expect(state.auras).toStrictEqual(
+    expect(state.auraTypeAuraMap).toStrictEqual(
       new Map([[AuraType.Hydro, { decayRate: 0.25, gauge: expect.closeTo(1.6), isImmutable: false }]]),
     );
   });

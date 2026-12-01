@@ -8,10 +8,10 @@ import { describe, expect, test } from "vitest";
 
 describe(computeSightElement, () => {
   const AURA_DECAY_RATE = 0;
-  const createStateWithAuras = (auras: [AuraType, number][]): ElementalState => {
+  const createStateWithAuras = (auraEntries: [AuraType, number][]): ElementalState => {
     const elementalState = createElementalState();
-    for (const [auraType, gauge] of auras)
-      elementalState.auras.set(auraType, { decayRate: AURA_DECAY_RATE, gauge, isImmutable: false });
+    for (const [auraType, gauge] of auraEntries)
+      elementalState.auraTypeAuraMap.set(auraType, { decayRate: AURA_DECAY_RATE, gauge, isImmutable: false });
     return elementalState;
   };
 

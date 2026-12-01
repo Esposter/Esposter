@@ -6,9 +6,9 @@ import { createElementalState } from "#src/services/combat/aura/createElementalS
 import { describe } from "vitest";
 
 // An elemental state holding the auras given, and nothing else of its own
-export const createState = (auras: [AuraType, Aura][]): ElementalState => ({
+export const createState = (auraEntries: [AuraType, Aura][]): ElementalState => ({
   ...createElementalState(),
-  auras: new Map(auras),
+  auraTypeAuraMap: new Map(auraEntries),
 });
 
 describe.todo("createState");

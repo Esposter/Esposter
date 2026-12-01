@@ -31,7 +31,7 @@ export const pulseElementalNode = (enemy: Enemy, element: Element): Reaction[] =
   const gauge = checkIsElementalNodeBuffed(enemy, element)
     ? Math.min(
         ELEMENTAL_NODE_MAX_GAUGE,
-        (enemy.elementalState.auras.get(auraType)?.gauge ?? 0) + ELEMENTAL_NODE_BUFFED_PULSE_GAUGE,
+        (enemy.elementalState.auraTypeAuraMap.get(auraType)?.gauge ?? 0) + ELEMENTAL_NODE_BUFFED_PULSE_GAUGE,
       )
     : ELEMENTAL_NODE_PULSE_GAUGE;
   addEnemyStatus(enemy, createElementalNodeStatus(element));

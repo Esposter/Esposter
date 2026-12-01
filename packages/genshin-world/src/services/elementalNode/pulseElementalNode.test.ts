@@ -20,7 +20,7 @@ describe(pulseElementalNode, () => {
 
     pulseElementalNode(enemy, Element.Pyro);
 
-    expect(enemy.elementalState.auras.get(AuraType.Pyro)).toStrictEqual({
+    expect(enemy.elementalState.auraTypeAuraMap.get(AuraType.Pyro)).toStrictEqual({
       decayRate: 0,
       gauge: ELEMENTAL_NODE_PULSE_GAUGE,
       isImmutable: false,
@@ -35,13 +35,13 @@ describe(pulseElementalNode, () => {
 
     pulseElementalNode(enemy, Element.Pyro);
     applyElement(enemy.elementalState, Element.Cryo, 1, { auraDecayRateScale: 1 });
-    const gaugeBefore = enemy.elementalState.auras.get(AuraType.Pyro)?.gauge ?? 0;
+    const gaugeBefore = enemy.elementalState.auraTypeAuraMap.get(AuraType.Pyro)?.gauge ?? 0;
 
     expect(gaugeBefore).toBeLessThan(ELEMENTAL_NODE_MAX_GAUGE);
 
     pulseElementalNode(enemy, Element.Pyro);
 
-    expect(enemy.elementalState.auras.get(AuraType.Pyro)?.gauge).toBeCloseTo(
+    expect(enemy.elementalState.auraTypeAuraMap.get(AuraType.Pyro)?.gauge).toBeCloseTo(
       Math.min(ELEMENTAL_NODE_MAX_GAUGE, gaugeBefore + ELEMENTAL_NODE_BUFFED_PULSE_GAUGE),
     );
   });
@@ -75,7 +75,7 @@ describe(pulseElementalNode, () => {
     pulseElementalNode(enemy, Element.Pyro);
 
     expect(enemy.elementalNodePulsesLeft).toBe(1);
-    expect(enemy.elementalState.auras.get(AuraType.Pyro)).toBeUndefined();
+    expect(enemy.elementalState.auraTypeAuraMap.get(AuraType.Pyro)).toBeUndefined();
     expect(enemy.statuses).toStrictEqual([]);
   });
 });

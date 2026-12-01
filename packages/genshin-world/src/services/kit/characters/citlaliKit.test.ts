@@ -256,17 +256,17 @@ describe(createCitlaliKitBehaviour, () => {
     const context = createOpalFireContext([enemy]);
     stepFrames(context, 59);
 
-    expect(enemy.elementalState.auras.has(AuraType.Cryo)).toBe(true);
+    expect(enemy.elementalState.auraTypeAuraMap.has(AuraType.Cryo)).toBe(true);
 
-    enemy.elementalState.auras.delete(AuraType.Cryo);
+    enemy.elementalState.auraTypeAuraMap.delete(AuraType.Cryo);
     const afterFirstStorm = enemy.health;
     stepFrames(context, 59);
 
     expect(enemy.health).toBeLessThan(afterFirstStorm);
-    expect(enemy.elementalState.auras.has(AuraType.Cryo)).toBe(false);
+    expect(enemy.elementalState.auraTypeAuraMap.has(AuraType.Cryo)).toBe(false);
 
     stepFrames(context, 59);
 
-    expect(enemy.elementalState.auras.has(AuraType.Cryo)).toBe(true);
+    expect(enemy.elementalState.auraTypeAuraMap.has(AuraType.Cryo)).toBe(true);
   });
 });

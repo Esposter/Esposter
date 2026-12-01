@@ -38,10 +38,11 @@ const createKaeyaCombatant = (): Combatant => ({
 });
 
 // The CRIT Rate bonus a strike of the given tag gets against an enemy carrying the given auras
-const getCriticalRateBonus = (attackTag: AttackTag, auras: AuraType[], constellationCount: number): number => {
+const getCriticalRateBonus = (attackTag: AttackTag, auraTypes: AuraType[], constellationCount: number): number => {
   const combatant: Combatant = { ...createKaeyaCombatant(), constellationCount };
   const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-  for (const aura of auras) enemy.elementalState.auras.set(aura, { decayRate: 0, gauge: 1, isImmutable: false });
+  for (const aura of auraTypes)
+    enemy.elementalState.auraTypeAuraMap.set(aura, { decayRate: 0, gauge: 1, isImmutable: false });
   return (
     KAEYA_KIT.getStrikeCriticalRateBonus?.(
       {

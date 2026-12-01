@@ -115,7 +115,7 @@ describe(getWeaponPassiveKit, () => {
     );
     const combatant = createCombatant(weaponKit);
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    enemy.elementalState.auras.set(AuraType.Hydro, { decayRate: 0, gauge: 1, isImmutable: false });
+    enemy.elementalState.auraTypeAuraMap.set(AuraType.Hydro, { decayRate: 0, gauge: 1, isImmutable: false });
 
     expect(
       weaponKit.getStrikeDamageBonus?.(

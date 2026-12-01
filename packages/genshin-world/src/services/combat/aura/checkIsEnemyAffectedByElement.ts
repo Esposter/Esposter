@@ -7,5 +7,5 @@ import { ElementAuraTypeMap } from "#src/services/combat/aura/ElementAuraTypeMap
 // And Geo leave none, so no enemy is affected by them
 export const checkIsEnemyAffectedByElement = (enemy: Enemy, element: Element): boolean => {
   const auraType = ElementAuraTypeMap[element];
-  return auraType !== undefined && enemy.elementalState.auras.has(auraType);
+  return auraType !== undefined && enemy.elementalState.auraTypeAuraMap.has(auraType);
 };

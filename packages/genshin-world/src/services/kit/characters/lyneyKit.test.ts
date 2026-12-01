@@ -50,9 +50,14 @@ describe(createLyneyKitBehaviour, () => {
 
   const strikeBody = createKitBody({ x: 0, z: 0 });
   // The DMG bonus a strike of his gains on an enemy with the given auras, as his team stands
-  const getDamageBonus = (ascension: number, deployedElements: (Element | undefined)[], auras: AuraType[]): number => {
+  const getDamageBonus = (
+    ascension: number,
+    deployedElements: (Element | undefined)[],
+    auraTypes: AuraType[],
+  ): number => {
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    for (const aura of auras) enemy.elementalState.auras.set(aura, { decayRate: 0, gauge: 1, isImmutable: false });
+    for (const aura of auraTypes)
+      enemy.elementalState.auraTypeAuraMap.set(aura, { decayRate: 0, gauge: 1, isImmutable: false });
     return (
       LYNEY_KIT.getStrikeDamageBonus?.(
         {
