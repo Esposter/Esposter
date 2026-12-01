@@ -142,6 +142,8 @@ self.addEventListener("notificationclick", (event) => {
       const clients = await self.clients.matchAll({ includeUncontrolled: true, type: "window" });
       for (const client of clients)
         if (client.url === url) {
+          /* oxlint-disable-next-line no-await-in-loop -- Stop at the first: the first client on the url is focused,
+             and that ends the loop */
           await client.focus();
           return;
         }

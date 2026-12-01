@@ -7,6 +7,7 @@ export const readMatchingEntries = async function* <TEntry>(
 ): AsyncGenerator<TEntry> {
   let count = 0;
   for (const source of sources)
+    // oxlint-disable-next-line no-await-in-loop -- Async iteration: sources are read in turn, a stop reads no further
     for await (const entry of source) {
       if (!matches(entry)) continue;
       yield entry;

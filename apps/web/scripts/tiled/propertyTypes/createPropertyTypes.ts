@@ -1,3 +1,5 @@
+/* oxlint-disable no-await-in-loop -- Committed prefix: a failed write stops the property types behind it, and the
+   files before it stay written */
 import type { TiledProject } from "#scripts/tiled/models/TiledProject";
 
 import { outputFile } from "#scripts/services/outputFile";

@@ -57,6 +57,8 @@ describe("citations", () => {
   // File and its test (`server/trpc/routers/resource`), so a lookup that misses falls through to a match
   const checkIsResolved = async (token: string): Promise<boolean> => {
     for (const cwd of [REPOSITORY_ROOT, appDirectory])
+      /* oxlint-disable-next-line no-await-in-loop -- Stop at the first: the root is tried before the app directory,
+         and a hit ends it */
       if (existsSync(join(cwd, token)) || (await checkHasGlobMatch([token, `${token}.*`], cwd))) return true;
     return false;
   };

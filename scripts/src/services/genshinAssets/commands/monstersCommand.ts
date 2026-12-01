@@ -48,6 +48,8 @@ export const monstersCommand: SubCommandsDef[string] = defineCommand({
     for (const controllerName of controllerNames)
       if (MONSTER_CONTROLLER_BLOCK_MAP[controllerName] !== undefined) {
         console.log(`${controllerName} states:`);
+        /* oxlint-disable-next-line no-await-in-loop -- Order is the contract: states print in the order the
+           controllers are read */
         await printControllerStates(controllerName);
       }
   },

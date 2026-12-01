@@ -14,6 +14,7 @@ export const writeSaveEntries = async (archive: UserDataArchive, userId: UserInA
       return { game, save: await readJsonBlob(bucket, getSaveBlobName(userId)) };
     }),
   );
-  // Order is the contract: the archive takes one entry at a time, so its entries stay in order
+  /* oxlint-disable-next-line no-await-in-loop -- Order is the contract: the archive takes one entry at a time, so its
+     entries stay in order */
   for (const { game, save } of saves) if (save) await archive.addEntry(`saves/${game}/save.json`, save);
 };

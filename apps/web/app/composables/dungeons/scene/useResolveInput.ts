@@ -17,6 +17,8 @@ export const useResolveInput = (inputResolvers: AInputResolver[]) => {
       const justDownInput = controls.value.getInput(true);
       const input = controls.value.getInput();
       for (const inputResolver of inputResolvers)
+        /* oxlint-disable-next-line no-await-in-loop -- Stop at the first: resolvers run in priority order, and the
+           first to handle the input ends it */
         if (await inputResolver.handleInput(scene, justDownInput, input)) return;
     }).match(noop, console.error);
 };

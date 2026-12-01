@@ -9,6 +9,7 @@ import { join } from "node:path";
 export const getManifest = async (parityDirectory: string, folders: string[]): Promise<Manifest> => {
   const manifest: Manifest = {};
   for (const folder of folders)
+    // oxlint-disable-next-line no-await-in-loop -- Order is the contract: the manifest takes folders in listed order
     if (checkIsDirectory(join(parityDirectory, folder))) await digestDirectory(parityDirectory, folder, manifest);
 
   return manifest;
