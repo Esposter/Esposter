@@ -35,21 +35,22 @@ stateDiagram-v2
 
 ## Key files
 
-| File                                                                  | Role                                                                            |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `apps/web/shared/models/resource/todoList/TodoListItem.ts`            | The item, with `completedAt`                                                    |
-| `apps/web/app/store/resource/todoList/index.ts`                       | `toggleCompleted` and `deleteItems`, each saved as a content write              |
-| `apps/web/app/store/resource/todoList/todoDialog.ts`                  | The per-list `deletingIds` the confirm dialog opens on                          |
-| `apps/web/app/components/Resource/TodoList/Items.vue`                 | The open group, the Completed group, the hold, the chime and Delete completed   |
-| `apps/web/app/services/resource/todoList/playTodoCompletionChime.ts`  | The completion chime, synthesized                                               |
-| `apps/web/app/components/Ui/Checkbox.vue`                             | The outlined box and its tick, drawn in and previewed on hover                  |
-| `apps/web/app/components/Resource/TodoList/Rows/Index.vue`            | One group's rows: the checkbox, the title and the context menu                  |
-| `apps/web/app/components/Resource/TodoList/Item/Title.vue`            | The strike, the Completed line and the notes                                    |
-| `apps/web/app/components/Resource/TodoList/ConfirmDeleteDialog.vue`   | The one delete confirmation, for a todo or every completed one shown            |
-| `apps/web/app/components/Ui/List/Row.vue`                             | The `leading` slot, beside the row's button                                     |
-| `apps/web/app/components/Resource/TodoList/Calendar.vue`              | Completed todos struck through on their due date                                |
-| `apps/web/server/services/resource/todoList/scheduleTodoReminders.ts` | Enqueues nothing for a completed todo                                           |
-| `apps/realtime/src/services/todoReminder/sendTodoReminder.ts`         | Drops a reminder whose todo was completed, deleted or re-dated after it was set |
+| File                                                                  | Role                                                                                |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `apps/web/shared/models/resource/todoList/TodoListItem.ts`            | The item, with `completedAt`                                                        |
+| `apps/web/app/store/resource/todoList/index.ts`                       | `toggleCompleted` and `deleteItems`, each saved as a content write                  |
+| `apps/web/app/store/resource/todoList/todoDialog.ts`                  | The per-list `deletingIds` the confirm dialog opens on                              |
+| `apps/web/app/components/Resource/TodoList/Items.vue`                 | The open group, the Completed group, the hold, the chime and Delete completed       |
+| `apps/web/app/services/resource/todoList/sortTodoListSections.ts`     | The open group and the Completed group, split and sorted for the list and its print |
+| `apps/web/app/services/resource/todoList/playTodoCompletionChime.ts`  | The completion chime, synthesized                                                   |
+| `apps/web/app/components/Ui/Checkbox.vue`                             | The outlined box and its tick, drawn in and previewed on hover                      |
+| `apps/web/app/components/Resource/TodoList/Rows/Index.vue`            | One group's rows: the checkbox, the title and the context menu                      |
+| `apps/web/app/components/Resource/TodoList/Item/Title.vue`            | The strike, the Completed line and the notes                                        |
+| `apps/web/app/components/Resource/TodoList/ConfirmDeleteDialog.vue`   | The one delete confirmation, for a todo or every completed one shown                |
+| `apps/web/app/components/Ui/List/Row.vue`                             | The `leading` slot, beside the row's button                                         |
+| `apps/web/app/components/Resource/TodoList/Calendar.vue`              | Completed todos struck through on their due date                                    |
+| `apps/web/server/services/resource/todoList/scheduleTodoReminders.ts` | Enqueues nothing for a completed todo                                               |
+| `apps/realtime/src/services/todoReminder/sendTodoReminder.ts`         | Drops a reminder whose todo was completed, deleted or re-dated after it was set     |
 
 ## Sources
 

@@ -4,6 +4,7 @@ import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { UiDialogSize } from "#src/models/ui/UiDialogSize";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
+import { FOLLOW_UPS_INSTALL_COMMANDS } from "#src/services/resource/constants";
 import { useResourceStore } from "#src/store/resource/index";
 import { RoutePath } from "@esposter/shared";
 
@@ -11,11 +12,6 @@ const resourceStore = useResourceStore();
 const { currentResourceId } = storeToRefs(resourceStore);
 const { origin } = useRequestURL();
 const isOpen = ref(false);
-// The follow-ups plugin's install, from the repository's own marketplace
-const installCommands = [
-  "claude plugin marketplace add Esposter/Esposter",
-  "claude plugin install follow-ups@esposter",
-];
 </script>
 
 <!-- How a Claude Code session comes to write its follow-ups into this list: a key from the settings, the plugin, and
@@ -41,7 +37,7 @@ const installCommands = [
       <li>
         Install the follow-ups plugin for Claude Code.
         <div
-          v-for="installCommand of installCommands"
+          v-for="installCommand of FOLLOW_UPS_INSTALL_COMMANDS"
           :key="installCommand"
           mt-2
           px-3

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { RESOURCE_DATE_TIME_ATTRIBUTES } from "#src/services/resource/constants";
-import { sortCompletedTodoListItems } from "#src/services/resource/todoList/sortCompletedTodoListItems";
-import { sortTodoListItems } from "#src/services/resource/todoList/sortTodoListItems";
+import { sortTodoListSections } from "#src/services/resource/todoList/sortTodoListSections";
 import { useResourceStore } from "#src/store/resource/index";
 import { useTodoListStore } from "#src/store/resource/todoList/index";
 import { useTodoListPrintDialogStore } from "#src/store/resource/todoList/printDialog";
@@ -14,17 +13,17 @@ const { items, sort } = storeToRefs(todoListStore);
 const todoListPrintDialogStore = useTodoListPrintDialogStore();
 const { isNotesPrinted, isStepsPrinted } = storeToRefs(todoListPrintDialogStore);
 // The list as the reader sees it: open todos in their sort, then the completed ones, the newest completion first
-const openItems = computed(() =>
-  sortTodoListItems(
-    items.value.filter(({ completedAt }) => !completedAt),
+const sections = computed(() => {
+  const { completedItems, openItems } = sortTodoListSections(
+    items.value,
     sort.value,
-  ),
-);
-const completedItems = computed(() => sortCompletedTodoListItems(items.value.filter(({ completedAt }) => completedAt)));
-const sections = computed(() => [
-  { title: "", todos: openItems.value },
-  { title: "Completed", todos: completedItems.value },
-]);
+    ({ completedAt }) => !completedAt,
+  );
+  return [
+    { title: "", todos: openItems },
+    { title: "Completed", todos: completedItems },
+  ];
+});
 // The rest of the page is hidden in print only while this sheet is mounted, so an ordinary print of the app
 // Is untouched
 useHead({ bodyAttrs: { "data-todo-list-printing": "" } });

@@ -8,12 +8,12 @@ import { TodoListSort } from "#src/models/resource/todoList/TodoListSort";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { TODO_COMPLETION_HOLD_MS } from "#src/services/resource/constants";
 import { playTodoCompletionChime } from "#src/services/resource/todoList/playTodoCompletionChime";
-import { sortCompletedTodoListItems } from "#src/services/resource/todoList/sortCompletedTodoListItems";
-import { sortTodoListItems } from "#src/services/resource/todoList/sortTodoListItems";
+import { sortTodoListSections } from "#src/services/resource/todoList/sortTodoListSections";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { useResourceStore } from "#src/store/resource/index";
 import { useTodoListStore } from "#src/store/resource/todoList/index";
 import { useTodoDialogStore } from "#src/store/resource/todoList/todoDialog";
+import { checkIsBlankText } from "@esposter/shared";
 import { promiseTimeout } from "@vueuse/core";
 import { parse } from "node-html-parser";
 
@@ -37,14 +37,20 @@ const isCompletedOpen = computed({
 // A ticked todo holds its place, struck through, before it moves under Completed, so the tick is seen to land first.
 // Each tick takes its own hold, so a timer an earlier tick left running cannot end a later hold early
 const holdingIds = ref(new Map<TodoListItem["id"], symbol>());
+// Each todo's name and notes as lower-case text, read once per change to the items rather than per keystroke of a
+// Search. The notes are read as text rather than markup, so a search for "p" does not match every paragraph
+const searchableTexts = computed(() =>
+  items.value.map((item) => ({
+    item,
+    texts: [item.name, parse(item.notes).textContent].map((text) => text.toLocaleLowerCase()),
+  })),
+);
 const searchedItems = computed(() => {
+  if (checkIsBlankText(searchQuery.value)) return items.value;
   const lowerCaseSearch = searchQuery.value.toLocaleLowerCase();
-  // The notes are read as text rather than markup, so a search for "p" does not match every paragraph
-  return lowerCaseSearch
-    ? items.value.filter(({ name, notes }) =>
-        [name, parse(notes).textContent].some((text) => text.toLocaleLowerCase().includes(lowerCaseSearch)),
-      )
-    : items.value;
+  return searchableTexts.value
+    .filter(({ texts }) => texts.some((text) => text.includes(lowerCaseSearch)))
+    .map(({ item }) => item);
 });
 const toListItem = ({ id, name }: ToData<TodoListItem>): UiListItem<string> => ({
   hasLeadingSlot: true,
@@ -52,16 +58,15 @@ const toListItem = ({ id, name }: ToData<TodoListItem>): UiListItem<string> => (
   value: id,
 });
 // Open todos in the viewer's sort; completed ones at the foot, the newest completion first whatever the sort
-const openListItems = computed(() => {
-  const openItems = searchedItems.value.filter(({ completedAt, id }) => !completedAt || holdingIds.value.has(id));
-  const sortedItems = sortTodoListItems(openItems, sort.value);
-  return sortedItems.map((item) => toListItem(item));
-});
-const completedListItems = computed(() => {
-  const completedItems = searchedItems.value.filter(({ completedAt, id }) => completedAt && !holdingIds.value.has(id));
-  const sortedItems = sortCompletedTodoListItems(completedItems);
-  return sortedItems.map((item) => toListItem(item));
-});
+const todoListSections = computed(() =>
+  sortTodoListSections(
+    searchedItems.value,
+    sort.value,
+    ({ completedAt, id }) => !completedAt || holdingIds.value.has(id),
+  ),
+);
+const openListItems = computed(() => todoListSections.value.openItems.map((item) => toListItem(item)));
+const completedListItems = computed(() => todoListSections.value.completedItems.map((item) => toListItem(item)));
 // Ends the hold a tick took after its time, and only that hold: a todo unticked and ticked again inside the hold keeps
 // Its own
 const endHold = async (id: TodoListItem["id"], hold: symbol) => {

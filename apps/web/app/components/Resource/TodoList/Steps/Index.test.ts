@@ -30,6 +30,16 @@ describe("resourceTodoListSteps", () => {
     expect(emittedNames).toStrictEqual([[name]]);
   });
 
+  test("adds no step named only with spaces", async () => {
+    expect.hasAssertions();
+
+    const wrapper = await mountSuspended(ResourceTodoListSteps, { props: { modelValue: undefined } });
+    await wrapper.get('input[placeholder="Add step"]').setValue("   ");
+    await wrapper.get('input[placeholder="Add step"]').trigger("keydown", { key: "Enter" });
+
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+  });
+
   test("adds no step past the most the item's schema takes", async () => {
     expect.hasAssertions();
 

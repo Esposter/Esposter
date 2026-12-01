@@ -7,6 +7,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import ResourceTodoListItems from "#src/components/Resource/TodoList/Items.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
+import { useTodoListStore } from "#src/store/resource/todoList/index";
 import { ResourceType } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";
@@ -33,6 +34,18 @@ describe("resourceTodoListItems", () => {
     trpcMsw.todoList.readResourceContent.query(() => content);
     const { readResource } = useReadOpenResource();
     await readResource();
+  });
+
+  test("a search of spaces alone shows every todo", async () => {
+    expect.hasAssertions();
+
+    const todoListStore = useTodoListStore();
+    const { searchQuery } = storeToRefs(todoListStore);
+    searchQuery.value = "  ";
+    const wrapper = await mountSuspended(ResourceTodoListItems);
+    await flushPromises();
+
+    expect(wrapper.find(`[aria-label="${itemName}"]`).exists()).toBe(true);
   });
 
   // The save is held in flight, so the move is shown to come from the tick rather than from the server's answer

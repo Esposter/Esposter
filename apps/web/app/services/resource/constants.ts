@@ -71,3 +71,8 @@ export const ZSTD_FUNCTION_EXPORTS = [
   "ZSTD_compressBound",
   "ZSTD_isError",
 ] as const;
+// The follow-ups plugin's install, from the repository's own marketplace
+export const FOLLOW_UPS_INSTALL_COMMANDS: readonly string[] = [
+  "claude plugin marketplace add Esposter/Esposter",
+  "claude plugin install follow-ups@esposter",
+];

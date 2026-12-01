@@ -24,16 +24,17 @@ flowchart LR
 
 ## Key files
 
-| File                                                            | Role                                                          |
-| --------------------------------------------------------------- | ------------------------------------------------------------- |
-| `apps/web/shared/services/resource/ResourceDefinitionMap.ts`    | The TodoList declares `portable`                              |
-| `apps/web/app/services/resource/PortableFormatMap.ts`           | The Print format, loading the list and opening the dialog     |
-| `apps/web/app/services/resource/ResourceDialogsComponentMap.ts` | Maps the TodoList to `ResourceTodoListDialogs`                |
-| `apps/web/app/components/Resource/TodoList/Dialogs.vue`         | The edit dialog, the print dialog and the sheet               |
-| `apps/web/app/components/Resource/TodoList/Print/Dialog.vue`    | The two toggles, and Print                                    |
-| `apps/web/app/components/Resource/TodoList/Print/Sheet.vue`     | The printed list, and the rule hiding the app while it prints |
-| `apps/web/app/store/resource/todoList/printDialog.ts`           | Whether the dialog is open, the toggles, and printing         |
-| `apps/web/app/services/resource/todoList/sortTodoListItems.ts`  | The order the sheet prints the open todos in                  |
+| File                                                              | Role                                                                    |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `apps/web/shared/services/resource/ResourceDefinitionMap.ts`      | The TodoList declares `portable`                                        |
+| `apps/web/app/services/resource/PortableFormatMap.ts`             | The Print format, loading the list and opening the dialog               |
+| `apps/web/app/services/resource/ResourceDialogsComponentMap.ts`   | Maps the TodoList to `ResourceTodoListDialogs`                          |
+| `apps/web/app/components/Resource/TodoList/Dialogs.vue`           | The edit dialog, the print dialog and the sheet                         |
+| `apps/web/app/components/Resource/TodoList/Print/Dialog.vue`      | The two toggles, and Print                                              |
+| `apps/web/app/components/Resource/TodoList/Print/Sheet.vue`       | The printed list, and the rule hiding the app while it prints           |
+| `apps/web/app/store/resource/todoList/printDialog.ts`             | Whether the dialog is open, the toggles, and printing                   |
+| `apps/web/app/services/resource/todoList/sortTodoListItems.ts`    | The order the sheet prints the open todos in                            |
+| `apps/web/app/services/resource/todoList/sortTodoListSections.ts` | The open then completed split the sheet prints, the one the list shares |
 
 ## Sources
 
