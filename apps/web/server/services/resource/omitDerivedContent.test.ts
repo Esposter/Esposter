@@ -10,7 +10,7 @@ describe(omitDerivedContent, () => {
 
     const resource = { resourceType: ResourceType.Webpage } as ResourceInResource;
 
-    expect(omitDerivedContent(resource, { html: "<html></html>", root: "root" })).toStrictEqual({ root: "root" });
+    expect(omitDerivedContent(resource, { html: "", root: "" })).toStrictEqual({ root: "" });
   });
 
   // An email's working copy holds the compiled html its editor captures on every save, and nothing re-derives it.
@@ -19,7 +19,7 @@ describe(omitDerivedContent, () => {
     expect.hasAssertions();
 
     const resource = { resourceType: ResourceType.Email } as ResourceInResource;
-    const content = { html: "<mjml></mjml>", root: "root" };
+    const content = { html: "", root: "" };
 
     expect(omitDerivedContent(resource, content)).toStrictEqual(content);
   });

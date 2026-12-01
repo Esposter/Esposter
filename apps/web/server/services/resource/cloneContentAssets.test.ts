@@ -70,6 +70,8 @@ describe(cloneContentAssets, () => {
       },
     }) as unknown as Database;
   // The rows the readability answer reads, in a real database, so the counts below are the queries production runs
+  const cloneAsOwner = <TContent>(content: TContent) =>
+    cloneContentAssets(createOwnerLookupStub(), userId, content, sourceResourceId, destinationResourceId);
   const createSeededDatabase = async ({ isPublished, ownerId }: { isPublished: boolean; ownerId: string }) => {
     const { db } = await createOwnerDatabase(ownerId);
     await db
@@ -79,7 +81,7 @@ describe(cloneContentAssets, () => {
       await db
         .insert(resourceVersionsInResource)
         .values({
-          hash: "a".repeat(64),
+          hash,
           plaintextBytes: 0,
           resourceId: sourceResourceId,
           snapshotChannel: SnapshotChannel.Published,
@@ -124,13 +126,7 @@ describe(cloneContentAssets, () => {
     expect.hasAssertions();
 
     const content = { html: `<img src="${getResourceAssetUrl(sourceBlobName)}">` };
-    const clonedContent = await cloneContentAssets(
-      createOwnerLookupStub(),
-      userId,
-      content,
-      sourceResourceId,
-      destinationResourceId,
-    );
+    const clonedContent = await cloneAsOwner(content);
 
     await expect(getBlobNames(`${destinationResourceId}/`)).resolves.toStrictEqual([destinationBlobName]);
     expect(clonedContent).toStrictEqual({ html: `<img src="${getResourceAssetUrl(destinationBlobName)}">` });
@@ -142,13 +138,7 @@ describe(cloneContentAssets, () => {
 
     const url = getResourceAssetUrl(sourceBlobName);
     const content = { html: `<img src="${url}"><img src="${url}">` };
-    const clonedContent = await cloneContentAssets(
-      createOwnerLookupStub(),
-      userId,
-      content,
-      sourceResourceId,
-      destinationResourceId,
-    );
+    const clonedContent = await cloneAsOwner(content);
 
     await expect(getBlobNames(`${destinationResourceId}/`)).resolves.toStrictEqual([destinationBlobName]);
     expect(clonedContent).toStrictEqual({
@@ -162,13 +152,7 @@ describe(cloneContentAssets, () => {
 
     await getMockBucket().put(destinationBlobName, new Uint8Array(1));
     const content = { html: `<img src="${getResourceAssetUrl(sourceBlobName)}">` };
-    const clonedContent = await cloneContentAssets(
-      createOwnerLookupStub(),
-      userId,
-      content,
-      sourceResourceId,
-      destinationResourceId,
-    );
+    const clonedContent = await cloneAsOwner(content);
 
     await expect(getBlobNames(`${destinationResourceId}/`)).resolves.toStrictEqual([destinationBlobName]);
     expect(clonedContent).toStrictEqual({ html: `<img src="${getResourceAssetUrl(destinationBlobName)}">` });
@@ -193,13 +177,7 @@ describe(cloneContentAssets, () => {
     expect.hasAssertions();
 
     const content = { elements: [{ fileId: hash }] };
-    const clonedContent = await cloneContentAssets(
-      createOwnerLookupStub(),
-      userId,
-      content,
-      sourceResourceId,
-      destinationResourceId,
-    );
+    const clonedContent = await cloneAsOwner(content);
 
     await expect(getBlobNames(`${destinationResourceId}/`)).resolves.toStrictEqual([destinationBlobName]);
     expect(clonedContent).toStrictEqual(content);

@@ -1,9 +1,9 @@
 import type { ResourceAccess } from "#server/models/resource/ResourceAccess";
 import type { ResourceAssetPath } from "#shared/models/resource/ResourceAssetPath";
-import type { R2Bucket } from "@cloudflare/workers-types";
 import type { Database, ResourceInResource } from "@esposter/db-schema";
 
 import { checkIsResourceAssetReadable } from "#server/services/resource/checkIsResourceAssetReadable";
+import { cloneAsset } from "#server/services/resource/cloneAsset";
 import { collectResourceAssetPaths } from "#server/services/resource/collectResourceAssetPaths";
 import { readResourceAccess } from "#server/services/resource/readResourceAccess";
 import { getSnapshotAssetHashes } from "#server/services/resource/snapshot/getSnapshotAssetHashes";
@@ -12,43 +12,8 @@ import { getBucket } from "#server/services/storage/getBucket";
 import { RESOURCE_ASSET_URL_REGEX } from "#shared/services/resource/constants";
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";
 import { deepReplaceStrings } from "#shared/util/object/deepReplaceStrings";
-import { chargeAndCopyBlob } from "@esposter/db";
 import { getResourceFileBlobName, MAX_CONCURRENT_BLOB_COPIES, StorageBucket } from "@esposter/db-schema";
-import { getOrCreate, getResultAsync, settleAll } from "@esposter/shared";
-
-// Copies one asset to the destination under the same hash.
-// A destination that already holds the hash is the same bytes, so nothing is copied or charged.
-// Returns whether the destination now holds the asset.
-// A source the bucket cannot find reads as missing, like every other reference the clone cannot follow.
-const cloneAsset = async (
-  db: Database,
-  userId: string,
-  bucket: R2Bucket,
-  blobName: string,
-  destinationBlobName: string,
-): Promise<boolean> => {
-  if (await bucket.head(destinationBlobName)) return true;
-
-  // One HEAD answers both questions the copy needs.
-  // It says whether the source is there, and what the clone costs its new owner.
-  // A failed HEAD is logged as it falls back to a missing source.
-  // So a flaky read is visible rather than a missing asset.
-  const sourceObject = await getResultAsync(() => bucket.head(blobName))
-    .orTee(console.error)
-    .unwrapOr(null);
-  if (!sourceObject) return false;
-
-  await chargeAndCopyBlob(
-    db,
-    userId,
-    StorageBucket.ResourceAssets,
-    bucket,
-    blobName,
-    destinationBlobName,
-    sourceObject.size,
-  );
-  return true;
-};
+import { getOrCreate, settleAll } from "@esposter/shared";
 
 // Duplicate's clone holds every asset the caller can read that the content names, under the destination's own hash.
 // A url names its file by path.
