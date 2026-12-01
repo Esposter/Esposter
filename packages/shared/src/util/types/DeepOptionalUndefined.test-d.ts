@@ -23,20 +23,14 @@ describe("deepOptionalUndefined type", () => {
   test("optionalizes property", () => {
     expect.hasAssertions();
 
-    /* oxlint-disable selector-ban/no-restricted-syntax -- the non-optional input is the fixture this utility
-       transforms */
-    expectTypeOf<DeepOptionalUndefined<{ "": undefined | unknown }>>().toEqualTypeOf<{ ""?: unknown }>();
-    /* oxlint-enable selector-ban/no-restricted-syntax */
+    expectTypeOf<DeepOptionalUndefined<Record<"", undefined | unknown>>>().toEqualTypeOf<{ ""?: unknown }>();
   });
 
   test("optionalizes nested property", () => {
     expect.hasAssertions();
 
-    /* oxlint-disable selector-ban/no-restricted-syntax -- the non-optional input is the fixture this utility
-       transforms */
-    expectTypeOf<DeepOptionalUndefined<{ "": { "": undefined | unknown } }>>().toEqualTypeOf<{
+    expectTypeOf<DeepOptionalUndefined<Record<"", Record<"", undefined | unknown>>>>().toEqualTypeOf<{
       "": { ""?: unknown };
     }>();
-    /* oxlint-enable selector-ban/no-restricted-syntax */
   });
 });

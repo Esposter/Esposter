@@ -103,7 +103,6 @@ describe(renderWebpageDocument, () => {
             {
               props: {
                 elementId: "",
-                // oxlint-disable-next-line no-script-url -- the render is shown refusing this URL
                 href: "javascript:alert(1)",
                 id: TEST_ID,
                 label: TEST_LABEL,

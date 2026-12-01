@@ -1,4 +1,3 @@
-/* oxlint-disable no-script-url -- the schema is shown refusing this URL */
 import { createMjmlAttributeSchema } from "#src/services/createMjmlAttributeSchema";
 import { getResultAsync } from "@esposter/shared";
 import mjml2html from "mjml";

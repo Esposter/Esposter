@@ -1,5 +1,3 @@
-/* oxlint-disable unicorn/no-hex-escape -- the hex escape is the syntax under test */
-/* oxlint-disable unicorn/escape-case -- the hex escape is the syntax under test */
 import { dedent } from "#src/util/text/dedent";
 import { describe, expect, test } from "vitest";
 

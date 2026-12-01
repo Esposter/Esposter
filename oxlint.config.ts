@@ -73,6 +73,24 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     },
     // A cloud resource is named as its portal names it, spelled out so the one file is found from the portal
     { files: ["apps/infra/**"], rules: { "naming/no-site-name-literal": "off" } },
+    // The one definition the route rule protects: `RoutePath` spells each route once for the rest to name
+    { files: ["packages/shared/src/models/router/RoutePath.ts"], rules: { "routing/no-route-literal": "off" } },
+    // The one definition the site-name rule protects: `SITE_NAME` is the spelling every other use derives from
+    { files: ["packages/shared/src/services/app/constants.ts"], rules: { "naming/no-site-name-literal": "off" } },
+    // A vendored DefinitelyTyped declaration file, kept verbatim so it diffs against upstream: its type aliases are
+    // The upstream names, which the type-alias ban would rename
+    { files: ["apps/web/app/types/desmos.d.ts"], rules: { "selector-ban/no-restricted-syntax": "off" } },
+    // The one definition each wrapper protects: `getResult` and `getResultAsync` wrap every other Result.
+    // The object stub names every object, and the build mode is read once for every other file to import.
+    {
+      files: [
+        "packages/shared/src/services/error/getResult.ts",
+        "packages/shared/src/services/error/getResultAsync.ts",
+        "packages/db/src/services/realtime/getObjectStub.ts",
+        "apps/web/shared/util/environment/constants.ts",
+      ],
+      rules: { "selector-ban/no-restricted-syntax": "off" },
+    },
     {
       files: ["**/*.vue"],
       rules: {
@@ -107,6 +125,26 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     },
     { files: ["apps/web/server/trpc/**/*.test.ts"], rules: { "trpc-procedure/require-query-verb": "off" } },
     { files: ["**/*.test.ts", "**/*.test-d.ts", "**/*.bench.ts"], rules: { "test-values/no-typed-date": "error" } },
+    // A fixture class: test suites whose subject is the text a rule reads, so their fixtures spell out the violation.
+    // It follows the test override above, which would otherwise re-enable the rule for these files.
+    {
+      files: [
+        "scripts/src/oxlint/naming.test.ts",
+        "scripts/src/oxlint/testValues.test.ts",
+        "scripts/src/services/identifiers/rename/renameSource.test.ts",
+        "packages/shared/src/util/text/dedent.test.ts",
+        "packages/mjml-blocks/src/services/createMjmlAttributeSchema.test.ts",
+        "apps/web/shared/services/pageBuilder/renderWebpageDocument.test.ts",
+      ],
+      rules: {
+        "naming/no-site-name-literal": "off",
+        "no-script-url": "off",
+        "no-template-curly-in-string": "off",
+        "test-values/no-typed-date": "off",
+        "unicorn/escape-case": "off",
+        "unicorn/no-hex-escape": "off",
+      },
+    },
     // A test's mocks and fakes are shaped for each consumer, which the rule reads as an unchecked assertion
     {
       files: ["**/*.test.ts", "**/*.test-d.ts", "**/*.bench.ts"],

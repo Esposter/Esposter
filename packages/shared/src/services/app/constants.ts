@@ -1,5 +1,4 @@
 export const MAX_READ_LIMIT = 1000;
-// oxlint-disable-next-line naming/no-site-name-literal -- the one spelling every other use derives from
 export const SITE_NAME = "Esposter";
 // What the site says it is, read by the site config, the manifest, the page heads and the GitHub repository
 export const SITE_DESCRIPTION: string = `${SITE_NAME} is a nice and casual place for posting random things.`;
