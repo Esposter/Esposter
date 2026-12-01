@@ -46,6 +46,8 @@ The default trim in app code — reach for it over a bare `.trim()`:
 
 A field holding spaces is not blank, so a blank test on text a person or an input supplies reads the trimmed value: `checkIsBlankText(value)` (`@esposter/shared`), and `checkIsBlankText(value) ? fallback : value` in place of a `||` fallback. A component calls the predicate, since it may not trim. A comparison with `""` is a review finding, not a lint error, since whether the other side is free text is a fact of its meaning that no selector reads: an id, a server-issued value, a sentinel or an untrimmed line is checked by truthiness (the `absent-values` skill), and the comparison survives only where falsy values diverge or the whitespace is the content (rich text, markdown, a diff). A fallback to `""` is not a hit, since an empty fallback renders the same as a blank value.
 
+Rich-text markup is blank by the text it shows, not by its characters: `checkIsBlankText(readHtmlText(html))` (`@esposter/shared`), since an empty paragraph or a lone space is markup with nothing to read. The comment form's Comment button and the comment schema both use it, so they agree.
+
 ## Zod Schema Alignment
 
 Base select schemas normalize so server validation matches client input. Always transform first, then validators in the pipe. Never add trim transforms to derived schemas (`UpdateFooInput`, etc.) — only in the base select schema.
