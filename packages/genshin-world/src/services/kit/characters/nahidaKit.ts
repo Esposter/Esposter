@@ -44,9 +44,6 @@ const TRI_KARMA_PARTICLE_COUNT = 3;
 const ILLUSORY_HEART_WINDOW_STATUS_ID = "nahida-illusory-heart-within";
 const ILLUSORY_HEART_WINDOW_SECONDS = 1;
 const ILLUSORY_HEART_OFFSET_METRES = 1;
-// Constellation 1's Shrine tally adds one to each of the Pyro, Hydro and Electro counts before the clamp, as gcsim's c1
-// Does
-const CONSTELLATION_1 = 1;
 const CONSTELLATION_2 = 2;
 // Constellation 2's DEF reduction on a marked enemy for eight seconds from a Quicken, Aggravate or Spread on it, and
 // Its CRIT on a Lunar-Bloom hit of another member's that lands on a marked enemy, as gcsim (MIT) nahida/cons.go gives
@@ -145,8 +142,7 @@ export const createNahidaKitBehaviour = ({
       onStart: (context) => {
         const { activeCombatant, body, kitEffectState } = context;
         const { characterId } = activeCombatant;
-        const constellationTally = activeCombatant.constellationCount >= CONSTELLATION_1 ? 1 : 0;
-        const hydroCount = countTeamElement(context, Element.Hydro, constellationTally);
+        const hydroCount = countTeamElement(context, Element.Hydro, activeCombatant.constellationCount);
         const extensionSeconds = hydroCount > 0 ? takeOne(hydroExtensions, hydroCount - 1) : 0;
         // Unleashing Illusory Heart starts Karmic Oblivion's ten seconds, its instances counted from zero, as gcsim's
         // `c6` does
@@ -210,9 +206,8 @@ export const createNahidaKitBehaviour = ({
         });
       if (checkHasKitStatus(kitEffectState.effects, characterId, TRI_KARMA_CLOCK_STATUS_ID)) return;
       const isInWindow = checkHasKitStatus(kitEffectState.effects, characterId, ILLUSORY_HEART_WINDOW_STATUS_ID);
-      const constellationTally = combatant.constellationCount >= CONSTELLATION_1 ? 1 : 0;
-      const electroCount = countTeamElement(context, Element.Electro, constellationTally);
-      const pyroCount = countTeamElement(context, Element.Pyro, constellationTally);
+      const electroCount = countTeamElement(context, Element.Electro, combatant.constellationCount);
+      const pyroCount = countTeamElement(context, Element.Pyro, combatant.constellationCount);
       const electroCut = isInWindow && electroCount > 0 ? takeOne(electroCuts, electroCount - 1) : 0;
       addKitStatus(kitEffectState, characterId, {
         id: TRI_KARMA_CLOCK_STATUS_ID,
