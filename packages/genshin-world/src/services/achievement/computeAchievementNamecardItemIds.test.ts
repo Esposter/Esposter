@@ -1,6 +1,7 @@
 import type { Achievement } from "#src/models/achievement/Achievement";
 import type { AchievementCategory } from "#src/models/achievement/AchievementCategory";
 
+import { createAchievement } from "#src/models/achievement/createAchievement.test";
 import { computeAchievementNamecardItemIds } from "#src/services/achievement/computeAchievementNamecardItemIds";
 import { describe, expect, test } from "vitest";
 
@@ -15,24 +16,12 @@ describe(computeAchievementNamecardItemIds, () => {
     { id: HALF_FINISHED_CATEGORY_ID, namecardItemId: 210_022, nameTextId: "", orderId: 2 },
     { id: NO_NAMECARD_CATEGORY_ID, namecardItemId: 0, nameTextId: "", orderId: 3 },
   ];
-  const achievement: Achievement = {
-    categoryId: FINISHED_CATEGORY_ID,
-    descriptionTextId: "",
-    id: 1,
-    isHidden: false,
-    orderId: 1,
-    preStageAchievementId: 0,
-    primogems: 0,
-    progress: 1,
-    titleTextId: "",
-    trigger: { parameters: [], type: "TRIGGER_TALK_NUM" },
-  };
   const achievements: Achievement[] = [
-    achievement,
-    { ...achievement, categoryId: FINISHED_CATEGORY_ID, id: 2 },
-    { ...achievement, categoryId: HALF_FINISHED_CATEGORY_ID, id: 3 },
-    { ...achievement, categoryId: HALF_FINISHED_CATEGORY_ID, id: 4 },
-    { ...achievement, categoryId: NO_NAMECARD_CATEGORY_ID, id: 5 },
+    createAchievement({ categoryId: FINISHED_CATEGORY_ID }),
+    createAchievement({ categoryId: FINISHED_CATEGORY_ID, id: 2 }),
+    createAchievement({ categoryId: HALF_FINISHED_CATEGORY_ID, id: 3 }),
+    createAchievement({ categoryId: HALF_FINISHED_CATEGORY_ID, id: 4 }),
+    createAchievement({ categoryId: NO_NAMECARD_CATEGORY_ID, id: 5 }),
   ];
   const finished = { count: 1, finishedAt: EPOCH };
 

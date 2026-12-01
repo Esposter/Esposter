@@ -2,6 +2,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { computeAdventureExpAtRank } from "#src/services/adventureRank/computeAdventureExpAtRank";
 import { computeAdventureRankStanding } from "#src/services/adventureRank/computeAdventureRankStanding";
 import { MAX_ADVENTURE_RANK } from "#src/services/adventureRank/constants";
+import { ASCENSION_QUEST_IDS } from "#src/services/adventureRank/constants.test";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { describe, expect, test } from "vitest";
 
@@ -9,7 +10,6 @@ const adventureRankTables = await readAdventureRankTables(GAME_DATA_LOCAL_BASE_U
 
 describe(computeAdventureRankStanding, () => {
   const noQuest = new Set<string>();
-  const ascensionQuests = new Set(["25001", "25005", "25009", "25011"]);
   const maxAdventureExp = computeAdventureExpAtRank(adventureRankTables.levels, MAX_ADVENTURE_RANK);
 
   test("a new player is rank 1 at World Level 0, capped at 20", () => {
@@ -40,7 +40,7 @@ describe(computeAdventureRankStanding, () => {
   test("a finished chain of ascension quests lifts the rank to World Level 8's cap of 60", () => {
     expect.hasAssertions();
 
-    expect(computeAdventureRankStanding(adventureRankTables, maxAdventureExp, ascensionQuests)).toStrictEqual({
+    expect(computeAdventureRankStanding(adventureRankTables, maxAdventureExp, ASCENSION_QUEST_IDS)).toStrictEqual({
       rank: 60,
       rankCap: 60,
       worldLevel: 8,

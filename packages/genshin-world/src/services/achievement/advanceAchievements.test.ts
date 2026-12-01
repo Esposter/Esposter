@@ -1,6 +1,7 @@
 import type { Achievement } from "#src/models/achievement/Achievement";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
+import { AchievementTriggerEventKind } from "#src/models/achievement/AchievementTriggerEventKind";
 import { advanceAchievements } from "#src/services/achievement/advanceAchievements";
 import { describe, expect, test } from "vitest";
 
@@ -28,7 +29,10 @@ describe(advanceAchievements, () => {
     primogems: PRIMOGEMS,
     progress: 2,
     titleTextId: "",
-    trigger: { parameters: [[FIRST_QUEST_ID, SECOND_QUEST_ID]], type: "TRIGGER_FINISH_QUEST_OR" },
+    trigger: {
+      parameters: [[FIRST_QUEST_ID, SECOND_QUEST_ID]],
+      type: AchievementTriggerEventKind.TriggerFinishQuestOr,
+    },
   };
   const tier: Achievement = {
     ...counted,
@@ -36,7 +40,7 @@ describe(advanceAchievements, () => {
     preStageAchievementId: COUNTED_ID,
     primogems: 0,
     progress: 1,
-    trigger: { parameters: [[SECOND_QUEST_ID]], type: "TRIGGER_FINISH_QUEST_AND" },
+    trigger: { parameters: [[SECOND_QUEST_ID]], type: AchievementTriggerEventKind.TriggerFinishQuestAnd },
   };
 
   test("should count a quest its trigger names once more, and pay the Primogems once the count is reached", () => {
@@ -119,7 +123,7 @@ describe(advanceAchievements, () => {
       ...counted,
       id: COUNTED_ID,
       progress: 1,
-      trigger: { parameters: [[MAIN_QUEST_ID]], type: "TRIGGER_FINISH_PARENT_QUEST_AND" },
+      trigger: { parameters: [[MAIN_QUEST_ID]], type: AchievementTriggerEventKind.TriggerFinishParentQuestAnd },
     };
 
     expect(
@@ -138,7 +142,7 @@ describe(advanceAchievements, () => {
     const chest: Achievement = {
       ...counted,
       progress: 2,
-      trigger: { parameters: [[CHEST_ID]], type: "TRIGGER_OPEN_WORLD_CHEST" },
+      trigger: { parameters: [[CHEST_ID]], type: AchievementTriggerEventKind.TriggerOpenWorldChest },
     };
 
     expect(
@@ -158,7 +162,7 @@ describe(advanceAchievements, () => {
     const levelled: Achievement = {
       ...counted,
       progress: 1,
-      trigger: { parameters: [[OFFERING_ID], ["3"]], type: "TRIGGER_OFFERING_LEVEL" },
+      trigger: { parameters: [[OFFERING_ID], ["3"]], type: AchievementTriggerEventKind.TriggerOfferingLevel },
     };
     const reachedTwo = advanceAchievements(
       [levelled],
@@ -189,7 +193,7 @@ describe(advanceAchievements, () => {
     const anyChest: Achievement = {
       ...counted,
       progress: 2,
-      trigger: { parameters: [[]], type: "TRIGGER_OPEN_WORLD_CHEST" },
+      trigger: { parameters: [[]], type: AchievementTriggerEventKind.TriggerOpenWorldChest },
     };
     const firstOpening = advanceAchievements(
       [anyChest],
@@ -224,7 +228,7 @@ describe(advanceAchievements, () => {
       progress: 1,
       trigger: {
         parameters: [[FIRST_MONSTER_ID, SECOND_MONSTER_ID, THIRD_MONSTER_ID]],
-        type: "TRIGGER_BATTLE_FOR_MONSTER_DIE_AND",
+        type: AchievementTriggerEventKind.TriggerBattleForMonsterDieAnd,
       },
     };
     const firstDefeat = advanceAchievements([everyMonster], new Map(), defeat(FIRST_MONSTER_ID), EPOCH);
@@ -255,7 +259,7 @@ describe(advanceAchievements, () => {
     const chestInRegion: Achievement = {
       ...counted,
       progress: 1,
-      trigger: { parameters: [[CHEST_ID], [REGION_ID]], type: "TRIGGER_OPEN_WORLD_CHEST" },
+      trigger: { parameters: [[CHEST_ID], [REGION_ID]], type: AchievementTriggerEventKind.TriggerOpenWorldChest },
     };
     // A placed chest's id is its map point, so the game's chest ids in the trigger's first slot are never matched
     const openChest = (scopeId: string) => ({
@@ -283,7 +287,7 @@ describe(advanceAchievements, () => {
     const craftItems: Achievement = {
       ...counted,
       progress: 5,
-      trigger: { parameters: [[COMBINE_TYPE]], type: "TRIGGER_COMBINE_ITEM" },
+      trigger: { parameters: [[COMBINE_TYPE]], type: AchievementTriggerEventKind.TriggerCombineItem },
     };
     const firstCraft = advanceAchievements([craftItems], new Map(), craft(3, COMBINE_TYPE), EPOCH);
 
@@ -305,7 +309,7 @@ describe(advanceAchievements, () => {
     const defeatMonsters: Achievement = {
       ...counted,
       progress: 3,
-      trigger: { parameters: [[MONSTER_ID]], type: "TRIGGER_BATTLE_FOR_MONSTER_DIE_OR" },
+      trigger: { parameters: [[MONSTER_ID]], type: AchievementTriggerEventKind.TriggerBattleForMonsterDieOr },
     };
     const firstDefeat = advanceAchievements([defeatMonsters], new Map(), defeat(MONSTER_ID), EPOCH);
     const secondDefeat = advanceAchievements([defeatMonsters], firstDefeat.progressMap, defeat(MONSTER_ID), EPOCH);
@@ -326,7 +330,7 @@ describe(advanceAchievements, () => {
     const material: Achievement = {
       ...counted,
       progress: 10,
-      trigger: { parameters: [[CHEST_ID, FIRST_QUEST_ID]], type: "TRIGGER_OBTAIN_MATERIAL_NUM" },
+      trigger: { parameters: [[CHEST_ID, FIRST_QUEST_ID]], type: AchievementTriggerEventKind.TriggerObtainMaterialNum },
     };
 
     expect(
@@ -344,7 +348,10 @@ describe(advanceAchievements, () => {
 
     const slotted: Achievement = {
       ...counted,
-      trigger: { parameters: [[MAIN_QUEST_ID], [FIRST_QUEST_ID]], type: "TRIGGER_FINISH_PARENT_QUEST_AND" },
+      trigger: {
+        parameters: [[MAIN_QUEST_ID], [FIRST_QUEST_ID]],
+        type: AchievementTriggerEventKind.TriggerFinishParentQuestAnd,
+      },
     };
 
     expect(
@@ -364,7 +371,7 @@ describe(advanceAchievements, () => {
     const obtained: Achievement = {
       ...counted,
       progress: 10,
-      trigger: { parameters: [[ITEM_ID]], type: "TRIGGER_OBTAIN_ITEM_NUM" },
+      trigger: { parameters: [[ITEM_ID]], type: AchievementTriggerEventKind.TriggerObtainItemNum },
     };
 
     expect(
@@ -383,7 +390,7 @@ describe(advanceAchievements, () => {
     const forged: Achievement = {
       ...counted,
       progress: 1,
-      trigger: { parameters: [["4"]], type: "TRIGGER_FORGE_WEAPON" },
+      trigger: { parameters: [["4"]], type: AchievementTriggerEventKind.TriggerForgeWeapon },
     };
 
     expect(
@@ -410,7 +417,7 @@ describe(advanceAchievements, () => {
     const statueLevel: Achievement = {
       ...counted,
       progress: 1,
-      trigger: { parameters: [["1"], ["10"]], type: "TRIGGER_CITY_LEVEL_UP" },
+      trigger: { parameters: [["1"], ["10"]], type: AchievementTriggerEventKind.TriggerCityLevelUp },
     };
 
     expect(

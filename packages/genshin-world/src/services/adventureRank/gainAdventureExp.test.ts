@@ -1,6 +1,7 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { computeAdventureExpAtRank } from "#src/services/adventureRank/computeAdventureExpAtRank";
 import { MAX_ADVENTURE_RANK, MORA_PER_EXCESS_ADVENTURE_EXP } from "#src/services/adventureRank/constants";
+import { ASCENSION_QUEST_IDS } from "#src/services/adventureRank/constants.test";
 import { gainAdventureExp } from "#src/services/adventureRank/gainAdventureExp";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { describe, expect, test } from "vitest";
@@ -30,9 +31,7 @@ describe(gainAdventureExp, () => {
   test("a gain at rank 60 pays ten Mora for each point", () => {
     expect.hasAssertions();
 
-    const ascensionQuests = new Set(["25001", "25005", "25009", "25011"]);
-
-    expect(gainAdventureExp(adventureRankTables, maxAdventureExp, gain, ascensionQuests)).toStrictEqual({
+    expect(gainAdventureExp(adventureRankTables, maxAdventureExp, gain, ASCENSION_QUEST_IDS)).toStrictEqual({
       adventureExp: maxAdventureExp,
       moraPaid: gain * MORA_PER_EXCESS_ADVENTURE_EXP,
     });

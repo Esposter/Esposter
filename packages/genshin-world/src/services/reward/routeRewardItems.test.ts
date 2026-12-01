@@ -2,6 +2,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Currency } from "#src/models/inventory/Currency";
 import { computeAdventureExpAtRank } from "#src/services/adventureRank/computeAdventureExpAtRank";
 import { MAX_ADVENTURE_RANK, MORA_PER_EXCESS_ADVENTURE_EXP } from "#src/services/adventureRank/constants";
+import { ASCENSION_QUEST_IDS } from "#src/services/adventureRank/constants.test";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { ADVENTURE_EXP_PER_RESIN } from "#src/services/originalResin/constants";
@@ -13,7 +14,6 @@ const adventureRankTables = await readAdventureRankTables(GAME_DATA_LOCAL_BASE_U
 
 describe(routeRewardItems, () => {
   const RESIN = 20;
-  const ascensionQuests = new Set(["25001", "25005", "25009", "25011"]);
 
   test("the Mora that Adventure EXP past rank 60 pays goes into the wallet", () => {
     expect.hasAssertions();
@@ -26,7 +26,7 @@ describe(routeRewardItems, () => {
         adventureRankTables,
         maxAdventureExp,
         gainedAdventureExp,
-        ascensionQuests,
+        ASCENSION_QUEST_IDS,
         EMPTY_WALLET,
         EMPTY_INVENTORY,
         [],

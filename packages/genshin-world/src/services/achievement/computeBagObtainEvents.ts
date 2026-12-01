@@ -2,16 +2,11 @@ import type { AchievementEvent } from "#src/models/achievement/AchievementEvent"
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
+import { countItems } from "#src/services/achievement/countItems";
 
 // The obtain doings a bag write makes: one for each item the bag holds more of after the write, by how many more, and
 // None for an item it takes away. The bag changes only through that write, so an item counts from any source, a quest's
 // Reward or a craft's product alike, and each stack or weapon entry counts toward its item's id
-const countItems = (items: readonly InventoryItem[]): Map<number, number> => {
-  const counts = new Map<number, number>();
-  for (const { definition, quantity } of items) counts.set(definition.id, (counts.get(definition.id) ?? 0) + quantity);
-  return counts;
-};
-
 export const computeBagObtainEvents = (
   previousItems: readonly InventoryItem[],
   nextItems: readonly InventoryItem[],
