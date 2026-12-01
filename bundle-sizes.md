@@ -4,18 +4,18 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4303841 | 4203.0 |
-| genshin-world              | **/*.d.ts                     | 2844587 | 2777.9 |
+| genshin-world              | **/*.js                       | 4318678 | 4217.5 |
+| genshin-world              | **/*.d.ts                     | 2844465 | 2777.8 |
 | @esposter/db               | **/*.js                       |  846450 |  826.6 |
 | genshin-text               | **/*.js                       |  642543 |  627.5 |
 | genshin-engine             | **/*.js                       |  358871 |  350.5 |
 | genshin-interface          | **/*.d.ts                     |  344345 |  336.3 |
-| genshin-world              | index.d.ts                    |  293013 |  286.1 |
+| genshin-world              | index.d.ts                    |  292899 |  286.0 |
 | genshin-world              | style.css                     |  275970 |  269.5 |
 | genshin-interface          | **/*.js                       |  270340 |  264.0 |
 | @esposter/db-schema        | **/*.js                       |  251457 |  245.6 |
 | vue-phaserjs               | **/*.d.ts                     |  242350 |  236.7 |
-| genshin-world              | index.js                      |  240755 |  235.1 |
+| genshin-world              | index.js                      |  240641 |  235.0 |
 | genshin-interface          | style.css                     |  196148 |  191.6 |
 | genshin-engine             | **/*.d.ts                     |  134363 |  131.2 |
 | @esposter/shared           | **/*.js                       |  133613 |  130.5 |
@@ -188,4 +188,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 183 files, 13451668 bytes, 13136.4 KiB, 12.83 MiB
+**Total:** 183 files, 13466155 bytes, 13150.5 KiB, 12.84 MiB
