@@ -2,10 +2,10 @@
 import ResourceWhiteboardLabel from "#src/components/Resource/Whiteboard/Label.vue";
 import { createWhiteboardElement } from "#src/services/whiteboard/createWhiteboardElement";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { mount } from "@vue/test-utils";
-import { createPinia, setActivePinia } from "pinia";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { PositionedElementType, ShapeKind, TextSize, toElementTextSvg } from "vue-block-editor-headless";
 
 // A process shape placed the way the whiteboard places one, at the width each case reads
@@ -18,9 +18,7 @@ const createShape = (width: number) =>
   });
 
 describe("resourceWhiteboardLabel", () => {
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   test("the editor draws a label's lines where the export breaks them", () => {
     expect.hasAssertions();

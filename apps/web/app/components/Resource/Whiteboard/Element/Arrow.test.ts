@@ -2,10 +2,11 @@
 import type { ArrowElement } from "vue-block-editor-headless";
 
 import ResourceWhiteboardElementArrow from "#src/components/Resource/Whiteboard/Element/Arrow.vue";
+import { WHITEBOARD_TEXT_COLOR } from "#src/services/whiteboard/palette/constants";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { mount } from "@vue/test-utils";
-import { createPinia, setActivePinia } from "pinia";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import {
   ArrowheadKind,
   ArrowPathKind,
@@ -18,9 +19,7 @@ import {
 } from "vue-block-editor-headless";
 
 describe("resourceWhiteboardElementArrow", () => {
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   const arrow: ArrowElement = {
     color: "",
@@ -57,7 +56,7 @@ describe("resourceWhiteboardElementArrow", () => {
     expect(component.find("path").attributes("stroke-linecap")).toBe("round");
     // The arrowhead is a filled polygon, which no dash pattern reaches
     expect(component.find("polygon").attributes("stroke-dasharray")).toBeUndefined();
-    expect(component.find("polygon").attributes("fill")).toBe("currentColor");
+    expect(component.find("polygon").attributes("fill")).toBe(WHITEBOARD_TEXT_COLOR);
   });
 
   test("an arrow route is drawn straight at the architect level", () => {

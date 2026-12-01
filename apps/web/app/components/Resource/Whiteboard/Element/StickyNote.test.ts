@@ -1,15 +1,13 @@
 // @vitest-environment happy-dom
 import ResourceWhiteboardElementStickyNote from "#src/components/Resource/Whiteboard/Element/StickyNote.vue";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { mount } from "@vue/test-utils";
-import { createPinia, setActivePinia } from "pinia";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { DashPattern, PositionedElementType, SketchLevel, StrokeWidth, TextSize } from "vue-block-editor-headless";
 
 describe("resourceWhiteboardElementStickyNote", () => {
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   test("a sticky note takes a fill and text", () => {
     expect.hasAssertions();
@@ -22,7 +20,7 @@ describe("resourceWhiteboardElementStickyNote", () => {
       id: v7(),
       sketchLevel: SketchLevel.Artist,
       strokeWidth: StrokeWidth.Medium,
-      text: "Review",
+      text: "a",
       textSize: TextSize.Small,
       type: PositionedElementType.StickyNote,
       width: 160,

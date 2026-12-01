@@ -12,9 +12,7 @@ import { describe, expect, test } from "vitest";
 describe("resourceWhiteboardElementImage", () => {
   const FILE_ID = "0".repeat(64);
 
-  test("setting alt text from the properties panel names the image", async () => {
-    expect.hasAssertions();
-
+  const mountAltTextPanel = async () => {
     const image = createWhiteboardImageElement(FILE_ID, { x: 0, y: 0 });
     const whiteboardStore = useWhiteboardStore();
     const { editState } = storeToRefs(whiteboardStore);
@@ -23,29 +21,32 @@ describe("resourceWhiteboardElementImage", () => {
       props: { element: image, index: 0 },
     });
 
-    await panel.get("input").setValue("Quarterly chart");
+    return { editState, image, panel };
+  };
+
+  test("setting alt text from the properties panel names the image", async () => {
+    expect.hasAssertions();
+
+    const { editState, image, panel } = await mountAltTextPanel();
+    const altText = "a";
+
+    await panel.get("input").setValue(altText);
     await panel.get("input").trigger("focusout");
 
-    const namedImage: ImageElement = { ...image, altText: "Quarterly chart" };
+    const namedImage: ImageElement = { ...image, altText };
 
     expect(editState.value.document).toStrictEqual({ elements: [namedImage] });
 
     const canvasImage = await mountSuspended(ResourceWhiteboardElementImage, { props: { image: namedImage } });
 
     expect(canvasImage.get("image").attributes("role")).toBe("img");
-    expect(canvasImage.get("image").attributes("aria-label")).toBe("Quarterly chart");
+    expect(canvasImage.get("image").attributes("aria-label")).toBe(altText);
   });
 
   test("a new image starts with no alt text", async () => {
     expect.hasAssertions();
 
-    const image = createWhiteboardImageElement(FILE_ID, { x: 0, y: 0 });
-    const whiteboardStore = useWhiteboardStore();
-    const { editState } = storeToRefs(whiteboardStore);
-    editState.value = createWhiteboardEditState({ elements: [image] });
-    const panel = await mountSuspended(ResourceWhiteboardEditorPropertiesAltText, {
-      props: { element: image, index: 0 },
-    });
+    const { image, panel } = await mountAltTextPanel();
     const canvasImage = await mountSuspended(ResourceWhiteboardElementImage, { props: { image } });
 
     expect((panel.get("input").element as HTMLInputElement).value).toBe("");

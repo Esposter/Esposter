@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import ResourceWhiteboardElementShape from "#src/components/Resource/Whiteboard/Element/Shape.vue";
+import { WHITEBOARD_TEXT_COLOR } from "#src/services/whiteboard/palette/constants";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { mount } from "@vue/test-utils";
-import { createPinia, setActivePinia } from "pinia";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import {
   CornerStyle,
   DashPattern,
@@ -23,9 +24,7 @@ const readExportAttribute = (svg: string, name: string): string | undefined =>
   new RegExp(`${name}="([^"]*)"`, "u").exec(svg)?.[1];
 
 describe("resourceWhiteboardElementShape", () => {
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   const shape = {
     color: "",
@@ -37,7 +36,7 @@ describe("resourceWhiteboardElementShape", () => {
     kind: ShapeKind.Process,
     sketchLevel: SketchLevel.Artist,
     strokeWidth: StrokeWidth.Medium,
-    text: "Review",
+    text: "a",
     textSize: TextSize.Small,
     type: PositionedElementType.Shape,
     width: 120,
@@ -76,8 +75,8 @@ describe("resourceWhiteboardElementShape", () => {
 
     const component = mount(ResourceWhiteboardElementShape, { props: { shape } });
 
-    expect(component.find("path").attributes("stroke")).toBe("currentColor");
-    expect(component.find("text").attributes("fill")).toBe("currentColor");
+    expect(component.find("path").attributes("stroke")).toBe(WHITEBOARD_TEXT_COLOR);
+    expect(component.find("text").attributes("fill")).toBe(WHITEBOARD_TEXT_COLOR);
   });
 
   test("a shape with no fill draws an open outline", () => {
@@ -96,7 +95,7 @@ describe("resourceWhiteboardElementShape", () => {
     const openComponent = mount(ResourceWhiteboardElementShape, { props: { shape } });
     const filledComponent = mount(ResourceWhiteboardElementShape, { props: { shape: filledShape } });
 
-    expect(openComponent.find("path").attributes("stroke")).toBe("currentColor");
+    expect(openComponent.find("path").attributes("stroke")).toBe(WHITEBOARD_TEXT_COLOR);
     expect(filledComponent.find("path").attributes("stroke")).toBe(EXPORT_LINE_COLOR);
     expect(readExportAttribute(toShapeSvg(filledShape), "stroke")).toBe(EXPORT_LINE_COLOR);
   });

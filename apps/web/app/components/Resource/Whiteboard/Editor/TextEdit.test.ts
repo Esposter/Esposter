@@ -2,16 +2,14 @@
 import ResourceWhiteboardEditorTextEdit from "#src/components/Resource/Whiteboard/Editor/TextEdit.vue";
 import { WHITEBOARD_PROCESS } from "#src/services/whiteboard/constants.test";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { mount } from "@vue/test-utils";
-import { createPinia, setActivePinia } from "pinia";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { HorizontalAlignment, PositionedElementType, TextSize } from "vue-block-editor-headless";
 
 describe("resourceWhiteboardEditorTextEdit", () => {
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   test("the editor is set over the shape's text at its size, scaled with the zoom, centred on the shape's middle", () => {
     expect.hasAssertions();

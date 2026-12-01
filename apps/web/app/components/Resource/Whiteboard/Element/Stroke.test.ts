@@ -2,16 +2,14 @@
 import type { StrokeElement } from "vue-block-editor-headless";
 
 import ResourceWhiteboardElementStroke from "#src/components/Resource/Whiteboard/Element/Stroke.vue";
+import { setupPinia } from "#src/store/setupPinia.test";
 import { mount } from "@vue/test-utils";
-import { createPinia, setActivePinia } from "pinia";
 import { v7 } from "uuid";
-import { beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { PositionedElementType, StrokeWidth } from "vue-block-editor-headless";
 
 describe("resourceWhiteboardElementStroke", () => {
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   // A stroke with a quick turn at its middle point, which a polyline would draw as a corner
   const stroke: StrokeElement = {
