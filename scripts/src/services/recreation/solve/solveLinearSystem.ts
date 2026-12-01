@@ -10,7 +10,8 @@ export const solveLinearSystem = (matrix: readonly number[][], vector: readonly 
     const pivotRow = rows[pivot];
     const pivotValue = pivotRow?.[column] ?? 0;
     if (!pivotRow || Math.abs(pivotValue) < Number.EPSILON) return undefined;
-    [rows[column], rows[pivot]] = [pivotRow, rows[column] ?? pivotRow];
+    rows[pivot] = rows[column] ?? pivotRow;
+    rows[column] = pivotRow;
     for (let row = column + 1; row < size; row++) {
       const target = rows[row];
       if (!target) continue;

@@ -23,7 +23,9 @@ export const createSimplexNoise = (seed: number): ((x: number, y: number) => num
   const table = Uint8Array.from({ length: 256 }, (_value, index) => index);
   for (let index = table.length - 1; index > 0; index--) {
     const swapIndex = Math.floor(random() * (index + 1));
-    [table[index], table[swapIndex]] = [table[swapIndex] ?? 0, table[index] ?? 0];
+    const swapped = table[index] ?? 0;
+    table[index] = table[swapIndex] ?? 0;
+    table[swapIndex] = swapped;
   }
   const permutation = Uint8Array.from({ length: 512 }, (_value, index) => table[index & 255] ?? 0);
 

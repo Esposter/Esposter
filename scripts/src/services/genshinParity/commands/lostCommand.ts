@@ -126,11 +126,7 @@ export const lostCommand: SubCommandsDef[string] = defineCommand({
         for (let cell = 0; cell < plan.width * plan.height; cell++) {
           const count = plan.counts[cell] ?? 0;
           const share = count > 0 ? (plan.losses[cell] ?? 0) / count / LOST_FULL : 0;
-          [pixels[cell * 3], pixels[cell * 3 + 1], pixels[cell * 3 + 2]] = [
-            toByte(share),
-            toByte(share - 1),
-            toByte(share - 1),
-          ];
+          pixels.set([toByte(share), toByte(share - 1), toByte(share - 1)], cell * 3);
         }
         await mkdir(PLANS_DIRECTORY, { recursive: true });
         const imagePath = join(PLANS_DIRECTORY, `${referenceId}.${args.family}.lost.png`);

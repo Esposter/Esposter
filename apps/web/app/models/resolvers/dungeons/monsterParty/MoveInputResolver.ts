@@ -36,10 +36,9 @@ export class MoveInputResolver extends AInputResolver {
 
       const monsterPartyInfoPanelStore = useMonsterPartyInfoPanelStore();
       const { infoDialogMessage } = storeToRefs(monsterPartyInfoPanelStore);
-      [player.value.monsters[index], player.value.monsters[monsterPartyOptionGrid.index]] = [
-        takeOne(player.value.monsters, monsterPartyOptionGrid.index),
-        takeOne(player.value.monsters, index),
-      ];
+      const monsterToMove = takeOne(player.value.monsters, index);
+      player.value.monsters[index] = takeOne(player.value.monsters, monsterPartyOptionGrid.index);
+      player.value.monsters[monsterPartyOptionGrid.index] = monsterToMove;
 
       sceneMode.value = SceneMode.Default;
       monsterIdToMove.value = "";

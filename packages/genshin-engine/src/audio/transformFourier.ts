@@ -29,8 +29,12 @@ export const transformFourier = (real: Float64Array, imaginary: Float64Array): v
     for (; reversed & bit; bit >>= 1) reversed ^= bit;
     reversed ^= bit;
     if (index < reversed) {
-      [real[index], real[reversed]] = [real[reversed] ?? 0, real[index] ?? 0];
-      [imaginary[index], imaginary[reversed]] = [imaginary[reversed] ?? 0, imaginary[index] ?? 0];
+      const swappedReal = real[index] ?? 0;
+      real[index] = real[reversed] ?? 0;
+      real[reversed] = swappedReal;
+      const swappedImaginary = imaginary[index] ?? 0;
+      imaginary[index] = imaginary[reversed] ?? 0;
+      imaginary[reversed] = swappedImaginary;
     }
   }
   const twiddles = getTwiddleTable(length);

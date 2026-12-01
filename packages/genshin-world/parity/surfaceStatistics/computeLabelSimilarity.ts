@@ -179,7 +179,9 @@ export const computeLabelSimilarity = async ({
         count,
         CombineMode.Sum,
       );
-      [buffers.termSums.current, buffers.termSums.next] = [buffers.termSums.next, buffers.termSums.current];
+      const { next: termSumsNext } = buffers.termSums;
+      buffers.termSums.next = buffers.termSums.current;
+      buffers.termSums.current = termSumsNext;
       recorder.combine(
         buffers.shareSums.current,
         buffers.coverage,
@@ -188,7 +190,9 @@ export const computeLabelSimilarity = async ({
         count,
         CombineMode.Sum,
       );
-      [buffers.shareSums.current, buffers.shareSums.next] = [buffers.shareSums.next, buffers.shareSums.current];
+      const { next: shareSumsNext } = buffers.shareSums;
+      buffers.shareSums.next = buffers.shareSums.current;
+      buffers.shareSums.current = shareSumsNext;
       if (!isCoarsest) {
         const coarser = takeOne(scales, scale + 1);
         recorder.halve(buffers.coverage, coarser.coverage, levelWidth, coarser.count);
