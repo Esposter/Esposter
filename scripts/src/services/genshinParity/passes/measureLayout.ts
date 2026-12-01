@@ -51,11 +51,14 @@ export const measureLayout = async (
     );
     const referenceFamilies = await withFinalizerAsync(
       async () => {
-        const referencePath = await getReferencePath(referenceId);
+        const readReferenceSize = async () => {
+          const referencePath = await getReferencePath(referenceId);
+          return sharp(referencePath).metadata();
+        };
         const [{ pose }, offsets, { height, width }] = await Promise.all([
           solveReferenceCamera(referencePage, referenceId, component),
           readFamilyOffsets(referencePage),
-          sharp(referencePath).metadata(),
+          readReferenceSize(),
         ]);
         return families.map(({ name, pairs, row: { count, length } }) => {
           const [x, y, z] = offsets[name] ?? [0, 0, 0];
