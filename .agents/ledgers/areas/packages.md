@@ -604,6 +604,7 @@
 - `packages/genshin-world/src/services/party` — `healPartyMember.test.ts`, `healPartyMember.ts`, `lightAscendantGleam.test.ts`, `lightAscendantGleam.ts`, `quickSetupPartyTeam.test.ts`, `quickSetupPartyTeam.ts`, `renamePartyTeam.test.ts`, `renamePartyTeam.ts`, `reviveParty.test.ts`, `reviveParty.ts`, `setPartyTeamCharacters.test.ts`, `setPartyTeamCharacters.ts`, `spendDew.test.ts`, `spendDew.ts`, `spendPartyMemberEnergy.test.ts`, `spendPartyMemberEnergy.ts`, `startPartyLunarReactions.test.ts`, `startPartyLunarReactions.ts`, `stepMoondrifts.test.ts`, `stepMoondrifts.ts`, `stepPartyCooldowns.test.ts`, `stepPartyCooldowns.ts`, `stepPartyElementalStates.ts`, `stepPartyFall.test.ts`, `stepPartyFall.ts`, `stepVerdantDew.test.ts`, `stepVerdantDew.ts`, `switchPartyMember.test.ts`, `switchPartyMember.ts`
 - `packages/genshin-world/src/services/profile`
 - `packages/genshin-world/src/services/puzzle`
+- `packages/genshin-world/src/services/puzzle` — `createChestPlaces.ts`, `createSeelie.test.ts`, `createTimeTrialMarker.test.ts`
 - `packages/genshin-world/src/services` — `quest`, `reliquary`
 - `packages/genshin-world/src/services/reputation`
 - `packages/genshin-world/src/services/resident`

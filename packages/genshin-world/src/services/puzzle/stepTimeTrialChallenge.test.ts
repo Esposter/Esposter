@@ -2,6 +2,7 @@ import { TimeTrialChallengeState } from "#src/models/puzzle/TimeTrialChallengeSt
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { computeTimeTrialChestPlaces } from "#src/services/puzzle/computeTimeTrialChestPlaces";
 import { createTimeTrialChallenge } from "#src/services/puzzle/createTimeTrialChallenge";
+import { createTimeTrialMarker } from "#src/services/puzzle/createTimeTrialMarker.test";
 import { startTimeTrialChallenge } from "#src/services/puzzle/startTimeTrialChallenge";
 import { stepTimeTrialChallenge } from "#src/services/puzzle/stepTimeTrialChallenge";
 import { strikeTimeTrialTarget } from "#src/services/puzzle/strikeTimeTrialTarget";
@@ -11,11 +12,7 @@ describe(stepTimeTrialChallenge, () => {
   test("a missed target before the timer ends gives no chest", () => {
     expect.hasAssertions();
 
-    const marker = {
-      challenge: { ...createTimeTrialChallenge(), targetCount: 2 },
-      id: "id",
-      position: { x: 3, z: -4 },
-    };
+    const marker = createTimeTrialMarker();
     startTimeTrialChallenge(marker.challenge);
     strikeTimeTrialTarget(marker.challenge);
     stepTimeTrialChallenge(marker.challenge, marker.challenge.limitSeconds);

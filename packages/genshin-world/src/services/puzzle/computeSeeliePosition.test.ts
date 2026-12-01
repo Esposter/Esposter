@@ -1,24 +1,14 @@
-import type { Seelie } from "#src/models/puzzle/Seelie";
-
 import { SeelieState } from "#src/models/puzzle/SeelieState";
 import { computeSeeliePosition } from "#src/services/puzzle/computeSeeliePosition";
+import { createSeelie } from "#src/services/puzzle/createSeelie.test";
 import { describe, expect, test } from "vitest";
 
 describe(computeSeeliePosition, () => {
-  const START = { x: 0, z: 0 };
-  const COURT = { x: 10, z: 4 };
-  const createSeelie = (progress: number): Seelie => ({
-    court: COURT,
-    id: "id",
-    progress,
-    start: START,
-    state: SeelieState.Led,
-    unfollowedSeconds: 0,
-  });
-
   test("a Seelie led halfway stands halfway along its route", () => {
     expect.hasAssertions();
 
-    expect(computeSeeliePosition(createSeelie(0.5))).toStrictEqual({ x: 5, z: 2 });
+    const seelie = createSeelie({ court: { x: 10, z: 4 }, progress: 0.5, state: SeelieState.Led });
+
+    expect(computeSeeliePosition(seelie)).toStrictEqual({ x: 5, z: 2 });
   });
 });
