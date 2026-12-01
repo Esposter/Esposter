@@ -9,7 +9,6 @@ import { z } from "zod";
 // Character, a weapon's for a weapon), how many it gives, and the costs it is bought with. It has no sale dates, since
 // The rotation gives none, so it is always on offer while its month holds
 export type PaimonsBargainsGood = Pick<ShopGood, "costs" | "itemCount" | "itemId"> & ShopGoodLimit;
-
 // The costs one of Paimon's Bargains' sets is sold at each time: the items it is bought with and how many of each, and
 // How many of the set a player may buy in a refresh, and when that limit comes back
 export interface PaimonsBargainsPrice {
@@ -17,7 +16,6 @@ export interface PaimonsBargainsPrice {
   costs: ShopGoodCost[];
   refresh: ShopRefresh;
 }
-
 // Paimon's Bargains' rotation as the shops dataset holds it: the pairs of characters it offers in turn, by their avatar
 // Ids, in the order the pairs come round, and the five weapons of each set, Blackcliff and Royal, by their weapon ids.
 // Each slot of the pair and of the set is bought as one good, by its goods id, and the characters and the weapons each

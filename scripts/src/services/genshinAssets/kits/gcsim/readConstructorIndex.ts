@@ -4,7 +4,6 @@ import { checkIsInScope } from "#src/services/genshinAssets/kits/gcsim/checkIsIn
 const TABLE_DECLARATION_REGEX = /^\s*(?:var |const )?(?<name>[A-Za-z_]\w*)\s*(?::=|=)\s*\[\]/u;
 // The local a use binds to a table's cell, `x` in `x := tbl[i]` or `var x = tbl[i]`
 const BOUND_LOCAL_REGEX = /^\s*(?:var\s+)?(?<local>[A-Za-z_]\w*)\s*(?::=|=)(?!=)/u;
-
 // The constructor an area is read from, by the line it is cited at.
 // A table's declaration line is cited by its row, so the constructor is the nearest
 // `combat.New` line above the first use of the table below it.

@@ -10,7 +10,6 @@ import { readTalkConfigs } from "#src/services/genshinText/readTalkConfigs";
 
 // The manual text map's key for a character's title, the key's prefix before the character's id
 const NPC_TITLE_PREFIX = "NPC_TITLE_";
-
 // The dialog, character, talk and manual text tables every talk is read from, read once for all of a build's talks. A
 // Dialog's text hash is the key the English text map files its line under, which the table does not always give
 export const readTalkTables = async (englishTextMap: ReadonlyMap<string, string>): Promise<TalkTables> => {

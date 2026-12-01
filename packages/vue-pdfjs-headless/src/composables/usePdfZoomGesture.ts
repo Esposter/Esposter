@@ -15,7 +15,6 @@ interface UsePdfZoomGestureOptions {
   // Reads the viewer the gestures scale, which is built once the document's viewer is ready
   getViewer: () => PdfJsViewer | undefined;
 }
-
 // Pinch and Ctrl with the wheel scale the viewer about the pointer, keeping the content under it where it was.
 // The listeners sit on the container under one abort signal of their own, so the scope's end releases them all
 export const usePdfZoomGesture = ({ container, getViewer }: UsePdfZoomGestureOptions): void => {

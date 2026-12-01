@@ -12,7 +12,6 @@ interface SampledQuestion {
   target: number;
   units: string[];
 }
-
 // The units to read next. Each question's open cells are drawn in a seeded order, rarest question first, until it holds
 // Its target of judged cells or every open cell it has. A drawn unit is judged for every question still short of its
 // Own target that holds it open, so a question can be full before its own draws reach it.

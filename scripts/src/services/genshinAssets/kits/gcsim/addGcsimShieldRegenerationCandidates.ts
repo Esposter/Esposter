@@ -12,7 +12,6 @@ const SHIELD_DELAYS = [
   { constantName: "burstShieldAfterBenisonStack", path: "frames.radiantPsalterShieldAfterBenisonStack" },
   { constantName: "burstShieldInitial", path: "frames.radiantPsalterShield" },
 ] as const;
-
 // Each shield delay as the number its gcsim constant holds, cited at the line the constant is declared on
 export const addGcsimShieldRegenerationCandidates = (
   { add, toFile }: GcsimKitCandidateWriter,

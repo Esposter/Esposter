@@ -15,7 +15,6 @@ import { readRangeBodyStart } from "#src/services/genshinAssets/kits/gcsim/readR
 // A loop over its enemies fires at each one in the area, so a single-target hit it fires lands on every enemy there.
 // A random subset of the area, `RandomEnemiesWithinArea`, reaches only some of them, so it is no such query.
 const ENEMIES_WITHIN_AREA_CALLEE = "EnemiesWithinArea";
-
 // Each loop over an area query's enemies in a file, read at its `range` token
 export const readEnemyQueryLoops = (tokens: readonly GoToken[], scope: GoScope, file: string): EnemyQueryLoop[] =>
   tokens.flatMap((token, position) => {

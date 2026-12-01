@@ -11,7 +11,6 @@ import { toGoNumberValue } from "#src/services/genshinAssets/kits/gcsim/toGoNumb
 import { exhaustiveGuard } from "@esposter/shared";
 
 const CONVERSION_CALLEES = new Set(["float64", "int"]);
-
 // A Go expression's value as gcsim's action files compute their hitmarks and frames: numbers and their sums, slices,
 // Indexes into them, the frame helpers, the numeric conversions and the ceiling, each name read through the package's
 // Constants. Anything else, a call into the simulation or a name the package does not define, has no value

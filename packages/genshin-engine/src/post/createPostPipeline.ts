@@ -144,7 +144,6 @@ export const createPostPipeline = ({
     resolvedNode = traaNode;
     // oxlint-enable typescript/no-unsafe-class-instance-assignment
   }
-
   // The white balance before the curve, as the uber pass draws _WhiteBalanceMat
   const displayNode = renderOutput(vec4(toneMapGenshinNode(whiteBalance.mul(resolvedNode.rgb)), resolvedNode.a));
   // oxlint-disable typescript/no-unsafe-class-instance-assignment -- three's node types, typescript-eslint#13214

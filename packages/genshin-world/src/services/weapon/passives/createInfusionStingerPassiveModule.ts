@@ -6,7 +6,6 @@ import { addPassiveStack } from "#src/services/kit/effects/addPassiveStack";
 import { takeOne } from "@esposter/shared";
 
 const INFUSION_STINGER_COOLDOWN_SECONDS = 1;
-
 // Infusion Stinger at its rank: each elemental hit its wielder deals adds an All DMG Bonus stack, up to the rank's
 // Maximum stacks for the rank's seconds, once every second
 export const createInfusionStingerPassiveModule = (params: number[]): PassiveModule => {

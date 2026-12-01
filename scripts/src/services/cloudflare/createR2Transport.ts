@@ -8,7 +8,6 @@ import { createSemaphore, createSigV4Fetch } from "@esposter/shared";
 
 // One slot pool for every transport, so the dev and prod clients of a publish draw on the same connections
 const runR2Request = createSemaphore(R2_MAX_CONCURRENT_REQUESTS);
-
 // The signed transport to R2's S3 API for one environment's buckets. Its token is that environment's own, named
 // `<env>_R2_*`, since a token reaches only its environment's bucket, it is read from the environment when the transport
 // Is made

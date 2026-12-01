@@ -23,7 +23,6 @@ export default defineNuxtPlugin(() => {
     // Every push is posted here, including the ones whose type never asked for the bell — a chat message is read
     // Where the conversation is, and re-reading the panel for each one would be a query per message received
     if (!payload || !AppNotificationTypeChannelMap[payload.data.type].includes(NotificationChannel.Bell)) return;
-
     // A loaded list has a watch on the notification topic, which the push's write published, so its read brings the
     // Push in and toasts it. Only a tab whose list never loaded has no watch, and reads the push itself. The listener
     // Slot is synchronous, so that read is handed to the store without a wait, and the store owns queueing overlapping

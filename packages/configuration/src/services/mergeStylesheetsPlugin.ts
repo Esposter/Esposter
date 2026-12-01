@@ -8,7 +8,6 @@ import { mergeStylesheets } from "#src/services/mergeStylesheets";
 // Stylesheet's source and the chunks that render it, then writes `style.css` again in module-id order. It runs `post`,
 // After tsdown's own generate step, so the file it replaces is the one tsdown emitted
 const STYLESHEET_BUNDLE_NAME = "style.css";
-
 // An inline stylesheet import is a JavaScript string, not a rule the bundle joins
 const INLINE_QUERY_REGEX = /[?&]inline\b/u;
 

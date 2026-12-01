@@ -8,6 +8,5 @@ export const friendRequestsInSocialRelation = defineRelationsPart(schema, (r) =>
     sender: r.one.usersInAuth({ from: r.friendRequestsInSocial.senderId, optional: false, to: r.usersInAuth.id }),
   },
 }));
-
 // @TODO: https://github.com/drizzle-team/drizzle-orm/issues/695
 export const FriendRequestInSocialRelations = { sender: { columns: PublicUserColumns } } as const;

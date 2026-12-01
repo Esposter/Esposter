@@ -43,7 +43,6 @@ export const socialPropsSchema: z.ZodObject<
   { [K in keyof typeof socialAttributes]: MjmlAttributeSchema },
   z.core.$strict
 > = z.strictObject({ ...createMjmlAttributeShape(socialAttributes) }) satisfies z.ZodType<OwnProps<MjmlSocialProps>>;
-
 // The social component: the attributes it takes, the props its schema reads and what it renders
 const mjmlSocialTypeFields = {
   allowedAttributes: socialAttributes,

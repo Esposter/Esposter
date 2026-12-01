@@ -3,7 +3,6 @@ export const EXPORTED_TYPE_MESSAGE =
 
 export const INLINE_TYPE_MESSAGE =
   "`defineProps` takes a named type, never an inline object literal — declare `interface Props` above it.";
-
 // The name is the prop's own, so the message names the prop the destructure is about to lose
 export const buildUnreadDestructureMessage = (name: string): string =>
   `\`${name}\` is not read by the script, and a template reads a prop by its bare name, so drop it from the destructure.`;

@@ -20,7 +20,6 @@ interface Props {
   isEditable?: true | undefined;
   visual: Visual;
 }
-
 // The panel's border is the renderer's frame around it. Each child is drawn by the caller's child slot, so the group
 // Draws it the way its own dashboard does
 defineSlots<{ default: (props: { visual: Visual }) => unknown }>();

@@ -7,7 +7,6 @@ import { spawn } from "@esposter/shared-node/child-process";
 import { writeFileSync } from "node:fs";
 
 const DIAGNOSTIC_REGEX = /error TS\d+/u;
-
 // Writes one program and has the compiler count it under the package's flags. A case that does not compile counts
 // Nothing useful, so a diagnostic throws rather than being measured. The process is awaited rather than run to
 // Completion, so the programs of one run measure side by side, and its output is collected rather than read from a

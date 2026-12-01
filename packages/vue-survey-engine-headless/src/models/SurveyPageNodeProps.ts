@@ -13,7 +13,6 @@ export interface SurveyPageNodeProps extends BlockNodeProps {
   title: string;
   visibleIf: string;
 }
-
 // The own props, without the slot, which the node schema adds beside the id. The enable condition is the panel's, and a
 // Page saved before it holds none
 export const surveyPageNodePropsSchema: z.ZodObject<

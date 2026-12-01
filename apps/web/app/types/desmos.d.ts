@@ -225,7 +225,6 @@ declare namespace Desmos {
      * If invalid bounds are provided, the graphpaper bounds will not be changed.
      */
     setMathBounds(bounds: { bottom?: number; left?: number; right?: number; top?: number }): void;
-
     // Properties
     /**
      * Reset the calculator to a state previously saved using GraphingCalculator.getState.

@@ -7,7 +7,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 
 const KEY_REGEX = /^(?<key>[^\s"#'[{-][^:]*?):(?:\s+(?<value>.*))?$/u;
 const SEQUENCE_ITEM_REGEX = /^-(?:\s+(?<item>.*))?$/u;
-
 // The subset of YAML gcsim's character configs are written in: block mappings and sequences by indentation, a sequence
 // Item opening a mapping or a sequence on its own line, flow collections, on a key's line or below it, plain and quoted
 // Scalars, wrapped over lines as YAML folds them, and comments.

@@ -1,7 +1,6 @@
 import type { Vector } from "#src/models/shared/Vector";
 
 const W = 0.082;
-
 // The edge and point filters: a Gaussian, its first and its second derivative, each normalised as FLIP normalises them
 export const createFeatureFilter = (pixelsPerDegree: number): Vector[] => {
   const deviation = 0.5 * W * pixelsPerDegree;

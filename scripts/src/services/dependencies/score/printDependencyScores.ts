@@ -7,7 +7,6 @@ import { formatAge } from "#src/services/shared/formatAge";
 import { printTable } from "#src/services/shared/printTable";
 
 const YES = "yes";
-
 // One row per catalog entry, in the order the report sorts them: highest score first, or largest bundle first. The
 // Disagreements are listed under the table as rows to re-judge, and an entry no workspace installed is named, since its
 // Installed dimensions score nothing.

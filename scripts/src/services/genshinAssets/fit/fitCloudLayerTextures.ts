@@ -20,7 +20,6 @@ const WISPS_SCALE = 0.5;
 // The correlation's decimals, and the least slope a frequency's central differences must reach for its height to be
 // Read from its slope, past which the differences read nothing of it (the Nyquist row and column)
 const CORRELATION_DECIMALS = 2;
-
 // A sky's cloud layer's textures as the statistics ours are synthesized from (`CloudLayerTextureProfiles`), read off
 // The game's own in the folder given and none of their texels kept: the density's four channels, the curl's two, the
 // Second following the first by their correlation, the wisps' alpha by bands of rows, and the normal map as the height

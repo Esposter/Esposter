@@ -35,7 +35,6 @@ const checkIsRestartedBy = (earlier: KitEffect, effect: KitEffect): boolean => {
     );
   return false;
 };
-
 // Adds an effect to the field's list, the game restarting what it is given again rather than stacking it.
 // A shield is recast over the one a character holds, which ends there, so the earlier one is dropped on the next step.
 // Its explosion, if it has one, goes off then.

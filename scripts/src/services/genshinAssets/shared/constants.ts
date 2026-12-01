@@ -509,7 +509,6 @@ export const LOGIN_DOOR_SOUNDS: readonly SoundStart[] = [
 ];
 
 export const COMPONENT_NAMES: readonly string[] = Object.values(DerivedAssetComponent);
-
 // The table that pays each character's card its reward, and the material kind of a namecard among the reward's items
 export const FETTER_CHARACTER_CARD_TABLE_NAME = "FetterCharacterCardExcelConfigData";
 export const NAMECARD_MATERIAL_TYPE = "MATERIAL_NAMECARD";

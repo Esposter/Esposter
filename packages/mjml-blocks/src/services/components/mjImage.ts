@@ -50,7 +50,6 @@ export const imagePropsSchema: z.ZodObject<
 > = z
   .strictObject({ ...createMjmlAttributeShape(imageAttributes), decorative: z.boolean().optional() })
   .superRefine(checkMjmlAlternativeText) satisfies z.ZodType<OwnProps<MjmlImageProps>>;
-
 // The image component: the attributes it takes, the props its schema reads and what it renders
 const mjmlImageTypeFields = {
   allowedAttributes: imageAttributes,

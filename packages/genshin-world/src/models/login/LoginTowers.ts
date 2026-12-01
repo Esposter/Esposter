@@ -41,7 +41,6 @@ interface LoginTowerSection {
   height: number;
   topRadius: number;
 }
-
 // A slab of a tower's wall: six numbers, as `TowerSlab` holds them
 const towerSlabSchema = z.array(z.number()).length(6) satisfies z.ZodType<TowerSlab>;
 const loginTowerBandSchema = z.object({

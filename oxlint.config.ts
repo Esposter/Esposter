@@ -282,6 +282,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "class-methods-use-this": "off",
     "comments/no-capitalized-identifier": "error",
     "comments/no-over-width-comment": "error",
+    "comments/no-padded-comment": "error",
     "comments/no-repeated-disable-next-line": "error",
     "comments/no-trailing-comment": "error",
     "comments/require-directive-reason": "error",

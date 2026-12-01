@@ -12,7 +12,6 @@ import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { queueKitPassiveHit } from "#src/services/kit/queueKitPassiveHit";
 
 export const FREMINET_CHARACTER_ID = 10_000_085;
-
 // Measured: gcsim (MIT, v2.47.2) freminet/skill.go, skillAligned: each press of the skill queues Spiritbreath Thorn, a
 // Cryo Strike at 62 frames, and none is queued again for nine seconds
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/freminet/skill.go
@@ -39,7 +38,6 @@ const PROC_REACTION_TYPES = new Set<ReactionType>([
   ReactionType.StellarConduct,
   ReactionType.Superconduct,
 ]);
-
 // Freminet's behaviour: his strikes, charged attack, plunges, Pressurized Floe's Upward Thrust and Shadowhunter's
 // Ambush come from his record. Spiritbreath Thorn lands at its hitmark after a press of the skill, unless one queued it
 // Within the last nine seconds. Constellation 4 and 6 answer his own reactions that Shatter, freeze or conduct. What is

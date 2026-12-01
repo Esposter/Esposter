@@ -21,7 +21,6 @@ const computeMemberAccessNames = (identifier: Reference["identifier"], referenci
   }
   return names;
 };
-
 // An enum whose every member has an initializer, sorted by its numeric values when every one of them is a number, and
 // By name otherwise. A member may read another member, which then sorts after it
 const sortEnums: Rule = defineRule({

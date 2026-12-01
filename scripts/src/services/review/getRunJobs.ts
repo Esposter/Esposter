@@ -6,7 +6,6 @@ import { getResult, jsonDateParse } from "@esposter/shared";
 import { z } from "zod";
 
 const runJobsSchema: z.ZodType<{ jobs: ReviewRunJob[] }> = z.object({ jobs: z.array(reviewRunJobSchema) });
-
 // A workflow run's jobs as GitHub reports them
 export const getRunJobs = (runId: string): ReviewRunJob[] =>
   getResult(() => runJobsSchema.parse(jsonDateParse(runGh(["run", "view", runId, "--json", "jobs"])))).match(

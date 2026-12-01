@@ -6,7 +6,6 @@ import { PositionedElementType } from "vue-block-editor-headless";
 interface Props {
   element: PositionedElement;
 }
-
 // One element drawn by its kind, in the order the canvas gives it, so the element list's order is its z-order
 defineProps<Props>();
 </script>

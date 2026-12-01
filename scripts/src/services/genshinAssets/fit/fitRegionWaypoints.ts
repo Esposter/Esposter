@@ -36,7 +36,6 @@ const NEW_MOON_STATUE_PAIRING = {
   labelId: INTERACTIVE_MAP_STATUE_LABEL_ID,
 } as const;
 const PAIRED_LANDMARK_KINDS = new Set<string | undefined>([NEW_MOON_STATUE_PAIRING.kind, WAYPOINT_PAIRING.kind]);
-
 // The Teleport Waypoints of each region in WAYPOINT_REGIONS and the Statues of the New Moon of each in
 // NEW_MOON_STATUE_REGIONS, written into its region's data as landmarks of their own kinds, replacing the ones an
 // Earlier run wrote. Each is paired with the scene's transport point it stands at, and only the official map points of

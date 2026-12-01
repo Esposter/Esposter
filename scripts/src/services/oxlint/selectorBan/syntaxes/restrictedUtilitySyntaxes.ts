@@ -5,7 +5,6 @@ const getStaticAttribute = (name: string) => `VAttribute[directive=false][key.na
 const LAYOUT_ATTRIBUTE = getStaticAttribute(
   String.raw`/^(?:inline-flex|flex|gap-\d+|items-center|justify-center|py-\d+|min-h-8)$/`,
 );
-
 // Template utilities that render nothing or fight the library. A selector's regex is Rust's, so its escapes are
 // Written raw
 export const RESTRICTED_UTILITY_SYNTAXES: SelectorBanList = {

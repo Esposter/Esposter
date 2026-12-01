@@ -12,13 +12,10 @@ export const SKY_TERMS: readonly [...typeof SKY_GRADIENT_TERMS, "halo", "sunHalo
   "sunHalo",
   "moonGlow",
 ];
-
 // A solved name that is no setting of its own is a vector setting's component by its index
 export const COMPONENT_REGEX: RegExp = /^(?<name>.+)\.(?<index>\d+)$/u;
-
 // Every this many pixels across and down is a sample: the sky changes slowly, and a solve reads it many times
 export const SAMPLE_STRIDE = 4;
-
 // The depth bands a haze's pixels are binned by, the edges in metres from 0 up to 640, each band running to the
 // Next edge. The fog solve and the stone light both bin their pixels by them, each closing the table with its own open
 // Top band

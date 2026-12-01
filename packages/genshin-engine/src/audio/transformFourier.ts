@@ -18,7 +18,6 @@ const getTwiddleTable = (length: number): { imaginary: Float64Array; real: Float
   twiddleTableMap.set(length, table);
   return table;
 };
-
 // The discrete Fourier transform of a signal whose length is a power of two, in place: its real and imaginary parts
 // Overwritten by its spectrum's, by the iterative radix-2 Cooley–Tukey butterfly over a bit-reversed order. Each
 // Stage walks its twiddles outermost, so one is read for every block that turns by it

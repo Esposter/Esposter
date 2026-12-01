@@ -11,7 +11,6 @@ export interface ComposedGroundPieceCheck {
   gate: number;
   isHeld: boolean;
 }
-
 // Each held piece of a region is read through the world's own composition.
 // The same function lays the region's pieces over Windrise's base that the world lays.
 // So a piece's composed bar is the RMS of that height less the tiles at its samples.

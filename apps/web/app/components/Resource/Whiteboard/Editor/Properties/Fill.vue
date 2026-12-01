@@ -8,7 +8,6 @@ interface Props {
   element: ShapeElement | StickyNoteElement;
   index: number;
 }
-
 // The fill of a shape or a sticky note, changed as the picker is moved. A shape can also clear its fill back to none,
 // Which a sticky note keeps
 defineProps<Props>();

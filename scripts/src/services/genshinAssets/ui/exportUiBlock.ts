@@ -21,7 +21,6 @@ const runUiExport = (blockPath: string, directory: string, args: string[]): void
     GENSHIN_ANIMESTUDIO_OPTIONS,
   );
 };
-
 // A block's UI as AnimeStudio exports it, with each folder grouped by container.
 // A container is a prefab, or the type a container-less object is grouped under.
 // Its GameObjects and RectTransforms are exported as JSON, and its RectTransforms raw for their layout.

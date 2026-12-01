@@ -9,7 +9,6 @@ declare global {
     computeSurfaceStatistics: (input: unknown) => Promise<number[]>;
   }
 }
-
 // The parity page's root, where the GPU reductions a surface's structure is scored by are served. The caller closes the
 // Page with `close`, which closes the browser it launched
 export const openSurfaceStatisticsPage = async (pageRoot?: string): Promise<SurfaceStatisticsPage> => {

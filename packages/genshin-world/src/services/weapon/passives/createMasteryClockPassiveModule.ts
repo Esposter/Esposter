@@ -9,7 +9,6 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { ID_SEPARATOR, takeOne } from "@esposter/shared";
 
 const MASTERY_CLOCK_ID = "masteryClock";
-
 // A passive that, on each tick of a clock it keeps from the start of the battle, gives its wielder a buff of the rank's
 // Share of its Elemental Mastery, buffed as it stands at the tick, for the rank's seconds, whether or not the wielder
 // Is on the field. Each other member of the deployed team gets the rank's share of that buff. The buffs are sourced by

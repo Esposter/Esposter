@@ -44,13 +44,11 @@ const BURST_CONSTELLATION = 1;
 const BURST_HALF_HEALTH_SHARE = 0.5;
 
 export const KUKI_CHARACTER_ID = 10_000_065;
-
 // Breaking Free raises her Healing Bonus at Ascension 1 while her HP is at or under half
 const getPassiveBonuses = (combatant: Combatant, healthShare: number): { amount: number; attribute: Attribute }[] =>
   combatant.ascension < ASCENSION_1 || healthShare > BREAKING_FREE_HEALTH_SHARE
     ? []
     : [{ amount: BREAKING_FREE_HEALING_BONUS, attribute: Attribute.HealingBonus }];
-
 // Kuki's behaviour: Grass Ring of Sanctification's HP drain and its ring with the ring's Ascension 4 bonuses, the
 // Initial hit's share of Elemental Mastery, Gyoei Narukami Kariyama Rite's hits and Breaking Free's Healing Bonus.
 // Constellations 1 and 2 are built. Constellations 4 and 6 are not, as each reads her HP.
@@ -78,7 +76,6 @@ export const createKukiKitBehaviour = ({
   // The burst's hits, and Constellation 1's wider ones, which her health share at the cast picks as seven or twelve
   const burstHits = readHits("gyoeiNarukamiKariyamaRite");
   const constellationBurstHits = readHits("toCloisterCompassionGyoeiNarukamiKariyamaRite");
-
   // The ring ticks from its first tick each interval. Each tick's heal reads the ring's caster's Max HP, and from
   // Ascension 4 her Elemental Mastery, each with the buffs on her as they stand at that tick
   const castRing = (

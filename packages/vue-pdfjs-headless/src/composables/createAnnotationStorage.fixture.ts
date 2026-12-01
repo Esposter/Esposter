@@ -5,7 +5,6 @@ interface AnnotationStorage {
   setValue: (key: string, value: unknown) => void;
   readonly size: number;
 }
-
 // The renderer's annotation storage, which a drawn, imported or watermarked annotation is written into for a save to
 // Read
 export const createAnnotationStorage = (): AnnotationStorage => {

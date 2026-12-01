@@ -5,7 +5,6 @@ import { STEP_PROGRESS } from "#src/services/dungeons/gridEngine/constants";
 import { DirectionDeltaMap } from "grid-engine-headless";
 
 const NoOffset = { x: 0, y: 0 } as const satisfies Position;
-
 // The pixel a sprite is drawn at, floored: its tile's corner, centred on the tile and bottom aligned on it, plus the
 // Custom offset, plus the share of a tile the step has covered towards the facing direction
 export const getSpritePixelPosition = ({

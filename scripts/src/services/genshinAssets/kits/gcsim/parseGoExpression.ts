@@ -17,7 +17,6 @@ const BinaryOperatorPrecedenceMap: Partial<Record<string, number>> = {
   [BinaryOperatorPrecedence.Subtract]: 1,
 };
 const UNKNOWN_EXPRESSION: GoExpression = Object.freeze({ kind: GoExpressionKind.Unknown });
-
 // One Go expression read from its first token: the literals, integer sums, calls, indexes and composite literals
 // Gcsim's action files write, each operator binding as Go binds it. A form past those, a function literal or a keyed
 // Struct, is read as unknown and skipped to its end. Returns the expression and the position after it, where a line end

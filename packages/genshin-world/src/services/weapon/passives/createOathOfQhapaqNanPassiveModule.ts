@@ -21,7 +21,6 @@ const PYRO_REACTIONS = [
   { element: Element.Pyro, reactionType: ReactionType.Crystallize },
   { element: Element.Pyro, reactionType: ReactionType.Swirl },
 ];
-
 // Oath of Qhapaq Nan at its rank: after a party member triggers a Pyro-related reaction, on the field or not, the
 // Elemental Skill DMG of the wielder rises by the rank's amount for the rank's seconds
 export const createOathOfQhapaqNanPassiveModule = (params: number[]): PassiveModule => {

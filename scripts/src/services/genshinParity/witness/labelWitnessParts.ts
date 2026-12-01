@@ -18,7 +18,6 @@ declare global {
     computeWitnessParts: (family: string) => WitnessPart[];
   }
 }
-
 // Each part of a family the witness draws at a reference's view, numbered where the top of it lands, over the reference
 // And over the witness's own render side by side, so a part is matched to what the reference shows by eye and named as
 // A landmark by its mesh and where it stands. The list is printed with each part's pixel in the reference's own pixels

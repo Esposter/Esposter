@@ -4,7 +4,6 @@ import { GoTokenKind } from "#src/models/genshinAssets/kits/gcsim/GoTokenKind";
 
 const OPENING_BRACKETS = new Set(["(", "[", "{"]);
 const CLOSING_BRACKETS = new Set([")", "]", "}"]);
-
 // The position after the bracketed run opening at the position, nested brackets and all
 export const skipGoBrackets = (tokens: readonly GoToken[], start: number): number => {
   let depth = 0;

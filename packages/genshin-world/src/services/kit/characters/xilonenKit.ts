@@ -20,7 +20,6 @@ import { getKitDefense } from "#src/services/kit/effects/getKitDefense";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 
 export const XILONEN_CHARACTER_ID = 10_000_103;
-
 // Her Blessing starts with 45 points, which drain five a second, and lasts nine seconds, and a sprint in it drains five
 // More points, as gcsim (MIT) xilonen/skill.go enterNightsoul and nightsoulPointReduceTask and xilonen/dash.go do
 const NIGHTSOUL_POINTS = 45;
@@ -44,22 +43,18 @@ const CONSTELLATION_4_ATTACK_TAGS = new Set<AttackTag>([
   AttackTag.NormalAttack,
   AttackTag.PlungingAttack,
 ]);
-
 // The seconds the Blessing lasts, which Constellation 1 lengthens
 const getNightsoulSeconds = ({ constellationCount }: Combatant): number =>
   constellationCount >= CONSTELLATION_1
     ? NIGHTSOUL_SECONDS * CONSTELLATION_1_NIGHTSOUL_DURATION_MULTIPLIER
     : NIGHTSOUL_SECONDS;
-
 // The factor the Blessing's points drain is multiplied by, which Constellation 1 cuts
 const getNightsoulConsumptionMultiplier = ({ constellationCount }: Combatant): number =>
   constellationCount >= CONSTELLATION_1 ? CONSTELLATION_1_NIGHTSOUL_CONSUMPTION_MULTIPLIER : 1;
-
 // Whether a character holds Constellation 4's stacks, one of which its strike spends
 const checkIsConstellation4Standing = (effects: readonly KitEffect[], characterId: number): boolean =>
   checkIsKitStatusActive(effects, characterId, CONSTELLATION_4_STATUS_ID) &&
   countKitResource(effects, characterId, CONSTELLATION_4_STATUS_ID) > 0;
-
 // Whether a strike is one Constellation 4 counts, by the attack it is and a striker who holds a stack
 const checkIsConstellation4Strike = (
   attackTag: AttackTag | undefined,
@@ -69,13 +64,11 @@ const checkIsConstellation4Strike = (
   attackTag !== undefined &&
   CONSTELLATION_4_ATTACK_TAGS.has(attackTag) &&
   checkIsConstellation4Standing(effects, characterId);
-
 // Spends one of a character's Constellation 4 stacks, as gcsim spends one on each enemy hit that strike lands
 const spendConstellation4Stack = (effects: readonly KitEffect[], characterId: number): void => {
   const status = findKitStatus(effects, characterId, CONSTELLATION_4_STATUS_ID);
   if (status) status.stacks = countKitResource(effects, characterId, CONSTELLATION_4_STATUS_ID) - 1;
 };
-
 // Xilonen's behaviour: her skill's press enters the Nightsoul Blessing, which drains its points and ends after nine
 // Seconds as gcsim does, with Blade Roller in place of her normal attacks for the same nine seconds, a press in it
 // Leaves the Blessing, and a sprint in it drains points. Leaving the field ends the Blessing, as gcsim's swap

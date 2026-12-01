@@ -9,7 +9,6 @@ interface Props {
   isDisabled: boolean;
   node: SurveyExpressionNode;
 }
-
 // The calculated value is the answer the runner gives it, which the reader only reads, so the model is never written
 const answer = defineModel<SurveyAnswerValue | undefined>({ default: undefined });
 const { node } = defineProps<Props>();

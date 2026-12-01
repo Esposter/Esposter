@@ -46,7 +46,6 @@ const alignValue = (value: string, precedingText: string) => {
 
   return indentation ? value.replaceAll(LINE_FEED, `${LINE_FEED}${indentation}`) : value;
 };
-
 // A backslash only escapes what the template wrote itself, so a backslash inside a value is never one
 const isEscapeStart = (characters: Character[], index: number) => {
   const character = characters[index];
@@ -54,7 +53,6 @@ const isEscapeStart = (characters: Character[], index: number) => {
 
   return character?.escapable === true && character.value === ESCAPE_CHARACTER && next?.escapable === true;
 };
-
 // A backslash before a newline joins the next line and takes that line's leading blanks with it
 const removeLineContinuations = (characters: Character[]) => {
   const result: Character[] = [];
@@ -100,7 +98,6 @@ const splitLines = (characters: Character[]) => {
 
   return lines;
 };
-
 // A line only counts toward the indentation when it has text after its leading whitespace
 const getIndentation = (line: Character[]) => {
   const indentation = line.findIndex((character) => !isWhitespace(character));
@@ -145,7 +142,6 @@ const readHexadecimal = (characters: Character[], start: number, digits: number)
 
   return hexadecimal;
 };
-
 // Reads `\u{...}` whose backslash is at `index`, returning undefined unless it is a complete code point
 const readBracedCodePoint = (characters: Character[], index: number): Cooked | undefined => {
   if (characters[index + 2]?.value !== "{") return undefined;

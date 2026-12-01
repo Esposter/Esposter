@@ -1,5 +1,4 @@
 const SCALAR_START_REGEX = /(?:^|[:\-[{,])\s*$/u;
-
 // A line with its comment cut off: a `#` that starts the line or follows a space, outside any quoted scalar. A quote
 // Opens one only where a scalar starts, so an apostrophe inside plain text opens nothing
 export const stripComment = (line: string): string => {

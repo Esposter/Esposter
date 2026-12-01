@@ -29,7 +29,6 @@ import { join } from "node:path";
 
 // How many of the chunks no row decodes the error names, the rest counted
 const UNDECODED_SAMPLE_SIZE = 5;
-
 // Every language's text map decoded from the installed game's own chunks, in place of the community dump's maps. The
 // Chunks are found by the path hash each is named under, exported from the blocks the game loads, and every map is
 // Decoded before the dump's maps are emptied, so a failed decode leaves the dump whole. Returns a note per language
@@ -70,7 +69,6 @@ export const decodeGameText = async (): Promise<string[]> => {
       ],
       GENSHIN_ANIMESTUDIO_OPTIONS,
     );
-
   // The length prefix AnimeStudio's raw export leads each blob with, the payload it counts being the chunk
   const readTextMap = ({ block, name }: IndexedAsset): Map<string, string> => {
     const path = join(exportDirectory, block, AssetType.MiHoYoBinData, `${name}.dat`);

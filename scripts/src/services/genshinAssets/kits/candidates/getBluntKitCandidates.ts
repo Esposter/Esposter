@@ -31,7 +31,6 @@ const getSlotAttackTag = (hitPath: string): AttackTag | undefined => {
   const slotPath = hitPath.replace(STANCE_PREFIX_REGEX, "");
   return SLOT_ATTACK_TAG_ENTRIES.find(([pattern]) => pattern.test(slotPath))?.[1];
 };
-
 // The blunt flag of each hit in a kit's record, over the values its sources, overlay and earlier rules give it, as
 // The world's `checkIsBluntHit` reads the hit's own flag: the wiki's exception for the hit's path or its action where
 // The table has one, else blunt as a claymore's normal or charged attack, as a melee weapon's plunge, or as Geo, the

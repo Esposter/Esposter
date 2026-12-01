@@ -9,7 +9,6 @@ export interface MaterialSourceKind {
   hasStandIn: boolean;
   itemId: number;
 }
-
 // A material source in the world as the fit writes it into its region's generated slice: an id the official map's point
 // Gives it, its kind, and the ground point it stands at
 export interface MaterialSourcePlace {

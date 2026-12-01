@@ -14,7 +14,6 @@ const getRuns = (indexes: number[]): { end: number; start: number }[] =>
     else runs.push({ end: index, start: index });
     return runs;
   }, []);
-
 // The z-order operations that stack a selection one way, keeping the order of the selected elements among themselves. A
 // Selection holding the top element cannot bring forward or to the front, and one holding the bottom element cannot
 // Send backward or to the back, so each is no operation

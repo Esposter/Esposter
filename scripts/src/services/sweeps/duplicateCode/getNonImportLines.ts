@@ -11,7 +11,6 @@ const IMPORT_END_REGEX =
   /(?:(?:^|\s)from|^\s*import)\s+["'][^"']+["'](?:\s+with\s*\{(?:(?!\/\/)[^}])*\})?;?\s*(?:\/\/.*)?$/u;
 const ATTRIBUTES_START_REGEX = /["']\s+with\s*\{(?:(?!\/\/)[^}])*(?:\/\/.*)?$/u;
 const ATTRIBUTES_END_REGEX = /^(?:(?!\/\/)[^}])*\};?\s*(?:\/\/.*)?$/u;
-
 // The 1-based lines of a file that are code rather than an import declaration or a blank line.
 export const getNonImportLines = (text: string): Set<number> => {
   const nonImportLines = new Set<number>();

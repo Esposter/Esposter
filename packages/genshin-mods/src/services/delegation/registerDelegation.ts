@@ -13,7 +13,6 @@ import { getNextStreak } from "./getNextStreak";
 import { getNudge } from "./getNudge";
 
 const lookupStreakAtom = atom({ key: "lookupStreak", plugin: "genshin-mods" } as const, InitialState.lookupStreak);
-
 // The count is one update, so calls the model sends in one batch each see the count the call before them left.
 // The nudge is the count's, and a neutral call earns none.
 const countCall = async ($: EngineInterface, call: DelegationCall): Promise<string | undefined> => {
@@ -22,7 +21,6 @@ const countCall = async ($: EngineInterface, call: DelegationCall): Promise<stri
   const streak = await update($, lookupStreakAtom, (value) => getNextStreak(value, step));
   return step === DelegationStep.Lookup ? getNudge(streak) : undefined;
 };
-
 // A hook that rejects lets its call through: a guard that blocked on its own failure would block every call after it
 const letThrough = <E, R>(_$: EngineInterface, e: E, next: (e: E) => R): R => next(e);
 

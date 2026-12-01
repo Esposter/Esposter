@@ -18,7 +18,6 @@ const TEACHINGS_OF_THE_FOREST_COOLDOWN_ID = "teachingsOfTheForestCooldown";
 // The reach about the member on the field within which its hit finds the nearest enemy, as gcsim's 15-metre circle on
 // The player does
 const TEACHINGS_OF_THE_FOREST_REACH = 15;
-
 // Labyrinth Lord's Instruction (King's Squire) at its rank: the wielder's Elemental Skill or Burst gives it Teachings
 // Of the Forest for the rank's seconds, once every rank's cooldown, raising its Elemental Mastery by the rank's amount.
 // Its leaving the field ends the effect, and as the effect ends or runs out the wielder deals a Physical hit at the

@@ -36,7 +36,6 @@ const DENDRO_REACTIONS: ReadonlySet<ReactionType> = new Set([
   ReactionType.Quicken,
   ReactionType.Spread,
 ]);
-
 // The ley line disorders the fight models, by the game's name for each. Their values stay here, not in a dataset:
 // The dump's AbilityOverrideExcelConfigData names the values of only three of the twelve, which are
 // LevelBuff_LoopDungeon_ElemReactIce_7_0, LevelBuff_TowerBuff_GrassReaction_ElemMasteryDelta and

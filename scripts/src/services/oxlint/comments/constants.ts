@@ -51,3 +51,5 @@ export const PADDED_BEFORE_COMMENT_MESSAGE =
   "A `//` comment is the separator above the code it describes, so no blank line goes before it — module scope, class bodies and object literals included. The only gaps a comment sits under are the import block's, a block comment's and the one before a lifecycle hook or watcher. See the formatting skill.";
 export const PADDED_AFTER_COMMENT_MESSAGE =
   "A `//` comment attaches to the code it describes, so no blank line goes after it. A comment left above a blank line describes nothing: move it onto its code, or delete it. See the formatting skill.";
+// The modules a file imports vitest through, which put it under the vitest padding rules
+export const VITEST_MODULE_REGEX: RegExp = /^vitest(?:\/|$)/u;

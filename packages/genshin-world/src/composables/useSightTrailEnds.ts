@@ -15,7 +15,6 @@ interface SightTrailEndsOptions {
   // The regions in reach, whose placed go-to places the quests' clues lead to
   regionDataMap: ReadonlyMap<string, RegionData>;
 }
-
 // The ends the sight's trails lead to: the courts of the Seelies still resting, the bounties' targets standing, and the
 // Go-to places the quests' clues name
 export const useSightTrailEnds = ({

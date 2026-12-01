@@ -15,7 +15,6 @@ export const createInMemoryRateLimiterStore = (maxEntries: number): RateLimiterS
         current && current.resetAt > now
           ? { count: current.count + 1, resetAt: current.resetAt }
           : { count: 1, resetAt: now + intervalInMilliseconds };
-
       // Deleted before it is set again, so the Map's first key is always the least recently counted
       windows.delete(key);
       windows.set(key, window);

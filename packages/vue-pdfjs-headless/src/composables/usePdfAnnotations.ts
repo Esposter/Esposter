@@ -25,7 +25,6 @@ interface UsePdfAnnotationsOptions {
   pdfDocument: MaybeRefOrGetter<PDFDocumentProxy | undefined>;
   viewer: PdfViewerState;
 }
-
 // A text annotation is a comment, and each page's text annotations are read in page order
 const readComments = async (loaded: PDFDocumentProxy): Promise<PdfComment[]> => {
   const pages = await getPdfPages(loaded);
@@ -34,7 +33,6 @@ const readComments = async (loaded: PDFDocumentProxy): Promise<PdfComment[]> => 
       const annotations = await page.getAnnotations();
       // A page's proxy is released once its annotations are read, since the document keeps the proxies it hands out
       page.cleanup();
-
       // The text of a text annotation is its contentsObj's str, since pdf.js gives no contents field on an annotation's
       // Data
       return annotations
@@ -45,12 +43,10 @@ const readComments = async (loaded: PDFDocumentProxy): Promise<PdfComment[]> => 
 
   return pageComments.flat();
 };
-
 // Pdf.js types its storage's editor hook as null, though it calls the hook as a function, so the hook is assigned here
 const setEditorHook = (loaded: PDFDocumentProxy, onEditor: (kind: null | PdfEditorMode) => void) => {
   Object.assign(loaded.annotationStorage, { onAnnotationEditor: onEditor });
 };
-
 // A drawn editor serialises itself, and an imported entry is already the data the renderer saves
 interface StoredFreeText {
   annotationType?: number;
@@ -63,14 +59,12 @@ const readFreeTexts = (loaded: PDFDocumentProxy): PdfFreeText[] =>
   Array.from(loaded.annotationStorage, ([key, value]): PdfFreeText[] => {
     const data: StoredFreeText | undefined = typeof value.serialize === "function" ? value.serialize() : value;
     if (data?.annotationType !== PdfEditorMode.FreeText || !data.rect) return [];
-
     // A drawn editor has no element id until a page it sits on saves it, so its id is the key the renderer stores it
     // Under
     const id = data.id ?? key.slice(PDF_EDITOR_KEY_PREFIX.length);
 
     return [{ contents: data.value ?? "", id, pageNumber: (data.pageIndex ?? 0) + 1, rect: data.rect }];
   }).flat();
-
 // An imported free text is stored as the renderer's own free text, so the save writes it like one drawn. Its key is the
 // XFDF prefix and its id, apart from the renderer's numbered editors, which an imported name could otherwise replace.
 // It has the shape of a copy of a page's editor, which the renderer restores onto its page as an editor.
@@ -122,7 +116,6 @@ export const usePdfAnnotations = ({
   const importXfdf = (xfdf: string): Result<void, string> => {
     const loaded = toValue(pdfDocument);
     if (!loaded) return err("No document is open to import into");
-
     // The ids the document already holds are taken by the reader, so an imported free text named as one keeps an id of
     // Its own
     return readXfdf(xfdf, new Set(readFreeTexts(loaded).map(({ id }) => id))).andThen((freeTexts) => {
@@ -148,7 +141,6 @@ export const usePdfAnnotations = ({
       setEditorHook(loaded, (kind) => {
         // The renderer reports null when it removes an editor, which is not a drawing
         if (kind === null) return;
-
         // The renderer stores an editor as it is drawn, so the last entry stored is the annotation just drawn
         const drawn: { pageIndex: number } | undefined = [...loaded.annotationStorage].at(-1)?.[1];
         if (drawn) onChange?.({ kind, pageNumber: drawn.pageIndex + 1 });

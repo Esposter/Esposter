@@ -55,7 +55,6 @@ const HURRICANE_OF_FREEDOM_SECONDS = 10;
 const HURRICANE_OF_FREEDOM_SOURCE = "Hurricane of Freedom";
 
 export const VENTI_CHARACTER_ID = 10_000_022;
-
 // Venti's behaviour: from one constellation, the aimed shot casts Splitting Gales' arrows, and from two Skyward
 // Sonnet's press and hold take Breeze of Reminiscence's Anemo RES. Wind's Grand Ode casts the Stormeye ahead of him,
 // Its ticks taking Storm of Defiance's Anemo RES from six constellations, and from Ascension 4 a task as its seconds

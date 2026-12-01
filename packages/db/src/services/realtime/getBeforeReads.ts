@@ -15,7 +15,6 @@ export interface BeforeRead {
   select: BatchItem;
   table: Table;
 }
-
 // The reads a write needs before it runs, so the values its rows hold before it are named with the values they hold
 // After it. An update reads the rows its WHERE matches, when its SET writes a scope column. A delete reads the rows
 // Each table it cascades to holds, and the rows of each table a key sets null or to its default changes, so the
@@ -62,7 +61,6 @@ const getWhere = (config: Record<string, unknown> | undefined): SQL | undefined 
   const where = config?.where;
   return is(where, SQL) ? where : undefined;
 };
-
 // The scope columns of a table's rows that match a condition, keyed as the table's definition keys them
 const selectScope = (database: Database, table: Table, scopeKeys: string[], where: SQL | undefined) => {
   const columns = Object.entries(getTableColumns(table)).filter(([key]) => scopeKeys.includes(key));

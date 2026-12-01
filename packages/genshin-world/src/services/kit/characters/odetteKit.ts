@@ -22,7 +22,6 @@ export const DANCE_DOUBLE_ID = "danceDouble";
 // The Dance Double's two attacks by their index in the order they alternate in: Plume, then Wing, then Plume again
 const PLUME = 0;
 const WING = 1;
-
 // Odette's behaviour: her Dance Double, which her skill and her burst each summon, alternating Plume and Wing on the
 // Intervals gcsim gives them. A Stellar Swirl leaves a Stellar Vortex, one at a time. Her Polestar Field on a
 // Stellar-Conduct is not kept here: the reaction path places it for any enabler's Stellar-Conduct (`addPolestarField`).

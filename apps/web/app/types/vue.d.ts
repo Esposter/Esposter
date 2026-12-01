@@ -5,7 +5,6 @@ declare module "vue" {
   interface ButtonHTMLAttributes {
     popovertarget?: string;
   }
-
   // @TODO: https://github.com/vuejs/core/pull/10977
   interface HTMLAttributes {
     popover?: "" | "auto" | "hint" | "manual";

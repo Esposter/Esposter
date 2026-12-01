@@ -23,7 +23,6 @@ import { takeRandom } from "@esposter/shared";
 const DRAGON_BREATH_COUNT = 6;
 
 export const KINICH_CHARACTER_ID = 10_000_101;
-
 // Kinich's behaviour: the burst calls the Ajaw as it is cast, a summon at the body whose lasers' intervals are drawn
 // From the world's seeded random source then, as gcsim draws each as the laser before it fires. Its schedule is counted
 // In frames, as gcsim counts it. His skill's press enters the Nightsoul Blessing with no points, which gain two a

@@ -3,7 +3,6 @@ import { join } from "node:path";
 
 export const CAPTURES_DIRECTORY: string = join(PARITY_DIRECTORY, "captures");
 export const RECORD_FRAME_RATE = 60;
-
 // Encoded on the GPU (this machine's AMD card, through AMF) so the game keeps the CPU and its timing, at a constant
 // Quantiser low enough that edges and colours measure as the game drew them. The frames are converted to BT.709
 // Limited-range YUV and labelled so first: handed the window's BGRA, AMF converts to limited range itself but labels

@@ -8,7 +8,6 @@ import { readAbilNames } from "#src/services/genshinAssets/kits/gcsim/readAbilNa
 const FRAME_LIST_REGEX = /^frames\.(?<name>[^.]+)\.(?<index>\d+)$/u;
 // The word a list's name ends with for the hits it holds: `boundlessOriginHitmarks` holds the hits of "boundlessOrigin"
 const HIT_WORD_REGEX = /(?:Hitmarks|Hitmark|Hits|Hit)$/u;
-
 // A frame list the kit holds with no named constant of its name takes the delays of the queue calls whose attack an
 // `Abil` names by the list's name without its hit word, as many calls as the list has hits, in the order they land.
 // Where the calls do not number as the hits, or do not land in a known order, the list has none

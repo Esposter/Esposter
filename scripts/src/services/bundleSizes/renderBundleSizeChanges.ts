@@ -9,7 +9,6 @@ interface RowMove {
 }
 
 const formatDelta = (delta: number): string => (delta > 0 ? `+${delta}` : `${delta}`);
-
 // One row's move, or nothing when its bytes did not change. A row only in `next` was added, and one only in `previous`
 // Was removed, and both are marked to be read, as is a growth of at least `BUNDLE_SIZE_READ_BYTES`
 const getRowMove = (previousRow: BundleSize | undefined, nextRow: BundleSize | undefined): RowMove | undefined => {
@@ -33,7 +32,6 @@ const getRowMove = (previousRow: BundleSize | undefined, nextRow: BundleSize | u
     };
   return undefined;
 };
-
 // The rows a record change moves, the largest move first, as the lines of its commit body. A reader checks each move
 // Against the change that made it, and the marked ones first
 export const renderBundleSizeChanges = (previous: BundleSize[], next: BundleSize[]): string[] => {

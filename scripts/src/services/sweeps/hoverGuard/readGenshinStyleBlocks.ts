@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const STYLE_BLOCK_REGEX = /<style[^>]*>(?<css>[\s\S]*?)<\/style>/gu;
-
 // Every stylesheet of the two Genshin packages that draw the game's controls, a `.vue` file's style blocks and each
 // `.css` file, with the line each starts on. Git's pathspec `*` crosses directories, so one per extension and package
 // Covers the whole tree

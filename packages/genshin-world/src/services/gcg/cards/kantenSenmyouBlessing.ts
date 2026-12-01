@@ -7,7 +7,6 @@ import { checkIsGcgSwitchCost } from "#src/services/gcg/effects/checkIsGcgSwitch
 import { takeOne } from "@esposter/shared";
 
 const KANTEN_SENMYOU_BLESSING_DAMAGE_BONUS = 1;
-
 // Kanten Senmyou Blessing, Kamisato Ayaka's equipment: while she holds Cryo Elemental Infusion, she deals +1 Cryo DMG.
 // When she is switched to, the switch costs one die less, once per Round (the wiki's Kanten Senmyou Blessing
 // (Equipment Card)).

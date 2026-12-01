@@ -61,7 +61,6 @@ const STILL_ARC_STATE = { end: 1, pulseOpacity: 0, pulseScale: 0, start: 0 } as 
 // Just above the sphere, so a dot or a ring never sinks into it
 const SURFACE_RADIUS = radius * 1.002;
 const getRandomColor = () => takeOne(COLORS, createRandomInteger(COLORS.length - 1));
-
 // A rim of colour on the side of the sphere facing away from the camera: the cheapest edge there is, which is what lets
 // The renderer leave antialiasing off. It fades by alpha rather than adding light, so it reads the same over a light
 // Page and a dark one
@@ -104,7 +103,6 @@ const placeInstances = (mesh: InstancedMesh, points: readonly { lat: number; lng
   }
   mesh.instanceMatrix.needsUpdate = true;
 };
-
 // Everything the globe draws, built on three alone. It owns no loop and no size of its own: the caller says when to
 // Draw, and how wide
 export const createGlobeScene = (canvas: HTMLCanvasElement, initialWidth: number) => {
@@ -179,7 +177,6 @@ export const createGlobeScene = (canvas: HTMLCanvasElement, initialWidth: number
   placeInstances(points, countries);
   for (const [index] of countries.entries()) points.setColorAt(index, new Color(getRandomColor()));
   globe.add(points);
-
   // Every ring is the same shape, so the arcs share one geometry and differ only in colour, scale and opacity
   const ringGeometry = new RingGeometry(0.7, 1, 24);
   const arcMeshes = arcs.map((arc) => {
@@ -203,7 +200,6 @@ export const createGlobeScene = (canvas: HTMLCanvasElement, initialWidth: number
     return { order: arc.order, ring, tube };
   });
   const indicesPerSegment = tubeRadialSegments * 6;
-
   // Drawing never touches the controls: their update fires the change event, and a still globe draws on that event
   const draw = (elapsed: number, isStill: boolean) => {
     for (const { order, ring, tube } of arcMeshes) {

@@ -74,7 +74,6 @@ export const useWorldMapStore = defineStore("world/map", () => {
   // A jump's pose while the screen is faded for it: set, the screen fades to black, and once that fade ends the
   // Character is placed and the pose let go, so the screen fades back in
   const jumpPose = shallowRef<WorldJumpPose>();
-
   // Each start and stop begins a new generation, so a read the last session began settles into nothing once the world
   // Has stopped or restarted, rather than into the session that replaced it
   let generation = 0;

@@ -15,7 +15,6 @@ export interface CallParticipant extends Pick<UserInAuth, "name"> {
   isMuted: boolean;
   userId: UserInAuth["id"];
 }
-
 // A connection's profile before the call names it: the participant in every field but the id the call mints for it
 export type CallParticipantProfile = Except<CallParticipant, "id">;
 

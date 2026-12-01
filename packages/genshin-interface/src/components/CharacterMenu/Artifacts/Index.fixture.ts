@@ -23,7 +23,6 @@ export const props = {
   unequipLabel: "Unequip",
   unlockLabel: "Unlock",
 };
-
 // Her Flower of Life worn and picked, so the details offer Unequip in place of Equip, with its stats drawn under the
 // Details pill, and the two-piece bonus of the set that piece belongs to. The totals and the piece's values are
 // Provisional samples, not the game's

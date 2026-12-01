@@ -41,11 +41,9 @@ import { z } from "zod";
 
 // A node's children are bounded by the most nodes a webpage may hold, so no slot can hold more than a document can
 const boundedChildren = <TSchema extends z.ZodType>(schema: TSchema) => z.array(schema).max(MAX_WEBPAGE_NODES);
-
 // A node's id is bounded and restricted wherever a node holds one, since the id names the node's class in the emitted
 // CSS, which sits inside a `<style>` element
 const nodeIdSchema = z.string().max(MAX_NODE_ID_LENGTH).regex(NODE_ID_REGEX);
-
 // A placeable node's schema, reached lazily since a placeable node holds placeable nodes, so the recursion closes
 // Through the union below
 const placeableNodeSchema = z.lazy((): z.ZodType<WebpagePlaceableNode> => webpagePlaceableNodeSchema);
@@ -84,7 +82,6 @@ const customHtmlNodeSchema = z.object({
   props: z.strictObject({ ...customHtmlNodeType.propsSchema.shape, id: nodeIdSchema }),
   type: z.literal(WebpageNodeType.CustomHtml),
 }) satisfies z.ZodType<CustomHtmlNode>;
-
 // The alternative text rule runs once the fields pass, as the image's own schema runs it
 const imageNodeSchema = z.object({
   props: z
@@ -146,7 +143,6 @@ const videoNodeSchema = z.object({
   props: z.strictObject({ ...videoNodeType.propsSchema.shape, id: nodeIdSchema }),
   type: z.literal(WebpageNodeType.Video),
 }) satisfies z.ZodType<VideoNode>;
-
 // The nodes a placeable slot accepts, each type but Column and Tab, which only Columns and Tabs hold
 // One tuple feeds both the placeable union and the webpage union, so a type added here reaches both
 const webpagePlaceableNodeOptions = [
@@ -169,7 +165,6 @@ export const webpagePlaceableNodeSchema = z.discriminatedUnion(
   webpagePlaceableNodeOptions,
   createAcceptedTypesError(WEBPAGE_PLACEABLE_NODE_TYPES),
 ) satisfies z.ZodType<WebpagePlaceableNode>;
-
 // Any node a webpage holds, of whichever of its types, checked by its type tag and then by its own schema
 export const webpageNodeSchema = z.discriminatedUnion(
   "type",

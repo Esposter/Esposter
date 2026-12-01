@@ -16,7 +16,6 @@ const checkIsReturning = (tokens: readonly GoToken[], open: number, close: numbe
     else if (depth === 0 && tokens[position]?.text === "return") return true;
   return false;
 };
-
 // The blocks of a file opened by `if c.Base.Cons < N {` or `if c.Base.Cons >= N {` that end in a return, each with the
 // Block its `if` sits in, which the code after the return runs in
 export const readReturnedConstellationGates = (tokens: readonly GoToken[]): ReturnedConstellationGate[] => {

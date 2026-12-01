@@ -31,7 +31,6 @@ const GLOW_SCALES: Partial<Record<string, number>> = {
   [LoginStoneFamily.Door]: 0.125,
   [LoginStoneFamily.Towers]: 0.125,
 };
-
 // The stone each family of the login's parts is carved from, as its materials hold it (Login/Scene/Index.reference.ts,
 // Source `stoneShader`, whose programs do not decompile, so its properties are read, not its code): the median colour
 // Of the diffuse textures their slots draw (two materials may share one), the median smoothness of their masks\' red

@@ -33,7 +33,6 @@ interface Props {
   resourceId: string;
   selectedNodeId: string;
 }
-
 // The box of the selected node, kept for the node toolbar placed in the app's own document
 const selectionBox = defineModel<OverlayBox | undefined>("selectionBox");
 const { checkIsHorizontalOwner, draggedNodeId, dropTarget, getElement, hoveredNodeId, resourceId, selectedNodeId } =
@@ -46,7 +45,6 @@ const pageOpen = computed(() => getHeldDocument(resourceId));
 const hoverTitle = computed(() => {
   const open = pageOpen.value;
   if (!open || !hoveredNodeId) return "";
-
   // The shell reads a document of either kind through the kind any of them assigns to, so the pair is typed as that
   const document: BlockDocument = open.document;
   const kind: AnyPageBuilderKind = open.kind;

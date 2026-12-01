@@ -1,7 +1,6 @@
 import type { TypeBenchRow } from "#src/models/benchTypes/TypeBenchRow";
 
 const HEADER_CELLS = ["case", "types", "instantiations"];
-
 // Columns padded to the widest cell, the way the formatter lays out a table, so a format pass never rewrites a result
 // This wrote. The compiler version is in the file because a count is that version's, so a compiler bump shows in the
 // Diff of every result.

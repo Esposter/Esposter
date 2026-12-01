@@ -6,7 +6,6 @@ import { talismanSpirit } from "#src/services/gcg/cards/talismanSpirit";
 import { createGcgSummonAfterDamage } from "#src/services/gcg/effects/createGcgSummonAfterDamage";
 
 const DIVINE_MAIDENS_DELIVERANCE_DAMAGE = 1;
-
 // Divine Maiden's Deliverance, Shenhe's burst: 1 Cryo DMG.
 // A Talisman Spirit is summoned on her side once the damage is dealt.
 // (the wiki's Divine Maiden's Deliverance (Character Card Skill))

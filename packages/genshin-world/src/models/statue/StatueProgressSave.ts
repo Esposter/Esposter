@@ -12,7 +12,6 @@ const statueRegionProgressSaveSchema = z.object({
 });
 
 export type StatueRegionProgressSave = z.infer<typeof statueRegionProgressSaveSchema>;
-
 // The Statues of The Seven as the save holds them: each region's progress, by the region's id, and the ids of the Oculi
 // Found, each unique
 export const statueProgressSaveSchema = z.object({

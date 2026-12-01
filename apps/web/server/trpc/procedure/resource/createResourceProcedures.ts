@@ -13,7 +13,6 @@ import { checkHasCapability } from "#shared/services/resource/checkHasCapability
 type ResourceProcedures<TType extends ResourceType> = ReturnType<typeof createBaseProcedures<TType>> &
   (TType extends FileAssetsResourceType ? ReturnType<typeof createFileAssetsProcedures> : unknown) &
   (TType extends PublishableResourceType ? ReturnType<typeof createPublishProcedures<TType>> : unknown);
-
 // The publish hooks are keyed by the type: a publishable type takes its options, and every other type takes none. The
 // Check is not distributive, so the options stay this type's own rather than the union of every publishable type's
 export const createResourceProcedures = <TType extends ResourceType>(

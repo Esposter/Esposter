@@ -78,7 +78,6 @@ export const SETUP_MACOS_TOOLS: readonly SetupTool[] = [
     probe: { args: ["--version"], file: "clang++" },
   },
 ];
-
 // The services the machine is logged in to, each probed by the command that succeeds only when it is logged in
 export const SETUP_LOGINS: readonly SetupLogin[] = [
   { login: "gh auth login", name: "gh", probe: { args: ["auth", "status"], file: "gh" } },

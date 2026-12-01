@@ -50,7 +50,6 @@ export const QuestId = {
   WanderersTrail: "351",
 } as const;
 export type QuestId = (typeof QuestId)[keyof typeof QuestId];
-
 // The parent quest of each Mondstadt Reputation quest the city pays for, in the order the city reads them. Each is
 // Carried whole, and a finish of it pays the reward its Reputation quest row names. Parents 311, 418, 70061, 70078 and
 // 76096 are not carried: 311 and 418 finish on the game's script notices, the other three on scripted talks with
@@ -77,7 +76,6 @@ const ReputationParentQuestIds: readonly QuestId[] = [
   QuestId.ReputationParent396,
   QuestId.ReputationParent384,
 ];
-
 // The Mondstadt keeper's delivery requests, each a sub quest its request row names. The three that ask for any one of a
 // Group's items, Manly Jack's, are carried as collects of the group's items
 export const ReputationRequestQuestIds: readonly QuestId[] = [
@@ -97,7 +95,6 @@ export const ReputationRequestQuestIds: readonly QuestId[] = [
   QuestId.ReputationRequest7071301,
   QuestId.ReputationRequest7071401,
 ];
-
 // The carried quests in the order the world reads them. The prologue begins the game, so its first quests come first,
 // In the order the Archon quests run, which the enum's members, sorted by name, do not keep, then the world quests a
 // Talk offers, the series the world carries whole, each quest in the order its series runs, then each city's opening

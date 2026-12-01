@@ -20,7 +20,6 @@ export interface SurveyQuestionBaseProps extends BlockNodeProps {
   validators: SurveyValidator[];
   visibleIf: string;
 }
-
 // The question fields without the id, which a kind's schema spreads and the node schema completes
 export const surveyQuestionBasePropsShape: {
   description: z.ZodDefault<z.ZodString>;

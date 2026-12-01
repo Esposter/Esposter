@@ -37,7 +37,6 @@ const ASCENSION_1_SELF_SOURCE = "aloy-ascension-1-self";
 const ASCENSION_4 = 4;
 
 export const ALOY_CHARACTER_ID = 10_000_062;
-
 // Aloy's behaviour: each of Freeze Bomb's six Chillwater Bomblets adds a coil stack as it strikes, and four coil stacks
 // Give Cryo infusion for the table's seconds of Rushing Ice. From Ascension 1, Rushing Ice raises the ATK of the
 // Deployed team, and Aloy's own by 8% more, and from Ascension 4 it raises her Cryo DMG Bonus a step each second. Her

@@ -14,7 +14,6 @@ const formatReading = (value: number): string => (Number.isFinite(value) ? value
 // A structure holds the gate when every reference reads strictly below it, and a reference with no reading holds
 // Nothing
 const checkIsHeld = (values: number[]): boolean => values.every((value) => value < BLOOM_READING_GATE);
-
 // The ablation as a Markdown table: one row a structure at a measurement, its reading over each reference in ΔE and
 // Their mean, and whether it holds the bloom's gate (`BLOOM_READING_GATE`)
 export const buildBloomAblationTable = (rows: BloomAblationRow[]): string => {

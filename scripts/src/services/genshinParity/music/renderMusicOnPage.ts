@@ -14,7 +14,6 @@ declare global {
     ) => Promise<string>;
   }
 }
-
 // One segment of the login's music rendered offline on the parity page by its own screen's `renderMusic`, at
 // `LISTEN_SAMPLE_RATE`. With `isLayered` false it is the synthesizer alone, and `voices` plays in place of the
 // Segment's own

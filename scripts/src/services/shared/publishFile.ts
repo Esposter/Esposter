@@ -5,7 +5,6 @@ import { writeFile } from "node:fs/promises";
 // The publish each path's last writer queued, so writers of one path move their partial files in one after another:
 // On Windows a rename onto a file another rename is replacing at the same moment fails with EPERM
 const queuedPublishes = new Map<string, ReturnType<typeof getResultAsync<void>>>();
-
 // Writes data at a path through a partial file of the writer's own beside it, moved in once whole: a write cut short
 // Leaves no file a later read takes for whole. Writers of one path publish in the order they were called, so the last
 // Call's data is the one left. A partial file a failed write or move leaves is removed before the failure is thrown

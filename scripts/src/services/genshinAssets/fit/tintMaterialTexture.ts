@@ -9,7 +9,6 @@ export const readMaterialTint = (material: MaterialValues | undefined): [number,
   const [red = 1, green = 1, blue = 1] = material?.colors[MAIN_COLOUR_PROPERTY] ?? [];
   return [red, green, blue];
 };
-
 // A texture as the material it is drawn with draws it: under the material's main colour, or untinted when it has none.
 // Every reader of an exported texture under its material goes through here, so a surface and a picture read one tint
 export const tintMaterialTexture = (texture: Texture, material: MaterialValues | undefined): Texture =>

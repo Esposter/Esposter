@@ -29,7 +29,6 @@ await runMain(
       });
       if (locations.length === 0)
         throw new InvalidOperationError(Operation.Read, args.origin, "its sitemap lists no page");
-
       // Signed in, a page renders what a guest never sees, so the sitemap is loaded again as the check's own user. One
       // Session serves every context: the route revokes the user's earlier sessions on each call, so a session per page
       // Would sign the others out mid-run. The secret is read from the environment, never an argument a log would echo

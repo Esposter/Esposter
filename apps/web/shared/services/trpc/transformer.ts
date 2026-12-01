@@ -8,7 +8,6 @@ const checkIsJSONClassInstance =
   (name: string) =>
   (value: unknown): value is Serializable =>
     getJSONClasses(name).some((jsonClass) => value instanceof jsonClass);
-
 // SuperJSON keys its custom transformers by name, so a hot reload registering them again replaces each one
 for (const name of Object.keys(JSONClassMap))
   SuperJSON.registerCustom<Serializable, string>(

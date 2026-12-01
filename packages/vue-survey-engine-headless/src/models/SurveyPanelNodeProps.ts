@@ -13,7 +13,6 @@ export interface SurveyPanelNodeProps extends BlockNodeProps {
   title: string;
   visibleIf: string;
 }
-
 // The own props, without the slot, which the node schema adds beside the id
 export const surveyPanelNodePropsSchema: z.ZodObject<
   { enableIf: typeof surveyConditionSchema } & typeof surveyContainerBasePropsShape

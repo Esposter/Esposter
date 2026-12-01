@@ -11,7 +11,6 @@ import { takeOne } from "@esposter/shared";
 
 const LAWS_OF_THE_BOARD_ID = "lawsOfTheBoard";
 const LAWS_OF_THE_BOARD_COOLDOWN_ID = "lawsOfTheBoardCooldown";
-
 // Without Heed for Day nor Night (Clash of Kings) at its rank: an Elemental Skill its wielder uses gives Laws of the
 // Board for the rank's seconds, once every cooldown, raising its ATK and Elemental Mastery by the rank's amounts, and a
 // Charged Attack hit it lands while the Laws hold extends them by the rank's extension, which is also their most. gcsim

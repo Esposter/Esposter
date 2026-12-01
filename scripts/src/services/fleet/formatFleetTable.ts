@@ -1,5 +1,4 @@
 const COLUMN_GAP = "  ";
-
 // Rows as aligned text, each column as wide as its widest cell, the header row first and underlined
 export const formatFleetTable = (header: readonly string[], rows: readonly (readonly string[])[]): string[] => {
   const allRows = [header, ...rows];

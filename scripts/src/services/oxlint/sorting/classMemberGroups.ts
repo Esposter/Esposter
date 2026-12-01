@@ -24,7 +24,6 @@ export const CLASS_MEMBER_GROUPS: (string | string[])[] = [
   ["private-method", "private-function-property"],
   "unknown",
 ];
-
 // Every selector a class member can carry, most specific first, as perfectionist ranks them.
 // A function property also carries `property`, and a constructor also carries `method`.
 export const SELECTORS = [

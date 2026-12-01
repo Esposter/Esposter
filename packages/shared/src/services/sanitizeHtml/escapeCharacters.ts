@@ -1,5 +1,4 @@
 const NON_BREAKING_SPACE = String.fromCodePoint(0xa0);
-
 // Built once per entity table, so the pattern is compiled when the table's escaper is made rather than on each call.
 // Each character the entity table names becomes its entity, and each no-break space becomes `&nbsp;`
 export const escapeCharacters = (entities: Record<string, string>): ((value: string) => string) => {

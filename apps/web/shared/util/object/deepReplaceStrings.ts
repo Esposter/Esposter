@@ -11,7 +11,6 @@ const replaceStrings = (value: unknown, replace: (value: string) => string): unk
         .map(([key, item]) => [key, replaceStrings(item, replace)]),
     );
 };
-
 // Walks any JSON-shaped value and maps every string leaf through `replace`, leaving structure and
 // Non-string leaves untouched. Token substitution, id-to-alias rewriting and blob-url re-signing are all
 // String-leaf edits, so they share this one walk rather than each re-implementing the recursion.

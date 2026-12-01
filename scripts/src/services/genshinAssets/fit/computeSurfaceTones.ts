@@ -13,7 +13,6 @@ const SURFACE_TONE_COUNT = 3;
 // So a surface's samples past this many are read at an even stride.
 // Each is still weighted by its own area.
 const PALETTE_SAMPLE_LIMIT = 20000;
-
 // A surface's colour is the mean of its samples weighted by their area.
 // Its palette groups its samples by k-means over their colours (`clusterColours`, seeded darkest first).
 // Each tone is the weighted mean of its samples, with the share of the weight its palette samples hold.

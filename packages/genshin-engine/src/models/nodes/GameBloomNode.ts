@@ -21,11 +21,9 @@ declare module "three/webgpu" {
     getSharedContext: () => Record<string, unknown>;
   }
 }
-
 // One tap of a pass, its offset from the pixel in texels, and the taps a pass reads, each weighed alike
 type Tap = readonly [number, number];
 type TapSet = readonly Tap[];
-
 // The four taps a box-downsample reads, at the given distance from its pixel's centre in the source's texels
 const createBoxTaps = (offset: number): TapSet => [
   [-offset, -offset],
@@ -60,7 +58,6 @@ const createTapMean = (source: TextureNode, inverseSize: UniformNode<"vec2", Vec
     .map(([x, y]) => source.sample(uv().add(inverseSize.mul(vec2(x, y)))).rgb)
     .reduce((sum, tap) => sum.add(tap))
     .mul(float(1 / taps.length));
-
 // One blur pass of every level: its taps are read from its source texture, which is set each frame with the source's
 // Inverse size
 interface GameBloomBlurPass {
@@ -68,7 +65,6 @@ interface GameBloomBlurPass {
   material: NodeMaterial;
   source: TextureNode;
 }
-
 // One level of the chain: its box-downsample, the two targets its blur passes alternate between, the last of which is
 // The blurred result, and the texture the compose reads it through with the weight the compose sums it by
 interface GameBloomLevel {
@@ -79,7 +75,6 @@ interface GameBloomLevel {
   sampled: TextureNode;
   weight: number;
 }
-
 // The game's bloom over a scene colour, drawn as the game's own programs draw it (`Login/Scene/Display.reference.ts`):
 // The prefilter takes max(0, colour - threshold) times the scaler of each channel, or of the mean of four taps for the
 // Four-tap form, the chain box-downsamples the prefiltered frame by four taps a level and blurs each level, and the
@@ -172,7 +167,6 @@ export class GameBloomNode extends Node<"vec4"> {
       renderTarget.dispose();
     for (const material of this.#materials) material.dispose();
   }
-
   // The bloom is the compose's result, read by the frame's final pass through the compose target's texture, which the
   // Node's updateBefore has drawn before the frame reads it
   override setup(builder: NodeBuilder): Node<"vec4"> {
@@ -184,7 +178,6 @@ export class GameBloomNode extends Node<"vec4"> {
     this.#output ??= texture(this.#composeTarget.texture);
     return this.#output;
   }
-
   // Each frame the prefilter (after a copy of the input, for the four-tap form), then every level's box-downsample and
   // Blur passes, then the compose, all drawn into their own targets before the frame's final pass reads the output. The
   // Renderer's state is saved into one object the Node keeps, so a frame builds none
@@ -230,7 +223,6 @@ export class GameBloomNode extends Node<"vec4"> {
     renderer.setRenderTarget(target);
     this.#quad.render(renderer);
   }
-
   // Each level is half the one above, and the prefilter, the input copy and the compose sit at the drawing buffer's
   // Full size
   #setSize(width: number, height: number): void {

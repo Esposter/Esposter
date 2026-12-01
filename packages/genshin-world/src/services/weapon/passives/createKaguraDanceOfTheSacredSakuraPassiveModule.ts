@@ -11,7 +11,6 @@ import { takeOne } from "@esposter/shared";
 
 const KAGURA_DANCE_ID = "kaguraDance";
 const KAGURA_DANCE_MAXIMUM_STACKS = 3;
-
 // Kagura Dance of the Sacred Sakura (Kagura's Verity) at its rank: each Elemental Skill its wielder uses adds a
 // Stack of the Kagura Dance, up to three, and restarts the rank's seconds for them all, as gcsim's kagura.go starts
 // Them from one once they lapse. Each stack raises the wielder's Elemental Skill DMG and its own Stellar-Conduct DMG

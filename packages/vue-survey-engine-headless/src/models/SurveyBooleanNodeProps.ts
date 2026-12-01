@@ -12,7 +12,6 @@ export interface SurveyBooleanNodeProps extends SurveyQuestionBaseProps {
   labelFalse: string;
   labelTrue: string;
 }
-
 // The styles in the order the form offers them. The enum keeps its members sorted, so the order is held here
 const SURVEY_BOOLEAN_DISPLAY_STYLE_OPTIONS: readonly SurveyBooleanDisplayStyle[] = [
   SurveyBooleanDisplayStyle.Switch,

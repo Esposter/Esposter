@@ -31,7 +31,6 @@ const writeRingVertex = (
   colors[vertex * 3 + 1] = sectionColor.g;
   colors[vertex * 3 + 2] = sectionColor.b;
 };
-
 // A cap's centre: its ring's centre at its height, in the mean of its ring's colours
 const writeRingCentre = (
   { colors, positions }: Pick<StatueSurface, "colors" | "positions">,
@@ -59,7 +58,6 @@ const writeTriangle = (indices: Uint32Array, offset: number, first: number, seco
   indices[offset + 2] = third;
   return offset + 3;
 };
-
 // A stack of sections as one closed surface, the pure step a statue's kit builds its geometry from: one ring of each
 // Section's radii about its centre at its middle height, and the surface lofts from ring to ring, the first section's
 // Ring at the foot and the last's at the head, so the radius and the centre move between two sections as one wall

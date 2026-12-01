@@ -71,7 +71,6 @@ const HENCE_CALL_THEM_MY_OWN_VERSES_WAVE_SIZES = [2, 3, HENCE_CALL_THEM_MY_OWN_V
 const HENCE_CALL_THEM_MY_OWN_VERSES_ENERGY = 3;
 
 export const XINGQIU_CHARACTER_ID = 10_000_025;
-
 // Xingqiu's behaviour: Fatal Rainscreen's hits land from a summon cast where Xingqiu stands, raised by Evilsoother from
 // Four Constellations while his Raincutter stands, and the skill stands his Rain Swords round the body on the field.
 // Raincutter is a summon of no hits that the normal attacks of the character on the field set off its sword rain from,

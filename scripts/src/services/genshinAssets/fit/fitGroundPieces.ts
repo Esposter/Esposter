@@ -25,7 +25,6 @@ const fitQuarters = async (
     quarters.push({ fit: await fitGroundPiece(quarter, source), piece: quarter });
   return quarters;
 };
-
 // A piece fitted, and where its bar misses its gate, its four quarters fitted the same way, until each holds its gate
 // Or reads on fewer samples than a gate needs. The quarters reading under that minimum are grouped by
 // `groupGroundQuarters`, each group fitted as one piece and kept only where it holds its gate, so a quarter no group

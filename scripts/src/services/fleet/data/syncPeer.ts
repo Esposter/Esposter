@@ -56,7 +56,6 @@ export const syncPeer = async (
           : { directory: listing.directory, source: localFiles, target: listing.files },
       );
     }
-
   // The source's stamps are read before any file is chosen, so a stamped folder's files and a stamped file never reach
   // The copy. A machine with no install has no game version to hold them to, so it reads no stamps and takes them all
   const candidates = checkHasGameInstall() ? getStampCandidates(changed) : [];
@@ -86,7 +85,6 @@ export const syncPeer = async (
     console.info(`${label}: nothing to copy`);
     return;
   }
-
   // Tar unpacks only into a directory that exists, and a pull may be the first to fill this one
   if (isPull) await mkdir(localDirectory, { recursive: true });
   const [sourceCommand, targetCommand] = getTransferCommands(direction, peer, localDirectory, remoteDirectory);

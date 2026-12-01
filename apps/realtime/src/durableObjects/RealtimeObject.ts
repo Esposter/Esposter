@@ -23,7 +23,6 @@ const SESSION_EXPIRES_AT_TAG_PREFIX = "sessionExpiresAt:";
 const REVOKED_SESSION_TTL_MS = Temporal.Duration.from({ hours: 1 }).total("milliseconds");
 const REVOKED_SESSION_PREFIX = "revokedSession:";
 const getRevokedSessionKey = (sessionId: string) => `${REVOKED_SESSION_PREFIX}${sessionId}`;
-
 // The three objects share one socket shape.
 // A socket is accepted under tags for its user, session and device, and one for its session's expiry, and hibernates
 // While no message is in flight. A socket whose session has expired is closed when a write next reaches it.
@@ -56,7 +55,6 @@ export abstract class RealtimeObject<
     this.onSocketAccepted(server, request);
     return new Response(null, { status: 101, webSocket: client });
   }
-
   // The one entry a caller reaches the object's RPC methods through.
   // The method runs in an invocation scope, so the statements it awaits are recorded.
   // Its reads come back as the read set its result watches, and its writes come back as the write set.
@@ -77,7 +75,6 @@ export abstract class RealtimeObject<
     // oxlint-enable typescript/no-unsafe-type-assertion
     return this.runInvocation(`"${method}"`, () => target[method](...args));
   }
-
   // A close the peer began is answered in kind, so the socket is released rather than left half open. A reserved code
   // Reports a close that already happened, such as a dropped connection, so there is nothing to answer, and sending it
   // Would throw before an object's own close work ran. An object that has its own work to do on a close may await it,
@@ -89,7 +86,6 @@ export abstract class RealtimeObject<
   override webSocketError(ws: WebSocket) {
     ws.close(1011, "Socket error");
   }
-
   // A broadcast reaches every socket a tag names, or every socket when none is named, and
   // `excludeTag` skips the sockets that carry it, so a write's own device does not hear the echo of what it did
   protected broadcast(event: TEvent, { excludeTag, tag }: { excludeTag?: string | undefined; tag?: string } = {}) {
@@ -100,7 +96,6 @@ export abstract class RealtimeObject<
       ws.send(frame);
     }
   }
-
   // A revoked session's sockets on this object close, and no other session's do. The revoke is also recorded, so an
   // Upgrade that read the session before the revoke is refused when it arrives
   protected closeRevokedSession(sessionId: string): void {
@@ -111,17 +106,14 @@ export abstract class RealtimeObject<
       }),
     );
   }
-
   // Closes every socket a tag names with the code and reason the caller gives, so each object states its own close
   protected closeSockets(tag: string, code: number, reason: string): void {
     for (const ws of this.ctx.getWebSockets(tag)) ws.close(code, reason);
   }
-
   // Runs once a socket is accepted and before its upgrade is answered.
   // What it sends first is what the socket hears before anything live.
   // The synchronous work here is never interleaved with another event on the object
   protected onSocketAccepted(_server: WebSocket, _request: Request): void {}
-
   // Runs one invocation of the object, its entry or its alarm, under the scope its handles record into. Its reads come
   // Back as The read set and its writes as the write set, which is published best-effort once the invocation settles,
   // Whether it Succeeded or not
@@ -140,13 +132,11 @@ export abstract class RealtimeObject<
       { failure: `Failed to publish the topics of ${label}:`, readTopics: getWriteSet, topicNamespace: this.env.TOPIC },
     );
   }
-
   // One event to one socket, as the frame every socket hears
   protected sendEvent(socket: WebSocket, event: TEvent): void {
     if (this.#closeIfSessionExpired(socket)) return;
     socket.send(JSON.stringify(event));
   }
-
   // A socket outlives its session when it sits idle past the session's expiry, since no read deletes the row to close
   // It. Every write checks the expiry the upgrade carried, so nothing reaches a socket its session no longer covers
   #closeIfSessionExpired(ws: WebSocket): boolean {
@@ -156,7 +146,6 @@ export abstract class RealtimeObject<
     ws.close(SESSION_ENDED_CLOSE_CODE, "Session expired");
     return true;
   }
-
   // The topics of an invocation's statements. The object's own tables name the object, since each object holds its own
   // Rows, So a write in one object reaches no watch of another. The core's tables are shared, so they are named as they
   // Are. A write Also publishes each table-wide topic of its own tables under the kind, `<kind>/*:<table>:*`, which
@@ -184,7 +173,6 @@ export abstract class RealtimeObject<
       : [];
     return [...sharedTopics, ...ownedTopics.map((topic) => scopeColumnTopic(topic, scope)), ...kindTopics];
   }
-
   // Records the revoke, then drops records past the TTL, so an object that outlives many revokes keeps only recent ones
   async #recordRevokedSession(sessionId: string): Promise<void> {
     const revokedAt = Date.now();

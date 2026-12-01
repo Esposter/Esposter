@@ -14,7 +14,6 @@ export const computeSubresourceIntegrityHashes = async (nitro: Nitro): Promise<R
   const { baseURL: appBaseUrl, cdnURL: appCdnUrl } = nitro.options.runtimeConfig.app;
   const { publicDir } = nitro.options.output;
   if (!existsSync(publicDir)) return {};
-
   // Recursive, since the client bundles sit under nested folders such as `_nuxt`
   const entries = await readdir(publicDir, { recursive: true, withFileTypes: true });
   const hashEntries = await Promise.all(

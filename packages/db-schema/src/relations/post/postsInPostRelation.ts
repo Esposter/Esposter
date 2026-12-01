@@ -18,6 +18,5 @@ export const postsInPostRelation = defineRelationsPart(schema, (r) => ({
     }),
   },
 }));
-
 // @TODO: https://github.com/drizzle-team/drizzle-orm/issues/695
 export const PostInPostRelations = { user: { columns: PublicUserColumns } } as const;

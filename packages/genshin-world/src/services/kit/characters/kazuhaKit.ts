@@ -30,7 +30,6 @@ const POETICS_SECONDS = 8;
 const POETICS_SOURCE = "kazuha-poetics-of-fuubutsu";
 
 export const KAZUHA_CHARACTER_ID = 10_000_047;
-
 // Kazuha's behaviour: Chihayaburu's press and hold and Kazuha Slash each give him Constellation 6's infusion, and
 // Kazuha Slash casts its Autumn Whirlwind with its absorb check. Constellation 1 shortens his skill cooldowns, and
 // Constellation 2's field gives Elemental Mastery within the Autumn Whirlwind.

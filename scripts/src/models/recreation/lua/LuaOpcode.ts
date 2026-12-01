@@ -50,7 +50,6 @@ export const LuaOpcode = {
   ExtraArgument: 46,
 } as const;
 export type LuaOpcode = (typeof LuaOpcode)[keyof typeof LuaOpcode];
-
 // Each opcode's name by its number, for naming an opcode read from a chunk
 export const LuaOpcodeNames: ReadonlyMap<number, string> = new Map(
   Object.entries(LuaOpcode).map(([name, value]) => [value, name] as const),

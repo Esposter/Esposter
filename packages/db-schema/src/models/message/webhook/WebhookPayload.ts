@@ -9,7 +9,6 @@ export interface WebhookPayload {
   content: string;
   username?: string | undefined;
 }
-
 // Discord's payload also takes `embeds`, but a message has nowhere to store one, so the schema refuses every key it
 // Does not declare rather than accepting a payload and silently dropping part of it
 export const webhookPayloadSchema = z.strictObject({

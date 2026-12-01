@@ -5,7 +5,6 @@ import { Element } from "#src/models/shared/Element";
 
 const TALISMAN_SPIRIT_DAMAGE = 1;
 const TALISMAN_SPIRIT_BONUS = 1;
-
 // Talisman Spirit, the summon Divine Maiden's Deliverance creates: 1 Cryo DMG at each End Phase, for two usages. While
 // On the field, the Cryo and Physical DMG its side deals is 1 more, its own End Phase DMG included
 export const talismanSpirit: GcgCardModule = {

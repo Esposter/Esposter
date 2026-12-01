@@ -56,7 +56,6 @@ const submit = async () => {
         await navigateTo(RoutePath.Resource(resource.id));
         return;
       }
-
       // Which blade the reader lands on depends on whether the server kept the import, so the save is awaited for it
       const saveOutcome = await executeSaveMutation(
         () =>

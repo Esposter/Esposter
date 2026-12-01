@@ -8,7 +8,6 @@ import { sortPartitions } from "#src/services/oxlint/sorting/sortPartitions";
 import { splitAtImpureItems } from "#src/services/oxlint/sorting/splitAtImpureItems";
 
 const toSingleLine = (text: string): string => text.replaceAll(/\s{2,}/gu, " ").trim();
-
 // Reports each node that sorts before the one ahead of it, at the node, and each node that reads a name bound after it.
 // A node disabled for the rule keeps its place, and the fix moves every other node into the order the sort gives
 export const reportSortingPartitions = (

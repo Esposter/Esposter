@@ -47,7 +47,6 @@ const getRestPosition = (bone: Bone): Vector3 => {
     position.multiply(father.scale).applyQuaternion(father.quaternion).add(father.position);
   return position;
 };
-
 // The state's speed the stride is matched to, from the body's own locomotion, so a stride's feet keep pace with the
 // Ground
 const getGaitSpeed = (state: LocomotionState, { dashSpeed, runSpeed, sprintSpeed, walkSpeed }: Locomotion): number => {
@@ -61,7 +60,6 @@ const getCrossfadeWeight = (stateSeconds: number): number => {
   const share = Math.min(1, stateSeconds / POSE_CROSSFADE_SECONDS);
   return share * share * (3 - 2 * share);
 };
-
 // Drives a model's standard bones from its body's state, once per frame. The pose is written in each bone's rest frame,
 // So a model whose bones rest turned, as the game's do, holds the same pose as a PMX model whose rests are the
 // Identity, and each arm's rest is taken raised to the T, so a model resting in an A-pose holds the same pose as one in

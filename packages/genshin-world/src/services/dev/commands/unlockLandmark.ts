@@ -12,7 +12,6 @@ import { z } from "zod";
 export const unlockLandmarkArgumentsSchema = z.object({ kind: z.enum(DevUnlockKind), name: z.string().min(1) });
 
 type UnlockLandmarkArguments = z.infer<typeof unlockLandmarkArgumentsSchema>;
-
 // Unlocks a region's Statue of The Seven or a Teleport Waypoint the way the game's activation does.
 // Its landmark's id joins the landmarks the save holds unlocked.
 // A waypoint is named by the area it stands in, as the map names it.

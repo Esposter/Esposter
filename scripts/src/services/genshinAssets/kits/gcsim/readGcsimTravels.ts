@@ -9,7 +9,6 @@ const TRAVEL_DEFAULT_REGEX = /^\s*travel\s*=\s*(?<frames>\d+)\s*$/mu;
 const TRAVEL_OPERAND_REGEX = /(?<operand>[^(),{};\n]*?)\s*\+\s*travel\b/gu;
 // A struct field's value a body sets, in a literal `CanQueueAfter: aimedHitmarks[hold]` or as `a.CanQueueAfter = ...`
 const FIELD_VALUE_REGEX = /(?:^|[\s{,.])(?<field>[A-Z]\w*)\s*(?::|=(?!=))\s*(?<value>[A-Za-z_][\w.]*)/gmu;
-
 // The travel each of a gcsim character's hitmark constants lands its hit after, by the constant's name: an action
 // Function that defaults `travel` to frames of its own and lands a hit at `attackHitmarks[...]+travel` gives
 // `attackHitmarks` that travel. Every name the operand before `+ travel` reads takes it, so a delay written as

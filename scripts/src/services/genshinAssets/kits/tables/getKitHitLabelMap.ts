@@ -10,7 +10,6 @@ import { kitParameterSchema } from "genshin-world/definitions";
 
 // A hit's path split into its list and its index, `burst.hits` and `5` for `burst.hits.5`
 const HIT_LIST_INDEX_REGEX = /^(?<list>.+)\.(?<index>\d+)$/u;
-
 // The table label each hit deals its multiplier under, by the hit's path, with the proud skill group that label
 // Belongs to. A hit takes the label of the multiplier the record publishes at its path, the overlay's where it sets a
 // Value and else its first candidate's. A hit at or past its list's length takes none: the overlay's length, else the

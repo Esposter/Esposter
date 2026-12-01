@@ -16,7 +16,6 @@ const tooltipPropsSchema = z.object({
   ...tooltipFormSchema.shape,
   style: nodeStyleSchema.optional(),
 }) satisfies z.ZodType<OwnProps<TooltipNodeProps>>;
-
 // A button whose text shows on hover and on keyboard focus, described by that text for a reader who cannot see it
 export const tooltipNodeType = {
   css: `.tooltip { position: relative; display: inline-block; }

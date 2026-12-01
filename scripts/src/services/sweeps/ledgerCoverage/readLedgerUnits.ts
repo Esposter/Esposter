@@ -1,7 +1,6 @@
 const UNIT_HEADER_REGEX = /^\|\s*Unit\s*\|/u;
 const ROW_REGEX = /^\|(?<unitCell>[^|]*)\|/u;
 const SEPARATOR_REGEX = /^\|\s*:?-+:?\s*\|/u;
-
 // The unit cells of a ledger's unit table, the one headed `Unit`, as its rows spell them, backticks and all, in the
 // Table's own order. A ledger's rules or findings tables sit above it under other headings, and a text with no unit
 // Table holds no units.

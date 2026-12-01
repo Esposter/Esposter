@@ -5,7 +5,6 @@ import { TENKO_KENSHIN_ID, YAE_MIKO_ID, YAKAN_EVOCATION_ID } from "#src/services
 import { createGcgTalentCard } from "#src/services/gcg/effects/createGcgTalentCard";
 
 const SHRINES_SACRED_SHADE_REDUCTION = 2;
-
 // The Shrine's Sacred Shade, Yae Miko's talent: it is equipped and Great Secret Art: Tenko Kenshin is used at once. Its
 // Counter is set to the round when Yae Miko destroys a Sesshou Sakura through Tenko Kenshin, and the next Yakan
 // Evocation this round then costs two Elemental Dice less

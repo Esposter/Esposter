@@ -16,7 +16,6 @@ export const checkIsSurveyLogicValueEqual = (left: SurveyLogicValue, right: Surv
   if (isLeftEmpty || checkIsSurveyLogicValueEmpty(right)) return isLeftEmpty && checkIsSurveyLogicValueEmpty(right);
   if (Array.isArray(left) && Array.isArray(right)) {
     if (left.length !== right.length) return false;
-
     // Equality is an equivalence, so pairing each item with the first unpaired equal item decides it without a sort
     let unpairedItems = right;
     for (const item of left) {

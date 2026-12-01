@@ -11,7 +11,6 @@ export interface ScheduledMessageJobWithRoom {
   // That version
   version: number;
 }
-
 // What a scheduled item does, and the fields that kind carries: a reminder's text, or a scheduled message's body and
 // The message it replies to. Discriminated by `type`
 type ScheduledMessageJobPayload =

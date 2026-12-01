@@ -8,7 +8,6 @@ import { grantPartyMemberBondOfLife } from "#src/services/party/grantPartyMember
 import { takeOne } from "@esposter/shared";
 
 const ASHEN_SUN_COOLDOWN_ID = "ashenSunsShadowCooldown";
-
 // Ashen Sun's Shadow at its rank: a Charged Attack hit its wielder lands grants it a Bond of Life of the rank's share
 // Of its Max HP, once every cooldown of the rank in seconds. While it has a Bond of Life, its DMG is raised by the
 // Rank's amount, and by the rank's last amount more at a Bond of the rank's threshold share of its Max HP or more

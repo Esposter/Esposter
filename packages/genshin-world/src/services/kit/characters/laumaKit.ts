@@ -35,13 +35,11 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 const SANCTUARY_SECONDS = 15;
 const SHRED_SECONDS = 10;
 const SHRED_STATUS_ID = "lauma-skill-shred";
-
 // Measured: gcsim (MIT) lauma/skill.go, Hymn of Eternal Rest's hold spends up to three Verdant Dew. The hold spends
 // Dew, Verdant first and then Moonridge, through spendDew. The Dew is spent as the hold starts, where gcsim spends it
 // At 29 frames, since the hit's multiplier is set on the cast. A hold with no Dew plays the press, as gcsim refuses it
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/lauma
 const SKILL_HOLD_MAXIMUM_DEW_COUNT = 3;
-
 // Measured: gcsim (MIT) lauma/asc.go, her Moonsign Benediction turns the party's Bloom into Lunar-Bloom and adds
 // 0.0175% Base DMG Bonus to its Lunar-Bloom for each point of her Elemental Mastery, at most 14%
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/lauma
@@ -57,7 +55,6 @@ const PALE_HYMN_GAIN_FRAMES = 96;
 const PALE_HYMN_GAIN_ID = "lauma-pale-hymn-gain";
 
 export const LAUMA_CHARACTER_ID = 10_000_119;
-
 // Constellation 2 adds Elemental Mastery to each Bloom's and each Lunar-Bloom's Pale Hymn ratio, as gcsim v2.47.2 (MIT)
 // "lauma/cons.go" gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lauma/cons.go
@@ -71,14 +68,12 @@ const PALE_HYMN_REACTION_TYPES = new Set<ReactionType>([
   TransformativeReactionType.Burgeon,
   TransformativeReactionType.Hyperbloom,
 ]);
-
 // The Elemental Mastery ratio Constellation 2 adds to a Pale Hymn Bloom, or to a Lunar-Bloom, from Constellation 2
 // Onward
 const readConstellationPaleHymnIncrease = (constellationCount: number, isLunar: boolean): number => {
   if (constellationCount < C2_CONSTELLATION) return 0;
   return isLunar ? C2_LUNAR_BLOOM_INCREASE : C2_BLOOM_INCREASE;
 };
-
 // Constellation 4 restores 5 energy to Lauma as a Frostgrove Sanctuary tick strikes an enemy, once every 5 seconds.
 // The gcsim `v2.47.2` (MIT) lauma/skill.go tick callback and lauma/cons.go give it that way.
 // `https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lauma/cons.go`
@@ -86,14 +81,12 @@ const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_COOLDOWN_ID = "lauma-constellation-4-cooldown";
 const CONSTELLATION_4_COOLDOWN_SECONDS = 5;
 const CONSTELLATION_4_ENERGY = 5;
-
 // Constellation 1's Threads of Life: while the status her burst gives from Constellation 1 holds for 20 seconds, each
 // Lunar-Bloom reaction heals the active character for 5 times Lauma's Elemental Mastery, 5 frames later, once every 1.9
 // Seconds, as gcsim v2.47.2 (MIT) lauma/cons.go gives it. The Spirit Envoy's deer is not built
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lauma/cons.go
 const CONSTELLATION_1 = 1;
 const CONSTELLATION_1_SECONDS = 20;
-
 // A Sanctuary tick's strike gives its striker the energy, unless the cooldown from the last one has not run out
 const restoreSanctuaryEnergy = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
   if (combatant.constellationCount < CONSTELLATION_4) return;
@@ -108,7 +101,6 @@ const restoreSanctuaryEnergy = ({ kitEffectState, party }: KitContext, { combata
     return;
   gainPartyMemberEnergy(party, combatant, CONSTELLATION_4_ENERGY);
 };
-
 // Lauma's behaviour: Hymn of Hunting's press and its hold each plant the Frostgrove Sanctuary where she stands.
 // Its ticks add the table's share of her Elemental Mastery.
 // Every hit of the skill's sheds the table's Dendro and Hydro RES.

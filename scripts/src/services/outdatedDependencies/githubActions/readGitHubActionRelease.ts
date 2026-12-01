@@ -7,7 +7,6 @@ import { getNonEmptyLines } from "#src/services/shared/getNonEmptyLines";
 import { execFileAsync } from "@esposter/shared-node/child-process";
 
 const TAG_REF_REGEX = /^(?<sha>[\da-f]{40})\trefs\/tags\/(?<tag>[^^\s]+)(?<peeled>\^\{\})?$/u;
-
 // The repository's tags as git itself lists them, with no API and so no rate limit. An annotated tag is listed twice,
 // The second time peeled to the commit it tags, which is the sha a pin holds — so a peeled line overrides the tag
 // Object's. Bounded like every request a script makes, so a stalled remote is an error row rather than a hung run

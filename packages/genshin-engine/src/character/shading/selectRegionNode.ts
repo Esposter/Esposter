@@ -9,7 +9,6 @@ const LATER_REGIONS = [
   [4, "four"],
   [5, "five"],
 ] as const;
-
 // A value by the region a pixel is in: the first region's, unless a later region's is selected
 export const selectRegionNode = <TNodeType>(
   region: Node<"float">,

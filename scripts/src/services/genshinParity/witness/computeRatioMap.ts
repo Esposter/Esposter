@@ -9,7 +9,6 @@ import sharp from "sharp";
 const RATIO_MAP_STOPS = 1;
 // How bright the reference shows round the parts on the map, a share of its own brightness
 const RATIO_MAP_BACKDROP = 0.4;
-
 // A map of the smooth field's ratio over the frame, red where the exports stand brighter than the reference and blue
 // Where darker, the rest of the reference grey and dimmed so the parts stand out against where they stand
 export const computeRatioMap = async ({

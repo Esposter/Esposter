@@ -1,6 +1,5 @@
 const DIRECTIVES = ["oxlint-disable", "oxlint-enable", "oxlint-disable-line", "oxlint-disable-next-line"];
 const JUSTIFICATION_REGEX = /\s-{2,}\s/u;
-
 // The directive a comment's text carries and the rules it names, ignoring the justification after ` -- `
 export const parseOxlintDirective = (comment: string): { directive: string; rules: "all" | string[] } | undefined => {
   if (!comment.includes("oxlint-")) return undefined;

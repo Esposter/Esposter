@@ -12,7 +12,6 @@ interface GroundSource {
   getIsInHomeRealm: () => boolean;
   getLaidGrounds: () => readonly LaidGround[];
 }
-
 // The world's one ground, which everything in the world stands on: Windrise's with each region's laid over it from the
 // Moment the region first comes within reach, and the realm's flat floor while the player is in the Serenitea
 // Pot's realm. The session starts it with where the region grounds and the realm visit are read from, so the ground is

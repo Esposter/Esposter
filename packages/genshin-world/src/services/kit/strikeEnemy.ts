@@ -113,7 +113,6 @@ export const strikeEnemy = (
     reachingReactions,
     transformativeDamage,
   } = priceEnemyReactions(kind, enemy, reactions, combatant, element, context);
-
   // A direct Lunar or Stellar hit is priced as the reaction of its type is, so the party reaction bonuses that reaction
   // Takes on this enemy apply to it
   const { lunarHit, stellarReactionType } = kitHit;

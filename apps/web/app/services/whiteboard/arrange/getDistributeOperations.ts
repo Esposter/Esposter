@@ -15,7 +15,6 @@ const getExtent = (bounds: Bounds, axis: DistributeAxis): number =>
 // The point a box sits at with its start moved to a value on the axis, its other coordinate kept
 const getPointAt = (bounds: Bounds, axis: DistributeAxis, start: number): Point =>
   axis === DistributeAxis.Horizontal ? { x: start, y: bounds.y } : { x: bounds.x, y: start };
-
 // The operations that space the boxes of a selection with equal gaps between neighbours, keeping the outermost two in
 // Place. The gap is what the outermost two leave once the boxes' extents are taken out, so the gaps are equal however
 // The boxes differ in size. A selection in which one box spans the rest has no outer pair to keep, so it is given no
@@ -37,7 +36,6 @@ export const getDistributeOperations = (
     ),
   );
   if (hasSpanningBox) return [];
-
   // The box that ends furthest along the axis is the last, even when it starts before another does, so a box lying
   // Inside another's span is never the one that is taken for the outer edge
   const lastBox = boxes.reduce((furthest, box) =>

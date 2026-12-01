@@ -12,7 +12,6 @@ import { readTalentRowCount } from "#src/services/genshinAssets/kits/gcsim/readT
 
 // The blank identifier, which a loop's variable may be and which names no value an iteration carries
 const GO_BLANK_IDENTIFIER = "_";
-
 // The `for` loop opening at the position when it ranges over a constant slice of numbers, as in
 // `for i, delay := range burstHitmarks {`, or over a talent table, as in `for i, mult := range burstWhiteInitial {`.
 // The config gives a talent table one row per entry it lists. Its iterations are the indexes, with the value variable

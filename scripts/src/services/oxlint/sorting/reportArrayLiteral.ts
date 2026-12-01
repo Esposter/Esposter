@@ -11,7 +11,6 @@ const computeArrayElements = (
   if (node.callee.type === "Identifier" && node.callee.name === "Array") return node.arguments;
   return undefined;
 };
-
 // Sorts the elements of an array literal or of `new Array(...)`, one run at a time: a spread element ends a run, and a
 // Hole is skipped. A literal sorts by its value, anything else by its source text. The elements are evaluated where
 // They sit when `evaluatesElements` is set, so an impure one keeps its place

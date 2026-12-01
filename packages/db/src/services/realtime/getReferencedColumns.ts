@@ -6,7 +6,6 @@ import { getTableColumns } from "drizzle-orm";
 const schemaColumnNames = new Set(
   getSchemaTables().flatMap((table) => Object.values(getTableColumns(table)).map(({ name }) => name)),
 );
-
 // The text of each parenthesised group a statement holds, without the groups nested in it. A quoted name holds no
 // Parenthesis
 const getGroupTexts = (sql: string): string[] => {
@@ -23,15 +22,12 @@ const getGroupTexts = (sql: string): string[] => {
   }
   return groups;
 };
-
 // The tables a text reads from or joins, by their quoted names
 const getTableNamesOf = (text: string) =>
   Array.from(text.matchAll(/\b(?:from|join) "(?<name>[^"]+)"/gu), (match) => match.groups?.name ?? "");
-
 // Whether a column's quoted name stands bare in a text, outside a qualified name after a dot
 const hasBareQuotedName = (text: string, name: string) =>
   new RegExp(String.raw`(?<!\.)"${RegExp.escape(name)}"`, "u").test(text);
-
 // The columns of a table that a statement's SQL names. A column is named by its quoted name after one of the table's
 // Own qualifiers, its name or an alias the statement gives it. Drizzle leaves a column bare when a group selects from
 // One table alone, so a bare quoted name belongs to the table its own group reads from, and to every table the

@@ -9,7 +9,6 @@ export type ContentSyncEffect =
         | typeof ContentSyncEffectType.ReadRow
         | typeof ContentSyncEffectType.RequestSave;
     };
-
 // What the reducer asks the driver to do. The reducer does no I/O, so every request leaves it as one of these
 export const ContentSyncEffectType = {
   // Take the content a read brought: it is newer than what the opening holds and nothing was edited since

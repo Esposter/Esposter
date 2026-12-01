@@ -13,7 +13,6 @@ export const VERDICT_SEPARATOR = " — ";
 const CORE_EXEMPT_REASONS: string[] = ["engine", "SDK", "framework", "tooling"];
 // The reasons a Keep verdict is right to keep a package for, which the absorb check does not second-guess
 export const KEEP_EXEMPT_REASONS: string[] = [...CORE_EXEMPT_REASONS, "types", "hold"];
-
 // The score's weights: four dimensions out of 100, each band's points under its exclusive upper bound
 export const SIZE_BANDS: ScoreBand[] = [
   { below: 500, points: 35 },
@@ -40,12 +39,10 @@ export const FORMAT_POINTS: Readonly<Record<PackageFormat, number>> = {
   [PackageFormat.Esm]: 0,
   [PackageFormat.Types]: 0,
 };
-
 // The window a release is counted in for stability, and the score bounds the disagreements are read at
 export const STABILITY_WINDOW_MONTHS = 24;
 export const KEEP_DISAGREEMENT_MINIMUM_SCORE = 60;
 export const ABSORB_DISAGREEMENT_MAXIMUM_SCORE = 30;
-
 // The source a package's lines are counted from: the JavaScript it ships, never its declarations, source maps or a
 // Minified copy
 export const MODULE_EXTENSIONS: string[] = [".js", ".mjs", ".cjs"];
@@ -54,12 +51,10 @@ export const MINIFIED_MARKER = ".min.";
 export const IMPLICIT_MODULE_SUFFIXES: string[] = ["", ".js", ".mjs", ".cjs", "/index.js"];
 // The scope every declarations-only package is published under
 export const TYPES_SCOPE = "@types/";
-
 // One `git grep` finds every import of a package in the tracked source, matching `from "<name>"`, `import("<name>"` and
 // A side-effect `import "<name>"` opening its line
 export const IMPORT_GREP_PATTERN: string = String.raw`(from|import\(|^\s*import)\s*"[^"]+"`;
 export const IMPORT_GREP_PATHSPECS: string[] = ["*.ts", "*.vue", "*.mjs", "*.js"];
-
 // The type workarounds a package forces on us, one `git grep` finding each of the three: a module declared over it, a
 // Directive suppressing an error at its import, and a cast at its call
 export const TYPE_SHIM_PATTERN = `@ts-expect-error|as unknown as|declare module "`;
@@ -68,7 +63,6 @@ export const TYPE_SHIM_PATTERN = `@ts-expect-error|as unknown as|declare module 
 export const SHIM_LINE_WINDOW = 3;
 // The reasons a Keep verdict keeps a package whose type workarounds absorbing it would fix at the root
 export const SHIM_EXEMPT_REASONS: string[] = CORE_EXEMPT_REASONS;
-
 // How many of the largest bundle costs the report ends on
 export const TOP_BUNDLE_COUNT = 25;
 // The report the score's `nuxt analyze` run writes beside the app's build output, which the bundle column reads

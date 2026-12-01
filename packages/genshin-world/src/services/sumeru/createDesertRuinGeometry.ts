@@ -19,7 +19,6 @@ type ColonnadePiece = Extract<DesertRuinPiece, { kind: typeof DesertRuinPieceKin
 type HalfBuriedHallPiece = Extract<DesertRuinPiece, { kind: typeof DesertRuinPieceKind.HalfBuriedHall }>;
 type ObeliskPiece = Extract<DesertRuinPiece, { kind: typeof DesertRuinPieceKind.Obelisk }>;
 type SteppedPyramidPiece = Extract<DesertRuinPiece, { kind: typeof DesertRuinPieceKind.SteppedPyramid }>;
-
 // A row of columns, each a tapering shaft under a flared capital, centred on the piece's position
 const createColonnade = ({
   columnCount,
@@ -42,7 +41,6 @@ const createColonnade = ({
   );
   return mergeGeometryParts(columnGeometries);
 };
-
 // A square shaft tapering to a point, its shaft most of its height
 const createObelisk = ({ baseRadius, height, position }: ObeliskPiece): BufferGeometry => {
   const shaftHeight = height * OBELISK_SHAFT_SHARE;
@@ -57,7 +55,6 @@ const createObelisk = ({ baseRadius, height, position }: ObeliskPiece): BufferGe
     .rotateY(SQUARE_TURN)
     .translate(position.x, 0, position.z);
 };
-
 // Each step a flat square drum a step narrower than the one below, so the sections are ledges rather than a slope
 const createSteppedPyramid = ({ baseRadius, position, stepCount, stepHeight }: SteppedPyramidPiece): BufferGeometry => {
   const sections = Array.from({ length: stepCount }, (_value, step) => {
@@ -68,7 +65,6 @@ const createSteppedPyramid = ({ baseRadius, position, stepCount, stepHeight }: S
     .rotateY(SQUARE_TURN)
     .translate(position.x, 0, position.z);
 };
-
 // A hall as one box from below the sand up to its roof, the sand hiding its foot
 const createHalfBuriedHall = ({
   buriedHeight,
@@ -98,7 +94,6 @@ const createPieceGeometry = (piece: DesertRuinPiece): BufferGeometry => {
       return exhaustiveGuard(piece);
   }
 };
-
 // A desert ruin's pieces, each standing where it is placed, merged into one geometry for one material
 export const createDesertRuinGeometry = (pieces: DesertRuinPiece[]): BufferGeometry =>
   mergeGeometryParts(pieces.map((piece) => createPieceGeometry(piece)));

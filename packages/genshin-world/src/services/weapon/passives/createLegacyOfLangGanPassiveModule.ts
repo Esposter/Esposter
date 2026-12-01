@@ -7,7 +7,6 @@ import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStat
 import { takeOne } from "@esposter/shared";
 
 const LEGACY_OF_LANG_GAN_ID = "legacyOfLangGan";
-
 // Legacy of Lang-Gan (Lightbearing Moonshard) at its rank. Its DEF line is the table's. For the rank's seconds after
 // Its wielder uses an Elemental Skill, the Lunar-Crystallize DMG the wielder deals rises by the rank's amount, as
 // Gcsim's lightbearingmoonshard.go adds a reaction bonus mod for its direct and reaction Lunar-Crystallize hits alike

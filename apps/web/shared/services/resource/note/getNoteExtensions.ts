@@ -18,7 +18,6 @@ const NoteImage = Image.extend({
     },
   ],
 });
-
 // The single writing kit shared by the Note editor and its published render — StarterKit covers headings,
 // Lists, bold/italic/code, blockquote, and links, and task lists sit beside its lists with a task able to hold
 // Sub-tasks as a bullet holds sub-bullets. Both the editor and generateHTML must build their schema from the same

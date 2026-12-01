@@ -80,7 +80,6 @@ export const useVersionHistoryStore = defineStore("resource/versionHistory", () 
     resource = resourceStore.resource,
   ) => {
     if (!resource) return;
-
     // The restored draft is the server's, so its row arrives with the answer
     await writeAwaited(
       async () => {

@@ -31,7 +31,6 @@ export const useCardCarousel = ({ cards, durationMs }: UseCardCarouselOptions) =
       cardIds.value = cardIds.value.map((id) => (id + 1) % currentCards.length);
     }
   };
-
   // Comment this line out when debugging animations so the cards stop moving on you.
   if (durationMs > 0) useWorkerInterval(moveCards, durationMs);
   onMounted(() => {

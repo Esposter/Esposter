@@ -26,7 +26,6 @@ const SHAPE_START: SkyShape = { frontBackBlend: 1, haloHeight: 0.3, horizonBand:
 const SHAPE_KEYS = ["frontBackBlend", "haloHeight", "horizonBand", "moonSize", "sunHaloSize"] as const;
 const SHAPE_STEPS = [0.3, 0.1, 0.15, 0.5, 2];
 const SHAPE_ITERATIONS = 80;
-
 // One hour's sky solved as the game's sky shader draws it, the way `calibrate` solves the light, over the clear sky of
 // Every reference given at once (`readSky`): each frame shows its own patch of one sky, and solved alone the day's
 // Title and its door frame read two skies far apart, each drawing the other's patch wrong. The colours by least squares

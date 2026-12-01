@@ -7,7 +7,6 @@ export const POOL = [
   { id: 11_401, isFeatured: true, name: "Favonius Sword", rarity: 4 },
   { id: 11_301, isFeatured: false, name: "Cool Steel", rarity: 3 },
 ];
-
 // The weapon wish's Details popup with its Epitomized Path and one Intertwined Fate's Fate Points held
 export const props = {
   closeLabel: "Back",

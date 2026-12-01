@@ -9,7 +9,6 @@ import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStat
 import { takeOne } from "@esposter/shared";
 
 const SKY_PIERCING_MIGHT_ID = "skypiercingMight";
-
 // Skyward Blade's Sky-Piercing Fang at its rank: its CRIT Rate is a static line the rank carries. A burst its wielder
 // Uses gives the wielder Movement SPD and Normal Attack SPD by the rank's shares, and its Normal and Charged Attack
 // Hits deal the rank's share of ATK as base damage, for the rank's seconds. The share is the wielder's ATK with its

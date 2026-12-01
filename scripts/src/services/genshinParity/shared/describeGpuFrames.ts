@@ -4,7 +4,6 @@ import { getQueuedMs } from "#src/services/genshinParity/shared/getQueuedMs";
 import { roundMs } from "#src/services/genshinParity/shared/roundMs";
 
 const GPU_FRAMES_BEFORE_STALL = 3;
-
 // The GPU's time on a stalled frame's passes and on the frames before it, each with how long the GPU left them queued
 // After their submit and its heaviest pass, so a stall waiting on a backlog is named by the work that built it
 export const describeGpuFrames = (passes: GpuPass[], frameIndex: number, offsetMs: number): string[] =>

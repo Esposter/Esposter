@@ -25,7 +25,6 @@ const OCEAN_HUED_CLAM_FOAM_RADIUS = 6;
 
 const findSeaDyedFoam = (effects: readonly KitEffect[]): KitField | undefined =>
   effects.find((effect): effect is KitField => effect.kind === "field" && effect.id === OCEAN_HUED_CLAM_FOAM_ID);
-
 // The foam's burst, which deals the share of the HP gathered on its wearer as Physical DMG to each standing enemy
 // Within its radius of the active character as it pops, and empties the gathered HP
 const createSeaDyedFoamBurst =
@@ -46,7 +45,6 @@ const createSeaDyedFoamBurst =
       )
         strikeReactionDamage(enemy, undefined, damageShare * gatheredHp, owner, context);
   };
-
 // Ocean-Hued Clam. Its four-piece bonus makes a Sea-Dyed Foam when its wearer heals a party member, which bursts three
 // Seconds on for the table's second param of the HP its wearer's heals gathered, as Physical DMG to the enemies within
 // Six of the active character as the foam pops. The heal the wearer gives while no foam stands gathers too, and the

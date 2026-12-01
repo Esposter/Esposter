@@ -16,7 +16,6 @@ export const props = {
   reasons: ["", "", ""],
   upgradeLabel: "Level Up",
 };
-
 // Her normal attack at level 9, which the next level takes Ascension Phase 4 and Mora for, its Upgrade enabled, while
 // Her other two talents stay at their last level
 export const variants = {

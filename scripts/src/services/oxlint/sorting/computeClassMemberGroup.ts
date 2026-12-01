@@ -13,7 +13,6 @@ const PREDEFINED_GROUPS = CLASS_MEMBER_GROUPS.flat()
       SELECTORS.indexOf(left.selector) - SELECTORS.indexOf(right.selector) ||
       right.modifiers.length - left.modifiers.length,
   );
-
 // A member's group is the first predefined group whose selector it carries and whose modifiers it all has
 export const computeClassMemberGroup = (selectors: string[], modifiers: string[]): string =>
   PREDEFINED_GROUPS.find(

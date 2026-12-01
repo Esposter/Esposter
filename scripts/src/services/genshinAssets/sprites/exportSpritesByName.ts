@@ -35,7 +35,6 @@ const findSpriteAssets = async (
     names,
     await readIndexedAssets(checkSpriteAsset(new Set(names), block), GENSHIN_ANIMESTUDIO_OPTIONS),
   );
-
 // The dry run's report: one line per name, the row it was found in or that the index holds it nowhere
 export const describeSpriteAssets = async (names: readonly string[], block?: string): Promise<string[]> => {
   const { assets, missing } = await findSpriteAssets(names, block);
@@ -45,7 +44,6 @@ export const describeSpriteAssets = async (names: readonly string[], block?: str
     `${assets.length} of ${names.length} names found`,
   ];
 };
-
 // Each block's rows of one type, handed to the export block by block, so a type's blocks are walked in one place
 const exportBlocksOf = async (
   assets: readonly IndexedAsset[],
@@ -58,7 +56,6 @@ const exportBlocksOf = async (
   ))
     await exportBlock(block, blockAssets);
 };
-
 // A block's sprites, each read from its dump for the atlas and the rectangle it is cut from. The atlases are exported
 // Beside the dumps and each atlas's sprites are cut from it at once, so a sprite's pixels are the rectangle the game
 // Draws
@@ -89,7 +86,6 @@ const exportBlockSprites = async (block: string, sprites: readonly IndexedAsset[
     );
   }
 };
-
 // Exports every name the index holds into its folder as a PNG under its name: a texture whole, a sprite cut from
 // Its atlas. A run that writes a name's PNG nowhere fails, and the names the index does not hold are reported, not
 // Failed

@@ -5,7 +5,6 @@ import { healGcgCharacter } from "#src/services/gcg/effects/healGcgCharacter";
 import { takeOne } from "@esposter/shared";
 
 const WANGSHU_INN_HEAL = 2;
-
 // Wangshu Inn: at the end phase the most injured standby character heals for two HP, for two usages
 export const wangshuInn: GcgCardModule = {
   initialUsages: 2,

@@ -129,7 +129,6 @@ export const inviteRouter = router({
       // Apart
       const invite = await resolveLiveInvite(ctx.db, input, ctx.user.id);
       if (!invite) return undefined;
-
       // The landing page shows the room's name and how many are in it, never who: the room is read by its name alone,
       // And the count is taken here, since the memberships are never read
       const [room, user, membership, memberCount] = await Promise.all([

@@ -7,7 +7,6 @@ import { v7 } from "uuid";
 const parseCoordinate = (text: string) => (text.trim() === "" ? Number.NaN : Number(text));
 const checkRectangle = (coordinates: number[]): coordinates is [number, number, number, number] =>
   coordinates.length === 4 && coordinates.every((coordinate) => Number.isFinite(coordinate));
-
 // A free text keeps its name as its id unless the name is empty or already held, and then it takes an id of its own, so
 // No free text replaces another that holds the same id
 const readFreeText = (element: Element, index: number, usedIds: Set<string>): Result<PdfFreeText, string> => {
@@ -27,7 +26,6 @@ const readFreeText = (element: Element, index: number, usedIds: Set<string>): Re
 
   return ok({ contents, id, pageNumber: Number(page) + 1, rect: coordinates });
 };
-
 // Reads the free-text annotations of an XFDF file. The ids already held in the document are passed in, so a free text
 // Named as one of them takes an id of its own. A file that cannot be read is an error naming the problem, and it gives
 // No annotations, so a caller that stops on the error changes nothing

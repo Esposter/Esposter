@@ -13,7 +13,6 @@ const STENCIL_OP_VALUE_COUNT = 4;
 const STENCIL_VALUE_COUNT = 3;
 const FOG_VALUE_COUNT = 3;
 const FOG_COLOR_CHANNEL_COUNT = 4;
-
 // A pass's render state after its name. The first render target's blend is kept, and the others are read past, as are
 // The stencil, fog and fog colour values and the rest of the state
 export const readSerializedShaderState = (cursor: BinaryCursor): SerializedShaderState => {

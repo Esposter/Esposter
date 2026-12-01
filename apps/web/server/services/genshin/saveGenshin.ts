@@ -14,7 +14,6 @@ export interface SaveGenshinResult {
   etag?: string | undefined;
   serverNow: string;
 }
-
 // The common save is one write under the ETag this session's last start or save returned.
 // That ETag was minted by a write of this session, so a blob still carrying it is unchanged since.
 // Its lease is still this session's, so nothing is read or parsed.

@@ -10,7 +10,6 @@ import { MeshBasicNodeMaterial } from "three/webgpu";
 // Measures it
 const CREST_SLOPE = 0.02;
 const RING_OPACITY = 0.6;
-
 // A fishing ripple, a ring or a splash's spray, lit by the light and shown where the water's own ripples crest, so it
 // Breaks up as the water does. It fades with `age`, from zero, full, to one, gone, and its shape is its geometry's
 export const createFishingRippleMaterial = ({

@@ -2,7 +2,6 @@
 interface Props {
   title?: string | undefined;
 }
-
 // The default slot is the body, which scrolls inside the frame between the title bar and the footer. The footer slot is
 // The row pinned under it, drawn only when a call site passes content for it
 const slots = defineSlots<{ actions?: () => VNode; default: () => VNode; footer?: () => VNode }>();

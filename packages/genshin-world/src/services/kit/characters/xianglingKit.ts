@@ -51,7 +51,6 @@ const CONDENSED_PYRONADO_PYRO_DAMAGE_BONUS = 0.15;
 const CONDENSED_PYRONADO_SOURCE = "Condensed Pyronado";
 
 export const XIANGLING_CHARACTER_ID = 10_000_023;
-
 // Xiangling's behaviour: from two constellations, the fifth strike casts Oil Meets Fire's Implode as it starts, a
 // Summon Where she stands. Guoba Attack casts Guoba ahead of her, breathing its flame, widened from Ascension 1 and
 // Taking Crispy Outside, Tender Inside's Pyro RES from one constellation, and from Ascension 4 leaving its chili pepper

@@ -2,7 +2,6 @@ import type { WikiAdvancedProperty } from "#src/models/genshinAssets/kits/wiki/W
 
 // A row titled with a count of hits, `5` for `5 Main Arrows`
 const COUNT_TITLE_REGEX = /^(?<count>\d+) /u;
-
 // The rows titled with a count, each repeated as many times as its count and in row order, where the counts add up to
 // The hits, else none
 export const findCountedRows = (

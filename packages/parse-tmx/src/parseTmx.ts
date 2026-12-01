@@ -11,7 +11,6 @@ interface ParseTmxOptions {
   // Translates the tile flips in the layer data into flags, where without it the global tile id is kept as written
   isTranslateFlips?: boolean;
 }
-
 // Matches phaser's tmx => json tilemap export transformation, and additionally supports external tilesets.
 export const parseTmx = (
   xmlString: string,

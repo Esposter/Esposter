@@ -30,7 +30,6 @@ interface Props {
   // The Unlock button's label, shown in the details while the picked worn artifact is locked
   unlockLabel: string;
 }
-
 // The slot the actions are for, which Switch moves on to the next one
 const selectedIndex = defineModel<number>("selectedIndex", { default: 0 });
 const { selectedStats } = defineProps<Props>();

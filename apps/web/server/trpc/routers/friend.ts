@@ -27,7 +27,6 @@ export const friendRouter = router({
     .mutation<FriendInSocial>(async ({ ctx, input: friendId }) => {
       const userId = ctx.user.id;
       assertIsNotSelf(Operation.Delete, DatabaseEntityType.Friend, userId, friendId);
-
       // A removal keeps the friendship as a tombstone, so its version rises and a later arrival of the row loses to it
       const friendshipId = getFriendshipId(userId, friendId);
       return requireMutation(

@@ -50,7 +50,6 @@ export const useTodoListStore = defineStore("resource/todoList", () => {
   const saveItem = () => {
     const editedValue = editedItem.value;
     if (!editedValue) return;
-
     // Whether this is an edit or an add is the list's own answer to "is that item already here?", read from the item in
     // Hand — a separately tracked index would still hold the previous edit's row when the dialog opens straight from
     // The add button, routing that add into an update. A field the dialog left undefined keeps the stored value

@@ -11,7 +11,6 @@ import { getAttributeLabel } from "#src/services/character/getAttributeLabel";
 // An affix's value as the Details list writes it, a flat attribute whole and a percentage to one place, with the sign
 // An affix adds
 const getAffixValue = (attribute: Attribute, value: number): string => `+${formatAttributeValue(attribute, value)}`;
-
 // An artifact's stats for its panel: its main stat's name with its value at its level's curve, and each minor affix in
 // The game's words and form
 export const getArtifactDetailStats = (

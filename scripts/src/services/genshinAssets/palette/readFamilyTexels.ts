@@ -6,7 +6,6 @@ import sharp from "sharp";
 
 // The texels a diffuse texture is reduced to before its colours are read, the same size a fit takes its albedo at
 const PALETTE_SAMPLE_SIZE = 64;
-
 // The linear colour of every texel of a set of diffuse textures, pooled, so a family's colour counts each texture's
 // Texels alike whatever its size. A texel its alpha covers at zero is skipped, so a cut-out's transparent texels never
 // Colour the family, and a texture with fewer than three channels paints its texels grey, from its first channel

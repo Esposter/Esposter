@@ -42,7 +42,6 @@ const renderAs = <TNode extends WebpageNode>(
   slots: NodeSlots<TNode>,
   context: RenderContext,
 ): HtmlNode => definition.render(node, slots, context);
-
 // Renders one node by its type tag, with the definition of that type. The core hands each node its rendered slots by
 // Name, and a slot a node's type declares is always present, so a slot read falls back to nothing only for a type with
 // No slot

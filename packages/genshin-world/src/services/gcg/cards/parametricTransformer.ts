@@ -7,7 +7,6 @@ import { takeOne } from "@esposter/shared";
 
 const PARAMETRIC_TRANSFORMER_PROGRESS = 3;
 const PARAMETRIC_TRANSFORMER_DICE = 3;
-
 // Parametric Transformer, an item: after either side uses a Skill that deals Elemental DMG, it gains 1 Qualitative
 // Progress. At three it is discarded, and its side creates three different basic Elemental Dice (the wiki's Parametric
 // Transformer)

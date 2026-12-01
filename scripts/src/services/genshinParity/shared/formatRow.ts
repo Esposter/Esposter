@@ -3,7 +3,6 @@ import type { Figure } from "#src/models/genshinParity/shared/Figure";
 import { formatFigure } from "#src/services/genshinParity/shared/formatFigure";
 
 const METER_CELLS = 20;
-
 // The meter's row: the value, its budget, the share of the budget used as a bar, and OVER when past it. A time past its
 // Budget on another machine is printed beside the row and does not fail
 export const formatRow = ({ budget, isChecked, name, unit, value }: Figure): { isOver: boolean; line: string } => {

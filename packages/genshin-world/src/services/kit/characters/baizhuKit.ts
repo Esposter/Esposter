@@ -41,7 +41,6 @@ const CONSTELLATION_2_MULTIPLIER = 2.5;
 const CONSTELLATION_2_RADIUS = 0.6;
 
 export const BAIZHU_CHARACTER_ID = 10_000_082;
-
 // Constellation 1 gives Universal Diagnosis a charge, and Constellation 4 raises the team's Elemental Mastery by 80 for
 // 15 seconds after Holistic Revivification, as the wiki's constellation table gives them
 const CONSTELLATION_1 = 1;
@@ -54,7 +53,6 @@ const CONSTELLATION_4_SOURCE = "baizhu-ancient-art-of-perception";
 // Its 100% chance is always taken. The Sprite's own hits making one are not built, as its bounces are not
 const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_SPIRITVEIN_MAX_HEALTH_SHARE = 0.08;
-
 // Baizhu's behaviour: Holistic Revivification sets a seamless shield at the cast that lasts to gcsim's expiry of the
 // First, the gap-free window gcsim gives it, and casts a field that recasts the shield on gcsim's schedule wherever the
 // Body stands, each recast exploding the shield it replaces as Spiritvein, priced by Baizhu as the body on the field

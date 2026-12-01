@@ -19,7 +19,6 @@ import { z } from "zod";
 const PARAMETER_REGEX = /\{param(?<number>\d+):[^}]*\}(?:[^{}+/|]*?[*×]\s*(?<count>\d+))?/gu;
 // A label's text per input layout, read as the PC's: `#{LAYOUT_MOBILE#Tap}{LAYOUT_PC#Press}{LAYOUT_PS#Press} CD`
 const LAYOUT_REGEX = /#?\{LAYOUT_MOBILE#[^}]*\}\{LAYOUT_PC#(?<pc>[^}]*)\}\{LAYOUT_PS#[^}]*\}/gu;
-
 // The published tables of the given characters, read through the lock as another step published them: each one's
 // Element, weapon and English name, its combat talents' groups, their multipliers, and each group's labels in English
 // At the first level, `Low/High Plunge DMG` reading parameters 8 and 9

@@ -43,7 +43,6 @@ export const tablePropsSchema: z.ZodObject<
   ...createMjmlAttributeShape(tableAttributes),
   content: MjmlContentKindSchemaMap[MjmlContentKind.Raw],
 }) satisfies z.ZodType<OwnProps<MjmlTableProps>>;
-
 // The table component: the attributes it takes, the props its schema reads and what it renders
 const mjmlTableTypeFields = {
   allowedAttributes: tableAttributes,

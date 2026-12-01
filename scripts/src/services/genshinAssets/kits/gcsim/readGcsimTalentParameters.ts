@@ -4,7 +4,6 @@ import { toGroupKey } from "#src/services/genshinAssets/shared/toGroupKey";
 
 const TALENT_COMMENT_REGEX = /\/\/ (?<type>attack|burst|skill): .+? - (?<label>.+): (?<formula>[^:]*\{\d+\}[^:]*)$/u;
 const PARAMETER_REGEX = /\{(?<index>\d+)\}/gu;
-
 // The labels gcsim's generated talent file names beside its multipliers, `// attack: DoughFu - 3-Hit DMG: {2}+{2}`, by
 // `<talent>|<label>`: the parameters each label reads, in order, with the line citing each
 export const readGcsimTalentParameters = (source: string): Map<string, GcsimTalentParameter[]> => {

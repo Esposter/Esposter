@@ -10,7 +10,6 @@ import { takeOne } from "@esposter/shared";
 
 const TRAVELERS_PATH_ID = "travelersPath";
 const TRAVELERS_PATH_COOLDOWN_ID = "travelersPathCooldown";
-
 // Traveler's Path at its rank, while the Traveler wields it: a hit it deals raises its ATK by the rank's amount for the
 // Rank's seconds and regenerates the rank's Energy to it, once every cooldown, whether or not it is on the field
 export const createTravelersPathPassiveModule = (params: number[]): PassiveModule => {

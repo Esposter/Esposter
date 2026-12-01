@@ -27,7 +27,6 @@ const reportRun = (
   }
   return true;
 };
-
 // Returns whether any run of the items is out of order
 export const reportUnsorted = (
   context: Context,

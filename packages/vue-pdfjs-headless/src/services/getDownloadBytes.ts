@@ -33,7 +33,6 @@ const addWatermark = async (pdfDocument: PDFDocumentProxy, watermark: string): P
     return key;
   });
 };
-
 // The original bytes while nothing has changed and no watermark is set, otherwise the renderer's saved bytes. A
 // Watermark is stored only for that save and removed after it, so the pages on screen never carry it
 export const getDownloadBytes = async (

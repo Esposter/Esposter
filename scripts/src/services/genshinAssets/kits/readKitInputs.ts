@@ -38,7 +38,6 @@ const GcsimExpectedPathConstantMap: Record<string, string> = {
   "normalAttacks.length": "attackHitmarks",
   "skill.animationFrames": "skillFrames",
 };
-
 // What the builder reads for every character with a published kit, the named ones alone, or both where every published
 // Kit is read beside them, as a publish reads them: the record published for each, if one is, and the candidates
 // Gcsim's tag, the wiki and the tables give its record. Gcsim's tag is read from its clone and the wiki's answers from

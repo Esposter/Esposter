@@ -12,26 +12,22 @@ import { tokenizeGo } from "#src/services/genshinAssets/kits/gcsim/tokenizeGo";
 const SWITCH_NAME = "switch";
 const SWITCH_SUBJECT = "maxReaction";
 const HITMARK_REGEX = /skillHitmarks\[(?<reaction>\w+)\] = (?:\[\]int\{(?<listName>\w+)\}|(?<name>\w+))/gu;
-
 // The position of the first identifier named a name in a segment followed by `=`, or -1
 const findAssignment = (segment: readonly GoToken[], name: string): number =>
   segment.findIndex(
     (token, index) =>
       token.kind === GoTokenKind.Identifier && token.text === name && checkIsGoPunctuation(segment[index + 1], "="),
   );
-
 // The up to three tokens after the `=` of a name's assignment in a segment, its value first, or none without one
 const readAssignedTokens = (segment: readonly GoToken[], name: string): readonly GoToken[] => {
   const assignment = findAssignment(segment, name);
   return assignment === -1 ? [] : segment.slice(assignment + 2, assignment + 5);
 };
-
 // The identifier the assignment to a name in a segment takes its value from, else undefined
 const readAssignedName = (segment: readonly GoToken[], name: string): string | undefined => {
   const [value] = readAssignedTokens(segment, name);
   return value?.kind === GoTokenKind.Identifier ? value.text : undefined;
 };
-
 // The identifier the assignment to a name in a segment indexes, as `name[`, else undefined
 const readIndexedName = (segment: readonly GoToken[], name: string): string | undefined => {
   const [value, bracket] = readAssignedTokens(segment, name);
@@ -47,13 +43,11 @@ const readHitmarkNames = (source: string): Map<string, string> => {
   }
   return hitmarkNames;
 };
-
 // The string literal the `abil` assignment in a segment takes its value from, without its quotes, else undefined
 const readAbil = (segment: readonly GoToken[]): string | undefined => {
   const [value] = readAssignedTokens(segment, "abil");
   return value?.kind === GoTokenKind.String && value.text.startsWith('"') ? value.text.slice(1, -1) : undefined;
 };
-
 // The `attributes` constant the `elem` assignment in a segment takes its value from, as `attributes.Electro`.
 // Otherwise it is undefined.
 const readElement = (segment: readonly GoToken[]): string | undefined => {
@@ -62,7 +56,6 @@ const readElement = (segment: readonly GoToken[]): string | undefined => {
     ? `attributes.${element.text}`
     : undefined;
 };
-
 // The ripples a file's gravity tick switch sets, one per case naming its label, element, talent variable and hitmark
 const readFileRipples = (file: string, source: string): GcsimGravityRipple[] => {
   const tokens = tokenizeGo(source);
@@ -117,7 +110,6 @@ const readFileRipples = (file: string, source: string): GcsimGravityRipple[] => 
   }
   return ripples;
 };
-
 // The gravity ripples a gcsim character's sources set, read from the switch its gravity tick sets them in
 export const readGcsimGravityRipples = (sources: readonly GoSource[]): GcsimGravityRipple[] =>
   sources.flatMap(({ path, source }) => readFileRipples(path, source));

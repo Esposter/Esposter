@@ -15,7 +15,6 @@ export const offeringProgressSaveSchema = z.object({
 });
 
 export type OfferingProgressSave = z.infer<typeof offeringProgressSaveSchema>;
-
 // The offerings a player holds progress in, each by its kind's key in the hosted game data. An offering the player has
 // Not offered to is absent, and holds no progress
 export const offeringsSaveSchema = createRecordSchema(

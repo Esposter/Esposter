@@ -10,7 +10,6 @@ interface Props {
   arrow: ArrowElement;
   index: number;
 }
-
 // An arrow's route, the arrowhead at each of its ends, and the detach of each end bound to a shape. A detach is
 // One commit. An end's box sets its arrowhead to the default triangle or clears it, and once an end has one, its kind
 // Is chosen beside the box

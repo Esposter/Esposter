@@ -43,7 +43,6 @@ export const OPEN_ENTRY_ID = 0;
 export const FODDER_ENTRY_ID = 4;
 export const COPY_ENTRY_ID = 5;
 const NEXT_ENTRY_ID = 6;
-
 // The open weapon at level one in its first phase with no EXP, and a copy of it at the level cap in the bag
 const openWeapon: Weapon = { ascension: 0, experience: 0, id: WEAPON_ID, level: 1, refinement: 1 };
 export const atCapWeapon: Weapon = {
@@ -51,7 +50,6 @@ export const atCapWeapon: Weapon = {
   level: weaponData.ascensionPhases[0]?.maxLevel ?? openWeapon.level,
 };
 const fodderWeapon: Weapon = { ascension: 0, experience: 0, id: fodderWeaponData.id, level: 3, refinement: 1 };
-
 // A weapon in the bag as its entry holds it, named in English
 const toWeaponEntry = (weapon: Weapon, entryId: number): InventoryItem => {
   const data = getWeaponData(weapon.id);
@@ -99,7 +97,6 @@ export const props = {
   weaponDataMap,
   weaponGrowCurveMap: statTables.weaponGrowCurveMap,
 };
-
 // The bag at the cap, and the same bag with the next phase's items held, with the Mora and the Adventure Rank it
 // Requires
 const nextPhase = weaponData.ascensionPhases[1];
@@ -116,7 +113,6 @@ const ascendInventory: Inventory = {
   nextId: atCapBag.nextId + (nextPhase?.costItems.length ?? 0),
   quickSwapItemIds: [],
 };
-
 // The bag holding the open weapon, the ores and eight fodder weapons, one more than the Enhance strip's seven slots
 // Hold in view
 const MANY_FODDER_COUNT = 8;

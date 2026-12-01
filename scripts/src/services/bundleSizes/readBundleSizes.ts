@@ -11,7 +11,6 @@ const SOURCE_MAP_EXTENSION = ".map";
 // A chunk's name ends in a hash of its content, which changes with the very size the record tracks, so a chunk that
 // Grew would read as one file gone and another added. The hash is eight characters with a capital or a digit among them
 const CONTENT_HASH_REGEX = /-(?=[\w-]{8}\.)(?=[\w-]*[A-Z\d])[\w-]{8}(?=\.)/u;
-
 // The size of every file a workspace package's build emits, the modules of an unbundled build rolled up per extension.
 // A package is built when it has a tsdown configuration, so a built package with no `dist` fails here instead of being
 // Left out of the record, since a missing build is not a size of zero

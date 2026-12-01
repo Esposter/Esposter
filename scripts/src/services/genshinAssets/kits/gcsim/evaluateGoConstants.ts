@@ -22,7 +22,6 @@ import { tokenizeGo } from "#src/services/genshinAssets/kits/gcsim/tokenizeGo";
 
 const CONST_KEYWORD = "const";
 const DECLARATION_KEYWORDS = new Set([CONST_KEYWORD, "var"]);
-
 // The constants and variables of a gcsim character's package, read from every file of it by a constant evaluator rather
 // Than a Go parser: each `const` and `var` holding a literal, an integer sum or a slice of them, and what the package's
 // `init` assigns them, a whole slice or one element at a time, as the frame helpers are. A name whose value is a call

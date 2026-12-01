@@ -33,7 +33,6 @@ interface Options {
   // The login's sounds by their names, the door's among them
   sounds: LoginSounds;
 }
-
 // The login's music and its door sounds, played through one audio context from mount until unmount
 export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened, music, sounds }: Options) => {
   // The login's music, rendering nothing: its playlist from the start, looping as the game's does, for as long as

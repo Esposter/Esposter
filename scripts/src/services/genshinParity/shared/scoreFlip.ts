@@ -1,10 +1,3 @@
-// FLIP's standard dynamic range metric (NVIDIA, github.com/NVlabs/flip, `FLIP.h`), ported as it stands: both images
-// From sRGB to linear, then YCxCz, filtered by the eye's contrast sensitivity at the viewing distance's pixels per
-// Degree, clamped in linear RGB and compared in Hunt-adjusted CIELab by the HyAB distance, compressed and remapped; the
-// Luminance's edges and points (a Gaussian's first and second derivatives) compared beside it; and each pixel's error
-// The colour difference raised to one less the feature difference. The mean of the error map is the one number a scene
-// Is judged by, 0 identical and 1 as far apart as two images can be
-
 import type { Vector } from "#src/models/shared/Vector";
 
 import { clamp } from "#src/services/genshinParity/shared/clamp";
@@ -26,6 +19,12 @@ const PT = 0.95;
 const QF = 0.5;
 // The farthest two colours can be, green from blue, compressed as every difference is
 const MAX_DISTANCE = getHyab(toHuntLab([0, 1, 0]), toHuntLab([0, 0, 1])) ** QC;
+// FLIP's standard dynamic range metric (NVIDIA, github.com/NVlabs/flip, `FLIP.h`), ported as it stands: both images
+// From sRGB to linear, then YCxCz, filtered by the eye's contrast sensitivity at the viewing distance's pixels per
+// Degree, clamped in linear RGB and compared in Hunt-adjusted CIELab by the HyAB distance, compressed and remapped; the
+// Luminance's edges and points (a Gaussian's first and second derivatives) compared beside it; and each pixel's error
+// The colour difference raised to one less the feature difference. The mean of the error map is the one number a scene
+// Is judged by, 0 identical and 1 as far apart as two images can be.
 // The FLIP error map of a test image against a reference, both sRGB with three channels a pixel in [0, 1], and its mean
 export const scoreFlip = (
   reference: Float32Array,

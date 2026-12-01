@@ -6,7 +6,6 @@ import { createLatheStackGeometry } from "#src/kits/architecture/createLatheStac
 const FLOAT_RADIAL_SEGMENTS = 12;
 // The float's bulb is its widest part, with a tapered foot and crown either side of it
 const FLOAT_TAPER_RADIUS_SHARE = 0.4;
-
 // A float as a lathed bulb, tapered at both ends, standing on the origin at its foot
 export const createFloatGeometry = ({ height, radius }: FloatGeometryOptions): BufferGeometry => {
   const tipRadius = radius * FLOAT_TAPER_RADIUS_SHARE;

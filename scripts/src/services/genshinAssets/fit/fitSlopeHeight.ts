@@ -3,7 +3,6 @@ import { fitSpectrumAmplitudes } from "#src/services/genshinAssets/fit/fitSpectr
 import { transformFourierGrid } from "genshin-engine";
 
 const LEAST_SLOPE = 1e-6;
-
 // The height a normal map is the slope of, as its spectrum: each frequency's power across both slopes over what the
 // Central differences a synthesis takes them by pass at that frequency
 export const fitSlopeHeight = (across: Float64Array, down: Float64Array, width: number, height: number): number[] => {

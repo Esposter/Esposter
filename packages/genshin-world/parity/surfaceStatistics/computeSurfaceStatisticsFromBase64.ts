@@ -9,7 +9,6 @@ interface EncodedSurfaceStatisticsInput extends Except<SurfaceStatisticsInput, "
   mask: string;
   values: string;
 }
-
 // The statistics read from base64 bytes, as the page's host hands them over
 export const computeSurfaceStatisticsFromBase64 = async ({
   mask,

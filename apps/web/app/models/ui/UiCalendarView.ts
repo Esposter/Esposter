@@ -2,7 +2,6 @@
 // Week in hours
 export const UiCalendarView = { Day: "Day", Month: "Month", Week: "Week", WorkWeek: "Work week" } as const;
 export type UiCalendarView = (typeof UiCalendarView)[keyof typeof UiCalendarView];
-
 // Outlook's order, the shortest span first, which its shortcuts number one to four
 export const UiCalendarViews: UiCalendarView[] = [
   UiCalendarView.Day,

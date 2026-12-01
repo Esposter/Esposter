@@ -12,7 +12,6 @@ import { takeOne } from "@esposter/shared";
 
 const MIRROR_OF_NIGHT_ID = "mirrorOfNight";
 const MIRROR_OF_NIGHT_COOLDOWN_ID = "mirrorOfNightCooldown";
-
 // Offering Unto Wind and Sun (Starcaller's Watch) at its rank: a shield its wielder casts while on the field gives it
 // Mirror of Night for the rank's seconds, once every cooldown, and while it holds the member on the field deals the
 // Rank's DMG Bonus. gcsim's starcallerswatch.go reads its OnShielded by the shield's owner with the wielder on the

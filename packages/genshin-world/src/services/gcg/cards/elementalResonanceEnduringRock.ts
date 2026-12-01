@@ -6,7 +6,6 @@ import { checkCanPlayGcgElementalResonance } from "#src/services/gcg/effects/che
 import { takeOne } from "@esposter/shared";
 
 const ENDURING_ROCK_SHIELD = 3;
-
 // Elemental Resonance: Enduring Rock: 3 shield points to the active character, and the card is played only with two Geo
 // Characters in the party
 export const elementalResonanceEnduringRock: GcgCardModule = {

@@ -71,7 +71,6 @@ export const MAX_SOLVED_PUZZLE_COUNT = 832;
 // The goods a player holds a purchase of, one entry each, bounded by the shop goods that hold a buy limit: 5134 of the
 // Game's shop goods table, a good with no limit keeping no entry
 export const MAX_SHOP_PURCHASE_COUNT = 5134;
-
 // The Moon Spire periods a save keeps progress for, one cycle each beside the Corridor's, and the chambers of the
 // Longest cycle: the Corridor's eight floors of three
 export const MAX_ABYSS_CYCLE_COUNT = 256;
@@ -227,7 +226,6 @@ const LONGEST_INVENTORY_ITEM_LENGTH = Math.max(
     refinement: MAX_WEAPON_REFINEMENT,
   }),
 );
-
 // The Abyss cycle at its longest: every chamber of the Corridor cleared at three stars, and each reward claimed at the
 // Largest number
 const LONGEST_ABYSS_CYCLE_SAVE = {

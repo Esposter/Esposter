@@ -16,7 +16,6 @@ const MAIL_NAMED_KEYS: Record<keyof ExcelMailRow, true> = {
   titleTextMapHash: true,
   type: true,
 };
-
 // The mails the table holds, each with its text ids, its expiry and the items its reward pays. A row carrying a key
 // This reader does not name is skipped, and so is one whose reward the table lacks, since it would reach the player
 // Without its items; both are counted so the build can say how many it left out

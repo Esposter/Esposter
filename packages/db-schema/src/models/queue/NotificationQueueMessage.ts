@@ -21,7 +21,6 @@ export type NotificationQueueMessage =
   | ReminderNotificationData
   | ResourceOperationNotificationData
   | TodoReminderNotificationData;
-
 // The envelope extends each member's queue schema, so the notification models underneath carry no queue fields
 export const notificationQueueMessageSchema = z.discriminatedUnion("type", [
   friendRequestNotificationDataSchema.extend(queueMessageEnvelopeSchema.shape),

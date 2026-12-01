@@ -6,7 +6,6 @@ import { attachSuperlativeToItto } from "#src/services/gcg/cards/attachSuperlati
 const USHI_DAMAGE = 1;
 const USHI_REDUCTION = 1;
 const USHI_USAGES = 1;
-
 // Ushi, a summon that lasts the round: while its usage is unspent, the active character takes 1 less DMG. The first DMG
 // That reduction applies to attaches Superlative Superstrength to Arataki Itto, once while Ushi is present. At the End
 // Phase it deals 1 Geo DMG, attaches Superlative Superstrength to Itto, and is discarded. The trigger rides the

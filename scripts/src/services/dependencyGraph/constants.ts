@@ -3,7 +3,6 @@
 import { PackageRole } from "#src/models/dependencyGraph/PackageRole";
 
 export const GRAPH_FILENAME = "dependency-graph.svg";
-
 // `pnpm` writes a sibling it links from the workspace as a `link:` version to its folder
 export const LINK_PREFIX = "link:";
 // The roles in the order their rows are drawn above, so the striped swatch below reads as those three keys

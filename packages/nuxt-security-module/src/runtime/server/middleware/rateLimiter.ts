@@ -8,7 +8,6 @@ import { defineMiddleware } from "nitro";
 import { getRequestIP, HTTPError } from "nitro/h3";
 
 const rateLimiterStore = createInMemoryRateLimiterStore(MAX_RATE_LIMIT_ENTRIES);
-
 // The client is the connection's address. A forwarded address is a header the client writes itself, so it is never
 // Read, and behind a proxy every client shares the proxy's address
 const rateLimiter: Middleware = defineMiddleware(async (event) => {
@@ -18,7 +17,6 @@ const rateLimiter: Middleware = defineMiddleware(async (event) => {
   const key = getRequestIP(event, { xForwardedFor: false }) ?? UNKNOWN_CLIENT_KEY;
   const retryAfterSeconds = await getRetryAfterSeconds(rateLimiterStore, key, rules.rateLimiter);
   if (retryAfterSeconds === undefined) return;
-
   // The header rides on the error, as h3 builds an error's response from its own headers and not the event's
   throw new HTTPError({
     headers: { "Retry-After": String(retryAfterSeconds) },

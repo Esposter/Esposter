@@ -16,7 +16,6 @@ import { selectGcsimGenderConstants } from "#src/services/genshinAssets/kits/gcs
 import { posix } from "node:path";
 
 const TALENT_FILE_PREFIX = "zz_";
-
 // One gcsim character folder as the builder reads it, from its files by their paths below it: the config, the
 // Package's constants at the form's gender and `AttackInfo` literals and projectile travels over every Go file but the
 // Generated talent file and the tests, and the talent file's labels

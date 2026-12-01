@@ -15,7 +15,6 @@ const checkIsSelected = (selection: TerrainSelection, key: number): boolean => {
   for (let index = 0; index < selection.count; index++) if (selection.keys[index] === key) return true;
   return false;
 };
-
 // Which tiles are held, which are generating, and which to ask for next. The coarsest missing tiles are asked for
 // First, since one of them covers the ground a finer tile will later refine, and at most a few generate at once.
 // Past the cache's size, the tile wanted longest ago is freed, never one wanted or drawn this frame, and a tile
@@ -64,7 +63,6 @@ export const createTileStreamer = <TTile>({
     const cachedTile = cachedTileMap.get(key);
     return (cachedTile !== undefined && !cachedTile.isStale) || givenUpKeySet.has(key);
   };
-
   // Marks a selection's tiles used this frame: a held one is wanted now, and a generating one was wanted this frame
   const markSelectionUsed = (selection: TerrainSelection) => {
     for (let index = 0; index < selection.count; index++) {
@@ -74,7 +72,6 @@ export const createTileStreamer = <TTile>({
       else if (pendingWantedFrameMap.has(key)) pendingWantedFrameMap.set(key, frame);
     }
   };
-
   // Asks for a selection's missing tiles, coarsest level first, while the pending limit has room
   const requestSelectionMissing = (selection: TerrainSelection) => {
     let coarsestLevel = 0;

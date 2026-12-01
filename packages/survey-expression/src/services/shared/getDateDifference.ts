@@ -8,7 +8,6 @@ const millisecondsPerUnitMap: Record<string, number> = {
   minutes: 60_000,
   seconds: MILLISECONDS_PER_SECOND,
 };
-
 // The time from one wall-clock date to another, in a unit: the calendar days, the whole months or years.
 // The hours, minutes or seconds are rounded up.
 // The order of the two dates does not matter.

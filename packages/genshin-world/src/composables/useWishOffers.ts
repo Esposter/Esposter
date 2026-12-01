@@ -24,7 +24,6 @@ interface WishOffersSource {
   // The Fates and the Primogems the wallet holds, which every offer is affordable from
   wallet: Ref<Wallet>;
 }
-
 // The open banner's offers and the wallet they are paid from: its ×1 and ×10 sets, the Fate bought with Primogems once
 // The wallet holds too few Fates for its ×1, and the currencies the screen shows beside them
 export const useWishOffers = ({ bannerKind, getGameText, pityMap, toCountText, wallet }: WishOffersSource) => {

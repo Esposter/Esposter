@@ -115,7 +115,6 @@ await runCommand(
       printUncatalogedManifestDependencies(uncatalogedManifestDependencies, color);
       printMismatches(mismatches, color);
       printUnpinnedReferences(unpinnedReferences, color);
-
       // `pnpm outdated` compares against `latest`, which is neither what Renovate proposes for a package a rule follows
       // A dist-tag for nor what a specifier naming a dist-tag installs — a nightly line's `5x` is ahead of the stable
       // `latest` and would never be reported — so those catalog entries are asked of the registry under their tag

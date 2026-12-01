@@ -53,7 +53,6 @@ const BURST_PARAMETER_NAMES: ReadonlyMap<string, readonly string[]> = new Map([
   ["Initial Healing Amount", ["burstInitialHealDefenseShare", "burstInitialHealFlat"]],
   ["Lunar Reaction DMG Bonus", ["burstLunarReactionDamageBonus"]],
 ]);
-
 // Every value a character's published tables give its kit, by its path in the record, each as its group and parameter
 // Index: the normal attack's labels, `3-Hit DMG` each hit of the third strike in turn, the charged attack's, a spin's
 // And its final blow's or a bow's fully charged shot's among them, its stamina's and the plunges', the skill's cooldown

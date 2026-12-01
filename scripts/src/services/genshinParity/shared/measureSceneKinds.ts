@@ -20,7 +20,6 @@ declare global {
     __waitFrames?: (count: number) => Promise<FrameRange>;
   }
 }
-
 // The scene drawn with the camera still, each kind of its objects hidden in turn between ranges with every kind drawn,
 // So the GPU's time on each pass is read against each kind beside the frames either side of it
 export const measureSceneKinds = async (page: Page): Promise<SceneKindTrace> => {

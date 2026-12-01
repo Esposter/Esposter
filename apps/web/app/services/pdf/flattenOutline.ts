@@ -6,7 +6,6 @@ export interface PdfOutlineEntry {
   item: PdfOutline[number];
   key: string;
 }
-
 // The outline's entries in reading order, each nested entry after its parent one level deeper. A key is the entry's
 // Index path, joined by dots, so no two entries share one whatever their depth
 export const flattenOutline = (outline: PdfOutline, depth = 0, parentKey?: string): PdfOutlineEntry[] =>

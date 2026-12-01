@@ -5,7 +5,6 @@ import { getResultAsync, noop } from "@esposter/shared";
 
 // Both the watch and onMounted alert a failed read through this one chain
 const readAlerted = (read: () => Promisable<void>) => getResultAsync(async () => read()).match(noop, createErrorAlert);
-
 // The signed-in reader is handed the account's id from the session read here, so it never reads a session of its own
 export const useReadData = async (
   unauthedReader: () => Promisable<void>,

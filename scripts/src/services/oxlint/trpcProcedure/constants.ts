@@ -3,7 +3,6 @@ export const MISSING_MESSAGE =
 
 export const MISSING_RETURN_TYPE =
   "Procedure is missing its return-type generic. Write `.query<T>(...)` / `.mutation<T>(...)` — the generic pins a public API surface, so a handler that later grows a `return` is a compile error rather than a silently widened response. A procedure returning nothing writes `<void>`.";
-
 // The trpc skill's three query verbs, the convention's own vocabulary
 /* oxlint-disable-next-line typescript/no-inferrable-types -- `isolatedDeclarations` demands the annotation this regex
    would otherwise infer */

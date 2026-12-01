@@ -16,7 +16,6 @@ export const props = {
   notice: "",
   title: "Enhance",
 };
-
 // The artifact is already at its top level, so the picker says so and Confirm is disabled
 export const variants = {
   maxed: { fodders: [], isConfirmDisabled: true, materials: [], moraCost: 0, notice: "Max level reached" },

@@ -6,7 +6,6 @@ import { rewriteHtmlTags } from "#src/runtime/services/rewriteHtmlTags";
 // A link is one of the three that load a script or stylesheet, and an icon is not
 const RESOURCE_ATTRIBUTE_NAMES: Record<string, string> = { link: "href", script: "src" };
 const INTEGRITY_LINK_RELS = new Set(["modulepreload", "preload", "stylesheet"]);
-
 // Each script and stylesheet named in the hashes gets its integrity attribute, unless it already carries one
 export const injectSubresourceIntegrity = (html: string, hashes: Record<string, string>): string =>
   rewriteHtmlTags(html, (tagName, attributes) => {

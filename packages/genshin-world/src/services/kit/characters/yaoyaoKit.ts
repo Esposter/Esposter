@@ -32,7 +32,6 @@ import { takeOne } from "@esposter/shared";
 import { LocomotionState } from "genshin-engine";
 
 export const YAOYAO_CHARACTER_ID = 10_000_077;
-
 // Measured: gcsim (MIT) yaoyao/yuegui.go, a Yuegui throws at a random enemy within 8 metres of itself while the active
 // Character's HP is above 70% of her Max HP, and at her own position otherwise
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yaoyao/yuegui.go
@@ -89,7 +88,6 @@ const C6_HEAL_MAX_HEALTH_SHARE = 0.075;
 const ASCENSION_1 = 1;
 const A1_INTERVAL_SECONDS = 0.6;
 const A1_LOCOMOTION_STATES = new Set<LocomotionState>([LocomotionState.Dash, LocomotionState.Jump]);
-
 // A radish lands where it is thrown: its hit strikes the enemies its circle reaches, and the heal it gives reaches the
 // Character on the field from that point, only while the body stands within the circle as the radish lands, as gcsim's
 // Radish heal checks the player's position. Its hit is dealt as the attack tag given, which a Mega Radish leaves unset
@@ -117,7 +115,6 @@ const landRadish = (
     tickIntervalSeconds: Number.POSITIVE_INFINITY,
   });
 };
-
 // A Yuegui's throw targets a random enemy within its target circle while the active character stands above the health
 // Share, and her own position otherwise, or when no enemy stands in the circle
 const pickRadishTarget = (context: KitContext, yueguiCentre: GroundPoint): GroundPoint => {
@@ -128,7 +125,6 @@ const pickRadishTarget = (context: KitContext, yueguiCentre: GroundPoint): Groun
     : undefined;
   return enemy?.position ?? body.position;
 };
-
 // Ascension 4's heal chain runs on the active character each interval for its seconds, a newer radish heal replacing it
 const startA4Heal = (context: KitContext, combatant: Combatant): void => {
   const { kitEffectState } = context;
@@ -154,7 +150,6 @@ const startA4Heal = (context: KitContext, combatant: Combatant): void => {
     },
   );
 };
-
 // Constellation 1 and Ascension 4 follow each radish's heal, as gcsim's radish heal does
 const applyRadishHealRiders = (context: KitContext, combatant: Combatant): void => {
   const { activeCombatant, kitEffectState } = context;
@@ -171,7 +166,6 @@ const applyRadishHealRiders = (context: KitContext, combatant: Combatant): void 
     context.stamina.restore(C1_STAMINA_RESTORE);
   if (combatant.ascension >= ASCENSION_4) startA4Heal(context, combatant);
 };
-
 // A healing radish lands at a target, pricing its heal from the thrower's Max HP as it is thrown: the team's members,
 // Or the active character, heal by it, and it rides Constellation 1 and Ascension 4 as it lands
 const landHealingRadish = (
@@ -202,7 +196,6 @@ const landHealingRadish = (
     attackTag,
   );
 };
-
 // A Yuegui throws a radish at its target, and returns the target, for a Mega Radish to fly at the same one
 const throwRadish = (
   context: KitContext,
@@ -216,7 +209,6 @@ const throwRadish = (
   landHealingRadish(context, combatant, target, hit, heal, attackTag);
   return target;
 };
-
 // Constellation 6's Mega Radish lands at the target of the throw beside it, healing the active character with no riders
 const throwMegaRadish = (context: KitContext, combatant: Combatant, target: GroundPoint, hit: KitHit): void => {
   const maxHealth = getKitMaxHealth(
@@ -230,7 +222,6 @@ const throwMegaRadish = (context: KitContext, combatant: Combatant, target: Grou
     changeKitMemberHealth(tick, combatant, tick.activeCombatant.characterId, healing);
   });
 };
-
 // Ascension 1's radish lands on a random enemy within the circle round Yaoyao, healing as a burst radish does, and none
 // Is thrown while no enemy stands there
 const throwAscensionRadish = (
@@ -244,7 +235,6 @@ const throwAscensionRadish = (
   const enemy = selectRandomKitEnemy(body.position, YUEGUI_TARGET_RADIUS_METRES, enemyMap.values(), random);
   if (enemy) landHealingRadish(context, combatant, enemy.position, hit, heal, attackTag);
 };
-
 // Ascension 1's ticker: each interval of the burst it throws while Yaoyao dashes or jumps, and queues its next tick
 // While the burst lasts, which a swap ends
 const scheduleAscensionTick = (
@@ -260,7 +250,6 @@ const scheduleAscensionTick = (
     scheduleAscensionTick(tick, combatant, hit, heal, attackTag);
   });
 };
-
 // Constellation 2: a radish that strikes an enemy while the burst lasts gives Yaoyao energy, once each interval
 const giveConstellation2Energy = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
   if (
@@ -271,7 +260,6 @@ const giveConstellation2Energy = ({ kitEffectState, party }: KitContext, { comba
   if (!startKitCooldown(kitEffectState, combatant.characterId, C2_ICD_ID, C2_INTERVAL_SECONDS)) return;
   gainPartyMemberEnergy(party, combatant, C2_ENERGY);
 };
-
 // Constellation 4: the Elemental Mastery Yaoyao gains on each skill and burst cast
 const applyConstellation4 = ({
   activeCombatant: combatant,
@@ -287,7 +275,6 @@ const applyConstellation4 = ({
     secondsRemaining: C4_SECONDS,
   });
 };
-
 // Yaoyao's behaviour: her Yuegui, which her skill spawns, throws a White Jade Radish each throw interval at a target
 // The pick above chooses. Her burst spawns three Yuegui behind her while it lasts, whose radishes heal the whole team,
 // And a swap ends the burst and the Yuegui it spawned. Each radish heal gives Constellation 1's Dendro DMG Bonus and

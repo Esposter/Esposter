@@ -6,7 +6,6 @@ import { AGENT_WORKTREES_DIRECTORY } from "@esposter/configuration/constants";
 const WORKTREE_PREFIX = "worktree ";
 const HEAD_PREFIX = "HEAD ";
 const HEAD_LENGTH = 10;
-
 // The linked worktrees of `git worktree list --porcelain`, and every folder in the main checkout's worktrees folder
 // That none of them is: a removal that stopped part way leaves one git no longer lists. Its first block is the main
 // Checkout, which is not a leftover

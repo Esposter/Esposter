@@ -48,7 +48,6 @@ const SHIELD_DOT_FIELD_ID = "xinyan-shield-dot";
 const ROCK_N_ROLL_ASCENSION = 4;
 const ROCK_N_ROLL_PHYSICAL_DAMAGE_BONUS = 0.15;
 const ROCK_N_ROLL_SOURCE = "xinyan-a4";
-
 // Constellation gates, as gcsim v2.47.2 (MIT) gives them: 1's ATK SPD is not built, as the kit's normal attack speed
 // Reads only an infusion's, 2's Riff Revolution CRIT Rate and shield, and 4's Physical RES cut. Constellation 6 has no
 // Gcsim implementation, so it is not built
@@ -68,7 +67,6 @@ const PHYSICAL_RESISTANCE_STATUS: EnemyStatus = {
 };
 const getPhysicalResistanceStatus = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= PHYSICAL_RESISTANCE_CONSTELLATION ? PHYSICAL_RESISTANCE_STATUS : undefined;
-
 // The level of Sweeping Fervor's shield a count of enemies hit raises it to, lowered by Ascension 1
 const getRequiredShieldLevel = (hitCount: number, ascension: number): number => {
   const reduction = ascension >= ASCENSION_SHIELD_REQUIREMENT_ASCENSION ? 1 : 0;
@@ -78,7 +76,6 @@ const getRequiredShieldLevel = (hitCount: number, ascension: number): number => 
 };
 
 export const XINYAN_CHARACTER_ID = 10_000_044;
-
 // Xinyan's behaviour: Sweeping Fervor sets her level-1 shield when none stands, and each enemy its hit strikes steps
 // The shield's level up, lowered by Ascension 1, its health read off the table at the level it stands at, and Rave's
 // Field striking every 2 seconds while it stands at level 3. Riff Revolution casts its Pyro DoT, a summon that follows

@@ -17,7 +17,6 @@ interface WishItemData {
   nameTextId: string;
   rarity: number;
 }
-
 // A banner of a kind whose items are split by rarity, with its promoted five-stars and four-stars
 const toBanner = (
   id: string,

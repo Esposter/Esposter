@@ -13,7 +13,6 @@ export interface TrailFrameStats {
 const RED_WEIGHT = 0.299;
 const GREEN_WEIGHT = 0.587;
 const BLUE_WEIGHT = 0.114;
-
 // A pixel is trail when it is pale and close to grey, which separates the swing's arc from the rock, the sky and the
 // Electro bolts, which are saturated
 const checkIsTrailPixel = (red: number, green: number, blue: number): boolean => {
@@ -23,7 +22,6 @@ const checkIsTrailPixel = (red: number, green: number, blue: number): boolean =>
     Math.max(red, green, blue) - Math.min(red, green, blue) <= TRAIL_CHANNEL_SPREAD_THRESHOLD
   );
 };
-
 // The trail pixels of a `width` by `height` frame's RGB bytes, the runs they make along each row, and their sum
 export const computeTrailFrameStats = (
   pixels: Uint8Array,

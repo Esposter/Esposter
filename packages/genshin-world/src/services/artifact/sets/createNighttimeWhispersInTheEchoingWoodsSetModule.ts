@@ -20,13 +20,11 @@ const MOONDRIFT_CLOCK_ID = "nighttimeWhispersMoondriftClock";
 // The seconds between the checks for a Moondrift near the wearer, each holding the increase until the next, as gcsim's
 // Ticker polls
 const MOONDRIFT_CHECK_INTERVAL_SECONDS = 2;
-
 // Holds the increase on a character for at least the seconds given, as gcsim moves the frame it ends on
 const holdIncrease = (kitEffectState: KitEffectState, characterId: number, seconds: number): void => {
   const secondsRemaining = findKitStatus(kitEffectState.effects, characterId, INCREASE_ID)?.secondsRemaining ?? 0;
   addKitStatus(kitEffectState, characterId, { id: INCREASE_ID, secondsRemaining: Math.max(secondsRemaining, seconds) });
 };
-
 // Nighttime Whispers in the Echoing Woods. Its two-piece ATK is a line of the table's. Its four-piece gives its
 // Wearer's skill the second param of Geo DMG Bonus for the first param's seconds, raised by the third param's share
 // While the wearer on the field is under the team's Crystallize shield or near a Moondrift, and for the fourth param's

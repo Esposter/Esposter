@@ -26,7 +26,6 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kaeya/skill.go
 const COLD_BLOODED_STRIKE_ASCENSION = 1;
 const COLD_BLOODED_STRIKE_ATTACK_SHARE = 0.15;
-
 // Measured: gcsim v2.47.2 (MIT) kaeya/cons.go. Constellation 1: his normal and charged attacks crit 15% more often
 // Against an enemy under Cryo or Frozen. Constellation 2: each enemy defeated during Glacial Waltz extends it by 2.5
 // Seconds, up to 15 seconds in all. Constellation 4: a drain that takes him under 20% HP shields him for 30% of his Max
@@ -48,7 +47,6 @@ const CONSTELLATION_6_ENERGY_FRAMES = 52;
 const ASCENSION_4 = 4;
 
 export const KAEYA_CHARACTER_ID = 10_000_015;
-
 // Kaeya's behaviour: Frostgnaw's hit heals him from Ascension 1, and Glacial Waltz's icicles are a summon's hits,
 // Landing from where he cast it and priced by him. Frostgnaw's damage against Water and Glacial Waltz's Activation
 // Knockback are not built. Ascension 4 and Constellations 1, 2 and 4 are built, with Constellation 6's Energy on the

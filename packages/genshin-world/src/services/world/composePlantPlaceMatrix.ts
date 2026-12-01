@@ -6,7 +6,6 @@ import { Vector3 } from "three";
 
 const point = new Vector3();
 const scale = new Vector3();
-
 // A matrix written in place for one place a plant stands at: on the ground under it, turned about the vertical by its
 // Turn, and scaled by its own scale times the factor its stand-in's geometry is drawn at
 export const composePlantPlaceMatrix = (

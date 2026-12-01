@@ -9,7 +9,6 @@ import { getSurveyChoiceText, getSurveyOrderedChoices, SURVEY_NONE_ANSWER } from
 // Option a radio group may add. A dropdown has no none option, so its node leaves both out
 type SurveyChoiceOptions = Partial<SurveyNoneChoiceProps> &
   Pick<SurveyChoiceOptionsProps, "choices" | "choicesOrder" | "hasOther" | "otherText">;
-
 // A choice question's answer as one pick among its choices: a choice gives its own value, the none option gives "none"
 // And the other option gives the text typed into it. The pick is held apart from the answer, since an empty other text
 // Is no answer, and the other option must stay chosen while its text is still empty

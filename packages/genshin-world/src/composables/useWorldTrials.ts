@@ -79,7 +79,6 @@ export const useWorldTrials = ({
       trialId: trialAvatarId,
     })),
   );
-
   // A trial entered in place of the player's roster, on the first stage its trial id names, and the pose the player was
   // At is kept to go back to. Its party member's kit is read at the talents it plays with no constellations, since a
   // Trial's build has none, and the kit replaces the player's kits for the Fight. A trial whose tables are not read,
@@ -120,7 +119,6 @@ export const useWorldTrials = ({
     trialArena.value = { character, elapsedMilliseconds: 0, returnPose, stageId: stage.id };
     return true;
   };
-
   // The player's roster held for the trial is given back in place, so the party the world holds is the one it held
   // Before
   const restorePlayerRoster = () => {
@@ -131,7 +129,6 @@ export const useWorldTrials = ({
     characterIdKitMap.value = roster.characterIdKitMap;
     playerRoster.value = undefined;
   };
-
   // A trial's first clear pays its stage's reward into the bag and the wallet and records the claim. A later clear pays
   // Nothing, And a bag with no room for the reward records nothing, and the console names it
   const clearTrial = (stageId: number) => {
@@ -155,7 +152,6 @@ export const useWorldTrials = ({
     setWallet(claim.wallet);
     trialClaimedStageIds.value = claim.claimedStageIds;
   };
-
   // The arena's clock, stepped each frame and when the party falls. The clock counts only while the world is open. When
   // It runs Out the trial is cleared, and its first clear pays once (PROVISIONAL). Either end gives the player's roster
   // Back and returns The pose the player was at when the trial was entered, which the world jumps them to; none while
@@ -182,7 +178,6 @@ export const useWorldTrials = ({
     if (outcome === DomainChallengeOutcome.TimedOut) clearTrial(arena.stageId);
     return arena.returnPose;
   };
-
   // A banner's trial, opened from the Wish screen: the trial takes the player's roster and the world opens on its
   // `stand-in` arena, East of where the player stands (PROVISIONAL until the trial's scene is read)
   const openTrial = async (trial: Trial) => {

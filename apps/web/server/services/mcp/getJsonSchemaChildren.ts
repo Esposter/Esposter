@@ -12,7 +12,6 @@ export const getJsonSchemaChildren = (schema: JSONSchema.BaseSchema, segment: st
 
   const index = parseArrayIndex(segment, Number.POSITIVE_INFINITY);
   if (index === undefined && segment !== APPEND_SEGMENT) return childSchemas;
-
   // Zod writes a tuple's items as prefixItems, so an array of item schemas is never one it wrote
   const itemSchema = (index === undefined ? undefined : prefixItems?.[index]) ?? items;
   if (itemSchema !== undefined && !Array.isArray(itemSchema)) childSchemas.push(itemSchema);

@@ -19,7 +19,6 @@ export const MAX_TIMEOUT_DURATION_MS = Temporal.Duration.from({ days: 7 }).total
 export const POLL_MAX_OPTIONS = 10;
 export const POLL_MIN_OPTIONS = 2;
 export const PUSH_NOTIFICATION_MESSAGE_MAX_LENGTH = 100;
-
 // A room event that carries messages carries one send's worth: a message, or a forward and the note sent with it
 export const MESSAGE_BATCH_MAX_LENGTH = 2;
 // A RealtimeKit participant token is a signed JWT, which the call's own join hands its client once

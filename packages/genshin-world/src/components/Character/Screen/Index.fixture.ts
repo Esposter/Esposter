@@ -25,7 +25,6 @@ const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const reliquarySets = await readReliquarySets(GAME_DATA_LOCAL_BASE_URL);
 const { characterTalentKits, talentUpgradeMap } = await readTalentTables(GAME_DATA_LOCAL_BASE_URL);
 const materialDataMap = await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL);
-
 // Xilonen on the Attributes tab at level 90, the English PC client's character screen as the 21:9 recording shows her
 // Beside fourteen of the player's other characters, the Traveler among them, their weapons held at the first level
 const XILONEN_ID = 10000103;
@@ -161,7 +160,6 @@ const roster: Character[] = ROSTER_IDS.map((id) => ({
       : { [CombatTalent.ElementalBurst]: 1, [CombatTalent.ElementalSkill]: 1, [CombatTalent.NormalAttack]: 1 },
   weapon: id === XILONEN_ID ? XILONEN_WEAPON : DULL_BLADE,
 }));
-
 // No set is read here, so Activate is refused with no set to press, as it is for a character the table does not hold
 export const props = {
   activeCharacterId: XILONEN_ID,
@@ -188,7 +186,6 @@ export const props = {
   uid: 123456789,
   wallet: EMPTY_WALLET,
 };
-
 // The other tabs the English client shows at the same level, each opened on its own, the panel under it not drawn yet
 export const variants = {
   artifacts: { initialTab: CharacterMenuTab.Artifacts },
@@ -196,7 +193,6 @@ export const variants = {
   talents: { initialTab: CharacterMenuTab.Talents },
   weapons: { initialTab: CharacterMenuTab.Weapons },
 };
-
 // Xilonen on her Artifacts tab wearing two pieces each of the Scroll and of Gilded Dreams, so both sets' names draw
 export const twoSetsProps = {
   ...props,

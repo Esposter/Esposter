@@ -59,7 +59,6 @@ const mathTransformationFormSchema = mathTransformationSchema
     );
   })
   .meta({ title: ColumnTransformationType.Math });
-
 // The stored schema reads only a pattern's length, so a stored pattern the engine refuses still loads and reads empty.
 // The form refuses it on edit, naming what the engine cannot run
 const regexMatchTransformationFormSchema = regexMatchTransformationSchema

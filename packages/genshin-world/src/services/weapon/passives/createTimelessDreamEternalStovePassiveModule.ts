@@ -10,7 +10,6 @@ import { takeOne } from "@esposter/shared";
 
 const ENERGY_RECHARGE_BASE = 1;
 const ETERNAL_STOVE_SOURCE = "eternalStove";
-
 // The wielder's Energy Recharge as the pricing reads it: its attributes, with the Energy Recharge buffs on it added
 const getEnergyRecharge = (combatant: Combatant, effects: readonly KitEffect[]): number => {
   const energyRechargeBuffs = effects.filter(
@@ -24,7 +23,6 @@ const getEnergyRecharge = (combatant: Combatant, effects: readonly KitEffect[]):
     energyRechargeBuffs.reduce((total, { amount }) => total + amount, 0)
   );
 };
-
 // Timeless Dream: Eternal Stove at its rank: the wielder's ATK rises by the rank's percentage for each point of Energy
 // Recharge over its base, up to the rank's maximum, and an Elemental Burst gives it the rank's Energy Recharge for the
 // Rank's seconds

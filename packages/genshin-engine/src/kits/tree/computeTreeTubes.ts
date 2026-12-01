@@ -14,7 +14,6 @@ const MIN_KNOT_INTERVAL = 1e-6;
 const VERTICAL_COSINE = 0.9;
 const AXES = ["x", "y", "z"] as const;
 const FULL_TURN = Math.PI * 2;
-
 // A tube's point's coordinate on one axis, its ends carried on past it as reflections so the spline runs through both
 const readControl = (tube: TreeTube, index: number, axis: (typeof AXES)[number]): number => {
   const last = tube.length - 1;

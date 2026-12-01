@@ -27,7 +27,6 @@ const getPathspecMatcher = (pathspec: string): ((file: string) => boolean) => {
   );
   return (file) => pattern.test(file);
 };
-
 // The files a list of git pathspecs names, as `git ls-files -- <pathspecs>` lists them, in the order of `files`.
 // Matching is done in memory, so a run lists the tracked files once.
 // A pathspec list would otherwise cost a git spawn of its own.

@@ -12,7 +12,6 @@ const STREAK_LENGTH = 0.25;
 const FALL_SPEED = 1.6;
 const STREAK_LOW = 0.55;
 const STREAK_HIGH = 0.62;
-
 // A waterfall's sheet as the foam colour streaked along its fall, opaque where a streak is and clear between them
 export const createWaterfallMaterial = ({ foamColor }: Pick<WaterUniforms, "foamColor">): MeshBasicNodeMaterial => {
   const waterfallMaterial = new MeshBasicNodeMaterial({ side: DoubleSide, transparent: true });

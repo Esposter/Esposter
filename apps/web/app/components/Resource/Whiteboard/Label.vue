@@ -10,7 +10,6 @@ interface Props {
 }
 // The text of an element, drawn as the export draws it, at the size and alignment the element sets. It is left out
 // While the element is edited in place, so the editor over it is the only copy
-
 const { element } = defineProps<Props>();
 const whiteboardEditorStore = useWhiteboardEditorStore();
 const { textEditElementId } = storeToRefs(whiteboardEditorStore);

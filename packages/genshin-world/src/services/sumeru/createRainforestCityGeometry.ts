@@ -6,7 +6,6 @@ import { createLatheStackGeometry } from "genshin-engine";
 
 // The dome is stepped through as many rings as this, each at the radius of a hemisphere's ring at that height
 const DOME_STEP_COUNT = 6;
-
 // Sumeru City's terraces as one stacked lathe for one material: each tier a drum with a walkway ledge on its top that
 // Overhangs it, and a dome standing on the highest tier's ledge. Standing on the origin, merged into one geometry
 export const createRainforestCityGeometry = ({

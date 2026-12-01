@@ -102,7 +102,6 @@ export const useCommentStore = defineStore("post/comment", () => {
   const arrivePost = (post: PostInPostWithRelations) => {
     arrive(postTable, unpackPostRelations(post));
   };
-
   // The reply is drawn as it is sent. A reply under a held parent takes its inherited values from the parent, and its
   // Counts start at zero, so both are predicted; a reply under a parent not held is drawn only by its answer, since no
   // Value it inherits is known. `onRefused` hands the composer its text back

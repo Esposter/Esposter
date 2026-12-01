@@ -45,14 +45,12 @@ const PAGE_SECTIONS: Record<(typeof HTML_SECTIONS)[number], string[]> = {
   bodyPrepend: [],
   head: HEAD,
 };
-
 // The integrity hashes the build computed for the page's own assets, keyed by the path the markup names them with
 export const PAGE_SRI_HASHES: Record<string, string> = {
   "/_nuxt/entry.css": "sha384-cGFnZS1lbnRyeS1jc3MtaGFzaC1wbGFjZWhvbGRlcg==",
   "/_nuxt/entry.js": "sha384-cGFnZS1lbnRyeS1qcy1oYXNoLXBsYWNlaG9sZGVyMQ==",
   "/_nuxt/fonts/inter.woff2": "sha384-cGFnZS1mb250LWhhc2gtcGxhY2Vob2xkZXI=",
 };
-
 // The default policy every route inherits, in the one shape the module's options and the upstream's both take
 export const PAGE_CONTENT_SECURITY_POLICY: ContentSecurityPolicy = {
   "base-uri": ["'self'"],
@@ -66,7 +64,6 @@ export const PAGE_CONTENT_SECURITY_POLICY: ContentSecurityPolicy = {
   "script-src": ["'self'", NONCE_PLACEHOLDER, "'strict-dynamic'"],
   "style-src": ["'self'", "'unsafe-inline'"],
 };
-
 // The headers every page carries before a route narrows them
 export const PAGE_HEADERS: SecurityHeaders = {
   contentSecurityPolicy: PAGE_CONTENT_SECURITY_POLICY,
@@ -76,7 +73,6 @@ export const PAGE_HEADERS: SecurityHeaders = {
   xContentTypeOptions: "nosniff",
   xFrameOptions: XFrameOptions.Deny,
 };
-
 // The route table the module resolves at startup: the default for every path, and three routes that narrow it
 export const PAGE_ROUTE_RULES: Record<string, SecurityRules> = {
   "/**": { enabled: true, headers: PAGE_HEADERS, nonce: true, sri: true },
@@ -84,14 +80,12 @@ export const PAGE_ROUTE_RULES: Record<string, SecurityRules> = {
   "/auth/**": { headers: { xFrameOptions: XFrameOptions.Deny } },
   "/docs/**": { headers: { xFrameOptions: XFrameOptions.SameOrigin } },
 };
-
 // The origin a request arrives at, which the page's paths are resolved against
 export const PAGE_ORIGIN = "http://localhost";
 // A request's path, one the default route and a narrowed route both match, so the merge does real work
 export const PAGE_PATHNAME = "/docs/section-7";
 
 type Handler = (...args: unknown[]) => unknown;
-
 // The hooks a plugin registers on, run the way Nitro runs them: `run` for a render hook, `callHook` for the startup one
 export const createNitroApp = (): {
   nitroApp: Parameters<NitroAppPlugin>[0];
@@ -110,7 +104,6 @@ export const createNitroApp = (): {
   const run = (name: string, ...args: unknown[]): void => {
     for (const handler of handlers.get(name) ?? []) handler(...args);
   };
-
   // A plugin is typed by Nitro's own app, which this fake stands in for: the cast is the one place that gap is closed
   // The fakes stand in for Nitro's app, with only the members the plugin reads.
   // oxlint-disable typescript/no-unsafe-type-assertion -- the members it reads are subsets of the full types
@@ -118,13 +111,11 @@ export const createNitroApp = (): {
   // oxlint-enable typescript/no-unsafe-type-assertion
   return { nitroApp, run };
 };
-
 // A fresh request event for the page's path, the way each request arrives: its own response headers.
 // It has no rules cached yet.
 export const createPageEvent = (): H3Event =>
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- its members are subsets of the full types
   ({ res: { headers: new Headers() }, url: new URL(PAGE_PATHNAME, PAGE_ORIGIN) }) as H3Event;
-
 // The app a page's response is built on, with its route rules applied and its request's nonce generated, for a bench to
 // Add its own plugin to
 export const createNoncedPageApp = async (): Promise<ReturnType<typeof createNitroApp>> => {
@@ -134,7 +125,6 @@ export const createNoncedPageApp = async (): Promise<ReturnType<typeof createNit
   await nonce(app.nitroApp);
   return app;
 };
-
 // A fresh copy of the page's sections, since a render hook replaces each section's array as it rewrites it
 export const createPageHtml = (): Record<string, string[]> =>
   Object.fromEntries(Object.entries(PAGE_SECTIONS).map(([section, elements]) => [section, [...elements]]));

@@ -5,7 +5,6 @@ import { takeOne } from "@esposter/shared";
 
 const SANGONOMIYA_SHRINE_USAGES = 2;
 const SANGONOMIYA_SHRINE_HEAL = 1;
-
 // Sangonomiya Shrine, a Support: at each End Phase every character of its side heals 1 HP, for 2 usages
 export const sangonomiyaShrine: GcgCardModule = {
   initialUsages: SANGONOMIYA_SHRINE_USAGES,

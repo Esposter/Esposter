@@ -11,7 +11,6 @@ const UP = new Vector3(0, 1, 0);
 const NOT_DRAWN = new Vector3(Number.NaN, Number.NaN, Number.NaN);
 // The anchor snaps to a step this many texels wide, so a cascade is drawn again only once the anchor has moved that far
 const ANCHOR_STEP_TEXELS = 16;
-
 // The sun's cascades fitted to a sphere about an anchor, the point the camera orbits, rather than to each slice of the
 // View. A slice's bounds swing with every degree of the look, so three's fit moves the map and every cascade is drawn
 // Each frame. A sphere about the anchor is the same whichever way the eye faces, so a turn draws nothing, and a cascade
@@ -76,7 +75,6 @@ export class AnchoredCascadeShadowNode extends CSMShadowNode {
     }
     return undefined;
   }
-
   // The farthest corner of a slice from the eye, plus the margin the cascades fade across when they fade
   #getFrustumExtent(frustum: CSMFrustum): number {
     let extent = 0;

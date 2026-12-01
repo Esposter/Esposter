@@ -12,7 +12,6 @@ const ContentDeltaWorker = takeOne(
     }),
   ),
 );
-
 // Hands one document and its baseline to a worker of its own and takes the delta back. Loaded behind the delta
 // Path's own import, so the worker and its wasm are fetched only by a tab that saves a large document
 export const encodeContentDelta = (content: Uint8Array, baseline: Uint8Array): Promise<Uint8Array<ArrayBuffer>> => {

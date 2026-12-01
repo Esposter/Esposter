@@ -37,7 +37,6 @@ export const releaseResourceAssets = async (
       MAX_CONCURRENT_BLOB_COPIES,
     );
     const unreferencedHashes = graceChecks.filter(({ isWithinGrace }) => !isWithinGrace).map(({ hash }) => hash);
-
     // Best-effort: nothing here is written, and a failed publish leaves the blob stored and charged until the next
     // Release names it again
     await publishBlobDeletion(

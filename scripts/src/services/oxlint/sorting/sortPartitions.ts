@@ -20,7 +20,6 @@ const sortPartitionNodes = <T extends SortingNode>(
     movableNodes.toSorted(compare),
   );
 };
-
 // Every partition sorted in turn, partitions never mixing, and each ordered by its own dependencies: a dependency that
 // Lies in another partition is not pulled across it, so no node moves past an impure partition's calls
 export const sortPartitions = <T extends SortingNode>(

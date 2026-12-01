@@ -31,7 +31,6 @@ export const MAX_WRITE_ROW_VERSIONS = (5 * 1024) / 256;
 // Watch lapses as a write url's grant does. A watch past it is refused, and the refetch a reconnect makes reads the
 // Query again
 export const TOPIC_WATCH_MAX_AGE_MS = Temporal.Duration.from({ hours: 1 }).total("milliseconds");
-
 // The identity a socket's upgrade is forwarded with. Only the web Worker that read the session sets these headers, and
 // The object reads its identity from them alone, so a client's own copy is stripped before the forward
 export const SOCKET_IDENTITY_HEADER_PREFIX = `x-${SITE_NAME.toLowerCase()}-`;
@@ -42,7 +41,6 @@ export const SOCKET_IDENTITY_HEADER = {
   sessionId: `${SOCKET_IDENTITY_HEADER_PREFIX}session-id`,
   userId: `${SOCKET_IDENTITY_HEADER_PREFIX}user-id`,
 } as const;
-
 // The bucket part of a blob topic is a binding a storage bucket names, derived from the buckets rather than listed here
 export const blobBindingNames = new Set(
   StorageBuckets.map((storageBucket) => getStorageBucketBindingName(storageBucket)),

@@ -9,7 +9,6 @@ import { takeOne } from "@esposter/shared";
 const DECLARATION_START_REGEX =
   /^\s*(?:export\s+)?(?:interface|type)\s|\bdefine(?:Props|Emits|Model)<|\bwithDefaults\(/u;
 const COMPOSABLE_CALL_REGEX = /^\s*const (?:\w+|\{ \w+(?:: \w+)?(?:, \w+(?:: \w+)?)* \}) = use\w+\(\);\s*$/u;
-
 // The 1-based lines of a file that belong to a declaration or to component wiring, so a copy of only those is a
 // Component's preamble rather than logic.
 export const getDeclarationLines = (text: string): Set<number> => {

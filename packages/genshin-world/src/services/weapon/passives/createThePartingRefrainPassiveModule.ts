@@ -17,7 +17,6 @@ const SIGIL_COOLDOWN_ID = "sigilOfRemembranceCooldown";
 const SIGIL_ID = "sigilOfRemembrance";
 const SIGIL_LOCKOUT_ID = "farewellSongLockout";
 const SIGIL_MAXIMUM = 4;
-
 // The Parting Refrain at its rank: the wielder's Elemental Mastery rises by the rank's amount. Each Elemental Skill or
 // Elemental Burst hit it deals gains a Sigil of Remembrance, once every cooldown, whether or not it is on the field. At
 // Four Sigils they are consumed and the deployed team gains Farewell Song for the rank's seconds, with the second

@@ -6,7 +6,6 @@ import { GAME_TIME_ZONE } from "#src/services/time/constants";
 
 const getEffectiveAt = ({ effectiveDate }: BirthdayMailRow): Temporal.Instant =>
   effectiveDate.toZonedDateTime(GAME_TIME_ZONE).toInstant();
-
 // The held mails with the Traveler's birthday mail added when it is due: on the birthday's day in the game's time zone,
 // The mail in force by then, the latest row taking effect by the birthday, and only once in a birthday. Without a
 // Birthday set nothing is due

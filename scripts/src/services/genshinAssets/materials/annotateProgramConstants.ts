@@ -10,7 +10,6 @@ const COMPONENTS = "xyzw";
 // Register under the range's index, `cb0[0:0][size]` and `cb0[0][register]`
 const BUFFER_SIZE_REGEX = /(?:dcl_constantbuffer cb0(?:\[\d+:\d+\])?|float4 cb0)\[(?<size>\d+)\]/iu;
 const REGISTER_REGEX = /cb0(?:\[\d+\])?\[(?<register>\d+)\]/gu;
-
 // A disassembled or decompiled program headed by what its first constant buffer's registers hold, named from the layout
 // Of its shader's that fits it: one whose constants share no byte, that names every register the program reads and ends
 // Within the buffer it declares, preferring the one that names the most. Without one that fits, the program is left as

@@ -6,7 +6,6 @@ import { readIndex } from "#src/services/genshinAssets/kits/gcsim/readIndex";
 // A table index `name[i]` or `name[i][k]` in a line, where `i` and `k` are literals or the action's hit counter, which
 // The caller gives as the action's own number, as `c.NormalCounter` is that for a normal attack
 const TABLE_INDEX_REGEX = /(?<name>[A-Za-z_]\w*)\[(?<index>[^\]]+)\](?:\[(?<cell>[^\]]+)\])?/gu;
-
 // The line with each module table index in it replaced by the cell it reads, each cited by the line of its row. A table
 // Index that is neither a literal nor the counter, or a row or cell it does not have, is not evaluable and gives none,
 // So nothing is guessed. A name no table declares is left in the line as it is

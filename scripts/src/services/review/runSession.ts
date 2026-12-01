@@ -23,7 +23,6 @@ const ReviewSessionRoleArgumentsMap: Record<ReviewSessionRole, string[]> = {
   [ReviewSessionRole.Reviewer]: ["--allowedTools", ...REVIEWER_TOOLS],
   [ReviewSessionRole.Settler]: ["--dangerously-skip-permissions"],
 };
-
 // One headless Claude Code session: the prompt on stdin, its output returned whole for `parseReviewAnswer`. A usage
 // Limit throws `ReviewSessionLimitedError`, read only off a non-zero exit, since a clean exit's text may only quote the
 // Sentence. Any other failure throws a plain error.

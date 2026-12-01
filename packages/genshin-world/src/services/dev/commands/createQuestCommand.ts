@@ -6,7 +6,6 @@ import { checkIsQuestFinished } from "#src/services/quest/checkIsQuestFinished";
 import { z } from "zod";
 
 const questArgs = z.object({ id: z.string().min(1) });
-
 // `quest <id>` answers how far a quest stands in the quests store's progress, read against the quest's own steps: `not
 // Started` when no progress holds it, `finished` once its last step is past, and else `step k of n`, the step it is on
 export const createQuestCommand = ({

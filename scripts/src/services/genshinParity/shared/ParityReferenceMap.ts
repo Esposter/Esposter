@@ -15,7 +15,6 @@ const MENU_SETTINGS_TOP_PLATE = [
   { height: 44, width: 186, x: 108, y: 130 },
   { height: 50, width: 254, x: 108, y: 200 },
 ];
-
 // The interface the overview clip's frame draws over its world and the still does not show: the minimap and the icons
 // Along the top, the party down the right, the chat, the health bar and the skill, each filled from the world round it
 const QUEST_SCREEN_BACKDROP_PLATE = [
@@ -120,7 +119,6 @@ const DIALOGUE_CHOICES_REPLIES_PLATE = [
   { height: 37, width: 252, x: 848, y: 461 },
   { height: 37, width: 252, x: 848, y: 503 },
 ];
-
 // A character screen's tab column, its words and diamonds clear of the scene's light, scored by the five tab entries
 const CHARACTER_TABS_REGION = { height: 800, width: 900, x: 120, y: 180 };
 // A weapon screen's whole frame above the recorder's UID, scored by the three weapon entries
@@ -166,7 +164,6 @@ const RECORDING_NOT_ON_DISK = "its recording is not on disk";
 // Japanese client alone, a 21:9 frame, which `compare` cannot score
 // Against a 16:9 shot: it resizes the shot to the reference's shape, so the frame's foot would be stretched
 const DOWNLOAD_FRAME_NOT_16_BY_9 = "its only frame is 21:9, which compare stretches the 16:9 shot to match";
-
 // Every screen the console recreates from the game, by the reference it is judged against
 export const ParityReferenceMap: Record<string, ParityReference> = {
   // The English PC client's Achievements screen at 1080 high from a public tutorial (yt-KoebEnOmDWI, 37 seconds in):

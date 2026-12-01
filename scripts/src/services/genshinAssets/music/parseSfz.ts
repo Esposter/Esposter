@@ -11,7 +11,6 @@ const COMMENT_REGEX = /\/\*[\s\S]*?\*\/|\/\/.*$/gmu;
 // A header, or an opcode's name up to its `=`: a value runs to the next of either, since a sample's path may hold
 // Spaces
 const TOKEN_REGEX = /<(?<header>\w+)>|(?<opcode>\w+)=/gu;
-
 // An SFZ mapping's regions that a note plays: those triggered by its start whose keys hold a note, the first of any
 // Round robin, each sample's path joined to `default_path` under the mapping's own folder within its library. A layer
 // Crossfaded in or out by velocity answers the velocities where it is the louder of the two it fades between, from the

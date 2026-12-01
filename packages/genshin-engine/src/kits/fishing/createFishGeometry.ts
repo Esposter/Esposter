@@ -10,7 +10,6 @@ const TAIL_THICKNESS_SHARE = 0.2;
 const FIN_HEIGHT_SHARE = 0.5;
 const FIN_THICKNESS = 0.02;
 const TAIL_LENGTH_SHARE = 0.4;
-
 // A fish as a body of boxes with a forked tail and a dorsal fin, nose toward -z, standing on the origin at its middle
 export const createFishGeometry = ({ bodyDepth, bodyLength, tailSpread }: FishGeometryOptions): BufferGeometry => {
   const halfWidth = (bodyDepth * BODY_WIDTH_SHARE) / 2;

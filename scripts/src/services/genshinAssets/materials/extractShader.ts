@@ -11,7 +11,6 @@ import { basename, join } from "node:path";
 
 // How many of a shader's property names its summary line prints, enough to tell it apart
 const SUMMARY_PROPERTY_COUNT = 4;
-
 // One shader's export, its programs carved into a folder of their own, disassembled and decompiled there, and the one
 // Summary line that says what it holds
 export const extractShader = async (

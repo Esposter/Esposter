@@ -31,7 +31,6 @@ export class BankReader {
     this.#offset += 4;
     return value;
   }
-
   // A count stored in seven bits a byte, most significant first, each byte but the last with its top bit set
   readVariableUInt(): number {
     let value = 0;

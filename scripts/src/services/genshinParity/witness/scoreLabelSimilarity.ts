@@ -17,7 +17,6 @@ const SCALE_WEIGHTS = [0.0448, 0.2856, 0.3001, 0.2363, 0.1333];
 const WINDOW_SIGMA = 1.5;
 const LUMINANCE_CONSTANT = 0.01 ** 2;
 const CONTRAST_CONSTANT = 0.03 ** 2;
-
 // Each label's similarity between two grey images in [0, 1] of one size, a label of -1 read by none, beside its term at
 // Each scale it has pixels at, finest first, so where its structure is lost can be read: at the finest, its detail; at
 // The coarsest, its layout and its luminance. A label with no pixel left at a scale keeps the terms it had. A coarser

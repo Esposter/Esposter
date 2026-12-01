@@ -7,7 +7,6 @@ import { z } from "zod";
 export interface WindriseStatue {
   parts: StatuePart[];
 }
-
 // One section of a part's shaft: its ring's centre in the part's own x and z, its height, and its radius about the
 // Centre and its surface's colour, a packed sRGB hex, at each of the part's angles, one colour a radius
 const statueSectionSchema = z

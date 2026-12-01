@@ -2,7 +2,6 @@ import type { DumpedTalkConfig } from "#src/models/genshinText/DumpedTalkConfig"
 
 // The way a talk begins when the player presses F on its character
 const TALK_BEGIN_MANUAL = "TALK_BEGIN_MANUAL";
-
 // Each character's standing talk: the talk F begins with them whatever the quests hold, one begun by hand that belongs
 // To no quest, loads by default, waits on nothing and has a first dialog. A character the table gives several is
 // Given the lowest-numbered, which is the root its others follow on from

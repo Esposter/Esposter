@@ -7,7 +7,6 @@ import { defineRule } from "@oxlint/plugins";
 
 // The sinks a failure reaches: a console call, or the alert a user is shown
 const LOG_REGEX = /\bconsole\.\w+|\bcreateErrorAlert\b/u;
-
 // A comment beside the call names why its failure is the expected answer: within the call's own lines, or on the line
 // Directly above them. A comment further off, say above the function the call sits in, names the function, not the
 // Failure
@@ -19,7 +18,6 @@ const checkIsCommented = (node: ESTree.Node, sourceCode: SourceCode): boolean =>
         (loc.start.line >= node.loc.start.line && loc.end.line <= node.loc.end.line) ||
         loc.end.line === node.loc.start.line - 1,
     );
-
 // A chain that logs its failure on the way in: an `.orTee` into a sink, anywhere down the receivers it is called on
 const checkIsLoggedUpstream = (node: ESTree.Node, sourceCode: SourceCode): boolean => {
   if (node.type !== "CallExpression" || node.callee.type !== "MemberExpression") return false;
@@ -31,7 +29,6 @@ const checkIsLoggedUpstream = (node: ESTree.Node, sourceCode: SourceCode): boole
     LOG_REGEX.test(sourceCode.getText(firstArgument));
   return isTeed || checkIsLoggedUpstream(node.callee.object, sourceCode);
 };
-
 // An err arm that hands back a sentinel without logging the failure it was given
 const checkIsSilentArm = (arm: ESTree.Node, sourceCode: SourceCode): boolean => {
   if (arm.type !== "ArrowFunctionExpression" && arm.type !== "FunctionExpression") return false;
@@ -50,7 +47,6 @@ const checkIsSilentArm = (arm: ESTree.Node, sourceCode: SourceCode): boolean => 
     (statement) => statement.type === "ReturnStatement" && (!statement.argument || checkIsSentinel(statement.argument)),
   );
 };
-
 // Reports a Result whose failure becomes nothing: `.unwrapOr(undefined)`, or a `.match` whose err arm returns a
 // Sentinel without a log. A reader cannot tell that failure from an empty answer, so a comment beside it must name why
 // The failure is expected, or the failure is logged. See the error-handling skill.

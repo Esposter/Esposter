@@ -11,7 +11,6 @@ interface Props {
   // The noun a row is named by in its group, its buttons and its removal's confirm, such as "choice" or "column"
   noun: string;
 }
-
 // A row's controls take its error and its row, and a row's own nested list, if it holds one, is drawn beneath its
 // Controls
 defineSlots<{

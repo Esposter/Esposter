@@ -28,7 +28,6 @@ export interface SurveyRootProps {
   showProgressBar: SurveyProgressBarPlacement;
   title: string;
 }
-
 // Six hex digits after the hash, the form a colour input writes, or nothing when the survey sets no colour
 const HEX_COLOR_REGEX = /^(?:#[\da-f]{6})?$/iu;
 

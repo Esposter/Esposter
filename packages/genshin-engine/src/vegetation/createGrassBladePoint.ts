@@ -21,7 +21,6 @@ interface GrassBladePointOptions {
   up: Node<"float">;
   windUniforms: WindUniforms;
 }
-
 // A point on a blade, bent by the wind and the grass trail by the square of its height, so the root stays planted and
 // The top travels and dips as it bends. The blade's draw places its vertices with it and the culling pass tests the
 // Same points, so a tip the bend carries into view is the one drawn

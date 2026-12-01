@@ -2,7 +2,6 @@ import { getMimeScore } from "#src/services/mime/getMimeScore";
 import { getMimeTypeEntryMap } from "#src/services/mime/getMimeTypeEntryMap";
 
 let extensionMimeTypeMap: ReadonlyMap<string, string> | undefined;
-
 // Where several types claim one extension, the one scoring higher keeps it, and a tie goes to the type listed later,
 // As the dataset lists them, which is the order mime-types has always resolved it in
 const getPreferredMimeType = (currentMimeType: string | undefined, candidateMimeType: string): string => {
@@ -13,7 +12,6 @@ const getPreferredMimeType = (currentMimeType: string | undefined, candidateMime
   const candidateScore = getMimeScore(candidateMimeType, entryMap.get(candidateMimeType)?.source);
   return currentScore > candidateScore ? currentMimeType : candidateMimeType;
 };
-
 // Built once, from every type that lists an extension
 export const getExtensionMimeTypeMap = (): ReadonlyMap<string, string> => {
   if (!extensionMimeTypeMap) {

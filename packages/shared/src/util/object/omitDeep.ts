@@ -16,7 +16,6 @@ const omitValue = (value: unknown, omittedKeys: ReadonlySet<string>): unknown =>
     if (!omittedKeys.has(key)) omittedValue[key] = omitValue(propertyValue, omittedKeys);
   return omittedValue;
 };
-
 // The walk copies every walked object, so the input is never mutated.
 // A repeated call over an unchanged state returns values that compare equal.
 // `DeepOmit` is the declared shape of the walk, whose keys are chosen at run time.

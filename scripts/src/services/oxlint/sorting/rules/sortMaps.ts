@@ -7,7 +7,6 @@ import { defineRule } from "@oxlint/plugins";
 // A hole or a spread entry ends a run
 const checkIsRunBreak = (entry: ESTree.ArrayExpressionElement): entry is ESTree.SpreadElement | null =>
   entry === null || entry.type === "SpreadElement";
-
 // The entries of `new Map([...])` by their key, the first element of each entry. Building an entry runs the expressions
 // It is made of, so an entry that runs code keeps its place
 const sortMaps: Rule = defineRule({
@@ -27,7 +26,6 @@ const sortMaps: Rule = defineRule({
   },
   meta: { fixable: "code", type: "suggestion" },
 });
-
 // A key by its source text, so a literal key keeps its quotes, and an entry that is not an array by its source text
 const computeEntryKey = (context: Context, entry: ESTree.Expression): string => {
   if (entry.type !== "ArrayExpression") return context.sourceCode.getText(entry);

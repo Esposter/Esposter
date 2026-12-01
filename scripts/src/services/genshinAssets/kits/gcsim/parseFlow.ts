@@ -3,7 +3,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 
 const FLOW_DELIMITER_REGEX = /[,:[\]{}]/u;
 const FLOW_SPACE_REGEX = /\s/u;
-
 // A flow collection, `[0, 1]` or `{time: 0.03, scale: 0.01}`, read from its first character to its last, each of its
 // Values a scalar or a flow collection of its own
 export const parseFlow = (text: string): unknown => {

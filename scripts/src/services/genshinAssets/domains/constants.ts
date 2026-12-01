@@ -56,7 +56,6 @@ export const DOMAIN_DAY_PAIRS: number[][] = [
 ];
 // The Sunday every stage of a Domain of Forgery or Mastery is open on, in the same numbering
 export const SUNDAY_DAYS_OF_WEEK: number[] = [SUNDAY_DAY_OF_WEEK];
-
 // The counts a Domain of Forgery's or Mastery's claim draws, from the wiki's Template:Domain_Levels/Forgery (Adventure
 // Ranks 16, 21, 30 and 40, weapon ascension materials of two to five stars) and Template:Domain_Levels/Mastery
 // (Adventure ranks 27, 28, 36 and 45, talent books of two to four stars). The dump's levels stand at 15, 21, 30 and 40,
@@ -97,7 +96,6 @@ export const DOMAIN_TREE_COUNT_ROWS: Record<typeof DomainKind.Forgery | typeof D
     },
   ],
 };
-
 // The artifacts a Domain of Blessing's claim draws at each Adventure Rank, from the wiki's
 // Template:Domain_Levels/Blessing, each rarity as its guaranteed count and the chance, as a fraction, of one more. The
 // Rows are the same whichever Domain level's table they are read from. A level at Adventure Rank 20 reads the lowest
@@ -148,7 +146,6 @@ export const BLESSING_TREE_ARTIFACT_ROWS: TreeArtifactRow[] = [
     rank: 45,
   },
 ];
-
 // The four artifact sets of each Domain of Blessing, by entry id, as each domain's wiki infobox gives them: the `sets`
 // Line of its page on https://genshin-impact.fandom.com/wiki/Domain_of_Blessing. A name is resolved to its set id
 // Through the dump's equip affixes by resolveBlessingArtifactSetIds, so no set id is typed in

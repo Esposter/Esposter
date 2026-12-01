@@ -12,7 +12,6 @@ declare global {
     setScreenProps: (screenProps: Record<string, unknown>) => void;
   }
 }
-
 // A ready screen moved to its crossing's props, read once the step its crossing settles on is measured after the move:
 // The milliseconds from the move to that measure's end, then the page's load bench from the move
 export const crossScreen = async (page: Page, { settleStep, toProps }: ScreenCrossing): Promise<CrossingReading> => {

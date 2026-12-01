@@ -14,7 +14,6 @@ export const deleteOversizedUpload = async (
   const bucket = getBucket(storageBucket);
   const uploadedObject = await bucket.head(blobName);
   if (!uploadedObject || uploadedObject.size <= maxSizeBytes) return false;
-
   // Best-effort: a failed delete leaves the object behind, and the refusal stands either way
   await getResultAsync(() => bucket.delete(blobName)).match(noop, console.error);
   return true;

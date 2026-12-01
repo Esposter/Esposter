@@ -3,7 +3,6 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { Element } from "#src/models/shared/Element";
 
 const PYRONADO_FIELD_DAMAGE = 2;
-
 // Pyronado, which Pyronado creates: after the side's character uses a skill, 2 Pyro DMG, for two usages
 export const pyronadoField: GcgCardModule = {
   initialUsages: 2,

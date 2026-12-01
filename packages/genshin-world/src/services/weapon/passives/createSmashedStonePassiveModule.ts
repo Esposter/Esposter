@@ -5,7 +5,6 @@ import { createAttackStackPassiveModule } from "#src/services/weapon/passives/cr
 import { takeOne } from "@esposter/shared";
 
 const SMASHED_STONE_COOLDOWN_SECONDS = 0.3;
-
 // Smashed Stone at its rank: each normal or charged attack hit raises ATK and DEF by the rank's percentage per stack
 export const createSmashedStonePassiveModule = (params: number[]): PassiveModule => {
   const percentage = takeOne(params, 0);

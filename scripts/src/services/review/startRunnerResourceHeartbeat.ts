@@ -23,7 +23,6 @@ const logRunnerResources = (): void => {
     `runner: ${Math.round(freemem() / MEBIBYTE)} of ${Math.round(totalmem() / MEBIBYTE)} MiB memory free, ${((bavail * bsize) / GIBIBYTE).toFixed(1)} GiB disk free; heaviest: ${heaviestProcesses.join("; ")}`,
   );
 };
-
 // A line a minute of what the runner has left and what holds it, for the job that runs a session. A session's output
 // Comes back whole when it ends, so a runner that shuts down mid-session leaves the job log with no word of what ran.
 export const startRunnerResourceHeartbeat = (): void => {

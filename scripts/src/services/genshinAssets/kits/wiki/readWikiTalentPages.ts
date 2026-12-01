@@ -17,7 +17,6 @@ const InfoboxTypeCombatTalentMap: Partial<Record<string, CombatTalent>> = {
   [InfoboxTypeCombatTalent.ElementalSkill]: CombatTalent.ElementalSkill,
   [InfoboxTypeCombatTalent.NormalAttack]: CombatTalent.NormalAttack,
 };
-
 // A failed call answers HTTP 200 too, with an error in place of the query, so the answer is refused by that key
 const categoryResponseSchema = z.object({
   error: z.undefined().optional(),
@@ -36,7 +35,6 @@ const categoryResponseSchema = z.object({
     })
     .optional(),
 });
-
 // A character's combat talent pages on the wiki, each at the revision read: its talents category's pages, each kept as
 // The MediaWiki API answered for them in one file outside the repository, read again only once that file is deleted.
 // A page whose infobox names no combat talent, a passive's, is left out

@@ -45,7 +45,6 @@ interface UsePdfViewerOptions {
   // The renderer's viewer module, the components its viewer is built from
   viewerApi: MaybeRefOrGetter<PdfViewerApi | undefined>;
 }
-
 // Builds the renderer's viewer for a loaded document on the consumer's container.
 // Its pages, zoom, rotation, search, download and print are state and actions, and it draws no chrome
 export const usePdfViewer = ({
@@ -306,7 +305,6 @@ export const usePdfViewer = ({
       window.print();
     }).match(noop, console.error);
   });
-
   // The renderer restores a stored editor onto its page when the page renders, so each rendered page is restored now
   const drawStoredEditors = getSynchronizedFunction(async () => {
     const manager = editorManager;
@@ -347,7 +345,6 @@ export const usePdfViewer = ({
   onScopeDispose(() => {
     removePrint();
     if (!pdfViewer) return;
-
     // Clearing the document first cancels what the renderer draws and drops its pages, and aborting then releases its
     // Listeners
     pdfViewer.setDocument(null);

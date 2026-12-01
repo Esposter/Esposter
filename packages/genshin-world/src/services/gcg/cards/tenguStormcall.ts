@@ -6,7 +6,6 @@ import { tenguJuuraiAmbush } from "#src/services/gcg/cards/tenguJuuraiAmbush";
 import { createGcgSummonAfterDamage } from "#src/services/gcg/effects/createGcgSummonAfterDamage";
 
 const TENGU_STORMCALL_DAMAGE = 1;
-
 // Tengu Stormcall, Kujou Sara's elemental skill: 1 Electro DMG, and Tengu Juurai: Ambush is summoned (the wiki's Tengu
 // Stormcall)
 export const tenguStormcall: GcgSkillModule = {

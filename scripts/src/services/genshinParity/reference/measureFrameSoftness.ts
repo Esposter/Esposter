@@ -4,7 +4,6 @@ import sharp from "sharp";
 
 // The share of the edges read that are sharpest, the lowest spreads, whose median is the capture's own blur
 const SHARPEST_SHARE = 0.25;
-
 // A frame's capture blur as a Gaussian sigma in its pixels, read off its interface edges across every row and column.
 // The game draws its text and borders crisp, so only the recording's compression and scaling soften them: the median of
 // The sharpest share of the edges read is the blur the recording puts on them

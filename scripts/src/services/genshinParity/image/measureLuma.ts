@@ -7,7 +7,6 @@ import sharp from "sharp";
 const PATH_WIDTH = 28;
 const DARK_WIDTH = 6;
 const MIN_WIDTH = 4;
-
 // How dark one region is in each image of a run, one line per image: its mean darkness (0 is white) and its darkest
 // Pixel, so a fade or a fill is read across the frames of the game and the shots of ours alike. A folder
 // Stands for its frames in order, since a second of frames at 60 a second outruns Windows' command line, each labelled

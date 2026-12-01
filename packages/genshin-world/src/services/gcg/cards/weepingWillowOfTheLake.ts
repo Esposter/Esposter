@@ -6,7 +6,6 @@ import { takeOne } from "@esposter/shared";
 const WEEPING_WILLOW_OF_THE_LAKE_USAGES = 2;
 const WEEPING_WILLOW_OF_THE_LAKE_HAND_LIMIT = 2;
 const WEEPING_WILLOW_OF_THE_LAKE_DRAW = 2;
-
 // Weeping Willow of the Lake, a Support: at each End Phase, while its side's hand holds no more than 2 cards, 2 are
 // Drawn, and that draw spends one of its 2 usages
 export const weepingWillowOfTheLake: GcgCardModule = {

@@ -6,7 +6,6 @@ import { createChanceProcPassiveModule } from "#src/services/weapon/passives/cre
 import { takeOne } from "@esposter/shared";
 
 const WANDERING_CLOUDS_COOLDOWN_ID = "wanderingClouds";
-
 // Skyward Atlas's Wandering Clouds at its rank: its Elemental DMG Bonus is a passive bonus on the wielder. A Normal
 // Attack hit of the wielder's own has the rank's chance to earn the favour of the clouds, which queues a physical small
 // AoE at the rank's multiplier of ATK, once every rank's cooldown in seconds. The clouds' fifteen seconds of seeking

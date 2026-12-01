@@ -5,7 +5,6 @@ import type { StatueLevelRow } from "#src/models/genshinAssets/statues/StatueLev
 import { toRewardItems } from "#src/services/genshinAssets/rewards/toRewardItems";
 
 const STAMINA_ACTION_TYPE = "WORLD_AREA_ACTION_IMPROVE_STAMINA";
-
 // One level of a region's statues from its level-up row and the reward row it names: the Oculi it takes and their item,
 // The reward's items with the empty slots dropped, and the stamina its improve-stamina actions add
 export const toStatueLevelRow = (

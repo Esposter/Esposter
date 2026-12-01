@@ -11,7 +11,6 @@ interface PublishedResourceRead<TContent> {
   content: TContent;
   name: ResourceInResource["name"];
 }
-
 // Shared fetch-or-404 for the published view pages. The SSR result rides the payload to the client so
 // Hydration never re-issues the read — the public read increments the resource view count, and a
 // Re-issued query would double-count every view

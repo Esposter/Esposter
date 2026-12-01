@@ -30,7 +30,6 @@ const unitAdditionMap: Record<string, (date: Date, amount: number) => void> = {
     addSurveyLogicMonths(date, amount * 12);
   },
 };
-
 // The date moved by a whole number of an interval, in days by default.
 // An empty interval is days; an unknown one, an empty amount and a date that names no date have no result.
 // A zero amount is the date itself.

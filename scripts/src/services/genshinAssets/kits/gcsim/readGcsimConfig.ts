@@ -15,7 +15,6 @@ const configSchema = z.object({
   shortcuts: z.array(z.string()).default([]),
   talents: z.array(z.record(z.string(), z.unknown())).default([]),
 });
-
 // What the builder reads of a gcsim character's `config.yml`: each ability's hitboxes, their sideways and forward
 // Offset, radius or box and fan angle as written, the character's names, and each talent variable's multipliers. Each
 // Keeps the line it is named on, found by walking the config's lines in the order the parse read them

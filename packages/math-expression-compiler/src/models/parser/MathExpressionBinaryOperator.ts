@@ -7,7 +7,6 @@ export interface MathExpressionBinaryFunctionOperator {
   power: number;
   type: typeof MathExpressionNodeType.Binary;
 }
-
 // A binary operator: its binding power, the higher binding tighter, and the node it builds. A binary or a comparison
 // Node names a function, and a logical node applies its operator
 export type MathExpressionBinaryOperator =

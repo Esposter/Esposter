@@ -11,7 +11,6 @@ import { takeOne } from "@esposter/shared";
 
 const SUCCESSION_COOLDOWN_ID = "successionCooldown";
 const SUCCESSION_ENERGY_SECONDS = 2;
-
 // Iwakura Succession at its rank: an Elemental Skill its wielder uses gains a seed, once in the cooldown, and the seeds
 // Last the rank's seconds, up to the rank's maximum. A burst consumes every seed and, after two seconds, gives the
 // Wielder the rank's energy for each seed it consumed

@@ -72,7 +72,6 @@ const CONSTELLATION_6_REACTION_TYPES = new Set<ReactionType>([
 ]);
 
 export const AINO_CHARACTER_ID = 10_000_121;
-
 // Aino's behaviour: Cool Your Jets Ducky casts a field following the body.
 // It drops a Water Ball every interval, from its first tick to its last.
 // Ascension 4 adds half her Elemental Mastery to each ball's damage.

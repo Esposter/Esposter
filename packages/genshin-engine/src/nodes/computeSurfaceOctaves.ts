@@ -6,7 +6,6 @@ interface SurfaceOctave {
   amplitude: number;
   frequency: number;
 }
-
 // The iterations a fit's amplitudes are solved over, each multiplying every amplitude by how far the model is from its
 // Target
 const SOLVE_ITERATIONS = 300;

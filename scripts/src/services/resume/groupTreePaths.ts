@@ -4,7 +4,6 @@ import { TREE_ACTION, TREE_GROUP_SEGMENT_COUNT } from "#src/services/resume/cons
 import { LOCKFILE } from "@esposter/configuration/constants";
 
 const MANIFEST_REGEX = /(?:^|\/)(?:package\.json|pnpm-workspace\.yaml)$/u;
-
 // The pending paths of `git status --porcelain`, counted by their first two path segments. A rename counts under its
 // New path
 export const groupTreePaths = (porcelainLines: readonly string[]): ResumeItem[] => {

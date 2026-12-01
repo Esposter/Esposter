@@ -9,7 +9,6 @@ export interface RewardItem {
   maxCount: number;
   minCount: number;
 }
-
 // A claim draws a count between the least and the most, so a least above the most has no count to draw, and an average
 // Outside them is no average the draw can reach
 export const rewardItemSchema = z

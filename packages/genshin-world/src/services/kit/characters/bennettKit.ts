@@ -22,7 +22,6 @@ import { getPartyMember } from "#src/services/party/getPartyMember";
 export const BENNETT_FIELD_TICK_INTERVAL_SECONDS = 1;
 export const BENNETT_FIELD_RADIUS = 6;
 const BENNETT_FIELD_HP_THRESHOLD = 0.7;
-
 // Grand Expectation at constellation 1 lifts the ATK bonus's HP threshold to any HP above zero, and adds 20% of
 // Bennett's base ATK to it. Measured: gcsim v2.47.2 (MIT) bennett/burst.go, the `pc += 0.2` and the threshold of 0 at
 // Cons 1 https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/bennett/burst.go
@@ -37,7 +36,6 @@ const FIRE_VENTURES_WITH_ME_CONSTELLATION = 6;
 const FIRE_VENTURES_PYRO_DAMAGE_BONUS = 0.15;
 
 export const BENNETT_CHARACTER_ID = 10_000_032;
-
 // Bennett's behaviour: Fantastic Voyage casts its field where he stands, from its start to the table's seconds past its
 // First tick. Each tick, from the second, heals the character on it under 70% of its HP by the table's flat HP and
 // Share of Bennett's Max HP, and gives one above 70% the table's share of Bennett's base ATK, which Grand Expectation

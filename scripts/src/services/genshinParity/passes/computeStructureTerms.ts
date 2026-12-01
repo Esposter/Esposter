@@ -7,7 +7,6 @@ export interface StructureTerm {
   reference: number;
   shot: number;
 }
-
 // The relative error of each statistic the reference holds, as `computeStructureError` takes its root mean square over
 export const computeStructureTerms = (
   referenceStatistics: readonly number[],

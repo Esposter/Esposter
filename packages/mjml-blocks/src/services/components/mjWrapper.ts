@@ -25,7 +25,6 @@ export const wrapperPropsSchema: z.ZodObject<
   ...sectionPropsSchema.shape,
   ...createMjmlAttributeShape(wrapperGapAttributes),
 }) satisfies z.ZodType<OwnProps<MjmlWrapperProps>>;
-
 // The wrapper component: the attributes it takes, the props its schema reads and what it renders
 const mjmlWrapperTypeFields = {
   allowedAttributes: wrapperAttributes,

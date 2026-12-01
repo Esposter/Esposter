@@ -14,7 +14,6 @@ interface WishEpitomizedPathSource {
   // Each kind's counters, whose weapon wish's Fate Points toward its charted weapon the path shows
   pityMap: Ref<Readonly<Record<BannerKind, WishPity>>>;
 }
-
 // The Epitomized Path of the weapon wish: whether the open banner is one, and its Fate Points in the game's words and
 // Colours
 export const useWishEpitomizedPath = ({ bannerKind, getGameText, pityMap }: WishEpitomizedPathSource) => {

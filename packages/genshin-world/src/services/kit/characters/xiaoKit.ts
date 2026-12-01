@@ -41,7 +41,6 @@ const CONSTELLATION_2_OFF_FIELD_ENERGY_RECHARGE = 0.25;
 const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_DEFENSE_BONUS = 1;
 const CONSTELLATION_4_HEALTH_SHARE = 0.5;
-
 // Xiao's behaviour: Lemniscatic Wind Cycling's dash lands from a summon cast where he stands, carrying from Ascension 4
 // Heaven Fall's stacks of the dashes before it. Bane of All Evil is an Anemo infusion converting his attacks with its
 // DMG Bonus, ended as he leaves the field, which drains his HP each second and from Ascension 1 gives Tamer of Demons'

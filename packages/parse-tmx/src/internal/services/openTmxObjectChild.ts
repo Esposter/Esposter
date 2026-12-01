@@ -9,7 +9,6 @@ import { parsePoints } from "#src/internal/services/parsePoints";
 import { Shape } from "#src/models/Shape";
 
 type TMXObjectChildParent = Extract<TMXFrame, { tag: typeof TMXTagName.Object | typeof TMXTagName.Objectgroup }>;
-
 // An object group holds objects, and an object holds the one shape it is, its properties and a text's content. A shape
 // Is read off its element, so a point, ellipse, polygon or polyline child sets it on open.
 export const openTmxObjectChild = (

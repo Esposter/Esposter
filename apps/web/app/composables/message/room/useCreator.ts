@@ -15,7 +15,6 @@ export const useCreator = (message: MaybeRefOrGetter<ClientMessage | undefined>)
   return computed(() => {
     const messageValue = toValue(message);
     if (!messageValue) return undefined;
-
     // An app user is not a member of the room, so it has no room display name to resolve. The identity its message
     // Carries wins over the cache, so a webhook the cache never held is still named, and a delivery that carried none
     // Falls back to the bot's stored name and image

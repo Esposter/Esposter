@@ -40,12 +40,10 @@ export const getSurveyQuestionErrors = (
       : node.props.requiredErrorText;
     return [{ message, name, pointer }];
   }
-
   // The first refusal's message is the one the schema chose for the rule that failed, such as out of range or too short
   const result = createSurveyAnswerSchema(node, values, now).safeParse(answer);
   if (!result.success)
     return [{ message: getSurveyFirstMessage(result) ?? SURVEY_INVALID_ANSWER_MESSAGE, name, pointer }];
-
   // The validator reads the answer as `{value}`, the one name it may read beyond the survey's own
   const value = toSurveyLogicAnswer(answer);
   return node.props.validators

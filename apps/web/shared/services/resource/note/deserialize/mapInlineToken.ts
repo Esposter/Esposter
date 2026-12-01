@@ -13,7 +13,6 @@ export const mapInlineToken = (token: Token, mapInlineTokens: TokensMapper): JSO
   const tokens = "tokens" in token ? token.tokens : undefined;
   const markType = INLINE_MARK_TYPES[token.type];
   if (markType) return withMark(mapInlineTokens(tokens), { type: markType });
-
   // A link to a scheme that can run a script is kept as its text, the way the webpage's own links refuse it
   if (token.type === "link")
     return checkIsAllowedUrl(token.href, DEFAULT_ALLOWED_SCHEMES)
@@ -23,7 +22,6 @@ export const mapInlineToken = (token: Token, mapInlineTokens: TokensMapper): JSO
   if (token.type === "codespan") return createTextNodes(token.text, [{ type: "code" }]);
 
   if (token.type === "br") return [{ type: "hardBreak" }];
-
   // Escapes, plain text, an image's alt text and raw HTML keep their words. A node the kit has for HTML is not
   // Reached: raw HTML is read as the text it carries, never as markup
   return tokens ? mapInlineTokens(tokens) : createTextNodes(getTokenText(token));

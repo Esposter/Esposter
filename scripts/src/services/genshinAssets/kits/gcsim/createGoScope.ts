@@ -19,7 +19,6 @@ import { readGoNamedFunctions } from "#src/services/genshinAssets/kits/gcsim/rea
 
 // How many calls a value is followed through, so a cycle of calls gives no value
 const MAX_DEPTH = 4;
-
 // The value of each name a Go source's references read at a position: a parameter's from its callers' arguments, a
 // Local's from its dominating assignment, else a constant's. A name no assignment reaches, or a branch may skip, has
 // None, so a local of another function is never read
@@ -34,7 +33,6 @@ export const createGoScope = (tokens: readonly GoToken[], constantMap: ReadonlyM
   const namedFunctions = readGoNamedFunctions(tokens);
   const findScope = (position: number): GoNamedFunction | undefined =>
     readGoEnclosingFunction(namedFunctions, position);
-
   // The values of an argument that is a local dominated by a clamp of the action's hold, read at its call's position
   const readClampedArgument = (argument: GoExpression, callPosition: number): number[] | undefined => {
     const scope = findScope(callPosition);
@@ -44,7 +42,6 @@ export const createGoScope = (tokens: readonly GoToken[], constantMap: ReadonlyM
       ? readClampValues(parseGoExpression(tokens, assignment.valueStart).expression)
       : undefined;
   };
-
   // Each number a function's parameter takes at its call sites, undefined where a call's argument has none
   const readParameterValues = (scope: GoNamedFunction, index: number, depth: number): number[] | undefined => {
     if (depth > MAX_DEPTH) return undefined;

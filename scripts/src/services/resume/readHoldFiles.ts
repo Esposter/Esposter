@@ -6,7 +6,6 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PID_EXTENSION = ".pid";
-
 // The pid files in the holds directory, named `<entry>.<worker>.pid`
 export const readHoldFiles = (): HoldFile[] =>
   existsSync(HOLDS_DIRECTORY)

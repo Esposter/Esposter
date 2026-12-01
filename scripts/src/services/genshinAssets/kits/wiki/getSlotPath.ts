@@ -11,7 +11,6 @@ const WikiTitlePathMap: Partial<Record<string, string>> = {
   [WikiTitlePath.LowPlunge]: `plunges.${KitPlunge.Low}.hits.0`,
   [WikiTitlePath.PlungingAttackCollision]: "plungeCollision",
 };
-
 // The record path a normal attack's, charged attack's or plunge's row titled as given fills, `normalAttacks.0.hits.0`
 // For `Normal Attack 1-Hit`, or undefined where the title is none of them
 export const getSlotPath = (title: string): string | undefined => {

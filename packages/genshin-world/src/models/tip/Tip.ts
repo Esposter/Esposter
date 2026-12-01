@@ -10,7 +10,6 @@ export interface Tip {
   titleTextId: string;
   trigger?: TipTrigger | undefined;
 }
-
 // The watcher that shows a tip: the kind of trigger as the game's table spells it, and the parameters it is given, the
 // Empty ones left out
 export interface TipTrigger {

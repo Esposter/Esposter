@@ -41,7 +41,6 @@ export const navbarPropsSchema: z.ZodObject<
   { [K in keyof typeof navbarAttributes]: MjmlAttributeSchema },
   z.core.$strict
 > = z.strictObject({ ...createMjmlAttributeShape(navbarAttributes) }) satisfies z.ZodType<OwnProps<MjmlNavbarProps>>;
-
 // The navbar component: the attributes it takes, the props its schema reads and what it renders
 const mjmlNavbarTypeFields = {
   allowedAttributes: navbarAttributes,

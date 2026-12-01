@@ -21,7 +21,6 @@ const densitySpectralNoiseProfileSchema = z.object({
   ...spectralNoiseProfileSchema.shape,
   channels: z.array(spectralNoiseChannelSchema).length(CLOUD_TEXEL_CHANNEL_COUNT),
 }) satisfies z.ZodType<SpectralNoiseProfile>;
-
 // The statistics of the login sky's four cloud textures, the profiles `synthesizeCloudLayerTextures` is handed
 export const loginCloudLayerTexturesSchema = z.object({
   curl: spectralNoiseProfileSchema,

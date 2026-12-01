@@ -45,7 +45,6 @@ const AMATSUMI_KUNITSUMI_SANCTIFICATION_DAMAGE_BONUS = 0.3;
 const AMATSUMI_KUNITSUMI_SANCTIFICATION_SECONDS = 6;
 const AMATSUMI_KUNITSUMI_SANCTIFICATION_STATUS_ID = "ayaka-amatsumi-kunitsumi-sanctification";
 export const AYAKA_CHARACTER_ID = 10_000_002;
-
 // Kamisato Ayaka's behaviour: Kamisato Art: Soumetsu casts its storm, a summon standing where she cast it and priced by
 // Her, and from two constellations Blizzard Blade Seki no To's two smaller storms beside it, and Kamisato Art: Senho
 // Infuses her attacks with Cryo as she sprints. Constellation 1 cuts Hyouka's running cooldown on her normal and
@@ -69,7 +68,6 @@ const snowsweptSakuraHit: KitHitBehaviour = {
       changeKitSkillCooldown(party, combatant.characterId, -CONSTELLATION_1_CUT_SECONDS);
   },
 };
-
 // Constellation 6's start on a Charged Attack hit, as the hit strikes an enemy; Constellation 1's roll rides with it
 const chargedAttackHit: KitHitBehaviour = {
   onStrike: (context, strike, enemy) => {

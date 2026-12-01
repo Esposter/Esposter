@@ -12,7 +12,6 @@ export class PeerWebSocketAdapter extends WebSocketClientAdapter {
   receiveError(error: unknown): void {
     this.emit("error", error);
   }
-
   // TRPC reads a text frame as a buffer marked not binary, which is how it tells its own heartbeat from a request
   receiveMessage(message: string): void {
     this.emit("message", Buffer.from(message), false);

@@ -4,7 +4,6 @@ const CSV_SEPARATOR_CODE_POINT = ",".codePointAt(0) ?? 0;
 const ZERO_CODE_POINT = "0".codePointAt(0) ?? 0;
 const NINE_CODE_POINT = "9".codePointAt(0) ?? 0;
 const WHITESPACE_REGEX = /\s/u;
-
 // A CSV layer writes one unsigned gid per cell, separated by commas, and reads the characters once, the way the
 // Browser parses a number, so no cell is split out of the text first. A cell's whitespace is ignored at its edges, and
 // Any other character, or a digit after a cell's own whitespace, is refused rather than read as a zero.

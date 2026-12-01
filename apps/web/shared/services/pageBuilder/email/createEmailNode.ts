@@ -10,7 +10,6 @@ import { MjmlNodeType } from "mjml-blocks";
 // The placeholder a freshly inserted link node points at until its author sets one. A relative target keeps an Email
 // From requesting any origin the reader did not choose
 const PLACEHOLDER_HREF = "#";
-
 // The node a freshly inserted node of each email type is, under the id the caller mints for it: each the smallest props
 // Its schema accepts, and each keyed by its type so the node it builds is the type it is keyed by
 const emailNodeDefaultsMap: { [K in MjmlNode["type"]]: (id: string) => Extract<MjmlNode, { type: K }> } = {
@@ -50,7 +49,6 @@ const emailNodeDefaultsMap: { [K in MjmlNode["type"]]: (id: string) => Extract<M
   [MjmlNodeType.Text]: (id) => ({ props: { content: EMPTY_NOTE_DOC, id }, type: MjmlNodeType.Text }),
   [MjmlNodeType.Wrapper]: (id) => ({ props: { children: [], id }, type: MjmlNodeType.Wrapper }),
 };
-
 // The node of the type a freshly inserted block is, under the id the caller mints for it
 export const createEmailNode = (type: EmailNodeTypeName | MjmlNodeTypeName, id: string): MjmlNode =>
   emailNodeDefaultsMap[type](id);

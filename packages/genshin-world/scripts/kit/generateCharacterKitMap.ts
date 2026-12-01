@@ -17,7 +17,6 @@ const readKitModule = (directory: string, file: string) => {
   const createName = CREATE_EXPORT_REGEX.exec(text)?.groups?.name;
   return id && createName ? { createName, file, id } : undefined;
 };
-
 // Writes the kit map from every kit module in `KIT_MODULE_DIRECTORY`, each keyed by the character id it declares.
 // So a new kit is one module with no shared file edited.
 // Each entry imports its module on demand, so a kit loads only when its character joins the party.

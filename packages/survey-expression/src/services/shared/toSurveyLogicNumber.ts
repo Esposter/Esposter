@@ -4,7 +4,6 @@ import type { SurveyLogicValue } from "#src/models/SurveyLogicValue";
 // It is an optional sign, digits with an optional point (or a leading point), and an optional exponent.
 // A hexadecimal, binary or octal text, a comma decimal and any other text stay text.
 const NUMBER_TEXT_REGEX = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/iu;
-
 // The number a value reads as, or undefined when it reads as none. A number is itself while it is finite.
 // A list, a record, a boolean and an unanswered value read as no number
 export const toSurveyLogicNumber = (value: SurveyLogicValue): number | undefined => {

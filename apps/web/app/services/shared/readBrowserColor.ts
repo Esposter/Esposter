@@ -10,7 +10,6 @@ export const readBrowserColor = (value: string): SrgbColor | undefined => {
   probe.style.color = value;
   // A value the browser refuses leaves the probe's colour unset, which is nothing to read
   if (!probe.style.color) return undefined;
-
   // The computed value exists only while the probe is in the document, so it is read before the probe leaves
   window.document.body.append(probe);
   const computedColor = window.getComputedStyle(probe).color;

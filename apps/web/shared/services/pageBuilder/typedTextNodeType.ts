@@ -21,7 +21,6 @@ const typedTextPropsSchema = z.object({
   ...typedTextFormSchema.shape,
   style: nodeStyleSchema.optional(),
 }) satisfies z.ZodType<OwnProps<TypedTextNodeProps>>;
-
 // Serialised with toString() and run in the page, so it names nothing outside its own body. The texts are typed out and
 // Deleted in turn, unless the reader prefers reduced motion, when the whole text stands still
 const typedTextScript = () => {
@@ -61,7 +60,6 @@ const typedTextScript = () => {
     window.setTimeout(tick, HOLD_DELAY);
   }
 };
-
 // Text that types itself out, with its whole text as the accessible name, since the typed copy is hidden from a screen
 // Reader
 export const typedTextNodeType = {

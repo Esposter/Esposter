@@ -7,7 +7,6 @@ import { computeMedian } from "#src/services/recreation/statistics/computeMedian
 // The passes a state lists by their GPU time, and the frames before a stall whose passes it reads, since a stall waits
 // On work the GPU took in earlier
 const LISTED_PASSES_PER_STATE = 6;
-
 // A state's passes by the GPU's own clock: their time a frame and how long the GPU left each queued after its submit,
 // At the median and at most, then the passes that took the most of it, each kind of pass by its encoder and attachment
 export const describePasses = (passes: GpuPass[], offsetMs: number): string[] => {

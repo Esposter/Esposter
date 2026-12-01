@@ -5,6 +5,5 @@ export const HISTORY = [
   { bannerLabel: "Standard Wish", name: "Sample Weapon", rarity: 4, time: "2026-10-18T14:02" },
   { bannerLabel: "Standard Wish", name: "Sample Blade", rarity: 3, time: "2026-10-17T09:30" },
 ];
-
 // The History popup the wish screen's History opens, with the year's draws listed
 export const props = { closeLabel: "Back", history: HISTORY, title: "History" };

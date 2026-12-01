@@ -13,7 +13,6 @@ type TMXAttributeValues<Table extends Record<string, AttributeKind>> = {
 type TMXNumberKind = typeof AttributeKind.Number | typeof AttributeKind.RequiredNumber;
 
 type TMXRequiredKind = typeof AttributeKind.RequiredNumber | typeof AttributeKind.RequiredString;
-
 // An optional attribute left out, or a number written empty, is absent, since `Number("")` would read it as zero.
 // A required one is written as zero, or empty for a String, so the model's key is always there.
 // A String attribute written empty is kept, as the document wrote it.

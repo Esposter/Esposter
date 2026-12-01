@@ -17,7 +17,6 @@ import {
 import { SHAPE_NORMAL_GATE_DEGREES } from "#src/services/genshinParity/passes/constants";
 
 const UP: Vector = [0, 1, 0];
-
 // One piece of a statue's mesh as the statue kit's stacks: one upright stack, as a column, a dish or a robe stands, or
 // The piece split into blades, as a leaf, a wing's feathers or an arm lie, at each count `STATUE_BLADE_COUNTS` holds,
 // Whichever lies nearest the piece's own surface by `computeSurfaceError`, its distance and angle each over what the

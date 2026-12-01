@@ -14,7 +14,6 @@ const publishedStatueLevelSchema = z.object({
   rewards: z.array(offeringRewardSchema),
   staminaShare: z.int().nonnegative(),
 });
-
 // A region's statue levels `pnpm -C scripts genshin:assets statues` publishes, read as the rule's levels.
 // A level takes its one Oculus, or none. The key is typed off the lock, so a region no publish wrote fails typecheck
 export const readStatueLevels = async (

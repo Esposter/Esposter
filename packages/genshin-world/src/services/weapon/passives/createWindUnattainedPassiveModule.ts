@@ -6,7 +6,6 @@ import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { takeOne } from "@esposter/shared";
 
 const WIND_UNATTAINED_SOURCE = "windUnattained";
-
 // The Wind Unattained at its rank: an Elemental Reaction triggered raises the wielder's ATK by the rank's percentage
 // And its Elemental Mastery by the rank's amount, each for the rank's seconds. Every reaction counts, the wielder's or
 // A member's

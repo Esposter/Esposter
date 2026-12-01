@@ -19,14 +19,12 @@ export const sentMessagesInUser = sqliteTable(
     createIndex("sentMessagesInUser", [table.createdAt, table.roomId, table.messageId]),
   ],
 );
-
 // The calls without a room a person was admitted to, one row each until their last session leaves.
 // No D1 row names who sits in such a call, so a revoked session is closed on each of these
 export const joinedCallsInUser = sqliteTable("joinedCallsInUser", {
   callSessionId: text().primaryKey(),
   ...createVersionSchema(),
 });
-
 // The scheduled messages a person has pending, one row each until the room delivers or cancels them.
 // A delivery or a cancel leaves the row as a tombstone.
 // No read returns it, and the alarm never sends it, until the purge removes it.
@@ -45,7 +43,6 @@ export const scheduledMessagesInUser = sqliteTable(
     createTombstoneIndex("scheduledMessagesInUser", table.deletedAt),
   ],
 );
-
 // A reminder a person set for themselves, one row until the alarm sends it, and a tombstone after that or a cancel.
 // The room it was set in is what its notification links to.
 // The index on runAt then id is what the alarm reads for the next one due, and what the list's keyset reads by
@@ -64,7 +61,6 @@ export const remindersInUser = sqliteTable(
     createTombstoneIndex("remindersInUser", table.deletedAt),
   ],
 );
-
 // A TodoList item's reminder, one row per item with a due date still ahead.
 // The alarm runs the rows that are due and re-arms for the earliest one left, so it reads the index on dueAt
 export const todoRemindersInUser = sqliteTable(

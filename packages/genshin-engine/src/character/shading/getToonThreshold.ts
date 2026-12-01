@@ -8,7 +8,6 @@ interface ToonThresholdInputs {
   sunTerm: number;
   vertexAo: number;
 }
-
 // The toon threshold z, the lit side's share of a pixel: the lightmap's green remapped about the middle, scaled by the
 // Vertex's ambient occlusion where its flag is set, then clamped to the ends and mixed with the sun term elsewhere
 export const getToonThreshold = ({

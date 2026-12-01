@@ -28,7 +28,6 @@ const toStartResult = (envelope: GenshinSaveEnvelope, etag?: string): StartGensh
   serverNow: Temporal.Now.instant().toString(),
   sessionId: envelope.sessionId,
 });
-
 // Takes the lease for this user's game: the page's session id replaces the one the save held.
 // The save it returns is the one the player resumes, which the write below stores under that id.
 // The session it replaced is told so at once.

@@ -6,7 +6,6 @@ import { checkIsStaticNonce } from "#src/runtime/services/checkIsStaticNonce";
 
 const SCRIPT_DIRECTIVES = new Set(["script-src", "script-src-elem"]);
 const STYLE_DIRECTIVES = new Set(["style-src", "style-src-elem"]);
-
 // The policy as one response sends it.
 // The placeholder becomes the request's nonce in every directive that names it.
 // A static nonce in the configuration is dropped, since a nonce in the policy is only ever the request's own.

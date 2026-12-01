@@ -10,7 +10,6 @@ import { checkIsBlankText } from "@esposter/shared";
 interface Props {
   registry: DevRegistry;
 }
-
 // The development console: one field docked at the bottom, its results above it. The field's keys are the console's
 // Alone while it is focused: the engine ignores a key typed into a field, and the event stops here so the screens'
 // Own listeners on the window never see it. The keys it handles itself are listed while it is open, and never bound

@@ -9,7 +9,6 @@ import { toSurveyLogicWallClock } from "#src/services/shared/toSurveyLogicWallCl
 // The whole text must match, so a date with a word after it is not a date.
 const DATE_TEXT_REGEX =
   /^(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})(?:[T ](?<hour>\d{2}):(?<minute>\d{2})(?::(?<second>\d{2})(?:\.(?<fraction>\d+))?)?(?<zone>Z|[+-]\d{2}:\d{2})?)?$/u;
-
 // The date an ISO text names, or undefined when the text names none.
 // A text with no zone is its wall clock, read as written, so no zone or daylight saving change moves it.
 // A text with a zone is the moment it names, read on the local clock.

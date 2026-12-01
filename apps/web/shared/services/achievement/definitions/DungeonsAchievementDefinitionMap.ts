@@ -13,7 +13,6 @@ const defineDungeonsAchievementDefinition = defineTriggerAchievementDefinition(
   "dungeons.saveDungeons",
   saveDungeonsInputSchema,
 );
-
 // The monster level milestones differ only in threshold, so one definition serves the family
 const defineMonsterLevelAchievementDefinition = ({ icon, level }: { icon: string; level: number }) =>
   defineDungeonsAchievementDefinition({

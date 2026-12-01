@@ -2,7 +2,6 @@ export interface MotionTokenFinding {
   line: number;
   text: string;
 }
-
 // A transition's timing is a motion token, never a time, an easing or a `steps()` of the component's own, so reduced
 // Motion holds it still with the rest. A custom property named for a transition carries the same timing through a
 // Variable, as the marquee's did, so its value is held to the same rule. A keyframe loop keeps a curve of its own, a

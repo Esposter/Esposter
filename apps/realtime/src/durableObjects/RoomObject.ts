@@ -153,7 +153,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       null
     );
   }
-
   // One alarm serves three jobs: the scheduled messages that have come due, the room-activity wave a message owes, and
   // The sent messages whose sender's index is still to be written
   override async alarm(): Promise<void> {
@@ -172,7 +171,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   closeSession(sessionId: string): void {
     this.closeRevokedSession(sessionId);
   }
-
   // A live send and a forward both come through here, so each owes the same post-write work: its sender's index, and
   // The mention counts its text owes
   async createMessage(input: CreateRoomMessageInput, actor: RoomActor): Promise<RoomMessage> {
@@ -211,7 +209,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     );
     return scheduledMessage;
   }
-
   // A push is delivered at least once, and every delivery of it names the same delivery id.
   // The row is inserted under that id.
   // So a delivery that finds it already written returns the message the first one wrote, and sends nothing new
@@ -236,7 +233,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     await this.#publishMessageNotification(insertedMessage);
     return insertedMessage;
   }
-
   // Each member drops the room's reminders and pending scheduled messages from their index, and each sender drops the
   // Room's sent messages from theirs, since the rows that name them go with the room. A pending message's sender is a
   // Member, since a departure removes that sender's pending messages here, so the member removals reach every one
@@ -295,7 +291,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     await this.#tombstoneMessages([message], getSendOptions(actor));
     return message;
   }
-
   // A cancel leaves the row as a tombstone and answers with it, so the client confirms the entry it drew at that
   // Version
   async deleteScheduledMessage(id: string, actor: RoomActor): Promise<ScheduledRoomMessage | undefined> {
@@ -374,7 +369,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   }): RoomReaction[] {
     return this.#readUserReactionPage({ after, limit, userId });
   }
-
   // The members attached here are the ones a room-list event reaches, so a member who has left is not sent the event
   async notifyOnlineMembers(event: UserEvent): Promise<void> {
     const onlineMembers = this.db.select().from(onlineMembersInRoom).all();
@@ -387,7 +381,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   pinMessage(id: number, actor: RoomActor): null | RoomMessage {
     return this.#setPinned(id, true, actor);
   }
-
   // The live messages after the page cursor in the room's message order, at most `limit` of them. A backward cursor
   // Reads the messages newer than its row, oldest first, which the caller turns back into the list's order
   readMessages({
@@ -437,7 +430,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
 
     return this.db.select().from(messageEmojisInRoom).where(inArray(messageEmojisInRoom.messageId, messageIds)).all();
   }
-
   // The named scheduled messages of one person, soonest first. A id the room holds for someone else is left out
   readScheduledMessages({ ids, userId }: { ids: string[]; userId: string }): ScheduledRoomMessage[] {
     if (ids.length === 0) return [];
@@ -500,7 +492,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
         : { ...root, replyCount: 0 };
     });
   }
-
   // Recounts each member's mention count and the room's last message time from the messages the room holds. The mark a
   // Queued reconcile leaves is cleared before the read, so a mention write that fails after it queues a recount of its
   // Own rather than leaving its count behind
@@ -529,7 +520,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     await this.#sendDueActivity(now);
     await this.#armAlarm();
   }
-
   // A member who is no longer in the room is no longer online in it, their sockets here are dropped, and what they
   // Scheduled here is removed. Their object drops what it holds for the room too, best-effort and not thrown: every
   // Caller has deleted the membership before it calls, so a throw would fail a leave that landed and nothing could
@@ -547,7 +537,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     await this.#armAlarm();
     await this.#notifyUser(userId, (user) => user.removeRoomScheduledItems(this.#roomId));
   }
-
   // The reaction as the room now holds it, with the actor taken off, so the actor's device is answered with the same
   // Row
   removeReaction(
@@ -559,7 +548,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
 
     return this.#removeReactor(reaction, actor.userId, getSendOptions(actor)) ?? null;
   }
-
   // A mention write that failed after its message landed leaves the counts behind the messages, so the room queues a
   // Recount. One is pending at a time, so a burst of failures queues one, and that recount reads every message the
   // Burst wrote. A pending mark the queue never delivered expires with the queue's retry window, so a later failure
@@ -577,7 +565,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       },
     );
   }
-
   // With text, the matches are ranked within this room by bm25, with the message weighted 3, the file names 1 and the
   // Sender 1.5, and each rank is the match's position in the room. A page is the matches after its cursor in the rank,
   // Room and id order, so the rooms' matches interleave turn about. Without text, the matches are the filters' rows,
@@ -642,7 +629,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   unpinMessage(id: number, actor: RoomActor): null | RoomMessage {
     return this.#setPinned(id, false, actor);
   }
-
   // The edit names the members its new text names, as a send does. The message's type is read first, since a webhook's
   // Edit names nobody. The message as it stood is read inside this same write, so the answer carries the text the edit
   // Replaced, and a caller takes back that text's mention counts rather than a read made before another edit landed
@@ -695,7 +681,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     const updatedMessage = this.#updateLiveMessage(id, { message: votedMessage }, new Date());
     return this.#broadcastMessageUpdate(updatedMessage, getSendOptions(actor));
   }
-
   // A socket that connects with the id it last heard is replayed every live message after it, oldest first.
   // It hears anything live only after that replay.
   // Replay is bounded, so a long absence leaves the rest to the client's own refresh
@@ -716,7 +701,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     for (const batch of chunk(missedMessages, MESSAGE_BATCH_MAX_LENGTH))
       this.sendEvent(server, { data: batch, type: "createMessage" });
   }
-
   // Whether the sender's index took the message. The index's write is idempotent, so a repeat of one that landed
   // Changes nothing
   async #addSentMessage({
@@ -744,7 +728,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     this.broadcast({ data: [message], type: "createMessage" }, sendOptions);
     this.#markRoomActive(now);
   }
-
   // The alarm is the earliest of the room-activity wave owed, the next scheduled message due and the next index retry,
   // So one alarm serves all of them
   async #armAlarm(): Promise<void> {
@@ -789,7 +772,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     this.broadcast({ data: message, type: "updateMessage" }, sendOptions);
     return message;
   }
-
   // The rules a live send is held to, decided from D1 now on the sender's slowmode clock, which the send claims in the
   // Same guarded write a live send takes. A rule that rejects, and a read or claim that faults, both drop the scheduled
   // Message. A fault is logged, and a message is never sent on a decision that did not pass
@@ -803,7 +785,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       },
     );
   }
-
   // The mention counts a message owes its members, written after the message is and sent to each member they reach
   // Through that member's own object, so the count shows with no new subscription. A failed count never loses the
   // Message: the room queues a recount that repairs the counts it left behind. Only a text message counts, as only a
@@ -831,7 +812,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   #getUser(userId: string) {
     return getObjectStub(this.env.USER, userId);
   }
-
   // The sender's index takes each message it sent. A write that fails is kept as an unindexed message, which the alarm
   // Asks for again, so the sender's sent list is repaired rather than left without the message
   async #indexSentMessage(sentMessage: { createdAt: Date; messageId: number; userId: string }): Promise<void> {
@@ -849,7 +829,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       .run();
     await this.#armAlarm();
   }
-
   // A message is written and broadcast in one synchronous turn, and marks the room active for the fan-out it owes
   #insertMessage(values: typeof messagesInRoom.$inferInsert, now: Date, sendOptions: SendOptions): RoomMessage {
     const message = this.db.insert(messagesInRoom).values(values).returning(messageColumns).get();
@@ -860,7 +839,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   #markRoomActive(now: Date): void {
     this.#setBumpDueAt(this.#readRoomState()?.bumpDueAt ?? new Date(now.getTime() + ROOM_ACTIVITY_DELAY_MS));
   }
-
   // The sender has read the room through their own message. Best-effort after the write: the message has landed, so a
   // Failed read clock costs an unread badge, never the send
   async #markSenderRead(userId: string, now: Date): Promise<void> {
@@ -881,7 +859,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   async #notifyUser(userId: string, notify: NotifyUser): Promise<void> {
     await getResultAsync(() => notify(this.#getUser(userId))).match(noop, console.error);
   }
-
   // The notification a written message owes its recipients.
   // A failed publish costs one notification, never the message that landed
   async #publishMessageNotification(message: RoomMessage): Promise<void> {
@@ -894,7 +871,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       }),
     ).match(noop, console.error);
   }
-
   // The object's tables are not D1, so the nightly D1 purge does not reach them: the alarm removes a scheduled
   // Message's tombstone once the retention has passed, the age a client forgets its own copy at. A tombstone is hidden
   // From every read, so its removal changes no view and wakes no read
@@ -902,7 +878,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     const cutoff = new Date(now.getTime() - TOMBSTONE_RETENTION_MS);
     this.db.delete(scheduledMessagesInRoom).where(lte(scheduledMessagesInRoom.deletedAt, cutoff)).run();
   }
-
   // A read that faults leaves the message without an image, never without the message.
   // The fault is logged, and the write goes on
   async #readAppUserImage(appUserId: string): Promise<string> {
@@ -921,7 +896,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       },
     );
   }
-
   // The room's last message is the newest row's time. Rows leave only with the whole room, so the newest row is the
   // Last message sent, and the index on the time serves its maximum
   #readLastMessageAt(): Date | null {
@@ -951,14 +925,12 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   #readRoomState() {
     return this.db.select().from(roomState).where(eq(roomState.id, ROOM_STATE_ID)).get();
   }
-
   // The author of a reply's thread root, which its follows name. A deleted root, or a webhook root, names nobody
   #readThreadRootUserId(threadRootId: null | number): string | undefined {
     if (threadRootId === null) return undefined;
 
     return this.#readLiveMessage(threadRootId)?.userId ?? undefined;
   }
-
   // A page of a person's live messages in the room, oldest first, from the id after the one named
   #readUserMessagePage({
     after,
@@ -979,7 +951,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       .limit(limit)
       .all();
   }
-
   // A page of the reactions a person is one of the reactors of, in key order after the key named
   #readUserReactionPage({
     after,
@@ -1005,7 +976,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       .limit(limit)
       .all();
   }
-
   // The message a push's delivery id wrote. A deleted one is still read, since its tombstone keeps the id
   #readWebhookMessage(webhookDeliveryId: string): RoomMessage {
     const message = this.db
@@ -1017,7 +987,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
 
     return message;
   }
-
   // The last reactor leaves the reaction with none rather than deleting its row. The row keeps the version the removal
   // Raised, so a copy of the reaction from before the removal cannot put it back, and the next reactor continues its
   // Count
@@ -1029,7 +998,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       sendOptions,
     );
   }
-
   // The sent messages whose sender's index has not taken them are asked again once their retry is due. An index that
   // Takes the message clears its retry, and one that refuses it again is asked again later
   async #retryUnindexedMessages(now: Date): Promise<void> {
@@ -1059,7 +1027,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     await this.#retryUnindexedMessages(now);
     await this.#armAlarm();
   }
-
   // The room-activity wave runs once per window: the room's lastMessageAt is written in D1.
   // Every member online hears of it, each through its own user object.
   // The wave is taken before its write awaits, so a message sent meanwhile marks the room active again and owes its
@@ -1097,7 +1064,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     );
     for (const result of results) if (result.status === "rejected") console.error(result.reason);
   }
-
   // Each due row is tombstoned in the same transaction that writes its message, so it is sent once or dropped once.
   // The send is held to the rules a live send is, as its sender stands now, and it claims the sender's slowmode clock
   // Before its message is written, as a live send does. A row whose sender may no longer send, or whose claim faults,
@@ -1162,7 +1128,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     const updatedMessage = this.#updateLiveMessage(id, { isPinned }, new Date());
     return this.#broadcastMessageUpdate(updatedMessage, getSendOptions(actor));
   }
-
   // Writes a reaction's reactors and tells the room they changed, so every change to a reaction is broadcast the same
   // Way
   #setReactors(
@@ -1179,7 +1144,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     if (reaction) this.broadcast({ data: reaction, type: "updateEmoji" }, sendOptions);
     return reaction;
   }
-
   // A deleted message keeps its row, so a reply still names a root that exists.
   // But it loses what it said: its text, its files and its link preview leave the row and the search index.
   // Its reactions go with it. A page is tombstoned in one statement, and each sender's index is told once for the page
@@ -1209,7 +1173,6 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
       ),
     );
   }
-
   // Every change to one live message goes through here, and each moves its updatedAt, as a tombstone's bulk
   // Update does. A reconnect finds the changes it missed by that token, so a change that leaves it where it was is one
   // It never sees

@@ -22,7 +22,6 @@ export interface SurveyMatrixDynamicNodeProps extends SurveyQuestionBaseProps {
   removeRowText: string;
   rowCount: number;
 }
-
 // A column is told apart by its name, since an answer is keyed by the name and a repeated one would overwrite the
 // Other's answer
 export const surveyMatrixDynamicNodePropsSchema: z.ZodObject<

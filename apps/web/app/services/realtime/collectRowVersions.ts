@@ -7,7 +7,6 @@ import { createCollector } from "#src/services/realtime/createCollector";
 const rowVersionCollector = createCollector<RowVersion>();
 
 export const readActiveRowVersions = rowVersionCollector.readActive;
-
 // Runs a mutation and collects the row versions every tRPC call it starts synchronously answers with. A call started
 // After the mutation's first await is outside the collection, so a mutation that must be watched starts its calls
 // Before awaiting anything

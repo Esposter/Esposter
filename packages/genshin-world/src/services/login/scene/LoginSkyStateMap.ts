@@ -23,7 +23,6 @@ const DUSK_LIGHT_DIRECTION = new Vector3(0.493, 0.763, 0.418);
 // Edges 23.35 px from the reference's, against 137.44 px from the moon's own direction, 113.3 degrees away. What is
 // Left is the casters' and the softness's, never a further solve
 const NIGHT_LIGHT_DIRECTION = new Vector3(-0.67, 0.57, -0.476).normalize();
-
 // Each hour's sky is solved as the game's sky shader draws it over the clear sky of every reference at that hour at
 // Once (genshin:parity sky, its clouds left out by the cloud mask), its colours with its own shape, no halo under none
 // And no gradient colour under the tone curve's floor, the night's colour away from the moon standing in red under its

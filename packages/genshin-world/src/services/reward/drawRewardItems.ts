@@ -18,7 +18,6 @@ const drawItemCount = ({ averageCount, maxCount, minCount }: RewardItem, random:
         },
         random,
       );
-
 // Each item of a reward drawn to a count by `random`, the items drawn to nothing left out
 export const drawRewardItems = (items: RewardItem[], random: () => number): ItemCount[] =>
   items.map((item) => ({ count: drawItemCount(item, random), id: item.itemId })).filter(({ count }) => count > 0);

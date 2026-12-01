@@ -17,7 +17,6 @@ import { characterConstellationKitSchema, CombatTalent, CONSTELLATION_COUNT } fr
 
 // The positions, in a skill set's list of six, of the constellations that raise a talent: the third and the fifth
 const RAISING_POSITIONS: ReadonlySet<number> = new Set([2, 4]);
-
 // Every playable character's constellations, one depot for each skill set that holds any. The six of a set are read in
 // The order its list gives them, which is the order the game activates them. A set is left out, with a note, where a
 // Constellation names no config in the dump, as Aloy's and a few newer characters' do, since its raise is unknown.

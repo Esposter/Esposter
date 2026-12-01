@@ -27,7 +27,6 @@ const SECONDS_FIELD_SUFFIX = "Seconds";
 // The path of an action's hit, `burst.hits.0.hitmarkFrames` and the like, as opposed to a named hit's, `hits.<name>`
 const ACTION_HIT_PATH_REGEX =
   /^(?:normalAttacks|chargedAttack|plunges|plungeCollision|skill\.hits|skillHolds|burst\.hits)\./u;
-
 // The value a cited line gives, in the record's units: its one value equal to the cited value, or its first where none
 // Is. A gauge line gives its durability over GCSIM_DURABILITY_PER_GAUGE, in units of U. A seconds field gives its
 // Frames over the frame rate, with those converted values first and its frames after them. A queue call's line gives

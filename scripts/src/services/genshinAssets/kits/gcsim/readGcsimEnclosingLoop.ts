@@ -7,7 +7,6 @@ import { readLoopCount } from "#src/services/genshinAssets/kits/gcsim/readLoopCo
 const RANGE_HEADER_REGEX = /^\s*for\s+(?<index>\w+)\s*:=\s*range\s+(?<bound>.+?)\s*\{\s*$/u;
 const COUNTING_HEADER_REGEX =
   /^\s*for\s+(?<index>\w+)\s*:=\s*0\s*;\s*\k<index>\s*<\s*(?<bound>.+?)\s*;\s*\k<index>\s*\+\+\s*\{\s*$/u;
-
 // The `for` loop a line sits in is found by scanning up to the nearest block opener above it.
 // Its header is a range over a whole count, or a counting loop from zero.
 // A less indented line that opens no block is the start of a statement the line continues across lines.

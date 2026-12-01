@@ -13,7 +13,6 @@ const rasterizeSvgFile = (svgUrl: string) =>
   })
     .orTee(console.error)
     .unwrapOr(undefined);
-
 // The rasterization in flight is what is cached, so picks that overlap share one fetch and one canvas. A failure is
 // Evicted, so the next pick reads the preset again rather than being handed the failure
 export const rasterizeSvg = async (svgUrl: string) => {

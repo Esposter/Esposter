@@ -38,7 +38,6 @@ const CONSTELLATION_4_DAMAGE_MULTIPLIER = 0.2;
 const CONSTELLATION_4_POISE_DAMAGE = 30;
 
 export const BEIDOU_CHARACTER_ID = 10_000_024;
-
 // Beidou's behaviour: Tidecaller's press sets her Electro shield until its hit, and Stormbreaker casts the
 // Thunderbeast's Targe, a summon that follows the body on the field for its seconds, landing Bane of Evil's cut from
 // Six constellations. While the Targe stands, her strikes and charged attack cast its lightning discharge beside each

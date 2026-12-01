@@ -4,7 +4,6 @@ import type { ColumnTopic } from "@esposter/db-schema";
 // The members of a stub that are not its RPC methods: the object's HTTP entry, which a socket's upgrade is forwarded
 // To, and `then`, by which a stub awaited as a value is asked whether it is a promise
 const NON_RPC_MEMBERS = new Set(["fetch", "then"]);
-
 // The stub of a Durable Object, each RPC method of which runs through the object's `invoke`. The object publishes the
 // Write set itself, so the stub only unwraps the result, and hands the read set to `onReadSet` where a caller watches
 // Its reads. The stub keeps its own type, so a caller types the object's methods as before

@@ -8,7 +8,6 @@ import { insertBlockNode } from "vue-block-editor-headless";
 // The id the dragged block is drawn under. No document holds it, so the canvas can tell the preview from a node it
 // Holds
 export const DRAG_PREVIEW_NODE_ID = "drag-preview";
-
 // The document with a palette block being dragged inserted at the slot and index it would land in, as a preview only.
 // The input is never changed and the store never holds the result. applyPatches copies just the path down to the slot
 // And shares every other subtree, so no document is cloned per pointer move. A slot that refuses the type, or an insert

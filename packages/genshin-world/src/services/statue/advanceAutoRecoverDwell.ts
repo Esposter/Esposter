@@ -6,7 +6,6 @@ interface AdvancedAutoRecoverDwell {
   dwell: AutoRecoverDwell;
   isDue: boolean;
 }
-
 // Advances a stand by a statue's base by a frame's seconds.
 // A stand is due once, when it reaches the dwell, so its revive and heal run one time.
 // A step away from the statue ends the stand, and the next one runs its own.

@@ -6,14 +6,12 @@ import { tokenize } from "./tokenize";
 
 // A shell command passed as one argument (`bash -c "…"`) is read again on its own, to this depth at most
 const MAX_NESTING_DEPTH = 3;
-
 // A segment runs up to a separator outside quotes, so a quoted argument such as a `bash -c` command stays whole
 const SEGMENT_REGEX = /(?:"[^"]*"|'[^']*'|[^\n"&'();`|])+/gu;
 // A backtick substitution runs even inside double quotes, so its body is read again on its own
 const BACKTICK_SUBSTITUTION_REGEX = /`(?<body>[^`]*)`/gu;
 const SHELL_FLAG_REGEX = /^-[a-zA-Z]*c$|^eval$/u;
 const PATH_SEPARATOR_REGEX = /[/\\]/u;
-
 // The refusal of the first command in a Bash command that the given reader refuses, undefined when none does. A `cd`
 // Moves every command after it in the line; one to a home folder or back to the last is not followed
 export const getShellRefusal = <T>(

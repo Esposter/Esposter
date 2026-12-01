@@ -32,7 +32,6 @@ export const useSlashCommandStore = defineStore("message/input/slashCommand", ()
     if (index === -1) errors.value = [...errors.value, { id, messages }];
     else errors.value = errors.value.map((error) => (error.id === id ? { ...error, messages } : error));
   };
-
   // The new chip lands at the end of the row, so focus moves to the index it takes
   const createParameter = (name: string) => {
     focusedIndex.value = activeParameterNames.value.length;

@@ -29,7 +29,6 @@ const TerrainTileWorker = takeOne(
     }),
   ),
 );
-
 // Windrise at its first hour, drawn every frame, so the visual suite's screenshot never settles on it. No reference of
 // The game's compares clean on it yet, so it is on the page to be looked at and shot, its score a report only. The
 // Region data is served at `/regions` by the parity page's Vite middleware, from the world's `src/data/regions`

@@ -10,7 +10,6 @@ import { takeOne } from "@esposter/shared";
 
 const WAGNER_INITIAL_BILLETS = 2;
 const WAGNER_WEAPON_KINDS_FOR_DRAW = 3;
-
 // Wagner, a support companion: comes with 2 Forging Billets and gains 1 at each End Phase. When played, if the deck
 // Originally includes at least 3 different weapon kinds, a random Weapon card is drawn from the deck. Playing a Weapon
 // Card spends Billets equal to its total cost and equips it for free, once per Round (the wiki's Wagner (Support Card))

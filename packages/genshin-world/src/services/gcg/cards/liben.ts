@@ -8,7 +8,6 @@ import { takeOne } from "@esposter/shared";
 const LIBEN_COLLECTION_SIZE = 3;
 const LIBEN_DRAW_COUNT = 2;
 const LIBEN_OMNI_COUNT = 2;
-
 // Liben, an assist: at the end phase it collects the side's unused Elemental Dice, at most one of each type. When the
 // Action Phase begins with three collected, it draws two cards, creates two Omni dice, and is discarded
 export const liben: GcgCardModule = {

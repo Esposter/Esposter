@@ -115,7 +115,6 @@ useRafFn(({ delta }) => {
   } else if (isAutoPlaying.value && choices.value.length === 0 && elapsedMs.value >= TALK_AUTO_PLAY_HOLD_MS)
     setProgress(advanceTalk(talk, progress.value));
 });
-
 // A key goes on as a click does when the game binds it to interact or jump, its F and Space, F chooses the lit reply
 // When replies are on offer, and the arrows move the light between them
 useEventListener("keydown", (event) => {

@@ -17,7 +17,6 @@ const LOOP_SHOT_ANIMATION_LINES = [57, 65];
 // The Loop Shot's circle of radius 0.5 on the player, as gcsim's NewCircleHit gives it (attack.go line 131)
 const LOOP_SHOT_RADIUS = 0.5;
 const LOOP_SHOT_RADIUS_LINE = 131;
-
 // Kinich's blessing Loop Shots: each of its two actions is two hits, at the hitmarks of its place in the constant's
 // Strings, on the circle round the player, with the skill's multiplier and the Loop Shot's attack. Its strings are the
 // Skill's hit count of actions, as gcsim's skillHitNum gives them (attack.go line 35)

@@ -16,7 +16,6 @@ const SKILL_COOLDOWN_ID = "turquoiseHuntSkillCooldown";
 // The stacks a nearby party member's reaction gives, which the text states rather than the rank's numbers
 const REACTION_STACKS = 3;
 const CANOPY_REACTIONS = [{ reactionType: ReactionType.Burning }, { reactionType: ReactionType.Burgeon }];
-
 // Turquoise Hunt at its rank: an Elemental Skill its wielder hits with gains a stack of Canopy's Favor, once every
 // Skill cooldown; a Burning or Burgeon a nearby party member triggers gives it three, once every reaction cooldown,
 // Whether or not that member is on the field. Each stack raises its Elemental Skill and Burst DMG by the rank's share

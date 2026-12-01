@@ -21,7 +21,6 @@ import { DurableObject } from "cloudflare:workers";
 // Publish is told at once (openspec/specs/architecture/cloudflare-services/design.md)
 export class TopicObject extends DurableObject implements TopicObjectRpc {
   readonly #topic: Topic = topicSchema.parse(getObjectName(this.ctx, "TopicObject"));
-
   // The subscribers whose columns a publish since the last alarm changed are told. The publishes are cleared before
   // They are told, so a publish that lands while the alarm runs is told by the next one
   override async alarm(): Promise<void> {
@@ -33,7 +32,6 @@ export class TopicObject extends DurableObject implements TopicObjectRpc {
     );
     await Promise.all(woken.map(([key]) => this.#invalidate(key.slice(TOPIC_SUBSCRIBER_KEY_PREFIX.length))));
   }
-
   // `columns` is what the write changed: a publish names the columns it changed, and one with none reaches every
   // Subscriber
   async publish(columns?: string[]): Promise<void> {
@@ -43,7 +41,6 @@ export class TopicObject extends DurableObject implements TopicObjectRpc {
     await this.ctx.storage.put(TOPIC_PENDING_COLUMNS_KEY, unionColumns(pendingColumns, columns));
     if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(publishedAt + TOPIC_COALESCE_MS);
   }
-
   // The subscriber's read began at `readAt`, and a publish since then may be one its answer misses, so it is told now,
   // Whatever columns the publish changed: the object keeps no history of publishes to match against the read's start.
   // `columns` is what the read references in the topic's table, and a subscriber that already watches the topic reads
@@ -59,7 +56,6 @@ export class TopicObject extends DurableObject implements TopicObjectRpc {
   async unsubscribe(userId: string): Promise<void> {
     await this.ctx.storage.delete(`${TOPIC_SUBSCRIBER_KEY_PREFIX}${userId}`);
   }
-
   // The user's object hears of the topic, and each of the person's tabs watching it refetches
   #invalidate(userId: string): Promise<void> {
     return getObjectStub(this.env.USER, userId).invalidate(this.#topic);

@@ -3,7 +3,6 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { Element } from "#src/models/shared/Element";
 
 const TENKO_THUNDERBOLTS_DAMAGE = 3;
-
 // Tenko Thunderbolts, an onstage card of one usage: before its side chooses its action it deals 3 Electro DMG and
 // Spends it
 export const tenkoThunderbolts: GcgCardModule = {

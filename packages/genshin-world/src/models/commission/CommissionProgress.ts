@@ -8,7 +8,6 @@ export interface CommissionProgress {
   count: number;
   dealtRank: number;
 }
-
 // A commission is dealt from the Adventure Rank commissions open at on, so no dealt rank is lower
 export const commissionProgressSchema = z.object({
   commissionId: z.int().positive(),

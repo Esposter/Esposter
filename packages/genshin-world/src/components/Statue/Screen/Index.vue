@@ -30,7 +30,6 @@ interface Props {
   // The Statues of The Seven unlocked, each adding its share to the pool's maximum
   statueCount: number;
 }
-
 // The Restorative Power as the save's moment left it, refilled to now before the screen shows it or spends it
 const power = defineModel<RestorativePower>("power", { required: true });
 // Auto-recover's switch and threshold, which the screen sets and the Session's stand by a statue reads

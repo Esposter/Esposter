@@ -43,7 +43,6 @@ const layerItems = computed<LayerItem[]>(() =>
 // A slot is named the way Move to names it: "The survey" for the pages, else the titles of the nodes it sits under
 const getSlotPath = (slotPointer: string) => {
   if (slotPointer === "/content") return "The survey";
-
   // A node's pointer is its slot's pointer plus one index, so the owning node sits two segments before the slot's own.
   // Each node on the way down is three segments after the one before it.
   const ownerSegments = parseJsonPointer(slotPointer).slice(0, -2);

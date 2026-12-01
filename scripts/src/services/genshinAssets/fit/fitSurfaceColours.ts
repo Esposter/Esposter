@@ -33,7 +33,6 @@ import { readdir } from "node:fs/promises";
 import { basename, join } from "node:path";
 
 const OBJ_EXTENSION = ".obj";
-
 // Each family's surface as its export's textures paint it, returned as the colour and palette `computeSurfaceTones`
 // Reads off the samples its meshes give, and each part's apart as `computePartSurfaces` reads them. A family's meshes
 // Are its placed meshes, each drawn with its submeshes' diffuse textures under their materials' tints as the witness

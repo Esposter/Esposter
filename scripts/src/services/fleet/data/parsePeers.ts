@@ -5,7 +5,6 @@ import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 const PEER_FIELDS: readonly string[] = ["host", "identityFile", "parityDirectory", "repository", "user"];
-
 // The peers file: a map from each peer's name to its host, user, key, repository and parity directory
 export const parsePeers = (text: string): Record<string, Peer> => {
   const value: unknown = parseMachineJson(text);

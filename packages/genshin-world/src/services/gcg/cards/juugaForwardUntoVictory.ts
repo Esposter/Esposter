@@ -8,7 +8,6 @@ import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 import { takeOne } from "@esposter/shared";
 
 const JUUGA_FORWARD_UNTO_VICTORY_DAMAGE = 2;
-
 // Juuga: Forward Unto Victory, Gorou's Elemental Burst: 2 Geo DMG, a General's War Banner on her side, and General's
 // Glory summoned beside it
 export const juugaForwardUntoVictory: GcgSkillModule = {

@@ -21,7 +21,6 @@ const getCoarseTopic = (topic: Topic, kindNames: Set<string>): Topic | undefined
   if (!topic.includes("=")) return topic;
   return getTableTopic(topic.slice(0, topic.lastIndexOf(":", topic.indexOf("="))));
 };
-
 // An object's own topic, `<kind>/<id>:<table>:<rest>`, where the rest is the table's topic or one of its rows,
 // Collapses to the kind's table topic for that table. An object publishes that topic for each table its own writes
 // Change, so the collapse is sound for the tables the objects of the kind write, and a shared topic, which has no kind
@@ -34,7 +33,6 @@ const getKindTopicOf = (topic: Topic): Topic | undefined => {
   if (tableEnd === -1) return undefined;
   return getKindTableTopic(topic.slice(0, kindEnd), topic.slice(scopeEnd + 1, tableEnd));
 };
-
 // Collapses the topics `getCoarse` gives a coarser form, a group at a time, the largest group first and then the next,
 // Until the count fits. A group's topics merge into their coarser topic, which carries the columns of the topics it
 // Replaces
@@ -76,7 +74,6 @@ const collapseGroups = (
     }),
   );
 };
-
 // The topics a header names, within `budget`. Past the budget, the topics that have a coarser form collapse to it, the
 // Largest group first and then the next, until the count fits. A kind's topic has no coarser form and stays whole, and
 // A list still names what it names if every group has collapsed and the count does not fit. The objects' own tables

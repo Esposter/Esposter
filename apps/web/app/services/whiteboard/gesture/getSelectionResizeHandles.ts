@@ -16,7 +16,6 @@ const ALL_RESIZE_HANDLES: ResizeHandle[] = [
   ResizeHandle.Right,
   ResizeHandle.Left,
 ];
-
 // The handles one selected element takes: none for an arrow or a stroke, which hold no size of their own, and only the
 // Left and right ones for A text box, whose height its text sets. A selection of several takes every handle
 const getTakenResizeHandles = (document: PositionedDocument, selectedIds: string[]): ResizeHandle[] => {
@@ -30,7 +29,6 @@ const getTakenResizeHandles = (document: PositionedDocument, selectedIds: string
 
   return element.type === PositionedElementType.Text ? [ResizeHandle.Left, ResizeHandle.Right] : ALL_RESIZE_HANDLES;
 };
-
 // A handle is left out when the box has no extent along the sides it moves, since a box with no height has no ratio to
 // Scale its height by
 const checkHasHandleExtent = ({ height, width }: Bounds, handle: ResizeHandle): boolean => {
@@ -39,7 +37,6 @@ const checkHasHandleExtent = ({ height, width }: Bounds, handle: ResizeHandle): 
   const isVertical = sides.bottom || sides.top;
   return (!isHorizontal || width > 0) && (!isVertical || height > 0);
 };
-
 // The handles a selection shows around its box, corners first. A handle is shown only when the box has the extent it
 // Moves along
 export const getSelectionResizeHandles = (document: PositionedDocument, selectedIds: string[]): ResizeHandle[] => {

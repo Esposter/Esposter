@@ -17,7 +17,6 @@ const customHtmlPropsSchema = z.object({
   ...customHtmlFormSchema.shape,
   style: nodeStyleSchema.optional(),
 }) satisfies z.ZodType<OwnProps<CustomHtmlNodeProps>>;
-
 // Raw HTML a page author writes, cleaned again at publish whatever was stored
 export const customHtmlNodeType = {
   css: "",

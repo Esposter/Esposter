@@ -36,7 +36,6 @@ export const mapBlockToken = (token: Token, mapBlockTokens: TokensMapper): JSONC
   if (token.type === "hr") return [{ type: "horizontalRule" }];
 
   if (checkIsListToken(token)) return [mapList(token, mapBlockTokens)];
-
   // Raw HTML and a construct the kit has no node for (a table) keep their text, as a paragraph
   const text = getTokenText(token).trim();
   return text === "" ? [] : [createParagraph(createTextNodes(text))];

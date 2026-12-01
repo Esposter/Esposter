@@ -7,7 +7,6 @@ import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 import { takeOne } from "@esposter/shared";
 
 const ROYAL_DESCENT_DAMAGE = 4;
-
 // Royal Descent: Behold, Itto the Evil!, Arataki Itto's Elemental Burst: 4 Geo DMG, and her active character gains
 // Raging Oni King once the damage is dealt
 export const royalDescent: GcgSkillModule = {

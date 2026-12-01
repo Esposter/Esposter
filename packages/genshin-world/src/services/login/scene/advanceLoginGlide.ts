@@ -12,7 +12,6 @@ import { LOGIN_WALKWAY_SUNK_DISTANCE } from "#src/services/login/walkway/constan
 
 // How much farther than its rest the door stands when the walkway's far end reaches it, which is where it rises
 const DOOR_LEAD = LOGIN_WALKWAY_SUNK_DISTANCE - LOGIN_DOOR_REST_DISTANCE;
-
 // The glide a frame on: toward the title's speed while the title waits and the preparing speed once the game prepares,
 // Gathering or losing speed at the glide's acceleration. Once the door is due it keeps its pace, never faster, until
 // The first copy of the walkway's row at least the door's lead away has come within the walkway's far end, where the

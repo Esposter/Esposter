@@ -7,7 +7,6 @@ const BANNER_LABELS = {
   [BannerKind.Standard]: [{ text: "Standard Wish" }],
   [BannerKind.WeaponEvent]: [{ text: "Weapon Event Wish" }],
 };
-
 // The weapon wish open with its pool and its Epitomized Path and one Intertwined Fate held, before any draw: the base
 // Shot with no results. The shot with a draw over it is `variants.results`
 export const props = {

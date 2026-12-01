@@ -80,7 +80,6 @@ export const YANFEI_CHARACTER_ID = 10_000_048;
 const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_CRIT_RATE_BONUS = 0.2;
 const CONSTELLATION_2_HEALTH_SHARE = 0.5;
-
 // Yanfei's behaviour: her strikes each gain a Scarlet Seal on each enemy they strike, and Signed Edict's and Done
 // Deal's hits give her the full seals, three, four from Constellation 6. Her charged attack spends the seals as it
 // Starts, its hit a summon cast at the body, whose multiplier and radius the seals spent pick, with Done Deal's Pyro

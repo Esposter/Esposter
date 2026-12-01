@@ -112,7 +112,6 @@ export const reserveStorageBytes = async (
       .returning({ blobName: storageLedgerInStorage.blobName }),
   ]);
   if (reservedRows.length === reservations.length) return;
-
   // The guard refused, and says nothing of why. Read back the same figures to name the refusal
   const [user] = await db
     .select({ storageBytesUsed: usersInAuth.storageBytesUsed, storageTier: usersInAuth.storageTier })

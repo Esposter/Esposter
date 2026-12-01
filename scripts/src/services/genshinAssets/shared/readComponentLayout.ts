@@ -11,7 +11,6 @@ import { withFinalizerAsync } from "@esposter/shared";
 // Layout first, and Windrise's dumps hold many files, so they share one read rather than parsing them four
 // Times at once. The entry is dropped as the read settles, so no layout outlives the readers holding it
 const componentPendingLayoutMap = new Map<DerivedAssetComponent, Promise<SceneLayout>>();
-
 // A component's layout dumps read as its scene, with every prefab its scripts spawn hung from its anchor
 export const readComponentLayout = (component: DerivedAssetComponent): Promise<SceneLayout> => {
   const pendingLayout = componentPendingLayoutMap.get(component);

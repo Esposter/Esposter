@@ -31,7 +31,6 @@ export class WebpageEditor extends AItemEntity {
     Object.assign(this, init);
   }
 }
-
 // The document's schema, which takes the tree and root alone, with the item's identity and the share preview beside it
 export const webpageEditorSchema = webpageDocumentSchema.and(
   z.object({

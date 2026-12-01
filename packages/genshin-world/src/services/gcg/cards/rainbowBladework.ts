@@ -5,7 +5,6 @@ import { Element } from "#src/models/shared/Element";
 
 const RAINBOW_BLADEWORK_DAMAGE = 1;
 const RAINBOW_BLADEWORK_USAGES = 3;
-
 // Rainbow Bladework, an onstage: after the side's character uses a Normal Attack, it deals 1 Hydro DMG, for three
 // Usages
 export const rainbowBladework: GcgCardModule = {

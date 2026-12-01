@@ -25,7 +25,6 @@ export default defineEventHandler(async (event) => {
     event.res.status = 401;
     return { message: "An API key is required as a bearer token." };
   }
-
   // A key matching no row has no budget of its own, and checking one costs a lookup, so every request spends its
   // Address first: the address is the one key a caller cannot choose
   if (!(await consumeRequestAddressRateLimit(event))) {
@@ -45,7 +44,6 @@ export default defineEventHandler(async (event) => {
     event.res.status = 401;
     return { message: "Invalid API key." };
   }
-
   // The scopes are read off the verified key, never off the request, and a key holding none reaches no tool
   const server = createMcpServer(
     trpcRouter,

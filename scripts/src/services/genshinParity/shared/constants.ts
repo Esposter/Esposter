@@ -166,7 +166,6 @@ export const CHANNELS = [0, 1, 2] as const;
 export const MICROSECONDS_PER_MS = 1000;
 export const LUMINANCE = [0.2126, 0.7152, 0.0722] as const;
 export const NUMBER_SOURCE: string = String.raw`[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?`;
-
 // The frames a range reads, and the frames left to pass before it, so the GPU has finished the frames encoded before a
 // Kind was hidden or shown again and the camera has come to rest after the walk
 export const RANGE_FRAMES = 120;

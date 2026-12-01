@@ -42,7 +42,6 @@ export const readMyScheduledMessageJobs = async (
     cursor,
     limit,
   );
-
   // The rooms the page names are read only for the ones the person is still a member of, so a room they have left gives
   // Its details to nobody
   const roomIds = [...new Set(page.items.map(({ roomId }) => roomId))];
@@ -69,7 +68,6 @@ export const readMyScheduledMessageJobs = async (
     roomObject.readScheduledMessages({ ids: roomIdScheduledIdsMap.get(roomId) ?? [], userId }),
   );
   const messageMap = new Map([...messagesByRoomId.values()].flat().map((message) => [message.id, message]));
-
   // A row the index names whose room no longer holds its message is stale: its send or cancel removed the message and
   // Missed the index. The read repairs it, and a failed repair is logged and left for the next read
   await Promise.all(

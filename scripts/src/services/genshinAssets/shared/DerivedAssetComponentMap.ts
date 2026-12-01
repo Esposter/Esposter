@@ -11,7 +11,6 @@ import {
 // The one definition every capital and sub-area of the open world shares.
 // It derives a part from its place, with no root of its own.
 const DERIVED_WORLD_OPTIONS: DerivedAssetComponentOptions = { isCapitalWorld: true, screen: "WorldScreen" };
-
 // Each component's roots, which `extract` follows every pointer from.
 // The assets no pointer from them reaches are found by the name the game gives them.
 // The asset index turns those names into the blocks holding them.

@@ -1,7 +1,6 @@
 import { ITEM_METADATA_KEY_SET, RECORD_DIFFERENCE_HEADER } from "#shared/services/resource/sheet/commands/constants";
 
 const LINE_BREAK_REGEX = /[\r\n]+/gu;
-
 // A cell's text is a key or a value a user typed, so a pipe would open another cell of the row and a line break would
 // End it, and both are written so the cell holds them
 const toTableCell = (value: unknown) =>

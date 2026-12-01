@@ -26,7 +26,6 @@ const TITLE_LOGO_SPRITES: { latinRegion?: [number, number, number, number]; logo
   { latinRegion: [195, 516, 448, 59], logo: "Japanese", sprite: "Logo_JPN_Pure" },
   { latinRegion: [301, 536, 228, 94], logo: "Korean", sprite: "Logo_KOR_Pure" },
 ];
-
 // Each title logo as one filled path on the sprites' shared canvas at the trace's scale, by its `TitleLogo`: its sprite
 // Exported from the installed game into the component's folder, flattened on black since it is white on transparency,
 // And traced

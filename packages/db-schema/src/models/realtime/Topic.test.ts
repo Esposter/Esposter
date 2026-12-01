@@ -19,6 +19,7 @@ describe("topicSchema", () => {
     expect.hasAssertions();
 
     const tableName = getTableName(usersToRoomsInMessage);
+
     expect(topicSchema.safeParse(`${tableName}:*`).success).toBe(true);
     expect(topicSchema.safeParse(`${tableName}:roomId= `).success).toBe(true);
     expect(topicSchema.safeParse(`${tableName}.isHidden:*`).success).toBe(false);

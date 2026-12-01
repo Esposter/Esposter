@@ -50,7 +50,6 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
           mode,
           to: runGit(["rev-parse", "--verify", `${to}^{commit}`]).trim(),
         };
-
   // `main` pushed by hand past the queue is merged in first, and that push starts the next run
   if (mode === ReviewMode.Steady && !checkIsMainAncestor(REMOTE_QUEUE_REF)) {
     if (isDryRun) {
@@ -64,7 +63,6 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
     writeReviewSummary([`${REMOTE_MAIN_REF} was merged into ${QUEUE_BRANCH}, and that push starts the next run.`]);
     return;
   }
-
   // The bundle-size record is checked on the checkout the workflow built, before that checkout moves to the queue's
   // Tip. A Stale record that landed ends the run, since its push starts the run that reviews it. One that did not land,
   // Or could not Be checked, leaves `main` where it is: `verifiedTip` is set only when the record is current.
@@ -123,7 +121,6 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
   let handledCount = 0;
   // Set once `main` refused a push: the windows then may be stale, so no further advance or issue happens in this run
   let isStopped = false;
-
   // Opens a window's findings as issues, and returns whether every one opened. A window with none has nothing to open.
   const openIssuesFor = (index: number): boolean => {
     const { base, end } = takeOne(windows, index);
@@ -149,7 +146,6 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
   };
 
   const checkIsAdvanceable = (index: number): boolean => takeOne(advanceables, index);
-
   // The one place the run acts on windows, called as each window settles. The pool's callbacks are synchronous, so the
   // Issues and advances run one at a time in window order without a queue of their own. A window's issues open before
   // `main` moves past it, so a finding is never left only in a run's memory. The newly passed windows open together
@@ -184,7 +180,6 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
     );
     isStopped = true;
   };
-
   // A window with no batch has nothing to read, so it settles at once as a pass, which the callback handles
   await reviewWindows(windows, deadline, (index, outcomes) => {
     statuses[index] = getReviewWindowStatus(outcomes);
@@ -198,7 +193,6 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
     }
     advancePassedWindows();
   });
-
   // Every window settles by the pool's end, and a window that somehow did not was not read, so it is unreached
   const settled = statuses.map((status) => status ?? ReviewWindowStatus.Unreached);
   const passedCount = getPassedWindowCount(settled);
@@ -254,7 +248,6 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
   }
   summary.push(...recordNotices, ...batchErrors, ...issueErrors.map((error) => `- ${error}`));
   writeReviewSummary(summary);
-
   // Set after the outputs and files are written, so the run shows red while the passed prefix still advanced and its
   // Issues still open
   if (settled.includes(ReviewWindowStatus.Failed) || issueErrors.length > 0) process.exitCode = 1;

@@ -40,7 +40,6 @@ const BLAZING_DELIGHT_SOURCE = "Blazing Delight";
 const SPARKS_ID = "klee-sparks";
 // The seconds past the charged attack's hit its spark's damage bonus lasts, so the step that lands the hit still has it
 const CHARGED_ATTACK_LINGER_SECONDS = 0.1;
-
 // Sparkling Burst, as the dump's Klee_PermanentSkill_2 row (promote 4) and gcsim v2.47.2 (MIT) klee/asc.go give it:
 // From Ascension 4, a CRIT hit of her charged attack's bomb gives every member of the party 2 energy, once in 0.6
 // Seconds https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/klee/asc.go
@@ -52,7 +51,6 @@ const SPARKLING_BURST_COOLDOWN_ID = "klee-sparkling-burst-cooldown";
 const JUMPY_DUMPTY_BOUNCE_COUNT = 3;
 
 export const KLEE_CHARACTER_ID = 10_000_029;
-
 // Klee's behaviour: each strike's and the charged attack's bomb, Jumpy Dumpty's bounces and mines and Sparks 'n'
 // Splash's sparks land from summons, the sparks' while she stays on the field, with Sparkly Explosion and Blazing
 // Delight's Pyro DMG bonus. From Ascension 4 a CRIT hit of her charged attack gives the party energy. Constellation 2's
@@ -85,7 +83,6 @@ export const createKleeKitBehaviour = ({
   const burstSeconds = readSeconds("burstStart") + readParameter("burstSeconds");
   // Sparkly Explosion lands a frame past Klee's leaving, so the step that casts it lands it
   const sparklyExplosion = readHit("sparklyExplosion");
-
   // Sparks 'n' Splash's sparks land from a summon that follows the body on the field, which her leaving the field ends,
   // As gcsim ends the burst on a swap, and from six constellations a task runs once and gives each member of the
   // Deployed team Blazing Delight's bonus

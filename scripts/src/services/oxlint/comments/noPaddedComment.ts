@@ -5,6 +5,7 @@ import {
   PADDED_AFTER_COMMENT_MESSAGE,
   PADDED_BEFORE_COMMENT_MESSAGE,
   PRAGMA_COMMENT_REGEX,
+  VITEST_MODULE_REGEX,
 } from "#src/services/oxlint/comments/constants";
 import { defineRule } from "@oxlint/plugins";
 
@@ -15,9 +16,13 @@ export const noPaddedComment: Rule = defineRule({
         const { sourceCode } = context;
         const { text } = sourceCode;
         const getLineStart = (index: number) => text.lastIndexOf("\n", index - 1) + 1;
-        const importEnds = new Set(
-          program.body.flatMap((statement) => (statement.type === "ImportDeclaration" ? [statement.range[1]] : [])),
+        const imports = program.body.flatMap((statement) =>
+          statement.type === "ImportDeclaration" ? [statement] : [],
         );
+        // The vitest padding rules require the blank line a comment on a test, a hook or an expect group sits under,
+        // In whatever file imports vitest: a suite, a setup file or a visual run
+        if (imports.some(({ source }) => VITEST_MODULE_REGEX.test(source.value))) return;
+        const importEnds = new Set(imports.map(({ range }) => range[1]));
         // The `//` comments on lines of their own, gathered into runs of consecutive lines, each run one comment
         const runs: ReturnType<typeof sourceCode.getAllComments>[] = [];
         for (const comment of sourceCode.getAllComments()) {

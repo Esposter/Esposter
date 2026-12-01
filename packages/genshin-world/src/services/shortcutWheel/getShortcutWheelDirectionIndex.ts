@@ -8,7 +8,6 @@ export const getShortcutWheelDirectionIndex = (
   directionCount: ShortcutWheelDirectionCount,
 ): number | undefined => {
   if (x === 0 && y === 0) return undefined;
-
   // Screen y grows downward, so the top is negative y, and the angle runs clockwise from it
   const angle = (Math.atan2(x, -y) + 2 * Math.PI) % (2 * Math.PI);
   const sectorAngle = (2 * Math.PI) / directionCount;

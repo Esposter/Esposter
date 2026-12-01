@@ -16,7 +16,6 @@ const WAX_AND_WANE_MAXIMUM_STACKS = 5;
 
 const countWaxAndWaneStacks = (effects: readonly KitEffect[], characterId: number): number =>
   findKitStatus(effects, characterId, WAX_AND_WANE_ID)?.stacks ?? 0;
-
 // Full Circle at its rank: an Elemental Reaction, by any character, gains a stack of Wax and Wane, once every cooldown,
 // Up to five. Each stack raises Elemental Mastery by the rank's first amount and lowers ATK by the second. Each decay
 // Seconds that go by without a reaction lose a stack, and a reaction restarts the count. The stacks count whether or

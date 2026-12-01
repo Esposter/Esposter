@@ -14,7 +14,6 @@ const readKitOverlayRows = () =>
   readdirSync(KIT_OVERLAY_DIRECTORY)
     .filter((name) => name.endsWith(".json"))
     .map((name) => `\`${name.slice(0, -".json".length)}\``);
-
 // A Genshin spec folder holding spec folders of its own is one row for its own documents, spelled `folder/*` as the
 // Engine ledger spells a directory's direct files. Each sub-folder is a row of its own, and a row naming the folder
 // Would cover its subtree too: kits' 244 files are a unit no pass can read beside its 121 character rows.
@@ -25,7 +24,6 @@ const readGenshinEvidenceUnits = (): string[] => {
     return units.some((other) => other.startsWith(`\`${folder}/`)) ? `\`${folder}/*\`` : unit;
   });
 };
-
 // The entity ledgers, whose units are not cells of the area list, each with the listing that derives them, in the unit
 // Cell's backticked form. A file such a ledger keeps holds only the units it has something to say about, a note or a
 // Verdict, and every one of them must be a unit the listing still derives.

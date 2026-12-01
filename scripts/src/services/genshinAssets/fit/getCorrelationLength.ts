@@ -5,7 +5,6 @@ import { getStandardDeviation } from "#src/services/genshinAssets/fit/getStandar
 
 // The farthest lag the correlation length is searched out to, in metres
 const MAX_CORRELATION_LENGTH = 400;
-
 // The distance at which a grid's values stop being correlated, the first lag their autocorrelation about their mean
 // Falls to 1/e
 export const getCorrelationLength = ({ size, step, values }: TerrainResidualGrid): number => {

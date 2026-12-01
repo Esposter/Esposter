@@ -6,7 +6,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 const ENUM_GRAMMAR_REGEX = /^enum\((?<options>[^)]*)\)$/u;
 const UNIT_GRAMMAR_REGEX =
   /^(?<kind>unit|unitWithNegative)\((?<units>[^)]*)\)(?:\{(?<minCount>\d+)(?:,(?<maxCount>\d+))?\})?$/u;
-
 // Reads one attribute's type from MJML's grammar, as the component tables write it, refusing a grammar it does not know
 export const parseMjmlAttributeType = (grammar: string): MjmlAttributeType => {
   switch (grammar) {

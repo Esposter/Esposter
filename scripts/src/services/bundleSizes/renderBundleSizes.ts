@@ -9,7 +9,6 @@ import { KIBIBYTE, MEBIBYTE } from "@esposter/shared";
 const compareBundleSizes = (a: BundleSize, b: BundleSize) =>
   b.bytes - a.bytes ||
   (a.packageName < b.packageName ? -1 : a.packageName > b.packageName ? 1 : a.file < b.file ? -1 : 1);
-
 // The record a commit diffs: one row per built file, the largest first, its exact bytes beside the KiB a reader quotes.
 // The review of `ai/queue` writes the file, and a workspace test holds it to a fresh build. It is committed as the
 // Formatter writes it, so the table's columns are aligned the way the formatter aligns them

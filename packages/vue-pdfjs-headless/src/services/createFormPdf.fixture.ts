@@ -1,7 +1,6 @@
 interface CreateFormPdfParameters {
   needAppearances: boolean;
 }
-
 // A one-page PDF whose text field "name" holds "Old" and has an appearance stream drawing it. The form carries
 // The /NeedAppearances flag only when asked, which is the flag a reader regenerates its appearances from
 export const createFormPdf = ({ needAppearances }: CreateFormPdfParameters): Uint8Array => {

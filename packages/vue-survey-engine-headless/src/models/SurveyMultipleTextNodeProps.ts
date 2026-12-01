@@ -12,7 +12,6 @@ import { z } from "zod";
 export interface SurveyMultipleTextNodeProps extends SurveyQuestionBaseProps {
   items: SurveyMultipleTextItem[];
 }
-
 // Items are unique by their name, since the name is the key each answer is held under
 export const surveyMultipleTextNodePropsSchema: z.ZodObject<
   { items: z.ZodDefault<z.ZodArray<typeof surveyMultipleTextItemSchema>> } & typeof surveyQuestionBasePropsShape

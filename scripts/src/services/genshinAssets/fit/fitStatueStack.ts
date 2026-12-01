@@ -10,7 +10,6 @@ import { Matrix4, Quaternion, Vector3 } from "three";
 // How near to the axis a principal axis may point and still be read as across it
 const CROSSING_COSINE = 0.9;
 const FULL_TURN = Math.PI * 2;
-
 // Points read as one of a statue kit's stacks: along the axis given, or else along their own greatest spread, cut into
 // Sections of about `sectionHeight`, each section's ring centred on its points' centroid and its radius at each of
 // `angleCount` angles the farthest of its points in that sector, the first angle along the points' next greatest spread

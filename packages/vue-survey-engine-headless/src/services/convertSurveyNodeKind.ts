@@ -10,7 +10,6 @@ import { checkIsDeepEqual } from "@esposter/shared";
 // Visibility condition. The choices join them only when both kinds hold choices. Every other prop takes the new kind's
 // Default
 const KEPT_PROP_NAMES = new Set(["description", "id", "isRequired", "name", "title", "visibleIf"]);
-
 // The node converted to the kind, or undefined when the survey schema does not take the result as a node of that kind
 export const convertSurveyNodeKind = (node: SurveyNode, type: SurveyNodeType): SurveyNodeKindChange | undefined => {
   const defaults = surveyNodeTypeDefinitionMap[type].createDefaultProps();

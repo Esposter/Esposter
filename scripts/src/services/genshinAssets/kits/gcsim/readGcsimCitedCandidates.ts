@@ -33,7 +33,6 @@ const NamedFieldCitationMap: Partial<Record<string, { field: string; toValue: (i
     toValue: (identifier) => (identifier === "true" ? Attribute.Defense : undefined),
   },
 };
-
 // The candidates of the overlay's cited values: each cited line of a gcsim character's folder gives a Gcsim candidate
 // With that file and line, its value a number the line evaluates to that equals the cited value, or its first value
 // Where none does, an area, or a named field's mapped value, so a citation the line does not give reads as a difference

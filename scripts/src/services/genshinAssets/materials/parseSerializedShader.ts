@@ -19,7 +19,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 const PLATFORM_D3D11 = 4;
 const PLATFORM_PS5 = 23;
 const PS5_GPU_PROGRAM_TYPE_MIN = 26;
-
 // Reads a shader's raw export: its subshaders as the passes name their keywords and stage programs, then the blob that
 // Holds each program's container, which the programs' blob indices select within their platform's chunk
 export const parseSerializedShader = (data: Buffer): SerializedShader => {

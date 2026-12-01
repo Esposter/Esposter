@@ -14,7 +14,6 @@ const embeddedTilesetAttributeKindMap = {
   tileheight: AttributeKind.RequiredNumber,
   tilewidth: AttributeKind.RequiredNumber,
 } as const;
-
 // A tileset written in the document, which is the embedded tileset a tileset file is read as too
 export const createEmbeddedTileset = (attributes: TMXAttributes): TMXEmbeddedTilesetParsed => ({
   ...readTmxAttributes(attributes, embeddedTilesetAttributeKindMap),

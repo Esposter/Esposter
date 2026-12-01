@@ -2,7 +2,6 @@ import { KIT_LENGTH_KEY } from "#src/services/genshinAssets/kits/constants";
 
 const LENGTH_SUFFIX = `.${KIT_LENGTH_KEY}`;
 const INDEX_REGEX = /^\d+$/u;
-
 // A kit's record built back from its values by path. An array holds the elements its length gives, so a value past it,
 // Or in an array no length is given for, is left out; an element no value fills is left a hole, which the record's
 // Schema refuses

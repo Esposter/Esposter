@@ -4,7 +4,6 @@ const { arcGrowTime, arcHoldTime, arcStagger } = GlobeConfiguration;
 const period = 2 * arcGrowTime + arcHoldTime;
 const pulseTime = arcHoldTime + arcGrowTime;
 const smoothstep = (x: number) => x * x * (3 - 2 * x);
-
 // One arc's cycle as fractions of its tube: it grows out of its start, holds, then is drawn away from its start. A
 // Ring pulses at its end from the moment it lands, and each order of arcs waits one stagger longer than the one before
 export const getArcState = (elapsed: number, order: number) => {

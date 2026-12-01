@@ -2,7 +2,6 @@ import type { LockTreeNode } from "#src/models/outdatedDependencies/shared/LockT
 
 const IMPORTER_DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "optionalDependencies"];
 const LINK_PREFIX = "link:";
-
 // The version each direct dependency of an importer resolves to, without the peer suffix in parentheses. A link runs to
 // A workspace package, and a version there is no registry version to hold anything to
 export const getImporterVersions = (tree: LockTreeNode, importerPath: string): Map<string, string> => {

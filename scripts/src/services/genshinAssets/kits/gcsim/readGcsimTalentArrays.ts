@@ -3,7 +3,6 @@ import type { GcsimTalentArray } from "#src/models/genshinAssets/kits/gcsim/Gcsi
 const DECLARATION_REGEX = /^\s*(?<name>\w+) = (?:\[\])+float64\{/u;
 const NUMBER_REGEX = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/iu;
 const TOKEN_REGEX = /[{}]|[^\s,{}]+/gu;
-
 // The multiplier arrays of a talent file by their variable name, each read from its declaration to the brace
 // That closes it: a row per innermost brace group that holds numbers, the comments beside them stripped, since
 // They name braces too

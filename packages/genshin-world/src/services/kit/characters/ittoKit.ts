@@ -32,7 +32,6 @@ import { takeOne } from "@esposter/shared";
 // Holds Superlative Superstrength
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/charge.go
 const ARATAKI_KESAGIRI_STAMINA = 0;
-
 // Superlative Superstrength's cap of 5 stacks, held until a slash spends them, and the stacks a normal attack gives as
 // It lands, as gcsim v2.47.2 (MIT) itto/itto.go and attack.go assume it hits: 1 for the second strike and 2 for the
 // Fourth, and under the burst 1 more for the first and the third
@@ -41,7 +40,6 @@ const SUPERSTRENGTH_RESOURCE_ID = "itto-superlative-superstrength";
 const SUPERSTRENGTH_MAX_STACKS = 5;
 const NORMAL_ATTACK_SUPERSTRENGTH_STACKS = [0, 1, 0, 2];
 const RAGING_ONI_KING_SUPERSTRENGTH_STACKS = [1, 0, 1, 0];
-
 // Ushi gives a stack of Superlative Superstrength the first time its hit strikes, one as it takes an enemy's strike, at
 // Most once every 2 seconds, and another as it leaves, its seconds run out or its health spent, as gcsim v2.47.2 (MIT)
 // "itto/skill.go" and ushi.go give it. Ushi flees as it leaves and deals no damage, so the taunt carries no explosion
@@ -49,7 +47,6 @@ const RAGING_ONI_KING_SUPERSTRENGTH_STACKS = [1, 0, 1, 0];
 const USHI_STRUCK_STATUS_ID = "itto-ushi-struck";
 const USHI_DAMAGED_COOLDOWN_STATUS_ID = "itto-ushi-damaged-cooldown";
 const USHI_DAMAGED_COOLDOWN_SECONDS = 2;
-
 // Bloodline of the Crimson Oni, as gcsim v2.47.2 (MIT) itto/asc.go gives it: from Ascension 4, each Arataki Kesagiri
 // Hit adds 35% of Itto's DEF to its DMG
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/asc.go
@@ -62,7 +59,6 @@ const CONSTELLATION_1 = 1;
 // Each 60, 90 and 120 frames after those, as its cons.go lines 20 to 22 queue them
 const CONSTELLATION_1_CAST_FRAMES = 75;
 const CONSTELLATION_1_TIMER_FRAMES = [60, 90, 120];
-
 // Constellation 2's energy and cooldown cut, as gcsim v2.47.2 (MIT) itto/cons.go c2 gives them: each Geo member of the
 // Team gives Itto 6 Energy and cuts Royal Descent's cooldown by 1.5 seconds, at most three of them, 9 frames after the
 // Cast https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/itto/cons.go
@@ -71,21 +67,18 @@ const CONSTELLATION_2_COOLDOWN_CUT_SECONDS = 1.5;
 const CONSTELLATION_2_DELAY_FRAMES = 9;
 const CONSTELLATION_2_ENERGY = 6;
 const CONSTELLATION_2_MAXIMUM_GEO_MEMBERS = 3;
-
 // Constellation 4's buff, as gcsim v2.47.2 (MIT) itto/cons.go c4 gives it: when Royal Descent's Raging Oni King state
 // Ends, the team gains 20% ATK and 20% DEF for 10 seconds
 const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_PERCENT = 0.2;
 const CONSTELLATION_4_SECONDS = 10;
 const CONSTELLATION_4_SOURCE = "itto-constellation-4";
-
 // Constellation 6's first part, as gcsim v2.47.2 (MIT) itto/cons.go c6 gives it: his Charged Attacks deal 70% more CRIT
 // DMG
 const CONSTELLATION_6 = 6;
 const CONSTELLATION_6_CRITICAL_DAMAGE = 0.7;
 
 export const ITTO_CHARACTER_ID = 10_000_057;
-
 // Itto's behaviour: his normal attacks and Ushi give him Superlative Superstrength, whose stacks turn his charged
 // Attack into the Arataki Kesagiri. Masatsu Zetsugi throws Ushi, a taunt holding a share of his Max HP, and Royal
 // Descent adds his ATK per DEF with a Geo conversion carrying its Normal ATK SPD, both ending as he leaves the field.
@@ -235,7 +228,6 @@ export const createIttoKitBehaviour = ({
         );
         return;
       }
-
       // The Raging Oni King state ends with its infusion, by its seconds or Itto's leaving the field, which gives the
       // Team Constellation 4's buff
       if (

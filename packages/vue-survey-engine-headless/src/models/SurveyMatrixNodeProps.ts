@@ -15,7 +15,6 @@ export interface SurveyMatrixNodeProps extends SurveyQuestionBaseProps {
   isAllRowRequired: boolean;
   rows: SurveyChoice[];
 }
-
 // A row and a column are each told apart by their value, since an answer holds the value and a repeated one would be
 // Two answers for one
 export const surveyMatrixNodePropsSchema: z.ZodObject<

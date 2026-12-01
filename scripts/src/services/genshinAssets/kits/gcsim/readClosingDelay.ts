@@ -6,7 +6,6 @@ import { parseGoExpression } from "#src/services/genshinAssets/kits/gcsim/parseG
 import { tokenizeGo } from "#src/services/genshinAssets/kits/gcsim/tokenizeGo";
 
 const QUEUE_CLOSE_REGEX = /^\}\s*,\s*(?<delay>.+?)\s*\)\s*$/u;
-
 // The delay a `Tasks.Add(func() {`, `QueueCharTask(func() {` or `QueueEnemyTask(func() {` block gives the lines inside
 // It, from its closing `}, delay)` line at the block's own indent, the first such line below the cited one. Undefined
 // Where that closing gives no number

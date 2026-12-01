@@ -13,7 +13,6 @@ import { takeOne } from "@esposter/shared";
 const MOURNFUL_TRIBUTE_ID = "mournfulTribute";
 const REQUIEM_OF_RUIN_ID = "requiemOfRuin";
 const REQUIEM_OF_RUIN_ENERGY_COOLDOWN_ID = "requiemOfRuinEnergyCooldown";
-
 // Mournful Tribute (Bloodsoaked Ruins) at its rank: for the rank's seconds after its wielder's Elemental Burst, the
 // Lunar-Charged DMG the wielder deals rises by the rank's amount, its direct and reaction hits alike. A Lunar-Charged
 // The wielder triggers while on the field gives it Requiem of Ruin, the rank's CRIT DMG for the rank's seconds, and the

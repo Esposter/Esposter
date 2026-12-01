@@ -176,7 +176,6 @@ const surveyTextNodeSchemaValue = z.object({
   props: z.strictObject({ ...surveyTextNodeType.propsSchema.shape, id: surveyIdSchema }),
   type: z.literal(SurveyNodeType.Text),
 }) satisfies z.ZodType<SurveyTextNode>;
-
 // The nodes a dynamic panel's template accepts: every kind but the two panel kinds
 // One tuple feeds the template, placeable and survey unions, so a node added here reaches all three
 const surveyTemplateNodeOptions = [
@@ -211,17 +210,14 @@ const surveyPlaceableNodeOptions = [
   surveyPanelDynamicNodeSchemaValue,
   surveyPanelNodeSchemaValue,
 ] satisfies readonly [z.core.$ZodTypeDiscriminable, ...z.core.$ZodTypeDiscriminable[]];
-
 // The nodes a page or a panel accepts: every question and a panel
 export const surveyPlaceableNodeSchema: z.ZodType<SurveyPlaceableNode> = z.discriminatedUnion(
   "type",
   surveyPlaceableNodeOptions,
   createAcceptedTypesError(SURVEY_PLACEABLE_NODE_TYPES),
 ) satisfies z.ZodType<SurveyPlaceableNode>;
-
 // A page, the only node the root accepts
 export const surveyPageNodeSchema: z.ZodType<SurveyPageNode> = surveyPageNodeSchemaValue;
-
 // Any node a survey holds, checked by its type tag and then by its own schema
 export const surveyNodeSchema: z.ZodType<SurveyNode> = z.discriminatedUnion(
   "type",

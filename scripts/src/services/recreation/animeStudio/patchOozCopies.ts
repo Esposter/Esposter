@@ -30,7 +30,6 @@ static inline void oozCopy64Add(void *destination, const void *literals, const v
 
 #define COPY_64(d, s) oozCopy64((d), (s))\n`;
 const OOZ_COPY_64_ADD = "#define COPY_64_ADD(d, s, t) oozCopy64Add((d), (s), (t))\n";
-
 // The one edit to Ooz's own source, replacing its match copy macros with the overlap-safe copies above.
 // The pinned commit's macro text is matched exactly, so a bumped commit that moved them fails here.
 export const patchOozCopies = (oozDirectory: string): void => {

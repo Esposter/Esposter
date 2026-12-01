@@ -11,7 +11,6 @@ declare global {
     computeLabelSimilarity: (input: unknown) => Promise<EncodedLabelSimilarityResult>;
   }
 }
-
 // Each label's similarity between two grey images, reduced on the parity page's GPU (`computeLabelSimilarity` there),
 // Which the page serves beside its surface statistics. It agrees with `scoreLabelSimilarity`, the CPU reference
 export const computeLabelSimilarity = async (

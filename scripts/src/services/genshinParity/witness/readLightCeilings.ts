@@ -23,7 +23,6 @@ const FACING_EDGES = [-0.6, -0.3, 0, 0.3, 0.6];
 const UPWARD_EDGES = [-0.3, 0.3];
 // How far the smooth field reaches either side of a pixel, in the structure's pixels
 const FIELD_RADIUS = 4;
-
 // What any light could still recover of a reference's frame: the exports' frame corrected, channel by channel in linear
 // Colour, to the reference's own mean over every part pixel of a bin, and scored again. A light, a haze or a grade
 // That depends only on what a bin holds can recover no more than its row, so a row that recovers little says the light

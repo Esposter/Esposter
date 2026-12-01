@@ -8,7 +8,6 @@ const getLanguageProps = async (language: GameLanguage): Promise<{ language: Gam
   language,
   logoPath: await readTitleLogoPath(GAME_DATA_LOCAL_BASE_URL, GameLanguageTitleLogoMap[language]),
 });
-
 // The English logo, and each of the four the game draws for a client language of its own, Simplified Chinese's with
 // Mainland China's licence under it
 export const props = { gameText: ENGLISH_GAME_TEXT, ...(await getLanguageProps(GameLanguage.English)) };

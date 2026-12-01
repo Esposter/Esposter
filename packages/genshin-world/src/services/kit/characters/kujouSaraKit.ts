@@ -54,7 +54,6 @@ const C1_COOLDOWN_SECONDS = 3;
 const C1_SKILL_COOLDOWN_CUT_SECONDS = 1;
 
 export const KUJOU_SARA_CHARACTER_ID = 10_000_056;
-
 // Kujou Sara's behaviour: Tengu Stormcall's Cover, under which a fully charged shot from Ascension 1 drops the
 // Crowfeather the Ambush strikes, and from Constellation 2 a weaker crowfeather where she stands. Subjugation: Koukou
 // Sendou's Stormclusters, four bouts or six from Constellation 4. Her fully charged shot, Titanbreaker, the Ambushes
@@ -81,7 +80,6 @@ const restoreDecorumEnergy = (
     if (member) gainPartyMemberEnergy(party, member, energy);
   }
 };
-
 // Constellation 1's cut to Sara's skill cooldown from a Tengu Juurai hit on an enemy, under the cooldown it starts
 const cutSkillCooldown = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
   if (combatant.constellationCount < C1_CONSTELLATION) return;

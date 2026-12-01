@@ -19,7 +19,6 @@ export const reserveWorkingAssets = async (
   assetHashes: Set<string>,
 ): Promise<void> => {
   if (assetHashes.size === 0) return;
-
   // Under the lease, so a release that is deciding on these assets sees the rows this reserve writes, or this reserve
   // Waits for it to finish
   await withResourceObjectLock(db, resourceId, async () => {
@@ -32,7 +31,6 @@ export const reserveWorkingAssets = async (
     const addedHashes = new Set([...assetHashes].filter((assetHash) => !referencedHashes.has(assetHash)));
     await touchSnapshotAssets(resourceId, addedHashes);
     if (addedHashes.size === 0) return;
-
     // A concurrent reserve of the same asset may have written the row since the read, which is the same reference. One
     // Statement over a JSON array, since a bind limit of 100 parameters per statement would cap a document at a few
     // Dozen assets.

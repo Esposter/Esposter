@@ -50,7 +50,6 @@ export const useConfirmationMenuStore = defineStore("dungeons/monsterParty/confi
 
     return true;
   };
-
   // The one place the confirmation hands the info panel back to its default text, whichever way it is left
   const resetInfoDialogMessage = () => {
     monsterPartyInfoPanelStore.infoDialogMessage.text = DEFAULT_INFO_DIALOG_MESSAGE;

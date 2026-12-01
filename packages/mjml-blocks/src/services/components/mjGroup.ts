@@ -21,7 +21,6 @@ export const groupPropsSchema: z.ZodObject<
   { [K in keyof typeof groupAttributes]: MjmlAttributeSchema },
   z.core.$strict
 > = z.strictObject({ ...createMjmlAttributeShape(groupAttributes) }) satisfies z.ZodType<OwnProps<MjmlGroupProps>>;
-
 // The group component: the attributes it takes, the props its schema reads and what it renders
 const mjmlGroupTypeFields = {
   allowedAttributes: groupAttributes,

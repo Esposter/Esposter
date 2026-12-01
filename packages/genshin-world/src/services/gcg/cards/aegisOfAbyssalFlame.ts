@@ -7,7 +7,6 @@ import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 
 const AEGIS_SHIELD_POINTS = 2;
 const AEGIS_PIERCING_DAMAGE = 1;
-
 // Aegis of Abyssal Flame, a state its character gains: 2 shield points, and once they are depleted, 1 piercing DMG to
 // Every opposing character (the wiki's Aegis of Abyssal Flame). The state is then spent
 export const aegisOfAbyssalFlame: GcgCardModule = {
@@ -17,7 +16,6 @@ export const aegisOfAbyssalFlame: GcgCardModule = {
     return AEGIS_PIERCING_DAMAGE;
   },
 };
-
 // Gives a character the Aegis of Abyssal Flame: its shield points, up to the shield limit, and the state
 export const attachGcgAegisOfAbyssalFlame = (character: GcgCharacterState): void => {
   addGcgShield(character, AEGIS_SHIELD_POINTS);

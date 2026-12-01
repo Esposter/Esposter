@@ -12,7 +12,6 @@ const PEAK_SEPARATION_WIDTHS = 1.5;
 const BACKFIT_SWEEPS = 3;
 // A residual smaller than this, in metres, places no hill
 const MIN_RESIDUAL = 0.05;
-
 // A ground as our own generator draws it, Gaussian hills over a base height, fitted to a heightfield by matching
 // Pursuit: the base at the heightfield's mean weighted toward the centre, then for each width, widest first, the
 // Residual weighted toward the centre is smoothed at that width, a hill is

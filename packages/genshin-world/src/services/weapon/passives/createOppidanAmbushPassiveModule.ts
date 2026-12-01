@@ -30,7 +30,6 @@ const checkIsOppidanStatus = (effect: KitEffect, characterId: number): boolean =
   effect.kind === "status" &&
   effect.characterId === characterId &&
   (effect.id === OPPIDAN_AMBUSH_HOLD_ID || effect.id === OPPIDAN_AMBUSH_DECAY_ID);
-
 // The buff's amount is set as the rise or the fall moves it.
 // A buff of the same attribute and source restarts in place
 const setOppidanBuff = (kitEffectState: KitEffectState, characterId: number, amount: number): void => {
@@ -41,7 +40,6 @@ const setOppidanBuff = (kitEffectState: KitEffectState, characterId: number, amo
     source: OPPIDAN_AMBUSH_SOURCE,
   });
 };
-
 // Oppidan Ambush at its rank: off the field, its wielder's DMG rises by the rank's rate a second.
 // The rise is capped at ten seconds' worth.
 // On the field, the DMG holds for the rank's seconds and then falls at twice the rate a second until none.

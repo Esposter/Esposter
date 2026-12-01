@@ -11,7 +11,6 @@ import { takeOne } from "@esposter/shared";
 
 const BLUNT_CONCLUSION_STATUS_ID = "bluntConclusion";
 const BLUNT_CONCLUSION_COOLDOWN_ID = "bluntConclusionCooldown";
-
 // Blunt Conclusion at its rank: after its wielder uses an elemental skill, each normal or charged attack hit it deals
 // Adds an extra hit at the rank's multiplier of ATK on a small area, for the rank's seconds, once per the rank's
 // Cooldown

@@ -2,7 +2,6 @@ import { getImportedPackageName } from "#src/services/dependencies/score/getImpo
 
 // One `git grep -o -n` line is `<path>:<line>:<match>`, the match being `from "<specifier>"` or `import("<specifier>"`
 const IMPORT_LINE_REGEX = /^(?<path>[^:\n]+):\d+:.*"(?<specifier>[^"\n]+)"/gmu;
-
 // Every package's importing files, each counted once however many of its imports the file holds
 export const parseImportLines = (output: string): Map<string, Set<string>> => {
   const packageNamePathsMap = new Map<string, Set<string>>();

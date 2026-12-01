@@ -11,7 +11,6 @@ const TAB_ROWS = [
   { centre: 575.2, tab: "Talents", wordEnd: 455 },
   { centre: 668, tab: "Profile", wordEnd: 489 },
 ];
-
 // The pieces every tab's frame draws in the same place: the band across the top with the element's emblem below its
 // Edge, the W and S keys, the arrows to the characters either side, and the foot's buttons left and right, the UID's
 // Line under the right
@@ -24,7 +23,6 @@ const FRAME_PLATE: ImageRegion[] = [
   { height: 118, width: 437, x: 143, y: 1285 },
   { height: 171, width: 590, x: 2680, y: 1269 },
 ];
-
 // Each tab's own pieces: its panel down the right, and the Artifacts tab's four slots either side of the character
 const TAB_PLATE: Record<string, ImageRegion[]> = {
   Artifacts: [
@@ -39,7 +37,6 @@ const TAB_PLATE: Record<string, ImageRegion[]> = {
   Talents: [{ height: 875, width: 600, x: 2600, y: 140 }],
   Weapons: [{ height: 1230, width: 660, x: 2620, y: 160 }],
 };
-
 // The interface's pieces a character screen reference's clean plate fills, in its recording's own pixels, with the tab
 // Named open: the frame's own, each closed tab's diamond and word, the open one's diamond, word and the light streaked
 // Behind it, and the open tab's own pieces

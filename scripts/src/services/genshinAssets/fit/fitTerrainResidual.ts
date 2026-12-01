@@ -10,7 +10,6 @@ import { sampleUnitNoise } from "#src/services/genshinAssets/fit/sampleUnitNoise
 
 // The noise's scales tried, in metres, the residual's correlation length picking the nearest
 const SCALE_CANDIDATES = [8, 16, 32, 64, 128, 256];
-
 // The fine ground a residual leaves as simplex noise, each sample weighed by how much of the noise is drawn there: the
 // Scale whose weighted noise's correlation length is nearest the weighted residual's, and the amplitude that makes the
 // Weighted noise's standard deviation over the same samples the weighted residual's, so the noise matches the ground it

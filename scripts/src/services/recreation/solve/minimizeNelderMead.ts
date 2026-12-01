@@ -8,7 +8,6 @@ const REFLECTION = 1;
 const EXPANSION = 2;
 const CONTRACTION = 0.5;
 const SHRINK = 0.5;
-
 // The point of lowest cost the simplex reaches from a start, one step along each axis setting its first size, over a
 // Cost that is costly to evaluate (a render and its score) and has no gradient. Each evaluation is awaited in turn
 export const minimizeNelderMead = async (

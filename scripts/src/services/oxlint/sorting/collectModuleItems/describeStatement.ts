@@ -22,7 +22,6 @@ const PARTITION_STATEMENT_TYPES = new Set([
   "WhileStatement",
   "WithStatement",
 ]);
-
 // A statement's description: its declaration, the statements it holds, and whether it ends a partition.
 // A statement sort-modules does not read describes as undefined, and leaves the partition as it is.
 export const describeStatement = (statement: ESTree.Program["body"][number]): StatementDescription | undefined => {

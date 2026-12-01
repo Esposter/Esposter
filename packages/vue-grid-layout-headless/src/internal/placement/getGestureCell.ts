@@ -14,7 +14,6 @@ const ResizeEdgeSidesMap = {
   [ResizeEdge.SouthWest]: { isEast: false, isNorth: false, isSouth: true, isWest: true },
   [ResizeEdge.West]: { isEast: false, isNorth: false, isSouth: false, isWest: true },
 } as const satisfies Record<ResizeEdge, { isEast: boolean; isNorth: boolean; isSouth: boolean; isWest: boolean }>;
-
 // The cell a pointer's travel from where it pressed puts an item on. A move shifts its origin by whole cells and keeps
 // It within the columns. A resize moves the edges it pulls and keeps the opposite ones in place, and never shrinks
 // Below the least span

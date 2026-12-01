@@ -7,7 +7,6 @@ export interface FlatInteractiveMapLabel {
   id: number;
   name: string;
 }
-
 // Every label of the tree, flattened, each carrying the id of the category at the top of its branch
 export const flattenLabelTree = (
   labels: readonly InteractiveMapLabel[],

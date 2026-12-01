@@ -11,7 +11,6 @@ export interface MaterialDetail {
   amplitudes: UniformNode<"float">[];
   node: Node<"float">;
 }
-
 // A material's detail with each octave's amplitude and the texel size held as uniforms of the material's own
 export const createMaterialDetail = (detail: SurfaceDetail): MaterialDetail => {
   const amplitudes = computeSurfaceOctaves(detail).map(({ amplitude }) => uniform(amplitude));

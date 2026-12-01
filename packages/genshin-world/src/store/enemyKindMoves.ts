@@ -10,7 +10,6 @@ import { shallowRef } from "vue";
 // How many times a kind's moves are asked for before a failure is final, so a persistent failure is never re-asked
 // Forever
 const ENEMY_KIND_MOVES_ATTEMPTS = 3;
-
 // The moves of each boss kind, held once its module has loaded. The camps that spawn a kind ask for its moves, and a
 // Camp waits for them, so a boss is never on the field without its moves. Each kind loads once, and a failed load is
 // Logged and counted: the count is a change the camps waiting on the kind re-run on, so the kind is asked for again

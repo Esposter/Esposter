@@ -17,25 +17,21 @@ const createCallParticipantColumns = () => ({
   userId: text().notNull(),
   ...createVersionSchema(),
 });
-
 // Each connection that has joined. Its id is the participant id the call names it by to every member, minted by each
 // Join, so it names the participant in this call alone. The session is the auth session that joined, kept here for the
 // Server's guards and kicks and never written into anything a member reads. A leave sets deletedAt rather than deleting
 // The row, so a read that answered before the leave cannot bring the connection back; the object purges it once its
 // Retention has passed
 export const participants = sqliteTable("participants", createCallParticipantColumns());
-
 // Each connection waiting for a doorkeeper to let it in, named and held the way a participant is. A let-in or a
 // Dismissal sets deletedAt rather than deleting the row, so the doorkeeper's lobby applies the removal by version, as
 // It does a leave
 export const knockers = sqliteTable("knockers", createCallParticipantColumns());
-
 // The knockers a doorkeeper has let past, each consumed by the join it allows
 export const admittedSessions = sqliteTable("admittedSessions", {
   sessionId: text().primaryKey(),
   ...createVersionSchema(),
 });
-
 // A joined connection's RealtimeKit side, keyed by the participant id RealtimeKit is given as its custom id: the
 // Participant it was added as and what it may publish.
 // Whether a revoke is replacing it is what the webhook reads, so the kick is not taken for the connection leaving
@@ -49,7 +45,6 @@ export const realtimeKitParticipants = sqliteTable("realtimeKitParticipants", {
   realtimeKitParticipantId: text().notNull(),
   ...createVersionSchema(),
 });
-
 // The one row the call keeps about itself: its RealtimeKit meeting, made by its first join.
 // Its start is when that join started the call, which the last leaver reads to report its duration.
 // The start is null while nobody is in the call

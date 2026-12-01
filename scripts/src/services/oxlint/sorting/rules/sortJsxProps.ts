@@ -9,11 +9,9 @@ const computeJsxPropName = (context: Context, attribute: ESTree.JSXAttribute): s
   attribute.name.type === "JSXNamespacedName"
     ? `${attribute.name.namespace.name}:${attribute.name.name.name}`
     : context.sourceCode.getText(attribute.name);
-
 // The expression an attribute's value evaluates, when it is written in braces
 const computeJsxEvaluated = (attribute: ESTree.JSXAttribute): ESTree.Node | undefined =>
   attribute.value?.type === "JSXExpressionContainer" ? attribute.value.expression : undefined;
-
 // A JSX element's props by their name, a namespaced prop by `namespace:name`. A spread prop ends a run of props
 const sortJsxProps: Rule = defineRule({
   create(context) {

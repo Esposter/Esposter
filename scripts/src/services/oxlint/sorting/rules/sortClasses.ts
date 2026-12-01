@@ -21,7 +21,6 @@ const KNOWN_ELEMENT_TYPES = new Set([
   "TSAbstractPropertyDefinition",
   "TSIndexSignature",
 ]);
-
 // A member's name as it sorts and is depended on: a private member keeps its hash, and any other key with no name is
 // Its source
 const computeMemberName = (
@@ -59,7 +58,6 @@ const computeKeyedSelectors = (
       return checkIsFunctionProperty(element) ? ["function-property", "property"] : ["property"];
   }
 };
-
 // Only the modifiers the default groups name, a private member being one whether it has a hash or the keyword
 const computeModifiers = (
   isStatic: boolean,
@@ -141,7 +139,6 @@ const buildMember = (sourceCode: SourceCode, element: ESTree.ClassElement): Sort
     selectors: computeKeyedSelectors(element),
   });
 };
-
 // Sorts a class's members as perfectionist's sort-classes does with its defaults: by group, then by name, and each
 // Member after the members it reads. A method neither reads nor is read, and a member whose computed key or field
 // Initialiser runs code keeps its place, since those run in the order the source gives them

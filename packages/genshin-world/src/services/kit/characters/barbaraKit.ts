@@ -52,7 +52,6 @@ const ATTENTIVENESS_ENERGY = 1;
 const ATTENTIVENESS_MAX_ENERGY = 5;
 
 export const BARBARA_CHARACTER_ID = 10_000_014;
-
 // Barbara's behaviour: her strikes and her charged attack heal the party, certain while her Melody Loop stands and
 // Never otherwise, with no shield needed. Let the Show Begin♪ casts its droplets as a summon and the Melody Loop as a
 // Field, both where she stands and priced by her as she stood then, and Shining Miracle♪, which deals no damage, heals

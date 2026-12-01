@@ -14,7 +14,6 @@ const externalTilesetAttributeKindMap = {
   firstgid: AttributeKind.RequiredNumber,
   source: AttributeKind.RequiredString,
 } as const;
-
 // The children a map element does not model are skipped, and any other child is refused by name
 export const openTmxMapChild = (
   parent: Extract<TMXFrame, { tag: typeof TMXTagName.Map }>,

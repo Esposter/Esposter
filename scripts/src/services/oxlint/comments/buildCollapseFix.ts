@@ -31,7 +31,6 @@ export const buildCollapseFix = (fixer: Fixer, sourceText: string, repeated: Nex
     .toSorted((firstEdit, secondEdit) => firstEdit.range[0] - secondEdit.range[0])
     .map(({ range, text }) => fixer.replaceTextRange(range, text));
 };
-
 // The whole line a directive stands alone on, so removing it leaves no blank line behind. A trailing one goes alone.
 const getLineRange = (sourceText: string, comment: Comment): Range => {
   const [start, end] = comment.range;
@@ -45,7 +44,6 @@ const buildDirectiveText = ({ comment, head, tail }: NextLineDirective, rules: s
   const isBlock = comment.type === "Block";
   return `${isBlock ? "/*" : "//"}${head} ${rules.join(", ")}${tail}${isBlock ? "*/" : ""}`;
 };
-
 // The file-level directive a repeated rule collapses to, with each distinct reason its directives gave in source order.
 // A reason that only points at the one above it is dropped, since the directive above is in the file-level reason.
 const buildFileDirective = ({ directives, prefix, rule }: NextLineRule): string => {

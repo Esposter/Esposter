@@ -8,7 +8,6 @@ import { getCacheRemainingMs } from "./getCacheRemainingMs";
 const TOKEN_FORMATTER = new Intl.NumberFormat("en", { maximumFractionDigits: 1, notation: "compact" });
 const USD_CURRENCY_FORMATTER = new Intl.NumberFormat("en", { currency: "USD", style: "currency" });
 const RateLimitLabelMap: Record<string, string> = { five_hour: "5h", seven_day: "7d" };
-
 // The row's figures in the order they are read: the cache only once a request has started its clock, and each other
 // Figure only once the engine has a reading, since a zero it never measured would read as a fact
 export const getResinFigures = (

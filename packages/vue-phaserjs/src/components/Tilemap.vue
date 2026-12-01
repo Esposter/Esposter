@@ -17,7 +17,6 @@ const { configuration, onComplete } = defineProps<Props>();
 const sceneKey = useInjectSceneKey();
 const tilemap = shallowRef<Tilemaps.Tilemap>();
 const lifecycleHook = getInitializeGameObjectLifecycleHook(sceneKey);
-
 // Every build goes through here, so the tilemap it replaces is destroyed rather than left in the scene
 const createTilemap = (scene: SceneWithPlugins) => {
   tilemap.value?.destroy();

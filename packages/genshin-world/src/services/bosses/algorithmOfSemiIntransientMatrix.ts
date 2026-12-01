@@ -45,7 +45,6 @@ export const ALGORITHM_OF_SEMI_INTRANSIENT_MATRIX_MOVES: BossMove[] = [
     windupSeconds: ENEMY_WINDUP_SECONDS,
   },
 ];
-
 // The share of the Matrix's max health each part has, at 10% by the wiki, the invisible state's parts not yet run
 export const ALGORITHM_OF_SEMI_INTRANSIENT_MATRIX_PART_HEALTH_PERCENT = 10;
 // The seconds a part is left without damage before it is destroyed on its own, 60 by the wiki, not yet run

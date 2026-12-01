@@ -21,7 +21,6 @@ export const readBuiltDonorRecordMap = (
     (donorId, donorChain) => buildKitRecordWithDonors(donorId, inputMap, builtMap, donorChain).record,
     chain,
   );
-
 // A kit built after its donors, kept in `builtMap` by character id so each donor is built once
 export const buildKitRecordWithDonors = (
   characterId: number,

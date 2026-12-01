@@ -35,7 +35,6 @@ export const createVisualComparisonRecord = (): VisualComparisonRecord => {
         console.log(`No case over ${MISMATCH_RATIO_BAR * 100}% of its image: ${summary}`);
         return;
       }
-
       // The matcher rounds each ratio up to a whole percent, so ties are ordered by the pixels that differ
       const rows = overBar
         .toSorted(

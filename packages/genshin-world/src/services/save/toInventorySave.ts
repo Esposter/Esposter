@@ -26,7 +26,6 @@ const toInventoryItemSave = ({ definition, ...entry }: InventoryItem): Inventory
   }
   return { id, itemId, kind: InventoryItemKind.Stack, quantity };
 };
-
 // The bag as its save holds it: each entry by the item's id and its kind, its definition's name and tab left to the
 // Game's tables
 export const toInventorySave = ({ items, ...inventory }: Inventory): InventorySave => ({

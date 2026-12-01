@@ -10,7 +10,6 @@ const INFUSION_SCROLL_STATUS_ID = "infusionScroll";
 // Seconds from the reaction that adds it, a stack restarting every stack's seconds with it
 const INFUSION_SCROLL_MAXIMUM_STACKS = 2;
 const INFUSION_SCROLL_SECONDS = 10;
-
 // Infusion Scroll's Elemental DMG Bonus at its rank, which each reaction its wielder triggers adds a stack of, up to
 // Two, given to its wielder on every element
 export const createInfusionScrollPassiveModule = (params: number[]): PassiveModule => {

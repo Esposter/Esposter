@@ -4,7 +4,6 @@ import { Attribute } from "#src/models/character/Attribute";
 // Rate decreased by 100%
 const FLAWLESS_STRATEGY_HEALING_BONUS = 0.25;
 const FLAWLESS_STRATEGY_CRITICAL_RATE = -1;
-
 // Flawless Strategy's Healing Bonus and CRIT Rate, which she holds from the start
 export const getPassiveBonuses = (): { amount: number; attribute: Attribute }[] => [
   { amount: FLAWLESS_STRATEGY_HEALING_BONUS, attribute: Attribute.HealingBonus },

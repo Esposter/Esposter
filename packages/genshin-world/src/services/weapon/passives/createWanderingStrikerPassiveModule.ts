@@ -9,7 +9,6 @@ import { queueCooldownHit } from "#src/services/weapon/passives/queueCooldownHit
 import { takeOne } from "@esposter/shared";
 
 const WANDERING_STRIKER_COOLDOWN_ID = "wanderingStrikerCooldown";
-
 // Wandering Striker at its rank: a Normal, Charged or Plunging Attack hit its wielder lands releases an Accursed
 // Spirit, a small AoE at the rank's multiplier of ATK on the enemy it struck, once every the rank's cooldown
 // In seconds. The variant with a heal restores the wielder the rank's share of its ATK as HP with each spirit released,

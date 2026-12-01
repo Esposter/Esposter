@@ -152,7 +152,6 @@ export const SQLITE_KEYWORDS = [
   "WITH",
   "WITHOUT",
 ] as const;
-
 // Each token kind's colour in the dev query log, in the terminal's named colours so its own theme decides the shades.
 // Picked to read on a dark terminal's default palette: plain blue is too dark to read there, so a quoted name, a
 // Table or a column, is green, a function call bright blue, and a string cyan.

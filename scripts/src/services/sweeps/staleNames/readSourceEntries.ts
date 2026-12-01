@@ -25,7 +25,6 @@ export const readSourceEntries = (paths: string[]): SourceWordCache => {
 
   for (const path of paths) {
     if (!SOURCE_EXTENSION_REGEX.test(path)) continue;
-
     // Only a file the patterns did not generate has an entry, so a cached entry needs no pattern check again
     const cached = cache.entries[path];
     if (!cached && generatedPatterns.some((pattern) => matchesGlob(path, pattern))) continue;
@@ -36,7 +35,6 @@ export const readSourceEntries = (paths: string[]): SourceWordCache => {
     if (!isCurrent) isEntryChanged = true;
     entries[path] = isCurrent ? cached : readSourceWordEntry(path, absolutePath, { mtimeMs, size });
   }
-
   // A file read again, or a file gone since the last scan, changes the unions the cache holds
   const isCacheUnchanged = !isEntryChanged && Object.keys(cache.entries).length === Object.keys(entries).length;
   const codeWords = isCacheUnchanged

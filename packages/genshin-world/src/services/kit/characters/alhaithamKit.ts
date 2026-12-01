@@ -56,7 +56,6 @@ const CONSTELLATION_4_LOSS_SOURCE = "alhaitham-c4-loss";
 const CONSTELLATION_4_GAIN_SOURCE = "alhaitham-c4-gain";
 
 export const ALHAITHAM_CHARACTER_ID = 10_000_078;
-
 // Alhaitham's behaviour: Universality: An Elaboration on Form's tap and hold and Particular Field: Fetters of Phenomena
 // Make the Mirrors, which infuse his attacks with Dendro and decay one at a time, and while he holds any, a hit of his
 // Normal attacks, charged attack or plunges sets off a Projection Attack. The burst consumes them for its extra hits.
@@ -127,7 +126,6 @@ export const createAlhaithamKitBehaviour = ({
   const particularFieldHits = readHits("particularFieldHits", {
     additiveBaseDamageBonus: (striker) => elementalMasteryMultiplier(striker, burstElementalMasteryShare),
   });
-
   // Starts the decay of the Mirrors, one each decay's seconds, or restarts it if one is running, which is gcsim's
   // Chain: a new chain supersedes the one before it, so the one field is moved to its first tick rather than a second
   // Added
@@ -150,7 +148,6 @@ export const createAlhaithamKitBehaviour = ({
       tickIntervalSeconds: mirrorDecaySeconds,
     });
   };
-
   // Makes Mirrors as gcsim's mirror gain does: a run's first Mirror, or one that overflows past three, starts the
   // Decay, and Constellation 2 and 6 answer each one made
   const gainMirrors = (
@@ -171,7 +168,6 @@ export const createAlhaithamKitBehaviour = ({
     if (constellationCount >= CONSTELLATION_6 && total > mirrorsMax)
       addConstellation6Buffs(kitEffectState, characterId, total - mirrorsMax, constellationBuffs);
   };
-
   // A Projection Attack triggers on a normal attack, charged attack or plunge that strikes an enemy. An Ascension 1
   // Charged attack or plunge makes a Mirror first, so the projection counts it, and Projection Attack's own cooldown
   // Holds it to once each 1.6 seconds, as gcsim's projection does
@@ -207,7 +203,6 @@ export const createAlhaithamKitBehaviour = ({
       triggerProjection(context, strike, true);
     },
   };
-
   // The tap's and the hold's hit, with their share of his Elemental Mastery, and the Mirrors each makes its own seconds
   // After the cast
   const createSkillBehaviour = (mirrorSeconds: number): KitActionBehaviour => ({

@@ -2,7 +2,6 @@ import type { BinaryCursor } from "#src/models/genshinAssets/materials/BinaryCur
 import type { ShaderProperty } from "#src/models/genshinAssets/materials/ShaderProperty";
 
 const PROPERTY_VALUE_BYTES = 16;
-
 // A property of a shader's serialized form: its name, description, attributes, type, flags, default value and texture
 // Defaults, of which its name, type and flags are kept
 export const readShaderProperty = (cursor: BinaryCursor): ShaderProperty => {

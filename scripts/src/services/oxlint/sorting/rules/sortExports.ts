@@ -10,7 +10,6 @@ const getReExportSource = (statement: ESTree.Program["body"][number]) =>
   statement.type === "ExportAllDeclaration" || statement.type === "ExportNamedDeclaration"
     ? statement.source
     : undefined;
-
 // The re-exports (`export ... from`) of a module in runs: consecutive re-exports make up one run, and every other
 // Top-level statement, a named export without a source included, ends it, so no re-export is sorted past one. Within a
 // Run the re-exports sort by source path, as the barrel generator writes them, which gives up the order their modules

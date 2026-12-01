@@ -9,7 +9,6 @@ import { toGoNumbers } from "#src/services/genshinAssets/kits/gcsim/toGoNumbers"
 import { STRIKE_TARGETING_AREA } from "genshin-world/definitions";
 
 const MOONDEW_CLEANSE_TALENT_VARIABLE = "chargeLB";
-
 // Columbina's charged attack variant, Moondew Cleanse, which her charged attack becomes while Dew is there to spend:
 // Its three Lunar-Bloom hits at the hitmarks of `chargeHitmarkBloom`, its frames from `chargeLBFrames`, and each hit's
 // Area the `CA-Moondew-Cleanse` hitbox on the primary target, and its multiplier the `chargeLB` talent's. Its Dew spend

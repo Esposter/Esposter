@@ -109,7 +109,6 @@ export class PmxReader {
     const z = this.readFloat32();
     return [x, y, z];
   }
-
   // A vertex's index is unsigned at one and two bytes, where every other index is signed so -1 can mean none
   readVertexIndex(): number {
     if (this.vertexIndexSize === 1) return this.readUint8();

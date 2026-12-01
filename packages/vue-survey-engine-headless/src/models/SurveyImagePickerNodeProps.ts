@@ -17,7 +17,6 @@ export interface SurveyImagePickerNodeProps extends SurveyImageBoxProps, SurveyQ
   isLabelVisible: boolean;
   multiSelect: boolean;
 }
-
 // Choices are unique by their value, since the value is what the picked answer holds
 export const surveyImagePickerNodePropsSchema: z.ZodObject<
   {

@@ -27,7 +27,6 @@ export const deployBlueprint = async (
 ): Promise<BlueprintDeployment[]> => {
   const blueprint = await readResourceContent(blueprintResourceSchema, id);
   if (blueprint === undefined) throw getInvalidBlueprintError("cannot deploy blueprint without content");
-
   // Deploy-time values override the manifest defaults, so an omitted parameter still resolves to its default
   const resolvedParameters = new Map([
     ...blueprint.parameters.map(({ defaultValue, key }) => [key, defaultValue] as const),

@@ -5,7 +5,6 @@ interface AudioWindows {
   count: number;
   getWindow: (index: number) => Tensor;
 }
-
 // One channel cut into the windows the model reads: half an overlap of silence first so the first frames are read
 // Whole, then windows a hop apart, the last run out into silence. Every window is a view over one padded buffer, so
 // Holding them all costs no more than the recording

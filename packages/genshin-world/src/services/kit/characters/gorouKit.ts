@@ -28,7 +28,6 @@ const SKILL_OFFSET_METRES = 2;
 const BANNER_RADIUS = 8;
 // The buffs a tick gives last 120 frames, which the game reads as two seconds
 const BANNER_BUFF_SECONDS = 2;
-
 // Measured: gcsim v2.47.2 (MIT) gorou/gorou.go and cons.go, Standing Firm's DEF and Crunch's 15% Geo DMG Bonus as the
 // Table Gives them, Crunch from the party's three Geo characters. Impregnable's interruption resistance has no kit
 // Effect to read
@@ -63,18 +62,15 @@ const CONSTELLATION_4_SECONDS = 1.5;
 // The heal waits on two Geo characters at the cast, General's Glory's Impregnable state, as gcsim gates it
 const CONSTELLATION_4_GEO_COUNT = 2;
 const CONSTELLATION_4_HEAL_ID = "gorou-c4-heal";
-
 // The Geo characters among a team's, which the Crunch count and Constellation 6's level read
 const countGeoCharacters = (characterIdCombatantMap: KitContext["characterIdCombatantMap"]): number =>
   [...characterIdCombatantMap.values()].filter(({ element }) => element === Element.Geo).length;
-
 // Constellation 6's CRIT DMG on Geo for a Geo count at the cast: one Geo character gives 10%, two 20%, three or more
 // 40%
 const getConstellation6CriticalDamage = (geoCount: number): number => {
   if (geoCount >= CONSTELLATION_6_GEO_COUNT) return 0.4;
   return geoCount === 2 ? 0.2 : 0.1;
 };
-
 // Constellation 6's CRIT DMG on Geo for every party member, at the level the team's Geo count sets at this cast, which
 // A cast Restarts rather than stacks, as gcsim's buff takes its last instance
 const addConstellation6CriticalDamage = ({ characterIdCombatantMap, kitEffectState, party }: KitContext): void => {
@@ -89,7 +85,6 @@ const addConstellation6CriticalDamage = ({ characterIdCombatantMap, kitEffectSta
       source: CONSTELLATION_6_SOURCE,
     });
 };
-
 // A hit's added base damage from Ascension 4: a share of the striker's DEF, as the passive gives it
 const createDefenseDamageBonus =
   (share: number) =>
@@ -97,7 +92,6 @@ const createDefenseDamageBonus =
     combatant.ascension >= DEFENSE_DAMAGE_ASCENSION ? combatant.attributes.defense * share : 0;
 
 export const GOROU_CHARACTER_ID = 10_000_055;
-
 // Constellation 4's heal on the active character, the share of the DEF Gorou had at the cast, healed at his Healing
 // Bonus as it lands
 const createConstellation4Heal =
@@ -112,7 +106,6 @@ const createConstellation4Heal =
         defenceAtCast * CONSTELLATION_4_DEFENCE_SHARE,
       );
   };
-
 // Gorou's behaviour: Inuzaka All-Round Defense places the General's War Banner ahead of him, unless Juuga's field
 // Stands, and Juuga puts the banner out for its own field, which follows the body, and casts Crystal Collapse, one
 // Summon Following the body with its ticks set out at the cast. Each field's ticks buff the active character's DEF, and
@@ -154,7 +147,6 @@ export const createGorouKitBehaviour = ({
       hitmarkSeconds: crystalCollapseHit.hitmarkSeconds + crystalCollapseIntervalSeconds * index,
     }),
   );
-
   // The buffs a General's War Banner or General's Glory gives the active character on each tick: its DEF at the table's
   // Value, and the Geo DMG Bonus as well when the team holds the Crunch count of Geo characters
   const addFieldBuffs = ({ activeCombatant, characterIdCombatantMap, kitEffectState }: KitContext): void => {

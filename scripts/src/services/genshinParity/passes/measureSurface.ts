@@ -23,7 +23,6 @@ import { WitnessTarget } from "genshin-world/sceneExport";
 const TARGET_NAMES: WitnessTarget[] = [WitnessTarget.Part, WitnessTarget.Albedo, WitnessTarget.Depth];
 // The reason a family's structure is read as when the exports draw it within one half of the blocks, so no gate is read
 const NO_GATE_REASON = "no gate: the family lies within one half";
-
 // The surface pass: each family's unlit colour of ours against the exports' it stands for, where both draw it, and how
 // Unlike their structure is. The colour is gated where two colours side by side are just told apart. The structure is
 // Statistical: over the pixels both draw the family, the luminance's variance and each octave band's detail energy of

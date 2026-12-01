@@ -7,7 +7,6 @@ import { readWitnessWorldMeshes } from "#src/services/genshinAssets/fit/readWitn
 import { writeRegionKey } from "#src/services/genshinAssets/fit/writeRegionKey";
 
 const WATERFALL_MESH_PREFIX = "Eff_Model_WaterFall_";
-
 // A region's waterfalls, each sheet read off its fall's mesh as the witness lays it out: every placement of one, its
 // Vertices turned into three's axes first and then carried into the world by its scale, turn and place. The layout's
 // Placements are already in three's axes round the origin, so nothing after the placement flips them again, and each

@@ -4,7 +4,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 import { z } from "zod";
 
 const UNROTATED_PACKING = "None";
-
 // The fields of a Sprite's dump the reader takes, which AnimeStudio writes under the sprite's render data
 const spriteDumpSchema = z.object({
   m_RD: z.object({
@@ -13,7 +12,6 @@ const spriteDumpSchema = z.object({
     textureRect: z.object({ height: z.number(), width: z.number(), x: z.number(), y: z.number() }),
   }),
 });
-
 // A Sprite's dump as AnimeStudio writes it: the atlas its pixels are cut from, by the name its texture reference
 // Carries, and the rectangle inside that atlas. A sprite packed rotated holds its pixels turned, which a cut of its
 // Rectangle would not give, so it is refused rather than cut wrong

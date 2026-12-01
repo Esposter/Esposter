@@ -1,7 +1,6 @@
 import { getResult } from "@esposter/shared";
 
 type ChunkDecode = { ok: false; reasons: string[] } | { ok: true; textMap: Map<string, string> };
-
 // Decodes one text map chunk from the first of its candidate rows the decoder accepts. The index lists a chunk's name
 // Beside any other asset that shares it, so a row the decoder refuses is passed over and its reason kept, and a chunk
 // No row decodes returns with every reason it was refused for

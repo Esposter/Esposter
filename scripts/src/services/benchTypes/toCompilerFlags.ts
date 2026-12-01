@@ -14,7 +14,6 @@ const UNCOUNTED_OPTIONS = new Set([
   "noUnusedLocals",
   "types",
 ]);
-
 // The package's options as command-line flags. A counting run has to be a file-mode run: `tsc -p` prints zero Types and
 // Instantiations, whatever the program. A package that names no types gets no ambient `@types`, which an empty
 // `typeRoots` gives where an empty `--types` is refused.

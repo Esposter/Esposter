@@ -8,7 +8,6 @@ import { checkIsKitValueResolvedEqual } from "#src/services/genshinAssets/kits/r
 import { findSourceCandidate } from "#src/services/genshinAssets/kits/record/findSourceCandidate";
 
 const SELECTABLE_SOURCES = [KitSource.Gcsim, KitSource.Tables, KitSource.Wiki] as const;
-
 // The overlay entry a module's value needs for one path, none where the path's default already is it. A value gcsim's
 // Current branch gives and its tag does not was read past the licence line, unless the tag predates the character,
 // When it is unclassified. Otherwise a value another source gives is that source chosen, a value every source

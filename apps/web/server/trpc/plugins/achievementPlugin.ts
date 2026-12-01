@@ -21,7 +21,6 @@ export const achievementPlugin = t.procedure.use(async ({ ctx, getRawInput, next
   await getResultAsync(async () => {
     const rawInput = await getRawInput();
     const updatedUserAchievements: UserAchievementInAchievementWithRelations[] = [];
-
     // Each definition upserts its own row, so they overlap
     await Promise.all(
       achievementDefinitions

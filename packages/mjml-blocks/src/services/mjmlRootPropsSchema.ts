@@ -13,7 +13,6 @@ import { z } from "zod";
 // A root name and value are bounded alike, so each string the head and body write is held to a length
 const rootName = z.string().max(MJML_NAME_MAX_LENGTH);
 const rootValue = z.string().max(MJML_VALUE_MAX_LENGTH);
-
 // The shape alone: the document schema adds each attribute's grammar and each address's scheme check to it
 export const mjmlRootPropsSchema: z.ZodObject<
   {

@@ -38,7 +38,6 @@ const heroAttributes: typeof heroBaseAttributes & typeof MJML_PADDING_ATTRIBUTES
 
 export const heroPropsSchema: z.ZodObject<{ [K in keyof typeof heroAttributes]: MjmlAttributeSchema }, z.core.$strict> =
   z.strictObject({ ...createMjmlAttributeShape(heroAttributes) }) satisfies z.ZodType<OwnProps<MjmlHeroProps>>;
-
 // The hero component: the attributes it takes, the props its schema reads and what it renders
 export const createMjmlHeroType = (leafTypes: MjmlLeafNode["type"][]): MjmlBlockTypeDefinition<MjmlHeroNode> => {
   const heroTypeFields = {

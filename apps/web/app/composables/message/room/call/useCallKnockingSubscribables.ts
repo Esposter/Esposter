@@ -20,7 +20,6 @@ export const useCallKnockingSubscribables = (callId: string, onlineSubscribableC
     knockingCallSessionId,
     (callSessionId) => {
       if (!callSessionId) return undefined;
-
       // Neither call can reject — `joinCall` unwinds and alerts its own failure — so there is nothing here
       // For a terminator to hold, and a failed admit leaves the user on the pre-join screen they knocked from
       const unregisterAdmitted = onCallEvent(

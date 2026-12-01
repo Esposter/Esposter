@@ -6,7 +6,6 @@ import { float, hash, smoothstep, step, vec2 } from "three/tsl";
 
 // How green a ground colour must be, its green over its red and blue, for grass to grow on it rather than rock or sand
 const MIN_GREENNESS = 0.05;
-
 // A cell of a grass ring: its place in the grid centred on the camera, moving in whole cells so blades stay put in the
 // World, a hash of the cell jittering it, turning it, sizing it and deciding whether the tier grows it. It grows only
 // On green ground above the water, and fades out over its ring's distances. Shared by the blades' draw and the culling

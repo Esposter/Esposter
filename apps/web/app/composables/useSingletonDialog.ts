@@ -1,7 +1,6 @@
 import { DIALOG_CLOSE_DURATION_MS } from "#src/services/ui/constants";
 
 const checkIsPresent = (value: unknown) => (Array.isArray(value) ? value.length > 0 : Boolean(value));
-
 // The wiring for one singleton dialog, over the target ref that names its item (e.g. deletingId).
 // It gives the writable V-dialog model: open while the target is set, and closing resets it to its empty value.
 // It also gives the resolved item, when the caller passes one.

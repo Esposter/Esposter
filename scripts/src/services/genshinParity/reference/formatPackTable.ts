@@ -11,7 +11,6 @@ const KINDS: ParityReferenceKind[] = [
   ParityReferenceKind.RecordingFrame,
   ParityReferenceKind.Other,
 ];
-
 // The table `references pack` prints: the counts, the sizes by kind, and the largest files packed.
 // It also names the ids refused for a missing input, the files restored from scratch, and those with no screenshot.
 // The ids whose rows were replaced are named too, as are the scratch screenshots no entry names, left in place

@@ -7,7 +7,6 @@ interface RegistryEntry {
   exportNames: string[];
   specifier: string;
 }
-
 // Writes the two registries drizzle reads — every table and every relation part — from
 // The folders that declare them, so a declaration is registered by existing and no list is kept by hand
 const sourceDirectory = join(import.meta.dirname, "..", "src");
@@ -41,7 +40,6 @@ const relationEntries = await readEntries(
 );
 const schemaPath = join(generatedDirectory, "schema.ts");
 const relationsPath = join(generatedDirectory, "relations.ts");
-
 // Written as the formatter writes it, through its API: a file under `generated/` is one its command line ignores
 const writeFormatted = async (path: string, source: string): Promise<void> => {
   const { code } = await format(path, source, formatterConfiguration);

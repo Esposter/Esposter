@@ -25,7 +25,6 @@ import { join } from "node:path";
 
 // Files read at once: a block holds thousands of exports, and reading them all together would open them all together
 const UI_READ_CONCURRENCY = 8;
-
 // The containers an export folder holds, each with the names of its files, or none where the folder was never written
 const listContainers = async (directory: string): Promise<{ container: string; files: string[] }[]> => {
   if (!existsSync(directory)) return [];
@@ -36,10 +35,8 @@ const listContainers = async (directory: string): Promise<{ container: string; f
     })),
   );
 };
-
 // A null pointer names no transform, and is written as the path ID `0`, which reads as no father
 const toFatherId = (pathId: string): string => (pathId === "0" ? "" : pathId);
-
 // The layouts of every container's raw RectTransforms, each keyed by its GameObject's path ID, the one their JSON dumps
 // Name, so one pool reads them all rather than one pool per container
 // Each file is parsed inside its task, so its buffer is released as the pool moves on
@@ -98,7 +95,6 @@ const readRectTransform = async (
     scale: [dump.m_LocalScale.X, dump.m_LocalScale.Y],
   };
 };
-
 // The layouts are read in their own pool before any JSON dump is, so each pool bounds the reads it runs at once
 // Rather than two pools nesting, which would multiply the bound
 const readRectTransforms = async (exportDirectory: string): Promise<UiRectTransformRead[]> => {
@@ -119,7 +115,6 @@ const readRectTransforms = async (exportDirectory: string): Promise<UiRectTransf
     UI_READ_CONCURRENCY,
   );
 };
-
 // The canvas scalers' settings by the path ID of the GameObject each holds, from the raw exports of the script.
 // Each export is named for its scaler, under any duplicate suffix.
 const readCanvases = async (directory: string): Promise<Map<string, UiCanvasScaler>> => {
@@ -134,7 +129,6 @@ const readCanvases = async (directory: string): Promise<Map<string, UiCanvasScal
   );
   return new Map(raws.map((raw): [string, UiCanvasScaler] => [readRawOwnerPathId(raw), decodeCanvasScaler(raw)]));
 };
-
 // A block's UI export read into the dumps the index joins, a folder at a time
 // Each folder's pool runs to completion before the next starts, so UI_READ_CONCURRENCY bounds the whole block
 export const readUiBlockDumps = async (exportDirectory: string): Promise<UiBlockDumps> => {

@@ -5,7 +5,6 @@ import { CombatTalent } from "genshin-world/definitions";
 const BURST = CombatTalent.ElementalBurst;
 const NORMAL_ATTACK = CombatTalent.NormalAttack;
 const SKILL = CombatTalent.ElementalSkill;
-
 // The labels a character's record slots read from its talent tables, keyed by avatar id. Its entries are folder-less
 // Characters, and Clorinde and Flins, who have gcsim folders and read these slots from the tables all the same. Nefer's
 // Phantasm Performance replaces her charged attack while Shadow Dance holds, and Zibai's Lunar Phase Shift replaces her

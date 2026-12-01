@@ -14,7 +14,6 @@ import { takeOne } from "@esposter/shared";
 
 const GLEAMING_MOON_INTENT_ID = "gleamingMoonIntent";
 const NIGHT_OF_THE_SKYS_UNVEILING_SOURCE = "Night of the Sky's Unveiling";
-
 // Night of the Sky's Unveiling's four-piece. While its wearer is the active character, a Lunar Reaction any party
 // Member triggers gives the wearer the Gleaming Moon: Intent effect for the first param's seconds, whose CRIT Rate is
 // The second param at Nascent Gleam and the third at Ascendant Gleam, none with no Moonsign. The effect raises every

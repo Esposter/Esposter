@@ -116,7 +116,6 @@ export const useMenu = <T extends string>(
     if (isAtEnd) last();
     else first();
   });
-
   // The groups of a menu moved to another point are collapsed, as those of one opened afresh are
   const collapse = () => {
     expandedValues.value = [];

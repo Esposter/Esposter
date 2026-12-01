@@ -10,7 +10,6 @@ import { getOrCreate } from "@esposter/shared";
 interface Props {
   registry: DevRegistry;
 }
-
 // The development panel, a drawer on the right: the registry's variables as controls, one tab per name a group starts
 // With and one frame per group in it, and its scenarios as buttons in the last tab. It reads the registry again
 // Whenever the registry changes, and it never takes the keyboard, so the game keeps running under it

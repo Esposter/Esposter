@@ -56,7 +56,6 @@ export const useCanvasFrame = ({
     const contentWindow = frame.value?.contentWindow;
     const contentDocument = frame.value?.contentDocument;
     if (!contentWindow || !contentDocument) return;
-
     // A sheet adopted into a document must be constructed in that document's realm, which the window's own type omits
     /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the DOM lib declares the frame's constructors on
        `typeof globalThis` alone, and its `Window` omits them, so the frame's window is asserted to both */

@@ -8,7 +8,6 @@ import { takeOne } from "@esposter/shared";
 
 const RAGING_ONI_KING_BONUS = 1;
 const RAGING_ONI_KING_ROUNDS = 2;
-
 // Raging Oni King, a status on the character it is attached to for two rounds: her Normal Attacks deal 1 more DMG, her
 // Physical DMG is converted to Geo DMG, and once a round, after a Normal Attack, she gains Superlative Superstrength
 export const ragingOniKing: GcgCardModule = {

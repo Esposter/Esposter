@@ -13,7 +13,6 @@ interface Props {
 const isPicking = defineModel<boolean>("isPicking", { default: false });
 const { detail } = defineProps<Props>();
 const emit = defineEmits<{ claim: [placeId: number]; recall: [placeId: number] }>();
-
 // The picked place's button acts on that place by its kind: a send opens the picker of the character it takes.
 // A claim or a recall acts on the place at once.
 const actionMap: Record<ExpeditionActionKind, () => void> = {

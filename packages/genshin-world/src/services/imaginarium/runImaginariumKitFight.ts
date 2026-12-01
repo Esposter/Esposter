@@ -44,7 +44,6 @@ const ATTACK_PRESS_STEPS = 30;
 const SKILL_PRESS_STEPS = 60;
 
 const noop = (): void => undefined;
-
 // A stage's fight, played on the world's fixed step by the performers' kits and the enemies, through the same steps the
 // World's frame runs them with. The performer on the field attacks, casts its skill on a cadence and bursts once its
 // Energy is full, and a performer who falls hands the field to the next one standing. Each enemy steps toward the body

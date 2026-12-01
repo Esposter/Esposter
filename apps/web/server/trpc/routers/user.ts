@@ -144,7 +144,6 @@ export const userRouter = router({
           DatabaseEntityType.CallBackground,
           JSON.stringify({ mimetype, size }),
         );
-
       // No listing stands between the request and the target: the slot is already bounded by its schema, and a
       // Count read here could only ever be out of date - a delete is reclaimed by a worker, so a slot freed a
       // Moment ago would still read as taken and refuse the replacement the user just made room for

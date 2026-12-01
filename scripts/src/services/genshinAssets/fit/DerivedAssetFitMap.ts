@@ -22,7 +22,6 @@ const createRegionPlantsRocksFits = (region: DerivedAssetComponent) => ({
   plants: createRegionPlantsFit(region),
   rocks: createRegionRocksFit(region),
 });
-
 // Each component's fit, which reads its exports and returns the parameters of ours they fit as records under their
 // Keys: every fit of the component's, or only those named. A component with no fit yet has no entry
 export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAssetFit>> = {

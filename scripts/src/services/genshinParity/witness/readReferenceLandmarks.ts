@@ -15,7 +15,6 @@ declare global {
     computeWitnessPoints: (landmarks: unknown) => Vector[];
   }
 }
-
 // How far, in the reference's pixels, a landmark read by eye may move to the corner it snaps to
 const SNAP_RADIUS = 6;
 // A reference's landmarks, all of them or the ones named, matched to the witness's own parts on its open page: each

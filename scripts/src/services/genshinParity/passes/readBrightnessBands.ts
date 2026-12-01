@@ -26,7 +26,6 @@ const getScoredMask = (
     Number(checkIsScoredPixel(region, referenceWidth, pixel, DISPLAY_WIDTH)),
   );
 };
-
 // A reference's brightness bands with the bloom drawn off: our frame of its screen at the reference's own size, as
 // `compare` shoots it (its props, variant and window), with `isBloomed` forced off, against the reference, both resized
 // Down to the display width by the same kernel, so neither side is read sharper. Its bands are read over the

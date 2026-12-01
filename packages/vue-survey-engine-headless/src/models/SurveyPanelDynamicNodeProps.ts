@@ -15,7 +15,6 @@ export interface SurveyPanelDynamicNodeProps extends SurveyQuestionBaseProps {
   removePanelText: string;
   template: SurveyTemplateNode[];
 }
-
 // The own props, without the template slot, which the node schema adds beside the id
 export const surveyPanelDynamicNodePropsSchema: z.ZodObject<
   {

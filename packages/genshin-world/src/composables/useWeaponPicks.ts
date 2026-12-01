@@ -22,7 +22,6 @@ interface WeaponPicksSource {
   weapon: ComputedRef<Weapon>;
   weaponData: ComputedRef<WeaponData>;
 }
-
 // The picks the player makes on the Enhance and Refine panels, the cells they are drawn in, and the state each pick
 // Takes
 export const useWeaponPicks = ({

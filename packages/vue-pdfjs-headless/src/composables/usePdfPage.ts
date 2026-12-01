@@ -15,7 +15,6 @@ interface UsePdfPageOptions {
   pagesRotation?: MaybeRefOrGetter<number>;
   pdfDocument: MaybeRefOrGetter<PDFDocumentProxy | undefined>;
 }
-
 // Draws one page of a loaded document into a canvas the consumer renders.
 // The page is drawn at the canvas's width times the device's pixel ratio.
 // A width change starts a fresh draw, which supersedes the one still running
@@ -47,7 +46,6 @@ export const usePdfPage = ({
   const drawPage = () => {
     const currentCanvas = toValue(canvas);
     if (!page || !currentCanvas || cssWidth === 0 || !toValue(isVisible)) return;
-
     // A newer draw replaces the one in flight, since pdf.js drawing two renders onto one canvas leaves it half drawn
     cancelRender();
     // The viewer's turn adds to the page's own /Rotate, since pdf.js takes a given rotation in place of the page's own
@@ -63,7 +61,6 @@ export const usePdfPage = ({
     renderTask = task;
     awaitRender(task);
   };
-
   // Latched by the first report that the page is wanted, so loading starts then and the page leaving view never undoes
   // It
   const isWanted = ref(false);
@@ -102,7 +99,6 @@ export const usePdfPage = ({
         cancelRender();
         return;
       }
-
       // A new element's first report is its own width, which may equal the last canvas's, so the width is not
       // Remembered across elements
       cssWidth = 0;

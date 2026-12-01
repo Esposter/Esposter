@@ -39,7 +39,6 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 
 export const FURINA_CHARACTER_ID = 10_000_089;
-
 // Spiritbreath Thorn in Ousia and Surging Blade in Pneuma: a strike that lands opens the Arkhe's own hit unless its
 // Cooldown runs, as gcsim (MIT) furina/attack.go gives it
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/furina
@@ -61,7 +60,6 @@ const SALON_DAMAGE_BONUS_PER_DRAINED_MEMBER = 0.1;
 const FANFARE_STATUS_ID = "furina-fanfare";
 const FANFARE_DEBOUNCE_STATUS_ID = "furina-fanfare-debounce";
 const FANFARE_BUFF_SOURCE = "furina-fanfare";
-
 // Measured: gcsim (MIT) furina/asc.go. Ascension 1's Endless Waltz: a heal past full HP by another character's kit, on
 // The character on the field, starts a regeneration of 2% of each member's Max HP every two seconds, which runs on
 // While the last such heal is under four seconds old. Ascension 4 raises the Salon members' DMG by 0.7% for each 1,000
@@ -79,7 +77,6 @@ const ASCENSION_4_DAMAGE_BONUS_PER_STEP = 0.007;
 const ASCENSION_4_DAMAGE_BONUS_MAX = 0.28;
 const ASCENSION_4_INTERVAL_CUT_PER_STEP = 0.004;
 const ASCENSION_4_INTERVAL_CUT_MAX = 0.16;
-
 // Measured: gcsim (MIT) furina/cons.go. Constellation 1 starts the Fanfare at 150 and raises its most by 100,
 // Constellation 2 gives 250% more Fanfare from each change, and Constellation 4 gives her 4 energy as a Salon member's
 // Hit lands or the Singer heals, once each five seconds
@@ -93,7 +90,6 @@ const CONSTELLATION_2_FANFARE_MULTIPLIER = 3.5;
 const CONSTELLATION_4_ENERGY = 4;
 const CONSTELLATION_4_COOLDOWN_SECONDS = 5;
 const CONSTELLATION_4_COOLDOWN_STATUS_ID = "furina-c4-cooldown";
-
 // Ascension 4's share of her Max HP, a rate per step of it up to a cap: the Salon's DMG Bonus and the Singer's interval
 // Cut
 const getAscension4MaxHealthShare = ({ ascension }: Combatant, maxHealth: number, rate: number, cap: number): number =>
@@ -102,7 +98,6 @@ const getSalonDamageBonus = (combatant: Combatant, maxHealth: number): number =>
   getAscension4MaxHealthShare(combatant, maxHealth, ASCENSION_4_DAMAGE_BONUS_PER_STEP, ASCENSION_4_DAMAGE_BONUS_MAX);
 const getSingerIntervalCut = (combatant: Combatant, maxHealth: number): number =>
   getAscension4MaxHealthShare(combatant, maxHealth, ASCENSION_4_INTERVAL_CUT_PER_STEP, ASCENSION_4_INTERVAL_CUT_MAX);
-
 // Ends the Salon a character holds, its members' fields or the Singer's and the attacks still on their way, as gcsim
 // Drops a summon's tasks once a later summon has taken over from it
 const endSalon = (kitEffectState: KitEffectState, characterId: number): void => {
@@ -114,7 +109,6 @@ const endSalon = (kitEffectState: KitEffectState, characterId: number): void => 
   for (const effect of kitEffectState.effects) if (checkIsSalonEffect(effect)) effect.secondsRemaining = 0;
   removeKitEffects(kitEffectState, checkIsSalonEffect);
 };
-
 // Constellation 4's energy, once each five seconds
 const gainConstellation4Energy = ({ kitEffectState, party }: KitContext, combatant: Combatant): void => {
   const { characterId, constellationCount } = combatant;
@@ -125,7 +119,6 @@ const gainConstellation4Energy = ({ kitEffectState, party }: KitContext, combata
     return;
   gainPartyMemberEnergy(party, combatant, CONSTELLATION_4_ENERGY);
 };
-
 // Endless Waltz's regeneration, cast to heal each member of the deployed team every two seconds until the status it
 // Runs on has run out
 const castEndlessWaltz = (kitEffectState: KitEffectState, combatant: Combatant, { x, z }: GroundPoint): void => {
@@ -160,7 +153,6 @@ const castEndlessWaltz = (kitEffectState: KitEffectState, combatant: Combatant, 
     },
   );
 };
-
 // Ascension 1: another character's heal past full HP on the character on the field starts Endless Waltz unless it runs,
 // A new one ending the regeneration of the one that ran out, and restarts its four seconds either way
 const startEndlessWaltz = (
@@ -184,7 +176,6 @@ const startEndlessWaltz = (
   }
   addKitStatus(kitEffectState, characterId, { id: ENDLESS_WALTZ_STATUS_ID, secondsRemaining: ENDLESS_WALTZ_SECONDS });
 };
-
 // A field a member or the Singer casts where she stands, following her body, and ticking on its own schedule
 const castFollowingField = (
   kitEffectState: KitEffectState,
@@ -222,7 +213,6 @@ const castFollowingField = (
     },
   );
 };
-
 // Furina's behaviour: her strikes open Spiritbreath Thorn or Surging Blade, and her charged attack turns her Arkhe a
 // Frame after its hit. Salon Solitaire takes the Arkhe she holds: Ousia's bubble and Salon members, which drain the
 // Team as they attack, or Pneuma's Singer of Many Waters, which heals the character on the field. Let the People
@@ -275,7 +265,6 @@ export const createFurinaKitBehaviour = ({
   const fanfareDebounceStartSeconds = readSeconds("fanfareDebounceStart");
   const fanfareDebounceSeconds = readSeconds("fanfareDebounce");
   type SalonMember = (typeof salonMembers)[number];
-
   // A strike that lands opens the Arkhe's hit from where the body stands, unless that Arkhe's cooldown runs
   const openArkheHit = ({ kitEffectState }: KitContext, { body, combatant }: KitStrike): void => {
     const { characterId } = combatant;
@@ -285,7 +274,6 @@ export const createFurinaKitBehaviour = ({
     if (!startKitCooldown(kitEffectState, characterId, cooldownStatusId, cooldownSeconds)) return;
     castKitSummon(kitEffectState, body, combatant, [arkhe], { attackTag: AttackTag.NormalAttack });
   };
-
   // A Salon member's attack on the enemy nearest its centre: it drains every member above half HP, then strikes the
   // Circle round that enemy once its attack has travelled, a tenth harder for each member it drained. With no enemy in
   // Reach it neither drains nor strikes
@@ -389,7 +377,6 @@ export const createFurinaKitBehaviour = ({
       secondsRemaining,
     });
   };
-
   // Brings out the summons of the Arkhe she holds after the delay, for the seconds Salon Solitaire has left, in place
   // Of the ones out
   const summonSalon = (
@@ -407,7 +394,6 @@ export const createFurinaKitBehaviour = ({
       for (const [index, salonMember] of salonMembers.entries())
         castSalonMember(kitEffectState, combatant, salonMember, index, centre, delaySeconds, secondsRemaining);
   };
-
   // The charged attack's turn of her Arkhe, Ousia to Pneuma or back, which hands Salon Solitaire to the other Arkhe's
   // Summons while it lasts
   const switchArkhe = (context: KitContext, combatant: Combatant, centre: GroundPoint): void => {

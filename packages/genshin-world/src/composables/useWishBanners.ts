@@ -30,7 +30,6 @@ interface WishBannersSource {
 
 const toPoolCells = (items: WishItem[], isFeatured: boolean) =>
   items.map(({ id, name, rarity }) => ({ id, isFeatured, name, rarity }));
-
 // The banner the screen is on, the banners on offer and the open banner's pool: the banners the world offers now, their
 // Pools read from the stat tables and named in the reader's language, the Permanent ones and each event banner the
 // Schedule has open at the game's time

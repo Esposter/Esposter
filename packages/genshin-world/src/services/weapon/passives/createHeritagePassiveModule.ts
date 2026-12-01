@@ -7,7 +7,6 @@ import { startKitCooldown } from "#src/services/kit/effects/startKitCooldown";
 import { takeOne } from "@esposter/shared";
 
 const HERITAGE_COOLDOWN_ID = "heritageCooldown";
-
 // Heritage at its rank: the character who comes on the field after a switch gains the rank's ATK percentage for the
 // Rank's seconds, and holds off the next for the rank's cooldown on its wielder
 export const createHeritagePassiveModule = (params: number[]): PassiveModule => {

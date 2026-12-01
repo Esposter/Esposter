@@ -20,7 +20,6 @@ type TMXLayerChildParent = Extract<
       | typeof TMXTagName.Layer;
   }
 >;
-
 // A group holds layers, an image layer its image and a tile layer its data, and each holds its properties
 export const openTmxLayerChild = (
   parent: TMXLayerChildParent,

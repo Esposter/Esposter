@@ -50,7 +50,6 @@ export const reducePressedGesture = (
         };
         return reduceMarqueeGesture({ ...state, gesture: marquee }, marquee, event);
       }
-
       // An Alt drag starts with its copies selected in place of the originals, which a cancel restores
       if (gesture.originalIdCopyIdMap) {
         const copying: GestureMoving = {

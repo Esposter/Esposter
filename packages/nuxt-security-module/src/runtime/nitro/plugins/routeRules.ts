@@ -30,7 +30,6 @@ export const createRouteRulesPlugin = (routeRules: Record<string, SecurityRules>
       return routesResolved;
     });
   });
-
 // The headers a response the server writes itself carries under a path, which no page renders.
 // They are the path's resolved resource headers, and the embedder policy its pages send.
 // A dedicated worker's script is refused without that embedder policy.

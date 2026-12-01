@@ -22,7 +22,6 @@ export interface ShopGood {
   // The sub tab a good is shown on, where its shop has tabs: the Realm Depot's six, by the table's sub tab id
   tabId?: number | undefined;
 }
-
 // What a good's limit is counted from: its id, its buy limit and the refresh the limit comes back on. A good with no
 // Sale dates, such as a Paimon's Bargains rotation's, is counted from these alone
 export type ShopGoodLimit = Pick<ShopGood, "buyLimit" | "goodsId" | "refresh">;

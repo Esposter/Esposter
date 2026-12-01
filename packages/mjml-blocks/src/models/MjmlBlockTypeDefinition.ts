@@ -11,7 +11,6 @@ export type MjmlBlockTypeDefinition<TNode extends BlockNode = BlockNode, TContex
   TContext
 > &
   MjmlContentDefinition<TNode>;
-
 // The fields every block type definition has, whatever its content kind
 type MjmlBlockTypeFields<TNode extends BlockNode, TContext> = Pick<BlockTypeDefinition<TNode>, "slots" | "type"> & {
   allowedAttributes: Record<string, string>;
@@ -22,7 +21,6 @@ type MjmlBlockTypeFields<TNode extends BlockNode, TContext> = Pick<BlockTypeDefi
   hasAlternativeText: boolean;
   render: (node: BlockNode, slots: Record<string, MjmlJson[]>, context: TContext) => MjmlJson;
 };
-
 // The content kind a definition declares, keyed to the props schema that holds its content: a label or raw kind holds a
 // String, rich text holds its consumer's content, and a definition without a kind holds no content of its own
 type MjmlContentDefinition<TNode extends BlockNode> =
@@ -32,6 +30,5 @@ type MjmlContentDefinition<TNode extends BlockNode> =
     }
   | { contentKind: typeof MjmlContentKind.RichText; propsSchema: z.ZodType<OwnProps<TNode["props"]>> }
   | { contentKind?: undefined; propsSchema: z.ZodType<OwnProps<TNode["props"]>> };
-
 // The props of a node whose content is a string: a label or raw kind's content schema parses one
 type MjmlStringContentProps<TNode extends BlockNode> = { content: string } & OwnProps<TNode["props"]>;

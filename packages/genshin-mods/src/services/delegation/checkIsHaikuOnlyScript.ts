@@ -29,7 +29,6 @@ const HIDDEN_CALL_REGEX = new RegExp(String.raw`(?<![\w$])(?:${HIDDEN_NAMES.join
 const QUOTED_ACCESS_REGEX = new RegExp(String.raw`\[\s*(['"${"`"}])(?:agent|${HIDDEN_NAMES.join("|")})\1\s*\]`, "u");
 const AGENT_CALL_REGEX = /(?<![\w$])agent\s*\(/gu;
 const AGENT_NAME_REGEX = /(?<![\w$])agent(?![\w$])/gu;
-
 // Whether a script provably launches every agent on haiku.
 // Each `agent(` call in its code passes the haiku model in its options, and there is at least one.
 // A script that is absent, cannot be read as code, or names a workflow it does not hold is refused.

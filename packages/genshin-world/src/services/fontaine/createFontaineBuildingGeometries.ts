@@ -56,7 +56,6 @@ const createFrustumGeometry = (
     .rotateY(Math.PI / 4)
     .scale(baseHalfWidth, 1, baseHalfDepth)
     .translate(0, baseY + height / 2, 0);
-
 // A Fontaine building as its stone, iron, gold, slate and awning, one geometry each, from its bays, depth and storeys:
 // A solid stone block of arched ground floor and storeys, each storey capped by a gold cornice, every upper bay with a
 // Balcony of iron rails and a flower box, the mansard roof of two slopes with a dormer in each bay, an awning over each
@@ -150,7 +149,6 @@ export const createFontaineBuildingGeometries = ({
       ]);
     }
   }
-
   // The mansard's lower slope breaks at its height, the shallow upper one rising from there to the roof's top
   const dormerY = roofBaseY + FONTAINE_MANSARD_LOWER_HEIGHT * FONTAINE_DORMER_SLOPE_POSITION;
   const dormerSurfaceZ = halfDepth * (1 - (1 - FONTAINE_MANSARD_LOWER_TAPER) * FONTAINE_DORMER_SLOPE_POSITION);
@@ -176,7 +174,6 @@ export const createFontaineBuildingGeometries = ({
       FONTAINE_MANSARD_UPPER_HEIGHT,
     ),
   ];
-
   // An iron lamp post stands at each front corner, its gold lantern on the post's head
   const lampPostGeometry = createLatheStackGeometry({
     isFaceted: false,

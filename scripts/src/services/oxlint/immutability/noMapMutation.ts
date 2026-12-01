@@ -8,14 +8,12 @@ import { defineRule } from "@oxlint/plugins";
 const PROJECTING_METHODS = new Set(["flatMap", "map"]);
 
 type CallbackFunction = ESTree.ArrowFunctionExpression | ESTree.Function;
-
 // The identifier a member chain such as `element.child.field` starts from, or nothing when it starts from anything else
 const getRootName = (node: ESTree.Node): string | undefined => {
   let current = node;
   while (current.type === "MemberExpression") current = current.object;
   return current.type === "Identifier" && current !== node ? current.name : undefined;
 };
-
 // The parameters a function binds, and the element one of them is when the function is a projecting callback
 interface Scope {
   element?: string | undefined;

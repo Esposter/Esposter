@@ -14,7 +14,6 @@ import { BannerKind } from "genshin-interface";
 // And certain at hard pity
 const computeRarityRate = ({ base, hardPity, softPityStart, softPityStep }: RarityRate, wishNumber: number): number =>
   wishNumber >= hardPity ? 1 : Math.min(base + Math.max(wishNumber - softPityStart + 1, 0) * softPityStep, 1);
-
 // One wish on a banner, drawn from one number of the random source: under the five-star rate a five-star, under that
 // And the four-star rate a four-star, the four-star's rate capped so the two fill every number at its guarantee, and a
 // Three-star weapon otherwise. A five-star leaves the four-star counter running, so its guarantee passes to the next

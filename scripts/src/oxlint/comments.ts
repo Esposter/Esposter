@@ -42,9 +42,8 @@ import { definePlugin } from "@oxlint/plugins";
  * `no-padded-comment` enforces the formatting skill's rule that a `//` comment is the separator above its code, with no
  * blank line before or after it. A gap above is joined by its fix; one below is reported only, since a comment left
  * above a blank line describes nothing and where it belongs is a reader's call. It allows the gaps the skill names —
- * under the import block or a block comment, and before a lifecycle hook or watcher. The config does not enable the
- * rule yet; once it does, the test files, whose vitest padding rules require the blank line a comment on a test or a
- * hook sits under, are to be switched off there.
+ * under the import block or a block comment, and before a lifecycle hook or watcher — and passes any file that imports
+ * vitest, whose padding rules require the blank line a comment on a test, a hook or an expect group sits under.
  *
  * `no-trailing-comment` enforces the formatting skill's rule that a `//` comment sits on its own line above its
  * code. Stock `no-inline-comments` reads block comments too, and so fires on the `@vue-ignore` block a props

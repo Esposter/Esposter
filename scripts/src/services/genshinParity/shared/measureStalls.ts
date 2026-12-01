@@ -58,7 +58,6 @@ const RECORD_FRAMES_SCRIPT = `
     },
   });
 `;
-
 // Opens the screen on the parity page at a viewport and device ratio, runs the orbit and walk states, prints a row for
 // A state, and writes the run beside the rest of the parity tool's output. Its page is the one `genshin:parity` serves.
 // With a trace, each GPU call the page makes is recorded too, with each node material three builds and each program it

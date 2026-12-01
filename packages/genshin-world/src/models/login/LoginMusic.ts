@@ -42,7 +42,6 @@ const musicSegmentSchema = z.object({
   voices: z.array(musicVoiceSchema),
   volume: z.number(),
 }) satisfies z.ZodType<MusicSegment>;
-
 // The login's music as `renderMusicSegment` takes it: the piece's playlist of segments, and the order its passes
 // Play them in
 export const loginMusicSchema = z.object({

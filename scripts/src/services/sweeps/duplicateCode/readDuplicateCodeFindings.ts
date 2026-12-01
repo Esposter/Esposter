@@ -24,7 +24,6 @@ import { join, resolve, sep } from "node:path";
 // Reads the JSON report it writes. The launcher picks the platform binary, and `--absolute` keeps every fragment's name
 // The absolute path the finder relates to the repository root.
 const JSCPD_LAUNCHER = createRequire(import.meta.url).resolve("jscpd/run-jscpd.js");
-
 // The JSON report goes into a temporary directory that is removed once it is read, so the scan leaves nothing behind.
 // The gate reads with the ignore list its constants hold, and the duplicate-test-code ledger reads the test files too.
 export const readDuplicateCodeFindings = (

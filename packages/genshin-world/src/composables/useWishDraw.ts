@@ -45,7 +45,6 @@ interface WishDrawSource {
   // The draws the wish history keeps, which the draws of each set are appended to
   wishHistory: Ref<WishDrawSave[]>;
 }
-
 // A set's wishes made: the counters, the wallet and the characters' copies after them, every weapon drawn into the bag,
 // And what each drew shown until a click goes on, a card each in the order the game shows them
 export const useWishDraw =

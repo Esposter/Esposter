@@ -20,7 +20,6 @@ interface AttackInstancePassive {
   maximumInstances: number;
   seconds: number;
 }
-
 // A passive whose wielder obtains a status on a hit its predicate names, once every cooldown. The status adds the share
 // Of Elemental Mastery as base damage to the hits of its attack tags the wielder deals, and ends after its instances or
 // Its seconds, whichever comes first

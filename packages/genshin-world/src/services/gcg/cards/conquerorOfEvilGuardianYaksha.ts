@@ -27,7 +27,6 @@ export const conquerorOfEvilGuardianYaksha: GcgCardModule = {
     return mask && mask.usages > 0 ? { count: 1, element: Element.Anemo } : undefined;
   },
 };
-
 // The Yaksha's Mask attached to a character, if she has one
 const findYakshasMask = (
   duel: GcgDuel,

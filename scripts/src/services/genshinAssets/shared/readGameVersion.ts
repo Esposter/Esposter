@@ -5,7 +5,6 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const CONFIGURATION_FILE_NAME = "config.ini";
-
 // The installed game's version, as its own config keeps it beside the executable
 export const readGameVersion = async (): Promise<string> => {
   const configurationPath = join(dirname(GAME_EXECUTABLE_PATH), CONFIGURATION_FILE_NAME);

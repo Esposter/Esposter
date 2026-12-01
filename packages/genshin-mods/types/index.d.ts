@@ -12,7 +12,6 @@ export interface CommissionTask {
   status: "completed" | "in_progress" | "pending";
   subject: string;
 }
-
 // Which mods are on, each switched by its own command and kept in the store as one record
 export interface EnabledMods {
   commission: boolean;
@@ -23,7 +22,6 @@ export interface EnabledMods {
   ward: boolean;
   waypoints: boolean;
 }
-
 // What the sins mod last found: its scores when the call answered, or why it could not score the last prompt
 export type SinStatus = "answered" | "failed" | "no-key" | "node-too-old" | "unchecked";
 

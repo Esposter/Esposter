@@ -48,7 +48,6 @@ import { getResultAsync } from "@esposter/shared";
 interface Props extends WorldScreenProps {
   isHeld?: boolean | undefined;
 }
-
 // The world, opened once the names and the game's tables it reads its save and runs its rules by have arrived, with the
 // Starting team's kits its first frame builds their combatants from, and the ground, the catalogue and the animals its
 // First frame draws. The bag's weapons, materials and names are read as the save loads, so the world is made only then.

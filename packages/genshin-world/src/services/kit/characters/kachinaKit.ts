@@ -4,13 +4,11 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 
 export const KACHINA_CHARACTER_ID = 10_000_100;
-
 // The Weight of Stone, Kachina's Ascension 4 passive: Turbo Twirly's DMG is increased by 20% of her DEF, as the
 // Passive's text in the game gives it. Her Ascension 1 passive, Mountain Echoes, waits on the Nightsoul Burst of nearby
 // Members, which the kit has no event for
 const ASCENSION_4 = 4;
 const WEIGHT_OF_STONE_DEFENSE_SHARE = 0.2;
-
 // Kachina's behaviour: her strikes, charged attack, plunges and burst's hit are her record's alone, and from Ascension
 // 4 Turbo Twirly's hits add 20% of her DEF. Her skill's Turbo Twirly, her Nightsoul's Blessing and her other passives
 // Wait on their hooks, and her record's frames and areas are provisional, read from Xiangling's gcsim hitmarks and the

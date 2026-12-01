@@ -24,7 +24,6 @@ export const getUnterminatedResults = (text: string): UnterminatedResult[] => {
       const bindingName = getBindingName(top);
       const isKeptHere = parent?.type === "ExpressionStatement" || parent?.type === "VariableDeclarator";
       if (bindingName === undefined && !isKeptHere) return [];
-
       // An assignment writes a name declared elsewhere, so its later reads are read from the whole file
       const scope = parent?.type === "AssignmentExpression" ? program : getScope(call);
       if (bindingName !== undefined && checkIsBindingTerminated(call, bindingName, scope)) return [];

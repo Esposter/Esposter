@@ -19,7 +19,6 @@ import { basename, join } from "node:path";
 
 // Unity's ShaderPropertyFlags.Gamma: a colour the shader reads as saved
 const GAMMA_FLAG = 32;
-
 // Each shader's colour and vector names by its path ID, read from the property table of every copy of it: a shader is
 // Found by its path ID in the asset index, its file by the offset the index gives it, and its block exported raw a
 // Folder per file into a folder removed once read. A file holds one shader or two, read together, and a name two copies

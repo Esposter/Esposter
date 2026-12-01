@@ -6,7 +6,6 @@ import { takeOne } from "@esposter/shared";
 
 const DRUNKEN_MIST_DAMAGE = 1;
 const DRUNKEN_MIST_HEAL = 2;
-
 // Drunken Mist, which Signature Mix summons: at the end phase, 1 Cryo DMG and 2 HP healed to the active character.
 // It has two usages.
 export const drunkenMist: GcgCardModule = {

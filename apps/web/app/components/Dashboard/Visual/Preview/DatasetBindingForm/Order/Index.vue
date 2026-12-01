@@ -9,7 +9,6 @@ import { getDatasetSeriesTitle } from "#src/services/dashboard/dataset/getDatase
 interface Props {
   series: DatasetQuerySeries[];
 }
-
 // Absent until a ranking is chosen, so the categories keep the order their rows first name them
 const order = defineModel<DatasetQueryOrder | undefined>({ required: true });
 const { series } = defineProps<Props>();

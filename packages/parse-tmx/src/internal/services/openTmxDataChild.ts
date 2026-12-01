@@ -14,7 +14,6 @@ const chunkAttributeKindMap = {
   x: AttributeKind.RequiredNumber,
   y: AttributeKind.RequiredNumber,
 } as const;
-
 // Infinite maps write a layer's cells as chunks, each with its own queued data in the encoding the layer's data wrote.
 // A `<tile>` cell is recorded as its gid, which is the form a data element with no encoding takes.
 export const openTmxDataChild = (

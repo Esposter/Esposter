@@ -74,7 +74,6 @@ export const directMessageRouter = router({
         );
       if (acceptedFriendships.length !== targetUserIds.length)
         throw getInvalidOperationError(Operation.Create, DerivedDatabaseEntityType.DirectMessage, userId);
-
       // The room is inserted unless one already holds this participant set.
       // The memberships name their room by its key, rather than by an id this request generated.
       // So they land on whichever room the key belongs to, and the room is read back at the end of the same batch.
@@ -135,7 +134,6 @@ export const directMessageRouter = router({
     const participantIds = await readDirectMessageParticipantIds(ctx.db, roomId);
     const addedUsers = await readAddableDirectMessageParticipants(ctx.db, actorUser.id, participantIds, userIds);
     const addedUserIds = addedUsers.map(({ id }) => id);
-
     // The memberships and the key are one batch, and both are written only while the room still holds the key.
     // The list is computed from that key.
     // A refused key inserts no membership, so the key and the memberships it names land together or not at all.

@@ -41,7 +41,6 @@ const getDateValue = (name: string, value: Filter["value"]): Date => {
   if (!(value instanceof Date)) throw getInvalidValueError(name, value);
   return value;
 };
-
 // Each filter adds one condition on the message row, and the conditions are and-joined.
 // A second filter of a type narrows alongside the first, so one list of conditions is the whole answer.
 // A room searches only itself: a filter that names another room is the caller's to fan out, so it is refused here

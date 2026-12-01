@@ -20,7 +20,6 @@ export type SqliteTable = <TTableName extends string, TColumnsMap extends Record
   name: TTableName;
   schema: undefined;
 }>;
-
 // The callback a table declares its extra constraints and indexes in, handed the built columns it may name
 export type SqliteTableExtraConfig<TTableName extends string, TColumnsMap extends Record<string, ColumnBuilderBase>> = (
   self: BuildColumns<TTableName, ReturnType<typeof createMetadataSchema> & TColumnsMap, "sqlite">,

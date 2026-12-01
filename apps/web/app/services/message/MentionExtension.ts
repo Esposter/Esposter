@@ -14,7 +14,6 @@ const MentionWithType = Mention.extend({
     };
   },
 });
-
 // Drawn in the tokens rather than their values, so a mention follows the theme it is read in
 export const MentionExtension = MentionWithType.configure({
   HTMLAttributes: {

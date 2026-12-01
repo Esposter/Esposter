@@ -33,7 +33,6 @@ const getMoveSnap = (
     scale,
   );
 };
-
 // A move previews the selection shifted by the pointer's travel from the press, snapped to the other elements, or the
 // Copies of it an Alt drag makes, and holds the guides of the alignments it snapped to. A release commits the shift as
 // One edit and clears the guides. A cancel of an Alt drag restores the originals as the selection, since its copies are

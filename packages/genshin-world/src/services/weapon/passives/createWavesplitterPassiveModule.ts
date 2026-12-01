@@ -12,7 +12,6 @@ import { takeOne } from "@esposter/shared";
 const WAVESPLITTER_CLOCK_ID = "wavesplitterClock";
 // The most stacks Wavesplitter holds, as its text gives
 const WAVESPLITTER_MAXIMUM_STACKS = 5;
-
 // Wavesplitter at its rank: a clock ticks every interval from the start of the battle, and on each tick its wielder is
 // On the field, she gains a stack, up to five. Each stack raises the DMG she deals by the rank's first share and the
 // DMG she takes by its second. A DMG taken takes one stack away. The stacks stay when she leaves the field, and a tick

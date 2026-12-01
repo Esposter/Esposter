@@ -7,7 +7,6 @@ import { getCurve } from "#src/services/genshinParity/sky/getCurve";
 import { smoothstep } from "#src/services/genshinParity/sky/smoothstep";
 
 const LEAST_DIVISOR = 1e-4;
-
 // Each term's weight at a ray, as the game's sky shader sums them: the sky's colour from its gradient, blended from
 // Away from the sun to toward it, the halo over its reach toward the sun and all round once the sun is up, the sun's
 // Halo as three widening lobes and the moon's glow

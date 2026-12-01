@@ -19,7 +19,6 @@ const endKitEffect = (effect: KitEffect, { body }: KitContext): KitStrike | unde
   if (effect.kind === "shield") return stepKitShield(effect, body.position);
   return undefined;
 };
-
 // The effects on the team run on by a step, written in place in three walks: each effect's seconds run down and a
 // Stance's held seconds run up, then each field's schedule runs on, then the summons land their hits and the taunts,
 // Bubbles and shields that end explode. A field's tick reads the world's combat state, and an effect a tick adds starts

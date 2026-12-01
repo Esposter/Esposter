@@ -8,7 +8,6 @@ export interface PersonaCharacter {
   displayName: string;
   name: string;
 }
-
 // Everything the spinner and the prompt hint show for one character. The verbs carry both layers, the base Teyvat
 // Content with the character's own behind it; the tips are the character's lines, shown under their name
 export interface PersonaSpinner {
@@ -17,7 +16,6 @@ export interface PersonaSpinner {
   tips: string[];
   verbs: string[];
 }
-
 // What the status script prints: the character, and whether it is this session's own record rather than the pin or
 // The birthday pick standing in while the start hook is still recording
 export interface PersonaStatus {

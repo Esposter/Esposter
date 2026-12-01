@@ -24,7 +24,6 @@ declare global {
     setSceneCloudLayer: SetCloudLayer;
   }
 }
-
 // The game's own textures the cloud layer's program samples, by its slot (Login/Scene/Index.reference.ts, source
 // `cloudLayerShader`), served from the extraction with the witness's exports: a reference the layer is drawn over to
 // Read what its settings can recover before textures of ours stand in for them, never shipped
@@ -41,7 +40,6 @@ const BAND_SETTING_PREFIX = "cover.";
 const COLOR_SETTINGS = ["lit", "shade"] as const;
 // Each solved setting's first step, a tenth of the shares most of them are
 const SETTING_STEP = 0.1;
-
 // A reference's sky drawn with the scene's cloud layer over the game's own textures, or told to over the ones the scene
 // Synthesizes, at the settings given, read against the reference's as the atmosphere pass reads it
 // (`readSkyComparison`): each setting a cloud layer's uniform by its name (a number, or a vector's or a colour's

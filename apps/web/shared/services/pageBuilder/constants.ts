@@ -13,12 +13,10 @@ export const MAX_WEBPAGE_NODES = 2000;
 export const SURVEY_INVITE_BUTTON_COLOR = "#F63A4D";
 // The semantic tags a section renders under, which its props type and its schema both take
 export const SECTION_TAGS = [HtmlTag.Div, HtmlTag.Footer, HtmlTag.Header, HtmlTag.Main, HtmlTag.Section] as const;
-
 // Every type a webpage slot may hold but a Column, which only Columns holds, and a Tab, which only Tabs holds
 export const WEBPAGE_PLACEABLE_NODE_TYPES = Object.values(WebpageNodeType).filter(
   (type): type is WebpagePlaceableNode["type"] => type !== WebpageNodeType.Column && type !== WebpageNodeType.Tab,
 );
-
 // The most characters a style value may hold, so one value cannot grow a rule past what a render writes
 export const MAX_STYLE_VALUE_LENGTH = 200;
 // The most characters a node's id may hold, and each of its text props: a label, a text, alt text or a title
@@ -92,7 +90,6 @@ export const STYLE_PROPERTY_NAMES = [
 ] as const;
 // The elements a serialiser writes without a closing tag
 export const WEBPAGE_VOID_TAGS: string[] = ["br", "hr", "img", "input", "meta", "source"];
-
 // The widest pixel width the tablet override applies at, after Webflow's breakpoints
 export const TABLET_BREAKPOINT_WIDTH = 991;
 // The widest pixel width the mobile override applies at, the narrowest of the three breakpoints
@@ -105,7 +102,6 @@ export const STYLE_BREAKPOINT_ORDER = [StyleBreakpoint.Base, StyleBreakpoint.Tab
 // The pixel width each device other than desktop draws the page at, inside its own breakpoint
 export const DEVICE_WIDTH_MAP: Readonly<Record<Exclude<PageBuilderDevice, typeof PageBuilderDevice.Desktop>, number>> =
   Object.freeze({ [PageBuilderDevice.Mobile]: 375, [PageBuilderDevice.Tablet]: 768 });
-
 // A UUID that names no survey, the one value a survey invite's id takes until its author chooses a survey
 export const NO_SURVEY_ID = ZERO_UUID;
 // The picture an inserted image or video shows until its author chooses a file. It is the app's own file, so a page

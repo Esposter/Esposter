@@ -13,7 +13,6 @@ import { takeOne } from "@esposter/shared";
 const FLOWRIDER_ID = "flowrider";
 const FLOWRIDER_COOLDOWN_ID = "netSnapperFlowriderCooldown";
 const FLOWRIDER_HIT_COOLDOWN_ID = "netSnapperFlowriderHitCooldown";
-
 // Net Snapper at its rank: an Elemental Skill its wielder uses gives Flowrider for the rank's seconds.
 // Flowrider can be given once every cooldown the rank gives in seconds.
 // An attack hit the wielder lands while it stands queues a small AoE at the rank's multiplier of ATK.

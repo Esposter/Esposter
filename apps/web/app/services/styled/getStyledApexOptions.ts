@@ -43,7 +43,6 @@ export const getStyledApexOptions = ({ isDark, options, series, type }: StyledAp
   );
   return { ...styledOptions, series };
 };
-
 // Apex writes a formatter's output raw whenever it differs from the value it formatted, and a line's title is the one
 // Case that differs: its x value is an index, which the chart formats into its category's name. So the title is escaped
 // Whatever formatter produced it, Apex's own included. A series row's name is escaped the same way, after the default

@@ -7,7 +7,6 @@ export const ALL_DAYS_OF_WEEK: number[] = [1, 2, 3, 4, 5, 6, 7];
 export const DOMAIN_ENTRANCE_STAND_IN_COLOR = "#7b8fa6";
 export const DOMAIN_ENTRANCE_STAND_IN_HEIGHT = 6;
 export const DOMAIN_ENTRANCE_STAND_IN_WIDTH = 2;
-
 // How far east of an entrance's arrival the stand-in arena's place lies, in world units. PROVISIONAL until the domain's
 // Scene export gives its own transfer point
 export const DOMAIN_ARENA_OFFSET = 30;

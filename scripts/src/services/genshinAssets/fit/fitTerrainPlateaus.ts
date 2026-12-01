@@ -12,7 +12,6 @@ const PLATEAU_RADII = [96, 48, 24];
 const FALLOFF_SHARE = 0.25;
 // Candidate centres stand this share of a radius apart
 const CENTRE_SPACING_SHARE = 0.5;
-
 // Places plateaus greedily on a residual grid: each round, the disc whose top and falling edge, fitted by least squares
 // To the samples it draws on, take the most squared error off is a plateau at that height (`placeTerrainFeatures`).
 // Returns the plateaus and the residual they leave

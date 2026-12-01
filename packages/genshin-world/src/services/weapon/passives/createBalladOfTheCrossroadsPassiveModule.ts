@@ -14,7 +14,6 @@ import { takeOne } from "@esposter/shared";
 const BALLAD_COOLDOWN_ID = "balladOfTheCrossroadsCooldown";
 const SACRED_WINE_ID = "bountifulSeaSacredWine";
 const LUNAR_REACTIONS = Object.values(LunarReactionType).map((reactionType) => ({ reactionType }));
-
 // Ballad of the Crossroads at its rank: a Lunar reaction the wielder triggers restores it the rank's Energy and gives
 // The Sacred Wine effect for the rank's seconds, which raises its Max HP by the rank's percentage and the CRIT DMG of
 // The Lunar reaction DMG it deals by the rank's amount. The whole effect is triggered at most once every

@@ -2,7 +2,6 @@ import type { ESTree } from "@oxlint/plugins";
 
 export const checkIsNode = (value: unknown): value is ESTree.Node =>
   typeof value === "object" && value !== null && "type" in value && typeof value.type === "string";
-
 // Every node under a node, the node itself included, read off its keys rather than a visitor's key list
 export const collectNodes = (root: ESTree.Node): ESTree.Node[] => {
   const nodes: ESTree.Node[] = [];

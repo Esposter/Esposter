@@ -41,7 +41,6 @@ const renderNoteNode = renderJSONContentToString<Mark, Node>({
     text: ({ node }) => escapeHTML(node.text ?? ""),
   },
 });
-
 // A note's document as the HTML a reader sees, sanitised at the render boundary. Both the note view and the page
 // Builder's text and email rich text render through it, so one writing kit and one sanitiser shape every read. It
 // Renders from the schema's own output specs with no DOM: `@tiptap/html`'s `generateHTML` throws wherever `window` is

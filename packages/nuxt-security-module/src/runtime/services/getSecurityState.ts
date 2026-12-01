@@ -8,7 +8,6 @@ export interface SecurityState {
 }
 
 const securityStateByEvent = new WeakMap<H3Event, SecurityState>();
-
 // The event's state, created empty the first time anything reads it
 export const getSecurityState = (event: H3Event): SecurityState => {
   const cachedState = securityStateByEvent.get(event);

@@ -3,7 +3,6 @@ import type { Plugin } from "vite";
 import { NAVIGATION_DENYLIST_MODULE } from "#src/runtime/constants";
 
 const RESOLVED_NAVIGATION_DENYLIST_MODULE = `\0${NAVIGATION_DENYLIST_MODULE}`;
-
 // Read when the worker is built, after Nitro has its routes, so the module is the server's routes as they stand then
 export const createNavigationDenylistPlugin = (getNavigationDenylist: () => readonly RegExp[]): Plugin => ({
   load(id) {

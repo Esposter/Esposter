@@ -4,7 +4,6 @@ import { GlobeConfiguration } from "#src/services/visual/GlobeConfiguration";
 import { getResult, noop } from "@esposter/shared";
 
 const { sampleCount, warmupFrames } = GlobeConfiguration;
-
 // The globe is decoration on the About page, so a browser that cannot make a WebGL context shows the page without it
 export const useGlobeScene = (canvas: Readonly<ShallowRef<HTMLCanvasElement | null>>) => {
   const { width } = useElementSize(canvas);
@@ -33,7 +32,6 @@ export const useGlobeScene = (canvas: Readonly<ShallowRef<HTMLCanvasElement | nu
     },
     { immediate: false },
   );
-
   // A still globe draws only when something has changed: the reader dragged it, or the window resized it
   const renderStill = () => {
     if (isReducedMotion.value) scene?.draw(elapsed, true);

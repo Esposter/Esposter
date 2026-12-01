@@ -57,7 +57,6 @@ const progress: ForgeProgress = {
     { count: 5, queueId: 1, recipeId: 11_001, startedAt: now.subtract({ seconds: 13 }), unitSeconds: UNIT_SECONDS },
   ],
 };
-
 // A four-star weapon the forge yields, and a three-star weapon the bag already holds, whose entry the order's weapons
 // Are told from
 const getWeaponData = (rarity: number) => {

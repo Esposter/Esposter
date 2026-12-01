@@ -6,7 +6,6 @@ import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 
 // The outline is sampled at this many angles about y, each a radius of the stone's convex outline
 const PAVING_OUTLINE_COUNT = 24;
-
 // A paving stone as its outline's radii about its origin, read where the ray at each angle leaves the convex hull of
 // Its vertices, with its top and bottom the highest and lowest of them. Its vertices are in three's axes
 export const fitPavingStoneShape = (vertices: readonly (readonly [number, number, number])[]): PavingStoneShape => {

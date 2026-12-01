@@ -7,6 +7,5 @@ export const props = {
   ],
   title: "Equip",
 };
-
 // The bag holds no piece for the slot, so the picker lists nothing
 export const variants = { empty: { options: [] } };

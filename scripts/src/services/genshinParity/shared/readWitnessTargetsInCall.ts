@@ -22,7 +22,6 @@ declare global {
     }>;
   }
 }
-
 // One call of the witness page's `renderWitnessTargets`, drawing the names given and reading them back as floats: each
 // Handed over as base64 and decoded here, along with the parts and the view's size the page draws them at
 export const readWitnessTargetsInCall = async (

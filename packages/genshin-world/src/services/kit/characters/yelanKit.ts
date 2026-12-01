@@ -60,7 +60,6 @@ const CONSTELLATION_2_HITMARK_SECONDS = toKitSeconds(17);
 const CONSTELLATION_2_INTERVAL_SECONDS = 1.8;
 const CONSTELLATION_2_INTERVAL_ID = "yelan-constellation-2-interval";
 const CONSTELLATION_2_RADIUS = 0.5;
-
 // Yelan's behaviour: Depth-Clarion Dice sets its field as it is cast, which waves an Exquisite Throw each second from a
 // Second after its hit for its seconds, and each Lingering Lifeline hit throws one more while the field stands.
 // Her Breakthrough Barb's own hit and Constellations 4 and 6 are not built. Her Ascension 1 passive is built from

@@ -6,7 +6,6 @@ import { tenguJuuraiStormcluster } from "#src/services/gcg/cards/tenguJuuraiStor
 import { createGcgSummonAfterDamage } from "#src/services/gcg/effects/createGcgSummonAfterDamage";
 
 const KOUKOU_SENDOU_DAMAGE = 2;
-
 // Subjugation: Koukou Sendou, Kujou Sara's elemental burst: 2 Electro DMG, and Tengu Juurai: Stormcluster is summoned
 // (the wiki's Subjugation: Koukou Sendou)
 export const koukouSendou: GcgSkillModule = {

@@ -6,7 +6,6 @@ import { join } from "node:path";
 // Lowercased, with each run of digits read as a number. A code-unit sort would put `WaterUniforms` before
 // `WaterfallSheet`, which the rule reports
 const compareSourcePaths = new Intl.Collator("en-US", { numeric: true }).compare;
-
 // Every line is `export *`, so two modules exporting one name are an ambiguity TypeScript reports (TS2308) in the
 // Package's own typecheck and in every consumer resolving its source — never a name quietly left out of the barrel.
 // An unchanged barrel is never rewritten: a sibling vendoring this source, built at the same time, reads it mid-write,

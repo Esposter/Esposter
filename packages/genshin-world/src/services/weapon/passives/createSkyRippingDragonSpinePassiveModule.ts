@@ -10,7 +10,6 @@ import { SMALL_AOE_AREA } from "#src/services/weapon/passives/constants";
 import { takeOne } from "@esposter/shared";
 
 const SKY_RIPPING_DRAGON_SPINE_ID = "skyRippingDragonSpine";
-
 // Skyward Pride's Sky-ripping Dragon Spine at its rank: its All DMG Bonus is a static line the rank carries. A burst
 // Its wielder uses starts the rank's seconds and the rank's count of vacuum blades, and each Normal or Charged Attack
 // Hit the wielder lands while both last queues a blade at the rank's multiplier of ATK, using one blade. The blade's

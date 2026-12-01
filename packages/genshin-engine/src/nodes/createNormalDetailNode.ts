@@ -5,7 +5,6 @@ import { cameraViewMatrix, mx_noise_float, normalWorld, positionWorld, vec3 } fr
 // The step the noise's gradient is taken over, in its own lattice units: small against a cell, large against float
 // Rounding
 const GRADIENT_STEP = 0.01;
-
 // A procedural normal detail: the engine's noise as a height a `wavelength` metres across, `amplitude` metres high,
 // Whose gradient over the surface leans the normal the material draws. The gradient is three finite differences of the
 // Noise, scaled to metres by the frequency, and only its part across the normal leans it. The leaned normal is in world

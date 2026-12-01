@@ -13,7 +13,6 @@ const PROFILE_DECIMALS = 4;
 // The decimals two rings' heights are told apart by, and the radius under which a vertex is the dome's apex
 const RING_DECIMALS = 4;
 const APEX_RADIUS = 1e-4;
-
 // A sky's cloud layer dome as profiles over its rings (`CloudLayerDome`): a dome of rings round a vertical axis, each
 // Ring one height, whose first texture coordinates run round it and up it as the wisps' strip, and whose second and
 // Third are the density's plane, each a turned projection of the azimuth out to a radius its ring's height sets. The

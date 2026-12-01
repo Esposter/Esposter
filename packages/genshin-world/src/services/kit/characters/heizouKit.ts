@@ -37,7 +37,6 @@ const CONSTELLATION_4_FIRST_TAG_ENERGY = 9;
 const CONSTELLATION_4_LATER_TAG_ENERGY = 1.5;
 
 export const HEIZOU_CHARACTER_ID = 10_000_059;
-
 // Penetrative Reasoning gives the rest of the team Elemental Mastery as a Heartstopper Strike hit lands, from Ascension
 // 4
 const addPenetrativeReasoning = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
@@ -51,7 +50,6 @@ const addPenetrativeReasoning = ({ kitEffectState, party }: KitContext, { combat
         source: "heizou-a4",
       });
 };
-
 // Heizou's behaviour: Fudou Style Vacuum Slugger counts the enemies its aura check tags afresh each cast, and each it
 // Tags, up to 4 a cast, that holds an aura Windmuster Iris takes has an Iris cast where it stands, in the first of the
 // Four elements it holds. Penetrative Reasoning from Ascension 4 and Constellation 4's Energy are built. His Ascension

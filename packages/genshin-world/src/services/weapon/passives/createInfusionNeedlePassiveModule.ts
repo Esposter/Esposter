@@ -8,7 +8,6 @@ import { takeOne } from "@esposter/shared";
 
 const INFUSION_NEEDLE_STATUS_ID = "infusionNeedle";
 const INFUSION_NEEDLE_SECONDS = 5;
-
 // Infusion Needle at its rank: after its wielder picks up an elemental orb or particle, each normal or charged attack
 // It lands deals an extra hit of the rank's share of ATK, for five seconds. Provisional: one extra hit per attack, not
 // Per hit

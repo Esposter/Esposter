@@ -6,7 +6,6 @@ import { findSharedLabelRows } from "#src/services/genshinAssets/kits/wiki/findS
 const LIST_ENTRY_INDEX_REGEX = /\.\d+\.$/u;
 // A top-level list's hit, `hits.fieryRainArrows.0`, whose action is its list, as no path comes before its `hits.`
 const TOP_LEVEL_LIST_HIT_REGEX = /^(?<list>hits\.[^.]+)\.\d+$/u;
-
 // The rows each hit takes by its label, given as its path and label pairs. Hits sharing a label within one action take
 // Their rows together, so `burst.hits.0` and `burst.hits.1` share theirs where both are labelled `Skill DMG`. A hit's
 // Action is its path up to its last `hits.`, and a path with no `hits.`, a hit field's, is an action of its own. A

@@ -28,7 +28,6 @@ const MAX_COLOR_CHANNEL = 16;
 const MAX_ROTATION_ORDER = 5;
 const MAX_WEIGHTED_MODE = 3;
 const GRADIENT_TIME_SCALE = 65_535;
-
 // A script's fields read from its raw serialized bytes without its type data, by the shapes they take. Unity writes a
 // Script's fields in the order they are declared, each aligned to four bytes, with no names, so each offset from the
 // Header on is read as the first shape that fits it: a pointer the component's data holds (the check says which do), a

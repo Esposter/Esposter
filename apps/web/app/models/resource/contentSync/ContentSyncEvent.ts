@@ -15,7 +15,6 @@ export type ContentSyncEvent =
         | typeof ContentSyncEventType.SaveRefused
         | typeof ContentSyncEventType.TheirsTaken;
     };
-
 // What can happen to one opening's content: the person's actions, and the server's answers in whatever order they land
 export const ContentSyncEventType = {
   Edited: "Edited",

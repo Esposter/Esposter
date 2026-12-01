@@ -23,7 +23,6 @@ const PredefinedEntityMap = new Map([
   ["lt", "<"],
   ["quot", '"'],
 ]);
-
 // One pass over a whole XML 1.0 document, strict as the standard's well-formedness rules are, telling the handlers what
 // It reads. Line endings are normalised before the pass, as the standard has a processor do, so every position counts
 // Lines by "\n". Comments, processing instructions, the XML declaration and a DOCTYPE are read past; references are the

@@ -16,7 +16,6 @@ const PLACEHOLDER_SEGMENT_REGEX = /(?<=[a-z])X(?![a-z])/u;
 // A page in these folders describes what does not exist by design — a rejected direction, a deferred idea, a
 // Change not yet shipped — so every name in it resolves nowhere (the `openspec` skill, "The one status rule").
 const UNSHIPPED_PAGE_REGEX = new RegExp(`/(?:${OPENSPEC_UNSHIPPED_FOLDERS.join("|")})/`, "u");
-
 // Every code name a page cites that the source tree no longer holds. A member access (`Foo.bar`) is judged by its
 // Segments, since the source writes `foo.bar` and the page writes the type's name in front of it.
 export const getStaleNames = (pages: CitingPage[], sourceNames: ReadonlySet<string>): StaleNameFinding[] =>

@@ -4,7 +4,6 @@ import { roundMs } from "#src/services/genshinParity/shared/roundMs";
 import { tallyTime } from "#src/services/genshinParity/shared/tallyTime";
 
 const LISTED_BUILDS_PER_STATE = 12;
-
 // The node materials a state built, one line a material and object, most time first, so a build the state should not
 // Have made is named by what it was built for
 export const describeBuilds = (calls: GpuCall[]): string[] => {

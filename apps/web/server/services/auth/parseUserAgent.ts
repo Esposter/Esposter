@@ -9,12 +9,10 @@ interface UserAgentReading {
   deviceModel?: string | undefined;
   operatingSystemName?: string | undefined;
 }
-
 // A version that runs past four digits fails its token instead of being cut short.
 // So the label never shows a truncated number or a digit run the agent chose
 const createBrowserPattern = (tokens: string[]) =>
   new RegExp(`\\b(?:${tokens.join("|")})\\s*\\/\\s*(?<version>\\d{1,4})(?!\\d)`, "u");
-
 // A brand is found by its own token, before the engine tokens it shares. So a Chromium build names
 // Chromium, not the Chrome token it also carries
 const BROWSER_PATTERNS: NamedPattern[] = [
@@ -40,7 +38,6 @@ const getFirstMatch = (patterns: NamedPattern[], userAgent: string) => {
 const SAFARI_TOKEN_REGEX = /\bSafari\//u;
 const SAFARI_VERSION_REGEX = /\bVersion\/(?<version>\d{1,4})(?!\d)/u;
 const IOS_MOBILE_TOKEN_REGEX = /\bMobile\//u;
-
 // Safari is named only with its Version token, or with the Mobile token iOS WebKit sends where it omits the
 // Version. A Safari token alone also comes from a desktop engine or a Qt shell, so it names nothing by itself
 const getBrowser = (userAgent: string): UserAgentReading => {
@@ -51,7 +48,6 @@ const getBrowser = (userAgent: string): UserAgentReading => {
   if (version === undefined && !IOS_MOBILE_TOKEN_REGEX.test(userAgent)) return {};
   return { browserName: "Safari", browserVersion: version };
 };
-
 // Windows comes first, since a Windows Phone agent carries Android and iPhone tokens too.
 // The iOS-only browser tokens name iOS on their own, so a Mac-framed agent from an iOS browser still reads as iOS
 const OPERATING_SYSTEM_PATTERNS: NamedPattern[] = [
@@ -62,7 +58,6 @@ const OPERATING_SYSTEM_PATTERNS: NamedPattern[] = [
   { name: "Chrome OS", pattern: /\bCrOS\b/u },
   { name: "Linux", pattern: /\bLinux\b/u },
 ];
-
 // A model reads only where the agent names the device itself, so "like iPhone OS" on another platform is not one
 const DEVICE_MODEL_PATTERNS: NamedPattern[] = [
   { name: "iPad", pattern: /(?<!like )\biPad\b/iu },

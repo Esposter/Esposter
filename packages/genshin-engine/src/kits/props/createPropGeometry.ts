@@ -6,7 +6,6 @@ import { createLatheStackGeometry } from "#src/kits/architecture/createLatheStac
 
 // The segments every round prop is turned with. A record holds no segment count, so the kit fixes one for all kinds
 const PROP_RADIAL_SEGMENTS = 16;
-
 // A prop's fitted outline as one geometry: the boxes of a solid kind's hull, or a round kind's sections
 // Stood on their foot at their axis
 export const createPropGeometry = (outline: PropOutline): BufferGeometry => {

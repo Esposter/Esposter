@@ -35,7 +35,6 @@ export const JSONClassMap: Record<string, Class<Serializable>> = {
   Visual,
   WebpageEditor,
 };
-
 // One process can evaluate this module more than once, as the dev server does, and each evaluation creates its own
 // Classes. Every evaluation's map is published on globalThis under a key that survives the re-evaluation, so a lookup
 // Covers all of them instead of whichever evaluated last. The publication is weak, so an evaluation a hot reload
@@ -57,7 +56,6 @@ const getJSONClassMaps = (): Record<string, Class<Serializable>>[] =>
 
 export const getJSONClasses = (name: string): Class<Serializable>[] =>
   getJSONClassMaps().map((jsonClassMap) => takeOne(jsonClassMap, name));
-
 // The newest evaluation's class, which is what a value deserializes into
 export const getJSONClass = (name: string): Class<Serializable> => {
   const jsonClassMaps = getJSONClassMaps();

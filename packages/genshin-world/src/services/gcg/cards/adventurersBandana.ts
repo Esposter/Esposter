@@ -8,7 +8,6 @@ import { takeOne } from "@esposter/shared";
 
 const ADVENTURERS_BANDANA_HEAL = 1;
 const ADVENTURERS_BANDANA_HEALS_PER_ROUND = 3;
-
 // Adventurer's Bandana, an artifact: after its character uses a Normal Attack, it heals that character for 1 HP, up to
 // Three times per Round (the wiki's Adventurer's Bandana (Equipment Card))
 export const adventurersBandana: GcgCardModule = {

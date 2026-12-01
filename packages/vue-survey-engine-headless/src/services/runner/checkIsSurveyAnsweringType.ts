@@ -9,6 +9,5 @@ const NON_ANSWERING_NODE_TYPES = new Set<SurveyNodeType>([
   SurveyNodeType.Page,
   SurveyNodeType.Panel,
 ]);
-
 // A kind a response holds a value for, which an editor offering kinds of question reads before any node of it exists
 export const checkIsSurveyAnsweringType = (type: SurveyNodeType): boolean => !NON_ANSWERING_NODE_TYPES.has(type);

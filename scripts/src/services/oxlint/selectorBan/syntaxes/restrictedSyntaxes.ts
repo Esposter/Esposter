@@ -10,7 +10,6 @@ const SERVER_COUNT_ROLE_LIST = "countsByTopRole";
 const SERVER_COUNT_ROLE_FIELD = "count";
 
 const COUNT_FIELD_PATTERN = `/^(${SERVER_COUNT_FIELDS.join("|")})$/`;
-
 // Entries shared between script (`selector-ban/no-restricted-syntax`, through the script bans) and template expressions
 // (vize's `vue/no-restricted-syntax`) — the two hosts scan disjoint parts of an SFC, so a ban that applies to both
 // Contexts is read by both. A selector that cannot match one host's tree costs nothing there.

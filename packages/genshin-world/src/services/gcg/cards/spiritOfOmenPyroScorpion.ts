@@ -16,7 +16,6 @@ import { takeOne } from "@esposter/shared";
 const BURNING_ASSAULT_DAMAGE = 2;
 const PYRO_SCORPION_NEGATED_DAMAGE = 1;
 const PYRO_SCORPION_ENERGY_COST = 1;
-
 // Burning Assault, the Technique of Spirit of Omen: Pyro Scorpion: 2 Matching dice for 2 Pyro DMG, plus 1 for each
 // Stack of Scorpion Blessing, which it spends
 export const BURNING_ASSAULT_SKILL: GcgSkill = {
@@ -26,7 +25,6 @@ export const BURNING_ASSAULT_SKILL: GcgSkill = {
   id: BURNING_ASSAULT_ID,
   kind: GcgSkillKind.Technique,
 };
-
 // Burning Assault: its damage is read before it is dealt, and the Scorpocalypse's mark is cleared then, so only a
 // Defeat this use makes is heard after it
 export const burningAssault: GcgSkillModule = {
@@ -46,7 +44,6 @@ export const burningAssault: GcgSkillModule = {
     return { damageType: Element.Pyro, value: BURNING_ASSAULT_DAMAGE + getScorpionBlessingStacks(side) };
   },
 };
-
 // Spirit of Omen: Pyro Scorpion, an equipment giving its character the Technique: while she is active and holds energy,
 // A DMG she takes is 1 less for 1 Energy, and a stack of Scorpion Blessing is generated. Its one usage is spent on that
 export const pyroScorpion: GcgCardModule = {

@@ -20,7 +20,6 @@ export const writeCallSummary = (
       where: { id: { eq: callSessionId } },
     });
     if (!callSession?.roomId) return;
-
     // The line is worded by the duration it reports, which is what the renderer reads an ended call back as
     await createSystemRoomMessage(callSession.roomId, userId, String(callDurationSeconds), {
       replyToId: callSession.threadRootId || undefined,

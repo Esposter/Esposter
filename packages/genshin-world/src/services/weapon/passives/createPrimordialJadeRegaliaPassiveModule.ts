@@ -13,7 +13,6 @@ const PRIMORDIAL_JADE_REGALIA_SOURCE = "primordialJadeRegalia";
 const PRIMORDIAL_JADE_REGALIA_ENERGY_TASK_ID = "primordialJadeRegaliaEnergy";
 // The frames after a trigger its energy is restored at, as gcsim queues it to give Baizhu 6 ticks as the game does
 const PRIMORDIAL_JADE_REGALIA_ENERGY_FRAMES = 142;
-
 // Primordial Jade Regalia at its rank: its wielder's burst, or a shield it casts, gives it its element's DMG Bonus by
 // Each 1,000 Max HP it has up to a cap for the seconds given, and restores its energy once 142 frames after, a later
 // Trigger restarting that wait, as gcsim's jadefallssplendor.go does (OnBurst and OnShielded by the shield's owner, the

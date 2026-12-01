@@ -3,7 +3,6 @@ interface DisplacedIndex {
   expectedIndex: number;
   sourceIndex: number;
 }
-
 // The entry that landed furthest from where it was expected.
 // A tie keeps the first, and nothing that moved answers `undefined`.
 export const findLargestDisplacement = (displacedIndexes: DisplacedIndex[]) => {

@@ -132,7 +132,6 @@ const { checkIsSettled, select, settle, shown, viewDraws } = useTerrainSelection
   terrainOptions,
   tileStreamer,
 });
-
 // Sets the visibility of each tile a selection holds
 const setSelectionVisible = (selection: TerrainSelection, visible: boolean) => {
   for (let drawIndex = 0; drawIndex < selection.count; drawIndex++) {

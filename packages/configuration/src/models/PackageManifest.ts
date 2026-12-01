@@ -21,7 +21,6 @@ export interface PackageManifest {
 }
 
 const stringRecordSchema = z.record(z.string(), z.string());
-
 // The fields the build reads, each of the type the interface names. A field the build does not read is stripped
 export const packageManifestSchema: z.ZodType<PackageManifest> = z.object({
   dependencies: stringRecordSchema.exactOptional(),

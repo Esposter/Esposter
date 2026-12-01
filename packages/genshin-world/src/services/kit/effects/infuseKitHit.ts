@@ -9,7 +9,6 @@ const INFUSED_ACTION_ATTACK_TAGS = new Set<AttackTag>([
   AttackTag.NormalAttack,
   AttackTag.PlungingAttack,
 ]);
-
 // A landed hit as an infusion deals it, if it sits in a normal attack, the charged attack or a plunge: its element at
 // The gauge the hit gives it: its own gauge, else the one it takes while infused, a collision's 0U, else the infused
 // Element's 1U. An infusion that converts its attacks also gives the hit its converted poise and reach,

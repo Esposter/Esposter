@@ -11,6 +11,5 @@ const RADIANCE_BYTES = Float64Array.from({ length: BYTE + 1 }, (_value, byte) =>
   const linear = toLinear(byte / BYTE);
   return toSceneColor(new Color(linear, linear, linear)).r;
 });
-
 // The scene radiance a display byte stands for, from the table above
 export const toRadianceByte = (byte: number): number => RADIANCE_BYTES[byte] ?? 0;

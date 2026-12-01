@@ -8,7 +8,6 @@ interface Point {
   x: number;
   y: number;
 }
-
 // What a press tracked to its end hands its editor: where the drag starts, each move of it, what a release lands and
 // The end of the press however it came. The editor keeps what differs between editors, which is what a move draws and
 // What a release lands
@@ -22,7 +21,6 @@ interface PressHandlers {
   // The press has become a drag, before its first move is drawn
   onStart?: () => void;
 }
-
 // The one tracker of a drag's press, shared by every editor's drag, and the drag's state they would each hold: whether
 // The press has become a drag, and where its pointer is. A press is a click until a mouse or a pen moves the drag start
 // Distance, or until a finger rests the touch delay, and a finger that drifts first is scrolling, so its press

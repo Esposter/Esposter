@@ -36,7 +36,6 @@ const STARWARD_SWORD_ENERGY_RECHARGE = 0.15;
 const STARWARD_SWORD_SECONDS = 8;
 
 export const KEQING_CHARACTER_ID = 10_000_042;
-
 // Keqing's behaviour: the Lightning Stiletto's recast, a second press of Stellar Restoration within its window, infuses
 // Her attacks with Electro for the infusion's seconds as it starts, and adds Constellation 1's two Electro hits. From
 // Ascension 4 Starward Sword gives her CRIT Rate and Energy Recharge. Constellations 1, 2, 4 and 6 are built, and her

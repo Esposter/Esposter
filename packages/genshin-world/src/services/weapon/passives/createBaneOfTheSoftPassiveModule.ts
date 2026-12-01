@@ -5,7 +5,6 @@ import { takeOne } from "@esposter/shared";
 
 // The enemy kinds this passive counts as slimes
 const SLIME_ENEMY_KIND_IDS = new Set<number>([EnemyKindId.AnemoSlime]);
-
 // Bane of the Soft at its rank: a strike on a slime is raised by the rank's percentage of DMG
 export const createBaneOfTheSoftPassiveModule = (params: number[]): PassiveModule => {
   const damageBonus = takeOne(params, 0);

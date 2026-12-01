@@ -20,7 +20,6 @@ interface Props {
   label: string;
   offset: GridPoint;
 }
-
 // A tile is one tab stop of an editable grid. Its eight handles are unpainted hit areas with resize cursors.
 // The handles are drawn after the visual, and a dragged tile is at two
 defineSlots<{ default: () => VNode }>();

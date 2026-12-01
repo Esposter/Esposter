@@ -16,7 +16,6 @@ export const settingsSchema = z.object({
   [SettingsOption["Theme Mode"]]: themeModeSettingSchema,
 });
 export type Settings = z.infer<typeof settingsSchema>;
-
 // Typed by the schema, so every option it holds needs an initial value of its own set
 const InitialSettings: Settings = {
   [SettingsOption.Animations]: AnimationsSetting.On,

@@ -30,7 +30,6 @@ const mapAttributeKindMap = {
   version: AttributeKind.RequiredNumber,
   width: AttributeKind.RequiredNumber,
 } as const;
-
 // A document's root is a map, or a tileset on its own. An external tileset has no children to read, so it has no frame.
 export const openTmxRoot = (name: string, attributes: TMXAttributes, context: TMXReadContext): TMXFrame | undefined => {
   const tag = parseTmxTagName(name);

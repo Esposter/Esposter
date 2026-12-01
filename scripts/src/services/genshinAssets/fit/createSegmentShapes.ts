@@ -10,7 +10,6 @@ const SEGMENT_LENGTHS = [96, 48, 24];
 const CENTRE_SPACING_SHARE = 0.5;
 // The angle between the headings a segment is tried at, as fine as a 24 metre segment can tell on a 6 metre grid
 const HEADING_STEP = Math.PI / 8;
-
 // The shapes a feature along a segment is tried at on a grid of the given step: a segment of each length, on centres
 // Half its length apart, at every heading round the given turn in radians. Its samples weigh what the feature draws
 // There (`computeFeatureOffsets`). Each shape's feature is the one the given function makes of the segment's rounded

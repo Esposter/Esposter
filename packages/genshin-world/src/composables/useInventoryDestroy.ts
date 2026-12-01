@@ -37,7 +37,6 @@ interface Options {
   onDestroy: (destruction: InventoryDestruction) => void;
   wallet: MaybeRefOrGetter<Wallet>;
 }
-
 // The bag's destroy mode: the entries chosen for it, the destruction they make and its confirmation
 export const useInventoryDestroy = ({
   category,

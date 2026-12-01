@@ -26,7 +26,6 @@ const NO_SOURCE_CAUSES: ReadonlySet<KitProvisionalCause> = new Set([
   KitProvisionalCause.NoPoiseSource,
   KitProvisionalCause.Unsourced,
 ]);
-
 // A kit's values from its sources' candidates and its overlay: each path takes its first source's value, the overlay
 // Then sets its own values, removes others and picks another source where it names one. A talent whose hits a named
 // List spawns keeps its own list empty, the named lists' hits join to their multipliers' talent variables, and the

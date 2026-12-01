@@ -105,7 +105,6 @@ const mergeLongTermEncounterPoints = (
   if (account.majorVersion !== guest.majorVersion) return account.majorVersion > guest.majorVersion ? account : guest;
   return { ...account, halfPoints: Math.max(account.halfPoints, guest.halfPoints) };
 };
-
 // The camps both copies cleared, each once, since a camp cleared stays cleared
 const mergeClearedCamps = (account: ClearedCamp[], guest: ClearedCamp[]): ClearedCamp[] => [
   ...new Map([...account, ...guest].map((camp) => [camp.id, camp])).values(),
@@ -250,7 +249,6 @@ export const mergeGenshinSave = (account: GenshinSave, guest: GenshinSave): Gens
       : account.worldLevelAdjustment,
   };
 };
-
 // The Abyss's progress is the union of both copies' cycles: a chamber is cleared if either copy cleared it, with the
 // Most stars either copy holds, and the rewards a cycle claimed are the account's copy
 const mergeSpiralAbyssCycle = (account: SpiralAbyssCycleSave, guest: SpiralAbyssCycleSave): SpiralAbyssCycleSave => {
@@ -263,7 +261,6 @@ const mergeSpiralAbyssCycle = (account: SpiralAbyssCycleSave, guest: SpiralAbyss
   }
   return { chambers, claimedRewardIds: account.claimedRewardIds };
 };
-
 // A cycle only one copy holds is kept as it is
 const mergeSpiralAbyss = (account: SpiralAbyssSave, guest: SpiralAbyssSave): SpiralAbyssSave => {
   const merged = { ...guest };

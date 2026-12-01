@@ -9,7 +9,6 @@ import { basename } from "node:path";
 
 // The CABs read at once, each holding its thousands of files while its dumps are read
 const CAB_READ_CONCURRENCY = 4;
-
 // Every skinned renderer dump of a layout, each with its pointers resolved through the CAB map
 export const readSkinnedRenderers = async (
   layoutDirectory: string,

@@ -57,7 +57,6 @@ interface ContentSync {
   resourceId: string;
   state: ContentSyncState;
 }
-
 // The resource the blade has open — its row, its publication and the bookkeeping its content saves need.
 // One resource is open at a time, so the page shell, the toolbar and whichever content store the type's editor
 // Drives all read the same state here instead of the page threading it down through every component between
@@ -107,7 +106,6 @@ export const useResourceStore = defineStore("resource", () => {
   const isPublicationPending = computed(() => pendingPublicationCount.value > 0);
   const pendingDuplicateCount = ref(0);
   const isDuplicatePending = computed(() => pendingDuplicateCount.value > 0);
-
   // Which opening of the resource the state belongs to. Closing a resource and reopening it loads the same id,
   // So an id cannot tell a content read or a save the first opening issued from one of the reopened blade's —
   // Landed on the reopened one, it would hand that blade content older than the row it just read, and its next
@@ -129,7 +127,6 @@ export const useResourceStore = defineStore("resource", () => {
   // Confirmed — which is what a large document's next save is compressed against. Not reactive and not persisted:
   // Nothing renders it, and a reload reads the bytes afresh
   let contentBaseline: ContentBaseline | undefined;
-
   // Where the open content stands with the server, as one state of the content sync machine. Every rule about which
   // Save goes, which row is another writer's and when content may replace an edit is the reducer's; this store only
   // Runs the effects it asks for (openspec/specs/architecture/content-sync/design.md)
@@ -259,7 +256,6 @@ export const useResourceStore = defineStore("resource", () => {
     if (newPublication) arrive(publicationTable, newPublication);
     if (newFavorite) arrive(favoriteTable, newFavorite);
   };
-
   // The open resource's read, issued through the executor its caller holds. The route names what to read, and a route
   // With no resource segment names nothing, since the empty sentinel would reach the server as a uuid that
   // Fails validation. The answer applies only while the route still names that resource: reads for two resources are
@@ -328,7 +324,6 @@ export const useResourceStore = defineStore("resource", () => {
     startOpening();
     contentBaseline = undefined;
   };
-
   // The content the machine asked for is read: the row first, then each content store re-reads through the hook
   // Registry, and an editor holding its own copy adopts it only when the read applied. The stages are sequential
   // Because each reads what the one before it landed

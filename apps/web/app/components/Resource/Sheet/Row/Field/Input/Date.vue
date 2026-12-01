@@ -20,7 +20,6 @@ const date = computed({
   },
 });
 const dateField = useTemplateRef("dateField");
-
 // A cell opens its editor in place of its text, which the reader goes on to at once
 useAutofocus(
   () => dateField.value?.element,

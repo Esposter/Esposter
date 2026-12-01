@@ -20,13 +20,11 @@ const NYMPHS_DREAM_ATTACK_TAGS = [
 ];
 
 const getNymphsDreamStackId = (attackTag: AttackTag): string => `${NYMPHS_DREAM_ID}${ID_SEPARATOR}${attackTag}`;
-
 // Counts the kinds of attack whose stack the wearer holds, each kind counting once however many hits it has landed
 const countNymphsDreamStacks = (effects: readonly KitEffect[], characterId: number): number =>
   NYMPHS_DREAM_ATTACK_TAGS.filter((attackTag) =>
     checkIsKitStatusActive(effects, characterId, getNymphsDreamStackId(attackTag)),
   ).length;
-
 // Nymph's Dream. Its four-piece bonus gives its wearer, while it stands on the field, a stack of the kind of attack for
 // The first param's seconds on each hit of an enemy by its Normal, Charged or Plunging Attack, Elemental Skill or
 // Elemental Burst. A later hit of the same kind refreshes that stack, and the five kinds' stacks count separately. One,

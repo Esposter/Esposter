@@ -11,7 +11,6 @@ const COMPONENT_PATH_REGEX = /\/components\/(?<componentPath>.+\.vue)$/u;
 // Gitignored, so they are read by path rather than through git, and are simply absent on a checkout nothing has
 // Prepared yet
 const NUXT_DECLARATIONS_DIRECTORY = join(REPOSITORY_ROOT, APP_DIRECTORY, ".nuxt");
-
 // Every name the code holds: each word of every source file with its comments blanked, every path segment (a directory
 // A ledger row names, a file name whole and by its dot-split parts, so `Foo.test.ts` vouches for `Foo`), the registered
 // Name of every Nuxt component, which no file writes, and every word of the declarations Nuxt generates. A comment's

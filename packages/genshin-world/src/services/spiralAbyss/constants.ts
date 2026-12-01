@@ -18,7 +18,6 @@ const ABYSS_STAR_MILESTONE_COUNT = 3;
 // Cycle holds, as a Moon Spire period holds four
 export const MAX_ABYSS_CYCLE_REWARD_CLAIM_COUNT =
   ABYSS_CORRIDOR_LAST_FLOOR_INDEX * (ABYSS_FLOOR_CHAMBER_COUNT + ABYSS_STAR_MILESTONE_COUNT);
-
 // The key the Corridor's progress is saved under, the one cycle that never resets; a Moon Spire period is saved under
 // Its id
 export const ABYSS_CORRIDOR_CYCLE_KEY = "corridor";

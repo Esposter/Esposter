@@ -20,7 +20,6 @@ const animationFrameAttributeKindMap = {
   tileid: AttributeKind.RequiredNumber,
 } as const;
 const exportAttributeKindMap = { format: AttributeKind.RequiredString, target: AttributeKind.RequiredString } as const;
-
 // Opens an element inside a parent the reader models. An element the parent does not model is undefined, which keeps
 // Its subtree unread. An undefined parent is the document's root.
 export const openTmxFrame = (

@@ -10,7 +10,6 @@ import { defineCommand } from "citty";
 
 // Formats a band's mean error to two decimals, or a dash where the band holds no pixel
 const formatError = (error: number | undefined): string => (error === undefined ? "-" : error.toFixed(2));
-
 // The brightness bands of every reference whose screen draws the bloom, with the bloom drawn off: where our frame reads
 // Brighter or darker than the reference, by band. Its last line is the rows as JSON
 export const tonesCommand: SubCommandsDef[string] = defineCommand({

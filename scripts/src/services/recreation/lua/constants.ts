@@ -18,7 +18,6 @@ export const LUAC_NUMBER = 370.5;
 // A string's size is one byte, or this escape and a size_t, which a 64-bit build writes as eight bytes
 export const LUA_LONG_STRING_SIZE_ESCAPE = 0xff;
 export const LUA_CHUNK_NAME = "lua chunk";
-
 // An instruction's fields as Lua 5.3 packs them: the opcode in six bits, A in eight, B and C in nine each, and Bx in
 // Eighteen. A B or C operand with its top bit set names a constant, and sBx is biased by MAXARG_sBx
 export const LUA_OPCODE_MASK = 0x3f;

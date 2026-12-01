@@ -6,7 +6,6 @@ import { defineRule } from "@oxlint/plugins";
 
 const checkIsFunction = (node: ESTree.Node): boolean =>
   node.type === "ArrowFunctionExpression" || node.type === "FunctionDeclaration" || node.type === "FunctionExpression";
-
 // The nodes that hold the `let`, `const` and destructured bindings written directly in them
 const SCOPE_TYPES: ReadonlySet<string> = new Set([
   "ArrowFunctionExpression",
@@ -17,12 +16,10 @@ const SCOPE_TYPES: ReadonlySet<string> = new Set([
   "FunctionDeclaration",
   "FunctionExpression",
 ]);
-
 // The functions a node sits in, innermost first. The program is the scope after the last of them, keyed by null
 const enclosingFunctions = function* (node: ESTree.Node): Generator<ESTree.Node> {
   for (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) if (checkIsFunction(ancestor)) yield ancestor;
 };
-
 // The scopes a node sits in, innermost first, a block and a loop included. The program is the scope after the last,
 // Keyed by null
 const enclosingScopes = function* (node: ESTree.Node): Generator<ESTree.Node> {
@@ -65,7 +62,6 @@ export const noReturnGlobalProperties: Rule = defineRule({
       FunctionExpression: bindParameters,
       ReturnStatement(node) {
         if (node.argument?.type !== "ObjectExpression") return;
-
         // A function nested in the binding's function still reads the global, so every enclosing scope counts
         const scopes = [...enclosingScopes(node), null];
         for (const property of node.argument.properties) {

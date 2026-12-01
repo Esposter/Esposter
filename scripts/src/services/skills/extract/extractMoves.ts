@@ -41,7 +41,6 @@ export const extractMoves = (
       start,
     );
     if (move.isDropped) continue;
-
     // The source is written after its pages, so a move onto it would be overwritten by the text it was cut from
     if (move.page === source)
       throw new InvalidOperationError(Operation.Create, skill, `page "${move.page}" is the source being split`);

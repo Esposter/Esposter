@@ -4,7 +4,6 @@ import { scoreFlip } from "#src/services/genshinParity/shared/scoreFlip";
 
 const scoreAgainst = (referenceRgb: Float32Array, shotRgb: Float32Array, width: number, height: number) =>
   scoreFlip(referenceRgb, shotRgb, width, height, (FLIP_PIXELS_PER_DEGREE * width) / FLIP_SCREEN_WIDTH);
-
 // FLIP's error map of a shot against its reference, both read at the size given and seen as a full screen at FLIP's
 // Default viewing distance, so a frame scored small is judged as it would be large
 export const readFlipErrorMap = async (
@@ -16,7 +15,6 @@ export const readFlipErrorMap = async (
   const [referenceRgb, shotRgb] = await Promise.all([readRgb(reference, width, height), readRgb(shot, width, height)]);
   return scoreAgainst(referenceRgb, shotRgb, width, height);
 };
-
 // The same score for many shots of one reference, which is decoded once rather than with each shot
 export const createFlipScorer = async (
   reference: Buffer,

@@ -16,7 +16,6 @@ const readRoomsPageSorts = {
 } as const satisfies Record<string, PageSort>;
 
 const roomSortNameSchema = z.enum(["displayName", "lastMessageAt"]);
-
 // The filters are merged beside the sorted page.
 // The sorted page parses its cursor as the whole input.
 // So it cannot be extended field by field the way a fixed-sort read extends its page

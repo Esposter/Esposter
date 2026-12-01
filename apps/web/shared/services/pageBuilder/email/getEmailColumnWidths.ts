@@ -3,7 +3,6 @@ import type { MjmlColumnNode } from "mjml-blocks";
 import { getBlockPropValue } from "vue-block-editor-headless";
 
 const PERCENT_UNIT = "%";
-
 // The width each of a section's columns takes: a column's own width when it sets one, else an equal share of the
 // Percentage the set widths leave. A column that sets a pixel width keeps it, and takes none of the share
 export const getEmailColumnWidths = (columns: MjmlColumnNode[]): string[] => {

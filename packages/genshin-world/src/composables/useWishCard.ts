@@ -17,7 +17,6 @@ interface WishCardSource {
   // The character trials, each offered on the banner whose featured five-star is its character
   getTrials: () => readonly Trial[];
 }
-
 // The card the open banner shows, its trial and the five-star notice a drawn five-star gives, each in the reader's
 // Language
 export const useWishCard = ({ banner, bannerKind, getGameText, getTrials }: WishCardSource) => {

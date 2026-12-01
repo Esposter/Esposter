@@ -57,7 +57,6 @@ export const buttonPropsSchema: z.ZodObject<
   ...createMjmlAttributeShape(buttonAttributes),
   content: MjmlContentKindSchemaMap[MjmlContentKind.Label],
 }) satisfies z.ZodType<OwnProps<MjmlButtonProps>>;
-
 // The button component: the attributes it takes, the props its schema reads and what it renders
 const mjmlButtonTypeFields = {
   allowedAttributes: buttonAttributes,

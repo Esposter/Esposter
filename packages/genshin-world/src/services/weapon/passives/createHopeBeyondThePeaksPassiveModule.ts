@@ -7,7 +7,6 @@ import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStat
 import { takeOne } from "@esposter/shared";
 
 const HOPE_BEYOND_THE_PEAKS_ID = "hopeBeyondThePeaks";
-
 // Hope Beyond the Peaks at its rank: its wielder's Elemental Skill DMG is raised by the rank's amount, and by the
 // Rank's second amount more for its seconds after another member of the deployed team uses an Elemental Skill. Its
 // Climbing Stamina line, the first param, is not read

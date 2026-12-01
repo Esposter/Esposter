@@ -22,7 +22,6 @@ declare global {
     setSceneCloudHeights: SetCloudHeights;
   }
 }
-
 // Each share starts at three in four, the simplex's first step in its logit as wide as from there to even odds and
 // Past: the cover steps by whole clouds, so a search with no gradient finds its way where a descent's Jacobian stalls
 const START_LOGIT = Math.log(3);
@@ -33,7 +32,6 @@ const ITERATION_COUNT = 40;
 const HEIGHT_SPAN_SHARE = 0.5;
 const LOG_SPAN_STEP = 0.4;
 const HEIGHT_ITERATION_COUNT = 60;
-
 // The share of each band's clouds the scene should draw at each reference's hour, by the sky's cover band by band of
 // Its height over the horizon: our sky drawn at each guess and its clouds read where it draws them against the same sky
 // With none (`readCloudSky`), the reference's at its own split between cloud and clear sky, the shares solved by the

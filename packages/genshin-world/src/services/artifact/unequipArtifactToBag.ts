@@ -12,7 +12,6 @@ import { addInventoryArtifact } from "#src/services/inventory/addInventoryArtifa
 type UnequipArtifactToBagResult =
   | { character: Character; inventory: Inventory; isBagFull: false }
   | { isBagFull: true };
-
 // A character takes off the artifact in a slot into the bag as an entry of its own. Nothing moves while the bag has no
 // Room for it, and the artifact stays worn
 export const unequipArtifactToBag = (

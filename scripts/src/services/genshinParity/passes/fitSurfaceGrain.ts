@@ -23,10 +23,8 @@ declare global {
     setSceneSurfaceAmplitudes: (family: string, amplitudes: number[]) => void;
   }
 }
-
 // The targets a family's grain is read from: its exports' parts and albedo, and ours drawn beside them
 const GRAIN_TARGETS = [WitnessTarget.Part, WitnessTarget.Albedo];
-
 // Where a grain fit stopped: whether every structure term held its tolerance, the steps taken, the terms there in the
 // Order `computeStructureTerms` gives them (the luminance's variance, then each octave band finest first), and the
 // Detail
@@ -36,7 +34,6 @@ export interface GrainFit {
   iterations: number;
   residuals: number[];
 }
-
 // A family's grain fitted to its exports' structure at the reference's camera. The solve's unknowns are the detail's
 // Targets (the bands and the variance, the metres a texel stays), each target's octaves set on the live scene and the
 // Family's structure read back from the render, so every residual is one render and the response it solves over is the

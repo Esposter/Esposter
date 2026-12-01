@@ -17,7 +17,6 @@ import { CombatTalent, WeaponType } from "genshin-world/definitions";
 // A slot row's title without its trailing bracketed part, so `Normal Attack 1-Hit (Target Within 2m)` is the first
 // Strike's row
 const TRAILING_BRACKETED_PART_REGEX = /\s*\([^()]*\)$/u;
-
 // Every value the wiki's talent pages give a character's kit, by its path in the record, from each page's Advanced
 // Properties. A slot's row is the one its title matches exactly, and only where the slot has none, a row whose title
 // Matches once its trailing bracketed part is removed, so `Fully-Charged Aimed Shot` gives the charged shot before its

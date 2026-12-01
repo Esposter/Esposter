@@ -14,7 +14,6 @@ import { takeOne } from "@esposter/shared";
 const HYMN_OF_THE_PURE_ID = "hymnOfThePure";
 const HYMN_OF_THE_PURE_COOLDOWN_ID = "hymnOfThePureCooldown";
 const THUS_LIED_THE_VIPER_ID = "thusLiedTheViper";
-
 // Viper's Ballad at its rank: an Elemental Skill or Burst hit its wielder deals adds a stack of Hymn of the Pure, once
 // Every cooldown, up to the rank's stacks. The stack that makes the last one clears them and gives Thus Lied the Viper
 // Instead, which raises every deployed member's Stellar Glimmer reaction DMG by the rank's amount for the rank's

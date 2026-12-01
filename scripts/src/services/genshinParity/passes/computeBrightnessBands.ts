@@ -22,18 +22,15 @@ interface BandTotal {
 }
 
 const createTotal = (): BandTotal => ({ absolute: 0, count: 0, signed: 0 });
-
 // The lightness band a reference pixel's lightness falls in, the one of the three that partitions the pixels
 const getLightnessBand = (lightness: number): BrightnessBand => {
   if (lightness < LIGHTNESS_THIRD) return BrightnessBand.Shadows;
   if (lightness < 2 * LIGHTNESS_THIRD) return BrightnessBand.Mids;
   return BrightnessBand.Highlights;
 };
-
 // Whether any channel of a reference pixel is over the bloom's threshold, as the prefilter takes each channel alone
 const checkIsAboveThreshold = (reference: Buffer, pixel: number): boolean =>
   [0, 1, 2].some((channel) => (reference[pixel * 3 + channel] ?? 0) > BLOOM_THRESHOLD_SHADE);
-
 // Each scored pixel's lightness error, ours less the reference, sorted into the lightness band the reference's
 // Lightness falls in, and into the above-threshold band too where a reference channel is over the bloom's threshold.
 // The bands are read over the same pixels for both frames, so a pixel moves between them by the reference alone

@@ -61,7 +61,6 @@ interface Props {
   sceneExportBaseUrl: string;
   timeOfDay: LoginTimeOfDay;
 }
-
 // The game's login screen: the scene fades up out of white, a click on its title quickens the glide down the
 // Walkway as the game prepares, and a click on the door it arrives at lights it as the screen whitens, when `begin`
 // Says the white is up. Both whites are the interface's, played from the game's own clips. A host pins a stage with

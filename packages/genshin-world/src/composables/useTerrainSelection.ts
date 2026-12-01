@@ -19,7 +19,6 @@ const checkIsSelectionSettled = (
   }
   return true;
 };
-
 // Each frame the quadtree is walked from the eye's world position, what is missing is asked for, and the tiles to
 // Draw are shown in place of last frame's. It is walked twice: in the view, for what is asked for first and what makes
 // The terrain ready, and all round the eye, for what is held and drawn. Drawn all round, the ground is the same

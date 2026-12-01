@@ -24,7 +24,6 @@ interface Props {
   isEditable?: true | undefined;
   visual: Visual;
 }
-
 // The editor's tile fills this corner with its own actions, which share the row with Copy link and Refresh. A group's
 // Children are drawn by the caller's child slot, and by this component again when it gives none
 defineSlots<{ actions?: (props: { dataset?: Dataset }) => VNode; child?: (props: { visual: Visual }) => VNode }>();

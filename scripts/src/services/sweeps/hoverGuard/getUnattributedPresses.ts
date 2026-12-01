@@ -18,7 +18,6 @@ const splitSelectorList = (selector: string): string[] => {
   selectors.push(selector.slice(start));
   return selectors;
 };
-
 // A button's press is `:active`, the `data-pressed` attribute a pad's confirm sets for the moment before its click, or
 // The forced Pressed state (the interface library's design, "Hover is for a pointer that hovers"), so a rule that names
 // `:active` and not the attribute draws no press for a pad. A rule is reported when any one of its selectors does that,

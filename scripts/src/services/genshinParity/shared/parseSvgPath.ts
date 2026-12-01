@@ -11,7 +11,6 @@ const FLAG_REGEX = /[01]/u;
 const NUMBER_REGEX = new RegExp(NUMBER_SOURCE, "uy");
 const PATH_DATA = "path data";
 const SEPARATOR_REGEX = /[\s,]/u;
-
 // Reads an SVG path's moveto, lineto, horizontal and vertical lines, quadratic and cubic curves, arcs and closes in
 // Either case, and returns them absolute: a relative command's operands are added to the current point it starts from
 export const parseSvgPath = (d: string, scale: number = getScale(d)): SvgPath => {

@@ -5,7 +5,6 @@ import { queueCooldownHit } from "#src/services/weapon/passives/queueCooldownHit
 import { takeOne } from "@esposter/shared";
 
 const HEAVY_COOLDOWN_ID = "heavyCooldown";
-
 // Heavy at its rank: each normal attack its wielder lands while active deals an extra hit at the rank's multiplier of
 // ATK on the attack's area, once per the rank's cooldown in seconds
 export const createHeavyPassiveModule = (params: number[]): PassiveModule => {

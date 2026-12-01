@@ -31,7 +31,6 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 import { takeOne } from "@esposter/shared";
 
 export const INEFFA_CHARACTER_ID = 10_000_116;
-
 // Constellation 1's Carrier Flow Composite, as gcsim v2.47.2 (MIT) ineffa/cons.go gives it: each shield she casts
 // Starts 20 seconds of a Lunar-Charged DMG Bonus for the party, of 2.5% per 100 of her ATK at most 50%, read from her
 // Total ATK
@@ -52,27 +51,23 @@ const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_COOLDOWN_ID = "ineffa-constellation-4-cooldown";
 const CONSTELLATION_4_ENERGY = 5;
 const CONSTELLATION_4_SECONDS = 4;
-
 // Birgitta discharges ten times while she stands, with no poise, as gcsim v2.47.2 (MIT) ineffa/skill.go gives her. Each
 // Discharge that lands gives an Electro particle two times in three, which lands 100 frames later as gcsim's particle
 // Callback gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ineffa/skill.go
 const BIRGITTA_DISCHARGE_COUNT = 10;
 const BIRGITTA_ID = "birgitta";
-
 // A Birgitta discharge that lands drops an Electro particle two times in three, as gcsim's baseParticleCB gives it
 // (skill.go lines 87-98). The particle lands 100 frames later, the default ParticleDelay (character.go line 144). Its
 // 18-frame internal cooldown cannot bind, as one chain's discharges come 119 frames apart, so it is not kept
 const BIRGITTA_PARTICLE_CHANCE = 0.66;
 const BIRGITTA_PARTICLE_DELAY_ID = "ineffa-particle-delay";
 const BIRGITTA_PARTICLE_DELAY_SECONDS = toKitSeconds(100);
-
 // Measured: gcsim v2.47.2 (MIT) ineffa/asc.go, her Moonsign Benediction turns the party's Electro-Charged into
 // Lunar-Charged and adds 0.7% Base DMG Bonus to its Lunar-Charged for each 100 of her ATK, at most 14%
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/ineffa/asc.go
 const BENEDICTION_BASE_DAMAGE_BONUS_PER_ATTACK = 0.007 / 100;
 const BENEDICTION_MAXIMUM_BASE_DAMAGE_BONUS = 0.14;
-
 // Panoramic Permutation Protocol, Ineffa's Ascension 4 passive: Supreme Instruction: Cyclonic Exterminator gives Ineffa
 // And the active party member Elemental Mastery of 6% of her ATK for 20 seconds, as gcsim v2.47.2 (MIT) ineffa/asc.go
 // Gives it. The amount is priced from her ATK as the burst is cast, and the buff moves to whoever comes on the field
@@ -80,7 +75,6 @@ const BENEDICTION_MAXIMUM_BASE_DAMAGE_BONUS = 0.14;
 const ASCENSION_4 = 4;
 const PERMUTATION_ELEMENTAL_MASTERY_SHARE = 0.06;
 const PERMUTATION_SECONDS = 20;
-
 // Ineffa's behaviour: Cleaning Mode places its shield by a task and summons Birgitta after its hit, and Cyclonic
 // Exterminator summons her again at its hit, ending the one on the field. Her Moonsign Benediction adds its Base DMG
 // Bonus by her ATK, and from Ascension 4 her burst gives her and the active member Elemental Mastery by her ATK.

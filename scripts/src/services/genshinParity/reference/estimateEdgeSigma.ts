@@ -5,7 +5,6 @@ import { getEdgeLevels } from "#src/services/genshinParity/reference/getEdgeLeve
 const SPREAD_PER_SIGMA = 2 * 1.2815515655446004;
 const LOWER_LEVEL = 0.1;
 const UPPER_LEVEL = 0.9;
-
 // The Gaussian sigma of one edge read off a profile of samples across it, one per pixel: the 10% to 90% spread of its
 // Rise between the profile's lowest and highest sample. A falling edge reads the same as a rising one, and a profile
 // With no range to rise across has no edge

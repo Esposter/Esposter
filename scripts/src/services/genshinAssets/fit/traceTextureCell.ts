@@ -16,7 +16,6 @@ interface TraceTextureCellOptions {
   texels: number;
   tolerance: number;
 }
-
 // The loops round a cell's painted grid cells, in the cell's own unit square with y up. A grid cell is sampled at its
 // Middle texel, counted from the cell's foot so y runs up
 export const traceTextureCell = (

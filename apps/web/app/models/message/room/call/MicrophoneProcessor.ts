@@ -18,7 +18,6 @@ export class MicrophoneProcessor {
     this.#inputSensitivityDecibels = inputSensitivityDecibels;
     this.#postSettings();
   }
-
   // Driven by the push-to-talk keybind listener (usePushToTalk) via the realtime store.
   get isPushToTalkKeyHeld() {
     return this.#isPushToTalkKeyHeld;
@@ -53,7 +52,6 @@ export class MicrophoneProcessor {
   #microphoneVolumePercentage = 100;
   #processor?: AudioWorkletNode | undefined;
   #voiceInputMode: VoiceInputMode = VoiceInputMode.VoiceActivity;
-
   // Held by reference, so RealtimeKit's add and remove both name the same middleware
   readonly audioMiddleware = async (audioContext: AudioContext) => {
     // Each run builds a graph in a new context, so the previous run's graph and its context close here

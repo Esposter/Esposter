@@ -29,7 +29,6 @@ const CONSTELLATION_6_SECONDS = 10;
 const FIERY_RAIN_SOURCE = "amber-fiery-rain";
 
 export const AMBER_CHARACTER_ID = 10_000_021;
-
 // Amber's behaviour: Explosive Puppet's Baron Bunny, which draws the enemies' strikes and explodes, and Fiery Rain's
 // Arrows, a summon's hits landing from where Amber cast it, with Ascension 1's CRIT Rate and wider arrows. The aimed
 // Shot's unlit form, the bow's aim binding and Amber's Ascension 4 weak-point ATK bonus are not built, so the charged

@@ -12,7 +12,6 @@ export interface ReaderState {
 }
 
 const layoutIdSchema = z.string().max(MAX_LAYOUT_ID_LENGTH);
-
 // The stored shape of a reader state.
 // It is read against a layout by the parse, which drops what the layout does not name.
 export const readerStateSchema: z.ZodObject<{

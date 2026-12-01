@@ -55,7 +55,6 @@ export const socialElementPropsSchema: z.ZodObject<
   ...createMjmlAttributeShape(socialElementAttributes),
   content: MjmlContentKindSchemaMap[MjmlContentKind.Label],
 }) satisfies z.ZodType<OwnProps<MjmlSocialElementProps>>;
-
 // The social element component: the attributes it takes, the props its schema reads and what it renders
 const mjmlSocialElementTypeFields = {
   allowedAttributes: socialElementAttributes,

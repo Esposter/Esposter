@@ -21,7 +21,6 @@ const summarizeContent =
     if (parsedContent?.success) return summarize(parsedContent.data);
     else return "";
   };
-
 // What one line of a type's content says about itself, so a history row is choosable rather than being a
 // Version number and a time — neither of which is something a person recognises their own work by. Computed
 // When the snapshot is taken and carried on its version row, because the listing is one query for the

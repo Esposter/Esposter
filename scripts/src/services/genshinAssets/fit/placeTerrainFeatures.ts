@@ -9,7 +9,6 @@ import { getTerrainFeatureBlend } from "genshin-engine";
 // As the hills' narrowest rung does (scene derivation's "Each region's ground")
 const MAX_FEATURES = 200;
 const MIN_GAIN_SHARE = 0.001;
-
 // Places features greedily on a residual grid: each round, the shape and centre whose profile, fitted to the residual
 // It covers by least squares, takes the most squared error off is a feature at that fitted height, and its exact height
 // Is then taken from the residual before the next round. A shape whose profile is flat fits the mean of what it covers.

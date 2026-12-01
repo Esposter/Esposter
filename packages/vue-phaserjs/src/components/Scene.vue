@@ -64,7 +64,6 @@ const shutdownListener = () => {
   for (const [event, listener] of cameraFadeListeners) scene.cameras.main.off(event, listener);
   emit("shutdown", scene);
 };
-
 // Only the component that added the scene may remove it, so a second component with the same key cannot take it away
 let isSceneAdded = false;
 onMounted(async () => {
@@ -94,7 +93,6 @@ onUnmounted(() => {
   scene.events.off(Scenes.Events.SHUTDOWN, shutdownListener);
   game.scene.remove(sceneKey);
 });
-
 // oxlint-disable-next-line no-restricted-globals -- a game object under a Scene belongs to it
 provide(InjectionKeyMap.SceneKey, sceneKey);
 </script>

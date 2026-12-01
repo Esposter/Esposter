@@ -4,7 +4,6 @@ import { HOSTED_ASSET_CONTENT_TYPES } from "hosted-assets";
 // Content type. That one shape is what a dataset's JSON and every other hosted file share, so a dataset needs no rule
 // Of its own.
 const HOSTED_OBJECT_NAME_REGEX = /^.+\/(?<hash>[\da-f]{64})(?<extension>\.[a-z\d]+)$/u;
-
 // The hosted file a request under the mirror's base names, given the path after the base, or nothing when it
 // Names none. A url with a `sha256` query names its file by that hash, since the content cache keeps each object under
 // The hash of its bytes

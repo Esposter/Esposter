@@ -12,7 +12,6 @@ const tileAttributeKindMap = {
   terrain: AttributeKind.String,
   type: AttributeKind.String,
 } as const;
-
 // A tileset holds its image, when it has one, and its tiles
 export const openTmxTilesetChild = (
   parent: Extract<TMXFrame, { tag: typeof TMXTagName.Tileset }>,

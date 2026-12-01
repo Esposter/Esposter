@@ -8,7 +8,6 @@ import { z } from "zod";
 
 const MIN_SURVEY_FRACTION_DIGITS = 0;
 const MAX_SURVEY_FRACTION_DIGITS = 10;
-
 // The props of a calculated value: the expression it computes, the format its result is shown in and the decimal places
 // That format keeps
 export interface SurveyExpressionNodeProps extends SurveyQuestionBaseProps {
@@ -16,7 +15,6 @@ export interface SurveyExpressionNodeProps extends SurveyQuestionBaseProps {
   expression: string;
   maxFractionDigits: number;
 }
-
 // A figure past ten decimal places is noise a reader cannot take in, so the places a format keeps are bounded
 export const surveyExpressionNodePropsSchema: z.ZodObject<
   {

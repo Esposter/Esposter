@@ -1,6 +1,5 @@
 const ROOT_REGEX = /^(?:[a-zA-Z]:)?[/\\]/u;
 const SEPARATOR_REGEX = /[/\\]/u;
-
 // The folder `next` names from `base`: `next` itself where it is absolute, else the two joined, each `.` dropped and
 // Each `..` taking the folder before it, so a path read off a command compares with the paths the ward records
 export const joinDirectory = (base: string, next: string): string => {

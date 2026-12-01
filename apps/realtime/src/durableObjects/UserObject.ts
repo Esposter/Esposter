@@ -56,7 +56,6 @@ import { v7 } from "uuid";
 const getTopicWatchKey = (watchId: string, topic: Topic) => `${WATCHED_TOPIC_KEY_PREFIX}${watchId}:${topic}`;
 
 const getWatchedTopics = (watches: TopicWatch[]) => new Set(watches.map(({ topic }) => topic));
-
 // One User object per person: its SQLite indexes the messages they sent and their pending scheduled messages.
 // Its reminders and TodoList reminders are held there too.
 // Its one alarm is set to the earliest of them still ahead, or a retry for one that failed.
@@ -66,7 +65,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
   });
   protected readonly topicKind = TopicKind.User;
   readonly #userId = getObjectName(this.ctx, "UserObject");
-
   // A reminder armed again under its id replaces the one it names, so a re-run of the step that armed it converges
   async addJoinedCall(callSessionId: string): Promise<void> {
     await this.db.insert(joinedCallsInUser).values({ callSessionId }).onConflictDoNothing();
@@ -96,27 +94,23 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
   async addSentMessage(sentMessage: SentMessageInUserInput): Promise<void> {
     await this.db.insert(sentMessagesInUser).values(sentMessage).onConflictDoNothing();
   }
-
   // A reminder whose send failed is retried this long after the failure.
   // The alarm is re-armed here and in the alarm itself, so a row that stays overdue is never left without one.
   override async alarm(): Promise<void> {
     await this.runInvocation("the alarm", () => this.#runAlarm());
   }
-
   // A room-list event sent to every tab the person has open, whichever room's write or D1 change raised it. The sockets
   // Carrying `excludeTag` are left out, so a write's own tab does not hear its echo
   broadcastEvent(event: UserEvent, { excludeTag }: { excludeTag?: string } = {}): Promise<void> {
     this.broadcast(event, { excludeTag });
     return Promise.resolve();
   }
-
   // A revoked session's sockets close here and no other session's do.
   // Each close runs the base's own close hook, so the presence it ends is reported like any other close.
   closeSession(sessionId: string): Promise<void> {
     this.closeRevokedSession(sessionId);
     return Promise.resolve();
   }
-
   // The reminders and scheduled messages the person holds, counted together
   async countScheduledMessageJobs(): Promise<number> {
     const [reminderCount] = await this.db
@@ -129,7 +123,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       .where(getLiveRowWhere(scheduledMessagesInUser));
     return (reminderCount?.count ?? 0) + (scheduledMessageCount?.count ?? 0);
   }
-
   // Every store the person's object holds is emptied, and its alarm cleared, when the account is erased. The sweep runs
   // This once the rooms its indexes name are swept, so a replay finds nothing left and the topics its tabs watched are
   // Let go of
@@ -144,7 +137,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     await this.ctx.storage.deleteAlarm();
     await this.#unsubscribeTopics(getWatchedTopics(watches), new Set());
   }
-
   // The first socket brings the person online and the last one to close takes them offline.
   // The count is taken before the base accepts the socket.
   // That accept runs synchronously inside its fetch, so a concurrent upgrade sees it.
@@ -155,7 +147,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     if (isFirstSocket && response.status === 101 && identity) this.#reportPresence(identity.userId, true);
     return response;
   }
-
   // A topic one of the person's tabs watches changed, and each tab watching it hears so
   async invalidate(topic: Topic): Promise<void> {
     const watchIds = new Set(
@@ -171,7 +162,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
   async readJoinedCallIds(): Promise<string[]> {
     return (await this.db.select().from(joinedCallsInUser)).map(({ callSessionId }) => callSessionId);
   }
-
   // The reminders the person holds, soonest first by their id, from the cursor, at most `limit` of them
   async readReminders({ cursor, limit }: { cursor: PageCursor; limit: number }): Promise<ScheduledReminder[]> {
     const sort = createPageSort(
@@ -185,7 +175,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       .orderBy(...getPageOrderBy(sort, cursor))
       .limit(limit);
   }
-
   // The scheduled messages the person's index names, soonest first by their id, from the cursor, at most `limit`
   // Of them. Each is named by its id and its room, and its body is read from the room
   async readScheduledMessages({
@@ -210,7 +199,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       .orderBy(...getPageOrderBy(sort, cursor))
       .limit(limit);
   }
-
   // The messages the person sent, newest first from the cursor, at most `limit` of them
   async readSentMessages({ cursor, limit }: { cursor: PageCursor; limit: number }): Promise<SentMessageInUser[]> {
     const sort = createPageSort(
@@ -251,7 +239,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
   async removeJoinedCall(callSessionId: string): Promise<void> {
     await this.db.delete(joinedCallsInUser).where(eq(joinedCallsInUser.callSessionId, callSessionId));
   }
-
   // A cancel leaves the reminder as a tombstone and answers with it, then re-arms the alarm for what is left, so a
   // Reminder that was next due no longer wakes it
   async removeReminder(id: string): Promise<ScheduledReminder | undefined> {
@@ -265,7 +252,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     await this.#armAlarm();
     return tombstone;
   }
-
   // A person who leaves a room, or whom the room removes or deletes, takes what they held for it: the reminders set
   // There and the index entries of the messages scheduled there. The alarm is re-armed for what is left, as a cancel
   // Does
@@ -281,7 +267,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       .where(and(eq(scheduledMessagesInUser.roomId, roomId), getLiveRowWhere(scheduledMessagesInUser)));
     await this.#armAlarm();
   }
-
   // The index entry of a scheduled message is a tombstone once the room sends or cancels it, and the list stops
   // Naming it. The alarm is re-armed so the tombstone's purge is scheduled, as a reminder's cancel does
   async removeScheduledMessage(scheduledId: string): Promise<void> {
@@ -291,7 +276,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       .where(and(eq(scheduledMessagesInUser.scheduledId, scheduledId), getLiveRowWhere(scheduledMessagesInUser)));
     await this.#armAlarm();
   }
-
   // The sent messages a room's delete or erase removed, by their ids, dropped from the person's index in one statement
   async removeSentMessages({ messageIds, roomId }: { messageIds: number[]; roomId: string }): Promise<void> {
     await this.db
@@ -326,7 +310,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
   async upsertStatus(status: Parameters<UserObjectRpc["upsertStatus"]>[0]): Promise<void> {
     await setUserStatusInRooms(status);
   }
-
   // The watches a closing tab held are dropped, and the topics no other tab watches are let go of
   override async webSocketClose(ws: WebSocket, code: number, reason: string) {
     const watchesBefore = await this.#readTopicWatches();
@@ -341,7 +324,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     );
     await this.#unsubscribeTopics(getWatchedTopics(watchesBefore), getWatchedTopics(await this.#readTopicWatches()));
   }
-
   // A tab watches or unwatches the topics of its mounted queries.
   // A watch subscribes its topics on every frame, since a subscribe is idempotent and one that failed on an earlier
   // Watch is then retried. An unwatch unsubscribes the topics no other tab of the person's still watches.
@@ -373,7 +355,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     await Promise.all(topics.map((topic) => this.ctx.storage.delete(getTopicWatchKey(watchId, topic))));
     await this.#unsubscribeTopics(getWatchedTopics(watchesBefore), getWatchedTopics(await this.#readTopicWatches()));
   }
-
   // The alarm is the earliest row still ahead across the reminders and the TodoList reminders.
   // A retry stands in for an overdue one, since the rows the alarm could not send are still here for the next run.
   // The earliest of them wins.
@@ -414,7 +395,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     if (runAts.length > 0) await this.ctx.storage.setAlarm(Math.min(...runAts));
     else await this.ctx.storage.deleteAlarm();
   }
-
   // A tab's watches are keyed by an id its socket carries from its first watch, so the socket names them after
   // Hibernation
   #attachWatchId(ws: WebSocket): string {
@@ -422,14 +402,12 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     ws.serializeAttachment({ watchId });
     return watchId;
   }
-
   // A topic is named to its Topic object, which takes subscriptions, not invocations, so no object's invoke answers it
   #getTopicObject(topic: Topic) {
     /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- the one place a Topic object is named in this
        object; its subscriptions are not invocations */
     return this.env.TOPIC.get(this.env.TOPIC.idFromName(topic));
   }
-
   // The object's tables are not D1, so the nightly D1 purge does not reach them: the alarm removes each tombstone once
   // The tombstone retention has passed, the age a client forgets its own copy at. A tombstone is hidden from every
   // Read, so its removal changes no view and wakes no read
@@ -438,7 +416,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     await this.db.delete(remindersInUser).where(lte(remindersInUser.deletedAt, cutoff));
     await this.db.delete(scheduledMessagesInUser).where(lte(scheduledMessagesInUser.deletedAt, cutoff));
   }
-
   // The earliest moment a table's oldest tombstone is purged, or nothing when it holds none
   async #readOldestTombstoneExpiry(
     table: typeof remindersInUser | typeof scheduledMessagesInUser,
@@ -453,7 +430,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       ? new Date(oldestTombstone.deletedAt.getTime() + TOMBSTONE_RETENTION_MS)
       : undefined;
   }
-
   // Every watch a live tab holds. A watch whose socket is gone is left out, so a close the object never heard of cannot
   // Keep a topic subscribed
   async #readTopicWatches(): Promise<TopicWatch[]> {
@@ -461,7 +437,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     const watches = await this.ctx.storage.list<TopicWatch>({ prefix: WATCHED_TOPIC_KEY_PREFIX });
     return [...watches.values()].filter(({ watchId }) => liveWatchIds.has(watchId));
   }
-
   // Presence reaches the rooms after the response, so a slow room never delays the socket it was opened on
   #reportPresence(userId: string, isConnected: boolean) {
     this.ctx.waitUntil(
@@ -478,7 +453,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
     await this.#sendDueReminders(now);
     await this.#armAlarm();
   }
-
   // The reminder is published to the notification queue as the person's own, and tombstoned only once it is queued.
   // So a failed publish is retried rather than dropped.
   async #sendDueReminders(now: Date): Promise<void> {
@@ -511,7 +485,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       }),
     );
   }
-
   // Each TodoList reminder is removed only once its notification is queued, so a failed send is retried rather
   // Than dropped. The delete holds only for the due time the alarm read, so a row a save re-dated while the send was in
   // Flight stays armed
@@ -543,7 +516,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       }),
     );
   }
-
   // The topics a watch asked for, subscribed to on their Topic objects from the time its read began, with the columns
   // The watch reads of each. A subscribe is a write of the person's id, so repeating it is harmless
   async #subscribeTopics(topics: ColumnTopic[], readAt: number): Promise<void> {
@@ -551,7 +523,6 @@ export class UserObject extends RealtimeObject<UserEvent, UserObjectRpc> impleme
       topics.map(({ columns, topic }) => this.#getTopicObject(topic).subscribe(this.#userId, readAt, columns)),
     );
   }
-
   // The topics no tab of the person's watches any more, unsubscribed from their Topic objects
   async #unsubscribeTopics(before: Set<Topic>, after: Set<Topic>): Promise<void> {
     await Promise.all(

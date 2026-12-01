@@ -39,7 +39,6 @@ const CONSTELLATION_4_ELECTRO_DAMAGE_SECONDS = 5;
 const CONSTELLATION_4_ELECTRO_DAMAGE_SOURCE = "yae-constellation-4";
 
 export const YAE_MIKO_CHARACTER_ID = 10_000_058;
-
 // Each lightning Sesshou Sakura strikes gives the deployed team its Electro DMG Bonus from Constellation 4, a strike
 // Restarting it for its seconds
 const giveTeamElectroDamageBonus = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
@@ -51,7 +50,6 @@ const giveTeamElectroDamageBonus = ({ kitEffectState, party }: KitContext, { com
     source: CONSTELLATION_4_ELECTRO_DAMAGE_SOURCE,
   });
 };
-
 // Yae Miko's behaviour: Sesshou Sakura's totems, which strike on their own schedule at a level by how many stand, and
 // Great Secret Art: Tenko Kenshin, which destroys the totems for a Tenko Thunderbolt each. From Ascension 1 each totem
 // The burst destroys gives back a charge of the skill, and from Ascension 4 her Elemental Mastery raises the totems'

@@ -11,7 +11,6 @@ const LOCAL_NAME_REGEX = /(?<!\.)\b(?<name>[A-Za-z_]\w*)\b(?!\s*\()/gu;
 const OPERATOR_REGEX = /[-!%&*+/<=>^|]/u;
 // A call expression, a function or method named by a dotted path and its arguments
 const CALL_REGEX = /^[A-Za-z_][\w.]*\(.*\)$/u;
-
 // The texts a constructor's arguments are with each local name in them replaced by an expression it may hold, one text
 // For each combination of the names bound more than once, in the order the values are written. A name no function binds
 // Is left in the text as it is, and so is a whole argument bound to a call that is no getter, a place the code

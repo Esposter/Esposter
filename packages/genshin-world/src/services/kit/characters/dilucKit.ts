@@ -45,7 +45,6 @@ const CONSTELLATION_1_HEALTH_SHARE = 0.5;
 const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_INTERVAL_SECONDS = 1.5;
 const CONSTELLATION_2_INTERVAL_STATUS_ID = "diluc-constellation-2-interval";
-
 // Diluc's behaviour: Dawn infuses his attacks with Pyro, lengthened and joined by a Pyro DMG Bonus from Ascension 4,
 // And launches its phoenix at the slash, a summon a metre ahead of him that travels forward, strikes on each of its
 // Ticks and explodes at the end of its path

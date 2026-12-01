@@ -16,7 +16,6 @@ export const getRouteSecurityRules = (
   const routeSecurityRules: Record<string, SecurityRules> = {};
   for (const [route, { security }] of Object.entries(routeRules)) {
     if (security === undefined) continue;
-
     // A route rule is read by every request that matches it, so a credential written there would reach each of them
     if (Object.hasOwn(security, "basicAuth"))
       throw new TypeError(`nuxt-security-module: route ${route}: basicAuth cannot be set in a route rule`);

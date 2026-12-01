@@ -18,7 +18,6 @@ import { GameDataset, skillGlyphsSchema, SkillGlyphTones } from "genshin-world/d
 // The talents traced at once: each trace holds a whole enlarged icon while it runs, so the pool bounds how many are
 // Held
 const TALENT_TRACE_CONCURRENCY = 4;
-
 // Every playable character's skill and burst icons as the HUD's buttons carry them, each traced from the wiki's render
 // Of its talent (`File:Talent <Name>.png`) by `traceToneLayers`, one entry a character of the hosted `skillGlyphs`
 // Index, and the loader map's source naming the characters it holds, written only once published. A talent is named in

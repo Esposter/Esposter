@@ -19,7 +19,6 @@ interface Props {
   // The count kept within the picked good's most, which the detail shows and the Buy button buys
   pickedCount: number;
 }
-
 // The count the player picked, which the slider writes and the screen keeps within the good's most
 const count = defineModel<number>("count", { default: 1 });
 defineProps<Props>();

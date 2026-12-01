@@ -50,7 +50,6 @@ export const scheduledMessageRouter = router({
     const roomObject = useRoomObject(input.roomId);
     const [scheduledMessage] = await roomObject.readScheduledMessages({ ids: [input.id], userId: actor.userId });
     if (!scheduledMessage) throw getNotFoundError(DatabaseEntityType.ScheduledMessageJob, input.id);
-
     // The word filter is the exception: it already applied the room's automod action, and its inputs are both stored.
     // Leaving the message scheduled hands the object the same block when it comes due.
     // That would be a second timeout and a second audit row for one message, so it is claimed here instead.
@@ -61,11 +60,9 @@ export const scheduledMessageRouter = router({
         await roomObject.deleteScheduledMessage(input.id, actor);
       throw error;
     });
-
     // The claim is answered with the tombstone it left, which the client confirms its entry at
     const claimedScheduledMessage = await roomObject.deleteScheduledMessage(input.id, actor);
     if (!claimedScheduledMessage) throw getNotFoundError(DatabaseEntityType.ScheduledMessageJob, input.id);
-
     // A send that fails past the guards, a transient write or a serialization error, must not burn the message.
     // Putting it back leaves it scheduled, so the caller's error means "not sent", never "lost".
     // The word filter can still block the send, and that one is never put back, for the same reason as above.

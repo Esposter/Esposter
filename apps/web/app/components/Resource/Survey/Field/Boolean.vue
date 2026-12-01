@@ -12,7 +12,6 @@ interface Props {
   isDisabled: boolean;
   node: SurveyBooleanNode;
 }
-
 // The default is what keeps an unanswered question undefined: a boolean prop left out of a mount is cast to false,
 // Which would read as an answer of No and pre-select that option
 const answer = defineModel<SurveyAnswerValue | undefined>({ default: undefined });

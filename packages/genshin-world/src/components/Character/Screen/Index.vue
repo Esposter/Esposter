@@ -70,7 +70,6 @@ interface Props {
   // The player's UID, which the Attributes tab draws at the foot of the frame, none until the host gives it
   uid?: number | undefined;
 }
-
 // What the host lays behind the screen, the scene the open tab is shown over, and over it for the character it shows,
 // Outside the game's own screen
 defineSlots<{

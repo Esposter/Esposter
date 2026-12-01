@@ -6,7 +6,6 @@ const SESSHOU_SAKURA_DAMAGE = 1;
 const SESSHOU_SAKURA_MAX_USAGES = 6;
 // The usages a Sesshou Sakura needs left to strike when its side declares the round's end
 const SESSHOU_SAKURA_ROUND_END_USAGES = 4;
-
 // Sesshou Sakura, a summon of three usages that stack up to six.
 // At the End Phase it deals 1 Electro DMG and spends a usage.
 // When its side declares the round's end with at least four usages left, it deals 1 Electro DMG and spends one.

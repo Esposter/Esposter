@@ -10,7 +10,6 @@ const getReadColumns = (chunk: unknown): Column[] => {
   if (is(chunk, SQL)) return chunk.queryChunks.flatMap((queryChunk) => getReadColumns(queryChunk));
   return [];
 };
-
 // Declares an index named from the columns it reads, so the name cannot drift from them. The name is the table's bare
 // Noun, then each column the parts and the predicate read once and in order, then the kind. The pattern is the naming
 // Rule in the drizzle skill's references/table-constraints.md

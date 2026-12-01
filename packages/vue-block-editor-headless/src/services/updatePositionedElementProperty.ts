@@ -30,7 +30,6 @@ const getArrowheadOperations = (
     },
   ];
 };
-
 // An unwrapped text box is as wide as its widest line at its size.
 // So a change to its wrap or its size sets that width in the same edit.
 // A wrapped text box keeps the width it has, and a change to any other property sets none.
@@ -47,7 +46,6 @@ const getTextWidthOperations = (
   const textSize = change.property === "textSize" ? change.value : element.textSize;
   return [getAutoTextWidthOperation(index, element.text, textSize)];
 };
-
 // Replaces one property of the element at an index, as the change names it.
 // For an unwrapped text box, a change to its wrap or size sets the width its text takes in the same edit.
 // No operations for a property the element does not hold, or for an index that names no element.
@@ -60,7 +58,6 @@ export const updatePositionedElementProperty = (
   if (!element || !checkIsPositionedElementPropertyHeld(element, change.property)) return [];
   if (element.type === PositionedElementType.Arrow && change.property === "arrowhead")
     return getArrowheadOperations(index, element, change);
-
   // An alignment an element has not set is absent from the document, so the first one is added.
   // A later one replaces it.
   const isAbsentUntilSet = change.property === "horizontalAlignment" || change.property === "verticalAlignment";

@@ -11,7 +11,6 @@ const RIVER_COURSE_SLICE_METRES = 1;
 const RIVER_COURSE_GAP_METRES = 4;
 // A water surface no longer than this many of its widths is a pond, which the still water covers, not a river
 const RIVER_MIN_LENGTH_WIDTHS = 2;
-
 // A water surface's courses read off its points in the world's axes: along its long axis across the ground, each slice
 // Of it a point at the middle of its width with the mean of its level, the surface turned to run downhill from its
 // Higher level to its lower, and broken where it has a hole. A pond, no longer than twice its width, has no course

@@ -12,7 +12,6 @@ import { GameDataset } from "genshin-world/definitions";
 
 // Windrise's base as the lock holds it, which a region's composed bars are read over
 const readBaseGrounds = async () => readWorldBaseGrounds(Object.keys((await readGameDataLock()).objects));
-
 // A region's ground in pieces, one fit per surface area its catalogue outlines, each named `ground/<area>` so
 // `--only ground` runs them all and `--only ground/<area>` runs one. The Region is fitted once, whichever area is asked
 // For, and an area's piece publishes only when the whole region qualifies

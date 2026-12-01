@@ -38,7 +38,6 @@ export default defineEventHandler(async (event) => {
       event.res.status = 404;
       return { message: "Webhook not found." };
     }
-
     // The payload is checked here, before anything is queued, so a malformed one is answered rather than failing its
     // Job
     // An external sender's
@@ -51,7 +50,6 @@ export default defineEventHandler(async (event) => {
       event.res.status = 400;
       return { message: "Invalid payload." };
     }
-
     // Accepted once queued. The push is queued under the id it is accepted as, so a redelivery writes the message once.
     // The job is handed the room and its app user alone, never the credential
     await getJobQueue(QueueJob.ProcessWebhook).send({

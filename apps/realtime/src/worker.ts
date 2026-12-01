@@ -9,6 +9,5 @@ export { CallObject } from "#src/durableObjects/CallObject";
 export { RoomObject } from "#src/durableObjects/RoomObject";
 export { TopicObject } from "#src/durableObjects/TopicObject";
 export { UserObject } from "#src/durableObjects/UserObject";
-
 // This Worker serves no HTTP: every request reaches an object through its binding, not through this Worker's fetch
 export default { fetch: () => new Response(null, { status: 404 }) } satisfies ExportedHandler<Cloudflare.Env>;

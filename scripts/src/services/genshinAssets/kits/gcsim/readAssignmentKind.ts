@@ -6,7 +6,6 @@ import { checkIsGoPunctuation } from "#src/services/genshinAssets/kits/gcsim/che
 
 // The most tokens a compound assignment's operator and `=` are split into: `&^=` is three, where `<<=` is two
 const COMPOUND_OPERATOR_TOKEN_COUNT = 3;
-
 // Whether the name token at a position is set to a value by `:=` or `=`, or updated by `+=`, `<<=`, `++` and the like
 export const readAssignmentKind = (tokens: readonly GoToken[], position: number): GoAssignmentKind | undefined => {
   const next = tokens[position + 1];

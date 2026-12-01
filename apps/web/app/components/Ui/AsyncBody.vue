@@ -12,7 +12,6 @@ interface Props {
   // The read is out with nothing to show yet. A caller keeps the rows a previous read left on screen by not setting it
   isPending?: true | undefined;
 }
-
 // A list a read fills has four regions, and the one that applies is the one drawn. A failure shows over a pending flag,
 // Since a caller's pending flag may be derived from the data alone, which a failed read leaves unset. Retry is an emit,
 // So the default error state can ask again; a custom one asks through the caller's own read

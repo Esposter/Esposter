@@ -21,7 +21,6 @@ const getPageWidth = async (referenceId: string, resize: BloomResize): Promise<n
   if (!width) throw new InvalidOperationError(Operation.Read, referenceId, "has no width to draw its frames at");
   return getBloomPageWidth(resize, width);
 };
-
 // The frame of a reference's screen without the bloom, and the reference at the display width: the two sides every
 // Structure of the bloom is read against. Both go through one resize under `source`, so neither side is read sharper
 export const readBloomBaseline = async (
@@ -40,7 +39,6 @@ export const readBloomBaseline = async (
   );
   return { height, reference: await readRawRgb(image, DISPLAY_WIDTH, height), unbloomed: frame };
 };
-
 // Our frame of a reference's screen with the game's bloom drawn in the given structure, at the same width the baseline
 // Is
 export const readBloomedFrame = async (
@@ -60,7 +58,6 @@ export const readBloomedFrame = async (
   );
   return frame;
 };
-
 // The bloom's two frames of a reference at the display width, drawn with the engine's own structure and the pass's
 // Measure (`BLOOM_RESIZE`): ours with the game's bloom drawn and with it off, the one prop the bloom reading varies,
 // And the reference's own pixels at the same size

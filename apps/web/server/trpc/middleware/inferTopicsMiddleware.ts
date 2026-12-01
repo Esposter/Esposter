@@ -20,7 +20,6 @@ import { fitTopicsBudget, MAX_READ_TOPICS, MAX_WRITE_ROW_VERSIONS } from "@espos
 // A procedure that declares a static reason is watched by no topic at all.
 export const inferTopicsMiddleware = trpc.middleware(async ({ ctx, meta, next, path, type }) => {
   if (type === "subscription" || meta?.staticReason !== undefined) return next();
-
   // Taken before the read runs, so a publish that lands after it reaches the watch even when the answer misses it
   const readAt = Date.now();
   const recorded = recordStatements(ctx.db);

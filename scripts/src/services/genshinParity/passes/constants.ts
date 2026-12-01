@@ -125,13 +125,11 @@ export const PARITY_PASSES_DIRECTORY: string = join(
   "passes",
   "snapshots",
 );
-
 // The reason a family's depth or normal is read as when ours draws none of it where the exports do
 export const NO_OVERLAP_REASON = "no overlap";
 // The reason a surface wavelength reads none: its family's normals hold no variation the measure can resolve, or no
 // Lobe in it
 export const NO_DETAIL_LOBE_REASON = "no detail lobe resolved";
-
 // Each reference's shape pass drawn where its readings lie, ours beside the exports
 export const SHAPES_DIRECTORY: string = join(PARITY_DIRECTORY, "shapes");
 // The grain fit's solve (`fitSurfaceGrain`): every structure term within this relative error of its exports', which

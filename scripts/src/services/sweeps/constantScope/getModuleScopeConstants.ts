@@ -44,7 +44,6 @@ export const getModuleScopeConstants = (text: string): ModuleScopeConstant[] => 
       if (declaration?.type === "FunctionDeclaration" && declaration.id && declaration.body)
         initializerMap.set(declaration.id.name, declaration.body);
     }
-
   // A pinned name pins what its initializer or function body reads, so the set is closed to a fixed point
   const pinnedNames = new Set(pinningNodes.flatMap((node) => getIdentifierNames(node)));
   let previousSize = -1;

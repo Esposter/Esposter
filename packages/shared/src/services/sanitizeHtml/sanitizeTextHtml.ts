@@ -29,7 +29,6 @@ const KIT_ALLOWED_ATTRIBUTES: Record<string, string[]> = {
   ],
   ul: ["data-type"],
 };
-
 // The allowance is a caller's own additions: the message composer passes none, and a note passes the one image shape
 // Its published view may show. It can add tags, attributes and sources, and widen a kit tag's attributes
 // It never adds a URL scheme

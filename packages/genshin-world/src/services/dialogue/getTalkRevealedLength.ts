@@ -1,7 +1,6 @@
 import { TALK_REVEAL_MS_PER_CHARACTER } from "#src/services/dialogue/constants";
 
 const WHITESPACE_REGEX = /\s/u;
-
 // How much of a line is written out after its first milliseconds on screen, in characters: the game writes one more
 // Character each TALK_REVEAL_MS_PER_CHARACTER, and a space or a line break takes no time of its own, showing with the
 // Character before it, so the line is whole the moment its last character is written

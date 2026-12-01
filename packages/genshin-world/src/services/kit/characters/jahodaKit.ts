@@ -78,7 +78,6 @@ const MEOWBALL_ENERGY = 2;
 const MEOWBALL_ENERGY_ICD_SECONDS = 3.5;
 
 export const JAHODA_CHARACTER_ID = 10_000_124;
-
 // Jahoda's behaviour: Savvy Strategy's press starts the pursuit, which follows the body and on each tick fills the
 // Flask from the enemies its circle holds an aura of, draining it once the gauge is full or the pursuit runs out, and
 // Its second press drains it at once. Each drain lands the flask's filled or unfilled hit as a summon where it drains.
@@ -151,7 +150,6 @@ export const createJahodaKitBehaviour = ({
   const filledDrainHit: KitHit = { ...filledDrainHitFields, hitmarkSeconds: readSeconds("filledDrainHit") };
   const filledPressHit: KitHit = { ...filledDrainHitFields, hitmarkSeconds: readSeconds("filledPressHit") };
   const unfilledHit: KitHit = { ...unfilledDrainHitFields, hitmarkSeconds: readSeconds("unfilledHit") };
-
   // Each Meowball strikes the living enemy nearest her body, which the kit takes as the primary target, since it reads
   // No default target as gcsim does
   const strikeMeowball = (context: KitContext, combatant: Combatant, element: Element): void => {
@@ -159,7 +157,6 @@ export const createJahodaKitBehaviour = ({
     if (primary !== undefined)
       queueKitPassiveHit(context, combatant, { ...meowballHit, element }, primary, meowballHitbox);
   };
-
   // A full flask's drain starts ten Meowballs, the first after its first seconds and each after the interval, replacing
   // Those an earlier drain started and still run, as gcsim's drain stops them
   const startMeowballs = (context: KitContext, combatant: Combatant, element: Element): void => {
@@ -175,7 +172,6 @@ export const createJahodaKitBehaviour = ({
       tickIntervalSeconds: meowballIntervalSeconds,
     });
   };
-
   // Drains the flask as gcsim's drainFlask does: its unfilled hit, or the filled hit given, then the pursuit and its
   // Drain timer end, the gauge and the absorbed element with them. The hit is a summon cast where the drain is. A full
   // Flask's drain at Ascendant Gleam buffs each Moonsign member, as Constellation 6 gives
@@ -271,7 +267,6 @@ export const createJahodaKitBehaviour = ({
       tickIntervalSeconds: pursuitSeconds,
     });
   };
-
   // A heal tick of Hidden Aces, as gcsim runs it: while the active character is above 70% of her health, the member
   // With the lowest share of health is healed first, then the active character, each by a flat amount and a share of
   // The healer's ATK with the buffs on her as they stand at that tick, as gcsim's TotalAtk reads it on each tick

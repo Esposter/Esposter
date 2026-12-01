@@ -12,7 +12,6 @@ export type PressedHandle =
   | { arrowId: string; endKey: ArrowEndKey; kind: "end" }
   | { connectionIndex: number; elementId: string; kind: "connection" }
   | { handle: ResizeHandle; kind: "resize" };
-
 // The handle a press lands on, in the order the handles are drawn over each other: the resize handles on a selection's
 // Box first, then the connection handles beyond its frame, then a free arrow end on the arrow's own line
 export const getPressedHandle = (

@@ -25,7 +25,6 @@ export const DATABASE_NAME = SITE_NAME.toLowerCase();
 export const DATABASE_VERSION = 7;
 
 let databasePromise: Promise<Database<IndexedDbDatabaseSchema>> | undefined;
-
 // Closes the connection this module holds and forgets it, so the next read or write opens a fresh one. A rejected open
 // Holds no connection, and its failure was already logged where the open raised it
 const releaseDatabase = async () => {
@@ -69,7 +68,6 @@ export const openIndexedDb = () => {
   databasePromise = promise;
   return databasePromise;
 };
-
 // The database is deleted by name whether or not this page has opened it: a page load that never opened it holds
 // No connection, and the rows an earlier page load wrote are still there to be served to the next reader
 export const resetIndexedDb = async () => {

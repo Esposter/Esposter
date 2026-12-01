@@ -39,7 +39,6 @@ export const GainExperience: State<typeof StateName.GainExperience> = {
       await gainExperienceForNonActiveMonsters(scene, experienceGain);
       await battleStateMachine.setState(StateName.Finished);
     };
-
     // The gain is credited before the threshold is read, so the threshold is the monster as it now stands
     // The gain has reached its next level once nothing is left to it
     activeMonster.value.status.experience += experienceGain;

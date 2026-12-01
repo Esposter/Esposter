@@ -4,7 +4,6 @@ import { TUBBY_ID } from "#src/services/gcg/cards/constants";
 import { takeOne } from "@esposter/shared";
 
 const TUBBY_REDUCTION = 2;
-
 // Tubby: when a Location Support Card is played, two dice of any face less are spent, once a round
 export const tubby: GcgCardModule = {
   onCostPaid: ({ duel, sideIndex }, subject) => {

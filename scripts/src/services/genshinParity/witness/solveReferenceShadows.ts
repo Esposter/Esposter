@@ -19,7 +19,6 @@ import sharp from "sharp";
 
 // How many of the grid's best a solve reports
 const GRID_REPORT_COUNT = 5;
-
 // The light pass's shadows on a reference: the shadow is `computeReferenceShadow`'s, and its edges are priced against
 // The exports' own, cast onto the same receivers from a direction by the scene's shadow map (`createShadowPricer`). The
 // Scene's own direction is priced, and when told, the directions about it and of the sky's grid

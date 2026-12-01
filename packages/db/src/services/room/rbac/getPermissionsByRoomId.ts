@@ -13,7 +13,6 @@ import { and, eq, inArray, or } from "drizzle-orm";
 
 // Administrator is answered from the roles alone, so an override can neither grant it nor strip it
 const OVERRIDABLE_PERMISSIONS = ~RoomPermission.Administrator;
-
 // A tombstoned role, assignment or override counts for nothing, so each read below takes live rows only
 export const getPermissionsByRoomId = async (db: Database, userId: string, roomIds: string[]) => {
   const memberRoomIdsSubquery = db

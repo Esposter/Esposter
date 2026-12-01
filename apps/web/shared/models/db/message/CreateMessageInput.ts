@@ -24,7 +24,6 @@ const checkIsPollMessage = (message: string | undefined) => {
   // A poll is created with no votes, since only votePoll writes them
   return poll.success && Object.keys(poll.data.votes).length === 0;
 };
-
 // A message as its sender composes it: text, attachments the uploads reserved, the message it replies to, and the type
 // A member may post. At least one of text or attachments is required. Text is sanitized on the way in.
 // Either kind of body is bounded by MESSAGE_MAX_LENGTH as it arrives.

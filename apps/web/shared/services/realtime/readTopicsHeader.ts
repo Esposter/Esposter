@@ -11,7 +11,6 @@ import { z } from "zod";
 
 // The header carries the time as text, which is parsed back into the whole number it was taken as
 const readAtSchema = z.coerce.number().pipe(z.int().nonnegative());
-
 // Reads one topic entry back: its topic, then the columns it names when the entry carries a separator after the topic.
 // A column list that names none is an empty list, and an entry with no separator names every column. A text that does
 // Not decode is no topic, as the schema would refuse it
@@ -30,7 +29,6 @@ const readColumnTopic = (text: string) => {
   );
   return parsedColumnTopic.success ? parsedColumnTopic.data : undefined;
 };
-
 // The reads one procedure path's answers made, out of a batch's topics header: each entry's topics, watched from its
 // Time with the signature the server made over them. An empty signature is a read the server signed nothing for, which
 // Reads back empty

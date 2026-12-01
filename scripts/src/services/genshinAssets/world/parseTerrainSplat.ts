@@ -10,7 +10,6 @@ const POINTER_BYTES = 3 * WORD;
 const LAYER_BYTES = 3 * POINTER_BYTES + 4 * WORD + 11 * WORD + 2 * WORD;
 const TILE_SIZE_OFFSET = 3 * POINTER_BYTES;
 const KIND_OFFSET = LAYER_BYTES - 2 * WORD;
-
 // A terrain tile's splat database out of its TerrainData's raw export (`BigWorldTerrain_1_-1.bin`): past the tile's
 // Name, its layers, each a fixed record; then its control maps' pointers and the resolutions and pointers that follow,
 // Which vary in count, so the cell map is found by its shape past them: a count that is a square of a side a power of

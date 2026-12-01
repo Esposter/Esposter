@@ -12,7 +12,6 @@ import { computeSoundEffectSamples } from "genshin-engine";
 // A level is kept to five decimals, a hundred decibels under the loudest a sample holds, where the sound has died
 // Away; the effect ends at the last frame any of its noises holds above none
 const LEVEL_DECIMALS = 5;
-
 // A sound effect as noise of our own, from the game's sounds `genshin:assets sounds` matched: the sounds laid at their
 // Offsets in both channels as the game plays them (`readGameSoundEffect`), and the mix's powers read band by band and
 // Frame by frame as the shared noise and each channel's own (`computeStereoSoundBandPowers`), a level the root of its

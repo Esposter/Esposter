@@ -9,7 +9,6 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-
 // Banned in every tree, the child process ones aside: the Vuetify 0 bans hold everywhere but the UI library and the
 // Packages
 export const OTHER_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [

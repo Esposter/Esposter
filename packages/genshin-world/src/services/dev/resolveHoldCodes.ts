@@ -20,7 +20,6 @@ const DevMoveDirectionKeyCodeMap = {
   [DevMoveDirection.Right]: KEY_CODE_RIGHT,
   [DevMoveDirection.Up]: KEY_CODE_UP,
 } as const satisfies Readonly<Record<DevMoveDirection, string>>;
-
 // The codes a control names holds: a move direction's key, or an input action's first chord, which is its
 // Default binding. A control that is neither answers nothing
 export const resolveHoldCodes = (control: string): readonly string[] | undefined => {

@@ -5,7 +5,6 @@ import { mx_fractal_noise_float, time, vec2, vec3 } from "three/tsl";
 const RIPPLE_SCALE = 0.08;
 const RIPPLE_SPEED = 0.05;
 const RIPPLE_SLOPE = 0.35;
-
 // The surface normal of the water's ripples at a point, its two layers of noise drifting apart, whose slopes, read by
 // Finite differences, tilt it. The pattern is sampled at the flowed position the caller gives, so a flow carries it
 // Downstream and still water samples in place

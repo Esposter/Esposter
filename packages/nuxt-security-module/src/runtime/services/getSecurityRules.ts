@@ -7,7 +7,6 @@ import { findSecurityRules } from "#src/runtime/services/securityRouteMatcher";
 // Each request's rules are merged once and kept beside the event rather than on it.
 // So the event's own context is left as it was handed over.
 const securityRulesByEvent = new WeakMap<H3Event, SecurityRules>();
-
 // The rules that apply to the event's path, merged most specific first.
 // `undefined` only before the route rules have been resolved at startup.
 // The module's plugins guarantee that happens before the first request.

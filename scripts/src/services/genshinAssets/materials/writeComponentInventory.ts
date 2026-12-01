@@ -21,7 +21,6 @@ import { basename, join } from "node:path";
 import sharp from "sharp";
 
 const CHANNEL_NAMES = ["R", "G", "B", "A"];
-
 // Everything a component's export holds, as a Markdown report beside it: each material's shader, texture slots and
 // Values, each texture's size and what each channel spans, each mesh's vertices and the materials its renderers draw it
 // With, each terrain tile's splat layers with the share of its cells each paints, and each shader the `shaders` step

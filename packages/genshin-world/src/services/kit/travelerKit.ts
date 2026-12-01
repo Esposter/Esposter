@@ -4,9 +4,6 @@ import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
 import { checkIsAnemoTraveler } from "#src/services/kit/checkIsAnemoTraveler";
 
-// The Anemo set's constellations, which apply only while her statue is Anemo. The Traveler's kit is also the kit of
-// Every Character without a module of its own, so each reads her id as well
-
 // The Traveler's behaviour: her skill's hit deals the element of the statue she resonated with last.
 // It does not deal the Anemo her record names, and her burst's hit already deals her wielder's, since it names none.
 // Her strikes, charged attack and plunges are her record's alone.

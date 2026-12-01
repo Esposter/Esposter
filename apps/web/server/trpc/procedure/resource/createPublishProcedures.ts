@@ -55,7 +55,6 @@ const existsOwnedLiveResource = (db: Context["db"], userId: string, id: Resource
       .from(resourcesInResource)
       .where(getOwnedLiveResourceWhere(userId, id)),
   );
-
 // The publish group, built for a publishable type from that type's own content schema, with the publish hooks the type
 // Declares
 export const createPublishProcedures = <TType extends ResourceType>(

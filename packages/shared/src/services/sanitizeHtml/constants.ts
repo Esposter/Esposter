@@ -3,7 +3,6 @@ import { html } from "parse5";
 
 // The namespace every element this filter keeps is read in: an element in another one is unwrapped, never rendered
 export const HTML_NAMESPACE: html.NS = html.NS.HTML;
-
 // The tags a sanitised HTML keeps unless a caller names its own list. Every element here is text-bearing and
 // Carries no script, style or embedded-document behaviour. img is not here: a caller that wants images names it
 export const DEFAULT_ALLOWED_TAGS: string[] = [
@@ -82,11 +81,9 @@ export const DEFAULT_ALLOWED_TAGS: string[] = [
 export const DEFAULT_LINK_ATTRIBUTES: string[] = ["href", "name", "target"];
 
 export const DEFAULT_ALLOWED_ATTRIBUTES: Record<string, string[]> = { a: DEFAULT_LINK_ATTRIBUTES };
-
 // The schemes a URL attribute may name. A scheme outside this list is dropped with its attribute, relative URLs
 // Are kept, and so is a protocol-relative one
 export const DEFAULT_ALLOWED_SCHEMES: string[] = ["http", "https", "ftp", "mailto", "tel"];
-
 // Elements whose content is code or raw text, never shown text: the element and everything under it is dropped
 // Whatever tags a caller allows, since keeping their text would show markup as words
 export const NON_TEXT_TAGS: string[] = [
@@ -118,7 +115,6 @@ export const VOID_TAGS: string[] = [
   "track",
   "wbr",
 ];
-
 // Every attribute whose value a browser reads as an address, so its scheme is checked wherever a caller allows it
 export const URL_ATTRIBUTES: string[] = [
   "action",
@@ -135,17 +131,14 @@ export const URL_ATTRIBUTES: string[] = [
 ];
 
 export const SRCSET_ATTRIBUTE = "srcset";
-
 // Anchored at its one bang, so the expression reads the value once.
 // A run of spaces before the bang is not rescanned from each position, as a leading whitespace class would do.
 export const IMPORTANT_REGEX: RegExp = /!\s*important$/iu;
-
 // The deepest element the filter renders.
 // Deeper content is dropped, since a render recursion that runs past the stack would throw on input a caller sent.
 export const MAX_NESTING_DEPTH = 256;
 
 export const SRCSET_DESCRIPTOR_REGEX: RegExp = /^(?:\d+w|\d*\.?\d+x|\d+h)$/u;
-
 // The day the sanitiser last read its packages' advisories. Its advisory watch test fails on any advisory for
 // `sanitize-html` Or dompurify published after it, so a new one starts a session through the next CI run
 export const SANITIZER_ADVISORY_WATCH_SINCE = "2026-10-23";

@@ -14,7 +14,6 @@ interface UsePdfThumbnailsOptions {
   // Loads, so the observer is made against it whenever it changes
   root: MaybeRefOrGetter<HTMLElement | undefined>;
 }
-
 // One thumbnail per page of a loaded document, its page loaded and drawn only while its row is in view of the sidebar,
 // And marked current
 export const usePdfThumbnails = ({

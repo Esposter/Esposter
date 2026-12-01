@@ -13,7 +13,6 @@ const CONSTELLATION_1_COOLDOWN_ID = "lauma-constellation-1-cooldown";
 const CONSTELLATION_1_COOLDOWN_SECONDS = 1.9;
 const CONSTELLATION_1_HEAL_DELAY_SECONDS = toKitSeconds(5);
 const CONSTELLATION_1_HEAL_ELEMENTAL_MASTERY_SHARE = 5;
-
 // A Lunar-Bloom reaction's heal, given the cooldown has run out and the status her burst gave holds
 export const giveThreadsOfLifeHeal = (context: KitContext, combatant: Combatant): void => {
   const { kitEffectState } = context;

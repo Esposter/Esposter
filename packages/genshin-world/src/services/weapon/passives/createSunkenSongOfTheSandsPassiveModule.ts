@@ -15,7 +15,6 @@ const GRAND_HYMN_ID = "grandHymn";
 const GRAND_HYMN_COOLDOWN_ID = "grandHymnCooldown";
 const GRAND_HYMN_MAXIMUM_STACKS = 3;
 const GRAND_HYMN_SOURCE = "sunkenSongOfTheSands";
-
 // Key of Khaj-Nisut at its rank: its HP line is the table's. Each Elemental Skill hit adds a stack of the rank's share
 // Of the wielder's Max HP as Elemental Mastery, up to three and once every cooldown, each stack running the
 // Rank's seconds. Whenever the stacks stand at three after a trigger, each other member of the deployed team gains the

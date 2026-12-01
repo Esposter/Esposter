@@ -10,7 +10,6 @@ interface QuarterGroup {
   fit: GroundPieceFit;
   indices: number[];
 }
-
 // The groups a split's four quarters are fitted as, from each quarter's fit and `fitGroup`, the fit of any group of
 // Them as one piece. A quarter reading under the minimum joins the quarters sharing an edge with it that no group has
 // Taken, fewest samples first and the lower index on a tie, and takes the first whose group holds its gate and reads on

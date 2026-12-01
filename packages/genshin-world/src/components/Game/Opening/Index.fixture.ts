@@ -10,7 +10,6 @@ await Promise.all([
   readTitleLogoPath(GAME_DATA_LOCAL_BASE_URL, GameLanguageTitleLogoMap[GameLanguage.English]),
   readLoginData(GAME_DATA_LOCAL_BASE_URL),
 ]);
-
 // Loading part way, so the startup screen shows its lit marks once the splashes have played
 export const isMotionOnly = true;
 export const props = {

@@ -9,7 +9,6 @@ export interface SurveyImageBoxProps {
   imageHeight?: number | undefined;
   imageWidth?: number | undefined;
 }
-
 // Each size is optional, so a box left unsized takes the picture's own size
 export const surveyImageBoxPropsShape: {
   imageFit: z.ZodDefault<z.ZodEnum<typeof SurveyImageFit>>;

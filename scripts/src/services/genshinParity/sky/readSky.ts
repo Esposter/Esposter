@@ -19,10 +19,8 @@ declare global {
     setSceneCloudCover: SetCloudCover;
   }
 }
-
 // The least a ray looks up to be read as sky, clear of the cloud sea and the haze over the horizon
 const MIN_SKY_HEIGHT = 0.02;
-
 // A reference's pixels where the witness draws no part, the ray looks up and no cloud stands (`readCloudSky`, the clear
 // Sky fitted under its clouds, so a sky more cloud than clear is not solved as their mean), each turned into its ray
 // Through the scene's own camera and into scene colour through the tone mapping's inverse, under the sun and moon the

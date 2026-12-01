@@ -10,7 +10,6 @@ export const preferUseStoreNamingConvention: Rule = defineRule({
     return {
       CallExpression(node) {
         if (!checkIsDefineStore(node) || node.arguments.length < 2 || getStoreId(node) === undefined) return;
-
         // A store exported by default or passed on has no binding to name, so only a declarator is checked
         const { parent } = node;
         if (parent.type !== "VariableDeclarator" || parent.id.type !== "Identifier") return;

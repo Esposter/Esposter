@@ -10,7 +10,6 @@ const toXfdfText = (text: string) =>
     // oxlint-disable-next-line no-control-regex -- the control characters XML 1.0 forbids are what this drops
     text.replaceAll(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/gu, ""),
   );
-
 // Writes free-text annotations as XFDF, one freetext element each, its page zero-based as XFDF counts pages
 export const writeXfdf = (freeTexts: PdfFreeText[]): string => {
   const annotations = freeTexts

@@ -11,7 +11,6 @@ const MAX_SAMPLE = 32_766;
 // Along x, the height a full sample stands for, and metres between samples along z
 const SPACING_OFFSET = 4 * WORD;
 const HEIGHT_SCALE_OFFSET = 5 * WORD;
-
 // A terrain tile's heightfield out of its TerrainData's raw export (`BigWorldTerrain_1_-2.bin`). What precedes it, the
 // Splat and detail databases, varies in length, so the heights are found by their shape: a count that is a square of
 // A side a power of two and one, whose array is followed by the two arrays above and then that side twice

@@ -21,7 +21,6 @@ const getSideScopeValues = (side: ReadSetKey, partner: ReadSetKey, rows: unknown
     return value === undefined || value === null ? [] : [{ column: side.column, table: side.table, value }];
   });
 };
-
 // A join keeps the partner's rows whatever the named side holds, when the side is the one a left join null-fills.
 // The partner's rows are in the read whether or not the named side has a row for their value.
 // An `in` over the table itself keeps its subquery's rows too, since each value it names is held by an outer row
@@ -29,7 +28,6 @@ const checkIsPreservingJoin = (join: ReadSetJoin, side: JoinSide): boolean =>
   join.joinKind === JoinKind.Left
     ? join.nullFilled === side
     : join.joinKind === JoinKind.Subquery && join.left.table === join.right.table;
-
 // The scope values the rows a read returned name for each table occurrence that a preserving join keeps.
 // Only an occurrence in `namable` is named this way. A side's value is the one its partner key holds in each row.
 // A row holding another value is not named by that side

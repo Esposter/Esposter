@@ -20,7 +20,6 @@ interface Props {
   // The processing this row offers
   recipe: ProcessingRecipe;
 }
-
 // The units the player picked for this processing, one until picked
 const count = defineModel<number | undefined>("count");
 const { materialDataMap, nameText } = defineProps<Props>();

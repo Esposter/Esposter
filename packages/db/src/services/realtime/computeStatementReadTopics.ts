@@ -31,7 +31,6 @@ const getNamableOccurrences = (readSet: ReadSet): Set<string> => {
   ]);
   return new Set(keys.filter((key) => !scopedKeys.has(key) && !blockedKeys.has(key)));
 };
-
 // The topics one statement a read awaited watches, each with the columns the statement references of its table. A scope
 // Equality names the rows it selects by its value. An unscoped table occurrence is named by the rows a left join
 // Returns, when the join keeps its rows and returns the partner key: each returned row names the value the join matches

@@ -22,7 +22,6 @@ interface ReadResourceListPageOptions {
   userId: string;
   where?: SQL | undefined;
 }
-
 // One page of the owner's resources in the order the sort declares, with the cursor for the next. The read without a
 // Cursor is the first page, and it also answers how many rows the where matches. A search's relevance keys are read off
 // Each row so the cursor can continue from the last one, and they are left out of the page. Each row carries the

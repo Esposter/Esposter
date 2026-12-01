@@ -17,7 +17,6 @@ const BREAKPOINT_MEDIA_QUERIES: Record<StyleBreakpoint, string | undefined> = {
   [StyleBreakpoint.Mobile]: `(max-width: ${MOBILE_BREAKPOINT_WIDTH}px)`,
   [StyleBreakpoint.Tablet]: `(max-width: ${TABLET_BREAKPOINT_WIDTH}px)`,
 };
-
 // The rules of one node's style, a rule per breakpoint and state that sets any property. On a focusable node the hover
 // Rule also matches keyboard focus, so the hover style is not mouse-only
 export const getNodeStyleCss = (node: WebpageNode, definition: WebpageNodeDefinition): string => {

@@ -5,7 +5,6 @@ import { SRCSET_DESCRIPTOR_REGEX } from "#src/services/sanitizeHtml/constants";
 const COMMA = ",";
 const OPENING_PARENTHESIS = "(";
 const CLOSING_PARENTHESIS = ")";
-
 // Reads a srcset the way the HTML standard does: a candidate's URL is the run of non-space characters, so a comma
 // Inside it (a CDN's transform list) stays in the URL, and only a comma that ends the URL or ends the descriptors
 // Separates candidates. A candidate whose URL the schemes refuse, or whose descriptor the standard does not allow, is

@@ -7,7 +7,6 @@ interface Props {
   pageWidth: number;
   pixelRatio: number;
 }
-
 // The scale a page is drawn at for a canvas whose screen width shows it sharp. A canvas past the largest one a device
 // Draws is lowered to fit, which draws the page softer rather than leaving it blank
 export const getCanvasScale = ({ cssWidth, pageHeight, pageWidth, pixelRatio }: Props): number => {

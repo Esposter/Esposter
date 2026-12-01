@@ -244,6 +244,12 @@ export const a = 0;`,
     { name: "attachedComment", source: "export const a = 0;\n// A\nexport const b = 0;", violations: 0 },
     { name: "gapUnderImports", source: 'import { a } from "a";\n\n// A\nexport const b = a;', violations: 0 },
     { name: "gapUnderBlockComment", source: "/* oxlint-disable no-void -- a */\n\n// A\nvoid 0;", violations: 0 },
+    // The vitest padding rules own the blank lines of any file that imports vitest
+    {
+      name: "gapInVitestFile",
+      source: 'import { test } from "vitest";\n\nexport const a = 0;\n\n// A\ntest("a", () => {});',
+      violations: 0,
+    },
     { name: "firstLineComment", source: "// A\nexport const a = 0;", violations: 0 },
     // The vue skill sets a lifecycle hook or a watcher off from the setup above it
     {

@@ -6,7 +6,6 @@ import * as cloudflare from "@pulumi/cloudflare";
 
 // Both environments' hosted hostnames, which share the zone
 const hostedHostnames = Object.values(HostedAssetOriginMap).map((origin) => new URL(origin).hostname);
-
 // The origin's Cache-Control sets how long each object stays, since every hosted object carries max-age=31536000 and
 // Immutable, so the rule makes text eligible for the cache and leaves the lifetime to the origin
 export const esposterComHostedAssetsCache: cloudflare.Ruleset = new cloudflare.Ruleset(

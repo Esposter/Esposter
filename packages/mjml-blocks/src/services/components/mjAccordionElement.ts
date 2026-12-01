@@ -30,7 +30,6 @@ export const accordionElementPropsSchema: z.ZodObject<
 > = z.strictObject({ ...createMjmlAttributeShape(accordionElementAttributes) }) satisfies z.ZodType<
   OwnProps<MjmlAccordionElementProps>
 >;
-
 // The accordion element component: the attributes it takes, the props its schema reads and what it renders
 const mjmlAccordionElementTypeFields = {
   allowedAttributes: accordionElementAttributes,

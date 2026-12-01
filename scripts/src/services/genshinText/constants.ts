@@ -211,7 +211,6 @@ export const DUMP_FILE_DOWNLOAD_TIMEOUT_MS: number = Temporal.Duration.from({ mi
 // The most of a dump file held whole: the dump's largest table, the dialog table, is about 93 MB, so the bound sits
 // Past it
 export const DUMP_FILE_MAX_BYTES: number = 128 * MEBIBYTE;
-
 // The keys a published record or data file holds a name's or a description's text hash under: a `nameTextId` the item
 // And character tables cite, the `nameTextHash` and `descriptionTextHash` the Spiral Abyss's blessings and Benedictions
 // Hold, and a weapon's passive name and each refinement rank's description, which the weapons record holds as a list

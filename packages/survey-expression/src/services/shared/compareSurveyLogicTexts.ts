@@ -1,6 +1,5 @@
 // The last code point of the basic plane: a point past it is a surrogate pair of two code units
 const BASIC_PLANE_LAST_CODE_POINT = 0xffff;
-
 // Two texts compare by code point, so a character past the basic plane sorts after every character in it.
 // UTF-16 code units would instead sort it among the surrogates.
 // Each text is walked by its code points, so nothing is copied to compare them.

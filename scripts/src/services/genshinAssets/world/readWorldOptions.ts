@@ -14,7 +14,6 @@ import { join } from "node:path";
 // Each component directory's check of its producer's commits, so each is warned of once per process however many
 // Reads start together. A check that fails is dropped, so the next read checks again rather than skipping it
 const stalenessCheckMap = new Map<string, Promise<void>>();
-
 // The open world block a component's exports are laid out by: the one its map holds (Windrise's, set by hand), or the
 // One `extract` derived from its capital and wrote beside its exports. Undefined for a component with no open world
 export const readWorldOptions = async (component: DerivedAssetComponent): Promise<undefined | WorldOptions> => {

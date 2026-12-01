@@ -110,7 +110,6 @@ export const bookmarkRouter = router({
         .where(livePageBookmarkWhere)
         .returning();
       if (removedBookmark) return removedBookmark;
-
       // The cap counts the live rows, so a tombstone revived under it is one more. The insert is only selected while
       // The User is under the cap, and it revives this page's tombstone rather than conflicting with it. The batch
       // Reads the live Row back, which tells a page another device just bookmarked (kept) from a full list (refused),

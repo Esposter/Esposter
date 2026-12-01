@@ -9,7 +9,6 @@ interface DerivedColumnEntry {
   name: string;
   reduction?: string;
 }
-
 // The counts, the ranking and the counters and assigned values the database maintains, read from the generated set so
 // The list is the set's own. A count is moved by the row that changes it, and a counter or an assigned value is written
 // Through its helper, so a `.set` naming one of them writes it by hand
@@ -28,10 +27,8 @@ const GUARDED_KEYS = [
   ),
 ];
 const GUARDED_KEY_PATTERN = `/^(${GUARDED_KEYS.join("|")})$/`;
-
 // The object a drizzle `.set(...)` takes, and an upsert's `set` under `onConflictDoUpdate`, where a derived key is set
 const SET_OBJECT = `:matches(CallExpression[callee.property.name='set'][arguments.length=1] > ObjectExpression, CallExpression[callee.property.name='onConflictDoUpdate'] > ObjectExpression > Property[key.name='set'] > ObjectExpression)`;
-
 // A derived key set in either object is a write that bypasses the trigger, so it is refused wherever it is written.
 // A quoted key is refused as an identifier is, and a Map's two-argument `set` is not matched.
 // The server never needs that write: a count is moved by its trigger, and a counter or an assigned value by its

@@ -27,7 +27,6 @@ export const defineAchievementDefinition = <
     return definition.condition(parsedInput.data);
   },
 });
-
 // A map of several entries on one procedure binds that trigger and its input schema once, so each entry states only
 // What it unlocks. The schema is still checked against the trigger, here where it is bound
 export const defineTriggerAchievementDefinition =

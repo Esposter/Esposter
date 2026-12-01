@@ -11,7 +11,6 @@ const imageAttributeKindMap = {
   trans: AttributeKind.String,
   width: AttributeKind.RequiredNumber,
 } as const;
-
 // The image an element carries, whether a layer, a tileset or a tile holds it
 export const createTmxImage = (attributes: TMXAttributes): TMXImageParsed =>
   readTmxAttributes(attributes, imageAttributeKindMap);

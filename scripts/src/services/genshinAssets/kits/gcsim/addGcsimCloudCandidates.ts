@@ -9,7 +9,6 @@ import { readGoNumber } from "#src/services/genshinAssets/kits/gcsim/readGoNumbe
 import { SKILL_TARGETING_AREA } from "genshin-world/definitions";
 
 const CLOUD_TIMINGS = ["cloudTravelTime", "cloudFirstHit", "cloudHitInterval"];
-
 // Mizuki's cloud: its hit is the `cloudDMG` attack's on the primary target within the explosion radius, its multiplier
 // The variable's. Its timings are frames of their own: the travel the cloud spends landing, the frames its first hit
 // Lands after that, and the interval between its hits. The template's hitmark is the first hit's frames after landing

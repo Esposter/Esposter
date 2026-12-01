@@ -7,7 +7,6 @@ import { createSeededRandom } from "#src/random/createSeededRandom";
 const CELL_SIZE_PER_SPACING = 1 / Math.SQRT2;
 // How many cells a spacing reaches across a cell, rounded up
 const CELL_REACH = Math.ceil(Math.SQRT2);
-
 // Whether a kept plant stands closer than the spacing to a point, looking only at the cells that could hold one
 const checkIsCrowded = (
   cells: Int32Array,
@@ -37,7 +36,6 @@ const checkIsCrowded = (
     }
   return false;
 };
-
 // Plants scattered over a square by dart throwing: each candidate in a seeded stream is kept when the ground accepts
 // It and no kept plant stands closer than the spacing, so the plants are spaced evenly yet without a visible grid. The
 // Same options give the same plants, returned as x and z pairs relative to the square's corner

@@ -13,7 +13,6 @@ const YAKSHAS_MASK_ROUNDS = 2;
 const YAKSHAS_MASK_USAGES = 2;
 const YAKSHAS_MASK_DAMAGE_BONUS = 1;
 const YAKSHAS_MASK_PLUNGE_BONUS = 2;
-
 // Yaksha's Mask, the status Bane of All Evil attaches to Xiao for two rounds.
 // While she is active, her Physical DMG is dealt as Anemo, and her Anemo DMG is 1 more.
 // Her Plunging Attack is 2 more still, and a switch away from her costs one die less, once per round.

@@ -12,7 +12,6 @@ interface Props {
   element: ArrowElement | ShapeElement | StickyNoteElement;
   index: number;
 }
-
 // The sketch level of one outline, and for a shape its corners, which an ellipse does not take since it has none. Each
 // One commit
 defineProps<Props>();

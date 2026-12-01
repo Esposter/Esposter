@@ -35,7 +35,6 @@ export class UpdateRowCommand extends ADataSourceCommand<typeof CommandType.Upda
   undo(dataSource: ToData<DataSource>) {
     this.#setRowTo(dataSource, this.#originalRow);
   }
-
   // Writes the given row's values over the row at this command's index, adjusting each column's size by the difference
   #setRowTo(dataSource: ToData<DataSource>, targetRow: ToData<Row>) {
     if (this.#index === -1) return;

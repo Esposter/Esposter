@@ -3,7 +3,6 @@ import { getKind } from "#src/services/genshinText/getKind";
 import { checkIsPlainObject } from "@esposter/shared";
 
 const MAP_KEY_REGEX = /^\d+$/u;
-
 // Writes back the fields the dump left out of `siblings`, the rows of one table or the values at one path within them.
 // From 7.1 the dump writes a row as protobuf's JSON does, leaving out every field at its default, so a row holds only
 // What it sets. A field another sibling holds is restored in each sibling that lacks it at its kind's default: 0,

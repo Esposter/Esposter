@@ -43,7 +43,6 @@ const DRIFTCLOUD_FRAMES = 76;
 const CONSTELLATION_4_HEAL_SHARES = [0.5, 0.8, 1.5];
 // Constellation 6's CRIT DMG by the presses made in the state, from one press to three
 const CONSTELLATION_6_CRIT_DAMAGE = [0.15, 0.35, 0.7];
-
 // Constellation 4: a Driftcloud Wave's hit heals each deployed member by a share of Xianyun's ATK for the presses it
 // Was made after, once every five seconds, from her ATK with the buffs on her as they stand at the hit
 const healFromDriftcloud = (context: KitContext, strike: KitStrike): void => {
@@ -62,7 +61,6 @@ const healFromDriftcloud = (context: KitContext, strike: KitStrike): void => {
     secondsRemaining: CONSTELLATION_4_ICD_SECONDS,
   });
 };
-
 // Driftcloud Wave: a plunge made in the state plays the leap for the presses made in it, one leap for each of the three
 const createDriftcloudVariant = (presses: number): KitVariantBehaviour => ({
   checkIsActive: ({ activeCombatant, kitEffectState }) =>
@@ -78,7 +76,6 @@ const createDriftcloudVariant = (presses: number): KitVariantBehaviour => ({
     });
   },
 });
-
 // Xianyun's behaviour covers her Skyladder presses and their state, the Driftcloud Wave with its heal and CRIT DMG, and
 // Constellations 1, 2, 4 and 6. Starwicker, the Burst's heals, her airborne buff and her passives are not built
 // Her four strikes, charged attack, plunges and Stars Gather at Dusk's hit are her record's alone

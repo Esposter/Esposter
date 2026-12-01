@@ -35,12 +35,10 @@ declare global {
     recordFrame: FrameRequestCallback;
   }
 }
-
 // The family whose pieces a clip moves, and the stages the scene stands still in and plays it at
 const DOOR_FAMILY = "Door";
 // The page's frames as its faked clock fires them, every 16 milliseconds
 const PAGE_FRAME_MS = 16;
-
 // The motion pass: the door's pieces as the scene plays their lift, read frame by frame on a faked clock from the
 // Frame its stage turns to the door's, held against where the game's own lift clip carries each piece: its path, the
 // Furthest any vertex of a piece stands from the clip's place at the frame's moment in metres, through the lift and at

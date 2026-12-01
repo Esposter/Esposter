@@ -5,7 +5,6 @@ interface Props {
   commandType: string;
   isFocused?: true | undefined;
 }
-
 // The name is edited from the pending command's type, so a new command remounts this input through its `:key`
 const { commandType, isFocused } = defineProps<Props>();
 const emit = defineEmits<{ blur: []; delete: []; focus: []; "navigate:next": [commandType: string] }>();

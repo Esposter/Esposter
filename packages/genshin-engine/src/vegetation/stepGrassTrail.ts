@@ -13,7 +13,6 @@ import {
 
 // Each bend encoded in a byte, from [-1, 1] across [0, 255]
 const encodeBend = (bend: number): number => Math.round((Math.min(Math.max(bend, -1), 1) * 0.5 + 0.5) * MAX_BYTE);
-
 // Advances the trail by a frame: every bend fades, the texels the square has moved off are cleared for the cells it
 // Now covers, the character's footing is stamped with its direction of travel when it moves, and the texture takes the
 // Result. The square is centred on the character's cell, so the cells that enter it are the ones it has left behind

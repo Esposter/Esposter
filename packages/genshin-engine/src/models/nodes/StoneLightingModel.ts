@@ -20,7 +20,6 @@ const readVec3Node = (node: Node, builder: NodeBuilder): Node<"vec3"> => {
   if (!checkIsVec3Node(node, builder)) throw new TypeError(`Expected a vec3 node, got ${node.getNodeType(builder)}`);
   return node;
 };
-
 // The game's deferred pass as it lights the stone's G-buffer, with no highlight yet: the sun through the toon ramp,
 // Read at a half plus half the face's facing to it scaled by the sun's visibility there raised to a fifth
 // (`computeStoneRampCoordinate`), the sky's light as second order spherical harmonics over the world normal
@@ -35,12 +34,10 @@ export class StoneLightingModel extends LightingModel {
     super();
     this.stoneLight = stoneLight;
   }
-
   // The share of the light reaching the face's height, as `computeStoneDarkening` reads it
   createDarkeningNode(): Node<"float"> {
     return exp(this.stoneLight.heightDarkening.negate().mul(positionWorld.y.clamp(0, STONE_DARKENING_TOP)));
   }
-
   // The light's direction and the reflected light's terms are nodes of no type in three's typings, so each is read
   // Through `readVec3Node`, which checks it is the vec3 it is read as
   override direct(

@@ -162,7 +162,6 @@ export const useFluidSimulator = (container: MaybeRefOrGetter<HTMLElement | unde
     controls.minDistance = 40;
     controls.maxDistance = 200;
     controls.update();
-
     // Registered outside the synchronous setup scope, so it is not auto-disposed. Its stop handle travels in the
     // Resources
     const stopResize = useEventListener("resize", () => {

@@ -7,7 +7,6 @@ import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { elementalMasteryMultiplier } from "#src/services/kit/elementalMasteryMultiplier";
 
 export const LAN_YAN_CHARACTER_ID = 10_000_108;
-
 // Constellation 4 adds 60 Elemental Mastery to each member of the deployed team for 12 seconds as the burst is cast,
 // As gcsim (MIT) lanyan/cons.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lanyan/cons.go
@@ -21,7 +20,6 @@ const CONSTELLATION_4_SOURCE = "lanyan-c4";
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/lanyan/burst.go
 const ASCENSION_4 = 4;
 const LUSTROUS_MOONRISE_ELEMENTAL_MASTERY_SHARE = 7.74;
-
 // Lan Yan's behaviour: from Constellation 4, Lustrous Moonrise's cast gives the deployed team its Elemental Mastery.
 // Not built: the Swallow-Wisp Pinion Dance's press, which sets a shield going that absorbs the element it finds on the
 // Enemy it detects, and its Feathermoon Rings, which play in place of her attacks for 66 frames from that detect. The

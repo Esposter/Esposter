@@ -47,7 +47,6 @@ export const useWhiteboardKeyboard = (
   const { captureOpeningCheck } = resourceStore;
   const whiteboardEditorStore = useWhiteboardEditorStore();
   const { chooseShape, toggleToolLock } = whiteboardEditorStore;
-
   // Deletes the elements as one edit, and drops them from the selection
   const removeElements = (elementIds: string[]) => {
     editState.value = deleteWhiteboardElements(editState.value, elementIds);

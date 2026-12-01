@@ -8,7 +8,6 @@ import { clamp, float, max, min, saturate, select, smoothstep, texture, uv, vec2
 // The face map's coordinate: its u mirrored where the face is flipped, its v as it is
 const createFaceUv = (flip: Node<"float">): Node<"vec2"> =>
   vec2(select(flip.greaterThan(0.5), float(1).sub(uv().x), uv().x), uv().y);
-
 // The face's shade: the face map's texel against a window of the softness around the draw's threshold, smoothed, so a
 // Face map reading at or past the window's top lights the face, and a face with no map is lit
 export const createFaceShadeNode = (

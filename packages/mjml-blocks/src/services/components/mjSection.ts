@@ -16,7 +16,6 @@ export const sectionPropsSchema: z.ZodObject<
 > = z.strictObject({ ...createMjmlAttributeShape(sectionAttributes.allowedAttributes) }) satisfies z.ZodType<
   OwnProps<MjmlSectionProps>
 >;
-
 // The section component: the attributes it takes, the props its schema reads and what it renders
 const mjmlSectionTypeFields = {
   allowedAttributes: sectionAttributes.allowedAttributes,

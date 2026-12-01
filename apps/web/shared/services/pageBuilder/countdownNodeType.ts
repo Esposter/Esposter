@@ -25,7 +25,6 @@ const countdownPropsSchema = z.object({
   ...countdownFormSchema.shape,
   style: nodeStyleSchema.optional(),
 }) satisfies z.ZodType<OwnProps<CountdownNodeProps>>;
-
 // Serialised with toString() and run in the page, so it names nothing outside its own body. A date-only value is local
 // Midnight, as the input means it, and the date and time forms are read field by field, since Safari rejects the space
 // Form
@@ -75,7 +74,6 @@ const countdownScript = () => {
     };
 
     if (!renderTime()) return;
-
     // A re-rendered page detaches its old element, and nothing else would stop that element's timer
     const timer = window.setInterval(() => {
       if (!element.isConnected) {

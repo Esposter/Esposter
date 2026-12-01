@@ -12,7 +12,6 @@ import { readSwitchCooldowns } from "#src/services/genshinAssets/kits/gcsim/read
 import { tokenizeGo } from "#src/services/genshinAssets/kits/gcsim/tokenizeGo";
 
 const COOLDOWN_CALL_NAMES = new Set(["SetCD", "SetCDWithDelay"]);
-
 // The cooldown each case of a skill hold's switch gives the skill: the local the `SetCD` or `SetCDWithDelay` call
 // Passes is a switch's local, set in each of its cases. A call passing a literal, or none a switch sets, gives none
 export const readGcsimHoldCooldowns = (

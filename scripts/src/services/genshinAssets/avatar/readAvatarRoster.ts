@@ -6,7 +6,6 @@ import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
 
 // A mesh's name with its level of detail, such as "Body_LOD1", which the avatar's LOD0 meshes do not carry
 const LOD_SUFFIX_REGEX = /_LOD\d+$/u;
-
 // The meshes a model draws: the LOD0 renderers under its root, in name order. A renderer whose own dump switches it off
 // Is left out; a dump that says nothing of the switch leaves the renderer on, as Unity's default does. A renderer is
 // Also left out when any material it lists has no main texture: such a material is the effect system's shell, and an

@@ -16,7 +16,6 @@ export interface SurveyTextNodeProps extends SurveyQuestionBaseProps {
   pattern: string;
   placeholder: string;
 }
-
 // The bounds of a number input are text, since the browser reads its min and max as the text an owner typed
 export const surveyTextNodePropsSchema: z.ZodObject<
   {

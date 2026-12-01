@@ -9,7 +9,6 @@ const getExtension = (path: string): string => {
   if (path === name) return name.slice(dotIndex + 1);
   return dotIndex > 0 ? name.slice(dotIndex + 1) : "";
 };
-
 // The media type for a file path or an extension, or `false` when none is known
 export const lookup = (path: string): false | string => {
   const extension = getExtension(path).toLowerCase();

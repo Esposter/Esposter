@@ -6,7 +6,6 @@ import { traceCellLoops } from "#src/services/genshinAssets/fit/traceCellLoops";
 
 // Where between a corner and the nearest point of the depth below the cells are read for a slope
 const SLOPE_SAMPLES = [0.25, 0.5, 0.75];
-
 // A relief seen from the front, its height over each cell of a grid (none where nothing stands), as a layer at each of
 // Its depths, deepest first: every loop round the cells standing at least that far out, each corner with its foot on
 // The depth below, the nearest point of that depth's loops where the cells between them slope, so its wall leans

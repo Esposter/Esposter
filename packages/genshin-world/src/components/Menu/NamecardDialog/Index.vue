@@ -15,7 +15,6 @@ interface Props {
   namecardItemId: number;
   namecards: ProfileNamecard[];
 }
-
 // Back closes the picker
 defineProps<Props>();
 const emit = defineEmits<{ close: []; pick: [itemId: number] }>();

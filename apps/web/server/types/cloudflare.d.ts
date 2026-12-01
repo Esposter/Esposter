@@ -23,7 +23,6 @@ import type { ScreamingSnakeCase } from "type-fest";
 // Importable form, so the browser programs, which hold no Workers globals, type `env` the same way through
 // `app/types/cloudflareWorkers.d.ts`
 export interface CloudflareEnv extends Bindings, Record<QueueJobBindingName, Queue> {}
-
 // The binding names `nitro.ts` derives from the same enum: a bucket is bound under its SCREAMING_SNAKE name.
 // Producers sit on `Env` beside the bindings, one per job, under the names `QueueJobBindingNameMap` gives.
 interface Bindings extends BucketBindings, RateLimiterBindings {

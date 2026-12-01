@@ -11,7 +11,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 const throwUnlessOk = (response: Response, subject: string): void => {
   if (!response.ok) throw new InvalidOperationError(Operation.Read, subject, `responds ${response.status}`);
 };
-
 // One bucket of the account's R2, reached through its S3 API, the one a script can use since a Worker's binding exists
 // Only inside a Worker. The bucket is the one Pulumi created under its environment's name. Requests are signed with the
 // Account's R2 token by the shared transport, which bounds how many requests run at once. The payload is left unsigned,

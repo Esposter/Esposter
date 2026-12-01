@@ -5,7 +5,6 @@ import { GcgNation } from "#src/models/gcg/GcgNation";
 import { takeOne } from "@esposter/shared";
 
 const INAZUMA_CHARACTERS_NEEDED = 2;
-
 // Thunder and Eternity: every Elemental Die of the side becomes an Unaligned die, which an Omni die is, and the card is
 // Played only with two Inazuman characters on the side, the deck's two that the card needs
 export const thunderAndEternity: GcgCardModule = {

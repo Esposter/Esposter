@@ -4,7 +4,6 @@ import { takeOne } from "@esposter/shared";
 
 // A package key two spaces in, quoted when it is scoped, its version followed by any peer suffix in parentheses
 const PACKAGE_KEY_REGEX = /^ {2}'?(?<packageName>@?[^@'\s]+)@(?<version>\d[^'(:\s]*)/gmu;
-
 // The version each package resolves to where it resolves to one only. A catalog entry the tree reaches through an
 // `overrides:` reference alone has no row under `catalogs:`, and the override forcing every copy to one range is what
 // Leaves it a single version here; a package at several versions names no one current version, so it is left out.

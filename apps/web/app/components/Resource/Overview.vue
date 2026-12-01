@@ -18,7 +18,6 @@ interface Props {
   isPending: boolean;
   resource: ResourceInResource;
 }
-
 // Essentials takes extra rows from the type (the grid owns the two columns, so a slot renders
 // A label/value pair); summary takes whole cards below the card
 defineSlots<{ essentials?: () => VNode; summary?: () => VNode }>();

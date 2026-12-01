@@ -18,7 +18,6 @@ interface InstanceCullingOptions {
   // Whether an instance is drawn, one for yes and zero for no, read from the instance's own index
   isVisible: (instance: Node<"float">) => Node<"float">;
 }
-
 // Three types a compute as answering a promise, which it does only before the backend has initialised. A pass runs from
 // A render, and a render throws before that, so a promise here is a broken invariant that is raised, not left unawaited
 const dispatch = (renderer: Renderer, node: ComputeNode): void => {
@@ -27,7 +26,6 @@ const dispatch = (renderer: Renderer, node: ComputeNode): void => {
       "A compute answered a promise, so the renderer's backend had not initialised for a culling pass",
     );
 };
-
 // A per-instance culling pass. Each frame it clears a count, tests every instance in a compute dispatch and appends
 // Each visible one's index to a list, counting them in the indirect draw's own instance count, so the draw covers the
 // Survivors and nothing more and never passes through the CPU

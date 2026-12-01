@@ -6,7 +6,6 @@ import type { RealtimeKitWebhook } from "#src/models/realtimeKit/RealtimeKitWebh
 // A webhook is current when it is enabled and subscribed to exactly the events the route is subscribed to
 const checkIsWebhookCurrent = (webhook: RealtimeKitWebhook, events: readonly string[]): boolean =>
   webhook.enabled && webhook.events.length === events.length && events.every((event) => webhook.events.includes(event));
-
 // The changes that take an environment's RealtimeKit from what exists to what is desired, in the order they run:
 // The app first, since its presets and webhook belong to it. The app id is written last, once everything it
 // Names exists.

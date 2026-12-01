@@ -58,7 +58,6 @@ export const messagesInRoom = sqliteTable(
     createIndex("messages", [table.webhookDeliveryId], { unique: true }),
   ],
 );
-
 // One row is one reaction on one message: the members who chose one emoji. A reaction nobody chooses keeps its row with
 // No reactor, at the version its removal raised, so a copy from before the removal cannot put it back. A deleted
 // Message takes its reactions with it
@@ -72,14 +71,12 @@ export const messageEmojisInRoom = sqliteTable(
   },
   (table) => [primaryKey({ columns: [table.messageId, table.emojiTag] })],
 );
-
 // The members of this room who have a socket open to it, one row each. A member is online while a row exists.
 // So the room's fan-out reads its online members without a query to the database that holds the room's members
 export const onlineMembersInRoom = sqliteTable("onlineMembers", {
   userId: text().primaryKey(),
   ...createVersionSchema(),
 });
-
 // The room's own state that is not a message, in one row.
 // It holds the room-activity fan-out still owed. A message schedules the fan-out for two seconds on, and every message
 // In that window is one wave. The wave's time is the newest message's, which the messages already hold
@@ -89,7 +86,6 @@ export const roomState = sqliteTable("roomState", {
   id: integer().primaryKey(),
   ...createVersionSchema(),
 });
-
 // A sent message whose sender's index does not yet hold it. The object retries each one from its alarm until the index
 // Takes it, so a failed index write is repaired rather than leaving the message out of the sender's sent list
 export const unindexedMessagesInRoom = sqliteTable("unindexedMessages", {
@@ -100,7 +96,6 @@ export const unindexedMessagesInRoom = sqliteTable("unindexedMessages", {
   userId: text().notNull(),
   ...createVersionSchema(),
 });
-
 // A message a member scheduled to send here, one row until the alarm sends it or the member cancels it. Either leaves a
 // Tombstone with its text cleared, which no read returns and the alarm never sends, until the purge removes it.
 // Its runAt is what the alarm sorts by, so the next one due is the first live row of that index

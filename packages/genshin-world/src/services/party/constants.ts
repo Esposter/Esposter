@@ -118,7 +118,6 @@ export const MOONDRIFT_OFFSETS = [
   { x: Math.sqrt(3) / 2, z: -0.5 },
   { x: -Math.sqrt(3) / 2, z: -0.5 },
 ];
-
 // The share of its time a member's affliction lasts under the Resonance that shortens it: 40% less, as the Team Bonus
 // Page gives Fervent Flames, Soothing Water, High Voltage and Shattering Ice
 export const RESONANCE_AFFLICTION_TIME_SHARE = 0.6;

@@ -62,7 +62,6 @@ const CONSTELLATION_6_NIGHT_STAR_TICK_SHARE = 0.8;
 const CONSTELLATION_4 = 4;
 const CONSTELLATION_4_SECONDS = 3;
 const CONSTELLATION_4_REMOVAL_SECONDS = 0.05;
-
 // In gcsim's shield.go, four Night Stars fire the Shooting Stars.
 // A shield's tick adds one each 1.5 seconds while it lasts.
 // A skill adds two, and a burst strike one, each on its own internal cooldown.
@@ -75,7 +74,6 @@ const BURST_NIGHT_STAR_ICD = { id: "layla-night-star-burst-icd", seconds: 0.5 };
 const SHOOTING_STAR_SEARCH_SECONDS = 0.1;
 const SHOOTING_STAR_FIRST_SECONDS = 0.5;
 const SHOOTING_STAR_INTERVAL_SECONDS = 0.45;
-
 // Layla's behaviour: Nights of Formal Focus sets her Cryo shield, its health its flat HP plus its share of her Max HP,
 // As It is cast. Starlight Slug casts its field where she stands, each tick striking from there with a flat damage of
 // Its share Of her Max HP as the burst was cast, which its talent multiplier does not scale. Her shield's tick, her
@@ -108,7 +106,6 @@ export const createLaylaKitBehaviour = ({
   // The Shooting Star as its record holds it, its travel in frames by the Night Stars it is fired with, four first
   const shootingStarStrike = readHit("shootingStarStrike");
   const shootingStarTravelFrames = readFramesList("shootingStarTravels");
-
   // Adds Night Stars to the team's effects, as gcsim's addNightStars does: none while Shooting Stars fire, none inside
   // The Cooldown of the source they come from, and four starts the Shooting Stars
   const addNightStars = (
@@ -135,7 +132,6 @@ export const createLaylaKitBehaviour = ({
       searchForShootingStar(context, combatant);
     });
   };
-
   // The search before the first Shooting Star: one found is fired at after 0.5 seconds, and when none is in reach the
   // Search runs again 0.1 seconds on
   const searchForShootingStar = (context: KitContext, combatant: Combatant) => {
@@ -149,7 +145,6 @@ export const createLaylaKitBehaviour = ({
         searchForShootingStar(tickContext, combatant);
       });
   };
-
   // One Shooting Star, fired at the closest enemy in reach, or at the last one fired at when none is in reach. It
   // Spends a Night Star, its travel the frames the Night Stars left before it allow, and the next one is fired 0.45
   // Seconds on. The Last one ends the Shooting Stars, and restarts the tick that adds Night Stars while the shield
@@ -180,7 +175,6 @@ export const createLaylaKitBehaviour = ({
     if (checkIsLaylaShieldLive(kitEffectState.effects, LAYLA_CHARACTER_ID))
       startNightStarTick(kitEffectState, combatant);
   };
-
   // A Shooting Star cast where its target stands, its hit landing from there after its travel. From Ascension 4 it adds
   // To Its damage, and from Constellation 2 its first strike gives Layla energy, once
   const castShootingStar = (
@@ -207,7 +201,6 @@ export const createLaylaKitBehaviour = ({
       attackTag: AttackTag.ElementalSkill,
     });
   };
-
   // Restarts the tick that adds a Night Star each 1.5 seconds while the shield lasts, as gcsim's tickNightStar re-arms
   // It, 1.2 seconds from Constellation 6. When the skill is used and when the Shooting Stars end. The shield's end ends
   // It

@@ -26,7 +26,6 @@ const wikiImagesResponseSchema: z.ZodType<WikiImagesResponse> = z.object({
     })
     .optional(),
 });
-
 // The whole-screen screenshots of one wiki article, read through the same wiki client `fetch` reads its references by.
 // An article holding more images than one response answers is read batch after batch by the continuation each gives,
 // A page answered in two batches merged into one. A batch the API answers with an error fails the read, since the

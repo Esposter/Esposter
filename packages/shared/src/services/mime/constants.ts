@@ -11,7 +11,6 @@ export const CHARSET_PARAMETER_REGEX: RegExp = /;\s*charset=/iu;
 /* oxlint-disable-next-line unicorn/text-encoding-identifier-case -- `UTF-8` is the spelling a Content-Type header and
    the upstream report, and `utf8` would change the value */
 export const DEFAULT_TEXT_CHARSET = "UTF-8";
-
 // The score of each part of a type, from mime-score: a higher score is the more official type
 export const FacetScoreMap: ReadonlyMap<string, number> = new Map<string, number>([
   ["prs.", 100],

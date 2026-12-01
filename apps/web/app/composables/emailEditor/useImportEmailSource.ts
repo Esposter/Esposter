@@ -8,18 +8,15 @@ import { getResult, JsonPatchOperationType } from "@esposter/shared";
 
 // A reading that throws is refused as well, so the field and the import answer it the same way
 const readEmailSource = (source: string) => getResult(() => parseEmailSource(source));
-
 // A refusal names the tag, attribute or value it is about, and one repeated across nodes is named once
 const getRefusalMessage = (error: z.ZodError) =>
   `Could not import the MJML: ${[...new Set(error.issues.map(({ message }) => message))].join("; ")}`;
-
 // The text a field shows for a source the email's types refuse, or true when they take it
 const checkEmailSource = (source: string): string | true =>
   readEmailSource(source).match(
     (result) => (result.success ? true : getRefusalMessage(result.error)),
     (error) => error.message,
   );
-
 // Replaces the open email's body and head with a source the email's types take, as one edit the history records under
 // One label. The field runs the check as the source is typed, so the dialog only sends a source the email takes; a
 // Refusal that reaches the import is alerted with the same wording, and leaves the email as it was

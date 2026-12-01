@@ -12,7 +12,6 @@ export const mailDataSchema = z.object({
   senderTextId: z.string().min(1),
   titleTextId: z.string().min(1),
 }) satisfies z.ZodType<Mail>;
-
 // The birthday mail table's rows, read as one entry: the mail sent on each birthday, and the game time from which it is
 // The one in force, parsed where the row is read so a date that is not one is refused there
 export const birthdayMailRowsSchema = z.array(

@@ -8,7 +8,6 @@ import { writeRegionKey } from "#src/services/genshinAssets/fit/writeRegionKey";
 
 // The water surfaces the game places along a river, named Area_<region>_Water_* in the witness
 const WATER_MESH_INFIX = "_Water_";
-
 // A region's rivers, each water surface's mesh read as the witness lays it out, the same way its falls are. A surface
 // Is one or more courses, and a pond has none. Written to the region's data file as its `rivers`, returning the file's
 // Path and the counts of courses and points as the build's note. A dry run writes nothing and says so

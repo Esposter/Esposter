@@ -34,7 +34,6 @@ export const NORMAL_ATTACK_RESET_SECONDS = 0.5;
 export const PLUNGE_COLLISION_SECONDS = 0.3;
 // A plunge landing from a drop higher than this is a high plunge, and from or under it a low one, as the wiki gives
 export const HIGH_PLUNGE_MIN_HEIGHT = 2.4;
-
 // The wiki's targeting score weighs an enemy's nearness to the body at 0.7 and its being ahead of it at 0.3
 export const TARGET_DISTANCE_WEIGHT = 0.7;
 export const TARGET_ANGLE_WEIGHT = 0.3;
@@ -85,7 +84,6 @@ export const NIGHTINGALE_SONG_STATUS_ID = "nightingale-song";
 // The Nightingale's Song stacks a character has gained from Geo Constructs since its Haunted Night began, against the
 // Cap
 export const NIGHTINGALE_SONG_EXTRA_STATUS_ID = "nightingale-song-extra";
-
 // The Polestar Field a Stellar-Conduct leaves round the body, 15 metres in radius, as the wiki and gcsim give it
 export const POLESTAR_FIELD_RADIUS = 15;
 // The seconds a Polestar Field stands for, and a Stellar-Conduct refreshes it to. The wiki gives 7 seconds where gcsim
@@ -114,21 +112,17 @@ export const STELLAR_VORTEX_MAX_STACKS = 6;
 // A Stellar Vortex's explosion radius at Lv. 1 and at Lv. 2 (gcsim sswStackRadius)
 export const STELLAR_VORTEX_LEVEL_ONE_RADIUS = 6;
 export const STELLAR_VORTEX_LEVEL_TWO_RADIUS = 8;
-
 // Measured: gcsim v2.47.2 template/sourcewaterdroplet/sourcewaterdroplet.go, a droplet lasts 878 frames
 export const SOURCEWATER_DROPLET_FIELD_ID = "sourcewater-droplet";
 export const SOURCEWATER_DROPLET_SECONDS = 878 / KIT_FRAMES_PER_SECOND;
-
 // The fewest Hexerei members a team holds Hexerei: Secret Rite with, as gcsim reads its GetHexereiCount against two
 // (internal/weapons/spear/disasterandremorse/disasterandremorse.go:49)
 export const HEXEREI_SECRET_RITE_MINIMUM = 2;
-
 // Ifa's Rescue Essentials, her A1, are the Nightsoul points of her party, up to 150, held while her blessing lasts.
 // The wiki's passive text and gcsim's team sum give them. Each one adds 0.2% to the party's Lunar-Charged DMG, as the
 // Description of the proud skill 1132101 (TextMap 2399084529) gives it.
 export const RESCUE_ESSENTIALS_CAP = 150;
 export const RESCUE_ESSENTIALS_LUNAR_CHARGED_DAMAGE_BONUS = 0.002;
-
 // The characters that are Hexerei, as the wiki's Hexerei Characters category lists them: Albedo, Durin, Fischl, Klee,
 // Lohen, Mona, Nicole, Prune, Razor, Sucrose, Varka and Venti, read from genshin-impact.fandom.com.
 // The dump tags none of them, so the wiki is the citation for the set.
@@ -137,6 +131,5 @@ export const HEXEREI_CHARACTER_IDS: ReadonlySet<number> = new Set([
   10_000_020, 10_000_022, 10_000_029, 10_000_031, 10_000_038, 10_000_041, 10_000_043, 10_000_123, 10_000_128,
   10_000_129, 10_000_131, 10_000_132,
 ]);
-
 // The first constellation's count: a character's Constellation 1 is live from this many constellations on
 export const CONSTELLATION_1 = 1;

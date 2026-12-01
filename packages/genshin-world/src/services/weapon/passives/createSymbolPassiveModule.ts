@@ -11,7 +11,6 @@ import { takeOne } from "@esposter/shared";
 
 // The most Symbols a wielder holds at once, as the text gives
 const SYMBOL_MAXIMUM = 3;
-
 // Symbols a weapon's passive gathers from heals and consumes into its Roused effect: a heal the wielder receives or
 // Performs gains a Symbol for the rank's seconds, up to three, whether or not the wielder is on the field. The
 // Wielder's skill or burst then consumes every Symbol it holds, and `onRoused` gives the effect they become, once the

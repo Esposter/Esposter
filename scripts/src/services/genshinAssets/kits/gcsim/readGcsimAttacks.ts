@@ -32,7 +32,6 @@ import { tokenizeGo } from "#src/services/genshinAssets/kits/gcsim/tokenizeGo";
 // An if on a constant loop's variable sets it on a copy for that iteration, and a literal's own poise is read from it.
 // Other fields an if sets are not read.
 const POISE_FIELD = "PoiseDMG";
-
 // The `AttackInfo` literals of a gcsim character's action files are read field by field, as written.
 // Tags and element are read by their gcsim names, and durability and poise by the package's constants.
 // The talent variable its multiplier is rooted in is followed through the locals naming a slice of it.

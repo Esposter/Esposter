@@ -75,7 +75,6 @@ export const likeRouter = router({
       else if (!existingLike) throw getNotFoundError(DatabaseEntityType.Like, postId);
       else if (existingLike.value === value)
         throw getInvalidOperationError(Operation.Update, DatabaseEntityType.Like, JSON.stringify({ postId, value }));
-
       // The like takes the new value only while it still holds the value it is changed from. Its trigger moves the
       // Count by the change, and the batch ends by reading the count
       const [updatedLikeRows, postCounts] = await ctx.db.batch([

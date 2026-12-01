@@ -51,7 +51,6 @@ export class TiledJSONExternalFile extends MultiFile {
     // Prevent a concurrent second call before we finish (complete is normally set at the end,
     // But Phaser may call addToCache again for each tileset file completing).
     this.complete = true;
-
     // Each tileset lands at its own index
     for (const tilesetFile of tilesetFiles) {
       const responseText = tilesetFile.xhrLoader?.responseText;

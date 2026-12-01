@@ -4,7 +4,6 @@ import { RightDrawer } from "#src/models/message/RightDrawer";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 
 type ToggleDrawer = (typeof RIGHT_DRAWER_TOGGLES)[number];
-
 // The panes the room header toggles, each with the name and mark its button and its row in a phone's room menu share.
 // The order the buttons stand in is `RIGHT_DRAWER_TOGGLES`, and the map holds exactly those panes
 export const RightDrawerToggleMap = {

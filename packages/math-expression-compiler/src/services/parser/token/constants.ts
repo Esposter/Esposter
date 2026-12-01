@@ -8,7 +8,6 @@ const SYMBOLIC_BINARY_SYMBOLS = BINARY_SYMBOLS.filter((symbol) => !/\p{L}/u.test
 const SYMBOLIC_BINARY_SYMBOLS_OF_THREE = SYMBOLIC_BINARY_SYMBOLS.filter((symbol) => symbol.length === 3);
 const SYMBOLIC_BINARY_SYMBOLS_OF_TWO = SYMBOLIC_BINARY_SYMBOLS.filter((symbol) => symbol.length === 2);
 const SYMBOLIC_BINARY_SYMBOLS_OF_ONE = SYMBOLIC_BINARY_SYMBOLS.filter((symbol) => symbol.length === 1);
-
 // Read as mathjs reads them: the symbols of three, two and one character, longest first.
 // The words that are operators rather than names are delimiters too, and so is `mod`, which a function takes by name
 export const DELIMITERS_OF_THREE: ReadonlySet<string> = new Set(SYMBOLIC_BINARY_SYMBOLS_OF_THREE);

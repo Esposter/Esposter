@@ -38,7 +38,6 @@ export const carouselPropsSchema: z.ZodObject<
 > = z.strictObject({ ...createMjmlAttributeShape(carouselAttributes) }) satisfies z.ZodType<
   OwnProps<MjmlCarouselProps>
 >;
-
 // The carousel component: the attributes it takes, the props its schema reads and what it renders
 const mjmlCarouselTypeFields = {
   allowedAttributes: carouselAttributes,

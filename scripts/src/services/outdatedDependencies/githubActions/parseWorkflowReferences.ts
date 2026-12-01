@@ -11,7 +11,6 @@ const COMMIT_SHA_REGEX = /^[\da-f]{40}$/u;
 const RUNS_ON_REGEX = /^[ \t]*runs-on:[ \t]*["']?(?<label>[^\s"'#]*)/gmu;
 const RUNNER_LABEL_REGEX = /^(?<os>[a-z]+)-(?<version>\d+(?:\.\d+)*)$/u;
 const LATEST_RUNNER_SUFFIX = "-latest";
-
 // Every action and runner a workflow or a composite action names. An action is pinned when its ref is a commit
 // With the version it was tagged as in the comment beside it — the shape `helpers:pinGitHubActionDigests` writes — and
 // A local one is the repository's own code. A runner's `-latest` label moves by itself, so only a versioned one is a

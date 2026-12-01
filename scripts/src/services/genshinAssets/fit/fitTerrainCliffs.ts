@@ -10,7 +10,6 @@ import { TerrainFeatureKind } from "genshin-engine";
 const WIDTH_SHARE = 0.5;
 // A cliff's edges fall across this share of its band's width
 const FALLOFF_SHARE = 0.25;
-
 // Places cliffs greedily on a residual grid: each round, the segment whose terrace, raised on its left out to half its
 // Length and fitted by least squares to the samples it draws on, takes the most squared error off is a cliff at that
 // Height (`placeTerrainFeatures`). Its headings go round the full turn, so the side it raises covers both sides of

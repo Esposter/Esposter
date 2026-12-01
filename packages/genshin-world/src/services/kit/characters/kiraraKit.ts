@@ -13,12 +13,10 @@ import { takeOne } from "@esposter/shared";
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kirara/skill.go
 const SHIELD_SECONDS = 12;
 const SELF_INFUSION_SECONDS = 0.1;
-
 // Measured: gcsim v2.47.2 (MIT) kirara/burst.go, Secret Art: Surprise Dispatch's six Cat Grass Cardamoms, the ones not
 // Detonated exploding one after another from their expiry
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kirara/burst.go
 const CARDAMOM_COUNT = 6;
-
 // Pupillary Variance, Kirara's Ascension 4 passive: every 1,000 of her Max HP adds 0.4% DMG to her skill's hits and
 // 0.3% to her burst's, as gcsim v2.47.2 (MIT) kirara/asc.go gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/kirara/asc.go
@@ -28,7 +26,6 @@ const PUPILLARY_VARIANCE_BURST_DAMAGE_BONUS = 0.003;
 const PUPILLARY_VARIANCE_HEALTH_UNIT = 1000;
 
 export const KIRARA_CHARACTER_ID = 10_000_061;
-
 // Kirara's behaviour: Tail-Flicking Flying Kick, its press and each hold, cast her shield and the 0.1 second Dendro
 // Self-infusion as they start, and Secret Art: Surprise Dispatch sets its Cat Grass Cardamoms, the detonated ones first
 // And the rest at expiry. From Ascension 4 her skill's and burst's hits gain DMG by her Max HP. Her Ascension 1

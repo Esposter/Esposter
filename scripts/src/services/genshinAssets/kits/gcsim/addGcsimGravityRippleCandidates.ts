@@ -15,7 +15,6 @@ const RIPPLE_TARGETS = new Map([
   ["LunarCharge", { hitboxName: "E-Gravity-LC", path: "hits.gravityRippleLunarCharged" }],
   ["LunarCrystallize", { hitboxName: "E-Gravity-LCr", path: "hits.gravityRippleLunarCrystallize" }],
 ]);
-
 // Gravity Ripple's hits, one per reaction the gravity tick fires: each reaction's hitmarks from the constant its switch
 // Case names, the bloom's travel added to each, and a ripple of several hits written as a list the record reads
 // By index. Its literal sets no PoiseDMG, so it deals none, as a named hit without poise does

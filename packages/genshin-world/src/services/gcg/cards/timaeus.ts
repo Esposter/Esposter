@@ -8,7 +8,6 @@ import { drawRandomGcgCard } from "#src/services/gcg/effects/drawRandomGcgCard";
 import { takeOne } from "@esposter/shared";
 
 const ARTIFACTS_IN_DECK_TO_DRAW = 6;
-
 // Timaeus: it comes with two Transmutation Materials and gains one at each End Phase. When played, with at least six
 // Artifact cards in the deck it was built with, it draws one Artifact Card at random from the rest of the deck. Once
 // Per Round, when an artifact Card is played, it spends materials equal to the Artifact's total cost, and that Artifact

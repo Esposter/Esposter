@@ -30,7 +30,6 @@ const getHorizontalAnchor = (
       return exhaustiveGuard(horizontalAlignment);
   }
 };
-
 // The edge or the middle of a box a text is anchored at by its vertical alignment
 const getVerticalAnchorY = ({ height, y }: Bounds, verticalAlignment: VerticalAlignment): number => {
   switch (verticalAlignment) {
@@ -44,7 +43,6 @@ const getVerticalAnchorY = ({ height, y }: Bounds, verticalAlignment: VerticalAl
       return exhaustiveGuard(verticalAlignment);
   }
 };
-
 // A text placed in a box by its alignments, which lays out at the box's width
 const getBoxTextPlacement = (
   box: Bounds,
@@ -62,7 +60,6 @@ const getBoxTextPlacement = (
     width: box.width,
   };
 };
-
 // Where an element's text is drawn, for the export and the editor alike. An arrow's label sits at its route's midpoint,
 // Centred, and wraps at a constant width A shape's or a sticky note's sits in its box by its alignments, centred until
 // One is set, and a text box's sits in its box by its alignments, from its left edge until one is set. Undefined for an

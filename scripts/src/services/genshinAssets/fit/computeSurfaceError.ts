@@ -3,7 +3,6 @@ import type { MeshSample } from "#src/models/genshinAssets/fit/MeshSample";
 import { findNearestSample } from "#src/services/genshinAssets/fit/findNearestSample";
 
 const DEGREES_PER_RADIAN = 180 / Math.PI;
-
 // How far a stand-in's surface lies from the one it stands for, read from samples of each and so from no view: the
 // Distance from each sample to the other surface's nearest, both ways and on average, in metres, and the angle between
 // Each of the target's normals and the normal of the stand-in's sample nearest it, on average, in degrees

@@ -29,7 +29,6 @@ export const CONSTELLATION_2_COOLDOWN_ID = "keqing-constellation-2-cooldown";
 export const CONSTELLATION_2_COOLDOWN_SECONDS = 5;
 export const CONSTELLATION_2_PARTICLE_DELAY_ID = "keqing-constellation-2-particle-delay";
 export const CONSTELLATION_2_PARTICLE_DELAY_SECONDS = toKitSeconds(100);
-
 // The reactions Constellation 4 counts, as gcsim subscribes to them: the Electro ones, and Hyperbloom, which gcsim
 // Counts whatever its element. Swirl and Crystallize count only when they are Electro
 export const CONSTELLATION_4_REACTIONS: ReadonlySet<ReactionType> = new Set([

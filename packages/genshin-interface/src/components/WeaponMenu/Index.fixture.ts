@@ -16,7 +16,6 @@ export const props = {
     { label: "Refine", tab: WeaponMenuTab.Refine },
   ],
 };
-
 // The Ascend tab on the same weapon at its phase's cap, its action enabled
 export const variants = { ascend: { actionLabel: "Ascend", isActionDisabled: false, tab: WeaponMenuTab.Ascend } };
 

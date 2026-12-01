@@ -21,7 +21,6 @@ const getWriteColumns = (table: Table, statement: SQLWrapper): string[] | undefi
   const updatedKeys = Object.keys(columns).filter((key) => columns[key]?.onUpdateFn !== undefined);
   return [...new Set([...setKeys, ...updatedKeys].map((key) => columns[key]?.name ?? key))];
 };
-
 // The topics one statement publishes, each with the columns the write changed. A write that asks for RETURNING names
 // The scope values of the rows it returned, so one that returned none changed nothing. A write that asks for none names
 // The rows it read before it ran, if it made any: an update's old values, and a delete's cascaded and changed rows.

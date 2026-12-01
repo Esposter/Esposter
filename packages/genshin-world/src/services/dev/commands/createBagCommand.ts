@@ -9,7 +9,6 @@ import { getWalletCurrency } from "#src/services/inventory/getWalletCurrency";
 import { z } from "zod";
 
 const bagArgs = z.object({ item: z.string().min(1) });
-
 // `bag <item>` counts an item across the bag's stacks and the wallet, the item named the way `give` names one. An item
 // Neither holds counts zero
 export const createBagCommand = ({

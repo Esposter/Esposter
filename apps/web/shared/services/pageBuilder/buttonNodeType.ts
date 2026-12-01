@@ -24,7 +24,6 @@ const buttonPropsSchema = z.object({
   ...buttonFormSchema.shape,
   style: nodeStyleSchema.optional(),
 }) satisfies z.ZodType<OwnProps<ButtonNodeProps>>;
-
 // A link drawn as a button, so the published control is a real link a reader can follow and focus
 export const buttonNodeType = {
   css: getButtonCss(".button", "#333"),

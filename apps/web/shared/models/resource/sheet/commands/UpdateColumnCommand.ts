@@ -27,7 +27,6 @@ export class UpdateColumnCommand extends ADataSourceCommand<typeof CommandType.U
     const detail = recordDifferenceDescription ? `\n\n${recordDifferenceDescription}` : "";
     return `Edit "${this.#originalName}" Column${detail}`;
   }
-
   // What the column held before this command, recorded from the document on execute, so undo restores what the
   // Document held rather than what the caller saw. Undefined until the command has executed
   #originalColumn?: ToData<Column>;

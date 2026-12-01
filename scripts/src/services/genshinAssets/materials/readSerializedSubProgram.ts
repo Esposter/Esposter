@@ -17,7 +17,6 @@ const UAV_BYTES = 12;
 const SAMPLER_BYTES = 8;
 // The GPU program types the game's enum defines, from its unknown type through PS5's ray-tracing-less NGGC type
 const MAX_GPU_PROGRAM_TYPE = 32;
-
 // Reads one variant's record: its blob index, the keywords selecting it, and the GPU program type it is compiled for.
 // Its legacy parameter lists are all empty in the game's shaders and read past
 export const readSerializedSubProgram = (cursor: BinaryCursor): SerializedSubProgramRecord => {

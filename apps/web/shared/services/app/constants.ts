@@ -6,7 +6,6 @@ export const RIGHT_DRAWER_WIDTH = 256;
 // Content-Type the request claims. A body that can outgrow it — a large resource's content — is committed by reference
 // Instead (openspec/specs/architecture/file-uploads/design.md)
 export const MAX_REQUEST_SIZE = 2_000_000;
-
 // The PWA's icons and splash screens are named by the manifest and the document head, so they stay in `public/`
 export const PWA_PUBLIC_FOLDER_PATH = "/pwa";
 // The path every file of the build folder is served under, which the server's response hook and the service worker

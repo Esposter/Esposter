@@ -13,7 +13,6 @@ export interface TrailMeasure {
   seconds: [number, number];
   width: number;
 }
-
 // The strike is the run of frames around the frame holding the most trail, while each still holds a share of that peak.
 // Its width is the median run of its trail along a row, its colour the mean of its trail, and it fades at the first
 // Frame after the peak that holds under half of the peak's trail

@@ -3,7 +3,6 @@ import { IMPORTANT_REGEX } from "#src/services/sanitizeHtml/constants";
 const DECLARATION_SEPARATOR = ";";
 const PROPERTY_SEPARATOR = ":";
 const IMPORTANT_SUFFIX = "!important";
-
 // A declaration survives only when its property is named for the tag and its value matches one of that property's
 // Expressions in full. The expressions are the policy's own, so a value they accept is the one value a rule allows.
 // A property written twice keeps the value the cascade reads: an !important one beats a later one that is not, and

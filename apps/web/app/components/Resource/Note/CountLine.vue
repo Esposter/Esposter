@@ -17,7 +17,6 @@ watchImmediate(
   () => editor,
   (currentEditor, _previousEditor, onCleanup) => {
     if (!currentEditor) return;
-
     // A caret move with no edit leaves the document object and the counted range as they were, so it reuses the count
     let counted: { doc: typeof currentEditor.state.doc; from: number; to: number } | undefined;
     const update = () => {

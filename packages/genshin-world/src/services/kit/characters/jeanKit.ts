@@ -41,7 +41,6 @@ const PARTY_SPEED_SECONDS = 15;
 const PARTY_SPEED_SOURCE = "jean-constellation-2";
 
 export const JEAN_CHARACTER_ID = 10_000_003;
-
 // Jean's behaviour: each strike's hit carries Wind Companion's heal, rolling from Ascension 1. Gale Blade held a second
 // Or more plays Spiraling Tempest's from one constellation, adding its DMG bonus to her Anemo DMG Bonus for the blast's
 // Animation, the hit it lands within. Dandelion Breeze casts its field where she stands, healing the character on it at

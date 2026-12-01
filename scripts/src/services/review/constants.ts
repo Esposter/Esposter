@@ -17,7 +17,6 @@ export const REVIEW_FIX_MATRIX_CAP = 256;
 // How many times a push of the fixer's commits is attempted before the run gives up on them, since another session
 // Can land on `ai/queue` between the pull and the push
 export const LAND_ATTEMPTS = 4;
-
 // The amount one window holds, so `main` advances in steps a single review can read: an amount, never a count per hour,
 // Which work outruns. A run plans every window owed at its start, each cut at this cap.
 export const REVIEW_WINDOW_FILE_CAP = 300;
@@ -77,7 +76,6 @@ export const REVIEW_RUN_DEADLINE: Temporal.Duration = Temporal.Duration.from({ m
 export const REVIEW_SETTLE_DEADLINE: Temporal.Duration = Temporal.Duration.from({ minutes: 220 });
 // The name `Review.yaml` gives its review job, which the settle job reads to tell whether a run is still opening issues
 export const REVIEW_JOB_NAME = "Review";
-
 // The Claude Code CLI, run through `pnpm dlx` so the session needs no install in the checkout
 export const CLAUDE_CODE_PACKAGE = "@anthropic-ai/claude-code";
 // The one secret-shaped variable a session is given, since it authenticates the `claude` invocation itself
@@ -89,12 +87,10 @@ export const SECRET_VARIABLE_REGEX: RegExp = /credential|key|password|secret|tok
 // Are denied. No git grant: a `Bash(git <verb>:*)` grant also allows `--output=<file>`, which git writes to any path,
 // And the batch's diff is already in the reviewer's prompt.
 export const REVIEWER_TOOLS: readonly string[] = ["Read", "Grep", "Glob", "Skill"];
-
 // Claude Code refusing to start prints its own sentence and exits non-zero. The phrase is bounded to its own line, so a
 // Review discussing "usage limit" in prose is not read as one (`runSession` matches its output against
 // `USAGE_LIMIT_REGEX`).
 export const USAGE_LIMIT_REGEX: RegExp = /(?:you've hit your \w+ limit|usage limit reached)\b[^\n]*\bresets?\b[^\n]*/iu;
-
 // The paths a review does not read, each with the reason the bot's path filters gave for it. Written as globs over the
 // Repository-relative path (`globToRegex`).
 export const EXCLUDED_PATH_PATTERNS: readonly string[] = [

@@ -8,7 +8,6 @@ import { tokenizeGo } from "#src/services/genshinAssets/kits/gcsim/tokenizeGo";
 // `name := expr` for a local, with any comment
 const ASSIGNMENT_REGEX = /^\s*(?:(?:const|var)\s+)?(?<name>\w+)\s*:?=\s*(?<expression>[^/]+?)\s*(?:\/\/.*)?$/u;
 const MAX_DEPTH = 8;
-
 // The resolver of a gcsim file's names: a name takes the value of its first assignment whose expression evaluates.
 // The names it refers to are resolved the same way, to a depth no deeper than the file's chain of constants.
 export const createGcsimFileResolver = (lines: readonly string[]): ((name: string) => GoValue | undefined) => {

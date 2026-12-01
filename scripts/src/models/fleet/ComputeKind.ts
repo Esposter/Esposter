@@ -8,7 +8,6 @@ export const ComputeKind = {
   Screen: "Screen",
 } as const;
 export type ComputeKind = (typeof ComputeKind)[keyof typeof ComputeKind];
-
 // The kinds in the order the report lists them, and a bad kind's error names them
 export const ComputeKinds: readonly ComputeKind[] = [
   ComputeKind.Screen,

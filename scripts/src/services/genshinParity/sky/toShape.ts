@@ -7,7 +7,6 @@ import { clamp } from "#src/services/genshinParity/shared/clamp";
 const LEAST_SHAPE = 1e-3;
 const LEAST_SUN_HALO_SIZE = 1;
 const LEAST_MOON_SIZE = 0.1;
-
 // The blend between the colours toward the sun and away from it is a share, as the shader reads it
 export const toShape = ([
   frontBackBlend = 0,

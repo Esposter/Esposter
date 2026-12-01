@@ -5,7 +5,6 @@ import { readFileSync } from "node:fs";
 // (a route pattern, say) is never read as one.
 const COMMENT_REGEX = /(?<literal>"(?:[^"\\]|\\.)*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//gu;
 const TRAILING_COMMA_REGEX = /(?<literal>"(?:[^"\\]|\\.)*")|,(?<closing>\s*[}\]])/gu;
-
 // A wrangler.jsonc read as its parsed object.
 // The file is JSONC: its comments and the trailing commas the formatter keeps are removed first.
 // Since JSON.parse refuses both, they must go.

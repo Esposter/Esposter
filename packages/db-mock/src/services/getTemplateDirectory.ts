@@ -22,7 +22,6 @@ export const getTemplateDirectory = async (coreMigrationsDirectory: string): Pro
     },
   );
   if (isRenewed) return templateDirectory;
-
   // Built in the temporary folder under the building process's own name, then renamed into its final name, so no file
   // Reads a template half written. A file that builds the same template at the same time loses the rename, and keeps
   // The winner's. A build whose process was killed is one the reaper removes once that process has exited

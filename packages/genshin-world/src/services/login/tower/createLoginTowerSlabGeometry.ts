@@ -7,7 +7,6 @@ import { BufferGeometry, Float32BufferAttribute, Uint32BufferAttribute, Vector3 
 const CORNER_COUNT = 4;
 const COORDINATE_COUNT = 3;
 const INDEX_COUNT = 6;
-
 // Makes a corner, a point round the tower's axis at a turn from +z toward +x, as three's lathe turns: a radius out and
 // A height up
 const writeCorner = (turn: number, radius: number, y: number) =>

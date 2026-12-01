@@ -19,7 +19,6 @@ export const expandXRangeToken = (token: ComparatorToken, prereleaseSuffix: stri
   const isAnyMinor = checkIsAnyPart(minor);
   const isAnyPatch = isAnyMinor || checkIsAnyPart(patch);
   if (!isAnyPatch) return [{ operator, version: `${major}.${minor}.${patch}${prerelease}` }];
-
   // A wildcard names the versions its tilde names, so an equal over one takes the tilde's bounds
   if (operator === RangeOperator.Equal) return expandTildeToken(token, prereleaseSuffix);
 

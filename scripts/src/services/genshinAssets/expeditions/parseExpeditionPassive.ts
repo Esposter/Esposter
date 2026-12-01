@@ -12,7 +12,6 @@ const TIME_TALENT_REGEX =
   /^When dispatched on an expedition in (?<region>[^,]+), time consumed is reduced by (?<percent>\d+)%\.$/u;
 const REWARD_TALENT_REGEX =
   /^Gains (?<percent>\d+)% more rewards when dispatched on an? (?<region>\S+) Expedition for (?<hours>\d+) hours\.$/u;
-
 // The expedition talent a game description states, without its proud skill group.
 // It is undefined where the description names no expedition.
 // A region the game names but the model does not hold is an error.

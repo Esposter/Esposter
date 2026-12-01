@@ -17,7 +17,6 @@ import { exhaustiveGuard } from "@esposter/shared";
 const EFFECT_LENGTH = 7;
 // A bus's duck: the bus it ducks, the volume, its fades, its curve and the property it ducks
 const DUCK_LENGTH = 18;
-
 // What a sound bank's node or bus says of how loud it plays, read as Wwise lays it out at bank version 134 (after
 // Bnnm/wwiser's parser): a node's base parameters after whatever its kind keeps before them, and a bus's own fields,
 // Its parent bus standing as its parent. Each game parameter's curve is kept for its default to be read; the states a

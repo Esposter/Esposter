@@ -6,7 +6,6 @@ import { StackMove } from "#src/models/whiteboard/StackMove";
 // Since two boxes share no gap
 export const WHITEBOARD_ALIGN_MINIMUM_BOXES = 2;
 export const WHITEBOARD_DISTRIBUTE_MINIMUM_BOXES = 3;
-
 // The align controls of a selection, in the order the row draws them: each edge or centre, with the icon and the label
 // It reads as
 export const WHITEBOARD_ALIGN_ITEMS = [
@@ -17,7 +16,6 @@ export const WHITEBOARD_ALIGN_ITEMS = [
   { edge: AlignEdge.Middle, label: "Align middle", meaning: UiIconMeaning.AlignMiddle },
   { edge: AlignEdge.Bottom, label: "Align bottom", meaning: UiIconMeaning.AlignBottom },
 ] as const;
-
 // The stacking controls of a selection, in the order the row draws them: each step with the icon and the label it reads
 // As
 export const WHITEBOARD_STACK_ITEMS = [

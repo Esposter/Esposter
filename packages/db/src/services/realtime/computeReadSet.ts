@@ -18,7 +18,6 @@ const toJoinSerial = ({ joinKind, left, nullFilled, right }: ReadSetJoin) =>
   `${joinKind}:${nullFilled ?? ""}:${toSideSerial(left)}|${toSideSerial(right)}`;
 const toScopeSerial = ({ column, isSecret, table, value }: ReadSetScope) =>
   `${table}.${column}=${JSON.stringify(value)}${isSecret ? "#secret" : ""}`;
-
 // A join is one fact whichever side a statement reads first, so its sides are ordered by their columns. A left join's
 // Null-filled side moves with its column
 const orderJoin = (join: ReadSetJoin): ReadSetJoin => {
@@ -27,7 +26,6 @@ const orderJoin = (join: ReadSetJoin): ReadSetJoin => {
   if (join.nullFilled === undefined) return flipped;
   return { ...flipped, nullFilled: join.nullFilled === JoinSide.Left ? JoinSide.Right : JoinSide.Left };
 };
-
 // The facts of several statements, each once, in an order that does not depend on the order they were read in
 const uniqueSorted = <T>(items: T[], toSerial: (item: T) => string): T[] => {
   const serialItemMap = new Map<string, T>();
@@ -36,7 +34,6 @@ const uniqueSorted = <T>(items: T[], toSerial: (item: T) => string): T[] => {
     .toSorted(([firstSerial], [secondSerial]) => (firstSerial < secondSerial ? -1 : firstSerial > secondSerial ? 1 : 0))
     .map(([, item]) => item);
 };
-
 // The read set of the statements a procedure awaited through its handle, merged into one set of facts
 // Each statement numbers its levels from zero, so the merged read set moves a statement's level numbers past the levels
 // The statements before it opened. The -1 a subquery's selected column carries stays as it is

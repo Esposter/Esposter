@@ -35,7 +35,6 @@ export const getBuildDirectories = (workspacePackages: WorkspacePackage[], packa
   const scriptsPackage = workspacePackages.find(({ manifest }) => manifest.name === SCRIPTS_PACKAGE_NAME);
   if (scriptsPackage !== undefined) visit(scriptsPackage);
   for (const namedLibrary of namedLibraries) visit(namedLibrary);
-
   // A member at the repository root, the scripts package, has no build of its own, so only the packages directory
   // Counts
   const directories = dependencyOrder.flatMap((workspacePackage) => {

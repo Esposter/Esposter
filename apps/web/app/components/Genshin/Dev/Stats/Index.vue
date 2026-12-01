@@ -6,7 +6,6 @@ import { createFrameStatsSampler } from "genshin-world";
 interface Props {
   registry: DevRegistry;
 }
-
 // The stats overlay, a frame at the top left: the median frame time, and the draw calls and triangles the renderer
 // Counted for the last frame. It reads the renderer on each frame the browser draws while it is mounted, and the
 // Sampler answers stats only on the frames it samples, so an overlay that is switched off, and so unmounted, costs no

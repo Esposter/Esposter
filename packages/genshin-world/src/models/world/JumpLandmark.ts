@@ -18,7 +18,6 @@ export const JUMP_LANDMARK_KINDS: readonly LandmarkKind[] = [
   LandmarkKind.StatueOfTheSeven,
   LandmarkKind.TeleportWaypoint,
 ];
-
 // Whether a landmark of this kind is one a jump lands at
 export const checkIsJumpKind = (kind: string): kind is LandmarkKind =>
   JUMP_LANDMARK_KINDS.some((jumpKind) => jumpKind === kind);
@@ -31,7 +30,6 @@ export const jumpLandmarkSchema = z.discriminatedUnion("kind", [
   statueOfTheNewMoonLandmarkSchema,
   waypointLandmarkSchema,
 ]) satisfies z.ZodType<JumpLandmark>;
-
 // A region's landmarks file, which sits beside its data file and holds the region's jump landmarks exactly as the data
 // File holds them. The world's start reads these, so it reads no region's whole data file
 export const REGION_LANDMARKS_SUFFIX = ".landmarks.json";

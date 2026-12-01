@@ -9,7 +9,6 @@ import { mergeGeometryParts } from "#src/kits/mergeGeometryParts";
 const SPLASH_INNER_RADIUS_SHARE = 0.6;
 // Each droplet rises to this many of its own sizes above the water
 const DROPLET_RISE = 3;
-
 // A splash as one ring on the water and a burst of droplets standing up from it, evenly round the ring, on the origin
 export const createSplashGeometry = ({ dropletCount, dropletSize, radius }: SplashGeometryOptions): BufferGeometry => {
   const droplets = Array.from({ length: dropletCount }, (_value, index) => {

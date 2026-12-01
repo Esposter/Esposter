@@ -12,7 +12,6 @@ import { z } from "zod";
 const appSchema = z.object({ id: z.string(), name: z.string() });
 const presetSchema = z.object({ id: z.string(), name: z.string() });
 const webhookSchema = z.object({ enabled: z.boolean(), events: z.array(z.string()), id: z.string(), url: z.string() });
-
 // What the environment's app, presets and webhook already are, and what ESC holds of the app id the Workers read. Every
 // Listing asks for a page large enough for the few items an environment holds
 export const readRealtimeKitExisting = async (

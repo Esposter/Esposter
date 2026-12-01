@@ -20,7 +20,6 @@ const getDashAttributes = (dashPattern: DashPattern): Pick<StrokeAttributes, "st
       return exhaustiveGuard(dashPattern);
   }
 };
-
 // The attributes that draw an element's outline, route, stroke or text: its colour, width and dash pattern. An element
 // With no colour draws in the default colour given. An element with no width or dash pattern of its own, such as a text
 // Box, draws solid at medium width, and a freehand stroke holds a width but no dash pattern, so it draws solid

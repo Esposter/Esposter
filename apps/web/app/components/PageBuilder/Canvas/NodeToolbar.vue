@@ -13,7 +13,6 @@ interface Props {
   position: { left: number; top: number };
   resourceId: string;
 }
-
 // The delete's confirm is held by the editor, which binds no key while it asks
 const isDeleteOpen = defineModel<boolean>("isDeleteOpen", { default: false });
 const { announce, kind, resourceId } = defineProps<Props>();

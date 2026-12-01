@@ -4,7 +4,6 @@ import type { Vector } from "#src/models/shared/Vector";
 import { getPointDistance } from "#src/services/genshinAssets/fit/getPointDistance";
 
 const AXES = [0, 1, 2] as const;
-
 // Points' centroid and their mean distance from it
 export const toCrossSection = (points: readonly Vector[]): Pick<SkeletonNode, "centre" | "radius"> => {
   const centre: Vector = [0, 0, 0];

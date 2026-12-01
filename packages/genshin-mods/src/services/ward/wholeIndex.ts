@@ -12,7 +12,6 @@ import { readRecords } from "./readRecords";
 import { resolveRecordsPath } from "./resolveRecordsPath";
 
 const enabledModsAtom = atom({ key: "enabledMods", plugin: "genshin-mods" } as const, InitialState.enabledMods);
-
 // A whole-index git command is refused while the ward's records show another session editing the checkout it runs in,
 // The session's folder moved by a `cd` before it and by its `-C`. With the Ward off nothing is recorded, so there is no
 // Peer to see and the command runs

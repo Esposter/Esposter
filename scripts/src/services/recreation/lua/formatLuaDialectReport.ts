@@ -9,7 +9,6 @@ import { readLuaOpcodeStatistics } from "#src/services/recreation/lua/readLuaOpc
 
 // The six-bit opcode field's every number, the ones a chunk never uses listed as unknown rather than guessed
 const OPCODE_FIELD_COUNT = 64;
-
 // A report on a raw export's instructions, read in the dialect given without a mapping: each opcode number's operand
 // Ranges, how often its B and C carry the constant flag, and the stock opcode the constraints give it, with the
 // Constraint that decided it

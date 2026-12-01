@@ -114,7 +114,6 @@ export const moderationRouter = router({
         assertIsManageable(ctx.db, actorUserId, targetUserId, roomId),
       ]);
       if (!isPermitted) throw new TRPCError({ code: "FORBIDDEN" });
-
       // Being removed from a room, for good or for a while, takes the member out of its calls too. Best-effort
       // Behind the removal, which has already committed: a failed eviction costs one connection that outlives it,
       // Where rethrowing would fail a mutation whose effect already landed

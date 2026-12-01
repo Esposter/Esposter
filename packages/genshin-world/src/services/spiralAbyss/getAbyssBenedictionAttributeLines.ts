@@ -42,7 +42,6 @@ const TowerBuffIdAttributeLinesMap: Readonly<Record<number, AttributeLine[]>> = 
   ],
   38: [{ attribute: Attribute.CooldownReduction, value: 0.2 }],
 };
-
 // The attribute lines of a Benediction by its tower buff id, empty for one the table leaves unbuilt
 export const getAbyssBenedictionAttributeLines = (towerBuffId: number): AttributeLine[] =>
   TowerBuffIdAttributeLinesMap[towerBuffId] ?? [];

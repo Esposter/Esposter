@@ -9,11 +9,9 @@ import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 import { takeOne } from "@esposter/shared";
 
 const KINGS_SQUIRE_REDUCTION = 2;
-
 // Whether a cost is one King's Squire reduces: a Talent card's, or an Elemental Skill's
 const checkIsKingsSquireCost = (subject: GcgCostSubject): boolean =>
   subject.card?.kind === GcgCardKind.Talent || subject.skill?.kind === GcgSkillKind.ElementalSkill;
-
 // King's Squire, a Bow: its character deals +1 DMG, and when it is played, the next Talent card or Elemental Skill of
 // The Round spends 2 fewer Elemental Dice
 export const kingsSquire: GcgCardModule = {
@@ -22,7 +20,6 @@ export const kingsSquire: GcgCardModule = {
     placeGcgZoneCard(takeOne(duel.sides, sideIndex).onstages, KINGS_SQUIRE_IN_EFFECT_ID, kingsSquireInEffect);
   },
 };
-
 // King's Squire (In Effect): the next Talent card or Elemental Skill of the Round spends 2 fewer Elemental Dice, for
 // One usage
 export const kingsSquireInEffect: GcgCardModule = {

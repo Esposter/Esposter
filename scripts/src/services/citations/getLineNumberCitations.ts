@@ -17,7 +17,6 @@ const LINE_LOCATOR_REGEX = new RegExp(
   `\\blines? (?<locator>\\d+(?!\\d)(?!\\.\\d)(?!\\s?(?:${MEASURE_PATTERN})(?!\\w))(?:(?:-|\\u2013|,| and | or | to | through )\\s?\\d+(?!\\d)(?!\\.\\d))*)`,
   "giu",
 );
-
 // Every citation on a line, with the file it names, or none where the sentence names none
 const getLineCitations = (line: string) => [
   ...Array.from(line.matchAll(COLON_CITATION_REGEX), ({ 0: match, groups, index }) => ({
@@ -36,7 +35,6 @@ const getLineCitations = (line: string) => [
     text,
   })),
 ];
-
 // The line-number citations of a page of markdown that name a file of the repository, in reading order. A fenced block
 // Is a program or a log rather than a citation, and a line the citation names by no file is one a reader cannot find.
 // `repositoryPaths` is every file the repository holds, so a citation of any other file is external. `pagePath` is the

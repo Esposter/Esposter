@@ -26,7 +26,6 @@ import { takeOne } from "@esposter/shared";
 const SOUKAI_KANKA_SECONDS = 6;
 // Constellation 6's two extra Shunsuiken strikes each deal 450% of his ATK, as gcsim (MIT) ayato/cons.go gives them
 const CONSTELLATION_6_HIT_MULTIPLIER = 4.5;
-
 // Ascension 1 sets the Namisen stacks to two as Kyouka is cast and to the most once its water illusion explodes, the
 // Most being four, or five from Constellation 2. Constellation 1 raises his normal attacks by 40% against an enemy at
 // Half its HP or less, and Constellation 6 arms one extra pair of strikes, as gcsim (MIT) ayato/asc.go and cons.go give
@@ -42,7 +41,6 @@ const HELD_UNTIL_SWAP_SECONDS = Number.POSITIVE_INFINITY;
 const CONSTELLATION_6_STATUS_ID = "ayato-constellation-6";
 
 export const AYATO_CHARACTER_ID = 10_000_066;
-
 // Ayato's behaviour: Kamisato Art: Kyouka enters Soukai Kanka, whose three Shunsuiken strikes take the Namisen stacks,
 // And Kamisato Art: Suiyuu casts its garden, which follows the body and rains its blades on its ticks. Ascension 1,
 // Ascension 4's energy off the field and Constellations 1, 2 and 6 are built. Constellation 4's team attack Speed and

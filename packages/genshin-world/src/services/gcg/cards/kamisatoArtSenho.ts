@@ -10,7 +10,6 @@ import { takeOne } from "@esposter/shared";
 // The id Kamisato Art: Senho's status is held under: the passive's own skill id, since the dump names no card for it
 const SENHO_TRIGGERS_PER_ROUND = 2;
 const SENHO_BONUS = 1;
-
 // Kamisato Art: Senho, Ayaka's passive: when she is switched to be the active character, she gains Cryo Elemental
 // Infusion, and her next Normal Attack this Round deals 1 more DMG. It triggers twice per Round (the wiki's Kamisato
 // Art: Senho)

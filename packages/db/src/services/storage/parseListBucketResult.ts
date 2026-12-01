@@ -9,14 +9,12 @@ const decodeXmlEntities = (text: string): string =>
     .replaceAll("&quot;", '"')
     .replaceAll("&apos;", "'")
     .replaceAll("&amp;", "&");
-
 // One tag's text in a listing, which S3 writes in one fixed shape. A missing tag is a listing the parser cannot trust
 const readXmlText = (xml: string, tag: string): string => {
   const value = new RegExp(`<${tag}>([^<]*)</${tag}>`, "u").exec(xml)?.[1];
   if (value === undefined) throw new InvalidOperationError(Operation.Read, tag, "is missing from the bucket listing");
   return decodeXmlEntities(value);
 };
-
 // The keys and write instants of one ListObjectsV2 page, and the token of the next page when this one is not the last.
 // No XML reader is a dependency of the scripts, and the listing's shape is fixed, so its tags are read directly
 export const parseListBucketResult = (

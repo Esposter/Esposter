@@ -37,7 +37,6 @@ const menuItems = computed(() => {
     if (firstItem) items.push({ ...firstItem, isGroupStart: true }, ...restItems);
   return items;
 });
-
 // The bar mounts over the message a context menu was asked for, and is the one that can say what goes in it
 watchImmediate(contextMenuRequest, (newContextMenuRequest) => {
   if (newContextMenuRequest?.messageId !== message.id) return;

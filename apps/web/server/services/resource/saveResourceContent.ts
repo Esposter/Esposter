@@ -266,7 +266,6 @@ export const saveResourceContent = async (
       await clearResourceLinks();
       throw error;
     });
-
   // Best-effort like every release.
   // A failed one leaves a dropped asset stored and charged until a release names it again.
   await getResultAsync(() => releaseResourceAssets(ctx.db, id, removedAssetHashes)).match(noop, console.error);

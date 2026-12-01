@@ -40,18 +40,15 @@ import {
 } from "three/tsl";
 
 const toVec3 = ([red, green, blue]: Vector3Tuple): Node<"vec3"> => vec3(red, green, blue);
-
 // The diffuse with a PMX sphere laid over it as MMD lays it, multiplied or added, read through the normal's view-space
 // X and negated y, the file's top the surface that faces up
 const laySphere = (diffuse: Node<"vec3">, sphere: NonNullable<CharacterShadingInputs["sphere"]>): Node<"vec3"> => {
   const sample = texture(sphere.texture, vec2(normalView.x, normalView.y.negate()).mul(0.5).add(0.5)).rgb;
   return sphere.mode === PmxSphereMode.Add ? diffuse.add(sample) : diffuse.mul(sample);
 };
-
 // A colour by the region a pixel is in: the first region's colour, unless a later region's is selected
 const selectRegionColor = (region: Node<"float">, colors: ShadingRegionColours): Node<"vec3"> =>
   selectRegionNode(region, (regionName) => toVec3(colors[regionName]));
-
 // The shadow colour a pixel is shaded by: its region's first shadow colour, mixed toward its cool shadow colour by the
 // Cool tone where the cool shadow is on
 const createShadowMultiplyNode = (region: Node<"float">, inputs: CharacterShadingInputs): Node<"vec3"> => {
@@ -59,7 +56,6 @@ const createShadowMultiplyNode = (region: Node<"float">, inputs: CharacterShadin
   if (!inputs.isCoolShadow) return firstShadow;
   return mix(firstShadow, selectRegionColor(region, inputs.coolShadowMultiplyColors), inputs.coolShadowTone);
 };
-
 // The character's colour as the game's shader draws it, the TSL form of the shading page: the region's tint on the main
 // Texture, lit on the shadow ramp row of its region, its emission lerped in by the main texture's alpha, its specular
 // Step, the metal matcap where the lightmap's red passes the gate, and the output tone. A face is shaded by its face

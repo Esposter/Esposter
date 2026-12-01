@@ -5,7 +5,6 @@ import { MAX_COLOR_CHANNEL } from "#src/services/shared/constants";
 // The comma form a browser computes an rgb colour in, its alpha present only where the colour is translucent
 const RGB_COLOR_REGEX =
   /^rgba?\((?<red>\d+(?:\.\d+)?), (?<green>\d+(?:\.\d+)?), (?<blue>\d+(?:\.\d+)?)(?:, (?<alpha>\d+(?:\.\d+)?))?\)$/u;
-
 // The sRGB channels of a colour the browser computes in rgb, each from 0 to 1. A translucent colour has no one colour
 // To read against a background, and a colour in another space is not in this form, so both read as nothing
 export const parseRgbColor = (computedColor: string): SrgbColor | undefined => {

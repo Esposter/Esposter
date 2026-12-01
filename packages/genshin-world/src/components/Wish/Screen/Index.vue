@@ -44,7 +44,6 @@ interface Props {
   // The wish schedule's event banners, each offered only inside its window
   wishSchedule: WishScheduleEvent[];
 }
-
 // The copies of each character the player holds, the bag a drawn weapon goes into, each kind's counters and the wallet
 // The Fates are spent from and the returns go into
 const characterCopyCountMap = defineModel<ReadonlyMap<number, number>>("characterCopyCountMap", { required: true });

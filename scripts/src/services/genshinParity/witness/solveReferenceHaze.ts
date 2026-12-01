@@ -16,7 +16,6 @@ const HAZE_ITERATION_COUNT = 120;
 // A haze hiding all lies at infinite log-odds, so the simplex starts no nearer all than this
 const MAX_START_OPACITY = 0.98;
 const NO_HAZE: Haze = { density: 0, heightFalloff: 1, maxOpacity: 0 };
-
 // An hour's haze over the stone, refined by the simplex from the scene's own on what it leaves unexplained of every
 // Reference given (`computeHazeResidual`), the stone light left free so only how like-lit stone changes with distance
 // And height reads the haze. Every reference is to be of one hour, whose scene draws one haze. Returns the haze with

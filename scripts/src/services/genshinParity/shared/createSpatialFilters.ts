@@ -7,7 +7,6 @@ const GAUSSIAN_A1: Vector = [1, 1, 34.1];
 const GAUSSIAN_B1: Vector = [0.0047, 0.0053, 0.04];
 const GAUSSIAN_A2: Vector = [0, 0, 13.5];
 const GAUSSIAN_B2: Vector = [1e-5, 1e-5, 0.025];
-
 // The contrast sensitivity filters, separated: one for the achromatic and red-green channels, and the blue-yellow's sum
 // Of two Gaussians as two filters whose squares sum to it
 export const createSpatialFilters = (pixelsPerDegree: number): { cz: [number, number][]; ycx: [number, number][] } => {

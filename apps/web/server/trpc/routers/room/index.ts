@@ -132,7 +132,6 @@ export const baseRoomRouter = router({
       // The size is the cap the client already checks before it asks
       if (size > MAX_FILE_REQUEST_SIZE || !IMAGE_UPLOAD_MIME_TYPES.includes(mimetype))
         throw getInvalidOperationError(Operation.Create, DatabaseEntityType.File, JSON.stringify({ mimetype, size }));
-
       // A unique segment per upload so a re-upload never lands on a prior blob name — that is what lets the cleanup
       // On image change (below) delete stale versions without a delayed delete ever removing a freshly uploaded one
       const blobName = `${getRoomProfileImageBlobPrefix(roomId)}/${v7()}`;

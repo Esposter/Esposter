@@ -97,7 +97,6 @@ export const usePageBuilderContent = <
     draftValue.value = value;
     const targetValue = target.value;
     if (!targetValue || checkIsDeepEqual(value, savedValue.value)) return;
-
     // The form edits a part of the props, so the props it edits with its change are the ones checked, and the props
     // That are written keep the id and the slots
     if (!targetValue.propsSchema.safeParse({ ...targetValue.ownProps, ...value }).success) return;

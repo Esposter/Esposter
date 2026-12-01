@@ -11,7 +11,6 @@ const RECEIVER_UP = 0.9;
 // A run of shadow or light smaller than this many pixels at the reading's width is a texel's misreading rather than a
 // Shadow, where a tower's shadow across the walkway covers thousands
 const SHADOW_SPECK_AREA = 64;
-
 // The reference's shadow and the receivers it falls on: the interior pixels of the parts that face up and are scored.
 // Their shading, the log of the reference's luminance over the unlit albedo, splits by Otsu's threshold into shadow and
 // Light, so a shadow over dark stone and over pale stone splits alike

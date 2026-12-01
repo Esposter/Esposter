@@ -44,7 +44,6 @@ export const usePinStore = defineStore("message/pin", () => {
 
     updateMessageCopy(pinnedMessage, input);
     if (!input.isPinned) return;
-
     // The source message is read from its own room's slice: `dataStore.items` is the room on screen, so a pin toggled
     // From a search result or a thread in another room would find nothing there. The window takes this update after the
     // Hooks, so the copy is the message with the pin applied to it, and a pin older than that copy places nothing

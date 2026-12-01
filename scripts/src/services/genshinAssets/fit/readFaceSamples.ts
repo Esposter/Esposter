@@ -11,7 +11,6 @@ import { mapVector } from "#src/services/shared/mapVector";
 
 // A face's submesh, named for its index among its renderer's materials
 const SUBMESH_REGEX = /_(?<submesh>\d+)$/u;
-
 // The samples of a mesh's faces where its vertices stand in the world. Each face is read at the points `sampleFaceUvs`
 // Spreads over its UV triangle, through the texture its submesh draws with (`diffuses`, by submesh index), each point
 // Weighted by an equal share of the face's world area and how far its texel is covered, and tagged with the `part` it

@@ -6,7 +6,6 @@ import { readGrepArguments } from "./readGrepArguments";
 // Grep takes r or R (`-R`, `-rn`, `-lR`), and ls takes the capital R alone, since its lowercase r sorts in reverse.
 const GREP_RECURSIVE_FLAG_REGEX = /^-[a-zA-Z]*[rR]/u;
 const LS_RECURSIVE_FLAG_REGEX = /^-[a-zA-Z]*R/u;
-
 // The scan's name when its arguments start it from a root, undefined when they do not
 export const getScanRefusal = (name: string, args: string[]): string | undefined => {
   if (name === "find" || name === "du") return args.some((arg) => checkIsRoot(arg)) ? name : undefined;

@@ -8,7 +8,6 @@ import { createMaxHealthScaledBonus } from "#src/services/kit/createMaxHealthSca
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 
 const CONSTELLATION_4_MAX_HEALTH_SHARE = 0.05;
-
 // The flat damage a Normal or Charged Attack adds while its striker carries Dawn Star, priced off Layla's Max HP
 // Her own kit reads it for her strikes, and each member's kit for its own
 export const getDawnStarBonus = (

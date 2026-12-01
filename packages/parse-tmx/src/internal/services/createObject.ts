@@ -20,7 +20,6 @@ const objectAttributeKindMap = {
   x: AttributeKind.RequiredNumber,
   y: AttributeKind.RequiredNumber,
 } as const;
-
 // A rectangle until a shape child says otherwise.
 // A gid's flip bits are read off it, and its id is the tile without them.
 export const createObject = (attributes: TMXAttributes): TMXObjectParsed => {

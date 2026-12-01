@@ -18,7 +18,6 @@ const SKILL_COOLDOWN_ID = "aquaRemembranceSkillCooldown";
 const LOSE_STACK_COOLDOWN_ID = "aquaRemembranceLoseStackCooldown";
 const GAIN_STACK_COOLDOWN_ID = "aquaRemembranceGainStackCooldown";
 const VAPORIZE_REACTIONS = [{ reactionType: ReactionType.Vaporize }];
-
 // Aqua Remembrance at its rank: its Max HP is a static line. Once every cooldown of the rank, its wielder's Elemental
 // Skill gives four Scorching Summer stacks for the rank's seconds, each raising its Normal Attack DMG by the
 // Rank's amount. A Normal Attack hit loses a stack, and a Vaporize the wielder triggers gains one, each once every

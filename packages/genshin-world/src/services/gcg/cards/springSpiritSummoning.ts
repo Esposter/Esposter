@@ -7,7 +7,6 @@ import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 import { takeOne } from "@esposter/shared";
 
 const SPRING_SPIRIT_SUMMONING_DAMAGE = 2;
-
 // Spring Spirit Summoning, Shenhe's skill: 2 Cryo DMG, and an Icy Quill is created on her side once the damage is dealt
 // (the wiki's Spring Spirit Summoning (Character Card Skill))
 export const springSpiritSummoning: GcgSkillModule = {

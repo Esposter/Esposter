@@ -38,7 +38,6 @@ export const useMediaRecorder = ({ constraints = {}, onError, onStart, onStop }:
     });
     newMediaRecorder.onerror = onLifecycle(onError);
   };
-
   // Until the device's stream is in hand there is no recorder to read a state from, so a start made meanwhile
   // Is dropped by the exclusive write. Once the recorder is made, a start reads its own state, not the lifecycle mirror
   const start = () => {

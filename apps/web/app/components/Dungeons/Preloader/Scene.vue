@@ -26,7 +26,6 @@ const y = ref<number>();
 const loadingAssetText = ref("");
 // The scene the files load into once every one is held, which is set when Phaser runs the preload
 let preloadScene: SceneWithPlugins | undefined;
-
 // The bar follows the download of every file the cache lacks. Once each one is held, the Phaser pass loads them from
 // The cache, so it only decodes them, and the game starts on its `complete`
 const {

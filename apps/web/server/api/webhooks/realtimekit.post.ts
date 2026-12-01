@@ -21,7 +21,6 @@ export default defineEventHandler(async (event) => {
     event.res.status = status;
     return { message: "Invalid RealtimeKit webhook." };
   };
-
   // The route answers before it knows its caller, so the address is spent first, as every such route spends it
   if (!(await consumeRequestAddressRateLimit(event))) return getInvalidWebhookResponse(429);
   // Verified over the bytes as they arrived: a body re-serialised after parsing would not match what was signed
@@ -34,7 +33,6 @@ export default defineEventHandler(async (event) => {
         jsonDateParse(new TextDecoder().decode(body)),
       );
       if (!success) return getInvalidWebhookResponse(400);
-
       // A meeting belongs to one call session, so its id names the call the connection is in
       const callSession = await db.query.callSessionsInMessage.findFirst({
         columns: { id: true },
@@ -55,7 +53,6 @@ export default defineEventHandler(async (event) => {
         if (leave) await writeCallSummary(db, callSessionId, leave);
         return { ok: true };
       }
-
       // A connection the call holds for a user who is still admitted stays. One it does not hold, or whose user is no
       // Longer admitted, is dropped at RealtimeKit
       const userId = await callObject.readParticipantUserId({ participantId });

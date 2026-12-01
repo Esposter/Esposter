@@ -4,7 +4,6 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 
 export const WANDERER_CHARACTER_ID = 10_000_075;
-
 // Wanderer's behaviour: Hanega: Song of the Wind enters Windfavored for as long as its skydweller points last, whose
 // Strikes and charged attack take the skill's bonus and whose burst plays its fall. The framework builds a stance's own
 // Dash and jump, the resource they spend and a skill's swap lock, which this kit does not play yet: his Dash and Jump

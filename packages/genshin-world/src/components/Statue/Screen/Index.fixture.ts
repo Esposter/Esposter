@@ -21,7 +21,6 @@ const characterNameMap = new Map(
   ),
 );
 const NOW = Temporal.Instant.fromEpochMilliseconds(0);
-
 // The party of the completionist guide's Statue's Blessing at 173 seconds: four deployed Characters, and three
 // Preparing in another team, all at full health
 const party = createParty([DILUC_CHARACTER_ID, VENTI_CHARACTER_ID, XIANGLING_CHARACTER_ID, NOELLE_CHARACTER_ID]);
@@ -36,7 +35,6 @@ const characterLevelMap = new Map([
   [VENTI_CHARACTER_ID, 5],
   [XIANGLING_CHARACTER_ID, 2],
 ]);
-
 // The Statue's Blessing of two statues, its pool full at 10000 of 10000 with auto-recover on at half, as the
 // Completionist guide shows it at 173 seconds
 export const props = {

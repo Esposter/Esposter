@@ -10,7 +10,6 @@ export class TypedEventEmitter<TEventMap extends EventListenerMap<TEventMap>> {
   emit<TEvent extends keyof TEventMap>(event: TEvent, ...args: Parameters<TEventMap[TEvent]>): boolean {
     const entries = this.#entriesMap.get(event) ?? [];
     if (entries.length === 0) return false;
-
     // The entries are copied out before any listener runs, so a listener removed during the emit still runs
     // For this emit, and one added during it waits for the next
     this.#setEntries(
@@ -35,7 +34,6 @@ export class TypedEventEmitter<TEventMap extends EventListenerMap<TEventMap>> {
   once<TEvent extends keyof TEventMap>(event: TEvent, listener: TEventMap[TEvent]): void {
     this.#addEntry(event, listener, true);
   }
-
   // Without an event name every event's listeners are removed, and an empty event name is an event like any other
   removeAllListeners(event?: keyof TEventMap): void {
     if (event === undefined) this.#entriesMap.clear();

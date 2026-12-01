@@ -13,10 +13,8 @@ const markPartyRaw = (party: Party): Party => {
   for (const { elementalState } of party.characterIdMemberMap.values()) markRaw(elementalState);
   return party;
 };
-
 // The party as the world holds it: reactive, so the screen redraws its members and teams as they change
 export const createWorldParty = (party: Party): Party => reactive(markPartyRaw(party));
-
 // A party the world holds, given another party's members and teams in its place. It is changed where it stands and not
 // Swapped for a new one, so everything that was handed the party keeps the same one
 export const replaceWorldParty = (worldParty: Party, party: Party) => {

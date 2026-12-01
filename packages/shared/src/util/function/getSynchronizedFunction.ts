@@ -17,7 +17,6 @@ export const getSynchronizedFunction =
     );
     pendingPromises.add(promise);
   };
-
 // A function can start another before it settles, so the drain runs until none is left rather than over a snapshot
 export const waitForSynchronizedFunctions = async (): Promise<void> => {
   while (pendingPromises.size > 0)

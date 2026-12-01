@@ -10,7 +10,6 @@ declare global {
     benchScene: (frameCount: number) => Promise<SceneBench>;
   }
 }
-
 // A scene's cost on the parity page, warmed until its pipelines have compiled: its frame time's median, its slow
 // Tenth's and its slowest, against the main thread's busy time a frame, which tells a scene held up on the CPU from one
 // Held up on the GPU; then the renderer's passes, draw calls and triangles a frame, and the pipelines, geometries and

@@ -3,7 +3,6 @@ import type { TreeNormalField } from "#src/models/kits/tree/TreeNormalField";
 // A point's coordinate along one axis in cells, held between the first cell's centre and the last cell's centre
 const readCellCoordinate = (position: number, origin: number, cellSize: number, cellCount: number): number =>
   Math.min(Math.max((position - origin) / cellSize - 0.5, 0), cellCount - 1);
-
 // Writes the normal a field gives at a point into the target from the offset, blended trilinearly from the cells
 // Around it and kept to the cells' edges, and returns whether it wrote one: where the blend is nothing it writes
 // Nothing. A cell's normal is the mean of the points its span holds, so it stands at the cell's centre, half a cell

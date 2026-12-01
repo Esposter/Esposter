@@ -10,7 +10,6 @@ const { insertNode } = useSurveyCreatorCommands();
 const { startPaletteDrag } = useSurveyCreatorDrag();
 // The kinds listed are the ones an insertion at the selection takes, so a kind no slot there accepts is not offered
 const groups = computed(() => getSurveyPaletteGroups(surveyDocument.value, selectedPointer.value));
-
 // The palette names a kind by its string, so the enum member it matches is found rather than cast
 const toSurveyNodeType = (kind: string) => Object.values(SurveyNodeType).find((type) => type === kind);
 </script>

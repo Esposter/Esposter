@@ -14,7 +14,6 @@ const readObjectSurface = (object: null | Object3D): ObjectSurface => {
   const surface: unknown = object?.userData[OBJECT_SURFACE_KEY];
   return surface instanceof ObjectSurface ? surface : DEFAULT_SURFACE;
 };
-
 // The colour and detail of each mesh drawn, read off its own surface (`setObjectSurface`) as three draws it into the
 // Uniforms each drawn object holds, so one material and one program draw every part that differs only in its surface.
 // A geometry that carries its own colours (a statue's stacks) is drawn in them too, and one that carries none in white

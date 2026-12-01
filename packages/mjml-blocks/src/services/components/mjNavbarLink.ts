@@ -42,7 +42,6 @@ export const navbarLinkPropsSchema: z.ZodObject<
   ...createMjmlAttributeShape(navbarLinkAttributes),
   content: MjmlContentKindSchemaMap[MjmlContentKind.Label],
 }) satisfies z.ZodType<OwnProps<MjmlNavbarLinkProps>>;
-
 // The navbar link component: the attributes it takes, the props its schema reads and what it renders
 const mjmlNavbarLinkTypeFields = {
   allowedAttributes: navbarLinkAttributes,

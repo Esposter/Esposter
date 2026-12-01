@@ -5,7 +5,6 @@ import { addScorpionBlessingStack } from "#src/services/gcg/cards/addScorpionBle
 import { takeOne } from "@esposter/shared";
 
 const BLAZING_STRIKE_DAMAGE = 3;
-
 // Blazing Strike, Eremite Scorching Loremaster's Elemental Skill: 3 Pyro DMG, then a stack of Scorpion Blessing
 export const blazingStrike: GcgSkillModule = {
   afterDamage: ({ duel, sideIndex }) => {

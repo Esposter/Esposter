@@ -21,7 +21,6 @@ import { castKitField } from "#src/services/kit/effects/castKitField";
 import { castKitSummon } from "#src/services/kit/effects/castKitSummon";
 
 export const ORORON_CHARACTER_ID = 10_000_105;
-
 // Ororon's behaviour: Dark Voices' Echo casts its soundwave field where he stands, each tick a summon landing the
 // Soundwave from where it was cast. Constellations 2 and 4 and Ascension 4 are built. The Spirit Orb's bounce,
 // Ascension 1 and Constellations 1 and 6 wait on Hypersense and a chained hit, and Constellation 4's Energy restore on

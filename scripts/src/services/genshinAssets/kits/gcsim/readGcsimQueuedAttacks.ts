@@ -36,7 +36,6 @@ const HITBOX_ARGUMENT_INDEX_MAP = new Map([
   ["QueueAttackWithSnap", 2],
 ]);
 const QUEUE_CALLEES = new Set(HITBOX_ARGUMENT_INDEX_MAP.keys());
-
 // Each `QueueAttack` and `QueueAttackWithSnap` call of a gcsim character's action files is read as one attack.
 // Its `AttackInfo` comes from its inline literal or from the name it passes.
 // Its damage delay is read as the fourth argument.

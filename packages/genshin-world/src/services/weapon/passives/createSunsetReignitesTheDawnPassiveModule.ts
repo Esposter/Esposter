@@ -16,7 +16,6 @@ import { takeOne } from "@esposter/shared";
 const SCORCHING_BRILLIANCE_ID = "scorchingBrilliance";
 const SCORCHING_BRILLIANCE_COOLDOWN_ID = "scorchingBrillianceCooldown";
 const SCORCHING_BRILLIANCE_EXTENSION_COOLDOWN_ID = "scorchingBrillianceExtensionCooldown";
-
 // Sunset Reignites the Dawn (A Thousand Blazing Suns) at its rank: the wielder's Elemental Skill or Burst gives it
 // Scorching Brilliance for the rank's seconds, once every rank's cooldown, raising its CRIT DMG and ATK by the rank's
 // Amounts. A normal or charged attack hit of its own that deals Elemental DMG while it holds extends it by the rank's

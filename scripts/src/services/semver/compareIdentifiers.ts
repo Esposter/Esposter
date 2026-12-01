@@ -2,7 +2,6 @@ import { compareNumericIdentifiers } from "#src/services/semver/compareNumericId
 import { compareText } from "@esposter/shared";
 
 const NUMERIC_IDENTIFIER_REGEX = /^\d+$/u;
-
 // A numeric identifier sorts below an alphanumeric one, and two of either kind compare by their own rule
 export const compareIdentifiers = (first: string, second: string): number => {
   const isFirstNumeric = NUMERIC_IDENTIFIER_REGEX.test(first);

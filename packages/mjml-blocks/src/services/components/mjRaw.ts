@@ -21,7 +21,6 @@ export const rawPropsSchema: z.ZodObject<
   content: MjmlContentKindSchemaMap[MjmlContentKind.Raw],
   ...createMjmlAttributeShape(rawAttributes),
 }) satisfies z.ZodType<OwnProps<MjmlRawProps>>;
-
 // The raw component: the attributes it takes, the props its schema reads and what it renders
 const mjmlRawTypeFields = {
   allowedAttributes: rawAttributes,

@@ -16,7 +16,6 @@ const JACOBIAN_STEPS = [1e-4, 1e-4, 1e-4, 1e-4, 1e-4, 1e-4];
 const CONVERGED_STEP = 1e-9;
 const INITIAL_DAMPING = 1e-3;
 const DAMPING_FACTOR = 10;
-
 // The camera pose (along `CAMERA_POSE_AXES`) from which points whose places are known project onto the pixels they
 // Were seen at, with each point's reprojection error in pixels and their root mean square: from six or more, the direct
 // Linear transform gives the pose in closed form, and from fewer a start must be given; Levenberg-Marquardt then

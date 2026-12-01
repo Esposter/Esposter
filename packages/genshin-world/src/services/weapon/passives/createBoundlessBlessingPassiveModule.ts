@@ -14,7 +14,6 @@ import { takeOne } from "@esposter/shared";
 
 const BOUNDLESS_BLESSING_INTERVAL_SECONDS = 4;
 const BOUNDLESS_BLESSING_MAXIMUM_STACKS = 4;
-
 // Boundless Blessing at its rank: its Movement SPD is a passive bonus on the wielder. While the wielder is on the
 // Field, every four seconds it gains a stack of the rank's Elemental DMG Bonus on each element, up to four, and the
 // Stacks clear when it leaves the field or falls. The clock starts on the wielder's swap onto the field, the battle's

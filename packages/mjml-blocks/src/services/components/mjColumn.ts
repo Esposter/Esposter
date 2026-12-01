@@ -42,7 +42,6 @@ export const columnPropsSchema: z.ZodObject<
   { [K in keyof typeof columnAttributes]: MjmlAttributeSchema },
   z.core.$strict
 > = z.strictObject({ ...createMjmlAttributeShape(columnAttributes) }) satisfies z.ZodType<OwnProps<MjmlColumnProps>>;
-
 // The column component: the attributes it takes, the props its schema reads and what it renders
 export const createMjmlColumnType = (leafTypes: MjmlLeafNode["type"][]): MjmlBlockTypeDefinition<MjmlColumnNode> => {
   const columnTypeFields = {

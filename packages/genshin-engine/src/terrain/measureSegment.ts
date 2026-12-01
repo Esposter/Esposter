@@ -2,7 +2,6 @@ import type { RidgeFeature } from "#src/models/terrain/RidgeFeature";
 
 // Written by every measurement, read straight after it, so a point's measure allocates nothing
 const measurement = new Float64Array(2);
-
 // Measures a point against a segment into the shared buffer: its signed distance across the segment's line, positive to
 // The left of its direction, and its distance beyond the segment's ends along the line, zero within them
 export const measureSegment = (

@@ -13,7 +13,6 @@ const DAMPING_FACTOR = 10;
 const MAX_ATTEMPTS = 10;
 // An accepted step this small, each unknown measured against its own size, means the solve has stalled
 const STEP_TOLERANCE = 1e-12;
-
 // The options a solve takes beyond its residuals, start, tolerance and iteration limit
 export interface NewtonOptions {
   // The floor each unknown is held at or above, so no proposed point lies below it, none when not given
@@ -21,7 +20,6 @@ export interface NewtonOptions {
   // The fraction of its size each unknown is stepped by in its finite difference, 0.02 for every unknown when not given
   relativeSteps?: readonly number[];
 }
-
 // Where a solve stopped, the residuals there, and how many accepted steps it took to get there
 export interface NewtonResult {
   converged: boolean;
@@ -29,7 +27,6 @@ export interface NewtonResult {
   residuals: number[];
   solution: number[];
 }
-
 // A step that lowered the cost, with the damping it was taken at and the point and residuals it reached
 interface AcceptedStep {
   cost: number;
@@ -37,18 +34,14 @@ interface AcceptedStep {
   point: number[];
   residuals: number[];
 }
-
 // The dot product of two vectors, a missing entry of the second counting as zero
 const dot = (first: readonly number[], second: readonly number[]): number =>
   first.reduce((sum, value, index) => sum + value * (second[index] ?? 0), 0);
-
 // The largest magnitude among a vector's entries, the max-norm the stopping tests read
 const maxAbs = (values: readonly number[]): number => Math.max(0, ...values.map((value) => Math.abs(value)));
-
 // The largest move from one point to another, each unknown's move measured against that unknown's own size
 const relativeMove = (from: readonly number[], to: readonly number[]): number =>
   maxAbs(to.map((value, index) => (value - (from[index] ?? 0)) / Math.max(Math.abs(from[index] ?? 0), SMALLEST_SIZE)));
-
 // The point at which the residuals vanish, found by a damped Gauss-Newton step (Levenberg-Marquardt).
 // Each step solves the normal equations with their diagonal scaled up by the damping.
 // The slopes come from forward differences, since the residuals are only ever read as a function.

@@ -7,7 +7,6 @@ import { Vector3 } from "three";
 // How far below its highest point a vertex may stand and still lie on the lip's edge, in metres.
 // A centimetre, the precision every fitted number keeps.
 const LIP_EDGE_TOLERANCE = 0.01;
-
 // A waterfall's sheet is read off its mesh's points in the world's axes.
 // The centre of its highest edge is the lip.
 // The unit direction across that edge on the ground is turned to face +x or else +z.

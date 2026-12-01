@@ -18,7 +18,6 @@ interface WishHistorySource {
   // The draws the wish history keeps
   wishHistory: Ref<WishDrawSave[]>;
 }
-
 // The draws the History popup lists, each named from the stat tables and its banner labelled in the reader's language
 export const useWishHistory = ({ getGameText, getNameText, getStatTables, wishHistory }: WishHistorySource) =>
   computed(() =>

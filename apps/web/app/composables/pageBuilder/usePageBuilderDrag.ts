@@ -51,7 +51,6 @@ const getDropTargetAt = <
     pointer,
   });
 };
-
 // A palette block or a merge field dragged to the point under the pointer. The drop indicator's target is held here for
 // The Canvas to draw, and a release with a target inserts the block there, announced once. A merge field released over
 // A text Is appended to that text. A press that never moves past the threshold is a click that the palette's own button
@@ -124,7 +123,6 @@ export const usePageBuilderDrag = <
 
       const velocity = getEdgeScrollVelocity(point.y, geometry.frameRect);
       if (velocity === 0) return;
-
       // A frame pixel is `scale` to a viewport pixel, and a step is at least a pixel, which a browser would round away
       geometry.scrollBy(Math.sign(velocity) * Math.max((Math.abs(velocity) * delta) / geometry.scale, 1));
       onMove(point);
@@ -217,7 +215,6 @@ export const usePageBuilderDrag = <
       if (inserted) announce(`Inserted merge field ${columnName}`);
     });
   };
-
   // A node on the canvas moved by its handle lands in the slot under the pointer, through the palette drag's hit test.
   // Over the Node itself or a node it holds there is no slot, so a release there, or where no slot takes the node,
   // Leaves it in place. A release back where the node stands changes nothing, and a landed move is one edit, announced

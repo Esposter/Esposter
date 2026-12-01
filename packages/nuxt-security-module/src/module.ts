@@ -41,7 +41,6 @@ declare module "@nuxt/schema" {
     security?: Partial<ModuleOptions> | undefined;
   }
 }
-
 // A route rule's `security` key, which the module reads when the rules are resolved at build time.
 // The augmentation names `h3/rules`, where `RouteRuleConfig` is declared: `nitro/types` and `nuxt/schema` only
 // Re-export it, and an augmentation of a re-export declares a new interface that never reaches a consumer's
@@ -65,7 +64,6 @@ const securityModule: NuxtModule<Partial<ModuleOptions>> = defineNuxtModule<Part
 
     const resolver = createResolver(import.meta.url);
     const { basicAuth, ...publicOptions } = options;
-
     // The credentials stay on the server, and the route rules every request matches are the options without them.
     // Only configured credentials are written: Nuxt types the private config from the values it holds at prepare time,
     // So a `false` would be typed `boolean` and refuse the options' `BasicAuthOptions | false` shape
@@ -91,7 +89,6 @@ const securityModule: NuxtModule<Partial<ModuleOptions>> = defineNuxtModule<Part
         ),
     });
     addNitroPlugin(ROUTE_RULES_PLUGIN_FILENAME);
-
     // The bundler drops the console calls, so the built code carries none of them
     if (options.removeLoggers) nuxt.options.vite = defu(getRemoveLoggersViteConfig(), nuxt.options.vite);
 
@@ -100,7 +97,6 @@ const securityModule: NuxtModule<Partial<ModuleOptions>> = defineNuxtModule<Part
         { "/**": { headers: getStaticResourceHeaders(options.headers) } },
         nuxt.options.routeRules,
       );
-
     // Each feature registers its plugin or handler only when it is on, so a disabled one costs nothing per request.
     // The nonce is registered before the headers, which read the nonce it writes on the same request hook
     if (options.nonce) addNitroPlugin(resolver.resolve("./runtime/nitro/plugins/nonce"));
@@ -126,7 +122,6 @@ const securityModule: NuxtModule<Partial<ModuleOptions>> = defineNuxtModule<Part
 
     if (basicAuth)
       addServerHandler({ handler: resolver.resolve("./runtime/server/middleware/basicAuth"), middleware: true });
-
     // The client bundles are written before Nitro copies the public assets, and Nitro's own build:before runs ahead of
     // Them, so the hashes wait for the public-assets hook. That hook runs before the server is built, and it is not
     // Called in development, where the bundles are served from memory and the page carries no integrity attributes

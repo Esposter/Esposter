@@ -6,7 +6,6 @@ import { getSurveyNumberWithPrecision } from "#src/services/shared/getSurveyNumb
 // The product is rounded to this many digits before it is cut. Float noise can put a digit below the cut:
 // For example, -4.89 times 100 is -488.99999999999994, and cut as it is it would read -4.88
 const PRODUCT_DIGITS = 15;
-
 // The number cut to a number of decimal places, or to its whole part when the precision is zero
 export const truncFunction: SurveyLogicFunction = (args) => {
   const numberWithPrecision = getSurveyNumberWithPrecision(args);

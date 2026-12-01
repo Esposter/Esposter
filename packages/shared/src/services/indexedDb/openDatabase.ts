@@ -25,7 +25,6 @@ export const openDatabase = <TSchema extends DatabaseSchema = DatabaseSchema>(
       // The open request holds its versionchange transaction for the whole of the upgrade, so it is set here
       const { transaction } = request;
       if (!transaction) return;
-
       // An upgrade that throws would otherwise leave the version applied with half its stores, so the failure aborts
       // The transaction and the open request rejects with the abort
       getResult(() =>

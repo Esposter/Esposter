@@ -7,7 +7,6 @@ import { addPassiveStack } from "#src/services/kit/effects/addPassiveStack";
 import { takeOne } from "@esposter/shared";
 
 const UNTAINTED_DESIRE_ID = "untaintedDesire";
-
 // Untainted Desire at its rank: each Elemental Skill hit its wielder deals adds a stack, raising its ATK and Energy
 // Recharge by the rank's amounts per stack for its seconds, up to the rank's count of stacks. A hit counts whether or
 // Not the wielder is on the field

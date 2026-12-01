@@ -14,7 +14,6 @@ import { getTextLineHeight, TEXT_FONT_FAMILY } from "vue-block-editor-headless";
 interface Props {
   element: PositionedElement;
 }
-
 // The text being edited in place, which is the only copy of the text while it is edited: the canvas leaves the
 // Element's own text out. It is laid over the element where the text is drawn, in the layout and the colour the commit
 // Gives the text: its size, its alignment and its wrap, scaled with the viewport. An unwrapped text box is as wide as

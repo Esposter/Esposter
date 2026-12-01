@@ -43,7 +43,6 @@ const trpcNuxtModule: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions
     // Resolved here, through the app's aliases, since the generated handlers are bundled by Nitro, which knows none
     const resolvedRouter = { ...router, from: await resolvePath(router.from) };
     const resolvedCreateContext = createContext && { ...createContext, from: await resolvePath(createContext.from) };
-
     // Nitro routes on the whole path, its base url included, and tRPC reads the procedure off whatever follows the
     // Endpoint in it, so the handler's endpoint is the route's own
     const routedEndpoint = `${nuxt.options.app.baseURL.replace(/\/$/u, "")}${endpoint}`;

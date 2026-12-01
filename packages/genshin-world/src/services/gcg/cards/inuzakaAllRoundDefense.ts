@@ -7,7 +7,6 @@ import { placeGcgZoneCard } from "#src/services/gcg/effects/placeGcgZoneCard";
 import { takeOne } from "@esposter/shared";
 
 const INUZAKA_ALL_ROUND_DEFENSE_DAMAGE = 2;
-
 // Inuzaka All-Round Defense, Gorou's Elemental Skill: 2 Geo DMG, then a General's War Banner on her side
 export const inuzakaAllRoundDefense: GcgSkillModule = {
   afterDamage: ({ duel, sideIndex }) => {

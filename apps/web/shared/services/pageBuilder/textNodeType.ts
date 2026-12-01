@@ -16,7 +16,6 @@ const textFormSchema = z.strictObject({ content: noteDocumentSchema, elementId: 
 const textPropsSchema = z.object({ ...textFormSchema.shape, style: nodeStyleSchema.optional() }) satisfies z.ZodType<
   OwnProps<TextNodeProps>
 >;
-
 // Rich text written in the Note's own writing kit, so a text node holds what a note holds
 export const textNodeType = {
   css: "",

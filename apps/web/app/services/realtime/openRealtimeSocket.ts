@@ -4,7 +4,6 @@ import { getExponentialBackoffDelayMs } from "@esposter/shared";
 
 const INITIAL_RETRY_MS = Temporal.Duration.from({ seconds: 1 }).total("milliseconds");
 const MAX_RETRY_MS = Temporal.Duration.from({ seconds: 30 }).total("milliseconds");
-
 // A socket its caller holds open: a close the caller did not ask for is retried with doubling delays, and the delay
 // Starts again once a connection opens. The url is read at every connect, so a reconnect carries the room's latest
 // Message id. `close` closes the socket and stops every retry still pending, and `send` writes a frame up an open

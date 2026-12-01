@@ -30,7 +30,6 @@ export const dividerPropsSchema: z.ZodObject<
   { [K in keyof typeof dividerAttributes]: MjmlAttributeSchema },
   z.core.$strict
 > = z.strictObject({ ...createMjmlAttributeShape(dividerAttributes) }) satisfies z.ZodType<OwnProps<MjmlDividerProps>>;
-
 // The divider component: the attributes it takes, the props its schema reads and what it renders
 const mjmlDividerTypeFields = {
   allowedAttributes: dividerAttributes,

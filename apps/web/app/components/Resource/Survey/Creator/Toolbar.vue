@@ -58,7 +58,6 @@ const importSurvey = () =>
           createAlert(`Refused at ${toJsonPointer(issue?.path.map(String) ?? [])}: ${issue?.message ?? ""}`, "error");
           return;
         }
-
         // The survey check names every refusal in document order, and the first of them is the one shown
         const fault = checkSurveyDocument(result.data).at(0);
         if (fault) {

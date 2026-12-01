@@ -30,7 +30,6 @@ export const carouselImagePropsSchema: z.ZodObject<
 > = z
   .strictObject({ ...createMjmlAttributeShape(carouselImageAttributes), decorative: z.boolean().optional() })
   .superRefine(checkMjmlAlternativeText) satisfies z.ZodType<OwnProps<MjmlCarouselImageProps>>;
-
 // The carousel image component: the attributes it takes, the props its schema reads and what it renders
 const mjmlCarouselImageTypeFields = {
   allowedAttributes: carouselImageAttributes,

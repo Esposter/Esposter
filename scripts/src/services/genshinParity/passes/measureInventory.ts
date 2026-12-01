@@ -21,7 +21,6 @@ declare global {
     ) => WitnessClaim[];
   }
 }
-
 // The inventory pass: every renderer of the component's exports claimed by a part of the scene, drawn or named as not
 // Drawn yet, as its screen's fixture claims them on the parity page. The page is handed the placements' names and loads
 // None of the exports: a capital's run to over a gigabyte of meshes and textures, which this process serves the page

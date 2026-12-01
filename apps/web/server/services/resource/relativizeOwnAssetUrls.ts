@@ -9,7 +9,6 @@ import { deepReplaceStrings } from "#shared/util/object/deepReplaceStrings";
 export const relativizeOwnAssetUrls = <TContent>(content: TContent): TContent => {
   const baseUrl = getBaseUrl();
   if (!baseUrl) return content;
-
   // The same lookbehind as RESOURCE_ASSET_URL_REGEX, so a foreign url that embeds our origin is not matched
   const ownAssetUrlRegex = new RegExp(
     String.raw`(?<![\w.~%/:-])${RegExp.escape(baseUrl)}${RegExp.escape(RESOURCE_ASSETS_URL_PREFIX)}/`,

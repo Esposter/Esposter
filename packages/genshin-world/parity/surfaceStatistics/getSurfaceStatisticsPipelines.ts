@@ -7,7 +7,6 @@ interface SurfaceStatisticsPipelines {
   reduce: GPUComputePipeline;
   similarity: GPUComputePipeline;
 }
-
 // The kernels compiled for one device, kept for every statistic it reads
 const pipelinesByDevice = new WeakMap<GPUDevice, SurfaceStatisticsPipelines>();
 

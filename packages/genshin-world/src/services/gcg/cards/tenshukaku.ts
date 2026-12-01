@@ -5,7 +5,6 @@ import { createGcgDice } from "#src/services/gcg/effects/createGcgDice";
 import { takeOne } from "@esposter/shared";
 
 const TENSHUKAKU_DIE_KINDS = 5;
-
 // Tenshukaku, a Support: when the Action Phase begins, with 5 different kinds of Elemental Die, an Omni Die is created
 export const tenshukaku: GcgCardModule = {
   onActionPhase: ({ duel, sideIndex }) => {

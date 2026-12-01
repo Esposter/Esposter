@@ -19,7 +19,6 @@ import { defineRule } from "@oxlint/plugins";
 
 type Comparator = (left: SortingNode, right: SortingNode) => number;
 type ObjectNode = ESTree.ObjectExpression | ESTree.ObjectPattern;
-
 // A spread or rest element splits the members, each run of properties sorted on its own
 const partitionProperties = (
   node: ObjectNode,
@@ -46,7 +45,6 @@ const partitionProperties = (
       });
     },
   );
-
 // A numeric set sorts by value, an object written to keep its order compares equal throughout, and anything else by
 // Name
 const computeComparator = (node: ObjectNode, sourceCode: Context["sourceCode"], isNumericSet: boolean): Comparator => {
@@ -54,7 +52,6 @@ const computeComparator = (node: ObjectNode, sourceCode: Context["sourceCode"], 
   if (checkIsUnsortedObject(node, sourceCode)) return () => 0;
   return (left, right) => compareNames(left.name, right.name);
 };
-
 // Every object literal and pattern, its members sorted by the comparer computeComparator picks for it
 const sortObjects: Rule = defineRule({
   create(context) {

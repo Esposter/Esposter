@@ -7,7 +7,6 @@ import { updateMessageCopy } from "#src/services/message/updateMessageCopy";
 import { withFinalizerAsync } from "@esposter/shared";
 
 type MessageUpdate = MessageEvents["updateMessage"][0][0];
-
 // A read of a room's messages answers with the rows as they were when it ran, so a delete or an edit the room sends
 // While it is in flight is recorded here and taken into the answer as it lands: a deleted message stays out, and an
 // Edited one takes its edit through the copy it names. A store holds one of these and forwards its hooks to it

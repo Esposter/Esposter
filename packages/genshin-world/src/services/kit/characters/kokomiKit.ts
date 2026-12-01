@@ -57,7 +57,6 @@ const CONSTELLATION_6_HEALTH_SHARE = 0.8;
 const CONSTELLATION_6_HYDRO_DAMAGE_BONUS = 0.4;
 const CONSTELLATION_6_SECONDS = 4;
 const CONSTELLATION_6_STATUS_ID = "kokomi-c6-hydro";
-
 // Constellation 4's energy, given to the striker by each garment normal attack that hits, once every 0.2 seconds
 const giveGarmentNormalAttackEnergy = ({ kitEffectState, party }: KitContext, { combatant }: KitStrike): void => {
   if (combatant.constellationCount < CONSTELLATION_4) return;
@@ -72,7 +71,6 @@ const giveGarmentNormalAttackEnergy = ({ kitEffectState, party }: KitContext, { 
     return;
   gainPartyMemberEnergy(party, combatant, CONSTELLATION_4_ENERGY);
 };
-
 // A garment attack's hit adds its share of her Max HP to its damage, and from Ascension 4 Song of Pearls' share of her
 // Healing Bonus of her Max HP as well. Its heal is rolled every time, whether or not she holds a shield, as gcsim's
 // Heal on each normal and charged attack is
@@ -91,7 +89,6 @@ const createGarmentAttackHit = (maxHealthShare: number): KitHitBehaviour => {
 };
 
 export const KOKOMI_CHARACTER_ID = 10_000_054;
-
 // Kokomi's behaviour: Bake-Kurage casts its ripples and its heal where she stands. Nereid's Ascension robes her in the
 // Ceremonial Garment, a stance of her own that replaces her normal attacks, charged attack and Bake-Kurage while it
 // Lasts, each of whose attacks adds a share of her Max HP to its damage, and whose normal and charged attacks heal the

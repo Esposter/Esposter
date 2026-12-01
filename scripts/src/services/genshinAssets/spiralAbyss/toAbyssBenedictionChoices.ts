@@ -5,7 +5,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // One choice of a chamber's list, a Benediction id and its weight written as `id:weight`
 const CHOICE_REGEX = /^(?<towerBuffId>\d+):(?<weight>\d+)$/u;
-
 // The Benedictions a chamber's three lists offer, read off the level row's list strings, each a comma separated run of
 // `id:weight` choices, and each joined to its tower buff row's description, glyph and span. A chamber without three
 // Lists, A choice that is not an id and a weight, or a Benediction the buff table does not hold is refused rather than

@@ -30,7 +30,6 @@ declare global {
     setSceneLights: SetLights;
   }
 }
-
 // The depths a part's pixels are split by, near, middle and far, where the light, then the haze, decides their colour
 const DEPTH_BANDS: [string, number][] = [
   ["near", 20],

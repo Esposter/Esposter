@@ -8,7 +8,6 @@ import { enterKitStance } from "#src/services/kit/effects/enterKitStance";
 import { findKitStance } from "#src/services/kit/effects/findKitStance";
 
 export const KAVEH_CHARACTER_ID = 10_000_081;
-
 // Constellation 4 raises each Bloom its character triggers by 60%, as gcsim (MIT) kaveh/cons.go's c4 does on
 // AttackTagBloom
 const CONSTELLATION_4 = 4;
@@ -19,7 +18,6 @@ const CONSTELLATION_1 = 1;
 const ARTISTIC_INGENUITY_DENDRO_RESISTANCE = 0.5;
 const ARTISTIC_INGENUITY_INCOMING_HEALING_BONUS = 0.25;
 const ARTISTIC_INGENUITY_BUFF_SECONDS = 3;
-
 // Kaveh's behaviour: Painted Dome's stance widens his strikes for its twelve seconds, which the kit starts with the
 // Animation rather than at the hit, and plays the rest of his kit as it stands. The Dendro Cores his skill and burst
 // Rupture, Painted Dome's Bloom DMG Bonus and his passives are not built yet

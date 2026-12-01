@@ -15,7 +15,6 @@ const sectionPropsSchema = z.object({
   ...sectionFormSchema.shape,
   style: nodeStyleSchema.optional(),
 }) satisfies z.ZodType<OwnProps<SectionNodeProps>>;
-
 // A block of the page under a semantic tag, holding any placeable content
 export const sectionNodeType = {
   css: "",

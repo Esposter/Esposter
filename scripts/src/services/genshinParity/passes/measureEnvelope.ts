@@ -19,7 +19,6 @@ import { WindrisePartFamily } from "genshin-world/definitions";
 import { WitnessTarget } from "genshin-world/sceneExport";
 
 const TARGET_NAMES: WitnessTarget[] = [WitnessTarget.Part, WitnessTarget.Depth, WitnessTarget.GeometryNormal];
-
 // The Oak's shape read on its envelope, a family of scattered cards: the exports' and ours at the reference's camera
 // Each closed at the cards' spacing (`computeEnvelopeRadius`), against a gate read off the exports themselves. The
 // Exports' cards are split in two halves (each card whole in one of them, `WitnessView.leafHalf`), and the gate is how

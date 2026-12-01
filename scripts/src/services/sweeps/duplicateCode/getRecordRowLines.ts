@@ -2,7 +2,6 @@ const RECORD_HEADER_REGEX = /^export const \w+: Record</u;
 const RECORD_END_REGEX = /^\};$/u;
 // A row keyed by an enum member, a comment on the rows, or the closing bracket of a row
 const RECORD_ROW_REGEX = /^\s*(?:\[\w+\.\w+\]:|\/\/|[\]}]+[,;]?$)/u;
-
 // The 1-based lines of a `Record` keyed by an enum: its header and its rows, up to the record's own closing brace.
 // Rows of values keyed by the enum's members are data a table holds, so a copy of only those is not duplicated logic.
 export const getRecordRowLines = (text: string): Set<number> => {

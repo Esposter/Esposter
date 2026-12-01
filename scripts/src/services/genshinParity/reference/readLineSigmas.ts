@@ -4,7 +4,6 @@ import { estimateEdgeSigma } from "#src/services/genshinParity/reference/estimat
 const PROFILE_RADIUS = 6;
 // The least rise an interface edge has: text strokes and panel borders against their ground, not the scene's shading
 const MIN_CONTRAST = 128;
-
 // The sigma of each edge along one row or column: every peak of its gradient with a profile around it and a rise big
 // Enough to read
 export const readLineSigmas = (line: Float64Array, sigmas: number[]): void => {

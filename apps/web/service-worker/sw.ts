@@ -71,7 +71,6 @@ registerRoute(
     { denylist: navigationDenylist },
   ),
 );
-
 // The app manifest is fetched fresh while online, and that answer is kept for offline. A build's meta is named by its
 // Id, so Its copy is never stale. latest.json is not: the server revalidates it, and its request still skips the
 // Browser's cache, So each check reads the deployed copy. Its key drops the timestamp the outdated-build check adds, so
@@ -85,7 +84,6 @@ registerRoute(
   ({ url }) => checkAppManifestUrl(url, self.location.origin),
   ({ event, url }) => appManifests.handle({ event, request: new Request(new URL(url.pathname, url.origin)) }),
 );
-
 // A hosted object is answered from the cache its preloader or a product's read filled, and a miss goes to the network
 // Unstored, since those two stores alone decide what the cache holds. The url embeds the object's hash, so a cached
 // Answer is never stale
@@ -97,12 +95,10 @@ registerRoute(
     return (await cache.match(request)) ?? fetch(request);
   },
 );
-
 // The update prompt in the tab asks a waiting worker to take over, and the reload follows the new worker taking control
 self.addEventListener("message", (event) => {
   if (event.data?.type === "SKIP_WAITING") event.waitUntil(self.skipWaiting());
 });
-
 // A worker takes the open pages at activation, so the page that installed it is controlled without a second navigation,
 // And its hosted requests reach the cache. It deletes the caches it does not own first, so the one an earlier build
 // Kept Under a name this worker no longer uses is not kept for good
@@ -115,7 +111,6 @@ self.addEventListener("activate", (event) => {
     })(),
   );
 });
-
 // The push handler lives here, typed, rather than in an
 // `importScripts` file
 self.addEventListener("push", (event) => {

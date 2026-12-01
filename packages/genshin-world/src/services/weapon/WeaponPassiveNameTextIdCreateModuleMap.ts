@@ -177,7 +177,6 @@ import { createWolfishTrackerPassiveModule } from "#src/services/weapon/passives
 // The Mastery Clock passive's Attack variant, shared by the weapons carrying it
 const createMasteryClockAttackPassiveModule = (params: number[]): PassiveModule =>
   createMasteryClockPassiveModule(params, { attribute: Attribute.Attack, valueScale: 1 });
-
 // The Bane passives' modules, one named lambda per element pair, so each weapon carrying a pair shares its module
 const createBaneOfWaterAndIcePassiveModule = (params: number[]): PassiveModule =>
   createBaneOfElementsPassiveModule([Element.Hydro, Element.Cryo], params);
@@ -187,7 +186,6 @@ const createBaneOfStormAndTidePassiveModule = (params: number[]): PassiveModule 
   createBaneOfElementsPassiveModule([Element.Hydro, Element.Electro], params);
 const createBaneOfFlameAndWaterPassiveModule = (params: number[]): PassiveModule =>
   createBaneOfElementsPassiveModule([Element.Hydro, Element.Pyro], params);
-
 // Each passive whose module is built, by the text id of its name, which a weapon's record holds, so a weapon's passive
 // Is found by the name its table gives it. A passive with no module here gives its wielder nothing
 export const WeaponPassiveNameTextIdCreateModuleMap: Readonly<

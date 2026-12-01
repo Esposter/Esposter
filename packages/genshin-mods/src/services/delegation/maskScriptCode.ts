@@ -7,7 +7,6 @@ const LINE_TERMINATOR_REGEX = /[\n\r\u2028\u2029]/gu;
 const STRING_LITERAL_REGEX = /'(?:[^'\\\n]|\\[\s\S])*'|"(?:[^"\\\n]|\\[\s\S])*"/uy;
 // The template text from a position, up to its closing backtick or an interpolation's `${`
 const TEMPLATE_TEXT_REGEX = /(?:\\[\s\S]|\$(?!\{)|[^`\\$])*/uy;
-
 // The script with every string body, template text and comment blanked.
 // The scan reads only code, at the same positions as the script.
 // Undefined when the script holds a construct the scan cannot be sure of.

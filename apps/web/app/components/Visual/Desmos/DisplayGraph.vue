@@ -52,7 +52,6 @@ const { isFailed, loaded: calculator } = useLazyLoad(async (signal) => {
 
   return newCalculator;
 });
-
 // Created at setup, where its teardown registers with the component, and started by an animation rather than by
 // Mounting
 const drawingTimeMs = Temporal.Duration.from({ seconds: 5 }).total("milliseconds");

@@ -6,7 +6,6 @@ import { computeUvTexels } from "#src/services/genshinAssets/fit/computeUvTexels
 const SURFACE_SAMPLE_TEXELS = 64;
 // The most points a face is read at, on a lattice this many points a side
 const MAX_LATTICE_SIDE = 8;
-
 // The points a face's UV triangle is read at: on a triangular lattice of cells inside it, each point at its cell's
 // Centre, so every point stands inside the triangle and the points share its area evenly. The lattice's side is set by
 // How many texels the triangle covers in a texture of the given size

@@ -18,7 +18,6 @@ const tabFormSchema = z.strictObject({ elementId: elementIdSchema, label: nodeTe
 const tabPropsSchema = z.object({ ...tabFormSchema.shape, style: nodeStyleSchema.optional() }) satisfies z.ZodType<
   OwnProps<TabNodeProps>
 >;
-
 // The panel of one tab. Its tab button and whether it is hidden are the Tabs node's, which holds the tabs in order
 export const tabNodeType = {
   css: "",

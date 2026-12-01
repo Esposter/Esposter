@@ -10,7 +10,6 @@ interface Props {
   isDisabled: boolean;
   node: SurveyHtmlNode;
 }
-
 // A block holds no answer, and declaring the model keeps the chooser's binding from falling through onto the markup
 defineModel<SurveyAnswerValue | undefined>({ default: undefined });
 const { node } = defineProps<Props>();

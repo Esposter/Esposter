@@ -4,7 +4,6 @@ import { TERRAIN_CELL_SIZE } from "#src/terrain/constants";
 import { getTerrainTileKey } from "#src/terrain/getTerrainTileKey";
 
 const NO_ITEMS: never[] = [];
-
 // A cell is keyed by the packed tile key of level zero, so the map is keyed by a number and a query builds no string
 const toCellKey = (column: number, row: number): number => getTerrainTileKey(0, column, row);
 // Files each item under every cell its bounds cover, and returns the items filed under the cell a point stands in, so

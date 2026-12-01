@@ -23,7 +23,6 @@ const HITBOX_CONSTRUCTORS = new Map<string, HitboxConstructor>([
   ["NewCircleHitOnTarget", { fanAngle: false, onTarget: true, shape: GcsimHitboxShape.Circle }],
   ["NewCircleHitOnTargetFanAngle", { fanAngle: true, onTarget: true, shape: GcsimHitboxShape.Circle }],
 ]);
-
 // The hitbox a queue call's attack pattern is written as, `combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 2)`
 // And its kin, in gcsim's shape and centre terms: a circle or box on the player, on the primary target or on a place
 // The code computes, with its offset, radius or size and fan angle. A constructor with a size or offset the constants

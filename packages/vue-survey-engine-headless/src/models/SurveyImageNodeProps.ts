@@ -14,7 +14,6 @@ export interface SurveyImageNodeProps extends BlockNodeProps, SurveyImageBoxProp
   name: string;
   visibleIf: string;
 }
-
 // An empty alt text marks the picture as decoration, so it is the empty string and not an absent one
 export const surveyImageNodePropsSchema: z.ZodObject<
   {

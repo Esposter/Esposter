@@ -3,7 +3,6 @@ import type { ESTree, Fix, Fixer, SourceCode } from "@oxlint/plugins";
 import { checkIsCallOf } from "#src/services/oxlint/propsInterface/checkIsCallOf";
 
 type PatternProperty = ESTree.BindingProperty | ESTree.BindingRestElement;
-
 // Drops every unread prop of one destructure and keeps the commas valid.
 // The separator after a run of unread props goes with it, or the separator before it when the run ends the pattern.
 // So the kept props keep their layout, and a run is bounded by a kept prop, so no two removals overlap.

@@ -5,7 +5,6 @@ import { createGcgDice } from "#src/services/gcg/effects/createGcgDice";
 import { takeOne } from "@esposter/shared";
 
 const INSTRUCTORS_CAP_LIMIT = 3;
-
 // Instructor's Cap, an artifact on a character: after the character's skill triggers an Elemental Reaction, an
 // Elemental Die of the character's element is created, up to three times a round
 export const instructorsCap: GcgCardModule = {

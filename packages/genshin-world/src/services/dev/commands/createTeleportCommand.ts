@@ -8,7 +8,6 @@ import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { z } from "zod";
 
 const teleportArgs = z.object({ depth: z.string().optional(), height: z.string().optional(), place: z.string() });
-
 // `teleport <place>` jumps to the landmark the place is named after, at the pose the map's own jump lands at. A place
 // Of several words is quoted, as in `teleport "Liyue Harbor"`, and `teleport <x> <height> <depth>` jumps to the
 // Coordinates given, the place being x

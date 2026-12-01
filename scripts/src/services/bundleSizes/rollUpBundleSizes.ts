@@ -3,7 +3,6 @@ import type { BundleSize } from "#src/models/bundleSizes/BundleSize";
 import { extname } from "node:path";
 
 const DECLARATION_EXTENSION = ".d.ts";
-
 // An unbundled build writes one file per source module, thousands across the packages, and a row for each would bury
 // What the record is for: a package whose total moved. A file nested under `dist` is a module, so the modules of one
 // Package and extension share one row named for the extension, and a file at the root keeps its own

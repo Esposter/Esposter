@@ -22,7 +22,6 @@ const columnItems = computed(
 watch(dataset, (newDataset) => {
   const reference = pickedReference.value;
   if (!reference) return;
-
   // Clearing the pick before binding keeps the reference the same, so binding it does not read the source again
   pickedReference.value = undefined;
   if (!newDataset) return;

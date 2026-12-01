@@ -7,11 +7,9 @@ import { takeOne } from "@esposter/shared";
 
 const INSPIRATION_TO_DISCARD = 3;
 const CARDS_TO_DRAW = 2;
-
 // Whether a hit a skill dealt is Physical or Piercing DMG, or triggered an Elemental Reaction
 const checkIsGcgInspiringHit = (hit: GcgDealtDamage): boolean =>
   hit.damageType === GcgDamageKind.Physical || hit.damageType === GcgDamageKind.Piercing || hit.reaction !== undefined;
-
 // Chang the Ninth: after either side uses a Skill that deals Physical or Piercing DMG, or triggers an Elemental
 // Reaction, it gains one Inspiration, once for the skill. At three Inspiration it is discarded, and its side draws two
 // Cards

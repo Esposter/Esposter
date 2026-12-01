@@ -7,7 +7,6 @@ import { takeOne } from "@esposter/shared";
 
 const BLACK_WING_COOLDOWN_ID = "blackWing";
 const BLACK_WING_COOLDOWN_SECONDS = 2;
-
 // Skyward Spine's Black Wing at its rank: its wielder's CRIT Rate and Normal Attack SPD are raised by the rank's two
 // Percentages. A Normal or Charged Attack hit has the rank's chance to queue a vacuum blade of the rank's ATK share in
 // A small AoE, once every two seconds, which is the text's and not the parameter list's

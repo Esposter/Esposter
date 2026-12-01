@@ -10,7 +10,6 @@ interface Props {
   // What the shuffled choices are ordered by, the session's seed, so a respondent sees one order throughout
   seed: string;
 }
-
 // The control the kind draws is the default slot's, given the pick the choice answer makes.
 // It takes the title the shell draws.
 defineSlots<{

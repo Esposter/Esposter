@@ -14,7 +14,6 @@ import { HttpMethod, InvalidOperationError, Operation } from "@esposter/shared";
 import { z } from "zod";
 
 const successSchema = z.object({ success: z.literal(true) });
-
 // Makes each change in order, against RealtimeKit's REST API. The app id is written to ESC as soon as it is known
 export const applyRealtimeKitActions = async (
   credentials: CloudflareCredentials,

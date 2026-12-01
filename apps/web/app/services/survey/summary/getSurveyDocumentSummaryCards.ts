@@ -23,7 +23,6 @@ interface ChoiceOption {
   label: string;
   value: NonNullable<ColumnValue>;
 }
-
 // What a choice card counts: its options, whether an answer lists several of them, and the label of its other option
 // The label is set only when the question offers one
 interface ChoiceSource {
@@ -34,11 +33,9 @@ interface ChoiceSource {
 
 const toChoiceOptions = (choices: SurveyChoice[]): ChoiceOption[] =>
   choices.map((choice) => ({ label: getSurveyChoiceText(choice), value: choice.value }));
-
 // A rating's steps run from its first step up to its count, each labelled by its own value
 const toRatingOptions = (rateMin: number, rateCount: number): ChoiceOption[] =>
   getSurveyRatingItems(rateMin, rateCount).map(({ title, value }) => ({ label: title, value }));
-
 // An other option is only offered by a question that has one, so the label is set only then
 const toOtherSource = ({
   hasOther,
@@ -47,7 +44,6 @@ const toOtherSource = ({
   hasOther: boolean;
   otherText: string;
 }): Pick<ChoiceSource, "otherLabel"> => (hasOther ? { otherLabel: otherText || SURVEY_OTHER_TITLE } : {});
-
 // A boolean's two answers and a rating's steps are its choices, so they are counted as a choice question's are
 const getChoiceSource = (question: SurveyQuestionNode): ChoiceSource | undefined => {
   switch (question.type) {
@@ -83,7 +79,6 @@ const getChoiceSource = (question: SurveyQuestionNode): ChoiceSource | undefined
       return undefined;
   }
 };
-
 // A question whose answers are numbers is summarised by their range and average rather than listed
 const checkIsNumberQuestion = (question: SurveyQuestionNode) => {
   switch (question.type) {
@@ -97,11 +92,9 @@ const checkIsNumberQuestion = (question: SurveyQuestionNode) => {
       return false;
   }
 };
-
 // The longest choice value the rest of a multiple answer starts with, as its whole or as one segment of it
 const getLeadingChoiceValue = (rest: string, longestFirst: string[]) =>
   longestFirst.find((value) => rest === value || rest.startsWith(`${value}${CHECKBOX_ANSWER_SEPARATOR}`));
-
 // A choice's value may hold the separator, so a multiple answer is read against the choice values, not split on it.
 // A segment that starts no choice value is an other answer, read up to the next separator
 const getMultipleAnswerValues = (answer: string, longestFirst: string[]) => {
@@ -120,11 +113,9 @@ const getMultipleAnswerValues = (answer: string, longestFirst: string[]) => {
   }
   return answeredValues;
 };
-
 // The values an answer holds: a multiple answer's segments, or the one value of any other answer
 const getAnswerValues = (answer: NonNullable<ColumnValue>, isMultiple: boolean, longestFirst: string[]) =>
   isMultiple && typeof answer === "string" ? getMultipleAnswerValues(answer, longestFirst) : [String(answer)];
-
 // Each option is counted by the answers holding its value, and the other option by the answers holding a value that no
 // Option has, once per answer however many such values it holds
 const getChoiceCard = (
@@ -179,7 +170,6 @@ const getQuestionCard = (
     type: SurveySummaryCardType.Text,
   };
 };
-
 // One card per question that holds an answer, in the survey's own order and drawn by what kind of question it is. A
 // Choice is shown by its label rather than the value stored for it
 export const getSurveyDocumentSummaryCards = (

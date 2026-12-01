@@ -72,7 +72,6 @@ const FLOWER_OF_EDEN_SOURCE = "albedo-flower-of-eden";
 const ALBEDO_CONSTELLATION_2 = 2;
 
 export const ALBEDO_CHARACTER_ID = 10_000_038;
-
 // Albedo's behaviour: Abiogenesis: Solar Isotoma casts the Solar Isotoma 3 metres ahead as the press starts.
 // It is a summon that spawns as its hit lands, and ends the one standing.
 // A hit on an enemy inside the standing field sets off a Transient Blossom at that enemy.

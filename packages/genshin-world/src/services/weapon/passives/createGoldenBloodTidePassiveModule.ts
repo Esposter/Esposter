@@ -9,7 +9,6 @@ import { takeOne } from "@esposter/shared";
 
 const GOLDEN_BLOOD_TIDE_ID = "goldenBloodTide";
 const GOLDEN_BLOOD_TIDE_MAXIMUM_STACKS = 3;
-
 // Golden Blood-Tide (Cashflow Supervision) at its rank: its ATK is static, and each stack of its wielder's own HP
 // Change, once every cooldown the rank gives, raises its Normal Attack DMG, Charged Attack DMG and Stellar-Conduct DMG
 // For the rank's seconds, up to three stacks, and with three of them its ATK SPD rises as well. The rank's first number

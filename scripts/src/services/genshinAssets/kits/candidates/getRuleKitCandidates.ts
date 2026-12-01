@@ -12,7 +12,6 @@ import { KitPlunge, KitTargeting } from "genshin-world/definitions";
 const STANCE_NORMAL_ATTACKS_LENGTH_REGEX = /^(?<actionsPath>stances\.[^.]+\.normalAttacks)\.length$/u;
 // The stance a path names, read from the path's first two segments
 const STANCE_PATH_REGEX = /^(?<stance>stances\.[^.]+)\./u;
-
 // The values the builder's rules give a kit's record, by their paths, over the actions and hits its sources and overlay
 // Already give it: each action's targeting zone by its slot, a hit's poise where no source gives one, no hold, a hold's
 // Threshold and the collision's hitmark. A rule is the last candidate for its path, so it holds only where no source

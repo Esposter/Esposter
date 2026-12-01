@@ -2,7 +2,6 @@ import { HighlightStyleMap, SQLITE_KEYWORDS } from "#server/services/db/constant
 import { styleText } from "node:util";
 
 type HighlightKind = keyof typeof HighlightStyleMap;
-
 // Object.keys types its result as string[]; the object's keys are its kinds, so a key is one only if the map names it
 const HIGHLIGHT_KINDS = Object.keys(HighlightStyleMap).filter((key): key is HighlightKind =>
   Object.hasOwn(HighlightStyleMap, key),
@@ -27,7 +26,6 @@ const TOKEN_REGEX = new RegExp(
   ].join("|"),
   "giu",
 );
-
 // Text that is not a token, and a word that is none of them, is kept as typed: the output with its colour stripped
 // Is always the input
 export const highlightSql = (sql: string) => {

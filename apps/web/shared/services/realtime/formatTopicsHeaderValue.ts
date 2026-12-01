@@ -11,7 +11,6 @@ const formatColumnTopic = ({ columns, topic }: ColumnTopic): string => {
   const encodedColumns = columns.map((column) => encodeURIComponent(column)).join(TOPICS_HEADER_COLUMNS_SEPARATOR);
   return `${encodedTopic}${TOPICS_HEADER_COLUMNS_SEPARATOR}${encodedColumns}`;
 };
-
 // One query's entry in the topics header: its procedure path, the time its read began, the signature over the read
 // (empty when it has none, so the entry keeps its shape), then the topics its answer read
 export const formatTopicsHeaderValue = (path: string, { readAt, signature, topics }: TopicRead): string =>

@@ -8,7 +8,6 @@ const NAMED_NODE_TYPES = new Set([
   "TSMethodSignature",
   "TSPropertySignature",
 ]);
-
 // Whether the identifier is the name a declaration or a key gives, rather than a reference to a binding. A computed
 // Key is a reference, so `{ [users]: … }` is renamed
 export const checkIsName = (parent: Node | undefined, identifier: Node): boolean => {

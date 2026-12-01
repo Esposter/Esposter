@@ -26,7 +26,6 @@ export const emptyCursorPaginationData = <TItem>(data: Ref<Page<TItem>>, isLoade
   data.value = createEmptyPage<TItem>();
   isLoaded.value = false;
 };
-
 // The slice a partition's writers are handed: its rows and whether they are loaded, written through the same two
 // Functions whichever partition the slice names
 export const createCursorPaginationSlice = <TItem>(
@@ -43,10 +42,8 @@ export const createCursorPaginationSlice = <TItem>(
     emptyCursorPaginationData(data, isLoaded);
   },
 });
-
 // A row's id, for the rows that have one: a list of anything else has nothing for a refresh to update its rows by
 const getRowId = (item: unknown) => (item instanceof Object && "id" in item ? item.id : undefined);
-
 // What a server render hands the client for a list's first page: its rows, and the read they came from
 interface HydratedPage<TItem> {
   page: Page<TItem>;
@@ -207,7 +204,6 @@ export const useCursorPaginationOperationData = <TItem>(
       );
       // A page of an order a reset has since replaced belongs to no partition the reader is looking at
       if (retiredCursorPaginationData.has(issuedCursorPaginationData)) return;
-
       // The page lands on the list it was read for, so a newer read that replaced that list keeps its own rows: the
       // Newest read of a list wins
       issuedCursorPaginationData.nextCursor = newNextCursor;

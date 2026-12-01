@@ -7,7 +7,6 @@ import { solveLinearSystem } from "#src/services/recreation/solve/solveLinearSys
 // Clear tail, and a pixel past the ratio, a cloud, is not weighed at all
 const OVER_WEIGHT = 0.1;
 const ITERATION_COUNT = 12;
-
 // A sky's clear luminance at every pixel, as the logarithm a smooth surface fits to its masked pixels' logarithms by
 // Asymmetric least squares: each pass weighs a pixel over the surface a tenth as much as one under it and a cloud, past
 // The ratio, not at all, so the surface sinks through the clouds to the clear sky between them however the sky's

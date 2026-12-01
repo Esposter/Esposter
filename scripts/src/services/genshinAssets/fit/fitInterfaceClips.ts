@@ -7,7 +7,6 @@ import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
 
 // A decoded clip's curve kept within this share of its own range, over its span, when its keyframes are simplified
 const KEYFRAME_TOLERANCE = 0.005;
-
 // The interface clips a screen plays, from the component's decoded clips: each clip's span in milliseconds and a track
 // For each curve that sets an interface piece its tree names (a path, not a hash) in a property the screen draws,
 // Its keyframes simplified to where the curve bends, each an offset through the clip and a value

@@ -19,7 +19,6 @@ const METHOD_OPERATION_MAP: Record<HttpMethod, Operation> = {
   [HttpMethod.Patch]: Operation.Update,
   [HttpMethod.Post]: Operation.Create,
 };
-
 // Every Cloudflare call the provisioning makes, under the environment's RealtimeKit token, which
 // `readCloudflareCredentials` reads from ESC. The reply is checked against the envelope the caller reads, so a reply
 // That is not what it reads fails the step. A refusal names the request and its status, never

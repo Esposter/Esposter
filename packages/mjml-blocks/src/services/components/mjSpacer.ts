@@ -31,7 +31,6 @@ export const spacerPropsSchema: z.ZodObject<
   { [K in keyof typeof spacerAttributes]: MjmlAttributeSchema },
   z.core.$strict
 > = z.strictObject({ ...createMjmlAttributeShape(spacerAttributes) }) satisfies z.ZodType<OwnProps<MjmlSpacerProps>>;
-
 // The spacer component: the attributes it takes, the props its schema reads and what it renders
 const mjmlSpacerTypeFields = {
   allowedAttributes: spacerAttributes,

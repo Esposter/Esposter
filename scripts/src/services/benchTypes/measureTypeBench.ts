@@ -13,7 +13,6 @@ import { resolve } from "node:path";
 
 // A hyphen is not in a type alias's name, so no case can write the baseline's program over its own
 const BASELINE_PROGRAM_NAME = "baseline-header";
-
 // Each case is its own program: the header every case shares, then that alias alone. The header is measured once as
 // The baseline and subtracted, so a row is what its alias adds over the imports and fixtures beside it. The programs
 // Sit beside the source so their relative imports resolve as they do for the source itself, each under a name of its

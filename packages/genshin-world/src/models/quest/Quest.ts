@@ -30,7 +30,6 @@ export interface Quest {
   talks: Talk[];
   titleTextId: string;
 }
-
 // Every talk a talk-to objective or the offer names is one the quest runs, so no step waits on a talk that never
 // Happens and no offer begins one
 export const questSchema = z

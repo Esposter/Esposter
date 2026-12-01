@@ -20,7 +20,6 @@ const LUNAR_CRYSTALLIZE_COOLDOWN_ID = "manyOathsOfDawnAndDuskLunarCrystallizeCoo
 // Text gives and the rank's params do not
 const MAXIMUM_SEAL_COUNT = 2;
 const SEAL_WINDOW_SECONDS = 0.2;
-
 // Many Oaths of Dawn and Dusk (Verdict) at its rank. Its ATK line is the table's. A Crystallize shield the party picks
 // Up, whoever's reaction left it, or a Lunar-Crystallize the party triggers, at most once every cooldown, gives the
 // Wielder a Seal for the rank's seconds, up to two, the Seals' clock restarting with each and their count starting over

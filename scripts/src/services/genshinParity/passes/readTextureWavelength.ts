@@ -11,7 +11,6 @@ import sharp from "sharp";
 
 type Vec2 = [number, number];
 type Vec3 = [number, number, number];
-
 // The slot a stone material's normal map is bound to, as the game's shader names it and the layout keeps it
 const NORMAL_MAP_PROPERTY = "_BumpMap";
 

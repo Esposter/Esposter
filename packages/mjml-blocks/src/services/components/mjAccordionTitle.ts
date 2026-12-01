@@ -34,7 +34,6 @@ export const accordionTitlePropsSchema: z.ZodObject<
   ...createMjmlAttributeShape(accordionTitleAttributes),
   content: MjmlContentKindSchemaMap[MjmlContentKind.Label],
 }) satisfies z.ZodType<OwnProps<MjmlAccordionTitleProps>>;
-
 // The accordion title component: the attributes it takes, the props its schema reads and what it renders
 const mjmlAccordionTitleTypeFields = {
   allowedAttributes: accordionTitleAttributes,

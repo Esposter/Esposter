@@ -32,7 +32,6 @@ const WHITEBOARD_OVERLAY_PRESENTATION_MAP = {
   [SizeClass.Expanded]: RegionPresentation.Overlay,
   [SizeClass.Medium]: RegionPresentation.Overlay,
 };
-
 // The layout the shell draws the whiteboard by: the tools float over the top of the canvas and dock at the bottom on a
 // Compact window, the properties panel opens at the start edge for a selection and is a sheet on a compact window, and
 // The view floats at the bottom

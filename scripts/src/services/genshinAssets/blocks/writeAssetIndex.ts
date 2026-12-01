@@ -14,7 +14,6 @@ const NAME_PREFIX = '"Name": "';
 const OFFSET_PREFIX = '"Offset": ';
 const PATH_ID_PREFIX = '"PathID": ';
 const TYPE_PREFIX = '"Type": "';
-
 // The asset map's name, type, block, path ID and file offset of every entry, one tab-separated line each, read a line
 // At A time since the map is too large to parse whole. A block is written relative to the blocks folder, so an export
 // Can open it, a path ID as its source text, since 64 bits are past what a number holds exactly, and the offset of the

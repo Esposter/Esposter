@@ -12,7 +12,6 @@ import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
 const createCookingProgress = (): CookingProgress => ({ learnedRecipeIds: [], proficiencies: {} });
-
 // A read that fails is logged and left unset
 const read = <T>(readTable: () => Promise<T>, setTable: (table: T) => void) => {
   getSynchronizedFunction(() =>
@@ -21,7 +20,6 @@ const read = <T>(readTable: () => Promise<T>, setTable: (table: T) => void) => {
     }),
   )();
 };
-
 // The cooking recipes and the stove's place in Mondstadt, each
 // Read from the hosted game data as the world starts, with the progress the save holds: the recipes learned and the
 // Proficiency in each, and the processing jobs running. The bag's use of an instruction item and the stove's prompt

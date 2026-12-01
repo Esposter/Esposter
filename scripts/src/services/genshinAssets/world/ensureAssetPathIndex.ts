@@ -18,7 +18,6 @@ const assertPinned = (name: string, checksum: string, sha256: string): void => {
   if (checksum !== sha256)
     throw new InvalidOperationError(Operation.Read, name, `has SHA-256 ${checksum}, not the pinned one`);
 };
-
 // Each path's verdict against its pin, held for the process, so a 92 MB index is hashed once rather than at every read
 const verifications = new Map<string, Promise<void>>();
 
@@ -27,7 +26,6 @@ const getVerificationKey = (indexPath: string, sha256: string): string => `${ind
 const verifyHeld = async (indexPath: string, sha256: string): Promise<void> => {
   assertPinned(basename(indexPath), await getFileSha256(indexPath), sha256);
 };
-
 // The community's index at its path, fetched from its source when the path holds no file.
 // A copy that brought it (the `asset-index` folder is in the fleet's data) is checked against the pinned SHA-256.
 // It is refused when it differs, rather than fetched over.

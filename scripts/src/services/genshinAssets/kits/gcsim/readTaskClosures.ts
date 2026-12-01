@@ -7,7 +7,6 @@ import { findClosing } from "#src/services/genshinAssets/kits/gcsim/findClosing"
 
 // The calls that queue a function as a task on a character or on an enemy, `c.QueueCharTask(` and `trg.QueueEnemyTask(`
 const TASK_QUEUE_CALLEES = new Set(["QueueCharTask", "QueueEnemyTask"]);
-
 // Each `Tasks.Add`, `QueueCharTask` or `QueueEnemyTask` closure of a file, read at its `Tasks` or queue call token
 export const readTaskClosures = (tokens: readonly GoToken[]): TaskClosure[] => {
   const closures: TaskClosure[] = [];

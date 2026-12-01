@@ -266,7 +266,6 @@ export const roleRouter = router({
   ).mutation<RoomRoleInMessage>(async ({ ctx, input: { id, roomId, ...rest } }) => {
     const actorUserId = ctx.user.id;
     const [role, actorAuthority] = await readRoleWithAuthority(ctx.db, actorUserId, id, roomId);
-
     // The role as it stands and the position it is moved to must both be below the actor, and the owner clears both
     assertCanManageRole(actorAuthority, role.position);
     if (rest.position !== undefined) assertCanManageRole(actorAuthority, rest.position);

@@ -17,7 +17,6 @@ const NIGHTLY_PURGES: { name: string; purge: () => Promise<void> }[] = [
   { name: "PurgeExpiredTombstones", purge: purgeExpiredTombstones },
   { name: "PurgeExpiredQuarantine", purge: purgeExpiredQuarantine },
 ];
-
 // The jobs Worker is a queue consumer for every job and for each job's dead-letter queue.
 // It also runs the nightly purges, of the recycle bin, of the overlay's tombstones and of quarantined dead letters,
 // On its Cron Trigger.

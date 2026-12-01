@@ -13,7 +13,6 @@ import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 // Gcsim v2.47.2 (MIT) arlecchino/asc.go's passive() gives it
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/arlecchino/asc.go
 const PYRO_DAMAGE_BONUS = 0.4;
-
 // Balemoon Rising resets her skill's cooldown 107 frames after it starts, as gcsim v2.47.2 (MIT) arlecchino/burst.go
 // Queues ResetActionCooldown(action.ActionSkill) at that frame
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/arlecchino/burst.go
@@ -29,7 +28,6 @@ const CONSTELLATION_6_SECONDS = 20;
 const CONSTELLATION_6_COOLDOWN_SECONDS = 15;
 const CONSTELLATION_6_COOLDOWN_ID = "arlecchino-constellation-6-cooldown";
 export const ARLECCHINO_CHARACTER_ID = 10_000_096;
-
 // Arlecchino's behaviour: her passive, Balemoon Rising's reset of her skill's cooldown, and Constellation 6's CRIT on
 // Her normal Attacks and Balemoon Rising for 20 seconds after All Is Ash. Her six strikes, charged attack, Plunges, All
 // Is Ash's spike and Cleave are her record's alone. Not built: the Bond of Life's Pyro variant of each strike,

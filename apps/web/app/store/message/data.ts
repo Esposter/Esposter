@@ -263,7 +263,6 @@ export const useDataStore = defineStore("message/data", () => {
           .map(({ id }) => id),
       );
       if (heldIds.size === 0) return;
-
       // The held rows can name more messages than one read takes, so the ids go out in chunks of its cap, all at once,
       // And the answers are merged once every chunk is in
       const liveMessages = (

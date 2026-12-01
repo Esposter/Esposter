@@ -8,7 +8,6 @@ const optionalRule =
   (rule: UiRule): UiRule =>
   (value) =>
     checkIsBlankText(value) || rule(value);
-
 // Every rule a field takes, each worded the same way so a field mixing them reads as one form: "You must enter a
 // Minimum of {n} characters" beside "You must enter a value of at least {n}"
 export const UiRules = {

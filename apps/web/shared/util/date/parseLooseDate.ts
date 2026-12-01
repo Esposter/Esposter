@@ -13,7 +13,6 @@ const TIME_ZONE_OFFSET_REGEX = /(?:\b(?:gmt|utc)|\s)[+-]\d{2}:?\d{2}\b/giu;
 const DAY_CANDIDATE_REGEX = /(?<![\d:])\d{1,2}(?![\d:])/gu;
 // The year the engine gives a text with none, a common one, so a yearless 29 February reads as 1 March
 const ENGINE_DEFAULT_YEAR = 2001;
-
 // The engine rolls a day its named month lacks into the next month, so "30 Feb 2026" reads as 2 March. The text names
 // Its month, so it is refused when none of its numbers that could be its day fits that month. It is never judged by the
 // Engine's own day, which a time zone or a time moves across a month's edge without the text being wrong
@@ -28,14 +27,12 @@ const checkIsDayRolled = (value: string) => {
   const days = Array.from(value.matchAll(DAY_CANDIDATE_REGEX), ([day]) => Number(day));
   return days.length > 0 && days.every((day) => day > daysInMonth);
 };
-
 // The engine guesses the order of a bare number's parts, so it reads only what names its date: text with a letter in
 // It, A month or a weekday, whose day its month has, or a leading ISO date that exists
 const checkIsEngineReadable = (value: string) =>
   ISO_LEADING_DATE_REGEX.test(value)
     ? parseDate(value.slice(0, ISO_DATE_FORMAT.length), ISO_DATE_FORMAT) !== undefined
     : LETTER_REGEX.test(value) && !checkIsDayRolled(value);
-
 // A date read out of text — a sheet cell, a filter value someone typed. The format the text was written in is tried
 // First when the caller has one, because the engine reads a day-first value as month-first. The ISO Calendar date
 // Comes next: the platform reads a bare `YYYY-MM-DD` as UTC midnight, which is the previous day for every reader west

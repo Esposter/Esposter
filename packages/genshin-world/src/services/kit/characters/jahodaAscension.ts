@@ -21,7 +21,6 @@ const JAHODA_CONSTELLATION_2 = 2;
 const JAHODA_CONSTELLATION_4 = 4;
 export const JAHODA_CONSTELLATION_6_SOURCE = "jahoda-constellation-6";
 const CONSTELLATION_4_ENERGY = 4;
-
 // The effects the team's elements give her robots and heals. Ascension 1 gives the most common element its effect, and
 // At Ascendant Gleam Constellation 2 gives the second most common one its effect too. The two are different elements,
 // So their effects touch different stats and add up
@@ -46,7 +45,6 @@ export const getJahodaElementEffects = (
     intervalMultiplier: first.intervalMultiplier * second.intervalMultiplier,
   };
 };
-
 // The energy Constellation 4 gives her each time a robot absorbs an element, from her constellations as they stand
 export const getJahodaConstellationFourEnergy = (constellationCount: number): number =>
   constellationCount < JAHODA_CONSTELLATION_4 ? 0 : CONSTELLATION_4_ENERGY;

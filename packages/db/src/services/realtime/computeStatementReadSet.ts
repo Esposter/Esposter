@@ -104,7 +104,6 @@ interface ReadContext {
   readSet: ReadSet;
   scopedKeys: ScopedKey[];
 }
-
 // A pair of keys the walk finds equal in every row both sit in: the two sides of a join, an `in` subquery's selected
 // Column, and a reference to a derived table's column with the source column it selects
 interface ReadEquality {
@@ -195,7 +194,6 @@ const toReadColumns = (column: Column, derived: DerivedSubqueryMap): ReadColumn[
     ? getDerivedColumns(subquery, baseColumn.name, derived)
     : getNamedColumns(owner, baseColumn.name, getTableName(getColumnTable(column)));
 };
-
 // A secret column is one of the scope's columns, so the columns list alone says which columns are scope columns
 const getScopeOf = ({ key, owner }: ReadColumn) => {
   const scope = getTableScope(owner);
@@ -260,13 +258,11 @@ const addScopes = (columns: ReadColumn[], value: unknown, context: ReadContext, 
     if (!isThroughSubquery) context.scopedKeys.push({ level: context.level, occurrence: readColumn.occurrence });
   }
 };
-
 // A list names a scope per value it holds, however long: the header's budget collapses the topics of a read that names
 // Too many
 const addScopeList = (reference: ReadReference, values: readonly unknown[], context: ReadContext) => {
   for (const value of values) addScopes(reference.columns, value, context, reference.isThroughSubquery);
 };
-
 // A left join null-fills the side that reads its joined relation, when only that side does. Neither side, or both, is
 // No left join's null-filled side, so the join is read as an inner one
 const getNullFilled = (left: ReadColumn, right: ReadColumn, relation: string): JoinSide | undefined => {
@@ -627,7 +623,6 @@ const walkChunk = (chunk: unknown, context: ReadContext): void => {
 };
 // The statement's own select is its top level, which the walk opens first, so a selection's level is zero
 const SELECT_LEVEL = 0;
-
 // Drizzle's column config picks its mode from the values in it: any `true` selects only the `true` columns, while a
 // Config of only `false`s selects every other column. A config with no value at all selects none
 const checkIsSelectedColumn = (configured: unknown, key: string) => {

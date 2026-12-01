@@ -15,7 +15,6 @@ export default defineEventHandler(async (event) => {
 
   const object = await getBucket(storageBucket).get(key);
   if (!object) throw createError({ status: 404 });
-
   // The object's own stored metadata is written onto the response by name, not through `writeHttpMetadata`.
   // That helper takes Workers `Headers`, which is not the server program's type.
   // So the body stream is returned for h3 to send.

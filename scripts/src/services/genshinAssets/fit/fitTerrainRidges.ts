@@ -8,7 +8,6 @@ import { TerrainFeatureKind } from "genshin-engine";
 
 // A ridge's width is this share of its length
 const WIDTH_SHARE = 0.25;
-
 // Places ridges greedily on a residual grid: each round, the segment whose Gaussian profile, fitted by least squares to
 // The samples it draws on out to its reach, takes the most squared error off is a ridge at that height
 // (`placeTerrainFeatures`). A ridge is the same either way along its segment, so its headings go round the half turn.

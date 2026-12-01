@@ -17,7 +17,6 @@ export const createMainQuest = (id: number): Quest => ({
   talks: [],
   titleTextId: "1",
 });
-
 // A quest whose one step asks to interact with a scene point, by that point's id, which also names the quest
 export const createInteractQuest = (pointId: number): Quest => ({
   ...createMainQuest(pointId),
@@ -29,7 +28,6 @@ export const createInteractQuest = (pointId: number): Quest => ({
     },
   ],
 });
-
 // The quests store holding exactly these main quests as finished, for a suite that tests a feature reading them. Called
 // Again, it replaces them, as a quest finishing in the world adds one
 export const finishTestMainQuests = (...ids: number[]) => {

@@ -16,7 +16,6 @@ const reserveColumnName = (name: string, questionNames: Set<string>) => {
   while (questionNames.has(reservedName)) reservedName += "_";
   return reservedName;
 };
-
 // The submission time leads, and the respondent follows it when the survey is Identified, ahead of the questions
 export const readSurveyResponsesDataset: DatasetProvider["read"] = async (db, survey) => {
   const [{ columns: questionColumns, isCountCapped, surveyResponses, totalRows }, { responseMode }] = await Promise.all(

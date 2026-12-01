@@ -21,7 +21,6 @@ export const publishBlobDeletion = (
   getResultAsync(async () => {
     const blobNamesValue = typeof blobNames === "function" ? await blobNames() : blobNames;
     if (blobNamesValue.length === 0) return;
-
     // Deduplicated here rather than at each caller, because the handler's schema requires unique names.
     // A publisher that concatenates two listings has no way to know they are disjoint.
     // A repeated name would only ever have cost one no-op delete.

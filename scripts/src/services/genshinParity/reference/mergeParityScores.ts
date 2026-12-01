@@ -34,7 +34,6 @@ const LAYER_HEADER = [
   "| :---- | -------: | -----: | ---: | ---: |",
 ];
 const LAYER_SEPARATOR = "/";
-
 // The report merged from its lines as they were and the given scores, the one merge both writers (`compare` and
 // `approve`) use. A scored reference's row and layers are rewritten, a full run writes a pending screen's row with its
 // Reason and no layers, and every other row is kept as it was. A subset run lists the rows in the report's own order, a

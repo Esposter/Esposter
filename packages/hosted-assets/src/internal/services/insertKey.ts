@@ -6,7 +6,6 @@ import { descendKeyTree } from "#src/internal/services/descendKeyTree";
 // So it cannot import the shared error classes.
 // oxlint-disable-next-line error-handling/no-bare-error -- it cannot import InvalidOperationError
 const shareSelfSlot = (name: string) => new Error(`${name} shares its self slot with a segment named self in the lock`);
-
 // A name that also prefixes other names sits under `self`, since one node cannot be both a string and a branch.
 // A literal `self` segment is the one collision.
 // A name's string is the lock key it holds, which is the name's own path for every product's lock.

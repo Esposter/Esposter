@@ -8,7 +8,6 @@ const R2BucketCorsOriginsMap: Record<CloudflareEnvironment, string[]> = {
   [CloudflareEnvironment.Development]: ["https://dev.esposter.com", "http://localhost:3000"],
   [CloudflareEnvironment.Production]: ["https://esposter.com"],
 };
-
 // A presigned url is fetched across origins: an upload PUTs with its signed `Content-Type` and, for a create-only
 // Write, `If-None-Match`, and a large document is read back with GET. R2 answers none of them without a CORS rule
 export const getR2BucketCorsRules = (environment: CloudflareEnvironment): cloudflare.types.input.R2BucketCorsRule[] => [

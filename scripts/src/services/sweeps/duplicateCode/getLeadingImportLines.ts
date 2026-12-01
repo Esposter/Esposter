@@ -2,7 +2,6 @@ import { getNonImportLines } from "#src/services/sweeps/duplicateCode/getNonImpo
 
 // A comment line, which the leading block may hold between its imports.
 const COMMENT_LINE_REGEX = /^\s*(?:\/\/|\/\*|\*)/u;
-
 // The 1-based lines of a file's leading import block: from its first line through its last import declaration, with the
 // Blank lines and comments between them. A blank line or a comment after the last import belongs to the body.
 export const getLeadingImportLines = (text: string): Set<number> => {

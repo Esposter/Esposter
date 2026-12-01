@@ -23,7 +23,6 @@ const getFirstBaselineY = ({ point, textSize, verticalAlignment }: TextPlacement
       return exhaustiveGuard(verticalAlignment);
   }
 };
-
 // A text's lines, wrapped at the placement's width and laid out against the point they are drawn at. Each line after
 // The first steps down a line from the line above it
 export const getTextLayout = (text: string, placement: TextPlacement): TextLayout => {

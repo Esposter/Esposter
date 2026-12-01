@@ -5,7 +5,6 @@ import { createLatheStackGeometry } from "#src/kits/architecture/createLatheStac
 
 const ROD_SECTIONS = 6;
 const ROD_RADIAL_SEGMENTS = 8;
-
 // A rod as a faceted shaft stacked from its butt to its tip, each section narrower than the one below it, standing on
 // The origin at its butt
 export const createRodGeometry = ({ baseRadius, length, tipRadius }: RodGeometryOptions): BufferGeometry => {

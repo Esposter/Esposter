@@ -11,7 +11,6 @@ const TRAILER_REGEX = new RegExp(String.raw`^(?<type>${LedgerEventTypes.join("|"
 const CO_AUTHOR_MODEL_REGEX = /^Co-Authored-By: Claude (?<model>[^(<]+?) *[(<]/imu;
 const CARRIED_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/u;
 const DEFECTS_REGEX = /^\d+$/u;
-
 // One trailer's value read as the event it records, or undefined for a value that records nothing: a sweep without its
 // Unit, a sample without its count, or a carried date that is not a date. A reopen without a unit names the whole
 // Ledger, which is the shape a rule change with no find recipe wants.
@@ -37,7 +36,6 @@ const getLedgerEvent = (type: LedgerEventType, value: string, date: string, mode
     ? { date: carriedDate, ledger, model: carriedModel, type, unit }
     : undefined;
 };
-
 // The events in the order the log lists them. Every trailer line of a record is read, since a trailer often sits in a
 // Paragraph of its own above the co-author lines, which `git interpret-trailers` does not read. A trailer naming an
 // Area of a question is read as that question's, so the question's cell it names is the one it dates, and keeps the

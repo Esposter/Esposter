@@ -10,7 +10,6 @@ import { syncEmblemEnergyStack } from "#src/services/weapon/passives/syncEmblemE
 import { takeOne } from "@esposter/shared";
 
 const MISTSPLITTERS_EMBLEM_ID = "mistsplittersEmblem";
-
 // Mistsplitter's Edge at its rank: its wielder's Elemental DMG Bonus rises on every element by the rank's first amount.
 // Its Emblem's stacks raise its element's by the amount their count gives, one, two or three stacks reading the
 // `params` after the first. A stack is held by a normal attack's elemental hit for the rank's fifth seconds.

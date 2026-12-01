@@ -12,7 +12,6 @@ const compileOfType = <TType extends MathExpressionNodeType>(
   node: Extract<MathExpressionNode, { type: TType }>,
   context: MathExpressionCompileContext,
 ): MathExpressionCompiled => MathExpressionNodeCompileMap[type](node, context);
-
 // Compiles a node with the compiler of its type.
 // A subtree that reads no variable and no assignment is computed once, here, and an error it folds to is kept as an
 // Error

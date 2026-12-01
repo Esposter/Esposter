@@ -59,7 +59,6 @@ export const useEmailStyle = (resourceId: MaybeRefOrGetter<string>) => {
     // Clearing a field the node never set has nothing to remove, so it records no edit
     if (!writeTarget || (checkIsBlankText(value) && getBlockPropValue(writeTarget.node.props, attribute) === undefined))
       return;
-
     // A blank field is a reset, and a value is written without the spaces around it
     const text = normalizeString(value);
     const isReset = checkIsBlankText(text);

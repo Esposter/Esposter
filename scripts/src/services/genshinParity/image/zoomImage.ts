@@ -6,7 +6,6 @@ import sharp from "sharp";
 const GRID_COLOUR = "#0ff";
 const GRID_LABEL_SIZE = 12;
 const GRID_OPACITY = 0.5;
-
 // A region of an image enlarged with hard pixel edges, for reading a border, a radius or a glyph's stroke exactly; with
 // Other images, the same region of each stacked under it in order, so one region is read across a motion's frames or
 // Ours beside a reference; with a grid, lines every so many of the image's own pixels labelled with where they fall, so

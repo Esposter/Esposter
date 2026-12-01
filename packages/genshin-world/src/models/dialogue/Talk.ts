@@ -13,7 +13,6 @@ export interface Talk {
   npcIds: string[];
   startLineId: string;
 }
-
 // Every line it starts at or leads on to is one it holds, so a talk never breaks partway through
 export const talkSchema = z
   .object({

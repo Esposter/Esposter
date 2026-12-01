@@ -9,7 +9,6 @@ interface Props {
 const modelValue = defineModel<boolean | null>({ required: true });
 const { isInline } = defineProps<Props>();
 const container = useTemplateRef("container");
-
 // A cell opens its editor in place of its text, so the box takes focus at once; leaving it is what saves the edit
 useAutofocus(
   () => container.value?.querySelector("button"),

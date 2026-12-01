@@ -21,7 +21,6 @@ import { join } from "node:path";
 
 // A piece's tops read from above on a centimetre grid
 const TOP_CELL_SIZE = 0.01;
-
 // Reads one walkway placement's mesh and fits it to its piece, so the mesh is released once its piece is written.
 // `heightCounts` is how many of the mesh's vertices lie at each rounded height, for the walkway's two levels
 export const fitWalkwayPiece = async (

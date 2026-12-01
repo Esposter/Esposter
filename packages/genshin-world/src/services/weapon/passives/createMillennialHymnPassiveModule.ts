@@ -14,7 +14,6 @@ import { takeOne } from "@esposter/shared";
 const PRAYER_OF_THE_FAR_NORTH_ID = "prayerOfTheFarNorth";
 const NEW_MOON_VERSE_ID = "newMoonVerse";
 const LUNAR_BLOOM_REACTIONS = [{ reactionType: ReactionType.LunarBloom }];
-
 // Millennial Hymn at its rank: an Elemental Skill of Hydro or Dendro the wielder deals gives Prayer of the Far North,
 // Elemental Mastery for the rank's first seconds, and a Lunar-Bloom a nearby member triggers gives New Moon Verse,
 // Elemental Mastery for the rank's second seconds, on the wielder off the field too. With both in effect, every Bloom

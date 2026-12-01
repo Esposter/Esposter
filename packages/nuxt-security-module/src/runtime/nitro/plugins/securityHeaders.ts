@@ -8,7 +8,6 @@ import { updateContentSecurityPolicy } from "#src/runtime/services/updateContent
 import { definePlugin } from "nitro";
 
 const CONTENT_SECURITY_POLICY_HEADER_NAME = SECURITY_HEADER_NAMES.contentSecurityPolicy;
-
 // Every rendered page carries the headers its route's rules set.
 // The policy's placeholders are filled from this request.
 // The headers are set on `render:route`, before the page renders.

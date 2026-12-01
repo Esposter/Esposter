@@ -18,7 +18,6 @@ interface UsePdfDocumentOptions {
 }
 
 const EMPTY_PROGRESS: PdfLoadingProgress = { loaded: 0, total: 0 };
-
 // Loads a document from a source through the consumer's renderer, with its password prompt and its failure as state.
 // A source change or the scope's end releases the load in flight, and nothing it reports afterwards is kept
 export const usePdfDocument = ({ parameters = {}, renderer, source }: UsePdfDocumentOptions): PdfDocumentState => {
@@ -31,7 +30,6 @@ export const usePdfDocument = ({ parameters = {}, renderer, source }: UsePdfDocu
   let updatePassword: ((password: string) => void) | undefined;
   // Bumped by every release, so a load still waiting on its source destroys the task it made instead of holding it
   let loadGeneration = 0;
-
   // Destroys the task the current load has made, if it has made one, so its worker is not left running
   const destroyCurrentTask = () => {
     if (loadingTask) destroyLoadingTask(loadingTask);

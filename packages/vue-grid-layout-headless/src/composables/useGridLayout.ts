@@ -144,7 +144,6 @@ export const useGridLayout = <T extends GridItem>(
     const cell = clampCell({ ...item, x: columnIndex, y: rowIndex }, getOptions().columnNumber);
     return getPreview(cell, [...layout.value, cell]);
   };
-
   // A body drag is handed to the grid its pointer is over only when the consumer takes a transfer. A resize never
   // Leaves its Own grid, and without onTransfer a body drag stays in its own grid
   const checkIsTransferable = (activeGesture: GridGesture<T>): boolean =>
@@ -194,7 +193,6 @@ export const useGridLayout = <T extends GridItem>(
 
     const offset = { x: event.clientX - activeGesture.start.x, y: event.clientY - activeGesture.start.y };
     if (!activeGesture.isStarted && Math.hypot(offset.x, offset.y) < getOptions().dragStartDistance) return;
-
     // The drag holds the pointer, so nothing else it passes over takes a hover or its events, and a press that stays a
     // Click never does
     if (!activeGesture.isStarted) activeGesture.element.setPointerCapture(event.pointerId);
@@ -310,7 +308,6 @@ export const useGridLayout = <T extends GridItem>(
   const handlePointerCancel = (event: PointerEvent) => {
     if (event.pointerId === gesture.value?.pointerId) resetGesture();
   };
-
   // The element, its observer and the listeners' controller are held from mount, so unmount detaches what mount
   // Attached
   const attached = shallowRef<{ controller: AbortController; element: HTMLElement; observer: ResizeObserver }>();

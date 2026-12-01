@@ -20,7 +20,6 @@ const PROBE_TURNS_DEGREES: readonly [number, number][] = [
   [0, -10],
   [0, 10],
 ];
-
 // The directions a shadow solve prices beyond the scene's own: probes about it, every direction of the sky's grid, and
 // The simplex each of the grid's best few starts, whose best is the solved direction. Nothing is priced when the solve
 // Is not told to solve

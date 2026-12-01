@@ -16,7 +16,6 @@ const GAME_TEXT_ITEM_KEY_MAP: Partial<Record<number, GameTextKey>> = {
   [CurrencyItemIdMap[Currency.Primogem]]: GameTextKey.Primogem,
 };
 const materialDataMap = await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL);
-
 // Mondstadt's Worship at level 2 with no Anemoculus held toward it, as the completionist guide shows it at 164 seconds
 export const props = {
   gameText: ENGLISH_GAME_TEXT,

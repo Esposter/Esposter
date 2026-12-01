@@ -5,7 +5,6 @@ import { defineConfig } from "oxfmt";
 
 // The print width the formatter wraps code at, and the width a comment line keeps (`comments/no-over-width-comment`)
 export const PRINT_WIDTH = 120;
-
 // The paths no formatter rewrites, which `vize fmt` reads too (`vite/vueOptions.ts`)
 export const IGNORE_PATTERNS: string[] = [
   AGENT_WORKTREES_DIRECTORY,

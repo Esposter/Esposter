@@ -14,7 +14,6 @@ import { ENGLISH_GAME_TEXT } from "genshin-text";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const wishSchedule = await readWishSchedule(GAME_DATA_LOCAL_BASE_URL);
-
 // The Character Event banner open on Born of Ocean Swell, the English PC client's wish screen at 78 seconds of the
 // Public 1080p recording: 539 Primogems, 32 Intertwined Fates and 430 Genesis Crystals held, with no wish yet made on
 // It
@@ -29,7 +28,6 @@ const pityMap = {
   ...InitialBannerKindWishPityMap,
   [BannerKind.Beginners]: { ...INITIAL_WISH_PITY, wishCount: BEGINNERS_WISH_LIMIT },
 };
-
 // The clock held in Born of Ocean Swell's window as the recording shows it: six days, twelve hours and fifteen minutes
 // Before the window closes at 2021-06-08 06:59:59 UTC, so the screen counts down the time the recording shows
 const heldNow = Temporal.Instant.from("2021-06-01T18:44:59Z");

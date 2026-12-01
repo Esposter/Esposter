@@ -8,7 +8,6 @@ import { readWrittenPaths } from "#src/services/fleet/readWrittenPaths";
 // Machine may take the item. Every compute-queue item belongs to the Genshin area, where its compute pages are kept
 const ITEM_REGEX =
   /^- \[ \] `\[(?<lane>[a-z]+)\]` \{(?<id>[a-z0-9-]+)\}(?: needs (?<needs>[a-z-]+(?:, [a-z-]+)*))? — (?<rest>.*)$/u;
-
 // One compute-queue line as a fleet entry, or undefined for a line that is not an item with an id
 export const parseComputeQueueItem = (line: string): FleetEntry | undefined => {
   const groups = ITEM_REGEX.exec(line)?.groups;

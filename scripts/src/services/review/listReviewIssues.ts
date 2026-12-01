@@ -7,7 +7,6 @@ import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/share
 import { z } from "zod";
 
 const reviewIssuesSchema: z.ZodType<ReviewIssue[]> = z.array(reviewIssueSchema);
-
 // Every open review issue, oldest first, so the settle job takes the earliest findings first
 export const listReviewIssues = (): ReviewIssue[] => {
   const listed = reviewIssuesSchema.safeParse(

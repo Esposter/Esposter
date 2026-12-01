@@ -12,7 +12,6 @@ const CORNER_SIGNS: [number, number][] = [
 const FLOOR_THICKNESS = 0.3;
 const ROOF_OVERHANG = 0.6;
 const ROOF_THICKNESS = 0.4;
-
 // A village hut on stilts as boxes for one material: four posts set in from the corners under a floor, a body of walls
 // Standing on it and a roof slab overhanging them. Standing on the origin
 export const createStiltHutGeometry = ({

@@ -19,17 +19,14 @@ import { getKitMaxHealth } from "#src/services/kit/effects/getKitMaxHealth";
 import { toKitSeconds } from "#src/services/shared/toKitSeconds";
 
 export const WRIOTHESLEY_CHARACTER_ID = 10_000_086;
-
 // Icefang Rush's ten seconds and a frame, as gcsim v2.47.2 (MIT) gives the status.
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/wriothesley/skill.go
 const ICEFANG_RUSH_SECONDS = toKitSeconds(10 * 60 + 1);
-
 // Chilling Penalty drains 4.5% of his Max HP from an enhanced strike, once every 6 frames
 // As skill.go's chillingPenalty and skillLoseHPICD give it
 const CHILLING_PENALTY_SHARE = 0.045;
 const CHILLING_PENALTY_COOLDOWN_ID = "wriothesley-chilling-penalty-cooldown";
 const CHILLING_PENALTY_COOLDOWN_SECONDS = toKitSeconds(6);
-
 // An enhanced strike gives one Cryo particle every 2 seconds, which lands 100 frames later
 // At the default ParticleDelay, as skill.go's particleCB and particleICD give it
 const PARTICLE_COOLDOWN_ID = "wriothesley-particle-cooldown";
@@ -37,7 +34,6 @@ const PARTICLE_COOLDOWN_SECONDS = toKitSeconds(2 * 60);
 export const PARTICLE_DELAY_ID = "wriothesley-particle";
 const PARTICLE_DELAY_SECONDS = toKitSeconds(100);
 const PARTICLE_ENERGY = 1;
-
 // Prosecution Edict from Ascension 4, as asc.go's a4 gives it: each self-drain of his HP, and each heal that restores
 // Some, While Icefang Rush holds and he is on the field, adds a stack up to five, and each stack raises his ATK by 6%
 // For as long As the skill does. Recasting the skill resets the stacks
@@ -47,7 +43,6 @@ const PROSECUTION_EDICT_MAX_STACKS = 5;
 // `gcsim` v2.47.2 (MIT) internal/characters/wriothesley/cons.go's c2 gives it, at the burst's snapshot
 const CONSTELLATION_2 = 2;
 const CONSTELLATION_2_DAMAGE_BONUS_PER_STACK = 0.4;
-
 // Starts Icefang Rush, and from Ascension 4 starts Prosecution Edict over with no stacks.
 // As gcsim's resetA4 does on a cast.
 const startIcefangRush = (context: KitContext): void => {
@@ -66,7 +61,6 @@ const startIcefangRush = (context: KitContext): void => {
   });
   setProsecutionEdictStacks(context, characterId, 0);
 };
-
 // Gives Prosecution Edict a stack for a self-drain, or a heal that restores HP, of his while Icefang Rush holds and he
 // Is On the field
 const gainProsecutionEdictStack = (context: KitContext, combatant: Combatant, event: KitHealthChangedEvent): void => {
@@ -78,7 +72,6 @@ const gainProsecutionEdictStack = (context: KitContext, combatant: Combatant, ev
   const stacks = findKitStatus(context.kitEffectState.effects, characterId, PROSECUTION_EDICT_ID)?.stacks ?? 0;
   if (stacks < PROSECUTION_EDICT_MAX_STACKS) setProsecutionEdictStacks(context, characterId, stacks + 1);
 };
-
 // An enhanced strike of his normal attacks: Chilling Penalty drains him once every 6 frames, and a particle comes every
 // 2 Seconds. The strike's enhanced damage multiplier and hitbox are not built, as the record does not hold them
 const strikeEnhanced: NonNullable<KitHitBehaviour["onStrike"]> = (context, { combatant }) => {
@@ -108,7 +101,6 @@ const strikeEnhanced: NonNullable<KitHitBehaviour["onStrike"]> = (context, { com
     seconds: PARTICLE_DELAY_SECONDS,
   });
 };
-
 // Wriothesley's behaviour: Icefang Rush holds for ten seconds.
 // While his HP is above half, each of his normal attacks' strikes drains him by Chilling Penalty and gives a particle.
 // From Ascension 4, his Prosecution Edict gives stacks and ATK.

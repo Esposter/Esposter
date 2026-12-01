@@ -24,7 +24,6 @@ const createMaterialSurfaceNode = (
   if (detail === undefined) return colorUniform;
   return colorUniform.mul(createMaterialDetail(detail).node);
 };
-
 // The environment's one material: three's toon lighting reading the world's ramp, so light steps from shade to lit
 // Across a narrow band and shade is whatever the ambient light is, plus the sky's rim on the lit silhouette. Wet ground
 // Darkens and takes the sun's glint, both by the one wetness the light uniforms hold, and a dry world draws as it did

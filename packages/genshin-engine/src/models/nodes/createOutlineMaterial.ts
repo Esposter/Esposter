@@ -41,7 +41,6 @@ export const createOutlineMaterial = (
   material.colorNode = colorNode;
   return material;
 };
-
 // The game's outline material, moved as its vertex program moves a vertex, in view space before the projection: the
 // Vertex goes along its ray from the eye by the offset, then its xy along the view tangent's screen direction by the
 // Width (Exact on both forms, as the program's operators read them). The game keeps a vertex's outline normal in its

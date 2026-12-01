@@ -9,7 +9,6 @@ import { HOLD_DIED_ACTION, STALE_CLAIM_ACTION } from "#src/services/resume/const
 import { formatAge } from "#src/services/shared/formatAge";
 
 const MISS_LENGTH = 40;
-
 // The claims this machine holds, each with its state and age. A live claim whose hold process is gone is no longer
 // Renewed
 export const getClaimItems = (

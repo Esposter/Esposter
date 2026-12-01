@@ -24,7 +24,6 @@ interface Props {
   // The email the bar edits
   resourceId: string;
 }
-
 // The mode the editor shows, Design or Preview, which the bar's switch chooses between
 const modelValue = defineModel<EmailView>({ required: true });
 const { resourceId } = defineProps<Props>();

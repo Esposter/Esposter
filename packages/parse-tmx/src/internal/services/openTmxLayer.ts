@@ -29,7 +29,6 @@ const layerAttributeKindMap = {
   x: AttributeKind.Number,
   y: AttributeKind.Number,
 } as const;
-
 // A layer or group joins the list its parent keeps, in the order the document gives them, which is the draw order
 export const openTmxLayer = (
   layers: (TMXGroupLayerParsed | TMXLayerParsed)[],

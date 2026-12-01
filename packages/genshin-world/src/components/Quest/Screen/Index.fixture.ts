@@ -18,7 +18,6 @@ const createQuest = (id: string, kind: QuestKind): Quest => ({
   talks: [],
   titleTextId: id,
 });
-
 // The English client's quest screen as its still at 1920 by 1080 shows it (`File:Quest Screen.png`): the In Progress
 // Tab, three commissions, and the World Quests' two Snezhnaya series with the quests the still shows of them, the world
 // Quest under the last selected and navigated to, at its first step with none of its three fragments collected.

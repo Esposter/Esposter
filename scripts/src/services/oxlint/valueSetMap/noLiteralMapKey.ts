@@ -5,7 +5,6 @@ import { defineRule } from "@oxlint/plugins";
 
 // A constant map is a PascalCase `…Map`, the name a lookup table gets when it is a module's own constant
 const MAP_NAME_REGEX = /^[A-Z]\w*Map$/u;
-
 // `Record<string, …>` is an open set of keys, which no set can name, so the map over it keeps its literal keys. A
 // `Partial`, `Readonly` or `Required` around it leaves the set open, so it is read through
 const OPEN_SET_WRAPPERS = new Set(["Partial", "Readonly", "Required"]);
@@ -23,7 +22,6 @@ export const noLiteralMapKey: Rule = defineRule({
     return {
       VariableDeclarator(node) {
         if (node.id.type !== "Identifier" || !MAP_NAME_REGEX.test(node.id.name) || !node.init) return;
-
         // Walk down through `as const`, `as` and `satisfies` to the object literal, noting whether an `as` or a
         // `satisfies` makes the set of keys open. oxlint's AST has no parenthesis node, so there is none to walk
         let isOpenSet = checkIsOpenSet(node.id.typeAnnotation?.typeAnnotation);
@@ -33,7 +31,6 @@ export const noLiteralMapKey: Rule = defineRule({
           expression = expression.expression;
         }
         if (expression.type !== "ObjectExpression" || isOpenSet) return;
-
         // A numeric key is a dataset's id, which no set can name, so a map keyed by ids keeps them
         for (const property of expression.properties)
           if (property.type === "Property" && !property.computed && !checkIsNumericKey(property.key))

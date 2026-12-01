@@ -19,7 +19,6 @@ const MIND_IN_BLOOM_REACTIONS = [
   { reactionType: ReactionType.Crystallize },
   { reactionType: ReactionType.LunarCrystallize },
 ];
-
 // Mind in Bloom at its rank: a reaction of those names that anyone in the party triggers, even off the field, restores
 // Energy the rank gives its wielder, and raises its Elemental Mastery by the rank's amount for the rank's seconds.
 // At most once every cooldown the rank gives in seconds

@@ -25,7 +25,6 @@ const AUROUS_BLAZE_STATUS_ID = "yoimiya-aurous-blaze";
 const AUROUS_BLAZE_COOLDOWN_STATUS_ID = "yoimiya-aurous-blaze-cooldown";
 
 export const YOIMIYA_CHARACTER_ID = 10_000_049;
-
 // Measured: gcsim v2.47.2 (MIT) yoimiya/asc.go, Ascension 1: each Blazing Arrow that strikes an enemy while Niwabi
 // Fire-Dance stands and Yoimiya is on the field raises a count to 10, giving 2% Pyro DMG Bonus per count for 3 seconds,
 // The count starting again once that lapses. Gcsim's Ascension 4 ATK share is defined there but never called, so it is
@@ -45,7 +44,6 @@ const CONSTELLATION_4 = 4;
 // Each Aurous Blaze explosion cuts Niwabi Fire-Dance's cooldown by 72 frames, as gcsim (MIT) yoimiya/burst.go does
 // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/yoimiya/burst.go
 const CONSTELLATION_4_SKILL_COOLDOWN_CUT_SECONDS = 1.2;
-
 // Yoimiya's behaviour: Niwabi Fire-Dance's stance of Blazing Arrows for the table's seconds, ending as she leaves the
 // Field, and Ryuukin Saxifrage marking the first enemy its hit strikes with Aurous Blaze, whose explosion another
 // Member's hits set off, and Constellation 1 extends it and raises her ATK on a defeat. Constellation 2 raises her

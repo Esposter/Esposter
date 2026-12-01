@@ -42,7 +42,6 @@ const GROUND_ERROR_BANDS = [GROUND_BAR_RADIUS, 150, 300, 700];
 // The side of the residual's fade cells, in metres: the residual is drawn by how far the ground above it misses in each
 // Against the piece's gate, and faded in over one past the bar's radius
 const GROUND_FADE_CELL_SIZE = 64;
-
 // A piece of a region's ground as our Gaussian hills over its terrain tiles' heightfields, in the world's axes round
 // The oak's foot, which every region shares: Three's, x as the game's and z its mirror, every height over the foot's.
 // Fitted over the samples of its square inside `checkIsInside`, so no piece runs

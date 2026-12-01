@@ -8,7 +8,6 @@ import { takeOne } from "@esposter/shared";
 
 const ARCHERS_MESSAGE_COOLDOWN_ID = "archersMessage";
 const ARCHERS_MESSAGE_COOLDOWN_SECONDS = 10;
-
 // Archer's Message at its rank: a Charged Attack hit on a weak point queues an extra hit on the enemy it struck
 // At the rank's multiplier of ATK, which always lands as a critical hit, and a proc holds off the next for ten seconds
 export const createArchersMessagePassiveModule = (params: number[]): PassiveModule => {

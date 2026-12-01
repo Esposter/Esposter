@@ -14,7 +14,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 
 const WORD_BYTES = 8;
 const REPLACEMENT_CHARACTER = "�";
-
 // Decodes one text map chunk, the payload past its length prefix, into its strings by hash. A chunk is an entry count,
 // Then each entry's key and length and a body padded to eight bytes, and it is refused unless it is consumed exactly.
 // Ported from owomocha's genshin-7.0-local-re-devkit (MIT, `src/genshin_re/textmap.py`), whose constants are for 7.0.0

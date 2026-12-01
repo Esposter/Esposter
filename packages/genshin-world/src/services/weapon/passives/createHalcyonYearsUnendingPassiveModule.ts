@@ -13,7 +13,6 @@ const ODE_TO_FLOWERS_ID = "odeToFlowers";
 const HALCYON_YEARS_TEAM_SOURCE = "halcyonYearsUnendingTeam";
 const MAXIMUM_STACKS = 2;
 const DEFENSE_PER_THOUSAND = 1000;
-
 // Halcyon Years Unending at its rank: a Normal or Plunging Attack hit the wielder lands gives Ode to Flowers, the
 // Rank's DEF and all Elemental DMG Bonus for the rank's seconds, up to two stacks, at most once every the rank's
 // Stack cooldown. Two stacks raise every deployed member's All Elemental DMG Bonus by the rank's amount per 1,000 DEF

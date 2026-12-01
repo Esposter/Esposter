@@ -49,7 +49,6 @@ export const usePaginationCache = <
       onSuccess: async (cachedItems) => {
         const { initializeCursorPaginationData, isLoaded } = getSlice(newPartitionKey);
         if (cachedItems.length === 0 || toValue(isLoaded)) return;
-
         // A cached list is a first page with no cursor: the next read starts over from the newest rows
         initializeCursorPaginationData({ items: cachedItems, nextCursor: "" });
         await onHydrate?.(cachedItems, newPartitionKey);

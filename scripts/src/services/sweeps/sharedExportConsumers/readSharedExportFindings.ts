@@ -15,7 +15,6 @@ import { resolve } from "node:path";
 
 const SHARED_PACKAGE_PATH = "packages/shared";
 const SHARED_SOURCE_PREFIX = `${SHARED_PACKAGE_PATH}/src/`;
-
 // Every export of `packages/shared` that the ≥2-consumers rule does not earn a place there: named by one package
 // Outside it and by nothing else in it, so it belongs beside that consumer; or named by nothing anywhere, so it is
 // Dead. An export the package's other files name stays whatever the count — it is a piece of an export that does clear

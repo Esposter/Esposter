@@ -50,7 +50,6 @@ import { z } from "zod";
 
 // The one row the call keeps about itself
 const CALL_STATE_ID = 1;
-
 // A connection's row as a member is shown it: its columns and version, without the session it joined or knocked under
 const rowColumns = (table: typeof knockers | typeof participants) => ({
   deletedAt: table.deletedAt,
@@ -65,10 +64,8 @@ const rowColumns = (table: typeof knockers | typeof participants) => ({
 });
 const participantColumns = rowColumns(participants);
 const knockerColumns = rowColumns(knockers);
-
 // A joined connection as the server knows it, its session included
 type Connection = Pick<typeof participants.$inferSelect, "id" | "sessionId" | "userId">;
-
 // One Call object per call session. It holds who is in the call and who is knocking.
 // It also holds who has been let in and each joined connection's RealtimeKit participant, all in its own SQLite.
 // A connection is named to the members by its participant or knocker id, a fresh one per join or knock, and is held
@@ -87,7 +84,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
   // The work in flight for each key, a session's join or a connection's preset update, so the next for that key starts
   // After it
   readonly #serialized = new Map<string, Promise<unknown>>();
-
   // Answers the knocker's row as a tombstone, at the version the removal raised it to. A knocker already let in or
   // Dismissed answers its tombstone and is not admitted again, and a knocker the call never held answers nothing
   admitKnocker({ callSessionId, knockerId }: { callSessionId: string; knockerId: string }): CallParticipantRow | null {
@@ -96,7 +92,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       this.broadcast({ data: { callSessionId }, type: "knockerAdmitted" }, { tag: getSessionSocketTag(sessionId) });
     });
   }
-
   // A revoked session's sockets close first, so the leave that follows finds none left to close.
   // The connection then leaves as a leave does, and its RealtimeKit participant is dropped so its media stops. The
   // Leave is handed back, so the departure that ends a room call writes its summary as every other departure does
@@ -109,7 +104,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     await this.removeConnection({ participantId: participant.id });
     return leave;
   }
-
   // Answers the knocker's row as a tombstone, as an admission does. Only the removal that takes the live row tells the
   // Knocker
   dismissKnocker({
@@ -123,7 +117,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       this.#broadcastKnockerDismissed(callSessionId, sessionId);
     });
   }
-
   // Takes every connection of a user out of the call, for a removal, a ban or a timeout. The leave lands first.
   // Each connection is then dropped at RealtimeKit, best-effort.
   // A failed kick is logged rather than failing the eviction
@@ -133,7 +126,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     await Promise.all(evicted.map(({ id }) => this.removeConnection({ participantId: id })));
     return leaves;
   }
-
   // A socket is accepted only for a connection that is in the call or knocking on it, so the call's events reach no one
   // Else
   override async fetch(request: Request): Promise<Response> {
@@ -196,7 +188,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     const participant = this.#readParticipantBySession(sessionId);
     return participant ? this.#removeParticipant(callSessionId, participant) : null;
   }
-
   // A connection a revoke is replacing is kicked by that revoke, and the kick is not its user leaving.
   // The replacement is added under the same participant, so the participant stays in the call. The kick's webhook can
   // Land after the replacement is added, so a leave from before the current connection was added is the kicked one's
@@ -228,7 +219,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       participantId: participant?.id ?? "",
     };
   }
-
   // Every row the call holds, tombstones included, so a read that answered before a leave loses to the leave's row
   readParticipantMap(): Map<string, CallParticipantRow> {
     return new Map(
@@ -239,13 +229,11 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
         .map((participant) => [participant.id, participant]),
     );
   }
-
   // The user a participant is a connection of, read for the webhook that checks its admission. Empty when the call
   // Holds no such participant, which is a connection the call no longer admits
   readParticipantUserId({ participantId }: { participantId: string }): string {
     return this.#readParticipant(participantId)?.userId ?? "";
   }
-
   // Drops one connection at RealtimeKit, for a connection the call does not admit
   async removeConnection({ participantId }: { participantId: string }): Promise<void> {
     const { meetingId } = this.#readCallState();
@@ -296,7 +284,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       type: "muteChanged",
     }));
   }
-
   // Takes publishing away from, or gives it back to, every connection a user holds in the call.
   // It is computed from what each connection may publish now rather than written from a fixed set.
   // Because of that, one moderation's grant never undoes another's revoke.
@@ -372,7 +359,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       participantMap: this.readParticipantMap(),
     };
   }
-
   // Adds a connection as a participant and announces it. Returns whether it started the call. A session that left is
   // Revived under the id this join minted: its row is the one the session's unique column names, so the upsert keys on
   // That column and its conflict branch clears the tombstone at the version the row continues from
@@ -396,7 +382,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     );
     return isFirstJoiner;
   }
-
   // Takes a live knocker out and hands its session to `announce`, which says what the removal sends. A knocker the call
   // No longer holds answers its row as it stands, and announces nothing
   #answerKnockerRemoval(knockerId: string, announce: (sessionId: string) => void): CallParticipantRow | null {
@@ -408,7 +393,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     announce(sessionId);
     return knocker;
   }
-
   // A dismissed knocker hears of it on its own session's socket, the one it knocked with
   #broadcastKnockerDismissed(callSessionId: string, sessionId: string): void {
     this.broadcast({ data: { callSessionId }, type: "knockerDismissed" }, { tag: getSessionSocketTag(sessionId) });
@@ -445,7 +429,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     this.#writeCallState({ meetingId });
     return meetingId;
   }
-
   // The last participant leaving ends the call. Its knockers are dismissed and its admissions cleared.
   // Its duration is returned in seconds for the summary written into the room. A call with no start time reports zero
   #endCall(callSessionId: string): number {
@@ -471,7 +454,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
   ): Promise<CallJoin | null> {
     // Consumed before the first await, so a second join by the same connection finds nothing to consume
     if (isAdmissionRequired && !this.#consumeAdmission(sessionId)) return null;
-
     // A connection that is already in the call keeps its participant id, and a join after a leave is named afresh
     const participant: CallParticipant = { ...profile, id: this.#readParticipantBySession(sessionId)?.id ?? v7() };
     const credentials = getRealtimeKitCredentials();
@@ -493,7 +475,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       realtimeKit: { id: realtimeKitParticipant.id, publishSources: [...JOIN_PUBLISH_SOURCES] },
     });
   }
-
   // A tombstone past its retention is removed at the object's next write. A call object has no alarm, so its own writes
   // Are where the purge runs, and a client that still holds the row forgets it at the same age
   #purgeTombstones(): void {
@@ -524,13 +505,11 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       .where(and(eq(participants.userId, userId), getLiveRowWhere(participants)))
       .all();
   }
-
   // A knocker's row as it stands, a tombstone included, for the answer to a let-in or a dismissal of a knock already
   // Left
   #readKnocker(knockerId: string) {
     return this.db.select(knockerColumns).from(knockers).where(eq(knockers.id, knockerId)).get();
   }
-
   // A tombstone is no knock, so a read of the session's knock takes live rows only
   #readKnockerBySession(sessionId: string) {
     return this.db
@@ -539,7 +518,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       .where(and(eq(knockers.sessionId, sessionId), getLiveRowWhere(knockers)))
       .get();
   }
-
   // The meeting is made by the first join.
   // It is kept on the call's own row and on its session row, which the webhook finds the call by.
   // A join that arrives while it is being made shares that creation rather than making a second meeting
@@ -556,7 +534,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     );
     return this.#meetingCreation;
   }
-
   // A tombstone is no connection, so a read of the live participant takes live rows only
   #readParticipant(participantId: string) {
     return this.db
@@ -581,7 +558,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       .where(eq(realtimeKitParticipants.participantId, participantId))
       .get();
   }
-
   // A live knocker's row becomes a tombstone at its next version. Only this removal of the live row returns it, so a
   // Second let-in or dismissal of the same knocker finds nothing to remove
   #removeKnocker(knockerId: string) {
@@ -595,7 +571,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       0,
     );
   }
-
   // A leave tombstones the connection's row at its next version, so the row a read or a late frame carries loses to it
   #removeParticipant(callSessionId: string, participant: Connection): CallLeave {
     this.#purgeTombstones();
@@ -629,7 +604,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       userId: participant.userId,
     };
   }
-
   // One piece of work per key at a time, each starting once the one before it for that key has settled. Its own result
   // Or failure is what the caller gets back
   #serialize<T>(key: string, work: () => Promise<T>): Promise<T> {
@@ -722,7 +696,6 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       );
     }
   }
-
   // Writes one of a participant's flags, and broadcasts the row it left for the event only when a live participant was
   // Updated
   #updateFlag(

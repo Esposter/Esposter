@@ -49,7 +49,6 @@ const tabsScript = () => {
     }
   }
 };
-
 // A set of tabs, each with its panel, which a reader moves between with the keyboard
 export const tabsNodeType = {
   css: `.tabs [role="tablist"] { display: flex; gap: 0.25rem; border-bottom: 1px solid #ccc; }

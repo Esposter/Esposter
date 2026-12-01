@@ -32,7 +32,6 @@ const getEnclosingFunction = (node: ESTree.Node): ESTree.Node | null => {
 
 const getRootIdentifier = (node: ESTree.Node): ESTree.Node | undefined =>
   node.type === "MemberExpression" ? getRootIdentifier(node.object) : node.type === "Identifier" ? node : undefined;
-
 // The declarator an identifier reads, when a variable's `await` bound it: a resource awaited into a name
 const getAwaitedDeclarator = (
   identifier: ESTree.Node,
@@ -47,7 +46,6 @@ const getAwaitedDeclarator = (
   );
   return definition?.node.type === "VariableDeclarator" ? definition.node : undefined;
 };
-
 // A binding gathered by `Promise.all` is open the moment its sibling rejects, so a rejection of any one of them leaves
 // It open too: the finalizer is never reached
 const checkIsGathered = (declarator: ESTree.VariableDeclarator): boolean => {
@@ -62,7 +60,6 @@ const checkIsGathered = (declarator: ESTree.VariableDeclarator): boolean => {
     argument.callee.property.name === "all"
   );
 };
-
 // The awaited bindings a finalizer releases: the function it is handed whole, each function it calls, and each object
 // It calls a release method on
 const getReleasedDeclarators = (finalizer: ESTree.Node, sourceCode: SourceCode): ESTree.VariableDeclarator[] => {
@@ -78,7 +75,6 @@ const getReleasedDeclarators = (finalizer: ESTree.Node, sourceCode: SourceCode):
     return declarator ? [declarator] : [];
   });
 };
-
 // Reports a finalizer that releases a binding an `await` made, when another `await` runs between the binding and the
 // Finalizer: a rejection there never reaches the finalizer, so the binding is left open. See the error-handling skill.
 export const noUnfinalizedResource: Rule = defineRule({

@@ -1,5 +1,4 @@
 const NUMBER_REGEX = /^[+-]?\d+(?:\.\d+)?$/u;
-
 // The value of an attribute that carries no type of its own, such as a text object's styling: a number where the text
 // Reads as one, a boolean where it reads as one, and a string otherwise
 export const parseUntypedValue = (value: string): boolean | number | string => {

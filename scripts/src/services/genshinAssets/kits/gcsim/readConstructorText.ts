@@ -2,7 +2,6 @@ import { countParentheses } from "#src/services/genshinAssets/kits/gcsim/countPa
 
 // The most lines an area's constructor may run across, its arguments on the lines under its opening line
 const MAX_CONSTRUCTOR_LINES = 12;
-
 // The constructor on a line with the lines its arguments run on, up to the parenthesis that closes it
 export const readConstructorText = (lines: readonly string[], lineIndex: number): string => {
   let text = lines[lineIndex] ?? "";

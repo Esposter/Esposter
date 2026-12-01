@@ -20,7 +20,6 @@ export interface WhiteboardContextMenuCommands {
   sendBackward?: (() => void) | undefined;
   sendToBack?: (() => void) | undefined;
 }
-
 // The items over a selection: the clipboard commands, the stacking of the selection, the text of an element that has
 // Some, and delete last in the danger colour. A stacking step is listed only when the selection can move that way, as
 // The properties panel disables the others
@@ -53,7 +52,6 @@ export const getWhiteboardContextMenuItems = (commands: WhiteboardContextMenuCom
     { isDanger: true, isGroupStart: true, meaning: UiIconMeaning.Delete, onClick: deleteSelection, title: "Delete" },
   ];
 };
-
 // The items over empty canvas, which are the board's: paste, select all, and the two views of the canvas
 export const getWhiteboardCanvasContextMenuItems = ({
   fitToContent,
