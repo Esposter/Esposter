@@ -131,5 +131,11 @@ export const HEXEREI_CHARACTER_IDS: ReadonlySet<number> = new Set([
   10_000_020, 10_000_022, 10_000_029, 10_000_031, 10_000_038, 10_000_041, 10_000_043, 10_000_123, 10_000_128,
   10_000_129, 10_000_131, 10_000_132,
 ]);
-// The first constellation's count: a character's Constellation 1 is live from this many constellations on
+// The ascensions a passive talent unlocks at and the constellations a character's own effects are live from, each
+// Named by the count it stands for, so a kit reads its gate rather than a bare number
+export const ASCENSION_1 = 1;
+export const ASCENSION_4 = 4;
 export const CONSTELLATION_1 = 1;
+export const CONSTELLATION_2 = 2;
+export const CONSTELLATION_4 = 4;
+export const CONSTELLATION_6 = 6;
