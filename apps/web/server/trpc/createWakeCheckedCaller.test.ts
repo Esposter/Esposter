@@ -64,7 +64,19 @@ const callProcedure = async (
 const readOnlyDatabase = <T extends object>(database: T): T =>
   new Proxy(database, {
     get: (target, property) => {
-      const writeMethods: PropertyKey[] = ["delete", "insert", "transaction", "update"];
+      // Every method of the database that writes, raw statements included: a read that reaches one is refused
+      // Before it runs, as the others are
+      const writeMethods: PropertyKey[] = [
+        "all",
+        "batch",
+        "delete",
+        "get",
+        "insert",
+        "run",
+        "transaction",
+        "update",
+        "values",
+      ];
       if (writeMethods.includes(property))
         return () => {
           wakeCheck.refusedWrites++;

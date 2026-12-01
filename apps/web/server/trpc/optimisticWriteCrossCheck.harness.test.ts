@@ -1,3 +1,4 @@
+import type { Context } from "#server/trpc/context";
 import type { Entry } from "#src/models/shared/overlay/Entry";
 
 import { createMockContext } from "#server/trpc/createMockContext.test";
@@ -10,6 +11,14 @@ import { blockTable, friendRequestTable, friendTable, pairTables } from "#src/se
 import { getBlockEntry } from "#src/services/message/user/pair/getBlockEntry";
 import { getFriendRowKey } from "#src/services/message/user/pair/getFriendRowKey";
 import { describe, expect, test } from "vitest";
+
+// The block write the cross-check replays for a user, with the path and tables it names; each test passes its own
+// Context and entry
+const getBlockWriteOptions = (userId: string) => ({
+  call: (callContext: Context) => createCallerFactory(blockRouter)(callContext).createBlock(userId),
+  path: "createBlock",
+  tables: pairTables,
+});
 
 describe(getUncoveredWrites, () => {
   // The block writes the friendship, the request and the block row of the pair. This fixture entry shows the first two
@@ -25,11 +34,9 @@ describe(getUncoveredWrites, () => {
       view.get(friendRequestTable, friendKey);
     };
     const { uncovered } = await getUncoveredWrites({
-      call: (callContext) => createCallerFactory(blockRouter)(callContext).createBlock(user.id),
+      ...getBlockWriteOptions(user.id),
       context,
       entry: omitsBlockEntry,
-      path: "createBlock",
-      tables: pairTables,
     });
 
     expect(uncovered.map(({ key, table }) => ({ key, table }))).toStrictEqual([
@@ -44,11 +51,9 @@ describe(getUncoveredWrites, () => {
     const context = await createMockContext();
     const { user } = await createFriendship(context);
     const { named, uncovered } = await getUncoveredWrites({
-      call: (callContext) => createCallerFactory(blockRouter)(callContext).createBlock(user.id),
+      ...getBlockWriteOptions(user.id),
       context,
       entry: getBlockEntry(getMockSession().user.id, user.id, new Date(0)),
-      path: "createBlock",
-      tables: pairTables,
     });
 
     expect(named).toHaveLength(2);
