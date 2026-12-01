@@ -11,7 +11,7 @@ const AREA_ID = 1;
 const position = { x: 1, y: 0, z: 2 };
 const area: HomeArea = {
   areaId: AREA_ID,
-  exterior: true,
+  isExterior: true,
   loadLimit: 90,
   orangeLoad: 60,
   redLoad: 80,

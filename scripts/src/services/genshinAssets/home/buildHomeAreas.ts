@@ -11,7 +11,7 @@ export const buildHomeAreas = (): Record<string, unknown> => ({
   [`${GameDataset.Home}/areas`]: readExcelTable<ExcelHomeWorldAreaComfortRow>(AREA_COMFORT_TABLE_NAME)
     .map(({ areaID, areaType, highLoadLimit, lowLoadLimit, MMLKIBLLOGP, sceneID }) => ({
       areaId: areaID,
-      exterior: areaType === "ExteriorArea",
+      isExterior: areaType === "ExteriorArea",
       loadLimit: MMLKIBLLOGP,
       orangeLoad: highLoadLimit,
       redLoad: lowLoadLimit,

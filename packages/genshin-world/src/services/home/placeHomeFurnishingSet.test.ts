@@ -13,7 +13,7 @@ describe(placeHomeFurnishingSet, () => {
   const SECOND_FURNISHING_ID = 4;
   const HEAVY_FURNISHING_ID = 5;
   const areas: HomeArea[] = [
-    { areaId: AREA_ID, exterior: false, loadLimit: LOAD_LIMIT, orangeLoad: 60, redLoad: 90, sceneId: SCENE_ID },
+    { areaId: AREA_ID, isExterior: false, loadLimit: LOAD_LIMIT, orangeLoad: 60, redLoad: 90, sceneId: SCENE_ID },
   ];
   const furnishings: HomeFurnishing[] = [
     { discountLoad: 40, itemId: FIRST_FURNISHING_ID, load: 40 },

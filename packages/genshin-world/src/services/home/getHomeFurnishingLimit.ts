@@ -13,7 +13,7 @@ export const getHomeFurnishingLimit = (
   area: HomeArea,
   itemIdFurnishingMap: Map<number, HomeFurnishing>,
 ): HomeFurnishingLimit | undefined => {
-  const furnishingLimit = area.exterior ? HOME_EXTERIOR_FURNISHING_LIMIT : HOME_INTERIOR_FURNISHING_LIMIT;
+  const furnishingLimit = area.isExterior ? HOME_EXTERIOR_FURNISHING_LIMIT : HOME_INTERIOR_FURNISHING_LIMIT;
   if (areaPlacements.length > furnishingLimit) return HomeFurnishingLimit.Count;
   if (computeHomeAreaLoad(areaPlacements, itemIdFurnishingMap) > area.loadLimit) return HomeFurnishingLimit.Load;
   return undefined;

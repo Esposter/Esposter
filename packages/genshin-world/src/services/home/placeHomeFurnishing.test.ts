@@ -18,9 +18,16 @@ describe(placeHomeFurnishing, () => {
   const REDUCED_FURNISHING_ID = 6;
   const EMPTY_FURNISHING_ID = 7;
   const areas: HomeArea[] = [
-    { areaId: AREA_ID, exterior: false, loadLimit: LOAD_LIMIT, orangeLoad: 60, redLoad: 90, sceneId: SCENE_ID },
-    { areaId: OTHER_AREA_ID, exterior: false, loadLimit: LOAD_LIMIT, orangeLoad: 60, redLoad: 90, sceneId: SCENE_ID },
-    { areaId: EXTERIOR_AREA_ID, exterior: true, loadLimit: LOAD_LIMIT, orangeLoad: 60, redLoad: 90, sceneId: SCENE_ID },
+    { areaId: AREA_ID, isExterior: false, loadLimit: LOAD_LIMIT, orangeLoad: 60, redLoad: 90, sceneId: SCENE_ID },
+    { areaId: OTHER_AREA_ID, isExterior: false, loadLimit: LOAD_LIMIT, orangeLoad: 60, redLoad: 90, sceneId: SCENE_ID },
+    {
+      areaId: EXTERIOR_AREA_ID,
+      isExterior: true,
+      loadLimit: LOAD_LIMIT,
+      orangeLoad: 60,
+      redLoad: 90,
+      sceneId: SCENE_ID,
+    },
   ];
   const furnishings: HomeFurnishing[] = [
     { discountLoad: 40, itemId: LIGHT_FURNISHING_ID, load: 40 },

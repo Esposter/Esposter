@@ -14,13 +14,13 @@ describe(getHomeFurnishingLimit, () => {
   const TABLE_ITEM_ID = 1002;
   const area: HomeArea = {
     areaId: AREA_ID,
-    exterior: true,
+    isExterior: true,
     loadLimit: 90,
     orangeLoad: 60,
     redLoad: 80,
     sceneId: SCENE_ID,
   };
-  const interiorArea: HomeArea = { ...area, exterior: false };
+  const interiorArea: HomeArea = { ...area, isExterior: false };
   const itemIdFurnishingMap = new Map<number, HomeFurnishing>([
     [CHAIR_ITEM_ID, { discountLoad: 10, itemId: CHAIR_ITEM_ID, load: 30 }],
     [TABLE_ITEM_ID, { discountLoad: 20, itemId: TABLE_ITEM_ID, load: 50 }],

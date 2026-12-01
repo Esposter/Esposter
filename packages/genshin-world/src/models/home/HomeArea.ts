@@ -3,7 +3,7 @@
 // Placed in it
 export interface HomeArea {
   areaId: number;
-  exterior: boolean;
+  isExterior: boolean;
   loadLimit: number;
   orangeLoad: number;
   redLoad: number;

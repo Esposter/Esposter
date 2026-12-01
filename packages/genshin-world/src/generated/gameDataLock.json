@@ -1221,10 +1221,10 @@
       "sha256": "aa6f10e68b31aaf72c4f6b94fd72caa064e272cc02cd9463ca77f3040e5ceee6"
     },
     "home/areas": {
-      "bytes": 7802,
+      "bytes": 7964,
       "extension": ".json",
       "scope": "home/areas",
-      "sha256": "03c00981091c0cd145ba88f463ec7ba94838ecdc01fa5b6f5641a86ffb8a2eab"
+      "sha256": "f7d8da3d464799a51759d1161d97bcfe9c65a1c9bdc9e32d260ab06504fa536e"
     },
     "home/blueprints": {
       "bytes": 180405,
@@ -1233,10 +1233,10 @@
       "sha256": "8580042f812afd3ac0d2b906643b74e01c10c1ec75e953d226f1215a2ca10a43"
     },
     "home/events": {
-      "bytes": 18660,
+      "bytes": 18627,
       "extension": ".json",
       "scope": "home/events",
-      "sha256": "304155cd8a3fe4f8f8c0d39226fd872de6f502a78e043250efce143a1f6f9f0a"
+      "sha256": "42e5f1c834ca5419c7119f2dc6adc3a5f4439f0d501449413bf1df40b730a13a"
     },
     "home/furnishings": {
       "bytes": 117417,
