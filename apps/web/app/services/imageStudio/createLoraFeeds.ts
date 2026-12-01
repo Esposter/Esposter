@@ -4,8 +4,8 @@ import { getLoraFeedNames } from "#src/services/imageStudio/getLoraFeedNames";
 import { LORA_SLOT_RANK } from "image-diffusion";
 import { Tensor } from "onnxruntime-web/webgpu";
 
-// Every slot's fill as the denoiser's feeds, each matrix at the slot's dimensions and the rank every slot is exported
-// At
+// Every slot's fill as the denoiser's feeds, each matrix at the slot's dimensions and at the rank every slot
+// Is exported.
 export const createLoraFeeds = (fills: readonly LoraSlotFill[], slots: readonly LoraSlot[]): Record<string, Tensor> => {
   const feeds: Record<string, Tensor> = {};
   for (const fill of fills) {

@@ -2,9 +2,9 @@ import type { ImageStudioGenerateRequest } from "#src/models/imageStudio/ImageSt
 
 import { ImageStudioResponseType } from "#src/models/imageStudio/ImageStudioResponseType";
 import { createLoraFeeds } from "#src/services/imageStudio/createLoraFeeds";
-import { getLoadedModel } from "#src/services/imageStudio/getLoadedModel";
 import { imageStudioLoraSlots } from "#src/services/imageStudio/imageStudioLoraSlots";
 import { imageStudioWorkerState } from "#src/services/imageStudio/imageStudioWorkerState";
+import { readLoadedModel } from "#src/services/imageStudio/readLoadedModel";
 import { releaseLoadedModel } from "#src/services/imageStudio/releaseLoadedModel";
 import { respond } from "#src/services/imageStudio/respond";
 import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
@@ -22,7 +22,7 @@ export const generate = async ({
   const controller = new AbortController();
   imageStudioWorkerState.generations.set(id, controller);
   await getResultAsync(async () => {
-    const model = await getLoadedModel();
+    const model = await readLoadedModel();
     return getResultAsync(() =>
       generateImage({
         denoiserFeeds: createLoraFeeds(fillLoraSlots(loras), imageStudioLoraSlots),

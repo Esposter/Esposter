@@ -19,11 +19,7 @@ export const loadModel = async (files: ImageStudioSessionFiles): Promise<ImageSt
     const textEncoder = await createSession(files.textEncoder);
     openedSessions.push(textEncoder);
     const tokenize = createPromptTokenizer(await (await readHeldBlob(files.tokenizer.url)).text());
-    return {
-      release: () => releaseSessions([decoder, denoiser, textEncoder]),
-      sessions: { decoder, denoiser, textEncoder },
-      tokenize,
-    };
+    return { release: () => releaseSessions(openedSessions), sessions: { decoder, denoiser, textEncoder }, tokenize };
   }).match(
     (model) => model,
     async (error) => {
