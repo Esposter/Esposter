@@ -1,26 +1,15 @@
 import type { RecordedStatement } from "#src/models/realtime/RecordedStatement";
 import type { ColumnTopic } from "@esposter/db-schema";
-import type { SQLWrapper, Table } from "drizzle-orm";
 
 import { getRowTopics } from "#src/services/realtime/getRowTopics";
 import { getStatementConfig } from "#src/services/realtime/getStatementConfig";
+import { getWriteColumns } from "#src/services/realtime/getWriteColumns";
 import { getWriteTable } from "#src/services/realtime/getWriteTable";
 import { walkCascade } from "#src/services/realtime/walkCascade";
 import { getColumnTopic, getTableTopic } from "@esposter/db-schema";
-import { checkIsRecord } from "@esposter/shared";
-import { getTableColumns, getTableName, is } from "drizzle-orm";
-import { SQLiteDeleteBase, SQLiteUpdateBase } from "drizzle-orm/sqlite-core";
+import { getTableName, is } from "drizzle-orm";
+import { SQLiteDeleteBase } from "drizzle-orm/sqlite-core";
 
-// The columns a write changes. An update changes the columns it sets and its `$onUpdate` columns, and an insert or a
-// Delete changes which rows the table holds, a row-set change, so it names no columns (`undefined`)
-const getWriteColumns = (table: Table, statement: SQLWrapper): string[] | undefined => {
-  if (!is(statement, SQLiteUpdateBase)) return undefined;
-  const columns = getTableColumns(table);
-  const set = getStatementConfig(statement)?.set;
-  const setKeys = checkIsRecord(set) ? Object.keys(set) : [];
-  const updatedKeys = Object.keys(columns).filter((key) => columns[key]?.onUpdateFn !== undefined);
-  return [...new Set([...setKeys, ...updatedKeys].map((key) => columns[key]?.name ?? key))];
-};
 // The topics one statement publishes, each with the columns the write changed. A write that asks for RETURNING names
 // The scope values of the rows it returned, so one that returned none changed nothing. A write that asks for none names
 // The rows it read before it ran, if it made any: an update's old values, and a delete's cascaded and changed rows.

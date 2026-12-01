@@ -1,36 +1,16 @@
-import type { ReadSet } from "#src/models/realtime/ReadSet";
 import type { RecordedStatement } from "#src/models/realtime/RecordedStatement";
 import type { ScopeValue } from "#src/models/realtime/ScopeValue";
 import type { ColumnTopic } from "@esposter/db-schema";
 
-import { FilterSite } from "#src/models/realtime/FilterSite";
-import { JoinKind } from "#src/models/realtime/JoinKind";
 import { computeStatementReadSet } from "#src/services/realtime/computeStatementReadSet";
 import { getJoinScopeValues } from "#src/services/realtime/getJoinScopeValues";
+import { getNamableOccurrences } from "#src/services/realtime/getNamableOccurrences";
 import { getOccurrenceKey } from "#src/services/realtime/getOccurrenceKey";
 import { getReferencedColumns } from "#src/services/realtime/getReferencedColumns";
 import { getScopeColumnTopics } from "#src/services/realtime/getScopeColumnTopics";
 import { getColumnTopic, getTableTopic } from "@esposter/db-schema";
 import { SQLiteDialect } from "drizzle-orm/sqlite-core";
 
-// The table occurrences a left join may name by the rows it returns. An occurrence is named by no equality of its own,
-// And is neither tested by a filter nor referenced by an inner join's condition: an inner join drops the rows no match
-// Reaches, and a filter removes rows
-const getNamableOccurrences = (readSet: ReadSet): Set<string> => {
-  const keys = readSet.occurrences.map((occurrence) => getOccurrenceKey(occurrence));
-  const scopedKeys = new Set(
-    readSet.occurrences.filter(({ isScoped }) => isScoped).map((occurrence) => getOccurrenceKey(occurrence)),
-  );
-  const blockedKeys = new Set([
-    ...readSet.filters
-      .filter(({ filterSite }) => filterSite !== FilterSite.LeftJoinOn)
-      .map((filter) => getOccurrenceKey(filter)),
-    ...readSet.joins
-      .filter(({ joinKind }) => joinKind === JoinKind.Inner)
-      .flatMap(({ left, right }) => [getOccurrenceKey(left), getOccurrenceKey(right)]),
-  ]);
-  return new Set(keys.filter((key) => !scopedKeys.has(key) && !blockedKeys.has(key)));
-};
 // The topics one statement a read awaited watches, each with the columns the statement references of its table. A scope
 // Equality names the rows it selects by its value. An unscoped table occurrence is named by the rows a left join
 // Returns, when the join keeps its rows and returns the partner key: each returned row names the value the join matches

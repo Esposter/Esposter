@@ -1,6 +1,6 @@
+import type { BeforeRead } from "#src/models/realtime/BeforeRead";
 import type { RecordedRows } from "#src/models/realtime/RecordedRows";
 import type { Recorder } from "#src/models/realtime/Recorder";
-import type { BeforeRead } from "#src/services/realtime/getBeforeReads";
 import type { widenUnreturnedWrite } from "#src/services/realtime/widenUnreturnedWrite";
 
 import { batchStatements } from "#src/services/realtime/batchStatements";

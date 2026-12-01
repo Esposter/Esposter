@@ -1,5 +1,5 @@
+import type { BeforeRead } from "#src/models/realtime/BeforeRead";
 import type { RecordedRows } from "#src/models/realtime/RecordedRows";
-import type { BeforeRead } from "#src/services/realtime/getBeforeReads";
 
 import { toRows } from "#src/services/realtime/toRows";
 
