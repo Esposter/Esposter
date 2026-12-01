@@ -17,7 +17,6 @@ import { ItemCategory } from "genshin-interface";
 import { describe } from "vitest";
 
 const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
-// The dish a cooking instruction teaches, and the instruction itself, as the bag holds them
 // The definition of the weapon the weapon and inventory suites hold, the one id with no name, rank or rarity
 export const WEAPON_DEFINITION: ItemDefinition = {
   category: ItemCategory.Weapon,
@@ -27,6 +26,7 @@ export const WEAPON_DEFINITION: ItemDefinition = {
   rarity: 0,
   stackLimit: 1,
 };
+// The dish a cooking instruction teaches, and the instruction itself, as the bag holds them
 export const DISH_ID = 108_011;
 export const INSTRUCTION_ITEM_ID = 109_101;
 export const COOKING_RECIPE: CookingRecipe = {
