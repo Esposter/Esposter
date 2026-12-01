@@ -5,3 +5,7 @@
   - Ranked, and the loss table fixed to read the whole frame (`9a41a8a2d1`). It prices Ground's stand-in as the one rebuild; the rebuild is the ground-detail change's layered detail (design.md, Decisions), so it and its test wait on the ground-detail tasks its markers name.
 - [ ] 1.3 Calibrate each hour's light and haze over the objects, re-read once they are rebuilt, holding the pass by its own gate. Verify: a test named after the scenario 'Light at each hour matches the game after the objects are rebuilt'.
   - Runs over today's objects (design.md, Decisions), and waits on the other hours' references: `windrise-references` in the [Windrise compute page](../../specs/genshin/compute/windrise/design.md) waits on the sun's direction.
+
+## 2. The terrain worker's imports
+
+- [ ] 2.1 `computeWindrisePlants` imports `takeOne` from `@esposter/shared`, which puts that package into the terrain worker's graph, though the worker loads no package but three (`packages/genshin-world/src/workers/terrainTile.worker.ts`). Choose the worker-safe read of the scatter points, either a local read the lint rules accept or a `takeOne`-free form, and drop the `@esposter/shared` import so the worker's graph names three alone. The design choice is open: restoring the `?? 0` that `76e3408aac` removed is flagged as an impossible fallback, and a cast reintroduces what it removed. Verify: the test named "imports no package but three, reaching the engine through its generators alone" in `packages/genshin-world/src/workers/terrainTile.worker.test.ts` passes.
