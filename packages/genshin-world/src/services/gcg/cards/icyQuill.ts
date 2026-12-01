@@ -3,7 +3,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { ICY_QUILL_ID, MYSTICAL_ABANDON_ID } from "#src/services/gcg/cards/constants";
-import { countGcgCardUses } from "#src/services/gcg/effects/countGcgCardUses";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const ICY_QUILL_BONUS = 1;
@@ -17,10 +17,8 @@ export const icyQuill: GcgCardModule = {
     const side = takeOne(context.duel.sides, context.sideIndex);
     const isFreeUse =
       context.skill?.kind === GcgSkillKind.NormalAttack &&
-      countGcgCardUses(side, ICY_QUILL_ID) === 0 &&
       side.characters.some(({ equipments }) => equipments.some(({ cardId }) => cardId === MYSTICAL_ABANDON_ID));
-    if (isFreeUse) side.usedCardIds.push(ICY_QUILL_ID);
-    else zoneCard.usages -= 1;
+    if (!isFreeUse || !recordGcgRoundUse(side, ICY_QUILL_ID)) zoneCard.usages -= 1;
     return { ...damage, value: damage.value + ICY_QUILL_BONUS };
   },
 };

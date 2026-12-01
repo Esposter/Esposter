@@ -4,6 +4,7 @@ import type { GcgWeaponKind } from "#src/models/gcg/GcgWeaponKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { createGcgDice } from "#src/services/gcg/effects/createGcgDice";
 import { createGcgWeaponCard } from "#src/services/gcg/effects/createGcgWeaponCard";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 // A Sacrificial weapon: the equipped character of its weapon kind deals +1 DMG.
@@ -13,8 +14,8 @@ export const createGcgSacrificialWeapon = (cardId: number, weapon: GcgWeaponKind
   ...createGcgWeaponCard(weapon),
   onSkillUsed: ({ duel, sideIndex }, skill) => {
     const side = takeOne(duel.sides, sideIndex);
-    if (skill.kind !== GcgSkillKind.ElementalSkill || side.usedCardIds.includes(cardId)) return;
-    side.usedCardIds.push(cardId);
+    if (skill.kind !== GcgSkillKind.ElementalSkill) return;
+    if (!recordGcgRoundUse(side, cardId)) return;
     createGcgDice(side, takeOne(side.characters, side.activeIndex).character.element, 1);
   },
 });

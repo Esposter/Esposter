@@ -26,8 +26,8 @@ export const beaconOfTheReedSea: GcgCardModule = {
   },
   onSkillUsed: ({ duel, sideIndex }, skill, zoneCard) => {
     const side = takeOne(duel.sides, sideIndex);
-    if (skill.kind !== GcgSkillKind.ElementalSkill || side.usedCardIds.includes(BEACON_SKILL_TRIGGER_ID)) return;
-    side.usedCardIds.push(BEACON_SKILL_TRIGGER_ID);
+    if (skill.kind !== GcgSkillKind.ElementalSkill) return;
+    if (!recordGcgRoundUse(side, BEACON_SKILL_TRIGGER_ID)) return;
     zoneCard.counter += 1;
   },
 };

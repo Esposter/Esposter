@@ -3,6 +3,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { LUCKY_DOGS_SILVER_CIRCLET_ID } from "#src/services/gcg/cards/constants";
 import { healGcgCharacter } from "#src/services/gcg/effects/healGcgCharacter";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const HEAL_VALUE = 2;
@@ -12,10 +13,10 @@ const HEAL_VALUE = 2;
 export const luckyDogsSilverCirclet: GcgCardModule = {
   onSkillUsed: ({ characterIndex, duel, sideIndex }, skill) => {
     const side = takeOne(duel.sides, sideIndex);
-    if (skill.kind !== GcgSkillKind.ElementalSkill || side.usedCardIds.includes(LUCKY_DOGS_SILVER_CIRCLET_ID)) return;
+    if (skill.kind !== GcgSkillKind.ElementalSkill) return;
     const character = characterIndex === undefined ? undefined : side.characters.at(characterIndex);
     if (!character) return;
-    side.usedCardIds.push(LUCKY_DOGS_SILVER_CIRCLET_ID);
+    if (!recordGcgRoundUse(side, LUCKY_DOGS_SILVER_CIRCLET_ID)) return;
     healGcgCharacter(character, HEAL_VALUE);
   },
 };

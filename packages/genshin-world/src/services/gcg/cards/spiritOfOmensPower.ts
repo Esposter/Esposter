@@ -1,5 +1,6 @@
 import type { GcgSkillModule } from "#src/models/gcg/GcgSkillModule";
 
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const SPIRIT_OF_OMENS_POWER_HP = 7;
@@ -11,8 +12,8 @@ export const spiritOfOmensPower: GcgSkillModule = {
     const side = takeOne(context.duel.sides, context.sideIndex);
     const character = context.characterIndex === undefined ? undefined : side.characters.at(context.characterIndex);
     const skill = context.skill;
-    if (!character || !skill || character.hp > SPIRIT_OF_OMENS_POWER_HP || side.usedCardIds.includes(skill.id)) return;
-    side.usedCardIds.push(skill.id);
+    if (!character || !skill || character.hp > SPIRIT_OF_OMENS_POWER_HP) return;
+    if (!recordGcgRoundUse(side, skill.id)) return;
     character.energy = Math.min(character.character.maxEnergy, character.energy + SPIRIT_OF_OMENS_POWER_ENERGY);
   },
 };

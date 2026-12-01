@@ -3,6 +3,7 @@ import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { RANA_ID } from "#src/services/gcg/cards/constants";
 import { createGcgDice } from "#src/services/gcg/effects/createGcgDice";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { findGcgAdjacentCharacterIndex } from "#src/services/gcg/findGcgAdjacentCharacterIndex";
 import { takeOne } from "@esposter/shared";
 
@@ -13,10 +14,9 @@ export const rana: GcgCardModule = {
   onAnySkillUsed: ({ duel, sideIndex }, skill) => {
     if (duel.actingSideIndex !== sideIndex || skill.kind !== GcgSkillKind.ElementalSkill) return;
     const side = takeOne(duel.sides, sideIndex);
-    if (side.usedCardIds.includes(RANA_ID)) return;
     const nextIndex = findGcgAdjacentCharacterIndex(side, side.activeIndex, 1);
     if (nextIndex === undefined) return;
-    side.usedCardIds.push(RANA_ID);
+    if (!recordGcgRoundUse(side, RANA_ID)) return;
     createGcgDice(side, takeOne(side.characters, nextIndex).character.element, 1);
   },
 };

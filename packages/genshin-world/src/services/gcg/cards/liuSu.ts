@@ -1,6 +1,7 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
 import { LIU_SU_ID } from "#src/services/gcg/cards/constants";
+import { recordGcgRoundUse } from "#src/services/gcg/effects/recordGcgRoundUse";
 import { takeOne } from "@esposter/shared";
 
 const LIU_SU_USES = 2;
@@ -10,11 +11,11 @@ export const liuSu: GcgCardModule = {
   initialUsages: LIU_SU_USES,
   onSwitch: ({ duel, sideIndex }, zoneCard) => {
     const side = takeOne(duel.sides, sideIndex);
-    if (zoneCard.usages <= 0 || side.usedCardIds.includes(LIU_SU_ID)) return;
+    if (zoneCard.usages <= 0) return;
     const character = takeOne(side.characters, side.activeIndex);
     if (character.energy > 0) return;
+    if (!recordGcgRoundUse(side, LIU_SU_ID)) return;
     character.energy = Math.min(character.character.maxEnergy, character.energy + 1);
-    side.usedCardIds.push(LIU_SU_ID);
     zoneCard.usages -= 1;
   },
 };
