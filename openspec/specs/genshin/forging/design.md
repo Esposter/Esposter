@@ -64,7 +64,9 @@ flowchart TD
 | `packages/genshin-world/src/models/forging/ForgeProgress.ts`                      | The learned recipes, the queues' orders and the day's forge points                              |
 | `packages/genshin-world/src/models/forging/ForgeResult.ts`                        | One result a unit yields, its count and its weight                                              |
 | `packages/genshin-world/src/models/forging/ForgeTalent.ts`                        | A forging talent: its kind, its forge type and its ratio                                        |
-| `packages/genshin-world/src/services/forging/constants.ts`                        | The daily cap, the queue ranks, the talents by character                                        |
+| `packages/genshin-world/src/services/forging/constants.ts`                        | The enhancement forge type, the refund's ores, the Adventure EXP item and the blacksmith        |
+| `packages/genshin-world/src/services/forging/AvatarIdForgeTalentMap.ts`           | The forging talent each character's passive gives, by the character's id, its type and ratio    |
+| `packages/genshin-world/src/services/forging/readForgeDailyPointCap.ts`           | The game day's forge point cap, a constant the forging publish writes                           |
 | `packages/genshin-world/src/services/forging/computeForgeTalents.ts`              | The talents the party's characters give                                                         |
 | `packages/genshin-world/src/services/forging/startForge.ts`                       | An order started in a free queue, its materials, Mora and talents                               |
 | `packages/genshin-world/src/services/forging/refundForgeOres.ts`                  | The ores a weapon's refund talent gives back into the bag                                       |

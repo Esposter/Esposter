@@ -29,7 +29,7 @@ The rule is read only while the world is shown (`packages/genshin-world/src/comp
 
 ## One way in for each screen kind
 
-Every screen kind has one way the player opens it, and each way is declared once, where the game's list of it already is, rather than restated beside it. The way is one of the `ScreenKindOpener` values (`packages/genshin-world/src/models/screen/ScreenKindOpener.ts`):
+Every screen kind has one way the player opens it, declared where the game's list of it already is rather than restated beside it. The way is one of the `ScreenKindOpener` values (`packages/genshin-world/src/models/screen/ScreenKindOpener.ts`):
 
 - **The Paimon menu**, when its contents or its side bar list the kind (`PAIMON_MENU_CONTENTS` and `PAIMON_MENU_SIDE_BAR` in `packages/genshin-world/src/services/menu/constants.ts`).
 - **A shortcut**, when an input action (`InputActionScreenKindMap`) or a wheel entry (`ShortcutWheelDirectionCountScreenKindsMap`) opens it and the menu does not.
@@ -37,7 +37,7 @@ Every screen kind has one way the player opens it, and each way is declared once
 
 A kind that both a menu entry and a shortcut open is the menu's.
 
-`findScreenKindOpenerIssues` (`packages/genshin-world/src/services/screen/findScreenKindOpenerIssues.ts`) is the check that each kind has exactly one way in. It names each kind that no table and no map opens (unopened), and each kind the map declares that a menu entry or a shortcut also opens (double claimed). A new kind in `ScreenKind` is covered by one declaration at its source, a menu entry, an input action, a wheel entry or a line in the map, and until it has one the check names it. The test runs the check over the real tables, and it names no kind.
+`findScreenKindOpenerIssues` (`packages/genshin-world/src/services/screen/findScreenKindOpenerIssues.ts`) is the check that no kind goes unopened and that no kind the map declares is also opened by a menu entry or a shortcut. It names each kind that no table and no map opens (unopened), and each kind the map declares that a menu entry or a shortcut also opens (double claimed). A kind that both a menu entry and a shortcut open passes, since the menu's is the one way in. A new kind in `ScreenKind` is covered by one declaration at its source, a menu entry, an input action, a wheel entry or a line in the map, and until it has one the check names it. The test runs the check over the real tables, and it names no kind.
 
 ## What a screen does to the world
 

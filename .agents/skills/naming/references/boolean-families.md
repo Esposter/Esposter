@@ -11,7 +11,7 @@ The prefix roster itself is in `SKILL.md`; this page separates the two families 
 `checkIsManageable(...)` is always a call, `isManageable` is always a value.
 
 **`check*` names a predicate, never a function that acts.** A call that changes state and reports whether it did —
-`startKitCooldown` starting a cooldown unless one runs, `recordGcgRoundUse` recording a use unless the round has one —
+`startKitCooldown` starting a cooldown unless one runs, `recordGcgRoundUse` recording a use unless the round has reached its limit —
 keeps its verb: a `check*` name on it would read as a question with no side effect and hide the write.
 
 **`getIs*` is not an alternative spelling of `check*`.** A boolean is a derivation, so `get*` reads as if it also
