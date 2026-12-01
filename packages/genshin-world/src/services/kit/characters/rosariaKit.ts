@@ -71,7 +71,6 @@ const addAscension4CritRate = (combatant: Combatant, kitEffectState: KitEffectSt
       });
 };
 // Constellation 6, cons.go: Rites of Termination's attacks lower each enemy's Physical RES by 20% for 10 seconds
-// Constellation 6's Physical RES cut, which each of the burst's attacks gives the enemy it strikes
 const getConstellation6Status = ({ constellationCount }: Combatant): EnemyStatus | undefined =>
   constellationCount >= CONSTELLATION_6 ? CONSTELLATION_6_STATUS : undefined;
 // Rosaria's behaviour: Rites of Termination places a field where she casts it, ticking from the lance on, each tick a

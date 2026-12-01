@@ -53,10 +53,8 @@ const CONSTELLATION_4_ENERGY = 1.2;
 const CONSTELLATION_4_SECONDS = 2;
 // Constellation 6's flat DMG on each of the Daruma's ticks, from the striker's ATK and Elemental Mastery as it stands
 const getConstellation6DamageBonus = (striker: Combatant): number => {
-  // Constellation 1 and 6, as gcsim v2.47.2 (MIT) sayu/burst.go gives them: from Constellation 1 the Daruma's heal
-  // Ignores the HP threshold. From Constellation 6 each of its ticks adds ATK times 0.2% of Elemental Mastery, at
-  // Most 400% of ATK, to its DMG and heals by 3 Elemental Mastery, at most 6000, read from Sayu as she stood at
-  // The cast
+  // Constellation 6, as gcsim v2.47.2 (MIT) sayu/burst.go gives it: each of the Daruma's ticks adds ATK times 0.2% of
+  // Elemental Mastery, at most 400% of ATK, to its DMG, read from Sayu as she stood at the cast
   // https://github.com/genshinsim/gcsim/blob/v2.47.2/internal/characters/sayu/burst.go
   if (striker.constellationCount < CONSTELLATION_6) return 0;
   const attackShare = Math.min(
