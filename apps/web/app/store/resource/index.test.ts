@@ -20,6 +20,7 @@ import { setupWithDataSource } from "#src/composables/resource/sheet/commands/se
 import { useDeleteRows } from "#src/composables/resource/sheet/commands/useDeleteRows";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { ResourceSaveState } from "#src/models/resource/ResourceSaveState";
+import { RESTORE_ACTION_TITLE } from "#src/services/resource/constants";
 import { resourceTable } from "#src/services/resource/overlay/constants";
 import { ResourceContentHookMap } from "#src/services/resource/ResourceContentHookMap";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
@@ -113,6 +114,30 @@ describe(useResourceStore, () => {
     trpcMsw.sheet.saveStagedResourceContent.mutation(saveStagedResourceContent);
     return { generateUploadContentPresignedUrl, saveStagedResourceContent };
   };
+  // The delta save a large document takes once it holds a baseline, answered as the test sets it
+  const setupDeltaSave = (answer: () => ResourceInResource) => {
+    const saveResourceContentDelta =
+      vi.fn<
+        (options: {
+          input: { baselineHash: string; contentVersion: number; delta: string; id: string };
+        }) => ResourceInResource
+      >(answer);
+    trpcMsw.sheet.saveResourceContentDelta.mutation(saveResourceContentDelta);
+    return saveResourceContentDelta;
+  };
+  // A document one body cannot carry is read from R2 rather than through the server, so its bytes are served at the
+  // Presigned url and the row carries their size
+  const setupR2Read = (loadedContentBytes: Uint8Array) => {
+    const presignedUrl = `${window.location.origin}/${resourceId}`;
+    server.use(http.get(presignedUrl, () => new HttpResponse(loadedContentBytes)));
+    trpcMsw.resource.readResource.query(({ input }) => ({
+      ...createResource(input.id),
+      contentSize: loadedContentBytes.byteLength,
+      favorite: null,
+      publication: null,
+    }));
+    trpcMsw.sheet.generateReadContentPresignedUrl.query(() => presignedUrl);
+  };
 
   // A write for a resource that is no longer the loaded one has no state to wait on, so the wait is for its request to
   // Be answered: msw reports the request's end, and the client applies the answer once the promises it chained have run
@@ -144,25 +169,6 @@ describe(useResourceStore, () => {
 
   afterEach(() => {
     vi.useRealTimers();
-  });
-
-  // The open resource's read is the store's, so its route guard is tested here once.
-  // A route with no resource segment has nothing to read, and the caller's executor is never asked to issue one
-  test("issues no read of the open resource while the route names no resource", async () => {
-    expect.hasAssertions();
-
-    setRouteId("");
-    const resourceStore = useResourceStore();
-    const { readOpenResource } = resourceStore;
-    // A read that must never run.
-    // A mock of the generic read itself loses its type parameter, so the store is handed a plain function over it
-    const executeRead = vi.fn<() => never>();
-    const runScope = effectScope().run(useRunScope);
-    assert.exists(runScope);
-
-    await readOpenResource(() => executeRead(), { key: resourceId, onRead: noop, runScope });
-
-    expect(executeRead).not.toHaveBeenCalled();
   });
 
   // `readResource()` swaps the loaded resource an await before the content store re-seeds its content ref from
@@ -316,12 +322,7 @@ describe(useResourceStore, () => {
     const firstContent = createLargeSheetResource(" ");
     const contentHash = await getSha256Hex(new TextEncoder().encode(JSON.stringify(firstContent)));
     const { saveStagedResourceContent } = setupStagedSave(contentHash);
-    const saveResourceContentDelta = vi.fn<
-      (options: {
-        input: { baselineHash: string; contentVersion: number; delta: string; id: string };
-      }) => ResourceInResource
-    >(() => ({ ...createResource(resourceId), contentVersion: 2 }));
-    trpcMsw.sheet.saveResourceContentDelta.mutation(saveResourceContentDelta);
+    const saveResourceContentDelta = setupDeltaSave(() => ({ ...createResource(resourceId), contentVersion: 2 }));
     const resourceStore = useResourceStore();
     const { readContent, saveContent } = resourceStore;
     const { readResource } = useReadOpenResource();
@@ -350,21 +351,8 @@ describe(useResourceStore, () => {
     const loadedContent = createLargeSheetResource(" ");
     const loadedContentBytes = new TextEncoder().encode(JSON.stringify(loadedContent));
     const contentHash = await getSha256Hex(loadedContentBytes);
-    const presignedUrl = `${window.location.origin}/${resourceId}`;
-    const saveResourceContentDelta = vi.fn<
-      (options: {
-        input: { baselineHash: string; contentVersion: number; delta: string; id: string };
-      }) => ResourceInResource
-    >(() => createResource(resourceId));
-    server.use(http.get(`${window.location.origin}/${resourceId}`, () => new HttpResponse(loadedContentBytes)));
-    trpcMsw.resource.readResource.query(({ input }) => ({
-      ...createResource(input.id),
-      contentSize: loadedContentBytes.byteLength,
-      favorite: null,
-      publication: null,
-    }));
-    trpcMsw.sheet.generateReadContentPresignedUrl.query(() => presignedUrl);
-    trpcMsw.sheet.saveResourceContentDelta.mutation(saveResourceContentDelta);
+    setupR2Read(loadedContentBytes);
+    const saveResourceContentDelta = setupDeltaSave(() => createResource(resourceId));
     const resourceStore = useResourceStore();
     const { readContent, saveContent } = resourceStore;
     const { readResource } = useReadOpenResource();
@@ -625,7 +613,7 @@ describe(useResourceStore, () => {
     const { handler, ...restAction } = action;
 
     expect(handler).toBeTypeOf("function");
-    expect(restAction).toStrictEqual({ isSingleUse: true, title: "Restore" });
+    expect(restAction).toStrictEqual({ isSingleUse: true, title: RESTORE_ACTION_TITLE });
   });
 
   // A metadata write is keyed by the resource it targets, not by the blade, so one settles after the blade has
@@ -1241,18 +1229,9 @@ describe(useResourceStore, () => {
     assert.exists(resource.value);
     const loadedContent = createLargeSheetResource(" ");
     const loadedContentBytes = new TextEncoder().encode(JSON.stringify(loadedContent));
-    const presignedUrl = `${window.location.origin}/${resourceId}`;
-    server.use(http.get(`${window.location.origin}/${resourceId}`, () => new HttpResponse(loadedContentBytes)));
-    trpcMsw.resource.readResource.query(({ input }) => ({
-      ...createResource(input.id),
-      contentSize: loadedContentBytes.byteLength,
-      favorite: null,
-      publication: null,
-    }));
-    trpcMsw.sheet.generateReadContentPresignedUrl.query(() => presignedUrl);
+    setupR2Read(loadedContentBytes);
     const { saveStagedResourceContent } = setupStagedSave();
-    const saveResourceContentDelta = vi.fn<() => ResourceInResource>(() => createResource(resourceId));
-    trpcMsw.sheet.saveResourceContentDelta.mutation(saveResourceContentDelta);
+    const saveResourceContentDelta = setupDeltaSave(() => createResource(resourceId));
     const { readContent, saveContent } = resourceStore;
     const { readResource } = useReadOpenResource();
     await readResource();

@@ -1,9 +1,9 @@
 import type { ResourceContent } from "#shared/models/resource/ResourceContent";
 import type { ContentBaseline } from "#src/models/resource/ContentBaseline";
 import type { ContentSnapshot } from "#src/models/resource/contentSync/ContentSnapshot";
+import type { ContentSync } from "#src/models/resource/contentSync/ContentSync";
 import type { ContentSyncEffect } from "#src/models/resource/contentSync/ContentSyncEffect";
 import type { ContentSyncEvent } from "#src/models/resource/contentSync/ContentSyncEvent";
-import type { ContentSyncState } from "#src/models/resource/contentSync/ContentSyncState";
 import type { ResourceSave } from "#src/models/resource/ResourceSave";
 import type {
   ResourceFavoriteInResource,
@@ -49,14 +49,15 @@ import { useNotificationStore } from "#src/store/notification";
 import { useOverlayStore } from "#src/store/overlay";
 import { getRouteParam } from "#src/util/router/getRouteParam";
 import { NotificationSeverity } from "@esposter/db-schema";
-import { exhaustiveGuard, getSynchronizedFunction, RoutePath, toRawDeep, withFinalizerAsync } from "@esposter/shared";
+import {
+  exhaustiveGuard,
+  getSynchronizedFunction,
+  getUtf8ByteLength,
+  RoutePath,
+  toRawDeep,
+  withFinalizerAsync,
+} from "@esposter/shared";
 
-// One opening's content sync machine, and the resource its first read bound it to
-interface ContentSync {
-  opening: symbol;
-  resourceId: string;
-  state: ContentSyncState;
-}
 // The resource the blade has open — its row, its publication and the bookkeeping its content saves need.
 // One resource is open at a time, so the page shell, the toolbar and whichever content store the type's editor
 // Drives all read the same state here instead of the page threading it down through every component between
@@ -143,7 +144,7 @@ export const useResourceStore = defineStore("resource", () => {
   const whenContentSaved = (id: string) => contentSaves.get(id)?.promise ?? Promise.resolve();
   const findContentSync = (syncOpening: symbol) =>
     contentSync.value.opening === syncOpening ? contentSync.value : closingContentSyncs.get(syncOpening);
-  const storeContentSync = (newContentSync: ContentSync) => {
+  const setContentSync = (newContentSync: ContentSync) => {
     if (contentSync.value.opening === newContentSync.opening) contentSync.value = newContentSync;
     else if (newContentSync.state.kind === ContentSyncKind.Saving)
       closingContentSyncs.set(newContentSync.opening, newContentSync);
@@ -164,7 +165,7 @@ export const useResourceStore = defineStore("resource", () => {
     if (!target) return [];
 
     const { effects, state } = reduceContentSync(target.state, event);
-    storeContentSync({ ...target, state });
+    setContentSync({ ...target, state });
     return effects;
   };
   const runContentSyncEffect = async (syncOpening: symbol, effect: ContentSyncEffect) => {
@@ -391,7 +392,7 @@ export const useResourceStore = defineStore("resource", () => {
             const target = findContentSync(readOpening);
             if (opening !== readOpening || !target) return;
             // The read is for this resource: an opening's machine is bound to the resource its first read was for
-            if (target.state.kind === ContentSyncKind.Unread) storeContentSync({ ...target, resourceId: id });
+            if (target.state.kind === ContentSyncKind.Unread) setContentSync({ ...target, resourceId: id });
             // The hash is the row's as it was before the blob was read, so a save that lands during the read leaves the
             // Hash behind the content, and the next refetch of the row reads it again rather than missing it
             const effects = reduceOpening(readOpening, {
@@ -465,20 +466,20 @@ export const useResourceStore = defineStore("resource", () => {
     if (!resourceValue || !checkIsContentRead()) return;
 
     const json = JSON.stringify(content);
-    const bytes = new TextEncoder().encode(json);
+    const byteLength = getUtf8ByteLength(json);
     // The serialization already made is what sizes the document, so a document no resource may hold is refused here
     // Rather than sent — the server would refuse it after the whole upload
-    if (bytes.byteLength > MAX_RESOURCE_CONTENT_SIZE) {
+    if (byteLength > MAX_RESOURCE_CONTENT_SIZE) {
       dispatchContentSync({ type: ContentSyncEventType.SaveRefused });
       createNotification({
         severity: NotificationSeverity.Error,
-        title: `"${resourceValue.name}" is ${getFileSize(bytes.byteLength)}, over the ${getFileSize(MAX_RESOURCE_CONTENT_SIZE)} a resource can hold — it was not saved`,
+        title: `"${resourceValue.name}" is ${getFileSize(byteLength)}, over the ${getFileSize(MAX_RESOURCE_CONTENT_SIZE)} a resource can hold — it was not saved`,
       });
       return;
     }
     // A body under the request limit sends the content object as it was when the save was asked for, not as it stands
     // When the save goes out behind another
-    const snapshotContent = bytes.byteLength < MAX_REQUEST_SIZE ? structuredClone(toRawDeep(content)) : undefined;
+    const snapshotContent = byteLength < MAX_REQUEST_SIZE ? structuredClone(toRawDeep(content)) : undefined;
     dispatchContentSync({ snapshot: { content: snapshotContent, json }, type: ContentSyncEventType.SaveRequested });
   };
   // The one write the machine asks for. Its answer, or its refusal, is the machine's to judge
